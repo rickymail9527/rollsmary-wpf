@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -143,12 +144,7 @@ namespace CRM.Inventory.ViewModel {
         private ObservableCollection<Option> __ItemLst;
         public ObservableCollection<Option> ItemLst {
             get { return this.__ItemLst; }
-            set {
-                Set(() => ItemLst, ref __ItemLst, value);
-                if (value != null) {
-                    this.ItemProvider = new Provider.ItemSuggestionProvider(value?.Select(Lst => new Option { Key = Lst.Key, Title = Lst.Title }).ToList());
-                }
-            }
+            set { Set(() => ItemLst, ref __ItemLst, value); }
         }
 
         private ActionInventoryStockMovementRt __ActionInventoryStockMovementData;
@@ -455,15 +451,7 @@ namespace CRM.Inventory.ViewModel {
             get { return _itemCategoryName; }
             set { Set(() => ItemCategoryName, ref _itemCategoryName, value); }
         }
-        private Provider.ItemSuggestionProvider __itemProvider;
-        public Provider.ItemSuggestionProvider ItemProvider {
-            get { return __itemProvider; }
-            set { Set<Provider.ItemSuggestionProvider>(() => ItemProvider, ref __itemProvider, value); }
-        }
-        private Provider.ItemCategorySuggestionProvider __itemCategoryProvider;
-        public Provider.ItemCategorySuggestionProvider ItemCategoryProvider {
-            get { return __itemCategoryProvider ?? (__itemCategoryProvider = new Provider.ItemCategorySuggestionProvider()); }
-        }
+
         private Option _selectedItem;
         public Option SelectedItem {
             get { return this._selectedItem; }
@@ -590,7 +578,7 @@ namespace CRM.Inventory.ViewModel {
             if (ItemLst != null && ItemLst.Count > 0 && !string.IsNullOrEmpty(ItemId))
                 SelectedItem = ItemLst.FirstOrDefault(obj => obj.Key == ItemId);
             IsInitState = false;
-            this.ItemCategoryProvider.LoadData();
+
             //Set Original Data
             SetOrignalData();
             base.Preload();
@@ -736,7 +724,7 @@ namespace CRM.Inventory.ViewModel {
                 CurrentRid = StockMovementDtlResultData.RowID;
                 GetItemRp _itemRp = _repository.GetItem(new GetItemRt() { pRowID = StockMovementDtlResultData.wItemRid, bIp = LoginInfo.wCurrentIp });
                 if (_itemRp.msg == "OK") {
-                    if (_itemRp.wRecordCount > 0) {
+                    if (_itemRp.wLst?.Length > 0) {
                         SelectedCategoryId = _itemRp.wLst.FirstOrDefault().wCategoryRid.ToString();
                     }
                 }
@@ -1014,8 +1002,6 @@ namespace CRM.Inventory.ViewModel {
                 }
                 StockMovementDtlResultData.wUpdBy = (long)LoginInfo.wUserRid;   //(long)base.UpdateUserRid;
                 StockMovementDtlResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
-                GetStockMovementDtlResult[] _lst = new GetStockMovementDtlResult[1];
-                _lst[0] = StockMovementDtlResultData;
 
                 if (ParamIn.bActionType == ActionType.INSERT) {
                     long _lastRowID = 0;
@@ -1271,12 +1257,18 @@ namespace CRM.Inventory.ViewModel {
         private void LoadCategory() {
             IsBusy = true;
             try {
-                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetItemCategoryLstRp _rp = _repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999, bIp = LoginInfo.wCurrentIp });
-                if (_rp != null && _rp.wLst.Count() > 0) {
-                    foreach (GetItemCategoryLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedCategoryId) ? "0" : SelectedCategoryId)).ToList())
-                        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
-                }
+                var _rt = new GetItemCategoryLstRt() {
+                    pName = "",
+                    pStatus = ' ',
+                    pPageNum = 1,
+                    pPageSize = int.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                var _rp = _repository.GetItemCategoryLst(_rt);
+
+                var _lst = new ObservableCollection<Option>();
+                _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? item.wCName : item.wEName), Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+
                 CategoryLst = _lst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);

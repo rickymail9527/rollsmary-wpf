@@ -1,21 +1,18 @@
 ﻿using CRM.Inventory.InventoryService;
 using CRM.Inventory.Service;
 using RollsMary.Base.ViewModel;
-using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
-using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Inventory.ViewModel {
-
-    /// <summary>
-    /// CRM > 庫存 > 貨品類別記錄 
-    /// </summary>
     public class ItemCategoryDtlViewModel : ViewModelBase {
+        #region CLEANUP
         public override void Cleanup() {
             base.Cleanup();
 
@@ -23,239 +20,189 @@ namespace CRM.Inventory.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ItemCategoryDtlViewModel>(TypeKey);
             /***************************************************************/
         }
+        #endregion
 
-        #region private properties
-        private IInventoryRepository _repository;
-        #endregion private properties
-        public ItemCategoryDtlViewModel(IInventoryRepository pRepository) {
-            _repository = pRepository;
-        }
+        #region FIELDS
+        private IInventoryRepository __repository;
+        #endregion
 
-        private string _SelectedType;
-        public string SelectedType {
-            get { return this._SelectedType; }
-            set {
-                Set(() => SelectedType, ref _SelectedType, value);
+        #region PROPERTY
+        private GetItemCategoryResult __oldItemCategoryResult = new GetItemCategoryResult { };
+        private GetItemCategoryResult __itemCategoryResult;
+        public GetItemCategoryResult ItemCategoryResult {
+            get {
+                return __itemCategoryResult ?? (__itemCategoryResult = new GetItemCategoryResult {
+                    wCName = string.Empty,
+                    wEName = string.Empty,
+                    wStatus = 'A'
+                });
             }
+            set { Set(() => ItemCategoryResult, ref __itemCategoryResult, value); }
         }
 
-        private string _SelectedStatus;
-        public string SelectedStatus {
-            get { return this._SelectedStatus; }
-            set {
-                Set(() => SelectedStatus, ref _SelectedStatus, value);
-            }
-        }
-
-        private ObservableCollection<Option> __StatusLst;
+        private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
-            get { return this.__StatusLst; }
-            set {
-                Set(() => StatusLst, ref __StatusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
         }
 
-        private long _ItemCategoryRid;
-        public long ItemCategoryRid {
-            get { return this._ItemCategoryRid; }
-            set {
-                Set(() => ItemCategoryRid, ref _ItemCategoryRid, value);
-
-            }
-        }
-
-        private GetItemCategoryResult __ItemCategoryResultData;
-        public GetItemCategoryResult ItemCategoryResultData {
-            get { return __ItemCategoryResultData; }
-            set {
-                Set(() => ItemCategoryResultData, ref __ItemCategoryResultData, value);
-                RaisePropertyChanged("GetItemCategoryResultData");
-            }
-        }
-
-        private GetItemCategoryResult __oldItemCategoryResultData;
-
-        private ObservableCollection<GetItemCategoryLstResult> __ItemCategoryLstData;
-        public ObservableCollection<GetItemCategoryLstResult> ItemCategoryLstData {
-            get { return __ItemCategoryLstData; }
-            set { Set(() => ItemCategoryLstData, ref __ItemCategoryLstData, value); }
+        private string __selectedStatus = "A";
+        public string SelectedStatus {
+            get { return __selectedStatus; }
+            set { Set(() => SelectedStatus, ref __selectedStatus, value); }
         }
 
         private bool __isActive = true;
         public bool IsActive {
-            get { return this.__isActive; }
-            set {
-                Set(() => IsActive, ref __isActive, value);
-            }
+            get { return __isActive; }
+            set { Set(() => IsActive, ref __isActive, value); }
         }
+        #endregion
+
+        #region CONSTRUCTOR
+        public ItemCategoryDtlViewModel(IInventoryRepository pRepository) {
+            __repository = pRepository;
+        }
+        #endregion
+
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.ITEMCATEGORYDTL;
             ModuleTitle = "ITEMCATEGORYDTL";
             TitleName = Lang.typeITEMCATEGORYDTL_Core;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
-            Set_CommandEnable(CommandLst.ResetCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
+            Set_CommandEnable(CommandLst.ResetCommand, false);
 
-            ItemCategoryResultData = new GetItemCategoryResult {
-                wCName = "",
-                wEName = "",
-                wStatus = 'A'
-            };
-            __oldItemCategoryResultData = new GetItemCategoryResult();
+            this.OnLoaded();
+        }
 
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                if (ParamIn.bRowID > 0) {
-                    LoadItemCategory(ParamIn.bRowID);
-                    ItemCategoryRid = ParamIn.bRowID;
-                    GetItemCategoryResult temp = new GetItemCategoryResult();
-                    RollsMary.Share.Utils.CopyClassProperties(ItemCategoryResultData, ref temp);
-                    __oldItemCategoryResultData = temp;
-                } else {
-                    ItemCategoryResultData.wStatus = 'A';
-                    __oldItemCategoryResultData.wStatus = 'A';
-                }
-            } else {
-                SelectedStatus = "A";
+        private async void OnLoaded() {
+            this.IsBusy = true;
+
+            this.LoadDropDownData();
+
+            if (ParamIn.bActionType == ActionType.UPDATE) {
+                await this.LoadItemCategory(ParamIn.bRowID);
+
+                SelectedStatus = $"{ItemCategoryResult.wStatus}";
+                IsActive = ItemCategoryResult.wStatus == 'A';
+
+                RollsMary.Share.Utils.CopyClassProperties(ItemCategoryResult, ref __oldItemCategoryResult);
             }
-            LoadStatus();
+
+            if (!this.IsActive) {
+                Set_CommandEnable(CommandLst.SaveCommand, false);
+            }
+
+            this.IsBusy = false;
+
             base.Preload();
         }
 
-        private void LoadItemCategory(long pRowID) {
-            try {
-
-                GetItemCategoryRt _rt = new GetItemCategoryRt() {
-                    pRowID = pRowID,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetItemCategoryRp _u = _repository.GetItemCategory(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetItemCategoryResult[] _lst = _u.wLst;
-                        ItemCategoryResultData = _lst.FirstOrDefault();
-                        ItemCategoryRid = _lst.FirstOrDefault().RowID;
-                        SelectedStatus = ItemCategoryResultData.wStatus.ToString();
-                        if (SelectedStatus == "T") {
-                            IsActive = false;
-                        }
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                }
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
-        }
-        #region Command
-
-        //#region SaveCommand
         public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(ItemCategoryResultData.wCName)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtChinsesName)));
+            if (string.IsNullOrWhiteSpace(ItemCategoryResult.wCName)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtChinsesName));
                 return false;
-            } else if (string.IsNullOrEmpty(ItemCategoryResultData.wEName)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtEnglishName)));
+            } else if (string.IsNullOrWhiteSpace(ItemCategoryResult.wEName)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtEnglishName));
                 return false;
             }
+
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
-            try {
-                bool isNoError = SaveResults();
-                if (isNoError) {
-                    //if (ParamIn.bActionType == ActionType.INSERT) {
-                    //    ParamIn.bActionType = ActionType.UPDATE;
-                    //} else {
-                    //    Run_CloseCommand();
-                    //}
-                    Run_CloseCommand();
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Item Category Detail", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-            base.Run_SaveCommand();
-        }
+        public override async void Run_SaveCommand() {
+            if (!this.IsBusy) {
+                this.IsBusy = true;
 
+                try {
+                    var _rt = new SetItemCategoryRt {
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rt.pLst = new[] {
+                        new GetItemCategoryResult{
+                            RowID = ItemCategoryResult.RowID,
+                            wCName = ItemCategoryResult.wCName,
+                            wEName = ItemCategoryResult.wEName,
+                            wStatus = SelectedStatus.IsNull("A")[0],
+                            RecordState = $"{ParamIn.bActionType.ToString()[0]}"
+                        }
+                    };
 
-        private bool SaveResults() {
-            try {
-                ItemCategoryResultData.RowID = ItemCategoryRid;
-                ItemCategoryResultData.wStatus = Convert.ToChar(SelectedStatus);
-                ItemCategoryResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
+                    var _rp = await Task.Run(() => __repository.SetItemCategory(_rt));
+                    if (_rp.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
 
-                SetItemCategoryRt _rt = new SetItemCategoryRt();
-                GetItemCategoryResult[] _lst = new GetItemCategoryResult[1];
-                _lst[0] = ItemCategoryResultData;
-                _rt.pLst = _lst;
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                _rt.bIp = LoginInfo.wCurrentIp;
-
-                SetItemCategoryRp _rp = _repository.SetItemCategory(_rt);
-                if (!_rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Item Category Details", ParamIn.bActionType.ToString(), _rp.msg));
-                    return false;
-                } else {
-                    if (_rp != null && _rp.wLst.Count() > 0) {
-                        ItemCategoryResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
+                        Run_CloseCommand();
+                    } else {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Item Category", ParamIn.bActionType, _rp.msg));
                     }
-                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Item Category", ParamIn.bActionType, e.Message));
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Item Category Details", ParamIn.bActionType.ToString(), ex.Message));
-                return false;
             }
-            return true;
         }
-        #endregion
 
-        private void LoadStatus() {
-            //IsBusy = true;
-            try {
-                ObservableCollection<Option> sList = new ObservableCollection<Option>();
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
-                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-                StatusLst = sList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                //IsBusy = false;
-            }
-        }
-        #region CloseCommand
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
                 IsDirty = CompareItemCategoryDtl();
             }
+
             bool result = base.Before_CloseCommand();
+
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
+
             return result;
         }
+        #endregion
+
+        #region PRIVATE FUNCTION
+        private void LoadDropDownData() {
+            StatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS", false, string.Empty, false);
+        }
+
+        private async Task LoadItemCategory(long pRowID) {
+            try {
+                var _rt = new GetItemCategoryRt() {
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _rp = await Task.Run(() => __repository.GetItemCategory(_rt));
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst?.Length > 0) {
+                        ItemCategoryResult = _rp.wLst[0];
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + e.Message);
+            }
+        }
+
         private bool CompareItemCategoryDtl() {
-            if (ItemCategoryResultData.wCName != __oldItemCategoryResultData.wCName)
+            if (ItemCategoryResult.wCName != __oldItemCategoryResult.wCName)
                 return true;
-            else if (ItemCategoryResultData.wEName != __oldItemCategoryResultData.wEName)
+            else if (ItemCategoryResult.wEName != __oldItemCategoryResult.wEName)
                 return true;
-            else if (SelectedStatus != __oldItemCategoryResultData.wStatus.ToString())
+            else if (SelectedStatus != __oldItemCategoryResult.wStatus.ToString())
                 return true;
+
             return false;
         }
         #endregion
     }
-
 }

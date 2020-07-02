@@ -1,12 +1,12 @@
 ﻿using CRM.Data.DataContext.InventoryDataContext;
+using RollsMary.Share.Models;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Inventory {
     [DataContract]
-    public class SetItemRt : BaseListRt {
+    public class SetItemRt : BaseRt {
         [DataMember]
         public List<GetItemResult> pLst { get; set; }
-
     }
 }

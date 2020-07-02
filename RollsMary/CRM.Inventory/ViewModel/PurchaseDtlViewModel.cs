@@ -24,13 +24,9 @@ using System.Windows;
 using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
-    /// <summary>
-    /// CRM > 庫存 > 採購記錄 
-    /// </summary>
     public class PurchaseDtlViewModel : ViewModelBase {
         #region CLEANUP
         public override void Cleanup() {
-            //Clean all the vm which u use in this vm            
             if (__ucAgentVM != null) {
                 __ucAgentVM.PropertyChanged -= UcAgentVM_PropertyChanged;
                 __ucAgentVM.Cleanup();
@@ -50,7 +46,6 @@ namespace CRM.Inventory.ViewModel {
             }
 
             base.Cleanup();
-
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PurchaseDtlViewModel>(TypeKey);
             /**************************************************************/
@@ -433,7 +428,7 @@ namespace CRM.Inventory.ViewModel {
                 }
 
                 // 客户订货 如果「到期日」欄位為空，需要預設日期為 --> 當日+90日
-                PurchaseResult.wMaturityDate = string.IsNullOrEmpty(PurchaseResult.wAgentCodeIn) ? null : (PurchaseResult.wPurchaseStatus == "COMPLETE" && PurchaseResult.wMaturityDate.GetValueOrDefault().ToString("yyyy-MM-dd") == "0001-01-01" ? DateTime.Today.AddDays(90) : PurchaseResult.wMaturityDate);
+                PurchaseResult.wMaturityDate = string.IsNullOrWhiteSpace(PurchaseResult.wAgentCodeIn) ? null : (PurchaseResult.wPurchaseStatus == "COMPLETE" && PurchaseResult.wMaturityDate.GetValueOrDefault().ToString("yyyy-MM-dd") == "0001-01-01" ? DateTime.Today.AddDays(90) : PurchaseResult.wMaturityDate);
 
                 // 工作日誌
                 UcTaskSheetLstVM.TaskSheetLstRt.pRelatedRid = PurchaseResult.RowID;
@@ -520,59 +515,42 @@ namespace CRM.Inventory.ViewModel {
 
         public override bool Before_SaveCommand() {
             //供應商
-            if (SelectedVendor == null) {
-                if (!string.IsNullOrWhiteSpace(VendorName)) {
-                    SelectedVendor = VendorLst?.FirstOrDefault(item => item.IsEnabled && item.Title == VendorName);
-                    if (SelectedVendor == null) {
-                        VendorName = string.Empty;
-                        ShowMessage(DialogType.Warning, Lang.msgSupplierError);
-                        return false;
-                    }
-                }
+            if (SelectedVendor == null && !string.IsNullOrWhiteSpace(VendorName)) {
+                SelectedVendor = VendorLst?.FirstOrDefault(item => item.IsEnabled && item.Title == VendorName);
             }
 
             //入貨倉庫
-            if (SelectedWareHouse == null) {
-                if (!string.IsNullOrWhiteSpace(WareHouseName)) {
-                    SelectedWareHouse = WarehouseLst?.FirstOrDefault(item => item.IsEnabled && item.Title == WareHouseName);
-                    if (SelectedWareHouse == null) {
-                        WareHouseName = string.Empty;
-                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, Lang.wInWarehouse));
-                        return false;
-                    }
-                }
+            if (SelectedWareHouse == null && !string.IsNullOrWhiteSpace(WareHouseName)) {
+                SelectedWareHouse = WarehouseLst?.FirstOrDefault(item => item.IsEnabled && item.Title == WareHouseName);
             }
 
             //落單服務櫃台
-            if (SelectedPurchaseCounter == null) {
-                if (!string.IsNullOrWhiteSpace(PurchaseCounterName)) {
-                    SelectedPurchaseCounter = ServiceCounterLst?.FirstOrDefault(item => item.IsEnabled && item.Title == PurchaseCounterName);
-                    if (SelectedPurchaseCounter == null) {
-                        PurchaseCounterName = string.Empty;
-                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, Lang.txtPurchaseServiceCounter));
-                        return false;
-                    }
+            if (SelectedPurchaseCounter == null && !string.IsNullOrWhiteSpace(PurchaseCounterName)) {
+                SelectedPurchaseCounter = ServiceCounterLst?.FirstOrDefault(item => item.IsEnabled && item.Title == PurchaseCounterName);
+                if (SelectedPurchaseCounter == null) {
+                    PurchaseCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, Lang.txtPurchaseServiceCounter));
+                    return false;
                 }
             }
 
-
-            if (string.IsNullOrEmpty(PurchaseLotNo)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wLotNo)));
+            if (string.IsNullOrWhiteSpace(PurchaseLotNo)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wLotNo));
                 return false;
-            } else if (string.IsNullOrEmpty(VendorKey)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wVendorName)));
+            } else if (string.IsNullOrWhiteSpace(VendorKey)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wVendorName));
                 return false;
-            } else if (string.IsNullOrEmpty(WarehouseKey)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wInWarehouse)));
+            } else if (string.IsNullOrWhiteSpace(WarehouseKey)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wInWarehouse));
                 return false;
-            } else if (string.IsNullOrEmpty(SelectedPurchaseType)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wType)));
+            } else if (string.IsNullOrWhiteSpace(SelectedPurchaseType)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wType));
                 return false;
-            } else if (string.IsNullOrEmpty(SelectedPurchaseStatus)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wPurchaseStatus)));
+            } else if (string.IsNullOrWhiteSpace(SelectedPurchaseStatus)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wPurchaseStatus));
                 return false;
-            } else if (IsCustomerOrder && string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtOrderAccount)));
+            } else if (IsCustomerOrder && string.IsNullOrWhiteSpace(UcAgentVM.wAgentCodeIn)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtOrderAccount));
                 return false;
             } else if (ParamIn.bActionType == ActionType.UPDATE && OldPurchaseResult?.wPurchaseStatus != "COMPLETE" && SelectedPurchaseStatus == "COMPLETE" && (PurchaseDtlLst?.Count ?? 0) <= 0) {
                 ShowMessage(DialogType.Caution, Lang.msgInvalidData_NoPurchaseDtl_CompleteStatus);
@@ -660,7 +638,7 @@ namespace CRM.Inventory.ViewModel {
                 PurchaseResult.wUpdBy = (long)base.UpdateUserRid;
                 PurchaseResult.RecordState = Utils.ParseActionType(ActionType.DELETE).ToString();
 
-                GetPurchaseDtlResult[] _purchaseDtlLst = null;
+                var _purchaseDtlLst = default(GetPurchaseDtlResult[]);
                 if (PurchaseConfirmQtyDtlLst?.Count > 0) {
                     _purchaseDtlLst = PurchaseConfirmQtyDtlLst.Select(item => Utils.CastWithPropertyNames<GetPurchaseDtlResult>(item)).ToArray();
 
@@ -783,7 +761,7 @@ namespace CRM.Inventory.ViewModel {
 
                 await Task.Run(() => {
                     Parallel.Invoke(
-                        () => _statusLst = this.LoadStatus(),
+                        () => _statusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS", false, string.Empty, false),
                         () => _vendorLst = this.LoadVendor(),
                         () => _warehouselst = this.LoadWarehouse(),
                         () => _purchaseTypeLst = this.LoadPurchaseType(),
@@ -803,17 +781,7 @@ namespace CRM.Inventory.ViewModel {
 
         }
 
-        private ObservableCollection<Option> LoadStatus() {
-            var _lst = new ObservableCollection<Option>();
-
-            _lst.AddRange(SysInfo.mCRMDBLookup.Where(item => item.wType == "COMMON_STATUS").Select(item => new Option { Title = item.wTitle, Key = item.wCode }));
-
-            return _lst;
-        }
-
         private ObservableCollection<Option> LoadVendor() {
-            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
-
             var _rt = new GetVendorLstRt() {
                 pName = "",
                 pTel = "",
@@ -824,6 +792,7 @@ namespace CRM.Inventory.ViewModel {
             };
             var _rp = __repository.GetVendorLst(_rt);
 
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
             _lst.AddRange(_rp?.wLst?.Select(item => new Option {
                 IsEnabled = item.wStatus == 'A',
                 Key = item.RowID.ToString(),
@@ -834,9 +803,6 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private ObservableCollection<Option> LoadWarehouse() {
-            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "" } };
-            WarehouseLstResult = new List<GetWarehouseLstResult>();
-
             var _rt = new GetWarehouseLstRt() {
                 pRowID = 0,
                 pName = "",
@@ -851,7 +817,10 @@ namespace CRM.Inventory.ViewModel {
             };
             var _rp = __repository.GetWarehouseLst(_rt);
 
+            WarehouseLstResult = new List<GetWarehouseLstResult>();
             WarehouseLstResult.AddRange(_rp.wLst);
+
+            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
             // R#53017，開放同部門下的 其他櫃台的倉庫，讓用戶可以為其他服務櫃台旳同事填入資料
             _lst.AddRange(_rp.wLst.Select(item => new Option {
                 IsEnabled = item.wStatus == 'A' && item.wDepartmentCode == LoginInfo.wDept,
@@ -863,16 +832,13 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private ObservableCollection<Option> LoadPurchaseType() {
-            var _lst = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "" } };
-
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
             _lst.AddRange(SysInfo.mCRMDBLookup.Where(item => item.wType == "PURCHASE_TYPE" && (item.wStatus == 'A' || item.wCode == SelectedPurchaseType)).Select(item => new Option { Title = item.wTitle, Key = item.wCode }));
 
             return _lst;
         }
 
         private ObservableCollection<Option> LoadPurchaseStatus() {
-            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "" } };
-
             var _rt = new GetProcessLstRt() {
                 pScopeType = "STATE",
                 pProcessType = "INVENTORY_PURCHASE",
@@ -880,7 +846,7 @@ namespace CRM.Inventory.ViewModel {
             };
             var _rp = __repository.GetProcessLst(_rt);
 
-            // add current status
+            var _lst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
             _lst.Add(new Option { Key = SelectedPurchaseStatus, Title = SysInfo.mCRMDBLookup.FirstOrDefault(item => item.wType == "INVENTORY_PURCHASE" && item.wCode == SelectedPurchaseStatus)?.wTitle });
 
             if (ParamIn.bActionType == ActionType.UPDATE) {

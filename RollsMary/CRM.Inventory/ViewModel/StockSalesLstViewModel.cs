@@ -239,9 +239,7 @@ namespace CRM.Inventory.ViewModel {
 
                 var _rt = new GetStockSalesReportRt() {
                     pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>",
-                    bPageNum = 1,
-                    bPageSize = int.MaxValue,
-                    bLangCd = LoginInfo.wUsrSysLang,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
 

@@ -1,10 +1,11 @@
 ﻿using CRM.Data.DataContext.InventoryDataContext;
+using RollsMary.Share.Models;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Inventory {
     [DataContract]
-    public class ActionInventoryStockMovementRt : BaseListRt {
+    public class ActionInventoryStockMovementRt : BaseRt {
         [DataMember]
         public List<GetStockMovementResult> pLst { get; set; }
 
@@ -16,6 +17,5 @@ namespace CRM.Data.RequestModels.Inventory {
 
         [DataMember]
         public string pIsUnitTest { get; set; }
-
     }
 }

@@ -293,7 +293,6 @@
     <Compile Include="ResponseModels\Inventory\GetItemCategoryLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemCategoryRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemSerialLstByItemRp.cs" />
-    <Compile Include="ResponseModels\Inventory\GetItemSerialLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemSerialRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetProcessLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockAdjustmentReportRp.cs" />
@@ -312,8 +311,6 @@
     <Compile Include="ResponseModels\Inventory\GetItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockAdjustmentDtlLstRp.cs" />
-    <Compile Include="ResponseModels\Inventory\GetStockAdjustmentDtlRp.cs" />
-    <Compile Include="ResponseModels\Inventory\GetStockAdjustmentItemLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockAdjustmentLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockAdjustmentItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockAdjustmentRp.cs" />
@@ -321,8 +318,6 @@
     <Compile Include="ResponseModels\Inventory\GetStockMovementDtlLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockInventoryLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesDtlLstRp.cs" />
-    <Compile Include="ResponseModels\Inventory\GetStockMovementDtlRp.cs" />
-    <Compile Include="ResponseModels\Inventory\GetStockSalesDtlRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockMovementItemLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesItemLstByAgentRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesItemLstByItemRp.cs" />
@@ -330,7 +325,6 @@
     <Compile Include="ResponseModels\Inventory\GetStockMovementItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesReportRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetUsers_ByDeptRp.cs" />
-    <Compile Include="ResponseModels\Inventory\GetStockSalesItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockMovementLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockMovementRp.cs" />
@@ -342,13 +336,10 @@
     <Compile Include="ResponseModels\Inventory\SetStockAdjustmentItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\SetItemSerialRp.cs" />
     <Compile Include="ResponseModels\Inventory\SetPurchaseDtlRp.cs" />
-    <Compile Include="ResponseModels\Inventory\SetStockAdjustmentDtlRp.cs" />
     <Compile Include="ResponseModels\Inventory\SetStockAdjustmentRp.cs" />
     <Compile Include="ResponseModels\Inventory\SetPurchaseRp.cs" />
-    <Compile Include="ResponseModels\Inventory\SetStockMovementDtlRp.cs" />
     <Compile Include="ResponseModels\Inventory\SetStockSalesDtlRp.cs" />
     <Compile Include="ResponseModels\Inventory\SetStockMovementItemRp.cs" />
-    <Compile Include="ResponseModels\Inventory\SetStockSalesItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\SetStockMovementRp.cs" />
     <Compile Include="ResponseModels\Inventory\ActionInventoryStockSalesRp.cs" />
     <Compile Include="ResponseModels\Inventory\SetStockSalesRp.cs" />

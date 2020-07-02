@@ -174,7 +174,7 @@ namespace CRM.Inventory.ViewModel {
                 };
                 GetStockMovementItemRp _u = _repository.GetStockMovementItem(_rt);
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetStockMovementItemResult[] _lst = _u.wLst;
                         StockMovementItemResultData = _lst.FirstOrDefault();
                         LotNoRid = _lst.FirstOrDefault().RowID;

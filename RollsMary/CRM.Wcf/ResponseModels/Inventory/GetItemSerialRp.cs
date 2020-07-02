@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Inventory {
     [DataContract]
-    public class GetItemSerialRp : BaseListRp {
+    public class GetItemSerialRp : BaseRp {
         [DataMember]
         public List<GetItemSerialResult> wLst { get; set; }
     }

@@ -390,7 +390,6 @@ namespace CRM.Inventory.ViewModel {
                 pCategoryRid = 0,
                 pPageNum = 1,
                 pPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -410,7 +409,6 @@ namespace CRM.Inventory.ViewModel {
                 pStatus = ' ',
                 pPageNum = 1,
                 pPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

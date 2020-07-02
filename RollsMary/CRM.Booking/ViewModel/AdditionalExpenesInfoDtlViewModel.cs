@@ -1564,7 +1564,7 @@ namespace CRM.Booking.ViewModel {
                 UcAdditionalExpensesDtlVM.ExpenseTypeId = AdditionalExpenseResult.wExpenseType;
                 UcAdditionalExpensesDtlVM.ExpenseTypeName = AdditionalExpenseResult.wExpenseTypeName;
                 if (UcAdditionalExpensesDtlVM.ExpenseTypeLst?.Count > 0 && UcAdditionalExpensesDtlVM.ExpenseTypeId > 0) {
-                    UcAdditionalExpensesDtlVM.ExpenseTypeOption = UcAdditionalExpensesDtlVM.ExpenseTypeLst.FirstOrDefault(x => x.Key == UcAdditionalExpensesDtlVM.ExpenseTypeId.ToString());
+                    UcAdditionalExpensesDtlVM.ExpenseTypeOption = UcAdditionalExpensesDtlVM.ExpenseTypeLst.FirstOrDefault(x => x.KeyID == UcAdditionalExpensesDtlVM.ExpenseTypeId);
                 }
 
                 UcAdditionalExpensesDtlVM.ExpenseSubTypeId = AdditionalExpenseResult.wExpenseSubtype;

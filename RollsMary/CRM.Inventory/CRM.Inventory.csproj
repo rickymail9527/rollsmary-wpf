@@ -109,17 +109,8 @@
     <Compile Include="Model\Extend\GetStockMovementLstResult.cs" />
     <Compile Include="Model\Extend\GetPurchaseLstResult.cs" />
     <Compile Include="Model\Extend\GetItemLstResult.cs" />
+    <Compile Include="Model\GetStockMovementDtlResult.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Provider\CompNoSuggestionProvider.cs" />
-    <Compile Include="Provider\DepartmentSuggestionProvider.cs" />
-    <Compile Include="Provider\VendorNameSuggestionProvider.cs" />
-    <Compile Include="Provider\DeptSuggestionProvider.cs" />
-    <Compile Include="Provider\LotNoSuggestionProvider.cs" />
-    <Compile Include="Provider\ItemSuggestionProvider.cs" />
-    <Compile Include="Provider\ItemCategorySuggestionProvider.cs" />
-    <Compile Include="Provider\WarehouseSuggestionProvider.cs" />
-    <Compile Include="Provider\ServiceCounterSuggestionProvider.cs" />
-    <Compile Include="Provider\OutWarehouseSuggestionProvider.cs" />
     <Compile Include="Service References\InventoryService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -129,8 +120,6 @@
     <Compile Include="Service\InventoryRepository.cs" />
     <Compile Include="ViewModel\PurchaseItemSerialLstViewModel.cs" />
     <Compile Include="ViewModel\PurchaseItemSerialDtlViewModel.cs" />
-    <Compile Include="ViewModel\ItemSerialDtlViewModel.cs" />
-    <Compile Include="ViewModel\PurchaseConfirmQtyDtlViewModel.cs" />
     <Compile Include="ViewModel\StockInventoryDetailLstViewModel.cs" />
     <Compile Include="ViewModel\StockInventoryLstViewModel.cs" />
     <Compile Include="ViewModel\StockMovementDtlViewModel.cs" />
@@ -160,12 +149,6 @@
     </Compile>
     <Compile Include="View\PurchaseItemSerialDtlView.xaml.cs">
       <DependentUpon>PurchaseItemSerialDtlView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\ItemSerialDtlView.xaml.cs">
-      <DependentUpon>ItemSerialDtlView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\PurchaseConfirmQtyDtlView.xaml.cs">
-      <DependentUpon>PurchaseConfirmQtyDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\StockInventoryDetailLstView.xaml.cs">
       <DependentUpon>StockInventoryDetailLstView.xaml</DependentUpon>
@@ -286,9 +269,6 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetItemSerialLstByItemRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetItemSerialLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetItemSerialRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -322,12 +302,6 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockAdjustmentDtlLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockAdjustmentDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockAdjustmentItemLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockAdjustmentItemRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -355,9 +329,6 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockMovementDtlLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockMovementDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockMovementItemLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -379,9 +350,6 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockSalesDtlLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockSalesDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockSalesItemLstByAgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -389,9 +357,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockSalesItemLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockSalesItemRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockSalesLstRp.datasource">
@@ -448,9 +413,6 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockSalesDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockSalesItemRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.SetStockSalesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -461,9 +423,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\InventoryService.wsdl" />
-    <None Include="Service References\InventoryService\InventoryService.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\InventoryService\InventoryService1.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -496,14 +455,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\PurchaseItemSerialDtlView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\ItemSerialDtlView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\PurchaseConfirmQtyDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

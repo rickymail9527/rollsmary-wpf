@@ -280,7 +280,7 @@ namespace CRM.Inventory.ViewModel {
                         var _rt = new GetUsers_ByDeptRt {
                             pDept = value,
                             pStatus = string.Empty,
-                            bLangCd = LoginInfo.wUsrSysLang,
+                            pLangCd = LoginInfo.wUsrSysLang,
                             bIp = LoginInfo.wCurrentIp
                         };
                         var _rp = __repository.GetUsers_ByDept(_rt);
@@ -2772,16 +2772,15 @@ namespace CRM.Inventory.ViewModel {
         private bool ValidateAutoComplete() {
             //扣數服務櫃檯
             if (SelectedServiceCounter == null) {
-                Provider.ServiceCounterSuggestionProvider _serviceCounterLst = new Provider.ServiceCounterSuggestionProvider();
-                if (!string.IsNullOrWhiteSpace(SelectedServiceCounterName) && _serviceCounterLst.ServiceCounterList != null) {
-                    if (_serviceCounterLst.ServiceCounterList.Count(obj => obj.Title == SelectedServiceCounterName) == 0) {
+                if (!string.IsNullOrWhiteSpace(SelectedServiceCounterName) && ServiceCounterLst != null) {
+                    if (ServiceCounterLst.Count(obj => obj.Title == SelectedServiceCounterName) == 0) {
                         SelectedServiceCounterName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtQueryDebitServiceCounter)));
                         return false;
                     } else {
-                        SelectedServiceCounter = _serviceCounterLst.ServiceCounterList.FirstOrDefault(dl => dl.Title == SelectedServiceCounterName);
+                        SelectedServiceCounter = ServiceCounterLst.FirstOrDefault(dl => dl.Title == SelectedServiceCounterName);
                     }
-                } else if (!string.IsNullOrWhiteSpace(SelectedServiceCounterName) && (_serviceCounterLst.ServiceCounterList == null)) {
+                } else if (!string.IsNullOrWhiteSpace(SelectedServiceCounterName) && (ServiceCounterLst == null)) {
                     SelectedServiceCounterName = string.Empty;
                     ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtQueryDebitServiceCounter)));
                     return false;

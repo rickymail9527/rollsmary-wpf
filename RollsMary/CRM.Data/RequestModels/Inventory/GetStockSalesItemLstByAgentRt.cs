@@ -1,10 +1,13 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
+
 namespace CRM.Data.RequestModels.Inventory {
     [DataContract]
-    public class GetStockSalesItemLstByAgentRt : BaseListRt {
+    public class GetStockSalesItemLstByAgentRt : BaseRt {
         [DataMember]
         public long? pWarehouseRid { get; set; }
+
         [DataMember]
-        public string pAgentCodeIn { get; set; }       
+        public string pAgentCodeIn { get; set; }
     }
 }

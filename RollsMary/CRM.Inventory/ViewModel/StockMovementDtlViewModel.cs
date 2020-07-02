@@ -1,5 +1,4 @@
 ﻿using CRM.Inventory.InventoryService;
-using CRM.Inventory.Provider;
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
 using CRM.Share.Global.Constants;
@@ -209,44 +208,16 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private Provider.DeptSuggestionProvider __OutDepartmentProvider;
-        public Provider.DeptSuggestionProvider OutDepartmentProvider {
-            get { return __OutDepartmentProvider; }
-            set { Set(() => OutDepartmentProvider, ref __OutDepartmentProvider, value); }
-        }
-
         private ObservableCollection<Option> __OutDepartmentList;
         public ObservableCollection<Option> OutDepartmentList {
             get { return this.__OutDepartmentList; }
-            set {
-                Set(() => OutDepartmentList, ref __OutDepartmentList, value);
-                if (value != null) {
-                    this.OutDepartmentProvider = new Provider.DeptSuggestionProvider(value?.Select(departmentLst => new Option { Key = departmentLst.Key, Title = departmentLst.Title }).ToList());
-                }
-            }
-        }
-
-        private Provider.WarehouseSuggestionProvider __InWarehouseProvider;
-        public Provider.WarehouseSuggestionProvider InWarehouseProvider {
-            get { return __InWarehouseProvider; }
-            set { Set(() => InWarehouseProvider, ref __InWarehouseProvider, value); }
+            set { Set(() => OutDepartmentList, ref __OutDepartmentList, value); }
         }
 
         private ObservableCollection<Option> __InWarehouseList;
         public ObservableCollection<Option> InWarehouseList {
             get { return this.__InWarehouseList; }
-            set {
-                Set(() => InWarehouseList, ref __InWarehouseList, value);
-                if (value != null) {
-                    this.InWarehouseProvider = new Provider.WarehouseSuggestionProvider(value?.Select(warehouseLst => new Option { Key = warehouseLst.Key, Title = warehouseLst.Title }).ToList());
-                }
-            }
-        }
-
-        private Provider.WarehouseSuggestionProvider __OutWarehouseProvider;
-        public Provider.WarehouseSuggestionProvider OutWarehouseProvider {
-            get { return __OutWarehouseProvider; }
-            set { Set(() => OutWarehouseProvider, ref __OutWarehouseProvider, value); }
+            set { Set(() => InWarehouseList, ref __InWarehouseList, value); }
         }
 
         private List<GetWarehouseLstResult> __WarehouseLstResultData;
@@ -276,12 +247,7 @@ namespace CRM.Inventory.ViewModel {
         private ObservableCollection<Option> __OutWarehouseLst;
         public ObservableCollection<Option> OutWarehouseLst {
             get { return this.__OutWarehouseLst; }
-            set {
-                Set(() => OutWarehouseLst, ref __OutWarehouseLst, value);
-                if (value != null) {
-                    this.OutWarehouseProvider = new Provider.WarehouseSuggestionProvider(value?.Select(warehouseLst => new Option { Key = warehouseLst.Key, Title = warehouseLst.Title }).ToList());
-                }
-            }
+            set { Set(() => OutWarehouseLst, ref __OutWarehouseLst, value); }
         }
 
         private string _SelectedMovementStatus;
@@ -377,10 +343,10 @@ namespace CRM.Inventory.ViewModel {
         }
 
         // 批次號
-        private LotNoSuggestionProvider __lotNoProvider;
-        public LotNoSuggestionProvider LotNoProvider {
-            get { return __lotNoProvider; }
-            private set { Set(() => LotNoProvider, ref __lotNoProvider, value); }
+        private ObservableCollection<Option> __lotNoLst;
+        public ObservableCollection<Option> LotNoLst {
+            get { return __lotNoLst; }
+            private set { Set(() => LotNoLst, ref __lotNoLst, value); }
         }
 
         // 批次搜尋批次號
@@ -417,7 +383,7 @@ namespace CRM.Inventory.ViewModel {
                 var _lst = new ObservableCollection<Option>();
                 //_lst.AddRange(value?.Where(x => x.wQty > 0)?.GroupBy(item => new { item.wPurchaseRid, item.wLotNo, item.wBatchNo }).Select(group => new Option { Title = group.Key.wLotNo + "/" + group.Key.wBatchNo, Key = group.Key.wPurchaseRid.ToString() }));
                 _lst.AddRange(value?.Where(x => x.wQty > 0)?.GroupBy(item => item.wLotNo).Select(group => new Option { Title = group.Key, Key = group.Key }));
-                this.LotNoProvider = new LotNoSuggestionProvider(_lst);
+                this.LotNoLst = _lst;
             }
         }
 
@@ -473,12 +439,6 @@ namespace CRM.Inventory.ViewModel {
         public GetStockMovementResult StockMovementResultData {
             get { return __StockMovementResultData; }
             set { Set(() => StockMovementResultData, ref __StockMovementResultData, value); }
-        }
-
-        private GetStockMovementDtlResult __StockMovementDtlResultData;
-        public GetStockMovementDtlResult StockMovementDtlResultData {
-            get { return __StockMovementDtlResultData; }
-            set { Set(() => StockMovementDtlResultData, ref __StockMovementDtlResultData, value); }
         }
 
         private ActionInventoryStockMovementRt __ActionInventoryStockMovementData;
@@ -685,12 +645,6 @@ namespace CRM.Inventory.ViewModel {
                     }
                 }
 
-                StockMovementDtlResultData = new GetStockMovementDtlResult {
-                    wItemRid = 0,
-                    wTotalCostHKD = 0,
-                    wItemQty = 0,
-                    wStatus = 'A'
-                };
                 SelectedSalesType = SalesTypeLst.Where(item => item.Key == "NORMAL").FirstOrDefault();
             }
 
@@ -866,7 +820,7 @@ namespace CRM.Inventory.ViewModel {
                     bIp = LoginInfo.wCurrentIp
                 }));
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetStockMovementResult[] _lst = _u.wLst;
                         StockMovementResultData = _lst.FirstOrDefault();
 
@@ -999,7 +953,7 @@ namespace CRM.Inventory.ViewModel {
                 pBarcode = "",
                 pCategoryRid = 0,
                 pPageNum = 1,
-                pPageSize = 999999,
+                pPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
             };
             return __repository.GetItemLst(_rt)?.wLst;
@@ -1356,6 +1310,8 @@ namespace CRM.Inventory.ViewModel {
                 ObservableCollection<Option> _movementStatusLst = null;
                 ObservableCollection<Option> _statusLst = null;
                 ObservableCollection<Option> _departmentLst = null;
+                ObservableCollection<Option> _serviceCounterLst = null;
+                ObservableCollection<Option> _itemCategoryLst = null;
                 WarehouseLstResultData = new List<GetWarehouseLstResult>();
                 AllWarehouseLstResultData = new List<GetWarehouseLstResult>();
 
@@ -1366,8 +1322,8 @@ namespace CRM.Inventory.ViewModel {
                         () => _statusLst = this.LoadStatus(),
                         () => _departmentLst = this.LoadDepartment(),
                         () => _salesTypeLst = LookupLst.Get(CRMConstant.StockSalesType, false, "", false),
-                        () => this.ItemCategoryProvider.LoadData(),
-                        () => this.ServiceCounterProvider.LoadData());
+                        () => _itemCategoryLst = this.LoadItemCategoryLst(),
+                        () => _serviceCounterLst = this.LoadServiceCounterLst());
                 });
 
                 SalesTypeLst = _salesTypeLst ?? new ObservableCollection<Option>();
@@ -1375,6 +1331,8 @@ namespace CRM.Inventory.ViewModel {
                 MovementStatusLst = _movementStatusLst;
                 StatusLst = _statusLst;
                 DepartmentLst = _departmentLst;
+                ServiceCounterLst = _serviceCounterLst;
+                ItemCategoryLst = _itemCategoryLst;
 
                 if (WarehouselstRp != null && WarehouselstRp.msg == "OK" && WarehouselstRp.wLst?.Length > 0) {
                     this.LoadOutWarehouse(WarehouselstRp);
@@ -1493,6 +1451,29 @@ namespace CRM.Inventory.ViewModel {
             return __repository.GetWarehouseLst(_rt);
         }
 
+        private ObservableCollection<Option> LoadServiceCounterLst() {
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode.Trim() + " - " + item.wName.Trim(), Key = item.RowID.ToString() }));
+
+            return _lst;
+        }
+
+        private ObservableCollection<Option> LoadItemCategoryLst() {
+            var _rt = new GetItemCategoryLstRt() {
+                pName = "",
+                pStatus = ' ',
+                pPageNum = 1,
+                pPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
+            };
+            var _rp = __repository.GetItemCategoryLst(_rt);
+
+            var _lst = new ObservableCollection<Option>();
+            _lst.AddRange(_rp?.wLst?.Select(item => new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? item.wCName : item.wEName), Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' }));
+
+            return _lst;
+        }
+
         private async void SetChangeOutWarehouse() {
             if (!IsInitState) {
                 this.IsBusy = true;
@@ -1592,14 +1573,16 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private ItemCategorySuggestionProvider __itemCategoryProvider;
-        public ItemCategorySuggestionProvider ItemCategoryProvider {
-            get { return __itemCategoryProvider ?? (__itemCategoryProvider = new ItemCategorySuggestionProvider()); }
+        private ObservableCollection<Option> __itemCategoryLst;
+        public ObservableCollection<Option> ItemCategoryLst {
+            get { return __itemCategoryLst; }
+            set { Set(() => ItemCategoryLst, ref __itemCategoryLst, value); }
         }
 
-        private ServiceCounterSuggestionProvider __serviceCounterProvider;
-        public ServiceCounterSuggestionProvider ServiceCounterProvider {
-            get { return __serviceCounterProvider ?? (__serviceCounterProvider = new ServiceCounterSuggestionProvider()); }
+        private ObservableCollection<Option> __serviceCounterLst;
+        public ObservableCollection<Option> ServiceCounterLst {
+            get { return __serviceCounterLst; }
+            set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
         }
 
         private Option _selectedCategory;
@@ -1616,15 +1599,18 @@ namespace CRM.Inventory.ViewModel {
             get { return this._SelectedCategoryId; }
             set {
                 if (Set(() => SelectedCategoryId, ref _SelectedCategoryId, value)) {
-                    ItemProvider.Load(value);
+                    var _lst = new ObservableCollection<Option>();
+                    _lst.AddRange(this.ItemLst?.Select(item => new Option { Key = $"{item.RowID}", Title = item.wCName, IsEnabled = item.wStatus == 'A' && item.wCategoryRid.ToString() == value }));
+                    this.ItemProviderLst = _lst;
                 }
 
             }
         }
 
-        private ItemSuggestionProvider __itemProvider;
-        public ItemSuggestionProvider ItemProvider {
-            get { return __itemProvider ?? (__itemProvider = new ItemSuggestionProvider()); }
+        private ObservableCollection<Option> __itemProviderLst;
+        public ObservableCollection<Option> ItemProviderLst {
+            get { return __itemProviderLst; }
+            set { Set(() => ItemProviderLst, ref __itemProviderLst, value); }
         }
 
         private Option _selectedItem;
@@ -1700,8 +1686,8 @@ namespace CRM.Inventory.ViewModel {
                         } else {
                             SelectedCategoryId = _rp.wLst.Select(s => s.wCategoryRid).FirstOrDefault().ToString();
                             ItemId = _rp.wLst.Select(s => s.RowID).FirstOrDefault().ToString();
-                            SelectedCategory = ItemCategoryProvider.ItemCategory.Where(item => item.Key == SelectedCategoryId).FirstOrDefault();
-                            SelectedItem = ItemProvider.ItemLst.Where(item => item.Key == ItemId).FirstOrDefault();
+                            SelectedCategory = ItemCategoryLst.Where(item => item.Key == SelectedCategoryId).FirstOrDefault();
+                            SelectedItem = ItemProviderLst.Where(item => item.Key == ItemId).FirstOrDefault();
                         }
 
                     } else if (_rp != null && _rp.wLst.Count() == 0) {
@@ -1769,8 +1755,8 @@ namespace CRM.Inventory.ViewModel {
                         } else {
                             SelectedCategoryId = _rp.wLst.Select(s => s.wCategoryRid).FirstOrDefault().ToString();
                             ItemId = _rp.wLst.Select(s => s.RowID).FirstOrDefault().ToString();
-                            SelectedCategory = ItemCategoryProvider.ItemCategory.Where(item => item.Key == SelectedCategoryId).FirstOrDefault();
-                            SelectedItem = ItemProvider.ItemLst.Where(item => item.Key == ItemId).FirstOrDefault();
+                            SelectedCategory = ItemCategoryLst.Where(item => item.Key == SelectedCategoryId).FirstOrDefault();
+                            SelectedItem = ItemProviderLst.Where(item => item.Key == ItemId).FirstOrDefault();
                         }
 
                     } else if (_rp != null && _rp.wLst.Count() == 0) {

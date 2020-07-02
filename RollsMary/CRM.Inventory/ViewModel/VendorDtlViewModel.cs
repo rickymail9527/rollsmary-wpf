@@ -4,97 +4,68 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Inventory.ViewModel {
-
-    /// <summary>
-    /// CRM > 庫存 > 供應商記錄 
-    /// </summary>
     public class VendorDtlViewModel : ViewModelBase {
+        #region CLEANUP
         public override void Cleanup() {
             base.Cleanup();
-
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<VendorDtlViewModel>(TypeKey);
             /**************************************************************/
         }
+        #endregion
 
+        #region FIELDS
+        private IInventoryRepository __repository;
+        #endregion
 
-        #region private properties
-        private IInventoryRepository _repository;
-        #endregion private properties
-        public VendorDtlViewModel(IInventoryRepository pRepository) {
-            _repository = pRepository;
+        #region PROPERTY
+        private GetVendorResult __oldVendorResult = new GetVendorResult { wStatus = 'A' };
+        private GetVendorResult __vendorResult;
+        public GetVendorResult VendorResult {
+            get { return __vendorResult ?? (__vendorResult = new GetVendorResult { wStatus = 'A' }); }
+            set { Set(() => VendorResult, ref __vendorResult, value); }
         }
 
-        private string _SelectedType;
-        public string SelectedType {
-            get { return this._SelectedType; }
-            set {
-                Set(() => SelectedType, ref _SelectedType, value);
-            }
-        }
-
-        private string _SelectedStatus;
-        public string SelectedStatus {
-            get { return this._SelectedStatus; }
-            set {
-                Set(() => SelectedStatus, ref _SelectedStatus, value);
-            }
-        }
-
-        private ObservableCollection<Option> __StatusLst;
+        private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
-            get { return this.__StatusLst; }
-            set {
-                Set(() => StatusLst, ref __StatusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
         }
 
-        private long _VendorRid;
-        public long VendorRid {
-            get { return this._VendorRid; }
-            set {
-                Set(() => VendorRid, ref _VendorRid, value);
-
-            }
-        }
-
-        private GetVendorResult __VendorResultData;
-        public GetVendorResult VendorResultData {
-            get { return __VendorResultData; }
-            set {
-                Set(() => VendorResultData, ref __VendorResultData, value);
-                RaisePropertyChanged("GetVendorResultData");
-            }
-        }
-
-        private GetVendorResult __oldVendorResultData;
-
-        private ObservableCollection<GetVendorLstResult> __VendorLstData;
-        public ObservableCollection<GetVendorLstResult> VendorLstData {
-            get { return __VendorLstData; }
-            set { Set(() => VendorLstData, ref __VendorLstData, value); }
+        private string __selectedStatus;
+        public string SelectedStatus {
+            get { return __selectedStatus; }
+            set { Set(() => SelectedStatus, ref __selectedStatus, value); }
         }
 
         private bool __isActive = true;
         public bool IsActive {
-            get { return this.__isActive; }
-            set {
-                Set(() => IsActive, ref __isActive, value);
-            }
+            get { return __isActive; }
+            set { Set(() => IsActive, ref __isActive, value); }
         }
+        #endregion
+
+        #region CONSTRUCTOR
+        public VendorDtlViewModel(IInventoryRepository pRepository) {
+            __repository = pRepository;
+        }
+        #endregion
+
+        #region OVERRIDE
         public override void Set_ViewModel() {
-            //Set ViewModel Setting
             FunctionCd = ViewModelCode.VENDORDTL;
             ModuleTitle = "VENDORDTL";
             TitleName = Lang.typeVENDORDTL_Core;
+
             base.Set_ViewModel();
         }
 
@@ -103,174 +74,158 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.ResetCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
 
+            this.OnLoaded();
+        }
 
-            VendorResultData = new GetVendorResult();
-            __oldVendorResultData = new GetVendorResult();
+        private async void OnLoaded() {
+            this.IsBusy = true;
 
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                if (ParamIn.bRowID > 0) {
-                    LoadVendor(ParamIn.bRowID);
-                    VendorRid = ParamIn.bRowID;
-                    GetVendorResult temp = new GetVendorResult();
-                    RollsMary.Share.Utils.CopyClassProperties(VendorResultData, ref temp);
-                    __oldVendorResultData = temp;
-                } else {
-                    VendorResultData.wStatus = 'A';
-                    __oldVendorResultData.wStatus = 'A';
+            this.LoadDropDownData();
+
+            if (ParamIn.bActionType == ActionType.UPDATE) {
+                bool hasError = await this.LoadVendor(ParamIn.bRowID);
+                if (hasError) {
+                    base.PopupClose();
+                    return;
                 }
-            } else {
-                VendorResultData.wStatus = 'A';
-                __oldVendorResultData.wStatus = 'A';
-                SelectedStatus = "A";
+
+                Utils.CopyClassProperties(VendorResult, ref __oldVendorResult);
             }
-            LoadStatus();
+
+            SelectedStatus = $"{VendorResult.wStatus}";
+
+            IsActive = SelectedStatus == "A";
+
+            if (!this.IsActive) {
+                Set_CommandEnable(CommandLst.SaveCommand, false);
+            }
+
+            this.IsBusy = false;
+
             base.Preload();
         }
 
-        private void LoadVendor(long pRowID) {
-            try {
-
-                GetVendorRt _rt = new GetVendorRt() {
-                    pRowID = pRowID,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetVendorRp _u = _repository.GetVendor(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetVendorResult[] _lst = _u.wLst;
-                        VendorResultData = _lst.FirstOrDefault();
-                        VendorRid = _lst.FirstOrDefault().RowID;
-                        SelectedStatus = VendorResultData.wStatus.ToString();
-                        if (SelectedStatus == "T") {
-                            IsActive = false;
-                        }
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                }
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
-        }
-        #region Command
-
-        //#region SaveCommand
         public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(VendorResultData.wCName)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtChinsesName)));
+            if (string.IsNullOrWhiteSpace(VendorResult.wCName)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtChinsesName));
                 return false;
-            } else if (string.IsNullOrEmpty(VendorResultData.wEName)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtEnglishName)));
+            } else if (string.IsNullOrWhiteSpace(VendorResult.wEName)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtEnglishName));
                 return false;
-            } else if (string.IsNullOrEmpty(VendorResultData.wTel)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTel)));
+            } else if (string.IsNullOrWhiteSpace(VendorResult.wTel)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wTel));
                 return false;
             }
+
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
-            try {
-                bool isNoError = SaveResults();
-                if (isNoError) {
-                    //if (ParamIn.bActionType == ActionType.INSERT) {
-                    //    ParamIn.bActionType = ActionType.UPDATE;
-                    //} else {
-                    //    Run_CloseCommand();
-                    //}
-                    Run_CloseCommand();
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Vendor Detail", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-            base.Run_SaveCommand();
-        }
+        public override async void Run_SaveCommand() {
+            if (!this.IsBusy) {
+                this.IsBusy = true;
 
-        private bool SaveResults() {
-            try {
-                VendorResultData.RowID = VendorRid;
-                VendorResultData.wStatus = Convert.ToChar(SelectedStatus);
-                VendorResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
+                try {
+                    var _rt = new SetVendorRt {
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rt.pLst = new[] {
+                        new GetVendorResult{
+                            RowID = VendorResult.RowID,
+                            wCName = VendorResult.wCName,
+                            wEName = VendorResult.wEName,
+                            wTel = VendorResult.wTel,
+                            wAddress = VendorResult.wAddress,
+                            wGracePeriod = VendorResult.wGracePeriod,
+                            wStatus = SelectedStatus.IsNull(" ")[0],
+                            wCrtDt = DateTime.Now,
+                            wUpdDt = DateTime.Now,
+                            RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString()
+                        }
+                    };
 
-                SetVendorRt _rt = new SetVendorRt();
-                GetVendorResult[] _lst = new GetVendorResult[1];
-                _lst[0] = VendorResultData;
-                _rt.pLst = _lst;
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                _rt.bIp = LoginInfo.wCurrentIp;
+                    var _rp = await Task.Run(() => __repository.SetVendor(_rt));
+                    if (_rp.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
 
-                SetVendorRp _rp = _repository.SetVendor(_rt);
-                if (!_rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Vendor Details", ParamIn.bActionType.ToString(), _rp.msg));
-                    return false;
-                } else {
-                    if (_rp != null && _rp.wLst.Count() > 0) {
-                        VendorResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
-                        //if (ParamIn.bActionType == ActionType.INSERT) {
-                        //    LoadVendor(_rp.wLst.FirstOrDefault().RowID);
-                        // }
+                        Run_CloseCommand();
+                    } else {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Vendor", ParamIn.bActionType, _rp.msg));
                     }
-                    GetVendorResult temp = new GetVendorResult();
-                    RollsMary.Share.Utils.CopyClassProperties(VendorResultData, ref temp);
-                    __oldVendorResultData = temp;
-                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Vendor", ParamIn.bActionType, e.Message));
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Vendor Details", ParamIn.bActionType.ToString(), ex.Message));
-                return false;
-            }
-            return true;
-        }
-        #endregion
 
-        private void LoadStatus() {
-            //IsBusy = true;
-            try {
-                ObservableCollection<Option> sList = new ObservableCollection<Option>();
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
-                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-                StatusLst = sList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                //IsBusy = false;
+                base.Run_SaveCommand();
             }
         }
-        #region CloseCommand
+
         public override bool Before_CloseCommand() {
             if (!IsDirty) {
                 IsDirty = CompareVendorDtl();
             }
+
             bool result = base.Before_CloseCommand();
+
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
+
             return result;
         }
+        #endregion
+
+        #region Load Data
+        private void LoadDropDownData() {
+            StatusLst = CRM.Share.Global.OptionLst.LookupLst.Get("COMMON_STATUS", false, string.Empty, false);
+        }
+
+        private async Task<bool> LoadVendor(long pRowID) {
+            var hasError = true;
+
+            try {
+                var _rt = new GetVendorRt() {
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _rp = await Task.Run(() => __repository.GetVendor(_rt));
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst?.Length > 0) {
+                        VendorResult = _rp.wLst.FirstOrDefault();
+                        hasError = false;
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+
+            return hasError;
+        }
+        #endregion
+
+        #region PRIVATE FUNCTION
         private bool CompareVendorDtl() {
-            if (VendorResultData.wCName != __oldVendorResultData.wCName)
+            if (VendorResult.wCName != __oldVendorResult.wCName)
                 return true;
-            else if (VendorResultData.wEName != __oldVendorResultData.wEName)
+            else if (VendorResult.wEName != __oldVendorResult.wEName)
                 return true;
-            else if (VendorResultData.wAddress != __oldVendorResultData.wAddress)
+            else if (VendorResult.wAddress != __oldVendorResult.wAddress)
                 return true;
-            else if (VendorResultData.wGracePeriod != __oldVendorResultData.wGracePeriod)
+            else if (VendorResult.wGracePeriod != __oldVendorResult.wGracePeriod)
                 return true;
-            else if (VendorResultData.wTel != __oldVendorResultData.wTel)
+            else if (VendorResult.wTel != __oldVendorResult.wTel)
                 return true;
-            else if (SelectedStatus != __oldVendorResultData.wStatus.ToString())
+            else if (SelectedStatus != __oldVendorResult.wStatus.ToString())
                 return true;
 
             return false;
         }
         #endregion
     }
-
 }

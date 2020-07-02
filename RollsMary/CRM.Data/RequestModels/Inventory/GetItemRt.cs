@@ -1,9 +1,10 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
+
 namespace CRM.Data.RequestModels.Inventory {
     [DataContract]
-    public class GetItemRt : BaseListRt {
+    public class GetItemRt : BaseRt {
         [DataMember]
         public long pRowID { get; set; }
-
     }
 }

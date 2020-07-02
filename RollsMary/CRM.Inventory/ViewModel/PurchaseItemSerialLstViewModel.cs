@@ -196,7 +196,7 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 GetItemSerialLstByItemRt _rt = new GetItemSerialLstByItemRt() {
-                    pLang = LoginInfo.wUsrSysLang,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     pItemRid = pItemRid,
                     pPurchaseRid = (long)pPurchaseRid,
                     pStatus = 'A',
@@ -206,7 +206,7 @@ namespace CRM.Inventory.ViewModel {
                 };
                 GetItemSerialLstByItemRp _u = _repository.GetItemSerialLstByItem(_rt);
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetItemSerialLstByItemResult[] _lst = _u.wLst;
                         PurchaseItemSerialLstByItemData = new ObservableCollection<GetItemSerialLstByItemResult>(_lst);
                     }

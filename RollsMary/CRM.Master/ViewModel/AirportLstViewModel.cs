@@ -83,6 +83,7 @@ namespace CRM.Master.ViewModel {
             get { return __airportLst; }
             set { Set(() => AirportLst, ref __airportLst, value); }
         }
+
         private ObservableCollection<Option> __cityLst;
         public ObservableCollection<Option> CityLst {
             get { return __cityLst; }

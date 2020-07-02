@@ -143,7 +143,7 @@ namespace CRM.Wcf.Services {
 
         public GetHotelRoomLstRp GetHotelRoomLst(GetHotelRoomLstRt pRt) {
             var _rp = new GetHotelRoomLstRp();
-            string _msg = string.Empty;
+            var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetHotelRoomLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;

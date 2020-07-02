@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Inventory {
     [DataContract]
-    public class GetStockSalesDtlLstRp : BaseListRp {
+    public class GetStockSalesDtlLstRp : BaseRp {
         [DataMember]
         public List<GetStockSalesDtlLstResult> wLst { get; set; }
     }

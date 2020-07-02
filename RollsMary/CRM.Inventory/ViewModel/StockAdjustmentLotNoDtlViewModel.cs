@@ -132,7 +132,7 @@ namespace CRM.Inventory.ViewModel {
                         Set_CommandEnable(CommandLst.SaveCommand, false);
                     }
                 } else if (ParamIn.bData is GetStockAdjustmentDtlLstByItemResult) {
-                    CurrentWarehouseRid = ((GetStockAdjustmentDtlLstByItemResult)ParamIn.bData).wWarehouseRid ?? 0;                    
+                    CurrentWarehouseRid = ((GetStockAdjustmentDtlLstByItemResult)ParamIn.bData).wWarehouseRid ?? 0;
                     if ((((GetStockAdjustmentDtlLstByItemResult)ParamIn.bData).wAdjustmentStatus == "COMPLETE") || (((GetStockAdjustmentDtlLstByItemResult)ParamIn.bData).wAdjustmentStatus == "CANCEL")) {
                         IsEnable_Details = false;
                         Set_CommandEnable(CommandLst.SaveCommand, false);
@@ -175,7 +175,7 @@ namespace CRM.Inventory.ViewModel {
                 };
                 GetStockAdjustmentItemRp _u = _repository.GetStockAdjustmentItem(_rt);
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetStockAdjustmentItemResult[] _lst = _u.wLst;
                         StockAdjustmentItemResultData = _lst.FirstOrDefault();
                         LotNoRid = _lst.FirstOrDefault().RowID;

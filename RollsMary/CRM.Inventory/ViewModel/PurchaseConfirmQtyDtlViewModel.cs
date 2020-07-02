@@ -135,7 +135,7 @@ namespace CRM.Inventory.ViewModel {
                 };
                 GetPurchaseDtlLstRp _u = _repository.GetPurchaseDtlLst(_rt);
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetPurchaseDtlLstResult[] _lst = _u.wLst;
                         _u.wLst.ToList().ForEach(fe => fe.wConfirmQty = (fe.wIsSerialItem == 'Y' ? fe.wSerialItemCount : fe.wQty));
                         PurchaseConfirmQtyDtlLstData = new ObservableCollection<GetPurchaseDtlLstResult>(_lst);

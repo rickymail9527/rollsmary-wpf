@@ -127,12 +127,7 @@ namespace CRM.Inventory.ViewModel {
         private ObservableCollection<Option> __ItemLst;
         public ObservableCollection<Option> ItemLst {
             get { return this.__ItemLst; }
-            set {
-                Set(() => ItemLst, ref __ItemLst, value);
-                if (value != null) {
-                    this.ItemProvider = new Provider.ItemSuggestionProvider(value?.Select(Lst => new Option { Key = Lst.Key, Title = Lst.Title }).ToList());
-                }
-            }
+            set { Set(() => ItemLst, ref __ItemLst, value); }
         }
 
         private long __ItemDtlRid;
@@ -177,15 +172,6 @@ namespace CRM.Inventory.ViewModel {
             set { Set(() => IsVisSerialItem, ref __IsVisSerialItem, value); }
         }
 
-        private Provider.ItemSuggestionProvider __itemProvider;
-        public Provider.ItemSuggestionProvider ItemProvider {
-            get { return __itemProvider; }
-            set { Set<Provider.ItemSuggestionProvider>(() => ItemProvider, ref __itemProvider, value); }
-        }
-        private Provider.ItemCategorySuggestionProvider __itemCategoryProvider;
-        public Provider.ItemCategorySuggestionProvider ItemCategoryProvider {
-            get { return __itemCategoryProvider ?? (__itemCategoryProvider = new Provider.ItemCategorySuggestionProvider()); }
-        }
         private string __itemCategoryName;
         public string ItemCategoryName {
             get { return __itemCategoryName; }
@@ -424,8 +410,7 @@ namespace CRM.Inventory.ViewModel {
                     Parallel.Invoke(
                         () => _statusLst = this.LoadStatus(),
                         () => _handleStatusLst = this.LoadHanldStatus(),
-                        () => _categoryLst = this.LoadCategory(),
-                        () => this.ItemCategoryProvider.LoadData());
+                        () => _categoryLst = this.LoadCategory());
                 });
 
                 StatusLst = _statusLst;
@@ -515,7 +500,7 @@ namespace CRM.Inventory.ViewModel {
                     CurrentRid = _lst.FirstOrDefault().RowID;
                     GetItemRp _itemRp = __repository.GetItem(new GetItemRt() { pRowID = PurchaseDtlResultData.wItemRid, bIp = LoginInfo.wCurrentIp });
                     if (_itemRp.msg == "OK") {
-                        if (_itemRp.wRecordCount > 0) {
+                        if (_itemRp.wLst?.Length > 0) {
                             SelectedCategoryId = _itemRp.wLst.FirstOrDefault().wCategoryRid.ToString();
                         }
                     }
@@ -672,10 +657,10 @@ namespace CRM.Inventory.ViewModel {
         private ObservableCollection<Option> LoadCategory() {
             ObservableCollection<Option> _lst = new ObservableCollection<Option>();
             try {
-                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999, bIp = LoginInfo.wCurrentIp });
+                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
-                    foreach (GetItemCategoryLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedCategoryId) ? "0" : SelectedCategoryId)).ToList())
-                        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
+                    foreach (var item in _rp.wLst)
+                        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? item.wCName : item.wEName), Key = item.RowID.ToString(), IsEnabled = item.wStatus == 'A' });
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -720,7 +705,7 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 GetItemSerialLstByItemRt _rt = new GetItemSerialLstByItemRt() {
-                    pLang = LoginInfo.wUsrSysLang,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     pItemRid = pItemRid,
                     pPurchaseRid = PurchaseRid,
                     pStatus = 'A',
@@ -730,7 +715,7 @@ namespace CRM.Inventory.ViewModel {
                 };
                 GetItemSerialLstByItemRp _u = __repository.GetItemSerialLstByItem(_rt);
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetItemSerialLstByItemResult[] _lst = _u.wLst;
 
                         if (IsEnable) {

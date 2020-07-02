@@ -24,13 +24,11 @@ namespace CRM.Inventory.ViewModel {
                 SimpleIoc.Default.Register<WarehouseDtlViewModel>();
                 SimpleIoc.Default.Register<ItemLstViewModel>();
                 SimpleIoc.Default.Register<ItemDtlViewModel>();
-                SimpleIoc.Default.Register<ItemSerialDtlViewModel>();
                 SimpleIoc.Default.Register<ItemCategoryLstViewModel>();
                 SimpleIoc.Default.Register<ItemCategoryDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseLstViewModel>();
                 SimpleIoc.Default.Register<PurchaseDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseItemDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseConfirmQtyDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseItemSerialDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseItemSerialLstViewModel>();
                 SimpleIoc.Default.Register<StockAdjustmentLstViewModel>();
@@ -55,13 +53,11 @@ namespace CRM.Inventory.ViewModel {
                 SimpleIoc.Default.Register<WarehouseDtlViewModel>();
                 SimpleIoc.Default.Register<ItemLstViewModel>();
                 SimpleIoc.Default.Register<ItemDtlViewModel>();
-                SimpleIoc.Default.Register<ItemSerialDtlViewModel>();
                 SimpleIoc.Default.Register<ItemCategoryLstViewModel>();
                 SimpleIoc.Default.Register<ItemCategoryDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseLstViewModel>();
                 SimpleIoc.Default.Register<PurchaseDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseItemDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseConfirmQtyDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseItemSerialDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseItemSerialLstViewModel>();
                 SimpleIoc.Default.Register<StockAdjustmentLstViewModel>();
@@ -107,12 +103,6 @@ namespace CRM.Inventory.ViewModel {
         internal static ItemDtlViewModel ItemDtlViewMain(string pKey) {
             string _key = Func.Get_RealKey<ItemDtlViewModel>(pKey);
             ItemDtlViewModel _vm = ServiceLocator.Current.GetInstance<ItemDtlViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-        internal static ItemSerialDtlViewModel ItemSerialDtlViewMain(string pKey) {
-            string _key = Func.Get_RealKey<ItemDtlViewModel>(pKey);
-            ItemSerialDtlViewModel _vm = ServiceLocator.Current.GetInstance<ItemSerialDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -164,12 +154,6 @@ namespace CRM.Inventory.ViewModel {
         internal static PurchaseItemDtlViewModel PurchaseItemDtlViewMain(string pKey) {
             string _key = Func.Get_RealKey<PurchaseItemDtlViewModel>(pKey);
             PurchaseItemDtlViewModel _vm = ServiceLocator.Current.GetInstance<PurchaseItemDtlViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-        internal static PurchaseConfirmQtyDtlViewModel PurchaseConfirmQtyDtlViewMain(string pKey) {
-            string _key = Func.Get_RealKey<PurchaseConfirmQtyDtlViewModel>(pKey);
-            PurchaseConfirmQtyDtlViewModel _vm = ServiceLocator.Current.GetInstance<PurchaseConfirmQtyDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -298,13 +282,11 @@ namespace CRM.Inventory.ViewModel {
             SimpleIoc.Default.Unregister<WarehouseDtlViewModel>();
             SimpleIoc.Default.Unregister<ItemLstViewModel>();
             SimpleIoc.Default.Unregister<ItemDtlViewModel>();
-            SimpleIoc.Default.Unregister<ItemSerialDtlViewModel>();
             SimpleIoc.Default.Unregister<ItemCategoryLstViewModel>();
             SimpleIoc.Default.Unregister<ItemCategoryDtlViewModel>();
             SimpleIoc.Default.Unregister<PurchaseLstViewModel>();
             SimpleIoc.Default.Unregister<PurchaseDtlViewModel>();
             SimpleIoc.Default.Unregister<PurchaseItemDtlViewModel>();
-            SimpleIoc.Default.Unregister<PurchaseConfirmQtyDtlViewModel>();
             SimpleIoc.Default.Unregister<PurchaseItemSerialDtlViewModel>();
             SimpleIoc.Default.Unregister<PurchaseItemSerialLstViewModel>();
             SimpleIoc.Default.Unregister<StockAdjustmentLstViewModel>();

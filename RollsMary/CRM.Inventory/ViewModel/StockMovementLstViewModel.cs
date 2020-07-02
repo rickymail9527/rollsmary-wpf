@@ -375,7 +375,7 @@ namespace CRM.Inventory.ViewModel {
 
         private GetStockMovementLstResult[] LoadDataCallback(GetStockMovementLstRp _rp) {
             if (_rp != null && _rp.msg == "OK") {
-                if (_rp.wRecordCount > 0) {
+                if (_rp.wLst?.Length > 0) {
                     // Merge with Vendor, type, StockMovement type and Warehouse List                                          
                     foreach (var item in _rp.wLst) {
                         item.wInWarehouseName = WarehouseLst.Where(v => v.Key == Convert.ToString(item.wInWarehouseRid)).Select(s => s.Title).FirstOrDefault() ?? "";

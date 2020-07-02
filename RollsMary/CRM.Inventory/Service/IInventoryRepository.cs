@@ -1,96 +1,84 @@
 ﻿using CRM.Inventory.InventoryService;
-using System.Threading.Tasks;
 
 namespace CRM.Inventory.Service {
     public interface IInventoryRepository {
-
-        #region Item Master
-        GetItemLstRp GetItemLst(GetItemLstRt pRt);
-        GetItemRp GetItem(GetItemRt pRt);
-        SetItemRp SetItem(SetItemRt pRt);
-        GetItemSerialLstRp GetItemSerialLst(GetItemSerialLstRt pRt);
-        GetItemSerialRp GetItemSerial(GetItemSerialRt pRt);
-        SetItemSerialRp SetItemSerial(SetItemSerialRt pRt);
-        GetItemSerialLstByItemRp GetItemSerialLstByItem(GetItemSerialLstByItemRt pRt);
-        Task<GetItemSerialLstByItemRp> GetItemSerialLstByItemAsync(GetItemSerialLstByItemRt pRt);
-        GetItemByKeyRp GetItemByKey(GetItemByKeyRt pRt);
-        #endregion
-
-        #region Item Category Master
-        Task<GetItemCategoryLstRp> GetItemCategoryLstAsync(GetItemCategoryLstRt pRt);
-        GetItemCategoryLstRp GetItemCategoryLst(GetItemCategoryLstRt pRt);
-        GetItemCategoryRp GetItemCategory(GetItemCategoryRt pRt);
+        #region Item Category
         SetItemCategoryRp SetItemCategory(SetItemCategoryRt pRt);
+        GetItemCategoryRp GetItemCategory(GetItemCategoryRt pRt);
+        GetItemCategoryLstRp GetItemCategoryLst(GetItemCategoryLstRt pRt);
         #endregion
 
-        #region Vendor Master
-        Task<GetVendorLstRp> GetVendorLstAsync(GetVendorLstRt pRt);
-        GetVendorLstRp GetVendorLst(GetVendorLstRt pRt);
-        GetVendorRp GetVendor(GetVendorRt pRt);
+        #region Item
+        SetItemRp SetItem(SetItemRt pRt);
+        GetItemRp GetItem(GetItemRt pRt);
+        GetItemLstRp GetItemLst(GetItemLstRt pRt);
+        GetItemByKeyRp GetItemByKey(GetItemByKeyRt pRt);
+        SetItemSerialRp SetItemSerial(SetItemSerialRt pRt);
+        GetItemSerialRp GetItemSerial(GetItemSerialRt pRt);
+        GetItemSerialLstByItemRp GetItemSerialLstByItem(GetItemSerialLstByItemRt pRt);
+        #endregion
+
+        #region Vendor
         SetVendorRp SetVendor(SetVendorRt pRt);
+        GetVendorRp GetVendor(GetVendorRt pRt);
+        GetVendorLstRp GetVendorLst(GetVendorLstRt pRt);
         #endregion
 
-        #region Warehouse Master
-        Task<GetWarehouseLstRp> GetWarehouseLstAsync(GetWarehouseLstRt pRt);
-        GetWarehouseLstRp GetWarehouseLst(GetWarehouseLstRt pRt);
-        GetWarehouseRp GetWarehouse(GetWarehouseRt pRt);
+        #region Warehouse
         SetWarehouseRp SetWarehouse(SetWarehouseRt pRt);
+        GetWarehouseRp GetWarehouse(GetWarehouseRt pRt);
+        GetWarehouseLstRp GetWarehouseLst(GetWarehouseLstRt pRt);
         #endregion
 
-        #region Process List
-        GetProcessLstRp GetProcessLst(GetProcessLstRt pRt);
-        #endregion
-
-        #region Purchase Entry
-        GetPurchaseLstRp GetPurchaseLst(GetPurchaseLstRt pRt);
-        GetPurchaseRp GetPurchase(GetPurchaseRt pRt);
+        #region Purchase
         SetPurchaseRp SetPurchase(SetPurchaseRt pRt);
-
-        GetPurchaseDtlLstRp GetPurchaseDtlLst(GetPurchaseDtlLstRt pRt);
-        GetPurchaseDtlRp GetPurchaseDtl(GetPurchaseDtlRt pRt);
+        GetPurchaseRp GetPurchase(GetPurchaseRt pRt);
+        GetPurchaseLstRp GetPurchaseLst(GetPurchaseLstRt pRt);
         SetPurchaseDtlRp SetPurchaseDtl(SetPurchaseDtlRt pRt);
+        GetPurchaseDtlRp GetPurchaseDtl(GetPurchaseDtlRt pRt);
+        GetPurchaseDtlLstRp GetPurchaseDtlLst(GetPurchaseDtlLstRt pRt);
+        GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt);
         #endregion
 
-        #region Stock Adjustment Management
-        GetStockAdjustmentLstRp GetStockAdjustmentLst(GetStockAdjustmentLstRt pRt);
-        GetStockAdjustmentRp GetStockAdjustment(GetStockAdjustmentRt pRt);
-        GetStockAdjustmentDtlLstRp GetStockAdjustmentDtlLst(GetStockAdjustmentDtlLstRt pRt);
-        GetStockAdjustmentItemRp GetStockAdjustmentItem(GetStockAdjustmentItemRt pRt);
+        #region Stock Adjustment
+        ActionInventoryStockAdjustmentRp ActionInventoryStockAdjustment(ActionInventoryStockAdjustmentRt pRt);
         SetStockAdjustmentRp SetStockAdjustment(SetStockAdjustmentRt pRt);
+        GetStockAdjustmentRp GetStockAdjustment(GetStockAdjustmentRt pRt);
+        GetStockAdjustmentLstRp GetStockAdjustmentLst(GetStockAdjustmentLstRt pRt);
         SetStockAdjustmentItemRp SetStockAdjustmentItem(SetStockAdjustmentItemRt pRt);
+        GetStockAdjustmentItemRp GetStockAdjustmentItem(GetStockAdjustmentItemRt pRt);
+        GetStockAdjustmentDtlLstRp GetStockAdjustmentDtlLst(GetStockAdjustmentDtlLstRt pRt);
+        GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt);
         #endregion
 
-        #region Stock Sales Management
+        #region Stock Movement
+        ActionInventoryStockMovementRp ActionInventoryStockMovement(ActionInventoryStockMovementRt pRt);
+        SetStockMovementRp SetStockMovement(SetStockMovementRt pRt);
+        GetStockMovementRp GetStockMovement(GetStockMovementRt pRt);
+        GetStockMovementLstRp GetStockMovementLst(GetStockMovementLstRt pRt);
+        SetStockMovementItemRp SetStockMovementItem(SetStockMovementItemRt pRt);
+        GetStockMovementItemRp GetStockMovementItem(GetStockMovementItemRt pRt);
+        GetStockMovementItemLstRp GetStockMovementItemLst(GetStockMovementItemLstRt pRt);
+        GetStockMovementDtlLstRp GetStockMovementDtlLst(GetStockMovementDtlLstRt pRt);
+        GetStockMovementReportRp GetStockMovementReport(GetStockMovementReportRt pRt);
+        #endregion
+
+        #region Stock Sales
+        ActionInventoryStockSalesRp ActionInventoryStockSales(ActionInventoryStockSalesRt pRt);
+        SetStockSalesRp SetStockSales(SetStockSalesRt pRt);
         GetStockSalesRp GetStockSales(GetStockSalesRt pRt);
-        GetStockSalesDtlRp GetStockSalesDtl(GetStockSalesDtlRt pRt);
+        GetStockSalesLstRp GetStockSalesLst(GetStockSalesLstRt pRt);
+        SetStockSalesDtlRp SetStockSalesDtl(SetStockSalesDtlRt pRt);
         GetStockSalesDtlLstRp GetStockSalesDtlLst(GetStockSalesDtlLstRt pRt);
-        GetStockSalesItemRp GetStockSalesItem(GetStockSalesItemRt pRt);
         GetStockSalesItemLstRp GetStockSalesItemLst(GetStockSalesItemLstRt pRt);
         GetStockSalesItemLstByItemRp GetStockSalesItemLstByItem(GetStockSalesItemLstByItemRt pRt);
         GetStockSalesItemLstByAgentRp GetStockSalesItemLstByAgent(GetStockSalesItemLstByAgentRt pRt);
-        GetStockSalesLstRp GetStockSalesLst(GetStockSalesLstRt pRt);
-        Task<GetStockSalesLstRp> GetStockSalesLstAsync(GetStockSalesLstRt pRt);
-        SetStockSalesRp SetStockSales(SetStockSalesRt pRt);
-        SetStockSalesDtlRp SetStockSalesDtl(SetStockSalesDtlRt pRt);
-        SetStockSalesItemRp SetStockSalesItem(SetStockSalesItemRt pRt);
-        ActionInventoryStockSalesRp ActionInventoryStockSales(ActionInventoryStockSalesRt pRt);
-        ActionInventoryStockMovementRp ActionInventoryStockMovement(ActionInventoryStockMovementRt pRt);
-        ActionInventoryStockAdjustmentRp ActionInventoryStockAdjustment(ActionInventoryStockAdjustmentRt pRt);
+        GetStockSalesReportRp GetStockSalesReport(GetStockSalesReportRt pRt);
+        GetPurchaseByLotNoRp GetPurchaseByLotNo(GetPurchaseByLotNoRt pRt);
+        GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
         #endregion
 
-        #region Stock Movement Management
-        GetStockMovementRp GetStockMovement(GetStockMovementRt pRt);
-        GetStockMovementDtlRp GetStockMovementDtl(GetStockMovementDtlRt pRt);
-        GetStockMovementDtlLstRp GetStockMovementDtlLst(GetStockMovementDtlLstRt pRt);
-        GetStockMovementItemRp GetStockMovementItem(GetStockMovementItemRt pRt);
-        GetStockMovementItemLstRp GetStockMovementItemLst(GetStockMovementItemLstRt pRt);
-        GetStockMovementLstRp GetStockMovementLst(GetStockMovementLstRt pRt);
-        Task<GetStockMovementLstRp> GetStockMovementLstAsync(GetStockMovementLstRt pRt);
-        SetStockMovementRp SetStockMovement(SetStockMovementRt pRt);
-        SetStockMovementItemRp SetStockMovementItem(SetStockMovementItemRt pRt);
-        #endregion
-
-        #region Stock Inventory Query
+        #region Stock Inventory
         GetStockInventoryLstRp GetStockInventoryLst(GetStockInventoryLstRt pRt);
         GetStockInventorySummaryLstRp GetStockInventorySummaryLst(GetStockInventorySummaryLstRt pRt);
         GetStockInventoryTotalLstRp GetStockInventoryTotalLst(GetStockInventoryTotalLstRt pRt);
@@ -98,24 +86,9 @@ namespace CRM.Inventory.Service {
         GetStockAdjustmentDtlLstByItemRp GetStockAdjustmentDtlLstByItem(GetStockAdjustmentDtlLstByItemRt pRt);
         GetStockMovementDtlLstByItemRp GetStockMovementDtlLstByItem(GetStockMovementDtlLstByItemRt pRt);
         GetStockSalesDtlLstByItemRp GetStockSalesDtlLstByItem(GetStockSalesDtlLstByItemRt pRt);
-
         #endregion
 
-        GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt);
-
-        GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt);
-
-        GetStockSalesReportRp GetStockSalesReport(GetStockSalesReportRt pRt);
-
+        GetProcessLstRp GetProcessLst(GetProcessLstRt pRt);
         void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult);
-
-        GetStockMovementReportRp GetStockMovementReport(GetStockMovementReportRt pRt);
-
-        #region User Maser
-        GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
-        #endregion
-
-        GetPurchaseByLotNoRp GetPurchaseByLotNo(GetPurchaseByLotNoRt pRt);
     }
-
 }

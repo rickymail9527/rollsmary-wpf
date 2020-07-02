@@ -1,5 +1,4 @@
 ﻿using CRM.Inventory.InventoryService;
-using CRM.Inventory.Provider;
 using CRM.Inventory.Service;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
@@ -67,7 +66,7 @@ namespace CRM.Inventory.ViewModel {
 
                 var _lst = new ObservableCollection<Option>();
                 _lst.AddRange(value?.GroupBy(item => new { item.wPurchaseRid, item.wLotNo, item.wBatchNo }).Select(group => new Option { Title = group.Key.wLotNo + "/" + group.Key.wBatchNo, Key = group.Key.wPurchaseRid.ToString() }));
-                this.LotNoProvider = new LotNoSuggestionProvider(_lst);
+                this.LotNoLst = _lst;
             }
         }
 
@@ -90,17 +89,7 @@ namespace CRM.Inventory.ViewModel {
         private ObservableCollection<Option> __itemCategoryLst;
         public ObservableCollection<Option> ItemCategoryLst {
             get { return __itemCategoryLst; }
-            set {
-                Set(() => ItemCategoryLst, ref __itemCategoryLst, value);
-                this.ItemCategoryProvider = new ItemCategorySuggestionProvider(value);
-            }
-        }
-
-        // 產品類別
-        private ItemCategorySuggestionProvider __itemCategoryProvider;
-        public ItemCategorySuggestionProvider ItemCategoryProvider {
-            get { return __itemCategoryProvider; }
-            private set { Set(() => ItemCategoryProvider, ref __itemCategoryProvider, value); }
+            set { Set(() => ItemCategoryLst, ref __itemCategoryLst, value); }
         }
 
         // 產品名稱
@@ -111,17 +100,17 @@ namespace CRM.Inventory.ViewModel {
         }
 
         // 產品名稱
-        private ItemSuggestionProvider __itemProvider;
-        public ItemSuggestionProvider ItemProvider {
+        private ObservableCollection<Option> __itemProvider;
+        public ObservableCollection<Option> ItemProvider {
             get { return __itemProvider; }
             private set { Set(() => ItemProvider, ref __itemProvider, value); }
         }
 
         // 批次號
-        private LotNoSuggestionProvider __lotNoProvider;
-        public LotNoSuggestionProvider LotNoProvider {
-            get { return __lotNoProvider; }
-            private set { Set(() => LotNoProvider, ref __lotNoProvider, value); }
+        private ObservableCollection<Option> __lotNoLst;
+        public ObservableCollection<Option> LotNoLst {
+            get { return __lotNoLst; }
+            private set { Set(() => LotNoLst, ref __lotNoLst, value); }
         }
 
         // 批次所有產品
@@ -151,7 +140,10 @@ namespace CRM.Inventory.ViewModel {
                 if (!string.IsNullOrWhiteSpace(value))
                     SelectedItem = null;
 
-                this.ItemProvider = new ItemSuggestionProvider(this.ItemLst?.Where(item => string.IsNullOrWhiteSpace(value) || item.wCategoryRid.ToString() == value).Select(item => new Option { Key = $"{item.RowID}", Title = item.wCName }));
+                var _lst = new ObservableCollection<Option>();
+                _lst.AddRange(this.ItemLst?.Select(item => new Option { Key = $"{item.RowID}", Title = item.wCName, IsEnabled = item.wStatus == 'A' && (string.IsNullOrWhiteSpace(value) || item.wCategoryRid.ToString() == value) }));
+
+                this.ItemProvider = _lst;
             }
         }
 
@@ -398,12 +390,11 @@ namespace CRM.Inventory.ViewModel {
             var _rt = new GetItemLstRt() {
                 pCategoryRid = 0,
                 pIsSerialItem = ' ',
-                pStatus = 'A',
+                pStatus = ' ',
                 pBarcode = string.Empty,
                 pName = string.Empty,
                 pPageNum = 1,
                 pPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -418,7 +409,6 @@ namespace CRM.Inventory.ViewModel {
                 pStatus = 'A',
                 pPageNum = 1,
                 pPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -615,7 +605,7 @@ namespace CRM.Inventory.ViewModel {
 
         #region 批次搜尋
         private void SearchLotNo(Option pLotNo) {
-            var _purchaseRid = this.LotNoProvider?.FirstOrDefault(item => item.Title == pLotNo?.Title)?.Key;
+            var _purchaseRid = this.LotNoLst?.FirstOrDefault(item => item.Title == pLotNo?.Title)?.Key;
             var _lst = this.GetStockInventoryLst(_purchaseRid.TryParse<long>());
 
             this.IsSelectedAllItem = false;

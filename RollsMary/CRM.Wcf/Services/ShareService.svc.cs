@@ -30,7 +30,7 @@ namespace CRM.Wcf.Services {
         #region Route
         public GetRouteLstRp GetRouteLst(GetRouteLstRt pRt) {
             var _rp = new GetRouteLstRp();
-            string _msg = string.Empty;
+            var _msg = string.Empty;
 
             _rp.wLst = this.Invoke(_info => _info.GetRouteLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;

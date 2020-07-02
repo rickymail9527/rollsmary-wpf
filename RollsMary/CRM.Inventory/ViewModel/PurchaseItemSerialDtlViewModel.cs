@@ -119,7 +119,7 @@ namespace CRM.Inventory.ViewModel {
                 };
                 GetItemSerialRp _u = _repository.GetItemSerial(_rt);
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetItemSerialResult[] _lst = _u.wLst;
                         PurchaseItemSerialResultData = _lst.FirstOrDefault();
                         ItemSerialRid = _lst.FirstOrDefault().RowID;
@@ -209,7 +209,7 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-       
+
     }
 
 }

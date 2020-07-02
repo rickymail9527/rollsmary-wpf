@@ -69,12 +69,6 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private ObservableCollection<GetItemSerialLstResult> __ItemSerialLstData;
-        public ObservableCollection<GetItemSerialLstResult> ItemSerialLstData {
-            get { return __ItemSerialLstData; }
-            set { Set(() => ItemSerialLstData, ref __ItemSerialLstData, value); }
-        }
-
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -123,7 +117,7 @@ namespace CRM.Inventory.ViewModel {
                 };
                 GetItemSerialRp _u = _repository.GetItemSerial(_rt);
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetItemSerialResult[] _lst = _u.wLst;
                         ItemSerialResultData = _lst.FirstOrDefault();
                         ItemSerialRid = _lst.FirstOrDefault().RowID;
