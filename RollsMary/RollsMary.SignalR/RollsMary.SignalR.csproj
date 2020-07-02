@@ -158,6 +158,9 @@
     <Compile Include="Model\QueryTypeModel.cs" />
     <Compile Include="Process\ErrorHandleProcess.cs" />
     <Compile Include="QueryNotification\QueryNotification.cs" />
+    <Compile Include="QueryNotification\RabbitMQQueueConfig.cs" />
+    <Compile Include="QueryNotification\RabbitMQQueue.cs" />
+    <Compile Include="QueryNotification\RabbitConsumer.cs" />
     <Compile Include="QueryNotification\RabbitClient.cs" />
     <Compile Include="Hubs\RollsMaryHub.cs" />
     <Compile Include="Program.cs" />

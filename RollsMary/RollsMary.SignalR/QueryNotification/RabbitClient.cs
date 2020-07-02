@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
@@ -14,7 +13,6 @@ using RollsMary.SignalR.Helper;
 namespace RollsMary.SignalR.QueryNotification {
     public sealed class RabbitClient : IDisposable {
         private const string RABBITMQ_URL = "amqp://guest:guest@localhost:5672/";
-        private const string RABBITMQ_EXCHANGE = "rollsmary_exchange";
 
         public sealed class QueryNotificationData : EventArgs {
             public readonly string QueryName;
@@ -33,7 +31,7 @@ namespace RollsMary.SignalR.QueryNotification {
         private readonly CancellationTokenSource __cancellationTokenSource = new CancellationTokenSource();
         private Task __startServiceTask;
         private IConnection __mqConnection;
-        private IModel __mqChannel;
+        private readonly List<RabbitConsumer> __rabbitConsumers = new List<RabbitConsumer>();
 
         // ******************************************************************************** //
 
@@ -51,9 +49,12 @@ namespace RollsMary.SignalR.QueryNotification {
 
                 // Dispose objects.
                 lock (__mqLock) {
-                    __mqChannel?.Close();
-                    __mqChannel?.Dispose();
-                    __mqChannel = null;
+                    foreach (var _rabbitConsumer in __rabbitConsumers) {
+                        _rabbitConsumer.Dispose();
+                    }
+
+                    __rabbitConsumers.Clear();
+
                     __mqConnection?.Close();
                     __mqConnection?.Dispose();
                     __mqConnection = null;
@@ -64,7 +65,7 @@ namespace RollsMary.SignalR.QueryNotification {
             }
         }
 
-        public void StartService(ICollection<string> queryNames) {
+        public void StartService() {
             // Do the rest in background.
             __startServiceTask = Task.Run(() => {
                 try {
@@ -72,6 +73,13 @@ namespace RollsMary.SignalR.QueryNotification {
                         return;
                     }
 
+                    // Load RabbitMQ queues.
+                    var _rabbitMQQueues = new RabbitMQQueueConfig().GetRabbitMQQueues();
+
+                    if (__cancellationTokenSource.Token.IsCancellationRequested) {
+                        return;
+                    }
+                    
                     // Create connection.
                     CreateConnection();
 
@@ -80,8 +88,8 @@ namespace RollsMary.SignalR.QueryNotification {
                         return;
                     }
 
-                    // Setup Rabbit MQ.
-                    SetupRabbitMQ(queryNames);
+                    // Setup RabbitMQ.
+                    SetupRabbitMQ(_rabbitMQQueues);
                 }
                 catch (Exception _ex) {
                     Utils.LogError(LogManager.GetCurrentClassLogger(), $"StartService() failed, error: {_ex.Message}").Log();
@@ -113,7 +121,7 @@ namespace RollsMary.SignalR.QueryNotification {
 
                     try {
                         Utils.LogInfo(LogManager.GetCurrentClassLogger(), $"Connecting to RabbitMQ at \"{RABBITMQ_URL}\"...").Log();
-                        __mqConnection = _factory.CreateConnection();
+                        __mqConnection = _factory.CreateConnection($"{nameof(RollsMary)}.{nameof(RollsMary.SignalR)}");
                         __mqConnection.CallbackException += __mqConnection_CallbackException;
                         __mqConnection.ConnectionBlocked += __mqConnection_ConnectionBlocked;
                         __mqConnection.ConnectionRecoveryError += __mqConnection_ConnectionRecoveryError;
@@ -132,98 +140,42 @@ namespace RollsMary.SignalR.QueryNotification {
                     }
                 }
             }
-
-            __mqChannel = __mqConnection.CreateModel();
         }
 
-        private void SetupRabbitMQ(ICollection<string> queryNames) {
+        private void SetupRabbitMQ(List<RabbitMQQueue> rabbitMQQueues) {
             try {
-                var _consumer = new EventingBasicConsumer(__mqChannel);
-                _consumer.Received += (model, ea) => OnReceived(ea);
+                // Setup consumers.
+                foreach (var _rabbitMQQueue in rabbitMQQueues) {
+                    if (__cancellationTokenSource.Token.IsCancellationRequested) {
+                        return;
+                    }
 
-                __mqChannel.ExchangeDeclare(exchange: RABBITMQ_EXCHANGE, type: "topic", durable: true);
+                    // Setup consumer.
+                    var _rabbitConsumer = new RabbitConsumer(__mqConnection, _rabbitMQQueue);
+                    _rabbitConsumer.OnRabbitMessageReceived += OnRabbitMessageReceived;
+                    __rabbitConsumers.Add(_rabbitConsumer);
 
-                foreach (var _queryName in queryNames) {
-                    SubscribeMQ(__mqChannel, _queryName, _consumer);
-
-                    // //__mqChannel.ExchangeDeclare(exchange: eventBusConfig.Exchange, type: "topic", durable: true);
-
-                    // var _queueName = __mqChannel.QueueDeclare(
-                    //     queue: $"{_key}_queue",
-                    //     durable: true,
-                    //     exclusive: false,
-                    //     autoDelete: false,
-                    //     arguments: null).QueueName;
-
-                    // var bindingKey = eventBusConfig.QueueBind;
-
-                    // // __mqChannel.QueueBind(queue: _queueName,
-                    // //                 exchange: eventBusConfig.Exchange,
-                    // //                 routingKey: bindingKey);
-
-                    // var _consumer = new EventingBasicConsumer(__mqChannel);
-                    // _consumer.Received += (model, ea) => {
-                    //     var body = ea.Body;
-                    //     var message = Encoding.UTF8.GetString(body);
-                    //     var routingKey = ea.RoutingKey;
-                    //     Utils.LogInfo(LogManager.GetCurrentClassLogger(), " [x] Received '{0}':'{1}'",
-                    //                     routingKey,
-                    //                     message).Log();
-
-                    //     __userHubContext.Clients.Group("suncrm-push").SendAsync("group-data", message);
-
-                    //     __mqChannel.BasicAck(deliveryTag: ea.DeliveryTag, multiple: false);
-
-                    //     // return negative ACK if necessary
-                    //     //__mqChannel.BasicNack(deliveryTag: ea.DeliveryTag, multiple: false, requeue: _eventBusConfig.RequeueOnFailure);
-                    // };
-
-                    // Utils.LogInfo(LogManager.GetCurrentClassLogger(), "RabbitMQ queue binded: " + _queueName + " -- " + bindingKey).Log();
-
-                    // // set prefetchCount to 1 if queue sequence is necessary
-                    // //__mqChannel.BasicQos(prefetchSize: 0, prefetchCount: _eventBusConfig.PrefetchCount, global: false);
-
-                    // __mqChannel.BasicConsume(queue: _queueName,
-                    //                     autoAck: false,
-                    //                     consumer: _consumer);
+                    // Write log.
+                    var _logProperties = new[] {
+                        $"{nameof(_rabbitMQQueue.QueueName)}={_rabbitMQQueue.QueueName}",
+                        $"{nameof(_rabbitMQQueue.Exchange)}={_rabbitMQQueue.Exchange}",
+                        $"{nameof(_rabbitMQQueue.BindingKey)}={_rabbitMQQueue.BindingKey}",
+                    };
+                    Utils.LogInfo(LogManager.GetCurrentClassLogger(), $"RabbitMQ consumer created. {string.Join(", ", _logProperties)}").Log();
                 }
             }
             catch (Exception _ex) {
-                throw new Exception("RabbitMQ error", _ex);
+                throw new Exception($"{nameof(RabbitClient)}.{nameof(SetupRabbitMQ)} error: {_ex.Message}", _ex);
             }
         }
 
-        private void SubscribeMQ(IModel channel, string queryName, EventingBasicConsumer consumer) {
-            var queueName = $"rollsmary_{queryName}_queue";
-            channel.QueueDeclare(queue: queueName,
-                                 durable: true,
-                                 exclusive: false,
-                                 autoDelete: false,
-                                 arguments: null);
+        private void OnRabbitMessageReceived(object sender, RabbitConsumer.RabbitMessage rabbitMessage) {
+            var _queryName = rabbitMessage.RoutingKey;    // Query name is used as routing key.
 
-            var routingKey = queryName;    // Query name is used as routing key.
-            channel.QueueBind(queue: queueName,
-                              exchange: RABBITMQ_EXCHANGE,
-                              routingKey: routingKey);
-
-            Utils.LogInfo(LogManager.GetCurrentClassLogger(), "RabbitMQ queue binded: " + queueName + " -- " + routingKey).Log();
-
-            //Channel.BasicQos(prefetchSize: 0, prefetchCount: EventConfig.PrefetchCount, global: false);
-            channel.BasicConsume(queue: queueName,
-                                 autoAck: false,
-                                 consumer: consumer);
-        }
-
-        private void OnReceived(BasicDeliverEventArgs ea) {
-            var _body = ea.Body;
-            var _message = Encoding.UTF8.GetString(_body);
-            var _routingKey = ea.RoutingKey;
-            var _queryName = _routingKey;    // Query name is used as routing key.
-
-            Utils.LogInfo(LogManager.GetCurrentClassLogger(), $" [x] Received '{_routingKey}':'{_message}'").Log();
+            Utils.LogInfo(LogManager.GetCurrentClassLogger(), $" [x] Received '{_queryName}':'{rabbitMessage.Message}'").Log();
 
             try {
-                var _dataTable = JsonConvert.DeserializeObject<DataTable>(_message);
+                var _dataTable = JsonConvert.DeserializeObject<DataTable>(rabbitMessage.Message);
                 OnQueryNotificationDataReceived?.Invoke(this, new QueryNotificationData(_queryName, _dataTable));
             }
             catch (Exception _ex) {
@@ -232,14 +184,8 @@ namespace RollsMary.SignalR.QueryNotification {
                 Utils.LogError(LogManager.GetCurrentClassLogger(), "OnQueryNotificationDataReceived failed: " + _ex.Message)
                      .LogField("query_name", _queryName)
                      .Log();
+                throw;
             }
-            
-            lock (__mqLock) {
-                __mqChannel?.BasicAck(deliveryTag: ea.DeliveryTag, multiple: false);
-            }
-
-            // return negative ACK if necessary
-            //__mqChannel.BasicNack(deliveryTag: ea.DeliveryTag, multiple: false, requeue: _eventBusConfig.RequeueOnFailure);
         }
 
         private void __mqConnection_CallbackException(object sender, CallbackExceptionEventArgs e) {
@@ -255,7 +201,9 @@ namespace RollsMary.SignalR.QueryNotification {
         }
 
         private void __mqConnection_ConnectionShutdown(object sender, ShutdownEventArgs e) {
-            Utils.LogError(LogManager.GetCurrentClassLogger(), "RabbitMQ Connection Shutdown").Log();
+            if (e.Initiator != ShutdownInitiator.Application) {
+                Utils.LogError(LogManager.GetCurrentClassLogger(), "RabbitMQ Connection Shutdown").Log();
+            }
         }
 
         private void __mqConnection_ConnectionUnblocked(object sender, EventArgs e) {
@@ -263,7 +211,7 @@ namespace RollsMary.SignalR.QueryNotification {
         }
 
         private void __mqConnection_RecoverySucceeded(object sender, EventArgs e) {
-            Utils.LogError(LogManager.GetCurrentClassLogger(), "RabbitMQ Recovery Succeeded").Log();
+            Utils.LogInfo(LogManager.GetCurrentClassLogger(), "RabbitMQ Recovery Succeeded").Log();
         }
     }
 }
