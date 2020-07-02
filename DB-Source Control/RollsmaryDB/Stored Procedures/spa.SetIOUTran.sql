@@ -140,7 +140,8 @@ BEGIN
 			wMaxIOUHoldAmt NUMERIC(18, 4),
 			wCreditAgentCodeIn VARCHAR(14),
 			wSourceCurrCode VARCHAR(3),
-			wSourceFxRate NUMERIC(12,6)
+			wSourceFxRate NUMERIC(12,6),
+			wHoldYearMth VARCHAR(6)
 			);
 
 	-- better don't put everything within try, for example
@@ -616,7 +617,8 @@ BEGIN
 				wCreditAgentCodeIn,
 				wRoveRefNo,
 				wSourceCurrCode,
-				wSourceFxRate
+				wSourceFxRate,
+				wHoldYearMth
 				)
 			SELECT
 				-- Can use dbo.fnGetAllFieldNameInTable('eIOUTran','','N','N','N','') to get below string
@@ -708,7 +710,8 @@ BEGIN
 					WHEN ISNULL(ds.wCreditAgentCodeIn, '') = '' THEN ds.wAgentCodeIn ELSE ds.wCreditAgentCodeIn END,
 				ISNULL(msn.wPrefix,'') + '-' AS wRoveRefNo,
 				ds.wSourceCurrCode,
-				ds.wSourceFxRate
+				ds.wSourceFxRate,
+				ISNULL(wHoldYearMth,'')
 			FROM #sDataSet_SetIOUTran ds
 			INNER JOIN mSeqNo msn ON msn.wCompNo = ds.wCompNo AND msn.wTableCode = 'IOUREFNO';
 
@@ -1089,7 +1092,8 @@ BEGIN
 				wMaxIOUHoldAmt = ISNULL(tmp.wMaxIOUHoldAmt, '0'),
 				wCreditAgentCodeIn = ISNULL(tmp.wCreditAgentCodeIn, tmp.wAgentCodeIn),
 				wSourceCurrCode = ISNULL(tmp.wSourceCurrCode, tmp.wCurrCode),
-				wSourceFxRate = ISNULL(tmp.wSourceFxRate,1)
+				wSourceFxRate = ISNULL(tmp.wSourceFxRate,1),
+				wHoldYearMth = ISNULL(tmp.wHoldYearMth,'')
 			FROM [dbo].[eIOUTran] ct
 			INNER JOIN #sDataSet_SetIOUTran tmp
 				ON ct.RowID = tmp.RowID;
@@ -1257,7 +1261,8 @@ BEGIN
 					wMaxIOUHoldAmt,
 					wCreditAgentCodeIn,
 					wSourceCurrCode,
-					wSourceFxRate
+					wSourceFxRate,
+					wHoldYearMth
 					)
 				SELECT RowID,
 					wCompNo,
@@ -1332,7 +1337,8 @@ BEGIN
 					ISNULL(wMaxIOUHoldAmt, '0'),
 					ISNULL(wCreditAgentCodeIn, wAgentCodeIn),
 					ISNULL(wSourceCurrCode,wCurrCode),
-					ISNULL(wSourceFxRate, 1)
+					ISNULL(wSourceFxRate, 1),
+					ISNULL(wHoldYearMth,'')
 				FROM #sDataSet_SetIOUTran;
 
 				-->> Sync to Centroid                   			
@@ -1454,7 +1460,8 @@ BEGIN
 					wMaxIOUHoldAmt,
 					wCreditAgentCodeIn,
 					wSourceCurrCode,
-					wSourceFxRate
+					wSourceFxRate,
+					wHoldYearMth
 					)
 				SELECT RowID,
 					wCompNo,
@@ -1529,7 +1536,8 @@ BEGIN
 					ISNULL(wMaxIOUHoldAmt, '0'),
 					ISNULL(wCreditAgentCodeIn, wAgentCodeIn),
 					ISNULL(wSourceCurrCode,wCurrCode),
-					ISNULL(wSourceFxRate,1)
+					ISNULL(wSourceFxRate,1),
+					ISNULL(wHoldYearMth,'')
 				FROM #sDataSet_SetIOUTran;
 
 				-->> Sync to Centroid----------------------------------------------------------------------------------------------------------------------------------------                   			
