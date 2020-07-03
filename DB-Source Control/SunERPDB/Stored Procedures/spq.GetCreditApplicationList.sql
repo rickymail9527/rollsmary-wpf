@@ -85,6 +85,8 @@ SET NOCOUNT ON
 		((@pIsCompleted IS NULL) OR (@pIsCompleted = 1 AND cp.CreditTranRID IS NOT NULL) OR (@pIsCompleted = 0 AND CreditTranRID IS NULL))
 	AND 
 		((mlp.RecType = 'CREDIT_APP_LONG_MAIN_TYPE' AND @pSubRecType = 'CREDIT_LONG_APP') OR (mlp.RecType = 'CREDIT_APP_TEMP_MAIN_TYPE' AND @pSubRecType = 'CREDIT_TEMP_APP'))
+	AND
+		(cadtl.RecStatus = 'A')
 	GROUP BY
 		cp.RowID,
 		aga.RefNo,
