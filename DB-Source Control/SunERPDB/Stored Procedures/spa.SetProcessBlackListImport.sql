@@ -9,6 +9,7 @@ CREATE PROCEDURE [spa].[SetProcessBlackListImport]
 	2020-04-23 CREATE SP
 	2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 	2020-06-08 OP#35169 新增 Show Preview
+	2020-07-03_16:39:02 匯入的Field全部轉爲NVARCHAR, 出生日期可以爲N/A，禁止期限可以爲永久等
  */
 	@pBaseJson NVARCHAR(MAX),
     @pJson		  NVARCHAR(MAX),
@@ -28,15 +29,36 @@ CREATE PROCEDURE [spa].[SetProcessBlackListImport]
 								  "UpdBy":1000001432
 						}';
 		SELECT @pJson = N'[{
-							"BlackListType":"DICJ",
-							"BlackListCompNo":0,
+							"BlackListTypeName":"DICJ",
+							"BlackListCompName":0,
 							"BlackListName":"丘嘉興",
 							"BlackListTransliterate":"",
-							"BirthDate":"1979-12-31",
+							"BirthDateStr":"1979-12-31",
 							"IDTypeName":"HK",
 							"IDNo":"H464649(7)",
-							"ProhibitEndDate":"2099-12-31",
-							"Remark":"測試"}]';
+							"ProhibitEndDateStr":"2020-07-30",
+							"Remark":"測試"},
+							{
+							"BlackListTypeName":"DICJ",
+							"BlackListCompName":0,
+							"BlackListName":"丘嘉興",
+							"BlackListTransliterate":"",
+							"BirthDateStr":"N/A",
+							"IDTypeName":"HK",
+							"IDNo":"H464649(7)",
+							"ProhibitEndDateStr":"永久",
+							"Remark":"測試"},
+							{
+							"BlackListTypeName":"DICJ",
+							"BlackListCompName":0,
+							"BlackListName":"丘嘉興",
+							"BlackListTransliterate":"N/A",
+							"BirthDateStr":"N/A",
+							"IDTypeName":"無證",
+							"IDNo":"無證",
+							"ProhibitEndDateStr":"永久",
+							"Remark":"測試"}
+							]';
 		EXEC  [spa].[SetProcessBlackListImport] @pBaseJson, @pJson,10 ,@pErrCode output, @pErrMsg output;
 		select @pErrMsg AS ErrMsg
 	*/
@@ -103,13 +125,17 @@ BEGIN
 	);
 
 	CREATE TABLE #sBlackListImportData(
+		BlackListTypeName NVARCHAR(10), --默認 轉BlackListType爲 DICJ
+		BlackListCompName NVARCHAR(20),--場館， Default 0
+		BirthDateStr  NVARCHAR(30),--出生日期， 轉爲BirthDate , ,N/A--->NULL
+		ProhibitEndDateStr NVARCHAR(30),--禁止日期， 要轉爲ProhibitEndDate 永久='2099-12-31'
 		BlackListType VARCHAR(10),
 		BlackListCompNo INT,
 		BlackListName NVARCHAR(50),
-		BlackListTransliterate NVARCHAR(50) ,
+		BlackListTransliterate NVARCHAR(50) , --N/A -->NULL
 		BirthDate DATE,
-		IDTypeName NVARCHAR(30) ,
-		IDNo VARCHAR(100) ,
+		IDTypeName NVARCHAR(30) , --無證 ->''
+		IDNo NVARCHAR(100) , --無證 ->''
 		ProhibitEndDate DATE,
 		Remark NVARCHAR(200)	
 	);
@@ -132,16 +158,16 @@ BEGIN
 				FROM #sBaseDataSet_BlackListImport ds
 		END
 
-		INSERT INTO #sBlackListImportData( BlackListType, BlackListCompNo,BlackListName, BlackListTransliterate, BirthDate, IDTypeName, IDNo,
-				ProhibitEndDate, Remark)
-			SELECT  BlackListType, BlackListCompNo, BlackListName, BlackListTransliterate, BirthDate, IDTypeName, IDNo,
-				ProhibitEndDate, Remark
+		INSERT INTO #sBlackListImportData( BlackListTypeName, BlackListCompName,BlackListName, BlackListTransliterate, BirthDateStr, IDTypeName, IDNo,
+				ProhibitEndDateStr, Remark)
+			SELECT  BlackListTypeName, BlackListCompName, BlackListName, BlackListTransliterate, BirthDateStr, IDTypeName, IDNo,
+				ProhibitEndDateStr, Remark
 			FROM    
 				OPENJSON(@pJson)		
 			WITH (
-				BlackListType VARCHAR(10),BlackListCompNo INT,BlackListName NVARCHAR(50),BlackListTransliterate NVARCHAR(50) ,
-				BirthDate DATE ,IDTypeName NVARCHAR(30) ,IDNo VARCHAR(100) ,
-				ProhibitEndDate DATE,Remark NVARCHAR(200)
+				BlackListTypeName NVARCHAR(10),BlackListCompName NVARCHAR(10),BlackListName NVARCHAR(50),BlackListTransliterate NVARCHAR(50) ,
+				BirthDateStr NVARCHAR(30) ,IDTypeName NVARCHAR(30) ,IDNo NVARCHAR(100) ,
+				ProhibitEndDateStr NVARCHAR(30),Remark NVARCHAR(200)
 			); 
 	
 	END 
@@ -152,18 +178,22 @@ BEGIN
 			SET  @pErrCode = 1000;
 			SET  @pErrMsg = 'ERR_NO_DATA_TO_SET';
 			RAISERROR(@pErrMsg,16,1);
-		END   
+		END  
+		
+		--轉
+		UPDATE sblid
+			SET BlackListType = 'DICJ',
+				BlackListCompNo = 0,
+				BirthDate = CAST(IIF(BirthDateStr = 'N/A', NULL,BirthDateStr) AS DATE),
+				ProhibitEndDate = CAST(IIF(ProhibitEndDateStr = N'永久', '2099-12-31', ProhibitEndDateStr) AS DATE),
+				BlackListTransliterate = IIF(BlackListTransliterate = N'N/A', '',BlackListTransliterate),
+				IDTypeName = IIF(IDTypeName = N'無證', '', IDTypeName),
+				IDNo = IIF(IDNo = N'無證', '', IDNo)
+			FROM #sBlackListImportData AS sblid
 
 		SELECT  @sImportOrgData = (
-			SELECT bid.BlackListType, 
-				bid.BlackListCompNo, 
-				bid.BlackListName,
-				bid.BlackListTransliterate, 
-				bid.BirthDate, 
-				bid.IDTypeName, 
-				bid.IDNo,
-				bid.ProhibitEndDate, 
-				bid.Remark
+			SELECT bid.BlackListTypeName, bid.BlackListCompName, bid.BirthDateStr, bid.ProhibitEndDateStr, bid.BlackListType, bid.BlackListCompNo, 
+			bid.BlackListName, bid.BlackListTransliterate, bid.BirthDate, bid.IDTypeName, bid.IDNo, bid.ProhibitEndDate, bid.Remark
 			FROM #sBlackListImportData bid FOR JSON PATH 
 		)
 
@@ -286,4 +316,3 @@ END;
 
 
 
-GO
