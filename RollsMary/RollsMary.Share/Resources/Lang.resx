@@ -1788,6 +1788,9 @@
   <data name="global_msgNotSpecifiyCurr" xml:space="preserve">
     <value>未指定貨幣</value>
   </data>
+  <data name="global_msgNotSpecifiyCust" xml:space="preserve">
+    <value>未指定客人</value>
+  </data>
   <data name="global_msgOperateSettleDeleted" xml:space="preserve">
     <value>營運結算已刪除</value>
   </data>
@@ -33635,7 +33638,10 @@
   <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
-  <data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
+	<data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
+    <value>喜好調查表V2</value>
+  </data>
+	<data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
     <value>相關戶口</value>
   </data>
   <data name="typeSUNERP_PREFERENCESCENE_CORE" xml:space="preserve">
