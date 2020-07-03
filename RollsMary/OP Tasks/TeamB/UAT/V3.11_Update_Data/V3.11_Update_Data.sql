@@ -76,5 +76,155 @@ IF NOT EXISTS(SELECT 1 FROM mFunction WHERE wFunctionCd = 'IOUWARNLST_CH') BEGIN
 	SELECT 'IOUWARNLST_CH','CREDITCONTROL_ROOT','RollsMary.Others.View.IOUWarnLstView','UPDATE','A','RollsMary.Others.dll',3,'Y','N','N','N','N','N','N',N'' 
 END
 
+--OP#39021 [新會籍] 接收尊華會訊息韓國分組
+DECLARE @sThisTableName VARCHAR(50) = 'UsrSMSTel',
+	    @sRowID BIGINT
+
+IF NOT EXISTS(SELECT 1 FROM SUNERP.dbo.UsrSMSTel WHERE SMSGrp = 'SMS_GRP_FOLLOWTEAM_ACCOUNTTYPE_UP' AND RefTable = 'mTeam' AND RefRID = 10000000010180)
+BEGIN
+	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+	                         @pTableName = @sThisTableName,                -- varchar(50)
+	                         @pReturnRID = @sRowID OUTPUT -- bigint
+
+	INSERT INTO SUNERP.dbo.UsrSMSTel
+	(
+	    RowID,
+	    AgentCodeIn,
+	    CustomerRID,
+	    FlowType,
+	    UserLineGrp,
+	    DialCode,
+	    Tel,
+	    SMSGrp,
+	    ManageLvlAgentCodeIn,
+	    Seq,
+	    CountryCode,
+	    SunBinding,
+	    Lang,
+	    RefTable,
+	    RefRID,
+	    RecipientType,
+	    IsHoldable
+	)
+	VALUES
+	(   @sRowID,   -- RowID - bigint
+	    NULL,  -- AgentCodeIn - varchar(14)
+	    NULL,   -- CustomerRID - bigint
+	    'FOLLOW',  -- FlowType - varchar(10)
+	    N'', -- UserLineGrp - nvarchar(10)
+	    '',  -- DialCode - varchar(5)
+	    '=bw6kt',  -- Tel - varchar(20)
+	    'SMS_GRP_FOLLOWTEAM_ACCOUNTTYPE_UP',  -- SMSGrp - varchar(50)
+	    NULL,  -- ManageLvlAgentCodeIn - varchar(14)
+	    0,   -- Seq - int
+	    NULL,  -- CountryCode - char(3)
+	    'N',  -- SunBinding - char(1)
+	    NULL,  -- Lang - varchar(10)
+	    'mTeam',  -- RefTable - varchar(50)
+	    10000000010180,   -- RefRID - bigint
+	    5,   -- RecipientType - int
+	    'N'   -- IsHoldable - char(1)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM SUNERP.dbo.UsrSMSTel WHERE SMSGrp = 'SMS_GRP_FOLLOWTEAM_ACCOUNTTYPE_KEEP' AND RefTable = 'mTeam' AND RefRID = 10000000010180)
+BEGIN
+	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+	                         @pTableName = @sThisTableName,                -- varchar(50)
+	                         @pReturnRID = @sRowID OUTPUT -- bigint
+
+	INSERT INTO SUNERP.dbo.UsrSMSTel
+	(
+	    RowID,
+	    AgentCodeIn,
+	    CustomerRID,
+	    FlowType,
+	    UserLineGrp,
+	    DialCode,
+	    Tel,
+	    SMSGrp,
+	    ManageLvlAgentCodeIn,
+	    Seq,
+	    CountryCode,
+	    SunBinding,
+	    Lang,
+	    RefTable,
+	    RefRID,
+	    RecipientType,
+	    IsHoldable
+	)
+	VALUES
+	(   @sRowID,   -- RowID - bigint
+	    NULL,  -- AgentCodeIn - varchar(14)
+	    NULL,   -- CustomerRID - bigint
+	    'FOLLOW',  -- FlowType - varchar(10)
+	    N'', -- UserLineGrp - nvarchar(10)
+	    '',  -- DialCode - varchar(5)
+	    '=bw6kt',  -- Tel - varchar(20)
+	    'SMS_GRP_FOLLOWTEAM_ACCOUNTTYPE_KEEP',  -- SMSGrp - varchar(50)
+	    NULL,  -- ManageLvlAgentCodeIn - varchar(14)
+	    0,   -- Seq - int
+	    NULL,  -- CountryCode - char(3)
+	    'N',  -- SunBinding - char(1)
+	    NULL,  -- Lang - varchar(10)
+	    'mTeam',  -- RefTable - varchar(50)
+	    10000000010180,   -- RefRID - bigint
+	    5,   -- RecipientType - int
+	    'N'   -- IsHoldable - char(1)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM SUNERP.dbo.UsrSMSTel WHERE SMSGrp = 'SMS_GRP_FOLLOWTEAM_ROLLINGDAILY_V3' AND RefTable = 'mTeam' AND RefRID = 10000000010180)
+BEGIN
+	EXEC SUNERP.spa.GetRowID @pCompNo = 99,                    -- int
+	                         @pTableName = @sThisTableName,                -- varchar(50)
+	                         @pReturnRID = @sRowID OUTPUT -- bigint
+
+	INSERT INTO SUNERP.dbo.UsrSMSTel
+	(
+	    RowID,
+	    AgentCodeIn,
+	    CustomerRID,
+	    FlowType,
+	    UserLineGrp,
+	    DialCode,
+	    Tel,
+	    SMSGrp,
+	    ManageLvlAgentCodeIn,
+	    Seq,
+	    CountryCode,
+	    SunBinding,
+	    Lang,
+	    RefTable,
+	    RefRID,
+	    RecipientType,
+	    IsHoldable
+	)
+	VALUES
+	(   @sRowID,   -- RowID - bigint
+	    NULL,  -- AgentCodeIn - varchar(14)
+	    NULL,   -- CustomerRID - bigint
+	    'FOLLOW',  -- FlowType - varchar(10)
+	    N'', -- UserLineGrp - nvarchar(10)
+	    '',  -- DialCode - varchar(5)
+	    '=bw6kt',  -- Tel - varchar(20)
+	    'SMS_GRP_FOLLOWTEAM_ROLLINGDAILY_V3',  -- SMSGrp - varchar(50)
+	    NULL,  -- ManageLvlAgentCodeIn - varchar(14)
+	    0,   -- Seq - int
+	    NULL,  -- CountryCode - char(3)
+	    'N',  -- SunBinding - char(1)
+	    NULL,  -- Lang - varchar(10)
+	    'mTeam',  -- RefTable - varchar(50)
+	    10000000010180,   -- RefRID - bigint
+	    5,   -- RecipientType - int
+	    'N'   -- IsHoldable - char(1)
+	    )
+END
+
+UPDATE SUNERP.dbo.UsrSMSTel
+SET Tel = '=bw5Hw'
+WHERE SMSGrp IN ('SMS_GRP_FOLLOWTEAM_ACCOUNTTYPE_UP','SMS_GRP_FOLLOWTEAM_ACCOUNTTYPE_KEEP','SMS_GRP_FOLLOWTEAM_ROLLINGDAILY_V3') AND
+	  RefTable = 'mTeam' AND
+	  RefRID = 10000000010064
 
 GO
