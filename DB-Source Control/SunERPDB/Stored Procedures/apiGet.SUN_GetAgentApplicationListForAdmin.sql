@@ -142,7 +142,7 @@ SET NOCOUNT ON
 			AND
 				(@sSubRecTypes = '' OR EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = subRecType.RecCode))
 			AND
-				recType.RecCode = m.RecType)
+				recType.RecCode = m.ParentCode)
 
 	;WITH cteAllApplications AS (
 		SELECT
