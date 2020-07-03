@@ -26,6 +26,30 @@ BEGIN
 	    )
 END
 
+/****************************  注意： 上Live的時候，Value要改為3c965f6dc63b54041a5b0ae10e193a87      ************************/
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'SMS_SUNPEOPLE_OPSMAN_TOKEN')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSysTable
+	(
+	    wItemCode,
+	    wDesc,
+	    wValue,
+	    wType,
+	    wCompNo,
+	    wIsEditByUser,
+	    wLocationGrp
+	)
+	VALUES
+	(   'SMS_SUNPEOPLE_OPSMAN_TOKEN',  -- wItemCode - varchar(50)
+	    N'SUN PEOPLE API FOR OPSMAN TOKEN', -- wDesc - nvarchar(100)
+	    N'007f6c988553e05a49e129099e969a90', -- wValue - nvarchar(3000)
+	    'SYS',  -- wType - varchar(10)
+	    0,   -- wCompNo - int
+	    0,   -- wIsEditByUser - smallint
+	    ''   -- wLocationGrp - varchar(15)
+	    )
+END
+
 
 
 --OP#36183 [新會籍] 欠前消息系統優化

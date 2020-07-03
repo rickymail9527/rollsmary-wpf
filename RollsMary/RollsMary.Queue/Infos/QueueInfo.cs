@@ -5185,6 +5185,7 @@ namespace RollsMary.Queue.Infos {
                             List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
                             //mSysTable
                             _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                            _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_TOKEN" });
                             _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" });
 
                             if (__rtnPeriodCodeInList != null && __rtnPeriodCodeInList.Count() > 0) {
@@ -5200,6 +5201,7 @@ namespace RollsMary.Queue.Infos {
                             List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
                             if (_msg == "OK") {
                                 pDateParam.wOpsManSMSUrl = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                                pDateParam.wOpsManSMSToken = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_TOKEN" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
                                 pDateParam.wOpsManSMSGroupID = _valueList.Where(s => s.wKey == "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
 
                                 List<OpsCurrencyPeriodParamModel> _rateList = new List<OpsCurrencyPeriodParamModel>();
@@ -6732,6 +6734,7 @@ namespace RollsMary.Queue.Infos {
 
                         //mSysTable
                         _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_TOKEN" });
                         _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPERATE_CUST_WIN_DOUBLE_SMS_GROUPID" });
 
 
