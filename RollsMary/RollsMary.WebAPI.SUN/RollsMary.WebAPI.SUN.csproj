@@ -1,0 +1,1039 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{55AA93D4-3AA5-4719-92A4-2638DBB5EC50}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.WebAPI.SUN</RootNamespace>
+    <AssemblyName>RollsMary.WebAPI.SUN</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>
+    </DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="agsXMPP, Version=1.1.1.0, Culture=neutral, PublicKeyToken=ff839b81f1debe86, processorArchitecture=MSIL">
+      <HintPath>..\packages\agsXMPP.1.1.1.0\lib\agsXMPP.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="AutoMapper, Version=7.0.1.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.7.0.1\lib\net45\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentValidation, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7de548da2fbae0f0, processorArchitecture=MSIL">
+      <HintPath>..\packages\FluentValidation.8.4.0\lib\net45\FluentValidation.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentValidation.ValidatorAttribute, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7de548da2fbae0f0, processorArchitecture=MSIL">
+      <HintPath>..\packages\FluentValidation.ValidatorAttribute.8.4.0\lib\net45\FluentValidation.ValidatorAttribute.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentValidation.WebApi, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7de548da2fbae0f0, processorArchitecture=MSIL">
+      <HintPath>..\packages\FluentValidation.WebApi.8.4.0\lib\net45\FluentValidation.WebApi.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.WebApi.Extensions.Compression.Server, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Extensions.Compression.Server.2.0.6\lib\net45\Microsoft.AspNet.WebApi.Extensions.Compression.Server.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.1.1.0.0\lib\net45\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Ninject, Version=3.3.4.0, Culture=neutral, PublicKeyToken=c7192dc5380945e7, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ninject.3.3.4\lib\net45\Ninject.dll</HintPath>
+    </Reference>
+    <Reference Include="Ninject.Web.Common, Version=3.3.1.0, Culture=neutral, PublicKeyToken=c7192dc5380945e7, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ninject.Web.Common.3.3.1\lib\net45\Ninject.Web.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Ninject.Web.Common.WebHost, Version=3.3.1.0, Culture=neutral, PublicKeyToken=c7192dc5380945e7, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ninject.Web.Common.WebHost.3.3.1\lib\net45\Ninject.Web.Common.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="Ninject.Web.WebApi, Version=3.3.0.0, Culture=neutral, PublicKeyToken=c7192dc5380945e7, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ninject.Web.WebApi.3.3.0\lib\net45\Ninject.Web.WebApi.dll</HintPath>
+    </Reference>
+    <Reference Include="Ninject.Web.WebApi.WebHost, Version=3.3.0.0, Culture=neutral, PublicKeyToken=c7192dc5380945e7, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ninject.Web.WebApi.WebHost.3.3.0\lib\net45\Ninject.Web.WebApi.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="QRCoder, Version=1.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\QRCoder\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis.Extensions.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=d7d863643bcd13ef, processorArchitecture=MSIL">
+      <HintPath>..\packages\StackExchange.Redis.Extensions.Core.3.5.0\lib\net46\StackExchange.Redis.Extensions.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis.StrongName, Version=1.2.6.0, Culture=neutral, PublicKeyToken=c219ff1ca8c2ce46, processorArchitecture=MSIL">
+      <HintPath>..\packages\StackExchange.Redis.StrongName.1.2.6\lib\net46\StackExchange.Redis.StrongName.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Extensions.Compression.Core, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Extensions.Compression.Server.2.0.6\lib\net45\System.Net.Http.Extensions.Compression.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.4\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Cors, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.2.3\lib\net45\System.Web.Cors.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.4\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Cors, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Cors.5.2.3\lib\net45\System.Web.Http.Cors.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.3\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="WebActivatorEx, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebActivatorEx.2.2.0\lib\net40\WebActivatorEx.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Image\MDV3_cross.png" />
+    <Content Include="Image\MDV3_tic.png" />
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="DBConfigForApiSUN.config" />
+    <Content Include="NLog.config" />
+    <Content Include="DataContext\SUNMD.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUNMD.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="DataContext\SUNCRM.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUNCRM.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="DataContext\SUN.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUN.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="ExcelTemplate\RptMDWinLossFormV3.xlsx" />
+    <Content Include="DataContext\SUNVIP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUNVIP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="DataContext\SUNMDKPI.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUNMDKPI.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="ExcelTemplate\RptMDWinLossFormV4.xlsx" />
+    <Content Include="DataContext\SUN_SUNERP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUN_SUNERP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="DataContext\SUNTRIP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUNTRIP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="DataContext\SUNTRIP.dbml.layout">
+      <DependentUpon>SUNTRIP.dbml</DependentUpon>
+    </None>
+    <None Include="DataContext\SUN_SUNERP.dbml.layout">
+      <DependentUpon>SUN_SUNERP.dbml</DependentUpon>
+    </None>
+    <Content Include="ExcelTemplate\RptMDWinLossFormV5.xlsx" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService.wsdl" />
+    <None Include="Service References\CRMReportService\ReportService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetCompanyLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetCRMReportLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetEventLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetExcelReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetExpenseType_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetFilterParamLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetHotel_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetRoute_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetServiceCounter_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\CRMReportService\RollsMary.WebAPI.SUN.CRMReportService.GetTravelAgencyList_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Global.asax" />
+    <Content Include="Project_Readme.html" />
+    <None Include="Service References\CRMReportService\ReportService.disco" />
+    <None Include="Service References\CRMReportService\configuration91.svcinfo" />
+    <None Include="Service References\CRMReportService\configuration.svcinfo" />
+    <None Include="Service References\CRMReportService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\NinjectWebCommon.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="App_Start\WebApiValidatorFactory.cs" />
+    <Compile Include="Controllers\V1\ApiAgentApplicationController.cs" />
+    <Compile Include="Controllers\V1\ApiReturnedCommissionApplicationController.cs" />
+    <Compile Include="Controllers\V1\ApiSpecificCommissionApplicationController.cs" />
+    <Compile Include="Controllers\V1\ApiPointApplicationController.cs" />
+    <Compile Include="Controllers\V1\ApiShareApplicationController.cs" />
+    <Compile Include="Controllers\V1\ApiPenaltyApplicationController.cs" />
+    <Compile Include="Controllers\V1\ApiAgentController.cs" />
+    <Compile Include="Controllers\V1\ApiAccountApplicationController.cs" />
+    <Compile Include="Controllers\V1\ApiCreditControlController.cs" />
+    <Compile Include="Controllers\V1\ApiNonStandardLossNoticeController.cs" />
+    <Compile Include="Controllers\V1\ApiCreditApplicationController.cs" />
+    <Compile Include="Controllers\V1\ApiGeneralController.cs" />
+    <Compile Include="Controllers\V1\ApiSUNController.cs" />
+    <Compile Include="Controllers\V1\ApiAgentMDController.cs" />
+    <Compile Include="Controllers\V1\ApiSUNControllerBase.cs" />
+    <Compile Include="Controllers\V1\ApiSUNCRMController.cs" />
+    <Compile Include="Controllers\V1\ApiSUNHRController.cs" />
+    <Compile Include="Controllers\V1\ApiSUNMDKPIController.cs" />
+    <Compile Include="Controllers\V1\ApiSUNTripController.cs" />
+    <Compile Include="Controllers\V1\ApiSUNVIPController.cs" />
+    <Compile Include="Controllers\V1\ApiSUNMDController.cs" />
+    <Compile Include="Controllers\V2\ApiSUNMDController.cs" />
+    <Compile Include="Controllers\V2\ApiSUNV2Controller.cs" />
+    <Compile Include="Controllers\V3\ApiSUNMDController.cs" />
+    <Compile Include="DataContext\SUN.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUN.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\SUNCRM.cs">
+      <DependentUpon>SUNCRM.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\SUNCRM.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUNCRM.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\SUNMD.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUNMD.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\SUNMDKPI.designer.cs">
+      <DependentUpon>SUNMDKPI.dbml</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="DataContext\SUNTRIP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUNTRIP.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\SUNVIP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUNVIP.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\SUN_SUNERP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUN_SUNERP.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DomainService\AgentApplication\IAgentApplicationService.cs" />
+    <Compile Include="DomainService\ReturnedCommissionApplication\IReturnedCommissionApplicationRepository.cs" />
+    <Compile Include="DomainService\ReturnedCommissionApplication\IReturnedCommissionApplicationService.cs" />
+    <Compile Include="DomainService\ReturnedCommissionApplication\ReturnedCommissionApplicationRepository.cs" />
+    <Compile Include="DomainService\ReturnedCommissionApplication\ReturnedCommissionApplicationService.cs" />
+    <Compile Include="DomainService\SpecificCommissionApplication\ISpecificCommissionApplicationRepository.cs" />
+    <Compile Include="DomainService\SpecificCommissionApplication\ISpecificCommissionApplicationService.cs" />
+    <Compile Include="DomainService\SpecificCommissionApplication\SpecificCommissionApplicationRepository.cs" />
+    <Compile Include="DomainService\SpecificCommissionApplication\SpecificCommissionApplicationService.cs" />
+    <Compile Include="DomainService\PointApplication\PointApplicationRepository.cs" />
+    <Compile Include="DomainService\PointApplication\PointApplicationService.cs" />
+    <Compile Include="DomainService\PointApplication\IPointApplicationRepository.cs" />
+    <Compile Include="DomainService\PointApplication\IPointApplicationService.cs" />
+    <Compile Include="DomainService\ShareApplication\ShareApplicationRepository.cs" />
+    <Compile Include="DomainService\ShareApplication\ShareApplicationService.cs" />
+    <Compile Include="DomainService\ShareApplication\IShareApplicationRepository.cs" />
+    <Compile Include="DomainService\ShareApplication\IShareApplicationService.cs" />
+    <Compile Include="DomainService\PenaltyApplication\PenaltyApplicationRepository.cs" />
+    <Compile Include="DomainService\PenaltyApplication\PenaltyApplicationService.cs" />
+    <Compile Include="DomainService\PenaltyApplication\IPenaltyApplicationRepository.cs" />
+    <Compile Include="DomainService\PenaltyApplication\IPenaltyApplicationService.cs" />
+    <Compile Include="DomainService\AgentApplication\AgentApplicationRepository.cs" />
+    <Compile Include="DomainService\AgentApplication\AgentApplicationService.cs" />
+    <Compile Include="DomainService\AgentApplication\IAgentApplicationRepository.cs" />
+    <Compile Include="DomainService\AgentMD\AgentMDRepository.cs" />
+    <Compile Include="DomainService\AgentMD\AgentMDService.cs" />
+    <Compile Include="DomainService\AgentMD\IAgentMDRepository.cs" />
+    <Compile Include="DomainService\AgentMD\IAgentMDService.cs" />
+    <Compile Include="DomainService\Agent\AgentRepository.cs" />
+    <Compile Include="DomainService\Agent\AgentService.cs" />
+    <Compile Include="DomainService\Agent\IAgentRepository.cs" />
+    <Compile Include="DomainService\Agent\IAgentService.cs" />
+    <Compile Include="DomainService\Base\BaseRepository.cs" />
+    <Compile Include="DomainService\CreditControl\CreditControlRepository.cs" />
+    <Compile Include="DomainService\CreditControl\CreditControlService.cs" />
+    <Compile Include="DomainService\CreditControl\ICreditControlRepository.cs" />
+    <Compile Include="DomainService\CreditControl\ICreditControlService.cs" />
+    <Compile Include="DomainService\AccountApplication\AccountApplicationRepository.cs" />
+    <Compile Include="DomainService\AccountApplication\AccountApplicationService.cs" />
+    <Compile Include="DomainService\AccountApplication\IAccountApplicationRepository.cs" />
+    <Compile Include="DomainService\AccountApplication\IAccountApplicationService.cs" />
+    <Compile Include="DomainService\NonStandardLossNotice\NonStandardLossNoticeRepository.cs" />
+    <Compile Include="DomainService\NonStandardLossNotice\NonStandardLossNoticeService.cs" />
+    <Compile Include="DomainService\NonStandardLossNotice\INonStandardLossNoticeRepository.cs" />
+    <Compile Include="DomainService\NonStandardLossNotice\INonStandardLossNoticeService.cs" />
+    <Compile Include="DomainService\CreditApplication\CreditApplicationRepository.cs" />
+    <Compile Include="DomainService\CreditApplication\CreditApplicationService.cs" />
+    <Compile Include="DomainService\CreditApplication\ICreditApplicationRepository.cs" />
+    <Compile Include="DomainService\CreditApplication\ICreditApplicationService.cs" />
+    <Compile Include="DomainService\OptionList\CompanyOptionRepository.cs" />
+    <Compile Include="DomainService\OptionList\LoyalityRatingOptionRepository.cs" />
+    <Compile Include="DomainService\OptionList\LookupOptionRepository.cs" />
+    <Compile Include="DomainService\OptionList\AddressListOptionRepository.cs" />
+    <Compile Include="DomainService\OptionList\CountryDtlOptionRepository.cs" />
+    <Compile Include="DomainService\OptionList\CountryDialOptionRepository.cs" />
+    <Compile Include="DomainService\OptionList\CountryOptionRepository.cs" />
+    <Compile Include="DomainService\OptionList\CurrencyOptionRepository.cs" />
+    <Compile Include="DomainService\OptionList\ICountryOptionRepository.cs" />
+    <Compile Include="DomainService\OptionList\IOptionListService.cs" />
+    <Compile Include="DomainService\OptionList\OptionListRepository.cs" />
+    <Compile Include="DomainService\OptionList\OptionListService.cs" />
+    <Compile Include="DomainService\RollsMaryDoc\DocumentRepository.cs" />
+    <Compile Include="DomainService\RollsMaryDoc\DocumentService.cs" />
+    <Compile Include="DomainService\RollsMaryDoc\IDocumentRepository.cs" />
+    <Compile Include="DomainService\RollsMaryDoc\IDocumentService.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Global\DBConnections.cs" />
+    <Compile Include="Helper\FileHelper.cs" />
+    <Compile Include="Helper\Xml.cs" />
+    <Compile Include="IMService\XMPPChatService.cs" />
+    <Compile Include="IMService\XMPPHelper.cs" />
+    <Compile Include="Info\DataAccessObject.cs" />
+    <Compile Include="Models\AgentApplication\GetAgentLatestAgentApplicationRt.cs" />
+    <Compile Include="Models\AgentApplication\GetAgentLatestAgentApplicationBaseRp.cs" />
+    <Compile Include="Models\AgentApplication\GetAgentApplicationListByStatusRt.cs" />
+    <Compile Include="Models\AgentApplication\GetAgentApplicationBaseRp.cs" />
+    <Compile Include="Models\AgentApplication\GetAgentApplicationTotalByStatusRt.cs" />
+    <Compile Include="Models\AgentApplication\SetAgentApplicationRt.cs" />
+    <Compile Include="Models\AgentApplication\SetAgentApplicationCreatedRt.cs" />
+    <Compile Include="Models\AgentApplication\SetAgentApplicationExaminedRt.cs" />
+    <Compile Include="Models\AgentApplication\SetAgentApplicationResubmittedRt.cs" />
+    <Compile Include="Models\AgentApplication\GetAgentApplicationListByStatusRp.cs" />
+    <Compile Include="Models\AgentApplication\GetAgentApplicationListItemRp.cs" />
+    <Compile Include="Models\ApiAccountApplication\GetAgentLatestAccountApplicationRp.cs" />
+    <Compile Include="Models\ApiAccountApplication\GetAgentLatestAccountApplicationResultRp.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetAgentLatestCreditApplicationRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetAgentLatestCreditApplicationBaseRp.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetCreditApplicationDtlResultRp.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetCreditApplicationPreloadDataRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetCreditApplicationPreloadDataResultRp.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetCreditApplicationPreloadDataRp.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetAgentLatestCreditApplicationResultRp.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetAgentLatestCreditApplicationRp.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\GetAgentLatestPenaltyApplicationResultRp.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\GetAgentLatestPenaltyApplicationRp.cs" />
+    <Compile Include="Models\ApiPointApplication\GetAgentLatestPointApplicationResultRp.cs" />
+    <Compile Include="Models\ApiPointApplication\GetAgentLatestPointApplicationRp.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\GetReturnedCommissionApplicationDtlResultRp.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\GetAgentLatestReturnedCommissionApplicationResultRp.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\GetReturnedCommissionApplicationResultRp.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\GetAgentLatestReturnedCommissionApplicationRp.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\GetReturnedCommissionApplicationRp.cs" />
+    <Compile Include="Models\AgentApplication\GetReturnedCommissionAndPenaltyApplicationPreloadDataResultRp.cs" />
+    <Compile Include="Models\AgentApplication\GetReturnedCommissionAndPenaltyApplicationPreloadDataRp.cs" />
+    <Compile Include="Models\AgentApplication\GetReturnedCommissionAndPenaltyApplicationPreloadDataRt.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\ReturnedCommissionApplicationDtlDomainRt.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\SetReturnedCommissionApplicationCreatedDtlRt.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\SetReturnedCommissionApplicationCreatedRt.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\SetReturnedCommissionApplicationDtlRt.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\SetReturnedCommissionApplicationExaminedRt.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\SetReturnedCommissionApplicationResubmittedRt.cs" />
+    <Compile Include="Models\ApiReturnedCommissionApplication\SetReturnedCommissionApplicationRt.cs" />
+    <Compile Include="Models\ApiShareApplication\GetShareApplicationPreloadDataRt.cs" />
+    <Compile Include="Models\ApiShareApplication\GetShareApplicationPreloadDataResultRp.cs" />
+    <Compile Include="Models\ApiShareApplication\GetShareApplicationPreloadDataRp.cs" />
+    <Compile Include="Models\ApiShareApplication\GetShareApplicationDtlResultRp.cs" />
+    <Compile Include="Models\ApiShareApplication\GetAgentLatestShareApplicationResultRp.cs" />
+    <Compile Include="Models\ApiShareApplication\GetAgentLatestShareApplicationRp.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\GetSpecificCommissionApplicationDtlResultRp.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\GetSpecificCommissionApplicationBaseDtlResultRp.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\GetSpecificCommissionApplicationBaseRp.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\GetAgentLatestSpecificCommissionApplicationResultRp.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\GetSpecificCommissionApplicationResultRp.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\GetAgentLatestSpecificCommissionApplicationRp.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\GetSpecificCommissionApplicationRp.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\SpecificCommissionApplicationDtlDomainRt.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\SetSpecificCommissionApplicationCreatedDtlRt.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\SetSpecificCommissionApplicationCreatedRt.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\SetSpecificCommissionApplicationDtlRt.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\SetSpecificCommissionApplicationExaminedRt.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\SetSpecificCommissionApplicationResubmittedRt.cs" />
+    <Compile Include="Models\ApiSpecificCommissionApplication\SetSpecificCommissionApplicationRt.cs" />
+    <Compile Include="Models\ApiPointApplication\PointApplicationDtlDomainRt.cs" />
+    <Compile Include="Models\ApiPointApplication\GetPointApplicationBaseRp.cs" />
+    <Compile Include="Models\ApiPointApplication\GetPointApplicationDtlResultRp.cs" />
+    <Compile Include="Models\ApiPointApplication\GetPointApplicationResultRp.cs" />
+    <Compile Include="Models\ApiPointApplication\GetPointApplicationRp.cs" />
+    <Compile Include="Models\ApiPointApplication\SetPointApplicationCreatedDtlRt.cs" />
+    <Compile Include="Models\ApiPointApplication\SetPointApplicationCreatedRt.cs" />
+    <Compile Include="Models\ApiPointApplication\SetPointApplicationDtlRt.cs" />
+    <Compile Include="Models\ApiPointApplication\SetPointApplicationRt.cs" />
+    <Compile Include="Models\ApiPointApplication\SetPointApplicationExaminedRt.cs" />
+    <Compile Include="Models\ApiPointApplication\SetPointApplicationResubmittedRt.cs" />
+    <Compile Include="Models\ApiAccountApplication\SetAcountApplicationResubmittedRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\CreditApplicationDtlDomainRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\SetCreditApplicationCreatedDtlRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\SetCreditApplicationDtlRt.cs" />
+    <Compile Include="Models\ApiShareApplication\ShareApplicationDtlDomainRt.cs" />
+    <Compile Include="Models\ApiShareApplication\SetShareApplicationCreatedDtlRt.cs" />
+    <Compile Include="Models\ApiShareApplication\SetShareApplicationDtlRt.cs" />
+    <Compile Include="Models\ApiShareApplication\ShareApplicationDomainRt.cs" />
+    <Compile Include="Models\ApiShareApplication\GetShareApplicationResultRp.cs" />
+    <Compile Include="Models\ApiShareApplication\GetShareApplicationRp.cs" />
+    <Compile Include="Models\ApiShareApplication\SetShareApplicationCreatedRt.cs" />
+    <Compile Include="Models\ApiShareApplication\SetShareApplicationExaminedRt.cs" />
+    <Compile Include="Models\ApiShareApplication\SetShareApplicationResubmittedRt.cs" />
+    <Compile Include="Models\ApiShareApplication\SetShareApplicationRt.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\GetPenaltyApplicationBaseDtlResultRp.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\PenaltyApplicationDtlDomainRt.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\GetPenaltyApplicationBaseRp.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\GetPenaltyApplicationDtlResultRp.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\GetPenaltyApplicationResultRp.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\GetPenaltyApplicationRp.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\SetPenaltyApplicationCreatedDtlRt.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\SetPenaltyApplicationCreatedRt.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\SetPenaltyApplicationResubmittedRt.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\SetPenaltyApplicationDtlRt.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\SetPenaltyApplicationRt.cs" />
+    <Compile Include="Models\ApiPenaltyApplication\SetPenaltyApplicationExaminedRt.cs" />
+    <Compile Include="Models\ApiAccountApplication\AccountApplicationDtlDomainRt.cs" />
+    <Compile Include="Models\ApiAccountApplication\GetAccountApplicationDtlResultRp.cs" />
+    <Compile Include="Models\ApiAccountApplication\GetAccountApplicationResultRp.cs" />
+    <Compile Include="Models\ApiAccountApplication\GetAccountApplicationRp.cs" />
+    <Compile Include="Models\ApiAccountApplication\SetAccountApplicationCreatedDtlRt.cs" />
+    <Compile Include="Models\ApiAccountApplication\SetAccountApplicationDtlRt.cs" />
+    <Compile Include="Models\ApiAccountApplication\SetAccountApplicationRt.cs" />
+    <Compile Include="Models\ApiAccountApplication\SetAccountApplicationCreatedRt.cs" />
+    <Compile Include="Models\ApiAccountApplication\SetAcountApplicationExaminedRt.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDTelListRp.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDCompTelRp.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDTelRp .cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDTelListRt.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDCompTel.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDTelBase.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDTel.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDTelRt.cs" />
+    <Compile Include="Models\ApiAgent\Domain\SetAgentOtherContactsInput.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentOtherContactsListRp.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentOtherContactsRp.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentOtherContactsListRt.cs" />
+    <Compile Include="Models\ApiAgent\SetAgentOtherContacts.cs" />
+    <Compile Include="Models\ApiAgent\SetAgentOtherContactsListRt.cs" />
+    <Compile Include="Models\ApiAgent\SetAgentOtherContactsRp.cs" />
+    <Compile Include="Models\ApiCreditControl\Domain\SetCreditControlDomain.cs" />
+    <Compile Include="Models\ApiCreditControl\Domain\SetCreditControlAssetDomain.cs" />
+    <Compile Include="Models\ApiCreditControl\GetAgentCreditHistoryItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAgentDocumentItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAgentDocumentListRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetAgentCreditHistoryRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetAgentCreditHistoryRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAgentDocumentRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAgentDocumentRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastResponseItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastSolutionItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastResponseRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastSolutionRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastResponseRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAssetByAgentCodeInRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlContactPastSolutionRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAssetByAgentCodeInRt.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\GetCreditControlAssetByAgentCodeInItemRp.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControl.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlAsset.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlBase.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlAssetBase.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlRp.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlRt.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlAssetRt.cs" />
+    <Compile Include="Models\ApiCreditControl\SetCreditControlAssetRp.cs" />
+    <Compile Include="Models\ApiGeneral\FileInfoRt.cs" />
+    <Compile Include="Models\ApiAgent\GetCageAndAgentMDInfo.cs" />
+    <Compile Include="Models\ApiCreditApplication\CreditApplicationDomainRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\SetCreditApplicationRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\SetCreditApplicationResubmittedRt.cs" />
+    <Compile Include="Models\ApiGeneral\GetCreditControlAgentDocumentListRt.cs" />
+    <Compile Include="Models\ApiGeneral\GetGeneralDocumentListRt.cs" />
+    <Compile Include="Models\ApiGeneral\GetAgentMDCompDocumentListRt.cs" />
+    <Compile Include="Models\ApiGeneral\GetDocumentListRt.cs" />
+    <Compile Include="Models\ApiGeneral\GetDocumentByCategoryTypeRp.cs" />
+    <Compile Include="Models\ApiGeneral\GetDocumentByRowIDRp.cs" />
+    <Compile Include="Models\ApiGeneral\DownloadDocumentRt.cs" />
+    <Compile Include="Models\ApiGeneral\GetAgentDocumentListRt.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentDocumentListRp.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDResult.cs" />
+    <Compile Include="Models\ApiGeneral\SetAgentDocumentsRp.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDInfoBase.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDCompInfoListRp.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDCompInfoRp.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDInfoListRp.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDInfoRp.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDLstRp.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDLstRt.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDOtherInfoListRp.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDOtherInfoRp.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDFundSourceRemarkRt.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDLoyaltyRatingRt.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDOtherInfoRt.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDOtherInfo.cs" />
+    <Compile Include="Models\ApiGeneral\SetCreditControlDocumentsRt.cs" />
+    <Compile Include="Models\ApiGeneral\SetGeneralDocumentsRt.cs" />
+    <Compile Include="Models\ApiGeneral\SetAgentMDCompDocumentsRt.cs" />
+    <Compile Include="Models\ApiGeneral\SetAgentDocumentsRt.cs" />
+    <Compile Include="Models\ApiGeneral\SetDocumentsRt.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentAchievementSummary.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentAchievementSummaryDBResult.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentCreditSummary.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentCreditSummaryRp.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentAchievementSummaryRp.cs" />
+    <Compile Include="Models\ApiAgent\GetAgentRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetCreditApplicationBaseRp.cs" />
+    <Compile Include="Models\AgentApplication\GetAgentApplicationListItemAgentLabel.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetCreditApplicationResultRp.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetCreditApplicationRp.cs" />
+    <Compile Include="Models\AgentApplication\GetAgentApplicationRt.cs" />
+    <Compile Include="Models\AgentApplication\GetAgentApplicationTotalByStatusRp.cs" />
+    <Compile Include="Models\AgentApplication\GetAgentApplicationTotalItemRp.cs" />
+    <Compile Include="Models\ApiGeneral\GetDocumentFileData.cs" />
+    <Compile Include="Models\ApiGeneral\GetOptionListByAgentCodeInRt.cs" />
+    <Compile Include="Models\ApiGeneral\OptionList.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDInfoRt.cs" />
+    <Compile Include="Models\ApiAgentMD\GetEAgentMDRelatedInfoRt.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDCompInfoRt.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDBase.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDRp.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDRt.cs" />
+    <Compile Include="Models\ApiAgentMD\SetEAgentMDCompInfo.cs" />
+    <Compile Include="Models\AgentApplication\SetAgentApplicationCancelledRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\SetCreditApplicationExaminedRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\SetCreditApplicationCreatedRt.cs" />
+    <Compile Include="Models\AgentApplication\SetAgentApplicationRp.cs" />
+    <Compile Include="Models\ApiGeneral\GetOptionListRp.cs" />
+    <Compile Include="Models\ApiGeneral\GetOptionListRt.cs" />
+    <Compile Include="Models\ApiGeneral\OptionView.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeRt.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeTotalByStatusRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeListByStatusRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeListByStatusRt.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeTotalByStatusRt.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeTotalItemRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeBaseRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeListItemAgentLabel.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\GetNonStandardLossNoticeListItemRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\SetNonStandardLossNotice.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\SetNonStandardLossNoticeBase.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\SetNonStandardLossNoticeRp.cs" />
+    <Compile Include="Models\ApiNonStandardLossNotice\SetNonStandardLossNoticeRt.cs" />
+    <Compile Include="Models\ApiSUN.cs" />
+    <Compile Include="Models\ApiSUNCRM\setGift.cs" />
+    <Compile Include="Models\ApiSUNCRM\SUNCRMApiBase.cs" />
+    <Compile Include="Models\ApiSUNMDKPI.cs" />
+    <Compile Include="Models\ApiSUNMDV2.cs" />
+    <Compile Include="Models\ApiSUNMDV3.cs" />
+    <Compile Include="Models\ApiSUNTrip\GetHotelRoomPriceLst.cs" />
+    <Compile Include="Models\ApiSUNTrip\SearchAvailableHotelRoom.cs" />
+    <Compile Include="Models\ApiSUNTrip\SetBookingHotel.cs" />
+    <Compile Include="Models\ApiSUNTrip\SetHotelRequest.cs" />
+    <Compile Include="Models\ApiSUNTrip\SUNTripApiBase.cs" />
+    <Compile Include="Models\ApiSUNTrip\UpdateHotelRequest.cs" />
+    <Compile Include="Models\ApiSUNVIP\ApiSUNVIP.cs" />
+    <Compile Include="Models\ApiSUNMD.cs" />
+    <Compile Include="Models\ApiSUNCRM.cs" />
+    <Compile Include="Models\ApiSUNVIP\getDeptRoomRequestRecordList.cs" />
+    <Compile Include="Models\ApiSUNVIP\GetRequestOrderList.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetAgentByAgentCode_UserControlRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlContactPastSolutionRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNoticeAndApproverLst_ByRowID_Rt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNoticeDocument_ByRowIDRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNotice_ByNoticeGrpV2Rt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNotice_ByNoticeGrpRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlFollowReportByAgentCodelnRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditFollowSnapshotAgentListRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditFollowSnapshotRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetRollingRatingByPeriodRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetTotalCreditApplicationsRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetCreditControlNotice_ByRowIDRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetGroupContact_ByAgentCodeInRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\SetBlackListListRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\SetCreditControlNoticeRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\GetAgentInfoByQRRt.cs" />
+    <Compile Include="Models\ApiSUN\RequestModels\SetDocumentRt.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlContactPastSolutionRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlDashboard.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlFollowReportByAgentCodeInRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNoticeAndApproverLst_ByRowIDRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNoticeDocument_ByRowIDRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByNoticeGrpV2Rp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByNoticeGrpRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditControlNotice_ByRowIDRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditFollowSnapshotAgentListRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditFollowSnapshotRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetGroupContact_ByAgentCodeInRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetCreditNoticeGroupListRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetRollingRatingByPeriodRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\SetCreditControlNoticeRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetTotalCreditApplicationsRp.cs" />
+    <Compile Include="Models\ApiSUN\ResponseModels\GetAgentInfoByQRRp.cs" />
+    <Compile Include="Models\AutoMapper\AutoMapperBase.cs" />
+    <Compile Include="Models\AutoMapper\IAutoMapper.cs" />
+    <Compile Include="Models\FileDownload\FileDownloadResult.cs" />
+    <Compile Include="Models\RequestModels\ActionVerifyRt.cs" />
+    <Compile Include="Models\ApiSUNVIP\getVIPLiveCompStageList.cs" />
+    <Compile Include="Models\ApiSUNVIP\getVIPRealTimeWorkRecordList.cs" />
+    <Compile Include="Models\ApiSUNVIP\setVIPRealTimeWorkRecord.cs" />
+    <Compile Include="Models\ApiSUNVIP\SUNVIPApiBase.cs" />
+    <Compile Include="Models\RequestModels\BaseListRt.cs" />
+    <Compile Include="Models\RequestModels\GetAgentQRCodeRt.cs" />
+    <Compile Include="Models\RequestModels\GetAgentRelationRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgent_ExistRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentSpecDiffCommDetailByTypeRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentActiveRankRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentBFSummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentCarBalRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentCardBalRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentCommissionRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentCreditRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentExpenseDetailRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentInfoByTypeRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentInHouseSummaryByCageRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentInHouseSummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentInterestCalcRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentLevelInfoRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentMarkerDetailByTypeRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentMarkerRankRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentMarkerRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentMarkerSummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentPointDtlByMthRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentPointRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentRollingByMonthRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentRollingRankRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentRollingRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentSavingDetailRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentSummaryDetailRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentSummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_AgentWinLossRankRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentMarkerInHKDRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentMDDataRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentMDWinLossRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentNetPointInHKDRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentSMSByPhoneNoBySequenceRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentSpecDiffCommissionRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetAgentSummaryInHKDRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetCHIPIDetailRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetCodeDictRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetCompCommDrinkDtlByAgentRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetFreezeDepositDtlRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetFreezeMarkerDtlRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetFreezePenaltySummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetPenaltySummaryRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_GetSubAgentLevelInfoRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_ReportMarkerRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_SetSunAppTelSyncRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_SetBindingSunAppTelRt.cs" />
+    <Compile Include="Models\RequestModels\SUN_ShareRollingRankRt.cs" />
+    <Compile Include="Models\RequestModels\V2\CheckForSetAgentProfileCreditSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\CheckForSetAgentProfileDownConditionSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentListByUpLvlAgentCodeInRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileCreditSetListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAllCurrListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileBPlayRatioListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileBPlayRatioCompListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileChipTranDtlRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileChipTranListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileCommSetCompListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileCommSetCurrCodeListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileCommSetLocationListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileCommSetListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileConditionSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetCurrListByCompNoRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileDownConditionSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileSelfConditionSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileIndeAgentSetQueryRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileHoldChipTranListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileConditionSetListRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileSettingRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileCommSetCompRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileCommSetCurrCodeRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileCommSetLocationRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileCommSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileConditionSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileBPlayRatioLocationRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileBPlayRatioRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileHoldChipTranRt.cs" />
+    <Compile Include="Models\RequestModels\V2\GetAgentProfileOverdueMarkerSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileIndeAgentDownSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileIndeAgentSelfSetRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileOverdueMarkerSetConfirmRt.cs" />
+    <Compile Include="Models\RequestModels\V2\SetAgentProfileOverdueMarkerSetRt.cs" />
+    <Compile Include="Models\ResponseModels\V2\CheckForSetAgentProfileCreditSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\CheckForSetAgentProfileDownConditionSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentListByUpLvlAgentCodeInRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileCreditSetListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAllCurrListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileBPlayRatioListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileBPlayRatioCompListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentChipTranDtlRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentChipTranListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileCommSetCompListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileCommSetCurrCodeListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileCommSetLocationListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileCommSetListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileConditionSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetCurrListByCompNoRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileDownConditionSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileSelfConditionSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileIndeAgentSetQueryRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileHoldChipTranListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileConditionSetListRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileSettingRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\ResponseBaseModel.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileCommSetCompRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileCommSetCurrCodeRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileCommSetLocationRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileCommSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileConditionSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileBPlayRatioLocationRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileBPlayRatioRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileHoldChipTranRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\GetAgentProfileOverdueMarkerSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileIndeAgentDownSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileIndeAgentSelfSetRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileOverdueMarkerSetConfirmRp.cs" />
+    <Compile Include="Models\ResponseModels\V2\SetAgentProfileOverdueMarkerSetRp.cs" />
+    <Compile Include="NamespaceHttpControllerSelector.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\CRMReportService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\CRMReport\CRMReportRepository.cs" />
+    <Compile Include="Service\CRMReport\ICRMReportRepository.cs" />
+    <Compile Include="SystemClass\WebApiLogHandler.cs" />
+    <Compile Include="Validator\AccountApplication\SetAccountApplicationCreatedDtlRtValidator.cs" />
+    <Compile Include="Validator\AgentApplication\GetAgentLatestAgentApplicationRtValidator.cs" />
+    <Compile Include="Validator\CreditApplication\GetAgentLatestCreditApplicationRtValidator.cs" />
+    <Compile Include="Validator\CreditApplication\GetCreditApplicationPreloadDataRtValidator.cs" />
+    <Compile Include="Validator\CreditApplication\SetCreditApplicationDtlRtValidator.cs" />
+    <Compile Include="Validator\CreditApplication\SetCreditApplicationCreatedDtlRtValidator.cs" />
+    <Compile Include="Validator\PointApplication\SetPointApplicationCreatedDtlRtValidator.cs" />
+    <Compile Include="Validator\PointApplication\SetPointApplicationDtlRtValidator.cs" />
+    <Compile Include="Validator\AgentApplication\GetReturnedCommissionAndPenaltyApplicationPreloadDataRtValidator.cs" />
+    <Compile Include="Validator\ReturnedCommissionApplication\SetReturnedCommissionApplicationCreatedDtlRtValidator.cs" />
+    <Compile Include="Validator\ReturnedCommissionApplication\SetReturnedCommissionApplicationDtlRtValidator.cs" />
+    <Compile Include="Validator\ReturnedCommissionApplication\SetReturnedCommissionApplicationCreatedRtValidator.cs" />
+    <Compile Include="Validator\ReturnedCommissionApplication\SetReturnedCommissionApplicationExaminedRtValidator.cs" />
+    <Compile Include="Validator\ReturnedCommissionApplication\SetReturnedCommissionApplicationResubmittedRtValidator.cs" />
+    <Compile Include="Validator\ReturnedCommissionApplication\SetReturnedCommissionApplicationRtValidator.cs" />
+    <Compile Include="Validator\ShareApplication\GetShareApplicationPreloadDataRtValidator.cs" />
+    <Compile Include="Validator\ShareApplication\SetShareApplicationCreatedDtlRtValidator.cs" />
+    <Compile Include="Validator\ShareApplication\SetShareApplicationDtlRtValidator.cs" />
+    <Compile Include="Validator\SpecificCommissionApplication\SetSpecificCommissionApplicationCreatedDtlRtValidator.cs" />
+    <Compile Include="Validator\SpecificCommissionApplication\SetSpecificCommissionApplicationDtlRtValidator.cs" />
+    <Compile Include="Validator\SpecificCommissionApplication\SetSpecificCommissionApplicationCreatedRtValidator.cs" />
+    <Compile Include="Validator\SpecificCommissionApplication\SetSpecificCommissionApplicationExaminedRtValidator.cs" />
+    <Compile Include="Validator\SpecificCommissionApplication\SetSpecificCommissionApplicationResubmittedRtValidator.cs" />
+    <Compile Include="Validator\SpecificCommissionApplication\SetSpecificCommissionApplicationRtValidator.cs" />
+    <Compile Include="Validator\PointApplication\SetPointApplicationCreatedRtValidator.cs" />
+    <Compile Include="Validator\PointApplication\SetPointApplicationExaminedRtValidator.cs" />
+    <Compile Include="Validator\PointApplication\SetPointApplicationResubmittedRtValidator.cs" />
+    <Compile Include="Validator\PointApplication\SetPointApplicationRtValidator.cs" />
+    <Compile Include="Validator\AccountApplication\SetAccountApplicationExaminedRtValidator.cs" />
+    <Compile Include="Validator\AccountApplication\SetAccountApplicationResubmittedRtValidator.cs" />
+    <Compile Include="Validator\ShareApplication\SetShareApplicationCreatedRtValidator.cs" />
+    <Compile Include="Validator\ShareApplication\SetShareApplicationExaminedRtValidator.cs" />
+    <Compile Include="Validator\ShareApplication\SetShareApplicationResubmittedRtValidator.cs" />
+    <Compile Include="Validator\ShareApplication\SetShareApplicationRtValidator.cs" />
+    <Compile Include="Validator\PenaltyApplication\SetPenaltyApplicationExaminedRtValidator.cs" />
+    <Compile Include="Validator\PenaltyApplication\SetPenaltyApplicationResubmittedRtValidator.cs" />
+    <Compile Include="Validator\PenaltyApplication\SetPenaltyApplicationCreatedDtlRtValidator.cs" />
+    <Compile Include="Validator\PenaltyApplication\SetPenaltyApplicationCreatedRtValidator.cs" />
+    <Compile Include="Validator\PenaltyApplication\SetPenaltyApplicationDtlRtValidator.cs" />
+    <Compile Include="Validator\PenaltyApplication\SetPenaltyApplicationRtValidator.cs" />
+    <Compile Include="Validator\AccountApplication\SetAccountApplicationDtlRtValidator.cs" />
+    <Compile Include="Validator\AccountApplication\SetAccountApplicationRtValidator.cs" />
+    <Compile Include="Validator\AccountApplication\SetAccountApplicationCreatedRtValidator.cs" />
+    <Compile Include="Validator\AgentApplication\GetAgentApplicationListByStatusRtValidator.cs" />
+    <Compile Include="Validator\AgentApplication\GetAgentApplicationTotalByStatusRtValidator.cs" />
+    <Compile Include="Validator\AgentApplication\SetAgentApplicationCreatedRtValidator.cs" />
+    <Compile Include="Validator\AgentApplication\SetAgentApplicationExaminedRtValidator.cs" />
+    <Compile Include="Validator\AgentApplication\SetAgentApplicationResubmittedRtValidator.cs" />
+    <Compile Include="Validator\AgentMD\GetEAgentMDInfoRtValidator.cs" />
+    <Compile Include="Validator\AgentMD\GetEAgentMDTelRtValidator.cs" />
+    <Compile Include="Validator\AgentMD\GetEAgentMDRelatedInfoRtValidator.cs" />
+    <Compile Include="Validator\AgentMD\GetEAgentMDLstRtValidator.cs" />
+    <Compile Include="Validator\AgentMD\SetEAgentMDBaseValidator.cs" />
+    <Compile Include="Validator\AgentMD\SetEAgentMDTelBaseValidator.cs" />
+    <Compile Include="Validator\AgentMD\SetEAgentMDTelValidator.cs" />
+    <Compile Include="Validator\AgentMD\SetEAgentMDLoyaltyRatingRtValidator.cs" />
+    <Compile Include="Validator\AgentMD\SetEAgentMDOtherInfoValidator.cs" />
+    <Compile Include="Validator\AgentMD\SetEAgentMDCompInfoValidator.cs" />
+    <Compile Include="Validator\AgentMD\SetEAgentMDInfoBaseValidator.cs" />
+    <Compile Include="Validator\AgentMD\SetEAgentMDRtValidator.cs" />
+    <Compile Include="Validator\Agent\GetSetAgentOtherContactsListRtValidator.cs" />
+    <Compile Include="Validator\Agent\SetAgentOtherContactsListRtValidator.cs" />
+    <Compile Include="Validator\Agent\SetAgentOtherContactsListValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetAgentCreditHistoryRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetCreditControlAgentDocumentRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetCreditControlContactPastResponseRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetCreditControlContactPastSolutionRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetCreditControlRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\GetCreditControlAssetByAgentCodeInRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\SetCreditControlRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\SetCreditControlAssetRtValidator.cs" />
+    <Compile Include="Validator\CreditControl\SetCreditControlValidator.cs" />
+    <Compile Include="Validator\CreditControl\SetCreditControlAssetValidator.cs" />
+    <Compile Include="Validator\General\GetGeneralDocumentListRtValidator.cs" />
+    <Compile Include="Validator\General\GetDocumentListRtValidator.cs" />
+    <Compile Include="Validator\General\SetAgentMDCompDocumentsRtValidator.cs" />
+    <Compile Include="Validator\General\SetAgentDocumentsRtValidator.cs" />
+    <Compile Include="Validator\AgentApplication\SetAgentApplicationRtValidator.cs" />
+    <Compile Include="Validator\CreditApplication\SetCreditApplicationRtValidator.cs" />
+    <Compile Include="Validator\NonStandardLossNotice\GetNonStandardLossNoticeListByStatusRtValidator.cs" />
+    <Compile Include="Validator\NonStandardLossNotice\GetNonStandardLossNoticeRtValidator.cs" />
+    <Compile Include="Validator\NonStandardLossNotice\GetNonStandardLossNoticeTotalByStatusRtValidator.cs" />
+    <Compile Include="Validator\NonStandardLossNotice\SetNonStandardLossNoticeRtValidator.cs" />
+    <Compile Include="Validator\NonStandardLossNotice\SetNonStandardLossNoticeValidator.cs" />
+    <Compile Include="Validator\CreditApplication\SetCreditApplicationResubmittedRtValidator.cs" />
+    <Compile Include="Validator\General\DownloadDocumentRtValidator.cs" />
+    <Compile Include="Validator\General\GetAgentDocumentListRtValidator.cs" />
+    <Compile Include="Validator\General\SetDocumentsRtValidator.cs" />
+    <Compile Include="Validator\AgentApplication\GetAgentApplicationRtValidator.cs" />
+    <Compile Include="Validator\AgentApplication\SetAgentApplicationCancelledRtValidator.cs" />
+    <Compile Include="Validator\CreditApplication\SetCreditApplicationExaminedRtValidator.cs" />
+    <Compile Include="Validator\CreditApplication\SetCreditApplicationCreatedRtValidator.cs" />
+    <Compile Include="Validator\General\GetOptionListByAgentCodeInRtValidator.cs" />
+    <Compile Include="Validator\General\GetOptionListRtValidator.cs" />
+    <Compile Include="Validator\Agent\GetAgentRtValidator.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-CB86-46BA-857C-91ACF70A273B}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
+      <Project>{6f647b59-df08-4cef-bee0-eb9dae39259d}</Project>
+      <Name>AcsFabric.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
+      <Name>RollsMary.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\SUNCRM.dbml.layout">
+      <DependentUpon>SUNCRM.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\SUNMD.dbml.layout">
+      <DependentUpon>SUNMD.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\SUN.dbml.layout">
+      <DependentUpon>SUN.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CRMReportService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\SUNVIP.dbml.layout">
+      <DependentUpon>SUNVIP.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\SUNMDKPI.dbml.layout">
+      <DependentUpon>SUNMDKPI.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup />
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>3441</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost/RollsMary.WebAPI.SUN</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

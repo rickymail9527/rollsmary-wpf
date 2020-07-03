@@ -1,0 +1,73 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.CRMBar.UcCRMBarAgentPreferenceAndInterestView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:sc="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:bv="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"    >
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <Style x:Key="AddBtn_Style" TargetType="Button">
+                <Setter Property="Background" Value="#cfe4fc" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="MaxWidth" Value="30" />
+                <Setter Property="MinWidth" Value="30" />
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Cursor" Value="Hand" />
+            </Style>
+        </DockPanel.Resources>
+
+        <StackPanel
+            Margin="0,0,0,0"
+            sc:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+            sc:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+            DockPanel.Dock="Top">
+
+
+            <ToggleButton
+                VerticalAlignment="Top"
+                Command="{Binding ShowDtl_Command}"
+                CommandParameter="SHOWTAB"
+                Style="{StaticResource ToggleButtonStyle_ShowDetail}" />
+
+            <Canvas>
+                <Button
+                    Canvas.Top="-30"
+                    Canvas.Left="235"
+                    Command="{Binding AddPreferenceCommand}"
+                    Style="{StaticResource AddBtn_Style}">
+                    <!--<StackPanel VerticalAlignment="Stretch" HorizontalAlignment="Stretch">-->
+                        <Image
+                            Width="12"
+                            Stretch="Fill"
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Height="12"
+                            Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/CRMBarImage/icn-add-white.png" />
+                    <!--</StackPanel>-->
+
+
+                </Button>
+            </Canvas>
+
+
+
+            <!--<Canvas Height="200" Name="canvas1" Width="auto" ></Canvas>-->
+            <StackPanel Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}"  DockPanel.Dock="Top" >
+
+                <DockPanel HorizontalAlignment="Stretch" Height="{Binding webHeight}" DockPanel.Dock="Top">
+                    <!--</StackPanel>-->
+                    <!--<StackPanel  HorizontalAlignment="Stretch" VerticalAlignment="Stretch">-->
+                    
+                    <ContentControl Content="{Binding MyWindowsFormsHost}"/>
+
+                </DockPanel>
+            </StackPanel>
+        </StackPanel>
+    </DockPanel>
+</local:BaseCore>
+
+

@@ -1,0 +1,112 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.CRMBar.UcCRMBarAgentProfileView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    Width="175">
+
+    <StackPanel Background="{Binding wAgentColor}" DataContext="{Binding AgentProfile}">
+        <StackPanel.Resources>
+            <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="3" />
+                <Setter Property="Padding" Value="0.1" />
+                <Setter Property="Margin" Value="2,0" />
+            </Style>
+        </StackPanel.Resources>
+        <StackPanel Orientation="Horizontal">
+            <Grid>
+                <Grid.ColumnDefinitions>
+
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="55" />
+                    <ColumnDefinition Width="45" />
+                    <ColumnDefinition Width="45" />
+
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="0,2"
+                    Style="{StaticResource TextStyle_CRMBarNormalLabel}"
+                    Text="{x:Static lang:Lang.global_txtAgent}" />
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,1,0,0"
+                        FontSize="9"
+                        Foreground="#436a93"
+                        Text="{x:Static lang:Lang.txtRelationAc}" />
+                    <TextBlock
+                        Margin="1,1,0,0"
+                        FontSize="9"
+                        Foreground="#436a93"
+                        Text="{Binding wRelationAcCount}" />
+                </StackPanel>
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    HorizontalAlignment="Left">
+                    <!--<Border Visibility="{Binding wIsDirectCreditAcc, Converter={StaticResource ShowMatchedUnitStrConverter},ConverterParameter='Y'}" >-->
+                    <Border>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Offset="0" Color="{Binding wAgent_identity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.ColorOptions}}" />
+                                <!--<GradientStop Color="#848484" Offset="0.5" />-->
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock
+                            FontSize="10"
+                            Foreground="{Binding wAgent_identity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.ColorOptions}}"
+                            Text="{Binding wAgent_identity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentIdentifyLst.OptionsV2}}" />
+                    </Border>
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="3"
+                    HorizontalAlignment="Left">
+                    <Border>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Offset="0" Color="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsAllColor}}" />
+                                <!--<GradientStop Color="#848484" Offset="0.5" />-->
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock
+                            FontSize="10"
+                            Foreground="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsAllColor}}"
+                            Text="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CRMAgentAccountTypeLst.OptionsAll}}" />
+                        <!--<TextBlock Text="{x:Static lang:Lang.txtIsDirectCreditAcc}" FontSize="11"/>-->
+                    </Border>
+                </StackPanel>
+
+
+            </Grid>
+        </StackPanel>
+
+        <StackPanel>
+            <TextBlock Style="{StaticResource TextStyle_CRMBarDataSize2}" Text="{Binding wAgentCode_Display}" />
+            <StackPanel Orientation="Horizontal">
+                <TextBlock
+                    FontWeight="Normal"
+                    Style="{StaticResource TextStyle_CRMBarDataSize2}"
+                    Text="{Binding wCName}" />
+                <TextBlock
+                    Style="{StaticResource TextStyle_CRMBarDataSize2}"
+                    Text="{Binding wNickName, StringFormat=' ({0})'}"
+                    Visibility="{Binding wNickName, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=HideEmptyOrNullStr}" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+
+</local:BaseCore>

@@ -1,0 +1,40 @@
+CREATE TABLE [dbo].[eBookingPrivatePlane]
+(
+[RowID] [bigint] NOT NULL,
+[wBookingRid] [bigint] NOT NULL,
+[wPlaneModel] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wSupplier] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wHotelRid] [bigint] NULL,
+[wTravelAgencyRid] [bigint] NULL,
+[wSeatNo] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wOrderNo] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wIsSmoking] [char] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wServiceLang] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wHasWifi] [char] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wNoOfServiceStaff] [int] NOT NULL,
+[wExpAmt] [numeric] (18, 4) NOT NULL,
+[wTotalAmt] [numeric] (18, 4) NOT NULL,
+[wPaymentMethod] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wReceiptNo] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingPrivatePlane_wReceiptNo] DEFAULT (''),
+[wCurrCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wExtraFee] [numeric] (18, 4) NOT NULL,
+[wConfirmPassengerNo] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wChangeOrderCount] [int] NOT NULL,
+[wBookingNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wCancelDt] [datetime2] NOT NULL,
+[wCancelReason] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingPrivatePlane_wStatus_1] DEFAULT ('A'),
+[wCrtDt] [datetime2] NOT NULL,
+[wCrtBy] [bigint] NOT NULL,
+[wUpdDt] [datetime2] NOT NULL,
+[wUpdBy] [bigint] NOT NULL,
+[wBookingType] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wBookingStatus] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingPrivatePlane_wStatus] DEFAULT ('P'),
+[wTotalCost] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eBookingPrivatePlane_wTotalCost] DEFAULT ('0'),
+[wIsUseBlackCard] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingPrivatePlane_wIsUseBlackCard] DEFAULT ('N'),
+[wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingPrivatePlane_wUnqualifiedRid] DEFAULT ((0))
+)
+GO
+ALTER TABLE [dbo].[eBookingPrivatePlane] ADD CONSTRAINT [PK_eBookingPrivatePlane] PRIMARY KEY CLUSTERED  ([RowID])
+GO
