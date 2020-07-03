@@ -871,6 +871,7 @@ namespace RollsMary.Marker.ViewModel {
                     if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL && ParamIn.bMsg.Equals(CreditApplicationConstants.CREDIT_TEMP_APP) && __IsOpenPresetPopUp) {
                         if (creditMainType.Contains("NEW")) {
                             PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo);
+                            __IsOpenPresetPopUp = false;
                         } else {
                             ShowMessage(DialogType.Error, Lang.txtCA_NoCreditTempData);
                         }
