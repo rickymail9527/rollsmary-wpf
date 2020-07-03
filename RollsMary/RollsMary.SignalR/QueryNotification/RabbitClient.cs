@@ -152,7 +152,7 @@ namespace RollsMary.SignalR.QueryNotification {
 
                     // Setup consumer.
                     var _rabbitConsumer = new RabbitConsumer(__mqConnection, _rabbitMQQueue);
-                    _rabbitConsumer.OnRabbitMessageReceived += OnRabbitMessageReceived;
+                    _rabbitConsumer.OnRabbitMessageReceived += (sender, rabbitMessage) => OnRabbitMessageReceived(rabbitMessage);
                     __rabbitConsumers.Add(_rabbitConsumer);
 
                     // Write log.
@@ -169,7 +169,7 @@ namespace RollsMary.SignalR.QueryNotification {
             }
         }
 
-        private void OnRabbitMessageReceived(object sender, RabbitConsumer.RabbitMessage rabbitMessage) {
+        private void OnRabbitMessageReceived(RabbitConsumer.RabbitMessage rabbitMessage) {
             var _queryName = rabbitMessage.RoutingKey;    // Query name is used as routing key.
 
             Utils.LogInfo(LogManager.GetCurrentClassLogger(), $" [x] Received '{_queryName}':'{rabbitMessage.Message}'").Log();
