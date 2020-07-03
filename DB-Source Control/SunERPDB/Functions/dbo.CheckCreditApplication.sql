@@ -131,12 +131,12 @@ BEGIN
 		BEGIN
 			IF (SELECT COUNT(1) FROM dbo.CreditApplicationDtl WHERE RefRID = @pRowID AND RecStatus = 'A' AND MainType != 'EXTEND') = 0
 			BEGIN
-				IF @pNewAppliedAmt IS NOT NULL OR @pNewCurrCode IS NOT NULL
+				IF @pNewAppliedAmt IS NOT NULL
 				BEGIN
 					INSERT INTO
 						@sResult
 					VALUES
-						(220, 'For only EXTEND mainType, please do not provide applied amount and currency code. Otherwise, please provide a positive applied amount and a valid currency code.')
+						(220, 'For only EXTEND mainType, please do not provide applied amount. Otherwise, please provide a positive applied amount.')
 					RETURN
 				END
 			END
