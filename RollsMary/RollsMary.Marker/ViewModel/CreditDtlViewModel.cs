@@ -641,20 +641,20 @@ namespace RollsMary.Marker.ViewModel {
                 switch (pRecord.SubType) {
                     case "CIOU":
                     case "IOU":
-                        CreditTranData.wCreditCapitalAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                        CreditTranData.wCreditCapitalAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
                         isCreditApplicationSelected = pRecord.SubType == "CIOU" ? false : true;
                         break;
                     case "CREDIT":
-                        CreditTranData.wCreditAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                        CreditTranData.wCreditAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
                         break;
                     case "POKER":
-                        CreditTranData.wPokerCreditAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                        CreditTranData.wPokerCreditAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
                         break;
                     case "FOREIGN":
-                        CreditTranData.wCreditAmtForeignDiff = mainType == "REDUCE" ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                        CreditTranData.wCreditAmtForeignDiff = mainType == "REDUCE" ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
                         break;
                     case "OPERATE":
-                        CreditTranData.wCreditAmtYellowDiff = mainType == "REDUCE" ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                        CreditTranData.wCreditAmtYellowDiff = mainType == "REDUCE" ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
                         break;
                 }
                 IsCreditCapitalAmtEnabled = false;

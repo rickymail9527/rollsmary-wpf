@@ -326,15 +326,14 @@ namespace RollsMary.Marker.ViewModel {
                 selectedCreditApplication = pRecord;
                 var splitedList = pRecord.MainType.Split('|');
                 if (splitedList.Length == 1 && splitedList.Contains("EXTEND")) {
-                    CreditTranPresetData.wCreditCapitalAmt = pRecord.AppliedAmt;
                     IsAmtEnable = false;
                 } else if (splitedList.Contains("INCREASE") || splitedList.Contains("REDUCE")) {
                     CreditTranPresetData.wCreditStartDate = DateTime.Today;
-                    creditTranPresetDiff = splitedList.Contains("REDUCE") ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
+                    creditTranPresetDiff = splitedList.Contains("REDUCE") ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
                     CreditTranPresetData.wCreditCapitalAmt = __creditTotalAmt + creditTranPresetDiff;
                     IsAmtEnable = false;
                 } else if (splitedList.Contains("NEW")) {
-                    CreditTranPresetData.wCreditCapitalAmt = pRecord.AppliedAmt;
+                    CreditTranPresetData.wCreditCapitalAmt = pRecord.AppliedAmt.Value;
                     CreditTranPresetData.wCreditStartDate = DateTime.Today;
                 }
 

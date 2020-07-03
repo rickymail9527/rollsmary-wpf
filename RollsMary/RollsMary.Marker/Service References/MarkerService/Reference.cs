@@ -41223,7 +41223,7 @@ namespace RollsMary.Marker.MarkerService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal AppliedAmtField;
+        private System.Nullable<decimal> AppliedAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> CreditExpiryDateField;
@@ -41254,7 +41254,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal AppliedAmt {
+        public System.Nullable<decimal> AppliedAmt {
             get {
                 return this.AppliedAmtField;
             }
