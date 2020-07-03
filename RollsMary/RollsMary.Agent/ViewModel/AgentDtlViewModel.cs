@@ -281,7 +281,6 @@ namespace RollsMary.Agent.ViewModel {
                     if (_stm.SMS_GRP_ACCOUNT == 'T'
                         && _stm.SMS_GRP_AGENTUPD == 'T'
                         && _stm.SMS_GRP_COMMISSION == 'T'
-                        && _stm.SMS_GRP_AGENTUPD == 'T'
                         && _stm.SMS_GRP_BOOKING == 'T'
                         && _stm.SMS_GRP_EXPENSE == 'T' && _stm.SMS_GRP_IOU == 'T'
                         && _stm.SMS_GRP_OTHER == 'T' && _stm.SMS_GRP_PROMO == 'T'
