@@ -7,10 +7,11 @@ CREATE PROCEDURE [spq].[GetCreditControlNotice_ByAgentCodeIn]
 	/*		
 		版面: 聯絡紀錄 - 通報紀錄
 
-		exec spq.GetCreditControlNotice_ByAgentCodeIn '1000010180', 1, 20
+		exec spq.GetCreditControlNotice_ByAgentCodeIn '1000010180', 'CASHLOAN', 1, 999
 
 	*/
 	@pAgentCodeIn			VARCHAR(14),
+	@pRecType				VARCHAR(15), --CREDITCONTROL/CASHLOAN
 	@pPageNum				INT,
 	@pPageSize				INT
 )
@@ -20,6 +21,7 @@ BEGIN
 	
 	DECLARE 	
 	@sAgentCodeIn	    varchar(14) = @pAgentCodeIn,
+	@sRecType			VARCHAR(15) = @pRecType,
 	@sPageSize int = CASE WHEN ISNULL(@pPageSize, 0) = 0 THEN 10 WHEN @pPageSize = -1 THEN 999 ELSE @pPageSize END,
 	@sPageNum INT = CASE WHEN ISNULL(@pPageNum , 0) <= 0 THEN 1 ELSE @pPageNum END;
 	
@@ -46,6 +48,7 @@ BEGIN
 		SupervisorSuggestion	NVARCHAR(1000), -- 部門主管建議
 		SupervisorStatus		CHAR(1), -- 主管審批狀態
 		PresidentSuggestion		NVARCHAR(1000), -- 總裁建議
+		IsEdit					CHAR(1), -- 根據recType 判
 		RecordCount				INT
         
 	);
@@ -72,13 +75,14 @@ BEGIN
 			ccn.ApproverSuggestion,
 			ccn.SupervisorSuggestion,
 			ccn.SupervisorStatus,
-			ccn.PresidentSuggestion
+			ccn.PresidentSuggestion,
+			CASE WHEN ccn.RecType = @sRecType THEN 'Y' ELSE 'N' END AS IsEdit
 		FROM dbo.CreditControlNotice ccn
 		LEFT JOIN RollsMary.dbo.mUsr usr
 			ON ccn.UpdBy = usr.RowID  
 		LEFT JOIN RollsMary.dbo.musr usr2
 			ON ccn.ApprovedBy = usr2.RowID 
-		WHERE @sAgentCodeIn = ccn.AgentCodeIn
+		WHERE ccn.AgentCodeIn = @sAgentCodeIn 
 	), tCount AS (
 		SELECT COUNT(*) AS RecordCount FROM cteCreditControlNotice
 	)
@@ -103,10 +107,11 @@ BEGIN
 			cccn.SupervisorSuggestion,
 			cccn.SupervisorStatus,
 			cccn.PresidentSuggestion,
+			cccn.IsEdit,
 			cnt.RecordCount
 		   
 	FROM cteCreditControlNotice cccn, tCount cnt
-	ORDER BY cccn.NoticeDate DESC, cccn.CrtTimestamp DESC
+	ORDER BY cccn.IsEdit desc,cccn.NoticeDate DESC, cccn.CrtTimestamp DESC
     OFFSET @sPageSize * ( @sPageNum - 1 ) ROWS
 		   FETCH NEXT @sPageSize ROWS ONLY;
 END

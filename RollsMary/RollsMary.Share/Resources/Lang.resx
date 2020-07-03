@@ -33723,7 +33723,7 @@
     <value>點餐設定</value>
   </data>
   <data name="UnCompletedApprovedAgentApplicationTitle" xml:space="preserve">
-    <value>批額</value>
+    <value>批核</value>
   </data>
   <data name="txtCreditApplicationAppliedAmtTitle" xml:space="preserve">
     <value>金額(萬)</value>
@@ -34174,52 +34174,49 @@
   <data name="txtCompIncome" xml:space="preserve">
     <value>公司收入</value>
   </data>
-  <data name="txtContribution_12" xml:space="preserve">
+  <data name="txtContribution_CumulativeWinLoss" xml:space="preserve">
     <value>累計客人上下數</value>
   </data>
-  <data name="txtContribution_13" xml:space="preserve">
+  <data name="txtContribution_CompanyRevenue" xml:space="preserve">
     <value>公司佔成收入</value>
   </data>
-  <data name="txtContribution_14" xml:space="preserve">
+  <data name="txtContribution_GamingLoanPenaltyInterest" xml:space="preserve">
     <value>博彩借貸罰息</value>
   </data>
-  <data name="txtContribution_15" xml:space="preserve">
+  <data name="txtContribution_CashLoanInterest" xml:space="preserve">
     <value>現金借貸利息</value>
   </data>
   <data name="txtCompExpend" xml:space="preserve">
     <value>公司支出</value>
   </data>
-  <data name="txtContribution_1" xml:space="preserve">
+  <data name="txtContribution_CashRebate" xml:space="preserve">
     <value>股息 / 月息 / 現金回贈</value>
   </data>
-  <data name="txtContribution_2" xml:space="preserve">
+  <data name="txtContribution_ShareholderDividends" xml:space="preserve">
     <value>股東分紅</value>
   </data>
-  <data name="txtContribution_3" xml:space="preserve">
+  <data name="txtContribution_Commission" xml:space="preserve">
     <value>佣金</value>
   </data>
-  <data name="txtContribution_4" xml:space="preserve">
-    <value>禮遇</value>
-  </data>
-  <data name="txtContribution_5" xml:space="preserve">
+  <data name="txtContribution_SpecialCommissionDiffIncome" xml:space="preserve">
     <value>特批佣金差收益</value>
   </data>
-  <data name="txtContribution_6" xml:space="preserve">
+  <data name="txtContribution_MakeUpSpecialCommissionDiff" xml:space="preserve">
     <value>補回特批佣金差</value>
   </data>
-  <data name="txtContribution_7" xml:space="preserve">
+  <data name="txtContribution_ExemptionOverduePenalty" xml:space="preserve">
     <value>豁免過期罰息</value>
   </data>
-  <data name="txtContribution_8" xml:space="preserve">
+  <data name="txtContribution_GamblingLoanPrincipalRecovery" xml:space="preserve">
     <value>博彩借貸本金回收不足</value>
   </data>
-  <data name="txtContribution_9" xml:space="preserve">
+  <data name="txtContribution_InsufficientCashLoanPrincipalRecovery" xml:space="preserve">
     <value>現金借貸本金回收不足</value>
   </data>
-  <data name="txtContribution_10" xml:space="preserve">
+  <data name="txtContribution_ProjectLosses" xml:space="preserve">
     <value>資產回收不足 / 項目虧損</value>
   </data>
-  <data name="txtContribution_11" xml:space="preserve">
+  <data name="txtContribution_OtherExemptions" xml:space="preserve">
     <value>其他豁免</value>
   </data>
   <data name="txtVietnam_Contribution" xml:space="preserve">
@@ -34228,52 +34225,52 @@
   <data name="txtAustralia" xml:space="preserve">
     <value>澳洲</value>
   </data>
-	<data name="txtCreditCapital" xml:space="preserve">
+  <data name="txtCreditCapital" xml:space="preserve">
     <value>公U</value>
   </data>
-	<data name="txtCA_POKER" xml:space="preserve">
+  <data name="txtCA_POKER" xml:space="preserve">
     <value>POKER</value>
   </data>
-	<data name="txtCA_FIRST" xml:space="preserve">
+  <data name="txtCA_FIRST" xml:space="preserve">
     <value>首批</value>
   </data>
-	<data name="txtCA_NEW" xml:space="preserve">
+  <data name="txtCA_NEW" xml:space="preserve">
     <value>新增</value>
   </data>
-	<data name="txtCA_INCREASE" xml:space="preserve">
+  <data name="txtCA_INCREASE" xml:space="preserve">
     <value>加額</value>
   </data>
-	<data name="txtCA_REDUCE" xml:space="preserve">
+  <data name="txtCA_REDUCE" xml:space="preserve">
     <value>減額</value>
   </data>
-	<data name="txtCA_EXTEND" xml:space="preserve">
+  <data name="txtCA_EXTEND" xml:space="preserve">
     <value>延期</value>
   </data>
-	<data name="txtCA_NoCreditTempData" xml:space="preserve">
+  <data name="txtCA_NoCreditTempData" xml:space="preserve">
     <value>沒有執行中的臨時額資料，本申請不能繼續處理</value>
   </data>
-    <data name="typeSUNERP_APPROVAL_ACCOUNT_APPL_Core" xml:space="preserve">
+  <data name="typeSUNERP_APPROVAL_ACCOUNT_APPL_Core" xml:space="preserve">
     <value>戶口設定申請</value>
   </data>
-    <data name="typeSUNERP_APPROVAL_CREDIT_LONG_APPL_Core" xml:space="preserve">
+  <data name="typeSUNERP_APPROVAL_CREDIT_LONG_APPL_Core" xml:space="preserve">
     <value>長期額設定申請</value>
   </data>
-    <data name="typeSUNERP_APPROVAL_CREDIT_TEMP_APPL_Core" xml:space="preserve">
+  <data name="typeSUNERP_APPROVAL_CREDIT_TEMP_APPL_Core" xml:space="preserve">
     <value>臨時額設定申請</value>
   </data>
-    <data name="typeSUNERP_APPROVAL_PENALTY_APPL_Core" xml:space="preserve">
+  <data name="typeSUNERP_APPROVAL_PENALTY_APPL_Core" xml:space="preserve">
     <value>利息設定申請</value>
   </data>
-    <data name="typeSUNERP_APPROVAL_SHARE_APPL_Core" xml:space="preserve">
+  <data name="typeSUNERP_APPROVAL_SHARE_APPL_Core" xml:space="preserve">
     <value>股東設定申請</value>
   </data>
-    <data name="typeSUNERP_APPROVAL_POINT_APPL_Core" xml:space="preserve">
+  <data name="typeSUNERP_APPROVAL_POINT_APPL_Core" xml:space="preserve">
     <value>積分設定申請</value>
   </data>
-    <data name="typeSUNERP_APPROVAL_SPEC_COMM_APPL_Core" xml:space="preserve">
+  <data name="typeSUNERP_APPROVAL_SPEC_COMM_APPL_Core" xml:space="preserve">
     <value>特定佣金申請</value>
   </data>
-    <data name="typeSUNERP_APPROVAL_RETURN_COMM_APPL_Core" xml:space="preserve">
+  <data name="typeSUNERP_APPROVAL_RETURN_COMM_APPL_Core" xml:space="preserve">
     <value>補回佣金申請</value>
   </data>
   <data name="txtCreditApplicationMainType" xml:space="preserve">
@@ -34282,10 +34279,10 @@
   <data name="wHoldYearMth" xml:space="preserve">
     <value>相關月份</value>
   </data>
-	<data name="typeSUNERP_APPROVAL_SHOWDEPTBTN_Core" xml:space="preserve">
+  <data name="typeSUNERP_APPROVAL_SHOWDEPTBTN_Core" xml:space="preserve">
     <value>顯示部門處理按鍵</value>
   </data>
-	<data name="action_SHOWDEPTBTN_type" xml:space="preserve">
+  <data name="action_SHOWDEPTBTN_type" xml:space="preserve">
     <value>顯示部門處理按鍵</value>
   </data>
   <data name="global_txtCash_CH_Penalty" xml:space="preserve">
@@ -34300,19 +34297,46 @@
   <data name="type_SMS_GRP_AGENTUPD" xml:space="preserve">
     <value>戶口修改</value>
   </data>
-	<data name="txtMDAgentLossRecover" xml:space="preserve">
+  <data name="txtMDAgentLossRecover" xml:space="preserve">
     <value>MD戶口復甦報表</value>
   </data>
-	<data name="txtAgentActive" xml:space="preserve">
+  <data name="txtAgentActive" xml:space="preserve">
     <value>活躍</value>
   </data>
-	<data name="txtAgentInactive" xml:space="preserve">
+  <data name="txtAgentInactive" xml:space="preserve">
     <value>不活躍</value>
   </data>
-	<data name="txtAgentAccountType" xml:space="preserve">
+  <data name="txtAgentAccountType" xml:space="preserve">
     <value>會籍身份</value>
   </data>
-	<data name="typeMDAGENTLOSSRECOVER_Report" xml:space="preserve">
+  <data name="typeMDAGENTLOSSRECOVER_Report" xml:space="preserve">
     <value>MD戶口復甦報表</value>
+  </data>
+  <data name="txtContribution_Value" xml:space="preserve">
+    <value>貢獻值</value>
+  </data>
+  <data name="txtContribution_SpecialAppropriation" xml:space="preserve">
+    <value>特批收益</value>
+  </data>
+  <data name="txtContribution_Earnings" xml:space="preserve">
+    <value>達標收益</value>
+  </data>
+  <data name="txtContribution_NonStandardLoss" xml:space="preserve">
+    <value>不達標虧損</value>
+  </data>
+  <data name="txtContribution_AccountIncome" xml:space="preserve">
+    <value>戶口收益</value>
+  </data>
+  <data name="txtContribution_Courtesy" xml:space="preserve">
+    <value>禮遇</value>
+  </data>
+  <data name="txtContribution_OtherArrears" xml:space="preserve">
+    <value>其他拖欠/虧損</value>
+  </data>
+  <data name="txtContribution_GroupRevenue" xml:space="preserve">
+    <value>集團收益</value>
+  </data>
+  <data name="txtContribution_Winloss" xml:space="preserve">
+    <value>上下數</value>
   </data>
 </root>
