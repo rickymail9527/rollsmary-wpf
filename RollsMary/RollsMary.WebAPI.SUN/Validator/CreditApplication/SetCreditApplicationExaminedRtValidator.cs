@@ -33,7 +33,6 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
         }
 
         private bool CheckCurrCodeValid(string pCurrCode) {
-
             return pCurrCode == null || currCodeList.Any(opt => opt.Key.Equals(pCurrCode));
         }
 

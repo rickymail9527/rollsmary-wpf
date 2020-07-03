@@ -30,14 +30,14 @@ CREATE PROCEDURE [apiSet].[SUN_SetCreditControlNotice]
 							"ApproverSuggestion":"",
 							"SupervisorSuggestion":"",
 							"SupervisorStatus":"A",
-							"PresidentSuggestion":"",
+							"PresidentSuggestion":"testing",
 							"RecordState":"I"}]',      
                            @pBaseJson = N'{"TestMode":0,"NonceToken":""}',                 -- nvarchar(max)
                            @pMainCompNo = 80,             -- int
 						   @pIsReturnRID = 'Y',
                            @pErrCode = @pErrCode OUTPUT, -- int
                            @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-		select * from dbo.CreditControlNotice
+		select * from dbo.CreditControlNotice 
 
 	*/
 	@pBaseJson		NVARCHAR(MAX),
@@ -122,6 +122,7 @@ BEGIN
 			SupervisorSuggestion NVARCHAR(1000),
 			SupervisorStatus CHAR(1),
 			PresidentSuggestion NVARCHAR(1000),
+			RecType VARCHAR(15),
 			RecordState VARCHAR(1)
 		)
 
@@ -142,7 +143,7 @@ BEGIN
 			NoticeTitle,
 			ApproverSuggestion,
 			SupervisorSuggestion,
-			SupervisorStatus,
+			SupervisorStatus,		
 			PresidentSuggestion,
 			RecordState
 		)
@@ -218,42 +219,46 @@ BEGIN
 		                                    SupervisorSuggestion ,
 		                                    SupervisorStatus ,
 		                                    PresidentSuggestion ,
+											RecType,
 		                                    RecordState )
 		SELECT 
-               RowID ,
-               CompNo ,
-               CageCodeIn ,
-               CrtTimestamp ,
-               AgentCodeIn ,
-               NoticeGrp ,
-               Notice ,
-               NoticeDate ,
-               ApprovalRemark ,
+               vdssccn.RowID ,
+               vdssccn.CompNo ,
+               vdssccn.CageCodeIn ,
+               vdssccn.CrtTimestamp ,
+               vdssccn.AgentCodeIn ,
+               vdssccn.NoticeGrp ,
+               vdssccn.Notice ,
+               vdssccn.NoticeDate ,
+               vdssccn.ApprovalRemark ,
 			   'P',
-               ApprovedBy ,
-               UpdBy ,
-               UpdDT ,
-               NoticeTitle ,
-               ApproverSuggestion ,
-               SupervisorSuggestion ,
-               SupervisorStatus ,
-               PresidentSuggestion ,
-               RecordState FROM @vDataSet_SUN_SetCreditControlNotice
+               vdssccn.ApprovedBy ,
+               vdssccn.UpdBy ,
+               vdssccn.UpdDT ,
+               vdssccn.NoticeTitle ,
+               vdssccn.ApproverSuggestion ,
+               vdssccn.SupervisorSuggestion ,
+               vdssccn.SupervisorStatus ,
+               vdssccn.PresidentSuggestion ,
+			   ccn.RecType,
+               vdssccn.RecordState FROM @vDataSet_SUN_SetCreditControlNotice vdssccn
+			   INNER JOIN dbo.CreditControlNotice AS ccn
+			   ON vdssccn.RowID = ccn.RowID
 
 		UPDATE #sCreditControlNotice 
 		SET ApprovalStatus = SupervisorStatus
 		FROM #sCreditControlNotice
 		WHERE NoticeTitle IN (
-		'DISCONNECTACC'
-		,'NOSOLUTIONACC'
-		,'APPOINTFAILACC'
-		,'ASSETACC'
-		,'SOLUTIONFOLLOWUPACC'
-		,'SOLUTIONPROCRASTACC'
-		,'DEPTSOLUTIONFOLLOWUPACC'
-		,'PRESSOLUTIONFOLLOWUPACC'
-		,'LITIGATEACC'
-		,'ATTENTIONACC'
+			'DISCONNECTACC'
+			,'NOSOLUTIONACC'
+			,'APPOINTFAILACC'
+			,'ASSETACC'
+			,'SOLUTIONFOLLOWUPACC'
+			,'SOLUTIONPROCRASTACC'
+			,'DEPTSOLUTIONFOLLOWUPACC'
+			,'PRESSOLUTIONFOLLOWUPACC'
+			,'LITIGATEACC'
+			,'ATTENTIONACC'
 		)
 
 	
@@ -319,7 +324,9 @@ BEGIN
 		'AGGRAVATEFAILACC',
 		'DEPTSOLUTIONFAILACC',
 		'PRESFAILACC',
-		'PRESAGGRAVATEFAILACC')	
+		'PRESAGGRAVATEFAILACC',
+		'ATTTOPRESSOLUTIONFOLLOWUP',
+		'FAILGRPTOBADDEBT')	
 
 
 
@@ -348,6 +355,7 @@ BEGIN
             SupervisorSuggestion ,
             SupervisorStatus ,
             PresidentSuggestion ,
+			RecType,
             RecordState FROM #sCreditControlNotice		 
 			FOR JSON PATH, INCLUDE_NULL_VALUES, WITHOUT_ARRAY_WRAPPER )
 

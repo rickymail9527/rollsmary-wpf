@@ -596,7 +596,7 @@ BEGIN
 		pt.RollTranNo AS wRollTranNo,
 		pts.SeatID AS wSeatID,
 		1 AS wCustCount,
-		(CASE WHEN ptc.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptc.CustType = 'CUST' THEN c.CustName WHEN ptc.CustType  ='TELBCUST' THEN mcust.wTelbCustomerID ELSE ptc.CustName END) AS CustName,
+		(CASE WHEN ptc.CustType IN ('OWNER','AUTH','BOSS') THEN ma.wCName WHEN ptc.CustType = 'CUST' THEN c.CustName WHEN ptc.CustType  ='TELBCUST' THEN mcust.wTelbCustomerID ELSE ptc.CustName END) AS wCustName,
 		substring(convert(varchar(10), c.BirthDate, 112),5,4) AS wBCName,--客人生日 0212
 		ISNULL(rt.wShowType, '') AS wShowType,
 		ISNULL(pt.PlayType, '') AS wPlayType,
