@@ -3,12 +3,11 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetPreferenceCust]	
-	@pCompNo			INT,
+	 @pCompNo			INT,
 	@pCageCodeIn		VARCHAR(14),
 	@pCustType			NVARCHAR(10) = '',
 	@pAgentCodeIn		VARCHAR(14) = '',
 	@pReferRID		BIGINT = 0
-
 AS
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
@@ -66,6 +65,25 @@ BEGIN
 	)
 
 	IF (@pCustType <> 'CUST') BEGIN
+
+		;WITH cteDocument AS (
+				SELECT  ROW_NUMBER() OVER (PARTITION BY  wRefRID,ed.wRefTable 	ORDER BY ed.wUpdDt DESC ) AS RowNum,
+						ed.wFileData,
+						wRefRID,
+						wRefTable,
+						wType,
+						wCategory,
+						wStatus,
+						wSizeType					  
+			  FROM  RollsMary_Doc.dbo.eDocument ed
+				WHERE
+				 ed.wRefTable = 'mAgent'
+				AND ed.wType = 'PHOTO'
+				AND ed.wCategory = 'AGENT'
+				AND ed.wStatus = 'A'
+				AND ed.wSizeType = 'M'		
+			
+		)
 		INSERT INTO #sCustList
 		(
 		    ReferRID,
@@ -107,13 +125,14 @@ BEGIN
 		FROM RollsMary.dbo.mAgent ma
 		LEFT JOIN RollsMary.dbo.mAgentLang mal
 			ON mal.wLangCode = ma.wLang1
-		LEFT JOIN RollsMary_Doc.dbo.eDocument ed
+		LEFT JOIN cteDocument ed
 			ON ma.RowID = ed.wRefRID
 			AND ed.wRefTable = 'mAgent'
 			AND ed.wType = 'PHOTO'
 			AND ed.wCategory = 'AGENT'
 			AND ed.wStatus = 'A'
-			AND ed.wSizeType = 'S'
+			AND ed.wSizeType = 'M'
+			AND ed.RowNum=1
 		WHERE 
 			ma.wUpLvlAgentCodeIn = @pAgentCodeIn
 			AND ma.wType = 'AUTH'
