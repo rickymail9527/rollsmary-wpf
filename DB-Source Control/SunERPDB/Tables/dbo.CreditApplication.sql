@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[CreditApplication]
 [CreditType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__CreditApp__Credi__7EC5C78E] DEFAULT (''),
 [CreditExpiryDate] [date] NULL,
 [AppliedAmt] [numeric] (18, 4) NULL,
-[CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [AppliedReason] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__CreditApp__Appli__7FB9EBC7] DEFAULT (''),
 [ExaminedReason] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [ExaminedDt] [datetime2] NULL,
