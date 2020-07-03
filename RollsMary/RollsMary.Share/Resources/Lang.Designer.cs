@@ -6748,6 +6748,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未指定客人.
+        /// </summary>
+        public static string global_msgNotSpecifiyCust {
+            get {
+                return ResourceManager.GetString("global_msgNotSpecifiyCust", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 營運結算已刪除.
         /// </summary>
         public static string global_msgOperateSettleDeleted {
@@ -28227,33 +28236,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 股息 / 月息 / 現金回贈.
-        /// </summary>
-        public static string txtContribution_1 {
-            get {
-                return ResourceManager.GetString("txtContribution_1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 資產回收不足 / 項目虧損.
-        /// </summary>
-        public static string txtContribution_10 {
-            get {
-                return ResourceManager.GetString("txtContribution_10", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 現金借貸本金回收不足.
-        /// </summary>
-        public static string txtContribution_9 {
-            get {
-                return ResourceManager.GetString("txtContribution_9", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 戶口收益.
         /// </summary>
         public static string txtContribution_AccountIncome {
@@ -28268,6 +28250,15 @@ namespace RollsMary.Share.Resources {
         public static string txtContribution_CashLoanInterest {
             get {
                 return ResourceManager.GetString("txtContribution_CashLoanInterest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股息 / 月息 / 現金回贈.
+        /// </summary>
+        public static string txtContribution_CashRebate {
+            get {
+                return ResourceManager.GetString("txtContribution_CashRebate", resourceCulture);
             }
         }
         
@@ -28353,6 +28344,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 現金借貸本金回收不足.
+        /// </summary>
+        public static string txtContribution_InsufficientCashLoanPrincipalRecovery {
+            get {
+                return ResourceManager.GetString("txtContribution_InsufficientCashLoanPrincipalRecovery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 補回特批佣金差.
         /// </summary>
         public static string txtContribution_MakeUpSpecialCommissionDiff {
@@ -28385,6 +28385,15 @@ namespace RollsMary.Share.Resources {
         public static string txtContribution_OtherExemptions {
             get {
                 return ResourceManager.GetString("txtContribution_OtherExemptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 資產回收不足 / 項目虧損.
+        /// </summary>
+        public static string txtContribution_ProjectLosses {
+            get {
+                return ResourceManager.GetString("txtContribution_ProjectLosses", resourceCulture);
             }
         }
         
@@ -74348,6 +74357,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 喜好調查表V2.
+        /// </summary>
+        public static string typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE {
+            get {
+                return ResourceManager.GetString("typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 票務管理.
         /// </summary>
         public static string typeCRMBOOKING_Core {
@@ -85150,7 +85168,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 批額.
+        ///   Looks up a localized string similar to 批核.
         /// </summary>
         public static string UnCompletedApprovedAgentApplicationTitle {
             get {

@@ -146,19 +146,19 @@ BEGIN
 		-- Get現有Label
 
 			-- 黑名單
-		INSERT INTO #CurrLabelList
-		(
-		    AgentCodeIn,
-		    LabelCode,
-			LabelCount
-		)
-		SELECT 
-			saed.AgentCodeIn,
-			'BLACKLIST',
-			-1
-		FROM #sAgentExtData saed
-		WHERE 
-			saed.CreditBlackList = 'Y'
+		--INSERT INTO #CurrLabelList
+		--(
+		--    AgentCodeIn,
+		--    LabelCode,
+		--	LabelCount
+		--)
+		--SELECT 
+		--	saed.AgentCodeIn,
+		--	'BLACKLIST',
+		--	-1
+		--FROM #sAgentExtData saed
+		--WHERE 
+		--	saed.CreditBlackList = 'Y'
 
 		
 		

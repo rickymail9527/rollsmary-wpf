@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetRptAgentAccTypeGInternalCond](
+CREATE  PROCEDURE [spq].[GetRptAgentAccTypeGInternalCond](
 	/*版面:報表--MD報表->尊悅卡（內部條件）報表 
 	  2019-11-18,OP#34955,Create SP
 	  2020-01-14,OP#36389 [新會籍] 尊悅卡內部條件報表優化
@@ -12,6 +12,8 @@ CREATE PROCEDURE [spq].[GetRptAgentAccTypeGInternalCond](
 	  2020-04-27,OP#36389 修改A數和B數計算, 判斷“當月下水達標”條件
 	  2020-05-08_15:43:04 改爲從dbo.PitTranRoll取上下數， 因爲PitTranCapital是記錄入場離場的本金， 這個月有入場， 未離場， 不應該只拿本月的本金，就說是他這個月的上下數。
 	  2020-07-01_18:51:52 上下數有重複Data Group by  wCompNo, 只取Top 1 wCageCodeIn
+	  2020-07-02_15:48:05 上下數改爲跟查數易的一致 SUNERP.spq.GetCustWinLossTranList, 即每個PitTranRID，每個PitDate，只取最新的一條PitTranRoll上下數
+
 	  EXEC spq.GetRptAgentAccTypeGInternalCond '','','2016','04'
 	*/
 	@pAgentCodeIn VARCHAR(14) ,
@@ -134,6 +136,23 @@ BEGIN
 		Select RowID, wAgentCodeIn, wTranNo, wShowType FROM RollsMary.arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y' AND wProgramCentreRID IS NULL
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wShowType FROM RollsMary.dbo.eRollTran WITH (nolock) WHERE  wProgramCentreRID IS NULL   --2020-02-05 OP#36675,轉碼排除 program下水(wProgramCentreRID 不為空)
+	),
+	--2020-07-02_15:48:05 上下數改爲跟查數易的一致 SUNERP.spq.GetCustWinLossTranList, 即每個PitTranRID，每個PitDate，只取最新的一條PitTranRoll上下數
+	ctePitTranRoll AS (
+		SELECT pt.AgentCodeIn, pt.RowID, ptr.PitYear, ptr.PitMonth, --ptr.RecType, 
+				ROW_NUMBER() OVER(PARTITION BY ptr.PitTranRID, ptr.PitDate ORDER BY ptr.CrtTimestamp DESC) AS RowNum, 
+			(ptr.WinLoss * pt.FxRate) AS WinLoss, 
+	       IIF(cart.wShowType IN( '', 'BX', 'E' ) OR (cart.wShowType = 'BE' AND tttab.AdmissionID IS NOT NULL),'A','B') AS ShowType
+		FROM RollsMary.dbo.mAgent ma WITH(NOLOCK)
+		INNER JOIN SUNERP.dbo.PitTran pt WITH(NOLOCK) ON pt.AgentCodeIn = ma.wAgentCodeIn
+		INNER JOIN SUNERP.dbo.PitTranRoll ptr WITH(NOLOCK) ON ptr.PitTranRID = pt.RowID
+		--INNER JOIN #sYearMonthList yml ON yml.wYearMth = ptr.PitYear + ptr.PitMonth
+		INNER JOIN cteAllRollTran cart ON cart.wTranNo = pt.RollTranNo
+		LEFT JOIN #TempTelebetTranAPlayBEX tttab ON tttab.AdmissionID = pt.AdmissionID
+		WHERE LEFT(ma.wAccountType,1) = 'G'
+				AND pt.RecStatus <>  'D'
+				AND ptr.PitYear = @sCurYear AND  ptr.PitMonth = @sCurMonth
+
 	)
 	INSERT INTO #TempPitTranRoll
 	(
@@ -145,21 +164,13 @@ BEGIN
 	    WinLoss,
 		PlayType
 	)
-	SELECT pt.AgentCodeIn, pt.RowID, ptc.PitYear, ptc.PitMonth, --ptc.RecType, 
-			SUM(ptc.WinLoss * pt.FxRate) AS WinLoss, 
-	       IIF(cart.wShowType IN( '', 'BX', 'E' ) OR (cart.wShowType = 'BE' AND tttab.AdmissionID IS NOT NULL),'A','B')
-	FROM RollsMary.dbo.mAgent ma WITH(NOLOCK)
-	INNER JOIN SUNERP.dbo.PitTran pt WITH(NOLOCK) ON pt.AgentCodeIn = ma.wAgentCodeIn
-	INNER JOIN SUNERP.dbo.PitTranRoll ptc WITH(NOLOCK) ON ptc.PitTranRID = pt.RowID
-	--INNER JOIN #sYearMonthList yml ON yml.wYearMth = ptc.PitYear + ptc.PitMonth
-	INNER JOIN cteAllRollTran cart ON cart.wTranNo = pt.RollTranNo
-	LEFT JOIN #TempTelebetTranAPlayBEX tttab ON tttab.AdmissionID = pt.AdmissionID
-	WHERE LEFT(ma.wAccountType,1) = 'G'
-	      AND ptc.RecStatus = 'A' 
-		  AND pt.RecStatus <>  'D'
-		  AND ptc.PitYear = @sCurYear AND  ptc.PitMonth = @sCurMonth
-	GROUP BY pt.AgentCodeIn, pt.RowID, ptc.PitYear, ptc.PitMonth, --ptc.RecType,
-	IIF(cart.wShowType IN( '', 'BX', 'E' ) OR (cart.wShowType = 'BE' AND tttab.AdmissionID IS NOT NULL),'A','B')
+	SELECT pr.AgentCodeIn, pr.RowID, pr.PitYear, pr.PitMonth, --ptc.RecType, 
+			SUM(pr.WinLoss) AS WinLoss, 
+	       pr.ShowType
+	FROM ctePitTranRoll pr
+	WHERE pr.RowNum = 1
+	GROUP BY pr.AgentCodeIn, pr.RowID, pr.PitYear, pr.PitMonth, --ptc.RecType,
+	     pr.ShowType;
 	
 	INSERT INTO #sAgentForeignTran(
 		wAgentCodeIn,
