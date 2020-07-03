@@ -341,7 +341,17 @@ namespace RollsMary.Marker.ViewModel {
                     ShowMessage(DialogType.Error, Lang.txtCreditApplicationTempExpiryDateNullMsg);
                     IsEndDateEnable = true;
                 } else {
-                    CreditTranPresetData.wCreditEndDate = pRecord.CreditExpiryDate.Value;
+                    if (pRecord.CreditExpiryDate.Value < CreditTranPresetData.wCreditEndDate) {
+                        if ((splitedList.Contains("INCREASE") || splitedList.Contains("REDUCE")) && splitedList.Contains("EXTEND")) {
+                            CreditTranPresetData.wCreditCapitalAmt = __creditTotalAmt;
+                        }
+                        ShowMessage(DialogType.Error, Lang.txtCreditApplicationWrongEndDate);
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                        Set_CommandEnable(CommandLst.DelCommand, false);
+                    } else {
+                        CreditTranPresetData.wCreditEndDate = pRecord.CreditExpiryDate.Value;
+                    }
+
                     IsEndDateEnable = false;
                 }
                 IsCreditApplicationAutoFieldsEnabled = false;

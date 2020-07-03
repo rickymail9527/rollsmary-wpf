@@ -22,7 +22,7 @@ namespace RollsMary.Data.DataContext.MarkerContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
 	public partial class MarkerDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -31,6 +31,12 @@ namespace RollsMary.Data.DataContext.MarkerContext
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
+		
+		public MarkerDataContext() : 
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
 		
 		public MarkerDataContext(string connection) : 
 				base(connection, mappingSource)
@@ -765,13 +771,6 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pRefNo);
 			return ((ISingleResult<GetIOUTran_ByRowIDResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditApplicationList")]
-		public ISingleResult<GetCreditApplicationListResult> GetCreditApplicationList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSubRecType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatusKeys, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsCompleted)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pSubRecType, pRecStatusKeys, pIsCompleted);
-			return ((ISingleResult<GetCreditApplicationListResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -44364,140 +44363,6 @@ namespace RollsMary.Data.DataContext.MarkerContext
 				if ((this._wHoldYearMth != value))
 				{
 					this._wHoldYearMth = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetCreditApplicationListResult
-	{
-		
-		private long _RowID;
-		
-		private string _RefNo;
-		
-		private string _MainType;
-		
-		private string _MainTypeString;
-		
-		private string _SubType;
-		
-		private System.Nullable<System.DateTime> _CreditExpiryDate;
-		
-		private System.Nullable<decimal> _AppliedAmt;
-		
-		public GetCreditApplicationListResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string RefNo
-		{
-			get
-			{
-				return this._RefNo;
-			}
-			set
-			{
-				if ((this._RefNo != value))
-				{
-					this._RefNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MainType", DbType="VarChar(MAX)")]
-		public string MainType
-		{
-			get
-			{
-				return this._MainType;
-			}
-			set
-			{
-				if ((this._MainType != value))
-				{
-					this._MainType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MainTypeString", DbType="NVarChar(MAX)")]
-		public string MainTypeString
-		{
-			get
-			{
-				return this._MainTypeString;
-			}
-			set
-			{
-				if ((this._MainTypeString != value))
-				{
-					this._MainTypeString = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string SubType
-		{
-			get
-			{
-				return this._SubType;
-			}
-			set
-			{
-				if ((this._SubType != value))
-				{
-					this._SubType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditExpiryDate", DbType="Date")]
-		public System.Nullable<System.DateTime> CreditExpiryDate
-		{
-			get
-			{
-				return this._CreditExpiryDate;
-			}
-			set
-			{
-				if ((this._CreditExpiryDate != value))
-				{
-					this._CreditExpiryDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedAmt", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> AppliedAmt
-		{
-			get
-			{
-				return this._AppliedAmt;
-			}
-			set
-			{
-				if ((this._AppliedAmt != value))
-				{
-					this._AppliedAmt = value;
 				}
 			}
 		}
