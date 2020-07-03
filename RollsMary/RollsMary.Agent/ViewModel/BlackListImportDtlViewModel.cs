@@ -404,18 +404,34 @@ namespace RollsMary.Agent.ViewModel {
                                 break;
                             }
                             BlackListImportDataModel item = new BlackListImportDataModel();
-                            item.BlackListType = _ws.Cells["A" + i.ToString()].Value == null ? "" : (string)Share.Global.OptionLst.BlackListTypeOptionLst.Options.Where(x => x.Title == _ws.Cells["A" + i.ToString()].Value.ToString()).Select(x => x.Key).FirstOrDefault();
-                            item.BlackListCompNo = _ws.Cells["B" + i.ToString()].Value == null ? 0 : int.Parse(Share.Global.OptionLst.CompanyLst.OptionsAll.Where(x => x.Title == _ws.Cells["B" + i.ToString()].Value.ToString()).Select(x => x.Key).FirstOrDefault());
+                            item.BlackListTypeName = _ws.Cells["A" + i.ToString()].Value == null ? "" : _ws.Cells["A" + i.ToString()].Value.ToString();
+                            item.BlackListCompName = _ws.Cells["B" + i.ToString()].Value == null ? "" : _ws.Cells["B" + i.ToString()].Value.ToString();
                             item.BlackListName = _ws.Cells["C" + i.ToString()].Value == null ? "" : _ws.Cells["C" + i.ToString()].Value.ToString();
                             item.BlackListTransliterate = _ws.Cells["D" + i.ToString()].Value == null ? "" : _ws.Cells["D" + i.ToString()].Value.ToString();
-                            if (_ws.Cells["E" + i.ToString()].Value == null) {
-                                item.BirthDate = null;
-                            } else {
-                                item.BirthDate = DateTime.Parse(_ws.Cells["E" + i.ToString()].Value.ToString());
-                            }
+                            try {
+                                if (_ws.Cells["E" + i.ToString()].Value != null) {
+                                    item.BirthDateStr = DateTime.Parse(_ws.Cells["E" + i.ToString()].Value.ToString()).ToShortDateString();
+                                } else {
+                                    item.BirthDateStr = "";
+                                }
+                            } catch {
+
+                                item.BirthDateStr = _ws.Cells["E" + i.ToString()].Value == null ? "" : _ws.Cells["E" + i.ToString()].Value.ToString();
+                            }                         
+                           
                             item.IDTypeName = _ws.Cells["F" + i.ToString()].Value == null ? "" : _ws.Cells["F" + i.ToString()].Value.ToString();
                             item.IDNo = _ws.Cells["G" + i.ToString()].Value == null ? "" : _ws.Cells["G" + i.ToString()].Value.ToString();
-                            item.ProhibitEndDate = DateTime.Parse(_ws.Cells["H" + i.ToString()].Value == null ? ConstantString.STR_VALID_DATE_PERMANENT : _ws.Cells["H" + i.ToString()].Value.ToString());
+
+                            try {
+                                if (_ws.Cells["H" + i.ToString()].Value != null) {
+                                    item.ProhibitEndDateStr = DateTime.Parse(_ws.Cells["H" + i.ToString()].Value.ToString()).ToShortDateString();
+                                } else {
+                                    item.ProhibitEndDateStr = "";
+                                }
+                            } catch  {
+                                item.ProhibitEndDateStr = _ws.Cells["H" + i.ToString()].Value == null ? "" : _ws.Cells["H" + i.ToString()].Value.ToString();
+                            }
+                
                             item.Remark = _ws.Cells["I" + i.ToString()].Value == null ? "" : _ws.Cells["I" + i.ToString()].Value.ToString();
 
                             IsVaild = CheckBlackListImportData(item);
@@ -446,7 +462,7 @@ namespace RollsMary.Agent.ViewModel {
             if (ImportData.BlackListName == "" && ImportData.BlackListTransliterate == "" && ImportData.IDNo == "") {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListNameOrTransliterateOrIDNo);
                 return false;
-            } else if (ImportData.BlackListType == "") {
+            } else if (ImportData.BlackListTypeName == "") {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListType);
                 return false;
             } else {
