@@ -248,7 +248,6 @@ namespace RollsMary.Marker.ViewModel {
                         __creditTotalAmt = CreditTranPresetData.wCreditCapitalAmt;
                         __creditExpiryDate = CreditTranPresetData.wCreditEndDate;
 
-                        this.SetControlEnable(CreditTranPresetData.wStatus);
                         if (!String.IsNullOrWhiteSpace(CreditTranPresetData.wURemark)) {
                             foreach (var item in CreditTranPresetURemarkOptList) {
                                 if (!String.IsNullOrWhiteSpace(item.Key)) {
@@ -267,10 +266,11 @@ namespace RollsMary.Marker.ViewModel {
                     CreditTranPresetData.wCreditEndDate = DateTime.Now;
                     CreditTranPresetData.wStatus = 'P';
                     CreditTranPresetData.wURemark = "";
-                    this.SetControlEnable(CreditTranPresetData.wStatus);
+
                 }
 
                 UcAgentCodeVM.wAgentCodeIn = CreditTranPresetData.wAgentCodeIn;
+                this.SetControlEnable(CreditTranPresetData.wStatus);
 
             } finally {
                 IsBusy = false;
