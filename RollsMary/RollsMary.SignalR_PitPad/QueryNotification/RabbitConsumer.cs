@@ -88,10 +88,24 @@ namespace RollsMary.SignalR_PitPad.QueryNotification {
             var _routingKey = ea.RoutingKey;
 
             DoInDisposeLock(() => {
-                OnRabbitMessageReceived?.Invoke(this, new RabbitMessage(_routingKey, _message));
+                var _isSuccess = false;
+                var _rabbitMessage = new RabbitMessage(_routingKey, _message);
+                try {
+                    OnRabbitMessageReceived?.Invoke(this, _rabbitMessage);
+                    _isSuccess = true;
+                }
+                catch {
+                    // ignored
+                }
 
+                // Manually ack the message.
                 if (!__rabbitMQQueue.AutoAck) {
-                    __mqChannel.BasicAck(deliveryTag: ea.DeliveryTag, multiple: false);
+                    if (_isSuccess) {
+                        __mqChannel.BasicAck(deliveryTag: ea.DeliveryTag, multiple: false);
+                    }
+                    else {
+                        __mqChannel.BasicNack(deliveryTag: ea.DeliveryTag, multiple: false, requeue: __rabbitMQQueue.RequeueOnFailure);
+                    }
                 }
             });
         }
