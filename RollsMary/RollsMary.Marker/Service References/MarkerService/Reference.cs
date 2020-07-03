@@ -41215,7 +41215,8 @@ namespace RollsMary.Marker.MarkerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditApplicationListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.MarkerContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditApplicationListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.MarkerC" +
+        "ontext")]
     [System.SerializableAttribute()]
     public partial class GetCreditApplicationListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -41223,7 +41224,7 @@ namespace RollsMary.Marker.MarkerService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal AppliedAmtField;
+        private System.Nullable<decimal> AppliedAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> CreditExpiryDateField;
@@ -41254,7 +41255,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal AppliedAmt {
+        public System.Nullable<decimal> AppliedAmt {
             get {
                 return this.AppliedAmtField;
             }

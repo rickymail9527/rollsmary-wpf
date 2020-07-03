@@ -1,6 +1,6 @@
-﻿using RollsMary.Data.DataContext.MarkerContext;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Runtime.Serialization;
+using RollsMary.Data.DataContext.SUNERP.MarkerContext;
 
 namespace RollsMary.Wcf.ResponseModels.Marker {
     [DataContract]
