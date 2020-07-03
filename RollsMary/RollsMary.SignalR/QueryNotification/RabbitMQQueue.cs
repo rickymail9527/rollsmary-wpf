@@ -12,6 +12,7 @@ namespace RollsMary.SignalR.QueryNotification {
         public string BindingKey { get; private set; } = "";
         public int PrefetchCount { get; private set; }
         public bool AutoAck { get; private set; }
+        public bool RequeueOnFailure { get; private set; }
 
         // ******************************************************************************** //
 
