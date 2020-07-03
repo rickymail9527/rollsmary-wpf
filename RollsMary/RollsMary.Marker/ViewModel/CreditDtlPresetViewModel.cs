@@ -200,6 +200,8 @@ namespace RollsMary.Marker.ViewModel {
                 var splitedList = selectedCreditApplication.MainType.Split('|');
                 if (splitedList.Contains("REDUCE") || splitedList.Contains("INCREASE")) {
                     SaveEditAmtExtendDate('U');
+                } else {
+                    SaveData(__PageType == ActionType.INSERT ? 'I' : 'U');
                 }
             } else {
                 SaveData(__PageType == ActionType.INSERT ? 'I' : 'U');
