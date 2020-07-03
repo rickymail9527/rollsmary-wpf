@@ -16,6 +16,8 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using static RollsMary.Share.Global.Constants.AgentApplication;
+using static RollsMary.Share.Global.Constants.Department;
 
 namespace RollsMary.Marker.ViewModel {
     public class CreditDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -66,13 +68,27 @@ namespace RollsMary.Marker.ViewModel {
                         __IsOpenPresetPopUp = true;
                     }
                     if (ParamIn.bType == "NOTIFICATION") {
+                        List<SubRecType> selectedSubRecTypes;
+                        if (LoginInfo.wDept.Equals(DeptCode.CAGE.ToString()) && (SysInfo.mSysTable?.Any(r => CAGE_COMP_NO_SYS_ITEM_CODE.Equals(r.wItemCode) && LoginInfo.wCompNo == r.wCompNo && r.wValue.Equals("Y")) ?? false)) {
+                            selectedSubRecTypes = VALID_CAGE_SUB_REC_TYPE_LIST;
+                        } else if (LoginInfo.wDept.Equals(DeptCode.MEMBER.ToString())) {
+                            selectedSubRecTypes = VALID_MEMBER_SUB_REC_TYPE_LIST;
+                        } else if (LoginInfo.wDept.Equals(DeptCode.CENTRALCREDIT.ToString())) {
+                            selectedSubRecTypes = VALID_CENTRALCREDIT_SUB_REC_TYPE_LIST;
+                        } else if (LoginInfo.wDept.Equals(DeptCode.ACCOUNT.ToString())) {
+                            selectedSubRecTypes = VALID_ACCOUNT_SUB_REC_TYPE_LIST;
+                        } else {
+                            selectedSubRecTypes = new List<SubRecType>();
+                        }
                         _filter = new ApprovalFilterModel {
                             recStatusKeys = new List<string> { AgentApplicationStatus.APPROVED.ToString(), AgentApplicationStatus.DEPTFELLOW.ToString() },
-                            actionType = "NOTIFICATION"
+                            actionCode = "NOTIFICATION",
+                            subRecTypes = selectedSubRecTypes.Select(r => r.ToString()).ToList()
+
                         };
                     } else if (ParamIn.bType == "NONE") {
                         _filter = new ApprovalFilterModel {
-                            actionType = "NONE"
+                            actionCode = "NONE"
                         };
                     }
                 }
@@ -815,6 +831,7 @@ namespace RollsMary.Marker.ViewModel {
 
         private async void LoadCreditTranTmp(string pAgentCodeIn, string pCurrCode) {
             IsCreditTranTmpGridBusy = true;
+            var creditMainType = ParamIn.bCreditMainType;
             try {
                 GetCreditTranPresetByAgentCodeInRt _rt = new GetCreditTranPresetByAgentCodeInRt();
                 _rt.pAgentCodeIn = pAgentCodeIn;
@@ -828,7 +845,6 @@ namespace RollsMary.Marker.ViewModel {
                 if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
                     CreditTranPresetList = new ObservableCollection<GetCreditTranPresetByAgentCodeInResult>(_rp.wLst);
                     if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL && ParamIn.bMsg.Equals(CreditApplicationConstants.CREDIT_TEMP_APP) && __IsOpenPresetPopUp) {
-                        var creditMainType = ParamIn.bCreditMainType;
                         if (!creditMainType.Contains("NEW")) {
                             var pRecord = CreditTranPresetList.Where(s => s.wStatus == 'A').FirstOrDefault();
                             if (pRecord != null) {
@@ -851,6 +867,13 @@ namespace RollsMary.Marker.ViewModel {
                 } else {
                     if (CreditTranPresetList != null) {
                         CreditTranPresetList.Clear();
+                    }
+                    if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL && ParamIn.bMsg.Equals(CreditApplicationConstants.CREDIT_TEMP_APP) && __IsOpenPresetPopUp) {
+                        if (creditMainType.Contains("NEW")) {
+                            PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo);
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.txtCA_NoCreditTempData);
+                        }
                     }
                 }
             } finally {
