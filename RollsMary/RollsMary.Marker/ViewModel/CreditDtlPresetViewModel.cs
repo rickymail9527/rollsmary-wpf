@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marker.MarkerService;
@@ -27,7 +29,8 @@ namespace RollsMary.Marker.ViewModel {
         private string __CurrCode;
         private string __AgentCodeIn;
         private long __RefRID;
-        private string __creditMainType;
+        private decimal __creditTotalAmt;
+        private DateTime __creditExpiryDate;
 
         #endregion private properties
 
@@ -58,9 +61,11 @@ namespace RollsMary.Marker.ViewModel {
                 }
             }
             //            Set_CommandEnable(CommandLst.DelCommand, __PageType == ActionType.EDIT);
-            LoadData();
-            if (!string.IsNullOrEmpty(__AgentCodeIn))
-                LoadApprovedCreditApplications(__AgentCodeIn);
+            LoadData().ContinueWith(t => {
+                if (!string.IsNullOrEmpty(__AgentCodeIn))
+                    LoadApprovedCreditApplications(__AgentCodeIn);
+            });
+
             base.Preload();
         }
 
@@ -158,6 +163,14 @@ namespace RollsMary.Marker.ViewModel {
                 return __SelectCreditApplicationCommand;
             }
         }
+
+        private Visibility __isShowCATable;
+        public Visibility IsShowCATable {
+            get { return __isShowCATable; }
+            set {
+                Set(() => IsShowCATable, ref __isShowCATable, value);
+            }
+        }
         #endregion
 
         #region Function        
@@ -183,8 +196,11 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         public override void Run_SaveCommand() {
-            if (selectedCreditApplication.MainType.Contains("REDUCE") || selectedCreditApplication.MainType.Contains("INCREASE")) {
-                SaveEditAmtExtendDate('U');
+            if (selectedCreditApplication is object) {
+                var splitedList = selectedCreditApplication.MainType.Split('|');
+                if (splitedList.Contains("REDUCE") || splitedList.Contains("INCREASE")) {
+                    SaveEditAmtExtendDate('U');
+                }
             } else {
                 SaveData(__PageType == ActionType.INSERT ? 'I' : 'U');
             }
@@ -217,7 +233,7 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
-        private async void LoadData() {
+        private async Task LoadData() {
             IsBusy = true;
             try {
                 foreach (var item in CreditTranPresetURemarkOptList) {
@@ -229,6 +245,8 @@ namespace RollsMary.Marker.ViewModel {
                     GetCreditTranPresetByRowIDRp _rp = await __repository.GetCreditTranPresetByRowID(_rt);
                     if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
                         CreditTranPresetData = _rp.wLst.FirstOrDefault();
+                        __creditTotalAmt = CreditTranPresetData.wCreditCapitalAmt;
+                        __creditExpiryDate = CreditTranPresetData.wCreditEndDate;
 
                         if (!String.IsNullOrWhiteSpace(CreditTranPresetData.wURemark)) {
                             foreach (var item in CreditTranPresetURemarkOptList) {
@@ -237,6 +255,8 @@ namespace RollsMary.Marker.ViewModel {
                                 }
                             }
                         }
+                        IsShowCATable = CreditTranPresetData.wStatus.Equals('P') ? Visibility.Hidden : Visibility.Visible;
+
                     }
                 } else {
                     CreditTranPresetData = new GetCreditTranPresetByRowIDResult();
@@ -246,10 +266,12 @@ namespace RollsMary.Marker.ViewModel {
                     CreditTranPresetData.wCreditEndDate = DateTime.Now;
                     CreditTranPresetData.wStatus = 'P';
                     CreditTranPresetData.wURemark = "";
+
                 }
 
                 UcAgentCodeVM.wAgentCodeIn = CreditTranPresetData.wAgentCodeIn;
                 this.SetControlEnable(CreditTranPresetData.wStatus);
+
             } finally {
                 IsBusy = false;
                 //Set_CommandEnable(CommandLst.DelCommand, (CreditTranPresetData.wStatus == 'P' && CreditTranPresetData.RowID != 0));
@@ -293,6 +315,8 @@ namespace RollsMary.Marker.ViewModel {
             if (selectedCreditApplication != null && selectedCreditApplication.RowID == pRecord.RowID) {
                 selectedCreditApplication = null;
                 IsCreditApplicationAutoFieldsEnabled = true;
+                CreditTranPresetData.wCreditCapitalAmt = __creditTotalAmt;
+                CreditTranPresetData.wCreditEndDate = __creditExpiryDate;
                 if (CreditTranPresetData.wStatus == 'P')
                     IsStartDateEnable = true;
                 IsEndDateEnable = true;
@@ -303,10 +327,11 @@ namespace RollsMary.Marker.ViewModel {
                 var splitedList = pRecord.MainType.Split('|');
                 if (splitedList.Length == 1 && splitedList.Contains("EXTEND")) {
                     CreditTranPresetData.wCreditCapitalAmt = pRecord.AppliedAmt;
+                    IsAmtEnable = false;
                 } else if (splitedList.Contains("INCREASE") || splitedList.Contains("REDUCE")) {
                     CreditTranPresetData.wCreditStartDate = DateTime.Today;
                     creditTranPresetDiff = splitedList.Contains("REDUCE") ? pRecord.AppliedAmt * -1 : pRecord.AppliedAmt;
-                    CreditTranPresetData.wCreditCapitalAmt = CreditTranPresetData.wCreditCapitalAmt + creditTranPresetDiff;
+                    CreditTranPresetData.wCreditCapitalAmt = __creditTotalAmt + creditTranPresetDiff;
                     IsAmtEnable = false;
                 } else if (splitedList.Contains("NEW")) {
                     CreditTranPresetData.wCreditCapitalAmt = pRecord.AppliedAmt;
