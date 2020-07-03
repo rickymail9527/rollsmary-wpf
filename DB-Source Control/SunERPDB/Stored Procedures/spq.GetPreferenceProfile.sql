@@ -5,21 +5,13 @@ GO
 
 CREATE PROCEDURE [spq].[GetPreferenceProfile]
 (	
-		@pDeptCode  VARCHAR(20)='',
-		@pSysPage VARCHAR(30)='',
-		@pRefRID BIGINT='1000044076',
+		@pDeptCode  VARCHAR(20)='CRM',
+		@pSysPage VARCHAR(30)='PitPad_CheckIn',
+		@pRefRID BIGINT='2800022902',
 		@pRefTable   VARCHAR(50)   ='mAgent'
 
 )
 AS 
-
-/*
-DECLARE
-	    @pDeptCode  VARCHAR(20)='FRONT',
-		@pSysPage VARCHAR(30)='PitPad_CheckOut',
-		@pRefRID BIGINT='1000044076',
-		@pRefTable   VARCHAR(50)   ='mAgent'
-*/
 
    BEGIN	  
    
@@ -150,7 +142,6 @@ DECLARE
 		LEFT JOIN ctePageNoList ctepnl ON ctepnl.RowID=ccn.RowID 
 		WHERE (cteel.RowID IS NOT NULL OR ISNULL(@pSysPage,'')='')
 		
-
 		
 		;WITH ctePreferenceSceneTranGroupParentLst  AS (
 			  SELECT DISTINCT parent.RowID AS PreferenceSettingRID
@@ -175,13 +166,13 @@ DECLARE
 			   pcn2.HeaderPreferenceCName,
 			   pcn2.HeaderPreferenceType,
 			   CASE WHEN   pt.IsOther ='Y' THEN pcn2.CNameWithoutHeaderName else  pcn.CNameWithoutHeaderName END    AS  ParentPreferenceName,			
-			   CASE WHEN   pt.IsOther ='Y' THEN pt.RecValue ELSE CASE WHEN ps.PreferenceType ='SYSTEM' THEN   ps.CName + ' '+pt.RecValue  ELSE  ps.CName END END + CASE WHEN ISNULL(pt.Remark,'')!='' THEN ' Remark: '+pt.Remark ELSE '' END AS PreferenceName,
+			   CASE WHEN   pt.IsOther ='Y' THEN pt.RecValue ELSE CASE WHEN ps.PreferenceType ='SYSTEM' THEN   ps.CName + ' '+pt.RecValue  ELSE  ps.CName END END + CASE WHEN ISNULL(pt.Remark,'')!='' THEN ' ('+pt.Remark+')' ELSE '' END AS PreferenceName,
                ps.PreferenceType,
                CASE WHEN  ps.PreferenceType ='SYSTEM' THEN '' ELSE pt.IsLike END IsLike,		
                pt.IsOther,
                pt.Remark,
                pt.SysPage,
-			   '' IsMust,
+			   'N' IsMust,
 			   ps.PreferenceCd,
 			   CASE WHEN   pt.IsOther ='Y' THEN pt.PreferenceRID else   pcn.RowID  END  AS ParentSettingRID,
 			   CASE WHEN   pt.IsOther ='Y' THEN ps.PreferenceCd else   ps.ParentCd  END     ParentCd,
@@ -215,9 +206,11 @@ DECLARE
 			   0 AS   UpdBy,
 			   ''  as  UpdDT
 		 FROM cteIsMustList cteiml
+		 LEFT JOIN dbo.PreferenceTran pt ON pt.PreferenceRID=cteiml.PreferenceSettingRID AND pt.RefTable=@pRefTable AND pt.RefRid=@pRefRID AND pt.RecStatus='A'
 		 LEFT JOIN dbo.PreferenceSetting ps ON ps.RowID=cteiml.PreferenceSettingRID AND ps.RecStatus='A' 
      	 LEFT JOIN #sPreferenceCombineName pcn ON pcn.PreferenceCd=ps.ParentCd		
 		 LEFT JOIN #sPreferenceCombineName pcn2 ON pcn2.RowID=cteiml.PreferenceSettingRID	
+		 WHERE pt.RowID IS NULL
 	-- WHERE ps.PreferenceType='CUSTOM' 		 
 	) 
 	SELECT cteResult.PreferenceSettingRID,
@@ -244,9 +237,7 @@ DECLARE
 	FROM cteResult
 		
 	
-
-			
-
+	
 
 	    ;WITH cteAgentInfoResult AS (
 			SELECT pt.PreferenceRID AS PreferenceSettingRID,
@@ -416,7 +407,8 @@ DECLARE
 		 INNER JOIN #tmpDistinctPreferenceSceneSettingTree ctedpsst ON ctedpsst.PreferenceSettingRID = cte.PreferenceSettingRID
 		 LEFT JOIN cteLastUpdatedBy ctelub ON ctelub.ParentSettingRID=cte.PreferenceSettingRID AND ctelub.IsLike = cte.IsLike AND ctelub.RowNum=1	
 		 LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=ctelub.UpdBy
-			 UNION ALL
+		 UNION ALL
+		 --Handle 推上一層
 		 SELECT	 cte.PreferenceSettingRID,
 					  cte.HeaderPreferenceRID,
 					  cte.SeqNo,
@@ -436,6 +428,7 @@ DECLARE
 		  LEFT JOIN cteLastUpdatedBy ctelub ON ctelub.ParentSettingRID=cte.PreferenceSettingRID AND ctelub.IsLike = cte.IsLike AND ctelub.RowNum=1	
 		  LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=ctelub.UpdBy	  
 		  UNION ALL
+		  --系統計算
 			 SELECT cte.PreferenceSettingRID,
 				   cte.HeaderPreferenceRID,		   
 				   ps.SeqNo,
@@ -458,6 +451,7 @@ DECLARE
 			 LEFT JOIN cteSystemLastUpdatedBy ctelub ON ctelub.ParentSettingRID=cte.PreferenceSettingRID AND ctelub.RowNum=1	
 			 LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID=ctelub.UpdBy
 	 		 UNION ALL
+			 --個人資料
 				 SELECT cte.PreferenceSettingRID,
 				   cte.HeaderPreferenceRID,		   
 				   ps.SeqNo,
