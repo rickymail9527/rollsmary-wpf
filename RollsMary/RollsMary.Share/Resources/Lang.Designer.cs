@@ -83474,6 +83474,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 豁免借貸單.
+        /// </summary>
+        public static string typeSUNERP_CREDITIOUEXCLUDE_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_CREDITIOUEXCLUDE_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 點餐設定.
         /// </summary>
         public static string typeSUNERP_FoodCategorySetting_Core {
@@ -83571,7 +83580,7 @@ namespace RollsMary.Share.Resources {
                 return ResourceManager.GetString("typeSUNERP_PREFERENCESETTING_CORE", resourceCulture);
             }
         }
-        
+
         /// <summary>
         ///   Looks up a localized string similar to 單場單次管理.
         /// </summary>
