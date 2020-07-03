@@ -86,10 +86,14 @@ SET NOCOUNT ON
 	INSERT INTO
 		@sSelectedTypeMapping
 	SELECT 
-		RecType, ApproverGroupType 
+		m.ParentCode, m.RecCode 
 	FROM 
-		[dbo].[fnGetAgentApplicationTypeMapping]() m
+		dbo.LookUpItem m
 	WHERE
+		RecType = 'APPROVER_TYPE_AGA_GRP_TYPE'
+	AND
+		m.RecStatus = 'A'
+	AND
 		EXISTS(
 			SELECT 
 				1 
@@ -104,7 +108,7 @@ SET NOCOUNT ON
 			AND
 				(@sSubRecTypes = '' OR EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = subRecType.RecCode))
 			AND
-				recType.RecCode = m.RecType)
+				recType.RecCode = m.ParentCode)
 
 	;WITH cteResult AS (
 		SELECT
@@ -160,7 +164,7 @@ SET NOCOUNT ON
 		ON map.ApproverGroupType = approver.GroupType
 		LEFT JOIN
 			dbo.LookUpItem subRecType
-		ON subRecType.RecType = 'AGENT_APP_SUB_REC_TYPE' AND subRecType.RecStatus = 'A' AND aga.SubRecType = subRecType.RecCode
+		ON subRecType.RecType = 'AGENT_APPLICATION_SUB_REC_TYPE' AND subRecType.RecStatus = 'A' AND aga.SubRecType = subRecType.RecCode
 		LEFT JOIN
 			[RollsMary].[dbo].[mUsr] u
 		ON aga.CreatedBy = u.RowID

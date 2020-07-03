@@ -9,8 +9,8 @@ CREATE TABLE [dbo].[CreditApplication]
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__CreditApp__RecSt__7DD1A355] DEFAULT (''),
 [CreditType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__CreditApp__Credi__7EC5C78E] DEFAULT (''),
 [CreditExpiryDate] [date] NULL,
-[AppliedAmt] [numeric] (18, 4) NOT NULL,
-[CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[AppliedAmt] [numeric] (18, 4) NULL,
+[CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [AppliedReason] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__CreditApp__Appli__7FB9EBC7] DEFAULT (''),
 [ExaminedReason] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [ExaminedDt] [datetime2] NULL,
@@ -22,7 +22,8 @@ CREATE TABLE [dbo].[CreditApplication]
 [CageRemark] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [CageBy] [bigint] NULL,
 [CageDt] [datetime2] NULL,
-[NoticeGrp] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+[NoticeGrp] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[EffectiveDate] [date] NULL
 )
 GO
 ALTER TABLE [dbo].[CreditApplication] ADD CONSTRAINT [PK__CreditAp__FFEE7451D5BF8952] PRIMARY KEY CLUSTERED  ([RowID])

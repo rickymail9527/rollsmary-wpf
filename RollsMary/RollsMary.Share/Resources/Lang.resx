@@ -34345,4 +34345,7 @@
   <data name="txtContribution_Winloss" xml:space="preserve">
     <value>上下數</value>
   </data>
+	<data name="txtCreditApplicationWrongEndDate" xml:space="preserve">
+    <value>新結束日期不能前於舊結束日期，請取消申請</value>
+  </data>
 </root>
