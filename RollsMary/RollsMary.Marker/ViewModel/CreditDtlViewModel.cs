@@ -66,7 +66,6 @@ namespace RollsMary.Marker.ViewModel {
                     LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
                     if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
                         __IsOpenPresetPopUp = true;
-                        IsNotCentralCredit = false;
                     }
                     if (ParamIn.bType == "NOTIFICATION") {
                         List<SubRecType> selectedSubRecTypes;
@@ -622,11 +621,12 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         private void SelectCreditApplication(GetCreditApplicationListResult pRecord) {
-            if (isCreditApplicationSelected) {
-                var ciouOpt = CreditTranURemarkOptList.Where(r => r.Key.Equals("CIOU")).FirstOrDefault();
-                ciouOpt.IsSelected = false;
-                isCreditApplicationSelected = false;
-            }
+            var ciouOpt = CreditTranURemarkOptList.Where(r => r.Key.Equals("CIOU")).FirstOrDefault();
+            var pauseOpt = CreditTranURemarkOptList.Where(r => r.Key.Equals("PAUSE")).FirstOrDefault();
+            ciouOpt.IsSelected = false;
+            pauseOpt.IsSelected = false;
+            isCreditApplicationSelected = false;
+
             CreditTranData.wCreditCapitalAmtDiff = 0;
             CreditTranData.wCreditAmtDiff = 0;
             CreditTranData.wPokerCreditAmtDiff = 0;
@@ -635,7 +635,6 @@ namespace RollsMary.Marker.ViewModel {
             CreditTranData.wCashLoanAmtDiff = 0;
             CreditTranData.wMasterCasinoCreditAmtDiff = 0;
             CreditTranData.wExtGrpCreditAmtDiff = 0;
-            CreditTranData.wShareDate = null;
 
             if (selectedCreditApplication != null)
                 selectedCreditApplication.IsSelected = false;
@@ -672,7 +671,6 @@ namespace RollsMary.Marker.ViewModel {
                 IsCreditCapitalAmtEnabled = false;
 
                 if (!isCreditApplicationSelected) {
-                    var ciouOpt = CreditTranURemarkOptList.Where(r => r.Key.Equals("CIOU")).FirstOrDefault();
                     ciouOpt.IsSelected = true;
                     isCreditApplicationSelected = true;
                 }
