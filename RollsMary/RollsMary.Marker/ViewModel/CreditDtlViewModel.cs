@@ -66,6 +66,7 @@ namespace RollsMary.Marker.ViewModel {
                     LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
                     if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
                         __IsOpenPresetPopUp = true;
+                        IsNotCentralCredit = false;
                     }
                     if (ParamIn.bType == "NOTIFICATION") {
                         List<SubRecType> selectedSubRecTypes;
