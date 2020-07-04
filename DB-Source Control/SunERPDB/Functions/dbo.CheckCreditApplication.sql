@@ -129,16 +129,21 @@ BEGIN
 		END
 		ELSE IF @pActionType = 'U'
 		BEGIN
-			IF (SELECT COUNT(1) FROM dbo.CreditApplicationDtl WHERE RefRID = @pRowID AND RecStatus = 'A' AND MainType != 'EXTEND') = 0
+			IF @pNewAppliedAmt IS NOT NULL AND (SELECT COUNT(1) FROM dbo.CreditApplicationDtl WHERE RefRID = @pRowID AND RecStatus = 'A' AND MainType != 'EXTEND') = 0
 			BEGIN
-				IF @pNewAppliedAmt IS NOT NULL
-				BEGIN
-					INSERT INTO
-						@sResult
-					VALUES
-						(220, 'For only EXTEND mainType, please do not provide applied amount. Otherwise, please provide a positive applied amount.')
-					RETURN
-				END
+				INSERT INTO
+					@sResult
+				VALUES
+					(220, 'For only EXTEND mainType, please do not provide applied amount. Otherwise, please provide a positive applied amount.')
+				RETURN
+			END
+			ELSE IF @pNewCreditExpiryDate IS NOT NULL AND (SELECT COUNT(1) FROM dbo.CreditApplicationDtl WHERE RefRID = @pRowID AND RecStatus = 'A' AND MainType NOT IN ('INCREASE', 'REDUCE')) = 0
+			BEGIN
+				INSERT INTO
+					@sResult
+				VALUES
+					(221, 'For only INCREASE and REDUCE mainTypes, please do not provide credit expiry date. Otherwise, please provide a valid credit expiry date.')
+				RETURN
 			END
 			IF @pNewAppliedReason <> @sAppliedReason
 			BEGIN
