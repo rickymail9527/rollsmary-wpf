@@ -295,9 +295,9 @@ namespace RollsMary.Marker.ViewModel {
                 GetCreditApplicationListRp _rp = await __repository.GetCreditApplicationListAsync(_rt);
                 if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
                     CreditApplicationList = new ObservableCollection<GetCreditApplicationListResult>(_rp.wLst);
-                    if (__PageType == ActionType.EDIT)
+                    if (__PageType == ActionType.EDIT || (__PageType == ActionType.INSERT && __Rowid != 0))
                         CreditApplicationList = new ObservableCollection<GetCreditApplicationListResult>(CreditApplicationList.Where(r => !r.MainType.Contains("NEW")));
-                    else if (__PageType == ActionType.INSERT)
+                    else if (__PageType == ActionType.INSERT && __Rowid == 0)
                         CreditApplicationList = new ObservableCollection<GetCreditApplicationListResult>(CreditApplicationList.Where(r => r.MainType.Contains("NEW")));
 
                     if (__RefRID > 0) {
