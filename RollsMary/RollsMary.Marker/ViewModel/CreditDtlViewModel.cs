@@ -476,7 +476,7 @@ namespace RollsMary.Marker.ViewModel {
             }
             if (!string.IsNullOrEmpty(CreditTranData.wAgentCodeIn)) {
                 this.LoadCreditTranTmp(CreditTranData.wAgentCodeIn, CreditTranData.wCurrCode);
-                LoadApprovedCreditApplications(CreditTranData.wAgentCodeIn);
+                LoadApprovedCreditApplications(CreditTranData.wAgentCodeIn, CreditTranData.wCurrCode);
             }
         }
 
@@ -621,6 +621,21 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         private void SelectCreditApplication(GetCreditApplicationListResult pRecord) {
+            if (isCreditApplicationSelected) {
+                var ciouOpt = CreditTranURemarkOptList.Where(r => r.Key.Equals("CIOU")).FirstOrDefault();
+                ciouOpt.IsSelected = false;
+                isCreditApplicationSelected = false;
+            }
+            CreditTranData.wCreditCapitalAmtDiff = 0;
+            CreditTranData.wCreditAmtDiff = 0;
+            CreditTranData.wPokerCreditAmtDiff = 0;
+            CreditTranData.wCreditAmtForeignDiff = 0;
+            CreditTranData.wCreditAmtYellowDiff = 0;
+            CreditTranData.wCashLoanAmtDiff = 0;
+            CreditTranData.wMasterCasinoCreditAmtDiff = 0;
+            CreditTranData.wExtGrpCreditAmtDiff = 0;
+            CreditTranData.wShareDate = null;
+
             if (selectedCreditApplication != null)
                 selectedCreditApplication.IsSelected = false;
             if (selectedCreditApplication != null && selectedCreditApplication.RowID == pRecord.RowID) {
@@ -633,11 +648,7 @@ namespace RollsMary.Marker.ViewModel {
                 __ApplicationRefRID = pRecord.RowID;
                 selectedCreditApplication = pRecord;
                 var mainType = pRecord.MainType;
-                CreditTranData.wCreditCapitalAmtDiff = 0;
-                CreditTranData.wCreditAmtDiff = 0;
-                CreditTranData.wPokerCreditAmtDiff = 0;
-                CreditTranData.wCreditAmtForeignDiff = 0;
-                CreditTranData.wCreditAmtYellowDiff = 0;
+
                 switch (pRecord.SubType) {
                     case "CIOU":
                     case "IOU":
@@ -882,11 +893,12 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
-        private async void LoadApprovedCreditApplications(string pAgentCodeIn) {
+        private async void LoadApprovedCreditApplications(string pAgentCodeIn, string pCurrCode) {
             IsCreditApplicationGridBusy = true;
             try {
                 GetCreditApplicationListRt _rt = new GetCreditApplicationListRt();
                 _rt.pAgentCodeIn = pAgentCodeIn;
+                _rt.pCurrCode = pCurrCode;
                 _rt.pSubRecType = CreditApplicationConstants.CREDIT_LONG_APP;
                 _rt.pRecStatusKeys = new AgentApplicationStatus[] { AgentApplicationStatus.DEPTFELLOW };
                 _rt.pIsCompleted = false;

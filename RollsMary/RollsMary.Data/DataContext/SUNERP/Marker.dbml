@@ -95,6 +95,7 @@
   </Function>
   <Function Name="spq.GetCreditApplicationList" Method="GetCreditApplicationList">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
     <Parameter Name="pSubRecType" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pRecStatusKeys" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pIsCompleted" Type="System.Boolean" DbType="Bit" />

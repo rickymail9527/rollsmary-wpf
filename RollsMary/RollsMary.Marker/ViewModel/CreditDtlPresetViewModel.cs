@@ -63,7 +63,7 @@ namespace RollsMary.Marker.ViewModel {
             //            Set_CommandEnable(CommandLst.DelCommand, __PageType == ActionType.EDIT);
             LoadData().ContinueWith(t => {
                 if (!string.IsNullOrEmpty(__AgentCodeIn))
-                    LoadApprovedCreditApplications(__AgentCodeIn);
+                    LoadApprovedCreditApplications(__AgentCodeIn, __CurrCode);
             });
 
             base.Preload();
@@ -280,11 +280,12 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
-        private async void LoadApprovedCreditApplications(string pAgentCodeIn) {
+        private async void LoadApprovedCreditApplications(string pAgentCodeIn, string pCurrCode) {
             IsCreditApplicationGridBusy = true;
             try {
                 GetCreditApplicationListRt _rt = new GetCreditApplicationListRt();
                 _rt.pAgentCodeIn = pAgentCodeIn;
+                _rt.pCurrCode = pCurrCode;
                 _rt.pSubRecType = CreditApplicationConstants.CREDIT_TEMP_APP;
                 _rt.pRecStatusKeys = new AgentApplicationStatus[] { AgentApplicationStatus.DEPTFELLOW };
                 _rt.pIsCompleted = false;
