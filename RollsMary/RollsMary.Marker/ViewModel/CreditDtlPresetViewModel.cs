@@ -297,6 +297,8 @@ namespace RollsMary.Marker.ViewModel {
                     CreditApplicationList = new ObservableCollection<GetCreditApplicationListResult>(_rp.wLst);
                     if (__PageType == ActionType.EDIT)
                         CreditApplicationList = new ObservableCollection<GetCreditApplicationListResult>(CreditApplicationList.Where(r => !r.MainType.Contains("NEW")));
+                    else if (__PageType == ActionType.INSERT)
+                        CreditApplicationList = new ObservableCollection<GetCreditApplicationListResult>(CreditApplicationList.Where(r => r.MainType.Contains("NEW")));
 
                     if (__RefRID > 0) {
                         var selectedCA = CreditApplicationList.Where(r => r.RowID == __RefRID).FirstOrDefault();
