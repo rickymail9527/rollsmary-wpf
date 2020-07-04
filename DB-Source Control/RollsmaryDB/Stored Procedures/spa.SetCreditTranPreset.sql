@@ -309,6 +309,7 @@ GO
 																	 @pMainCompNo = @sCompNo,             -- int
 																	 @pIndividualJson = @sIndividualJson,       -- nvarchar(max)
 																	 @pDtlJson = NULL,              -- nvarchar(max)
+																	 @pNeedReturnResult = 0,		-- bit true = 1, false = 0
 																	 @pTestMode = 0,               -- int
 																	 @pErrCode = @pErrCode OUTPUT, -- int
 																	 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)

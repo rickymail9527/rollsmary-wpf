@@ -22,7 +22,8 @@ BEGIN
 		@sCreditTranPresetXMLNew    XML,  --TranLog
 		@sCreditTranPresetXMLOrg    XML,  --TranLog
 		@sNow						DATE,
-		@sLoopStart					INT
+		@sLoopStart					INT,
+		@sAgentCodeIn				VARCHAR(14)
 
 	DECLARE @sReturnRowID TABLE (
 	    RowID	BIGINT
@@ -55,10 +56,10 @@ BEGIN
 		IF @sBeginTranCount = 0 BEGIN
 	        	BEGIN TRAN
 	    END
-
+		SELECT @sAgentCodeIn = wAgentCodeIn FROM #sDataSet_SetCreditTranPresetAmountDateExtension
 		-- Delete the latest record in eCreditTranPreset first
 		DECLARE @sDelXML XML, @sDelRowID BIGINT
-		SELECT TOP 1 @sDelRowID = RowID FROM dbo.eCreditTranPreset WHERE wStatus = 'A' ORDER BY wUpdDt DESC
+		SELECT TOP 1 @sDelRowID = RowID FROM dbo.eCreditTranPreset WHERE wStatus = 'A' AND wAgentCodeIn = @sAgentCodeIn ORDER BY wUpdDt DESC
 		IF NOT EXISTS(SELECT @sDelRowID)
 		BEGIN
 			SET @pErrCode = 1;
@@ -70,7 +71,7 @@ BEGIN
 		SET @sDelXML = (
 			SELECT TOP 1 RowID, wCompNo , wAgentCodeIn, wCurrCode, wStatus, wCreditStartDate, wCreditEndDate, 
 			wCreditCapitalAmt, wURemark, wCreditCapitalAmt_Org, wURemark_Org, wRemark, wUpdBy, wUpdDt, wAuthBy 
-			FROM dbo.eCreditTranPreset WHERE wStatus = 'A' ORDER BY wUpdDt DESC
+			FROM dbo.eCreditTranPreset WHERE wStatus = 'A' AND wAgentCodeIn = @sAgentCodeIn  ORDER BY wUpdDt DESC
 			FOR XML RAW('Record'), ROOT ('DataSet')
 		);
 
