@@ -38,7 +38,7 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
 
         private bool CheckCreditExpiryDate(SetCreditApplicationExaminedRt r) {
             bool isLongTerm = r.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP;
-            return (isLongTerm && r.CreditExpiryDate == null) || (!isLongTerm);
+            return (isLongTerm && r.CreditExpiryDate == null) || !isLongTerm;
         }
     }
 }

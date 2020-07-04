@@ -30,7 +30,7 @@ namespace RollsMary.Marker.ViewModel {
         private string __AgentCodeIn;
         private long __RefRID;
         private decimal __creditTotalAmt;
-        private DateTime __creditExpiryDate;
+        private Nullable<DateTime> __creditExpiryDate;
 
         #endregion private properties
 
@@ -63,7 +63,7 @@ namespace RollsMary.Marker.ViewModel {
             //            Set_CommandEnable(CommandLst.DelCommand, __PageType == ActionType.EDIT);
             LoadData().ContinueWith(t => {
                 if (!string.IsNullOrEmpty(__AgentCodeIn))
-                    LoadApprovedCreditApplications(__AgentCodeIn);
+                    LoadApprovedCreditApplications(__AgentCodeIn, __CurrCode);
             });
 
             base.Preload();
@@ -134,7 +134,7 @@ namespace RollsMary.Marker.ViewModel {
 
         private bool _IsAmtEnable = true;
         public bool IsAmtEnable {
-            get { return _IsEndDateEnable; }
+            get { return _IsAmtEnable; }
             set { Set(() => IsAmtEnable, ref _IsAmtEnable, value); }
         }
 
@@ -176,7 +176,7 @@ namespace RollsMary.Marker.ViewModel {
         #region Function        
 
         public override bool Before_SaveCommand() {
-            if (CreditTranPresetData.wCreditStartDate < DateTime.Today && CreditTranPresetData.wStatus == 'P' && __PageType.Equals("I")) {
+            if (CreditTranPresetData.wCreditStartDate < DateTime.Today && CreditTranPresetData.wStatus == 'P' && __PageType.Equals(ActionType.INSERT)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.msgStartDateLargerThenToday, DateTime.Today.ToShortDateString()));
                 return false;
             }
@@ -198,8 +198,8 @@ namespace RollsMary.Marker.ViewModel {
         public override void Run_SaveCommand() {
             if (selectedCreditApplication is object) {
                 var splitedList = selectedCreditApplication.MainType.Split('|');
-                if (splitedList.Contains("REDUCE") || splitedList.Contains("INCREASE")) {
-                    SaveEditAmtExtendDate('U');
+                if ((splitedList.Contains("REDUCE") || splitedList.Contains("INCREASE")) && __Rowid != 0) {
+                    SaveEditAmtExtendDate();
                 } else {
                     SaveData(__PageType == ActionType.INSERT ? 'I' : 'U');
                 }
@@ -280,11 +280,12 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
-        private async void LoadApprovedCreditApplications(string pAgentCodeIn) {
+        private async void LoadApprovedCreditApplications(string pAgentCodeIn, string pCurrCode) {
             IsCreditApplicationGridBusy = true;
             try {
                 GetCreditApplicationListRt _rt = new GetCreditApplicationListRt();
                 _rt.pAgentCodeIn = pAgentCodeIn;
+                _rt.pCurrCode = pCurrCode;
                 _rt.pSubRecType = CreditApplicationConstants.CREDIT_TEMP_APP;
                 _rt.pRecStatusKeys = new AgentApplicationStatus[] { AgentApplicationStatus.DEPTFELLOW };
                 _rt.pIsCompleted = false;
@@ -294,6 +295,11 @@ namespace RollsMary.Marker.ViewModel {
                 GetCreditApplicationListRp _rp = await __repository.GetCreditApplicationListAsync(_rt);
                 if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
                     CreditApplicationList = new ObservableCollection<GetCreditApplicationListResult>(_rp.wLst);
+                    if (__PageType == ActionType.EDIT || (__PageType == ActionType.INSERT && __Rowid != 0))
+                        CreditApplicationList = new ObservableCollection<GetCreditApplicationListResult>(CreditApplicationList.Where(r => !r.MainType.Contains("NEW")));
+                    else if (__PageType == ActionType.INSERT && __Rowid == 0)
+                        CreditApplicationList = new ObservableCollection<GetCreditApplicationListResult>(CreditApplicationList.Where(r => r.MainType.Contains("NEW")));
+
                     if (__RefRID > 0) {
                         var selectedCA = CreditApplicationList.Where(r => r.RowID == __RefRID).FirstOrDefault();
                         if (selectedCA != null) {
@@ -312,24 +318,29 @@ namespace RollsMary.Marker.ViewModel {
 
         private void SelectCreditApplication(GetCreditApplicationListResult pRecord) {
             decimal creditTranPresetDiff = 0;
+
             if (selectedCreditApplication != null)
                 selectedCreditApplication.IsSelected = false;
+            Set_CommandEnable(CommandLst.SaveCommand, true);
+            Set_CommandEnable(CommandLst.DelCommand, true);
+
             if (selectedCreditApplication != null && selectedCreditApplication.RowID == pRecord.RowID) {
                 selectedCreditApplication = null;
                 IsCreditApplicationAutoFieldsEnabled = true;
                 CreditTranPresetData.wCreditCapitalAmt = __creditTotalAmt;
-                CreditTranPresetData.wCreditEndDate = __creditExpiryDate;
+                CreditTranPresetData.wCreditEndDate = __creditExpiryDate ?? DateTime.Today;
+
                 if (CreditTranPresetData.wStatus == 'P')
                     IsStartDateEnable = true;
                 IsEndDateEnable = true;
+                IsAmtEnable = true;
             } else {
                 pRecord.IsSelected = true;
                 __RefRID = pRecord.RowID;
                 selectedCreditApplication = pRecord;
+
                 var splitedList = pRecord.MainType.Split('|');
-                if (splitedList.Length == 1 && splitedList.Contains("EXTEND")) {
-                    IsAmtEnable = false;
-                } else if (splitedList.Contains("INCREASE") || splitedList.Contains("REDUCE")) {
+                if (splitedList.Contains("INCREASE") || splitedList.Contains("REDUCE")) {
                     CreditTranPresetData.wCreditStartDate = DateTime.Today;
                     creditTranPresetDiff = splitedList.Contains("REDUCE") ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
                     CreditTranPresetData.wCreditCapitalAmt = __creditTotalAmt + creditTranPresetDiff;
@@ -337,11 +348,16 @@ namespace RollsMary.Marker.ViewModel {
                 } else if (splitedList.Contains("NEW")) {
                     CreditTranPresetData.wCreditCapitalAmt = pRecord.AppliedAmt.Value;
                     CreditTranPresetData.wCreditStartDate = DateTime.Today;
+                    IsAmtEnable = false;
                 }
 
                 if (pRecord.CreditExpiryDate == null) {
-                    ShowMessage(DialogType.Error, Lang.txtCreditApplicationTempExpiryDateNullMsg);
-                    IsEndDateEnable = true;
+                    if ((splitedList.Contains("INCREASE") || splitedList.Contains("REDUCE"))) {
+                        IsEndDateEnable = false;
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.txtCreditApplicationTempExpiryDateNullMsg);
+                        IsEndDateEnable = true;
+                    }
                 } else {
                     if (pRecord.CreditExpiryDate.Value < CreditTranPresetData.wCreditEndDate) {
                         if ((splitedList.Contains("INCREASE") || splitedList.Contains("REDUCE")) && splitedList.Contains("EXTEND")) {
@@ -350,13 +366,18 @@ namespace RollsMary.Marker.ViewModel {
                         ShowMessage(DialogType.Error, Lang.txtCreditApplicationWrongEndDate);
                         Set_CommandEnable(CommandLst.SaveCommand, false);
                         Set_CommandEnable(CommandLst.DelCommand, false);
+                    } else if (splitedList.Length == 1 && splitedList.Contains("EXTEND")) {
+                        CreditTranPresetData.wCreditEndDate = pRecord.CreditExpiryDate.Value;
+                        IsAmtEnable = false;
                     } else {
                         CreditTranPresetData.wCreditEndDate = pRecord.CreditExpiryDate.Value;
                     }
 
                     IsEndDateEnable = false;
                 }
+
                 IsCreditApplicationAutoFieldsEnabled = false;
+
                 if (IsStartDateEnable)
                     IsStartDateEnable = false;
 
@@ -423,7 +444,8 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
-        private async void SaveEditAmtExtendDate(char actionType) {
+        private async void SaveEditAmtExtendDate() {
+            CreditTranPresetData.RowID = 0;
             CreditTranPresetData.wCompNo = LoginInfo.wCompNo;
             CreditTranPresetData.wUpdBy = base.UpdateUserRid ?? 0;
             CreditTranPresetData.wUpdDt = DateTime.UtcNow.AddHours(8);
@@ -441,7 +463,6 @@ namespace RollsMary.Marker.ViewModel {
 
             SetCreditTranPresetAmtDateExtendRt _rt = new SetCreditTranPresetAmtDateExtendRt();
             _rt.pData = _temp.ToArray();
-            _rt.bActionType = actionType;
             _rt.bMainCompNo = LoginInfo.wCompNo;
 
             IsBusy = true;

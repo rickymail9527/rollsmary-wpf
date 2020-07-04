@@ -65,7 +65,7 @@
                                         x:Name="cbCurrCode"
                                         MinWidth="100"
                                         DisplayMemberPath="Title"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         ItemsSource="{Binding DataContext.CurrCodeResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                         SelectedValue="{Binding DataContext.wCurrCode, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                         SelectedValuePath="Key" />
