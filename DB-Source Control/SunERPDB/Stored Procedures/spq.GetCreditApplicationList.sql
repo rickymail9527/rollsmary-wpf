@@ -5,6 +5,7 @@ GO
 CREATE PROC [spq].[GetCreditApplicationList]
 (   
 	  @pAgentCodeIn VARCHAR(14),
+	  @pCurrCode VARCHAR(3),
 	  @pSubRecType VARCHAR(30),
 	  @pRecStatusKeys VARCHAR(20),
 	  @pIsCompleted BIT
@@ -62,7 +63,6 @@ SET NOCOUNT ON
 		cadtl.SubType,
 		cp.CreditExpiryDate,
 		cp.AppliedAmt
-
 	FROM
 		[dbo].[AgentApplication] aga
 	INNER JOIN
@@ -87,6 +87,8 @@ SET NOCOUNT ON
 		((mlp.RecType = 'CREDIT_APP_LONG_MAIN_TYPE' AND @pSubRecType = 'CREDIT_LONG_APP') OR (mlp.RecType = 'CREDIT_APP_TEMP_MAIN_TYPE' AND @pSubRecType = 'CREDIT_TEMP_APP'))
 	AND
 		(cadtl.RecStatus = 'A')
+	AND 
+		(cp.CurrCode = @pCurrCode)
 	GROUP BY
 		cp.RowID,
 		aga.RefNo,

@@ -18,6 +18,7 @@ CREATE PROC [apiSet].[SUN_SetAgentApplication]
 	  @pMainCompNo INT,
 	  @pIndividualJson NVARCHAR(MAX),
 	  @pDtlJson NVARCHAR(MAX),
+	  @pNeedReturnResult BIT = 1,
 	  @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	  --@pNonceToken VARCHAR(64) ,
       @pErrCode INT = 0 OUTPUT ,
@@ -739,7 +740,10 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
                 COMMIT;
 			END
         END;
-		SELECT @sRowID AS RowID
+		IF @pNeedReturnResult = 1
+		BEGIN
+			SELECT @sRowID AS RowID
+		END
     END TRY
     BEGIN CATCH
         DECLARE @sErrorNum INT,
