@@ -67,7 +67,7 @@ BEGIN
 			FROM dbo.eCreditTranPreset WHERE wStatus = 'A' AND wAgentCodeIn = @sAgentCodeIn AND wCurrCode = @sCurrCode ORDER BY wUpdDt DESC
 			FOR XML RAW('Record'), ROOT ('DataSet')
 		);
-		IF NOT EXISTS(SELECT @sDelXML)
+		IF @sDelXML IS NULL 
 		BEGIN
 			SET @pErrCode = 1;
 			SET @pErrMsg = N'沒有最新的臨時額紀錄，不能繼續操作'
