@@ -5306,8 +5306,10 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                    SetBlackListImportBaseJson _baseJsonModel = new SetBlackListImportBaseJson() {
                         TestMode = pRt.pIsPreview ? "1" : "0",
+                        TotalClearData = pRt.pTotalClearData,
+                        ClearDataMaxDateTime = pRt.pClearDataMaxDateTime,
                         UpdBy = pRt.pUpdBy
                     };
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);

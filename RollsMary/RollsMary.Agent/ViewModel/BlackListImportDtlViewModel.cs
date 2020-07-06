@@ -301,8 +301,17 @@ namespace RollsMary.Agent.ViewModel {
             } else {
                 try {
                     _List = BlackListImportDataList;
+                    DateTime? _maxClearDateTime = null;
+                    if (GetBlackListClearDataPageList != null) {
+                        _maxClearDateTime = GetBlackListClearDataPageList.Max(s => s.CrtTimestamp);
+                    }
+                    int _totalClearData = GetBlackListImportDatalLst_ALL.Select(s=>s.TotalClearData).FirstOrDefault() ?? 0;
                     // GetBlackListImportDatalLst_ALL.ToList().ForEach(q => _List.Add(q.CastWithPropertyNames<BlackListImportDataModel>()));
-                    SetBlackListImportRt _rt = new SetBlackListImportRt() { pIsPreview = false, pUpdBy = base.UpdateUserRid ?? 0, bMainCompNo = LoginInfo.wCompNo, pBlackListImportData = _List.ToArray() };
+                    SetBlackListImportRt _rt = new SetBlackListImportRt() { pIsPreview = false, 
+                                                                 pClearDataMaxDateTime = _maxClearDateTime,
+                                                                 pTotalClearData = _totalClearData,
+                                                                pUpdBy = base.UpdateUserRid ?? 0,
+                                                                bMainCompNo = LoginInfo.wCompNo, pBlackListImportData = _List.ToArray() };
                     SetBlackListImportRp _rp = await _repository.SetBlackListImport(_rt);
                     if (_rp.msg == "OK") {
                         ShowMessage(DialogType.Confirm, Lang.Msg_SaveSuccess);
