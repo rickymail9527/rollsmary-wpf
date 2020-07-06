@@ -11,6 +11,9 @@ namespace RollsMary.Data.RequestModels.Marker {
         public string pAgentCodeIn { get; set; }
 
         [DataMember]
+        public string pCurrCode { get; set; }
+
+        [DataMember]
         public string pSubRecType { get; set; }
 
         [DataMember]

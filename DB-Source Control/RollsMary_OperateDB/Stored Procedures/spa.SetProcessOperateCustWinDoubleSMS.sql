@@ -25,10 +25,13 @@ CREATE PROCEDURE [spa].[SetProcessOperateCustWinDoubleSMS](
 					  <Record wTableName="mCurrencyPeriod" wKey="USD" wValueFirst="7.800000" />
 					  <Record wTableName="mCurrencyPeriod" wKey="VND" wValueFirst="0.000325" />
 					  <Record wTableName="mSysTable" wKey="OPERATE_CUST_WIN_DOUBLE_SMS_GROUPID" wValueFirst="=bw56E" />
+					  <Record wTableName="mSysTable" wKey="SMS_SUNPEOPLE_OPSMAN_TOKEN" wValueFirst="007f6c988553e05a49e129099e969a90" />
 					  <Record wTableName="mSysTable" wKey="SMS_SUNPEOPLE_OPSMAN_URL" wValueFirst="http://api.ops-man.com/api/rtm/message" />
 					</DataSet>'
 
 		EXEC [spa].[SetProcessOperateCustWinDoubleSMS] 'YTA100343', @sXML, @sErrCode OUTPUT, @sErrMsg OUTPUT
+
+		--2020-07-03 修改OPSMAN SUNPEOPLE的Token到mSysTable,因為uat和Live不同
 	*/
 	@pRefNo			VARCHAR(20),
 	@pXML		    XML,
@@ -46,6 +49,7 @@ BEGIN
 			@sAPILogErrMsg				NVARCHAR(2000) ,
 			@sAPILogRtnCode				INT ,
 			@sURL						NVARCHAR(3000),
+			@sToken						NVARCHAR(3000),
 			@sGroupId					NVARCHAR(3000),
 			@sNewLine					CHAR(2) = CHAR(13) + CHAR(10),
 			@sAgentMessage				NVARCHAR(MAX) = '',
@@ -119,6 +123,11 @@ BEGIN
 			FROM #sDataSet_SetProcessOperateCustWinDoubleSMS ds
 			WHERE ds.wTableName = 'mSysTable' AND
 				  ds.wKey = 'SMS_SUNPEOPLE_OPSMAN_URL'
+
+			SELECT @sToken = ds.wValueFirst
+			FROM #sDataSet_SetProcessOperateCustWinDoubleSMS ds
+			WHERE ds.wTableName = 'mSysTable' AND
+				  ds.wKey = 'SMS_SUNPEOPLE_OPSMAN_TOKEN'
 
 			SELECT @sGroupId = ds.wValueFirst
 			FROM #sDataSet_SetProcessOperateCustWinDoubleSMS ds
@@ -231,9 +240,9 @@ BEGIN
 				--						N'"group_id":'
 				--						);
 
-				SET @sPostData = CONCAT('text=',@sContent,'&group_id=',@sGroupId,'&token=3c965f6dc63b54041a5b0ae10e193a87')
+				SET @sPostData = CONCAT('text=',@sContent,'&group_id=',@sGroupId,'&token=', @sToken)
 			
-				IF (ISNULL(@sURL,'') <> '' AND ISNULL(@sGroupId, '') <> '')
+				IF (ISNULL(@sURL,'') <> '' AND ISNULL(@sGroupId, '') <> '' AND ISNULL(@sToken, '') <> '')
 				BEGIN                                           
 					EXEC [spa].[WriteApiLog] @pCompNo = @sMainCompNo, @pApiName = N'OperateCustWinDoubleSMSToOpsMan', @pQueryStr = @sURL, @pPostData = @sPostData, @pTranType = 'O', @pSrc = 'MARY', @pResponse = N'', @pFailCnt = 0, @pReferRID = 0, @pStatus = 'O', @pActionDt = NULL, @pType = 'SYNC', @pRtnCode = @sAPILogRtnCode OUTPUT, @pErrMsg = @sAPILogErrMsg OUTPUT;
 				END;
