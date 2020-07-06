@@ -447,7 +447,7 @@ namespace RollsMary.Agent.ViewModel {
                             item.IDNo = _ws.Cells["G" + i.ToString()].Value == null ? "" : _ws.Cells["G" + i.ToString()].Value.ToString();
 
                             try {
-                                if (_ws.Cells["H" + i.ToString()].Value != null & _ws.Cells["H" + i.ToString()].Value.ToString().Trim()!= "永久"&& _ws.Cells["H" + i.ToString()].Value.ToString().Trim() != "") {
+                                if (_ws.Cells["H" + i.ToString()].Value != null && _ws.Cells["H" + i.ToString()].Value.ToString().Trim()!= "永久"&& _ws.Cells["H" + i.ToString()].Value.ToString().Trim() != "") {
                                     item.ProhibitEndDateStr = DateTime.Parse(_ws.Cells["H" + i.ToString()].Value.ToString()).ToShortDateString();
                                 } else {
                                     item.ProhibitEndDateStr = "";
