@@ -42584,6 +42584,9 @@ namespace RollsMary.Rolling.RollingService {
         private bool IsAccessAgentSummaryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char IsBPlayCompanyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> IsBRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -43066,6 +43069,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.IsAccessAgentSummaryField.Equals(value) != true)) {
                     this.IsAccessAgentSummaryField = value;
                     this.RaisePropertyChanged("IsAccessAgentSummary");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char IsBPlayCompany {
+            get {
+                return this.IsBPlayCompanyField;
+            }
+            set {
+                if ((this.IsBPlayCompanyField.Equals(value) != true)) {
+                    this.IsBPlayCompanyField = value;
+                    this.RaisePropertyChanged("IsBPlayCompany");
                 }
             }
         }
