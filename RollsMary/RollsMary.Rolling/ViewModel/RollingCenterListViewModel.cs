@@ -272,6 +272,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                 GetRollingCenterLstRt _rt = new GetRollingCenterLstRt() {
                     pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn,
+                    pLocation = _spvm.UcCompanyVM.wLocation,
                     pCompNo = _spvm.UcCompanyVM.wCompNo,
                     pRefNo = _spvm.wText1,
                     pRefTranNo = _spvm.wText2,
@@ -382,11 +383,12 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OnExcelReport() {
             string strExtend = string.Empty;
-            strExtend = string.Format("pReport={0}&pAgentCodeIn={1}&pCompNo={2}&pRefNo={3}"
-                                    + "&pRefTranNo={4}&pStartDate={5}&pEndDate={6}"
-                                    + "&pStatus={7}&pShowOutStanding={8}&pCurrCode={9}&pSort={10}"
+            strExtend = string.Format("pReport={0}&pAgentCodeIn={1}&pLocation={2}&pCompNo={3}&pRefNo={4}"
+                                    + "&pRefTranNo={5}&pStartDate={6}&pEndDate={7}"
+                                    + "&pStatus={8}&pShowOutStanding={9}&pCurrCode={10}&pSort={11}"
                                     , "rRollingCenterListReport",
                                     _spvm.UcAgentCodeVM.wAgentCodeIn,
+                                    _spvm.UcCompanyVM.wLocation,
                                     _spvm.UcCompanyVM.wCompNo,
                                     _spvm.wText1,
                                     _spvm.wText2,

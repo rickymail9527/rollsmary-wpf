@@ -1,11 +1,11 @@
-﻿using RollsMary.Data.DataContext.MarkerContext;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Runtime.Serialization;
+using RollsMary.Data.DataContext.MarkerContext;
 
 namespace RollsMary.Wcf.ResponseModels.Marker {
     [DataContract]
-    public class SetCreditTranPresetRp : BaseListRp {
+    public class SetCreditTranPresetAmtDateExtendRp : BaseListRp {
         [DataMember]
-        public List<SetCreditTranPresetResult> wLst { get; set; }
+        public List<SetCreditTranPresetAmtDateExtendResult> wLst { get; set; }
     }
 }

@@ -48,6 +48,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<NewAgentCodeLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListDtlViewModel>();
+                SimpleIoc.Default.Register<BlackListImportLstViewModel>();
                 SimpleIoc.Default.Register<BlackListImportDtlViewModel>();
 
                 SimpleIoc.Default.Register<Popup.PreviewEnlargedImageViewModel>();
@@ -132,6 +133,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<NewAgentCodeLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListDtlViewModel>();
+                SimpleIoc.Default.Register<BlackListImportLstViewModel>();
                 SimpleIoc.Default.Register<BlackListImportDtlViewModel>();
 
                 SimpleIoc.Default.Register<Popup.PreviewEnlargedImageViewModel>();
@@ -394,6 +396,14 @@ namespace RollsMary.Agent.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static BlackListImportLstViewModel BlackListImportLst(string pKey) {
+            string _key = Func.Get_RealKey<BlackListImportLstViewModel>(pKey);
+            BlackListImportLstViewModel _vm = ServiceLocator.Current.GetInstance<BlackListImportLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static BlackListImportDtlViewModel BlackListImportDtl(string pKey) {
             string _key = Func.Get_RealKey<BlackListImportDtlViewModel>(pKey);
             BlackListImportDtlViewModel _vm = ServiceLocator.Current.GetInstance<BlackListImportDtlViewModel>(_key);
@@ -637,6 +647,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<NewAgentCodeLstViewModel>();
             SimpleIoc.Default.Unregister<CustBlackListLstViewModel>();
             SimpleIoc.Default.Unregister<CustBlackListDtlViewModel>();
+            SimpleIoc.Default.Unregister<BlackListImportLstViewModel>();
             SimpleIoc.Default.Unregister<BlackListImportDtlViewModel>();
 
             SimpleIoc.Default.Unregister<Popup.PreviewEnlargedImageViewModel>();

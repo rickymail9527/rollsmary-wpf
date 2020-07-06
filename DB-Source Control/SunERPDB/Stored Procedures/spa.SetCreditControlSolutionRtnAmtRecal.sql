@@ -8,6 +8,7 @@ CREATE PROCEDURE [spa].[SetCreditControlSolutionRtnAmtRecal]
 	************
 	有錯數果時 , 人手 CALL
 	好似個更新回本回息金額btn咁 (GetUpdatedRtnAmtByCreditControlSolutionRID) 不過係update埋個table, update埋個status
+	OP#38842 修改欠M標籤回款計算方式 (拎走贏錢還M)
 
 	Remarks: 
 	********
@@ -238,7 +239,7 @@ BEGIN
 	INNER JOIN RollsMary.dbo.eIOUTran eit
 		ON eit.wRefNo = tccsri.IOURefNo AND eit.wIOUType <> 'CH'
 			AND RIGHT(eit.wTranType, 1) = 'R'	
-			AND eit.wReturnType IN ('C', 'W', 'S', 'T')
+			AND eit.wReturnType IN ('C', 'S', 'T')
 	LEFT JOIN #sCurrRate_IOU scr 
 		ON eit.wCurrCode = scr.CurrCode
 	WHERE eit.wDate BETWEEN stccs.StartDate AND stccs.SolutionExpDate
@@ -259,7 +260,7 @@ BEGIN
 	INNER JOIN RollsMary.dbo.eSpecialIOUTran esit
 		ON esit.wRefNo = tccsri.IOURefNo AND esit.wIOUType <> 'CH'
 			AND RIGHT(esit.wTranType, 1) = 'R'	
-			AND esit.wReturnType IN ('C', 'W', 'S', 'T')
+			AND esit.wReturnType IN ('C', 'S', 'T')
 	LEFT JOIN #sCurrRate_IOU scr 
 		ON esit.wCurrCode = scr.CurrCode
 	WHERE esit.wDate BETWEEN stccs.StartDate AND stccs.SolutionExpDate

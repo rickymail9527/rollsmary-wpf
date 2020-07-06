@@ -33,6 +33,9 @@ namespace RollsMary.Data.RequestModels.OperateDb {
         public List<GetOperateTranCustHisLstResult> pOperateTranCustHisLst { get; set; }
 
         [DataMember]
+        public OperateTranTripModel pOperateTranTrip { get; set; }
+
+        [DataMember]
         public int pCompNo { get; set; }
 
         [DataMember]
@@ -43,5 +46,15 @@ namespace RollsMary.Data.RequestModels.OperateDb {
 
         [DataMember]
         public char pSettleShift { get; set; }
+    }
+
+    public class OperateTranTripModel {
+        [DataMember]
+        public string wOperateRefNo { get; set; }
+        [DataMember]
+        public string wStatus { get; set; }
+
+        [DataMember]
+        public long wUpdBy { get; set; }
     }
 }

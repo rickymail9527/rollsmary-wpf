@@ -417,9 +417,9 @@
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="Visibility" Value="Visible" />
                                                                                                         <Style.Triggers>
-                                                                                                            <DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
+                                                                                                            <!--<DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
-                                                                                                            </DataTrigger>
+                                                                                                            </DataTrigger>-->
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="C">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
@@ -461,9 +461,9 @@
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="Visibility" Value="Visible" />
                                                                                                         <Style.Triggers>
-                                                                                                            <DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
+                                                                                                            <!--<DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
-                                                                                                            </DataTrigger>
+                                                                                                            </DataTrigger>-->
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="C">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
@@ -554,9 +554,9 @@
                                                                                                                 <DataTrigger Binding="{Binding RecStatus}" Value="I">
                                                                                                                     <Setter Property="Visibility" Value="Hidden" />
                                                                                                                 </DataTrigger>
-                                                                                                                <DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
+                                                                                                                <!--<DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
                                                                                                                     <Setter Property="Visibility" Value="Visible" />
-                                                                                                                </DataTrigger>
+                                                                                                                </DataTrigger>-->
                                                                                                                 <DataTrigger Binding="{Binding IsExistedRefNo}" Value="Y">
                                                                                                                     <Setter Property="Visibility" Value="Visible" />
                                                                                                                 </DataTrigger>
@@ -625,9 +625,9 @@
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="W">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
                                                                                                             </DataTrigger>
-                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                            <!--<DataTrigger Binding="{Binding RecStatus}" Value="R">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
-                                                                                                            </DataTrigger>
+                                                                                                            </DataTrigger>-->
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
                                                                                                 </Button.Style>

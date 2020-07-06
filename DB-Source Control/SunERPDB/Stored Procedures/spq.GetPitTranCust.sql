@@ -16,11 +16,12 @@ BEGIN
 	SET NOCOUNT ON;
 
 
-	DECLARE @sPitTranRID BIGINT = @pPitTranRID,
-	@sCustType VARCHAR(10) = @pCustType,
-	@sReferRID BIGINT = @pReferRID,
-	@sPageSize INT = @pPageSize,
-	@sPageNum INT = @pPageNum;
+	DECLARE 
+		@sPitTranRID BIGINT = @pPitTranRID,
+		@sCustType VARCHAR(10) = @pCustType,
+		@sReferRID BIGINT = @pReferRID,
+		@sPageSize INT = @pPageSize,
+		@sPageNum INT = @pPageNum;
 	/*
 	DECLARE @sResult TABLE (
 		RowID			BIGINT, 
@@ -36,6 +37,7 @@ BEGIN
 		CustRemark		NVARCHAR(500), -- added on 14/05/2019
 		IDType			VARCHAR(10),
 		IDNo			VARCHAR(30),
+		BirthDate		DATE,
 		MemberClubJson	NVARCHAR(1000)
 	)
 	--*/
@@ -60,22 +62,6 @@ BEGIN
 	);
 
 	;WITH 
-	--cteMemberClub AS (
-	--	SELECT 
-	--	ptc.ReferRID,
-	--	cmc.MemberClubCode,
-	--	cmc.MemberCodeID 
-	--	FROM dbo.PitTranCust ptc
-	--	INNER JOIN dbo.Customer c
-	--		ON c.RowID = ptc.ReferRID
-	--	INNER JOIN dbo.CustomerMemberClub cmc ON cmc.CustomerRID = ptc.ReferRID
-	--	WHERE 
-	--	(@sPitTranRID = 0 OR ptc.PitTranRID = @sPitTranRID)
-	--		AND (@sReferRID = 0 OR ptc.ReferRID = @sReferRID)
-	--		AND ptc.CustType = 'CUST'
-	--		AND c.RecStatus = 'A'
-	--	GROUP BY ptc.ReferRID
-	--),
 	tResult AS (
 		SELECT 
 			ptc.RowID,
@@ -91,6 +77,7 @@ BEGIN
 			ptc.CustRemark, -- added on 14/05/2019
 			'' AS IDType,
 			'' AS IDNo,
+			NULL AS BirthDate,
 			'' AS MemberClubJson
 		FROM dbo.PitTranCust ptc
 		WHERE 
@@ -114,6 +101,7 @@ BEGIN
 			c.CustRemark, -- added on 14/05/2019
 			cid.IDType,
 			cid.IDNo,
+			c.BirthDate,
 			@sMemberClub AS MemberClubJson
 		FROM dbo.PitTranCust ptc
 		INNER JOIN dbo.Customer c
@@ -141,6 +129,7 @@ BEGIN
 			'' AS CustRemark, -- added on 14/05/2019
 			'' AS IDType,
 			'' AS IDNo,
+			NULL AS BirthDate,
 			'' AS MemberCodeID
 		FROM dbo.PitTranCust ptc
 		INNER JOIN RollsMary.dbo.mCustomer mc
@@ -165,6 +154,7 @@ BEGIN
 			'' AS CustRemark, -- added on 14/05/2019
 			'' AS IDType,
 			'' AS IDNo,
+			NULL AS BirthDate,
 			'' AS MemberClubJson
 		FROM dbo.PitTranCust ptc
 		INNER JOIN Rollsmary.dbo.mAgent ma
@@ -202,6 +192,7 @@ BEGIN
 		   tResult.CustRemark, -- added on 14/05/2019
 		   tResult.IDType,
 		   tResult.IDNo,
+		   tResult.BirthDate,
 		   ISNULL(tResult.MemberClubJson, N'') AS MemberClubJson,
 		   RecordCount
 		FROM tResult,tCount

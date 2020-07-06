@@ -10,6 +10,7 @@ CREATE PROCEDURE [spa].[SetPitRequestCageAction]
 	@pAction			  VARCHAR(1),
 	@pSettleUUID		  VARCHAR(30),
 	@pUpdBy				  BIGINT,
+	@pIsRemark            CHAR(1),
 	@pTestMode			  INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	@pErrCode			  INT = 0 OUTPUT,
 	@pErrMsg			  NVARCHAR(200) OUTPUT
@@ -38,6 +39,41 @@ BEGIN
     )
     SELECT T.tmp.value('@RowID', 'BIGINT')    AS RowID
     FROM @pFollowUpTogetherRID.nodes('/DataSet/Record') AS T(tmp);
+
+	 
+	 IF @pAction = 'I' AND ISNULL(@pIsRemark,'N') = 'N'
+	 BEGIN
+	 IF
+    (
+        SELECT COUNT(1) FROM dbo.PitTranRequest AS ptr 
+		WHERE ptr.RowID = @pRequestRID 
+		AND ptr.RecStatus = 'W'
+    ) = 0
+    BEGIN
+        SET @pErrCode = 999;
+        SET @pErrMsg = N'票單已有跟進人';
+        RETURN;
+    END;
+	 
+	 
+	 DECLARE @sCountRequest INT = (SELECT COUNT(1) FROM #sFollowUpTogetherRID WHERE RowID <>0);
+	 IF @sCountRequest > 0
+	 BEGIN
+		 IF
+		(
+			SELECT COUNT(1) FROM dbo.PitTranRequest AS ptr 
+			INNER JOIN #sFollowUpTogetherRID futr
+			ON ptr.RowID = futr.RowID
+			AND ptr.RecStatus = 'W'
+		)<>@sCountRequest
+		BEGIN
+			SET @pErrCode = 1000;
+			SET @pErrMsg = N'共同跟進票單已有跟進人.';
+			RETURN;
+		END;
+	END
+	END
+
 
     
 	SET @sBeginTranCount = @@trancount;

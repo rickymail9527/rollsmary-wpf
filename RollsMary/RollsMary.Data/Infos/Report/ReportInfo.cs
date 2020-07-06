@@ -1,17 +1,17 @@
-﻿using AcsFabric.Data.Helper;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Data.Helpers;
-using RollsMary.Data.RequestModels.Report;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Data;
 using System.Linq;
 using System.Xml.Linq;
+using AcsFabric.Data.Helper;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.Helpers;
+using RollsMary.Data.RequestModels.Report;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 
 namespace RollsMary.Data.Infos {
 
@@ -2673,12 +2673,12 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
+        public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, string pLocation, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
                                                                 char? pShowOutStanding, int pPageSize, int pPageNum, string pCurrCode, string pRefTranNo, string pSort) {
             try {
                 List<GetRollingCenterLstResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRollingCenterLst(pAgentCodeIn, pCompNo, pStartDate, pEndDate, pRefNo, pStatus,
+                    _return = _db.GetRollingCenterLst(pAgentCodeIn, pLocation, pCompNo, pStartDate, pEndDate, pRefNo, pStatus,
                                                       pShowOutStanding, pPageSize, pPageNum, pCurrCode, pRefTranNo, pSort).ToList();
                 }
                 return _return;
@@ -2740,6 +2740,18 @@ namespace RollsMary.Data.Infos {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptMDV4AgentProgramRecord", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDAgentLossRecoverResult> GetRptMDAgentLossRecover(string pStatus, string pAccountType, DateTime? pStartDate, DateTime? pEndDate) {
+            List<GetRptMDAgentLossRecoverResult> _rtnList = null;
+            try {
+                using (var _dc = new ReportDataContext(connectionString)) {
+                    _rtnList = _dc.GetRptMDAgentLossRecover(pStatus, pAccountType, pStartDate, pEndDate).ToList();
+                }
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;

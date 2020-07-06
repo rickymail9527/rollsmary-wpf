@@ -10,13 +10,15 @@ CREATE PROCEDURE [spa].[SetProcessOpsTotalWinLossRollingByDateSMS](
 	DECLARE @pXML XML,@pFxRateXML XML,@pErrCode INT,@pErrMsg NVARCHAR(200);
      SET @pXML = CONVERT(XML,N'<DataSet><Record  wThisDayStartDateTime="2018-07-06 8:20" wThisDayEndDateTime="2018-08-29 8:20"
 	       wThisMonthStartDateTime="2017-06-29 8:00" wThisMonthEndDateTime="2018-08-29 8:00" wType="ByDate"
-		   wOpsManSMSUrl="http://api.ops-man.com/api/rtm/message" wOpsManSMSGroupID="bw55B"
+		   wOpsManSMSUrl="http://api.ops-man.com/api/rtm/message" wOpsManSMSToken="007f6c988553e05a49e129099e969a90" wOpsManSMSGroupID="bw55B"
            /></DataSet>')
 		   
 	 SET @pFxRateXML = CONVERT(XML,N'<DataSet><Record  wPeriodCodeIn="23_201807_001" wYearMth="201807"
 	       wCurrCode="CNY" wFxRate="12.77"
            /></DataSet>')
      EXEC [spa].[SetProcessOpsTotalWinLossRollingByDateSMS] @pXML,@pFxRateXML,@pErrCode OUTPUT,@pErrMsg OUTPUT
+
+	 --2020-07-03 修改OPSMAN SUNPEOPLE的Token到mSysTable,因為uat和Live不同
 */
 	@pXML		    XML,
 	@pFxRateXML     XML,
@@ -36,6 +38,7 @@ BEGIN
 		@sAPILogErrMsg				NVARCHAR(2000) ,
         @sAPILogRtnCode				INT ,
 		@sURL						NVARCHAR(3000),
+		@sToken						NVARCHAR(3000),
 		@sGroupId					NVARCHAR(3000),
 		@sTemplate_Org				NVARCHAR(MAX) = '',
 		@sTemplate_New				NVARCHAR(MAX) = '',
@@ -110,6 +113,7 @@ BEGIN
 		wThisMonthEndDateTime DATETIME2(7),
 		wType VARCHAR(10), --ByDate / ByShift
 		wOpsManSMSUrl NVARCHAR(3000),
+		wOpsManSMSToken NVARCHAR(3000),
 		wOpsManSMSGroupID NVARCHAR(3000)
 	);
 
@@ -119,6 +123,7 @@ BEGIN
 				@sThisMonthStartDateTime = wThisMonthStartDateTime, @sThisMonthEndDateTime = wThisMonthEndDateTime,
 				@sType = wType,
 				@sURL = wOpsManSMSUrl,
+				@sToken = wOpsManSMSToken,
 				@sGroupId = wOpsManSMSGroupID
 			FROM #sDataSetOpsDateParam;
 
@@ -247,7 +252,7 @@ BEGIN
 		END	
 		
 
-		SET @sPostData = CONCAT('text=',@sContent,'&group_id=',@sGroupId,'&token=3c965f6dc63b54041a5b0ae10e193a87')
+		SET @sPostData = CONCAT('text=',@sContent,'&group_id=',@sGroupId,'&token=', @sToken)
 			
 		IF (ISNULL(@sGroupId, '') <> '')
         BEGIN                                           

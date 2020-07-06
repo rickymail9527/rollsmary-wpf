@@ -244,5 +244,17 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
                 _IsEnableFollowUpTogether = value;
             }
         }
+
+        private char _IsBPlayCompany = 'Y';
+        [DataMember]
+        public char IsBPlayCompany {
+            get {
+                _IsBPlayCompany = 'Y';
+                return _IsBPlayCompany;
+            }
+            set {
+                _IsBPlayCompany = value;
+            }
+        }
     }
 }

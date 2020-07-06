@@ -4,9 +4,9 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetPreferenceCustList]
 (
-	@pAgentCodeIn    VARCHAR(50),
-	@pCustName       NVARCHAR(50),
-	@pCustType       VARCHAR(20)
+	@pAgentCodeIn    VARCHAR(50)='2800022901',
+	@pCustName       NVARCHAR(50)='',
+	@pCustType       VARCHAR(20)='apiauth'
 	
 )
 AS
@@ -57,6 +57,25 @@ BEGIN
 	)
 
 	IF (@pCustType <> 'CUST') BEGIN
+
+			;WITH cteDocument AS (
+				SELECT  ROW_NUMBER() OVER (PARTITION BY  wRefRID,ed.wRefTable 	ORDER BY ed.wUpdDt DESC ) AS RowNum,
+						ed.wFileData,
+						wRefRID,
+						wRefTable,
+						wType,
+						wCategory,
+						wStatus,
+						wSizeType					  
+			  FROM  RollsMary_Doc.dbo.eDocument ed
+				WHERE
+				 ed.wRefTable = 'mAgent'
+				AND ed.wType = 'PHOTO'
+				AND ed.wCategory = 'AGENT'
+				AND ed.wStatus = 'A'
+				AND ed.wSizeType = 'M'	
+			
+			)
 		INSERT INTO #sCustList
 		(
 		    RefRID,
@@ -82,17 +101,18 @@ BEGIN
 			ISNULL(ma.wLang1, '') AS Lang,
 			ISNULL(mal.wCName, '') AS LangCName,
 			ma.wAuthIdentity,
-			ed.wFileData
+			ed.wFileData		
 		FROM RollsMary.dbo.mAgent ma
 		LEFT JOIN RollsMary.dbo.mAgentLang mal
 			ON mal.wLangCode = ma.wLang1
-		LEFT JOIN RollsMary_Doc.dbo.eDocument ed
+		LEFT JOIN cteDocument ed
 			ON ma.RowID = ed.wRefRID
 			AND ed.wRefTable = 'mAgent'
 			AND ed.wType = 'PHOTO'
 			AND ed.wCategory = 'AGENT'
 			AND ed.wStatus = 'A'
-			AND ed.wSizeType = 'S'
+			AND ed.wSizeType = 'M'
+			AND ed.RowNum=1
 		WHERE 
 			(ma.wUpLvlAgentCodeIn = @pAgentCodeIn)
 			AND ma.wType = 'AUTH'
@@ -101,7 +121,7 @@ BEGIN
 			(
 				ma.wAuthIdentity = @pCustType OR 
 				(@pCustType = 'APIAUTH' AND ma.wAuthIdentity IN ('OWNER', 'BOSS', 'AUTH'))) 
-		    AND (@pCustName = '' OR (@pCustName<>'' AND ma.wCName LIKE '%'+ @pCustName +'%'))
+		    AND (ISNULL(@pCustName,'') = '' OR (@pCustName<>'' AND ma.wCName LIKE '%'+ @pCustName +'%'))
 	END
 	
 	IF (@pCustType = 'CUST' OR @pCustType = '') 
@@ -140,7 +160,7 @@ BEGIN
 		WHERE 
 			cr.RecStatus = 'A'
 			AND (cr.AgentCodeIn = @pAgentCodeIn)
-			AND (@pCustName = '' OR (@pCustName<>'' AND c.CustName LIKE '%'+ @pCustName +'%'))
+			AND (ISNULL(@pCustName,'') = '' OR (@pCustName<>'' AND c.CustName LIKE '%'+ @pCustName +'%'))
 		
 	
 		 

@@ -129,6 +129,7 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetAgentApplicationCancelledRt>>().To<SetAgentApplicationCancelledRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetAgentApplicationResubmittedRt>>().To<SetAgentApplicationResubmittedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<GetAgentApplicationRt>>().To<GetAgentApplicationRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetAgentLatestAgentApplicationRt>>().To<GetAgentLatestAgentApplicationRtValidator>().InRequestScope();
 
             kernel.Bind<IValidator<SetAccountApplicationCreatedRt>>().To<SetAccountApplicationCreatedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetAccountApplicationRt>>().To<SetAccountApplicationRtValidator>().InRequestScope();
@@ -139,6 +140,8 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetCreditApplicationRt>>().To<SetCreditApplicationRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationExaminedRt>>().To<SetCreditApplicationExaminedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationResubmittedRt>>().To<SetCreditApplicationResubmittedRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetCreditApplicationPreloadDataRt>>().To<GetCreditApplicationPreloadDataRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetAgentLatestCreditApplicationRt>>().To<GetAgentLatestCreditApplicationRtValidator>().InRequestScope();
 
             kernel.Bind<IValidator<SetPenaltyApplicationCreatedRt>>().To<SetPenaltyApplicationCreatedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetPenaltyApplicationRt>>().To<SetPenaltyApplicationRtValidator>().InRequestScope();
@@ -154,11 +157,13 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetReturnedCommissionApplicationRt>>().To<SetReturnedCommissionApplicationRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetReturnedCommissionApplicationExaminedRt>>().To<SetReturnedCommissionApplicationExaminedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetReturnedCommissionApplicationResubmittedRt>>().To<SetReturnedCommissionApplicationResubmittedRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetReturnedCommissionAndPenaltyApplicationPreloadDataRt>>().To<GetReturnedCommissionAndPenaltyApplicationPreloadDataRtValidator>().InRequestScope();
 
             kernel.Bind<IValidator<SetShareApplicationCreatedRt>>().To<SetShareApplicationCreatedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetShareApplicationRt>>().To<SetShareApplicationRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetShareApplicationExaminedRt>>().To<SetShareApplicationExaminedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetShareApplicationResubmittedRt>>().To<SetShareApplicationResubmittedRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetShareApplicationPreloadDataRt>>().To<GetShareApplicationPreloadDataRtValidator>().InRequestScope();
 
             kernel.Bind<IValidator<SetSpecificCommissionApplicationCreatedRt>>().To<SetSpecificCommissionApplicationCreatedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetSpecificCommissionApplicationRt>>().To<SetSpecificCommissionApplicationRtValidator>().InRequestScope();
@@ -204,6 +209,7 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetCreditControlAssetRt>>().To<SetCreditControlAssetRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditControl>>().To<SetCreditControlValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditControlAsset>>().To<SetCreditControlAssetValidator>().InRequestScope();
+            kernel.Bind<IValidator<SetCreditControlCompDocumentsRt>>().To<SetGeneralDocumentsRtValidator>().InRequestScope();
             kernel.Bind<IValidator<GetCreditControlAgentDocumentRt>>().To<GetCreditControlAgentDocumentRtValidator>().InRequestScope();
         }
     }

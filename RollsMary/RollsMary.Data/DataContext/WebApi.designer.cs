@@ -4154,11 +4154,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			return ((ISingleResult<GetForeignTranDtlInOutResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSettleItemSet_Agent")]
-		public ISingleResult<GetSettleItemSet_AgentResult> GetSettleItemSet_Agent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pAgentCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCode, pYearMth);
-			return ((ISingleResult<GetSettleItemSet_AgentResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -158734,7 +158730,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		}
 	}
 	
-	public partial class GetSettleItemSet_AgentResult
 	{
 		
 		private long _RowID;
@@ -158745,9 +158740,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		
 		private string _wPeriodCodeIn;
 		
-		private string _wSettleType;
 		
-		private string _wType;
 		
 		private string _wAgentCodeIn;
 		
@@ -158853,7 +158846,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		
 		private System.Nullable<decimal> _wDrinkToCashRate_Share;
 		
-		private string _wLineGrp;
 		
 		private System.Nullable<int> _wAgentLevel01;
 		
@@ -158879,11 +158871,8 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		
 		private System.Nullable<decimal> _wFxRate;
 		
-		private string _wSettleCurrCode;
 		
-		private string _wRemark;
 		
-		public GetSettleItemSet_AgentResult()
 		{
 		}
 		
@@ -158951,34 +158940,24 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wSettleType
 		{
 			get
 			{
-				return this._wSettleType;
 			}
 			set
 			{
-				if ((this._wSettleType != value))
 				{
-					this._wSettleType = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(5)")]
-		public string wType
 		{
 			get
 			{
-				return this._wType;
 			}
 			set
 			{
-				if ((this._wType != value))
 				{
-					this._wType = value;
 				}
 			}
 		}
@@ -159639,7 +159618,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1)")]
 		public System.Nullable<char> wStatus
 		{
 			get
@@ -159816,7 +159794,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLineGrp", DbType="NVarChar(10)")]
-		public string wLineGrp
 		{
 			get
 			{
@@ -160012,45 +159989,32 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		{
 			get
 			{
-				return this._wFxRate;
 			}
 			set
 			{
-				if ((this._wFxRate != value))
 				{
-					this._wFxRate = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleCurrCode", DbType="VarChar(3)")]
-		public string wSettleCurrCode
 		{
 			get
 			{
-				return this._wSettleCurrCode;
 			}
 			set
 			{
-				if ((this._wSettleCurrCode != value))
 				{
-					this._wSettleCurrCode = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(100)")]
-		public string wRemark
 		{
 			get
 			{
-				return this._wRemark;
 			}
 			set
 			{
-				if ((this._wRemark != value))
 				{
-					this._wRemark = value;
 				}
 			}
 		}

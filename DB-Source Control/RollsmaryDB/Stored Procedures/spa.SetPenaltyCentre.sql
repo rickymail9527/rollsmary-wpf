@@ -223,6 +223,7 @@ BEGIN
 		/*** 存卡 (戶口[過期M],名[過期M息咭]) ***/
 		-- 海外 (use 華1 card only)
 		CASE WHEN ds.wIOUType = 'F' THEN (select wValue from mSysTable where wItemCode = 'IOUPENALTY_F_CHIPB')
+		WHEN ds.wIOUType = 'CH' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOUPENALTY_CH_CHIPB')
 		WHEN ds.wIOUType = 'Y' THEN 
 			-- 營運卡
 			CASE WHEN siou.wCheckOutDatetime IS NULL OR siou.wCheckOutDatetime >= '20140301' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOU_Y_CHIPB01')

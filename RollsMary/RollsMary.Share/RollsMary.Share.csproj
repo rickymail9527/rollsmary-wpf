@@ -116,12 +116,17 @@
     <Compile Include="Class\CustomHttpBinding.cs" />
     <Compile Include="Global\Constants\AccountApplication.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
+    <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\AgentApplication.cs" />
+    <Compile Include="Global\Constants\CreditApplicationConstants.cs" />
+    <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
+    <Compile Include="Global\OptionLst\CreditApplicationMainTypeLst.cs" />
     <Compile Include="Global\Constants\CashTransferRefundStatus.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />
     <Compile Include="Global\Constants\AgentMDCompInfoDocumentType.cs" />
     <Compile Include="Global\Constants\CreditControl.cs" />
     <Compile Include="Global\Constants\CreditControlAsset.cs" />
+    <Compile Include="Global\Constants\CreditControlExt.cs" />
     <Compile Include="Global\Constants\CreditControlStatus.cs" />
     <Compile Include="Global\Constants\CreditControlDocumentType.cs" />
     <Compile Include="Global\Constants\CreditApplicationDocumentType.cs" />
@@ -130,6 +135,7 @@
     <Compile Include="Global\Constants\CRM_Schedule_RecStatus.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_SubType.cs" />
     <Compile Include="Global\Constants\CRM_Schedule_Type.cs" />
+    <Compile Include="Global\Constants\Department.cs" />
     <Compile Include="Global\Constants\DocumentSizeType.cs" />
     <Compile Include="Global\Constants\General.cs" />
     <Compile Include="Global\Constants\RM_Document.cs" />
@@ -975,6 +981,7 @@
     <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
     <Compile Include="Models\APICallLoggingModel.cs" />
     <Compile Include="Models\BlackListCheckModel.cs" />
+    <Compile Include="Models\BlackListImportDataModel.cs" />
     <Compile Include="Models\BlackListInfoModel.cs" />
     <Compile Include="Models\BlackListMatchModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
@@ -1958,6 +1965,16 @@
     <Resource Include="Resources\Images\btn_cancel.png" />
     <Resource Include="Resources\Images\btn_complete.png" />
     <Resource Include="Resources\Images\btn_process.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white%402x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white%403x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black%402x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black%403x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

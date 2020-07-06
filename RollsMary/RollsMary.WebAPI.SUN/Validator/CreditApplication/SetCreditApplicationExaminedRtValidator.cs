@@ -33,13 +33,12 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
         }
 
         private bool CheckCurrCodeValid(string pCurrCode) {
-
             return pCurrCode == null || currCodeList.Any(opt => opt.Key.Equals(pCurrCode));
         }
 
         private bool CheckCreditExpiryDate(SetCreditApplicationExaminedRt r) {
             bool isLongTerm = r.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP;
-            return (isLongTerm && r.CreditExpiryDate == null) || (!isLongTerm);
+            return (isLongTerm && r.CreditExpiryDate == null) || !isLongTerm;
         }
     }
 }

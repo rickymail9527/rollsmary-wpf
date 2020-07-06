@@ -87,7 +87,9 @@ BEGIN
 		ToAgentCodeInDisplay    NVARCHAR(30),
 		SourceType				VARCHAR(15),
 		IsTransferCentre        CHAR(1),
-		TransferCentreGUID      VARCHAR(30)
+		TransferCentreGUID      VARCHAR(30),
+		ToAgentCode             NVARCHAR(20),
+		ToAgentCName            NVARCHAR(50)
 	)
 	select * from @sResult return
 	--*/
@@ -148,7 +150,9 @@ BEGIN
 		UpdBy BIGINT,
 		UpdByStaffName NVARCHAR(30),
 		ToAgentCodeIn  VARCHAR(14),
-		ToAgentCodeInDisplay  NVARCHAR(30)
+		ToAgentCodeInDisplay  NVARCHAR(30),
+	    ToAgentCode  NVARCHAR(20),
+		ToAgentCName  NVARCHAR(50)
 	)
 
 	CREATE TABLE #sStatusSort
@@ -318,6 +322,29 @@ BEGIN
 	WHERE 
 		sptr.CustType IN ( 'OWNER', 'BOSS', 'AUTH' );
 
+	   -- check Agent上線係埋偷食，如果偷食,要update埋
+    ;WITH cteLvAgentSecretPlay AS(
+	    SELECT aglv.wLvlAgentCodeIn AS LvlAgentCodeIn,
+		       mae.wLabelCashSecretPlay AS LvlLabelCashSecretPlay,
+			   mae.wLabelCreditSecretPlay AS LvlLabelCreditSecretPlay,
+			   aglv.wAgentCodeIn AS AgentCodeIn
+		FROM  RollsMary.dbo.mAgentLevel aglv 		 
+		INNER JOIN #sPitTranRequest ptr ON aglv.wAgentCodeIn = ptr.AgentCodeIn
+		INNER JOIN RollsMary.dbo.mAgentExt AS mae ON aglv.wLvlAgentCodeIn = mae.wAgentCodeIn
+		WHERE aglv.wAgentLevel > 2 AND aglv.wLvlAgentCodeIn != aglv.wAgentCodeIn AND aglv.wExpireYearMth = ''
+		GROUP BY aglv.wLvlAgentCodeIn,mae.wLabelCashSecretPlay,mae.wLabelCreditSecretPlay,aglv.wAgentCodeIn
+	),cteUpdateAgentSecretPlay AS (
+	     SELECT clsp.AgentCodeIn,IIF(SUM(CASE WHEN  clsp.LvlLabelCashSecretPlay = 'Y' THEN 1 ELSE 0 END)>0,'Y','N') AS LabelCashSecretPlay,IIF(SUM(CASE WHEN  clsp.LvlLabelCreditSecretPlay = 'Y' THEN 1 ELSE 0 END)>0,'Y','N') AS LabelCreditSecretPlay
+         FROM cteLvAgentSecretPlay clsp
+		 GROUP BY clsp.AgentCodeIn
+	)
+	UPDATE sptr
+	SET sptr.LabelCashSecretPlay= CASE WHEN sptr.LabelCashSecretPlay = 'Y' THEN sptr.LabelCashSecretPlay ELSE cuasp.LabelCashSecretPlay END,
+	    sptr.LabelCreditSecretPlay= CASE WHEN sptr.LabelCreditSecretPlay = 'Y' THEN sptr.LabelCreditSecretPlay ELSE cuasp.LabelCreditSecretPlay END
+	FROM #sPitTranRequest sptr
+	INNER JOIN cteUpdateAgentSecretPlay cuasp
+	ON cuasp.AgentCodeIn = sptr.AgentCodeIn
+
 		--拎場面客人名
 	--UPDATE sptr
 	--SET sptr.CustName = c.CustName
@@ -378,7 +405,9 @@ BEGIN
 		UpdBy,
 		UpdByStaffName,
 		ToAgentCodeIn,
-		ToAgentCodeInDisplay
+		ToAgentCodeInDisplay,
+		ToAgentCode,
+		ToAgentCName
 	)
 	SELECT 
 	    ptrd.RowID,
@@ -393,7 +422,9 @@ BEGIN
 		ptrd.UpdBy,
 		mu.wCName,
 		ptrd.ToAgentCodeIn,
-		ISNULL(ma.wAgentCode_Display,'') AS ToAgentCodeInDisplay
+		ISNULL(ma.wAgentCode_Display,'') AS ToAgentCodeInDisplay,
+		ISNULL(ma.wAgentCode,'') AS ToAgentCode,
+		ISNULL(ma.wCName,'') AS ToAgentCName
 	FROM SUNERP.dbo.PitTranRequestDtl ptrd
 	INNER JOIN #sPitTranRequest ptr ON ptr.RowID = ptrd.PitTranRequestRID
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = ptrd.UpdBy
@@ -574,7 +605,9 @@ BEGIN
 		ptrd.ToAgentCodeInDisplay,
 		ptr.SourceType,
 		CASE WHEN ISNULL(citc.PitTranRequestRID,0)=0 THEN 'N' ELSE 'Y' END AS IsTransferCentre,
-		CASE WHEN citc.CountGUID=1 THEN citc.ReferNo ELSE '' END AS TransferCentreGUID
+		CASE WHEN citc.CountGUID=1 THEN citc.ReferNo ELSE '' END AS TransferCentreGUID,
+		ptrd.ToAgentCode,
+		ptrd.ToAgentCName
 	FROM #sPitTranRequest ptr
 	INNER JOIN #sPitTranRequestDtl ptrd ON ptrd.PitTranRequestRID = ptr.RowID
 	LEFT JOIN cteATARefNo carn ON carn.RollTranNo = ptrd.RollTranNo AND carn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = carn.RowID

@@ -49,7 +49,7 @@ BEGIN
 		IsNextShiftCheckOut		CHAR(1),  -- added on 28/05/2019
 		CheckOutPitDate			DATE, -- null, added on 28/05/2019
 		AgentTypeDisplay		NVARCHAR(50)  代 / 玩
-		
+		BirthDate				DATE
 	)
 	--*/
 	
@@ -79,6 +79,7 @@ BEGIN
 		IDType					VARCHAR(10),
 		IDNo					VARCHAR(30),
 		MemberCodeID			VARCHAR(50),
+		BirthDate				DATE
 		-- CustRemark              nvarchar(500) -- unused with effect from 14/05/2019 as #sCustTypeList is used for getting CustRemark
 	);
 
@@ -235,29 +236,33 @@ BEGIN
 	SET srtd.Ratio = cbd.wRatio FROM #sRollTranDetail srtd
 	INNER join cteBplayDetail cbd ON cbd.wRefNo = srtd.RefNoBPlay
 
-	DECLARE @sCustomerRID BIGINT,
-	@sCustType varchar(10),
-	@sAgentType VARCHAR(15),
-	@sCustRemark NVARCHAR(500)
-	select @sCustomerRID = c.RowID 
+	DECLARE 
+		@sCustomerRID BIGINT,
+		@sAgentType VARCHAR(15),
+		@sCustRemark NVARCHAR(500)
+
+	SELECT @sCustomerRID = c.RowID 
 	FROM dbo.Customer c
-	INNER JOIN dbo.PitTranCust ptc ON ptc.ReferRID = c.RowID
-	WHERE ptc.PitTranRID = @pPitTranRID
-	
-	SELECT @sCustType = CustType FROM dbo.PitTranCust WHERE PitTranRID = @pPitTranRID
+	INNER JOIN dbo.PitTranCust ptc 
+		ON ptc.ReferRID = c.RowID
+	WHERE 
+		ptc.PitTranRID = @pPitTranRID
+		AND ptc.CustType = 'CUST'
 
 	INSERT INTO #sCustomerDetail
 	(	PitTranRID,
 	    IDType,
 	    IDNo,
-	    MemberCodeID
+	    MemberCodeID,
+		BirthDate
 		-- CustRemark
 	)
 	SELECT 
 		@pPitTranRID,
 		cid.IDType,
 		cid.IDNo,
-		ISNULL(cmc.MemberCodeID, '')
+		ISNULL(cmc.MemberCodeID, ''),
+		c.BirthDate
 		-- CASE WHEN @sCustType = '' THEN '' ELSE c.CustRemark END
 	FROM dbo.Customer c
 	INNER JOIN dbo.CustomerID cid 
@@ -419,7 +424,8 @@ BEGIN
 		pt.IsNextShiftCheckIn,
 		pt.IsNextShiftCheckOut,
 		pt.CheckOutPitDate,
-		ISNULL(mlu.wTitle, N'') AS AgentTypeDisplay
+		ISNULL(mlu.wTitle, N'') AS AgentTypeDisplay,
+		scd.BirthDate
 	FROM dbo.PitTran pt
 	LEFT JOIN #sRollTranDetail srtd ON pt.RowID = srtd.PitTranRID
 	LEFT JOIN #sCustomerDetail scd ON pt.RowID = scd.PitTranRID

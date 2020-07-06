@@ -14,6 +14,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.PointApplication {
             return _pointApplicationRepository.RetrievePointApplicationBy(pRowID, pUserID);
         }
 
+        public GetAgentLatestPointApplicationResultRp RetrieveAgentLatestPointApplicationBy(string pAgentCodeIn) {
+            return _pointApplicationRepository.RetrieveAgentLatestPointApplicationBy(pAgentCodeIn);
+        }
+
         public SetAgentApplicationRp CreatePointApplication(long pExecutedBy, string pAgentCodeIn, PointApplicationDtlDomainRt[] pDtl, string pAppliedReason) {
             return CreateAgentApplication(Share.Global.Constants.AgentApplication.RecType.POINT_APP, pExecutedBy, pAgentCodeIn, Share.Global.Constants.AgentApplication.SubRecType.POINT_APP, pAppliedReason, null, pDtl == null ? null : JsonConvert.SerializeObject(pDtl));
         }

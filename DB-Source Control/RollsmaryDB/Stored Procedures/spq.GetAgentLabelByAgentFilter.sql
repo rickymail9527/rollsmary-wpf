@@ -303,6 +303,10 @@ BEGIN
 		,wTTLIOUPenalty_Y NUMERIC(18,4)
 		,wTTLIOUPenalty_F NUMERIC(18,4)
 
+	　　,wIOUPenalty_CH NUMERIC(18,4)				
+	　　,wTTLIOUPenalty_CH NUMERIC(18,4)			
+	　　,wIOUPenalty_CH_ExpiryDate DATE     
+
 		,wDnLvlAgentCodeIn VARCHAR(14)
 
 		,UNIQUE (wAgentCodeIn ASC,wAgentLevel ASC)

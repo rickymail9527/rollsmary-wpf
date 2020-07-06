@@ -1,9 +1,9 @@
-﻿using RollsMary.Marker.MarkerService;
+﻿using System;
+using System.Threading.Tasks;
+using RollsMary.Marker.MarkerService;
 using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using System;
-using System.Threading.Tasks;
 
 namespace RollsMary.Marker.Service {
     public class MarkerRepository : IMarkerRepository {
@@ -963,6 +963,18 @@ namespace RollsMary.Marker.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetCreditTranPresetAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetCreditTranPresetAmtDateExtendRp> SetCreditTranPresetAmtDateExtend(SetCreditTranPresetAmtDateExtendRt pRt) {
+            SetCreditTranPresetAmtDateExtendRp _rtn = new SetCreditTranPresetAmtDateExtendRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetCreditTranPresetAmtDateExtendAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

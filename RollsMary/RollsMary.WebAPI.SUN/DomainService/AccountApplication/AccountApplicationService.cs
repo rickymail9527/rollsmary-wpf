@@ -13,6 +13,10 @@ namespace RollsMary.WebAPI.SUN.DomainService.AccountApplication {
             return _accountApplicationRepository.RetrieveAccountApplicationBy(pRowID, pUserID);
         }
 
+        public GetAgentLatestAccountApplicationResultRp RetrieveAgentLatestAccountApplicationBy(string pAgentCodeIn) {
+            return _accountApplicationRepository.RetrieveAgentLatestAccountApplicationBy(pAgentCodeIn);
+        }
+
         public SetAgentApplicationRp CreateAccountApplication(long pExecutedBy, string pAgentCodeIn, AccountApplicationDtlDomainRt[] pDtl, string pAppliedReason) {
             return CreateAgentApplication(Share.Global.Constants.AgentApplication.RecType.ACCOUNT_APP, pExecutedBy, pAgentCodeIn, Share.Global.Constants.AgentApplication.SubRecType.ACCOUNT_APP, pAppliedReason, null, pDtl == null ? null : JsonConvert.SerializeObject(pDtl));
         }

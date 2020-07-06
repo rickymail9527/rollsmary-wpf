@@ -1,8 +1,9 @@
 ﻿using Newtonsoft.Json;
+using RollsMary.WebAPI.SUN.Models.AgentApplication;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.SUN.Models.ApiShareApplication {
-    public class GetShareApplicationResultRp : GetShareApplicationBaseRp {
+    public class GetShareApplicationResultRp : GetAgentApplicationBaseRp {
         [JsonProperty("canBeCancelled")]
         public System.Nullable<bool> CanBeCancelled { get; set; }
         [JsonProperty("canBeReviewed")]

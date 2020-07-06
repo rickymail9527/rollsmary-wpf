@@ -111,6 +111,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             };
             return Json(Execute(rp, logic));
         }
+
+        [HttpPost]
+        public IHttpActionResult GetAgentLatestCreditApplication(GetAgentLatestCreditApplicationRt pCreditApplicationRt) {
+            var checkResult = CheckRequestValid();
+            if (checkResult != null)
+                return checkResult;
+            GetAgentLatestCreditApplicationRp rp = new GetAgentLatestCreditApplicationRp();
+            Func<SUNCRMApiResponseBase, GetAgentLatestCreditApplicationRp> logic = pRp => {
+                GetAgentLatestCreditApplicationRp response = (GetAgentLatestCreditApplicationRp)pRp;
+                response.Result = _creditApplicationService.RetrieveAgentLatestCreditApplicationBy(pCreditApplicationRt.AgentCodeIn, pCreditApplicationRt.SubRecType);
+                return response;
+            };
+            return Json(Execute(rp, logic));
+        }
         #endregion
     }
 }

@@ -419,6 +419,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private char __isBPlayCompany = 'Y';
+        public char IsBPlayCompany {
+            get { return __isBPlayCompany; }
+            set {
+                Set(() => IsBPlayCompany, ref __isBPlayCompany, value);
+            }
+        }
+
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Run_Base_Command(CommandLst.SearchCommand);
@@ -486,6 +494,10 @@ namespace RollsMary.Rolling.ViewModel {
             try {
                 string _pStatus = string.Join(",", _spvm.UcList1VM.ItemList.Where(q => q.IsSelected == true).Select(s => s.Key.ToString()).ToArray());
                 AccessToAgentSummaryUUID = "";
+
+                if (!new List<int>(Share.Global.Func.Get_ValueSource("BPLAYCOMPANY", false).Select(s => int.Parse(s.Key))).Contains(LoginInfo.wCompNo)) {
+                    IsBPlayCompany = 'N';
+                }
 
                 GetPitRequestListRt _rt = new GetPitRequestListRt() {
                     pCompNo = LoginInfo.wCompNo,
@@ -556,7 +568,7 @@ namespace RollsMary.Rolling.ViewModel {
                                                           item.UUID,
                                                           //item.ToAgentCodeIn,
                                                           //item.ToAgentCodeInDisplay
-                                                          item.SourceType,
+                                                          item.SourceType
                                                       } into x
                                                       select new PitTicketItemModel_Normal {
                                                           TicketNumber = x.Key.TicketNumber,
@@ -629,6 +641,9 @@ namespace RollsMary.Rolling.ViewModel {
                         }
 
                         if (GetPitRequestLst_WorkStart.Count() > 0) {
+                            if (IsBPlayCompany == 'N') {
+                                GetPitRequestLst_WorkStart.ForEach(q => q.IsBPlayCompany = IsBPlayCompany);
+                            }
                             var _ticketQuery_WorkStart = from item in GetPitRequestLst_WorkStart
                                                          group item by new {
                                                              item.TicketNumber,
@@ -658,7 +673,7 @@ namespace RollsMary.Rolling.ViewModel {
                                                              //item.RollingCard,
                                                              //item.OperateRemark,
                                                              item.UpdBy,
-                                                             item.UUID
+                                                             item.UUID,
                                                              //item.RecStatus,
                                                              //item.RowID,
                                                              //item.IsAccessAgentSummary,
@@ -822,6 +837,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _rt.pResponseRemark = _pitReqData.ResponseRemark;
                     _rt.pAction = "I";
                     _rt.pSettleUUID = "";
+                    _rt.IsRemark = 'Y';
                     if (_pitReqData.RecStatus == 'W' || _pitReqData.UpdBy == 0) {
                         _rt.pUpdBy = base.UpdateUserRid ?? 0;
                     } else {
@@ -1086,6 +1102,7 @@ namespace RollsMary.Rolling.ViewModel {
                 _rt.pSettleUUID = _requestData.SettleUUID;
                 _rt.pTel = _requestData.CustTel;
                 _rt.pRecStatus = _requestData.RecStatus.ToString();
+                _rt.IsRemark = 'Y';
                 if (_rt.pRecStatus == "W") {
                     _rt.pUpdBy = LoginInfo.wUserRid ?? 0;
                 } else {
@@ -1362,17 +1379,29 @@ namespace RollsMary.Rolling.ViewModel {
         private void Call_FinancialCentre(GetPitRequestListResult pitReqData) {
 
             if (!string.IsNullOrEmpty(pitReqData.AgentCodeIn)) {
+                RequestModel _requestDtl = new RequestModel() {
+                    TranType = pitReqData.TranType == "RETURN" ? "WITHDRAWAL" : pitReqData.TranType,
+                    CashFlow = "CHIPB",
+                    Action = pitReqData.TranType == "RETURN" ? "REPAYMENT" : "CASH",
+                    ToAgentCodeIn = pitReqData.TranType == "TRANSFER" ? pitReqData.ToAgentCodeIn : "",
+                    CurrCode = pitReqData.CurrCode,
+                    HaveIVR = pitReqData.IsIVR ?? 'N',
+                };
+                if (pitReqData.TranType == "TRANSFER") {
+                    var _transferList = new List<TransferTypeModel>();
+                    var _otherTranfer = GetPitRequestLst_Normal.Where(q => q.UUID == pitReqData.UUID && q.TranType == "TRANSFER" && q.RowID != pitReqData.RowID).ToList();
+
+                    if (_otherTranfer.Count() > 0) {
+                        foreach (var item in _otherTranfer) {
+                            _transferList.Add(new TransferTypeModel { Amt = item.Amt ?? 0, ToAgentCodeIn = item.ToAgentCodeIn, ToAgentCodeInDisplay = item.ToAgentCodeInDisplay, ToAgentCode = item.ToAgentCode, ToAgentCName = item.ToAgentCName, CurrCode = item.CurrCode });
+                        }
+                        _requestDtl.TransferList = _transferList;
+                    }
+                }
                 CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
                     bAgentCodeIn = pitReqData.AgentCodeIn,
                     pDisplayType = FinancialDisplayType.REQUEST,
-                    RequestDtl = new RequestModel() {
-                        TranType = pitReqData.TranType == "RETURN" ? "WITHDRAWAL" : pitReqData.TranType,
-                        CashFlow = "CHIPB",
-                        Action = pitReqData.TranType == "RETURN" ? "REPAYMENT" : "CASH",
-                        ToAgentCodeIn = pitReqData.TranType == "TRANSFER" ? pitReqData.ToAgentCodeIn : "",
-                        CurrCode = pitReqData.CurrCode,
-                        HaveIVR = pitReqData.IsIVR ?? 'N',
-                    },
+                    RequestDtl = _requestDtl,
                     wCurrCode = pitReqData.CurrCode,
                     RequestRID = pitReqData.RowID ?? 0,
                     bFunctionCd = FunctionCd,
