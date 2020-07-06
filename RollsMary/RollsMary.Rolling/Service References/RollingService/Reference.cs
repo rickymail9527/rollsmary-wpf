@@ -4022,6 +4022,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<System.DateTime> pEndDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int pPageNumField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4090,6 +4093,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.pEndDateField.Equals(value) != true)) {
                     this.pEndDateField = value;
                     this.RaisePropertyChanged("pEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocation {
+            get {
+                return this.pLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLocationField, value) != true)) {
+                    this.pLocationField = value;
+                    this.RaisePropertyChanged("pLocation");
                 }
             }
         }
