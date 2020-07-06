@@ -28830,15 +28830,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新增申請時，不能選擇延期的紀錄.
-        /// </summary>
-        public static string txtCreditApplicationNoExtendDate {
-            get {
-                return ResourceManager.GetString("txtCreditApplicationNoExtendDate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 申請單號.
         /// </summary>
         public static string txtCreditApplicationRefNoTitle {
