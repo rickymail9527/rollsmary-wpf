@@ -583,6 +583,7 @@
         public const string APIAUTHTRANENQUIRY = "APIAUTHTRANENQUIRY";
         //Settlement
         public const string SETTLEITEMSETLST = "SETTLEITEMSETLST";
+        public const string SUNERP_SETTLEITEMSETLSTV2 = "SUNERP_SETTLEITEMSETLSTV2";
         public const string SETTLEITEMSETDTL = "SETTLEITEMSETDTL";
         public const string SETTLEITEMDRINKSETLST = "SETTLEITEMDRINKSETLST";
         public const string SETTLEITEMDRINKSETDTL = "SETTLEITEMDRINKSETDTL";
