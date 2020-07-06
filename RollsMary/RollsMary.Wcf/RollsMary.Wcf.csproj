@@ -459,6 +459,7 @@
     <Content Include="ExcelTemplate\RptBlackListImportDtl_Template.xlsx" />
     <Content Include="ExcelTemplate\RptBlackListImportDtl_Template.xlsx" />
     <Content Include="ExcelTemplate\RptPitTranRequestApi.xlsx" />
+    <Content Include="ExcelTemplate\AtRptSettleItemSetV2.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

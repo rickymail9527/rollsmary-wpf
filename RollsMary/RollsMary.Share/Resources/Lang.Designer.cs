@@ -83861,6 +83861,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 佣金設定表V2.
+        /// </summary>
+        public static string typeSUNERP_SETTLEITEMSETLSTV2_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_SETTLEITEMSETLSTV2_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 系統SMS修改.
         /// </summary>
         public static string typeSYSSMSEDIT_Core {

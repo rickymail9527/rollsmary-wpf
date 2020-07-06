@@ -1105,6 +1105,7 @@
     <Compile Include="Models\SCMv2APIRespModel.cs" />
     <Compile Include="Models\SetProcessCustExternalRollModel.cs" />
     <Compile Include="Models\SetRequestModel.cs" />
+    <Compile Include="Models\SettleItemSetLstV2ExParamModel.cs" />
     <Compile Include="Models\SetTransferCentreSMSModel.cs" />
     <Compile Include="Models\SMSResultModel.cs" />
     <Compile Include="Models\CompShiftModel.cs" />

@@ -83,6 +83,21 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetSettleItemSetV2Result> GetSettleItemSetV2(int pCompNo, string pCageCodeIn, string pYearMth, string pRollTypeCode, string pType, string pStatus, string pAgentCodeIn, string pAgentSrcMode,
+                                                                string pAgentCName, string pAgentEName, string pTel, string pLang, DateTime? pOpenFrDate, DateTime? pOpenToDate, decimal? pCommRate,
+                                                                decimal? pDrinkRate, string pRollingOnly, string pUserLineGrp) {
+            try {
+                List<GetSettleItemSetV2Result> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetSettleItemSetV2(pCompNo, pCageCodeIn, pYearMth, pRollTypeCode, null, pType, pStatus, pAgentCodeIn, pAgentSrcMode, pAgentCName, pAgentEName, pTel, pLang, pOpenFrDate,
+                                                          pOpenToDate, pCommRate, pDrinkRate, pRollingOnly, pUserLineGrp).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //public List<spqGetRptOperateWinLossCompResult> GetRptOperateWinLossComp(string pType, long? pOperateCompRID, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pShowType, ref string pMsg) {
         //    try {
         //        List<spqGetRptOperateWinLossCompResult> _return = null;
