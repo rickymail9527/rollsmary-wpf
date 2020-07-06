@@ -2,6 +2,7 @@
 using RabbitMQ.Client.Events;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Diagnostics;
 using System.Threading;
@@ -12,8 +13,6 @@ using RollsMary.SignalR.Helper;
 
 namespace RollsMary.SignalR.QueryNotification {
     public sealed class RabbitClient : IDisposable {
-        private const string RABBITMQ_URL = "amqp://guest:guest@localhost:5672/";
-
         public sealed class QueryNotificationData : EventArgs {
             public readonly string QueryName;
             public readonly DataTable DataTable;
@@ -101,9 +100,10 @@ namespace RollsMary.SignalR.QueryNotification {
         }
 
         private void CreateConnection() {
-            Utils.LogInfo(LogManager.GetCurrentClassLogger(), $"RABBITMQ_URL: \"{RABBITMQ_URL}\"").Log();
+            var _rabbitMQUrl = ConfigurationManager.AppSettings["RABBITMQ_URL"];
+            Utils.LogInfo(LogManager.GetCurrentClassLogger(), $"RABBITMQ_URL: \"{_rabbitMQUrl}\"").Log();
             var _factory = new ConnectionFactory {HostName = "localhost"};
-            _factory.Uri = new Uri(RABBITMQ_URL);
+            _factory.Uri = new Uri(_rabbitMQUrl);
 
             _factory.RequestedHeartbeat = 30;
             _factory.AutomaticRecoveryEnabled = true;
@@ -120,7 +120,7 @@ namespace RollsMary.SignalR.QueryNotification {
                     }
 
                     try {
-                        Utils.LogInfo(LogManager.GetCurrentClassLogger(), $"Connecting to RabbitMQ at \"{RABBITMQ_URL}\"...").Log();
+                        Utils.LogInfo(LogManager.GetCurrentClassLogger(), $"Connecting to RabbitMQ at \"{_rabbitMQUrl}\"...").Log();
                         __mqConnection = _factory.CreateConnection($"{nameof(RollsMary)}.{nameof(RollsMary.SignalR)}");
                         __mqConnection.CallbackException += __mqConnection_CallbackException;
                         __mqConnection.ConnectionBlocked += __mqConnection_ConnectionBlocked;
