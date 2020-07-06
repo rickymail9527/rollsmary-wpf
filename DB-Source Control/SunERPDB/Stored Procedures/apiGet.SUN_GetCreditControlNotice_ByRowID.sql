@@ -191,7 +191,8 @@ BEGIN
 		FROM dbo.CreditControlNotice ccn
 		INNER JOIN dbo.LookUpItem lui
 		ON lui.RecCode = ccn.NoticeTitle
-		AND lui.RecType = 'CREDIT_NOTICE_TITLE' AND lui.RecStatus = 'A'
+		AND ((lui.RecType = 'CREDIT_NOTICE_TITLE' AND ccn.RecType = 'CREDITCONTROL') OR (lui.RecType = 'CASHLOAN_NOTICE_TITLE' AND ccn.RecType = 'CASHLOAN'))
+		AND lui.RecStatus = 'A'
 		INNER JOIN dbo.LookUpItem lui2
 		ON lui2.RecCode = ccn.ApprovalStatus
 		AND lui2.RecType = 'CREDIT_NOTICE_APPROVAL_STATUS'
