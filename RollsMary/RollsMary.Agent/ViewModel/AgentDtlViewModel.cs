@@ -3586,6 +3586,17 @@ namespace RollsMary.Agent.ViewModel {
                         AgentExtResult.wCountyDesc = "";
                         AgentExtResult.wStreetCode = "";
                         AgentExtResult.wStreetDesc = "";
+
+                        AgentExtResult_ORG.wProvinceCode = "";
+                        AgentExtResult_ORG.wProvinceDesc = "";
+                        AgentDtlResult_ORG.wProvince = "";
+                        AgentDtlResult_ORG.wProvinceDesc = "";
+                        AgentExtResult_ORG.wCityCode = "";
+                        AgentExtResult_ORG.wCityDesc = "";
+                        AgentExtResult_ORG.wCountyCode = "";
+                        AgentExtResult_ORG.wCountyDesc = "";
+                        AgentExtResult_ORG.wStreetCode = "";
+                        AgentExtResult_ORG.wStreetDesc = "";
                     }
 
                     //AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";//Save的时候有赋值了
