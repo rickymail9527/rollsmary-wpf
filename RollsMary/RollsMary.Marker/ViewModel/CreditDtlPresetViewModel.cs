@@ -450,6 +450,7 @@ namespace RollsMary.Marker.ViewModel {
             CreditTranPresetData.wUpdBy = base.UpdateUserRid ?? 0;
             CreditTranPresetData.wUpdDt = DateTime.UtcNow.AddHours(8);
             CreditTranPresetData.wAuthBy = base.UpdateAuthRid ?? 0;
+            CreditTranPresetData.wStatus = 'P';
 
             CreditTranPresetData.wCreditAppRid = __RefRID;
 
