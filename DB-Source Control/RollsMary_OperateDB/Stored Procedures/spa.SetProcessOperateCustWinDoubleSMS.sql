@@ -193,9 +193,9 @@ BEGIN
 				GROUP BY eotd.wAgentCodeIn, al.wAgentCode_Display, al.wAgentCName, eotd.wIntroducer, ali.wAgentCode_Display, ali.wAgentCName
 			),cteAgentMessage AS(
 				SELECT ROW_NUMBER() OVER(ORDER BY cotd.wAgentCode_Display, cotd.wAgentCName, cotd.wIntroducer_AgentCode_Display, cotd.wIntroducer_AgentCName) AS wRowNum,
-					   CONCAT(N'戶口：', cotd.wAgentCode_Display, ' ', cotd.wAgentCName, '\n',
-					          N'來貨戶口：', cotd.wIntroducer_AgentCode_Display, ' ', cotd.wIntroducer_AgentCName, '\n',
-							  N'成數：提交', IIF(cotd.wMinMutiplyPercentage = cotd.wMaxMutiplyPercentage,[dbo].[FormatNumber](cotd.wMinMutiplyPercentage,4,0),CONCAT([dbo].[FormatNumber](cotd.wMinMutiplyPercentage,4,0),'-',[dbo].[FormatNumber](cotd.wMaxMutiplyPercentage,4,0))), '%/', IIF(cotd.wMinCommRate = cotd.wMaxCommRate, [dbo].[FormatNumber](cotd.wMinCommRate,4,0), CONCAT([dbo].[FormatNumber](cotd.wMinCommRate,4,0),'-',[dbo].[FormatNumber](cotd.wMaxCommRate,4,0))), '\n\n'
+					   CONCAT(N'戶口：', cotd.wAgentCode_Display, ' ', cotd.wAgentCName, @sNewLine,
+					          N'來貨戶口：', cotd.wIntroducer_AgentCode_Display, ' ', cotd.wIntroducer_AgentCName, @sNewLine,
+							  N'成數：提交', IIF(cotd.wMinMutiplyPercentage = cotd.wMaxMutiplyPercentage,[dbo].[FormatNumber](cotd.wMinMutiplyPercentage,4,0),CONCAT([dbo].[FormatNumber](cotd.wMinMutiplyPercentage,4,0),'-',[dbo].[FormatNumber](cotd.wMaxMutiplyPercentage,4,0))), '%/', IIF(cotd.wMinCommRate = cotd.wMaxCommRate, [dbo].[FormatNumber](cotd.wMinCommRate,4,0), CONCAT([dbo].[FormatNumber](cotd.wMinCommRate,4,0),'-',[dbo].[FormatNumber](cotd.wMaxCommRate,4,0))), @sNewLine, @sNewLine
 						      ) AS wAgentMessage
 				FROM cteOperateTranDtl cotd
 			)
@@ -223,14 +223,14 @@ BEGIN
 			--上下數 + 佣金 > 本金的2倍才發送
 			IF @sRealWinLossHKD_10K > 0 AND @sMinOrgCapitalHKD_10K > 0 AND (@sRealWinLossHKD_10K > @sMinOrgCapitalHKD_10K * 2)
 			BEGIN
-				SET @sContent = CONCAT(N'[【客上2倍以上訊息】](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)', '\n', 
-									   N'客人：',@sCustCName,'\n',
+				SET @sContent = CONCAT(N'[【客上2倍以上訊息】](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)', @sNewLine, 
+									   N'客人：',@sCustCName,@sNewLine,
 									   @sAgentMessage, --戶口信息、來貨人、成數
-									   N'本金：[',IIF(@sMinOrgCapitalHKD_10K = @sMaxOrgCapitalHKD_10K,[dbo].[FormatNumber](@sMinOrgCapitalHKD_10K,0,0),CONCAT([dbo].[FormatNumber](@sMinOrgCapitalHKD_10K,0,0),'-',[dbo].[FormatNumber](@sMaxOrgCapitalHKD_10K,0,0))),N'萬](css://text?sp_text_color=#000000&sp_text_style=bold)HKD','\n',
-									   N'總轉碼數：[',[dbo].[FormatNumber](@sRollingHKD_10K,0,0),N'萬](css://text?sp_text_color=#000000&sp_text_style=bold)HKD','\n',
-									   N'總上下數：[客上',[dbo].[FormatNumber](@sWinLossHKD_10K,0,0),N'萬](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)HKD','\n',
-									   N'總上下數(包含佣金)：[客上',[dbo].[FormatNumber](@sRealWinLossHKD_10K,0,0),N'萬](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)HKD','\n\n',
-									   N'發送時間：',FORMAT(@sNow,'yyyy-MM-dd hh:mm'),'\n'
+									   N'本金：[',IIF(@sMinOrgCapitalHKD_10K = @sMaxOrgCapitalHKD_10K,[dbo].[FormatNumber](@sMinOrgCapitalHKD_10K,0,0),CONCAT([dbo].[FormatNumber](@sMinOrgCapitalHKD_10K,0,0),'-',[dbo].[FormatNumber](@sMaxOrgCapitalHKD_10K,0,0))),N'萬](css://text?sp_text_color=#000000&sp_text_style=bold)HKD',@sNewLine,
+									   N'總轉碼數：[',[dbo].[FormatNumber](@sRollingHKD_10K,0,0),N'萬](css://text?sp_text_color=#000000&sp_text_style=bold)HKD',@sNewLine,
+									   N'總上下數：[客上',[dbo].[FormatNumber](@sWinLossHKD_10K,0,0),N'萬](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)HKD',@sNewLine,
+									   N'總上下數(包含佣金)：[客上',[dbo].[FormatNumber](@sRealWinLossHKD_10K,0,0),N'萬](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)HKD',@sNewLine,@sNewLine,
+									   N'發送時間：',FORMAT(@sNow,'yyyy-MM-dd hh:mm'),@sNewLine
 									   )
 
 				--SET @sPostData = CONCAT(N'{"names":"",',@sNewLine,
