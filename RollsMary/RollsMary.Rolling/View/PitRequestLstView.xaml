@@ -456,7 +456,8 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.BRollingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtBRolling_Management}">
+                                                                                                Content="{x:Static lang:Lang.txtBRolling_Management}"
+                                                                                                IsEnabled="{Binding IsBPlayCompany, Converter={converter:BoolYNConverter}}">
                                                                                                 <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="Visibility" Value="Visible" />
@@ -464,6 +465,9 @@
                                                                                                             <!--<DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>-->
+                                                                                                            <DataTrigger Binding="{Binding IsBPlayCompany}" Value="N">
+                                                                                                                <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="C">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
