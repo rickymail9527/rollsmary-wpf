@@ -676,7 +676,7 @@ namespace RollsMary.Marker.ViewModel {
                 }
             }
             CreditTranData.wCreditCapitalAmt = CreditTranData.wCreditCapitalAmtOrg + CreditTranData.wCreditCapitalAmtDiff + CreditTranData.wCreditCapitalPresetAmt;
-            CreditTranData.wCreditAmt = CreditTranData.wCreditAmtOrg + CreditTranData.wCreditAmtDiff + CreditTranData.wCreditPresetAmt;
+            CreditTranData.wCreditAmt = CreditTranData.wCreditAmtOrg + CreditTranData.wCreditAmtDiff;
             CreditTranData.wPokerCreditAmt = CreditTranData.wPokerCreditAmtOrg + CreditTranData.wPokerCreditAmtDiff;
             CreditTranData.wCreditAmtForeign = CreditTranData.wCreditAmtForeignOrg + CreditTranData.wCreditAmtForeignDiff;
             CreditTranData.wCreditAmtYellow = CreditTranData.wCreditAmtYellowOrg + CreditTranData.wCreditAmtYellowDiff;
