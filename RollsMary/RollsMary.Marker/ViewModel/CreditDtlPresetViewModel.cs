@@ -318,6 +318,8 @@ namespace RollsMary.Marker.ViewModel {
 
         private void SelectCreditApplication(GetCreditApplicationListResult pRecord) {
             decimal creditTranPresetDiff = 0;
+            CreditTranPresetData.wCreditEndDate = __creditExpiryDate ?? DateTime.Today;
+            CreditTranPresetData.wCreditCapitalAmt = __creditTotalAmt;
 
             if (selectedCreditApplication != null)
                 selectedCreditApplication.IsSelected = false;
@@ -327,8 +329,6 @@ namespace RollsMary.Marker.ViewModel {
             if (selectedCreditApplication != null && selectedCreditApplication.RowID == pRecord.RowID) {
                 selectedCreditApplication = null;
                 IsCreditApplicationAutoFieldsEnabled = true;
-                CreditTranPresetData.wCreditCapitalAmt = __creditTotalAmt;
-                CreditTranPresetData.wCreditEndDate = __creditExpiryDate ?? DateTime.Today;
 
                 if (CreditTranPresetData.wStatus == 'P')
                     IsStartDateEnable = true;
