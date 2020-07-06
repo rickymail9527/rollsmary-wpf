@@ -1,4 +1,4 @@
-﻿SET QUOTED_IDENTIFIER ON
+SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
@@ -10,6 +10,7 @@ CREATE PROCEDURE [spa].[SetProcessBlackListImport]
 	2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 	2020-06-08 OP#35169 新增 Show Preview
 	2020-07-03_16:39:02 匯入的Field全部轉爲NVARCHAR, 出生日期可以爲N/A，禁止期限可以爲永久等
+	2020-07-06_17:45:24 確認時加參數 TotalClearData, ClearDataMaxDateTime
  */
 	@pBaseJson NVARCHAR(MAX),
     @pJson		  NVARCHAR(MAX),
@@ -100,7 +101,12 @@ BEGIN
 		@sUpdateJson   NVARCHAR(MAX);
 
 	DECLARE @sTestMode	INT = 0,
-		@sUpdBy BIGINT = 0;
+		   @pTotalClearData INT = 0,
+		   @pClearDataMaxDateTime DATETIME2(7),
+		   @sUpdBy BIGINT = 0;
+
+	DECLARE @sDbTotalClearData INT = 0,
+		   @sDbClearDataMaxDateTime DATETIME2(7);
 
 	SET @sBeginTranCount = @@trancount;
 
@@ -108,6 +114,8 @@ BEGIN
 
 	CREATE TABLE #sBaseDataSet_BlackListImport (
 		TestMode INT,
+		TotalClearData INT,
+		ClearDataMaxDateTime DATETIME2(7),
 		UpdBy BIGINT,
 		ReturnResultSet CHAR(1)
 	);	
@@ -142,11 +150,13 @@ BEGIN
 
 ----------Base Param------------------------------------
 	BEGIN
-		INSERT INTO #sBaseDataSet_BlackListImport(TestMode, UpdBy, ReturnResultSet)
-			SELECT  TestMode, UpdBy, ReturnResultSet   
+		INSERT INTO #sBaseDataSet_BlackListImport(TestMode,TotalClearData,ClearDataMaxDateTime, UpdBy, ReturnResultSet)
+			SELECT  TestMode, TotalClearData,ClearDataMaxDateTime, UpdBy, ReturnResultSet   
 				FROM OPENJSON(@pBaseJson) 
 				WITH (
 				  TestMode	INT,
+				  TotalClearData INT,
+				  ClearDataMaxDateTime DATETIME2(7),
 				  UpdBy BIGINT,
 				  ReturnResultSet CHAR(1)
 				);
@@ -154,9 +164,23 @@ BEGIN
 		IF EXISTS(SELECT 1 FROM #sBaseDataSet_BlackListImport ds)
 		BEGIN
 			SELECT  @sTestMode = ISNULL(ds.TestMode, 0),
+			        @pTotalClearData = ISNULL(ds.TotalClearData,0),
+					@pClearDataMaxDateTime = ds.ClearDataMaxDateTime,
 					@sUpdBy = ISNULL(ds.UpdBy, 0)
 				FROM #sBaseDataSet_BlackListImport ds
 		END
+
+		SELECT @sDbTotalClearData = COUNT(1)
+			FROM dbo.BlackList AS bl 
+				WHERE bl.CrtTimestamp = bl.UpdDT 
+					AND bl.BlackListType = 'DICJ' 
+					AND bl.RefRID IS NULL ;
+
+		SELECT @sDbClearDataMaxDateTime = max(bl.CrtTimestamp)
+			FROM dbo.BlackList AS bl 
+				WHERE bl.CrtTimestamp = bl.UpdDT 
+					AND bl.BlackListType = 'DICJ' 
+					AND bl.RefRID IS NULL ;
 
 		INSERT INTO #sBlackListImportData( BlackListTypeName, BlackListCompName,BlackListName, BlackListTransliterate, BirthDateStr, IDTypeName, IDNo,
 				ProhibitEndDateStr, Remark)
@@ -179,6 +203,23 @@ BEGIN
 			SET  @pErrMsg = 'ERR_NO_DATA_TO_SET';
 			RAISERROR(@pErrMsg,16,1);
 		END  
+		
+		IF @sTestMode = 0
+		BEGIN
+			IF ISNULL(@sDbTotalClearData,0) <> ISNULL(@pTotalClearData, 0)
+			BEGIN
+				SET  @pErrCode = 1002;
+				SET  @pErrMsg = CONCAT(N'數據有更新， 請重新上傳, 要清除的數據跟現時的不一致，UI清除數：', @pTotalClearData, ', DB現有:' ,@sDbTotalClearData);
+				RAISERROR(@pErrMsg,16,1);
+			END
+
+			IF  @sDbClearDataMaxDateTime <> @pClearDataMaxDateTime
+			BEGIN
+				SET  @pErrCode = 1002;
+				SET  @pErrMsg = CONCAT(N'數據有更新， 請重新上傳, 要清除的數據跟現時的不一致，UI：', @sDbClearDataMaxDateTime, ', DB' ,@pClearDataMaxDateTime);
+				RAISERROR(@pErrMsg,16,1);
+			END
+		END
 
 		UPDATE sblid
 			SET BlackListType = 'DICJ',
@@ -341,3 +382,4 @@ END;
 
 
 
+GO
