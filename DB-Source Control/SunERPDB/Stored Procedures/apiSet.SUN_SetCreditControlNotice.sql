@@ -245,7 +245,7 @@ BEGIN
 			   INNER JOIN dbo.CreditControlNotice AS ccn
 			   ON vdssccn.RowID = ccn.RowID
 
-		UPDATE #sCreditControlNotice 
+		UPDATE #sCreditControlNotice  --noticeflow1
 		SET ApprovalStatus = SupervisorStatus
 		FROM #sCreditControlNotice
 		WHERE NoticeTitle IN (
@@ -259,10 +259,13 @@ BEGIN
 			,'PRESSOLUTIONFOLLOWUPACC'
 			,'LITIGATEACC'
 			,'ATTENTIONACC'
+			--現金M
+			,'CASHLOANNOSOLUTIONACC'
+			,'CASHLOANSOLUTIONFOLLOWUPACC'
 		)
 
 	
-		--待審批/ 已拒絕  直出approvalStatus
+		--待審批/ 已拒絕  直出approvalStatus --noticeflow2
 		UPDATE ccn 
 		SET ccn.ApprovalStatus = 
 		CASE WHEN ccn.SupervisorStatus IN ('P', 'R') 
@@ -282,7 +285,7 @@ BEGIN
 			AND a.GroupType = 'CREDITNOTICEV2'
 		WHERE NoticeTitle = 'SOLUTIONFAILACC'
 
-		--待主管建議
+		--待主管建議 noticeflow3
 		UPDATE #sCreditControlNotice 
 		SET ApprovalStatus = 
 		CASE WHEN SupervisorStatus IN ('P', 'R') 
@@ -300,7 +303,7 @@ BEGIN
 		FROM #sCreditControlNotice
 		WHERE NoticeTitle = 'SOLUTIONREPEATFAILACC' 
 	
-		--待總裁建議
+		--待總裁建議 noticeflow4
 		UPDATE #sCreditControlNotice 
 		SET ApprovalStatus = 
 		CASE WHEN SupervisorStatus IN ('P', 'R') 
@@ -326,7 +329,9 @@ BEGIN
 		'PRESFAILACC',
 		'PRESAGGRAVATEFAILACC',
 		'ATTTOPRESSOLUTIONFOLLOWUP',
-		'FAILGRPTOBADDEBT')	
+		'FAILGRPTOBADDEBT',
+		--現金M
+		'CASHLOANFAILACC')	
 
 
 
