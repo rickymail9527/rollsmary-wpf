@@ -166,6 +166,102 @@ CREATE TABLE [dbo].[mAgent]
 [wGroupID] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgent_wGroupID] DEFAULT ('')
 ) ON [OLTP_DFG]
 GO
+DENY SELECT ([wAddress]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wTel]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wTelSMS]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wTelSMS_Roll]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wEmail]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wTelSMS_IOU]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wTelSMS_Exp]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wQQ]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wIVRPwd]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wWeChat]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wSMS_Remark]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wLine]) ON [dbo].[mAgent] TO [ITUser]
+GO
+DENY SELECT ([wAddress]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wTel]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wTelSMS]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wTelSMS_Roll]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wEmail]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wTelSMS_IOU]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wTelSMS_Exp]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wQQ]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wIVRPwd]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wWeChat]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wSMS_Remark]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wLine]) ON [dbo].[mAgent] TO [ITUserSU]
+GO
+DENY SELECT ([wAddress]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wTel]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wTelSMS]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wTelSMS_Roll]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wEmail]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wTelSMS_IOU]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wTelSMS_Exp]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wQQ]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wIVRPwd]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wWeChat]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wSMS_Remark]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wLine]) ON [dbo].[mAgent] TO [MDReportViewer]
+GO
+DENY SELECT ([wAddress]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
+DENY SELECT ([wTel]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
+DENY SELECT ([wTelSMS]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
+DENY SELECT ([wTelSMS_Roll]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
+DENY SELECT ([wEmail]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
+DENY SELECT ([wTelSMS_IOU]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
+DENY SELECT ([wTelSMS_Exp]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
+DENY SELECT ([wQQ]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
+DENY SELECT ([wIVRPwd]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
+DENY SELECT ([wWeChat]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
+DENY SELECT ([wSMS_Remark]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
+DENY SELECT ([wLine]) ON [dbo].[mAgent] TO [VIPReportViewer]
+GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
@@ -393,102 +489,6 @@ GO
 CREATE NONCLUSTERED INDEX [Pk_AgentType2] ON [dbo].[mAgent] ([wType]) INCLUDE ([wAgentCode], [wAgentCodeIn], [wCName], [wCreateDate], [wEName], [wLang1], [wLang2], [wTel]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
 GO
 CREATE NONCLUSTERED INDEX [mAgent_idx8] ON [dbo].[mAgent] ([wUpLvlAgentCodeIn], [wStatus], [wType]) WITH (FILLFACTOR=100) ON [OLTP_IFG]
-GO
-DENY SELECT ([wAddress]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wTel]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wTelSMS]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wTelSMS_Roll]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wEmail]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wTelSMS_IOU]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wTelSMS_Exp]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wQQ]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wIVRPwd]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wWeChat]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wSMS_Remark]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wLine]) ON [dbo].[mAgent] TO [ITUser]
-GO
-DENY SELECT ([wAddress]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wTel]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wTelSMS]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wTelSMS_Roll]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wEmail]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wTelSMS_IOU]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wTelSMS_Exp]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wQQ]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wIVRPwd]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wWeChat]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wSMS_Remark]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wLine]) ON [dbo].[mAgent] TO [ITUserSU]
-GO
-DENY SELECT ([wAddress]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wTel]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wTelSMS]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wTelSMS_Roll]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wEmail]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wTelSMS_IOU]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wTelSMS_Exp]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wQQ]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wIVRPwd]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wWeChat]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wSMS_Remark]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wLine]) ON [dbo].[mAgent] TO [MDReportViewer]
-GO
-DENY SELECT ([wAddress]) ON [dbo].[mAgent] TO [VIPReportViewer]
-GO
-DENY SELECT ([wTel]) ON [dbo].[mAgent] TO [VIPReportViewer]
-GO
-DENY SELECT ([wTelSMS]) ON [dbo].[mAgent] TO [VIPReportViewer]
-GO
-DENY SELECT ([wTelSMS_Roll]) ON [dbo].[mAgent] TO [VIPReportViewer]
-GO
-DENY SELECT ([wEmail]) ON [dbo].[mAgent] TO [VIPReportViewer]
-GO
-DENY SELECT ([wTelSMS_IOU]) ON [dbo].[mAgent] TO [VIPReportViewer]
-GO
-DENY SELECT ([wTelSMS_Exp]) ON [dbo].[mAgent] TO [VIPReportViewer]
-GO
-DENY SELECT ([wQQ]) ON [dbo].[mAgent] TO [VIPReportViewer]
-GO
-DENY SELECT ([wIVRPwd]) ON [dbo].[mAgent] TO [VIPReportViewer]
-GO
-DENY SELECT ([wWeChat]) ON [dbo].[mAgent] TO [VIPReportViewer]
-GO
-DENY SELECT ([wSMS_Remark]) ON [dbo].[mAgent] TO [VIPReportViewer]
-GO
-DENY SELECT ([wLine]) ON [dbo].[mAgent] TO [VIPReportViewer]
 GO
 EXEC sp_addextendedproperty N'MS_Description', N'AUTH,BOSS,STAFF', 'SCHEMA', N'dbo', 'TABLE', N'mAgent', 'COLUMN', N'wAuthIdentity'
 GO

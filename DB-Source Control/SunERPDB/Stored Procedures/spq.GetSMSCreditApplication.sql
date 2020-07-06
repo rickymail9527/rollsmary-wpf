@@ -73,7 +73,6 @@ BEGIN
 		[AgentCodeIn] [VARCHAR](14) NOT NULL,
 		[RecStatus] [CHAR](1) NOT NULL,
 		[CreditType] [VARCHAR](10) NOT NULL,
-		[EffectiveDate] [DATE] NOT NULL,
 		[CreditExpiryDate] [DATE] NULL,
 		[AppliedAmt] [NUMERIC](18, 4) NOT NULL,
 		[CurrCode] [VARCHAR](3) NOT NULL,
@@ -100,7 +99,7 @@ BEGIN
 			[AgentCodeIn],
 			[RecStatus],
 			[CreditType],
-			[EffectiveDate],
+			--[EffectiveDate],
 			[CreditExpiryDate],
 			[AppliedAmt],
 			[CurrCode],
@@ -130,7 +129,7 @@ BEGIN
 			[AgentCodeIn],
 			[RecStatus],
 			[CreditType],
-			[EffectiveDate],
+			--[EffectiveDate],
 			[CreditExpiryDate],
 			[AppliedAmt],
 			[CurrCode],
@@ -326,6 +325,10 @@ BEGIN
         wTTLIOUPenalty             NUMERIC(18, 4) NOT NULL,
         wTTLIOUPenalty_Y           NUMERIC(18, 4) NOT NULL,
         wTTLIOUPenalty_F           NUMERIC(18, 4) NOT NULL,
+
+	　　wIOUPenalty_CH				NUMERIC(18,4),
+	　　wTTLIOUPenalty_CH			NUMERIC(18,4),
+	　　wIOUPenalty_CH_ExpiryDate DATE,
         wDnLvlAgentCodeIn          VARCHAR(14)
     );
 
@@ -563,7 +566,7 @@ BEGIN
            ca.AgentCodeIn,
            ca.RecStatus,
            ca.CreditType,
-           ca.EffectiveDate,
+           --ca.EffectiveDate,
            ca.CreditExpiryDate,
            ca.AppliedAmt,
            ca.CurrCode,

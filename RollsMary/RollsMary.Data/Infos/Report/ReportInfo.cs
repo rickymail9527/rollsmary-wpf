@@ -2673,12 +2673,12 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
+        public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, string pLocation, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
                                                                 char? pShowOutStanding, int pPageSize, int pPageNum, string pCurrCode, string pRefTranNo, string pSort) {
             try {
                 List<GetRollingCenterLstResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRollingCenterLst(pAgentCodeIn, pCompNo, pStartDate, pEndDate, pRefNo, pStatus,
+                    _return = _db.GetRollingCenterLst(pAgentCodeIn, pLocation, pCompNo, pStartDate, pEndDate, pRefNo, pStatus,
                                                       pShowOutStanding, pPageSize, pPageNum, pCurrCode, pRefTranNo, pSort).ToList();
                 }
                 return _return;

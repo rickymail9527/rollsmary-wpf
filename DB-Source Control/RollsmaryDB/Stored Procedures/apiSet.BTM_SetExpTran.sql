@@ -76,11 +76,11 @@ BEGIN
         SELECT COUNT(*)
         FROM mAgent
         WHERE wAgentCodeIn = @pAgentCodeIn
-              AND wType IN ( 'AGENT', 'STORE', 'STOREC' )
+              AND wType IN ( 'AGENT' )
               AND wStatus = 'A'
     ) = 0
     BEGIN
-        SET @pErrCode_In = 2;
+        SET @pErrCode_In = 10019001;
         SET @pErrMsg_In = 'Agent number not exists';
         GOTO ERRHANDLE;
     END;
@@ -95,8 +95,8 @@ BEGIN
               AND wStatus = 'A'
     ) = 0
     BEGIN
-        SET @pErrCode_In = 3;
-        SET @pErrMsg_In = 'The agent does not own this card';
+        SET @pErrCode_In = 10019002;
+        SET @pErrMsg_In = 'Invalid card';
         GOTO ERRHANDLE;
     END;
 
@@ -175,14 +175,14 @@ BEGIN
     END;
     ELSE
     BEGIN
-        SET @pErrCode_In = 4;
+        SET @pErrCode_In = 10019003;
         SET @pErrMsg_In = 'Invalid ExpType.';
         GOTO ERRHANDLE;
     END;
 
     IF (@sQuota < @sConvertedAmount)
     BEGIN
-        SET @pErrCode_In = 5;
+        SET @pErrCode_In = 10019004;
         SET @pErrMsg_In = N'Not enough credit';
         INSERT INTO @sReturn
         (
@@ -202,30 +202,32 @@ BEGIN
                @sShift = wShift,
                @sCageCodeIn = wCageCodeIn
         FROM dbo.eCompShift
-        WHERE wCompNo = 95
+        WHERE wCompNo = 10
+			  AND wCageCodeIn = '1000000001'
               AND wComplete = 0;
 
         SELECT @sPeriodCodeIn = wPeriodCodeIn
         FROM dbo.mSettlePeriod
-        WHERE wCompNo = 95
+        WHERE wCompNo = 10
+			  AND wCageCodeIn = '1000000001'
               AND SYSDATETIME()
-              BETWEEN wStartDate AND wEndDate;
+              BETWEEN wStartDateTime AND wEndDateTime;
 
         SELECT @sXML =
         (
             SELECT RowID = 0,
-                   wCompNo = @sCompNo,             --10?''?
-                   wCageCodeIn = @sCageCodeIn,     --1000000001?''?
+                   wCompNo = @sCompNo,             
+                   wCageCodeIn = @sCageCodeIn,     
                    wTranNo = NULL,
                    wDate = dbo.fnUTC8Now(),
-                   wCurDateTime = dbo.fnUTC8Now(), --@pExpenseDateTime,
+                   wCurDateTime = dbo.fnUTC8Now(), 
                    wShift = @sShift,
                    wAgentCodeIn = @pAgentCodeIn,
                    wRequestAgentCodeIn = @pRequestAgentCodeIn,
                    wCardCodeIn = @sCardCodeIn,
                    wCustName = '',
                    wShopName = '',
-                   wExpTypeCode = 'RESTAURANT',
+                   wExpTypeCode = 'OTHER',
                    wExpTargetCode = '',
                    wExpCode = '',
                    wExpSubCode1 = '',
@@ -269,13 +271,13 @@ BEGIN
                    wForeignTranRefNo = '',
                    wFxRateHKD = NULL,
                    wFxRateRMB = NULL,
-                   wExpDesc = N'',                 --戶口扣數?
+                   wExpDesc = N'',                 
                    wExtUpdBy = '',
                    wAmountActual_CRM = NULL,
                    wInvoiceDateTime_CRM = NULL,
                    wCardNo_CRM = '',
                    wAuthorizer_CRM = '',
-                   wExpCategory = 'DINE',
+                   wExpCategory = 'OTHER',
                    wIsDeposit = 'N',
                    wIsDepositDone = 'N',
                    wProductCategory = '',
@@ -340,5 +342,7 @@ BEGIN
     END;
 
 END;
+
+
 
 GO

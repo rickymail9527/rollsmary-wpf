@@ -419,6 +419,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private char __isBPlayCompany = 'Y';
+        public char IsBPlayCompany {
+            get { return __isBPlayCompany; }
+            set {
+                Set(() => IsBPlayCompany, ref __isBPlayCompany, value);
+            }
+        }
+
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Run_Base_Command(CommandLst.SearchCommand);
@@ -486,6 +494,10 @@ namespace RollsMary.Rolling.ViewModel {
             try {
                 string _pStatus = string.Join(",", _spvm.UcList1VM.ItemList.Where(q => q.IsSelected == true).Select(s => s.Key.ToString()).ToArray());
                 AccessToAgentSummaryUUID = "";
+
+                if (!new List<int>(Share.Global.Func.Get_ValueSource("BPLAYCOMPANY", false).Select(s => int.Parse(s.Key))).Contains(LoginInfo.wCompNo)) {
+                    IsBPlayCompany = 'N';
+                }
 
                 GetPitRequestListRt _rt = new GetPitRequestListRt() {
                     pCompNo = LoginInfo.wCompNo,
@@ -556,7 +568,7 @@ namespace RollsMary.Rolling.ViewModel {
                                                           item.UUID,
                                                           //item.ToAgentCodeIn,
                                                           //item.ToAgentCodeInDisplay
-                                                          item.SourceType,
+                                                          item.SourceType
                                                       } into x
                                                       select new PitTicketItemModel_Normal {
                                                           TicketNumber = x.Key.TicketNumber,
@@ -629,6 +641,9 @@ namespace RollsMary.Rolling.ViewModel {
                         }
 
                         if (GetPitRequestLst_WorkStart.Count() > 0) {
+                            if (IsBPlayCompany == 'N') {
+                                GetPitRequestLst_WorkStart.ForEach(q => q.IsBPlayCompany = IsBPlayCompany);
+                            }
                             var _ticketQuery_WorkStart = from item in GetPitRequestLst_WorkStart
                                                          group item by new {
                                                              item.TicketNumber,
@@ -658,7 +673,7 @@ namespace RollsMary.Rolling.ViewModel {
                                                              //item.RollingCard,
                                                              //item.OperateRemark,
                                                              item.UpdBy,
-                                                             item.UUID
+                                                             item.UUID,
                                                              //item.RecStatus,
                                                              //item.RowID,
                                                              //item.IsAccessAgentSummary,

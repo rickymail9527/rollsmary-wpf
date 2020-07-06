@@ -115,22 +115,22 @@ BEGIN
 				WHEN @pType = 'IPAD3BO' THEN 'IPAD3BO_API_LICENSE_KEY'
 				WHEN @pType = 'SUNTRIP' THEN 'SUNTRIP_API_LICENSE_KEY'
 				WHEN @pType = 'PITPAD' THEN 'PITPAD_API_LICENSE_KEY'
-				WHEN @pType = 'BTM' THEN 'BTM_API_LICENSE_KEY'
+				WHEN @pType IN ('BTM','SUNPOS') THEN 'BTM_API_LICENSE_KEY'
 				ELSE 'Not Support Type' END 
 
 				SET @sONETimePass_TimeOutKey = 
 				CASE WHEN @pType = 'TG' THEN 'TG_API_ONETIMEPASS_TIMEOUT'
-				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP','PITPAD','BTM') THEN 'SUN_API_ONETIMEPASS_TIMEOUT'
+				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP','PITPAD','BTM','SUNPOS') THEN 'SUN_API_ONETIMEPASS_TIMEOUT'
 				ELSE 'Not Support Type' END
 
 				SET @sONETimePass_RetryKey = 
 				CASE WHEN @pType = 'TG' THEN 'TG_API_ONETIMEPASS_MAX_RETRY'
-				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP','PITPAD','BTM') THEN 'SUN_API_ONETIMEPASS_MAX_RETRY'
+				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP','PITPAD','BTM','SUNPOS') THEN 'SUN_API_ONETIMEPASS_MAX_RETRY'
 				ELSE 'Not Support Type' END
 
 				SET @sIVR_RetryKey = 
 				CASE WHEN @pType = 'TG' THEN 'TG_API_ONETIMEPASS_MAX_RETRY'
-				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP','PITPAD','BTM') THEN 'SUN_API_IVR_MAX_RETRY'
+				WHEN @pType IN ('SUN','IPAD3BO','SUNTRIP','PITPAD','BTM','SUNPOS') THEN 'SUN_API_IVR_MAX_RETRY'
 				ELSE 'Not Support Type' END
 
 				SET @sFailCnt_TimesKey = 'SC_API_MAX_PWD_CONTINUE_FAIL'
@@ -262,14 +262,14 @@ BEGIN
 
 			--Account Lock------------------------------
 
-			IF @pErrCode = 0 AND EXISTS(SELECT 1 FROM dbo.eApiAuthTranDtl eaatd WITH (NOLOCK)
+			IF @pErrCode = 0 AND (SELECT COUNT(1) FROM dbo.eApiAuthTranDtl eaatd WITH (NOLOCK)
 				INNER JOIN dbo.eApiAuthTran eaat WITH (NOLOCK)
 				ON eaatd.wRefRowID = eaat.RowID
 				WHERE 
 				 eaatd.wStartDateTime >= DATEADD(MINUTE,@sFailLockTime * -1,@sCurDateTime)
 				AND eaatd.wProcessID = 'ACCOUNT_LOCK'
 				AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
-				AND @pType NOT IN ('IPAD3BO','PITPAD'))
+				AND @pType NOT IN ('IPAD3BO','PITPAD')) > 0
 			BEGIN				
 				SET @pErrCode = '10016012';
 				--SET @pErrMsg = N'Account Suspended Due to over password verification failed times within time period';
@@ -287,7 +287,7 @@ BEGIN
 
 			SET @sFreeAgentLock = ISNULL(@sFreeAgentLock,'1900-01-01')
 
-			IF @pErrCode = 0 AND EXISTS(SELECT 1 FROM dbo.eApiAuthTranDtl eaatd WITH (NOLOCK)
+			IF @pErrCode = 0 AND (SELECT COUNT(1) FROM dbo.eApiAuthTranDtl eaatd WITH (NOLOCK)
 				INNER JOIN dbo.eApiAuthTran eaat WITH (NOLOCK)
 				ON eaatd.wRefRowID = eaat.RowID
 				WHERE 
@@ -300,7 +300,7 @@ BEGIN
 				AND eaatd.wStartDateTime >= @sFreeAgentLock
 				AND ((eaat.wAgentCodeIn = @sAgentCodeIn_Auth AND eaat.wAgentCodeIn_Auth = '') OR eaat.wAgentCodeIn_Auth = @sAgentCodeIn_Auth)
 				AND @pType NOT IN ('IPAD3BO','PITPAD')
-				)
+				) > 0
 			BEGIN				
 				SET @pErrCode = '10016004';
 				--SET @pErrMsg = N'Account Suspended Due to over password verification failed times within time period';

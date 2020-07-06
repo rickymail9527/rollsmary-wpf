@@ -116,6 +116,7 @@
     <Compile Include="Class\CustomHttpBinding.cs" />
     <Compile Include="Global\Constants\AccountApplication.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
+    <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\AgentApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationConstants.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
@@ -1964,6 +1965,16 @@
     <Resource Include="Resources\Images\btn_cancel.png" />
     <Resource Include="Resources\Images\btn_complete.png" />
     <Resource Include="Resources\Images\btn_process.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white%402x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white%403x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black%402x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black%403x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

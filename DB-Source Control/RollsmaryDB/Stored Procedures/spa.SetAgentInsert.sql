@@ -1417,6 +1417,48 @@ BEGIN TRY
 		END
 		*/		
 		------------------------------------------------------------------------------------------------
+
+		DECLARE @SMSTelRowID_Auth BIGINT = '10000000010000'
+		EXEC spa.GetRowId @wCompNo, 'eUsrSMSTel', @SMSTelRowID_Auth OUTPUT
+
+		INSERT INTO dbo.eUsrSMSTel
+		(
+		    RowID,
+		    wAgentCodeIn,
+		    wCustomerRid,
+		    wType,
+		    wUserLineGrp,
+		    wDialCode,
+		    wTel,
+		    wSMSGrp,
+		    wManageLvlAgentCodeIn,
+		    wSeq,
+		    wCountryCode,
+		    wSunBinding,
+		    wUpdBy,
+		    wUpdDt,
+		    wStatus
+		)
+		SELECT 
+			@SMSTelRowID_Auth + ROW_NUMBER() OVER (ORDER BY RowID) - 1,
+            @Auth_AgentCodeIn AS wAgentCodeIn,
+            sdssustt.wCustomerRid,
+            'AUTH' AS wType,
+            sdssustt.wUserLineGrp,
+            sdssustt.wDialCode,
+            sdssustt.wTel,
+            sdssustt.wSMSGrp,
+            NULL AS wManageLvlAgentCodeIn,
+            sdssustt.wSeq,
+            sdssustt.wCountryCode,
+            sdssustt.wSunBinding,
+            @wUpdBy AS wUpdBy,
+            @wUpdDt AS wUpdDt,
+            'A' AS wStatus 
+		FROM #sDataSet_SetUsrSMSTel_Tmp sdssustt
+		WHERE 
+			sdssustt.wSMSGrp IN ('TEL_GRP_TEL', 'TEL_GRP_OTHERS')
+			
 	END
 	
 	--Tran Log

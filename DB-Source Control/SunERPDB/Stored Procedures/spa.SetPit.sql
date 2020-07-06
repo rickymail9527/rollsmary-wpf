@@ -198,20 +198,21 @@ BEGIN
 
     DECLARE @vDataSet_SetCustomer TABLE
     (
-        wRowNum      BIGINT IDENTITY(1, 1) PRIMARY KEY,
-        RowID        BIGINT,
-        CustomerRID  BIGINT,
-        AgentCodeIn  VARCHAR(14),
-        IDType       VARCHAR(10),
-        IDNo         VARCHAR(30),
-        CustName     NVARCHAR(50),
-        NickName     NVARCHAR(50),
-        IsOwner      CHAR(1),
-        RecStatus    CHAR(1),
-        CustRemark   NVARCHAR(500),
-        UpdBy        BIGINT,
-        UpdDT        DATETIME2(7),
-        RecordState  CHAR(1)
+        wRowNum			BIGINT IDENTITY(1, 1) PRIMARY KEY,
+        RowID			BIGINT,
+        CustomerRID		BIGINT,
+        AgentCodeIn		VARCHAR(14),
+        IDType			VARCHAR(10),
+        IDNo			VARCHAR(30),
+        CustName		NVARCHAR(50),
+        NickName		NVARCHAR(50),
+		BirthDate		DATE,
+        IsOwner			CHAR(1),
+        RecStatus		CHAR(1),
+        CustRemark		NVARCHAR(500),
+        UpdBy			BIGINT,
+        UpdDT			DATETIME2(7),
+        RecordState		CHAR(1)
     );
 
 	
@@ -287,7 +288,9 @@ BEGIN
 		PitStatus			CHAR(1),
 		CustNickName		NVARCHAR(50), -- added on 11/02/2020
 		CapitalAmt			NUMERIC(18,4),  -- added on 18/02/2020
-		ChangeSeatType		CHAR(1)  -- added on 18/02/2020
+		ChangeSeatType		CHAR(1),  -- added on 18/02/2020
+		CustBirthDate		DATE, -- added on 29/06/2020
+		CustType			VARCHAR(10) -- added on 29/06/2020
 	)
 
 	DECLARE @sNewPitTranLog TABLE (
@@ -326,7 +329,9 @@ BEGIN
 		PitStatus			CHAR(1),
 		CustNickName		NVARCHAR(50), -- added on 11/02/2020 
 		CapitalAmt			NUMERIC(18,4),  -- added on 18/02/2020
-		ChangeSeatType		CHAR(1)  -- added on 18/02/2020
+		ChangeSeatType		CHAR(1),  -- added on 18/02/2020
+		CustBirthDate		DATE, -- added on 29/06/2020
+		CustType			VARCHAR(10) -- added on 29/06/2020
 	)
 
 
@@ -618,6 +623,8 @@ BEGIN
 		@sPitCapital_Log			NVARCHAR(2000),
 		@sPitCapital_LogAmt			NUMERIC(18, 4),
 		@sPitLeave_Log				NVARCHAR(2000),
+		@sCustBirthDate_Log			DATE,
+		@sCustType_Log				VARCHAR(10),
 		@sMaxPitTranRollDT			DATETIME2(7),
 		@sMaxPitTranSeatDT			DATETIME2(7)
 
@@ -821,6 +828,7 @@ BEGIN
         IDNo,
         CustName,
         NickName,
+		BirthDate,
         IsOwner,
         RecStatus,
         CustRemark,
@@ -829,19 +837,20 @@ BEGIN
         RecordState
     )
     SELECT
-        RowID = T.tmp.value('@RowID', 'BIGINT'),
-        CustomerRID = T.tmp.value('@CustomerRID', 'BIGINT'),
-        AgentCodeIn = T.tmp.value('@AgentCodeIn', 'VARCHAR(14)'),
-        IDType = T.tmp.value('@IDType', 'VARCHAR(10)'),
-        IDNo = T.tmp.value('@IDNo', 'VARCHAR(30)'),
-        CustName = T.tmp.value('@CustName', 'NVARCHAR(50)'),
-        NickName = T.tmp.value('@NickName', 'NVARCHAR(50)'),
-        IsOwner = T.tmp.value('@IsOwner', 'CHAR(1)'),
-        RecStatus = T.tmp.value('@RecStatus', 'CHAR(1)'),
-        CustRemark = T.tmp.value('@CustRemark', 'NVARCHAR(500)'),
-        UpdBy = T.tmp.value('@UpdBy', 'BIGINT'),
-        UpdDT = T.tmp.value('@UpdDT', 'DATETIME2(7)'),
-        RecordState = T.tmp.value('@RecordState', 'CHAR(1)')
+        RowID		= T.tmp.value('@RowID',			'BIGINT'),
+        CustomerRID = T.tmp.value('@CustomerRID',	'BIGINT'),
+        AgentCodeIn = T.tmp.value('@AgentCodeIn',	'VARCHAR(14)'),
+        IDType		= T.tmp.value('@IDType',		'VARCHAR(10)'),
+        IDNo		= T.tmp.value('@IDNo',			'VARCHAR(30)'),
+        CustName	= T.tmp.value('@CustName',		'NVARCHAR(50)'),
+        NickName	= T.tmp.value('@NickName',		'NVARCHAR(50)'),
+		BirthDate	= T.tmp.value('@BirthDate',		'DATE'),
+        IsOwner		= T.tmp.value('@IsOwner',		'CHAR(1)'),
+        RecStatus	= T.tmp.value('@RecStatus',		'CHAR(1)'),
+        CustRemark	= T.tmp.value('@CustRemark',	'NVARCHAR(500)'),
+        UpdBy		= T.tmp.value('@UpdBy',			'BIGINT'),
+        UpdDT		= T.tmp.value('@UpdDT',			'DATETIME2(7)'),
+        RecordState = T.tmp.value('@RecordState',	'CHAR(1)')
     FROM @pXMLCustomer.nodes('/DataSet/Record') T(tmp)
     WHERE
         T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
@@ -1096,7 +1105,7 @@ BEGIN
                  '' AS CustomerID,
                  vdsspc.CustName,
                  vdsspc.NickName,
-                 '' AS BirthDate,
+                 vdsspc.BirthDate,
                  '' AS Nationality,
                  '' AS PlaceOfBirth,
                  '-' AS Sex,
@@ -2392,7 +2401,9 @@ BEGIN
 			    PitStatus,
 			    CustNickName,
 			    CapitalAmt,
-			    ChangeSeatType
+			    ChangeSeatType,
+				CustBirthDate, -- added on 29/06/2020
+				CustType -- added on 29/06/2020
 			)
 			EXEC spq.GetPitTranForLog @pPitTranRID = @sPitTranRID -- bigint
 		END
@@ -3398,14 +3409,15 @@ BEGIN
 						RAISERROR(@pErrMsg, 16, 1);
 					END;
 				END;
-			END
 
-			IF EXISTS(SELECT 1 FROM #sPitTranSMS WHERE CheckOutSMS = 'Y')
-			BEGIN
-				EXEC [RollsMary].[spa].[SetQueProcsSMSPitTran10MLoss] 
-					@pRowID = @sPitTranRID, 
-					@pUUID = @sUUID
+				IF EXISTS(SELECT 1 FROM #sPitTranSMS WHERE CheckOutSMS = 'Y')
+				BEGIN
+					EXEC [RollsMary].[spa].[SetQueProcsSMSPitTran10MLoss] 
+						@pRowID = @sPitTranRID, 
+						@pUUID = @sUUID
+				END
 			END
+			
 		END
 
 
@@ -3467,6 +3479,17 @@ BEGIN
 			FROM cteLeaveRemark clr
 			GROUP BY clr.PitTranRID
 
+			-- 
+			SELECT 
+			@sCustBirthDate_Log = c.BirthDate,
+			@sCustType_Log = sptc.CustType
+			
+			FROM #sPitTranCust AS sptc
+			LEFT JOIN dbo.Customer AS c
+				ON c.RowID = sptc.ReferRID
+			WHERE
+			sptc.IsCust = 'Y'
+
 			--寫log
 			--如果新增客人, @sOrgPitTranLog = @sNewPitTranLog, 如果更新客人,  @sOrgPitTranLog = @sNewPitTranLog, 再Upadate返@sNewPitTranLog
 			IF @sIsPitTranNewRowID = 'Y' 
@@ -3508,7 +3531,9 @@ BEGIN
 				    PitStatus,
 				    CustNickName,
 				    CapitalAmt,
-				    ChangeSeatType
+				    ChangeSeatType,
+					CustBirthDate, -- added on 29/06/2020
+					CustType -- added on 29/06/2020
 				)
 				SELECT 
 					0,
@@ -3546,7 +3571,9 @@ BEGIN
 					vdsspt.RecStatus,
 					sptc.NickName AS CustNickName,
 					@sPitCapital_LogAmt AS CapitalAmt, -- added on 18/02/2020
-					'' AS ChangeSeatType -- added on 18/02/2020
+					'' AS ChangeSeatType, -- added on 18/02/2020
+					@sCustBirthDate_Log AS CustBirthDate, -- added on 29/06/2020
+					@sCustType_Log AS CustType -- added on 29/06/2020
 				FROM #sPitTran vdsspt
 				INNER JOIN #sPitTranSMS sptsms 
 					ON sptsms.PitTranRID = vdsspt.RowID 
@@ -3598,7 +3625,9 @@ BEGIN
 			    PitStatus,
 			    CustNickName,
 			    CapitalAmt,
-			    ChangeSeatType
+			    ChangeSeatType,
+				CustBirthDate, -- added on 29/06/2020
+				CustType -- added on 29/06/2020
 			)
 			SELECT          
 				opl.RowID,
@@ -3636,7 +3665,9 @@ BEGIN
                 opl.PitStatus,
                 opl.CustNickName,
                 opl.CapitalAmt,
-                opl.ChangeSeatType
+                opl.ChangeSeatType,
+				opl.CustBirthDate,
+				opl.CustType
 			FROM @sOrgPitTranLog opl
 
 			IF @sIsPitTranNewRowID = 'N' BEGIN
@@ -3661,7 +3692,10 @@ BEGIN
 					snptrl.PitStatus = vdsspt.RecStatus,
 					snptrl.CustNickName = ISNULL(sptc.NickName, snptrl.CustNickName),
 					snptrl.CapitalAmt = ISNULL(@sPitCapital_LogAmt, snptrl.CapitalAmt), -- added on 18/02/2020
-					snptrl.ChangeSeatType = CASE WHEN @sIsexec_Seat = 'Y' THEN 'A' ELSE snptrl.ChangeSeatType END  -- added on 18/02/2020
+					snptrl.ChangeSeatType = CASE WHEN @sIsexec_Seat = 'Y' THEN 'A' ELSE snptrl.ChangeSeatType END,  -- added on 18/02/2020
+					snptrl.CustBirthDate = CASE WHEN @sCustType_Log IS NOT NULL THEN @sCustBirthDate_Log ELSE snptrl.CustBirthDate END, -- added on 29/06/2020 -- @sCustBirthDate_Log can be Null, 所以用@sCustType_Log 判UPDATE 
+					snptrl.CustType = ISNULL(@sCustType_Log, snptrl.CustType) -- added on 29/06/2020
+
 				FROM @sNewPitTranLog snptrl
 				INNER JOIN #sPitTran vdsspt 
 					ON vdsspt.RowID = snptrl.PitTranRID
@@ -3716,7 +3750,9 @@ BEGIN
                     tempXML.PitStatus,
                     tempXML.CustNickName,
                     tempXML.CapitalAmt,
-                    tempXML.ChangeSeatType
+                    tempXML.ChangeSeatType,
+					tempXML.CustBirthDate,
+					tempXML.CustType
 				FROM @sOrgPitTranLog AS tempXML 
 				FOR XML RAW('Record'),ROOT('DataSet'));   
 
@@ -3757,7 +3793,9 @@ BEGIN
                     tempXML.PitStatus,
                     tempXML.CustNickName,
                     tempXML.CapitalAmt,
-                    tempXML.ChangeSeatType
+                    tempXML.ChangeSeatType,
+					tempXML.CustBirthDate,
+					tempXML.CustType
 				FROM @sNewPitTranLog AS tempXML 
 				FOR XML RAW('Record'),ROOT('DataSet'));   
 

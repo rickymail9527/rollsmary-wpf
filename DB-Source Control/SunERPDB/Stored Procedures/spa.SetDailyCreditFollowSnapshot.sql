@@ -3,6 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetDailyCreditFollowSnapshot]
+	-- OP#38842 修改欠M標籤回款計算方式 (拎走贏錢還M)
 	@pDate				DATE,
 	@pAgentCodeIn		VARCHAR(14),
 	@pTryRun			VARCHAR(1)
@@ -207,7 +208,7 @@ BEGIN
 		WHERE 
 			eit.wIOUType <> 'CH'
 			AND RIGHT(eit.wTranType, 1) = 'R'	
-			AND eit.wReturnType IN ('C', 'W', 'S', 'T')
+			AND eit.wReturnType IN ('C', 'S', 'T')
 			AND eit.wDate = @sDate
 		GROUP BY 
 			eit.wAgentCodeIn,
@@ -232,7 +233,7 @@ BEGIN
 			WHERE 
 				esit.wIOUType <> 'CH'
 				AND RIGHT(esit.wTranType, 1) = 'R'
-				AND esit.wReturnType IN ('C', 'W', 'S', 'T')
+				AND esit.wReturnType IN ('C', 'S', 'T')
 				AND esit.wDate = @sDate
 		),
 		cteSpecIOUList AS (
