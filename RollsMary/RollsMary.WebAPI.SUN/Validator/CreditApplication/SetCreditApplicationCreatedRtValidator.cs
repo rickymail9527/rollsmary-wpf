@@ -31,10 +31,10 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
         }
 
         private bool CheckCreditExpiryDateRequired(SetCreditApplicationCreatedRt pRt) {
-            if (!pRt?.Dtl?.Any() ?? true)
+            if (pRt.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP || !(pRt?.Dtl?.Any() ?? true))
                 return true;
-            if (pRt.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_TEMP_APP &&
-                pRt.Dtl.All(r => r.MainType != null && Share.Global.Constants.CreditApplication.VALID_CREDIT_EXPIRY_DATE_SKIP_LIST.Any(opt => opt.ToString().Equals(r.MainType)))) {
+            else if (pRt.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_TEMP_APP &&
+                 pRt.Dtl.All(r => r.MainType != null && Share.Global.Constants.CreditApplication.VALID_CREDIT_EXPIRY_DATE_SKIP_LIST.Any(opt => opt.ToString().Equals(r.MainType)))) {
                 return pRt.CreditExpiryDate == null;
             } else {
                 return pRt.CreditExpiryDate != null;
