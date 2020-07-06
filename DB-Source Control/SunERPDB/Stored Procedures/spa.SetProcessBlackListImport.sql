@@ -179,16 +179,39 @@ BEGIN
 			SET  @pErrMsg = 'ERR_NO_DATA_TO_SET';
 			RAISERROR(@pErrMsg,16,1);
 		END  
-		
-		--轉
+
 		UPDATE sblid
 			SET BlackListType = 'DICJ',
 				BlackListCompNo = 0,
-				BirthDate = CAST(IIF(BirthDateStr = 'N/A', NULL,BirthDateStr) AS DATE),
-				ProhibitEndDate = CAST(IIF(ProhibitEndDateStr = N'永久', '2099-12-31', ProhibitEndDateStr) AS DATE),
+				BirthDateStr = IIF(BirthDateStr IN('N/A','') , NULL,BirthDateStr),
+				ProhibitEndDateStr = IIF(ProhibitEndDateStr IN(N'永久','N/A','','?')  OR ProhibitEndDateStr IS NULL, '2099-12-31', ProhibitEndDateStr),
 				BlackListTransliterate = IIF(BlackListTransliterate = N'N/A', '',BlackListTransliterate),
-				IDTypeName = IIF(IDTypeName = N'無證', '', IDTypeName),
-				IDNo = IIF(IDNo = N'無證', '', IDNo)
+				IDTypeName = IIF(IDTypeName IN( N'無證','N/A'), '', IDTypeName),
+				IDNo = IIF(IDNo IN( N'無證','N/A'), '', IDNo),
+				BlackListName = IIF(BlackListName = 'N/A', '',BlackListName)
+			FROM #sBlackListImportData AS sblid
+
+
+		IF EXISTS(SELECT  1  FROM #sBlackListImportData AS sblid WHERE ProhibitEndDateStr IS NOT NULL AND  TRY_CAST(ProhibitEndDateStr AS date) IS NULL)
+		BEGIN
+			SET  @pErrCode = 1002;
+			SET  @pErrMsg = N'禁止日期錯誤:';
+			SELECT  @pErrMsg = @pErrMsg + ProhibitEndDateStr  FROM #sBlackListImportData AS sblid WHERE  ProhibitEndDateStr IS NOT NULL AND  TRY_CAST(ProhibitEndDateStr AS date) IS NULL
+			RAISERROR(@pErrMsg,16,1);
+		END
+
+		IF EXISTS(SELECT  1  FROM #sBlackListImportData AS sblid WHERE BirthDateStr IS NOT NULL AND  TRY_CAST(BirthDateStr AS date) IS NULL)
+		BEGIN
+			SET  @pErrCode = 1002;
+			SET  @pErrMsg = N'出生日期錯誤:' ;
+			SELECT  @pErrMsg = @pErrMsg + BirthDateStr  FROM #sBlackListImportData AS sblid WHERE BirthDateStr IS NOT NULL AND  TRY_CAST(BirthDateStr AS date) IS NULL
+			RAISERROR(@pErrMsg,16,1);
+		END
+		
+		--轉
+		UPDATE sblid
+			SET BirthDate = CAST(IIF(BirthDateStr IS NULL, NULL,BirthDateStr) AS DATE),
+				ProhibitEndDate = CAST(IIF(ProhibitEndDateStr IS NULL, NULL, ProhibitEndDateStr) AS DATE)
 			FROM #sBlackListImportData AS sblid
 
 		SELECT  @sImportOrgData = (
@@ -293,6 +316,8 @@ BEGIN
 			IF @xstate <> 0
 				ROLLBACK; 
 				-- Write Log	
+				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pJson, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pBaseJson, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 			END;
 		ELSE
