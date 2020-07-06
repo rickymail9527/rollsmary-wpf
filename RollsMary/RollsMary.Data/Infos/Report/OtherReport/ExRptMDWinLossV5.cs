@@ -14658,7 +14658,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtIOUTran_SO + " + " + Lang.RollSourceType_MTHINT;
                 _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCapitalAmt ?? 0) + (decimal)(_rc.wMthInterestAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtLongTermAmt;
-                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCreditAmt ?? 0) + (decimal)(_rc.wCreditCapitalAmt ?? 0) + (decimal)(_rc.wPokerCreditAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + (_rcFreezeAmt.wURemark.Contains("PAUSE") ? ("(" + Lang.wURemarkOptPause + ") " + ((DateTime)_rcFreezeAmt.wURemark_CreateDate).ToString("yyyy/MM/dd")) : "");
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCreditAmt ?? 0) + (decimal)(_rc.wCreditCapitalAmt ?? 0) + (decimal)(_rc.wPokerCreditAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + (_rcFreezeAmt.wURemark != null ? (_rcFreezeAmt.wURemark.Contains("PAUSE") ? ("(" + Lang.wURemarkOptPause + ")") : "") : "");
 
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -14668,9 +14668,17 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 CurrRow++;
                 _ws.Cells["K" + (CurrRow + 1)].Value = "*" + Lang.txtCredit + " 、" + Lang.txtCreditCapitalAmt + " 、" + Lang.global_txtCreditAmtPOKER;
-                FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 350, HorizontalAlignmentStyle.Left, false, "", true, 10, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                if (_rcFreezeAmt.wURemark != null) {
+                    if (_rcFreezeAmt.wURemark.Contains("PAUSE")) {
+                        _ws.Cells["O" + (CurrRow + 1)].Value = ((DateTime)_rcFreezeAmt.wURemark_CreateDate).ToString("yyyy/MM/dd");
+                    }
+                }
+
+                FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 350, HorizontalAlignmentStyle.Left, false, "", true, 10, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 CurrRow++;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemTextColor, _ItemTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 2, 16, false, VerticalAlignmentStyle.Center, UnderlineStyle.Single, ExcelFont.BoldWeight, MultipleBorders.Bottom);
+
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height = 200;
                 CurrRow++;
 
