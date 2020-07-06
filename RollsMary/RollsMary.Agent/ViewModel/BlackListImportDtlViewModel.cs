@@ -6,7 +6,6 @@ using RollsMary.Agent.Service;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
@@ -213,6 +212,17 @@ namespace RollsMary.Agent.ViewModel {
                 Set(() => GetBlackListClearDataPagePvList, ref _GetBlackListClearDataPagePvList, value);
             }
         }
+
+        private List<BlackListImportDataModel> _BlackListImportDataList;
+
+        public List<BlackListImportDataModel> BlackListImportDataList {
+            get {
+                return _BlackListImportDataList;
+            }
+            set {
+                Set(() => BlackListImportDataList, ref _BlackListImportDataList, value);
+            }
+        }
         private string _CurrBatchNo;
         public string CurrBatchNo {
             get { return _CurrBatchNo; }
@@ -284,30 +294,31 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private async void SaveBlackListImport() {
+            List<BlackListImportDataModel> _List = new List<BlackListImportDataModel>();
+            if (BlackListImportDataList == null) {
+                ShowMessage(DialogType.Error, Lang.txtMsgNoRecord + "\n");
 
-            if (GetBlackListImportDatalLst_ALL == null || GetBlackListImportDatalLst_ALL.Count <= 0) {
-                return;
-            }
-
-            try {
-                List<BlackListImportDataModel> _List = new List<BlackListImportDataModel>();
-                GetBlackListImportDatalLst_ALL.ToList().ForEach(q => _List.Add(q.CastWithPropertyNames<BlackListImportDataModel>()));
-                SetBlackListImportRt _rt = new SetBlackListImportRt() { pIsPreview = false, pUpdBy = base.UpdateUserRid ?? 0, bMainCompNo = LoginInfo.wCompNo, pBlackListImportData = _List.ToArray() };
-                SetBlackListImportRp _rp = await _repository.SetBlackListImport(_rt);
-                if (_rp.msg == "OK") {
-                    ShowMessage(DialogType.Confirm, Lang.Msg_SaveSuccess);
-                    this.Set_CommandEnable(CommandLst.SaveCommand, false);
-                    VisFunctionKey = Visibility.Collapsed;
-                    if (_rp.wLst.Count() > 0) {
-                        CurrBatchNo = _rp.wLst.FirstOrDefault().BatchNo;
+            } else {
+                try {
+                    _List = BlackListImportDataList;
+                    // GetBlackListImportDatalLst_ALL.ToList().ForEach(q => _List.Add(q.CastWithPropertyNames<BlackListImportDataModel>()));
+                    SetBlackListImportRt _rt = new SetBlackListImportRt() { pIsPreview = false, pUpdBy = base.UpdateUserRid ?? 0, bMainCompNo = LoginInfo.wCompNo, pBlackListImportData = _List.ToArray() };
+                    SetBlackListImportRp _rp = await _repository.SetBlackListImport(_rt);
+                    if (_rp.msg == "OK") {
+                        ShowMessage(DialogType.Confirm, Lang.Msg_SaveSuccess);
+                        this.Set_CommandEnable(CommandLst.SaveCommand, false);
+                        VisFunctionKey = Visibility.Collapsed;
+                        if (_rp.wLst.Count() > 0) {
+                            CurrBatchNo = _rp.wLst.FirstOrDefault().BatchNo;
+                        }
+                        LoadBlackListImportDtl();
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     }
-                    LoadBlackListImportDtl();
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-                }
-            } catch (Exception _ex) {
+                } catch (Exception _ex) {
 
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+                }
             }
         }
 
@@ -404,18 +415,34 @@ namespace RollsMary.Agent.ViewModel {
                                 break;
                             }
                             BlackListImportDataModel item = new BlackListImportDataModel();
-                            item.BlackListType = _ws.Cells["A" + i.ToString()].Value == null ? "" : (string)Share.Global.OptionLst.BlackListTypeOptionLst.Options.Where(x => x.Title == _ws.Cells["A" + i.ToString()].Value.ToString()).Select(x => x.Key).FirstOrDefault();
-                            item.BlackListCompNo = _ws.Cells["B" + i.ToString()].Value == null ? 0 : int.Parse(Share.Global.OptionLst.CompanyLst.OptionsAll.Where(x => x.Title == _ws.Cells["B" + i.ToString()].Value.ToString()).Select(x => x.Key).FirstOrDefault());
+                            item.BlackListTypeName = _ws.Cells["A" + i.ToString()].Value == null ? "" : _ws.Cells["A" + i.ToString()].Value.ToString();
+                            item.BlackListCompName = _ws.Cells["B" + i.ToString()].Value == null ? "" : _ws.Cells["B" + i.ToString()].Value.ToString();
                             item.BlackListName = _ws.Cells["C" + i.ToString()].Value == null ? "" : _ws.Cells["C" + i.ToString()].Value.ToString();
                             item.BlackListTransliterate = _ws.Cells["D" + i.ToString()].Value == null ? "" : _ws.Cells["D" + i.ToString()].Value.ToString();
-                            if (_ws.Cells["E" + i.ToString()].Value == null) {
-                                item.BirthDate = null;
-                            } else {
-                                item.BirthDate = DateTime.Parse(_ws.Cells["E" + i.ToString()].Value.ToString());
+                            try {
+                                if (_ws.Cells["E" + i.ToString()].Value != null) {
+                                    item.BirthDateStr = DateTime.Parse(_ws.Cells["E" + i.ToString()].Value.ToString()).ToShortDateString();
+                                } else {
+                                    item.BirthDateStr = "";
+                                }
+                            } catch {
+
+                                item.BirthDateStr = _ws.Cells["E" + i.ToString()].Value == null ? "" : _ws.Cells["E" + i.ToString()].Value.ToString();
                             }
+
                             item.IDTypeName = _ws.Cells["F" + i.ToString()].Value == null ? "" : _ws.Cells["F" + i.ToString()].Value.ToString();
                             item.IDNo = _ws.Cells["G" + i.ToString()].Value == null ? "" : _ws.Cells["G" + i.ToString()].Value.ToString();
-                            item.ProhibitEndDate = DateTime.Parse(_ws.Cells["H" + i.ToString()].Value == null ? ConstantString.STR_VALID_DATE_PERMANENT : _ws.Cells["H" + i.ToString()].Value.ToString());
+
+                            try {
+                                if (_ws.Cells["H" + i.ToString()].Value != null) {
+                                    item.ProhibitEndDateStr = DateTime.Parse(_ws.Cells["H" + i.ToString()].Value.ToString()).ToShortDateString();
+                                } else {
+                                    item.ProhibitEndDateStr = "";
+                                }
+                            } catch {
+                                item.ProhibitEndDateStr = _ws.Cells["H" + i.ToString()].Value == null ? "" : _ws.Cells["H" + i.ToString()].Value.ToString();
+                            }
+
                             item.Remark = _ws.Cells["I" + i.ToString()].Value == null ? "" : _ws.Cells["I" + i.ToString()].Value.ToString();
 
                             IsVaild = CheckBlackListImportData(item);
@@ -446,7 +473,7 @@ namespace RollsMary.Agent.ViewModel {
             if (ImportData.BlackListName == "" && ImportData.BlackListTransliterate == "" && ImportData.IDNo == "") {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListNameOrTransliterateOrIDNo);
                 return false;
-            } else if (ImportData.BlackListType == "") {
+            } else if (ImportData.BlackListTypeName == "") {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoBlackListType);
                 return false;
             } else {
@@ -485,6 +512,7 @@ namespace RollsMary.Agent.ViewModel {
 
                             });
                         }
+                        BlackListImportDataList = pList;
 
                         this.GetBlackListImportDtlLst_ALL = new DataList<GetBlackListImportDtlResult>(_dtlRst);
 

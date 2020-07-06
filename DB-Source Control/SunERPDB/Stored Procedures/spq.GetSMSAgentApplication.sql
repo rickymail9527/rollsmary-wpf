@@ -744,9 +744,9 @@ BEGIN
            @sCreditAmt                    AS CreditAmt,
            @sCreditPresetAmt              AS CreditPresetAmt,
            @sSumTTLOutstanding            AS SumTTLOutstanding,
-           eami.LoyaltyRating,
-           eami.LoyaltyRatingStr,
-           eami.LoyaltyRatingTitle,
+           ISNULL(eami.LoyaltyRating, '') AS LoyaltyRating,
+           ISNULL(eami.LoyaltyRatingStr, '') AS LoyaltyRatingStr,
+           ISNULL(eami.LoyaltyRatingTitle, '') AS LoyaltyRatingTitle,
            sscl.ColorCode,
            sscl.Title                     AS StatusStr,
            @sTtlRolling                   AS TtlRolling

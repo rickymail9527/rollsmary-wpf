@@ -1,5 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.MarkerContext" ContextNamespace="RollsMary.Data.DataContext.MarkerContext" Class="MarkerDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.MarkerContext" ContextNamespace="RollsMary.Data.DataContext.MarkerContext" Class="MarkerDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Function Name="spq.GetSpecialIOUTranReturn" Method="GetSpecialIOUTranReturn">
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pTranType" Type="System.String" DbType="NVarChar(5)" />
@@ -2873,21 +2872,6 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SetCreditTranPresetAmtDateExtendResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetCreditApplicationList" Method="GetCreditApplicationList">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pSubRecType" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pRecStatusKeys" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pIsCompleted" Type="System.Boolean" DbType="Bit" />
-    <ElementType Name="GetCreditApplicationListResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="MainType" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="MainTypeString" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="SubType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="CreditExpiryDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="AppliedAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetAgentCredit" Method="GetAgentCredit">
