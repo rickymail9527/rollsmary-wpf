@@ -300,6 +300,7 @@ namespace RollsMary.Agent.ViewModel {
 
             } else {
                 try {
+                    IsBusy = true;
                     _List = BlackListImportDataList;
                     DateTime? _maxClearDateTime = null;
                     if (GetBlackListClearDataPageList != null) {
@@ -327,6 +328,8 @@ namespace RollsMary.Agent.ViewModel {
                 } catch (Exception _ex) {
 
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
             }
         }
