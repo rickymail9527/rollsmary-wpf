@@ -241,6 +241,38 @@ namespace RollsMary.SignalR_PitPad.Model {
                         DataTable _tbl = new DataTable();
                         using (SqlDataReader _reader = _sqlAnalyseCmd.ExecuteReader()) {
                             _tbl.Load(_reader);
+
+                            ProcessDataChanged(_tbl);
+
+                            if (__queryType == QueryType.COUNT) {
+                                if (__queryDBName == "SUNERP") {
+                                    DateTime _latestUpdateTime = Func.GetSUNERPLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                                    __info.SetLatestUpdateTime(__queryName, null);
+                                    LastValue = _latestUpdateTime;
+                                    //long _maxRowID = Func.GetMaxRowID<long>(TableName, __connectionStr);
+                                    //Func.SetMaxRowID(__queryName, _maxRowID, __connectionStr);
+                                } else {
+                                    DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                                    __info.SetLatestUpdateTime(__queryName, null);
+                                    LastValue = _latestUpdateTime;
+                                }
+                            } else if (__queryType == QueryType.CHANGE) {
+                                //DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                                //Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
+                                //LastValue = _latestUpdateTime;
+                            }
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                Console.WriteLine(_ex.Message);
+                EventLog.WriteEntry("RollsMarySignalR_PitPadService", "SignalR Push Data Error:" + __queryName + " " + _ex.Message, EventLogEntryType.Error);
+            } finally {
+                RebindDependency();
+            }
+        }
+
+        public void ProcessDataChanged(DataTable _tbl) {
                             if (__queryType == QueryType.COUNT) {
                                 if (__queryDBName == "SUNERP") {
                                     List<SUNERPDataAnalyseCountModel> _dataList = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>();
@@ -327,12 +359,6 @@ namespace RollsMary.SignalR_PitPad.Model {
                                             //_context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         }
                                     }
-
-                                    DateTime _latestUpdateTime = Func.GetSUNERPLatestUpdateTime<DateTime>(TableName, __connectionStr);
-                                    __info.SetLatestUpdateTime(__queryName, null);
-                                    LastValue = _latestUpdateTime;
-                                    //long _maxRowID = Func.GetMaxRowID<long>(TableName, __connectionStr);
-                                    //Func.SetMaxRowID(__queryName, _maxRowID, __connectionStr);
                                 } else {
                                     // RollsMary
                                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
@@ -365,10 +391,6 @@ namespace RollsMary.SignalR_PitPad.Model {
                                             CallPitCustDataRedisApi(_pushList);
                                         }
                                     }
-
-                                    DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
-                                    __info.SetLatestUpdateTime(__queryName, null);
-                                    LastValue = _latestUpdateTime;
                                 }
                             } else if (__queryType == QueryType.CHANGE) {
                                 //if (__queryName == QueryName.Version.ToString()) {
@@ -390,20 +412,7 @@ namespace RollsMary.SignalR_PitPad.Model {
                                 //        }
                                 //    }
                                 //}
-
-                                //DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
-                                //Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
-                                //LastValue = _latestUpdateTime;
                             }
-                        }
-                    }
-                }
-            } catch (Exception _ex) {
-                Console.WriteLine(_ex.Message);
-                EventLog.WriteEntry("RollsMarySignalR_PitPadService", "SignalR Push Data Error:" + __queryName + " " + _ex.Message, EventLogEntryType.Error);
-            } finally {
-                RebindDependency();
-            }
         }
 
         #endregion public functions

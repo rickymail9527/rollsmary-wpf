@@ -1,12 +1,11 @@
-﻿using System;
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
 namespace RollsMary.Share.Models {
     public class BlackListImportDataModel {
         [DataMember]
-        public string BlackListType { get; set; }
+        public string BlackListTypeName { get; set; }
 
         [DataMember]
-        public int BlackListCompNo { get; set; }
+        public string BlackListCompName { get; set; }
 
         [DataMember]
         public string BlackListName { get; set; }
@@ -15,7 +14,7 @@ namespace RollsMary.Share.Models {
         public string BlackListTransliterate { get; set; }
 
         [DataMember]
-        public DateTime? BirthDate { get; set; }
+        public string BirthDateStr { get; set; }
 
         [DataMember]
         public string IDTypeName { get; set; }
@@ -25,7 +24,7 @@ namespace RollsMary.Share.Models {
 
 
         [DataMember]
-        public DateTime? ProhibitEndDate { get; set; }
+        public string ProhibitEndDateStr { get; set; }
 
         [DataMember]
         public string Remark { get; set; }

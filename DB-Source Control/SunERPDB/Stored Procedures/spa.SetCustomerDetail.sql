@@ -29,19 +29,27 @@ BEGIN
 			@sAgentCodeIn			 VARCHAR(14), -- added on 26/05/2020
 			@sOrgXMLStr NVARCHAR(MAX),
 			@sLogXMLStr NVARCHAR(MAX),
-			@sUpdDT DATETIME2(7) = dbo.fnUTC8Now();
+			@sUpdDT DATETIME2(7) = dbo.fnUTC8Now(),
+			@sOrgCustName NVARCHAR(50),
+			@sNewCustName NVARCHAR(50),
+			@sNewBirthDate DATE,
+			@sIsSendSMS CHAR(1) = 'N',
+			@sIsSendRelatedAgentSMS CHAR(1) = 'N',
+			@sOrgCustBirthDate DATE,
+			@sNewCustBirthDate DATE;
 
 	DECLARE @vDataSet_SetCustomerDetail TABLE
 	(
-		PitTranRID BIGINT,
-	    CustomerRID BIGINT,
-	    MemberCodeID VARCHAR(50),
-	    CustRemark NVARCHAR(500),
-	    CustName NVARCHAR(50),
-	    NickName NVARCHAR(50),
-	    IDType VARCHAR(10),
-	    IDNo VARCHAR(30),
-	    UpdBy BIGINT
+		PitTranRID		BIGINT,
+	    CustomerRID		BIGINT,
+	    MemberCodeID	VARCHAR(50),
+	    CustRemark		NVARCHAR(500),
+	    CustName		NVARCHAR(50),
+	    NickName		NVARCHAR(50),
+		BirthDate		DATE,
+	    IDType			VARCHAR(10),
+	    IDNo			VARCHAR(30),
+	    UpdBy			BIGINT
 	);
 
 
@@ -166,7 +174,9 @@ BEGIN
 		PitStatus CHAR(1),
 		CustNickName NVARCHAR(50), -- added on 10/02/2020	
 		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
-		ChangeSeatType CHAR(1) -- added on 18/02/2020
+		ChangeSeatType CHAR(1), -- added on 18/02/2020
+		CustBirthDate		DATE, -- added on 29/06/2020
+		CustType			VARCHAR(10) -- added on 29/06/2020
 	)
 
 	DECLARE @sNewPitTranLog AS TABLE (
@@ -205,10 +215,12 @@ BEGIN
 		PitStatus CHAR(1),
 		CustNickName NVARCHAR(50), -- added on 10/02/2020	
 		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
-		ChangeSeatType CHAR(1) -- added on 18/02/2020			
+		ChangeSeatType CHAR(1), -- added on 18/02/2020
+		CustBirthDate		DATE, -- added on 29/06/2020
+		CustType			VARCHAR(10) -- added on 29/06/2020
 	)
 
-
+	
 
 	INSERT INTO @vDataSet_SetCustomerDetail
 	(
@@ -218,6 +230,7 @@ BEGIN
 		CustRemark,
 		CustName,
 		NickName,
+		BirthDate,
 		IDType,
 		IDNo,
 		UpdBy
@@ -228,11 +241,13 @@ BEGIN
 		   CustRemark = T.tmp.value('@CustRemark', 'nvarchar(500)'),
 		   CustName = T.tmp.value('@CustName', 'nvarchar(50)'),
 		   NickName = T.tmp.value('@NickName', 'nvarchar(50)'),
+		   BirthDate = T.tmp.value('@BirthDate', 'DATE'),
 		   IDType = T.tmp.value('@IDType', 'nvarchar(50)'),
 		   IDNo = T.tmp.value('@IDNo', 'nvarchar(50)'),
 		   UpdBy = T.tmp.value('@UpdBy', 'BIGINT')
 	FROM @pXML.nodes('/DataSet/Record') T(tmp)
 	WHERE T.tmp.value('@CustomerRID', 'BIGINT') IS NOT NULL;
+	
 	
 
     SET @sBeginTranCount = @@trancount;
@@ -243,14 +258,22 @@ BEGIN
 			
 	SELECT  @sPitTranRID	= PitTranRID,
 			@sCustomerRID = CustomerRID,
-			@sUpdBy = UpdBy
+			@sUpdBy = UpdBy,
+			@sNewCustName = CustName,
+			@sNewCustBirthDate = BirthDate
 	FROM @vDataSet_SetCustomerDetail
 
 	SELECT
 		@sCompNo = pt.CompNo,
 		@sCageCodeIn = pt.CageCodeIn,
-		@sAgentCodeIn = pt.AgentCodeIn
+		@sAgentCodeIn = pt.AgentCodeIn,
+		@sOrgCustName = ptc.CustName,
+		@sOrgCustBirthDate = c.BirthDate
 	FROM dbo.PitTran AS pt
+	LEFT JOIN dbo.PitTranCust AS ptc
+		ON ptc.PitTranRID = pt.RowID AND ptc.IsCust = 'Y'
+	LEFT JOIN dbo.Customer AS c 
+		ON c.RowID = ptc.ReferRID AND ptc.CustType = 'CUST'
 	WHERE pt.RowID = @sPitTranRID
 
 	SET @sUUID = Rollsmary.dbo.fnGetGuid(@pMainCompNo, 'PIT');
@@ -282,7 +305,7 @@ BEGIN
 			   c.CustomerID,
 			   vdscd.CustName,
 			   vdscd.NickName,
-			   c.BirthDate,
+			   vdscd.BirthDate,
 			   c.CrtTimestamp,
 			   c.Nationality,
 			   c.PlaceOfBirth,
@@ -296,9 +319,12 @@ BEGIN
 			   vdscd.UpdBy,
 			   @sUpdDT 
 		FROM dbo.Customer c
-		INNER JOIN @vDataSet_SetCustomerDetail vdscd ON vdscd.CustomerRID = c.RowID
-		AND c.RecStatus = 'A'
-     
+		INNER JOIN @vDataSet_SetCustomerDetail vdscd 
+			ON vdscd.CustomerRID = c.RowID
+			AND c.RecStatus = 'A'
+       
+	   
+
 		INSERT INTO #sCustomerMemberClub
 		(
 			CustomerRID,
@@ -436,7 +462,9 @@ BEGIN
 					PitStatus,
 					CustNickName,
 					CapitalAmt, -- added on 18/02/2020
-					ChangeSeatType -- added on 18/02/2020
+					ChangeSeatType, -- added on 18/02/2020
+					CustBirthDate, -- added on 29/06/2020
+					CustType -- added on 29/06/2020
 				)
 				EXEC spq.GetPitTranForLog @pPitTranRID = @sPitTranRID -- bigint
 			END
@@ -629,47 +657,116 @@ BEGIN
 			pts.RecStatus = 'A'
 			AND pts.PitTranRID = @sPitTranRID
 
-
-		INSERT INTO #sPitTranSMS
+		IF EXISTS
 		(
-		    RowID,
-		    PitTranRID,
-		    CrtTimestamp,
-		    InputType,
-		    CheckInSMS,
-		    CheckOutSMS,
-		    EditSMS,
-		    AddCapitalSMS,
-		    PotentialSMS,
-		    FollowSMS,
-		    RecStatus,
-		    UUID,
-		    MacAddress,
-		    UpdBy,
-		    UpdDT,
-		    RecordState
+			SELECT 1
+			FROM dbo.PitTranSMS AS pts
+			WHERE pts.PitTranRID = @sPitTranRID
+				  AND
+				  (
+					  pts.CheckInSMS = 'Y'
+					  OR pts.CheckOutSMS = 'Y'
+					  OR pts.AddCapitalSMS = 'Y'
+				  )
+				  AND
+				  (
+					  @sOrgCustName <> @sNewCustName
+					  OR @sOrgCustBirthDate <> @sNewCustBirthDate
+				  )
 		)
-		SELECT 
-			0 AS RowID,
-			@sPitTranRID AS PitTranRID,
-			@sUpdDT AS CrtTimestamp,
-			'MARY' AS InputType,
-			'N' AS CheckInSMS,
-			'N' AS CheckOutSMS,
-			'Y' AS EditSMS,
-			'N' AS AddCapitalSMS,
-			pts.PotentialSMS AS PotentialSMS,
-			pts.FollowSMS AS FollowSMS,
-			'A' AS RecStatus,
-			@sUUID AS UUID,
-			@pMacAddress AS MacAddress,
-			@sUpdBy AS UpdBy,
-			@sUpdDT AS UpdDT,
-			'I' AS RecordState
-			FROM dbo.PitTranSMS pts
-			WHERE 
-			pts.RecStatus = 'A'
-			AND pts.PitTranRID = @sPitTranRID
+		BEGIN
+			SET @sIsSendSMS = IIF(@sOrgCustName <> @sNewCustName, 'Y', 'N');
+			SET @sIsSendRelatedAgentSMS = 'Y';
+
+			INSERT INTO #sPitTranSMS
+			(
+				RowID,
+				PitTranRID,
+				CrtTimestamp,
+				InputType,
+				CheckInSMS,
+				CheckOutSMS,
+				EditSMS,
+				AddCapitalSMS,
+				PotentialSMS,
+				FollowSMS,
+				RecStatus,
+				UUID,
+				MacAddress,
+				UpdBy,
+				UpdDT,
+				RecordState
+			)
+			SELECT TOP 1
+				   0                 AS RowID,
+				   @sPitTranRID      AS PitTranRID,
+				   @sUpdDT           AS CrtTimestamp,
+				   'MARY'            AS InputType,
+				   pts.CheckInSMS    AS CheckInSMS,
+				   pts.CheckOutSMS   AS CheckOutSMS,
+				   'Y'               AS EditSMS,
+				   pts.AddCapitalSMS AS AddCapitalSMS,
+				   pts.PotentialSMS  AS PotentialSMS,
+				   pts.FollowSMS     AS FollowSMS,
+				   'A'               AS RecStatus,
+				   @sUUID            AS UUID,
+				   @pMacAddress      AS MacAddress,
+				   @sUpdBy           AS UpdBy,
+				   @sUpdDT           AS UpdDT,
+				   'I'               AS RecordState
+			FROM dbo.PitTranSMS AS pts
+			WHERE pts.PitTranRID = @sPitTranRID
+				  AND
+				  (
+					  pts.CheckInSMS = 'Y'
+					  OR pts.CheckOutSMS = 'Y'
+					  OR pts.AddCapitalSMS = 'Y'
+				  )
+			ORDER BY pts.UpdDT DESC;
+		END;
+		ELSE
+		BEGIN
+		    INSERT INTO #sPitTranSMS
+			(
+				RowID,
+				PitTranRID,
+				CrtTimestamp,
+				InputType,
+				CheckInSMS,
+				CheckOutSMS,
+				EditSMS,
+				AddCapitalSMS,
+				PotentialSMS,
+				FollowSMS,
+				RecStatus,
+				UUID,
+				MacAddress,
+				UpdBy,
+				UpdDT,
+				RecordState
+			)
+			SELECT TOP 1
+				   0                AS RowID,
+				   @sPitTranRID     AS PitTranRID,
+				   @sUpdDT          AS CrtTimestamp,
+				   'MARY'           AS InputType,
+				   'N'              AS CheckInSMS,
+				   'N'              AS CheckOutSMS,
+				   'N'              AS EditSMS,
+				   'N'              AS AddCapitalSMS,
+				   pts.PotentialSMS AS PotentialSMS,
+				   pts.FollowSMS    AS FollowSMS,
+				   'A'              AS RecStatus,
+				   @sUUID           AS UUID,
+				   @pMacAddress     AS MacAddress,
+				   @sUpdBy          AS UpdBy,
+				   @sUpdDT          AS UpdDT,
+				   'I'              AS RecordState
+			FROM dbo.PitTranSMS AS pts
+			WHERE pts.PitTranRID = @sPitTranRID
+			ORDER BY pts.UpdDT DESC;
+		END;
+		
 
 		SET @sXML_SMS = '';					
 		SELECT @sXML_SMS = (
@@ -753,7 +850,9 @@ BEGIN
 				PitStatus,
 				CustNickName,
 				CapitalAmt, -- added on 18/02/2020
-				ChangeSeatType -- added on 18/02/2020
+				ChangeSeatType, -- added on 18/02/2020
+				CustBirthDate, -- added on 29/06/2020
+				CustType -- added on 29/06/2020
 			)
 			SELECT RowID,
                    PitTranRID,
@@ -790,7 +889,9 @@ BEGIN
 				   PitStatus,
 				   CustNickName,
 				   CapitalAmt, -- added on 18/02/2020
-				   ChangeSeatType -- added on 18/02/2020
+				   ChangeSeatType, -- added on 18/02/2020
+				   CustBirthDate, -- added on 29/06/2020
+				   CustType -- added on 29/06/2020
 			FROM @sOrgPitTranLog
 
 			UPDATE swptl 
@@ -798,7 +899,8 @@ BEGIN
 				swptl.UpdBy = vdsscd.UpdBy,
 				swptl.UpdDT = @sUpdDT,
 				swptl.CustName = vdsscd.CustName,
-				swptl.CustNickName = vdsscd.NickName
+				swptl.CustNickName = vdsscd.NickName,
+				swptl.CustBirthDate = vdsscd.BirthDate
 			FROM @sNewPitTranLog swptl, @vDataSet_SetCustomerDetail vdsscd
 
 
@@ -837,7 +939,9 @@ BEGIN
 									  tempXML.PitStatus,
 									  tempXML.CustNickName,
 									  tempXML.CapitalAmt, -- added on 18/02/2020
-									  tempXML.ChangeSeatType -- added on 18/02/2020
+									  tempXML.ChangeSeatType, -- added on 18/02/2020
+									  tempXML.CustBirthDate, -- added on 29/06/2020
+									  tempXML.CustType -- added on 29/06/2020
 									  FROM @sOrgPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
 
 			SET @sLogXMLStr = (SELECT tempXML.RowID,
@@ -875,10 +979,12 @@ BEGIN
 									  tempXML.PitStatus,
 									  tempXML.CustNickName,
 									  tempXML.CapitalAmt, -- added on 18/02/2020
-									  tempXML.ChangeSeatType -- added on 18/02/2020
+									  tempXML.ChangeSeatType, -- added on 18/02/2020
+									  tempXML.CustBirthDate, -- added on 29/06/2020
+									  tempXML.CustType -- added on 29/06/2020
 									  FROM @sNewPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
 
-
+									 
 
 			EXEC spa.ProcessPitTranLog @pXML = @sLogXMLStr,      -- xml
 			                           @pOldXML = @sOrgXMLStr,   -- xml
@@ -895,54 +1001,147 @@ BEGIN
 
 
 		--場面SMSQue----------------------------------------------------------------------------------------------------------------------------------------------
-		DECLARE 
-			@sVarPitTranRID  VARCHAR(30) = CONVERT(VARCHAR(30), @sPitTranRID),
-			@sJsonSMSQueRequest NVARCHAR(MAX) = '',
-			@sVarCompNo VARCHAR(10) = @sCompNo,					
-			@sVarUpdBy VARCHAR(30) = @sUpdBy,
-			@sXML_SMSQue	XML
-
-		SET @sJsonSMSQueRequest
-				= N'{"pSMSType":"PITTRAN","pAgentCodeIn":"' + @sAgentCodeIn + N'","pRowID":' + @sVarPitTranRID + N',"pUUID":"'
-					+ @sUUID + N'","pRefNoBPlay":null,"pCageCName":null,"pCageEName":null,"pCompNo":' + @sVarCompNo
-					+ N',"pCageCodeIn":"' + @sCageCodeIn + N'","pUpdBy":' + @sVarUpdBy + N'}';
-
-		SET @sXML_SMSQue = (
-								SELECT --TOP 1
-									0 AS RowID,
-									@sCompNo AS CompNo,
-									'PITTRAN' AS SMSType,
-									@sPitTranRID AS ReferRID,
-									@sUUID AS UUID,
-									@sJsonSMSQueRequest AS JsonRequest,
-									'' AS JsonContent,
-									'O' AS RecStatus,
-									GETDATE() AS CrtDT,
-									@sUpdBy AS CrtBy,
-									GETDATE() AS UpdDT,
-									@sUpdBy AS UpdBy,
-									'' AS Response,
-									5 AS Priority,
-									GETDATE() AS ActionDT							
-								FOR XML RAW('Record'), ROOT('DataSet')
-							);
-
-		EXEC spa.SetSMSQueProcs
-			@pXML = @sXML_SMSQue,
-			@pActionType = 'I',
-			@pMainCompNo = 99,
-			@pTestMode = 0,
-			@pIsReturnRID = 'N',
-			@pNonceToken = '',
-			@pErrCode = @pErrCode OUTPUT,
-			@pErrMsg = @pErrMsg OUTPUT;
-
-		IF @pErrCode > 0
+		IF @sIsSendSMS = 'Y'
 		BEGIN
-			RAISERROR(@pErrMsg, 16, 1);
+			DECLARE 
+				@sVarPitTranRID  VARCHAR(30) = CONVERT(VARCHAR(30), @sPitTranRID),
+				@sJsonSMSQueRequest NVARCHAR(MAX) = '',
+				@sVarCompNo VARCHAR(10) = @sCompNo,					
+				@sVarUpdBy VARCHAR(30) = @sUpdBy,
+				@sXML_SMSQue	XML
+
+			SET @sJsonSMSQueRequest
+					= N'{"pSMSType":"PITTRAN","pAgentCodeIn":"' + @sAgentCodeIn + N'","pRowID":' + @sVarPitTranRID + N',"pUUID":"'
+						+ @sUUID + N'","pRefNoBPlay":null,"pCageCName":null,"pCageEName":null,"pCompNo":' + @sVarCompNo
+						+ N',"pCageCodeIn":"' + @sCageCodeIn + N'","pUpdBy":' + @sVarUpdBy + N'}';
+
+			SET @sXML_SMSQue = (
+									SELECT --TOP 1
+										0 AS RowID,
+										@sCompNo AS CompNo,
+										'PITTRAN' AS SMSType,
+										@sPitTranRID AS ReferRID,
+										@sUUID AS UUID,
+										@sJsonSMSQueRequest AS JsonRequest,
+										'' AS JsonContent,
+										'O' AS RecStatus,
+										GETDATE() AS CrtDT,
+										@sUpdBy AS CrtBy,
+										GETDATE() AS UpdDT,
+										@sUpdBy AS UpdBy,
+										'' AS Response,
+										5 AS Priority,
+										GETDATE() AS ActionDT							
+									FOR XML RAW('Record'), ROOT('DataSet')
+								);
+
+			EXEC spa.SetSMSQueProcs
+				@pXML = @sXML_SMSQue,
+				@pActionType = 'I',
+				@pMainCompNo = @pMainCompNo,
+				@pTestMode = 0,
+				@pIsReturnRID = 'N',
+				@pNonceToken = '',
+				@pErrCode = @pErrCode OUTPUT,
+				@pErrMsg = @pErrMsg OUTPUT;
+
+			IF @pErrCode > 0
+			BEGIN
+				RAISERROR(@pErrMsg, 16, 1);
+			END;
+
+			BEGIN --客人場面入場加彩SMSQue
+				DECLARE @sJsonTRSMSQueRequest NVARCHAR(4000),
+						@sXML_TRSMSQue        XML;
+
+				SET @sJsonTRSMSQueRequest
+					= N'{"pSMSType":"PITTRAN_TABLEROLL","pAgentCodeIn":"' + @sAgentCodeIn + N'","pRowID":' + @sVarPitTranRID + N',"pUUID":"' + @sUUID
+					  + N'","pRefNoBPlay":null,"pCageCName":null,"pCageEName":null,"pCompNo":' + @sVarCompNo + N',"pCageCodeIn":"' + @sCageCodeIn + N'","pUpdBy":' + @sVarUpdBy
+					  + N'}';
+
+				SET @sXML_TRSMSQue =
+				(
+					SELECT --TOP 1
+						0                     AS RowID,
+						@sCompNo			  AS CompNo,
+						'PITTRAN_TABLEROLL'   AS SMSType,
+						@sPitTranRID          AS ReferRID,
+						@sUUID                AS UUID,
+						@sJsonTRSMSQueRequest AS JsonRequest,
+						''                    AS JsonContent,
+						'O'                   AS RecStatus,
+						GETDATE()             AS CrtDT,
+						@sUpdBy				  AS CrtBy,
+						GETDATE()             AS UpdDT,
+						@sUpdBy				  AS UpdBy,
+						''                    AS Response,
+						5                     AS Priority,
+						GETDATE()             AS ActionDT
+					FOR XML RAW('Record'), ROOT('DataSet')
+				);
+
+				EXEC spa.SetSMSQueProcs @pXML = @sXML_TRSMSQue,
+										@pActionType = 'I',
+										@pMainCompNo = @pMainCompNo,
+										@pTestMode = 0,
+										@pIsReturnRID = 'N',
+										@pNonceToken = '',
+										@pErrCode = @pErrCode OUTPUT,
+										@pErrMsg = @pErrMsg OUTPUT;
+
+				IF @pErrCode > 0
+				BEGIN
+					RAISERROR(@pErrMsg, 16, 1);
+				END;
+			END;
+
+		END
+
+		-- 關聯戶口欠M訊息
+		IF @sIsSendRelatedAgentSMS = 'Y'
+		BEGIN
+			DECLARE @sJsonRelatedAgentSMSQueRequest NVARCHAR(4000),
+					@sXML_RelatedAgentSMSQue        XML;
+
+			SET @sJsonRelatedAgentSMSQueRequest
+				= N'{"pSMSType":"PITTRAN_RELATED_AGENT","pAgentCodeIn":"' + @sAgentCodeIn + N'","pRowID":' + @sVarPitTranRID + N',"pUUID":"' + @sUUID
+				  + N'","pRefNoBPlay":null,"pCageCName":null,"pCageEName":null,"pCompNo":' + @sVarCompNo + N',"pCageCodeIn":"' + @sCageCodeIn + N'","pUpdBy":'
+				  + @sVarUpdBy + N'}';
+
+			SET @sXML_RelatedAgentSMSQue =
+			(
+				SELECT --TOP 1
+					0                               AS RowID,
+					@sCompNo                        AS CompNo,
+					'PITTRAN_RELATED_AGENT'         AS SMSType,
+					@sPitTranRID                    AS ReferRID,
+					@sUUID                          AS UUID,
+					@sJsonRelatedAgentSMSQueRequest AS JsonRequest,
+					''                              AS JsonContent,
+					'O'                             AS RecStatus,
+					GETDATE()                       AS CrtDT,
+					@sUpdBy                         AS CrtBy,
+					GETDATE()                       AS UpdDT,
+					@sUpdBy                         AS UpdBy,
+					''                              AS Response,
+					5                               AS Priority,
+					GETDATE()                       AS ActionDT
+				FOR XML RAW('Record'), ROOT('DataSet')
+			);
+
+			EXEC spa.SetSMSQueProcs @pXML = @sXML_RelatedAgentSMSQue,
+									@pActionType = 'I',
+									@pMainCompNo = @pMainCompNo,
+									@pTestMode = 0,
+									@pIsReturnRID = 'N',
+									@pNonceToken = '',
+									@pErrCode = @pErrCode OUTPUT,
+									@pErrMsg = @pErrMsg OUTPUT;
+			IF @pErrCode > 0
+			BEGIN
+				RAISERROR(@pErrMsg, 16, 1);
+			END;
 		END;
-
-
 
 
 		-- trancount handling

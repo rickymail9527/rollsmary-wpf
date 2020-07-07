@@ -506,6 +506,10 @@ BEGIN
 			wTTLIOUPenalty             NUMERIC(18, 4) NOT NULL,
 			wTTLIOUPenalty_Y           NUMERIC(18, 4) NOT NULL,
 			wTTLIOUPenalty_F           NUMERIC(18, 4) NOT NULL,
+
+	　　    wIOUPenalty_CH				NUMERIC(18,4),
+	　　    wTTLIOUPenalty_CH			NUMERIC(18,4),
+	　　    wIOUPenalty_CH_ExpiryDate  DATE,
 			wDnLvlAgentCodeIn          VARCHAR(14)
 		);
 
@@ -740,9 +744,9 @@ BEGIN
            @sCreditAmt                    AS CreditAmt,
            @sCreditPresetAmt              AS CreditPresetAmt,
            @sSumTTLOutstanding            AS SumTTLOutstanding,
-           eami.LoyaltyRating,
-           eami.LoyaltyRatingStr,
-           eami.LoyaltyRatingTitle,
+           ISNULL(eami.LoyaltyRating, '') AS LoyaltyRating,
+           ISNULL(eami.LoyaltyRatingStr, '') AS LoyaltyRatingStr,
+           ISNULL(eami.LoyaltyRatingTitle, '') AS LoyaltyRatingTitle,
            sscl.ColorCode,
            sscl.Title                     AS StatusStr,
            @sTtlRolling                   AS TtlRolling

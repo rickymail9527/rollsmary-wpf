@@ -162,6 +162,51 @@ GO
 					WHERE smsuo.wAgentCodeIn = @sAgentCodeIn AND smsuo.wOutputType = 'SMS_UO' AND smsuo.wSMSGrp <> 'SMS_GRP_TELEBET'
 				END 
 
+				--Handle RoliPad新開戶
+				IF EXISTS(SELECT 1 FROM #sDataSet_SetUsrSMSGroupSet dsssgs 
+		                  WHERE dsssgs.wSMSGrp = 'SMS_GRP_ACCOUNT' 
+						  AND dsssgs.RecordState = 'I'
+					      )
+		        BEGIN
+					IF NOT EXISTS(SELECT 1 FROM #sDataSet_SetUsrSMSGroupSet dsssgs WHERE dsssgs.wSMSGrp = 'SMS_GRP_AGENTUPD' AND dsssgs.wOutputType = 'APP_UO')
+					BEGIN
+						INSERT INTO #sDataSet_SetUsrSMSGroupSet
+						SELECT
+						(SELECT MAX(dsssgs2.wRowNum) FROM #sDataSet_SetUsrSMSGroupSet AS dsssgs2) + 1,
+						0,
+						'SMS_GRP_AGENTUPD',
+						dsssgs.wAgentCodeIn,
+					    dsssgs.wCustomerRid,
+						'APP_UO',
+						'A',
+						dsssgs.wUpdBy,
+						dsssgs.wUpdDt,
+						'I'
+						FROM #sDataSet_SetUsrSMSGroupSet dsssgs
+						WHERE dsssgs.wSMSGrp = 'SMS_GRP_ACCOUNT' AND dsssgs.wOutputType = 'APP_UO'
+					END
+
+					IF NOT EXISTS(SELECT 1 FROM #sDataSet_SetUsrSMSGroupSet dsssgs WHERE dsssgs.wSMSGrp = 'SMS_GRP_AGENTUPD' AND dsssgs.wOutputType = 'SMS_UO')
+					BEGIN
+						INSERT INTO #sDataSet_SetUsrSMSGroupSet
+						SELECT
+						(SELECT MAX(dsssgs2.wRowNum) FROM #sDataSet_SetUsrSMSGroupSet AS dsssgs2) + 1,
+						0,
+						'SMS_GRP_AGENTUPD',
+						dsssgs.wAgentCodeIn,
+						dsssgs.wCustomerRid,
+						'SMS_UO',
+						dsssgs.wStatus,
+						dsssgs.wUpdBy,
+						dsssgs.wUpdDt,
+						'I'
+						FROM #sDataSet_SetUsrSMSGroupSet dsssgs
+						WHERE dsssgs.wSMSGrp = 'SMS_GRP_ACCOUNT' AND dsssgs.wOutputType = 'SMS_UO'
+					END
+				END
+				
+				
+
 				SET @sLoopStart = 1
 				WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #sDataSet_SetUsrSMSGroupSet))
 				BEGIN

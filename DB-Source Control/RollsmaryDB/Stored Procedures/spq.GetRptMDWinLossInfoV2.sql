@@ -286,6 +286,10 @@ BEGIN
 		,wTTLIOUPenalty NUMERIC(18,4)
 		,wTTLIOUPenalty_Y NUMERIC(18,4)
 		,wTTLIOUPenalty_F NUMERIC(18,4)
+
+	　　,wIOUPenalty_CH NUMERIC(18,4)
+	　　,wTTLIOUPenalty_CH NUMERIC(18,4)
+	　　,wIOUPenalty_CH_ExpiryDate DATE
 		-------
 		,wDnAgentLevel NVARCHAR(50)
 	)
@@ -496,7 +500,7 @@ BEGIN
 			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), @sNow) - ISNULL(iou.wCreditDay, 0) + 1)) AS wDayPassed
 	   FROM #sLvAgentLst tala
 	   INNER JOIN dbo.eIOUTran AS iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
-											 AND iou.wTranType IN ('SO', 'IO', 'CIO')
+											 AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 	   UNION ALL
 	   SELECT
 		  tala.wLvlAgentCodeIn,
@@ -507,7 +511,7 @@ BEGIN
 			 (DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), @sNow) - ISNULL(iou.wCreditDay, 0) + 1)) AS wDayPassed
 	   FROM #sLvAgentLst tala
 	   INNER JOIN arch.vwIOUTran AS iou WITH (NOLOCK) ON tala.wAgentCodeIn = iou.wAgentCodeIn
-											   AND iou.wTranType IN ('SO', 'IO', 'CIO')
+											   AND iou.wTranType IN ('SO', 'IO', 'CIO','PO')
 	   UNION ALL
 	   SELECT
 		  tala.wLvlAgentCodeIn,
@@ -671,4 +675,5 @@ BEGIN
 	   IF object_id('tempdb..#sIOUDayPassed') IS NOT NULL
 			DROP TABLE #sIOUDayPassed
 END
+
 GO

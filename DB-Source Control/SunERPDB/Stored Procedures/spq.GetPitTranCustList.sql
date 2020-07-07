@@ -30,6 +30,7 @@ BEGIN
 		LangCName		NVARCHAR(20),
 		CustType		VARCHAR(20),
 		HaveIVR			CHAR(1),
+		BirthDate		DATE,
 		Photo			VARBINARY(MAX) -- null
 	)
 
@@ -59,6 +60,7 @@ BEGIN
 		LangCName		NVARCHAR(20),
 		CustType		VARCHAR(20),
 		HaveIVR			CHAR(1),
+		BirthDate		DATE,
 		Photo			VARBINARY(MAX)
 	)
 
@@ -78,6 +80,7 @@ BEGIN
 		    LangCName,
 			CustType,
 			HaveIVR,
+			BirthDate,
 			Photo
 		)
 		SELECT 
@@ -94,6 +97,7 @@ BEGIN
 			ISNULL(mal.wCName, '') AS LangCName,
 			ma.wAuthIdentity,
 			CASE WHEN ISNULL(ma.wIVRPwd, '') = '' THEN 'N' ELSE 'Y' END,
+			NULL,
 			ed.wFileData
 		FROM RollsMary.dbo.mAgent ma
 		LEFT JOIN RollsMary.dbo.mAgentLang mal
@@ -132,6 +136,7 @@ BEGIN
 		    LangCName,
 			CustType,
 			HaveIVR,
+			BirthDate,
 			Photo
 		)
 		SELECT 
@@ -148,6 +153,7 @@ BEGIN
 			ISNULL(mal.wCName, '') AS LangCName,
 			'CUST',
 			'N',
+			c.BirthDate,
 			NULL
 		FROM dbo.CustomerRelate cr
 		INNER JOIN dbo.Customer c
@@ -197,6 +203,7 @@ BEGIN
         scl.LangCName,
         scl.CustType,
         scl.HaveIVR,
+		scl.BirthDate,
         scl.Photo 
 	FROM #sCustList scl
 

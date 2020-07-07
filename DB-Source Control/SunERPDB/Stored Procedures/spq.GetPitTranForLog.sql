@@ -57,11 +57,13 @@ BEGIN
 		UpdBy   BIGINT,
 		UpdDT   datetime2(7),
 		StartDT   datetime2(7),
-		EndDT   datetime2(7)	,
+		EndDT   datetime2(7),
 		PitStatus CHAR(1),
 		CustNickName NVARCHAR(50), -- added on 10/02/2020
 		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
-		ChangeSeatType CHAR(1) -- added on 18/02/2020
+		ChangeSeatType CHAR(1), -- added on 18/02/2020
+		CustBirthDate DATE, -- added on 29/06/2020
+		CustType VARCHAR(10) -- added on 29/06/2020
 		)
 
 	CREATE TABLE #sPitCapital_Log (
@@ -77,15 +79,20 @@ BEGIN
 	)
 
 	CREATE TABLE #sPitTranCust_Log (
-	PitTranRID BIGINT,
-	CustName nvarchar(50),
-	AgentType varchar(15),
-	CustType varchar(10),
-	CustNickName NVARCHAR(50),
-	IsCust CHAR(1)
+		PitTranRID BIGINT,
+		CustName nvarchar(50),
+		AgentType varchar(15),
+		CustType varchar(10),
+		CustNickName NVARCHAR(50),
+		CustBirthDate DATE,
+		IsCust CHAR(1)
 	)
-	DECLARE @sAuthName NVARCHAR(150),
-	@sCustName NVARCHAR(150)
+	DECLARE 
+	@sAuthName NVARCHAR(150),
+	@sCustName NVARCHAR(150),
+	@sCustBirthDate DATE,
+	@sCustType VARCHAR(10)
+
 
 		-- 拎本金
 	;WITH cteCapitalRemark AS (		
@@ -160,6 +167,7 @@ BEGIN
 	    AgentType,
 	    CustType,
 		CustNickName,
+		CustBirthDate,
 		IsCust
 	)
 	SELECT 
@@ -168,6 +176,7 @@ BEGIN
 	pt.AgentType,
 	ptc.CustType,
 	ISNULL(c.NickName, ptc.NickName) AS CustNickName,
+	c.BirthDate AS CustBirthDate,
 	ptc.IsCust
 	FROM dbo.PitTranCust ptc 
 	INNER JOIN dbo.pittran pt ON pt.RowID = @sPitTranRID -- AND ptc.RecStatus = 'A' -- removed on 19/02/2020
@@ -207,7 +216,13 @@ BEGIN
 				, 1, 0, '')  
 	SELECT @sAuthName =  LEFT(@sAuthName, LEN(@sAuthName)-1)
 
-				
+	SELECT 
+	@sCustBirthDate = sptcl.CustBirthDate,
+	@sCustType = CustType
+	FROM #sPitTranCust_Log sptcl
+	WHERE sptcl.IsCust = 'Y'
+	
+
 
 	--get the latest pittranRoll record
 	;WITH cteLatestPitTranRoll AS (
@@ -263,7 +278,9 @@ BEGIN
 	    PitStatus,
 		CustNickName, -- added on 10/02/2020
 		CapitalAmt, -- added on 18/02/2020
-		ChangeSeatType -- added on 18/02/2020
+		ChangeSeatType, -- added on 18/02/2020
+		CustBirthDate, -- added on 29/06/2020
+		CustType -- added on 29/06/2020
 	)
 	SELECT 0 AS RowID,
 	@sPitTranRID AS PitTranRID,
@@ -304,7 +321,9 @@ BEGIN
 	ISNULL(pt.RecStatus, '-') AS PitStatus,
 	ISNULL(sptcl.CustNickName, N'') AS CustNickName,
 	spc.CapitalAmt AS CapitalAmt, -- added on 18/02/2020
-	clcst.ChangeSeatType -- added on 18/02/2020
+	clcst.ChangeSeatType, -- added on 18/02/2020
+	@sCustBirthDate AS CustBirthDate,
+	@sCustType AS CustType
 	FROM dbo.PitTran pt 
 	LEFT JOIN dbo.PitTranSMS ptsms ON ptsms.PitTranRID = @sPitTranRID
 	AND ptsms.RecStatus = 'A'
@@ -355,7 +374,9 @@ BEGIN
            PitStatus,
 		   CustNickName,
 		   CapitalAmt, -- added on 18/02/2020
-		   ChangeSeatType -- added on 18/02/2020
+		   ChangeSeatType, -- added on 18/02/2020
+		   CustBirthDate,
+		   CustType
 	FROM #sResult_Log
 	
 

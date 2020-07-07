@@ -3972,6 +3972,7 @@ namespace RollsMary.Rolling.ViewModel {
             try {
                 GetRollingCenterLstRt _rt = new GetRollingCenterLstRt() {
                     pAgentCodeIn = string.Empty,
+                    pLocation = LoginInfo.wLocation,
                     pCompNo = LoginInfo.wCompNo,
                     pRefNo = string.Empty,
                     pRefTranNo = string.Empty,

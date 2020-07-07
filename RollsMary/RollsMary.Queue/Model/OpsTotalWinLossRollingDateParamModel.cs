@@ -13,6 +13,8 @@ namespace RollsMary.Queue.Model {
 
         public string wOpsManSMSUrl { get; set; }
 
+        public string wOpsManSMSToken { get; set; }
+
         public string wOpsManSMSGroupID { get; set; }
     }
 }

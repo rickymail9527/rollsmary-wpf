@@ -10,6 +10,7 @@ CREATE PROCEDURE [spq].[GetUpdatedRtnAmtByCreditControlSolutionRID]
 	Remarks: 
 	********
 	信貸聯絡紀錄更新  -- 更新回本回息金額
+	OP#38842 修改欠M標籤回款計算方式 (拎走贏錢還M)
 	Example Execution:
 	******************
 	EXEC [spq].[GetUpdatedRtnAmtByCreditControlSolutionRID] 95000000010256
@@ -92,7 +93,7 @@ BEGIN
 		ccsri.SolutionRID = @sSolutionRID
 		AND eit.wIOUType <> 'CH'
 		AND RIGHT(eit.wTranType, 1) = 'R'	
-		AND eit.wReturnType IN ('C', 'W', 'S', 'T')
+		AND eit.wReturnType IN ('C', 'S', 'T')
 		AND eit.wDate BETWEEN ccs.StartDate AND ccs.SolutionExpDate
 
 	INSERT INTO #sMarkerAmt
@@ -120,7 +121,7 @@ BEGIN
 		ccsri.SolutionRID = @sSolutionRID
 		AND esit.wIOUType <> 'CH'
 		AND RIGHT(esit.wTranType, 1) = 'R'	
-		AND esit.wReturnType IN ('C', 'W', 'S', 'T')
+		AND esit.wReturnType IN ('C', 'S', 'T')
 		AND esit.wDate BETWEEN ccs.StartDate AND ccs.SolutionExpDate
 
 

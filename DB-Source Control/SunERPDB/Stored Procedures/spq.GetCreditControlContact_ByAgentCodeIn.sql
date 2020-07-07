@@ -70,6 +70,7 @@ BEGIN
 		SELECT eccn.AgentCodeIn, MAX(eccn.NoticeDate) AS LastNoticeDate
 		FROM dbo.CreditControlNotice AS eccn 
 		WHERE eccn.AgentCodeIn =@sAgentCodeIn
+		AND eccn.RecType = 'CREDITCONTROL'
 		GROUP BY eccn.AgentCodeIn
 	), cteCreditControlContact AS (
 		SELECT eccc.RowID ,
