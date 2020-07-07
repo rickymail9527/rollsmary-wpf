@@ -4,18 +4,18 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetPreferenceSettingByCust]
 (
-    @pPrefereneceSettingRID BIGINT=0,
-	@pSysPage VARCHAR(30)='PitPad_CheckOut',
-	@pDeptCode  VARCHAR(20)='FRONT',
+   @pPrefereneceSettingRID BIGINT=0,
+	@pSysPage VARCHAR(30)='',
+	@pDeptCode  VARCHAR(20)='',
 --	@pSysPage VARCHAR(30)='',
 --	@pDeptCode  VARCHAR(20)='',
-	@pRefRID BIGINT='2500038172',
+	@pRefRID BIGINT='1000044076',
 	@pRefTable   VARCHAR(50)='mAgent'   
 )
 AS
 BEGIN
-
 				
+
 
 			CREATE TABLE #sPreferenceCombineName(
 				RowID BIGINT,
@@ -125,12 +125,10 @@ BEGIN
 	   		left JOIN cteExistList cteel  ON ((ccn.PreferenceCd LIKE cteel.PreferenceCd+'\_%' escape '\')  OR ccn.PreferenceCd= cteel.PreferenceCd )
 			WHERE cteel.RowID IS NOT NULL OR (ISNULL(@pSysPage,'')='' AND ISNULL(@pPrefereneceSettingRID,0)=0)
 
-
-
 		
+			
 
-				
-				   ;WITH cteIsReadOnlyList as( 
+			  ;WITH cteIsReadOnlyList as( 
 						SELECT DISTINCT ps.RowID,ps.PreferenceCd,psd.IsReadOnly
 						FROM dbo.PreferenceScene pse
 						INNER JOIN dbo.PreferenceSceneDtl psd ON pse.RowID=psd.PreferenceSceneRID AND psd.RecStatus='A'
@@ -208,7 +206,7 @@ BEGIN
 					LEFT JOIN cteIsOptionList cteiol ON (ccn.PreferenceCd LIKE cteiol.PreferenceCd+'\_%' escape '\') OR ccn.PreferenceCd = cteiol.PreferenceCd
 					LEFT JOIN cteIsMustList cteiml ON  ccn.PreferenceCd = cteiml.PreferenceCd
 					LEFT JOIN cteIsShow cteis ON  ccn.PreferenceCd = cteis.PreferenceCd
-					WHERE cteel.PreferenceSettingRID IS NOT NULL OR (ISNULL(@pSysPage,'')='' AND ISNULL(@pPrefereneceSettingRID,0)=0)
+					WHERE cteel.PreferenceSettingRID IS NOT NULL --OR (ISNULL(@pSysPage,'')='' AND ISNULL(@pPrefereneceSettingRID,0)=0)
 					)
 				SELECT cte.PreferenceSettingRID,
 					   cte.PreferenceCd,
@@ -222,10 +220,8 @@ BEGIN
 
 
 
-
-
 				 IF @pPrefereneceSettingRID!=0 OR @pSysPage<>'' BEGIN
-		
+				 
 					;WITH cteResult AS (
 					SELECT  cte.PreferenceSettingRID AS PreferenceSettingRID,			
 							ISNULL(pt.RowID ,0) AS PreferenceTranRID,
@@ -267,8 +263,7 @@ BEGIN
 						PS.PreferenceCd,
 						CASE WHEN   pt.IsOther ='Y' THEN  pt.PreferenceRID else   ISNULL(pcn2.RowID,0)  END  AS ParentSettingRID,
 						CASE WHEN   pt.IsOther ='Y' THEN  ps.PreferenceCd else   ps.ParentCd  END  AS ParentCd,  
-						CASE WHEN   pt.IsOther ='Y' THEN 'N' ELSE  cte.IsOption   END IsOption,
-				
+						CASE WHEN   pt.IsOther ='Y' THEN 'N' ELSE  cte.IsOption   END IsOption,				
 						cte.IsMust,
 						ps.PreferenceType
 					FROM #tmpDistinctPreferenceSceneSettingTree cte
@@ -308,13 +303,89 @@ BEGIN
 				   LEFT JOIN cteGroupByIsMust ctegbim ON cte.ParentSettingRID=ctegbim.ParentSettingRID
 				   WHERE CTE.PreferenceType='CUSTOM'  AND  cte.PreferenceLevel>1
 				   ORDER BY ISNULL(ctegbim.IsMust,'N') DESC, cte.PreferenceLevel ,cte.PreferenceSettingRID ASC	 
-
 		END
 		
-
-	
+		
 		 IF @pPrefereneceSettingRID=0 AND @pSysPage='' BEGIN
-								
+				
+
+			;WITH cteResult AS (
+			SELECT tpssl.PreferenceSettingRID AS PreferenceSettingRID,			
+					ISNULL(pt.RowID ,0) AS PreferenceTranRID,
+					pcn.HeaderPreferenceCName,		 			
+				    ISNULL(pcn2.CName,'')    AS  ParentPreferenceName ,  
+					ps.CName    PreferenceName,    
+					ps.SeqNo  SeqNo ,
+					ps.PreferenceLevel    AS PreferenceLevel,
+					ISNULL(CAST(pt.IsLike AS  VARCHAR(1)),'') AS IsLike,
+					ISNULL(CAST(pt.IsOther AS  VARCHAR(1)),'') AS  IsOther,	
+					ISNULL(tpssl.IsShow,'Y') AS IsShow,
+					ISNULL(tpssl.IsReadOnly,'N') AS IsReadOnly,
+					ISNULL(pt.Remark,'') Remark,			
+					PS.PreferenceCd,
+				    ISNULL(pcn2.RowID,0)    AS ParentSettingRID,
+					ps.ParentCd    AS ParentCd,  
+					--ctepit.IsOption,
+					tpssl.IsOption IsOption,
+					tpssl.IsMust
+			 FROM #tmpDistinctPreferenceSceneSettingTree tpssl
+			 INNER JOIN dbo.PreferenceSetting ps ON tpssl.PreferenceSettingRID=ps.RowID AND ps.PreferenceType='CUSTOM' AND PS.RecStatus='A'
+			 left JOIN #sPreferenceCombineName pcn ON pcn.PreferenceCd=tpssl.PreferenceCd	
+			 LEFT JOIN #sPreferenceCombineName pcn2 ON pcn2.PreferenceCd=ps.ParentCd		
+		     LEFT JOIN dbo.PreferenceTran pt ON pt.PreferenceRID=ps.RowID AND Pt.RecStatus='A' AND pt.RefRid=@pRefRID AND pt.RefTable=@pRefTable  AND  pt.IsOther='N'
+			-- ORDER BY ISNULL(tpssl.IsMust,'N') DESC,CASE WHEN   pt.IsOther ='Y' THEN   ps.PreferenceLevel+1 else  ps.PreferenceLevel  END, tpssl.PreferenceSettingRID ASC
+			UNION ALL
+		 	SELECT tpssl.PreferenceSettingRID AS PreferenceSettingRID,			
+					ISNULL(pt.RowID ,0) AS PreferenceTranRID,
+					pcn.HeaderPreferenceCName,		 			
+					 pcn.CName    AS  ParentPreferenceName ,  
+					pt.RecValue    PreferenceName,    
+					 0  SeqNo ,
+					   ps.PreferenceLevel+1   AS PreferenceLevel,
+					ISNULL(CAST(pt.IsLike AS  VARCHAR(1)),'') AS IsLike,
+					ISNULL(CAST(pt.IsOther AS  VARCHAR(1)),'') AS  IsOther,	
+					ISNULL(tpssl.IsShow,'Y') AS IsShow,
+					ISNULL(tpssl.IsReadOnly,'N') AS IsReadOnly,
+					ISNULL(pt.Remark,'') Remark,			
+					PS.PreferenceCd,
+					  pt.PreferenceRID   AS ParentSettingRID,
+					  ps.PreferenceCd   AS ParentCd,  
+					--ctepit.IsOption,
+					tpssl.IsOption IsOption,
+					tpssl.IsMust
+			 FROM #tmpDistinctPreferenceSceneSettingTree tpssl
+			 INNER JOIN dbo.PreferenceSetting ps ON tpssl.PreferenceSettingRID=ps.RowID AND ps.PreferenceType='CUSTOM' AND PS.RecStatus='A'
+			 left JOIN #sPreferenceCombineName pcn ON pcn.PreferenceCd=tpssl.PreferenceCd	
+			 LEFT JOIN #sPreferenceCombineName pcn2 ON pcn2.PreferenceCd=ps.ParentCd		
+			 left JOIN dbo.PreferenceTran pt ON pt.PreferenceRID=ps.RowID AND Pt.RecStatus='A' AND pt.RefRid=@pRefRID AND pt.RefTable=@pRefTable   --AND  pt.IsOther='N'
+			 WHERE   pt.IsOther='Y'
+	--	ORDER BY ISNULL(tpssl.IsMust,'N') DESC,CASE WHEN   pt.IsOther ='Y' THEN   ps.PreferenceLevel+1 else  ps.PreferenceLevel  END, tpssl.PreferenceSettingRID ASC
+	)
+
+	SELECT cte.PreferenceSettingRID,
+           cte.PreferenceTranRID,
+           cte.HeaderPreferenceCName,
+           cte.ParentPreferenceName,
+           cte.PreferenceName,
+           cte.SeqNo,
+           cte.PreferenceLevel,
+           cte.IsLike,
+           cte.IsOther,
+           cte.IsShow,
+           cte.IsReadOnly,
+           cte.Remark,
+           cte.PreferenceCd,
+           cte.ParentSettingRID,
+           cte.ParentCd,
+           cte.IsOption,
+           cte.IsMust FROM cteResult cte
+		    ORDER BY ISNULL(cte.IsMust,'N') DESC, cte.PreferenceLevel ,cte.PreferenceSettingRID ASC
+
+		--	 AND (pcn2.RowID IS NOT NULL OR ps.PreferenceLevel=1)
+		  -- AND  (cte.ParentIsOption='Y' OR (cte.ParentIsOption IS NOT NULL OR @pPrefereneceSettingRID=0) )
+	--		 AND( pse.RowID IS NOT NULL OR (ISNULL(@pSysPage,'')=''))
+
+			  /*
 			 ;WITH ctPreferenceSettingTree AS
 			(
 						SELECT 1 AS level, ps.RowID AS PreferenceSettingRID,ps.PreferenceCd,ps.ParentCd,ps.IsOption  FROM dbo.PreferenceSetting ps 
@@ -327,7 +398,7 @@ BEGIN
 				SELECT DISTINCT cte.PreferenceSettingRID AS PreferenceSettingRID, 
 								cte.PreferenceCd,
 								cte.ParentCd,
-								cte.IsOption,
+								cte.IsOption, 
 								ps.IsOption AS ParentIsOption
 				 FROM  ctPreferenceSettingTree 	cte
 				 left JOIN dbo.PreferenceSceneDtl psd ON cte.PreferenceSettingRID=psd.PreferenceSettingRID  AND psd.RecStatus='A' 	
@@ -389,8 +460,7 @@ BEGIN
 					ISNULL(pt.Remark,'') Remark,			
 					PS.PreferenceCd,
 					CASE WHEN   pt.IsOther ='Y' THEN  pt.PreferenceRID else   ISNULL(pcn2.RowID,0)  END  AS ParentSettingRID,
-					CASE WHEN   pt.IsOther ='Y' THEN  ps.PreferenceCd else   ps.ParentCd  END  AS ParentCd,  
-				--ctepit.IsOption,
+					CASE WHEN   pt.IsOther ='Y' THEN  ps.PreferenceCd else   ps.ParentCd  END  AS ParentCd,  				
 					CASE WHEN   pt.IsOther ='Y' THEN 'N' ELSE  ps.IsOption     END IsOption,
 					  psd.IsMust,
 					  ps.PreferenceType
@@ -406,7 +476,7 @@ BEGIN
 			 AND (pcn2.RowID IS NOT NULL OR ps.PreferenceLevel=1)
 			 AND  (cte.ParentIsOption='Y' OR (cte.ParentIsOption IS NOT NULL OR @pPrefereneceSettingRID=0) )
 			 AND( pse.RowID IS NOT NULL OR (ISNULL(@pSysPage,'')=''))
-			UNION ALL
+			 UNION ALL
 			 SELECT cte.PreferenceSettingRID AS PreferenceSettingRID,
 				ISNULL(pt.RowID ,0) AS PreferenceTranRID,
 				pcn.HeaderPreferenceCName,
@@ -468,8 +538,8 @@ BEGIN
 				   LEFT JOIN cteGroupByIsMust ctegbim ON cte.ParentSettingRID=ctegbim.ParentSettingRID
 				   WHERE CTE.PreferenceType='CUSTOM'
 				   ORDER BY ISNULL(ctegbim.IsMust,'N') DESC, cte.PreferenceLevel ,cte.PreferenceSettingRID ASC
-
-				END
+				   */
+		 END
         
 
 	 
