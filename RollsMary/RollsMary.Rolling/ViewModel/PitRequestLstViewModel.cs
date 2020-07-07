@@ -643,6 +643,7 @@ namespace RollsMary.Rolling.ViewModel {
                         if (GetPitRequestLst_WorkStart.Count() > 0) {
                             if (IsBPlayCompany == 'N') {
                                 GetPitRequestLst_WorkStart.ForEach(q => q.IsBPlayCompany = IsBPlayCompany);
+                                GetPitRequestLst_WorkStart = GetPitRequestLst_WorkStart.Where(q => q.TickType == "A").ToList();
                             }
                             var _ticketQuery_WorkStart = from item in GetPitRequestLst_WorkStart
                                                          group item by new {
