@@ -21,7 +21,7 @@ BEGIN
 				@sDateTime VARCHAR(20),
 				@sUseArchSettleItemSet VARCHAR(1);
 
-		SET @sTable = 'eSettleItemSet';
+		SET @sTable = 'eSettleItemSetV2';
 		SET @sDateTime = CONCAT(@pYearMth, '01');
 		EXEC spq.GetUseArch @pTable = @sTable,   -- varchar(50)
 		                            @pDateTime = @sDateTime, -- varchar(20)

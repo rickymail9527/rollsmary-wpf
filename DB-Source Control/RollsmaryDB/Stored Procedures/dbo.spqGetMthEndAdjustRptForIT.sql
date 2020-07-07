@@ -6,7 +6,7 @@ GO
 CREATE PROCEDURE [dbo].[spqGetMthEndAdjustRptForIT] (
 	/*
 	exec  [dbo].[spqGetMthEndAdjustRptForIT] '201302', '1,2,3,4'
-
+	--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 */
 	@pYearMth varchar(6)
 	,@pParams NVARCHAR(10)
@@ -537,7 +537,7 @@ BEGIN
 			,TmpSettleSet
 		AS (
 			SELECT wAgentCodeIn
-			FROM eSettleItemSet
+			FROM dbo.eSettleItemSetV2
 			WHERE wEffectYearMth <= @pYearMth
 				AND (
 					wExpireYearMth = ''

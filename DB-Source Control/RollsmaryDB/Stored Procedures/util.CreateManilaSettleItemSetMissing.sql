@@ -23,6 +23,8 @@ CREATE PROCEDURE [util].[CreateManilaSettleItemSetMissing]
 		and wcompno In (select wCompNo from dbo.fnGetCompRollMode() WHERE wAllSelectMode='1')
 		and wExpireYearMth=''
 		Order by s.wRollTypeCode, s.wChipCode, s.wCurrCode, s.wPlayType, s.wAgentCodeIn, RowID
+
+	--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 */
 
 AS
@@ -59,9 +61,9 @@ CREATE TABLE #sTmpChipCurrCodeLst
 	--wChipCurrCode	VARCHAR(30)
 	wCompNo			INT,
 	wCageCodeIn		VARCHAR(14),
-	wChipCode		VARCHAR(10),
+	--wChipCode		VARCHAR(10),
 	wCurrCode		CHAR(3),
-	wPlayType		VARCHAR(10),
+	--wPlayType		VARCHAR(10),
 )
 
 
@@ -72,9 +74,9 @@ CREATE TABLE #sTmpMissingLst
 	wChipCurrCode	VARCHAR(30),
 	wCompNo			INT,
 	wCageCodeIn		VARCHAR(14),
-	wChipCode		VARCHAR(10),
+	--wChipCode		VARCHAR(10),
 	wCurrCode		CHAR(3),
-	wPlayType		VARCHAR(10),
+	--wPlayType		VARCHAR(10),
 )
 
 ----
@@ -84,10 +86,10 @@ CREATE TABLE #sTmpMissingLst
 		  UNION ALL
 		  SELECT vrtd.wAgentCodeIn, vrtd.wCompNo, vrtd.wYear, vrtd.wMonth FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK)
 		)
-INSERT INTO #sTmpChipCurrCodeLst ( wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType )
-	SELECT Distinct wAgentCodeIn, wCompNo, s.wCageCodeIn, isnull(s.wChipCode,''), isnull(s.wCurrCode,''), isnull(s.wPlayType,'') 
+INSERT INTO #sTmpChipCurrCodeLst ( wAgentCodeIn, wCompNo, wCageCodeIn, wCurrCode )
+	SELECT Distinct wAgentCodeIn, wCompNo, s.wCageCodeIn, isnull(s.wCurrCode,'') 
 		--(CAST(s.wCompNo AS VARCHAR(2))+s.wChipCode+s.wCurrCode+isnull(s.wPlayType,'')) 
-		from eSettleItemset	s
+		from eSettleItemSetV2	s
 	WHERE 
 		s.wType = 'I' AND s.wCompNo IN (Select wCompno FROM  dbo.fnGetCompRollMode() WHERE wAllSelectMode='1')  -- ONLY 馬尼拉compNo																		
 		AND s.wEffectYearMth <= @pYearMth AND (s.wExpireYearMth='' or s.wExpireYearMth>= @pYearMth)
@@ -106,17 +108,17 @@ INSERT INTO #sTmpChipCurrCodeLst ( wAgentCodeIn, wCompNo, wCageCodeIn, wChipCode
 		  UNION ALL
 		  SELECT vrtd.wCageCodeIn, vrtd.wTranNo, vrtd.wYear, vrtd.wMonth FROM arch.vwRollTranDtl AS vrtd WITH (NOLOCK)
 		)
-INSERT INTO #sTmpMissingLst	( wAgentCodeIn, wChipCurrCode, wCompNo, wCageCodeIn, wChipCode, wCurrCode, wPlayType )
+INSERT INTO #sTmpMissingLst	( wAgentCodeIn, wChipCurrCode, wCompNo, wCageCodeIn, wCurrCode )
 	SELECT r.wAgentCodeIn,
-	wChipCurrCode = (CAST(r.wCompNo AS VARCHAR(2))+r.wChipCode+r.wCurrCode+isnull(r.wPlayType,'')),
-	r.wCompNo, rd.wCageCodeIn, r.wChipCode, r.wCurrCode, isnull(r.wPlayType,'') as wPlayType
+	wChipCurrCode = (CAST(r.wCompNo AS VARCHAR(2))+r.wCurrCode),
+	r.wCompNo, rd.wCageCodeIn, r.wCurrCode
 	FROM cteAllRollTranDtl rd WITH (NOLOCK)
 		Inner Join cteAllRollTran r WITH (NOLOCK) on r.wTranNo=rd.wTranNo
 		LEFT JOIN dbo.mCompany mc ON r.wCompNo = mc.wCompNo 
 		Left Join vwManilaRollCombo mr on mr.wLocationGrp = mc.wLocationGrp AND  mr.wPlayType=isnull(r.wPlayType,'') And mr.wChipCode=r.wChipCode And
 			mr.wCurrCode=r.wCurrCode And  isnull(mr.wShowType,'') = isnull(r.wShowType,'')
 		Left join #sTmpChipCurrCodeLst tt on tt.wAgentCodeIn=r.wAgentCodeIn And 
-			tt.wCompNo=r.wCompNo And tt.wChipCode=isnull(r.wChipCode,'') And tt.wCurrCode=isnull(r.wCurrCode,'') And tt.wPlayType=isnull(r.wPlayType,'')
+			tt.wCompNo=r.wCompNo And tt.wCurrCode=isnull(r.wCurrCode,'')
 			--tt.wChipCurrCode =(CAST(r.wCompNo AS VARCHAR(2))+r.wChipCode+r.wCurrCode+isnull(r.wPlayType,'')) 
 	WHERE 
 		--(CAST(r.wCompNo AS VARCHAR(2))+r.wChipCode+r.wCurrCode+isnull(r.wPlayType,''))
@@ -126,7 +128,7 @@ INSERT INTO #sTmpMissingLst	( wAgentCodeIn, wChipCurrCode, wCompNo, wCageCodeIn,
 		AND rd.wYear+rd.wMonth = @pYearMth
 		And isnull(r.wShowType,'') In ('','BX','B','BG','E','BE')
 		AND mr.wChipCode is not null		
-	GROUP BY r.wAgentCodeIn, r.wCompNo, rd.wCageCodeIn, r.wChipCode, r.wCurrCode, isnull(r.wPlayType,'')
+	GROUP BY r.wAgentCodeIn, r.wCompNo, rd.wCageCodeIn, r.wCurrCode
 	ORDER BY wChipCurrCode
 SELECT * from #sTmpMissingLst;
 
@@ -142,9 +144,9 @@ BEGIN
 		SET @sUpdDt = GETDATE()		
 		---------------
 		DECLARE g_cursor CURSOR FOR
-			SELECT wChipCode, wCompNo, wCageCodeIn, isnull(wPlayType,''), wCurrCode, wAgentCodeIn from #sTmpMissingLst
+			SELECT wCompNo, wCageCodeIn, wCurrCode, wAgentCodeIn from #sTmpMissingLst
 		OPEN g_cursor;
-		FETCH NEXT FROM g_cursor INTO @sCurrChipcode, @sCurrCompNo, @sCurrCageCodeIn, @sCurrPlayType, @sCurrCurrCode, @sCurrAgentCodeIn
+		FETCH NEXT FROM g_cursor INTO @sCurrCompNo, @sCurrCageCodeIn, @sCurrCurrCode, @sCurrAgentCodeIn
 		WHILE @@FETCH_STATUS = 0
 		BEGIN
 			--SELECT @sCurrChipcode = wChipCode,
@@ -160,7 +162,7 @@ BEGIN
 			SET @sFxRate = isnull((Select top 1 wFxRate FROM dbo.fnGetCurrList(@sCurrCurrCode, 'HKD', @pYearMth, '', '')), 0)
 			--select @sCurrChipcode, @sCurrCompNo, @sCurrPlayType, @sCurrCurrCode, @sCurrAgentCodeIn
 			--EXEC dbo.spaManilaSettleItemSet @sCurrCompNo,@sCurrAgentCodeIn,@sPeriodCodeIn,@sCurrCurrCode,@sFxRate,@sCurrChipcode,@sCurrPlayType,@pYearMth,@sUpdBy,@sUpdDt
-			EXEC [spa].[SetManilaSettleItemSet] @sCurrCompNo,@sCurrAgentCodeIn,@sPeriodCodeIn,@sCurrCurrCode,@sFxRate,@sCurrChipcode,@sCurrPlayType,@pYearMth,@sUpdBy,@sUpdDt
+			EXEC [spa].[SetManilaSettleItemSet] @sCurrCompNo,@sCurrAgentCodeIn,@sPeriodCodeIn,@sCurrCurrCode,@sFxRate,@pYearMth,@sUpdBy,@sUpdDt
 			
 			/*
 			-- Get Default ItemSet
@@ -267,7 +269,7 @@ BEGIN
 
 			--select @sCurrCCC = min(wChipCurrCode) from #sTmpMissingLst where wChipCurrCode > @sCurrCCC
 			------
-			FETCH NEXT FROM g_cursor INTO @sCurrChipcode, @sCurrCompNo, @sCurrCageCodeIn, @sCurrPlayType, @sCurrCurrCode, @sCurrAgentCodeIn
+			FETCH NEXT FROM g_cursor INTO @sCurrCompNo, @sCurrCageCodeIn, @sCurrCurrCode, @sCurrAgentCodeIn
 		END
 		CLOSE g_cursor;
 		DEALLOCATE g_cursor;

@@ -10,6 +10,8 @@ CREATE PROCEDURE [dbo].[spqGetCRMCommission]
 		exec spqGetCRMCommission '1000029859','201301'
 		exec spqGetCRMCommission '1000041553','201406'
 		;
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pAgentCodeIn AS VARCHAR(14),
 	@pYearMth AS VARCHAR(6)
@@ -113,7 +115,7 @@ BEGIN
 		wCommRateS01	= MAX(CASE WHEN  wRollTypeCode  = 'S' THEN wCommRate01 ELSE 0 END),
 		wDrinkRateS01	= MAX(CASE WHEN  wRollTypeCode  = 'S' THEN wDrinkRate01 ELSE 0 END)
 	FROM 
-		eSettleItemSet sis
+		dbo.eSettleItemSetV2 sis
     INNER JOIN
     	mCompany c ON sis.wCompNo = c.wCompNo
 	WHERE 

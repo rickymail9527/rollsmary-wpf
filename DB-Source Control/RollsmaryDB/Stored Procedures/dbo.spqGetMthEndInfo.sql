@@ -36,6 +36,8 @@ CREATE PROCEDURE [dbo].[spqGetMthEndInfo]
 		AUD Rolling -> (wFxRateCurrToLocal) AUD -> Commission -> (LocalToHKD:DailyRate) HKD [macau 出海外糧]
 		RMB Rolling -> (wFxRateCurrToLocal) AUD -> Commission -> (LocalToHKD:DailyRate) HKD [macau 出海外糧]
 		Import Drink (馬尼拉,澳門) -> (HKDToLocal:Divide DailyRate)
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pCompNo int,
     @pYearMth VARCHAR(6),
@@ -167,8 +169,8 @@ BEGIN
 		wCompNo int,
 		wCageCodeIn VARCHAR(14), 
     	wRollTypeCode varchar(10) ,
-		wPlayType varchar (10) ,
-		wChipCode varchar (10) ,
+		--wPlayType varchar (10) ,
+		--wChipCode varchar (10) ,
 		wCurrCode varchar (3) ,
 		wAgentCodeIn varchar(14) ,
 		wLvlAgentCodeIn varchar(14) ,
@@ -2030,7 +2032,7 @@ Print convert(varchar(30), getdate(),121);
 
 	---------------------------------------------------------------------------------	
 	-- Get Commission Rate of Rolling
-    Insert into #sRateList (wCompNo, wCageCodeIn, wRollTypeCode, wPlayType, wChipCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate)
+    Insert into #sRateList (wCompNo, wCageCodeIn, wRollTypeCode, wCurrCode, wAgentCodeIn, wLvlAgentCodeIn, wCommRate, wDrinkRate)
 		exec dbo.spqGetCommRate 0, '', @pYearMth, @pAgentCodeIn, '', @sLocationGrp, 'N';
 
 	;WITH cteRateList AS (
@@ -2039,8 +2041,8 @@ Print convert(varchar(30), getdate(),121);
 		GROUP BY srl.wCompNo ,
 			   srl.wCageCodeIn,
 			   srl.wRollTypeCode ,
-			   srl.wPlayType ,
-			   srl.wChipCode ,
+			   --srl.wPlayType ,
+			   --srl.wChipCode ,
 			   srl.wCurrCode ,
 			   srl.wAgentCodeIn ,
 			   srl.wLvlAgentCodeIn ,
@@ -2193,8 +2195,8 @@ Print convert(varchar(30), getdate(),121);
 							INNER JOIN #sRateList ra
 								ON r.wCompNo = ra.wCompNo
 									AND ra.wRollTypeCode = r.wRollTypeCode         
-									AND (ra.wPlayType = '' OR ra.wPlayType = r.wPlayType)
-									AND (ra.wChipCode = '' OR ra.wChipCode = r.wChipCode ) 
+									--AND (ra.wPlayType = '' OR ra.wPlayType = r.wPlayType)
+									--AND (ra.wChipCode = '' OR ra.wChipCode = r.wChipCode ) 
 									AND (ra.wCurrCode = '' OR ra.wCurrCode = r.wCurr)
 									AND r.wAgentCodeIn = ra.wAgentCodeIn --And ra.wType='B'
 							LEFT JOIN #sCompCurrCode ccc ON ccc.wCompNo = r.wCompNo
@@ -2234,8 +2236,8 @@ Print convert(varchar(30), getdate(),121);
 						From #sRollList_Bonus r
 							inner Join #sRateList ra on ra.wCompNo=r.wCompNo And ra.wRollTypeCode=r.wRollTypeCode 
 										AND ra.wAgentCodeIn=r.wAgentCodeIn --And ra.wType='B'						
-										AND (ra.wPlayType = '' OR ra.wPlayType = r.wPlayType)
-										AND (ra.wChipCode = '' OR ra.wChipCode = r.wChipCode ) 
+										--AND (ra.wPlayType = '' OR ra.wPlayType = r.wPlayType)
+										--AND (ra.wChipCode = '' OR ra.wChipCode = r.wChipCode ) 
 										AND (ra.wCurrCode = '' OR ra.wCurrCode = r.wCurr)
 							INNER JOIN dbo.mCompany mc ON ra.wCompNo = mc.wCompNo
 							LEFT JOIN #sCompCurrCode ccc ON ccc.wCompNo = r.wCompNo
@@ -2480,7 +2482,7 @@ Print convert(varchar(30), getdate(),121);
 		Select c.wLocationGrp,c.wAgentCodeIn, v.wSettleCurrCode
 			From (Select distinct wAgentCodeIn,wLocationGrp From cteAgentList) c
 			inner join
-				(Select wLocationGrp,v.wAgentCodeIn, v.wSettleCurrCode From eSettleItemSet v 
+				(Select wLocationGrp,v.wAgentCodeIn, v.wSettleCurrCode From dbo.eSettleItemSetV2 v 
 				INNER JOIN #sLocCompList lc ON v.wCompNo = lc.wCompNoMain AND lc.wLocationGrp !='mac01'
 					Where v.wEffectYearMth <= @pYearMth And (v.wExpireYearMth='' or v.wExpireYearMth>= @pYearMth)
 							And v.wType = 'I' And v.wRollTypeCode = 'C'
@@ -2496,7 +2498,7 @@ Print convert(varchar(30), getdate(),121);
 							--AND v.wLvlAgentCodeIn Not In (Select wAgentCodeIn From #sAgentSettleAtMacauList)
 					Group by v.wLvlAgentCodeIn,wLocationGrp) c
 				inner join
-				(Select v.wAgentCodeIn, v.wSettleCurrCode,lc.wLocationGrp From eSettleItemSet v 
+				(Select v.wAgentCodeIn, v.wSettleCurrCode,lc.wLocationGrp From dbo.eSettleItemSetV2 v 
 					INNER JOIN #sLocCompList lc ON v.wCompNo = lc.wCompNoMain AND lc.wLocationGrp !='mac01'
 					Where v.wEffectYearMth <= @pYearMth And (v.wExpireYearMth='' or v.wExpireYearMth>= @pYearMth)
 							And v.wType = 'I' And v.wRollTypeCode = 'C'
@@ -2577,8 +2579,8 @@ Print convert(varchar(30), getdate(),121);
 						ON r.wCompNo = ra.wCompNo
 							AND ra.wCageCodeIn = r.wCageCodeIn
 							AND r.wRollTypeCode = ra.wRollTypeCode
-							AND (ra.wPlayType = '' OR ra.wPlayType = r.wPlayType)
-							AND (ra.wChipCode = '' OR ra.wChipCode = r.wChipCode ) 
+							--AND (ra.wPlayType = '' OR ra.wPlayType = r.wPlayType)
+							--AND (ra.wChipCode = '' OR ra.wChipCode = r.wChipCode ) 
 							AND (ra.wCurrCode = '' OR ra.wCurrCode = r.wCurr)							
 							AND r.wAgentCodeIn = ra.wAgentCodeIn
 							And isnull(ra.wType,'')=''
@@ -2629,8 +2631,8 @@ Print convert(varchar(30), getdate(),121);
 					1 as wCommDeductPriority, r.wIsLocalCapital, r.wShowType
 				From #sRollList r
 					inner Join #sRateList ra on r.wCompNo=ra.wCompNo AND ra.wCageCodeIn = r.wCageCodeIn And r.wRollTypeCode=ra.wRollTypeCode And r.wAgentCodeIn=ra.wAgentCodeIn And isnull(ra.wType,'')=''
-									AND (ra.wPlayType = '' OR ra.wPlayType = r.wPlayType)
-									AND (ra.wChipCode = '' OR ra.wChipCode = r.wChipCode ) 
+									--AND (ra.wPlayType = '' OR ra.wPlayType = r.wPlayType)
+									--AND (ra.wChipCode = '' OR ra.wChipCode = r.wChipCode ) 
 									AND (ra.wCurrCode = '' OR ra.wCurrCode = r.wCurr)
 					INNER JOIN dbo.mCompany mc ON ra.wCompNo = mc.wCompNo
 					LEFT JOIN #sCompCurrCode ccc ON ccc.wCompNo = r.wCompNo
@@ -3065,13 +3067,13 @@ Print convert(varchar(30), getdate(),121);
 	Insert into #sSettleSet
 		Select s.wCompNo, s.wCageCodeIn, s.wAgentCodeIn, max(s.wDrinkPeriod), max(s.wDrinkStatus)
 			From #sCommList c 
-				inner join eSettleItemSet s on s.wCompNo=c.wCompNo AND s.wCageCodeIn = c.wCageCodeIn And s.wAgentCodeIn=c.wAgentCodeIn
+				inner join dbo.eSettleItemSetV2 s on s.wCompNo=c.wCompNo AND s.wCageCodeIn = c.wCageCodeIn And s.wAgentCodeIn=c.wAgentCodeIn
 			Where s.wRollTypeCode ='C' And s.wType='I' And s.wDrinkStatus ='C'
 				And (wEffectYearMth <= @pYearMth And (wExpireYearMth = '' Or wExpireYearMth >= @pYearMth)) 
 			Group by s.wCompNo, s.wCageCodeIn, s.wCageCodeIn, s.wAgentCodeIn
 		Union All
 		Select s.wCompNo, s.wCageCodeIn, '', max(wDrinkPeriod), 'O' 
-			From eSettleItemSet s
+			From dbo.eSettleItemSetV2 s
 				inner join #sLocCompList lc on lc.wCompNo= s.wCompNo AND lc.wCageCodeIn = s.wCageCodeIn
 			Where s.wRollTypeCode ='C' And s.wType='D'
 				And (wEffectYearMth <= @pYearMth And (wExpireYearMth = '' Or wExpireYearMth >= @pYearMth)) 
@@ -4852,7 +4854,7 @@ Select * from #sCommList Where (wDrinkShare_NegativeRemain <> wDrinkShare_Negati
 	Declare @sDrinkToCashRate NUMERIC(18,4), @sDrinkToCashRate_Share NUMERIC(18,4)
 	Select top 1 @sDrinkToCashRate = isnull(s.wDrinkToCashRate,0)/100 , 
 				 @sDrinkToCashRate_Share = isnull(s.wDrinkToCashRate_Share,0)/100 
-		From eSettleItemSet s
+		From dbo.eSettleItemSetV2 s
 			inner join #sLocCompList lc on lc.wCompNo= s.wCompNo AND lc.wCageCodeIn = s.wCageCodeIn And wDrinkGrp=0
 		Where s.wRollTypeCode ='C' And s.wType='D' And (s.wDrinkToCashRate <>0 Or s.wDrinkToCashRate_Share <>0)
 			And (s.wEffectYearMth <= @pYearMth And (s.wExpireYearMth = '' Or s.wExpireYearMth >= @pYearMth)) 

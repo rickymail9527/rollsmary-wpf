@@ -13,6 +13,7 @@ CREATE PROCEDURE [spa].[SetProcessRollTranDtlUpd]
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
 				#2 - 2018-06-04 - spa.SetSettleItemSetGenerate 搬入去eQueProcs
+				--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 )
 AS
@@ -196,6 +197,7 @@ BEGIN
 			@pAgentCodeIn		= @dAgentCodeIn,
 			@pRun				= 1
 		*/
+
 		IF @pErrCode <> 0 RAISERROR (@pErrMsg, 16, 1);
 
 		--IF  EXISTS(Select 1 FROM  dbo.fnGetCompRollMode() WHERE wCompNo =  @dCompNo AND wCreateSettleSetWhenRoll='1') AND ISNULL(@sPlayType,'') != '' BEGIN
@@ -228,11 +230,11 @@ BEGIN
 
 		IF (ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N')
 		BEGIN
-			SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+			SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 			WHERE 
 				esis.wAgentCodeIn = @dAgentCodeIn 
-				AND ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-				AND esis.wChipCode = @CheckChipCode
+				--AND ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+				--AND esis.wChipCode = @CheckChipCode
 				AND esis.wCurrCode = @sCurrCode
 				AND esis.wCompNo = @dCompNo
 				AND esis.wCageCodeIn = @dCageCodeIn
@@ -242,11 +244,12 @@ BEGIN
 		END
 		ELSE
 		BEGIN
-			SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+			SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 			WHERE 
-				ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-				AND esis.wChipCode = @CheckChipCode
-				AND esis.wCurrCode = @sCurrCode
+				--ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+				--AND esis.wChipCode = @CheckChipCode
+				--AND 
+				esis.wCurrCode = @sCurrCode
 				AND esis.wCompNo = @dCompNo
 				AND esis.wCageCodeIn = @dCageCodeIn
 				AND esis.wType = 'OD' 
@@ -254,11 +257,12 @@ BEGIN
 				AND (wExpireYearMth='' or wExpireYearMth>= @sYearMth)
 				AND esis.wLineGrp = @dLineGrp
 
-			SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+			SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 			WHERE 
-				ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-				AND esis.wChipCode = @CheckChipCode
-				AND esis.wCurrCode = @sCurrCode
+				--ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+				--AND esis.wChipCode = @CheckChipCode
+				--AND 
+				esis.wCurrCode = @sCurrCode
 				AND esis.wCompNo = @dCompNo
 				AND esis.wCageCodeIn = @dCageCodeIn
 				AND esis.wType = 'OD' 
@@ -270,15 +274,15 @@ BEGIN
 		IF ((ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N' AND @sRollTypeCount != @sCurrSettleItemSetCount) OR
 			(@sRollTypeCount != @sCurrLineGrpSettleItemSetCount OR @sRollTypeCount != @sCurrShareGrpSettleItemSetCount))
 		BEGIN
-			EXEC spa.SetSettleItemSetGenerate 
+			EXEC spa.SetSettleItemSetV2Generate 
 				@pCompNo = @dCompNo,
 				@pCageCodeIn = @dCageCodeIn,
 				@pAgentCodeIn = @dAgentCodeIn,
 				@pYearMth = @sYearMth,
 				@pCurrCode = @sCurrCode,
 				@pFxRate = @sFxRate,
-				@pChipCode = @sChipCode,
-				@pPlayType = @sPlayType,
+				--@pChipCode = @sChipCode,
+				--@pPlayType = @sPlayType,
 				@pShowType = @dShowType,
 				@pUpdBy	= @sUpdBy,
 				@pUpdDt = @sUpdDt
@@ -293,8 +297,8 @@ BEGIN
 						@sYearMth AS pYearMth,
 						@sCurrCode AS pCurrCode,
 						@sFxRate AS pFxRate,
-						@sChipCode AS pChipCode,
-						@sPlayType AS pPlayType,
+						--@sChipCode AS pChipCode,
+						--@sPlayType AS pPlayType,
 						@dShowType AS pShowType,
 						@sUpdBy AS pUpdBy,
 						@sUpdDt AS pUpdDt

@@ -7,6 +7,8 @@ CREATE PROCEDURE [dbo].[spqCheckSettleItemFinishDtl]
 	/*
 		exec dbo.spqCheckSettleItemFinishDtl '201404', '', 'Y', 'mac01', 0
 		exec dbo.spqCheckSettleItemFinishDtl '201404', '', 'Y', 'aust01', 0
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pYearMth varchar(6), 
     @pLineGrp nvarchar(10),
@@ -99,7 +101,7 @@ BEGIN
 			Having SUM(rr.wRollRatio)<>0
 	-- Get count of outstanding setting
 		Select @sOutstandingCnt=COUNT(*) From #sAgentList as r
-			Left Join eSettleItemSet v on v.wCompNo = r.wCompNo And v.wRollTypeCode = r.wRollTypeCode 
+			Left Join dbo.eSettleItemSetV2 v on v.wCompNo = r.wCompNo And v.wRollTypeCode = r.wRollTypeCode 
 						And v.wAgentCodeIn = r.wAgentCodeIn
 						And (v.wEffectYearMth <= @pYearMth And (v.wExpireYearMth='' or v.wExpireYearMth>= @pYearMth))
 			Where v.wStatus='O'	or v.RowID is null
@@ -110,7 +112,7 @@ BEGIN
 			From #sAgentList as r
 				inner join mAgent m on m.wAgentCodeIn = r.wAgentCodeIn 
 				inner join mCompany c on c.wCompNo = r.wCompNo
-				Left Join eSettleItemSet v on v.wCompNo = r.wCompNo And v.wRollTypeCode = r.wRollTypeCode 
+				Left Join dbo.eSettleItemSetV2 v on v.wCompNo = r.wCompNo And v.wRollTypeCode = r.wRollTypeCode 
 						And v.wAgentCodeIn = r.wAgentCodeIn 
 						And (v.wEffectYearMth <= @pYearMth And (v.wExpireYearMth='' or v.wExpireYearMth>= @pYearMth))
 			Where  v.wStatus='O' or v.RowID is null						  

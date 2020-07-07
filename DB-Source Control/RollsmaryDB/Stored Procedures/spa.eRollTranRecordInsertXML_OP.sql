@@ -14,6 +14,7 @@ CREATE PROCEDURE [spa].[eRollTranRecordInsertXML_OP]
 	   ---So作出以下修改：Save時Check到是柴戶口，並且ChipCode爲'TB'或'NEB','EC'時，ShowType變改爲E
 	   ---2019-04-01 Save時Check到是柴戶口， 加上越南場館(51)的籌碼需要使用HKDCNYB，ShowType變改爲E
 	   --2019-12-25 R#67491,OP#35492 [新會籍] 客人入場提示會籍部SMS
+	   --2020-04-10 OP#29498, 佣金設定改用貨幣作設定不用按每個CHIPSET 設一次
 	*/
 	@pSessionInfo			NVARCHAR(255),
     @pRtnCode				INT =-1 OUTPUT,
@@ -1190,19 +1191,20 @@ BEGIN TRY
 									   END
 			SELECT @sRollTypeCount = COUNT(DISTINCT mrt.wRollTypeCode) FROM dbo.mRollType mrt WHERE mrt.wCompNo = @wCompNo AND mrt.wStatus = 'A'
 
-			DECLARE @CheckChipCode VARCHAR(10), @sLocationGrp varchar(15);
-			SELECT @sLocationGrp = mc.wLocationGrp FROM dbo.mCompany mc WHERE mc.wCompNo = @wCompNo
-			IF (@pShowType = 'BX') BEGIN
-				SELECT @CheckChipCode = wChipCode FROM dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @wPlayType AND mrc.wCurrCode = @wCurrCode AND mrc.wShowType = ''
-			END
+			--2020-04-10 OP#29498, 佣金設定改用貨幣作設定不用按每個CHIPSET 設一次
+			--DECLARE @CheckChipCode VARCHAR(10), @sLocationGrp varchar(15);
+			--SELECT @sLocationGrp = mc.wLocationGrp FROM dbo.mCompany mc WHERE mc.wCompNo = @wCompNo
+			--IF (@pShowType = 'BX') BEGIN
+			--	SELECT @CheckChipCode = wChipCode FROM dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @wPlayType AND mrc.wCurrCode = @wCurrCode AND mrc.wShowType = ''
+			--END
 
 			IF (ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N')
 			BEGIN
-				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
 					esis.wAgentCodeIn = @wAgentCodeIn 
-					AND ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
+					--AND ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
 					AND esis.wCurrCode = @wCurrCode
 					AND esis.wCompNo = @wCompNo
 					AND esis.wCageCodeIn = @wCageCodeIn
@@ -1212,11 +1214,11 @@ BEGIN TRY
 			END
 			ELSE
 			BEGIN
-				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
-					AND esis.wCurrCode = @wCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode AND 
+					esis.wCurrCode = @wCurrCode
 					AND esis.wCompNo = @wCompNo
 					AND esis.wCageCodeIn = @wCageCodeIn
 					AND esis.wType = 'OD' 
@@ -1224,11 +1226,11 @@ BEGIN TRY
 					AND (wExpireYearMth='' or wExpireYearMth>= @sYearMth)
 					AND esis.wLineGrp = @sLineGrp
 
-				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
-					AND esis.wCurrCode = @wCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode AND 
+					esis.wCurrCode = @wCurrCode
 					AND esis.wCompNo = @wCompNo
 					AND esis.wCageCodeIn = @wCageCodeIn
 					AND esis.wType = 'OD' 
@@ -1263,8 +1265,8 @@ BEGIN TRY
 							@sYearMth AS pYearMth,
 							@wCurrCode AS pCurrCode,
 							@wFxRate AS pFxRate,
-							@wChipCode AS pChipCode,
-							@wPlayType AS pPlayType,
+							--@wChipCode AS pChipCode,
+							--@wPlayType AS pPlayType,
 							@pShowType AS pShowType,
 							@wUpdBy AS pUpdBy,
 							@wUpdDt AS pUpdDt

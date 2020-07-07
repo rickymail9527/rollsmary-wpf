@@ -5,6 +5,7 @@ GO
 CREATE PROCEDURE [dbo].[spqGetIOUBonusWorkList]
 (
 	-- exec dbo.spqGetIOUBonusWorkList '', '', 3
+	--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	@pLineGrp			NVARCHAR(10),
     @pStatus			VARCHAR(2),
     @pNormalMDay		INT = 3
@@ -215,7 +216,7 @@ INSERT INTO
 				s.wIntroCommRate01 + s.wIntroCommRate02) as wCommRate_O,
 			(s.wCommRate01+s.wCommRate02+s.wCommRate03+s.wCommRate04+s.wCommRate05+s.wCommRate06+s.wCommRate07+s.wCommRate08+s.wCommRate09+s.wCommRate10+
 				s.wCompCommRate+s.wIntroCommRate01+s.wIntroCommRate02) as wCommRate_T
-		 From cteYearMthLst a inner join eSettleItemSet s 
+		 From cteYearMthLst a inner join dbo.eSettleItemSetV2 s 
 		  on s.wEffectYearMth <= a.wYearMth And (s.wExpireYearMth='' or s.wExpireYearMth>= a.wYearMth) 
 		 Where s.wStatus='C' AND s.wAgentCodeIn IN (SELECT wAgentCodeIn FROM #sRollingRowId)
 		) as p

@@ -10,8 +10,8 @@ CREATE PROCEDURE [spa].[SetManilaSettleItemSet]
 	@pPeriodCodeIn		VARCHAR(14),
 	@pCurrCode			VARCHAR(3),
 	@pFxRate			NUMERIC(12,6),
-	@pChipCode			VARCHAR(10),
-	@pPlayType			VARCHAR(10),
+	--@pChipCode			VARCHAR(10),
+	--@pPlayType			VARCHAR(10),
 	@pYearMth			VARCHAR(6),
 	@pUpdBy				BIGINT,
 	@pUpdDt				DATETIME
@@ -19,6 +19,8 @@ CREATE PROCEDURE [spa].[SetManilaSettleItemSet]
 	--@pErrMessage			NVARCHAR(MAX) = '' OUTPUT
 
 	--EXEC spa.SetManilaSettleItemSet 10,'1000010182','10_201508_00','HKD','1','PHP','LIVE','201502',1001,'2015-07-03 12:35:52.993'
+
+	--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 AS
 BEGIN
 	SET NOCOUNT ON;
@@ -50,7 +52,7 @@ BEGIN
 		SELECT @sLocationGrp  = wLocationGrp FROM dbo.mCompany mc WHERE mc.wCompNo = @pCompNo
 		set @sStatus = 'O';
 
-		if (select COUNT(*) from mRollCombo where wChipCode = @pChipCode and wCurrCode = @pCurrCode and wPlayType = @pPlayType and wLocationGrp = @sLocationGrp and wShowType in ('B', 'BX', 'BG', 'BE')) > 0 
+		if (select COUNT(*) from mRollCombo where wCurrCode = @pCurrCode and wLocationGrp = @sLocationGrp and wShowType in ('B', 'BX', 'BG', 'BE')) > 0 
 		begin
 			set @sStatus = 'C';
 		end
@@ -234,11 +236,11 @@ BEGIN
 								ELSE 0 END),
 				@wIntroDrinkRate01 = wIntroDrinkRate01, @wIntroDrinkRate02 = wIntroDrinkRate02,
 				@wRewardsCommRate01 = wRewardsCommRate01, @wRewardsDrinkRate01 = wRewardsDrinkRate01
-			from eSettleItemSet 
+			from eSettleItemSetV2 
 			where wCompNo=@pCompNo AND wCageCodeIn = @wCageCodeIn and wSettleType = 'M' and wType= 'D' 
 				and wRollTypeCode = @wRollTypeCode and wLineGrp = ''						
 				and (wEffectYearMth <= @pYearMth And (wExpireYearMth = '' Or wExpireYearMth >= @pYearMth))
-				AND wChipCode = @pChipCode AND wCurrCode = @pCurrCode AND wPlayType = @pPlayType
+				AND wCurrCode = @pCurrCode
 			order by wPeriodCodeIn DESC
 
 			SET @wCompCommRate = ISNULL(@wCompCommRate,0)
@@ -271,15 +273,15 @@ BEGIN
 			SET @wRewardsCommRate01 = ISNULL(@wRewardsCommRate01,0)
 			SET @wRewardsDrinkRate01 = ISNULL(@wRewardsDrinkRate01,0) 
 
-			IF (Select count(*) from eSettleItemSet 
+			IF (Select count(*) from eSettleItemSetV2 
 					Where wExpireYearMth='' And wType='I' And wCompNo=@pCompNo AND wCageCodeIn = @wCageCodeIn And wAgentCodeIn=@pAgentCodeIn And 
-						wCurrCode=@pCurrCode And wChipCode=@pChipCode And wPlayType=@pPlayType And wRollTypeCode=@wRollTypeCode)=0 BEGIN
+						wCurrCode=@pCurrCode And wRollTypeCode=@wRollTypeCode)=0 BEGIN
 				---								
 				--exec dbo.spaGetRowID @pCompNo, 'eSettleItemSet', 1, @vRowID output
-				exec spa.GetRowID @pCompNo, 'eSettleItemSet', @vRowID output
+				exec spa.GetRowID @pCompNo, 'eSettleItemSetV2', @vRowID output
 
-				INSERT INTO [dbo].[eSettleItemSet]
-					([RowID],[wItemSetCodeIn],[wCompNo],[wPeriodCodeIn],[wCurrCode],[wFxRate],[wChipCode],[wSettleType],[wType],[wAgentCodeIn],[wCompCodeIn]
+				INSERT INTO [dbo].[eSettleItemSetV2]
+					([RowID],[wItemSetCodeIn],[wCompNo],[wPeriodCodeIn],[wCurrCode],[wFxRate],[wSettleType],[wType],[wAgentCodeIn],[wCompCodeIn]
 					,[wAgentCodeIn01],[wAgentCodeIn02],[wAgentCodeIn03],[wAgentCodeIn04],[wAgentCodeIn05],[wAgentCodeIn06],[wAgentCodeIn07]
 					,[wAgentCodeIn08],[wAgentCodeIn09],[wAgentCodeIn10]
 					,[wIntroducerCodeIn01],[wIntroducerCodeIn02],[wRollTypeCode],[wCompCommRate]
@@ -290,9 +292,9 @@ BEGIN
 					,[wDrinkToCashRate],[wDrinkPeriod],[wDrinkStatus],[wUpdBy_Drink],[wUpdDt_Drink]
 					,[wEffectYearMth],[wExpireYearMth],[wDrinkToCashRate_Share],[wLineGrp], [wAgentLevel01], [wAgentLevel02]
 					,[wAgentLevel03],[wAgentLevel04],[wAgentLevel05],[wAgentLevel06],[wAgentLevel07],[wAgentLevel08],[wAgentLevel09],[wAgentLevel10]
-					,[wSettleCurrCode],[wPlayType], [wCageCodeIn],[wRewardsCodeIn01],[wRewardsCommRate01],[wRewardsDrinkRate01])
+					,[wSettleCurrCode],[wCageCodeIn],[wRewardsCodeIn01],[wRewardsCommRate01],[wRewardsDrinkRate01])
 				Select 
-					@vRowID,'' ,@pCompNo, @pPeriodCodeIn, @pCurrCode, @pFxRate,  @pChipCode, 'M', 'I', @pAgentCodeIn, @vCompCodeIn 
+					@vRowID,'' ,@pCompNo, @pPeriodCodeIn, @pCurrCode, @pFxRate, 'M', 'I', @pAgentCodeIn, @vCompCodeIn 
 					,@vAgentCodeIn01, @vAgentCodeIn02, @vAgentCodeIn03, @vAgentCodeIn04, @vAgentCodeIn05, @vAgentCodeIn06, @vAgentCodeIn07 
 					,@vAgentCodeIn08, @vAgentCodeIn09, @vAgentCodeIn10 
 					,'', '', @wRollTypeCode, @wCompCommRate 
@@ -302,7 +304,7 @@ BEGIN
 					,@wIntroDrinkRate01, @wIntroDrinkRate02, @sStatus, @pUpdBy, @pUpdDt 
 					,0, 0, 'O', @pUpdBy, @pUpdDt 
 					,@pYearMth, '', 0, '', @vAgentLevel01, @vAgentLevel02, @vAgentLevel03, @vAgentLevel04
-					,@vAgentLevel05, @vAgentLevel06, @vAgentLevel07,@vAgentLevel08, @vAgentLevel09, @vAgentLevel10, null,@pPlayType, @wCageCodeIn, '',@wRewardsCommRate01,@wRewardsDrinkRate01
+					,@vAgentLevel05, @vAgentLevel06, @vAgentLevel07,@vAgentLevel08, @vAgentLevel09, @vAgentLevel10, null, @wCageCodeIn, '',@wRewardsCommRate01,@wRewardsDrinkRate01
 			END
 
 			SET @sLoopStart = @sLoopStart + 1

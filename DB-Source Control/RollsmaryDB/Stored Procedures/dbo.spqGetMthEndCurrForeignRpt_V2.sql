@@ -15,6 +15,8 @@ CREATE PROCEDURE [dbo].[spqGetMthEndCurrForeignRpt_V2]
 		//
 		exec spqGetMthEndRpt_V2 0, '201405', '1000010212', '', 'H', 'N','aust01', 'Y'
 		exec spqGetMthEndRpt_V2 0, '201405', '1000010212', '', 'D', 'N','aust01', 'Y'
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	
     @pYearMth varchar(6),
@@ -275,7 +277,7 @@ BEGIN
 			Where wCompNo=@sDefaultMainCompNo And wYear + wMonth = @pYearMth
 	Select top 1 @sDrinkToCashRate = isnull(wDrinkToCashRate,0)/10 , 
 				 @sDrinkToCashRate_Share = isnull(wDrinkToCashRate_Share,0)/10
-		From eSettleItemSet 
+		From dbo.eSettleItemSetV2 
 		Where wRollTypeCode ='C' And wType='D' And (wDrinkToCashRate <>0 Or wDrinkToCashRate_Share <>0)
 			And (wEffectYearMth <= @pYearMth And (wExpireYearMth = '' Or wExpireYearMth >= @pYearMth)) 
 			And wLineGrp=@pLineGrp

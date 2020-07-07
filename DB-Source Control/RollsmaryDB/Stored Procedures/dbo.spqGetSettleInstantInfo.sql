@@ -37,6 +37,7 @@ CREATE PROCEDURE [dbo].[spqGetSettleInstantInfo]
 		-- Cancel/Void Transactions
 		exec spqGetSettleInstantInfo 30,'2012-06-20', 1, '2012006', '1000010205' ,'',  '',   '',  'D', 'N','X', '30_20120620_000013', 1000000000, 9, '', '', 0, 'mac01',0,'','','','I','' 
 
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 	@pCompNo int,							-- 唔會有 zero
  	@pDate datetime,
@@ -2771,7 +2772,7 @@ VoidErrorHandle:
 			Select c.wAgentCodeIn, v.wSettleCurrCode
 				From (Select distinct wAgentCodeIn From cteAgentList) c
 				inner join
-					(Select v.wAgentCodeIn, v.wSettleCurrCode from dbo.eSettleItemSet v 
+					(Select v.wAgentCodeIn, v.wSettleCurrCode from dbo.eSettleItemSetV2 v 
 						Where v.wEffectYearMth <= @pYearMth And (v.wExpireYearMth='' or v.wExpireYearMth>= @pYearMth)
 							  And v.wType = 'I' And v.wCompNo = @sDefaultMainCompNo And v.wRollTypeCode = 'C'
 							  And isnull(wSettleCurrCode,'')= 'HKD') v on v.wAgentCodeIn = c.wAgentCodeIn
@@ -2783,7 +2784,7 @@ VoidErrorHandle:
 					 wExpNonShare = e.wExpNonShare					
 			From #sExpList e
 				inner join
-					(Select v.wAgentCodeIn, v.wSettleCurrCode from dbo.eSettleItemSet v 
+					(Select v.wAgentCodeIn, v.wSettleCurrCode from dbo.eSettleItemSetV2 v 
 						Where v.wEffectYearMth <= @pYearMth And (v.wExpireYearMth='' or v.wExpireYearMth>= @pYearMth)
 							  And v.wType = 'I' And v.wCompNo = @sDefaultMainCompNo And v.wRollTypeCode = 'C'
 							  And wSettleCurrCode is not null) v
@@ -3604,7 +3605,7 @@ VoidErrorHandle:
 		--Union All
 		Select wCompNo, '', 
 			(case when isnull(@sEliteMember,'')='' then 0 else @sEliteDrinkPeriod end) as wDrinkPeriod,
-			'O' from dbo.eSettleItemSet s
+			'O' from dbo.eSettleItemSetV2 s
 			Where s.wRollTypeCode ='C' And s.wType='D'
 			And (wEffectYearMth <= @sYearMth And (wExpireYearMth = '' Or wExpireYearMth >= @sYearMth)) 
 			And wLineGrp=@pLineGrp

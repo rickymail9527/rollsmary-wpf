@@ -18,6 +18,7 @@ CREATE PROCEDURE [spa].[eRollTranRecordInsertXML_Offline]
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
 				#2 - 2018-01-09 - 現時Agent做任何轉碼時都會Gen即出佣金設定
+				--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 AS 
 SET NOCOUNT ON
@@ -1035,11 +1036,11 @@ BEGIN TRY
 			SELECT @sRollTypeCount = COUNT(DISTINCT mrt.wRollTypeCode) FROM dbo.mRollType mrt WHERE mrt.wCompNo = @wCompNo AND mrt.wStatus = 'A'
 			IF (ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N')
 			BEGIN
-				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
 					esis.wAgentCodeIn = @wAgentCodeIn 
-					AND ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
-					AND esis.wChipCode = @wChipCode
+					--AND ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
+					--AND esis.wChipCode = @wChipCode
 					AND esis.wCurrCode = @wCurrCode
 					AND esis.wCompNo = @wCompNo
 					AND esis.wCageCodeIn = @wCageCodeIn
@@ -1049,11 +1050,12 @@ BEGIN TRY
 			END
 			ELSE
 			BEGIN
-				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
-					AND esis.wChipCode = @wChipCode
-					AND esis.wCurrCode = @wCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
+					--AND esis.wChipCode = @wChipCode
+					--AND 
+					esis.wCurrCode = @wCurrCode
 					AND esis.wCompNo = @wCompNo
 					AND esis.wCageCodeIn = @wCageCodeIn
 					AND esis.wType = 'OD' 
@@ -1061,11 +1063,12 @@ BEGIN TRY
 					AND (wExpireYearMth='' or wExpireYearMth>= @sYearMth)
 					AND esis.wLineGrp = @sLineGrp
 
-				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
-					AND esis.wChipCode = @wChipCode
-					AND esis.wCurrCode = @wCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@wPlayType,'') 
+					--AND esis.wChipCode = @wChipCode
+					--AND 
+					esis.wCurrCode = @wCurrCode
 					AND esis.wCompNo = @wCompNo
 					AND esis.wCageCodeIn = @wCageCodeIn
 					AND esis.wType = 'OD' 
@@ -1077,15 +1080,15 @@ BEGIN TRY
 			IF ((ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N' AND @sRollTypeCount != @sCurrSettleItemSetCount) OR
 				(@sRollTypeCount != @sCurrLineGrpSettleItemSetCount OR @sRollTypeCount != @sCurrShareGrpSettleItemSetCount))
 			BEGIN
-				EXEC spa.SetSettleItemSetGenerate 
+				EXEC spa.SetSettleItemSetV2Generate 
 					@pCompNo = @wCompNo,
 					@pCageCodeIn = @wCageCodeIn,
 					@pAgentCodeIn = @wAgentCodeIn,
 					@pYearMth = @sYearMth,
 					@pCurrCode = @wCurrCode,
 					@pFxRate = @wFxRate,
-					@pChipCode = @wChipCode,
-					@pPlayType = @wPlayType,
+					--@pChipCode = @wChipCode,
+					--@pPlayType = @wPlayType,
 					@pShowType = @pShowType,
 					@pUpdBy	= @wUpdBy,
 					@pUpdDt = @wUpdDt
