@@ -1,4 +1,5 @@
 ﻿using RollsMary.Share.Models;
+using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
@@ -12,6 +13,11 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public long pUpdBy { get; set; }
+        [DataMember]
+        public int pTotalClearData { get; set; }
+
+        [DataMember]
+        public DateTime? pClearDataMaxDateTime { get; set; }
 
         [DataMember]
         public List<BlackListImportDataModel> pBlackListImportData { get; set; }

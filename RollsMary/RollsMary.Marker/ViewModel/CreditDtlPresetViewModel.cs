@@ -317,23 +317,28 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         private void SelectCreditApplication(GetCreditApplicationListResult pRecord) {
+            Set_CommandEnable(CommandLst.SaveCommand, true);
+            Set_CommandEnable(CommandLst.DelCommand, true);
             decimal creditTranPresetDiff = 0;
             CreditTranPresetData.wCreditEndDate = __creditExpiryDate ?? DateTime.Today;
             CreditTranPresetData.wCreditCapitalAmt = __creditTotalAmt;
+            __RefRID = 0;
+
 
             if (selectedCreditApplication != null)
                 selectedCreditApplication.IsSelected = false;
-            Set_CommandEnable(CommandLst.SaveCommand, true);
-            Set_CommandEnable(CommandLst.DelCommand, true);
 
             if (selectedCreditApplication != null && selectedCreditApplication.RowID == pRecord.RowID) {
                 selectedCreditApplication = null;
-                IsCreditApplicationAutoFieldsEnabled = true;
-
-                if (CreditTranPresetData.wStatus == 'P')
-                    IsStartDateEnable = true;
                 IsEndDateEnable = true;
-                IsAmtEnable = true;
+                if (__PageType == ActionType.INSERT && __Rowid == 0) {
+                    IsCreditApplicationAutoFieldsEnabled = true;
+                }
+
+                if (CreditTranPresetData.wStatus == 'P' && __Rowid == 0) {
+                    IsStartDateEnable = true;
+                    IsAmtEnable = true;
+                }
             } else {
                 pRecord.IsSelected = true;
                 __RefRID = pRecord.RowID;

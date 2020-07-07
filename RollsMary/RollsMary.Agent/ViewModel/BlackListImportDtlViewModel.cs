@@ -300,9 +300,19 @@ namespace RollsMary.Agent.ViewModel {
 
             } else {
                 try {
+                    IsBusy = true;
                     _List = BlackListImportDataList;
+                    DateTime? _maxClearDateTime = null;
+                    if (GetBlackListClearDataPageList != null) {
+                        _maxClearDateTime = GetBlackListClearDataPageList.Max(s => s.CrtTimestamp);
+                    }
+                    int _totalClearData = GetBlackListImportDatalLst_ALL.Select(s=>s.TotalClearData).FirstOrDefault() ?? 0;
                     // GetBlackListImportDatalLst_ALL.ToList().ForEach(q => _List.Add(q.CastWithPropertyNames<BlackListImportDataModel>()));
-                    SetBlackListImportRt _rt = new SetBlackListImportRt() { pIsPreview = false, pUpdBy = base.UpdateUserRid ?? 0, bMainCompNo = LoginInfo.wCompNo, pBlackListImportData = _List.ToArray() };
+                    SetBlackListImportRt _rt = new SetBlackListImportRt() { pIsPreview = false, 
+                                                                 pClearDataMaxDateTime = _maxClearDateTime,
+                                                                 pTotalClearData = _totalClearData,
+                                                                pUpdBy = base.UpdateUserRid ?? 0,
+                                                                bMainCompNo = LoginInfo.wCompNo, pBlackListImportData = _List.ToArray() };
                     SetBlackListImportRp _rp = await _repository.SetBlackListImport(_rt);
                     if (_rp.msg == "OK") {
                         ShowMessage(DialogType.Confirm, Lang.Msg_SaveSuccess);
@@ -318,6 +328,8 @@ namespace RollsMary.Agent.ViewModel {
                 } catch (Exception _ex) {
 
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
             }
         }
@@ -398,6 +410,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private async void OnImportCommand() {
             bool IsVaild = true;
+            List<BlackListImportDataModel> lst = new List<BlackListImportDataModel>();
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
             openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
             DialogResult result = openFileDialog1.ShowDialog();
@@ -405,7 +418,7 @@ namespace RollsMary.Agent.ViewModel {
                 string file = openFileDialog1.FileName;
                 try {
                     IsBusy = true;
-                    List<BlackListImportDataModel> lst = await Task.Run(() => {
+                     lst = await Task.Run(() => {
                         List<BlackListImportDataModel> impLst = new List<BlackListImportDataModel>();
                         SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT");
                         var __excel = ExcelFile.Load(file);
@@ -420,7 +433,7 @@ namespace RollsMary.Agent.ViewModel {
                             item.BlackListName = _ws.Cells["C" + i.ToString()].Value == null ? "" : _ws.Cells["C" + i.ToString()].Value.ToString();
                             item.BlackListTransliterate = _ws.Cells["D" + i.ToString()].Value == null ? "" : _ws.Cells["D" + i.ToString()].Value.ToString();
                             try {
-                                if (_ws.Cells["E" + i.ToString()].Value != null) {
+                                if (_ws.Cells["E" + i.ToString()].Value != null&& _ws.Cells["E" + i.ToString()].Value.ToString()!= "N/A"&& _ws.Cells["E" + i.ToString()].Value.ToString().Trim()!="") {
                                     item.BirthDateStr = DateTime.Parse(_ws.Cells["E" + i.ToString()].Value.ToString()).ToShortDateString();
                                 } else {
                                     item.BirthDateStr = "";
@@ -434,7 +447,7 @@ namespace RollsMary.Agent.ViewModel {
                             item.IDNo = _ws.Cells["G" + i.ToString()].Value == null ? "" : _ws.Cells["G" + i.ToString()].Value.ToString();
 
                             try {
-                                if (_ws.Cells["H" + i.ToString()].Value != null) {
+                                if (_ws.Cells["H" + i.ToString()].Value != null && _ws.Cells["H" + i.ToString()].Value.ToString().Trim()!= "永久"&& _ws.Cells["H" + i.ToString()].Value.ToString().Trim() != "") {
                                     item.ProhibitEndDateStr = DateTime.Parse(_ws.Cells["H" + i.ToString()].Value.ToString()).ToShortDateString();
                                 } else {
                                     item.ProhibitEndDateStr = "";
@@ -453,16 +466,17 @@ namespace RollsMary.Agent.ViewModel {
                         }
                         return impLst;
                     });
-
-
-                    if (IsVaild) {
-                        Import(lst);
-                    }
+                  
 
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);
+                    IsVaild = false;
                 } finally {
                     IsBusy = false;
+                }
+
+                if (IsVaild) {
+                    Import(lst);
                 }
             }
 
@@ -485,6 +499,7 @@ namespace RollsMary.Agent.ViewModel {
             List<SetProcessBlackListImportResult> _SetBlackListImportLst = new List<SetProcessBlackListImportResult>();
             List<GetBlackListImportDtlResult> _dtlRst = new List<GetBlackListImportDtlResult>();
             try {
+                IsBusy = true;
                 SetBlackListImportRt _rt = new SetBlackListImportRt() { pIsPreview = true, pUpdBy = base.UpdateUserRid ?? 0, bMainCompNo = LoginInfo.wCompNo, pBlackListImportData = pList.ToArray() };
                 SetBlackListImportRp _rp = await _repository.SetBlackListImport(_rt);
                 if (_rp.msg == "OK") {
@@ -536,6 +551,8 @@ namespace RollsMary.Agent.ViewModel {
             } catch (Exception _ex) {
 
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+            } finally {
+                IsBusy = false;
             }
 
 
