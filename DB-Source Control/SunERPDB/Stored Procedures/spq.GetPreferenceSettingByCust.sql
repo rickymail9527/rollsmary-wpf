@@ -5,8 +5,8 @@ GO
 CREATE PROCEDURE [spq].[GetPreferenceSettingByCust]
 (
    @pPrefereneceSettingRID BIGINT=0,
-	@pSysPage VARCHAR(30)='',
-	@pDeptCode  VARCHAR(20)='',
+	@pSysPage VARCHAR(30)='PitPad_CheckOut',
+	@pDeptCode  VARCHAR(20)='FRONT',
 --	@pSysPage VARCHAR(30)='',
 --	@pDeptCode  VARCHAR(20)='',
 	@pRefRID BIGINT='1000044076',
@@ -14,7 +14,6 @@ CREATE PROCEDURE [spq].[GetPreferenceSettingByCust]
 )
 AS
 BEGIN
-				
 
 
 			CREATE TABLE #sPreferenceCombineName(
@@ -125,8 +124,9 @@ BEGIN
 	   		left JOIN cteExistList cteel  ON ((ccn.PreferenceCd LIKE cteel.PreferenceCd+'\_%' escape '\')  OR ccn.PreferenceCd= cteel.PreferenceCd )
 			WHERE cteel.RowID IS NOT NULL OR (ISNULL(@pSysPage,'')='' AND ISNULL(@pPrefereneceSettingRID,0)=0)
 
-		
-			
+
+
+
 
 			  ;WITH cteIsReadOnlyList as( 
 						SELECT DISTINCT ps.RowID,ps.PreferenceCd,psd.IsReadOnly
@@ -159,7 +159,28 @@ BEGIN
 						INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=psd.PreferenceSettingRID AND ps.RecStatus='A'
 						WHERE  (pse.DeptCode=@pDeptCode AND pse.SysPage=@pSysPage) 
 								AND  pse.RecStatus='A' AND psd.IsShow='Y'
+				   ) ,cteSubPreference AS (
+
+				     
+					  SELECT ps2.RowID FROM dbo.PreferenceSetting ps
+					  INNER JOIN dbo.PreferenceSetting ps2 ON ps2.PreferenceCd LIKE ps.PreferenceCd+'\_%' escape '\'    OR ps.PreferenceCd= ps2.PreferenceCd
+					  INNER JOIN #tmpPreferenceSceneSettingList tmppssl ON tmppssl.PreferenceSettingRID=ps2.RowID
+					  WHERE ps.RowID=@pPrefereneceSettingRID
+					  				   
 				   ),cteExistPreferenceAndNoAddParentOnScence AS (
+				   SELECT pcn.RowID AS PreferenceSettingRID,
+						   pcn.PreferenceCd,
+						   pcn.ParentCd,
+						   pcn.HeaderPreferenceRID,
+						   pcn.HeaderPreferenceCName,
+						   pcn.HeaderPreferenceType,
+						   pcn.CName,
+						   pcn.EName,
+						   pcn.CNameWithoutHeaderName	FROM #sPreferenceCombineName  pcn
+					left JOIN cteExistList cteel ON cteel.PreferenceSettingRID=pcn.HeaderPreferenceRID				
+					INNER  JOIN cteSubPreference ctesp ON ctesp.RowID=pcn.RowID
+					where cteel.PreferenceSettingRID IS NULL
+					/*					
 					SELECT pcn.RowID AS PreferenceSettingRID,
 						   pcn.PreferenceCd,
 						   pcn.ParentCd,
@@ -173,7 +194,7 @@ BEGIN
 					LEFT JOIN cteIsMustList cteiml ON cteiml.RowID=pcn.RowID 
 					WHERE pcn.HeaderPreferenceRID =@pPrefereneceSettingRID
 					AND cteiml.RowID IS NOT NULL
-					AND cteel.PreferenceSettingRID IS NULL
+					AND cteel.PreferenceSettingRID IS NULL*/
 					),cteDistinctPreferenceSceneSettingResult AS (
 			
 					SELECT DISTINCT
@@ -188,7 +209,7 @@ BEGIN
 					left JOIN cteExistList cteel  ON ((ccn.PreferenceCd LIKE cteel.PreferenceCd+'\_%' escape '\')  OR ccn.PreferenceCd= cteel.PreferenceCd) 
 					LEFT JOIN cteIsReadOnlyList cteill ON (ccn.PreferenceCd LIKE cteill.PreferenceCd+'\_%' escape '\') OR  ccn.PreferenceCd = cteill.PreferenceCd
 					LEFT JOIN cteIsOptionList cteiol ON (ccn.PreferenceCd LIKE cteiol.PreferenceCd+'\_%' escape '\') OR ccn.PreferenceCd = cteiol.PreferenceCd
-					LEFT JOIN cteIsMustList cteiml ON  ccn.PreferenceCd = cteiml.PreferenceCd
+					LEFT JOIN cteIsMustList cteiml ON  ccn.PreferenceCd LIKE cteiml.PreferenceCd+'\_%' escape '\' OR ccn.PreferenceCd = cteiml.PreferenceCd  
 					LEFT JOIN cteIsShow cteis ON  ccn.PreferenceCd = cteis.PreferenceCd
 					WHERE cteel.PreferenceSettingRID IS NOT NULL OR (ISNULL(@pSysPage,'')='' AND ISNULL(@pPrefereneceSettingRID,0)=0)
 					UNION ALL
@@ -201,14 +222,15 @@ BEGIN
 							ISNULL(cteiml.IsMust,'N') IsMust,
 							ISNULL(cteis.IsShow,'Y') IsShow		
 					FROM #sPreferenceCombineName ccn	
-					left JOIN cteExistPreferenceAndNoAddParentOnScence cteel  ON ((ccn.PreferenceCd LIKE cteel.PreferenceCd+'\_%' escape '\') ) 
+					left JOIN cteExistPreferenceAndNoAddParentOnScence cteepanapos  ON ((ccn.PreferenceCd LIKE cteepanapos.PreferenceCd+'\_%' escape '\') )   OR  ccn.PreferenceCd = cteepanapos.PreferenceCd 
+					left JOIN cteExistList cteel  ON ((ccn.PreferenceCd LIKE cteel.PreferenceCd+'\_%' escape '\')  OR ccn.PreferenceCd= cteel.PreferenceCd) 				
 					LEFT JOIN cteIsReadOnlyList cteill ON (ccn.PreferenceCd LIKE cteill.PreferenceCd+'\_%' escape '\') OR  ccn.PreferenceCd = cteill.PreferenceCd
 					LEFT JOIN cteIsOptionList cteiol ON (ccn.PreferenceCd LIKE cteiol.PreferenceCd+'\_%' escape '\') OR ccn.PreferenceCd = cteiol.PreferenceCd
-					LEFT JOIN cteIsMustList cteiml ON  ccn.PreferenceCd = cteiml.PreferenceCd
+					LEFT JOIN cteIsMustList cteiml ON  ccn.PreferenceCd LIKE cteiml.PreferenceCd+'\_%' escape '\' OR ccn.PreferenceCd = cteiml.PreferenceCd  
 					LEFT JOIN cteIsShow cteis ON  ccn.PreferenceCd = cteis.PreferenceCd
-					WHERE cteel.PreferenceSettingRID IS NOT NULL --OR (ISNULL(@pSysPage,'')='' AND ISNULL(@pPrefereneceSettingRID,0)=0)
+					WHERE cteepanapos.PreferenceSettingRID IS NOT NULL AND cteel.PreferenceSettingRID IS NULL--OR (ISNULL(@pSysPage,'')='' AND ISNULL(@pPrefereneceSettingRID,0)=0)
 					)
-				SELECT cte.PreferenceSettingRID,
+				SELECT  cte.PreferenceSettingRID,
 					   cte.PreferenceCd,
 					   cte.ParentCd,
 					   cte.IsReadOnly,
@@ -219,8 +241,7 @@ BEGIN
 				FROM cteDistinctPreferenceSceneSettingResult cte
 
 
-
-				 IF @pPrefereneceSettingRID!=0 OR @pSysPage<>'' BEGIN
+			 IF @pPrefereneceSettingRID!=0 OR @pSysPage<>'' BEGIN
 				 
 					;WITH cteResult AS (
 					SELECT  cte.PreferenceSettingRID AS PreferenceSettingRID,			
@@ -297,7 +318,7 @@ BEGIN
 				   cte.ParentSettingRID,
 				   cte.ParentCd,
 				   cte.IsOption,		
-				   ISNULL(ctegbim.IsMust,'N')   IsMust
+				   ISNULL(ctegbim.IsMust,cte.IsMust)   IsMust
 				 --  cte.PreferenceType
 				   FROM cteResult cte				
 				   LEFT JOIN cteGroupByIsMust ctegbim ON cte.ParentSettingRID=ctegbim.ParentSettingRID
