@@ -3260,7 +3260,7 @@ namespace RollsMary.Operate.ViewModel {
                 if (!string.IsNullOrWhiteSpace(OperateTranDtl.wRefNo)) {
                     LoadOperateTranTirp(OperateTranDtl.wRefNo, InputBindRefNo, null, "");
                 } else {
-                    if (UcCustomerVM.wCustomerRID != null && UcCustomerVM.wCustomerRID > 0 && !string.IsNullOrWhiteSpace(OperateTranDtl.wCustCurrCode)) {
+                    if (!string.IsNullOrWhiteSpace(OperateTranDtl.wCustCurrCode)) {
                         LoadOperateTranTirp("", InputBindRefNo, UcCustomerVM.wCustomerRID, OperateTranDtl.wCustCurrCode);
                     } else {
                         ShowMessage(DialogType.Caution, Lang.msgImputCustAndCurr);
@@ -3946,7 +3946,7 @@ namespace RollsMary.Operate.ViewModel {
 
 
                     }
-                    OnCleanBindOperateRefNoCommand();
+                    //OnCleanBindOperateRefNoCommand();
                     break;
                 default:
                     break;
