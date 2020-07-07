@@ -8,12 +8,14 @@ CREATE TABLE [dbo].[PitTran]
 [PitYear] [varchar] (4) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Year] DEFAULT (''),
 [PitMonth] [varchar] (2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Month] DEFAULT (''),
 [CheckInDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTran_CheckInDT] DEFAULT ([dbo].[fnUTC8Now]()),
+[CheckOutPitDate] [date] NULL,
 [CheckOutDT] [datetime2] NULL,
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_AgentCodeIn] DEFAULT (''),
 [PitAuthType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_PitAuthType] DEFAULT (''),
 [AgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_AgentType] DEFAULT (''),
 [MDAgentType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_MDAgentType] DEFAULT (''),
 [RollTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_RollTranNo] DEFAULT (''),
+[RollTranSection] [int] NOT NULL CONSTRAINT [DF_PitTran_RollTranSection] DEFAULT ((0)),
 [AgentStaffName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_AgentStaffName] DEFAULT (''),
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_CurrCode] DEFAULT (''),
 [ChipCode] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_ChipCode] DEFAULT (''),
@@ -23,14 +25,12 @@ CREATE TABLE [dbo].[PitTran]
 [RouteUsrID] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_RouteUsrID] DEFAULT (''),
 [Remark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Remark] DEFAULT (''),
 [SMSRemark] [nvarchar] (500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_SMSRemark] DEFAULT (''),
-[RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Status] DEFAULT ('A'),
-[UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTran_UpdBy] DEFAULT ((0)),
-[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTran_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [AdmissionID] [bigint] NOT NULL CONSTRAINT [DF_PitTran_AdmissionID] DEFAULT ((0)),
-[CheckOutPitDate] [date] NULL,
+[RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_Status] DEFAULT ('A'),
 [IsNextShiftCheckIn] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsNextShiftCheckIn] DEFAULT ('N'),
 [IsNextShiftCheckOut] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsNextShiftCheckOut] DEFAULT ('N'),
-[RollTranSection] [int] NOT NULL CONSTRAINT [DF_PitTran_RollTranSection] DEFAULT ((0)),
+[UpdBy] [bigint] NOT NULL CONSTRAINT [DF_PitTran_UpdBy] DEFAULT ((0)),
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_PitTran_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [IsEnableContact] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_IsEnableContact] DEFAULT ('N'),
 [ContactType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTran_ContactType] DEFAULT ('')
 )
@@ -39,7 +39,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE TRIGGER [dbo].[trePitTran] ON [dbo].[PitTran]
 WITH EXECUTE AS CALLER
 FOR INSERT, UPDATE, DELETE
@@ -106,7 +105,82 @@ BEGIN
         DEALLOCATE curData
 	END
 END
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE TRIGGER [dbo].[trePitTran_Label] ON [dbo].[PitTran]
+WITH EXECUTE AS CALLER
+AFTER INSERT, UPDATE, DELETE
+AS 
+BEGIN
+	SET NOCOUNT ON;
+	DECLARE @sContext_info varbinary(128) = CONTEXT_INFO()
 
+	IF @sContext_info is null or cast(@sContext_info as varchar(128)) <> N'skipTableLog' BEGIN
+		DECLARE @sAgentCodeIn	VARCHAR(14),
+				@sRowID         BIGINT,
+				@sUpdBy         BIGINT = 0,
+				@sCompNo        VARCHAR(5) = '',
+				@sCageCodeIn    VARCHAR(14) = '',
+				@sSpParam	    VARCHAR(2000)
+
+		-- Insert statements for trigger here
+		SELECT 
+		@sAgentCodeIn = i.AgentCodeIn,
+		@sCompNo = CAST(i.CompNo AS VARCHAR(5)),
+		@sCageCodeIn = i.CageCodeIn,
+		@sUpdBy = i.UpdBy
+		FROM Inserted i		
+		
+
+		IF @sAgentCodeIn <> '' AND @sCompNo <> '' BEGIN
+			SET @sSpParam = '@pAgentCodeIn = '''+ @sAgentCodeIn +'''' +
+							',@pCompNo = '''+ @sCompNo +'''' +
+							',@pCageCodeIn = '''+ @sCageCodeIn +'''' +
+							',@pIsUpdate = ''Y''' +
+							',@pErrCode=@pErrCode OUTPUT' + 
+							',@pErrMsg=@pErrMsg OUTPUT' 
+			
+
+			EXEC RollsMary.spa.GetRowId @sCompNo, 'eQueProcs', @sRowID OUTPUT
+
+			INSERT INTO RollsMary.dbo.eQueProcs
+			(
+			    RowID,
+			    wCompNo,
+			    wProcsType,
+			    wSpName,
+			    wSpParam,
+			    wStatus,
+			    wCrtDt,
+			    wCrtBy,
+			    wUpdDt,
+			    wUpdBy,
+			    wResponse,
+			    wPriority
+			)
+			VALUES
+			(   @sRowID,             -- RowID - bigint
+			    @sCompNo,             -- wCompNo - int
+			    'SETAGENTLABEL_PITTRAN',            -- wProcsType - varchar(50)
+			    'SUNERP.util.SetAgentLabel_PITTRAN',            -- wSpName - varchar(50)
+			    @sSpParam,           -- wSpParam - nvarchar(max)
+			    'O',            -- wStatus - varchar(1)
+			    SYSDATETIME(), -- wCrtDt - datetime2(7)
+			    @sUpdBy,             -- wCrtBy - bigint
+			    SYSDATETIME(), -- wUpdDt - datetime2(7)
+			    @sUpdBy,             -- wUpdBy - bigint
+			    N'',           -- wResponse - nvarchar(max)
+			    5              -- wPriority - int
+			 )
+			
+
+		END
+		
+	END
+END
 GO
 ALTER TABLE [dbo].[PitTran] ADD CONSTRAINT [PK_PitTran] PRIMARY KEY CLUSTERED  ([RowID])
 GO

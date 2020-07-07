@@ -118,7 +118,9 @@ BEGIN
         Location                 VARCHAR(50),
 		IsHighValued			 VARCHAR(1),
 		CustIDNo				 VARCHAR(30),
-		CustType				 VARCHAR(10)
+		CustBirthDate			 DATE,
+		CustType				 VARCHAR(10),
+		PitAuthType				 VARCHAR(10)
     );
     SELECT *
     FROM @sRtn AS sr;
@@ -232,8 +234,10 @@ BEGIN
             @sLocation VARCHAR(50),
             @sIsHighValued VARCHAR(1) = 'N',
 			@sCustIDNo VARCHAR(30), 
+			@sCustBirthDate DATE,
 			@sSection INT, 
-			@sRollingInDtl NUMERIC(18, 4);
+			@sRollingInDtl NUMERIC(18, 4),
+			@sPitAuthType	VARCHAR(10);
     -- 各部門電話
     --SELECT @sMarketingTel = wValue FROM mSysTable WHERE wItemCode='STAFF_CASHROLLSMS';
     -- Temp Use    
@@ -438,9 +442,11 @@ BEGIN
                ISNULL(c.RowID, 0)                                                                                                              AS wCustomerRid,
                IIF(pt.AgentType = 'GAMBLERS', ma.wCName, IIF(ptc.CustType = 'TELBCUST', mc.wTelbCustomerID, ISNULL(c.CustName, ptc.CustName))) AS wCustName,
 			   pt.AgentCodeIn																												   AS wAgentCodeIn,
-			   ISNULL(ci.IDNo , '')																											   AS wCustIDNo, 
-			   pt.RollTranSection																												   AS wSection,
-			   ptc.CustType																													   AS wCustType
+			   ISNULL(ci.IDNo, '')																											   AS wCustIDNo, 
+			   ISNULL(c.BirthDate, '')																										   AS wCustBirthDate,
+			   pt.RollTranSection																											   AS wSection,
+			   ptc.CustType																													   AS wCustType,
+			   pt.PitAuthType																												   AS wPitAuthType
         FROM dbo.PitTran                  AS pt WITH (NOLOCK)
         LEFT JOIN ctePitTranRoll          AS ptr
             ON ptr.PitTranRID = pt.RowID
@@ -512,8 +518,10 @@ BEGIN
            @sLocation            = c.wLocation,
 		   @sAgentCodeIn		 = cwt.wAgentCodeIn,
 		   @sCustIDNo		     = cwt.wCustIDNo,
+		   @sCustBirthDate		 = cwt.wCustBirthDate,
 		   @sSection			 = cwt.wSection,
-		   @sCustType			 = cwt.wCustType
+		   @sCustType			 = cwt.wCustType,
+		   @sPitAuthType		 = cwt.wPitAuthType
     FROM cteAllCustWinLossTran       AS cwt WITH (NOLOCK)
     LEFT JOIN Rollsmary.dbo.mCompany AS c WITH (NOLOCK)
         ON cwt.wCompNo = c.wCompNo
@@ -1457,7 +1465,9 @@ BEGIN
            @sLocation                                             AS Location,
            @sIsHighValued                                         AS IsHighValued,
 		   @sCustIDNo											  AS CustIDNo,
-		   ISNULL(@sCustType, '')								 AS CustType
+		   @sCustBirthDate										  AS CustBirthDate,
+		   ISNULL(@sCustType, '')								  AS CustType,
+		   ISNULL(@sPitAuthType, '')							  AS PitAuthType
     FROM dbo.PitTranSMS AS pts
     WHERE pts.UUID = @pUUID AND pts.PitTranRID = @pRowID;
     --FROM cteAllCustWinLossTran    AS cwt WITH (NOLOCK)

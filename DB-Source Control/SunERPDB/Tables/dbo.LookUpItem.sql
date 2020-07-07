@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[LookUpItem]
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF__LookUp__UpdDT__6033261A] DEFAULT ([dbo].[fnUTC8Now]()),
 [UserLineGrp] [nvarchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__LookUp__UserLine__61274A53] DEFAULT ('GLOBAL'),
-[ParentCode] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_LookUpItem_ParentCode] DEFAULT (''),
+[ParentCode] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF_LookUpItem_ParentCode] DEFAULT (''),
 [CanEdit] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__LookUp__CanEdit__621B6E8C] DEFAULT ('N'),
 [CanSelect] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__LookUp__CanSelec__630F92C5] DEFAULT ('Y')
 )

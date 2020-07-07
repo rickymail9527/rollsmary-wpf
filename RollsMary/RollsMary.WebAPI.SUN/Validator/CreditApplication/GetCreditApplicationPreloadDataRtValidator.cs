@@ -18,8 +18,8 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
             RuleFor(r => r.CurrCode).NotEmpty().Must(CheckCurrCodeValid).WithMessage("The curr Code is not supported.");
         }
 
-        private bool CheckSubRecTypeValid(Share.Global.Constants.AgentApplication.SubRecType pSubType) {
-            return pSubType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP || pSubType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_TEMP_APP;
+        private bool CheckSubRecTypeValid(Share.Global.Constants.AgentApplication.SubRecType pSubRecType) {
+            return pSubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP || pSubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_TEMP_APP;
         }
 
         private bool CheckSubTypeValid(GetCreditApplicationPreloadDataRt pRt) {

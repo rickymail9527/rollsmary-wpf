@@ -305,7 +305,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: sys_function ";
                         _isValid = false;
-                    } else if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                    } else if (new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
                         string[] tokenParams;
                         string token = _rp.BTM_SubmitExpense_Data[0].token;
 
@@ -339,7 +339,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
                         }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE", "SYNC_EXPENSE_V2", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
-                        && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
+                        && !(new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE")
                         ) {
                         _rtn.wMsgNo = 20000004;
                         _rtn.wSuccess = false;
@@ -401,7 +401,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
                     //Add verify_digits
                     if ((_rp.sys_source == "SUN" && new string[] { "SETTRANSFERCENTRE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT", "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH", "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE", "SET_AG_BPLAYRATIO", "SET_AG_BPLAYRATIO_COMP", "SET_AG_SELF_CONDITIONSET", "SET_AG_DOWN_CONDITIONSET", "SET_AG_HOLD_CHIP_TRAN", "SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET", "RESERVATION_IVR" }.Contains(_rp.sys_function)) ||
                             (_rp.sys_source == "SUNTRIP" && new string[] { "SETAUTH", "SET_AUTH_ACCESS", "SET_AGENT_AUTH" }.Contains(_rp.sys_function)) ||
-                            (_rp.sys_source == "BTM" && new string[] { "QR_EXPENSE" }.Contains(_rp.sys_function))) {
+                            (new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && new string[] { "QR_EXPENSE" }.Contains(_rp.sys_function))) {
                         if (_ivr != null) {
                             if (!string.IsNullOrEmpty(_ivr.wIVRPwd)) {
                                 _rp.verify_digits = Share.Global.Func.GetVerifyDigits(_ivr.wIVRPwd, 4, IVRType.CHECKING_PWD);
@@ -425,7 +425,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
                     }
 
                     //如果TOKEN 綁定個個REQUEST ID 未用過先可以GET 新REQUEST ID
-                    if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                    if (new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
 
                         try {
                             string pToken = _rp.BTM_SubmitExpense_Data[0].token;
@@ -478,7 +478,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
                          "SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET"}.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "SUNTRIP" && new string[] { "SYNC_EXPENSE_V2" }.Contains(_rp.sys_function))
                         && !(_rp.sys_source == "PITPAD" && _rp.sys_function == "IVR_PARTIAL")
-                        && !(_rp.sys_source == "BTM" && _rp.sys_function == "QR_EXPENSE")
+                        && !(new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE")
                         ) {
                             //_smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
                             if (_rp.dial_code == "86")
@@ -565,6 +565,15 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
 
                             _webApiInfo.SetPostrUrlLog("BTM_QRCODE_REQUEST", _RequestAppsExpense_url, _postData, _res, _rec.wRequestID);
 
+
+                            _webApiInfo.SetQRCodeToken(_rp.agentcodein, Convert.ToDateTime(tokenParams[3]).ToString("yyyyMMddHHmmssfffffff"), _rec.wRequestID, ref __errNo, ref __errMsg);
+                        }
+
+                        if (new string[] { "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                            string pToken = _rp.BTM_SubmitExpense_Data[0].token;
+                            string[] tokenParams;
+                            tokenParams = Func.DecryptAgentQRCode(pToken);
+                            string pDeviceId = tokenParams[5];
 
                             _webApiInfo.SetQRCodeToken(_rp.agentcodein, Convert.ToDateTime(tokenParams[3]).ToString("yyyyMMddHHmmssfffffff"), _rec.wRequestID, ref __errNo, ref __errMsg);
                         }
@@ -729,7 +738,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
 
                             _rp.wIVRPassword = Share.Helper.API_Cryptography.Encrypt(__publickey_SUN, _symCrpt.Decrypt(_request.wIVRPwd));
 
-                        } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN", "SUNTRIP", "BTM" }.Contains(_systemCode)
+                        } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN", "SUNTRIP", "BTM", "SUNPOS" }.Contains(_systemCode)
                             && !new string[] { "SYNC_EXPENSE_V2", "SETEXPTRANSFER_V2", "QR_EXPENSE", "SETCREDIT", "SET_NOTIFY_DATE", "SET_DNAGENT_PROFILE", "SET_OVERDUE_APPROVAL", "SET_DNAGENT_DEFAULT_SET", "SET_AGENT_CALL_PERIOD", "SET_AGENT_CUST_CREDIT",
                              "SET_AG_OVERDUE_MARKER_SET", "SET_AG_CONDITION_SET", "SET_AG_COMMSET", "SET_AG_COMMSET_LOCATION", "SET_AG_COMMSET_COMP", "SET_AG_COMMSET_CURRCODE","SET_AG_BPLAYRATIO","SET_AG_BPLAYRATIO_COMP","SET_AG_SELF_CONDITIONSET","SET_AG_DOWN_CONDITIONSET","SET_AG_HOLD_CHIP_TRAN","SET_AG_CANCEL_HOLD_CHIP_TRAN", "SET_AG_ENABLE_APPS_SETTING", "SET_AG_CREDIT_SET"}.Contains(_actionName)) {
                             _rtn.wMsgNo = 20000008;
@@ -756,7 +765,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
                         }
 
 
-                        if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                        if (new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
                             //Check eQRCodeToken wGuid & wRequestId is correct ?
                             try {
                                 string[] tokenParams;
@@ -822,6 +831,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
                             _CheckOTP = false;
                             break;
                         case "BTM":
+                        case "SUNPOS":
                             _privatekey = __privatekey_BTM;
                             _CheckOTP = false;
                             if (new string[] { "QR_EXPENSE" }.Contains(_actionName)) {
@@ -2284,6 +2294,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
                                 _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                 break;
                             case "BTM":
+                            case "SUNPOS":
                                 switch (_requestData.sys_function) {
                                     case "QR_EXPENSE":
                                         #region QR_EXPENSE
@@ -2534,7 +2545,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
                 , wIVRPassword = pData.wIVRPassword
             };
 
-            if (_sctoken_json["ss"] != "BTM" && _sctoken_json["sf"] != "QR_EXPENSE") {
+            if (_sctoken_json["ss"] != "SUNPOS" && _sctoken_json["sf"] != "QR_EXPENSE") {
                 _rtn.wMsgNo = 999;
                 _rtn.wSuccess = false;
                 _rtn.wMsg += "Type not support";
@@ -4118,6 +4129,6 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
             return _rtn;
 
         }
-      
+
     }
 }

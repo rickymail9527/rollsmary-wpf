@@ -10,7 +10,6 @@ namespace RollsMary.WebAPI.SUN.Validator.ShareApplication {
         private readonly List<OptionView> currCodeList;
         public GetShareApplicationPreloadDataRtValidator(IOptionListService pOptionListService) {
             currCodeList = pOptionListService.GetOptionListBy<string>(OptionListKey.CURRCODE);
-            RuleFor(r => r.UserRID).GreaterThan(0);
             RuleFor(r => r.AgentCodeIn).NotEmpty();
             RuleFor(r => r.CurrCode).NotEmpty().Must(CheckCurrCodeValid).WithMessage("The curr Code is not supported.");
         }

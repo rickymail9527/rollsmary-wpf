@@ -26,6 +26,17 @@ namespace RollsMary.Expense.ViewModel {
                 _UcDateVM.PropertyChanged -= _UcDateVM_PropertyChanged;
                 _UcDateVM.Cleanup();
             }
+
+            if (_UcAmountVM != null) {
+                _UcAmountVM.PropertyChanged -= _UcUcAmountVM_PropertyChanged;
+                _UcAmountVM.Cleanup();
+            }
+
+            if (_UcAmountVM1 != null) {
+                _UcAmountVM1.PropertyChanged -= _UcUcAmountVM_PropertyChanged;
+                _UcAmountVM1.Cleanup();
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ExpTranOtherDtlViewModel>(TypeKey);
@@ -111,8 +122,25 @@ namespace RollsMary.Expense.ViewModel {
                     _UcAmountVM.IsReadOnlywFxRate = true;
                     _UcAmountVM.wTxtAmount = Lang.txtBFAmt;
                     _UcAmountVM.VisCurrCode = Visibility.Collapsed;
+                    _UcAmountVM.PropertyChanged += _UcUcAmountVM_PropertyChanged;
                 }
                 return _UcAmountVM;
+            }
+        }
+
+        private UcAmountViewModel _UcAmountVM1;
+        public UcAmountViewModel UcAmountVM1 {
+            get {
+                if (_UcAmountVM1 == null) {
+                    _UcAmountVM1 = new UcAmountViewModel();
+                    _UcAmountVM1.IsTenk = false;
+                    _UcAmountVM1.IsEnabledwCurrCode = false;
+                    _UcAmountVM1.IsReadOnlywFxRate = true;
+                    _UcAmountVM1.wTxtAmount = Lang.txtBFCardAmt;
+                    _UcAmountVM1.VisCurrCode = Visibility.Collapsed;
+                    _UcAmountVM1.PropertyChanged += _UcUcAmountVM_PropertyChanged;
+                }
+                return _UcAmountVM1;
             }
         }
 
@@ -130,6 +158,12 @@ namespace RollsMary.Expense.ViewModel {
         private bool _IsEdit;
         public bool IsEdit { get { return _IsEdit; } set { Set(() => IsEdit, ref _IsEdit, value); } }
 
+        private bool _IsVisableBFAmt = true;
+        public bool IsVisableBFAmt { get { return _IsVisableBFAmt; } set { Set(() => IsVisableBFAmt, ref _IsVisableBFAmt, value); } }
+
+        private bool _IsVisableBFCardAmt = true;
+        public bool IsVisableBFCardAmt { get { return _IsVisableBFCardAmt; } set { Set(() => IsVisableBFCardAmt, ref _IsVisableBFCardAmt, value); } }
+
         private string _BFDrinkActionType;
         public string BFDrinkActionType {
             get { return _BFDrinkActionType; }
@@ -140,6 +174,7 @@ namespace RollsMary.Expense.ViewModel {
                 GetBFTranOutStanding();
             }
         }
+
         #endregion
 
         #region public function
@@ -242,6 +277,34 @@ namespace RollsMary.Expense.ViewModel {
             if (e.PropertyName == "AgentData" && BFTranDtlResult != null && obj.AgentData != null) {
                 GetBFTranOutStanding();
             }
+        }
+
+        private void _UcUcAmountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            var obj = (UcAmountViewModel)sender;
+            //2020-06-28_09:46:42  欠前消費 &  欠前卡消費， 一次只能填一個， 另一個Disable
+            if (obj == UcAmountVM) {
+                if (obj.wAmount != 0) {
+                    UcAmountVM1.IsReadOnlywAmount = true;
+                    UcAmountVM1.wAmount = 0;
+                    BFTranDtlResult.wExpGroup = "";
+                } else {
+                    if (UcAmountVM1.IsReadOnlywAmount) {
+                        UcAmountVM1.IsReadOnlywAmount = false;
+                    }
+                }
+            } else {
+                if (obj.wAmount != 0) {
+                    UcAmountVM.IsReadOnlywAmount = true;
+                    UcAmountVM.wAmount = 0;
+                    BFTranDtlResult.wExpGroup = "UO";
+                } else {
+                    if (UcAmountVM.IsReadOnlywAmount) {
+                        UcAmountVM.IsReadOnlywAmount = false;
+                    }
+         
+                }
+            }
+            // BFTranDtlResult.wInAmt= UcAmountVM.wAmount;
         }
 
         private void SetTitle() {
@@ -364,19 +427,38 @@ namespace RollsMary.Expense.ViewModel {
             UcDateVM.wYear = (!string.IsNullOrEmpty(BFTranDtlResult.wYearMth)) ? BFTranDtlResult.wYearMth.Substring(0, 4) : "";
             UcDateVM.wMonth = (!string.IsNullOrEmpty(BFTranDtlResult.wYearMth)) ? BFTranDtlResult.wYearMth.Substring(4, 2) : "";
 
-            if (DataType == "E") {
-                UcAmountVM.wAmount = BFTranDtlResult.wInAmt ?? 0;
-                UcAmountVM.wAmountHKD = BFTranDtlResult.wInAmtHKD ?? 0;
-                UcDateVM.wIsEnabled = false;
-            } else if (DataType == "R") {
-                UcAmountVM.wAmount = BFTranDtlResult.wOutAmt ?? 0;
-                UcAmountVM.wAmountHKD = BFTranDtlResult.wOutAmt ?? 0;
-                UcAmountVM.IsReadOnlywAmount = true;
-                UcDateVM.wIsEnabled = false;
-            } else if (DataType == "OER") {
-                UcAmountVM.wAmount = BFTranDtlResult.wOutstandAmt ?? 0;
-                UcAmountVM.wAmountHKD = BFTranDtlResult.wOutstandAmt ?? 0;
-                UcDateVM.wYearMth = GetNextYearMth(BFTranDtlResult.wYearMth);
+            if (BFTranDtlResult.wExpGroup == "UO") {
+                IsVisableBFAmt = false;
+                if (DataType == "E") {
+                    UcAmountVM1.wAmount = BFTranDtlResult.wInAmt ?? 0;
+                    UcAmountVM1.wAmountHKD = BFTranDtlResult.wInAmtHKD ?? 0;
+                    UcDateVM.wIsEnabled = false;
+                } else if (DataType == "R") {
+                    UcAmountVM1.wAmount = BFTranDtlResult.wOutAmt ?? 0;
+                    UcAmountVM1.wAmountHKD = BFTranDtlResult.wOutAmt ?? 0;
+                    UcAmountVM1.IsReadOnlywAmount = true;
+                    UcDateVM.wIsEnabled = false;
+                } else if (DataType == "OER") {
+                    UcAmountVM1.wAmount = BFTranDtlResult.wOutstandAmt ?? 0;
+                    UcAmountVM1.wAmountHKD = BFTranDtlResult.wOutstandAmt ?? 0;
+                    UcDateVM.wYearMth = GetNextYearMth(BFTranDtlResult.wYearMth);
+                }
+            } else {
+                IsVisableBFCardAmt = false;
+                if (DataType == "E") {
+                    UcAmountVM.wAmount = BFTranDtlResult.wInAmt ?? 0;
+                    UcAmountVM.wAmountHKD = BFTranDtlResult.wInAmtHKD ?? 0;
+                    UcDateVM.wIsEnabled = false;
+                } else if (DataType == "R") {
+                    UcAmountVM.wAmount = BFTranDtlResult.wOutAmt ?? 0;
+                    UcAmountVM.wAmountHKD = BFTranDtlResult.wOutAmt ?? 0;
+                    UcAmountVM.IsReadOnlywAmount = true;
+                    UcDateVM.wIsEnabled = false;
+                } else if (DataType == "OER") {
+                    UcAmountVM.wAmount = BFTranDtlResult.wOutstandAmt ?? 0;
+                    UcAmountVM.wAmountHKD = BFTranDtlResult.wOutstandAmt ?? 0;
+                    UcDateVM.wYearMth = GetNextYearMth(BFTranDtlResult.wYearMth);
+                }
             }
         }
 
@@ -397,14 +479,26 @@ namespace RollsMary.Expense.ViewModel {
                 BFTranDtlResult.wBFRID = (BFTranDtlResult.wBFRID == -1) ? null : BFTranDtlResult.wBFRID;
             }
 
-            if (DataType == "E") {
-                BFTranDtlResult.wInAmt = UcAmountVM.wAmount;
-                BFTranDtlResult.wOutAmt = 0;
-                BFTranDtlResult.wOutAmtHKD = 0;
+            if (BFTranDtlResult.wExpGroup == "UO" || UcAmountVM1.wAmount != 0) {
+                if (DataType == "E") {
+                    BFTranDtlResult.wInAmt = UcAmountVM1.wAmount;
+                    BFTranDtlResult.wOutAmt = 0;
+                    BFTranDtlResult.wOutAmtHKD = 0;
+                } else {
+                    BFTranDtlResult.wInAmt = 0;
+                    BFTranDtlResult.wInAmtHKD = 0;
+                    BFTranDtlResult.wOutAmt = UcAmountVM1.wAmount;
+                }
             } else {
-                BFTranDtlResult.wInAmt = 0;
-                BFTranDtlResult.wInAmtHKD = 0;
-                BFTranDtlResult.wOutAmt = UcAmountVM.wAmount;
+                if (DataType == "E") {
+                    BFTranDtlResult.wInAmt = UcAmountVM.wAmount;
+                    BFTranDtlResult.wOutAmt = 0;
+                    BFTranDtlResult.wOutAmtHKD = 0;
+                } else {
+                    BFTranDtlResult.wInAmt = 0;
+                    BFTranDtlResult.wInAmtHKD = 0;
+                    BFTranDtlResult.wOutAmt = UcAmountVM.wAmount;
+                }
             }
 
             BFTranDtlResult.wActionType = (DataType == "E") ? "" : "ADJ";
@@ -433,15 +527,20 @@ namespace RollsMary.Expense.ViewModel {
             }
 
             //Set Currcode for calculate fxrate.
-            UcAmountVM.wCurrCode = UcCompanyVM.wCurrCode;
-            BFTranDtlResult.wCurrCode = UcCompanyVM.wCurrCode;
-            if (DataType == "E") {
-                BFTranDtlResult.wInAmtHKD = UcAmountVM.wAmountHKD;
+            //UcAmountVM.wCurrCode = UcCompanyVM.wCurrCode;
+            //BFTranDtlResult.wCurrCode = UcCompanyVM.wCurrCode;
+            //if (DataType == "E") {
+            //    BFTranDtlResult.wInAmtHKD = UcAmountVM.wAmountHKD;
+            //} else {
+            //    BFTranDtlResult.wOutAmtHKD = UcAmountVM.wAmountHKD;
+            //}
+            //BFTranDtlResult.wFxRate = UcAmountVM.wFxRate;
+            //BFTranDtlResult.wTotSetAmtHKD = BFTranDtlResult.wTotSetAmt * UcAmountVM.wFxRate;
+            if (UcAmountVM.wAmount != 0) {
+                GetUcAmountAmtHKD(UcAmountVM);
             } else {
-                BFTranDtlResult.wOutAmtHKD = UcAmountVM.wAmountHKD;
+                GetUcAmountAmtHKD(UcAmountVM1);
             }
-            BFTranDtlResult.wFxRate = UcAmountVM.wFxRate;
-            BFTranDtlResult.wTotSetAmtHKD = BFTranDtlResult.wTotSetAmt * UcAmountVM.wFxRate;
             BFTranDtlResult.wPeriodCodeIn = String.Format("{0}_{1}_00", LoginInfo.wCompNo, UcDateVM.wYearMth);
             BFTranDtlResult.wYear = UcDateVM.wYear;
             BFTranDtlResult.wMonth = UcDateVM.wMonth;
@@ -454,6 +553,18 @@ namespace RollsMary.Expense.ViewModel {
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn);
             }
+        }
+
+        private void GetUcAmountAmtHKD(UcAmountViewModel UcAmount) {
+            UcAmount.wCurrCode = UcCompanyVM.wCurrCode;
+            BFTranDtlResult.wCurrCode = UcCompanyVM.wCurrCode;
+            if (DataType == "E") {
+                BFTranDtlResult.wInAmtHKD = UcAmount.wAmountHKD;
+            } else {
+                BFTranDtlResult.wOutAmtHKD = UcAmount.wAmountHKD;
+            }
+            BFTranDtlResult.wFxRate = UcAmount.wFxRate;
+            BFTranDtlResult.wTotSetAmtHKD = BFTranDtlResult.wTotSetAmt * UcAmount.wFxRate;
         }
 
         private string GetNextYearMth(string pCurYearMth) {
@@ -492,12 +603,12 @@ namespace RollsMary.Expense.ViewModel {
                 //Load when using control
                 if (_UcCompanyVM == null) {
                     _UcCompanyVM = new UcCompanyViewModel();
-					_UcCompanyVM.IsShowDropDownComp = true;
-					_UcCompanyVM.IsShowLocation = true;
-					_UcCompanyVM.IsShowCurrCode = true;
-					_UcCompanyVM.IsShowAllLocation = false;
-					_UcCompanyVM.IsShowAllCompany = false;
-					_UcCompanyVM.PropertyChanged += _UcCompanyVM_PropertyChanged;
+                    _UcCompanyVM.IsShowDropDownComp = true;
+                    _UcCompanyVM.IsShowLocation = true;
+                    _UcCompanyVM.IsShowCurrCode = true;
+                    _UcCompanyVM.IsShowAllLocation = false;
+                    _UcCompanyVM.IsShowAllCompany = false;
+                    _UcCompanyVM.PropertyChanged += _UcCompanyVM_PropertyChanged;
                 }
                 return _UcCompanyVM;
             }
@@ -958,6 +1069,6 @@ namespace RollsMary.Expense.ViewModel {
         }
 
         #endregion private functions
-		*/
+        */
     }
 }

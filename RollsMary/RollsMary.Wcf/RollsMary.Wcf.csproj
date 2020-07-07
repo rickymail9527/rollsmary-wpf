@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -540,6 +540,8 @@
     <Compile Include="ResponseModels\Agent\CheckAgentAccAppFormVisibilityRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPointExpCreditRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListByIDNoInEmployeeBlackListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetBlackListImportDtlRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetBlackListImportLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListImportRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListInfoByMatchKeyV2Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListListRp.cs" />
@@ -580,13 +582,16 @@
     <Compile Include="ResponseModels\Agent\SendTelbAgentWebPasswordSMSRp.cs" />
     <Compile Include="ResponseModels\Agent\SetAgentAppsAuthAccessRp.cs" />
     <Compile Include="ResponseModels\Agent\SetApiGoogleTranslateRp.cs" />
+    <Compile Include="ResponseModels\Agent\SetBlackListImportRp.cs" />
     <Compile Include="ResponseModels\Agent\SetProcessImportManualAgentAccountTypeV4Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccTypeInfoByAgentCodeInV4Rp.cs" />
     <Compile Include="ResponseModels\Agent\SetProcessManualAgentAccountTypeV4Rp.cs" />
     <Compile Include="ResponseModels\Base\CallModifyBenefitsRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentBenefitsLstRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentCardRp.cs" />
     <Compile Include="ResponseModels\Agent\SetPokerAgentLevelRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp.cs" />
     <Compile Include="ResponseModels\Base\GetBPlayTranDtl_BaseRp.cs" />
     <Compile Include="ResponseModels\Base\GetLookUpItemListByTypesRp.cs" />
     <Compile Include="ResponseModels\Base\GetDocumentByCategoryDocTypeRp.cs" />
@@ -612,7 +617,7 @@
     <Compile Include="ResponseModels\Core\GetCashTransferRefundCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetCRMReqBookingQtyRp.cs" />
     <Compile Include="ResponseModels\Core\GetHoldChipTranCountRp.cs" />
-    <Compile Include="ResponseModels\Core\GetUnCompletedApprovedCreditApplicationCountRp.cs" />
+    <Compile Include="ResponseModels\Core\GetUnCompletedApprovedAgentApplicationCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetUpdateEndPointRp.cs" />
     <Compile Include="ResponseModels\Core\GetRemittanceTranExchangeCountRp.cs" />
     <Compile Include="ResponseModels\Core\GetPitRequestCountRp.cs" />
@@ -642,6 +647,7 @@
     <Compile Include="ResponseModels\Marker\GetCreditApplicationListRp.cs" />
     <Compile Include="ResponseModels\Marker\GetBlackListInfoByMatchKeyV2Rp.cs" />
     <Compile Include="ResponseModels\Marker\GetTelebetWalletTranByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Marker\SetCreditTranPresetAmtDateExtendRp.cs" />
     <Compile Include="ResponseModels\Marker\SetProcessTelebetWalletTranRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetAgentFollowByIsCommRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetDocumentByCategoryType_MarketingRp.cs" />
@@ -937,6 +943,7 @@
     <Compile Include="ResponseModels\Master\GetLookUpItemByRowIDRp.cs" />
     <Compile Include="ResponseModels\Master\GetEditableLookUpItemTypesRp.cs" />
     <Compile Include="ResponseModels\Master\GetEditableLookUpItemRp.cs" />
+    <Compile Include="ResponseModels\OperateDb\GetOperateTranTripLstRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDContactNotesByRefRIDRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPitTranCustList_PokerRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollManagementLstRp.cs" />

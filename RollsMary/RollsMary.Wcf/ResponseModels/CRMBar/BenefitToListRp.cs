@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.CRMBar {
@@ -30,5 +31,7 @@ namespace RollsMary.Wcf.ResponseModels.CRMBar {
         public int count_exchanged { get; set; }
         [DataMember]
         public int count_cancelled { get; set; }
+        [DataMember]
+        public DateTime? last_used_at { get; set; }
     }
 }

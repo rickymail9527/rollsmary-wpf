@@ -16,7 +16,7 @@ SET NOCOUNT ON
 		DialCode,
 		Tel,
 		CountryCode,
-		ISNULL(lui.Title, Relation) AS Relation
+		ISNULL(lui.RecCode, Relation) AS Relation
 	FROM
 		[dbo].[AgentOtherContacts] aoc
 	LEFT JOIN

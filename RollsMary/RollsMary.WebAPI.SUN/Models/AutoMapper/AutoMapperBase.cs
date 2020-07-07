@@ -51,6 +51,9 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
                 cfg.CreateMap<SUN_GetAccountApplicationResult, GetAccountApplicationResultRp>().ForMember(dest => dest.Dtl,
                     opt => opt.MapFrom(src => ConvertAccountAppDtlToList(src.DtlRIDList, src.MainTypeList, src.SubTypeList))).ForMember(dest => dest.ApplicationGrp,
                     opt => opt.MapFrom(src => src.NoticeGrp));
+                cfg.CreateMap<SUN_GetAgentLatestAccountApplicationResult, GetAgentLatestAccountApplicationResultRp>().ForMember(dest => dest.Dtl,
+                    opt => opt.MapFrom(src => ConvertAccountAppDtlToList(src.DtlRIDList, src.MainTypeList, src.SubTypeList))).ForMember(dest => dest.ApplicationGrp,
+                    opt => opt.MapFrom(src => src.NoticeGrp));
 
                 cfg.CreateMap<SetCreditApplicationCreatedDtlRt, CreditApplicationDtlDomainRt>();
                 cfg.CreateMap<SetCreditApplicationDtlRt, CreditApplicationDtlDomainRt>().ForMember(dest => dest.RecordState,
@@ -59,11 +62,17 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
                     opt => opt.MapFrom(src => ConvertCreditAppDtlToList(src.DtlRIDList, src.MainTypeList, src.SubTypeList))).ForMember(dest => dest.ApplicationGrp,
                     opt => opt.MapFrom(src => src.NoticeGrp));
                 cfg.CreateMap<SUN_GetCreditApplicationPreloadDataResult, GetCreditApplicationPreloadDataResultRp>();
+                cfg.CreateMap<SUN_GetAgentLatestCreditApplicationResult, GetAgentLatestCreditApplicationResultRp>().ForMember(dest => dest.Dtl,
+                    opt => opt.MapFrom(src => ConvertCreditAppDtlToList(src.DtlRIDList, src.MainTypeList, src.SubTypeList))).ForMember(dest => dest.ApplicationGrp,
+                    opt => opt.MapFrom(src => src.NoticeGrp));
 
                 cfg.CreateMap<SetPenaltyApplicationCreatedDtlRt, PenaltyApplicationDtlDomainRt>();
                 cfg.CreateMap<SetPenaltyApplicationDtlRt, PenaltyApplicationDtlDomainRt>().ForMember(dest => dest.RecordState,
                     opt => opt.MapFrom(src => (char)src.RecordState));
                 cfg.CreateMap<SUN_GetPenaltyApplicationResult, GetPenaltyApplicationResultRp>().ForMember(dest => dest.Dtl,
+                    opt => opt.MapFrom(src => ConvertPenaltyAppDtlToList(src.DtlRIDList, src.MainTypeList, src.AppliedAmtList, src.CurrCodeList))).ForMember(dest => dest.ApplicationGrp,
+                    opt => opt.MapFrom(src => src.NoticeGrp));
+                cfg.CreateMap<SUN_GetAgentLatestPenaltyApplicationResult, GetAgentLatestPenaltyApplicationResultRp>().ForMember(dest => dest.Dtl,
                     opt => opt.MapFrom(src => ConvertPenaltyAppDtlToList(src.DtlRIDList, src.MainTypeList, src.AppliedAmtList, src.CurrCodeList))).ForMember(dest => dest.ApplicationGrp,
                     opt => opt.MapFrom(src => src.NoticeGrp));
 
@@ -73,11 +82,18 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
                 cfg.CreateMap<SUN_GetPointApplicationResult, GetPointApplicationResultRp>().ForMember(dest => dest.Dtl,
                     opt => opt.MapFrom(src => ConvertPointAppDtlToList(src.DtlRIDList, src.MainTypeList, src.SubTypeList, src.PeriodList))).ForMember(dest => dest.ApplicationGrp,
                                     opt => opt.MapFrom(src => src.NoticeGrp));
+                cfg.CreateMap<SUN_GetAgentLatestPointApplicationResult, GetAgentLatestPointApplicationResultRp>().ForMember(dest => dest.Dtl,
+                    opt => opt.MapFrom(src => ConvertPointAppDtlToList(src.DtlRIDList, src.MainTypeList, src.SubTypeList, src.PeriodList))).ForMember(dest => dest.ApplicationGrp,
+                                    opt => opt.MapFrom(src => src.NoticeGrp));
 
                 cfg.CreateMap<SetReturnedCommissionApplicationCreatedDtlRt, ReturnedCommissionApplicationDtlDomainRt>();
                 cfg.CreateMap<SetReturnedCommissionApplicationDtlRt, ReturnedCommissionApplicationDtlDomainRt>().ForMember(dest => dest.RecordState,
                     opt => opt.MapFrom(src => (char)src.RecordState));
                 cfg.CreateMap<SUN_GetReturnedCommissionApplicationResult, GetReturnedCommissionApplicationResultRp>().ForMember(dest => dest.Dtl,
+                    opt => opt.MapFrom(src => ConvertReturnedCommissionAppDtlToList(src.DtlRIDList, src.AppliedAmtList, src.CurrCodeList))).ForMember(dest => dest.ApplicationGrp,
+                    opt => opt.MapFrom(src => src.NoticeGrp));
+                cfg.CreateMap<SUN_GetReturnedCommissionAndPenaltyApplicationPreloadDataResult, GetReturnedCommissionAndPenaltyApplicationPreloadDataResultRp>();
+                cfg.CreateMap<SUN_GetAgentLatestReturnedCommissionApplicationResult, GetAgentLatestReturnedCommissionApplicationResultRp>().ForMember(dest => dest.Dtl,
                     opt => opt.MapFrom(src => ConvertReturnedCommissionAppDtlToList(src.DtlRIDList, src.AppliedAmtList, src.CurrCodeList))).ForMember(dest => dest.ApplicationGrp,
                     opt => opt.MapFrom(src => src.NoticeGrp));
 
@@ -88,11 +104,17 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
                     opt => opt.MapFrom(src => ConvertShareAppDtlToList(src.DtlRIDList, src.MainTypeList, src.QuantityList))).ForMember(dest => dest.ApplicationGrp,
                                     opt => opt.MapFrom(src => src.NoticeGrp));
                 cfg.CreateMap<SUN_GetShareApplicationPreloadDataResult, GetShareApplicationPreloadDataResultRp>();
+                cfg.CreateMap<SUN_GetAgentLatestShareApplicationResult, GetAgentLatestShareApplicationResultRp>().ForMember(dest => dest.Dtl,
+                    opt => opt.MapFrom(src => ConvertShareAppDtlToList(src.DtlRIDList, src.MainTypeList, src.QuantityList))).ForMember(dest => dest.ApplicationGrp,
+                                    opt => opt.MapFrom(src => src.NoticeGrp));
 
                 cfg.CreateMap<SetSpecificCommissionApplicationCreatedDtlRt, SpecificCommissionApplicationDtlDomainRt>();
                 cfg.CreateMap<SetSpecificCommissionApplicationDtlRt, SpecificCommissionApplicationDtlDomainRt>().ForMember(dest => dest.RecordState,
                     opt => opt.MapFrom(src => (char)src.RecordState));
                 cfg.CreateMap<SUN_GetSpecificCommissionApplicationResult, GetSpecificCommissionApplicationResultRp>().ForMember(dest => dest.Dtl,
+                    opt => opt.MapFrom(src => ConvertSpecificCommissionAppDtlToList(src.DtlRIDList, src.MainTypeList, src.AppliedAmtList, src.CurrCodeList, src.ExtraPointList))).ForMember(dest => dest.ApplicationGrp,
+                    opt => opt.MapFrom(src => src.NoticeGrp));
+                cfg.CreateMap<SUN_GetAgentLatestSpecificCommissionApplicationResult, GetAgentLatestSpecificCommissionApplicationResultRp>().ForMember(dest => dest.Dtl,
                     opt => opt.MapFrom(src => ConvertSpecificCommissionAppDtlToList(src.DtlRIDList, src.MainTypeList, src.AppliedAmtList, src.CurrCodeList, src.ExtraPointList))).ForMember(dest => dest.ApplicationGrp,
                     opt => opt.MapFrom(src => src.NoticeGrp));
 

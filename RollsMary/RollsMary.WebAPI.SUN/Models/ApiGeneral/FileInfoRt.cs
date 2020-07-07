@@ -9,6 +9,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiGeneral {
         public string Type { get; set; }
         [JsonProperty("desc")]
         public string Desc { get; set; }
+        [JsonProperty("recStatus")]
+        public DocumentStatus? RecStatus { get; set; }
+        [JsonProperty("sizeType")]
+        public DocumentSizeType? SizeType { get; set; }
         [JsonProperty("recordStatus")]
         public RecordStatus RecordStatus { get; set; }
         [JsonProperty("file")]

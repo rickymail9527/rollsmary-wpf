@@ -20,7 +20,6 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditControl {
             RuleFor(r => r.AssetType).Must(CheckAssetTypeValid).WithMessage("The assetType is not supported.");
             RuleFor(r => r.CurrCode).Must(CheckCurrCodeValid).WithMessage("The currCode is not supported.");
             RuleFor(r => r.EstimateAmt).GreaterThan(0);
-            RuleFor(r => r.DocumentRID).GreaterThan(0);
             RuleFor(r => r.RecStatus).Must(CheckRecStatusValid).WithMessage("The recStatus is not supported.");
             RuleFor(r => r).Must(CheckUpdatedRecordRecStatus).WithMessage("Deleted records cannot be updated.");
             RuleFor(r => r.RecordState).Must(CheckRecordStatusValid).WithMessage("Please input a valid recordState.");

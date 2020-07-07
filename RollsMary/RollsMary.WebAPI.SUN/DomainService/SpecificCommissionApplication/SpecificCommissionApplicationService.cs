@@ -5,12 +5,16 @@ using RollsMary.WebAPI.SUN.Models.ApiSpecificCommissionApplication;
 
 namespace RollsMary.WebAPI.SUN.DomainService.SpecificCommissionApplication {
     public class SpecificCommissionApplicationService : AgentApplicationService, ISpecificCommissionApplicationService {
-        private ISpecificCommissionApplicationRepository _penaltyApplicationRepository;
+        private ISpecificCommissionApplicationRepository _specificCommissionApplicationRepository;
         public SpecificCommissionApplicationService(ISpecificCommissionApplicationRepository pSpecificCommissionApplicationRepository, IAgentApplicationRepository pAgentApplicationRepository) : base(pAgentApplicationRepository) {
-            _penaltyApplicationRepository = pSpecificCommissionApplicationRepository;
+            _specificCommissionApplicationRepository = pSpecificCommissionApplicationRepository;
         }
         public GetSpecificCommissionApplicationResultRp RetrieveSpecificCommissionApplicationBy(long pRowID, long pUserID) {
-            return _penaltyApplicationRepository.RetrieveSpecificCommissionApplicationBy(pRowID, pUserID);
+            return _specificCommissionApplicationRepository.RetrieveSpecificCommissionApplicationBy(pRowID, pUserID);
+        }
+
+        public GetAgentLatestSpecificCommissionApplicationResultRp RetrieveAgentLatestSpecificCommissionApplicationBy(string pAgentCodeIn) {
+            return _specificCommissionApplicationRepository.RetrieveAgentLatestSpecificCommissionApplicationBy(pAgentCodeIn);
         }
 
         public SetAgentApplicationRp CreateSpecificCommissionApplication(long pExecutedBy, string pAgentCodeIn, SpecificCommissionApplicationDtlDomainRt[] pDtl, string pAppliedReason) {

@@ -13,6 +13,14 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Forms.Integration;
+using RollsMary.Base.Helpers;
+using CefSharp;
+using System.Windows.Controls;
+using RollsMary.Base.SystemClass;
+using RollsMary.Base.Helper;
+using RollsMary.Base.View.PopUp;
+using System.Windows;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
     public class UcCRMBarAgentPreferenceAndInterestViewModel : ViewModelBase {
@@ -29,6 +37,10 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         private Service.BaseRepository __repository = new Service.BaseRepository();
         private AuthorizedModel __Authorized = null;
         public RelayCommand<object> ShowDtl_Command { get; private set; }
+
+        private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
+        private string __function_url = "CRMBar/PreferenceProfile";
+
         #endregion private properties
 
         public UcCRMBarAgentPreferenceAndInterestViewModel() {
@@ -52,6 +64,28 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
+
+        public DockPanel dockpanel = new DockPanel();
+        private int __webHeight;
+        public int webHeight
+        {
+            get { return __webHeight; }
+            set { Set(() => webHeight, ref __webHeight, value);}
+        }
+
+        private ICommand _AddPreferenceCommand;
+        public ICommand AddPreferenceCommand
+        {
+            get
+            {
+                if (_AddPreferenceCommand == null)
+                {
+                    _AddPreferenceCommand = new RelayCommand<object>((param) => OnAddPreferenceCommand());
+                }
+                return _AddPreferenceCommand;
+            }
+        }
+
         private string __wAgentCodeIn;
         public string wAgentCodeIn {
             get { return __wAgentCodeIn; }
@@ -73,6 +107,16 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             get { return __wTitleImage; }
             set {
                 Set(() => wTitleImage, ref __wTitleImage, value);
+            }
+        }
+
+        private PreferenceProfileModel __selectedPreferenceProfile;
+        public PreferenceProfileModel selectedPreferenceProfile
+        {
+            get { return __selectedPreferenceProfile; }
+            set
+            {
+                Set(() => selectedPreferenceProfile, ref __selectedPreferenceProfile, value);
             }
         }
 
@@ -121,9 +165,12 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
         public async void GetAgentPreferenceAndInterest(string pAgentCodeIn) {
-            List<HeaderCatModel> _headerList;
+            List <HeaderCatModel> _headerList;
             if (wAgentCodeIn != pAgentCodeIn)
+            {
                 wAgentCodeIn = pAgentCodeIn;
+                SendAgentCodeInToReact(pAgentCodeIn);
+            }
 
             if (IsShowTab) {
 
@@ -246,6 +293,53 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private CefSharp.WinForms.ChromiumWebBrowser _winFormsBrowser;
+        public CefSharp.WinForms.ChromiumWebBrowser WinFormsBrowser
+        {
+            get
+            {
+                return _winFormsBrowser;
+            }
+        }
+        public WindowsFormsHost MyWindowsFormsHost
+        {
+            get
+            {
+                var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == (__sunerp_url_item_code) && w.wType == "SYS").FirstOrDefault();
+                if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue))
+                {
+                    // ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
+                    return null;
+                }
+                if (_winFormsBrowser == null)
+                {
+                    _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
+                    //_winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser("http://localhost:3000/CRMBar" + __function_url);
+                    _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
+                    _winFormsBrowser.MenuHandler = new MenuHandler();
+                    // _winFormsBrowser.DownloadHandler = new DownloadHandler();
+                    
+                }
+                return new WindowsFormsHostEx() { Child = _winFormsBrowser };
+            }
+        }
+
+        public void SendAgentCodeInToReact(string agentCodeIn)
+        {
+            if (WinFormsBrowser != null)
+            {
+                WinFormsBrowser.FrameLoadEnd += (sender, args) =>
+                {
+                    if (args.Frame.IsMain)
+                    {
+                        _winFormsBrowser.ExecuteScriptAsync($"setCRMBarAgentCodeIn('{SerializeAgentCodeIn.ToJson(agentCodeIn)}')");
+                    }
+                };
+            }
+            
+        }
+
+
         /// <summary>
         /// CRM Bar CRM曲尺預設資料保密，List有多個，只要填寫一次，所以要更新其他的Authorized
         /// </summary>
@@ -256,6 +350,20 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion public functions
 
         #region private functions
+
+        private void OnAddPreferenceCommand()
+        {
+            if (selectedPreferenceProfile is null || 
+                String.IsNullOrEmpty(selectedPreferenceProfile.RefRID) || 
+                String.IsNullOrEmpty(selectedPreferenceProfile.RefTable))
+            {
+                ShowMessage(DialogType.Error, Lang.global_msgNotSpecifiyCust);
+            } else
+            {
+                CreatePopup(typeof(PopupCRMPreferenceProfileNewSettingView), "PopupCRMPreferenceProfileNewSettingView", new ModelBase() { bData = selectedPreferenceProfile });
+            }
+            
+        }
 
         private void Check_Detail(string DetailTitle) {
             switch (DetailTitle) {
