@@ -18,6 +18,7 @@ CREATE PROC [apiSet].[SUN_SetAgentApplication]
 	  @pMainCompNo INT,
 	  @pIndividualJson NVARCHAR(MAX),
 	  @pDtlJson NVARCHAR(MAX),
+	  @pNeedReturnResult BIT = 1,
 	  @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	  --@pNonceToken VARCHAR(64) ,
       @pErrCode INT = 0 OUTPUT ,
@@ -227,17 +228,22 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			--	RETURN;
 			--END
 		END
-		IF (@pIsExamined = 1　OR @pActionType = 'C') AND @sAgARecStatus IN ('A', 'R', 'C')
+		IF @pIsExamined = 1 AND @sAgARecStatus <> 'P'
 		BEGIN
 			SET @pErrCode = 207;
-			SET @pErrMsg = 'The application has been approved/rejected/cancelled.';
+			SET @pErrMsg = 'The application can only be approved/rejected when it is PENDING.';
 			RETURN;
 		END
-		
-		ELSE IF @pActionType = 'C' AND @sIsReviewer <> 1 AND @sIsCreator = 0
+		ELSE IF @pActionType = 'C' AND @sAgARecStatus NOT IN ('W', 'P')
+		BEGIN
+			SET @pErrCode = 251;
+			SET @pErrMsg = 'The application can only be cancelled when it is REVIEWING/PENDING.';
+			RETURN;
+		END
+		ELSE IF @pActionType = 'C' AND @sIsCreator = 0
 		BEGIN
 			SET @pErrCode = 212;
-			SET @pErrMsg = 'The application can only be edited/cancelled by the creator or a reviewer.';
+			SET @pErrMsg = 'The application can only be cancelled by the creator.';
 			RETURN;
 		END
 
@@ -739,7 +745,10 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
                 COMMIT;
 			END
         END;
-		SELECT @sRowID AS RowID
+		IF @pNeedReturnResult = 1
+		BEGIN
+			SELECT @sRowID AS RowID
+		END
     END TRY
     BEGIN CATCH
         DECLARE @sErrorNum INT,
