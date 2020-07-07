@@ -49,7 +49,7 @@ namespace RollsMary.Settlement.ViewModel {
                 }
                 if (_winFormsBrowser == null) {
                     _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
- 
+
                     _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                     _winFormsBrowser.MenuHandler = new MenuHandler();
                     _winFormsBrowser.DownloadHandler = new DownloadHandler();
@@ -81,6 +81,10 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
+        public override void Run_SearchCommand() {
+            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SEARCH','{this.FunctionCd}','{base.UpdateUserRid}','{base.UpdateAuthRid}')");
+            base.Run_SaveCommand();
+        }
 
         public override void Run_SaveCommand() {
             ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('SAVE','{this.FunctionCd}','{base.UpdateUserRid}','{base.UpdateAuthRid}')");
