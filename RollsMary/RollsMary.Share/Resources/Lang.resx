@@ -34109,7 +34109,7 @@
     <value>請輸入關聯單號</value>
   </data>
   <data name="msgImputCustAndCurr" xml:space="preserve">
-    <value>請輸入客人或貨幣</value>
+    <value>請輸入貨幣</value>
   </data>
   <data name="txtLastUseAt" xml:space="preserve">
     <value>最後兌換時間:</value>

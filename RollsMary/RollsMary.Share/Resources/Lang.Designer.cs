@@ -14299,7 +14299,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 請輸入客人或貨幣.
+        ///   Looks up a localized string similar to 請輸入貨幣.
         /// </summary>
         public static string msgImputCustAndCurr {
             get {
