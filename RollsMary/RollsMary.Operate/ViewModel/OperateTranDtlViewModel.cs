@@ -2528,7 +2528,7 @@ namespace RollsMary.Operate.ViewModel {
 
         private async void LoadOperateTableHis(long pOperateTranRID) {
             try {
-                IsBusyCtrlOperateTableHis = true;
+                //IsBusyCtrlOperateTableHis = true;  //會影響其他表格顯示，先去掉
                 GetOperateTableHisListRt _rt = new GetOperateTableHisListRt() { pOperateTranRID = pOperateTranRID };
                 GetOperateTableHisListRp _rp = await __repositoryDb.GetOperateTableHisList(_rt);
                 if (_rp.msg != "OK") {
@@ -2542,7 +2542,7 @@ namespace RollsMary.Operate.ViewModel {
                     }
                 }
             } finally {
-                IsBusyCtrlOperateTableHis = false;
+                //IsBusyCtrlOperateTableHis = false;
             }
 
         }
