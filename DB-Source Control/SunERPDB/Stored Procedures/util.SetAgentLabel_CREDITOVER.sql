@@ -45,6 +45,7 @@ BEGIN
 	CREATE TABLE #LabelList (
 		AgentCodeIn		VARCHAR(14),
 		LabelCode		VARCHAR(30),
+		LabelCount		INT,
 		RecordState		VARCHAR(1)
 	)
 
@@ -224,6 +225,8 @@ BEGIN
 		,wRealOutstanding_Y_OD NUMERIC(18,4)		
 		,wRealOutstanding_F_OD NUMERIC(18,4)
 		,wRealOutstanding_POKER_OD NUMERIC(18,4)
+
+		,wDnLvlAgentCodeIn VARCHAR(14)
 
 		,UNIQUE (wAgentCodeIn ASC,wAgentLevel ASC)
 	)
@@ -408,6 +411,10 @@ BEGIN
 		,wTTLIOUPenalty_Y NUMERIC(18,4)
 		,wTTLIOUPenalty_F NUMERIC(18,4)
 
+	　　,wIOUPenalty_CH NUMERIC(18,4)
+	　　,wTTLIOUPenalty_CH NUMERIC(18,4)
+	　　,wIOUPenalty_CH_ExpiryDate DATE
+
 		,wDnLvlAgentCodeIn VARCHAR(14)
 		
 		,PRIMARY KEY (wAgentCodeIn, wAgentLevel)
@@ -520,11 +527,13 @@ BEGIN
 		(
 		    AgentCodeIn,
 		    LabelCode,
+			LabelCount,
 		    RecordState
 		)
 		SELECT DISTINCT
 			cll.AgentCodeIn,
             cll.LabelCode,
+			-1,
 			'I' 
 		FROM #ShowLabel sl
 		INNER JOIN #CurrLabelList cll
@@ -540,11 +549,13 @@ BEGIN
 		(
 		    AgentCodeIn,
 		    LabelCode,
+			LabelCount,
 			RecordState
 		)
 		SELECT 
 			als.AgentCodeIn,
             als.LabelCode,
+			als.LabelCount,
 			'D' 
 		FROM #ShowLabel sl
 		INNER JOIN dbo.AgentLabelSnapshot als

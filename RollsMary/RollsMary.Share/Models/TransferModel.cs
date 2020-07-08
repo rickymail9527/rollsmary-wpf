@@ -162,6 +162,11 @@ namespace RollsMary.Share.Models {
         private char _wCRMSkipIVR = 'N';
         public char wCRMSkipIVR { get { return _wCRMSkipIVR; } set { _wCRMSkipIVR = value; } }
 
+        /// <summary>
+        /// Skip AUTH with CRM Call
+        /// </summary>
+        private char _wCRMSkipAuth = 'N';
+        public char wCRMSkipAuth { get { return _wCRMSkipAuth; } set { _wCRMSkipAuth = value; } }
 
         /// <summary>
         /// RollingCentre AgentCodeIn
@@ -209,7 +214,7 @@ namespace RollsMary.Share.Models {
         /// <summary>
         /// 戶口或客人中了黑名單的, 要Log下來, 這個是用於記錄Client是有中了,並提示過
         /// </summary>
-        public bool wIsBlackListTran { get {return _wIsBlackListTran; } set { _wIsBlackListTran = value; } }
+        public bool wIsBlackListTran { get { return _wIsBlackListTran; } set { _wIsBlackListTran = value; } }
 
         private char _wIsRecalStoreType = 'N';
         /// <summary>
@@ -217,6 +222,12 @@ namespace RollsMary.Share.Models {
         /// </summary>
         public char wIsRecalStoreType { get { return _wIsRecalStoreType; } set { _wIsRecalStoreType = value; } }
 
+
+        private char _wIsFreeHandlingFee = 'N';
+        /// <summary>
+        /// 存款手續費
+        /// </summary>
+        public char wIsFreeHandlingFee { get { return _wIsFreeHandlingFee; } set { _wIsFreeHandlingFee = value; } }
 
 
         /// <summary>
@@ -388,7 +399,17 @@ namespace RollsMary.Share.Models {
         public string Action { get; set; }
         public string ToAgentCodeIn { get; set; }
         public string CurrCode { get; set; }
-        public Char HaveIVR { get; set; }        
+        public Char HaveIVR { get; set; }
+        public List<TransferTypeModel> TransferList { get; set; }
+    }
+
+    public class TransferTypeModel {
+        public string ToAgentCodeIn { get; set; }
+        public string ToAgentCodeInDisplay { get; set; }
+        public string ToAgentCode { get; set; }
+        public string ToAgentCName { get; set; }
+        public decimal Amt { get; set; }
+        public string CurrCode { get; set; }
     }
 
     public class TranDtl {
@@ -458,6 +479,9 @@ namespace RollsMary.Share.Models {
 
         private decimal _wIOUDialRID = 0;
         public decimal wIOUDialRID { get { return _wIOUDialRID; } set { _wIOUDialRID = value; } }
+
+        private string _wHoldYearMth = "";
+        public string wHoldYearMth { get { return _wHoldYearMth; } set { _wHoldYearMth = value; } }
 
     }
 

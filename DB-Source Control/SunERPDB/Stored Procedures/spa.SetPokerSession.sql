@@ -49,6 +49,7 @@ BEGIN
             UpdDT DATETIME2(7),
             VoidBy BIGINT,
             VoidDT DATETIME2(7),
+			UsrRID BIGINT,
 			RecordState VARCHAR(1)
     );
 	
@@ -71,6 +72,7 @@ BEGIN
         UpdDT,
         VoidBy,
         VoidDT,
+		UsrRID,
         RecordState
     )   
     SELECT ROW_NUMBER() OVER( ORDER BY 	   T.tmp.value('@RowID', 'BIGINT')) AS RowNum,   		
@@ -85,10 +87,14 @@ BEGIN
 		   T.tmp.value('@UpdDT', 'datetime2(7)')			  AS UpdDT,
 		   T.tmp.value('@VoidBy', 'bigint')					  AS VoidBy,
 		   T.tmp.value('@VoidDT', 'datetime2(7)')			  AS VoidDT,
+		   T.tmp.value('@UsrRID', 'bigint')				  AS UsrRID,		   
 		   T.tmp.value('@RecordState', 'VARCHAR(1)')		  AS RecordState
+
     FROM @pXML.nodes('/DataSet/Record') AS T(tmp)
     WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
 	
+
+
     BEGIN TRY
         -- Try to make the transaction scope as small as possible to reduce locking
 
@@ -130,7 +136,8 @@ BEGIN
 			      UpdBy,
 			      UpdDT,
 			      VoidBy,
-			      VoidDT
+			      VoidDT,
+				  UsrRID
 			  )
 			
               SELECT @sRowID,
@@ -142,8 +149,9 @@ BEGIN
                      RecStatus,
                      UpdBy,
                      UpdDT,
-                    NULL as VoidBy,
-                     NULL AS VoidDT
+                     NULL as VoidBy,
+                     NULL AS VoidDT,
+					 ISNULL(UsrRID,0)
                 FROM @vDataSet_SetPokerSession
                 WHERE RowNum = @sLoopStart;
 				                
@@ -157,21 +165,22 @@ BEGIN
             BEGIN
 			
 
-                UPDATE pa	
-                SET pa.AgentCodein= tmp.AgentCodein,
-                    pa.AppName=tmp.AppName,
-                    pa.ExtToken=tmp.ExtToken,
-                    pa.IpAddr=tmp.IpAddr,
-					pa.UserType=TMP.UserType,
-                    pa.RecStatus=tmp.RecStatus,
-                    pa.UpdBy=tmp.UpdBy,
-                    pa.UpdDT=tmp.UpdDT
+                UPDATE ps	
+                SET ps.AgentCodein= tmp.AgentCodein,
+                    ps.AppName=tmp.AppName,
+                    ps.ExtToken=tmp.ExtToken,
+                    ps.IpAddr=tmp.IpAddr,
+					ps.UserType=TMP.UserType,
+                    ps.RecStatus=tmp.RecStatus,
+                    ps.UpdBy=tmp.UpdBy,
+                    ps.UpdDT=tmp.UpdDT,
+					ps.UsrRID=ISNULL(tmp.UsrRID,0)
 			 	    --     pa.VoidBy=tmp.VoidBy,
 				    --     pa.VoidDT=tmp.VoidDT
-                FROM dbo.PokerSession                AS pa
+                FROM dbo.PokerSession                AS ps
                 INNER JOIN @vDataSet_SetPokerSession AS tmp
                     ON tmp.RowNum = @sLoopStart
-                       AND pa.RowID = tmp.RowID;
+                       AND ps.RowID = tmp.RowID;
 
             END;
         
@@ -183,16 +192,16 @@ BEGIN
             ) = 'D'
             BEGIN
 
-                UPDATE pa
-                SET pa.RecStatus = 'T',
-                    pa.UpdBy = tmp.UpdBy,
-                    pa.UpdDT = tmp.UpdDT,
-					pa.VoidBy=tmp.VoidBy,
-					pa.VoidDT=tmp.VoidDT
-                FROM dbo.PokerSession                AS pa
+                UPDATE ps
+                SET ps.RecStatus = 'T',
+                    ps.UpdBy = tmp.UpdBy,
+                    ps.UpdDT = tmp.UpdDT,
+					ps.VoidBy=tmp.VoidBy,
+					ps.VoidDT=tmp.VoidDT
+                FROM dbo.PokerSession                AS ps
                 INNER JOIN @vDataSet_SetPokerSession AS tmp
                     ON tmp.RowNum = @sLoopStart
-                       AND pa.RowID = tmp.RowID;
+                       AND ps.RowID = tmp.RowID;
             END;
 				  
 

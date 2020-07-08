@@ -34,7 +34,7 @@ CREATE TABLE [dbo].[eBookingPrivatePlane]
 [wTotalCost] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_eBookingPrivatePlane_wTotalCost] DEFAULT ('0'),
 [wIsUseBlackCard] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eBookingPrivatePlane_wIsUseBlackCard] DEFAULT ('N'),
 [wUnqualifiedRid] [bigint] NOT NULL CONSTRAINT [DF_eBookingPrivatePlane_wUnqualifiedRid] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eBookingPrivatePlane] ADD CONSTRAINT [PK_eBookingPrivatePlane] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eBookingPrivatePlane] ADD CONSTRAINT [PK_eBookingPrivatePlane] PRIMARY KEY CLUSTERED  ([RowID])
 GO

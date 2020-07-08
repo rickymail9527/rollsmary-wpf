@@ -1454,13 +1454,13 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetUnCompletedApprovedCreditApplicationCountRp GetUnCompletedApprovedCreditApplicationCount(GetUnCompletedApprovedCreditApplicationCountRt pRt) {
-            GetUnCompletedApprovedCreditApplicationCountRp _rp = new GetUnCompletedApprovedCreditApplicationCountRp();
+        public GetUnCompletedApprovedAgentApplicationCountRp GetUnCompletedApprovedAgentApplicationCount(GetUnCompletedApprovedAgentApplicationCountRt pRt) {
+            GetUnCompletedApprovedAgentApplicationCountRp _rp = new GetUnCompletedApprovedAgentApplicationCountRp();
             string _msg = String.Empty;
 
             try {
                 CoreInfo _info = new CoreInfo();
-                _rp.Result = _info.GetUnCompletedApprovedCreditApplicationCount(pRt, ref _msg);
+                _rp.Result = _info.GetUnCompletedApprovedAgentApplicationCount(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -1626,7 +1626,7 @@ namespace RollsMary.Wcf.Services {
         }
 
         public GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt) {
-           GetUpdateEndPointRp _rp = new GetUpdateEndPointRp();
+            GetUpdateEndPointRp _rp = new GetUpdateEndPointRp();
             string _msg = String.Empty;
             string _pType = string.Empty;
 
@@ -1696,6 +1696,23 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public SetQRCodeInfoRp SetQRCodeInfo(SetQRCodeInfoRt pRt) {
+            SetQRCodeInfoRp _rp = new SetQRCodeInfoRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.SetQRCodeInfo(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #region SUN APPS
         public string SUNAPPS_GetQRCodeData(string pRt) {
             string _rp = string.Empty;
@@ -1710,6 +1727,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt) {
+            SetQRCodeRp _rp = new SetQRCodeRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _info.SetPitRequestAction_QRCode(pRt, ref _errCode, ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
         #endregion
     }
 }

@@ -17,7 +17,7 @@ CREATE TABLE [dbo].[AgentProfileOthers]
 [MthEndComm] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_AgentProfileOthers_MthEndComm] DEFAULT ((0)),
 [MthEndSharePoint] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_AgentProfileOthers_MthEndSharePoint] DEFAULT ((0)),
 [MthEndNoSharePoint] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_AgentProfileOthers_MthEndNoSharePoint] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[AgentProfileOthers] ADD CONSTRAINT [PK_AgentProfileOthers] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[AgentProfileOthers] ADD CONSTRAINT [PK_AgentProfileOthers] PRIMARY KEY CLUSTERED  ([RowID])
 GO

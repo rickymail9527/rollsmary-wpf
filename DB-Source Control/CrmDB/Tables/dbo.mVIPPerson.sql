@@ -33,19 +33,11 @@ CREATE TABLE [dbo].[mVIPPerson]
 [wVIPPersonStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mVIPPerso__wVIPP__37088A03] DEFAULT ('A'),
 [wSource] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mVIPPerso__wSour__37FCAE3C] DEFAULT ('001'),
 [wIsRefusedContact] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mVIPPerso__wIsRe__38F0D275] DEFAULT ('N')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[mVIPPerson] ADD CONSTRAINT [PK__mVIPPers__FFEE7451B1DD8155] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[mVIPPerson] ADD CONSTRAINT [PK__mVIPPers__FFEE7451B1DD8155] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [IX_wAgentCodeIn] ON [dbo].[mVIPPerson] ([wAgentCodeIn]) ON [CRM_IDX]
+CREATE NONCLUSTERED INDEX [IX_wAgentCodeIn] ON [dbo].[mVIPPerson] ([wAgentCodeIn])
 GO
-CREATE NONCLUSTERED INDEX [IX_wAuthorizerAgentCodeIn] ON [dbo].[mVIPPerson] ([wAuthorizerAgentCodeIn]) ON [CRM_IDX]
-GO
-DENY SELECT ([wTelNumber]) ON [dbo].[mVIPPerson] TO [ITUser]
-GO
-DENY SELECT ([wTelNumber]) ON [dbo].[mVIPPerson] TO [ITUserSU]
-GO
-DENY SELECT ([wTelNumber]) ON [dbo].[mVIPPerson] TO [MDReportViewer]
-GO
-DENY SELECT ([wTelNumber]) ON [dbo].[mVIPPerson] TO [VIPReportViewer]
+CREATE NONCLUSTERED INDEX [IX_wAuthorizerAgentCodeIn] ON [dbo].[mVIPPerson] ([wAuthorizerAgentCodeIn])
 GO

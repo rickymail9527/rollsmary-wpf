@@ -1,0 +1,2 @@
+[RollsMary_Doc].[spa].[SetDocument]
+[RollsMary_Doc].[spa].[SetDocumentWithThumbnail]

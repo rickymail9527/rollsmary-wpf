@@ -137,6 +137,8 @@ BEGIN
 				ptra.ShowType,
 				ptra.CurrCode,
 				ptra.Amt,
+				ptra.CancelReason,
+				ptra.LoginAppAgentCodeIn,
 				ptra.UpdBy,
 				dbo.fnUTC8Now() AS UpdDT,
 				'U' AS RecordState

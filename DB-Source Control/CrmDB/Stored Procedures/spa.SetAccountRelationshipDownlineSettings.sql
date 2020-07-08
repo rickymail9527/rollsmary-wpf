@@ -47,13 +47,15 @@ AS
 				wIsInvitationReminder VARCHAR(5),
 				wIsBirthdayReminder VARCHAR(5),
 				wIsProvideRepaymentStatus VARCHAR(5),
-				wBirthdayMealPresentArrangement VARCHAR(5),
-				wTargetAchievedGift VARCHAR(5),
-				wEventInvitation VARCHAR(5),
+				wBirthdayMealPresentArrangement VARCHAR(20),
+				wTargetAchievedGift VARCHAR(20),
+				wEventInvitation VARCHAR(20),
 				wWaytoRemind VARCHAR(5),
 				wWaytoRemindRemarks NVARCHAR(500),
 				wIsResponsibleForExpenses VARCHAR(5),
 				wUplineSettingsType VARCHAR(5),
+			    wIsContactInBarrierLanRegion VARCHAR(5),
+			    wIsNotContactInWorld VARCHAR(5),
 				wAgentCodeIn VARCHAR(14),
 				wDownlineAgentCodeIn VARCHAR(14),
 				wCrtDt DATETIME2(7),
@@ -101,8 +103,7 @@ AS
                     FROM    #DataSet_SetAccountRelationshipDownlineSetting;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
                             UPDATE  #DataSet_SetAccountRelationshipDownlineSetting
                             SET     RowID = @sRowID
@@ -130,6 +131,8 @@ AS
                                       wWaytoRemindRemarks ,
                                       wIsResponsibleForExpenses ,
                                       wUplineSettingsType ,
+									  wIsContactInBarrierLanRegion,
+					                  wIsNotContactInWorld,
                                       wAgentCodeIn ,
                                       wDownlineAgentCodeIn ,
                                       wCrtDt ,
@@ -152,6 +155,8 @@ AS
                                             s.wWaytoRemindRemarks ,
                                             s.wIsResponsibleForExpenses ,
                                             s.wUplineSettingsType ,
+										    s.wIsContactInBarrierLanRegion,
+					                        s.wIsNotContactInWorld,
                                             s.wAgentCodeIn ,
                                             s.wDownlineAgentCodeIn ,
                                             s.wCrtDt ,
@@ -166,8 +171,7 @@ AS
                     BEGIN
                         DECLARE @temp INT; 
                         SET @temp = ( SELECT    COUNT(*)
-                                      FROM      dbo.mAccountRelationshipDownlineSetting
-                                                AS ards
+                                      FROM      dbo.mAccountRelationshipDownlineSetting AS ards
                                                 INNER JOIN #DataSet_SetAccountRelationshipDownlineSetting tmp ON ards.RowID = tmp.RowID
                                       WHERE     ards.RowID = tmp.RowID
                                     );
@@ -188,6 +192,8 @@ AS
                                 ards.wWaytoRemindRemarks = tmp.wWaytoRemindRemarks ,
                                 ards.wIsResponsibleForExpenses = tmp.wIsResponsibleForExpenses ,
                                 ards.wUplineSettingsType = tmp.wUplineSettingsType ,
+								ards.wIsContactInBarrierLanRegion = tmp.wIsContactInBarrierLanRegion,
+					            ards.wIsNotContactInWorld =tmp.wIsNotContactInWorld,
 								--ards.wAgentCodeIn = tmp.wAgentCodeIn,
 								--ards.wDownlineAgentCodeIn = tmp.wDownlineAgentCodeIn,
 								--ards.wCrtDt = tmp.wCrtDt,
@@ -229,16 +235,13 @@ AS
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ',
-                                  @vCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
                         ROLLBACK;
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT,
-                        @vErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;
@@ -252,6 +255,8 @@ AS
 		
 		
     END;
+
+
 
 
 

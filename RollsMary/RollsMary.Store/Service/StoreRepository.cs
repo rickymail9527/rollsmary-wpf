@@ -666,6 +666,20 @@ namespace RollsMary.Store.Service {
             }
             return _rtn;
         }
+
+
+        public GetAgentDailyCashOutRp GetAgentDailyCashOut(GetAgentDailyCashOutRt pRt) {
+            GetAgentDailyCashOutRp _rtn = new GetAgentDailyCashOutRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentDailyCashOut(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
         public async Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt) {
             using (var _client = CreateClient()) {
@@ -733,6 +747,18 @@ namespace RollsMary.Store.Service {
                     throw ex;
                 }
             }
+        }
+
+        public async Task<SendSunERPSMSResultRp> SendSunERPSMSResultAsync(SendSunERPSMSResultRt pRt) {
+            SendSunERPSMSResultRp _rtn = new SendSunERPSMSResultRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SendSunERPSMSResultAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
         }
         #endregion
     }

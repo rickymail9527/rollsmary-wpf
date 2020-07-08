@@ -21,7 +21,7 @@ CREATE TABLE [dbo].[eAdviceActionLog]
 [wUpdBy] [bigint] NOT NULL,
 [wRecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [wFollowBy] [bigint] NOT NULL CONSTRAINT [DF__eAdviceAc__wFoll__6A882E09] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eAdviceActionLog] ADD CONSTRAINT [PK__eAdviceL__FFEE74517DC2093E] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eAdviceActionLog] ADD CONSTRAINT [PK__eAdviceL__FFEE74517DC2093E] PRIMARY KEY CLUSTERED  ([RowID])
 GO

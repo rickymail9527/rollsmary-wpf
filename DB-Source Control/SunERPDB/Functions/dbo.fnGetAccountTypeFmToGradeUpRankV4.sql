@@ -99,5 +99,3 @@ BEGIN
 END
 
 GO
-GRANT EXECUTE ON  [dbo].[fnGetAccountTypeFmToGradeUpRankV4] TO [ITUserSU]
-GO

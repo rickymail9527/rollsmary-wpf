@@ -161,8 +161,13 @@ BEGIN
 		UpdBy   BIGINT,
 		UpdDT   datetime2(7),
 		StartDT   datetime2(7),
-		EndDT   datetime2(7)	,
-		PitStatus CHAR(1)		
+		EndDT   datetime2(7),
+		PitStatus CHAR(1),		
+		CustNickName NVARCHAR(50), -- added on 10/02/2020
+		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
+		ChangeSeatType CHAR(1), -- added on 18/02/2020
+		CustBirthDate		DATE, -- added on 29/06/2020
+		CustType			VARCHAR(10) -- added on 29/06/2020
 		)
 
 		DECLARE @sNewPitTranLog AS TABLE (
@@ -198,7 +203,12 @@ BEGIN
 		UpdDT   datetime2(7),
 		StartDT   datetime2(7),
 		EndDT   datetime2(7),
-		PitStatus CHAR(1)					
+		PitStatus CHAR(1),
+		CustNickName NVARCHAR(50), -- added on 10/02/2020
+		CapitalAmt NUMERIC(18,4), -- added on 18/02/2020
+		ChangeSeatType CHAR(1), -- added on 18/02/2020				
+		CustBirthDate		DATE, -- added on 29/06/2020
+		CustType			VARCHAR(10) -- added on 29/06/2020
 		)
 
 	SELECT 
@@ -646,7 +656,13 @@ BEGIN
 		    UpdDT,
 		    StartDT,
 		    EndDT,
-			PitStatus
+			PitStatus,
+			CustNickName, -- added on 10/02/2020
+			CapitalAmt, -- added on 18/02/2020
+			ChangeSeatType, -- added on 18/02/2020
+			CustBirthDate, -- added on 29/06/2020
+			CustType -- added on 29/06/2020
+	
 		)
 		EXEC spq.GetPitTranForLog @pPitTranRID = @pPitTranRID -- bigint
 		END
@@ -826,7 +842,12 @@ BEGIN
 		    UpdDT,
 		    StartDT,
 		    EndDT,
-			PitStatus
+			PitStatus,
+			CustNickName, -- added on 10/02/2020
+			CapitalAmt, -- added on 18/02/2020
+			ChangeSeatType, -- added on 18/02/2020
+			CustBirthDate, -- added on 29/06/2020
+			CustType -- added on 29/06/2020
 		)
 		SELECT RowID,
                PitTranRID,
@@ -860,20 +881,27 @@ BEGIN
                UpdDT,
                StartDT,
                EndDT,
-			   PitStatus FROM @sOrgPitTranLog
+			   PitStatus,
+			   CustNickName,
+			   CapitalAmt, -- added on 18/02/2020
+			   ChangeSeatType, -- added on 18/02/2020
+			   CustBirthDate, -- added on 29/06/2020
+			   CustType -- added on 29/06/2020
+			   FROM @sOrgPitTranLog
 
 		UPDATE swptl 
 		SET swptl.TableRID =  spts.TableRID,
 		swptl.SeatType = spts.SeatType,
 		swptl.SeatID = spts.SeatID,
-		swptl.TmpTableAmt = sptr.TmpTableAmt,
+		swptl.TmpTableAmt = ISNULL(sptr.TmpTableAmt, swptl.TmpTableAmt),
 		swptl.FollowBy = spts.FollowBy,
 		swptl.UpdBy = spts.UpdBy,
-		swptl.UpdDT = spts.UpdDT
+		swptl.UpdDT = spts.UpdDT,
+		swptl.ChangeSeatType = CASE WHEN @pIsConfirm = '' THEN 'A' ELSE @pIsConfirm END 
 		FROM @sNewPitTranLog swptl
 		INNER JOIN #sPitTranSeat spts ON spts.PitTranRID = swptl.PitTranRID
-		INNER JOIN #sPitTranRoll sptr ON sptr.PitTranRID = swptl.PitTranRID
-		WHERE spts.RecStatus = 'A' AND sptr.RecStatus = 'A'
+		LEFT JOIN #sPitTranRoll sptr ON sptr.PitTranRID = swptl.PitTranRID AND sptr.RecStatus = 'A'
+		WHERE spts.RecStatus = 'A'
                      
 		
 
@@ -909,7 +937,13 @@ BEGIN
                                       tempXML.UpdDT,
                                       tempXML.StartDT,
                                       tempXML.EndDT,
-									  tempXML.PitStatus FROM @sOrgPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
+									  tempXML.PitStatus,
+									  tempXML.CustNickName,
+									  tempXML.CapitalAmt, -- added on 18/02/2020
+									  tempXML.ChangeSeatType, -- added on 18/02/2020
+									  tempXML.CustBirthDate, -- added on 29/06/2020
+									  tempXML.CustType -- added on 29/06/2020
+									  FROM @sOrgPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
 
 			SET @sLogXMLStr = (SELECT tempXML.RowID,
 									  tempXML.PitTranRID,
@@ -943,7 +977,13 @@ BEGIN
                                       tempXML.UpdDT,
                                       tempXML.StartDT,
                                       tempXML.EndDT,
-									  tempXML.PitStatus FROM @sNewPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
+									  tempXML.PitStatus,
+									  tempXML.CustNickName,
+									  tempXML.CapitalAmt, -- added on 18/02/2020
+									  tempXML.ChangeSeatType, -- added on 18/02/2020
+									  tempXML.CustBirthDate, -- added on 29/06/2020
+									  tempXML.CustType -- added on 29/06/2020
+									  FROM @sNewPitTranLog AS tempXML	FOR XML RAW('Record'),ROOT('DataSet'));			
 
 
 

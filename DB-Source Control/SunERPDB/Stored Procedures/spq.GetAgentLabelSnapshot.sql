@@ -149,7 +149,8 @@ BEGIN
 	UNION ALL
 	SELECT stt.AgentCodeIn ,
            stt.LabelCode ,
-           stt.LabelTitle + CASE WHEN stt.LabelCount = -1 THEN '' ELSE CAST(stt.LabelCount AS VARCHAR(3)) END AS LabelTitle,
+           CASE WHEN stt.LabelCode = 'NOCHECKINOVERMONTH' THEN CAST(stt.LabelCount AS VARCHAR(3)) + stt.LabelTitle ELSE --XX天沒進場
+		   stt.LabelTitle + CASE WHEN stt.LabelCount = -1 THEN '' ELSE CAST(stt.LabelCount AS VARCHAR(3)) END END AS LabelTitle,
            stt.BackgroundColor ,
            stt.FontColor ,
            stt.DeptCode ,

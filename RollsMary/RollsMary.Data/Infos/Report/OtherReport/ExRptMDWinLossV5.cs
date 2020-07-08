@@ -110,7 +110,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string pPreferenceFlag = __valCollect["pPreferenceFlag"];
             string pLoyaltyRatingFlag = __valCollect["pLoyaltyRatingFlag"];
             string pProgramRollingRecordFlag = __valCollect["pProgramRollingRecordFlag"];
-            //   string pLoyaltyRatingFlag = "Y";
+            string pContribution = __valCollect["pContribution"];
+            //string pLoyaltyRatingFlag = "Y";
             string pUsrRid = __valCollect["pUsrRid"];
 
             long _tempid = 0;
@@ -139,153 +140,402 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check END Load File1");
 
                 #region Get Data From SP
-                var _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
-                var _Task_UpLvAgentInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentInfo(pAgentCodeIn).ToList());
-                var _Task_MDAcctCompInfo = Task.Run(() => _info.GetRptMDV5EAgentMDCompInfo(pAgentCodeIn).ToList());
+                //OP#39113
+                //var _Task_Permission = Task.Run(() => _info.GetActionAuthority_ReportPermission("RMDWINLOSSRPTV5", _usrRid).ToList());
 
-                var _Task_GamingProduct = Task.Run(() => _info.GetRptMDV4GamingProduct(pAgentCodeIn, pShowSubLevel).ToList());
+                //OP#39113 Permission
+                bool _IsProfilePermission = false;
+                bool _IsRequestPermission = false;
+                bool _IsPerformancePermission = false;
+                bool _IsCheckInPermission = false;
+                bool _IsCreditPermission = false;
+                bool _IsAssetsPermission = false;
+                bool _IsExpensesPermission = false;
+                bool _IsProvideServicePermission = false;
+                bool _IsPreferencePermission = false;
+                bool _IsLoyaltyRatingPermission = false;
+                bool _IsProgramRollingPermission = false;
 
-                var _Task_CountInfo = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintAdviceCnt(pAgentCodeIn).ToList());
-                var _Task_ProfileHistory = Task.Run(() => _info.GetRptMDV4EAgentMDOtherInfo(pAgentCodeIn).ToList());
+                //List<Task> _permissionTaskLst = new List<Task>();
+                //_permissionTaskLst.Add(_Task_Permission);
 
-                var _Task_CheckInInfo = Task.Run(() => _info.GetRptMDV4CheckInInfo(pAgentCodeIn).ToList());
+                //Task[] _permissionTask = _permissionTaskLst.ToArray();
 
-                var _Task_LastTranLst = Task.Run(() => _info.GetRptMDV4LastTranLst(pAgentCodeIn).ToList());
+                //Task.WaitAll(_permissionTask);
 
-                var _Task_CreditControlInfo = Task.Run(() => _info.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList());
-                var _Task_CreditControlLabel = Task.Run(() => _info.GetRptMDV4CreditControlContactLabel(pAgentCodeIn).ToList());
-                var _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList());
+                List<GetActionAuthority_ReportPermissionResult> LstPermission = _info.GetActionAuthority_ReportPermission("RMDWINLOSSRPTV5", _usrRid).ToList();
+
+                ///*
+                Task<List<GetRptMDV5WinLossInfoResult>> _Task_WLInfo = null;
+                Task<List<GetRptMDV5UpLvAgentInfoResult>> _Task_UpLvAgentInfo = null;
+                Task<List<GetRptMDV5UpLvAgentBossInfoResult>> _Task_UpLvAgentBossInfo = null;
+                Task<List<GetRptMDV5EAgentMDCompInfoResult>> _Task_MDAcctCompInfo = null;
+                Task<List<GetRptMDV4GamingProductResult>> _Task_GamingProduct = null;
+                Task<List<GetRptMDV4UnFinishedComplaintAdviceCntResult>> _Task_CountInfo = null;
+                Task<List<GetRptMDV4EAgentMDOtherInfoResult>> _Task_ProfileHistory = null;
+                Task<List<GetRptMDV4CheckInInfoResult>> _Task_CheckInInfo = null;
+                Task<List<GetRptMDV4LastTranLstResult>> _Task_LastTranLst = null;
+                Task<List<GetRptMDV4CreditControlContactResult>> _Task_CreditControlInfo = null;
+                Task<List<GetRptMDV4AgentFreezeAmtResult>> _Task_CreditControlFreezeAmtInfo = null;
+                Task<List<GetRptMDV4CreditControlContactLabelResult>> _Task_CreditControlLabel = null;
+                Task<List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult>> _Task_CreditControlExtSummary = null;
+                Task<List<GetRptMDAgentRelationResult>> _Task_AgentRelation = null;
+                Task<List<GetAgentCredit_AgentCodeIn_V2Result>> _Task_Credit = null;
+                Task<List<GetRptMDV4WinLossMthDtlResult>> _Task_ALLMDDtl = null;
+                Task<List<GetRptMDV4LabelResult>> _Task_MDLabel = null;
+                Task<List<GetAgentContactCountResult>> _Task_ContactCount = null;
+                Task<List<GetAgentContactDtlResult>> _Task_ContactDtl = null;
+                Task<List<GetRptMDGiftResult>> _Task_MDGift = null;
+                Task _Task_SuggestCompAmt = null;
+                Task<List<GetMDAssetByCurrCodeV2Result>> _Task_MDAsset = null;
+                Task<List<GetMDLastCheckInInfoResult>> _Task_MDLastCheckIn = null;
+                Task<List<GetAgentPointExp_V2Result>> _Task_MDPoint = null;
+                Task<List<GetMDCreditHistoryResult>> _Task_MDCreditHistory = null;
+                Task<List<SUNCRM_GetAgentFundFlowSummaryResult>> _Task_AgentFundFlow1 = null;
+                Task<List<SUNCRM_GetAgentFundFlowSummaryResult>> _Task_AgentFundFlow2 = null;
+                Task<List<SUNCRM_GetAgentFundFlowSummaryResult>> _Task_AgentFundFlow3 = null;
+                Task<List<SUNCRM_GetAgentFundFlowSummaryResult>> _Task_AgentFundFlowTotal = null;
+                Task<List<GetRptMDWinLossInfo_AchieveChartResult>> _Task_AchieveChart = null;
+                Task<List<GetSysTable_ByItemCodeResult>> _Task_GetFolder = null;
+                Task<List<GetUsr_ByRowIDResult>> _Task_GetUsr = null;
+                Task<List<GetFollowTeamMember_ByAgentCodeInResult>> _Task_GetTeamFollow = null;
+                Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>> _Task_GetAgentPreferenceAndInterestV2_Master = null;
+                Task<List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>> _Task_GetAgentPreferenceAndInterestV2_Details = null;
+                Task<List<GetRptMDComplaintNAdviceResult>> _Task_GetRptMDComplaintNAdvice = null;
+                Task<List<GetRptMDV4ContactLstResult>> _Task_GetRptMDV4ContactLst = null;
+                Task<List<GetRptMDV4GiftLstResult>> _Task_GetRptMDV4GiftLst = null;
+                Task<List<GetRptMDV4CorpEventLstResult>> _Task_GetRptMDV4CorpEventLst = null;
+                Task<List<GetRptMDV4ForeignTourLstResult>> _Task_GetRptMDV4ForeignTourLst = null;
+                Task<List<GetRptMDV4UnFinishedComplaintLstResult>> _Task_GetRptMDV4UnFinishedComplaintLst = null;
+                Task<List<GetRptMDV4UnFinishedComplaintFollowResult>> _Task_GetRptMDV4UnFinishedComplaintFollow = null;
+                Task<List<GetRptMDV4UnFinishedAdviceLstResult>> _Task_GetRptMDV4UnFinishedAdvice = null;
+                Task<List<SUNCRM_GetAgentExpensesForMDV5Result>> _Task_GetAgentExpenses = null;
+                Task<List<GetRptMDV4ExpCatRankResult>> _Task_GetRptMDV4ExpCatRank = null;
+                Task<List<GetRptMDV4ExpRecordLstResult>> _Task_GetRptMDV4ExpRecordLst = null;
+                Task<List<GetRptMDV4CreditSummaryResult>> _Task_GetRptMDV4CreditSummary = null;
+                Task<List<GetRptMDV4CreditHistoryResult>> _Task_GetRptMDV4CreditHistory = null;
+                Task<List<GetRptMDV4CreditDocLstResult>> _Task_GetRptMDV4CreditDocLst = null;
+                Task<List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult>> _Task_GetRptMDV4AgentProgramRecord = null;
 
 
-                var _Task_AgentRelation = Task.Run(() => _info.GetRptMDAgentRelation(pAgentCodeIn, 'N').ToList());
-                var _Task_Credit = Task.Run(() => _info.GetAgentCreditV2(pAgentCodeIn).ToList());
-                var _Task_ALLMDDtl = Task.Run(() => _info.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
-                //var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, pYear).ToList());
-                //var _Task_MDDtl2 = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, DateTime.Today.AddYears(-1).Year.ToString()).ToList());
-                //var _Task_CreditPreset = Task.Run(() => _info.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList());
-                var _Task_MDLabel = Task.Run(() => _info.GetRptMDV4Label(pAgentCodeIn).ToList());
-                var _Task_ContactCount = Task.Run(() => _info.GetAgentContactCount(pAgentCodeIn, "zh-tw").ToList());
-                var _Task_ContactDtl = Task.Run(() => _info.GetAgentContactDtl(pAgentCodeIn, 10, "zh-tw").ToList());
-                var _Task_MDGift = Task.Run(() => _info.GetRptMDGift(pAgentCodeIn).ToList());
-                var _Task_SuggestCompAmt = Task.Run(() => _info.GetSuggestCompAmount(pAgentCodeIn, pYear + currentDate.Month.ToString(), ref _pCompAmount, ref _pThisMthCompAmount));
-                // var _Task_AgentMthBal = Task.Run(() => _info.GetMDWinLossAgentMthBal(pYear, pAgentCodeIn, "").ToList());
-                var _Task_MDAsset = Task.Run(() => _info.GetMDAssetByCurrCodeV2(pAgentCodeIn, pYear, pMonth, pShowSubLevel).ToList());
-                var _Task_MDLastCheckIn = Task.Run(() => _info.GetMDLastCheckInInfo(pAgentCodeIn).ToList());
-                var _Task_MDPoint = Task.Run(() => _info.GetAgentPointExp_V2(pYear + pMonth, pAgentCodeIn, LoginInfo.wLineGrp).ToList());
-                var _Task_MDCreditHistory = Task.Run(() => _info.GetMDCreditHistory(pYear + pMonth, pAgentCodeIn).ToList());
-                var _Task_AgentFundFlow1 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth3));
-                var _Task_AgentFundFlow2 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth2));
-                var _Task_AgentFundFlow3 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYear + pMonth));
-                var _Task_AgentFundFlowTotal = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, ""));
-                var _Task_AchieveChart = Task.Run(() => _info.GetRptMDWinLossInfo_AchieveChart(pAgentCodeIn, pYear + pMonth, pShowSubLevel));
-                var _Task_GetFolder = Task.Run(() => _info.GetSysTable_ByItemCode("TEMP_CHART_REPORT_FOLDER"));
-                var _Task_GetUsr = Task.Run(() => _info.GetUsr_ByRowID(_usrRid));
-                var _Task_GetTeamFollow = Task.Run(() => _info.GetFollowTeamMember_ByAgentCodeIn(pAgentCodeIn, ""));
+                //var _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
+                //var _Task_UpLvAgentInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentInfo(pAgentCodeIn).ToList());
+                //var _Task_UpLvAgentBossInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentBossInfo(pAgentCodeIn).ToList());
+                //var _Task_MDAcctCompInfo = Task.Run(() => _info.GetRptMDV5EAgentMDCompInfo(pAgentCodeIn).ToList());
 
-                var _Task_GetAgentPreferenceAndInterestV2_Master = Task.Run(() => _info.SUNCRM_GetAgentPreferenceAndInterestV2_Master());
-                var _Task_GetAgentPreferenceAndInterestV2_Details = Task.Run(() => _info.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pAgentCodeIn));
+                //var _Task_GamingProduct = Task.Run(() => _info.GetRptMDV4GamingProduct(pAgentCodeIn, pShowSubLevel).ToList());
 
-                var _Task_GetRptMDComplaintNAdvice = Task.Run(() => _info.GetRptMDComplaintNAdvice(pAgentCodeIn));
-                var _Task_GetRptMDV4ContactLst = Task.Run(() => _info.GetRptMDV4ContactLst(pAgentCodeIn));
-                var _Task_GetRptMDV4GiftLst = Task.Run(() => _info.GetRptMDV4GiftLst(pAgentCodeIn));
-                var _Task_GetRptMDV4CorpEventLst = Task.Run(() => _info.GetRptMDV4CorpEventLst(pAgentCodeIn));
-                var _Task_GetRptMDV4ForeignTourLst = Task.Run(() => _info.GetRptMDV4ForeignTourLst(pAgentCodeIn));
-                var _Task_GetRptMDV4UnFinishedComplaintLst = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintLst(pAgentCodeIn));
-                var _Task_GetRptMDV4UnFinishedComplaintFollow = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintFollow(pAgentCodeIn));
-                var _Task_GetRptMDV4UnFinishedAdvice = Task.Run(() => _info.GetRptMDV4UnFinishedAdviceLst(pAgentCodeIn));
+                //var _Task_CountInfo = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintAdviceCnt(pAgentCodeIn).ToList());
+                //var _Task_ProfileHistory = Task.Run(() => _info.GetRptMDV4EAgentMDOtherInfo(pAgentCodeIn).ToList());
 
-                var _Task_GetAgentExpenses = Task.Run(() => _info.SUNCRM_GetAgentExpensesForMDV5(pAgentCodeIn));
-                var _Task_GetRptMDV4ExpCatRank = Task.Run(() => _info.GetRptMDV4ExpCatRank(pAgentCodeIn));
-                var _Task_GetRptMDV4ExpRecordLst = Task.Run(() => _info.GetRptMDV4ExpRecordLst(pAgentCodeIn));
+                //var _Task_CheckInInfo = Task.Run(() => _info.GetRptMDV4CheckInInfo(pAgentCodeIn).ToList());
 
-                var _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
-                var _Task_GetRptMDV4CreditHistory = Task.Run(() => _info.GetRptMDV4CreditHistory(pAgentCodeIn, pYearMth));
-                var _Task_GetRptMDV4CreditDocLst = Task.Run(() => _info.GetRptMDV4CreditDocLst(pAgentCodeIn));
+                //var _Task_LastTranLst = Task.Run(() => _info.GetRptMDV4LastTranLst(pAgentCodeIn).ToList());
+
+                //var _Task_CreditControlInfo = Task.Run(() => _info.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList());
+                //var _Task_CreditControlFreezeAmtInfo = Task.Run(() => _info.GetRptMDV4AgentFreezeAmt(pAgentCodeIn).ToList());
+                //var _Task_CreditControlLabel = Task.Run(() => _info.GetRptMDV4CreditControlContactLabel(pAgentCodeIn).ToList());
+                //var _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList());
+
+
+                //var _Task_AgentRelation = Task.Run(() => _info.GetRptMDAgentRelation(pAgentCodeIn, 'N').ToList());
+                //var _Task_Credit = Task.Run(() => _info.GetAgentCreditV2(pAgentCodeIn).ToList());
+                //var _Task_ALLMDDtl = Task.Run(() => _info.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
+                ////var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, pYear).ToList());
+                ////var _Task_MDDtl2 = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, DateTime.Today.AddYears(-1).Year.ToString()).ToList());
+                ////var _Task_CreditPreset = Task.Run(() => _info.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList());
+                //var _Task_MDLabel = Task.Run(() => _info.GetRptMDV4Label(pAgentCodeIn).ToList());
+                //var _Task_ContactCount = Task.Run(() => _info.GetAgentContactCount(pAgentCodeIn, "zh-tw").ToList());
+                //var _Task_ContactDtl = Task.Run(() => _info.GetAgentContactDtl(pAgentCodeIn, 10, "zh-tw").ToList());
+                //var _Task_MDGift = Task.Run(() => _info.GetRptMDGift(pAgentCodeIn).ToList());
+                //var _Task_SuggestCompAmt = Task.Run(() => _info.GetSuggestCompAmount(pAgentCodeIn, pYear + currentDate.Month.ToString(), ref _pCompAmount, ref _pThisMthCompAmount));
+                //// var _Task_AgentMthBal = Task.Run(() => _info.GetMDWinLossAgentMthBal(pYear, pAgentCodeIn, "").ToList());
+                //var _Task_MDAsset = Task.Run(() => _info.GetMDAssetByCurrCodeV2(pAgentCodeIn, pYear, pMonth, pShowSubLevel).ToList());
+                //var _Task_MDLastCheckIn = Task.Run(() => _info.GetMDLastCheckInInfo(pAgentCodeIn).ToList());
+                //var _Task_MDPoint = Task.Run(() => _info.GetAgentPointExp_V2(pYear + pMonth, pAgentCodeIn, LoginInfo.wLineGrp).ToList());
+                //var _Task_MDCreditHistory = Task.Run(() => _info.GetMDCreditHistory(pYear + pMonth, pAgentCodeIn).ToList());
+                //var _Task_AgentFundFlow1 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth3));
+                //var _Task_AgentFundFlow2 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth2));
+                //var _Task_AgentFundFlow3 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYear + pMonth));
+                //var _Task_AgentFundFlowTotal = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, ""));
+                //var _Task_AchieveChart = Task.Run(() => _info.GetRptMDWinLossInfo_AchieveChart(pAgentCodeIn, pYear + pMonth, pShowSubLevel));
+                //var _Task_GetFolder = Task.Run(() => _info.GetSysTable_ByItemCode("TEMP_CHART_REPORT_FOLDER"));
+                //var _Task_GetUsr = Task.Run(() => _info.GetUsr_ByRowID(_usrRid));
+                //var _Task_GetTeamFollow = Task.Run(() => _info.GetFollowTeamMember_ByAgentCodeIn(pAgentCodeIn, ""));
+
+                //var _Task_GetAgentPreferenceAndInterestV2_Master = Task.Run(() => _info.SUNCRM_GetAgentPreferenceAndInterestV2_Master());
+                //var _Task_GetAgentPreferenceAndInterestV2_Details = Task.Run(() => _info.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pAgentCodeIn));
+
+                //var _Task_GetRptMDComplaintNAdvice = Task.Run(() => _info.GetRptMDComplaintNAdvice(pAgentCodeIn));
+                //var _Task_GetRptMDV4ContactLst = Task.Run(() => _info.GetRptMDV4ContactLst(pAgentCodeIn));
+                //var _Task_GetRptMDV4GiftLst = Task.Run(() => _info.GetRptMDV4GiftLst(pAgentCodeIn));
+                //var _Task_GetRptMDV4CorpEventLst = Task.Run(() => _info.GetRptMDV4CorpEventLst(pAgentCodeIn));
+                //var _Task_GetRptMDV4ForeignTourLst = Task.Run(() => _info.GetRptMDV4ForeignTourLst(pAgentCodeIn));
+                //var _Task_GetRptMDV4UnFinishedComplaintLst = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintLst(pAgentCodeIn));
+                //var _Task_GetRptMDV4UnFinishedComplaintFollow = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintFollow(pAgentCodeIn));
+                //var _Task_GetRptMDV4UnFinishedAdvice = Task.Run(() => _info.GetRptMDV4UnFinishedAdviceLst(pAgentCodeIn));
+
+                //var _Task_GetAgentExpenses = Task.Run(() => _info.SUNCRM_GetAgentExpensesForMDV5(pAgentCodeIn));
+                //var _Task_GetRptMDV4ExpCatRank = Task.Run(() => _info.GetRptMDV4ExpCatRank(pAgentCodeIn));
+                //var _Task_GetRptMDV4ExpRecordLst = Task.Run(() => _info.GetRptMDV4ExpRecordLst(pAgentCodeIn));
+
+                //var _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
+                //var _Task_GetRptMDV4CreditHistory = Task.Run(() => _info.GetRptMDV4CreditHistory(pAgentCodeIn, pYearMth));
+                //var _Task_GetRptMDV4CreditDocLst = Task.Run(() => _info.GetRptMDV4CreditDocLst(pAgentCodeIn));
 
                 //參加Program記錄
-                var _Task_GetRptMDV4AgentProgramRecord = Task.Run(() => _info.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList());
+                //var _Task_GetRptMDV4AgentProgramRecord = Task.Run(() => _info.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList());
+                //*/
+
+                List<Task> _taskLst = new List<Task>();
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROFILE" && pProfileFlag == "Y").Any()) {
+                    //LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo, 
+                    //LstGetRptMDV4CreditSummary, LstUpLvAgentBossInfo, UpLvAgentBossInfo
+                    _IsProfilePermission = true;
+                    _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
+                    _taskLst.Add(_Task_WLInfo);
+                    _Task_MDLabel = Task.Run(() => _info.GetRptMDV4Label(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_MDLabel);
+                    _Task_AgentRelation = Task.Run(() => _info.GetRptMDAgentRelation(pAgentCodeIn, 'N').ToList());
+                    _taskLst.Add(_Task_AgentRelation);
+                    _Task_GetTeamFollow = Task.Run(() => _info.GetFollowTeamMember_ByAgentCodeIn(pAgentCodeIn, ""));
+                    _taskLst.Add(_Task_GetTeamFollow);
+                    _Task_MDAcctCompInfo = Task.Run(() => _info.GetRptMDV5EAgentMDCompInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_MDAcctCompInfo);
+                    _Task_GamingProduct = Task.Run(() => _info.GetRptMDV4GamingProduct(pAgentCodeIn, pShowSubLevel).ToList());
+                    _taskLst.Add(_Task_GamingProduct);
+                    _Task_CountInfo = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintAdviceCnt(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CountInfo);
+                    _Task_ProfileHistory = Task.Run(() => _info.GetRptMDV4EAgentMDOtherInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_ProfileHistory);
+                    _Task_UpLvAgentInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_UpLvAgentInfo);
+                    _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4CreditSummary);
+                    _Task_UpLvAgentBossInfo = Task.Run(() => _info.GetRptMDV5UpLvAgentBossInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_UpLvAgentBossInfo);
+                }
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_REQUEST" && pRequestFlag == "Y").Any()) {
+                    //LsGetRptMDV4UnFinishedComplaint, LsGetRptMDV4UnFinishedComplaintFollow, GetRptMDV4UnFinishedAdviceLst
+                    _IsRequestPermission = true;
+                    _Task_GetRptMDV4UnFinishedComplaintLst = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4UnFinishedComplaintLst);
+                    _Task_GetRptMDV4UnFinishedComplaintFollow = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintFollow(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4UnFinishedComplaintFollow);
+                    _Task_GetRptMDV4UnFinishedAdvice = Task.Run(() => _info.GetRptMDV4UnFinishedAdviceLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4UnFinishedAdvice);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PERFORMANCE" && pPerformanceFlag == "Y").Any()) {
+                    //AllLstMDDtl,LstAchieveChart
+                    _IsPerformancePermission = true;
+                    _Task_ALLMDDtl = Task.Run(() => _info.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
+                    _taskLst.Add(_Task_ALLMDDtl);
+                    _Task_AchieveChart = Task.Run(() => _info.GetRptMDWinLossInfo_AchieveChart(pAgentCodeIn, pYear + pMonth, pShowSubLevel));
+                    _taskLst.Add(_Task_AchieveChart);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_CHECKIN" && pCheckInFlag == "Y").Any()) {
+                    //LstCheckInInfo, LstLastTran, LstMDInfo
+                    _IsCheckInPermission = true;
+                    _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
+                    _taskLst.Add(_Task_WLInfo);
+                    _Task_CheckInInfo = Task.Run(() => _info.GetRptMDV4CheckInInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CheckInInfo);
+                    _Task_LastTranLst = Task.Run(() => _info.GetRptMDV4LastTranLst(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_LastTranLst);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_CREDIT" && pCreditFlag == "Y").Any()) {
+                    //LstGetRptMDV4CreditDocLst,LstGetRptMDV4CreditHistory,LstGetRptMDV4CreditHistory
+                    _IsCreditPermission = true;
+                    _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4CreditSummary);
+                    _Task_GetRptMDV4CreditHistory = Task.Run(() => _info.GetRptMDV4CreditHistory(pAgentCodeIn, pYearMth));
+                    _taskLst.Add(_Task_GetRptMDV4CreditHistory);
+                    _Task_GetRptMDV4CreditDocLst = Task.Run(() => _info.GetRptMDV4CreditDocLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4CreditDocLst);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_ASSETS" && pAssetsFlag == "Y").Any()) {
+                    //LstCreditControlExtSummary,LstCreditControlInfo,LstCreditControlLabel,LstCreditControlFreezeAmtInfo,LstMDAsset,LstAgentFundFlow1,LstAgentFundFlow2,LstAgentFundFlow3,LstAgentFundFlowTotal
+                    _IsAssetsPermission = true;
+                    _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CreditControlExtSummary);
+                    _Task_CreditControlInfo = Task.Run(() => _info.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CreditControlInfo);
+                    _Task_CreditControlLabel = Task.Run(() => _info.GetRptMDV4CreditControlContactLabel(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CreditControlLabel);
+                    _Task_CreditControlFreezeAmtInfo = Task.Run(() => _info.GetRptMDV4AgentFreezeAmt(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_CreditControlFreezeAmtInfo);
+                    _Task_MDAsset = Task.Run(() => _info.GetMDAssetByCurrCodeV2(pAgentCodeIn, pYear, pMonth, pShowSubLevel).ToList());
+                    _taskLst.Add(_Task_MDAsset);
+                    _Task_AgentFundFlow1 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth3));
+                    _taskLst.Add(_Task_AgentFundFlow1);
+                    _Task_AgentFundFlow2 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth2));
+                    _taskLst.Add(_Task_AgentFundFlow2);
+                    _Task_AgentFundFlow3 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYear + pMonth));
+                    _taskLst.Add(_Task_AgentFundFlow3);
+                    _Task_AgentFundFlowTotal = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, ""));
+                    _taskLst.Add(_Task_AgentFundFlowTotal);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_EXPENSES" && pExpensesFlag == "Y").Any()) {
+                    //GetAgentExpensesLst,GetRptMDV4ExpCatRankLst,GetRptMDV4ExpRecordLst,LstMDpoint
+                    _IsExpensesPermission = true;
+                    _Task_GetAgentExpenses = Task.Run(() => _info.SUNCRM_GetAgentExpensesForMDV5(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetAgentExpenses);
+                    _Task_GetRptMDV4ExpCatRank = Task.Run(() => _info.GetRptMDV4ExpCatRank(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4ExpCatRank);
+                    _Task_GetRptMDV4ExpRecordLst = Task.Run(() => _info.GetRptMDV4ExpRecordLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4ExpRecordLst);
+                    _Task_MDPoint = Task.Run(() => _info.GetAgentPointExp_V2(pYear + pMonth, pAgentCodeIn, LoginInfo.wLineGrp).ToList());
+                    _taskLst.Add(_Task_MDPoint);
+                }
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROVIDESERVICE" && pProvideServiceFlag == "Y").Any()) {
+                    //LsGetRptMDV4Contact,LsGetRptMDV4Gift
+                    _IsProvideServicePermission = true;
+                    _Task_GetRptMDV4ContactLst = Task.Run(() => _info.GetRptMDV4ContactLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4ContactLst);
+                    _Task_GetRptMDV4GiftLst = Task.Run(() => _info.GetRptMDV4GiftLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4GiftLst);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PREFERENCE" && pPreferenceFlag == "Y").Any()) {
+                    //LsGetRptMDV4CorpEvent,LsGetRptMDV4ForeignTour 
+                    _IsPreferencePermission = true;
+                    _Task_GetRptMDV4CorpEventLst = Task.Run(() => _info.GetRptMDV4CorpEventLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4CorpEventLst);
+                    _Task_GetRptMDV4ForeignTourLst = Task.Run(() => _info.GetRptMDV4ForeignTourLst(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetRptMDV4ForeignTourLst);
+                    _Task_GetAgentPreferenceAndInterestV2_Master = Task.Run(() => _info.SUNCRM_GetAgentPreferenceAndInterestV2_Master());
+                    _taskLst.Add(_Task_GetAgentPreferenceAndInterestV2_Master);
+                    _Task_GetAgentPreferenceAndInterestV2_Details = Task.Run(() => _info.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pAgentCodeIn));
+                    _taskLst.Add(_Task_GetAgentPreferenceAndInterestV2_Details);
+                }
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_LOYALTYRATING" && pLoyaltyRatingFlag == "Y").Any()) {
+                    //LsGetRptMDV4CorpEvent,LsGetRptMDV4ForeignTour 
+                    _IsLoyaltyRatingPermission = true;
+                    _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
+                    _taskLst.Add(_Task_WLInfo);
+                    _Task_ProfileHistory = Task.Run(() => _info.GetRptMDV4EAgentMDOtherInfo(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_ProfileHistory);
+                }
+
+
+
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROGRAMROLLINGRECORD" && pProgramRollingRecordFlag == "Y").Any()) {
+                    //LstGetRptMDV4AgentProgramRecordLst 
+                    _IsProgramRollingPermission = true;
+                    _Task_GetRptMDV4AgentProgramRecord = Task.Run(() => _info.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_GetRptMDV4AgentProgramRecord);
+                }
+
+
+
+
+
+                Task[] _Task = _taskLst.ToArray();
+                if (_Task.Count() > 0) {
+                    Task.WaitAll(_Task);
+                }
 
 
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check Start DB");
-                Task.WaitAll(_Task_WLInfo, _Task_UpLvAgentInfo, _Task_Credit, _Task_AgentRelation, _Task_Credit, _Task_ALLMDDtl, /*_Task_MDDtl, _Task_MDDtl2,*/ _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift, _Task_SuggestCompAmt, _Task_MDAsset, _Task_MDLastCheckIn,
-                    _Task_MDPoint, _Task_MDCreditHistory, _Task_AgentFundFlow1, _Task_AgentFundFlow2, _Task_AgentFundFlow3, _Task_AgentFundFlowTotal, _Task_AchieveChart, _Task_GetFolder, _Task_GetUsr, _Task_GetTeamFollow,
-                    _Task_GetAgentPreferenceAndInterestV2_Master, _Task_GetAgentPreferenceAndInterestV2_Details, _Task_GetRptMDComplaintNAdvice,
-                    _Task_GetRptMDV4CreditSummary, _Task_GetRptMDV4CreditHistory, _Task_GetRptMDV4CreditDocLst, _Task_GetRptMDV4AgentProgramRecord);
+                //Task.WaitAll(_Task_WLInfo, _Task_UpLvAgentInfo, _Task_UpLvAgentBossInfo, _Task_Credit, _Task_AgentRelation, _Task_Credit, _Task_ALLMDDtl, /*_Task_MDDtl, _Task_MDDtl2,*/ _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift, _Task_SuggestCompAmt, _Task_MDAsset, _Task_MDLastCheckIn,
+                //    _Task_MDPoint, _Task_MDCreditHistory, _Task_AgentFundFlow1, _Task_AgentFundFlow2, _Task_AgentFundFlow3, _Task_AgentFundFlowTotal, _Task_AchieveChart, _Task_GetFolder, _Task_GetUsr, _Task_GetTeamFollow,
+                //    _Task_GetAgentPreferenceAndInterestV2_Master, _Task_GetAgentPreferenceAndInterestV2_Details, _Task_GetRptMDComplaintNAdvice,
+                //    _Task_GetRptMDV4CreditSummary, _Task_GetRptMDV4CreditHistory, _Task_GetRptMDV4CreditDocLst, _Task_GetRptMDV4AgentProgramRecord);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check END DB");
 
 
-                List<GetRptMDV5WinLossInfoResult> LstMDInfo = _Task_WLInfo.Result;
-                List<GetRptMDV5UpLvAgentInfoResult> LstUpLvAgentInfo = _Task_UpLvAgentInfo.Result;
-                List<GetRptMDV5EAgentMDCompInfoResult> LstProfileAcctCompInfo = _Task_MDAcctCompInfo.Result;
-                List<GetRptMDV4GamingProductResult> LstGamingProduct = _Task_GamingProduct.Result;
-                List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo = _Task_CountInfo.Result;
-                List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory = _Task_ProfileHistory.Result;
-                List<GetRptMDV4CheckInInfoResult> LstCheckInInfo = _Task_CheckInInfo.Result;
-                List<GetRptMDV4LastTranLstResult> LstLastTran = _Task_LastTranLst.Result;
+                List<GetRptMDV5WinLossInfoResult> LstMDInfo = _Task_WLInfo != null ? _Task_WLInfo.Result : new List<GetRptMDV5WinLossInfoResult>();
+                List<GetRptMDV5UpLvAgentInfoResult> LstUpLvAgentInfo = _Task_UpLvAgentInfo != null ? _Task_UpLvAgentInfo.Result : new List<GetRptMDV5UpLvAgentInfoResult>();
+                List<GetRptMDV5UpLvAgentBossInfoResult> LstUpLvAgentBossInfo = _Task_UpLvAgentBossInfo != null ? _Task_UpLvAgentBossInfo.Result : new List<GetRptMDV5UpLvAgentBossInfoResult>();
+                List<GetRptMDV5EAgentMDCompInfoResult> LstProfileAcctCompInfo = _Task_MDAcctCompInfo != null ? _Task_MDAcctCompInfo.Result : new List<GetRptMDV5EAgentMDCompInfoResult>();
+                List<GetRptMDV4GamingProductResult> LstGamingProduct = _Task_GamingProduct != null ? _Task_GamingProduct.Result : new List<GetRptMDV4GamingProductResult>();
+                List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo = _Task_CountInfo != null ? _Task_CountInfo.Result : new List<GetRptMDV4UnFinishedComplaintAdviceCntResult>();
+                List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory = _Task_ProfileHistory != null ? _Task_ProfileHistory.Result : new List<GetRptMDV4EAgentMDOtherInfoResult>();
+                List<GetRptMDV4CheckInInfoResult> LstCheckInInfo = _Task_CheckInInfo != null ? _Task_CheckInInfo.Result : new List<GetRptMDV4CheckInInfoResult>();
+                List<GetRptMDV4LastTranLstResult> LstLastTran = _Task_LastTranLst != null ? _Task_LastTranLst.Result : new List<GetRptMDV4LastTranLstResult>();
 
-                List<GetRptMDAgentRelationResult> LstAgentRelation = _Task_AgentRelation.Result;
-                List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit = _Task_Credit.Result;
-                List<GetRptMDV4WinLossMthDtlResult> AllLstMDDtl = _Task_ALLMDDtl.Result;
+                List<GetRptMDAgentRelationResult> LstAgentRelation = _Task_AgentRelation != null ? _Task_AgentRelation.Result : new List<GetRptMDAgentRelationResult>();
+                List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit = _Task_Credit != null ? _Task_Credit.Result : new List<GetAgentCredit_AgentCodeIn_V2Result>();
+                List<GetRptMDV4WinLossMthDtlResult> AllLstMDDtl = _Task_ALLMDDtl != null ? _Task_ALLMDDtl.Result : new List<GetRptMDV4WinLossMthDtlResult>();
                 //List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl = _Task_MDDtl.Result;
                 //List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl2 = _Task_MDDtl2.Result;
-                List<GetRptMDV4LabelResult> LstAgentLabel = _Task_MDLabel.Result;
-                List<GetAgentContactCountResult> LstContactCount = _Task_ContactCount.Result;
-                List<GetAgentContactDtlResult> LstContactDtl = _Task_ContactDtl.Result;
-                List<GetRptMDGiftResult> LstGiftDtl = _Task_MDGift.Result;
+                List<GetRptMDV4LabelResult> LstAgentLabel = _Task_MDLabel != null ? _Task_MDLabel.Result : new List<GetRptMDV4LabelResult>();
+                List<GetAgentContactCountResult> LstContactCount = _Task_ContactCount != null ? _Task_ContactCount.Result : new List<GetAgentContactCountResult>();
+                List<GetAgentContactDtlResult> LstContactDtl = _Task_ContactDtl != null ? _Task_ContactDtl.Result : new List<GetAgentContactDtlResult>();
+                List<GetRptMDGiftResult> LstGiftDtl = _Task_MDGift != null ? _Task_MDGift.Result : new List<GetRptMDGiftResult>();
 
-                List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo = _Task_CreditControlInfo.Result;
-                List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel = _Task_CreditControlLabel.Result;
-                List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> LstCreditControlExtSummary = _Task_CreditControlExtSummary.Result;
+                List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo = _Task_CreditControlInfo != null ? _Task_CreditControlInfo.Result : new List<GetRptMDV4CreditControlContactResult>();
+                List<GetRptMDV4AgentFreezeAmtResult> LstCreditControlFreezeAmtInfo = _Task_CreditControlFreezeAmtInfo != null ? _Task_CreditControlFreezeAmtInfo.Result : new List<GetRptMDV4AgentFreezeAmtResult>();
+                List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel = _Task_CreditControlLabel != null ? _Task_CreditControlLabel.Result : new List<GetRptMDV4CreditControlContactLabelResult>();
+                List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult> LstCreditControlExtSummary = _Task_CreditControlExtSummary != null ? _Task_CreditControlExtSummary.Result : new List<DataContext.SUNERP.ReportContext.GetRptMDV4CreditControlExtSummaryResult>();
 
-                List<GetMDAssetByCurrCodeV2Result> LstMDAsset = _Task_MDAsset.Result;
-                GetMDLastCheckInInfoResult LstMDLastCheckIn = _Task_MDLastCheckIn.Result.FirstOrDefault();
-                List<GetAgentPointExp_V2Result> LstMDpoint = _Task_MDPoint.Result;
-                List<GetMDCreditHistoryResult> LstMDCreditHistory = _Task_MDCreditHistory.Result;
-                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow1 = _Task_AgentFundFlow1.Result.FirstOrDefault();
-                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow2 = _Task_AgentFundFlow2.Result.FirstOrDefault();
-                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow3 = _Task_AgentFundFlow3.Result.FirstOrDefault();
-                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlowTotal = _Task_AgentFundFlowTotal.Result.FirstOrDefault();
-                List<GetRptMDWinLossInfo_AchieveChartResult> LstAchieveChart = _Task_AchieveChart.Result;
-                List<GetSysTable_ByItemCodeResult> LstFolder = _Task_GetFolder.Result;
-                List<GetUsr_ByRowIDResult> LstUsr = _Task_GetUsr.Result;
-                List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow = _Task_GetTeamFollow.Result;
+                List<GetMDAssetByCurrCodeV2Result> LstMDAsset = _Task_MDAsset != null ? _Task_MDAsset.Result : new List<GetMDAssetByCurrCodeV2Result>();
+                GetMDLastCheckInInfoResult LstMDLastCheckIn = _Task_MDLastCheckIn != null ? _Task_MDLastCheckIn.Result.FirstOrDefault() : new GetMDLastCheckInInfoResult();
+                List<GetAgentPointExp_V2Result> LstMDpoint = _Task_MDPoint != null ? _Task_MDPoint.Result : new List<GetAgentPointExp_V2Result>();
+                List<GetMDCreditHistoryResult> LstMDCreditHistory = _Task_MDCreditHistory != null ? _Task_MDCreditHistory.Result : new List<GetMDCreditHistoryResult>();
+                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow1 = _Task_AgentFundFlow1 != null ? _Task_AgentFundFlow1.Result.FirstOrDefault() : new SUNCRM_GetAgentFundFlowSummaryResult();
+                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow2 = _Task_AgentFundFlow2 != null ? _Task_AgentFundFlow2.Result.FirstOrDefault() : new SUNCRM_GetAgentFundFlowSummaryResult();
+                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow3 = _Task_AgentFundFlow3 != null ? _Task_AgentFundFlow3.Result.FirstOrDefault() : new SUNCRM_GetAgentFundFlowSummaryResult();
+                SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlowTotal = _Task_AgentFundFlowTotal != null ? _Task_AgentFundFlowTotal.Result.FirstOrDefault() : new SUNCRM_GetAgentFundFlowSummaryResult();
+                List<GetRptMDWinLossInfo_AchieveChartResult> LstAchieveChart = _Task_AchieveChart != null ? _Task_AchieveChart.Result : new List<GetRptMDWinLossInfo_AchieveChartResult>();
+                List<GetSysTable_ByItemCodeResult> LstFolder = _Task_GetFolder != null ? _Task_GetFolder.Result : new List<GetSysTable_ByItemCodeResult>();
+                List<GetUsr_ByRowIDResult> LstUsr = _Task_GetUsr != null ? _Task_GetUsr.Result : new List<GetUsr_ByRowIDResult>();
+                List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow = _Task_GetTeamFollow != null ? _Task_GetTeamFollow.Result : new List<GetFollowTeamMember_ByAgentCodeInResult>();
 
-                List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> LstGetAgentPreferenceAndInterestV2_Master = _Task_GetAgentPreferenceAndInterestV2_Master.Result;
-                List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> LstGetAgentPreferenceAndInterestV2_Details = _Task_GetAgentPreferenceAndInterestV2_Details.Result;
+                List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> LstGetAgentPreferenceAndInterestV2_Master = _Task_GetAgentPreferenceAndInterestV2_Master != null ? _Task_GetAgentPreferenceAndInterestV2_Master.Result : new List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult>(); ;
+                List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> LstGetAgentPreferenceAndInterestV2_Details = _Task_GetAgentPreferenceAndInterestV2_Details != null ? _Task_GetAgentPreferenceAndInterestV2_Details.Result : new List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult>(); ;
 
-                List<List<AgentPreferenceAndInterestV2datasetModel>> LstGetAgentPreferenceAndInterestV2 = GetAgentPreferenceAndInterestV2(LstGetAgentPreferenceAndInterestV2_Master, LstGetAgentPreferenceAndInterestV2_Details);
+                List<List<AgentPreferenceAndInterestV2datasetModel>> LstGetAgentPreferenceAndInterestV2 = (_Task_GetAgentPreferenceAndInterestV2_Master != null && _Task_GetAgentPreferenceAndInterestV2_Details != null) ? GetAgentPreferenceAndInterestV2(LstGetAgentPreferenceAndInterestV2_Master, LstGetAgentPreferenceAndInterestV2_Details) : new List<List<AgentPreferenceAndInterestV2datasetModel>>();
 
-                List<GetRptMDComplaintNAdviceResult> LsGetRptMDComplaintNAdvice = _Task_GetRptMDComplaintNAdvice.Result;
-                List<GetRptMDV4ContactLstResult> LsGetRptMDV4Contact = _Task_GetRptMDV4ContactLst.Result;
-                List<GetRptMDV4GiftLstResult> LsGetRptMDV4Gift = _Task_GetRptMDV4GiftLst.Result;
-                List<GetRptMDV4CorpEventLstResult> LsGetRptMDV4CorpEvent = _Task_GetRptMDV4CorpEventLst.Result;
-                List<GetRptMDV4ForeignTourLstResult> LsGetRptMDV4ForeignTour = _Task_GetRptMDV4ForeignTourLst.Result;
-                List<GetRptMDV4UnFinishedComplaintLstResult> LsGetRptMDV4UnFinishedComplaint = _Task_GetRptMDV4UnFinishedComplaintLst.Result;
-                List<GetRptMDV4UnFinishedComplaintFollowResult> LsGetRptMDV4UnFinishedComplaintFollow = _Task_GetRptMDV4UnFinishedComplaintFollow.Result;
-                List<GetRptMDV4UnFinishedAdviceLstResult> GetRptMDV4UnFinishedAdviceLst = _Task_GetRptMDV4UnFinishedAdvice.Result;
+                List<GetRptMDComplaintNAdviceResult> LsGetRptMDComplaintNAdvice = _Task_GetRptMDComplaintNAdvice != null ? _Task_GetRptMDComplaintNAdvice.Result : new List<GetRptMDComplaintNAdviceResult>();
+                List<GetRptMDV4ContactLstResult> LsGetRptMDV4Contact = _Task_GetRptMDV4ContactLst != null ? _Task_GetRptMDV4ContactLst.Result : new List<GetRptMDV4ContactLstResult>();
+                List<GetRptMDV4GiftLstResult> LsGetRptMDV4Gift = _Task_GetRptMDV4GiftLst != null ? _Task_GetRptMDV4GiftLst.Result : new List<GetRptMDV4GiftLstResult>();
+                List<GetRptMDV4CorpEventLstResult> LsGetRptMDV4CorpEvent = _Task_GetRptMDV4CorpEventLst != null ? _Task_GetRptMDV4CorpEventLst.Result : new List<GetRptMDV4CorpEventLstResult>();
+                List<GetRptMDV4ForeignTourLstResult> LsGetRptMDV4ForeignTour = _Task_GetRptMDV4ForeignTourLst != null ? _Task_GetRptMDV4ForeignTourLst.Result : new List<GetRptMDV4ForeignTourLstResult>();
+                List<GetRptMDV4UnFinishedComplaintLstResult> LsGetRptMDV4UnFinishedComplaint = _Task_GetRptMDV4UnFinishedComplaintLst != null ? _Task_GetRptMDV4UnFinishedComplaintLst.Result : new List<GetRptMDV4UnFinishedComplaintLstResult>();
+                List<GetRptMDV4UnFinishedComplaintFollowResult> LsGetRptMDV4UnFinishedComplaintFollow = _Task_GetRptMDV4UnFinishedComplaintFollow != null ? _Task_GetRptMDV4UnFinishedComplaintFollow.Result : new List<GetRptMDV4UnFinishedComplaintFollowResult>();
+                List<GetRptMDV4UnFinishedAdviceLstResult> GetRptMDV4UnFinishedAdviceLst = _Task_GetRptMDV4UnFinishedAdvice != null ? _Task_GetRptMDV4UnFinishedAdvice.Result : new List<GetRptMDV4UnFinishedAdviceLstResult>();
 
-                List<SUNCRM_GetAgentExpensesForMDV5Result> GetAgentExpensesLst = _Task_GetAgentExpenses.Result;
-                List<GetRptMDV4ExpCatRankResult> GetRptMDV4ExpCatRankLst = _Task_GetRptMDV4ExpCatRank.Result;
-                List<GetRptMDV4ExpRecordLstResult> GetRptMDV4ExpRecordLst = _Task_GetRptMDV4ExpRecordLst.Result;
+                List<SUNCRM_GetAgentExpensesForMDV5Result> GetAgentExpensesLst = _Task_GetAgentExpenses != null ? _Task_GetAgentExpenses.Result : new List<SUNCRM_GetAgentExpensesForMDV5Result>();
+                List<GetRptMDV4ExpCatRankResult> GetRptMDV4ExpCatRankLst = _Task_GetRptMDV4ExpCatRank != null ? _Task_GetRptMDV4ExpCatRank.Result : new List<GetRptMDV4ExpCatRankResult>();
+                List<GetRptMDV4ExpRecordLstResult> GetRptMDV4ExpRecordLst = _Task_GetRptMDV4ExpRecordLst != null ? _Task_GetRptMDV4ExpRecordLst.Result : new List<GetRptMDV4ExpRecordLstResult>();
 
-                List<GetRptMDV4ContactLstResult> LsGetRptMDV4ContactLst = _Task_GetRptMDV4ContactLst.Result;
-                List<GetRptMDV4GiftLstResult> LsGetRptMDV4GiftLst = _Task_GetRptMDV4GiftLst.Result;
+                List<GetRptMDV4ContactLstResult> LsGetRptMDV4ContactLst = _Task_GetRptMDV4ContactLst != null ? _Task_GetRptMDV4ContactLst.Result : new List<GetRptMDV4ContactLstResult>();
+                List<GetRptMDV4GiftLstResult> LsGetRptMDV4GiftLst = _Task_GetRptMDV4GiftLst != null ? _Task_GetRptMDV4GiftLst.Result : new List<GetRptMDV4GiftLstResult>();
 
-                List<GetRptMDV4CreditSummaryResult> LstGetRptMDV4CreditSummary = _Task_GetRptMDV4CreditSummary.Result;
-                List<GetRptMDV4CreditHistoryResult> LstGetRptMDV4CreditHistory = _Task_GetRptMDV4CreditHistory.Result;
-                List<GetRptMDV4CreditDocLstResult> LstGetRptMDV4CreditDocLst = _Task_GetRptMDV4CreditDocLst.Result;
+                List<GetRptMDV4CreditSummaryResult> LstGetRptMDV4CreditSummary = _Task_GetRptMDV4CreditSummary != null ? _Task_GetRptMDV4CreditSummary.Result : new List<GetRptMDV4CreditSummaryResult>();
+                List<GetRptMDV4CreditHistoryResult> LstGetRptMDV4CreditHistory = _Task_GetRptMDV4CreditHistory != null ? _Task_GetRptMDV4CreditHistory.Result : new List<GetRptMDV4CreditHistoryResult>();
+                List<GetRptMDV4CreditDocLstResult> LstGetRptMDV4CreditDocLst = _Task_GetRptMDV4CreditDocLst != null ? _Task_GetRptMDV4CreditDocLst.Result : new List<GetRptMDV4CreditDocLstResult>();
 
-                List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult> LstGetRptMDV4AgentProgramRecordLst = _Task_GetRptMDV4AgentProgramRecord.Result;
+                List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult> LstGetRptMDV4AgentProgramRecordLst = _Task_GetRptMDV4AgentProgramRecord != null ? _Task_GetRptMDV4AgentProgramRecord.Result : new List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult>();
                 #endregion
 
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start PHOTO");
                 MemoryStream wPhoto = GetPhoto(Convert.ToInt64(pAgentCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
                 MemoryStream wBossPhoto = null;
-                if (!string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn)) {
-                    wBossPhoto = GetPhoto(Convert.ToInt64(LstMDInfo[0].wMDBossCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
+                if (LstMDInfo.Count() > 0) {
+                    if (!string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn)) {
+                        wBossPhoto = GetPhoto(Convert.ToInt64(LstMDInfo[0].wMDBossCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
+                    }
                 }
 
                 Dictionary<string, MemoryStream> UpLvAgentPhoto = new Dictionary<string, MemoryStream>();
+                List<UpLvAgentBossInfoModel> UpLvAgentBossInfo = new List<UpLvAgentBossInfoModel>();
 
                 if (LstUpLvAgentInfo.Count > 0) {
                     for (int i = 0; i < LstUpLvAgentInfo.Count; i++) {
@@ -294,7 +544,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 }
 
+                if (LstUpLvAgentBossInfo.Count > 0) {
+                    for (int i = 0; i < LstUpLvAgentBossInfo.Count; i++) {
+                        UpLvAgentBossInfo.Add(new UpLvAgentBossInfoModel { wUpLvlAgentCodeIn = LstUpLvAgentBossInfo[i].wUpLvlAgentCodeIn, wAgentCodeIn = LstUpLvAgentBossInfo[i].wAgentCodeIn, wPhoto = GetPhoto(Convert.ToInt64(LstUpLvAgentBossInfo[i].wAgentCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1) });
+                    }
 
+                }
                 string _PrintDate = DateTime.Now.ToString(ConstantString.STR_DATEMINUTE);
                 if (LstUsr.Count > 0) _PrintDate = LstUsr.Select(x => x.wCName).FirstOrDefault() + Environment.NewLine + _PrintDate;
                 string _showsub = "";
@@ -307,12 +562,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
                 // 1. 身份 (Default Mandatory) / 客戶背景資料, Sheet: Profile, Profile_Acct_Comp, Profile_Product, Profile_History
-                if (pProfileFlag == "Y") {
+                if (pProfileFlag == "Y" && _IsProfilePermission) {
 
                     // GenSection1(_PrintDate, pUpdBy, pYear, wPhoto, wBossPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstGetAgentPreferenceAndInterestV2);
                     // __excel.Worksheets["Profile"].Name = Lang.global_txtAgentInfo;
 
-                    Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo, LstGetRptMDV4CreditSummary);
+                    Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo, LstGetRptMDV4CreditSummary, LstUpLvAgentBossInfo, UpLvAgentBossInfo);
                     __excel.Worksheets["Profile"].Name = Lang.global_txtAgentInfo;
 
                     /*  Profile_BasicInfo(_PrintDate, pYear, wPhoto, wBossPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow);
@@ -330,7 +585,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 2. 意見/投訴, Sheet: Complaint, Request
                 /*TODO*/
-                if (pRequestFlag == "Y") {
+                if (pRequestFlag == "Y" && _IsRequestPermission) {
                     GenComplaint_Request(_PrintDate, __excel.Worksheets["Complaint"], LsGetRptMDV4UnFinishedComplaint, LsGetRptMDV4UnFinishedComplaintFollow, GetRptMDV4UnFinishedAdviceLst);
                     __excel.Worksheets["Complaint"].Name = $"{Lang.txtComplain}•{Lang.txtComment} • {Lang.txtRequest}";
 
@@ -345,7 +600,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
                 // 3. 業績+博彩項目, Sheet: Achieve, Chart, Remark: NO CHANGE, add % to Chart only
-                if (pPerformanceFlag == "Y") {
+                if (pPerformanceFlag == "Y" && _IsPerformancePermission) {
 
                     //GenSection5(_PrintDate, pYear, DateTime.Now.AddYears(-1).Year.ToString(), _showsub, _region, __excel.Worksheets[3], LstMDDtl, LstMDDtl2);
                     GenSection5_1(_PrintDate, pShowSubLevel, _region, __excel.Worksheets["Achieve"], AllLstMDDtl);
@@ -368,13 +623,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
                 // 4. 入場資訊, Sheet: Place
-                if (pCheckInFlag == "Y") {
+                if (pCheckInFlag == "Y" && _IsCheckInPermission) {
                     CheckInInfo(_PrintDate, pYear, __excel.Worksheets["Place"], LstCheckInInfo, LstLastTran, LstMDInfo);
                     __excel.Worksheets["Place"].Name = Lang.txtCheckInInfo;
                 }
 
                 // 5. 批額 + 批額歷史 + 佣金條件, Sheet: Credit, Credit_History
-                if (pCreditFlag == "Y") {
+                if (pCreditFlag == "Y" && _IsCreditPermission) {
 
                     //GenSection3(_PrintDate, __excel.Worksheets["Credit"], LstMDInfo, LstMDCreditHistory);
 
@@ -386,11 +641,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
                 // 6. 借貸 + 資金分佈 (資金流), Sheet: IOU_CF_IOU, IOU_CF_CashFlow
-                if (pAssetsFlag == "Y") {
+                if (pAssetsFlag == "Y" && _IsAssetsPermission) {
                     CreditControlExtInfo(_PrintDate, pYear, __excel.Worksheets["IOU_CF_IOU_Ext"], LstCreditControlExtSummary);
                     __excel.Worksheets["IOU_CF_IOU_Ext"].Name = Lang.typeCashType_IOU + " • " + Lang.txtDistributionOfAssets;
                     if (LstCreditControlInfo.Count > 0) {
-                        CreditControlInfo(_PrintDate, pYear, __excel.Worksheets["IOU_CF_IOU"], LstCreditControlInfo, LstCreditControlLabel);
+                        CreditControlInfo(_PrintDate, pYear, __excel.Worksheets["IOU_CF_IOU"], LstCreditControlInfo, LstCreditControlLabel, LstCreditControlFreezeAmtInfo);
                         __excel.Worksheets["IOU_CF_IOU"].Name = Lang.txtMarker;
                     }
                     GenSection4(_PrintDate, DateTime.Now.AddMonths(-2), DateTime.Now.AddMonths(-1), DateTime.Now, __excel.Worksheets["IOU_CF_CashFlow"], LstMDAsset, LstAgentFundFlow1, LstAgentFundFlow2, LstAgentFundFlow3, LstAgentFundFlowTotal);
@@ -399,7 +654,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 7. 消費記錄, Sheet: ExpPoint_Exp, ExpPoint_Point
                 /*TODO*/
-                if (pExpensesFlag == "Y") {
+                if (pExpensesFlag == "Y" && _IsExpensesPermission) {
                     GenExpPoint_Exp(_PrintDate, __excel.Worksheets["ExpPoint_Exp"], GetAgentExpensesLst, GetRptMDV4ExpCatRankLst, GetRptMDV4ExpRecordLst);
                     __excel.Worksheets["ExpPoint_Exp"].Name = Lang.txtExpenseRecord;
 
@@ -409,7 +664,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 8. 接觸 + 禮遇, Sheet: Contect, Gift, Remark: 可禮遇金額已有Coding, 在function GenSection2
                 /*TODO*/
-                if (pProvideServiceFlag == "Y") {
+                if (pProvideServiceFlag == "Y" && _IsProvideServicePermission) {
                     GenContact(_PrintDate, __excel.Worksheets["Contect"], LsGetRptMDV4Contact);
                     __excel.Worksheets["Contect"].Name = Lang.txtContect;
                     GenGift(_PrintDate, __excel.Worksheets["Gift"], LsGetRptMDV4Gift);
@@ -418,7 +673,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 9. 活動(海外團 + 節目 ) + 喜好, Sheet: Act_Int_Activity, Act_Int_Interest_Agent, Act_Int_Interest_Boss, Remark: 喜好已有Coding, 在function GenSection1
                 /*TODO*/
-                if (pPreferenceFlag == "Y") {
+                if (pPreferenceFlag == "Y" && _IsPreferencePermission) {
                     GenActivity(_PrintDate, __excel.Worksheets["Act_Int_Activity"], LsGetRptMDV4CorpEvent, LsGetRptMDV4ForeignTour);
                     __excel.Worksheets["Act_Int_Activity"].Name = Lang.txtAbroad + " • " + Lang.wProgramme;
                     GenActInterestAgent(_PrintDate, __excel.Worksheets["Act_Int_Interest_Agent"], LstGetAgentPreferenceAndInterestV2);
@@ -427,7 +682,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 10. 忠誠度評級, Sheet: LoyaltyRating
                 /*TODO*/
-                if (pLoyaltyRatingFlag == "Y") {
+                if (pLoyaltyRatingFlag == "Y" && _IsLoyaltyRatingPermission) {
                     //  Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo);
 
                     GenLoyaltyRating(_PrintDate, pYear, __excel.Worksheets["LoyaltyRating"], LstMDInfo, LstProfileHistory);
@@ -436,12 +691,26 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 11. 參加PROGRAM記錄, Sheet: ProgramRollingRecord
                 /*TODO*/
-                if (pPerformanceFlag == "Y") {
+                if (pProgramRollingRecordFlag == "Y" && _IsProgramRollingPermission) {
                     //  Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo);
 
                     GenAgentProgramRolling(_PrintDate, pYear, __excel.Worksheets["ProgramRollingRecord"], LstGetRptMDV4AgentProgramRecordLst);
                     __excel.Worksheets["ProgramRollingRecord"].Name = Lang.txtAgentProgramRecord;
                 }
+
+
+                //12.客戶貢獻度報告
+                if (pContribution == "Y") {
+
+                    //SetArchieveChart_Contribution(__excel.Worksheets["Contribution"]);
+
+                    GenSectionContributionInfo(_PrintDate, __excel.Worksheets["Contribution"]);
+                    __excel.Worksheets["Contribution"].Name = Lang.RollSourceType_CREDIT;
+
+
+                    //SetArchieveChart_Contribution(__excel.Worksheets["Contribution"]);
+                }
+
 
                 SheetHeaderFooter headerFooter = new SheetHeaderFooter();
 
@@ -697,6 +966,16 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         }
 
         private string FormatCreditInfoAmt(decimal pTTlValue, decimal pOwnValue, string format = ConstantString.STR_AMT_FORMAT_PART_NOPOINT) {
+            string ttl;
+            string own;
+
+            ttl = pTTlValue != 0 ? (pTTlValue / 10000).ToString(format) : "0";
+            own = pOwnValue != 0 ? "(" + (pOwnValue / 10000).ToString(format) + ")" : "(0)";
+
+            return ttl + own;
+        }
+
+        private string FormatCreditInfoFormatTwo(decimal pTTlValue, decimal pOwnValue, string format = ConstantString.STR_AMT_FORMAT_TWO) {
             string ttl;
             string own;
 
@@ -1076,7 +1355,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_LocHistory, _chart2_LocHistory), ImageFormat.Png), PositioningMode.FreeFloating,
-              new AnchorCell(ws.Columns["B"], ws.Rows[8], 300000, 0), 350, 350,
+               new AnchorCell(ws.Columns["B"], ws.Rows[8], 300000, 0), 350, 350,
               ExcelPictureFormat.Png);
 
             #endregion
@@ -1165,7 +1444,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_ProHistory, _chart2_ProHistory), ImageFormat.Png), PositioningMode.FreeFloating,
-                 new AnchorCell(ws.Columns["B"], ws.Rows[51], 300000, 0), 350, 350,
+                  new AnchorCell(ws.Columns["B"], ws.Rows[51], 300000, 0), 350, 350,
                   ExcelPictureFormat.Png);
             #endregion
 
@@ -1212,6 +1491,59 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                ExcelPictureFormat.Png);
             #endregion
 
+        }
+
+
+        private void SetArchieveChart_Contribution(ExcelWorksheet ws) {
+
+
+
+            #region 
+            List<ChartSeriesModel> _chart_Contribution = new List<ChartSeriesModel>();
+
+            //客戶貢獻度報告
+            decimal _LocHisTotal = 198;
+            List<ContributionModel> _contributionList = new List<ContributionModel>();
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_SpecialAppropriation", Amt = 12 });
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_AccountIncome", Amt = 460 });
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_Courtesy", Amt = 10 });
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_OtherArrears", Amt = 320 });
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_GroupRevenue", Amt = 540 });
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_Winloss", Amt = 460 });
+
+
+            decimal _amtTotal = 1802;
+
+            foreach (var item in _contributionList) {
+
+                decimal _pointValue = item.Amt;
+
+                decimal _Percent = _amtTotal == 0 ? 0 : _pointValue / _amtTotal;
+
+                _chart_Contribution.Add(new ChartSeriesModel {
+
+                    wColor = GetChartPieColor(item.ContributionType),
+                    wTitle = item.ContributionType,
+                    wPoint = _amtTotal == 0 ? 50 : _pointValue
+                });
+
+                // SetAchieveValue(item.ContributionType, _pointValue, _Percent, ws);
+            }
+
+
+            //ws.Pictures.Add(GetChartImage(GetDoughnutChart_Contribution(_chart_Contribution), ImageFormat.Png), PositioningMode.FreeFloating,
+            //   new AnchorCell(ws.Columns["M"], ws.Rows[105], 300000, 0), 500, 800,
+            //  ExcelPictureFormat.Png);
+
+            ws.Pictures.Add(GetChartImage(GetDoughnutChart_Contribution(_chart_Contribution), ImageFormat.Png), ExcelPictureFormat.Jpeg, new AnchorCell(ws.Columns["M"], ws.Rows[105],
+                0, 0, LengthUnit.Pixel), 600, 600, LengthUnit.Pixel);
+
+            #endregion
+        }
+
+        public class ContributionModel {
+            public decimal Amt;
+            public string ContributionType;
         }
 
         private Color GetChartPieColor(string pCode) {
@@ -1334,6 +1666,24 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     break;
                 case "Product_Rolling_TelCNY":
                     _color = Color.FromArgb(216, 199, 152);
+                    break;
+                case "● 特批收益":
+                    _color = Color.FromArgb(208, 2, 27);
+                    break;
+                case "● 戶口收益":
+                    _color = Color.FromArgb(18, 100, 193);
+                    break;
+                case "● 禮遇":
+                    _color = Color.FromArgb(245, 166, 35);
+                    break;
+                case "● 其他拖欠/虧損":
+                    _color = Color.FromArgb(53, 179, 194);
+                    break;
+                case "● 集團收益":
+                    _color = Color.FromArgb(114, 102, 186);
+                    break;
+                case "● 上下數":
+                    _color = Color.FromArgb(110, 185, 29);
                     break;
 
 
@@ -1667,12 +2017,31 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["M73"].Value = _amount;
                     break;
 
-
-
+                case "Contribution_SpecialAppropriation":
+                    ws.Cells["G79"].Value = _percent;
+                    ws.Cells["H79"].Value = _amount;
+                    break;
+                case "Contribution_AccountIncome":
+                    ws.Cells["G80"].Value = _percent;
+                    ws.Cells["H80"].Value = _amount;
+                    break;
+                case "Contributon_Courtesy":
+                    ws.Cells["G81"].Value = _percent;
+                    ws.Cells["H81"].Value = _amount;
+                    break;
+                case "Contribution_OtherArrears":
+                    ws.Cells["L71"].Value = _percent;
+                    ws.Cells["M71"].Value = _amount;
+                    break;
+                case "Contribution_GroupRevenue":
+                    ws.Cells["L72"].Value = _percent;
+                    ws.Cells["M72"].Value = _amount;
+                    break;
+                case "Contribution_Winloss":
+                    ws.Cells["L73"].Value = _percent;
+                    ws.Cells["M73"].Value = _amount;
+                    break;
             }
-
-
-
         }
 
         private ChartControl GetDoughnutChart(List<ChartSeriesModel> pSeries1, List<ChartSeriesModel> pSeries2) {
@@ -1736,6 +2105,197 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             return NestedDoughnutChart;
         }
 
+
+        private ChartControl GetDoughnutChart_Contribution(List<ChartSeriesModel> pSeries1) {
+            ChartControl NestedDoughnutChart = new ChartControl();
+
+            // Create a first nested doughnut series.
+            Series series1 = new Series("Series1", DevExpress.XtraCharts.ViewType.NestedDoughnut);
+
+            // Populate the series with points.
+            foreach (var item in pSeries1) {
+                var _Series1item = new SeriesPoint(item.wTitle, item.wPoint);
+                _Series1item.Color = item.wColor;
+                series1.Points.Add(_Series1item);
+            }
+
+
+            // Add the first series to the chart.
+            NestedDoughnutChart.Series.Add(series1);
+            NestedDoughnutChart.BackColor = Color.Transparent;
+            NestedDoughnutChart.BorderOptions.Color = Color.Transparent;
+            NestedDoughnutChart.Width = 700;
+            NestedDoughnutChart.Height = 700;
+
+            // Specify the hole radius percentage and inner indent of the nested doughnut.
+            ((NestedDoughnutSeriesView)series1.View).InnerIndent = 5;
+            ((NestedDoughnutSeriesView)series1.View).HoleRadiusPercent = 0;
+            ((NestedDoughnutSeriesView)series1.View).Weight = 4;
+
+            // Specify the legend text pattern for the first series.
+            series1.LegendTextPattern = "{A}";
+            series1.ShowInLegend = false;
+            // Hide a legend for the second series.
+
+            // Enable a tooltip and specify the tooltip point pattern for series. 
+            NestedDoughnutChart.ToolTipEnabled = DefaultBoolean.False;
+            series1.ToolTipPointPattern = "{S}:{VP:##.##%}";
+
+            // Hide series labels.
+            series1.LabelsVisibility = DefaultBoolean.True;
+            series1.Label.MaxWidth = 100;
+            series1.Label.Font = new Font(series1.Label.Font.FontFamily, 15);
+
+
+
+
+            series1.Label.TextPattern = "{A}: {VP:P0}";
+
+            // Specify how series points are sorted.
+            series1.SeriesPointsSorting = SortingMode.Ascending;
+            series1.SeriesPointsSortingKey = SeriesPointKey.Argument;
+
+            // Specify the behavior of series labels.
+            ((DoughnutSeriesLabel)series1.Label).Position = PieSeriesLabelPosition.TwoColumns;
+            ((DoughnutSeriesLabel)series1.Label).ResolveOverlappingMode = ResolveOverlappingMode.Default;
+            ((DoughnutSeriesLabel)series1.Label).ResolveOverlappingMinIndent = 5;
+
+
+            // Access the diagram's options.
+            ((SimpleDiagram)NestedDoughnutChart.Diagram).Dimension = 2;
+            NestedDoughnutChart.Legend.Visibility = DevExpress.Utils.DefaultBoolean.False;
+
+            return NestedDoughnutChart;
+        }
+
+        private ChartControl GetBarChart_Contribution() {
+            ChartControl chartControl1 = new ChartControl();
+
+            chartControl1.BackColor = Color.Transparent;
+            chartControl1.BorderOptions.Color = Color.Transparent;
+            chartControl1.Width = 1000;
+            chartControl1.Height = 1000;
+
+
+            Series series1 = new Series("Series 1", DevExpress.XtraCharts.ViewType.Bar);
+            series1.Points.Add(new SeriesPoint("5年", 0.39));
+            series1.Points.Add(new SeriesPoint("3年", 0.31));
+            series1.Points.Add(new SeriesPoint("1年", 0.12));
+            series1.Points.Add(new SeriesPoint("6個月", -0.01));
+            series1.Points.Add(new SeriesPoint("3個月", -0.02));
+            series1.Points.Add(new SeriesPoint("1個月", 0.06));
+            series1.Points.Add(new SeriesPoint("年初至今", 0.08));
+
+            chartControl1.Series.AddRange(new Series[] { series1 });
+
+            chartControl1.Series[0].LabelsVisibility = DevExpress.Utils.DefaultBoolean.True;
+            BarSeriesLabel seriesLabel = chartControl1.Series[0].Label as BarSeriesLabel;
+            seriesLabel.Border.Color = Color.White;
+            seriesLabel.Position = BarSeriesLabelPosition.Top;
+            seriesLabel.TextOrientation = TextOrientation.Horizontal;
+            seriesLabel.TextPattern = "{V:p0}";
+            series1.ShowInLegend = false;
+
+            AxisY axisY = ((XYDiagram)chartControl1.Diagram).AxisY;
+            axisY.Label.NumericOptions.Format = NumericFormat.Percent;
+            axisY.Label.TextPattern = "{V:p0}";
+
+            chartControl1.CustomDrawSeriesPoint += chartControl1_CustomDrawSeriesPoint;
+            ((XYDiagram)chartControl1.Diagram).AxisX.GridSpacingAuto = false;
+            ((XYDiagram)chartControl1.Diagram).AxisX.GridSpacing = 1.0;
+
+            return chartControl1;
+        }
+
+        private void chartControl1_CustomDrawSeriesPoint(object sender, CustomDrawSeriesPointEventArgs e) {
+            // These changes will be applied to Bar Series only.
+            BarDrawOptions drawOptions = e.SeriesDrawOptions as BarDrawOptions;
+            if (drawOptions == null)
+                return;
+
+            // Get the fill options for the series point.
+            drawOptions.FillStyle.FillMode = FillMode.Gradient;
+            RectangleGradientFillOptions options =
+            drawOptions.FillStyle.Options as RectangleGradientFillOptions;
+            if (options == null)
+                return;
+
+            // Get the value at the current series point.
+            double val = e.SeriesPoint[0];
+
+            // If the value is less than 2.5, then fill the bar with green colors.
+            if (val > 0) {
+                options.Color2 = Color.FromArgb(154, 196, 84);
+                drawOptions.Color = Color.FromArgb(81, 137, 3);
+                drawOptions.Border.Color = Color.FromArgb(100, 39, 91, 1);
+            }
+            // ... if the value is less than 5.5, then fill the bar with yellow colors.
+            else if (val < 0) {
+                options.Color2 = Color.FromArgb(254, 233, 124);
+                drawOptions.Color = Color.FromArgb(249, 170, 15);
+                drawOptions.Border.Color = Color.FromArgb(60, 165, 73, 5);
+            }
+            // ... if the value is greater, then fill the bar with red colors.
+            else {
+                options.Color2 = Color.FromArgb(242, 143, 112);
+                drawOptions.Color = Color.FromArgb(199, 57, 12);
+                drawOptions.Border.Color = Color.FromArgb(100, 155, 26, 0);
+            }
+        }
+
+
+        private ChartControl GetHistogramChart_Contribution(List<ChartSeriesModel> pSeries1) {
+
+            ChartControl HistogramChart = new ChartControl();
+
+            Series series1 = new Series("Series 1", DevExpress.XtraCharts.ViewType.Bar);
+            series1.Points.Add(new SeriesPoint("5年", 0.5));
+            series1.Points.Add(new SeriesPoint("3年", 0.31));
+            series1.Points.Add(new SeriesPoint("1年", 0.12));
+            series1.Points.Add(new SeriesPoint("6個月", -0.01));
+            series1.Points.Add(new SeriesPoint("3個月", -0.02));
+            series1.Points.Add(new SeriesPoint("1個月", 0.06));
+            series1.Points.Add(new SeriesPoint("年初至今", 0.08));
+            HistogramChart.Series.AddRange(new Series[] { series1 });
+            HistogramChart.Series[0].LabelsVisibility = DevExpress.Utils.DefaultBoolean.True;
+            BarSeriesLabel seriesLabel = HistogramChart.Series[0].Label as BarSeriesLabel;
+            //seriesLabel.BackColor = Color.White;
+            seriesLabel.Border.Color = Color.White;
+            //seriesLabel.Font = new Font("Tahoma", 10, FontStyle.Regular);
+            seriesLabel.Position = BarSeriesLabelPosition.Top;
+            seriesLabel.TextOrientation = TextOrientation.Horizontal;
+            seriesLabel.TextPattern = "{V:F1}";
+            //seriesLabel.TextPattern = (Convert.ToDecimal("{V:F1}") * 100).ToString() + "%";
+
+
+            AxisY axisY = ((XYDiagram)HistogramChart.Diagram).AxisY;
+            axisY.Label.NumericOptions.Format = NumericFormat.Percent;
+            axisY.Label.NumericOptions.Precision = 0;
+
+            return HistogramChart;
+        }
+
+        private ChartControl GetDoughnutChart2() {
+            ChartControl NestedDoughnutChart = new ChartControl();
+            double[] data1 = new double[360];
+            double[] data2 = new double[360];
+            double[] data3 = new double[360];
+            for (int i = 0; i < 360; i++) {
+                data1[i] = Math.Sin(i * 2 * Math.PI / 360);
+                data2[i] = Math.Cos(i * 2 * Math.PI / 360);
+                data3[i] = data1[i] + data2[i];
+            }
+
+            for (int i = 0; i < 360; i++) {
+                NestedDoughnutChart.Series[0].Points.AddPoint(i, data1[i]);
+                NestedDoughnutChart.Series[1].Points.AddPoint(i, data2[i]);
+                NestedDoughnutChart.Series[2].Points.AddPoint(i, data3[i]);
+            }
+
+
+            return NestedDoughnutChart;
+        }
+
         private void SaveChartImageToFile(ChartControl chart, ImageFormat format, String fileName) {
             // Create an image in the specified format from the chart
             // and save it to the specified path.
@@ -1752,6 +2312,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             // Return the image.
             return image;
         }
+
+
+
 
         private void AddCheckBoxImg(ExcelWorksheet pWS, bool isChecked, int col, int row) {
 
@@ -6632,7 +7195,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             Color _GridSubHdrTextColor = Color.FromArgb(43, 43, 43);
             Color _TitleTextColor = Color.FromArgb(35, 157, 136);
             Color _ValueTextColor = Color.FromArgb(87, 87, 87);
-
+            Color _GridHeaderColor2 = Color.FromArgb(255, 255, 203);
+            Color _ValueTextColor_Red = Color.FromArgb(255, 0, 0);
             _ws.Columns[0].Width = 500;
             _ws.Columns[1].Width = 5500;
             _ws.Columns[2].Width = 3500;
@@ -6668,11 +7232,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCreditAmtInfo;
             _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtAcc + Lang.txtWithDownLv + "(" + Lang.txtAcc + ")";
+            _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtAmtExculdeFreezeAmt;
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
                550, HorizontalAlignmentStyle.Left, false, "", false, 1, 1, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
-               400, HorizontalAlignmentStyle.Left, false, "", true, 2, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+               400, HorizontalAlignmentStyle.Left, false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "F", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", true, 5, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             _ws.Cells["L" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM + "  ";
             //FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
             //   400, HorizontalAlignmentStyle.Left);
@@ -6790,7 +7357,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.global_txtCreditAmtU;
-            _ws.Cells["C" + (CurrRow + 1)].Value = ((LstCreditSummary[0].wCreditCapitalAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["C" + (CurrRow + 1)].Value = ((LstCreditSummary[0].wCreditCapitalAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " " + (LstCreditSummary[0].wURemark.Contains("PAUSE") ? Lang.wURemarkOptPause : "");
+
             _ws.Cells["F" + (CurrRow + 1)].Value = FormatCreditInfoAmt(LstCreditSummary[0].wTTLOutstanding_CIO_N ?? 0, LstCreditSummary[0].wOutstanding_CIO_N ?? 0);
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatCreditInfoAmt(LstCreditSummary[0].wTTLOutstanding_CIO_OD ?? 0, LstCreditSummary[0].wOutstanding_CIO_OD ?? 0);
             _ws.Cells["L" + (CurrRow + 1)].Value = LstCreditSummary[0].wMaxDayPassed_CIO ?? 0;
@@ -6808,6 +7376,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
              false, "", true, 8, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
             FormatFreeStyle(_ws, "L", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
              false, "", true, 11, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            if (LstCreditSummary[0].wURemark.Contains("PAUSE")) {
+                var _startIndex = (((LstCreditSummary[0].wCreditCapitalAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " ").Length;
+                var _length = (((LstCreditSummary[0].wCreditCapitalAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + " " + (LstCreditSummary[0].wURemark.Contains("PAUSE") ? Lang.wURemarkOptPause : "")).ToString().Length;
+                _ws.Cells["C" + (CurrRow + 1)].GetCharacters(_startIndex - 1, _length - 1).Font.Color = _ValueTextColor_Red;
+            }
+
             _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
 
             CurrRow++;
@@ -6866,7 +7440,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             //FormatFreeStyle(_ws, "D", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
             // false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
             FormatFreeStyle(_ws, "C", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-       false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
 
             FormatFreeStyle(_ws, "F", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
              false, "", true, 5, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
@@ -6955,6 +7529,28 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                        */
             FormatFreeStyle(_ws, "C", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
            false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+
+            FormatFreeStyle(_ws, "F", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+             false, "", true, 5, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+             false, "", true, 8, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "L", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+             false, "", true, 11, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            //凍結 本戶連下線(本戶)
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtFreezeOwnWithDownLine;
+            _ws.Cells["F" + (CurrRow + 1)].Value = FormatCreditInfoAmt(LstCreditSummary[0].wTTLFreezeAmt ?? 0, LstCreditSummary[0].wFreezeAmt ?? 0);
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            //FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor2, _ValueTextColor, _ValueTextColor_Red, 500, HorizontalAlignmentStyle.Left,
+            // false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+                false, "", true, 1, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+
+            // FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor2, _ValueTextColor, _ValueTextColor_Red, 500, HorizontalAlignmentStyle.Center,
+            //false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
 
             FormatFreeStyle(_ws, "F", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
              false, "", true, 5, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
@@ -8143,7 +8739,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         private void Profile_All(string pPrintDate, string pYear, MemoryStream wPhoto, MemoryStream wBossPhoto, Dictionary<string, MemoryStream> UpLvAgentPhoto, ExcelWorksheet _ws, List<GetRptMDV5WinLossInfoResult> LstMDInfo,
     List<GetRptMDV4LabelResult> LstAgentLabel, List<GetRptMDAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow, List<GetRptMDV5EAgentMDCompInfoResult> LstProfleAcctCompInfo
-    , List<GetRptMDV4GamingProductResult> LstGamingProduct, List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo, List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory, List<GetRptMDV5UpLvAgentInfoResult> LstUpLvAgentInfo, List<GetRptMDV4CreditSummaryResult> LstCreditSummary) {
+    , List<GetRptMDV4GamingProductResult> LstGamingProduct, List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo, List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory, List<GetRptMDV5UpLvAgentInfoResult> LstUpLvAgentInfo, List<GetRptMDV4CreditSummaryResult> LstCreditSummary,
+     List<GetRptMDV5UpLvAgentBossInfoResult> LstUpLvAgentBossInfo, List<UpLvAgentBossInfoModel> UpLvAgentBossPhoto
+            ) {
             int CurrRow = 0;
             Color _TitleBackColor = Color.FromArgb(249, 249, 249);
             Color _SubTitleColor = Color.FromArgb(204, 204, 204);
@@ -8160,11 +8758,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             Color _GridHeaderColor_Entertainment = Color.FromArgb(97, 199, 213);
             Color _GridHeaderColor_Personal = Color.FromArgb(228, 147, 148);
 
+            Color _GridHeaderColorBackground_UplvlAgent = Color.FromArgb(123, 123, 123);
+            Color _GridHeaderColorText_UplvlAgent = Color.FromArgb(255, 255, 255);
+
             int _MainTitle_RowHeight = 1425;
             int _SubMainTitle_RowHeight = 500;
             int _SubTitle_RowHeight = 500;
             int _Item_RowHeight = 500;
-            int pageMaxRowHeight = 26300;
+            int pageMaxRowHeight = 25000;
 
 
             _ws.Columns[0].Width = 654;
@@ -8733,8 +9334,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                     _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
 
-                    FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
-                    550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+                    if (i % 2 != 0) {
+                        FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
+                        550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+                    } else {
+                        FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColorBackground_UplvlAgent, _GridHeaderColorBackground_UplvlAgent, _GridHeaderColorText_UplvlAgent,
+                        550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+                    }
 
                     CurrRow += 2;
 
@@ -8834,6 +9440,139 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
                     CurrRow += 2;
+
+                    //UpLvlAgentBossInfo
+                    var _lstUpLvAgentBossInfo = LstUpLvAgentBossInfo.Where(q => q.wUpLvlAgentCodeIn == LstUpLvAgentInfo[i].wAgentCodeIn).ToList();
+                    var _upLvAgentBossPhotoList = UpLvAgentBossPhoto.Where(x => x.wUpLvlAgentCodeIn == LstUpLvAgentInfo[i].wAgentCodeIn).ToList();
+                    if (_lstUpLvAgentBossInfo?.Count > 0) {
+                        //for (int j = 0; j < _lstUpLvAgentBossInfo.Count; j++) {
+
+                        if (currentRowHeight + 7875 > pageMaxRowHeight) {
+
+                            _ws.HorizontalPageBreaks.Add(CurrRow);
+                            currentRowHeight = 1575 + 7875;
+
+                        } else {
+                            currentRowHeight += 7875;
+                        }
+
+                        var _imageUpLevelAgentBoss = new BitmapImage();
+
+                        double imageAgentBossSizeRate = 0;
+                        double imageAgentBossResizeWidth = 0;
+                        double imageAgentBossResizeHeight = 0;
+
+
+                        int agentPhotoBossSectionWidth = 480;
+
+
+                        if (_upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[0].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault() != null) {
+                            _imageUpLevelAgentBoss.BeginInit();
+                            _imageUpLevelAgentBoss.StreamSource = _upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[0].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault();
+                            _imageUpLevelAgentBoss.EndInit();
+
+                            if (_imageUpLevelAgentBoss.Width > _imageUpLevelAgentBoss.Height)
+                                imageAgentBossSizeRate = __agentPhotoMaxWidth / _imageUpLevelAgentBoss.Width;
+                            else
+                                imageAgentBossSizeRate = __agentPhotoMaxHeight / _imageUpLevelAgentBoss.Height;
+
+                            imageAgentBossResizeWidth = _imageUpLevelAgentBoss.Width * imageAgentBossSizeRate;
+                            imageAgentBossResizeHeight = _imageUpLevelAgentBoss.Height * imageAgentBossSizeRate;
+
+
+                        }
+
+                        double ImageBossWidth = 0;
+                        double ImageBossHeight = 0;
+
+
+
+
+                        _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == _lstUpLvAgentBossInfo[0].wAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
+
+                        if (i % 2 != 0) {
+                            FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
+                            550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+                        } else {
+                            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColorBackground_UplvlAgent, _GridHeaderColorBackground_UplvlAgent, _GridHeaderColorText_UplvlAgent,
+                            550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+                        }
+
+                        CurrRow += 2;
+
+                        if (_upLvAgentBossPhotoList.Where(x => x.wAgentCodeIn == _lstUpLvAgentBossInfo[0].wAgentCodeIn).Select(x => x.wPhoto).FirstOrDefault() != null) {
+                            MemoryStream _imageMemBoss = CropImage(_imageUpLevelAgentBoss, imageAgentBossResizeHeight, imageAgentBossResizeWidth, ref ImageBossHeight, ref ImageBossWidth);
+
+                            _ws.Pictures.Add(_imageMemBoss, ExcelPictureFormat.Jpeg, new AnchorCell(_ws.Columns["AH"], _ws.Rows[CurrRow], (agentPhotoSectionWidth - ImageBossWidth) / 2, 0, LengthUnit.Pixel), ImageBossWidth, ImageBossHeight, LengthUnit.Pixel);
+
+                        }
+
+
+                        string _upLvAgentBossNickName = string.IsNullOrEmpty(_lstUpLvAgentBossInfo[0].wNickName) ? "" : " (" + _lstUpLvAgentBossInfo[0].wNickName + ")";
+
+                        _ws.Cells["B" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wCName.ToString() + _upLvAgentBossNickName;
+                        FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left,
+                        false, "", true, 1, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+
+
+                        CurrRow += 2;
+                        _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtRegionTitle + Environment.NewLine + "(" + Lang.txtNationText + "/" + Lang.txtProvince_County_City + ")";
+                        _ws.Cells["J" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wProvince;
+                        FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 17, true);
+                        _ws.Cells["B" + (CurrRow + 1)].Style.WrapText = true;
+
+
+                        _ws.Cells["U" + (CurrRow + 1)].Value = Lang.wGender;
+                        _ws.Cells["AA" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wSex == 'M' ? Lang.txtSexOptM : Lang.txtSexOptF;
+                        FormatFreeStyle(_ws, "U", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 20, 24, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
+
+                        CurrRow += 2;
+
+                        _ws.Cells["B" + (CurrRow + 1)].Value = Lang.global_txtBirthDay;
+                        _ws.Cells["J" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wBirthDate == null ? "" : _lstUpLvAgentBossInfo[0].wBirthDate.GetValueOrDefault().ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                        FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "J", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 9, 17);
+
+                        _ws.Cells["U" + (CurrRow + 1)].Value = Lang.txtAge;
+                        _ws.Cells["AA" + (CurrRow + 1)].Value = _lstUpLvAgentBossInfo[0].wAge.ToString();
+                        FormatFreeStyle(_ws, "U", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 450, HorizontalAlignmentStyle.Right, false, "", true, 20, 24, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                        FormatFreeStyle(_ws, "AA", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 26, 31);
+                        CurrRow += 2;
+                        CurrRow += 30;
+                        //_ws.HorizontalPageBreaks.Add(CurrRow);
+                        //}
+                    } else {
+                        CurrRow++;
+                        if (currentRowHeight + 3000 > pageMaxRowHeight) {
+
+                            _ws.HorizontalPageBreaks.Add(CurrRow);
+                            currentRowHeight = 1575 + 3000;
+
+                        } else {
+                            currentRowHeight += 3000;
+                        }
+
+                        _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
+
+                        if (i % 2 != 0) {
+                            FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
+                            550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+                        } else {
+                            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColorBackground_UplvlAgent, _GridHeaderColorBackground_UplvlAgent, _GridHeaderColorText_UplvlAgent,
+                            550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+                        }
+
+
+                        CurrRow += 1;
+                        _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtNoRelativeData;
+                        FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
+                        FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 1, 51, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
+
+                        CurrRow++;
+                    }
+                    //End of UpLvlAgentBossInfo
                 }
 
             } else {
@@ -8873,17 +9612,16 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             #endregion
 
 
-            if (currentRowHeight + 8330 > pageMaxRowHeight) {
+            if (currentRowHeight + 9330 > pageMaxRowHeight) {
                 /* check Row Height  
                  * Section 博彩產品   8330
                  */
                 _ws.HorizontalPageBreaks.Add(CurrRow);
-                currentRowHeight = 1575 + 8330;
+                currentRowHeight = 1575 + 9330;
 
             } else {
-                currentRowHeight += 8330;
+                currentRowHeight += 9330;
             }
-
 
             // 博彩產品
             #region 博彩產品
@@ -9919,6 +10657,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
             */
 
+        }
+
+        public class UpLvAgentBossInfoModel {
+            public string wUpLvlAgentCodeIn { get; set; }
+            public string wAgentCodeIn { get; set; }
+            public MemoryStream wPhoto { get; set; }
         }
 
         private void Profile_All_bak(string pPrintDate, string pYear, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws, List<GetRptMDV4WinLossInfoResult> LstMDInfo,
@@ -14048,7 +14792,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
 
-        private void CreditControlInfo(string pPrintDate, string pYear, ExcelWorksheet _ws, List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo, List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel) {
+        private void CreditControlInfo(string pPrintDate, string pYear, ExcelWorksheet _ws, List<GetRptMDV4CreditControlContactResult> LstCreditControlInfo, List<GetRptMDV4CreditControlContactLabelResult> LstCreditControlLabel, List<GetRptMDV4AgentFreezeAmtResult> LstCreditControlFreezeAmtInfo) {
             int CurrRow = 0;
             int _MainTitle_RowHeight = 1425;
 
@@ -14062,6 +14806,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             Color _TitleTextColor = Color.FromArgb(255, 255, 255);
             Color _ValueTextColor = Color.FromArgb(87, 87, 87);
+            Color _ValueTextColor_Red = Color.FromArgb(255, 0, 0);
 
             Color _ItemBackColor = Color.FromArgb(255, 255, 255);
             Color _ItemTextColor = Color.FromArgb(175, 160, 119);
@@ -14087,11 +14832,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[7].Width = 686 + 104;           //H
             _ws.Columns[8].Width = 686 + 104;           //I
             _ws.Columns[9].Width = 1801 + 104;          //J
-            _ws.Columns[10].Width = 4974 + 104;         //K
-            _ws.Columns[11].Width = 686 + 104;          //L
+            _ws.Columns[10].Width = 4974 + 104;          //K  4974 + 104
+            _ws.Columns[11].Width = 686 + 104;         //L
             _ws.Columns[12].Width = 2229 + 104;         //M
             _ws.Columns[13].Width = 2731 + 104;         //N
-            _ws.Columns[14].Width = 3186 + 104;          //O
+            _ws.Columns[14].Width = 3186 + 104;         //O
             _ws.Columns[15].Width = 4802 + 104;         //P
             _ws.Columns[16].Width = 2915 + 104;         //Q
             _ws.Columns[17].Width = 343 + 104;          //R
@@ -14120,7 +14865,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             */
             //pUpdBy = "testtest";
 
-            _ws.Cells["F1"].Value = Lang.txtAssetsRecord + " • " + Lang.txtCashFlow; ;
+            _ws.Cells["F1"].Value = Lang.txtAssetsRecord + " • " + Lang.txtCashFlow;
             _ws.Cells["T1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 640, HorizontalAlignmentStyle.Center,
              true, "J", false, 0, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
@@ -14140,11 +14885,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             // CurrRow++;
 
-            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtSituation;
-
+            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtClientSituation + ":";
+            _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtMarker_MaxCreditDay_Overdue;
             //FormatFreeStyle(_ws, "A", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 400, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "B", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-            FormatFreeStyle(_ws, "C", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 2, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+            FormatFreeStyle(_ws, "C", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 550, HorizontalAlignmentStyle.Left, false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+            FormatFreeStyle(_ws, "E", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 350, HorizontalAlignmentStyle.Left, false, "", true, 4, 17, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "S", CurrRow, _SubMainTitleColor, _SubMainTitleColor, _SubMainTextColor, 550, HorizontalAlignmentStyle.Right, false, "", true, 18, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             _ws.Cells["A" + (CurrRow + 1)].Row.Height = _MainTitle_RowHeight;
 
@@ -14153,40 +14899,76 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
 
-            if (LstCreditControlInfo.Count > 0) {
+            if (LstCreditControlInfo.Count > 0 && LstCreditControlFreezeAmtInfo.Count() > 0) {
                 GetRptMDV4CreditControlContactResult _rc = LstCreditControlInfo.FirstOrDefault();
+                GetRptMDV4AgentFreezeAmtResult _rcFreezeAmt = LstCreditControlFreezeAmtInfo.FirstOrDefault();
+                var _daysPass = 0;
+                if ((_rc.wAgent_DayPassed ?? 0) > (_rc.wUpLvlAgent_DayPassed ?? 0)) {
+                    _daysPass = (_rc.wAgent_DayPassed ?? 0);
+                } else {
+                    _daysPass = (_rc.wUpLvlAgent_DayPassed ?? 0);
+                }
 
-
-                //總過期欠款
+                //借貸 
                 CurrRow++;
-                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.wTotalOverdue;
-                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wOverdueHKD ?? 0) - (decimal)(_rc.wFreezeAmtHKD_OD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
-                _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtMarker;
-                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wAmountHKD - (decimal)(_rc.wFreezeAmtHKD_OD ?? 0) - (decimal)(_rc.wFreezeAmtHKD_N ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtMarker;
+                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wAmountHKD - (decimal)(_rc.wFreezeAmtHKD ?? 0) - (decimal)(_rc.wUplvAgentSumFreezeAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtClientWithFreeze;
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rcFreezeAmt.wFreezedAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wDayPassedUPlvl > _rcFreezeAmt.wDayPassedSelf ? _rcFreezeAmt.wDayPassedUPlvl : _rcFreezeAmt.wDayPassedSelf) + " " + Lang.txtday;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 10, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "N", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 13, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height += 500;
 
-                //最長天數
+
+                //過期
                 CurrRow++;
-                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtMaxCreditDay;
+                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtTtlExpireOutstanding;
+                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wOverdueHKD ?? 0) - (decimal)(_rc.wFreezeAmtHKD_OD ?? 0) - (decimal)(_rc.wUplvAgentSumFreezeAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                _ws.Cells["L" + (CurrRow + 1)].Value = "    " + Lang.txtFreezeByClient;
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rcFreezeAmt.wFreezedAmtHKDSelf ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wDayPassedSelf) + " " + Lang.txtday;
+                FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 10, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.Single, ExcelFont.NormalWeight);
+                FormatFreeStyle(_ws, "N", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 13, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                _ws.Cells["K" + (CurrRow + 1)].GetCharacters(0, 3).Font.UnderlineStyle = UnderlineStyle.None;
+                _ws.Cells["A" + (CurrRow + 1)].Row.Height += 500;
+
+                //罰息
+                CurrRow++;
+                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtPenalty;
+                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wIOUPenaltyHKD, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                _ws.Cells["K" + (CurrRow + 1)].Value = "    " + Lang.txtFreezeByLvlAgent;
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rcFreezeAmt.wFreezedAmtHKDUPlvl, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wFreezedAmtHKDUPlvl != 0 ? _rcFreezeAmt.wDayPassedUPlvl : 0) + " " + Lang.txtday;
+                FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 10, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.Single, ExcelFont.NormalWeight);
+                FormatFreeStyle(_ws, "N", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 13, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                _ws.Cells["K" + (CurrRow + 1)].GetCharacters(0, 3).Font.UnderlineStyle = UnderlineStyle.None;
+                _ws.Cells["A" + (CurrRow + 1)].Row.Height += 500;
+
+                //天数
+                CurrRow++;
+                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtNumOfDay;
                 _ws.Cells["E" + (CurrRow + 1)].Value = ((int)_rc.wDayPassed).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-                _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtPenalty;
-                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wIOUPenaltyHKD, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtFreezeDownLv;
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rcFreezeAmt.wFreezedAmtHKDDownlvl, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wDayPassedDownlvl) + " " + Lang.txtday; ;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 10, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "N", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 13, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height += 500;
 
                 //最後聯絡日期
                 CurrRow++;
-                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.wLatestContactDT;
-                _ws.Cells["E" + (CurrRow + 1)].Value = _rc.wLatestContactDT != null ? _rc.wLatestContactDT.Value.ToString(ConstantString.STR_DATE) : "";
-                _ws.Cells["K" + (CurrRow + 1)].Value = Lang.global_txtIOUFreeze;
-                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wFreezeAmtHKD, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                CurrRow++;
+                _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtIOUTran_SO + " + " + Lang.RollSourceType_MTHINT;
+                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCapitalAmt ?? 0) + (decimal)(_rc.wMthInterestAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtLongTermAmt;
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCreditAmt ?? 0) + (decimal)(_rc.wCreditCapitalAmt ?? 0) + (decimal)(_rc.wPokerCreditAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + (_rcFreezeAmt.wURemark != null ? (_rcFreezeAmt.wURemark.Contains("PAUSE") ? ("(" + Lang.wURemarkOptPause + ")") : "") : "");
+
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 10, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -14194,8 +14976,18 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height += 500;
 
                 CurrRow++;
+                _ws.Cells["K" + (CurrRow + 1)].Value = "*" + Lang.txtCredit + " 、" + Lang.txtCreditCapitalAmt + " 、" + Lang.global_txtCreditAmtPOKER;
+                if (_rcFreezeAmt.wURemark != null) {
+                    if (_rcFreezeAmt.wURemark.Contains("PAUSE")) {
+                        _ws.Cells["O" + (CurrRow + 1)].Value = ((DateTime)_rcFreezeAmt.wURemark_CreateDate).ToString("yyyy/MM/dd");
+                    }
+                }
 
+                FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 350, HorizontalAlignmentStyle.Left, false, "", true, 10, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                CurrRow++;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemTextColor, _ItemTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 2, 16, false, VerticalAlignmentStyle.Center, UnderlineStyle.Single, ExcelFont.BoldWeight, MultipleBorders.Bottom);
+
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height = 200;
                 CurrRow++;
 
@@ -14210,9 +15002,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 10, 12, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "N", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 13, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height += 500;
-                //_ws.Cells["A" + (CurrRow + 1)].Row.Height = _ws.Cells["A" + (CurrRow + 1)].Row.Height + 400;
-                //  CurrRow++;
-                //   _ws.Cells["A" + (CurrRow + 1)].Row.Height = 200;
 
             } else {
                 CurrRow++;
@@ -14437,10 +15226,772 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
         }
 
+        //客戶貢獻度報告
+        private void GenSectionContributionInfo(string pPrintDate, ExcelWorksheet _ws) {
+            int CurrRow = 0;
+            Color _TitleBackColor = Color.FromArgb(208, 62, 2);
+            Color _SubTitleColor = Color.FromArgb(224, 150, 120);
+            Color _GridHeaderColor = Color.FromArgb(240, 205, 190);
+            Color _GridHdrTextColor = Color.FromArgb(73, 68, 61);
+            Color _GridSubHdrTextColor = Color.FromArgb(43, 43, 43);
+            Color _TitleTextColor = Color.FromArgb(35, 157, 136);
+            Color _ValueTextColor = Color.FromArgb(87, 87, 87);
+            Color _GridHeaderColor2 = Color.FromArgb(255, 255, 203);
+            Color _ValueTextColor_Red = Color.FromArgb(255, 0, 0);
+            Color _TotalAmtColor = Color.FromArgb(249, 224, 214);
+            _ws.Columns[0].Width = 500;
+            _ws.Columns[1].Width = 12020; //B
+            _ws.Columns[2].Width = 2606; //C
+            _ws.Columns[3].Width = 2606;
+            _ws.Columns[4].Width = 2606; //E
+            _ws.Columns[5].Width = 2606;
+            _ws.Columns[6].Width = 2606; //G
+            _ws.Columns[7].Width = 2606;
+            _ws.Columns[8].Width = 2606; //I
+            _ws.Columns[9].Width = 2606;
+            _ws.Columns[10].Width = 2606;//K
+            _ws.Columns[11].Width = 2606;
+            _ws.Columns[12].Width = 2606;//M
+            _ws.Columns[13].Width = 2606;
+            _ws.Columns[14].Width = 2606;//O
+            _ws.Columns[15].Width = 2606;
+
+
+            _ws.Cells["G1"].Value = Lang.txtContribution;
+            _ws.Cells["K1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
+            FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
+             true, "J", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "G", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
+             false, "", true, 5, 9, true);
+            FormatFreeStyle(_ws, "K", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Right,
+                false, "", true, 10, 15, true, pWrapTextheight: 1);
+            _ws.Cells["K1"].Style.Indent += 1;
+
+
+            _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
+
+            CurrRow++;
+
+            //客戶貢獻度報告
+            #region
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCompIncome;
+            //_ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtAcc + Lang.txtWithDownLv + "(" + Lang.txtAcc + ")";
+            //_ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtAmtExculdeFreezeAmt;
+            FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", false, 1, 1, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               400, HorizontalAlignmentStyle.Left, false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "F", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", true, 5, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            _ws.Cells["M" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM + "  ";
+            FormatFreeStyle(_ws, "M", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", true, 12, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+
+
+            CurrRow++;
+            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtTotal;
+            _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtMacau;
+            _ws.Cells["G" + (CurrRow + 1)].Value = Lang.txtPhilippines;
+            _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtVietnam_Contribution;
+            _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtCambodia;
+            _ws.Cells["M" + (CurrRow + 1)].Value = Lang.txtKorea;
+            _ws.Cells["O" + (CurrRow + 1)].Value = Lang.txtAustralia;
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+             false, "", false, 1, 1, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+            false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "E", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "G", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "I", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "K", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "M", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "O", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_CumulativeWinLoss;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_CompanyRevenue;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Commission;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_CashLoanInterest;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Commission;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+             false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.None);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+
+
+            //公司支出
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCompExpend;
+            //_ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtAcc + Lang.txtWithDownLv + "(" + Lang.txtAcc + ")";
+            //_ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtAmtExculdeFreezeAmt;
+            FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", false, 1, 1, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               400, HorizontalAlignmentStyle.Left, false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "F", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", true, 5, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            _ws.Cells["M" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM + "  ";
+            FormatFreeStyle(_ws, "M", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", true, 12, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+
+
+            CurrRow++;
+            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtTotal;
+            _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtMacau;
+            _ws.Cells["G" + (CurrRow + 1)].Value = Lang.txtPhilippines;
+            _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtVietnam_Contribution;
+            _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtCambodia;
+            _ws.Cells["M" + (CurrRow + 1)].Value = Lang.txtKorea;
+            _ws.Cells["O" + (CurrRow + 1)].Value = Lang.txtAustralia;
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+             false, "", false, 1, 1, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+            false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "E", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "G", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "I", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "K", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "M", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "O", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Center,
+           false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_AccountIncome;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_ShareholderDividends;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Commission;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Courtesy;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_SpecialCommissionDiffIncome;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_MakeUpSpecialCommissionDiff;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_ExemptionOverduePenalty;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_GamblingLoanPrincipalRecovery;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_AccountIncome;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_AccountIncome;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_OtherExemptions;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+             false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.None);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+
+
+            CurrRow++;
+
+            _ws.HorizontalPageBreaks.Add(CurrRow);
+            //_ws.HorizontalPageBreaks.Add(CurrRow);
+
+            CurrRow++;
+            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM; ;
+            FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 560, HorizontalAlignmentStyle.Center);
+            FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 560, HorizontalAlignmentStyle.Center, false, "", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 4, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Value;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 900, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 900, MultipleBorders.Horizontal);
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_SpecialAppropriation;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+            CurrRow++;
+
+            _ws.Cells["B" + (CurrRow + 1)].Value = "  " + Lang.txtContribution_Earnings;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+            CurrRow++;
+
+            _ws.Cells["B" + (CurrRow + 1)].Value = "  " + Lang.txtContribution_NonStandardLoss;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 700);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 700, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 700, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 1600;
+            CurrRow++;
+
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_AccountIncome;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+            CurrRow++;
+
+
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Courtesy;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+            CurrRow++;
+
+
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_OtherArrears;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+            CurrRow++;
+
+
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_GroupRevenue;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+            CurrRow++;
+
+
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Winloss;
+            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+            CurrRow++;
+
+            //Charts
+            #region 
+            List<ChartSeriesModel> _chart_Contribution = new List<ChartSeriesModel>();
+
+            //客戶貢獻度報告
+            List<ContributionModel> _contributionList = new List<ContributionModel>();
+            _contributionList.Add(new ContributionModel { ContributionType = "● 特批收益", Amt = 12 });
+            _contributionList.Add(new ContributionModel { ContributionType = "● 戶口收益", Amt = 460 });
+            _contributionList.Add(new ContributionModel { ContributionType = "● 禮遇", Amt = 10 });
+            _contributionList.Add(new ContributionModel { ContributionType = "● 其他拖欠/虧損", Amt = 320 });
+            _contributionList.Add(new ContributionModel { ContributionType = "● 集團收益", Amt = 540 });
+            _contributionList.Add(new ContributionModel { ContributionType = "● 上下數", Amt = 460 });
+
+
+            decimal _amtTotal = 1802;
+
+            foreach (var item in _contributionList) {
+
+                decimal _pointValue = item.Amt;
+
+                decimal _Percent = _amtTotal == 0 ? 0 : _pointValue / _amtTotal;
+
+                _chart_Contribution.Add(new ChartSeriesModel {
+
+                    wColor = GetChartPieColor(item.ContributionType),
+                    wTitle = item.ContributionType,
+                    wPoint = _amtTotal == 0 ? 50 : _pointValue
+                });
+            }
+            //_ws.Pictures.Add(GetChartImage(GetDoughnutChart_Contribution(_chart_Contribution), ImageFormat.Png), ExcelPictureFormat.Jpeg,
+            //    new AnchorCell(_ws.Columns["G"], _ws.Rows[CurrRow - 10], 0, 0, LengthUnit.Pixel), 700, 700, LengthUnit.Pixel);
+            _ws.Pictures.Add(GetChartImage(GetDoughnutChart_Contribution(_chart_Contribution), ImageFormat.Png), PositioningMode.FreeFloating,
+                    new AnchorCell(_ws.Columns["G"], _ws.Rows[CurrRow - 10], 100000, 0), (int)700, (int)700,
+                    ExcelPictureFormat.Jpeg);
+
+
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+            CurrRow++;
+            //bar chart
+            //_ws.Pictures.Add(GetChartImage(GetBarChart_Contribution(), ImageFormat.Png), ExcelPictureFormat.Jpeg,
+            //  new AnchorCell(_ws.Columns["A"], _ws.Rows[CurrRow], 0, 0, LengthUnit.Pixel), 1200, 1200, LengthUnit.Pixel);
+
+
+            _ws.Pictures.Add(GetChartImage(GetBarChart_Contribution(), ImageFormat.Png), PositioningMode.FreeFloating,
+                    new AnchorCell(_ws.Columns["A"], _ws.Rows[CurrRow], 100000, 0), (int)1200, (int)900,
+                    ExcelPictureFormat.Jpeg);
+
+
+
+
+
+
+
+        }
 
 
         #endregion
 
     }
-
+    #endregion
 }
+#endregion

@@ -27,29 +27,37 @@ namespace RollsMary.Data.Helpers {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _syncURL = _dc.GetSysTable_ByItemCode_Base("SUNAPPS_QRCODE_DATA_URL").Select(s => s.wValue).FirstOrDefault();
                     _syncURL += QrCodeID;
-                    _syncURL += "/qrCodeData";
+                    _syncURL += "/getV2QrCodeData";
 
-                    _res = Utils.GetResponse(_syncURL, "");
+                    //Try 5 times for network issue
+                    int _tryCnt = 5;
+                    int _tryIdx = 1;
 
-                    if (!_res.Contains("\"status_code\":404") && !_res.StartsWith("[Err]")) {
-
+                    while (_tryIdx <= _tryCnt) {
                         pErrCode = 0;
                         pErrMsg = "";
 
-                        //_resObj = JsonConvert.DeserializeObject<SUNAppQRCodeModel>(_res);
-                        //if (_resObj != null) {
-                        //    pErrCode = 0;
-                        //    pErrMsg = "";
-                        //} else {
-                        //    pErrCode = 999;
-                        //    pErrMsg = _res;
-                        //}
-                    } else {
-                        pErrCode = 999;
-                        pErrMsg = ConvertErrMsg(_res, _syncURL);
+                        _res = Utils.GetResponse(_syncURL, "", 3000);
+
+                        if (!_res.Contains("\"status_code\":404") && !_res.StartsWith("[Err]")) {
+
+                            pErrCode = 0;
+                            pErrMsg = "";
+
+                            _tryIdx = _tryCnt + 1;
+                            continue;                            
+                        } else {
+                            pErrCode = 999;
+                            pErrMsg = ConvertErrMsg(_res, _syncURL);
+
+                        }
+
+                        _tryIdx = _tryIdx + 1;
+
+                        //_dc.WriteApiLog(99, "Ipad3Bo", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
                     }
 
-                    //_dc.WriteApiLog(99, "Ipad3Bo", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+
                 }
             } catch (System.Exception _ex) {
                 //using (BaseDataContext _dc = new BaseDataContext(connectionString)) {

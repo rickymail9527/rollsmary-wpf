@@ -24,7 +24,7 @@ CREATE TABLE [test].[mVIPPerson]
 [wAuthorizerAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wAuthIdentity] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__mVIPPerso__wStat__3E74A1A1] DEFAULT ('A')
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [test].[mVIPPerson] ADD CONSTRAINT [PK_mVIPPerson] PRIMARY KEY CLUSTERED  ([wRowNum]) ON [CRM_DATA]
+ALTER TABLE [test].[mVIPPerson] ADD CONSTRAINT [PK_mVIPPerson] PRIMARY KEY CLUSTERED  ([wRowNum])
 GO

@@ -60,6 +60,7 @@ BEGIN
 		UpdDT datetime2(7),
 		UpdBy bigint,
 		CrtBy  BIGINT,
+		IsOption CHAR(1),
 		RecordState VARCHAR(1)
     );
 
@@ -128,6 +129,7 @@ BEGIN
 		     UpdDT,
 			 UpdBy,
 			 CrtBy,
+			 IsOption,
 		     RecordState
 		)   
 		SELECT RowID, 
@@ -146,6 +148,7 @@ BEGIN
 		       UpdDT,
 			   UpdBy,
 			   CrtBy,
+			   IsOption,
 		       RecordState
 		FROM OPENJSON(@pJSON)
 			WITH
@@ -166,6 +169,7 @@ BEGIN
 			UpdDT			DATETIME2(7) '$.UpdDT',
 			UpdBy			BIGINT '$.UpdBy',
 			CrtBy			BIGINT '$.CrtBy',
+			IsOption        CHAR(1) '$.IsOption',
 			RecordState		VARCHAR(1) '$.RecordState'
 			);
 	END;
@@ -221,6 +225,23 @@ BEGIN
 
 		IF EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceSetting p)
 		BEGIN
+		    IF EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceSetting p
+			          INNER JOIN dbo.PreferenceSetting AS ps ON ps.ParentCd = p.ParentCd AND ps.CName = p.CName
+					  WHERE p.RecordState = 'I'
+					  )
+			BEGIN
+			RAISERROR ('喜好設定已經存在', 16, 1);
+		    END
+
+
+			IF EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceSetting p
+			          WHERE (p.ParentCd = '' OR p.CName = '')
+					  AND p.RecordState = 'I'
+					  )
+			BEGIN
+			RAISERROR ('喜好設定路徑不能為空', 16, 1);
+		    END
+
 		     IF(EXISTS(SELECT 1 FROM @vDataSet_SetPreferenceSetting p WHERE p.RecStatus = 'T' AND p.RecordState = 'U'))
 			 BEGIN
 		   ;WITH cteDownLvlList AS (
@@ -260,6 +281,7 @@ BEGIN
 		       UpdDT,
 		       UpdBy,
 		       CrtBy,
+			   IsOption,
 		       RecordState
 		   )
 		   SELECT 
@@ -279,6 +301,7 @@ BEGIN
 		      dssps.UpdDT,
 		      dssps.UpdBy,
 		      ps.CrtBy,
+			  ps.IsOption,
 		       'U'
 		   FROM cteDownLvlList cdl
 		   INNER JOIN @vDataSet_SetPreferenceSetting dssps ON  ((cdl.RowLv1 = dssps.RowID AND dssps.PreferenceLevel = 1)
@@ -338,6 +361,7 @@ BEGIN
 		          UpdDT,
 			      UpdBy,
 			      CrtBy,
+				  IsOption,
 		          RecordState
 				  FROM @vDataSet_SetPreferenceSetting 
 				  FOR JSON PATH, INCLUDE_NULL_VALUES)

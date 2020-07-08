@@ -30,6 +30,8 @@ BEGIN
 	SET @pAgentCodeIn_Share = ISNULL(@pAgentCodeIn_Share,'');
 	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
 	SET @pCompLocationGrp = ISNULL(@pCompLocationGrp, '');
+	
+
 
 	--Get OutLine Group List------------------------------------------------------
 	CREATE TABLE #tmpOutLineGroup
@@ -57,8 +59,10 @@ BEGIN
 				(CASE WHEN s.wAgentCodeIn_Share is null or s.wAgentCodeIn_Share='' THEN null ELSE s.wPenaltyRate_Share END) as wPenaltyRate_Share, 
 				s.wAgentCodeIn, s.wCreditDay, s.wPenaltyRate, s.wType, s.wStatus, s.wRemark, s.wUpdBy, s.wUpdDt,
 				a1.wAgentCode as wShareGroup, a1.wAgentCode_Old as wShareGroup_Old, a2.wAgentCode AS wShare, a2.wCName AS wShareCName, a2.wAgentCode AS wShareEName,
-				a3.wAgentCode AS wAgentCode, a3.wCName AS wAgentCName, a3.wAgentCode AS wAgentEName, a3.wAgentCode_Display AS wAgentCode_Display,
-				u.wCName AS wUserCName, a1.wLineGrp, a1.wViewGrp, s.wCurrCode, s.wRollSource --2017-05-03  R#31024 加上wViewGrp處理
+				a3.wAgentCode AS wAgentCode, a3.wCName AS wAgentCName, a3.wAgentCode AS wAgentEName, a3.wAgentCode_Display AS wAgentCode_Display, a3.wAgentCode_Old,
+				u.wCName AS wUserCName, a1.wLineGrp, a1.wViewGrp, s.wCurrCode,
+				s.wRollSource ,--2017-05-03  R#31024 加上wViewGrp處理
+				a1.wShareGrp --for filter wShareGrp
 			FROM
 				cteAllIOUPenaltySet s
 			Left JOIN
@@ -72,7 +76,40 @@ BEGIN
 			LEFT JOIN dbo.mCompany mc ON s.wCompNo = mc.wCompNo
 			LEFT JOIN dbo.mCage cg ON s.wCageCodeIn = cg.wCageCodeIn
 	), cteData AS(
-		SELECT * FROM cteVw AS q
+		SELECT q.RowID,
+               q.wCompNo,
+               q.wCompLocationGrp,
+               q.wCompLocation,
+               q.wCageCodeIn,
+               q.wCurDateTime,
+               q.wAgentCodeIn_Group,
+               q.wAgentCodeIn_Share,
+               q.wCreditDay_Share,
+               q.wPenaltyRate_Share,
+               q.wAgentCodeIn,
+               q.wCreditDay,
+               q.wPenaltyRate,
+               q.wType,
+               q.wStatus,
+               q.wRemark,
+               q.wUpdBy,
+               q.wUpdDt,
+               q.wShareGroup,
+               q.wShareGroup_Old,
+               q.wShare,
+               q.wShareCName,
+               q.wShareEName,
+               q.wAgentCode,
+               q.wAgentCName,
+               q.wAgentEName,
+               q.wAgentCode_Display,
+               q.wAgentCode_Old,
+               q.wUserCName,
+               q.wLineGrp,
+               q.wViewGrp,
+               q.wCurrCode,
+               q.wRollSource
+		FROM cteVw AS q
 		WHERE 
 				(@pLineGrp = '' OR @pLineGrp IN (q.wLineGrp, q.wViewGrp)) --2017-05-03  R#31024 加上wViewGrp處理
 			AND 
@@ -90,7 +127,7 @@ BEGIN
 			AND 
 				(wRollSource = @pRollSource OR @pRollSource = '')
 			AND 
-				(@pIncludeOutLineGrp = 'Y' OR q.wLineGrp NOT IN (Select wLineGrp from #tmpOutLineGroup))
+				(@pIncludeOutLineGrp = 'Y' OR  (q.wLineGrp NOT IN (Select wLineGrp from #tmpOutLineGroup)  OR q.wShareGrp IN ('NNA','NNB','NNC','NND','NNE','NNF','NNG')))
 	),
 	cteCnt
 	AS (

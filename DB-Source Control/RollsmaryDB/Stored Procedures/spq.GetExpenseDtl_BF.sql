@@ -37,6 +37,7 @@ CREATE PROCEDURE [spq].[GetExpenseDtl_BF]
 		exec [spq].[GetExpenseDtl_BF] '201601' , '1000010180', '', 'BFEXP','', 0 ,'PHP', 'philip'
 
 		--2019-12-04 fixed live會出現wCageCodeIn=1000000002,wPeriodCodeIn='10_201909_001'的case,對不上，直接信wPeriodCodeIn先
+		--2020-06-17 Fix前累欠費詳情查詢不應該顯示前累卡欠費的Record
 		
 	*/
 	
@@ -137,7 +138,8 @@ BEGIN
 		--		OR (BFT.wActionType ='ADJ' AND @pPointType = 'NORMAL' AND @pItemGrp ='DRINK' AND @pExpGroup ='')) --前累積分 display in and out amount
 		AND (BFT.wPointType = @pPointType or @pPointType = '')
 		AND (BFT.wItemGrp = @pItemGrp OR @pItemGrp = '')
-		AND (ISNULL(BFT.wExpGroup,'') = @pExpGroup OR  @pExpGroup = '')
+		--AND (ISNULL(BFT.wExpGroup,'') = @pExpGroup OR  @pExpGroup = '')
+		AND ((ISNULL(BFT.wExpGroup,'') = @pExpGroup OR ( @pItemGrp <>'BFEXP' AND  @pExpGroup = '')))
 		AND (BFT.wExpirePeriod = '' OR BFT.wExpirePeriod >= @pYearMth)
 		AND (@pLocationGrp= ''  or ((@pLocationGrp = 'philip' AND CP.wLocationGrp IN('philip01','philip02')) 
 									OR (@pLocationGrp <> 'philip' AND CP.wLocationGrp = @pLocationGrp)))--菲律賓特殊處理,傳philip獲取philip01和philip02
@@ -371,4 +373,6 @@ BEGIN
 		DROP TABLE #Result
 
 END
+
+
 GO

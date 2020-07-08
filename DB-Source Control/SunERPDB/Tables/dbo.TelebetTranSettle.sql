@@ -15,7 +15,7 @@ CREATE TABLE [dbo].[TelebetTranSettle]
 [SettleCommission] [numeric] (18, 4) NOT NULL,
 [SettleDrink] [numeric] (18, 4) NOT NULL,
 [SettleInstantTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -101,5 +101,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetTranSettle] ADD CONSTRAINT [PK_TelebetTranSettle_1] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn], [AdmissionID], [AgentCodeIn], [YearMth], [RecType], [RollTypeCode]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetTranSettle] ADD CONSTRAINT [PK_TelebetTranSettle_1] PRIMARY KEY CLUSTERED  ([CompNo], [CageCodeIn], [AdmissionID], [AgentCodeIn], [YearMth], [RecType], [RollTypeCode])
 GO

@@ -74,7 +74,7 @@ BEGIN
 			WHEN @pType = 'IPAD3BO' THEN 'IPAD3BO_API_LICENSE_KEY'
 			WHEN @pType = 'SUNTRIP' THEN 'SUNTRIP_API_LICENSE_KEY'
 			WHEN @pType = 'PITPAD' THEN 'PITPAD_API_LICENSE_KEY'
-			WHEN @pType = 'BTM' THEN 'BTM_API_LICENSE_KEY'
+			WHEN @pType IN ('BTM','SUNPOS') THEN 'BTM_API_LICENSE_KEY'
 			ELSE 'Not Support Type' END 
 
 
@@ -92,7 +92,7 @@ BEGIN
 
 			Select @sAgentCodeIn=@pAgentCodeIn
 
-			IF (not exists (SELECT RowID FROM mAgent with (nolock) where wAgentCodeIn=@sAgentCodeIn and wStatus='A' and wType='AGENT'))
+			IF (not exists (SELECT RowID FROM mAgent with (nolock) where wAgentCodeIn=@sAgentCodeIn and wType='AGENT' AND (wStatus = 'A' OR (wStatus IN ('I','A') AND @pProcessType = 'IVR_PARTIAL'))))
 			BEGIN
 				SET @pErrCode = '10017002';
 				SET @pErrMsg = N'Agent Not Found';

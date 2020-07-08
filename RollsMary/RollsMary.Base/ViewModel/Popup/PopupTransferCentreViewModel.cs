@@ -726,6 +726,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             //}
 
             Set_FunctionEvent("CRM_SKIP_IVR", ((TransferCentreModel)ParamIn).pTM.wCRMSkipIVR, typeof(string));
+            Set_FunctionEvent("CRM_SKIP_AUTH", ((TransferCentreModel)ParamIn).pTM.wCRMSkipAuth, typeof(string));
             Set_FunctionEvent("Request_Skip_IVR", ((TransferCentreModel)ParamIn).pTM.wRequestSkipIVR, typeof(string));
 
             Set_FunctionEvent("wFuncCd", ((TransferCentreModel)ParamIn).pTM.wFuncCd, typeof(string));

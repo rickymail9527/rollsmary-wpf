@@ -21,6 +21,7 @@ BEGIN
 	
 	DECLARE
 	    @sThisTableName			VARCHAR(50) = 'PitTranLog', -- For RowID
+		@sCompNo				INT = 0,
 	    @sBeginTranCount		INT = 0,
 	    @sRecCount				INT = 0,
 	    @sRuningIndex			INT = 1,
@@ -34,21 +35,42 @@ BEGIN
 	)
 
 	/*  wOperationType:
-		1	位置類型  SeatType
-		2	位置  SeatID, tableRID
-		3	位置status  SeatStatus
-		4	升紅  TableUpAmt
-		5	本金 CapitalRemark
-		6	枱面數  TableAmt
-		7 	上下數  WinLoss
-		8	轉碼數  RollingAmt
-		9	新增客人  PitAuthType
-		10 	離場 PitStatus
-		11	交接  FromFollowBy  ToFollowBy
-		12	重新入場	PitStatus
-		13	離枱數  LeaveRemark
-		14  備註    Remark
-		15  SMS備註 SMSRemark
+		-- old list
+		--1	位置類型  SeatType
+		--2	位置  SeatID, tableRID
+		--3	位置status  SeatStatus
+		--4	升紅  TableUpAmt
+		--5	本金 CapitalRemark
+		--6	枱面數  TableAmt
+		--7 	上下數  WinLoss
+		--8	轉碼數  RollingAmt
+		--9	新增客人  PitAuthType
+		--10 	離場 PitStatus
+		--11	交接  FromFollowBy  ToFollowBy
+		--12	重新入場	PitStatus
+		--13	離枱數  LeaveRemark
+		--14  備註    Remark
+		--15  SMS備註 SMSRemark
+
+		-- added on 18/02/2020
+		new list as of 29/06/2020
+		1 更改座位 ChangeSeatType 
+		2 確認更改座位 ChangeSeatType 
+		3 拒絕/取消更改座位 ChangeSeatType 
+		4 升紅 TableUpAmt
+		5 加彩 CapitalRemark
+		6 枱面數  TableAmt
+		7 上下數 WinLoss
+		8 轉碼數  RollingAmt
+		9 新數入場  PitAuthType
+		10 離場  PitStatus
+		11 交接  FromFollowBy  ToFollowBy
+		12 重新入場  PitStatus
+		13 離枱數 LeaveRemark 
+		14 備註 Remark
+		15 SMS備註 SMSRemark
+		16 客人名稱 CustNickName
+		17 實名客人出生日期 CustBirthDate
 	*/
 
 	--SELECT * FROM @sReturnRowID
@@ -66,7 +88,7 @@ BEGIN
 		LeaveRemark nvarchar(400), CurrCode VARCHAR(3), WinLoss NUMERIC(18,4), RollingAmt NUMERIC(18,4), TableAmt NUMERIC(18,4),
 		TmpTableAmt NUMERIC(18,4),TableUpAmt NUMERIC(18,4), AuthName NVARCHAR(50),CustName NVARCHAR(50), FromFollowBy BIGINT, ToFollowBy BIGINT, 
 		 OperateType VARCHAR(5), Remark NVARCHAR(500), SMSRemark NVARCHAR(500), FollowBy BIGINT,UpdBy BIGINT, UpdDT DATETIME2, StartDT DATETIME2,
-		EndDT DATETIME2, PitStatus CHAR(1)
+		EndDT DATETIME2, PitStatus CHAR(1), CustNickName  NVARCHAR(50) , CapitalAmt NUMERIC(18,4), ChangeSeatType CHAR(1) , CustBirthDate DATE, CustType VARCHAR(10)
 	);
 
 	INSERT INTO @vDataSet_PitTranLog
@@ -105,7 +127,12 @@ BEGIN
 		UpdDT,
 		StartDT,
 		EndDT,
-		PitStatus
+		PitStatus,
+		CustNickName,
+		CapitalAmt, -- added on 18/02/2020
+		ChangeSeatType, -- added on 18/02/2020
+		CustBirthDate, -- added on 29/06/2020
+		CustType -- added on 29/06/2020
 	)
 	SELECT RowID = T.tmp.value('@RowID', 'BIGINT'),
 		   PitTranRID = T.tmp.value('@PitTranRID', 'BIGINT'),
@@ -141,7 +168,12 @@ BEGIN
 		   UpdDT = T.tmp.value('@UpdDT', 'DATETIME2(7)'),
 		   StartDT = T.tmp.value('@StartDT', 'DATETIME2(7)'),
 		   EndDT = T.tmp.value('@EndDT', 'DATETIME2(7)'),
-		   PitStatus = T.tmp.value('@PitStatus', 'CHAR(1)')
+		   PitStatus = T.tmp.value('@PitStatus', 'CHAR(1)'),
+		   CustNickName = T.tmp.value('@CustNickName', 'NVARCHAR(50)'),
+		   CapitalAmt = T.tmp.value('@CapitalAmt', 'NUMERIC(18, 4)'), -- added on 18/02/2020
+		   ChangeSeatType = T.tmp.value('@ChangeSeatType', 'CHAR(1)'), -- added on 18/02/2020
+		   CustBirthDate = T.tmp.value('@CustBirthDate', 'DATE'), -- added on 29/06/2020
+		   CustType  = T.tmp.value('@CustType','VARCHAR(10)') -- added on 29/06/2020
 	FROM @pXML.nodes('/DataSet/Record') T(tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
 
@@ -149,6 +181,12 @@ BEGIN
 	SET CapitalRemark = REPLACE(CapitalRemark, 'NEW', ''),
 	LeaveRemark = REPLACE(LeaveRemark, 'NEW', '') FROM @vDataSet_PitTranLog
 	
+
+
+	SELECT TOP 1
+	@sCompNo = vdsptl.CompNo
+	FROM @vDataSet_PitTranLog vdsptl
+
 	-- better don't put everything within try, for example
 	-- getting mSysTable value
 	-- getting currency, period, mCompany ...
@@ -176,7 +214,7 @@ BEGIN
 			SELECT @sRecCount = COUNT(*) FROM @vDataSet_PitTranLog;
 			
 			WHILE @sRuningIndex <= @sRecCount BEGIN
-				EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+				EXEC spa.GetRowId @sCompNo, @sThisTableName, @sRowID OUTPUT
 					
 				UPDATE @vDataSet_PitTranLog SET RowID = @sRowID ,Step = @sStep WHERE wRowNum = @sRuningIndex
 	            SET @sRuningIndex = @sRuningIndex + 1;
@@ -219,7 +257,13 @@ BEGIN
 			    UpdDT,
 			    StartDT,
 			    EndDT,
-				PitStatus
+				PitStatus,
+				CustNickName,
+				CapitalAmt, -- added on 18/02/2020
+				ChangeSeatType, -- added on 18/02/2020
+				CustBirthDate,-- added on 29/06/2020
+				CustType -- added on 29/06/2020
+
 			)
 			SELECT RowID,
                    PitTranRID,
@@ -255,7 +299,13 @@ BEGIN
                    @sUpdDT,
                    StartDT,
                    EndDT,
-				   PitStatus FROM @vDataSet_PitTranLog
+				   PitStatus,
+				   CustNickName,
+				   CapitalAmt, -- added on 18/02/2020
+				   ChangeSeatType,  -- added on 18/02/2020
+				   CustBirthDate, -- added on 29/06/2020
+				   CustType -- added on 29/06/2020
+				   FROM @vDataSet_PitTranLog
 			
 	    END
 	    ELSE IF @pActionType = 'U' BEGIN
@@ -294,7 +344,12 @@ BEGIN
                    UpdDT = @sUpdDT,
                    StartDT = tmp.StartDT,
                    EndDT = tmp.EndDT,
-				   ptl.PitStatus = tmp.PitStatus
+				   ptl.PitStatus = tmp.PitStatus,
+				   CustNickName = tmp.CustNickName,
+				   CapitalAmt = tmp.CapitalAmt, -- added on 18/02/2020
+				   ChangeSeatType = tmp.ChangeSeatType,-- added on 18/02/2020
+				   CustBirthDate = tmp.CustBirthDate, -- added on 29/06/2020
+				   CustType = tmp.CustType -- added on 29/06/2020
 				    FROM dbo.PitTranLog AS ptl
 					INNER JOIN @vDataSet_PitTranLog AS tmp ON ptl.RowId = tmp.RowID
 		
@@ -358,20 +413,6 @@ BEGIN
 	--IF OBJECT_ID('tempdb..#sDataSet_PitTranLog') IS NOT NULL
 	-- DROP TABLE #sDataSet_PitTranLog
 END
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

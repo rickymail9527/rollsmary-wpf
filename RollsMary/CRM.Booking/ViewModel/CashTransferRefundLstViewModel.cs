@@ -45,7 +45,7 @@ namespace CRM.Booking.ViewModel {
         public PageNavigatorViewModel PageVM {
             get {
                 if (__pageVM == null) {
-                    __pageVM = new PageNavigatorViewModel { PageSize = 15, PageNum = 1 };
+                    __pageVM = new PageNavigatorViewModel { PageSize = 10, PageNum = 1 };
                     __pageVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
                             case nameof(__pageVM.PageSize):
@@ -249,7 +249,6 @@ namespace CRM.Booking.ViewModel {
                                     info.wHasProcessed = true;
                                     break;
                             }
-                            info.wFormatAmount = info.wAmount / 10000;
                         }
                         __pageVM.TotalRecord = CashTransferRefundLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                     } else {
@@ -381,6 +380,8 @@ namespace CRM.Booking.ViewModel {
                         SendExchangeSMS(__guid, "CashTransferRefundLstViewModel");
                     }
                     this.LoadData();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + '\n' + _u.msg);
                 }
 
             } catch (Exception _ex) {
@@ -393,32 +394,37 @@ namespace CRM.Booking.ViewModel {
         private async void SetCashTransferRefund(GetCashTransferRefundLstResult pRecord, string caseType) {
             IsBusy = true;
 
-            List<SetCashTransferRefund> _rtList = new List<SetCashTransferRefund>();
+            List<SetProcessCashTransferRefund> _rtList = new List<SetProcessCashTransferRefund>();
+            var newRt = pRecord.CastWithPropertyNames<SetProcessCashTransferRefund>();
 
             try {
                 switch (caseType) {
                     case "PROCESS":
-                        pRecord.wStatus = 'A';
+                        newRt.wStatus = 'A';
                         break;
                     case "CANCEL":
-                        pRecord.wStatus = 'T';
+                        newRt.wStatus = 'T';
                         break;
                 }
 
-                pRecord.RecordState = "U";
-                _rtList.Add(pRecord.CastWithPropertyNames<SetCashTransferRefund>());
+                newRt.wUpdBy = this.UpdateUserRid.GetValueOrDefault(0);
 
-                SetCashTransferRefundRt _rt = new SetCashTransferRefundRt {
+                newRt.RecordState = "U";
+                _rtList.Add(newRt);
+
+                SetProcessCashTransferRefundRt _rt = new SetProcessCashTransferRefundRt {
                     pLst = _rtList.ToArray(),
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bNonceToken = __nonceGuid,
                 };
 
 
-                SetCashTransferRefundRp _u = await Task.Factory.StartNew(() => __repository.SetCashTransferRefund(_rt));
+                SetProcessCashTransferRefundRp _u = await Task.Factory.StartNew(() => __repository.SetProcessCashTransferRefund(_rt));
 
                 if (_u.msg.Equals("OK")) {
                     this.LoadData();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + '\n' + _u.msg);
                 }
 
             } catch (Exception _ex) {

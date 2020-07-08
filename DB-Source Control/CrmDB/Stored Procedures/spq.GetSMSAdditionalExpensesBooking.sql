@@ -30,7 +30,7 @@ AS
 
         DECLARE @sGuidRelatedBookingRid AS BIGINT; 
 
-        DECLARE @sIsMD CHAR(1)='N';    
+        DECLARE @sIsMDAgent CHAR(1)='N';    
         IF EXISTS(  SELECT  1
                     FROM    RollsMary.dbo.mAgent AS a
                             INNER JOIN RollsMary.dbo.mAgentFollow AS saf ON saf.wAgentCodeIn = a.wAgentCodeIn AND saf.wStatus = 'A'
@@ -45,7 +45,7 @@ AS
                             AND b.RowID =  @pBookingRid
                             AND sd.wCode = 'DEVELOP') 
         BEGIN
-            SET @sIsMD = 'Y'
+            SET @sIsMDAgent = 'Y'
         END;
         
         WITH tmp
@@ -60,7 +60,7 @@ AS
                           INNER JOIN dbo.eAdditionalExpense ae ON ae.wBookingRefRid = b.RowID
                           LEFT JOIN RollsMary.dbo.mUsr u_fol ON u_fol.RowID = b.wStaffFollwedRid --跟進同事
                           LEFT JOIN dbo.mExpenseType met ON ae.wExpenseType = met.RowID
-                   WHERE  b.RowID = @pBookingRid AND @sIsMD = 'Y' AND met.wCode !='000' AND met.wCode !='001' 
+                   WHERE  b.RowID = @pBookingRid AND @sIsMDAgent = 'Y' AND met.wCode !='000' AND met.wCode !='001' 
                    
                    UNION ALL
 
@@ -72,10 +72,11 @@ AS
                           LEFT JOIN dbo.mExpenseType met ON ae.wExpenseType = met.RowID
                           LEFT JOIN RollsMary.dbo.mUsr u_crt ON u_crt.RowID = b.wUpdBy --經手人
                           LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid AND sc.wStatus = 'A'
-                   WHERE  b.RowID = @pBookingRid AND (@sIsMD = 'N' OR met.wCode ='000' OR met.wCode ='001' )
+                   WHERE  b.RowID = @pBookingRid AND (@sIsMDAgent = 'N' OR met.wCode ='000' OR met.wCode ='001' )
               )
 
-        SELECT  ae.RowID ,
+        SELECT  wIsMDAgent = @sIsMDAgent,
+                ae.RowID ,
                 ae.wOrderNo ,
                 ae.wBookingRid ,
                 ae.wRoomBookingRid ,
@@ -139,7 +140,7 @@ AS
                 CASE WHEN @pLangCd = 'en-gb' THEN u.wName
                      ELSE u.wCName
                 END AS wUpdByName ,
-                tmp.wServiceCounterTel ,
+                tmp.wServiceCounterTel,
                 sc_debit.wSMSName AS wServiceCounterName,
                 br.wRoomNo
         FROM    dbo.eAdditionalExpense ae

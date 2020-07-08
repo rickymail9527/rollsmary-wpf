@@ -21,7 +21,7 @@ CREATE TABLE [dbo].[PokerReserve]
 [CustNickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerReserve_CustNickName] DEFAULT (''),
 [CustID] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PokerReserve_CustID] DEFAULT (''),
 [PokerCentreRID] [bigint] NOT NULL CONSTRAINT [D_PokerReserve_PokerCentreRID] DEFAULT ((0))
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -94,7 +94,7 @@ BEGIN
 	END
 END
 GO
-ALTER TABLE [dbo].[PokerReserve] ADD CONSTRAINT [PK_PokerReserve] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[PokerReserve] ADD CONSTRAINT [PK_PokerReserve] PRIMARY KEY CLUSTERED  ([RowID])
 GO
-CREATE NONCLUSTERED INDEX [PokerReserve_idx01] ON [dbo].[PokerReserve] ([GameType], [PokerAgentRollRID], [AgentCodeIn], [PokerTranRID], [ReservedDT]) ON [OLTP_DFG]
+CREATE NONCLUSTERED INDEX [PokerReserve_idx01] ON [dbo].[PokerReserve] ([GameType], [PokerAgentRollRID], [AgentCodeIn], [PokerTranRID], [ReservedDT])
 GO

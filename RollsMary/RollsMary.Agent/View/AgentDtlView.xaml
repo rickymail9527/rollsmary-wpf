@@ -2718,6 +2718,18 @@
                                                 Path="AgentDtlResult.wNoIVR" />
                                         </CheckBox.IsChecked>
                                     </CheckBox>
+                                    <CheckBox
+                                        Margin="20,0,0,0"
+                                        VerticalAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Content="{x:Static lang:Lang.txtFreeHandlingFee}">
+                                        <CheckBox.IsChecked>
+                                            <Binding
+                                                Converter="{StaticResource CheckBoxValConverter}"
+                                                Mode="TwoWay"
+                                                Path="AgentExtResult.wFreeHandlingFee" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
                                     <!--<CheckBox
                                         Margin="20,0,0,0"
                                         VerticalAlignment="Center"
@@ -2947,10 +2959,11 @@
 
                             </StackPanel>
                             <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
-                                <CheckBox Visibility="Hidden"
+                                <CheckBox
                                     VerticalAlignment="Center"
                                     VerticalContentAlignment="Center"
-                                    Content="{x:Static lang:Lang.txtIsActivatePoker}">
+                                    Content="{x:Static lang:Lang.txtIsActivatePoker}"
+                                    Visibility="Hidden">
                                     <CheckBox.IsChecked>
                                         <Binding
                                             Converter="{StaticResource CheckBoxValConverter}"
@@ -2961,11 +2974,12 @@
                                     </CheckBox.IsChecked>
                                 </CheckBox>
 
-                                <CheckBox Visibility="Hidden"
+                                <CheckBox
                                     Margin="20,0,0,0"
                                     VerticalAlignment="Center"
                                     VerticalContentAlignment="Center"
-                                    Content="{x:Static lang:Lang.txtIsInsurePoker}">
+                                    Content="{x:Static lang:Lang.txtIsInsurePoker}"
+                                    Visibility="Hidden">
                                     <CheckBox.IsChecked>
                                         <Binding
                                             Converter="{StaticResource CheckBoxValConverter}"
@@ -2975,11 +2989,12 @@
                                             ValidatesOnExceptions="True" />
                                     </CheckBox.IsChecked>
                                 </CheckBox>
-                                <CheckBox Visibility="Hidden"
+                                <CheckBox
                                     Margin="20,0,0,0"
                                     VerticalAlignment="Center"
                                     VerticalContentAlignment="Center"
-                                    Content="{x:Static lang:Lang.txtIsPokerMNotic}">
+                                    Content="{x:Static lang:Lang.txtIsPokerMNotic}"
+                                    Visibility="Hidden">
                                     <CheckBox.IsChecked>
                                         <Binding
                                             Converter="{StaticResource CheckBoxValConverter}"
@@ -2989,11 +3004,12 @@
                                             ValidatesOnExceptions="True" />
                                     </CheckBox.IsChecked>
                                 </CheckBox>
-                                <CheckBox Visibility="Hidden"
+                                <CheckBox
                                     Margin="20,0,0,0"
                                     VerticalAlignment="Center"
                                     VerticalContentAlignment="Center"
-                                    Content="{x:Static lang:Lang.txtExcludePokerComm}">
+                                    Content="{x:Static lang:Lang.txtExcludePokerComm}"
+                                    Visibility="Hidden">
                                     <CheckBox.IsChecked>
                                         <Binding
                                             Converter="{StaticResource CheckBoxValConverter}"

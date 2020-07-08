@@ -2007,7 +2007,7 @@ namespace RollsMary.Rolling.ViewModel {
                         wRollCombo = RollComboLst.Where(q => q.wCurrCode == LoginInfo.wCurrCode).Select(s => s.wRollCombo).FirstOrDefault();
                     }
 
-                    if (ParamIn.bActionType == ActionType.INSERT) {
+                    if (ParamIn.bActionType == ActionType.INSERT || ParamIn.bType == "ADDCAPITAL" || ParamIn.bType == "CHECKIN") {
                         foreach (var item in ((GetPitRequestDtlRp)ParamIn.bData).wLst) {
                             switch (item.RollType) {
                                 case "IOU":

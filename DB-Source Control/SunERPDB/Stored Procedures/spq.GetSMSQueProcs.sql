@@ -70,21 +70,21 @@ BEGIN
     );
 
 	-- Special Handling for 'H', 'E' SMS
-	BEGIN
-		UPDATE sqp
-		SET sqp.RecStatus = 'O',
-			sqp.UpdDT = DATEADD(SECOND, 5, GETDATE()),
-			sqp.ActionDT = DATEADD(SECOND, 5, GETDATE())
-		FROM dbo.SMSQueProcs                     AS sqp
-		INNER JOIN dbo.PitTran                   AS pt
-			ON pt.RowID = sqp.ReferRID
-		INNER JOIN RollsMary.dbo.eMDContactNotes AS emcn
-			ON emcn.wRollTranNo = pt.RollTranNo
-		WHERE sqp.RecStatus IN ( 'H', 'E' )
-			  AND sqp.SMSType IN ( 'PITTRAN', 'PITTRAN_TRIP' )
-			  AND sqp.UpdDT > @pPrevDateTime
-			  AND @pPrevDateTime IS NOT NULL; -- Don't run at first time
-	END;
+	--BEGIN
+	--	UPDATE sqp
+	--	SET sqp.RecStatus = 'O',
+	--		sqp.UpdDT = DATEADD(SECOND, 5, GETDATE()),
+	--		sqp.ActionDT = DATEADD(SECOND, 5, GETDATE())
+	--	FROM dbo.SMSQueProcs                     AS sqp
+	--	INNER JOIN dbo.PitTran                   AS pt
+	--		ON pt.RowID = sqp.ReferRID
+	--	INNER JOIN RollsMary.dbo.eMDContactNotes AS emcn
+	--		ON emcn.wRollTranNo = pt.RollTranNo
+	--	WHERE sqp.RecStatus IN ( 'H', 'E' )
+	--		  AND sqp.SMSType IN ( 'PITTRAN', 'PITTRAN_TRIP' )
+	--		  AND sqp.UpdDT > @pPrevDateTime
+	--		  AND @pPrevDateTime IS NOT NULL; -- Don't run at first time
+	--END;
 
     INSERT INTO #sRtn
     (

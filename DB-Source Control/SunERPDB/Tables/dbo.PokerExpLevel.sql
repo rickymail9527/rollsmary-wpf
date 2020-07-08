@@ -5,5 +5,5 @@ CREATE TABLE [dbo].[PokerExpLevel]
 [ToExp] [bigint] NOT NULL,
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL
-) ON [OLTP_DFG]
+)
 GO

@@ -93,7 +93,7 @@ BEGIN
 		@sHaveFollower					VARCHAR(20) = '',		-- 跟進人: ' ' 所有 / Y 有跟進人 / N 沒有跟進人
 
 		-- ***進階
-		@sShowBadDebt					VARCHAR(1) = '',		-- 壊賬: ' ' 不包壞賬 / Y 包壞賬 
+		@sShowBadDebt					VARCHAR(1) = '',		-- 壊賬: ' ' 不包壞帳,呆賬 / Y 包壞賬 / C 包呆賬 / A 包壊賬,呆賬
 		@sFreezeAmt						VARCHAR(1) = '',		-- 凍結數: ' ' 所有 / O 顯示只有凍結數 / D 扣除凍結數
 		@sShowHoldComm					VARCHAR(1) = '',		-- HOLD佣: ' ' 所有 / Y HOLD佣出M / N 不顯示HOLD佣出M	
 		@sShowShare						VARCHAR(1) = '',		-- 股本: ' ' 所有 / Y 顯示 / N 不顯示股本
@@ -1189,7 +1189,7 @@ BEGIN
 			FROM #sAgentFilterList_Filter saflf
 			LEFT JOIN dbo.AgentLabelSnapshot als
 				ON als.AgentCodeIn = saflf.AgentCodeIn
-				AND als.LabelCode = 'BADDEBT'
+				AND als.LabelCode IN ('BADDEBT', 'CREDITBADDEBT')
 		)
 		DELETE safl
 		FROM #sAgentFilterList_Filter safl
@@ -1197,7 +1197,9 @@ BEGIN
 			ON cta.AgentCodeIn = safl.AgentCodeIn
 		WHERE
 			(@sShowBadDebt = ''  AND cta.LabelCode IS NOT NULL)
-			OR (@sShowBadDebt = 'Y' AND cta.LabelCode IS NULL)
+			OR (@sShowBadDebt = 'Y' AND cta.LabelCode NOT IN ('BADDEBT'))
+			OR (@sShowBadDebt = 'C' AND cta.LabelCode NOT IN ('CREDITBADDEBT'))
+			OR (@sShowBadDebt = 'A' AND cta.LabelCode IS NULL)
 
 		IF (@sShowLog = 'Y')
 		BEGIN
@@ -1316,14 +1318,14 @@ BEGIN
 				ccc.AppointmentDate,
 				ccs.SolutionExpDate,
 				ccs.SolutionStatus,
-				cccl.RecStartDate AS LitigateDate,
+				ccl.LitigateStartDate AS LitigateDate,
 				ccca.RecStartDate AS AssetDate
 			FROM #sAgentFilterList_Filter safl
 			INNER JOIN dbo.CreditControlContact ccc
 				ON ccc.AgentCodeIn = safl.AgentCodeIn
-			LEFT JOIN dbo.CreditControlContactDtl cccl -- 訴訟
-				ON ccc.RowID = cccl.ContactRID
-				AND cccl.RecType = 'LITIGATE'
+			LEFT JOIN dbo.CreditControlLitigate AS ccl -- 訴訟 OP#38413
+				ON ccl.AgentCodeIn = safl.AgentCodeIn
+				AND ccl.RecStatus = 'A'
 			LEFT JOIN dbo.CreditControlContactDtl ccca -- 資產
 				ON ccc.RowID = ccca.ContactRID
 				AND ccca.RecType = 'ASSET'
@@ -1365,7 +1367,7 @@ BEGIN
 				AND 
 				(-- 訴訟日期
 					(@sLitigateDateFm IS NULL AND @sLitigateDateTo IS NULL)
-					OR cccl.RecStartDate BETWEEN @sLitigateDateFm AND @sLitigateDateTo)
+					OR ccl.LitigateStartDate BETWEEN @sLitigateDateFm AND @sLitigateDateTo)
 				AND 
 				(-- 資產處置日期
 					(@sAssetDateFm IS NULL AND @sAssetDateTo IS NULL)
@@ -1496,6 +1498,7 @@ BEGIN
 				ON safl.AgentCodeIn = ccn.AgentCodeIn
 			WHERE
 				ccn.ApprovalStatus IN ('P', 'A')
+				AND ccn.RecType = 'CREDITCONTROL'
 				AND ccn.NoticeDate BETWEEN @sNoticeDateFm AND @sNoticeDateTo
 		)
 		DELETE safl
@@ -1525,6 +1528,7 @@ BEGIN
 				ON safl.AgentCodeIn = ccn.AgentCodeIn
 			WHERE
 				ccn.ApprovalStatus IN ('P', 'A')
+				AND ccn.RecType = 'CREDITCONTROL'
 			GROUP BY safl.AgentCodeIn
 		),
 		cteTmpAgentLst AS (
@@ -1828,8 +1832,9 @@ BEGIN
 				ON safl.AgentCodeIn = pt.AgentCodeIn
 			INNER JOIN dbo.PitTranCust ptc
 				ON ptc.PitTranRID = pt.RowID
-				AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
-					OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
+				AND ptc.IsCust = 'Y'
+				--AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
+				--	OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
 			WHERE 
 				pt.RecStatus <> 'D'
 				AND ptc.CustName LIKE '%' + @sBorrower + '%'

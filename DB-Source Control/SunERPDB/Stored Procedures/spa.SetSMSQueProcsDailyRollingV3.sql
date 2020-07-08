@@ -1,6 +1,6 @@
-SET ANSI_NULLS ON
-GO
 SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
 GO
 
 CREATE PROCEDURE [spa].[SetSMSQueProcsDailyRollingV3]
@@ -13,6 +13,7 @@ CREATE PROCEDURE [spa].[SetSMSQueProcsDailyRollingV3]
   --2020-02-05 OP#36675,轉碼排除 program下水(wProgramCentreRID 不為空)
   --2020-02-07 OP#36096 [新會籍] 澳洲場館的負轉碼數不計算在會籍
   --2020-02-18 OP#36502,[新會籍] 限制線頭的SMS發送,每日轉碼SMS
+  --2020-06-04_12:02:16 OJ組的人，進了太陽城， 即不再是外線(wLineGrp = 'O' AND wShareGrp = 'OJ'), 而O是外線， 所以要特別Handle
 */
 	@pDate DATE,
 	@pAgentCodeIn varchar(14),
@@ -102,7 +103,7 @@ BEGIN
 			INSERT INTO #sAgentLst (wAgentCodeIn)
 			SELECT ma.wAgentCodeIn
 			FROM RollsMary.dbo.mAgent ma
-			LEFT JOIN @sOtherLineGrp solg ON (solg.wLineGrp = ma.wLineGrp OR solg.wLineGrp = ma.wShareGrp)
+			LEFT JOIN @sOtherLineGrp solg ON (solg.wLineGrp = ma.wLineGrp OR solg.wLineGrp = ma.wShareGrp) AND ma.wShareGrp NOT IN('OJ')
 			WHERE ma.wType = 'AGENT' AND
 				  ma.wAgentLevel >= 3 AND
 				  ma.wStatus = 'A' AND
@@ -201,3 +202,4 @@ BEGIN
 		DROP TABLE #sAustCompList_Cal
 END
 
+GO

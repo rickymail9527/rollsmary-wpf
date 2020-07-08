@@ -401,5 +401,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetOperateTableHis")]
         ResponseModels.OnlyMsgRp SetOperateTableHis(SetOperateTableHisRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOperateTranTripLst")]
+        GetOperateTranTripLstRp GetOperateTranTripLst(GetOperateTranTripLstRt pRt);
+
     }
 }

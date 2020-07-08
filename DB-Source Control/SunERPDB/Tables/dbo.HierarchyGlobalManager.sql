@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[HierarchyGlobalManager]
 [CrtDT] [datetime2] NULL,
 [UpdBy] [bigint] NULL,
 [UpdDT] [datetime2] NULL
-) ON [OLTP_DFG]
+)
 GO
-ALTER TABLE [dbo].[HierarchyGlobalManager] ADD CONSTRAINT [PK__Hierarch__FFEE74517EFCD587] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[HierarchyGlobalManager] ADD CONSTRAINT [PK__Hierarch__FFEE74517EFCD587] PRIMARY KEY CLUSTERED  ([RowID])
 GO

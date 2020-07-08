@@ -69,6 +69,7 @@ BEGIN
 	CREATE TABLE #LabelList (
 		AgentCodeIn		VARCHAR(14),
 		LabelCode		VARCHAR(30),
+		LabelCount		INT,
 		RecordState		VARCHAR(1)
 	)
 
@@ -190,7 +191,7 @@ BEGIN
 			WHERE RIGHT(esit.wTranType, 1) = 'R'
 				AND esit.wLastSettleDate IS NOT NULL
 				AND ISNULL(esit.wIsVoid, 'N') = 'N'
-				AND esit.wReturnType = 'C'
+				AND esit.wReturnType IN ('C', 'S', 'T')
 			GROUP BY dla.wLvlAgentCodeIn
 
 			UNION ALL
@@ -204,7 +205,7 @@ BEGIN
 			WHERE RIGHT(eit.wTranType, 1) = 'R'
 				AND eit.wLastSettleDate IS NOT NULL
 				AND ISNULL(eit.wIsVoid, 'N') = 'N'
-				AND eit.wReturnType = 'C'
+				AND eit.wReturnType IN ('C', 'S', 'T')
 			GROUP BY dla.wLvlAgentCodeIn				
 		)
 		INSERT INTO #sMinDateReturn ( wAgentCodeIn, wDateReturn )					
@@ -236,14 +237,16 @@ BEGIN
 		
 		------------------------------------------------------------------------------------------------------
 		--30RETURNROLLING, 30RETURNNOROLLING, 30NORETURNROLLING, 30NORETURNNOROLLING
-		
-		;WITH  cteAllRollTranDtl AS (			
+
+		;WITH  cteAllRollTranDtl AS (
+			-- 拎30日內既轉碼數
 			Select r.wAgentCodeIn, wRolling, wDate 
 			FROM RollsMary.dbo.eRollTranDtl r WITH (nolock)
 			INNER JOIN #sMaxDayPassed sdp
 				ON sdp.wAgentCodeIn = r.wAgentCodeIn
 			WHERE 
-				DATEDIFF(DAY, r.wDate, @sNow) <= sdp.wDayPassed
+				--DATEDIFF(DAY, r.wDate, @sNow) <= sdp.wDayPassed
+				DATEDIFF(DAY, r.wDate, @sNow) <= 30
 		)
 		INSERT INTO #sAgentHaveRollingLst ( wAgentCodeIn, wHaveRolling )					
 		SELECT 
@@ -263,6 +266,12 @@ BEGIN
 		--補充定義: 欠M為30天或以上,過期期間沒有轉碼,及無安排回數。睇最長天期 (數據需扣除本戶及連下線的凍結)
 		--OP#34768
 		--所指的 欠M 及天數 都要把戶口全線"凍結數"及"個人借貸"扣除後，戶口數及天數作分析 去顯示°。
+
+		-- 2020-05-19 OP#38607
+		-- 欠M, 有轉碼且30天有回數：欠M戶口, 30天內有轉碼且30天內有安排回數 (數據需扣除本戶及連下線的凍結)
+		-- 欠M, 有轉碼且30天無回數：欠M戶口, 30天內有轉碼且30天內無安排回數 (數據需扣除本戶及連下線的凍結)
+		-- 欠M, 無轉碼且30天無回數：欠M戶口, 30天內無轉碼且30天內無安排回數 (數據需扣除本戶及連下線的凍結)
+		-- 欠M, 無轉碼且30天有回數：欠M戶口, 30天內無轉碼且30天內有安排回數 (數據需扣除本戶及連下線的凍結)
 		INSERT INTO #CurrLabelList 
 		( 
 			AgentCodeIn ,
@@ -270,11 +279,11 @@ BEGIN
 		)
 		SELECT 
 			sdp.wAgentCodeIn,
-			CASE WHEN ISNULL(smdd.wDateReturn, 9999) > sdp.wDayPassed THEN 
-				IIF(ISNULL(wHaveRolling, 'N') = 'Y', '30NORETURNROLLING', --有轉碼
+			CASE WHEN ISNULL(smdd.wDateReturn, 9999) > 30 THEN 
+				IIF(ISNULL(sahrl.wHaveRolling, 'N') = 'Y', '30NORETURNROLLING', --有轉碼
 					'30NORETURNNOROLLING') --冇轉碼
 			ELSE 
-				IIF(ISNULL(wHaveRolling, 'N') = 'Y', '30RETURNROLLING', --有轉碼
+				IIF(ISNULL(sahrl.wHaveRolling, 'N') = 'Y', '30RETURNROLLING', --有轉碼
 					'30RETURNNOROLLING') --冇轉碼
 			END
 		FROM #sMaxDayPassed sdp
@@ -292,11 +301,13 @@ BEGIN
 		(
 		    AgentCodeIn,
 		    LabelCode,
+			LabelCount,
 		    RecordState
 		)
 		SELECT DISTINCT
 			cll.AgentCodeIn,
             cll.LabelCode,
+			-1,
 			'I' 
 		FROM #ShowLabel sl
 		INNER JOIN #CurrLabelList cll
@@ -313,11 +324,13 @@ BEGIN
 		(
 		    AgentCodeIn,
 		    LabelCode,
+			LabelCount,
 			RecordState
 		)
 		SELECT 
 			als.AgentCodeIn,
             als.LabelCode,
+			als.LabelCount,
 			'D' 
 		FROM #ShowLabel sl
 		INNER JOIN dbo.AgentLabelSnapshot als
@@ -369,6 +382,7 @@ BEGIN
 							AgentCodeIn ,
 							LabelCode ,
 							@sNow AS CrtTimestamp,
+							1000000000 AS UpdBy,
 							@sNow AS UpdDT,
 							RecordState AS RecStatus FROM #LabelList
 							WHERE LabelCode = 'IOU_OVER100DAYS'
@@ -456,8 +470,4 @@ BEGIN
 
 		
 END
-
-
-
-
 GO

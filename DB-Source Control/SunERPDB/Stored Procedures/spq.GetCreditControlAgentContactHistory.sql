@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetCreditControlAgentContactHistory]
 (
-    --EXEC spq.GetCreditControlAgentContactHistory 0, '1000010317','N', 1, 20
+    --EXEC spq.GetCreditControlAgentContactHistory 0, '1000010180','N', 1, 20
 	@pRowID					BIGINT,
 	@pAgentCodeIn			VARCHAR(14), -- necessary
 	@pIncludeSubsidiary		CHAR(1) = 'N',
@@ -20,6 +20,13 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
+
+--DECLARE
+--	@pRowID					BIGINT = 0,
+--	@pAgentCodeIn			VARCHAR(14) = '1000010182', -- necessary
+--	@pIncludeSubsidiary		CHAR(1) = 'N',
+--	@pPageNum				INT = 1,
+--    @pPageSize				INT = 20
 
 
 /*
@@ -51,7 +58,7 @@ BEGIN
 			,IOUOutstandingF NUMERIC(18, 4) -- 已過海外
 			,IOUOutstandingY NUMERIC(18, 4) --已過營運
 			,DayPassed INT -- 天期 
-			,LitigateRemark NVARCHAR(2000) --訴訟情況
+			,LitigateRemark NVARCHAR(3000) --訴訟情況
 			,LitigateRecDate DATE --訴訟日期
 			,AssetRemark NVARCHAR(2000) --資產處置情況
 			,AssetRecDate DATE --資產處置日期
@@ -124,7 +131,7 @@ BEGIN
 	,IOUOutstandingF NUMERIC(18, 4) -- 已過海外
 	,IOUOutstandingY NUMERIC(18, 4) --已過營運
 	,DayPassed INT -- 天期 
-	,LitigateRemark NVARCHAR(2000) --訴訟情況
+	,LitigateRemark NVARCHAR(3000) --訴訟情況
 	,LitigateRecDate DATE --訴訟日期
 	,AssetRemark NVARCHAR(2000) --資產處置情況
 	,AssetRecDate DATE --資產處置日期
@@ -201,6 +208,7 @@ BEGIN
 		SELECT AgentCodeIn, 
 			   MAX(NoticeDate) AS LastNoticeDate 
 		FROM dbo.CreditControlNotice ccn
+		WHERE ccn.RecType = 'CREDITCONTROL'
 		GROUP BY ccn.AgentCodeIn
 	)
 	,cteCreditControlContact AS (
@@ -273,17 +281,6 @@ BEGIN
 			   caccd.UpdBy
 			   FROM cteAllCreditControlContactDtl caccd WHERE caccd.RowNum = 1
 	)
-	, cteCreditControlContactLitigate AS (
-		SELECT		
-		cccd.ContactRID, 
-		cccd.RecRemark,
-		cccd.RecStartDate
-		FROM cteCreditControlContactDtl cccd
-		LEFT JOIN
-    		RollsMary.dbo.mUsr mu ON cccd.UpdBy = mu.RowID
-		WHERE
-			cccd.RecType = 'LITIGATE'
-	)
 	, cteCreditControlContactAsset AS (
 		SELECT		
 		cccd.ContactRID, 
@@ -294,6 +291,41 @@ BEGIN
     		RollsMary.dbo.mUsr mu ON cccd.UpdBy = mu.RowID
 		WHERE
 			cccd.RecType = 'ASSET'
+	)
+	, cteCreditLitigateDtl AS (
+		SELECT ROW_NUMBER() OVER ( PARTITION BY ccld.CreditLitigateRID 
+							   ORDER BY ccld.CrtTimestamp desc, ccld.RecDate  DESC ) AS RowNum ,
+		ccl.RowID, ccld.RecDate, ccld.RecRemark , ccl.CaseRefNo, ccl.LitigateStartDate, ccl.AgentCodeIn
+		FROM dbo.CreditControlLitigate AS ccl	
+		LEFT JOIN dbo.CreditControlLitigateDtl AS ccld
+		ON ccl.RowID = ccld.CreditLitigateRID
+		AND ccld.RecStatus = 'A'	
+		WHERE  ccl.AgentCodeIn = @sAgentCodeIn
+		AND ccl.RecStatus = 'A'
+		
+	)
+	, cteLitigateRemark AS (
+	SELECT ccld.CaseRefNo + ' (' +CAST(ccld.LitigateStartDate AS VARCHAR(10)) + ') ' + CASE WHEN ccld.RecDate IS NULL THEN '' ELSE N'更新日期:' + CAST(ccld.RecDate AS VARCHAR(10)) END + CASE WHEN ccld.RecRemark IS NULL THEN '' ELSE  N' 內容:' + ccld.RecRemark END AS LitigateRemark , 
+	AgentCodeIn
+	FROM cteCreditLitigateDtl ccld
+	WHERE ccld.RowNum = 1
+	)
+	,cteStringAggLitigateRemark AS (
+	SELECT STRING_AGG(clr.LitigateRemark, '\n') AS LitigateRemark,
+	clr.AgentCodeIn
+	FROM cteLitigateRemark clr
+	GROUP BY clr.AgentCodeIn
+	)
+	,cteLitigate AS ( --出最早果個開始訴訟日期 (個條有結束日期就吾睇) --OP38413
+	SELECT TOP 1
+	ccl.AgentCodeIn,
+	ccl.LitigateStartDate
+	FROM dbo.CreditControlLitigate AS ccl
+	WHERE 
+	 ccl.AgentCodeIn = @sAgentCodeIn
+	 AND ccl.LitigateEndDate IS NULL
+	 AND ccl.RecStatus = 'A'
+	 ORDER BY ccl.LitigateStartDate
 	)
 
 	,  cteContacts AS (
@@ -327,8 +359,9 @@ BEGIN
 			,ccc.IOUOutstandingF
 			,ccc.IOUOutstandingY
 			,ccc.DayPassed
-			,ISNULL(ccccl.RecRemark, '') AS LitigateRemark
-			,ccccl.RecStartDate AS LitigateRecDate
+			,ISNULL(csalr.LitigateRemark, '') As LitigateRemark
+			--,ISNULL(ccccl.RecRemark, '') AS LitigateRemark
+			,cl.LitigateStartDate AS LitigateRecDate
 			,ISNULL(cccca.RecRemark, '') AS AssetRemark
 			,cccca.RecStartDate AS AssetRecDate
 			,ccc.Penalty
@@ -361,9 +394,10 @@ BEGIN
     		RollsMary.dbo.mUsr s ON ccc.UpdBy = s.RowID
 		LEFT JOIN 
 			cteCreditControlContactAsset cccca ON cccca.ContactRID = ccc.RowID
-		LEFT JOIN
-			cteCreditControlContactLitigate ccccl ON ccccl.ContactRID = ccc.RowID
-
+		LEFT JOIN 
+			cteStringAggLitigateRemark csalr ON csalr.AgentCodeIn = ccc.AgentCodeIn
+		LEFT JOIN 
+			cteLitigate cl ON cl.AgentCodeIn = ccc.AgentCodeIn
 	)
 	, rCount AS (SELECT
 		COUNT(*) AS RecordCount FROM cteContacts 

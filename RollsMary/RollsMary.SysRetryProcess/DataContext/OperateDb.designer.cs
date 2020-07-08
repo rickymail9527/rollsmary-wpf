@@ -285,6 +285,12 @@ namespace RollsMary.SysRetryProcess.DataContext
 		
 		private System.Nullable<long> _wImportRid;
 		
+		private string _wSettleCurrCode;
+		
+		private System.Nullable<decimal> _wSettleAmount;
+		
+		private string _wGameSite;
+		
 		public OPDB_GetOPTranDtlSection_ByRefNoResult()
 		{
 		}
@@ -717,6 +723,54 @@ namespace RollsMary.SysRetryProcess.DataContext
 				if ((this._wImportRid != value))
 				{
 					this._wImportRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleCurrCode", DbType="VarChar(3)")]
+		public string wSettleCurrCode
+		{
+			get
+			{
+				return this._wSettleCurrCode;
+			}
+			set
+			{
+				if ((this._wSettleCurrCode != value))
+				{
+					this._wSettleCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wSettleAmount
+		{
+			get
+			{
+				return this._wSettleAmount;
+			}
+			set
+			{
+				if ((this._wSettleAmount != value))
+				{
+					this._wSettleAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGameSite", DbType="VarChar(30)")]
+		public string wGameSite
+		{
+			get
+			{
+				return this._wGameSite;
+			}
+			set
+			{
+				if ((this._wGameSite != value))
+				{
+					this._wGameSite = value;
 				}
 			}
 		}

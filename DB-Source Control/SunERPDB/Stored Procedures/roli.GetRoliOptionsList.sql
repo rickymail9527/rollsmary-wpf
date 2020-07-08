@@ -242,19 +242,8 @@ BEGIN
 		cteOptionsList col
 
 	-- 4. insert mobile countrycodes
-	;WITH cteCountryCodeList AS (
-		SELECT 
-			ROW_NUMBER() OVER(ORDER BY mc.wDialCode, mc.wSeqNo DESC, mc.wCountryCode) AS RowNum,
-			mc.RowID,
-			'COUNTRY_CODE' AS OptionType,
-			mc.wCountryCode AS OptionCode,
-			mc.wCName AS Title,
-			mc.wEName AS EName,
-			CAST(mc.wDialCode AS varchar(10)) AS ExtCode,
-			'Default' AS RecType,
-			mc.wSeqNo AS SeqNo
-		FROM RollsMary.dbo.mCountry mc
-	)
+	
+	
 	INSERT INTO #sOptionsList 
 	(
 		RowID,
@@ -267,18 +256,32 @@ BEGIN
 		RecType,
 		SeqNo
 	) 
-	SELECT 
-		cccl.RowID,
-		0 AS RefRID, -- added on 19/07/2019
-		cccl.OptionType,
-		cccl.OptionCode,
-		cccl.Title,
-		cccl.EName,
-		cccl.ExtCode,
-		cccl.RecType,
-		cccl.RowNum AS SeqNo
-	FROM cteCountryCodeList cccl
-	
+	SELECT
+    mc.RowID,
+	0 AS RefRID, -- added on 19/07/2019
+	'COUNTRY_CODE' AS OptionType,
+	mc.wCountryCode AS OptionCode,
+	mc.wCName AS Title,
+	mc.wEName AS EName,
+	CAST(mc.wDialCode AS varchar(10)) AS ExtCode,
+	'Default' AS RecType,
+	-- OP#38487 [Rolipad] 區號排序按特定, 先按順序放以下，然後其餘沒有提定的再放最後
+	CASE 
+		WHEN mc.wDialCode = 86 THEN 1 
+		WHEN mc.wDialCode = 853 THEN 2
+		WHEN mc.wDialCode = 63 THEN 3
+		WHEN mc.wDialCode = 852 THEN 4
+		WHEN mc.wDialCode = 82 THEN 5
+		WHEN mc.wDialCode = 855 THEN 6
+		WHEN mc.wDialCode = 886 THEN 7
+		WHEN mc.wDialCode = 60 THEN 8
+		WHEN mc.wDialCode = 84 THEN 9
+		WHEN mc.wDialCode = 65 THEN 10
+		WHEN mc.wDialCode = 66 THEN 11
+		ELSE 
+			11 + mc.wSeqNo
+	END AS SeqNo
+	FROM RollsMary.dbo.mCountry mc
 
 
 	-- Last Step, RETURN RESULT SETS
@@ -293,7 +296,7 @@ BEGIN
         RecType,
         SeqNo 
 	FROM #sOptionsList
-	ORDER BY OptionType, SeqNo
+	ORDER BY OptionType, SeqNo, RowID
 
 
 	IF OBJECT_ID('tempdb..#sOptionsList') IS NOT NULL 

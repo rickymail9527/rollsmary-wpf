@@ -8,7 +8,7 @@ CREATE TABLE [dbo].[TelebetTranDtlExt]
 [AmountMarker] [numeric] (18, 4) NOT NULL,
 [UpdBy] [bigint] NULL,
 [UpdDT] [datetime2] NULL
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -82,5 +82,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetTranDtlExt] ADD CONSTRAINT [PK_TelebetTranDtlExt] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetTranDtlExt] ADD CONSTRAINT [PK_TelebetTranDtlExt] PRIMARY KEY CLUSTERED  ([RowID])
 GO

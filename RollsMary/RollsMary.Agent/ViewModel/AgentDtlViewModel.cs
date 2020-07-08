@@ -278,7 +278,9 @@ namespace RollsMary.Agent.ViewModel {
                 foreach (var item in UcTelVM.TelData) {
                     SMSTelModel _stm = new SMSTelModel();
                     _stm = item as SMSTelModel;
-                    if (_stm.SMS_GRP_ACCOUNT == 'T' && _stm.SMS_GRP_COMMISSION == 'T'
+                    if (_stm.SMS_GRP_ACCOUNT == 'T'
+                        && _stm.SMS_GRP_AGENTUPD == 'T'
+                        && _stm.SMS_GRP_COMMISSION == 'T'
                         && _stm.SMS_GRP_BOOKING == 'T'
                         && _stm.SMS_GRP_EXPENSE == 'T' && _stm.SMS_GRP_IOU == 'T'
                         && _stm.SMS_GRP_OTHER == 'T' && _stm.SMS_GRP_PROMO == 'T'
@@ -498,6 +500,7 @@ namespace RollsMary.Agent.ViewModel {
                         !__TelData[i].wSeq.Equals((UcTelVM.TelData[i] as SMSTelModel).wSeq) ||
                         !__TelData[i].wTel.Equals((UcTelVM.TelData[i] as SMSTelModel).wTel) ||
                         !__TelData[i].SMS_GRP_ACCOUNT.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_ACCOUNT) ||
+                        !__TelData[i].SMS_GRP_AGENTUPD.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_AGENTUPD) ||
                         !__TelData[i].SMS_GRP_COMMISSION.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_COMMISSION) ||
                         !__TelData[i].SMS_GRP_BOOKING.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_BOOKING) ||
                         !__TelData[i].SMS_GRP_EXPENSE.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_EXPENSE) ||
@@ -3462,10 +3465,12 @@ namespace RollsMary.Agent.ViewModel {
                 RaisePropertyChanged("btnGenWebPWContent");
 
                 UsrSMSTel_ByUser = new DataList<GetUsrSMSTel_ByUserResult>();
+                UsrSMSTel_ByAgentCodeIn = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
                 UsrSMSTel_ByUser_Display = new List<SMSTelModel>();
-
+                UsrSMSTel_ByAgentCodeIn_Display = new List<UcTelInputModel>();
 
                 UcTelVM.TelData = new ObservableCollection<dynamic>(UsrSMSTel_ByUser_Display);
+                UcTelInputVM.InputDataList = new ObservableCollection<dynamic>(UsrSMSTel_ByAgentCodeIn_Display);
 
                 foreach (SMSTelModel model in UcTelVM.TelData)
                     __TelData.Add(new SMSTelModel {
@@ -3473,6 +3478,7 @@ namespace RollsMary.Agent.ViewModel {
                         wDialCode = model.wDialCode,
                         wSeq = model.wSeq,
                         SMS_GRP_ACCOUNT = model.SMS_GRP_ACCOUNT,
+                        SMS_GRP_AGENTUPD = model.SMS_GRP_AGENTUPD,
                         SMS_GRP_COMMISSION = model.SMS_GRP_COMMISSION,
                         SMS_GRP_BOOKING = model.SMS_GRP_BOOKING,
                         SMS_GRP_EXPENSE = model.SMS_GRP_EXPENSE,
@@ -3580,6 +3586,17 @@ namespace RollsMary.Agent.ViewModel {
                         AgentExtResult.wCountyDesc = "";
                         AgentExtResult.wStreetCode = "";
                         AgentExtResult.wStreetDesc = "";
+
+                        AgentExtResult_ORG.wProvinceCode = "";
+                        AgentExtResult_ORG.wProvinceDesc = "";
+                        AgentDtlResult_ORG.wProvince = "";
+                        AgentDtlResult_ORG.wProvinceDesc = "";
+                        AgentExtResult_ORG.wCityCode = "";
+                        AgentExtResult_ORG.wCityDesc = "";
+                        AgentExtResult_ORG.wCountyCode = "";
+                        AgentExtResult_ORG.wCountyDesc = "";
+                        AgentExtResult_ORG.wStreetCode = "";
+                        AgentExtResult_ORG.wStreetDesc = "";
                     }
 
                     //AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";//Save的时候有赋值了
@@ -3719,6 +3736,7 @@ namespace RollsMary.Agent.ViewModel {
                         wDialCode = model.wDialCode,
                         wSeq = model.wSeq,
                         SMS_GRP_ACCOUNT = model.SMS_GRP_ACCOUNT,
+                        SMS_GRP_AGENTUPD = model.SMS_GRP_AGENTUPD,
                         SMS_GRP_COMMISSION = model.SMS_GRP_COMMISSION,
                         SMS_GRP_BOOKING = model.SMS_GRP_BOOKING,
                         SMS_GRP_EXPENSE = model.SMS_GRP_EXPENSE,
@@ -5078,6 +5096,9 @@ namespace RollsMary.Agent.ViewModel {
                                     oldTelNoModel.wTelSMS_Account += (oldTelNoModel.wTelSMS_Account.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
 
                                 }
+                                if (model.SMS_GRP_AGENTUPD == 'A') {
+                                    oldTelNoModel.wTelSMS_AGENTUPD += (oldTelNoModel.wTelSMS_AGENTUPD.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                }
                                 if (model.SMS_GRP_IOU == 'A') {
                                     oldTelNoModel.wTelSMS_IOU += (oldTelNoModel.wTelSMS_IOU.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
@@ -5111,6 +5132,9 @@ namespace RollsMary.Agent.ViewModel {
                             foreach (SMSTelModel model in UsrSMSTel_ByUser_Display) {
                                 if (model.SMS_GRP_ACCOUNT == 'A') {
                                     newTelNoModel.wTelSMS_Account += (newTelNoModel.wTelSMS_Account.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                }
+                                if (model.SMS_GRP_AGENTUPD == 'A') {
+                                    newTelNoModel.wTelSMS_AGENTUPD += (newTelNoModel.wTelSMS_AGENTUPD.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
                                 if (model.SMS_GRP_IOU == 'A') {
                                     newTelNoModel.wTelSMS_IOU += (newTelNoModel.wTelSMS_IOU.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
@@ -5154,6 +5178,10 @@ namespace RollsMary.Agent.ViewModel {
 
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_Account, newTelNoModel.wTelSMS_Account)) {
                                 _contentChangeStr += "<wtxtAgentTelSMS_Account> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_Account + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_Account + Environment.NewLine;
+                            }
+
+                            if (CompareIsTelChange(oldTelNoModel.wTelSMS_AGENTUPD, newTelNoModel.wTelSMS_AGENTUPD)) {
+                                _contentChangeStr += "<wtxtAgentTelSMS_AgentUpd> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_AGENTUPD + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_AGENTUPD + Environment.NewLine;
                             }
 
                             if (CompareIsTelChange(oldTelNoModel.wTelSMS_IOU, newTelNoModel.wTelSMS_IOU)) {
@@ -6064,6 +6092,7 @@ namespace RollsMary.Agent.ViewModel {
                         wDialCode = item.wDialCode,
                         wCountryCode = item.wCountryCode,
                         SMS_GRP_ACCOUNT = item.SMS_GRP_ACCOUNT,
+                        SMS_GRP_AGENTUPD = item.SMS_GRP_AGENTUPD,
                         SMS_GRP_COMMISSION = item.SMS_GRP_COMMISSION,
                         SMS_GRP_BOOKING = item.SMS_GRP_BOOKING,
                         SMS_GRP_EXPENSE = item.SMS_GRP_EXPENSE,
@@ -6218,6 +6247,7 @@ namespace RollsMary.Agent.ViewModel {
                 foreach (var item in UsrSMSTel_ByUser.Where(q => q.RecordState != "D" && q.wSMSGrp == prop.Name)) {
                     switch (prop.Name) {
                         case "SMS_GRP_ACCOUNT":
+                        case "SMS_GRP_AGENTUPD":
                         case "SMS_GRP_COMMISSION":
                         case "SMS_GRP_OTHER":
                         case "SMS_GRP_PROMO":
@@ -6673,7 +6703,7 @@ namespace RollsMary.Agent.ViewModel {
                                                               "wStoreLock","wStoreNoInt","wNoIVR","wStoreNegative","wInternalUse","wIsActivatePoker","wIsInsurePoker","wIsPokerMNotic","wExcludePokerComm","wIsSupremacy",
                                                               "wStoreOutPeriodLimit","wStoreOutOneTimeLimit","wAu_Comm","wAu_Store","wAu_Store","wAu_IOU","wAuOther","wAu_ALL_Exp_Auth","wAu_Room","wAu_Free_Car",
                                                               "wAu_Charged_Car","wAu_Place_Expense_Cate_F","wAu_Signthe_Bill","wAu_Boat","wAu_Show_Ticket","wAu_Ticket","wAu_Flight","Au_Private_Plane_Booking",
-                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark"
+                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark","wFreeHandlingFee"
             };
             List<string> _dateTypeList = new List<string>() { "wCreateDate", "wShareJoinDate", "wBirthDate", "wTerminateDate", "wPassptExpiry", "wExpireDatetime" };
             bool _isCheckBoxType = false;

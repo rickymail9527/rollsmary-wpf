@@ -30,7 +30,12 @@ CREATE PROCEDURE [spa].[CalcChipTranInterest]
 
 		Remark:2020-03-09 fixed存款回贈報表因為有同事拿wLocaiontGrp去拿wLocaionName,每次都call sp出不到，又因為這份報表沒有分Lang，所直接取
 		--2020-03-18 R#100,OP#37247,202003之前是用eChipTran的取wShift的beginning和ending取最低來計算, 202003之後需要改為使用每日最低存款值來計算
-
+		--2020-04-20 OP#37763,戶口停日息
+		--2020-05-04 ZZZC99又說要派息
+		--2020-05-25 OP#38520,凍結存款現金回贈處理,202005之後(包202005),司警凍結存款不產生利息，轉用eChipTranForInt(存卡和司警凍結存款單的時候記錄下running bal)去計算
+				     202004之前的計法（舊的sp）已經backup到test.CalcChipTranInterest_202004
+		--2020-05-29 OP#37763,戶口停日息已经改為update mAgent的 wStoreNoInt
+		--2020-06-10 OP#38710,存款回贈扣除存款手續費
 		GO
 		*/
 	/*
@@ -130,7 +135,6 @@ BEGIN TRY
 	declare @sBeginChipShift int, @sBeginChipDate datetime, @sEndChipShift int, @sEndChipDate datetime, @sIOUOverDueShiftNum int
 	declare @sLastOverDueIOU int, @sLineGrp nvarchar(10),@sLocationGrp varchar(15)
 	DECLARE @sDebitName nvarchar(50) = 'IR_SYSDEBUCTACC'
-	DECLARE @sChipIntNewCalYearMth VARCHAR(6) = '202003' --2020-03-18 R#100,OP#37247,202003之前是用eChipTran的取wShift的beginning和ending取最低來計算, 202003之後需要改為使用每日最低存款值來計算
 	--declare @pGenerateData nvarchar(1) = 'N'
 	
 	set @pViewOnly = Isnull(@pViewOnly, 'N')
@@ -268,10 +272,85 @@ BEGIN TRY
 	)
 
 	-----------------------------------------------------
-	--2020-03-18 R#100,OP#37247,202003之前是用eChipTran的取wShift的beginning和ending取最低來計算, 202003之後需要改為使用每日最低存款值來計算
-	SELECT @sChipIntNewCalYearMth = wValue
-	FROM dbo.mSysTable
-	WHERE wItemCode = 'CHIP_INT_NEW_CAL_YEAR_MTH'
+	--2020-06-12 OP#38710，存款回贈扣除存款手續費
+	CREATE TABLE #sAgentList(
+		wAgentCodeIn VARCHAR(14) PRIMARY KEY
+	)
+
+	--當前月份的月匯率
+	CREATE TABLE #sCurrRateMth(
+		wCurrCode VARCHAR(3),
+		wToCurrCode VARCHAR(3),
+		wFxRate_Mth NUMERIC(12,6),
+		wFxRateDivide_Mth NUMERIC(12,6)
+	)
+
+	CREATE TABLE #sChipIntTmpCal(
+		wRowNum BIGINT IDENTITY(1,1),
+		RowID BIGINT,
+		wYear VARCHAR(4),
+		wMonth VARCHAR(2),
+		wUpdateDate DATETIME2(7),
+		wAgentCodeIn VARCHAR(14),
+		wOrgInterest NUMERIC(18,4),
+		wOrgNormInterest NUMERIC(18,4),
+		wCurrCode VARCHAR(3),
+		wFxRate NUMERIC(12,6),
+		wUserLineGrp NVARCHAR(10),
+		wIsDividend CHAR(1),
+		wLocationGrp VARCHAR(15),
+		wBatch VARCHAR(30),
+		wHandlingFee NUMERIC(18,4), --手續費
+		wRecalInterest NUMERIC(18,4), --扣手續費後的利息
+		wRealInterest NUMERIC(18,4), --真實派出去的利息
+		wRecalNormInterest NUMERIC(18,4), --扣手續費後的利息
+		wRealNormInterest NUMERIC(18,4), --真實派出去的利息
+	)
+	CREATE INDEX index_key ON #sChipIntTmpCal(wAgentCodeIn)
+
+	CREATE TABLE #sChipIntTmpHandlingFee(
+		wRowNum BIGINT IDENTITY(1,1),
+		RowID BIGINT,
+		wYear VARCHAR(4),
+		wMonth VARCHAR(2),
+		wAgentCodeIn VARCHAR(14),
+		wFreeHandlingFee CHAR(1), --是否免手續費
+		wRollingHKD NUMERIC(22,4),
+		wReturnMHKD NUMERIC(18,4),
+		wFreezeMHKD NUMERIC(18,6),
+		wOffsetAmtHKD NUMERIC(22,6),
+		wCashChipHandlingFee NUMERIC(18,4),
+		wOffsetHandlingFee NUMERIC(18,4),
+		wRecalHandlingFee NUMERIC(18,4),
+		wRealHandlingFee NUMERIC(18,4) --如果wFreeHandlingFee = Y 的話，會為0
+	)
+	CREATE INDEX index_key ON #sChipIntTmpHandlingFee(wAgentCodeIn)
+
+	CREATE TABLE #sChipIntTmpCalDtl(
+		wRowNum BIGINT IDENTITY(1,1),
+		RowID BIGINT,
+		wYear VARCHAR(4),
+		wMonth VARCHAR(2),
+		wAgentCodeIn VARCHAR(14),
+		wCurrCode VARCHAR(3),
+		wFxRateDivide NUMERIC(12,6),
+		wSeqNo INT,
+		wInterest NUMERIC(18,4),
+		wInterestSettle NUMERIC(18,4),
+		wOutstandingInterest NUMERIC(18,4),
+		wNormInterest NUMERIC(18,4),
+		wNormInterestSettle NUMERIC(18,4),
+		wOutstandingNormInterest NUMERIC(18,4),
+		wHandlingFee NUMERIC(18,4)
+	)
+
+	CREATE TABLE #sSettlePeriod(
+		wPeriodCodeIn VARCHAR(14) PRIMARY KEY
+	)
+
+	CREATE TABLE #sDeleteAgentList(
+		wAgentCodeIn VARCHAR(14) PRIMARY KEY
+	)
 	-----------------------------------------------------
 	DECLARE @sInterestRateXML XML
 	SELECT wCurr AS wCurrCode, wToCurr AS wToCurrCode, wFxRate, 'D' AS wRateType 
@@ -493,31 +572,44 @@ BEGIN TRY
 		
 		--Jay Request If 派息時 不會重新 Gen 一次 record
 		IF (@pConfirmUpdate != 'Y') BEGIN
-		
+			
+			--因為dbo.eChipTranForInt是每日生成前一日的數據，所以需要保證到所有的數據已經生成
+			IF EXISTS(SELECT 1
+				      FROM dbo.eChipTranForIntQueProcs qp
+					  WHERE qp.wDate BETWEEN @sBeginDate AND @sEndDate AND
+						    qp.wStatus <> 'C') OR           
+			   (SELECT COUNT(DISTINCT(qp.wDate))
+				      FROM dbo.eChipTranForIntQueProcs qp
+					  WHERE qp.wDate BETWEEN @sBeginDate AND @sEndDate AND
+						    qp.wAgentCodeIn = '') <> (DATEDIFF(DAY,@sBeginDate,@sEndDate) + 1) --每日一定會gen出一條wAgentCodeIn=''的
+			BEGIN
+				set @pErrCode = 4
+				set @pErrMsg = N'dbo.eChipTranForInt Gen Failed'
+				raiserror (@pErrMsg, 11, 1)
+			END
+
+			--OP#38520,凍結存款現金回贈處理,202005之後(包202005),司警凍結存款不產生利息，轉用eChipTranForInt(存卡和司警凍結存款單的時候記錄下running bal)去計算
 			-- find those Agents already had deposit before this period and the store the BF balance to temp table #taAgent
-			;with 
-				ChipSum as (
-					select wAgentCodeIn,mc.wLocationGrp,ec.wCurrCode, sum((case when wTranType = 'CS' then 1 else -1 end) * wCashChip) as wAmt  
-						from eChipTran ec					
-						INNER JOIN mCompany mc ON mc.wCompNo = ec.wCompNo
-						where wType = 'B' 
-						and wdate < @sBeginDate 
-						--and left(convert(nvarchar, wDate, 112),6) < @pYear+@pMonth 
-						group by wAgentCodeIn,mc.wLocationGrp,ec.wCurrCode
+			;WITH cteChipTranForIntSum AS(
+				SELECT ectfi.wAgentCodeIn, mc.wLocationGrp, ectfi.wCurrCode, SUM(IIF(ectfi.wTranType = 'CS',1,-1) * ectfi.wAmount) AS wAmt  
+				FROM dbo.eChipTranForInt ectfi
+				INNER JOIN dbo.mCompany mc ON mc.wCompNo = ectfi.wCompNo
+				WHERE ectfi.wDate < @sBeginDate
+				GROUP BY ectfi.wAgentCodeIn,mc.wLocationGrp,ectfi.wCurrCode
 			)
-			insert into #taAgent (wAgentCodeIn,wLocationGrp,wCurrCode, wAmtBF)
-			select cs.wAgentCodeIn,cs.wLocationGrp,wCurrCode, wAmt 
-				from ChipSum cs 
-					inner join mAgent a on cs.wAgentCodeIn = a.wAgentCodeIn
-					Left Join #sLineGrpLst g on g.wLineGrp IN (a.wLineGrp)		-- 不用filter ViewGrp
-				where a.wType ='agent' 
+			INSERT INTO #taAgent (wAgentCodeIn,wLocationGrp,wCurrCode, wAmtBF)
+			SELECT cs.wAgentCodeIn,cs.wLocationGrp, cs.wCurrCode, cs.wAmt 
+			FROM cteChipTranForIntSum cs 
+			INNER JOIN dbo.mAgent a ON cs.wAgentCodeIn = a.wAgentCodeIn
+			LEFT JOIN #sLineGrpLst g ON g.wLineGrp IN (a.wLineGrp)		-- 不用filter ViewGrp
+			WHERE a.wType ='AGENT' AND
 					-- OP#6367  I/A 都可以有 "回贈"
-					AND a.wStatus in ('A','I')
-					and a.wStoreNoInt <> 'Y' and cs.wAmt <> 0  
-					and (@sAgentCodeIn = '' Or cs.wAgentCodeIn = @sAgentCodeIn)
-					AND ((@sInclude=0 And g.wLineGrp is null) or (@sInclude=1 And g.wLineGrp is not null))
-					AND ISNULL(A.wViewGrp,'') !='JO'
-					AND ISNULL(a.wShareGrp, '') NOT IN ('OJ', 'OIT')
+					a.wStatus IN ('A','I') AND
+					a.wStoreNoInt <> 'Y' AND cs.wAmt <> 0 AND
+					(@sAgentCodeIn = '' OR cs.wAgentCodeIn = @sAgentCodeIn) AND
+					((@sInclude=0 AND g.wLineGrp IS NULL) OR (@sInclude=1 AND g.wLineGrp IS NOT NULL)) AND
+					ISNULL(A.wViewGrp,'') !='JO' AND
+					ISNULL(a.wShareGrp, '') NOT IN ('OJ', 'OIT')
 
 			INSERT INTO #sChipTran_CurMth
 			(
@@ -528,17 +620,16 @@ BEGIN TRY
 				wAmt,
 				wMinAmtBal
 			)
-			SELECT ect.wAgentCodeIn,
-				   ect.wCurrCode,
-				   mc.wLocationGrp,
-				   ect.wDate,
-				   SUM((CASE WHEN ect.wTranType = 'CS' THEN 1 ELSE -1 END) * ect.wCashChip),
-				   MIN(ect.wLocGrpTotAmt_Cash)
-			FROM dbo.eChipTran ect
-			INNER JOIN dbo.mCompany mc ON mc.wCompNo = ect.wCompNo
-			WHERE ect.wType = 'B' AND
-				  ect.wDate BETWEEN @sBeginDate AND @sEndDate
-			GROUP BY ect.wAgentCodeIn, ect.wCurrCode, mc.wLocationGrp, ect.wDate 
+			SELECT ectfi.wAgentCodeIn,
+					ectfi.wCurrCode,
+					mc.wLocationGrp,
+					ectfi.wDate,
+					SUM(IIF(ectfi.wTranType = 'CS',1,-1) * ectfi.wAmount),
+					MIN(ectfi.wLocGrpTotAmt)
+			FROM dbo.eChipTranForInt ectfi
+			INNER JOIN dbo.mCompany mc ON mc.wCompNo = ectfi.wCompNo
+			WHERE ectfi.wDate BETWEEN @sBeginDate AND @sEndDate
+			GROUP BY ectfi.wAgentCodeIn, ectfi.wCurrCode, mc.wLocationGrp, ectfi.wDate 
 
 			-- find those Agents had deposit in this period but not before and set the BF balance to 0 and store to temp table #taAgent
 			;with ChipTran as (
@@ -668,327 +759,92 @@ BEGIN TRY
 			while (@@FETCH_STATUS = 0) begin
 				
 				--R#100,OP#37247,202003之前是用eChipTran的取wShift的beginning和ending取最低來計算, 202003之後需要改為使用每日最低存款值來計算
-				IF(@pYear + @pMonth < @sChipIntNewCalYearMth)
+				--OP#38520,凍結存款現金回贈處理,202005之後(包202005),司警凍結存款不產生利息，轉用eChipTranForInt(存卡和司警凍結存款單的時候記錄下running bal)去計算
+				--#taAgentOverDue中已經不會有數據，所以不需要處理
+				IF NOT EXISTS (
+					SELECT 1
+					FROM #sChipTran_CurMth sccm
+					WHERE sccm.wCurrCode = @wCurrCode AND
+							sccm.wLocationGrp = @wLocationGrp AND
+							sccm.wAgentCodeIn = @wAgentCodeIn) 
 				BEGIN
-					-- if no trans in the month, just calc the interest based on the last month balance
-					if not exists (
-						select ec.RowId 
-							from eChipTran ec
-							INNER JOIN mCompany mc ON ec.wCompNo = mc.wCompNo
-							where wType = 'B' 
-							and wDate between @sBeginDate and @sEndDate 
-							--and left(convert(nvarchar, wDate, 112),6) = @pYear+@pMonth 
-							and ec.wCurrCode = @wCurrCode
-							AND mc.wLocationGrp = @wLocationGrp
-							and wAgentCodeIn = @wAgentCodeIn ) 
-					begin
-						/*
-							calculate total num of shift in this selection have overdue iou
-							. ChipTran record is one shift behind the IOU record date 
-							. ex	ChipTran (date/shift)	IOU (date)
-									2012/9/1 (1)			2012/9/1
-									2012/9/1 (2)			2012/9/1
-									2012/9/1 (3)			2012/9/2
-									2012/9/2 (1)			2012/9/2
-									2012/9/2 (2)			2012/9/2
-									2012/9/2 (3)			2012/9/3
-						*/
-						set @sBeginChipShift = 1
-						set @sBeginChipDate = @sBeginDate 
-						set @sEndChipShift = 3
-						set @sEndChipDate = @sEndDate 
-						set @sIOUOverDueShiftNum = 0
-						;with 
-							ShiftList as (
-								select 
-									wChipShift = @sBeginChipShift, 
-									wChipDate = @sBeginChipDate,
-									wIOUDate = case when @sBeginChipShift <= 2 then @sBeginChipDate else dateadd(day,1,@sBeginChipDate) end
-								union all
-								select 
-									wChipShift = case when wChipShift <= 2 then wChipShift+1 else 1 end,
-									wChipDate  = case when wChipShift <= 2 then wChipDate else DATEADD(day,1,wChipDate) end,
-									wIOUDate = case when wChipShift = 1 then wChipDate else DATEADD(day,1,wChipDate) end
-									from ShiftList 
-									where wChipDate < @sEndChipDate or (wChipDate = @sEndChipDate and wChipShift < @sEndChipShift)
-							)
-						select @sIOUOverDueShiftNum = count(o.wOverDueDate)
-							from ShiftList s inner join #taAgentOverDue o on s.wIOUDate = o.wOverDueDate 
-							where o.wAgentCodeIn = @wAgentCodeIn 
-		
-						-- calculate the interest
-						set @sIntAmt = (CASE WHEN @wAmtBF <0 THEN 0 ELSE @wAmtBF END) * @wIntRatePerShift * (@sDaysNum * 3 - @sIOUOverDueShiftNum)
-						set @sNormIntAmt = (CASE WHEN @wAmtBF <0 THEN 0 ELSE @wAmtBF END) * @wIntRatePerShift * (@sDaysNum * 3)
-						--print @wAgentCodeIn
-					end
-					else begin
-						set @sLastAmt = @wAmtBF;
-						set @sIntAmt = 0;
-						set @sNormIntAmt = 0;
-
-						-- set the last date & shift to end of last month
-						set @sLastDate = DATEADD(dd, -1, @sBeginDate)
-						set @sLastShift = 3
-
-						-- get ready the recordset for an agent's ChipTran Records
-						declare cuChipTran cursor FORWARD_ONLY for
-							select wDate, wShift, sum((case when wTranType = 'CS' then 1 else -1 end) * wCashChip) as wAmt 
-								from eChipTran ec
-								INNER JOIN mCompany mc ON ec.wCompNo = mc.wCompNo
-								where wType = 'B' 
-									and wDate between @sBeginDate and @sEndDate 
-									--and left(convert(nvarchar, wDate, 112),6) = @pYear+@pMonth 
-									and wAgentCodeIn = @wAgentCodeIn 
-									and ec.wCurrCode =@wCurrCode
-									AND mc.wLocationGrp = @wLocationGrp
-								group by wDate, wShift 
-								order by wDate, wShift 
-
-						-- loop the ChipTran recordSet for an agent to calculate the interest of a month
-						open cuChipTran
-						fetch next from cuChipTran into @wDate, @wShift, @wAmt
-						while (@@FETCH_STATUS = 0) begin
-							/*
-								calculate total num of shift in this selection have overdue iou
-								. ChipTran record is one shift behind the IOU record date 
-								. ex	ChipTran (date/shift)	IOU (date)
-										2012/9/1 (1)			2012/9/1
-										2012/9/1 (2)			2012/9/1
-										2012/9/1 (3)			2012/9/2
-										2012/9/2 (1)			2012/9/2
-										2012/9/2 (2)			2012/9/2
-										2012/9/2 (3)			2012/9/3
-							*/
-							set @sIOUOverDueShiftNum = 0
-							if @sLastShift <= 2 begin
-								set @sBeginChipShift = @sLastShift + 1
-								set @sBeginChipDate = @sLastDate 
-							end
-							else begin
-								set @sBeginChipShift = 1
-								set @sBeginChipDate = dateadd(day, 1, @sLastDate)
-							end
-							set @sEndChipDate = @wDate 
-							set @sEndChipShift = @wShift 
-							;with 
-								ShiftList as (
-									select 
-										wChipShift = @sBeginChipShift, 
-										wChipDate = @sBeginChipDate,
-										wIOUDate = case when @sBeginChipShift <= 2 then @sBeginChipDate else dateadd(day,1,@sBeginChipDate) end
-									union all
-									select 
-										wChipShift = case when wChipShift <= 2 then wChipShift+1 else 1 end,
-										wChipDate  = case when wChipShift <= 2 then wChipDate else DATEADD(day,1,wChipDate) end,
-										wIOUDate = case when wChipShift = 1 then wChipDate else DATEADD(day,1,wChipDate) end
-										from ShiftList 
-										where wChipDate < @sEndChipDate or (wChipDate = @sEndChipDate and wChipShift < @sEndChipShift)
-								)
-							select @sIOUOverDueShiftNum = count(s.wChipShift) 
-								from ShiftList s inner join #taAgentOverDue o on s.wIOUDate = o.wOverDueDate 
-								where o.wAgentCodeIn = @wAgentCodeIn 
-
-							-- Calculate the num of shift eligible to earn interest			
-							set @sShiftNum = DATEDIFF(dd, @sLastDate, @wDate) * 3 + ( cast(@wShift as int) - @sLastShift)
-							set @sNewAmt = @wAmt + @sLastAmt 
-
-							/*
-								if the last shift is positive balance, all shift in the selected period will use the same amount to
-								calculate the interest as we always take the min of (shift begin, shift end) balance
-							*/
-							if @wAmt > 0 begin
-								if @sLastAmt > 0 begin  -- skip negative balance
-									set @sIntAmt += @sLastAmt * (@sShiftNum - @sIOUOverDueShiftNum) * @wIntRatePerShift 
-									set @sNormIntAmt += @sLastAmt * @sShiftNum * @wIntRatePerShift 							
-								end
-							end 
-							else begin
-								if @sShiftNum = 1 begin
-									if @sNewAmt >0 begin	-- skip negative balance
-										if @sIOUOverDueShiftNum = 0  begin
-											set @sIntAmt += @sNewAmt * @wIntRatePerShift 
-										end
-										set @sNormIntAmt += @sNewAmt * @wIntRatePerShift 
-									end
-								end
-								else begin
-									-- check to see if the last shift have OverDue IOU
-									set @sLastOverDueIOU = 0
-									if exists (
-										select o.wAgentCodeIn 
-											from #taAgentOverDue o
-											where o.wAgentCodeIn = @wAgentCodeIn 
-											and (
-												(@wShift <=2 and wOverDueDate = @wDate) or 
-												(@wShift = 3 and wOverDueDate = dateadd(day,1,@wDate))
-												)
-										)
-									begin
-										set @sLastOverDueIOU = 1
-									end
-
-									if @sLastAmt > 0 begin -- skip negative balance
-										set @sIntAmt += @sLastAmt * (@sShiftNum - 1 - @sIOUOverDueShiftNum + @sLastOverDueIOU) * @wIntRatePerShift
-										set @sNormIntAmt += @sLastAmt * (@sShiftNum - 1) * @wIntRatePerShift
-									end
-									if @sNewAmt > 0 begin -- skip if negative balance
-										if @sLastOverDueIOU = 0 begin -- skip if last shift have over due IOU
-											set @sIntAmt += @sNewAmt * @wIntRatePerShift 
-										end
-										set @sNormIntAmt += @sNewAmt * @wIntRatePerShift 
-									end
-								end
-							end
-
-							set @sLastDate = @wDate 
-							set @sLastShift = @wShift 
-							set @sLastAmt = @sNewAmt
-							-- for test ***
-							--select @wAgentCodeIn, @wDate, @wShift, @wAmt as Amt, @sNewAmt as NewAmt, @sIntAmt as IntAmt, @sShiftNum as ShiftNum, 
-							--	@sIOUOverDueShiftNum as OverDueNum, @sIntRatePerShift as ShiftIntRate
-
-							fetch next from cuChipTran into @wDate, @wShift, @wAmt
-						end
-						close cuChipTran
-						deallocate cuChipTran
-
-						-- calculate the interest for the remaining shifts
-
-						set @sShiftNum = DATEDIFF(dd, @sLastDate, @sEndDate) * 3 + (3 - @sLastShift)
-						if @sShiftNum > 0 begin
-
-							-- calculate total num of shift in this selection have overdue iou 
-							if @sLastShift <= 2 begin
-								set @sBeginChipShift = @sLastShift + 1
-								set @sBeginChipDate = @sLastDate 
-							end
-							else begin
-								set @sBeginChipShift = 1
-								set @sBeginChipDate = dateadd(day, 1, @sLastDate)
-							end
-							set @sEndChipShift = 3
-							set @sEndChipDate = @sEndDate 
-							set @sIOUOverDueShiftNum = 0
-							-- for test ***
-							--select @sBeginChipDate as BeginDate, @sBeginChipShift as BeginShift, @sEndChipDate as EndDate, @sEndChipShift as EndShift
-							;with 
-								ShiftList as (
-									select 
-										wChipShift = @sBeginChipShift, 
-										wChipDate = @sBeginChipDate,
-										wIOUDate = case when @sBeginChipShift <= 2 then @sBeginChipDate else dateadd(day,1,@sBeginChipDate) end
-									union all
-									select 
-										wChipShift = case when wChipShift <= 2 then wChipShift+1 else 1 end,
-										wChipDate  = case when wChipShift <= 2 then wChipDate else DATEADD(day,1,wChipDate) end,
-										wIOUDate = case when wChipShift = 1 then wChipDate else DATEADD(day,1,wChipDate) end
-										from ShiftList 
-										where wChipDate < @sEndChipDate or (wChipDate = @sEndChipDate and wChipShift < @sEndChipShift)
-								)
-							--select s.wChipDate, s.wChipShift, s.wIOUDate 
-							select @sIOUOverDueShiftNum = count(o.wOverDueDate)
-								from ShiftList s inner join #taAgentOverDue o on s.wIOUDate = o.wOverDueDate 
-								where o.wAgentCodeIn = @wAgentCodeIn 
-
-							-- calculate the interest
-							set @sIntAmt += (CASE WHEN @sLastAmt <0 THEN 0 ELSE @sLastAmt END) * (@sShiftNum - @sIOUOverDueShiftNum) * @wIntRatePerShift
-							set @sNormIntAmt += (CASE WHEN @sLastAmt <0 THEN 0 ELSE @sLastAmt END) * @sShiftNum * @wIntRatePerShift
-							-- for test ***
-							--select @wAgentCodeIn, @wDate, @wShift, @wAmt as Amt, @sNewAmt as NewAmt, @sIntAmt as IntAmt, @sShiftNum as ShiftNum, 
-							--	@sIOUOverDueShiftNum as OverDueNum, @sIntRatePerShift as ShiftIntRate
-
-						end
-					END
+					SET @sIntAmt = (CASE WHEN @wAmtBF < 0 THEN 0 ELSE @wAmtBF END) * @sDaysNum * @wIntRatePerDay 
+					SET @sNormIntAmt = (CASE WHEN @wAmtBF < 0 THEN 0 ELSE @wAmtBF END) * @sDaysNum * @wIntRatePerDay
                 END
 				ELSE
 				BEGIN
-					--R#100,OP#37247,202003之前是用eChipTran的取wShift的beginning和ending取最低來計算, 202003之後需要改為使用每日最低存款值來計算
-					--#taAgentOverDue中已經不會有數據，所以不需要處理
-					IF NOT EXISTS (
-						SELECT 1
-						FROM #sChipTran_CurMth sccm
-						WHERE sccm.wCurrCode = @wCurrCode AND
-							  sccm.wLocationGrp = @wLocationGrp AND
-							  sccm.wAgentCodeIn = @wAgentCodeIn) 
+					SET @sLastAmt = @wAmtBF;
+					SET @sIntAmt = 0;
+					SET @sNormIntAmt = 0;
+
+					-- set the last date to end of last month
+					SET @sLastDate = DATEADD(dd, -1, @sBeginDate)
+
+					DECLARE cuChipTran CURSOR FORWARD_ONLY FOR
+					SELECT sccm.wDate, sccm.wAmt, sccm.wMinAmtBal
+					FROM #sChipTran_CurMth sccm
+					WHERE sccm.wCurrCode = @wCurrCode AND
+							sccm.wLocationGrp = @wLocationGrp AND
+							sccm.wAgentCodeIn = @wAgentCodeIn
+					ORDER BY sccm.wDate
+
+					-- loop the ChipTran recordSet for an agent to calculate the interest of a month
+					OPEN cuChipTran
+					FETCH NEXT FROM cuChipTran INTO @wDate, @wAmt, @wMinAmtBal
+					WHILE (@@FETCH_STATUS = 0) 
 					BEGIN
-						SET @sIntAmt = (CASE WHEN @wAmtBF < 0 THEN 0 ELSE @wAmtBF END) * @sDaysNum * @wIntRatePerDay 
-						SET @sNormIntAmt = (CASE WHEN @wAmtBF < 0 THEN 0 ELSE @wAmtBF END) * @sDaysNum * @wIntRatePerDay
-                    END
-					ELSE
-					BEGIN
-						SET @sLastAmt = @wAmtBF;
-						SET @sIntAmt = 0;
-						SET @sNormIntAmt = 0;
+						SET @sTmpDaysNum = DATEDIFF(dd, @sLastDate, @wDate)
 
-						-- set the last date to end of last month
-						SET @sLastDate = DATEADD(dd, -1, @sBeginDate)
-
-						DECLARE cuChipTran CURSOR FORWARD_ONLY FOR
-						SELECT sccm.wDate, sccm.wAmt, sccm.wMinAmtBal
-						FROM #sChipTran_CurMth sccm
-						WHERE sccm.wCurrCode = @wCurrCode AND
-							  sccm.wLocationGrp = @wLocationGrp AND
-							  sccm.wAgentCodeIn = @wAgentCodeIn
-						ORDER BY sccm.wDate
-
-						-- loop the ChipTran recordSet for an agent to calculate the interest of a month
-						OPEN cuChipTran
-						FETCH NEXT FROM cuChipTran INTO @wDate, @wAmt, @wMinAmtBal
-						WHILE (@@FETCH_STATUS = 0) 
+						IF @wMinAmtBal > @sLastAmt --開始和當日有動作的最低比較，哪个最低用哪个
 						BEGIN
-							SET @sTmpDaysNum = DATEDIFF(dd, @sLastDate, @wDate)
-
-							IF @wMinAmtBal > @sLastAmt --開始和當日有動作的最低比較，哪个最低用哪个
+							IF @sLastAmt > 0 -- skip negative balance
+							BEGIN  
+								SET @sIntAmt += @sLastAmt * @sTmpDaysNum * @wIntRatePerDay
+								SET @sNormIntAmt += @sLastAmt * @sTmpDaysNum * @wIntRatePerDay 							
+							END
+						END
+						ELSE
+						BEGIN
+							IF @sTmpDaysNum = 1 
+							BEGIN
+								IF @wMinAmtBal > 0 -- skip negative balance
+								BEGIN	
+									SET @sIntAmt += @wMinAmtBal * @wIntRatePerDay 
+									SET @sNormIntAmt += @wMinAmtBal * @wIntRatePerDay
+								END
+							END
+							ELSE 
 							BEGIN
 								IF @sLastAmt > 0 -- skip negative balance
-								BEGIN  
-									SET @sIntAmt += @sLastAmt * @sTmpDaysNum * @wIntRatePerDay
-									SET @sNormIntAmt += @sLastAmt * @sTmpDaysNum * @wIntRatePerDay 							
+								BEGIN 
+									SET @sIntAmt += @sLastAmt * (@sTmpDaysNum - 1) * @wIntRatePerDay
+									SET @sNormIntAmt += @sLastAmt * (@sTmpDaysNum - 1) * @wIntRatePerDay
+								END
+
+								IF @wMinAmtBal > 0 -- skip negative balance
+								BEGIN 
+									SET @sIntAmt += @wMinAmtBal * @wIntRatePerDay 
+									SET @sNormIntAmt += @wMinAmtBal * @wIntRatePerDay 
 								END
 							END
-							ELSE
-							BEGIN
-								IF @sTmpDaysNum = 1 
-								BEGIN
-									IF @wMinAmtBal > 0 -- skip negative balance
-									BEGIN	
-										SET @sIntAmt += @wMinAmtBal * @wIntRatePerDay 
-										SET @sNormIntAmt += @wMinAmtBal * @wIntRatePerDay
-									END
-								END
-								ELSE 
-								BEGIN
-									IF @sLastAmt > 0 -- skip negative balance
-									BEGIN 
-										SET @sIntAmt += @sLastAmt * (@sTmpDaysNum - 1) * @wIntRatePerDay
-										SET @sNormIntAmt += @sLastAmt * (@sTmpDaysNum - 1) * @wIntRatePerDay
-									END
-
-									IF @wMinAmtBal > 0 -- skip negative balance
-									BEGIN 
-										SET @sIntAmt += @wMinAmtBal * @wIntRatePerDay 
-										SET @sNormIntAmt += @wMinAmtBal * @wIntRatePerDay 
-									END
-								END
-							END
+						END
 
 
-							SET @sLastDate = @wDate 
-							SET @sLastAmt = @sLastAmt + @wAmt
+						SET @sLastDate = @wDate 
+						SET @sLastAmt = @sLastAmt + @wAmt
 							
-							FETCH NEXT FROM cuChipTran INTO @wDate, @wAmt, @wMinAmtBal
-						END
-						CLOSE cuChipTran
-						DEALLOCATE cuChipTran
+						FETCH NEXT FROM cuChipTran INTO @wDate, @wAmt, @wMinAmtBal
+					END
+					CLOSE cuChipTran
+					DEALLOCATE cuChipTran
 
-						-- calculate the interest for the remaining days
-						SET @sTmpDaysNum = DATEDIFF(dd, @sLastDate, @sEndDate)
-						IF @sTmpDaysNum > 0 
-						BEGIN
-							-- calculate the interest
-							SET @sIntAmt += (CASE WHEN @sLastAmt < 0 THEN 0 ELSE @sLastAmt END) * @sTmpDaysNum * @wIntRatePerDay
-							SET @sNormIntAmt += (CASE WHEN @sLastAmt < 0 THEN 0 ELSE @sLastAmt END) * @sTmpDaysNum * @wIntRatePerDay
-						END
+					-- calculate the interest for the remaining days
+					SET @sTmpDaysNum = DATEDIFF(dd, @sLastDate, @sEndDate)
+					IF @sTmpDaysNum > 0 
+					BEGIN
+						-- calculate the interest
+						SET @sIntAmt += (CASE WHEN @sLastAmt < 0 THEN 0 ELSE @sLastAmt END) * @sTmpDaysNum * @wIntRatePerDay
+						SET @sNormIntAmt += (CASE WHEN @sLastAmt < 0 THEN 0 ELSE @sLastAmt END) * @sTmpDaysNum * @wIntRatePerDay
 					END
 				END
 
@@ -1005,8 +861,50 @@ BEGIN TRY
 					--	select sum((case when wTranType = 'CS' then 1 else -1 end) * wCashChip )
 					--	from eChipTran where wAgentCodeIn = @wAgentCodeIn and wType = 'B' and wCurDateTime <= @sNow )
 
-					Insert into #taInterestRate (wAgentCodeIn,wLocationGrp,wCurrCode, wInterest, wNormInterst )
-						values (@wAgentCodeIn,@wLocationGrp,@wCurrCode, round(@sIntAmt,0), round(@sNormIntAmt,0))
+					--Insert into #taInterestRate (wAgentCodeIn,wLocationGrp,wCurrCode, wInterest, wNormInterst )
+					--	values (@wAgentCodeIn,@wLocationGrp,@wCurrCode, round(@sIntAmt,0), round(@sNormIntAmt,0))
+
+					INSERT INTO #sChipIntTmpCal
+					(
+					    RowID,
+					    wYear,
+					    wMonth,
+					    wUpdateDate,
+					    wAgentCodeIn,
+					    wOrgInterest,
+					    wOrgNormInterest,
+					    wCurrCode,
+					    wFxRate,
+					    wUserLineGrp,
+					    wIsDividend,
+					    wLocationGrp,
+					    wBatch,
+					    wHandlingFee,
+					    wRecalInterest,
+					    wRealInterest,
+					    wRecalNormInterest,
+					    wRealNormInterest
+					)
+					VALUES
+					(   0,             -- RowID - bigint
+					    @pYear,            -- wYear - varchar(4)
+					    @pMonth,            -- wMonth - varchar(2)
+					    @sNow, -- wUpdateDate - datetime2(7)
+					    @wAgentCodeIn,            -- wAgentCodeIn - varchar(14)
+					    ROUND(@sIntAmt,0),          -- wOrgInterest - numeric(18, 4)
+					    ROUND(@sNormIntAmt,0),          -- wOrgNormInterest - numeric(18, 4)
+					    @wCurrCode,            -- wCurrCode - varchar(3)
+					    @sFxRate,          -- wFxRate - numeric(12, 6)
+					    @sLineGrp,           -- wUserLineGrp - nvarchar(10)
+					    '',            -- wIsDividend - char(1)
+					    @wLocationGrp,            -- wLocationGrp - varchar(15)
+					    '',            -- wBatch - varchar(30)
+					    0,          -- wHandlingFee - numeric(18, 4)
+					    ROUND(@sIntAmt,0),          -- wRecalInterest - numeric(18, 4)
+					    ROUND(@sIntAmt,0),          -- wRealInterest - numeric(18, 4)
+					    ROUND(@sNormIntAmt,0),          -- wRecalNormInterest - numeric(18, 4)
+					    ROUND(@sNormIntAmt,0)           -- wRealNormInterest - numeric(18, 4)
+					    )
 				
 				end
 
@@ -1014,6 +912,341 @@ BEGIN TRY
 			END
 			close cuAgent
 			deallocate cuAgent
+
+			------------------------------------------------------------------------------------
+			--2020-06-12 OP#38710，存款回贈扣除存款手續費
+
+			IF EXISTS(SELECT 1 FROM #sChipIntTmpCal)
+			BEGIN
+				DECLARE @sAmtBase NUMERIC(18,4) = 1000000,
+						@sRecalAgentCodeIn VARCHAR(14),
+						@sSeqNo	INT = 1,
+						@sRowNum BIGINT,
+						@sCurrCode VARCHAR(3),
+						@sOutstandingHandlingFee NUMERIC(18,4),
+						@sOutstandingHandlingFeeToCurrCode NUMERIC(18,4),
+						@sOrgInterest NUMERIC(18,4),
+						@sOrgInterestHKD NUMERIC(18,4),
+						@sOrgNormInterest NUMERIC(18,4),
+						@sFxRateDivide_Mth NUMERIC(12,6)
+
+				INSERT INTO #sSettlePeriod
+				(
+					wPeriodCodeIn
+				)
+				SELECT msp.wPeriodCodeIn
+				FROM dbo.mSettlePeriod msp
+				WHERE msp.wYear = @pYear AND
+					  msp.wMonth = @pMonth 
+				GROUP BY msp.wPeriodCodeIn
+
+				--------------------------------
+
+				INSERT INTO #sCurrRateMth
+				(
+					wCurrCode,
+					wToCurrCode,
+					wFxRate_Mth,
+					wFxRateDivide_Mth
+				)
+				SELECT wCurrCode,
+					   wToCurrCode,
+					   wFxRate_Mth,
+					   wFxRateDivide_Mth
+				FROM dbo.fnGetCurrList_All('','HKD',@pYear + @pMonth,'')
+
+				--------------------------------
+
+				INSERT INTO #sAgentList
+				(
+					wAgentCodeIn
+				)
+				SELECT scitc.wAgentCodeIn
+				FROM #sChipIntTmpCal scitc
+				GROUP BY scitc.wAgentCodeIn
+
+				--------------------------------
+
+				--本月現金大於等於100萬
+				;WITH cteCashChipDaily AS(
+					--當月每日現金存款
+					SELECT etcd.wAgentCodeIn, etcd.wShiftDate, SUM(etcd.wAmountHKD) AS wAmountHKD
+					FROM dbo.eTransferCentreDtl etcd
+					INNER JOIN #sAgentList al ON al.wAgentCodeIn = etcd.wAgentCodeIn 
+					INNER JOIN #sSettlePeriod ssp ON ssp.wPeriodCodeIn = etcd.wPeriodCodeIn
+					WHERE etcd.wFreeHandlingFee <> 'Y' AND --需要收手續費的
+						  etcd.wType = 'CASH' AND
+						  etcd.wRelatType = 'CHIP' AND
+						  etcd.wRelatSubType = 'B' AND
+						  etcd.wProcessType = 'STC'
+					GROUP BY etcd.wAgentCodeIn, etcd.wShiftDate
+				),cteRolling AS(
+					--當月本戶轉碼
+					SELECT mabrm.wAgentCodeIn, SUM(mabrm.wRollingAPlayHKD +  mabrm.wRollingBPlayHKD) AS wRollingHKD
+					FROM dbo.mAgentBalRollingMonth mabrm
+					INNER JOIN #sAgentList al ON al.wAgentCodeIn = mabrm.wAgentCodeIn 
+					WHERE mabrm.wYearMth = (@pYear + @pMonth)
+					GROUP BY mabrm.wAgentCodeIn
+				),cteIOUTran AS(
+					SELECT eit.wAgentCodeIn, SUM(eit.wAmountHKD) AS wReturnMHKD
+					FROM dbo.eIOUTran eit 
+					INNER JOIN #sAgentList al ON al.wAgentCodeIn = eit.wAgentCodeIn 
+					INNER JOIN #sSettlePeriod ssp ON ssp.wPeriodCodeIn = eit.wPeriodCodeIn
+					WHERE eit.wTranType IN ('CIR', 'IR', 'SR','PR')
+					GROUP BY eit.wAgentCodeIn
+
+					UNION ALL
+
+					SELECT esit.wAgentCodeIn, SUM(esit.wAmountHKD) AS wReturnMHKD
+					FROM dbo.eSpecialIOUTran esit 
+					INNER JOIN #sAgentList al ON al.wAgentCodeIn = esit.wAgentCodeIn 
+					INNER JOIN #sSettlePeriod ssp ON ssp.wPeriodCodeIn = esit.wPeriodCodeIn
+					WHERE esit.wTranType IN ('CIR', 'IR', 'SR')
+					GROUP BY esit.wAgentCodeIn 
+				),cteReturnM AS(
+					--當月回M
+					SELECT cit.wAgentCodeIn, SUM(cit.wReturnMHKD) AS wReturnMHKD
+					FROM cteIOUTran cit
+					GROUP BY cit.wAgentCodeIn
+				),cteFreezeM AS(
+					--當月凍M
+					SELECT ect.wAgentCodeIn,SUM(ect.wAmountHKD) AS wFreezeMHKD
+					FROM dbo.eCapitalTran ect
+					INNER JOIN #sAgentList al ON al.wAgentCodeIn = ect.wAgentCodeIn 
+					INNER JOIN #sSettlePeriod ssp ON ssp.wPeriodCodeIn = ect.wPeriodCodeIn
+					WHERE ect.wType = 'F' AND
+						  ect.wTranType = 'CS'
+					GROUP BY ect.wAgentCodeIn
+				),cteCashChipHandlingFee AS(
+					--現金存款的手續費(每日大於等於100萬的才需要收手續費，不足100萬的豁免，100萬港幣以上以ROUND UP方式收取,即是向上取整, 例如100萬零1蚊需要收取手續費200蚊，這樣才對公司最有利)
+					SELECT cccd.wAgentCodeIn, SUM(IIF(cccd.wAmountHKD < @sAmtBase, 0, CEILING(cccd.wAmountHKD/@sAmtBase)) * 100) AS wCashChipHandlingFee 
+					FROM cteCashChipDaily cccd
+					GROUP BY cccd.wAgentCodeIn
+				),cteOffsetHandlingFee AS(
+					--可抵消的手續費(每達到100萬HKD，就有100蚊的手續費，不達到100萬部分捨棄，即是向下取整，例如100萬零1蚊可抵消手續費為100蚊，這樣才對公司最有利)
+					SELECT al.wAgentCodeIn,
+						   ISNULL(cr.wRollingHKD,0) AS wRollingHKD,
+						   ISNULL(crm.wReturnMHKD,0) AS wReturnMHKD,
+						   ISNULL(cfm.wFreezeMHKD,0) AS wFreezeMHKD,
+						   (ISNULL(cr.wRollingHKD,0) + ISNULL(crm.wReturnMHKD,0) + ISNULL(cfm.wFreezeMHKD,0)) AS wOffsetAmtHKD,
+						   (FLOOR((ISNULL(cr.wRollingHKD,0) + ISNULL(crm.wReturnMHKD,0) + ISNULL(cfm.wFreezeMHKD,0))/@sAmtBase) * 100) AS wOffsetHandlingFee 
+					FROM #sAgentList al
+					LEFT JOIN cteRolling cr ON cr.wAgentCodeIn = al.wAgentCodeIn 
+					LEFT JOIN cteReturnM crm ON crm.wAgentCodeIn = al.wAgentCodeIn
+					LEFT JOIN cteFreezeM cfm ON cfm.wAgentCodeIn = al.wAgentCodeIn
+				)
+				INSERT INTO #sChipIntTmpHandlingFee
+				(
+					RowID,
+					wYear,
+					wMonth,
+					wAgentCodeIn,
+					wFreeHandlingFee,
+					wRollingHKD,
+					wReturnMHKD,
+					wFreezeMHKD,
+					wOffsetAmtHKD,
+					wCashChipHandlingFee,
+					wOffsetHandlingFee,
+					wRecalHandlingFee,
+					wRealHandlingFee
+				)
+				SELECT al.wAgentCodeIn, 
+					   @pYear,
+					   @pMonth,
+					   al.wAgentCodeIn,
+					   ISNULL(mae.wFreeHandlingFee,'N'),
+					   ISNULL(cohf.wRollingHKD,0),
+					   ISNULL(cohf.wReturnMHKD,0),
+					   ISNULL(cohf.wFreezeMHKD,0),
+					   ISNULL(cohf.wRollingHKD,0) + ISNULL(cohf.wReturnMHKD,0) + ISNULL(cohf.wFreezeMHKD,0),
+					   ISNULL(ccchf.wCashChipHandlingFee,0),
+					   ISNULL(cohf.wOffsetHandlingFee,0),
+					   ISNULL(ccchf.wCashChipHandlingFee,0) - ISNULL(cohf.wOffsetHandlingFee,0),
+					   CASE WHEN mae.wFreeHandlingFee = 'Y' THEN 0
+							WHEN ISNULL(ccchf.wCashChipHandlingFee,0) - ISNULL(cohf.wOffsetHandlingFee,0) < 0 THEN 0
+							ELSE ISNULL(ccchf.wCashChipHandlingFee,0) - ISNULL(cohf.wOffsetHandlingFee,0) END
+				FROM #sAgentList al
+				LEFT JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn = al.wAgentCodeIn
+				LEFT JOIN cteCashChipHandlingFee ccchf ON ccchf.wAgentCodeIn = al.wAgentCodeIn
+				LEFT JOIN cteOffsetHandlingFee cohf ON cohf.wAgentCodeIn = al.wAgentCodeIn
+
+				--------------------------------
+
+				--有手續費的才Loop
+				DECLARE cuRecalAgent CURSOR FORWARD_ONLY FOR
+				SELECT scithf.wAgentCodeIn
+				FROM #sChipIntTmpHandlingFee scithf
+				WHERE scithf.wRealHandlingFee > 0
+				GROUP BY scithf.wAgentCodeIn
+				OPEN cuRecalAgent
+				FETCH NEXT FROM cuRecalAgent INTO @sRecalAgentCodeIn
+				WHILE (@@FETCH_STATUS = 0) BEGIN
+
+					SET @sSeqNo = 1
+					SET @sOutstandingHandlingFee = 0
+
+					SELECT @sOutstandingHandlingFee = scthf.wRealHandlingFee
+					FROM #sChipIntTmpHandlingFee scthf
+					WHERE scthf.wAgentCodeIn = @sRecalAgentCodeIn 
+
+					--1.相同貨幣(港幣)優先扣
+					--2.不同貨幣以金額由大到小排序
+					--直接用wOrgInterest去判斷就可以了，因為SetChipTran是用wInterest，而且目前wOrgInterest和wNormInterest是一樣的
+					DECLARE cuSeq CURSOR FORWARD_ONLY FOR
+					SELECT scitc.wRowNum, scitc.wCurrCode, scitc.wOrgInterest, (scitc.wOrgInterest * (1/ISNULL(scrm.wFxRateDivide_Mth,1))) AS wOrgInterestHKD, scitc.wOrgNormInterest, scitc.wFxRate, scrm.wFxRateDivide_Mth
+					FROM #sChipIntTmpCal scitc
+					LEFT JOIN #sCurrRateMth scrm ON scrm.wCurrCode = scitc.wCurrCode --統一折算為港幣之後由大到小排序
+					WHERE scitc.wAgentCodeIn = @sRecalAgentCodeIn
+					ORDER BY IIF(scitc.wCurrCode = 'HKD',1,2), wOrgInterestHKD DESC --統一折算為港幣之後由大到小排序
+					OPEN cuSeq
+					FETCH NEXT FROM cuSeq INTO @sRowNum, @sCurrCode, @sOrgInterest, @sOrgInterestHKD, @sOrgNormInterest, @sFxRate, @sFxRateDivide_Mth
+					WHILE (@@FETCH_STATUS = 0) BEGIN
+
+						IF @sOutstandingHandlingFee > 0
+						BEGIN
+							IF(@sFxRateDivide_Mth IS NULL)
+							BEGIN
+								SET @pErrCode = 6
+								SET @pErrMsg = CONCAT(N'月匯率不存在：',@sCurrCode,N' 兌 HKD');
+								RAISERROR (@pErrMsg, 11, 1)
+							END
+
+							IF @sOrgInterestHKD > @sOutstandingHandlingFee
+							BEGIN
+								SET @sOutstandingHandlingFeeToCurrCode = @sOutstandingHandlingFee * @sFxRateDivide_Mth --用同一個匯率(匯率除)
+
+								UPDATE scitc
+								SET scitc.wHandlingFee = @sOutstandingHandlingFeeToCurrCode,
+									scitc.wRecalInterest = scitc.wOrgInterest - @sOutstandingHandlingFeeToCurrCode,
+									scitc.wRealInterest = IIF(ROUND((scitc.wOrgInterest - @sOutstandingHandlingFeeToCurrCode) * @sFxRate, -1, 1) > 0,ROUND(scitc.wOrgInterest - @sOutstandingHandlingFeeToCurrCode,0),0), --跟原先利息的logic,利息轉成港幣之後大於10蚊才派
+									scitc.wRecalNormInterest = scitc.wOrgNormInterest - @sOutstandingHandlingFeeToCurrCode,
+									scitc.wRealNormInterest = IIF(ROUND((scitc.wOrgNormInterest - @sOutstandingHandlingFeeToCurrCode) * @sFxRate, -1, 1) > 0,ROUND(scitc.wOrgNormInterest - @sOutstandingHandlingFeeToCurrCode,0),0) --跟原先利息的logic,利息轉成港幣之後大於10蚊才派
+								FROM #sChipIntTmpCal scitc
+								WHERE scitc.wRowNum = @sRowNum
+
+								INSERT INTO #sChipIntTmpCalDtl
+								(
+									RowID,
+									wYear,
+									wMonth,
+									wAgentCodeIn,
+									wCurrCode,
+									wFxRateDivide,
+									wSeqNo,
+									wInterest,
+									wInterestSettle,
+									wOutstandingInterest,
+									wNormInterest,
+									wNormInterestSettle,
+									wOutstandingNormInterest,
+									wHandlingFee
+								)
+								VALUES
+								(   0,    -- RowID - bigint
+									@pYear,   -- wYear - varchar(4)
+									@pMonth,   -- wMonth - varchar(2)
+									@sRecalAgentCodeIn,   -- wAgentCodeIn - varchar(14)
+									@sCurrCode,   -- wCurrCode - varchar(3)
+									@sFxRateDivide_Mth, -- wFxRateDivide - numeric(12, 6)
+									@sSeqNo,    -- wSeqNo - int
+									@sOrgInterest, -- wInterest - numeric(18, 4)
+									@sOutstandingHandlingFeeToCurrCode, -- wInterestSettle - numeric(18, 4)
+									@sOrgInterest - @sOutstandingHandlingFeeToCurrCode, -- wOutstandingInterest - numeric(18, 4)
+									@sOrgNormInterest, -- wNormInterest - numeric(18, 4)
+									@sOutstandingHandlingFeeToCurrCode, -- wNormInterestSettle - numeric(18, 4)
+									@sOrgNormInterest - @sOutstandingHandlingFeeToCurrCode, -- wOutstandingNormInterest - numeric(18, 4)
+									@sOutstandingHandlingFee  -- wHandlingFee - numeric(18, 4)
+									)
+
+								SET @sOutstandingHandlingFee = 0;
+							END
+							ELSE
+							BEGIN
+								UPDATE scitc
+								SET scitc.wHandlingFee = @sOrgInterest,
+									scitc.wRecalInterest = scitc.wOrgInterest - @sOrgInterest, --會清0
+									scitc.wRealInterest = IIF(ROUND((scitc.wOrgInterest - @sOrgInterest) * @sFxRate, -1, 1) > 0,ROUND(scitc.wOrgInterest - @sOrgInterest,0),0), --跟原先利息的logic,利息轉成港幣之後大於10蚊才派
+									scitc.wRecalNormInterest = scitc.wOrgNormInterest - @sOrgInterest, --會清0
+									scitc.wRealNormInterest = IIF(ROUND((scitc.wOrgNormInterest - @sOrgInterest) * @sFxRate, -1, 1) > 0,ROUND(scitc.wOrgNormInterest - @sOrgInterest,0),0) --跟原先利息的logic,利息轉成港幣之後大於10蚊才派
+								FROM #sChipIntTmpCal scitc
+								WHERE scitc.wRowNum = @sRowNum
+
+								INSERT INTO #sChipIntTmpCalDtl
+								(
+									RowID,
+									wYear,
+									wMonth,
+									wAgentCodeIn,
+									wCurrCode,
+									wFxRateDivide,
+									wSeqNo,
+									wInterest,
+									wInterestSettle,
+									wOutstandingInterest,
+									wNormInterest,
+									wNormInterestSettle,
+									wOutstandingNormInterest,
+									wHandlingFee
+								)
+								VALUES
+								(   0,    -- RowID - bigint
+									@pYear,   -- wYear - varchar(4)
+									@pMonth,   -- wMonth - varchar(2)
+									@sRecalAgentCodeIn,   -- wAgentCodeIn - varchar(14)
+									@sCurrCode,   -- wCurrCode - varchar(3)
+									@sFxRateDivide_Mth, -- wFxRateDivide - numeric(12, 6)
+									@sSeqNo,    -- wSeqNo - int
+									@sOrgInterest, -- wInterest - numeric(18, 4)
+									@sOrgInterest, -- wInterestSettle - numeric(18, 4)
+									@sOrgInterest - @sOrgInterest, -- wOutstandingInterest - numeric(18, 4)
+									@sOrgNormInterest, -- wNormInterest - numeric(18, 4)
+									@sOrgInterest, -- wNormInterestSettle - numeric(18, 4)
+									@sOrgNormInterest - @sOrgInterest, -- wOutstandingNormInterest - numeric(18, 4)
+									@sOrgInterestHKD  -- wHandlingFee - numeric(18, 4)
+									)
+
+								SET @sOutstandingHandlingFee = @sOutstandingHandlingFee - @sOrgInterestHKD
+							END
+
+							SET @sSeqNo = @sSeqNo + 1;
+						END
+						ELSE
+						BEGIN
+							BREAK;
+						END
+					FETCH NEXT FROM cuSeq INTO @sRowNum, @sCurrCode, @sOrgInterest, @sOrgInterestHKD, @sOrgNormInterest, @sFxRate, @sFxRateDivide_Mth
+					END
+					CLOSE cuSeq
+					DEALLOCATE cuSeq
+
+				FETCH NEXT FROM cuRecalAgent INTO @sRecalAgentCodeIn
+				END
+				CLOSE cuRecalAgent
+				DEALLOCATE cuRecalAgent
+
+				--------------------------------
+				--只insert有利息的
+				INSERT INTO #taInterestRate
+				(
+					wAgentCodeIn,
+					wCurrCode,
+					wInterest,
+					wNormInterst,
+					wLocationGrp
+				)
+				SELECT scitc.wAgentCodeIn,
+					   scitc.wCurrCode,
+					   scitc.wRealInterest,
+					   scitc.wRealNormInterest,
+					   scitc.wLocationGrp
+				FROM #sChipIntTmpCal scitc
+				WHERE scitc.wRealInterest > 0 OR 
+					  scitc.wRealNormInterest > 0
+
+			END
+
+			------------------------------------------------------------------------------------
 		END 
 		ELSE BEGIN
 			--DELETE #taInterestRate
@@ -1044,12 +1277,31 @@ BEGIN TRY
 				inner join 
 			CurrPeriodSet cps on tInterest.wCurrCode=cps.wCurr
 
+			--2020-06-12 OP#38710，存款回贈扣除存款手續費
+			IF EXISTS(SELECT 1 FROM #sChipIntTmpCal)
+			BEGIN
+				;WITH CurrPeriodSet AS(
+					SELECT * 
+					FROM dbo.fnGetCurrList('', 'HKD', @sYearMth, '', '')
+				)
+				UPDATE scitc 
+				SET wFxRate = cps.wFxRate
+				FROM #sChipIntTmpCal scitc
+				INNER JOIN CurrPeriodSet cps ON scitc.wCurrCode = cps.wCurr
+			END
 			-----------------------------
 
 			--UPDATE wIsDividend
 
 			UPDATE #taInterestRate SET wIsDividend = CASE WHEN (@sLineGrp != '' AND wLocationGrp = @sLocationGrp) OR @sLineGrp = '' THEN 'Y' ELSE 'N' END
 			
+			--2020-06-12 OP#38710，存款回贈扣除存款手續費
+			IF EXISTS(SELECT 1 FROM #sChipIntTmpCal)
+			BEGIN
+				UPDATE scitc
+				SET scitc.wIsDividend = CASE WHEN (@sLineGrp <> '' AND scitc.wLocationGrp = @sLocationGrp) OR @sLineGrp = '' THEN 'Y' ELSE 'N' END
+				FROM #sChipIntTmpCal scitc
+			END
 			----------------------
 			set @sUpdateCount = (select count(*) from #taInterestRate WHERE round(wInterest,0) > 0 AND wIsDividend = 'Y')
 			
@@ -1074,6 +1326,204 @@ BEGIN TRY
 				--insert into eChipIntTmp (wYear, wMonth, wAgentCodeIn, wInterest, wNormInterst, wUpdateDate,wCurrCode,wFxRate, wUserLineGrp,wIsDividend,wLocationGrp)
 				--select @pYear, @pMonth, m.wAgentCodeIn, m.wInterest, m.wNormInterst, @sNow ,m.wCurrCode, m.wFxRate, @sLineGrp,  wIsDividend, wLocationGrp
 				--	from #taInterestRate m
+				
+				--2020-06-12 OP#38710，存款回贈扣除存款手續費
+				IF EXISTS(SELECT 1 FROM #sChipIntTmpCal)
+				BEGIN
+					DECLARE @sThisTableName	VARCHAR(50) = 'eChipIntTmpCal', -- For RowID
+							@sTableRecCount	INT = 0,
+							@sTableRowID	BIGINT = 0
+
+					INSERT INTO #sDeleteAgentList
+					(
+					    wAgentCodeIn
+					)
+					SELECT ecitc.wAgentCodeIn
+					FROM Rollsmary_Archive.dbo.eChipIntTmpCal ecitc
+					WHERE ecitc.wYear = @pYear AND
+						  ecitc.wMonth = @pMonth AND
+						  ecitc.wUserLineGrp = @sLineGrp
+					GROUP BY ecitc.wAgentCodeIn
+
+					IF EXISTS(SELECT 1 FROM #sDeleteAgentList)
+					BEGIN
+						DELETE ecitc
+						FROM Rollsmary_Archive.dbo.eChipIntTmpCal ecitc
+						INNER JOIN #sDeleteAgentList sdal ON sdal.wAgentCodeIn = ecitc.wAgentCodeIn
+						WHERE ecitc.wYear = @pYear AND 
+							  ecitc.wMonth = @pMonth 
+
+						DELETE ecithf
+						FROM Rollsmary_Archive.dbo.eChipIntTmpHandlingFee ecithf
+						INNER JOIN #sDeleteAgentList sdal ON sdal.wAgentCodeIn = ecithf.wAgentCodeIn
+						WHERE ecithf.wYear = @pYear AND 
+							  ecithf.wMonth = @pMonth 
+
+						DELETE ecitcd
+						FROM Rollsmary_Archive.dbo.eChipIntTmpCalDtl ecitcd
+						INNER JOIN #sDeleteAgentList sdal ON sdal.wAgentCodeIn = ecitcd.wAgentCodeIn
+						WHERE ecitcd.wYear = @pYear AND 
+							  ecitcd.wMonth = @pMonth 
+					END
+					-------------------------------------------
+
+					SET @sThisTableName = 'eChipIntTmpCal'
+				
+					SELECT @sTableRecCount = COUNT(1)
+					FROM #sChipIntTmpCal
+
+					EXEC spa.GetRowID_Mut @pCompNo = @pRowCompNo,                     -- int
+											@pTableName = @sThisTableName,                 -- varchar(50)
+											@pRecNum = @sTableRecCount,                     -- bigint
+											@pReturnRID = @sTableRowID OUTPUT -- bigint
+
+					SET @sTableRowID = @sTableRowID - @sTableRecCount
+
+					UPDATE scitc
+					SET scitc.RowID = @sTableRowID + scitc.wRowNum
+					FROM #sChipIntTmpCal scitc
+
+					INSERT INTO Rollsmary_Archive.dbo.eChipIntTmpCal
+					(
+					    RowID,
+					    wYear,
+					    wMonth,
+					    wUpdateDate,
+					    wAgentCodeIn,
+					    wOrgInterest,
+					    wOrgNormInterest,
+					    wCurrCode,
+					    wFxRate,
+					    wUserLineGrp,
+					    wIsDividend,
+					    wLocationGrp,
+					    wBatch,
+					    wHandlingFee,
+					    wRecalInterest,
+					    wRealInterest,
+					    wRecalNormInterest,
+					    wRealNormInterest
+					)
+					SELECT scitc.RowID,
+					       scitc.wYear,
+					       scitc.wMonth,
+					       scitc.wUpdateDate,
+					       scitc.wAgentCodeIn,
+					       scitc.wOrgInterest,
+					       scitc.wOrgNormInterest,
+					       scitc.wCurrCode,
+					       scitc.wFxRate,
+					       scitc.wUserLineGrp,
+					       scitc.wIsDividend,
+					       scitc.wLocationGrp,
+					       scitc.wBatch,
+					       scitc.wHandlingFee,
+					       scitc.wRecalInterest,
+					       scitc.wRealInterest,
+					       scitc.wRecalNormInterest,
+					       scitc.wRealNormInterest
+					FROM #sChipIntTmpCal scitc
+					-------------------------------------------
+
+					SET @sThisTableName = 'eChipIntTmpHandlingFee'
+				
+					SELECT @sTableRecCount = COUNT(1)
+					FROM #sChipIntTmpHandlingFee
+
+					EXEC spa.GetRowID_Mut @pCompNo = @pRowCompNo,                     -- int
+											@pTableName = @sThisTableName,                 -- varchar(50)
+											@pRecNum = @sTableRecCount,                     -- bigint
+											@pReturnRID = @sTableRowID OUTPUT -- bigint
+
+					SET @sTableRowID = @sTableRowID - @sTableRecCount
+
+					UPDATE scithf
+					SET scithf.RowID = @sTableRowID + scithf.wRowNum
+					FROM #sChipIntTmpHandlingFee scithf
+
+					INSERT INTO Rollsmary_Archive.dbo.eChipIntTmpHandlingFee
+					(
+					    RowID,
+					    wYear,
+					    wMonth,
+					    wAgentCodeIn,
+					    wFreeHandlingFee,
+					    wRollingHKD,
+					    wReturnMHKD,
+					    wFreezeMHKD,
+					    wOffsetAmtHKD,
+					    wCashChipHandlingFee,
+					    wOffsetHandlingFee,
+					    wRecalHandlingFee,
+					    wRealHandlingFee
+					)
+					SELECT scithf.RowID,
+					       scithf.wYear,
+					       scithf.wMonth,
+					       scithf.wAgentCodeIn,
+					       scithf.wFreeHandlingFee,
+					       scithf.wRollingHKD,
+					       scithf.wReturnMHKD,
+					       scithf.wFreezeMHKD,
+					       scithf.wOffsetAmtHKD,
+					       scithf.wCashChipHandlingFee,
+					       scithf.wOffsetHandlingFee,
+					       scithf.wRecalHandlingFee,
+					       scithf.wRealHandlingFee
+					FROM #sChipIntTmpHandlingFee scithf
+
+					-------------------------------------------
+
+					SET @sThisTableName = 'eChipIntTmpCalDtl'
+				
+					SELECT @sTableRecCount = COUNT(1)
+					FROM #sChipIntTmpCalDtl
+
+					EXEC spa.GetRowID_Mut @pCompNo = @pRowCompNo,                     -- int
+											@pTableName = @sThisTableName,                 -- varchar(50)
+											@pRecNum = @sTableRecCount,                     -- bigint
+											@pReturnRID = @sTableRowID OUTPUT -- bigint
+
+					SET @sTableRowID = @sTableRowID - @sTableRecCount
+
+					UPDATE scitcd
+					SET scitcd.RowID = @sTableRowID + scitcd.wRowNum
+					FROM #sChipIntTmpCalDtl scitcd
+
+					INSERT INTO Rollsmary_Archive.dbo.eChipIntTmpCalDtl
+					(
+					    RowID,
+					    wYear,
+					    wMonth,
+					    wAgentCodeIn,
+					    wCurrCode,
+					    wFxRateDivide,
+					    wSeqNo,
+					    wInterest,
+					    wInterestSettle,
+					    wOutstandingInterest,
+					    wNormInterest,
+					    wNormInterestSettle,
+					    wOutstandingNormInterest,
+					    wHandlingFee
+					)
+					SELECT scitcd.RowID,
+					       scitcd.wYear,
+					       scitcd.wMonth,
+					       scitcd.wAgentCodeIn,
+					       scitcd.wCurrCode,
+					       scitcd.wFxRateDivide,
+					       scitcd.wSeqNo,
+					       scitcd.wInterest,
+					       scitcd.wInterestSettle,
+					       scitcd.wOutstandingInterest,
+					       scitcd.wNormInterest,
+					       scitcd.wNormInterestSettle,
+					       scitcd.wOutstandingNormInterest,
+					       scitcd.wHandlingFee
+					FROM #sChipIntTmpCalDtl scitcd
+				END
+
 			end
 			else if @pConfirmUpdate = 'Y' and @sUpdateCount > 0 begin
 				--- Update eChipIntTmp and use to show normal Interest (left join) after data generate to eChipTran
@@ -1324,6 +1774,14 @@ BEGIN TRY
 				SET
 				    wBatch = @pBatchNo
 				WHERE wYear= @pYear AND wMonth = @pMonth
+
+				--2020-06-12 OP#38710，存款回贈扣除存款手續費
+				UPDATE ecitc
+				SET ecitc.wBatch = @pBatchNo
+				FROM Rollsmary_Archive.dbo.eChipIntTmpCal ecitc
+				WHERE ecitc.wYear = @pYear AND
+					  ecitc.wMonth = @pMonth AND
+					  (ecitc.wRealInterest > 0 OR ecitc.wRealNormInterest > 0)
 				-----------------------------------------------
 
 				--INSERT INTO #tmpInterestRate
@@ -1482,7 +1940,28 @@ END CATCH
 	IF OBJECT_ID('tempdb..#tmpEChipTran') IS NOT NULL
 		DROP TABLE #tmpEChipTran
 	IF OBJECT_ID('tempdb..#sCurrRate') IS NOT NULL
-		DROP TABLE #sCurrRate		
+		DROP TABLE #sCurrRate
+	IF OBJECT_ID('tempdb..#sAgentList') IS NOT NULL
+		DROP TABLE #sAgentList
+	IF OBJECT_ID('tempdb..#sCurrRateMth') IS NOT NULL
+		DROP TABLE #sCurrRateMth
+	IF OBJECT_ID('tempdb..#sChipIntTmpCal') IS NOT NULL
+		DROP TABLE #sChipIntTmpCal
+	IF OBJECT_ID('tempdb..#sChipIntTmpHandlingFee') IS NOT NULL
+		DROP TABLE #sChipIntTmpHandlingFee
+	IF OBJECT_ID('tempdb..#sChipIntTmpCalDtl') IS NOT NULL
+		DROP TABLE #sChipIntTmpCalDtl
+	IF OBJECT_ID('tempdb..#sSettlePeriod') IS NOT NULL
+		DROP TABLE #sSettlePeriod
+	IF OBJECT_ID('tempdb..#sDeleteAgentList') IS NOT NULL
+		DROP TABLE #sDeleteAgentList		
+			
+
 END
+
+
+
+
+
 
 GO

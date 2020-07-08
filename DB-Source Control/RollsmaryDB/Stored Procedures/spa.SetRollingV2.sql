@@ -8,6 +8,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
 				#2 - 2018-06-04 - spa.SetSettleItemSetGenerate 搬入去eQueProcs
+
+		--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	*/
 (
 	@pMainCompNo			INT,
@@ -1167,36 +1169,36 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 
 				--如果比例加總 > 1, 以C > S > I > CI > MI 方式 1 - 其他比例 = C, 因為C 的佣條件最高, 所以最先降低比例
 				if round(@sRollingSourceRatio_C + @sRollingSourceRatio_S + @sRollingSourceRatio_I + @sRollingSourceRatio_CI + @sRollingSourceRatio_MI, 4) > 1 BEGIN
-					IF @sRollingSourceRatio_C > 0.1 BEGIN
+					IF @sRollingSourceRatio_C > 0 BEGIN
 						SET @sRollingSourceRatio_C = 1 - ( @sRollingSourceRatio_S + @sRollingSourceRatio_I + @sRollingSourceRatio_CI + @sRollingSourceRatio_MI)
 					END
-					ELSE IF @sRollingSourceRatio_S > 0.1 BEGIN
+					ELSE IF @sRollingSourceRatio_S > 0 BEGIN
 						SET @sRollingSourceRatio_S = 1 - (@sRollingSourceRatio_C + @sRollingSourceRatio_I + @sRollingSourceRatio_CI + @sRollingSourceRatio_MI)
 					END
-					ELSE IF @sRollingSourceRatio_I > 0.1 BEGIN
+					ELSE IF @sRollingSourceRatio_I > 0 BEGIN
 						SET @sRollingSourceRatio_I = 1 - (@sRollingSourceRatio_C + @sRollingSourceRatio_S +  @sRollingSourceRatio_CI + @sRollingSourceRatio_MI)
 					END
-					ELSE IF @sRollingSourceRatio_CI > 0.1 BEGIN
+					ELSE IF @sRollingSourceRatio_CI > 0 BEGIN
 						SET @sRollingSourceRatio_CI = 1 - (@sRollingSourceRatio_C + @sRollingSourceRatio_S + @sRollingSourceRatio_I + @sRollingSourceRatio_MI)
 					END
-				       ELSE IF @sRollingSourceRatio_MI > 0.1 BEGIN
+				       ELSE IF @sRollingSourceRatio_MI > 0 BEGIN
 						SET @sRollingSourceRatio_MI = 1 - (@sRollingSourceRatio_C + @sRollingSourceRatio_S + @sRollingSourceRatio_I + @sRollingSourceRatio_CI )
 					END
 				END  --如果比例加總 < 1, 以 I > CI > C > S > MI 方式 1 - 其他比例, 先提高I的比例
 				ELSE IF ROUND(@sRollingSourceRatio_C + @sRollingSourceRatio_S + @sRollingSourceRatio_I + @sRollingSourceRatio_CI + @sRollingSourceRatio_MI, 4) < 1 BEGIN
-					IF @sRollingSourceRatio_I > 0.1 begin
+					IF @sRollingSourceRatio_I > 0 begin
 						set @sRollingSourceRatio_I = 1 - (@sRollingSourceRatio_C + @sRollingSourceRatio_S +  @sRollingSourceRatio_CI + @sRollingSourceRatio_MI)
 					end
-					ELSE IF @sRollingSourceRatio_CI > 0.1 begin
+					ELSE IF @sRollingSourceRatio_CI > 0 begin
 						set @sRollingSourceRatio_CI = 1 - (@sRollingSourceRatio_C + @sRollingSourceRatio_S + @sRollingSourceRatio_I + @sRollingSourceRatio_MI)
 					end
-					ELSE IF @sRollingSourceRatio_C > 0.1 begin
+					ELSE IF @sRollingSourceRatio_C > 0 begin
 						set @sRollingSourceRatio_C = 1 - ( @sRollingSourceRatio_S + @sRollingSourceRatio_I + @sRollingSourceRatio_CI + @sRollingSourceRatio_MI)
 					end
-					ELSE IF @sRollingSourceRatio_S > 0.1 begin
+					ELSE IF @sRollingSourceRatio_S > 0 begin
 						set @sRollingSourceRatio_S = 1 - (@sRollingSourceRatio_C + @sRollingSourceRatio_I + @sRollingSourceRatio_CI + @sRollingSourceRatio_MI)
 					END
-				       ELSE IF @sRollingSourceRatio_MI > 0.1 BEGIN
+				       ELSE IF @sRollingSourceRatio_MI > 0 BEGIN
 						SET @sRollingSourceRatio_MI = 1 - (@sRollingSourceRatio_C + @sRollingSourceRatio_I + @sRollingSourceRatio_CI + @sRollingSourceRatio_S)
 					END
 				END
@@ -1227,36 +1229,36 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 
 				--如果全個Batch比例加總 > 1, 以C > S > I > CI > MI 方式 1 - 其他比例 = C, 因為C 的佣條件最高, 所以最先降低比例
 				IF round(@sTotalRollRatio_C + @sTotalRollRatio_S + @sTotalRollRatio_I + @sTotalRollRatio_CI + @sTotalRollRatio_MI, 4) > 1 BEGIN
-					IF @sTotalRollRatio_C > 0.1 BEGIN
+					IF @sTotalRollRatio_C > 0 BEGIN
 						SET @sTotalRollRatio_C = 1 - ( @sTotalRollRatio_S + @sTotalRollRatio_I + @sTotalRollRatio_CI + @sTotalRollRatio_MI)
 					END
-					ELSE IF @sTotalRollRatio_S > 0.1 BEGIN
+					ELSE IF @sTotalRollRatio_S > 0 BEGIN
 						SET @sTotalRollRatio_S = 1 - (@sTotalRollRatio_C + @sTotalRollRatio_I + @sTotalRollRatio_CI + @sTotalRollRatio_MI)
 					END
-					ELSE IF @sTotalRollRatio_I > 0.1 BEGIN
+					ELSE IF @sTotalRollRatio_I > 0 BEGIN
 						SET @sTotalRollRatio_I = 1 - (@sTotalRollRatio_C + @sTotalRollRatio_S +  @sTotalRollRatio_CI + @sTotalRollRatio_MI)
 					END
-					ELSE IF @sTotalRollRatio_CI > 0.1 BEGIN
+					ELSE IF @sTotalRollRatio_CI > 0 BEGIN
 						SET @sTotalRollRatio_CI = 1 - (@sTotalRollRatio_C + @sTotalRollRatio_S + @sTotalRollRatio_I + @sTotalRollRatio_MI)
 					END
-				       ELSE IF @sTotalRollRatio_MI > 0.1 BEGIN
+				       ELSE IF @sTotalRollRatio_MI > 0 BEGIN
 						SET @sTotalRollRatio_MI = 1 - (@sTotalRollRatio_C + @sTotalRollRatio_S + @sTotalRollRatio_I + @sTotalRollRatio_CI )
 					END
 				END  --如果全個Batch比例加總 < 1, 以 I > CI > C > S > MI 方式 1 - 其他比例, 先提高I的比例
 				ELSE IF ROUND(@sTotalRollRatio_C + @sTotalRollRatio_S + @sTotalRollRatio_I + @sTotalRollRatio_CI + @sTotalRollRatio_MI, 4) < 1 BEGIN
-					IF @sTotalRollRatio_I > 0.1 begin
+					IF @sTotalRollRatio_I > 0 begin
 						set @sTotalRollRatio_I = 1 - (@sTotalRollRatio_C + @sTotalRollRatio_S +  @sTotalRollRatio_CI + @sTotalRollRatio_MI)
 					end
-					ELSE IF @sTotalRollRatio_CI > 0.1 begin
+					ELSE IF @sTotalRollRatio_CI > 0 begin
 						set @sTotalRollRatio_CI = 1 - (@sTotalRollRatio_C + @sTotalRollRatio_S + @sTotalRollRatio_I + @sTotalRollRatio_MI)
 					end
-					ELSE IF @sTotalRollRatio_C > 0.1 begin
+					ELSE IF @sTotalRollRatio_C > 0 begin
 						set @sTotalRollRatio_C = 1 - ( @sTotalRollRatio_S + @sTotalRollRatio_I + @sTotalRollRatio_CI + @sTotalRollRatio_MI)
 					end
-					ELSE IF @sTotalRollRatio_S > 0.1 begin
+					ELSE IF @sTotalRollRatio_S > 0 begin
 						set @sTotalRollRatio_S = 1 - (@sTotalRollRatio_C + @sTotalRollRatio_I + @sTotalRollRatio_CI + @sTotalRollRatio_MI)
 					END
-				       ELSE IF @sTotalRollRatio_MI > 0.1 BEGIN
+				       ELSE IF @sTotalRollRatio_MI > 0 BEGIN
 						SET @sTotalRollRatio_MI = 1 - (@sTotalRollRatio_C + @sTotalRollRatio_I + @sTotalRollRatio_CI + @sTotalRollRatio_S)
 					END
 				END
@@ -1974,7 +1976,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 							END
 
 							IF (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI <> @sDtlAmount) BEGIN
-								IF @sRollingSourceRatio_I > 0.1 BEGIN
+								IF @sRollingSourceRatio_I > 0 BEGIN
 									IF (@sDtlAmount - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_CI + @sRollTranDtl_MI) <= (@sRollingSource_I - @sRollingSource_I_Used)) BEGIN
 										SET @sRollTranDtl_I = @sDtlAmount - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_CI + @sRollTranDtl_MI)
 									END
@@ -1985,7 +1987,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 							END
 
 							IF (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI <> @sDtlAmount) BEGIN
-								IF @sRollingSourceRatio_CI > 0.1 BEGIN
+								IF @sRollingSourceRatio_CI > 0 BEGIN
 									IF (@sDtlAmount - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_MI) <= (@sRollingSource_I - @sRollingSource_I_Used)) BEGIN
 										SET @sRollTranDtl_CI = @sDtlAmount - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_MI)
 									END
@@ -1996,7 +1998,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 							END
 
 							IF (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI <> @sDtlAmount) BEGIN
-								IF @sRollingSourceRatio_C > 0.1 BEGIN
+								IF @sRollingSourceRatio_C > 0 BEGIN
 									IF(@sDtlAmount - (@sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI) <= (@sRollingSource_C - @sRollingSource_C_Used)) BEGIN
 										SET @sRollTranDtl_C = @sDtlAmount - (@sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI)
 									END
@@ -2007,7 +2009,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 							END
 
 							IF (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI <> @sDtlAmount) BEGIN
-								IF @sRollingSourceRatio_S > 0.1 BEGIN
+								IF @sRollingSourceRatio_S > 0 BEGIN
 									IF (@sDtlAmount - (@sRollTranDtl_C + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI) <= (@sRollingSource_S - @sRollingSource_S_Used)) BEGIN
 										SET @sRollTranDtl_S = @sDtlAmount - (@sRollTranDtl_C + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI)
 									END
@@ -2018,8 +2020,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 							END
 
 							IF (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI <> @sDtlAmount) BEGIN 
-								IF @sRollingSourceRatio_MI > 0.1 BEGIN
-									IF (@sDtlAmount - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI) <= (@sRollingSource_I - @sRollingSource_I_Used)) BEGIN
+								IF @sRollingSourceRatio_MI > 0 BEGIN
+									IF (@sDtlAmount - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI) <= (@sRollingSource_MI - @sRollingSource_MI_Used)) BEGIN
 										SET @sRollTranDtl_MI = @sDtlAmount - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI)
 									END
 									ELSE BEGIN
@@ -2169,36 +2171,36 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 						set @sRollTranDtl_MI = round(@cuRolling * @sTotalRollRatio_MI, -4)
 
 						if round(@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI - @cuRolling, 0) > 0 begin
-							if @sTotalRollRatio_C > 0.1 begin
+							if @sTotalRollRatio_C > 0 begin
 								set @sRollTranDtl_C = @cuRolling - (@sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI)
 							end
-							ELSE IF @sTotalRollRatio_S > 0.1 begin
+							ELSE IF @sTotalRollRatio_S > 0 begin
 								set @sRollTranDtl_S = @cuRolling - (@sRollTranDtl_C + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI)
 							end
-							ELSE IF @sTotalRollRatio_I > 0.1 begin
+							ELSE IF @sTotalRollRatio_I > 0 begin
 								set @sRollTranDtl_I = @cuRolling - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_CI + @sRollTranDtl_MI)
 							end
-							ELSE IF @sTotalRollRatio_CI > 0.1 begin
+							ELSE IF @sTotalRollRatio_CI > 0 begin
 								set @sRollTranDtl_CI = @cuRolling - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_MI)
 							END
-						    ELSE IF @sTotalRollRatio_MI > 0.1 BEGIN
+						    ELSE IF @sTotalRollRatio_MI > 0 BEGIN
 								SET @sRollTranDtl_MI = @cuRolling - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI)
 							END
 						END
 						ELSE IF ROUND(@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI - @cuRolling, 0) < 0 BEGIN
-							IF @sTotalRollRatio_I > 0.1 begin
+							IF @sTotalRollRatio_I > 0 begin
 								set @sRollTranDtl_I = @cuRolling - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_CI + @sRollTranDtl_MI)
 							end
-							ELSE IF @sTotalRollRatio_CI > 0.1 begin
+							ELSE IF @sTotalRollRatio_CI > 0 begin
 								set @sRollTranDtl_CI = @cuRolling - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_MI)
 							end
-							ELSE IF @sTotalRollRatio_C > 0.1 begin
+							ELSE IF @sTotalRollRatio_C > 0 begin
 								set @sRollTranDtl_C = @cuRolling - (@sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI)
 							end
-							ELSE IF @sTotalRollRatio_S > 0.1 begin
+							ELSE IF @sTotalRollRatio_S > 0 begin
 								set @sRollTranDtl_S = @cuRolling - (@sRollTranDtl_C + @sRollTranDtl_I + @sRollTranDtl_CI + @sRollTranDtl_MI)
 							END
-						    ELSE IF @sTotalRollRatio_MI > 0.1 BEGIN
+						    ELSE IF @sTotalRollRatio_MI > 0 BEGIN
 								SET @sRollTranDtl_MI = @cuRolling - (@sRollTranDtl_C + @sRollTranDtl_S + @sRollTranDtl_I + @sRollTranDtl_CI)
 							END
 						END
@@ -2943,16 +2945,17 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			DECLARE @sTotalRollingHKD DECIMAL(18,4) = (SELECT SUM(ISNULL(wRolling,0))
 			                                           FROM #sDataSet_SetRollTranBody tr
 			                                           )
-
+       
             DECLARE @sTotalAmtPitRequestHKD DECIMAL(18,4) = (SELECT SUM(ISNULL(ptrd.Amt,0) * gcl.wFxRate) 
 			                                          FROM  #sDataSet_SetPitTran ptri
 													  INNER JOIN SUNERP.dbo.PitTranRequestDtl ptrd ON ptri.PitTranRequestRID = ptrd.PitTranRequestRID
 			                                          INNER JOIN dbo.fnGetCurrList('', 'HKD', @sYearMth, '', '') gcl ON ptrd.CurrCode = gcl.wCurr
 			                                           )
+			DECLARE @sTotalAmtPitRequestBalHKD DECIMAL(18,4) = IIF(@sRollRounding <> 0, @sTotalAmtPitRequestHKD - (@sTotalAmtPitRequestHKD % @sRollRounding),@sTotalAmtPitRequestHKD)
 		    DECLARE @sPitRequestShowType VARCHAR(MAX) = (SELECT TOP 1 (ptrd.ShowType) FROM  #sDataSet_SetPitTran ptri
 													     INNER JOIN SUNERP.dbo.PitTranRequestDtl ptrd ON ptri.PitTranRequestRID = ptrd.PitTranRequestRID)
 		
-			IF @sTotalRollingHKD = @sTotalAmtPitRequestHKD AND @sPitRequestShowType = 'A'
+			IF @sTotalRollingHKD = @sTotalAmtPitRequestBalHKD AND @sPitRequestShowType = 'A'
 			BEGIN
 			DECLARE @sXML_Req XML
 
@@ -3223,13 +3226,14 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 				SELECT @CheckChipCode = wChipCode FROM dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @sPlayType AND mrc.wCurrCode = @sCurrCode AND mrc.wShowType = ''
 			END
 
+			--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 			IF (ISNULL(@sIsExternalLineGrp,'N') = 'N' AND ISNULL(@sIsExternalShareGrp,'N') = 'N')
 			BEGIN
-				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
 					esis.wAgentCodeIn = @pAgentCodeIn 
-					AND ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
+					--AND ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
 					AND esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
@@ -3239,11 +3243,11 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			END
 			ELSE
 			BEGIN
-				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrLineGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
-					AND esis.wCurrCode = @sCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
+					esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
 					AND esis.wType = 'OD' 
@@ -3251,11 +3255,11 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 					AND (wExpireYearMth='' or wExpireYearMth>= @sYearMth)
 					AND esis.wLineGrp = @sLineGrp
 
-				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSet esis 
+				SELECT @sCurrShareGrpSettleItemSetCount = COUNT(*) FROM dbo.eSettleItemSetV2 esis 
 				WHERE 
-					ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
-					AND esis.wChipCode = @CheckChipCode
-					AND esis.wCurrCode = @sCurrCode
+					--ISNULL(esis.wPlayType,'') = ISNULL(@sPlayType,'') 
+					--AND esis.wChipCode = @CheckChipCode
+					esis.wCurrCode = @sCurrCode
 					AND esis.wCompNo = @sCompNo
 					AND esis.wCageCodeIn = @sCageCodeIn
 					AND esis.wType = 'OD' 
@@ -3277,8 +3281,8 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 							@sYearMth AS pYearMth,
 							@sCurrCode AS pCurrCode,
 							@sFxRate AS pFxRate,
-							@sChipCode AS pChipCode,
-							@sPlayType AS pPlayType,
+							--@sChipCode AS pChipCode,
+							--@sPlayType AS pPlayType,
 							@sShowType AS pShowType,
 							@sUpdBy AS pUpdBy,
 							@sUpdDt AS pUpdDt
@@ -3396,6 +3400,7 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 		EXEC sp_xml_removedocument @sDocBodyHandle
 		EXEC sp_xml_removedocument @sDocPitHandle
 END
+
 
 
 

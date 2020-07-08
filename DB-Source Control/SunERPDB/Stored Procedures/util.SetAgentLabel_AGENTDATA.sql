@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [util].[SetAgentLabel_AgentData] 
+CREATE PROCEDURE [util].[SetAgentLabel_AGENTDATA] 
 	/*
 
 		Gen Agent相關Label 
@@ -15,7 +15,12 @@ CREATE PROCEDURE [util].[SetAgentLabel_AgentData]
 			--尊華會：ACCTYPE
 			--不活躍：INACTIVE
 			--未設密碼：HASIVRPWD
-			
+			--股東:CAPITAL
+			--股息:MTHINTEREST
+			--新開戶:NEWAGENT
+			--大額:HIGHDEPOSIT
+			--代理/玩家:AGENT/GAMBLERS
+			--新開戶:NEWAGENT_PIT (埸面新開戶)
 
 		Trigger table--
 			Rollsmary.dbo.mAgent
@@ -48,6 +53,7 @@ BEGIN
 	CREATE TABLE #LabelList (
 		AgentCodeIn		VARCHAR(14),
 		LabelCode		VARCHAR(30),
+		LabelCount		INT,
 		RecordState		VARCHAR(1)
 	)
 
@@ -283,6 +289,17 @@ BEGIN
 		FROM #sAgentData sad
 		WHERE sad.wAgentType IN ('AGENT', 'GAMBLERS')
 
+		-- 新開戶(埸面新開戶) --OP#36569 新開戶標籤更改為 只保留1日, 只會影響 場面V3的標籤, 不要更改查數易內的 "新開戶"標籤
+		INSERT INTO #CurrLabelList
+		(
+		    AgentCodeIn,
+		    LabelCode
+		)
+		SELECT 
+			sad.AgentCodeIn,
+			'NEWAGENT_PIT'
+		FROM #sAgentData sad
+		WHERE DATEDIFF(DAY,sad.CreateDate, dbo.fnUTC8Now()) < 2
 
 
 	-----------------------------------------------
@@ -291,11 +308,13 @@ BEGIN
 		(
 		    AgentCodeIn,
 		    LabelCode,
+			LabelCount,
 		    RecordState
 		)
 		SELECT 
 			cll.AgentCodeIn,
             cll.LabelCode,
+			-1,
 			'I' 
 		FROM #ShowLabel sl
 		INNER JOIN #CurrLabelList cll
@@ -312,11 +331,13 @@ BEGIN
 		(
 		    AgentCodeIn,
 		    LabelCode,
+			LabelCount,
 			RecordState
 		)
 		SELECT 
 			als.AgentCodeIn,
             als.LabelCode,
+			als.LabelCount,
 			'D' 
 		FROM #ShowLabel sl
 		INNER JOIN dbo.AgentLabelSnapshot als

@@ -18,28 +18,29 @@ BEGIN
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 
-	DECLARE @sRowID BIGINT = @pRowID
+	DECLARE 
+	@sRowID BIGINT = @pRowID
 
 	/*
 	
 		DECLARE @sresultTable TABLE
 			(
-				RowID	bigint,
-				CompNo	int,
-				CageCodeIn	varchar(14),
-				CrtTimestamp	datetime2(7),
-				AgentCodeIn	varchar(14),
-				NoticeGrp	varchar(10),
-				Notice	nvarchar(max),
-				NoticeDate	Date,
-				ApprovalRemark	nvarchar(1000),
-				ApprovalStatus	char(1),
+				RowID					bigint,
+				CompNo					int,
+				CageCodeIn				varchar(14),
+				CrtTimestamp			datetime2(7),
+				AgentCodeIn				varchar(14),
+				NoticeGrp				varchar(10),
+				Notice					nvarchar(max),
+				NoticeDate				Date,
+				ApprovalRemark			nvarchar(1000),
+				ApprovalStatus			char(1),
 				ApprovalStatusTitle		NVARCHAR(30), -- 審批狀態
-				ApprovedBy	bigint,
-				ApprovedByCName	nvarchar(30),
-				UpdBy	bigint,
-				UpdByCName nvarchar(30),
-				UpdDT datetime2(7),
+				ApprovedBy				bigint,
+				ApprovedByCName			nvarchar(30),
+				UpdBy					bigint,
+				UpdByCName				nvarchar(30),
+				UpdDT					datetime2(7),
 				AgentCode_Display		NVARCHAR(30), -- added on 22/10/2019
 				AgentCName				NVARCHAR(50), -- added on 22/10/2019
 				AgentEName				NVARCHAR(40), -- added on 22/10/2019
@@ -49,40 +50,42 @@ BEGIN
 				ApproverSuggestion		nvarchar(1000),
 				SupervisorSuggestion	nvarchar(1000),
 				SupervisorStatus		char(1),
-				PresidentSuggestion		nvarchar(1000)
+				PresidentSuggestion		nvarchar(1000),
+				SmsText					NVARCHAR(1000) -- added on 08/04/2020
 			)
 
 			SELECT * FROM @sresultTable st
 			RETURN
-	*/
+	--*/
 		
 		CREATE TABLE #sTmpResult (
-			RowID	bigint,
-			CompNo	int,
-			CageCodeIn	varchar(14),
-			CrtTimestamp	datetime2(7),
-			AgentCodeIn	varchar(14),
-			NoticeGrp	varchar(10),
-			Notice	nvarchar(max),
-			NoticeDate	Date,
-			ApprovalRemark	nvarchar(1000),
-			ApprovalStatus	char(1),
+			RowID					BIGINT,
+			CompNo					INT,
+			CageCodeIn				VARCHAR(14),
+			CrtTimestamp			DATETIME2(7),
+			AgentCodeIn				VARCHAR(14),
+			NoticeGrp				VARCHAR(10),
+			Notice					NVARCHAR(max),
+			NoticeDate				DATE,
+			ApprovalRemark			NVARCHAR(1000),
+			ApprovalStatus			CHAR(1),
 			ApprovalStatusTitle		NVARCHAR(30), 
-			ApprovedBy	bigint,
-			ApprovedByCName	nvarchar(30),
-			UpdBy	bigint,
-			UpdByCName nvarchar(30),			
+			ApprovedBy				BIGINT,
+			ApprovedByCName			NVARCHAR(30),
+			UpdBy					BIGINT,
+			UpdByCName				NVARCHAR(30),			
 			AgentCode_Display		NVARCHAR(30), 
 			AgentCName				NVARCHAR(50), 
+			AgentNickName			NVARCHAR(40), -- added on 08/04/2020 -- null
 			AgentEName				NVARCHAR(40), 
 			UpdDT					DATETIME2(7),
 			CreditFollower			NVARCHAR(30),			
 			NoticeTitle				VARCHAR(30),
 			NoticeTitleCH			NVARCHAR(50),
-			ApproverSuggestion		nvarchar(1000),
-			SupervisorSuggestion	nvarchar(1000),
-			SupervisorStatus		char(1),
-			PresidentSuggestion		nvarchar(1000)
+			ApproverSuggestion		NVARCHAR(1000),
+			SupervisorSuggestion	NVARCHAR(1000),
+			SupervisorStatus		CHAR(1),
+			PresidentSuggestion		NVARCHAR(1000)
 		)
 
 		CREATE TABLE #sTeamList (
@@ -101,8 +104,7 @@ BEGIN
 				UsrRid,
 				UsrName
 			)
-		SELECT 
-			DISTINCT
+		SELECT DISTINCT
 			af.AgentCodeIn,
 			ct.RowID,
 			ct.TeamName,
@@ -130,32 +132,35 @@ BEGIN
 			af.YearMth = ''
 			AND af.[Status] = 'A'
 		
-		INSERT INTO #sTmpResult ( RowID ,
-		                          CompNo ,
-		                          CageCodeIn ,
-		                          CrtTimestamp ,
-		                          AgentCodeIn ,
-		                          NoticeGrp ,
-		                          Notice ,
-		                          NoticeDate ,
-		                          ApprovalRemark ,
-		                          ApprovalStatus ,
-								  ApprovalStatusTitle,
-		                          ApprovedBy ,
-		                          ApprovedByCName ,
-		                          UpdBy ,
-		                          UpdByCName ,
-		                          AgentCode_Display ,
-		                          AgentCName ,
-		                          AgentEName ,
-								  UpdDT,
-		                          CreditFollower ,
-								  NoticeTitle,
-		                          NoticeTitleCH ,
-		                          ApproverSuggestion ,
-		                          SupervisorSuggestion ,
-		                          SupervisorStatus ,
-		                          PresidentSuggestion  )
+		INSERT INTO #sTmpResult ( 
+			RowID,
+		    CompNo,
+		    CageCodeIn,
+		    CrtTimestamp,
+		    AgentCodeIn,
+		    NoticeGrp,
+		    Notice,
+		    NoticeDate,
+		    ApprovalRemark,
+		    ApprovalStatus,
+			ApprovalStatusTitle,
+		    ApprovedBy,
+		    ApprovedByCName,
+		    UpdBy,
+		    UpdByCName,
+		    AgentCode_Display,
+		    AgentCName,
+			AgentNickName,
+		    AgentEName,
+			UpdDT,
+		    CreditFollower,
+			NoticeTitle,
+		    NoticeTitleCH,
+		    ApproverSuggestion,
+		    SupervisorSuggestion,
+		    SupervisorStatus,
+		    PresidentSuggestion  
+		)
 		SELECT ccn.RowID,
            ccn.CompNo,
            ccn.CageCodeIn,
@@ -173,6 +178,7 @@ BEGIN
 		   ISNULL(u1.wCName,N'') AS UpdByCName,
 		   ma.wAgentCode_Display AS AgentCode_Display,
 		   ma.wCName AS AgentCName,
+		   ma.wNickName AS AgentNickName, -- added on 08/04/2020
 		   ma.wEName AS AgentEName,
 		    ccn.UpdDT,
 		   ISNULL(stl.UsrName, N'') CreditFollower,
@@ -185,7 +191,8 @@ BEGIN
 		FROM dbo.CreditControlNotice ccn
 		INNER JOIN dbo.LookUpItem lui
 		ON lui.RecCode = ccn.NoticeTitle
-		AND lui.RecType = 'CREDIT_NOTICE_TITLE' AND lui.RecStatus = 'A'
+		AND ((lui.RecType = 'CREDIT_NOTICE_TITLE' AND ccn.RecType = 'CREDITCONTROL') OR (lui.RecType = 'CASHLOAN_NOTICE_TITLE' AND ccn.RecType = 'CASHLOAN'))
+		AND lui.RecStatus = 'A'
 		INNER JOIN dbo.LookUpItem lui2
 		ON lui2.RecCode = ccn.ApprovalStatus
 		AND lui2.RecType = 'CREDIT_NOTICE_APPROVAL_STATUS'
@@ -201,32 +208,38 @@ BEGIN
 		ORDER BY ccn.NoticeDate desc
     
 
-	SELECT RowID ,
-           CompNo ,
-           CageCodeIn ,
-           CrtTimestamp ,
-           AgentCodeIn ,
-           NoticeGrp ,
-           Notice ,
-           NoticeDate ,
-           ApprovalRemark ,
-           ApprovalStatus ,
-		   ApprovalStatusTitle,
-           ApprovedBy ,
-           ApprovedByCName ,
-           UpdBy ,
-           UpdByCName ,
-           UpdDT ,
-           AgentCode_Display ,
-           AgentCName ,
-           AgentEName ,
-           CreditFollower ,
-		   NoticeTitle,
-           NoticeTitleCH ,
-           ApproverSuggestion ,
-           SupervisorSuggestion ,
-           SupervisorStatus ,
-           PresidentSuggestion FROM #sTmpResult
+	SELECT 
+	sr.RowID,
+    sr.CompNo,
+    sr.CageCodeIn,
+    sr.CrtTimestamp,
+    sr.AgentCodeIn,
+    sr.NoticeGrp,
+    sr.Notice,
+    sr.NoticeDate,
+    sr.ApprovalRemark,
+    sr.ApprovalStatus,
+	sr.ApprovalStatusTitle,
+    sr.ApprovedBy,
+    sr.ApprovedByCName,
+    sr.UpdBy,
+    sr.UpdByCName,
+    sr.UpdDT,
+    sr.AgentCode_Display,
+    sr.AgentCName,
+    sr.AgentEName,
+    sr.CreditFollower,
+	sr.NoticeTitle,
+    sr.NoticeTitleCH,
+    sr.ApproverSuggestion,
+    sr.SupervisorSuggestion,
+    sr.SupervisorStatus,
+    sr.PresidentSuggestion,
+	-- SMS Col
+	N'[待信貸回覆](css://text?sp_text_color=#FF0000&sp_text_style=bold)' + CHAR(10) + CHAR(10) +
+	N'通報審批: [' + CAST(sr.RowID AS VARCHAR(14)) + N'](assistant://credit_control_notice?rowid=' + CAST(sr.RowID AS VARCHAR(14)) + N'&status=PENDING)' + CHAR(10) + CHAR(10) +
+	N'戶口：['+ sr.AgentCode_Display + N'](rollsmary://'+ sr.AgentCodeIn + N') ' +  sr.AgentCName + CASE WHEN ISNULL(sr.AgentNickName, '') != '' THEN '(' + sr.AgentNickName + ')' ELSE '' END AS  SmsText  -- added on 08/04/2020
+	FROM #sTmpResult sr
 	
 		IF OBJECT_ID('tempdb..#sTmpResult') IS NOT NULL
 		DROP TABLE #sTmpResult

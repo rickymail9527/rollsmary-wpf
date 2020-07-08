@@ -944,9 +944,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                             Debug.WriteLine(item.AgentCName);
 
                             // 未讀信息數量
-                            item.RoomResponse.UnreadMessageCount = (ulong)__xmpp.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId, __deptCd_CRM);
+                            item.RoomResponse.UnreadMessageCount = (ulong)(__xmpp?.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId, __deptCd_CRM) ?? 0);
                             // 進入聊天室
-                            __xmpp.EnterRoom(__deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, XMPPHelper.RoomId_Prefix + item.RequestNo);
+                            __xmpp?.EnterRoom(__deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, XMPPHelper.RoomId_Prefix + item.RequestNo);
                         }
                     }
 
@@ -1322,13 +1322,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 CheckInDate = result.wStartDate,
                 CheckOutDate = result.wEndDate,
                 FollowedStaffRid = result.wFollowedStaffRid,
-                FollowedStaffDeskTel = result.wFollowedStaffDeskTel,
-                FollowedStaffTel = result.wFollowedStaffTel,
+                FollowedStaffTel = result.wFollowedStaffDeskTel.IsNull(result.wFollowedStaffTel),
                 FollowedStaffTelExt = result.wFollowedStaffTelExt,
                 FollowedStaffTelCountryCd = result.wFollowedStaffTelCountryCd,
                 ApplyStaffRid = result.wApplyStaffRid,
-                ApplyStaffDeskTel = result.wApplyStaffDeskTel,
-                ApplyStaffTel = result.wApplyStaffTel,
+                ApplyStaffTel = result.wApplyStaffDeskTel.IsNull(result.wApplyStaffTel),
                 ApplyStaffTelExt = result.wApplyStaffTelExt,
                 ApplyStaffTelCountryCd = result.wApplyStaffTelCountryCd,
                 Remark = result.wRemark,
@@ -1393,13 +1391,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             roomRequest.CheckInDate = result.wStartDate;
             roomRequest.CheckOutDate = result.wEndDate;
             roomRequest.FollowedStaffRid = result.wFollowedStaffRid;
-            roomRequest.FollowedStaffDeskTel = result.wFollowedStaffDeskTel;
-            roomRequest.FollowedStaffTel = result.wFollowedStaffTel;
+            roomRequest.FollowedStaffTel = result.wFollowedStaffDeskTel.IsNull(result.wFollowedStaffTel);
             roomRequest.FollowedStaffTelExt = result.wFollowedStaffTelExt;
             roomRequest.FollowedStaffTelCountryCd = result.wFollowedStaffTelCountryCd;
             roomRequest.ApplyStaffRid = result.wApplyStaffRid;
-            roomRequest.ApplyStaffDeskTel = result.wApplyStaffDeskTel;
-            roomRequest.ApplyStaffTel = result.wApplyStaffTel;
+            roomRequest.ApplyStaffTel = result.wApplyStaffDeskTel.IsNull(result.wApplyStaffTel);
             roomRequest.ApplyStaffTelExt = result.wApplyStaffTelExt;
             roomRequest.ApplyStaffTelCountryCd = result.wApplyStaffTelCountryCd;
             roomRequest.Remark = result.wRemark;

@@ -40,7 +40,7 @@ CREATE TABLE [dbo].[eHotelRoomPricing]
 [wFriExtraBedPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eHotelRoo__wFriE__127623D2] DEFAULT ((0)),
 [wSatExtraBedPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eHotelRoo__wSatE__136A480B] DEFAULT ((0)),
 [wSunExtraBedPrice] [numeric] (18, 4) NOT NULL CONSTRAINT [DF__eHotelRoo__wSunE__145E6C44] DEFAULT ((0))
-) ON [CRM_DATA]
+)
 GO
-ALTER TABLE [dbo].[eHotelRoomPricing] ADD CONSTRAINT [PK_eHotelRoomPricing] PRIMARY KEY CLUSTERED  ([RowID]) ON [CRM_DATA]
+ALTER TABLE [dbo].[eHotelRoomPricing] ADD CONSTRAINT [PK_eHotelRoomPricing] PRIMARY KEY CLUSTERED  ([RowID])
 GO

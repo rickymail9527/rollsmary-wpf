@@ -12,7 +12,7 @@ CREATE PROCEDURE [spq].[GetAgentCName]
 AS
 
 	SET NOCOUNT ON;
-	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+	SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		
 	DECLARE  @sAgentCode AS		NVARCHAR(20) = @pAgentCode,
     @sAgentCodeIn AS	VARCHAR(14) = '',
@@ -30,7 +30,7 @@ AS
 		SET @pMsg = N'此戶口不存在'
 	END
 
-	IF ISNULL(@sAgentCName, '') <> @pAgentCName
+	IF REPLACE(ISNULL(TRIM(LOWER(@sAgentCName)), ''),' ','') <> REPLACE(TRIM(LOWER(@pAgentCName)),' ','')
 	BEGIN
 		SET @pMsg = N'戶口名不正確'
 	END

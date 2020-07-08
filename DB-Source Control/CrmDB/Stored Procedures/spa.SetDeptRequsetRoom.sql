@@ -62,6 +62,7 @@ AS
                 wApplyStaffRid      = T.tmp.value('@wApplyStaffRid',        'BIGINT'), -- 要求同事（助理）
                 wApplyDepartment    = T.tmp.value('@wApplyDepartment',      'VARCHAR(20)'), -- 要求部門（提出房間需求的部門，一般是登錄者所有的部門）
                 wGUID               = T.tmp.value('@wGUID',                 'VARCHAR(36)'),
+                wServiceRemark      = T.tmp.value('@wServiceRemark',        'NVARCHAR(1024)'), -- 服務備註，OP#36975
                 wIsTestMode         = T.tmp.value('@wIsTestMode',           'CHAR(1)'), -- 模擬標識，OP#31519
                 wIsReqBooking       = T.tmp.value('@wIsReqBooking',         'CHAR(1)'),
                 wIsSunTrip          = T.tmp.value('@wIsSunTrip',            'CHAR(1)'),
@@ -227,7 +228,8 @@ AS
                     wApplyStaffRid,
                     wApplyDepartment,
                     wGUID,
-                    wIsTestMode
+                    wIsTestMode,
+                    wServiceRemark
                 )
                 SELECT
                     RowID ,
@@ -261,7 +263,8 @@ AS
                     wApplyStaffRid,
                     wApplyDepartment,
                     NEWID(),
-                    ISNULL(wIsTestMode, 'N')
+                    ISNULL(wIsTestMode, 'N'),
+                    ISNULL(wServiceRemark, '')
                 FROM  #vDeptReqRoom_DataSet;
                 ----------------------------------------------------------------------------------
 
@@ -371,7 +374,8 @@ AS
                     wIsCancel           = tmp.wIsCancel,
                     wCancelDt           = IIF(tmp.wIsCancel='Y', @sNow, NULL),
                     wGUID               = NEWID(),
-                    wIsTestMode         = ISNULL(tmp.wIsTestMode, 'N')
+                    wIsTestMode         = ISNULL(tmp.wIsTestMode, 'N'),
+                    wServiceRemark      = ISNULL(tmp.wServiceRemark, '')
                 FROM dbo.eDeptReqRoom dr
                 INNER JOIN #vDeptReqRoom_DataSet tmp ON tmp.RowID = dr.RowID;
 
@@ -563,6 +567,23 @@ AS
 
             IF @pActionType IN ('U', 'D') AND @pXML IS NOT NULL
                 EXEC util.RecalReqBookingHotelStatus @pXML = @pXML, @pMainCompNo = @pMainCompNo, @pErrCode = @sErrCode OUTPUT, @pErrMsg = @sErrMsg OUTPUT;
+
+            -- 2019-07-12: OP#30631， 部門酒店訂房系統改用 REDIS
+            ----------------------------------------------------------------------
+            IF @pActionType = 'D' OR EXISTS (SELECT 1 FROM #vDeptReqRoom_DataSet WHERE wNewStaffFollowedRid > 0 AND wNewStaffFollowedRid <> wOldStaffFollowedRid )
+            BEGIN
+                EXEC spa.SetDeptReqRoomFilterLog @pXML          = NULL,
+                                                 @pResetResult  = 'Y',
+                                                 @pReturnResult = 'N',
+                                                 @pTestMode     = 0,
+                                                 @pErrCode      = @pErrCode OUTPUT,
+                                                 @pErrMsg       = @pErrMsg OUTPUT;
+
+                SET @sRowID = (SELECT TOP(1) RowID FROM #vDeptReqRoom_DataSet WHERE wNewStaffFollowedRid > 0 AND wNewStaffFollowedRid <> wOldStaffFollowedRid);
+                SET @sRowID = (SELECT TOP(1) RowID FROM dbo.eDeptRespRoom WHERE wDeptReqRoomRid = @sRowID);
+
+                UPDATE dbo.eDeptRespRoom SET wUpdDt = @sNow WHERE RowID = @sRowID;
+            END
 
             -- OP#35514，API send message至要求人sunpeople IM上
             ----------------------------------------------------------------------

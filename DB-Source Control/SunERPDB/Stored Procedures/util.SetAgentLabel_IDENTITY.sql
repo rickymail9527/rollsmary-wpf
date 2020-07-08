@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [util].[SetAgentLabel_Identity] 
+CREATE PROCEDURE [util].[SetAgentLabel_IDENTITY] 
 	/*
 		
 		LABEL List--
@@ -11,7 +11,9 @@ CREATE PROCEDURE [util].[SetAgentLabel_Identity]
 			公司戶口：COMPANY_ACCT
 			消費特批：EXP_BOSS_SPECIAL
 			拒絕接觸：DENY_CONTACT
-			星級		: STAR
+			星級		:STAR
+			凍		:FREEZEGIFT
+			高度重視 :HIGHLY_VALUED
 
 		Trigger table--
 			mAgentIdentity 
@@ -41,6 +43,7 @@ BEGIN
 	CREATE TABLE #LabelList (
 		AgentCodeIn		VARCHAR(14),
 		LabelCode		VARCHAR(30),
+		LabelCount		INT,
 		RecordState		VARCHAR(1)
 	)
 
@@ -71,53 +74,77 @@ BEGIN
 	SELECT ai.wAgentCodeIn, ai.wType
 	FROM RollsMary.dbo.mAgentIdentity ai WITH (nolock) 
 	WHERE 
-		ai.wType IN ('COMPANY_ACCT', 'EXP_BOSS_SPECIAL', 'DENY_CONTACT', 'STAR') 
+		ai.wType IN ('COMPANY_ACCT', 'EXP_BOSS_SPECIAL', 'DENY_CONTACT', 'STAR', 'HIGHLY_VALUED') 
 		AND wValue = 'Y'	
 		AND (wAgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
+
+	-- 加一個 "凍" 來顯示特批凍結禮遇這個是用查數易內的 "凍結禮遇", "特批凍結" 的 label.
+	-- 特批凍結禮遇
+	-- added on 13/01/2020
+	INSERT INTO #CurrLabelList 
+	( AgentCodeIn ,
+	  LabelCode 
+	)
+	SELECT
+	mai.wAgentCodeIn,
+	'FREEZEGIFT'
+	FROM RollsMary.dbo.mAgentIdentity mai 
+	INNER JOIN RollsMary.dbo.mDepartment dm	
+		ON mai.wDeptRid = dm.RowID 
+		AND dm.wCode = 'MEMBER'
+	WHERE 
+	(mai.wAgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
+	AND mai.wType =  'FREEZE_GIFT'	
+	AND mai.wValue = 'Y'
+
 	
 
-		-- 新增Label
-		INSERT INTO #LabelList
-		(
-		    AgentCodeIn,
-		    LabelCode,
-		    RecordState
-		)
-		SELECT 
-			cll.AgentCodeIn,
-            cll.LabelCode,
-			'I' 
-		FROM #ShowLabel sl
-		INNER JOIN #CurrLabelList cll
-			ON cll.LabelCode = sl.LabelCode
-		LEFT JOIN dbo.AgentLabelSnapshot als
-			ON als.LabelCode = cll.LabelCode
-			AND als.AgentCodeIn = cll.AgentCodeIn
-		WHERE 
-			sl.RecType = 'IDENTITY'
-			AND als.AgentCodeIn IS NULL
+	-- 新增Label
+	INSERT INTO #LabelList
+	(
+		AgentCodeIn,
+		LabelCode,
+		LabelCount,
+		RecordState
+	)
+	SELECT 
+		cll.AgentCodeIn,
+        cll.LabelCode,
+		-1,
+		'I' 
+	FROM #ShowLabel sl
+	INNER JOIN #CurrLabelList cll
+		ON cll.LabelCode = sl.LabelCode
+	LEFT JOIN dbo.AgentLabelSnapshot als
+		ON als.LabelCode = cll.LabelCode
+		AND als.AgentCodeIn = cll.AgentCodeIn
+	WHERE 
+		sl.RecType = 'IDENTITY'
+		AND als.AgentCodeIn IS NULL
 
-		-- Del舊Label
-		INSERT INTO #LabelList
-		(
-		    AgentCodeIn,
-		    LabelCode,
-			RecordState
-		)
-		SELECT 
-			als.AgentCodeIn,
-            als.LabelCode,
-			'D' 
-		FROM #ShowLabel sl
-		INNER JOIN dbo.AgentLabelSnapshot als
-			ON als.LabelCode = sl.LabelCode
-		LEFT JOIN #CurrLabelList cll
-			ON cll.LabelCode = als.LabelCode 
-			AND cll.AgentCodeIn = als.AgentCodeIn
-		WHERE 
-			sl.RecType = 'IDENTITY'
-			AND (als.AgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
-			AND cll.AgentCodeIn IS NULL
+	-- Del舊Label
+	INSERT INTO #LabelList
+	(
+		AgentCodeIn,
+		LabelCode,
+		LabelCount,
+		RecordState
+	)
+	SELECT 
+		als.AgentCodeIn,
+        als.LabelCode,
+		als.LabelCount,
+		'D' 
+	FROM #ShowLabel sl
+	INNER JOIN dbo.AgentLabelSnapshot als
+		ON als.LabelCode = sl.LabelCode
+	LEFT JOIN #CurrLabelList cll
+		ON cll.LabelCode = als.LabelCode 
+		AND cll.AgentCodeIn = als.AgentCodeIn
+	WHERE 
+		sl.RecType = 'IDENTITY'
+		AND (als.AgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '')
+		AND cll.AgentCodeIn IS NULL
 	END
 
 	

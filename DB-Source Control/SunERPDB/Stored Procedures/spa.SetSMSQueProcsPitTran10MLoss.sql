@@ -149,12 +149,15 @@ BEGIN
 				AccountType              VARCHAR(15),
 				LevelType                NVARCHAR(15),
 				CompNo					 INT,
-				LineGrpCompCName		 NVARCHAR(40)
+				LineGrpCompCName		 NVARCHAR(40),
+				CustAgentType			 VARCHAR(15),
+				PitAuthType				 VARCHAR(10),
+				CustType				 VARCHAR(10)
 			);
 			INSERT INTO
 				@sPitTranTripResult
 			EXEC [spq].[GetSMSPitTranTrip] @pRowID, @pUUID, NULL, 1
-			SELECT @sTotalWinLoss = WinLoss, @sThisWinLoss = ThisWinLoss FROM @sPitTranTripResult WHERE RowID = @pRowID
+			SELECT @sTotalWinLoss = WinLoss, @sThisWinLoss = CustWinLossHKD FROM @sPitTranTripResult WHERE RowID = @pRowID
 			IF @sTotalWinLoss <= -10000000 OR @sThisWinLoss <= -10000000
 			BEGIN				
 					SET @s10MLossJsonSMSQueRequest = NULL

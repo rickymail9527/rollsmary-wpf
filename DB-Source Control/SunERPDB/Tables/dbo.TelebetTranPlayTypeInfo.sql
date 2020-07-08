@@ -4,7 +4,7 @@ CREATE TABLE [dbo].[TelebetTranPlayTypeInfo]
 [AdmissionID] [bigint] NOT NULL,
 [PlayType] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_Table_1_RecType] DEFAULT (''),
 [RefNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_TelebetTranPlayTypeInfo_RefNo] DEFAULT ('')
-) ON [OLTP_DFG]
+)
 GO
 SET QUOTED_IDENTIFIER ON
 GO
@@ -78,5 +78,5 @@ BEGIN
 END
 
 GO
-ALTER TABLE [dbo].[TelebetTranPlayTypeInfo] ADD CONSTRAINT [PK_TelebetTranPlayTypeInfo] PRIMARY KEY CLUSTERED  ([RowID]) ON [OLTP_DFG]
+ALTER TABLE [dbo].[TelebetTranPlayTypeInfo] ADD CONSTRAINT [PK_TelebetTranPlayTypeInfo] PRIMARY KEY CLUSTERED  ([RowID])
 GO

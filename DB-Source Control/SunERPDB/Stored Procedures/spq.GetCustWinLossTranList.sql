@@ -6,11 +6,13 @@ CREATE PROCEDURE [spq].[GetCustWinLossTranList]
     (
 	  /*
 		版面:查數易-->最近輸贏數
-		exec [spq].[GetCustWinLossTranList] '1000010180','',NULL,'20191106','','','',20,1,''
+		exec [spq].[GetCustWinLossTranList] '1000010180','',NULL,'20191106','','','',200,1,''
 
 		***** [spq].[GetCreditControlCustWinLossTranList] 係差唔多嫁 ... 記得改埋果邊 .... by nick 2019-04-26 *****
 
 		--2019-06-25,OP#29496,OP#30647,查數易電投數沒有內容, 上下數改為從PitTranRoll裡面拿，因為好E投沒PitTranCapital
+		--2020-05-15 OP#38401,[查數易] 查數易最近輸贏數介面新增內容,加入 ATA 編號,y數編號,被偷食 字段
+		--2020-05-21 OP#38401,營運單從eOPTranDtlSection取 
 	  */
       @pAgentCodeIn VARCHAR(14) ,
       @pLineGrp AS VARCHAR(2) ,
@@ -24,6 +26,8 @@ CREATE PROCEDURE [spq].[GetCustWinLossTranList]
       @pMsg AS NVARCHAR(100) OUTPUT
 	)
 AS
+
+
 
 
     BEGIN TRY
@@ -96,13 +100,22 @@ AS
 		wBPlaySeqNo	int	,
 		wAgentType	varchar(15)	,
 		wHaveEditLog CHAR(1),
+		wRefNoATA varchar(200),  
+		wBatchGuid VARCHAR(30), 
+		wSecretPlay varchar(1),
+		wOperateTranNo varchar(20),
 		wCnt	int						
 		)
 		SELECT * FROM @rtn sr;
 		RETURN;
-		--*/
-		DECLARE @sOpNewDbFlow  VARCHAR(1);
+		*/
+
+		DECLARE @sOpNewDbFlow  VARCHAR(1),
+		@sPageSize int = CASE WHEN ISNULL(@pPageSize, 0) = 0 THEN 10 WHEN @pPageSize = -1 THEN 999 ELSE @pPageSize END,
+		@sPageNum INT = CASE WHEN ISNULL(@pPageNum , 0) <= 0 THEN 1 ELSE @pPageNum END;
+
 		SET @sOpNewDbFlow =  RollsMary.[dbo].[fnGetIsOpNewDbFlow]();
+		
 
         SET @pSort = CASE WHEN ISNULL(@pSort, '') = ''
                           THEN '|wStartTime_DESC|'
@@ -185,7 +198,7 @@ AS
 			AND ( pt.PitDate >= ISNULL(@pStartDate, '1900-01-01') )
             AND ( pt.PitDate <= ISNULL(@pEndDate, '2099-12-31') )
 			AND pt.AgentCodeIn = @pAgentCodeIn
-			AND ( @pPlayType = '' OR pt.PlayType = @pPlayType)
+			AND ( @pPlayType = '' OR (@pPlayType = 'LIVE_RM' AND pt.OperateType IN('OP','EXOP')) OR pt.PlayType = @pPlayType)
                                
 
         ;WITH    cteAgentBal
@@ -311,8 +324,9 @@ AS
 					INNER JOIN ctePitTranSummary ptsy ON ptsy.RowID=pt.RowID
 					INNER JOIN dbo.PitTranCust AS ptc WITH (nolock) 
 						ON ptc.PitTranRID = ptsy.RowID
-							AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
-							OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
+						AND ptc.IsCust = 'Y'
+							--AND ((pt.AgentType = 'AGENT' AND ptc.CustType IN ('CUST', 'WALKIN', 'TELBCUST'))
+							--OR pt.AgentType = 'GAMBLERS' AND ptc.CustType IN ('OWNER', 'BOSS', 'TELBCUST'))
 						--(ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')
 					LEFT JOIN dbo.PitTranSeat pts ON pts.PitTranRID=pt.RowID AND pts.RecStatus='A'
 					LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
@@ -325,10 +339,14 @@ AS
 
 				 
 				;with cteAllOperateTranDtl AS (
-					 SELECT eotd.RowID, eotd.wStatusOperate, eotd.wStatusPlace, eotd.wAmount, eotd.wRolling, eotd.wWinLoss, eotd.wRollTranNo FROM RollsMary.dbo.eOperateTranDtl AS eotd
+					 SELECT eotd.RowID,eotd.wOperateTranRID, eotd.wStatusOperate, eotd.wStatusPlace, eotd.wAmount, eotd.wRolling, eotd.wWinLoss, eotd.wRollTranNo FROM RollsMary.dbo.eOperateTranDtl AS eotd
 					--  UNION ALL
 					--  SELECT votd.RowID, votd.wStatusOperate, votd.wStatusPlace, votd.wAmount, votd.wRolling, votd.wWinLoss, votd.wRollTranNo FROM arch.vwOperateTranDtl AS votd
 				 ),
+				 cteOPTranDtlSection AS (
+					 SELECT RowID,wRefNo,wRollTranNo FROM RollsMary.opt.eOPTranDtlSection
+				 )
+				 ,
 				 cteAllRollTranDtlBPlay AS (
 					 SELECT ertdbp.wTranNo, ertdbp.wBPlayTranDtlRID FROM RollsMary.dbo.eRollTranDtlBPlay AS ertdbp
 					 UNION ALL
@@ -356,7 +374,9 @@ AS
                                 mab.wCurrCode
                      ),
                 cteData
-                  AS ( SELECT   cwt.RowID ,
+                  AS ( SELECT   
+								DISTINCT
+								cwt.RowID ,
                                 c.wLocation AS wCompLocation ,
                                 c.wLocationGrp AS wCompLocationGrp ,
                                 cwt.wCompNo ,
@@ -421,10 +441,16 @@ AS
                                 rt.wRefNoBPlay ,
                                 bpd.wSeqNo AS wBPlaySeqNo ,
                                 cwt.wAgentType,
-								cwt.whaveEditLog  AS wHaveEditLog
+								cwt.whaveEditLog  AS wHaveEditLog,
+								--2020-05-15 OP#38401,[查數易] 查數易最近輸贏數介面新增內容
+								wRefNoATA = rc.wRefNo,   
+								wBatchGuid = rc.wBatchGuid,
+								wSecretPlay = CASE WHEN ISNULL(rt.wShowType,'') = 'BX' THEN 'Y' ELSE 'N' END,
+								wOperateTranNo = ot.wRefNo 
                        FROM     #sCustWinLossTran AS cwt
 								inner JOIN pittran pt ON pt.RowID=cwt.RowID
-								LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')		
+								--LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')		
+								LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ( ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y')
 								LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
 							    LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
                                 LEFT OUTER JOIN cteAllRollTran AS rt WITH (nolock) ON cwt.wRollTranNo = rt.wTranNo
@@ -441,6 +467,9 @@ AS
                                                               AND rt.wCurrCode = ab.wCurrCode
                                 LEFT OUTER JOIN cteAllOperateTranDtl AS otd ON otd.wRollTranNo = rt.wTranNo
                                 LEFT OUTER JOIN cteAllBplayTranDtl AS bpd ON bpd.RowID = rbp.wBPlayTranDtlRID
+								LEFT JOIN cteOPTranDtlSection ot ON ot.wRollTranNo = rt.wTranNo
+								LEFT JOIN RollsMary.dbo.eRollingCentreDtl rcd ON rcd.wType = 'ROLLING' AND rcd.wRefNo = rt.wTranNo --關聯參考RollsMary.[spq].[GetRollingCentreInfo] 
+								LEFT JOIN RollsMary.dbo.eRollingCentre rc ON rc.wBatchGuid = rcd.wBatchGuid
                        WHERE    a.wAgentCodeIn = @pAgentCodeIn
 								AND pt.RecStatus <> 'D'
                                 AND ( @pLineGrp = ''
@@ -463,7 +492,7 @@ AS
                                            AND ISNULL(rt.wShowType, '') IN (
                                            'B','BG', 'BE' )
                                          )
-                                    )
+                                    )							
             ),cteCapitalRemark AS (
 				SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
 			),
@@ -536,6 +565,10 @@ AS
 					ISNULL(cd.wBPlaySeqNo, 0) AS wBPlaySeqNo	,
 					cd.wAgentType	,
 					cd.wHaveEditLog	,
+					cd.wRefNoATA,   
+					cd.wBatchGuid,
+					cd.wSecretPlay,
+					cd.wOperateTranNo,
 					cc.wCnt
             FROM    cteData cd 
 					LEFT JOIN cteCapitalRemark cteRemark ON cteRemark.PitTranRID=cd.RowID ,
@@ -649,8 +682,8 @@ AS
 						THEN cd.wWinLoss
                     END													
 			--cd.wStartTime DESC
-                    OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS					
-	FETCH NEXT @pPageSize ROWS ONLY
+                    OFFSET @sPageSize * ( @sPageNum - 1 ) ROWS					
+	FETCH NEXT @sPageSize ROWS ONLY
         OPTION  ( RECOMPILE )
 
         SET @pMsg = ''
@@ -688,13 +721,6 @@ AS
 			1
 			);
     END CATCH
-
-
-
-
-
-
-
 
 
 
