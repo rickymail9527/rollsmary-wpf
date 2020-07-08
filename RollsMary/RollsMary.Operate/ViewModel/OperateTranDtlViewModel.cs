@@ -2552,8 +2552,8 @@ namespace RollsMary.Operate.ViewModel {
                 } else {
                     if (_rp.wRecordCount > 0) {
                         OperateTableHisLst = new ObservableCollection<GetOperateTableHisListResult>(_rp.wLst);
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    } else {                        
+                        //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 }
             } finally {
