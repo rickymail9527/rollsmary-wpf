@@ -230,7 +230,7 @@ BEGIN
 									   N'總轉碼數：[',[dbo].[FormatNumber](@sRollingHKD_10K,0,0),N'萬](css://text?sp_text_color=#000000&sp_text_style=bold)HKD',@sNewLine,
 									   N'總上下數：[客上',[dbo].[FormatNumber](@sWinLossHKD_10K,0,0),N'萬](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)HKD',@sNewLine,
 									   N'總上下數(包含佣金)：[客上',[dbo].[FormatNumber](@sRealWinLossHKD_10K,0,0),N'萬](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)HKD',@sNewLine,@sNewLine,
-									   N'發送時間：',FORMAT(@sNow,'yyyy-MM-dd hh:mm'),@sNewLine
+									   N'發送時間：',CONVERT(VARCHAR(16),@sNow,20),@sNewLine
 									   )
 
 				--SET @sPostData = CONCAT(N'{"names":"",',@sNewLine,
