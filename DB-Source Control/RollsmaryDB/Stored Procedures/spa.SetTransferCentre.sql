@@ -9975,7 +9975,11 @@ BEGIN
 					DECLARE @sPitRequestDtlXML XML
                     DECLARE @sUUID VARCHAR(30) = (SELECT ptr.UUID FROM SUNERP.dbo.PitTranRequest AS ptr WHERE ptr.RowID = @sRequestRID)
 					DECLARE @sTranType VARCHAR(20) = (SELECT ptr.TranType FROM SUNERP.dbo.PitTranRequest AS ptr WHERE ptr.RowID = @sRequestRID)
-
+					DECLARE @sCurrCode VARCHAR(3) = (SELECT TOP(1)ptrd.CurrCode FROM SUNERP.dbo.PitTranRequest AS ptr 
+					                                               INNER JOIN sunerp.dbo.PitTranRequestDtl AS ptrd
+																   ON ptr.RowID = ptrd.PitTranRequestRID
+																   WHERE ptr.RowID = @sRequestRID)
+					
 					SET @sPitRequestDtlXML = ''
 					SELECT @sPitRequestDtlXML = (
 						SELECT 
@@ -9997,7 +10001,7 @@ BEGIN
 						INNER JOIN sunerp.dbo.PitTranRequestDtl ptrd
 							ON ptrd.PitTranRequestRID = ptr.RowID
 						WHERE 
-							ptr.RowID = @sRequestRID OR (@sTranType = 'TRANSFER' AND ptr.UUID = @sUUID AND ptr.RowID <>@sRequestRID AND ptr.TranType = 'TRANSFER')
+							ptr.RowID = @sRequestRID OR (@sTranType = 'TRANSFER' AND ptr.UUID = @sUUID AND ptr.RowID <>@sRequestRID AND ptr.TranType = 'TRANSFER' AND ptrd.CurrCode = @sCurrCode)
 						FOR XML RAW('Record'),
 						ROOT('DataSet'));
 
