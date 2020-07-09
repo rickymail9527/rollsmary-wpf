@@ -67,6 +67,9 @@ namespace RollsMary.Settlement.ViewModel {
         private CefSharp.WinForms.ChromiumWebBrowser _winFormsBrowser;
         public override void Preload() {
             //Set_CommandEnable(CommandLst.SaveCommand, false);
+            //SearchCommand直接在React 搜尋
+            base.Set_CommandEnable(CommandLst.SearchCommand, false);
+            base.Set_CommandEnable(CommandLst.ResetCommand, false);
             base.Preload();
         }
 
