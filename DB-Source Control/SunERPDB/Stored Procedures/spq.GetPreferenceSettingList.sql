@@ -130,6 +130,8 @@ BEGIN
 	ctePreferenceSceneCount AS (
 	  SELECT COUNT(psd.PreferenceSceneRID) AS PreferenceSceneCount,psd.PreferenceSettingRID 
 	  FROM dbo.PreferenceSceneDtl AS psd 
+	  INNER JOIN dbo.PreferenceScene ps ON ps.RowID=psd.PreferenceSceneRID AND ps.RecStatus='A'	  
+	  WHERE psd.RecStatus='A'
 	  GROUP BY psd.PreferenceSettingRID
 	)
 	 SELECT 

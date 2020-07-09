@@ -34141,6 +34141,9 @@
   <data name="typeSUNERP_PITINFOMANAGEMENT_CORE" xml:space="preserve">
     <value>資訊管理</value>
   </data>
+  <data name="typeSUNERP_CREDITIOUEXCLUDE_CORE" xml:space="preserve">
+    <value>豁免借貸單</value>
+  </data>
   <data name="typeRMDV5_PROFILE_Core" xml:space="preserve">
     <value> 戶口資料</value>
   </data>
