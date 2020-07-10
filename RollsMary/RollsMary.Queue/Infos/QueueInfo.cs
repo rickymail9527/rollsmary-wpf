@@ -5185,6 +5185,7 @@ namespace RollsMary.Queue.Infos {
                             List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
                             //mSysTable
                             _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                            _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_TOKEN" });
                             _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" });
 
                             if (__rtnPeriodCodeInList != null && __rtnPeriodCodeInList.Count() > 0) {
@@ -5200,6 +5201,7 @@ namespace RollsMary.Queue.Infos {
                             List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
                             if (_msg == "OK") {
                                 pDateParam.wOpsManSMSUrl = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                                pDateParam.wOpsManSMSToken = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_TOKEN" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
                                 pDateParam.wOpsManSMSGroupID = _valueList.Where(s => s.wKey == "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
 
                                 List<OpsCurrencyPeriodParamModel> _rateList = new List<OpsCurrencyPeriodParamModel>();
@@ -6701,6 +6703,57 @@ namespace RollsMary.Queue.Infos {
 
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetOperateCustWinDoubleSMS(string pRefNo, ref int? pErrCode, ref string pErrMsg) {
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
+                    List<GetSMSOperateCustWinDoubleResult> _rtnList = _dc.GetSMSOperateCustWinDouble(pRefNo).ToList();
+                    if (_rtnList != null && _rtnList.Count > 0) {
+                        List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
+
+                        //mAgent
+                        if (_rtnList.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn)).Any()) {
+                            _rtnList.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn)).Select(p => p.wAgentCodeIn).Distinct().ToList().ForEach(k => _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() {
+                                wTableName = "mAgent",
+                                wKey = k
+                            }));
+                        }
+
+                        if (_rtnList.Where(s => !string.IsNullOrEmpty(s.wIntroducer)).Any()) {
+                            _rtnList.Where(s => !string.IsNullOrEmpty(s.wIntroducer)).Select(p => p.wIntroducer).Distinct().ToList().ForEach(k => _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() {
+                                wTableName = "mAgent",
+                                wKey = k
+                            }));
+                        }
+
+                        //mCurrencyPeriod
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrencyPeriod", wKey = "" });
+
+                        //mSysTable
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_TOKEN" });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPERATE_CUST_WIN_DOUBLE_SMS_GROUPID" });
+
+
+                        Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt();
+                        _valueRt.pOpTableKeyList = _keyList.ToArray();
+
+                        Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
+                        List<Data.WS_OP.OP_GetValue_GetSMSOperateCustWinDoubleResult> _valueList = _os.OP_GetValue_GetSMSOperateCustWinDouble(_valueRt, ref pErrMsg).ToList();
+                        if (pErrMsg == "OK") {
+                            XElement pXML = null;
+                            string _pXMLStr = Transform.ToXML<Data.WS_OP.OP_GetValue_GetSMSOperateCustWinDoubleResult>(_valueList).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _dc.SetProcessOperateCustWinDoubleSMS(pRefNo, pXML, ref pErrCode, ref pErrMsg);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetProcessOperateCustWinDoubleSMS", _ex);
                 throw new Exception(_ex.Message);
             }
         }

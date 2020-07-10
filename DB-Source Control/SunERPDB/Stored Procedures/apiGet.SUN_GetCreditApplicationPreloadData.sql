@@ -41,7 +41,7 @@ SET NOCOUNT ON
 		wCreditForeign_Type VARCHAR(2), wCreditYellow_Type VARCHAR(2),
 		wCreditAmtDiff NUMERIC(18, 4), wCapitalAmtDiff NUMERIC(18, 4), wMthInterestAmtDiff NUMERIC(18, 4), wCreditCapitalAmtDiff NUMERIC(18, 4), wMasterCasinoCreditAmtDiff NUMERIC(18, 4),
 		wCashLoanAmtDiff NUMERIC(18, 4), wCreditAmtYellowDiff NUMERIC(18, 4), wCreditAmtForeignDiff NUMERIC(18, 4),
-		wURemarkDiff NUMERIC(18, 4), wCreditYellow_TypeDiff NUMERIC(18, 4), wCreditForeign_TypeDiff NUMERIC(18, 4),
+		wURemarkDiff VARCHAR(20), wCreditYellow_TypeDiff VARCHAR(2), wCreditForeign_TypeDiff VARCHAR(2),
 		wIOUContractNo NVARCHAR(50), wAuthBy BIGINT,
 		wLocationGrp VARCHAR(15), wCurrCode VARCHAR(3), 
 		wExpiryDateTime DATETIME2, wForeignCapitalAmt NUMERIC(18, 4), wForeignCapitalAmtDiff NUMERIC(18, 4),
@@ -81,7 +81,7 @@ SET NOCOUNT ON
 	                                        @pPageSize = 2147483647                    -- int
 	
 	SELECT
-		SUM(
+		ISNULL(SUM(
 		CASE @pSubRecType
 			WHEN 'CREDIT_LONG_APP'
 			THEN
@@ -96,7 +96,7 @@ SET NOCOUNT ON
 				END
 			ELSE
 				wCreditCapitalPresetAmt
-		END)
+		END), 0)
 		AS CreditAmt
 	FROM 
 		@sAgentCreditResult

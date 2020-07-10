@@ -10,6 +10,7 @@ CREATE PROCEDURE [spq].[GetBlackListList]
 		2020-02-18 OP#36299 FEATURE 黑名單管理優化
 		2020-03-09 OP#37134 加@pRecStatus 狀態過濾
 		2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
+		2020-07-07_15:11:38 查出生日期至某天時， 生日NULL的也要Show出來
 	*/
       @pBlackListName NVARCHAR(50),
       @pBlackListTransliterate NVARCHAR(50) ,
@@ -67,7 +68,8 @@ AS
                         AND ( @pIDTypeName = '' OR  bl.IDTypeName LIKE '%' + @pIDTypeName + '%')
                         AND ( @pIDNo = '' OR bl.IDNo LIKE '%' + @pIDNo + '%' )
 						AND ( @pBlackListType = '' OR @pBlackListType = bl.BlackListType )
-                        AND (( @pBeginBirthDate IS NULL OR bl.BirthDate >= @pBeginBirthDate)  AND ( @pEndBirthDate IS NULL OR bl.BirthDate <= @pEndBirthDate))
+						--2020-07-07_15:11:38 查出生日期至某天時， 生日NULL的也要Show出來
+                        AND (( @pBeginBirthDate IS NULL OR bl.BirthDate >= @pBeginBirthDate)  AND ( @pEndBirthDate IS NULL OR bl.BirthDate IS NULL OR bl.BirthDate <= @pEndBirthDate))
 						AND ((@pProhibitBeginDate IS NULL OR bl.ProhibitEndDate >= @pProhibitBeginDate) AND (@pProhibitEndDate IS NULL OR bl.ProhibitEndDate <= @pProhibitEndDate))
 						AND (ISNULL(@pRecStatus,'') = '' OR bl.RecStatus = @pRecStatus) 
 		  ),

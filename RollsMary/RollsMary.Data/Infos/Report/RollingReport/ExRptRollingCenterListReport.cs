@@ -31,6 +31,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             string pRefTranNo = string.Empty;
             string pSort = string.Empty;
 
+            if (__valCollect["pLocation"] is string) pLocation = __valCollect["pLocation"].ToString();
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pStartDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pStartDate"].ToString());
@@ -72,7 +73,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 AddLangDict("txtAgentCardCodeDisplay", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAgentCardCodeDisplay", Lang.global_txtAgentCardCodeDisplay));
                 AddLangDict("txtUpdByLastCName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtUpdByLastCName", Lang.wUpdByLastCName));
 
-                List<GetRollingCenterLstResult> _lstMain = _info.GetRollingCenterLst(pAgentCodeIn, pCompNo, pFDate, pTDate, pRefNo, pStatus, pShowOutStanding, Int32.MaxValue, 1, pCurrCode, pRefTranNo, pSort);
+                List<GetRollingCenterLstResult> _lstMain = _info.GetRollingCenterLst(pAgentCodeIn, pLocation, pCompNo, pFDate, pTDate, pRefNo, pStatus, pShowOutStanding, Int32.MaxValue, 1, pCurrCode, pRefTranNo, pSort);
                 Dictionary<string, List<GetRollingCenterDetailsLstResult>> _mapRollingCardSub = _info.GetRollingCenterDetailsLst(_lstMain.Select(r => new RollingCentreGuidModel() { wGuid = r.wBatchGuid }).ToList());
 
                 __excel = ExcelFile.Load(_templatePath);

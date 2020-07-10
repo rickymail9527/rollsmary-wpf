@@ -140,7 +140,7 @@ namespace RollsMary.Queue {
             "MDMONITORLSTSMS","OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS","AGENTSPECIALCREATESMS", "AGENTSPECIALCREATEREMINDSMS","SCMV3_OP_TELEBET_MONITORING_SMS","SCMV3_START_TELEBETTING_SMS","SCMV3_TELB_NEWCUSTOMER_SMS","SCMV3_TELB_RESENDPW_SMS","SCMV3_TELB_RESETPW_SMS",
             "SCMV3_TELB_AGENT_WEBPW_SMS","SCMV3_TELB_EXIT_SMS","SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS","SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS","SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS","SCMV3_TELEBET_EXCHANGE","SCMV3_TELB_AGENT_DAILY_SUM_SMS","SCMV3_EASYBET_AGENT_DAILY_SMS","SCMV3_TELB_DATA_MONITORING_SMS","SCMV3_EASYBET_SUNPEOPLE_DAILY_SMS",
             "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS","SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS","SCMV3_TELEBET_CHANGE_ZONE_SMS","ZONEDAYCUTOFF","SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS","OPERATERMSMS","AGENTPROFILECREDITSET_SMS","POKER_ACTIONSHIFTCUT_PROCESS","SCMV3_TELB_AGENT_RESET_WEBPW_SMS","AGENTPROFILECONDITIONSET_MARKERRETURNDAY_SMS",
-            "SMSIOUFOROVEROUTSTANDINGHALF","AGENTACCOUNTTYPE_G_SMS", "SMSPITTRAN_10MLOSS","CHECK_IF_NEED_CHECKIN_REMIND_COMP","RECAL_CHIPTRAN_FOR_INT"};
+            "SMSIOUFOROVEROUTSTANDINGHALF","AGENTACCOUNTTYPE_G_SMS", "SMSPITTRAN_10MLOSS","CHECK_IF_NEED_CHECKIN_REMIND_COMP","RECAL_CHIPTRAN_FOR_INT","OPERATE_CUST_WIN_DOUBLE_SMS"};
 
             //因為有些類似call api的需要多次Retry,就需要加到_retryProcsType裡面
             //注意：如果是call多次sp,不建議retry,因為暫時沒做RollBack處理
@@ -1756,7 +1756,30 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                         }
                         break;
-                  }
+                    case "OPERATE_CUST_WIN_DOUBLE_SMS":
+                        try {
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+                            pRefNo = "";
+                            DateTime pSMSDate = DateTime.MinValue;
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pRefNo")) {
+                                    pRefNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                }
+                            }
+                            int? _errCode = 0;
+                            string _errMsg = string.Empty;
+                            __info.SetOperateCustWinDoubleSMS(pRefNo, ref _errCode, ref _errMsg);
+                            if (_errCode != 0) {
+                                throw new Exception(string.Format("{0}: {1}", _errCode, _errMsg));
+                            }
+                            __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
+                }
             } else {
                 bool _isSuccess = false;
                 bool _isNeedUpdateQueProcs = true;//默認需要update eQueProcs
@@ -1888,7 +1911,7 @@ namespace RollsMary.Queue {
                 pIsFind = true;
                 ProcessSunPeopleSMS(pData);
             } else if (pData.wApiName == ENUM_API_NAME.OpsTotalWinLossRollingToOpsMan.ToString() || pData.wApiName == ENUM_API_NAME.AgentStatusChangeSMS.ToString() ||
-                       pData.wApiName == ENUM_API_NAME.OpTeleBetMonitoringSMSToOpsMan.ToString()) {
+                       pData.wApiName == ENUM_API_NAME.OpTeleBetMonitoringSMSToOpsMan.ToString() || pData.wApiName == ENUM_API_NAME.OperateCustWinDoubleSMSToOpsMan.ToString()) {
                 pIsFind = true;
                 ProcessSunPeopleSMSWithOutSMSDtl(pData);
             }

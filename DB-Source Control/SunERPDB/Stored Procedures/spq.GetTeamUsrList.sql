@@ -20,8 +20,8 @@ SELECT DISTINCT mu.RowID,
 --INNER JOIN RollsMary.dbo.mDepartment md ON md.RowID=mt.wDeptRID AND md.wCode='DEVELOP'
 --INNER JOIN RollsMary.dbo.mUsr mu ON mu.RowID=etm.wUsrRID
 FROM RollsMary.dbo.mUsr AS mu 
-WHERE mu.wStatus = 'ACTIVE' AND mu.wDept = 'CENTRALCREDIT' AND 
-		mu.wRoleCd IN ('CentralCredit','CentralCredit_2')
+WHERE mu.wStatus = 'ACTIVE' AND mu.wDept = 'CENTRALCREDIT' --AND 
+		--mu.wRoleCd IN ('CentralCredit','CentralCredit_2')
 END
 
 

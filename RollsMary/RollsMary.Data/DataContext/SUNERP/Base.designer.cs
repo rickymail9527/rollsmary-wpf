@@ -171,6 +171,13 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 			pErrMsg = ((string)(result.GetParameterValue(10)));
 			return ((ISingleResult<SetPokerTranCentreResponseResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentBenefitsLst")]
+		public ISingleResult<GetAgentBenefitsLstResult> GetAgentBenefitsLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentBenefitsLstResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetDocumentByCategoryDocTypeResult
@@ -1708,6 +1715,284 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentBenefitsLstResult
+	{
+		
+		private long _RowID;
+		
+		private System.DateTime _CrtTimestamp;
+		
+		private string _AgentCodeIn;
+		
+		private long _ImportRid;
+		
+		private string _ConditionValue;
+		
+		private string _BenefitCategory;
+		
+		private string _BenefitTypeName;
+		
+		private string _BenefitTypeIconUrl;
+		
+		private int _CountTotal;
+		
+		private int _CountUnused;
+		
+		private int _CountExchanging;
+		
+		private int _CountExchanged;
+		
+		private System.Nullable<System.DateTime> _UsedTime;
+		
+		private char _RecStatus;
+		
+		private System.DateTime _UpdDT;
+		
+		public GetAgentBenefitsLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CrtTimestamp
+		{
+			get
+			{
+				return this._CrtTimestamp;
+			}
+			set
+			{
+				if ((this._CrtTimestamp != value))
+				{
+					this._CrtTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ImportRid", DbType="BigInt NOT NULL")]
+		public long ImportRid
+		{
+			get
+			{
+				return this._ImportRid;
+			}
+			set
+			{
+				if ((this._ImportRid != value))
+				{
+					this._ImportRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ConditionValue", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string ConditionValue
+		{
+			get
+			{
+				return this._ConditionValue;
+			}
+			set
+			{
+				if ((this._ConditionValue != value))
+				{
+					this._ConditionValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BenefitCategory", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string BenefitCategory
+		{
+			get
+			{
+				return this._BenefitCategory;
+			}
+			set
+			{
+				if ((this._BenefitCategory != value))
+				{
+					this._BenefitCategory = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BenefitTypeName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string BenefitTypeName
+		{
+			get
+			{
+				return this._BenefitTypeName;
+			}
+			set
+			{
+				if ((this._BenefitTypeName != value))
+				{
+					this._BenefitTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BenefitTypeIconUrl", DbType="VarChar(500) NOT NULL", CanBeNull=false)]
+		public string BenefitTypeIconUrl
+		{
+			get
+			{
+				return this._BenefitTypeIconUrl;
+			}
+			set
+			{
+				if ((this._BenefitTypeIconUrl != value))
+				{
+					this._BenefitTypeIconUrl = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountTotal", DbType="Int NOT NULL")]
+		public int CountTotal
+		{
+			get
+			{
+				return this._CountTotal;
+			}
+			set
+			{
+				if ((this._CountTotal != value))
+				{
+					this._CountTotal = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountUnused", DbType="Int NOT NULL")]
+		public int CountUnused
+		{
+			get
+			{
+				return this._CountUnused;
+			}
+			set
+			{
+				if ((this._CountUnused != value))
+				{
+					this._CountUnused = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountExchanging", DbType="Int NOT NULL")]
+		public int CountExchanging
+		{
+			get
+			{
+				return this._CountExchanging;
+			}
+			set
+			{
+				if ((this._CountExchanging != value))
+				{
+					this._CountExchanging = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountExchanged", DbType="Int NOT NULL")]
+		public int CountExchanged
+		{
+			get
+			{
+				return this._CountExchanged;
+			}
+			set
+			{
+				if ((this._CountExchanged != value))
+				{
+					this._CountExchanged = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsedTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> UsedTime
+		{
+			get
+			{
+				return this._UsedTime;
+			}
+			set
+			{
+				if ((this._UsedTime != value))
+				{
+					this._UsedTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDT
+		{
+			get
+			{
+				return this._UpdDT;
+			}
+			set
+			{
+				if ((this._UpdDT != value))
+				{
+					this._UpdDT = value;
 				}
 			}
 		}

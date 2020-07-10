@@ -264,6 +264,9 @@ BEGIN
 		,wTTLIOUPenalty	numeric(18,4)
 		,wTTLIOUPenalty_Y	numeric(18,4)
 		,wTTLIOUPenalty_F	numeric(18,4)
+	　　,wIOUPenalty_CH NUMERIC(18,4)				
+	　　,wTTLIOUPenalty_CH NUMERIC(18,4)			
+	　　,wIOUPenalty_CH_ExpiryDate DATE   
 		,wDnLvlAgentCodeIn varchar(14)
 
 	)
@@ -1071,6 +1074,7 @@ BEGIN
 				--罰息
 				,wIOUPenalty ,wIOUPenalty_Y ,wIOUPenalty_F 	,wTTLIOUPenalty ,wTTLIOUPenalty_Y ,wTTLIOUPenalty_F 
 		
+				,wIOUPenalty_CH, wTTLIOUPenalty_CH, wIOUPenalty_CH_ExpiryDate
 				,  wDnLvlAgentCodeIn
 			)
 					

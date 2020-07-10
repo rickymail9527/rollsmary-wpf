@@ -281,7 +281,6 @@ namespace RollsMary.Agent.ViewModel {
                     if (_stm.SMS_GRP_ACCOUNT == 'T'
                         && _stm.SMS_GRP_AGENTUPD == 'T'
                         && _stm.SMS_GRP_COMMISSION == 'T'
-                        && _stm.SMS_GRP_AGENTUPD == 'T'
                         && _stm.SMS_GRP_BOOKING == 'T'
                         && _stm.SMS_GRP_EXPENSE == 'T' && _stm.SMS_GRP_IOU == 'T'
                         && _stm.SMS_GRP_OTHER == 'T' && _stm.SMS_GRP_PROMO == 'T'
@@ -3587,6 +3586,17 @@ namespace RollsMary.Agent.ViewModel {
                         AgentExtResult.wCountyDesc = "";
                         AgentExtResult.wStreetCode = "";
                         AgentExtResult.wStreetDesc = "";
+
+                        AgentExtResult_ORG.wProvinceCode = "";
+                        AgentExtResult_ORG.wProvinceDesc = "";
+                        AgentDtlResult_ORG.wProvince = "";
+                        AgentDtlResult_ORG.wProvinceDesc = "";
+                        AgentExtResult_ORG.wCityCode = "";
+                        AgentExtResult_ORG.wCityDesc = "";
+                        AgentExtResult_ORG.wCountyCode = "";
+                        AgentExtResult_ORG.wCountyDesc = "";
+                        AgentExtResult_ORG.wStreetCode = "";
+                        AgentExtResult_ORG.wStreetDesc = "";
                     }
 
                     //AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";//Save的时候有赋值了
@@ -6018,8 +6028,8 @@ namespace RollsMary.Agent.ViewModel {
                             Type = Lang.txtBasicInfo,
                             ObjectName = Lang.txtCRMSMS + "(" + _orgItemCRM.wTemplateTypeName + ")",
                             Action = "EDIT",
-                            OldVaue = _orgItemCRM.wStatus == "A" ? Lang.txtUnChecked : Lang.txtChecked,
-                            NewValue = _orgItemCRM.wStatus == "A" ? Lang.txtChecked : Lang.txtUnChecked,
+                            OldVaue = _recCRM.wStatus == "A" ? Lang.txtUnChecked : Lang.txtChecked,
+                            NewValue = _recCRM.wStatus == "A" ? Lang.txtChecked : Lang.txtUnChecked,
                             OrderNum = _orderNumSMS,
                         });
                     }

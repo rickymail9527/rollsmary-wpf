@@ -50,6 +50,7 @@ BEGIN
 				    SupervisorSuggestion,
 				    SupervisorStatus,
 				    PresidentSuggestion,
+					RecType,
 					UUID
 				)
 			SELECT 
@@ -72,6 +73,7 @@ BEGIN
 				c.SupervisorSuggestion,
 				c.SupervisorStatus,
 				c.PresidentSuggestion,
+				c.RecType,
 				@pUUID
 			FROM dbo.CreditControlNotice c
 			WHERE c.RowID = @pRowID;

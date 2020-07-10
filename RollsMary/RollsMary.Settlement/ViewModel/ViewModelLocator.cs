@@ -41,6 +41,7 @@ namespace RollsMary.Settlement.ViewModel {
                 SimpleIoc.Default.Register<SettleInstantSetLstViewModel>();
                 SimpleIoc.Default.Register<SettleItemSetDrinkLstViewModel>();
                 SimpleIoc.Default.Register<SettleItemSetLstViewModel>();
+                SimpleIoc.Default.Register<SettleItemSetLstV2ViewModel>();
                 SimpleIoc.Default.Register<SettleItemSetDtlViewModel>();
                 SimpleIoc.Default.Register<SettleItemSetOtherDtlViewModel>();
                 SimpleIoc.Default.Register<SettleItemSetOtherLstViewModel>();
@@ -93,6 +94,7 @@ namespace RollsMary.Settlement.ViewModel {
                 SimpleIoc.Default.Register<SettleItemSetDrinkLstViewModel>();
                 SimpleIoc.Default.Register<SettleItemSetDrinkLstViewModel>();
                 SimpleIoc.Default.Register<SettleItemSetLstViewModel>();
+                SimpleIoc.Default.Register<SettleItemSetLstV2ViewModel>();
                 SimpleIoc.Default.Register<SettleItemSetDtlViewModel>();
                 SimpleIoc.Default.Register<SettleItemSetOtherDtlViewModel>();
                 SimpleIoc.Default.Register<SettleItemSetOtherLstViewModel>();
@@ -232,6 +234,13 @@ namespace RollsMary.Settlement.ViewModel {
         public static SettleItemSetLstViewModel SettleItemSetLst(string pKey) {
             string _key = Func.Get_RealKey<SettleItemSetLstViewModel>(pKey);
             SettleItemSetLstViewModel _vm = ServiceLocator.Current.GetInstance<SettleItemSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static SettleItemSetLstV2ViewModel SettleItemSetLstV2(string pKey) {
+            string _key = Func.Get_RealKey<SettleItemSetLstV2ViewModel>(pKey);
+            SettleItemSetLstV2ViewModel _vm = ServiceLocator.Current.GetInstance<SettleItemSetLstV2ViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -476,6 +485,7 @@ namespace RollsMary.Settlement.ViewModel {
             SimpleIoc.Default.Unregister<SettleInstantSetLstViewModel>();
             SimpleIoc.Default.Unregister<SettleItemSetDrinkLstViewModel>();
             SimpleIoc.Default.Unregister<SettleItemSetLstViewModel>();
+            SimpleIoc.Default.Unregister<SettleItemSetLstV2ViewModel>();
             SimpleIoc.Default.Unregister<SettleItemSetDtlViewModel>();
             SimpleIoc.Default.Unregister<SettleItemSetOtherDtlViewModel>();
             SimpleIoc.Default.Unregister<SettleItemSetOtherLstViewModel>();

@@ -348,6 +348,10 @@ BEGIN
 		,wTTLIOUPenalty_Y NUMERIC(18,4)				NOT NULL
 		,wTTLIOUPenalty_F NUMERIC(18,4)				NOT NULL
 
+	　　,wIOUPenalty_CH NUMERIC(18,4)
+	　　,wTTLIOUPenalty_CH NUMERIC(18,4)
+	　　,wIOUPenalty_CH_ExpiryDate DATE
+
 		,wDnLvlAgentCodeIn VARCHAR(14)
 
 	)
@@ -592,32 +596,56 @@ BEGIN
 		AND (tala.wAgentCodeIn=@pAgentCodeIn OR @pShowSubLevel='Y' ) 
 		AND (ectfd.wIOURefNo IS NULL  )
     )
-    SELECT IIF(d.wMType = 'IOU',
-               CASE d.wRollSource
+    SELECT 
+			--IIF(d.wMType = 'IOU',
+   --            CASE d.wRollSource
+   --                WHEN 'CAPITAL_M' THEN 'CAPITAL'
+   --                WHEN 'MTHINT_M' THEN 'MTHINT'
+   --                WHEN 'CIOU' THEN 'CIO'
+   --                WHEN 'IOU' THEN 'CIO'
+   --                WHEN '' THEN 'CIO'
+			--	   WHEN 'POKER' THEN 'P'
+   --                ELSE d.wRollSource
+   --            END,
+   --            d.wMType) AS wType,
+			(CASE WHEN ISNULL(wRollSource,'') = '' THEN 
+				(CASE 
+					WHEN wTranType = 'SO' THEN 'CAPITAL'
+					WHEN wTranType = 'IO' THEN 'IOU'
+					WHEN wTranType = 'CIO' THEN 'CIO'
+					WHEN wTranType = 'PO' THEN 'POKER'
+				END)
+			   WHEN wMType = 'IOU' THEN 
+				(CASE wRollSource
                    WHEN 'CAPITAL_M' THEN 'CAPITAL'
                    WHEN 'MTHINT_M' THEN 'MTHINT'
                    WHEN 'CIOU' THEN 'CIO'
                    WHEN 'IOU' THEN 'CIO'
                    WHEN '' THEN 'CIO'
 				   WHEN 'POKER' THEN 'P'
-                   ELSE d.wRollSource
-               END,
-               d.wMType) AS wType,
+                   ELSE wRollSource
+               END) ELSE wMType END) AS wType,
            MAX(d.wDayPassed) AS wMaxDayPassed
     INTO #sIOUDayPassed
     FROM cteIOUData AS d
     WHERE d.wDayPassed > 0
-    GROUP BY IIF(d.wMType = 'IOU',
-                 CASE d.wRollSource
-                     WHEN 'CAPITAL_M' THEN 'CAPITAL'
-                     WHEN 'MTHINT_M' THEN 'MTHINT'
-                     WHEN 'CIOU' THEN 'CIO'
-                     WHEN 'IOU' THEN 'CIO'
-                     WHEN '' THEN 'CIO'
-					 WHEN 'POKER' THEN 'P'
-                     ELSE d.wRollSource
-                 END,
-                 d.wMType);
+    GROUP BY (CASE WHEN ISNULL(wRollSource,'') = '' THEN 
+				(CASE 
+					WHEN wTranType = 'SO' THEN 'CAPITAL'
+					WHEN wTranType = 'IO' THEN 'IOU'
+					WHEN wTranType = 'CIO' THEN 'CIO'
+					WHEN wTranType = 'PO' THEN 'POKER'
+				END)
+			   WHEN wMType = 'IOU' THEN 
+				(CASE wRollSource
+                   WHEN 'CAPITAL_M' THEN 'CAPITAL'
+                   WHEN 'MTHINT_M' THEN 'MTHINT'
+                   WHEN 'CIOU' THEN 'CIO'
+                   WHEN 'IOU' THEN 'CIO'
+                   WHEN '' THEN 'CIO'
+				   WHEN 'POKER' THEN 'P'
+                   ELSE wRollSource
+               END) ELSE wMType END);
 
 
 				
@@ -755,7 +783,7 @@ BEGIN
            ISNULL(sidp.wMaxDayPassed_F,0),
            ISNULL(sidp.wMaxDayPassed,0),
 		   gasculvrd.wFreezeAmt,              			
-		   gasculvrd.wTTLFreezeAmt,          
+		   gasculvrd.wTTLIOUFreezeAmt,          
 		   gasculvrd.wURemark,
 		   gasculvrd.wRealOutstanding_CAP_OD + gasculvrd.wRealOutstanding_MTH_OD + gasculvrd.wRealOutstanding_MASTER_OD + gasculvrd.wRealOutstanding_CREDIT_OD
 		   + gasculvrd.wRealOutstanding_IOU_OD + gasculvrd.wRealOutstanding_CIO_OD + gasculvrd.wRealOutstanding_CH_OD + gasculvrd.wRealOutstanding_Y_OD
@@ -829,8 +857,27 @@ BEGIN
 		--SELECT * FROM #sRtn
 
       ;WITH cteMAgentIOUWithType AS (
-	          SELECT wAgentCodeIn,wFreezeAmtHKD,wRefNo,wRollSource,wOverdue,wOutstandingHKD,IIF(wMType = 'IOU',
-                   CASE wRollSource
+	          SELECT wAgentCodeIn,wFreezeAmtHKD,wRefNo,wRollSource,wOverdue,wOutstandingHKD,
+			  --IIF(wMType = 'IOU',
+     --              CASE wRollSource
+     --              WHEN 'CAPITAL_M' THEN 'CAPITAL'
+     --              WHEN 'MTHINT_M' THEN 'MTHINT'
+     --              WHEN 'CIOU' THEN 'CIO'
+     --              WHEN 'IOU' THEN 'CIO'
+     --              WHEN '' THEN 'CIO'
+				 --  WHEN 'POKER' THEN 'P'
+     --              ELSE wRollSource
+     --          END,
+     --          wMType) AS wType,
+			   (CASE WHEN ISNULL(wRollSource,'') = '' THEN 
+				(CASE 
+					WHEN wTranType = 'SO' THEN 'CAPITAL'
+					WHEN wTranType = 'IO' THEN 'IOU'
+					WHEN wTranType = 'CIO' THEN 'CIO'
+					WHEN wTranType = 'PO' THEN 'POKER'
+				END)
+			   WHEN wMType = 'IOU' THEN 
+				(CASE wRollSource
                    WHEN 'CAPITAL_M' THEN 'CAPITAL'
                    WHEN 'MTHINT_M' THEN 'MTHINT'
                    WHEN 'CIOU' THEN 'CIO'
@@ -838,8 +885,7 @@ BEGIN
                    WHEN '' THEN 'CIO'
 				   WHEN 'POKER' THEN 'P'
                    ELSE wRollSource
-               END,
-               wMType) AS wType,
+               END) ELSE wMType END) AS wType,
 			   wRateType,
 			   wCurrCode,
 			   wFxRate,

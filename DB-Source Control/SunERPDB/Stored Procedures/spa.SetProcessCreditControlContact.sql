@@ -810,7 +810,7 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 		EXEC spa.SetProcessCreditControlSolution @pBaseJson = @pBaseJson,                -- nvarchar(max)
 		                                         @pJson = @pSolutionJson,
 		                                         @pPage = 'CONTACT',                     -- varchar(20)
-		                                         @pMainCompNo = 95,                -- int
+		                                         @pMainCompNo = @pMainCompNo,                -- int
 		                                         @pIsReturnRID = 'Y',              -- char(1)
 		                                         @pIsEditSolution = @pIsEditSolution,           -- char(1)
 		                                         @pUpdBy = @pUpdBy,                     -- bigint
@@ -1593,6 +1593,8 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 
 		SET @sSpParam = '@pAgentCodeIn = '''+ @sAgentCodeIn +'''' +
 						',@pIsUpdate = ''Y''' +
+						',@pUpdBy =''' + CONVERT(VARCHAR(20), @sUpdBy) + '''' +
+						',@pIsSysGen = ''N''' +
 						',@pErrCode=@pErrCode OUTPUT' + 
 						',@pErrMsg=@pErrMsg OUTPUT' 
 

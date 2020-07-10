@@ -4,17 +4,19 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetAgentLabelSnapshotList](
 	/*
-		exec [spq].[GetAgentLabelSnapshotList] '[{"AgentCodeIn":"10000000010112"},{"AgentCodeIn":"1000048719"}]', 'PROGRAM', '', '' ,''
+		exec [spq].[GetAgentLabelSnapshotList] '[{"AgentCodeIn":"10000000010112"},{"AgentCodeIn":"1000048719"}]', 'PROGRAM', '', '' ,'', 0
 		Desc : get agent label 
-		** BADDEBT使唔使HANDLE??
-
-		
+		OP:36045 戶口一旦出現壞帳標籤, 其他標籤一律無效
+		埸面label
+		Program Label 
+		FIRSTCHECKINIOU (批額本廳) 要分comp -->@pCompNo param added
 	*/
 	@pJson				NVARCHAR(MAX)	,
 	@pLabelType			varchar(50),
 	@pDeptCode			varchar(30),
 	@pLineGrp			nvarchar(10),
-	@pLang				varchar(5)
+	@pLang				varchar(5),
+	@pCompNo			INT 
 
 )
 
@@ -24,13 +26,6 @@ BEGIN
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
 
---DECLARE
---	@pJson				NVARCHAR(MAX) = N'[{"AgentCodeIn":"10000000010112"},{"AgentCodeIn":"1000048719"}]',
---	@pLabelType			varchar(50) = 'PROGRAM',
---	@pDeptCode			varchar(30) = '',
---	@pLineGrp			nvarchar(10)= '',
---	@pLang				varchar(5) = ''
-
 
 
 	DECLARE	
@@ -38,7 +33,8 @@ BEGIN
 	@sLabelType			varchar(50) = @pLabelType,
 	@sDeptCode			varchar(30) = @pDeptCode,
 	@sLineGrp			nvarchar(10) = @pLineGrp,
-	@sLang				varchar(5) = @pLang
+	@sLang				varchar(5) = @pLang,
+	@sCompNo			INT = @pCompNo
 
 /*
 	DECLARE @sResult TABLE (
@@ -85,7 +81,30 @@ BEGIN
 		AgentCodeIn NVARCHAR(14) '$.AgentCodeIn'		
 	);
 
-	
+	CREATE TABLE #sTmpAgentLabelSnapshot (
+	AgentCodeIn  VARCHAR(14),
+	LabelCode	 varchar(30),
+	CompNo		 INT,
+	LabelCount	 INT
+	)
+
+	INSERT INTO #sTmpAgentLabelSnapshot
+	(
+	    AgentCodeIn,
+	    LabelCode,
+	    CompNo,
+		LabelCount	 
+	)
+	SELECT 
+	als.AgentCodeIn,
+	CASE WHEN SUBSTRING (als.LabelCode,0,CHARINDEX('_',als.LabelCode)) = 'FIRSTCHECKINIOU' THEN   SUBSTRING (als.LabelCode,0,CHARINDEX('_',als.LabelCode))  ELSE als.LabelCode END,
+	CASE WHEN SUBSTRING (als.LabelCode,0,CHARINDEX('_',als.LabelCode)) = 'FIRSTCHECKINIOU' THEN  SUBSTRING (als.LabelCode,CHARINDEX('_',als.LabelCode) +1 ,LEN(als.LabelCode)) ELSE 0 END,
+	als.LabelCount
+	FROM dbo.AgentLabelSnapshot AS als
+	INNER JOIN #sAgentCodeInList vdsx ON
+    vdsx.AgentCodeIn = als.AgentCodeIn
+
+
 	INSERT INTO #sTmpTable 
 	( 
 	AgentCodeIn ,
@@ -110,7 +129,7 @@ BEGIN
 	ld.LineGrp,
 	ld.LabelType,
 	ll.Lang
-	FROM dbo.AgentLabelSnapshot alss
+	FROM #sTmpAgentLabelSnapshot alss
 	INNER JOIN #sAgentCodeInList vdsx ON
     vdsx.AgentCodeIn = alss.AgentCodeIn
 	INNER JOIN dbo.LabelSet ls ON
@@ -125,6 +144,7 @@ BEGIN
 	AND (ld.DeptCode = @sDeptCode  OR ld.DeptCode = '')
 	AND (ld.LineGrp = @sLineGrp OR ld.LineGrp = '')
 	AND (@sLabelType <> '' OR @sDeptCode <> '' OR @sLineGrp <> '')
+	AND ((alss.LabelCode = 'FIRSTCHECKINIOU' AND alss.CompNo = @sCompNo) OR (alss.LabelCode != 'FIRSTCHECKINIOU'))
 	UNION ALL
 	SELECT 
 	alss.AgentCodeIn,
@@ -137,7 +157,7 @@ BEGIN
 	ld.LineGrp,
 	ld.LabelType,
 	ll.Lang
-	FROM dbo.AgentLabelSnapshot alss
+	FROM #sTmpAgentLabelSnapshot alss
 	INNER JOIN #sAgentCodeInList vdsx ON
     vdsx.AgentCodeIn = alss.AgentCodeIn
 	INNER JOIN dbo.LabelSet ls ON
@@ -148,7 +168,8 @@ BEGIN
     ld.LabelCode = alss.LabelCode
 	WHERE ll.Lang = @sLang AND ld.LabelType = '' AND ld.DeptCode = '' AND ld.LineGrp = ''
 	AND @sLabelType = '' AND @sDeptCode = '' AND @sLineGrp = ''
-	
+	AND ((alss.LabelCode = 'FIRSTCHECKINIOU' AND alss.CompNo = @sCompNo) OR (alss.LabelCode != 'FIRSTCHECKINIOU'))
+
 	;WITH cteBadDeptList AS
 	(
 	SELECT AgentCodeIn FROM #sTmpTable
@@ -157,7 +178,8 @@ BEGIN
 	
 	SELECT stt.AgentCodeIn ,
            stt.LabelCode ,
-		   stt.LabelTitle + CASE WHEN stt.LabelCount = -1 THEN '' ELSE CAST(stt.LabelCount AS VARCHAR(3)) END AS LabelTitle,
+		   CASE WHEN stt.LabelCode = 'NOCHECKINOVERMONTH' THEN CAST(stt.LabelCount AS VARCHAR(3)) + stt.LabelTitle ELSE --XX天沒進場
+		   stt.LabelTitle + CASE WHEN stt.LabelCount = -1 THEN '' ELSE CAST(stt.LabelCount AS VARCHAR(3)) END END AS LabelTitle,
            stt.BackgroundColor ,
            stt.FontColor ,
            stt.DeptCode ,
@@ -182,7 +204,8 @@ BEGIN
 	UNION ALL
 	SELECT stt.AgentCodeIn ,
            stt.LabelCode ,
-           stt.LabelTitle + CASE WHEN stt.LabelCount = -1 THEN '' ELSE CAST(stt.LabelCount AS VARCHAR(3)) END AS LabelTitle,
+           CASE WHEN stt.LabelCode = 'NOCHECKINOVERMONTH' THEN CAST(stt.LabelCount AS VARCHAR(3)) + stt.LabelTitle ELSE --XX天沒進場
+		   stt.LabelTitle + CASE WHEN stt.LabelCount = -1 THEN '' ELSE CAST(stt.LabelCount AS VARCHAR(3)) END END AS LabelTitle,
            stt.BackgroundColor ,
            stt.FontColor ,
            stt.DeptCode ,
@@ -199,6 +222,9 @@ BEGIN
 	DROP TABLE #sTmpTable	
 	IF OBJECT_ID('tempdb..#sAgentCodeInList') IS NOT NULL 
 	DROP TABLE #sAgentCodeInList	
+	IF OBJECT_ID('tempdb..#sTmpAgentLabelSnapshot') IS NOT NULL 
+	DROP TABLE #sTmpAgentLabelSnapshot	
+	
 	
 END
 GO

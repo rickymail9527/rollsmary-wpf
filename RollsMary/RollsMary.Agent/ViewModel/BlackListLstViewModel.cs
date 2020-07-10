@@ -244,7 +244,7 @@ namespace RollsMary.Agent.ViewModel {
         //}
 
         private void OnBlackListImport() {
-            CreatePage("RollsMary.Agent.dll", "RollsMary.Agent.View.BlackListImportDtlView", ViewModelCode.BLACKLISTIMPORTDTL, new ModelBase() { }, ActionType.INSERT);
+            CreatePage(typeof(BlackListImportLstView).Module.Name, typeof(BlackListImportLstView).FullName, ViewModelCode.BLACKLISTIMPORTLST, new ModelBase() { bActionType = ActionType.EDIT, bRowID = 0 }, ActionType.EDIT);
         }
 
         private void OnExcelReport() {

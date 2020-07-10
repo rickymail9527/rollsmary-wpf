@@ -82,6 +82,7 @@ BEGIN
     DECLARE @sThisTableName VARCHAR(50) = 'RemittanceTranExchange', -- For RowID
             @sBeginTranCount INT = 0,
             @sGuid VARCHAR(30),
+			@sIsCrossStoreCard CHAR(1),
             @sXMLStr NVARCHAR(MAX) = '',
             @sNow DATETIME2 = dbo.fnUTC8Now(),
 			@sLoopCnt INT,
@@ -136,6 +137,7 @@ BEGIN
 		,CancelRemark NVARCHAR(500)
 
 		,WithStore VARCHAR(1)
+		,IsCrossStoreCard CHAR(1)
     );
 
     INSERT INTO #sDataSet_SetRemittanceExchange
@@ -182,7 +184,8 @@ BEGIN
 		RecStatusExchange,
 		CancelRemark,
 
-		WithStore
+		WithStore,
+		IsCrossStoreCard
 
     )
     SELECT 
@@ -231,7 +234,8 @@ BEGIN
            RecStatusExchange = T.tmp.value('@RecStatusExchange', 'varchar(1)'),
 		   CancelRemark = T.tmp.value('@CancelRemark', 'Nvarchar(500)'),
 
-		   WithStore = T.tmp.value('@WithStore', 'varchar(1)')
+		   WithStore = T.tmp.value('@WithStore', 'varchar(1)'),
+		   IsCrossStoreCard = T.tmp.value('@IsCrossStoreCard', 'CHAR(1)')
     FROM @pXML.nodes('/DataSet/Record') T(tmp);
 
     ----------------------------------------------------------------------------------------------
@@ -321,252 +325,996 @@ BEGIN
 				WHILE (@sLoopIndex <= @sLoopCnt)
 				BEGIN
 
-
+					
 					SET @sXMLStr = N'';
+					SET @sIsCrossStoreCard = 'N';
 
-					SET @sXMLStr =
-					(
-						SELECT
-							(
-								SELECT wMainCompNo = @pMainCompNo,
-									   wMainCageCodeIn = @pMainCageCodeIn,
-									   wMainCounter = @pMainCounter,
-									   wCompNo = @pCompNo,
-									   wCageCodeIn = @pCageCodeIn,
-									   wCounter = '1',
-									   wUpdBy = @pUpdBy,
-									   wAuthBy = @pAuthBy,
-									   wDepositor = ma.wCName,
-									   wCustomerRid = 0,
-									   wIDNo = '',
-									   wFuncCd = 'spa.SetRemittanceExchange',
-									   wAgentCodeIn = ert.AgentCodeIn,
-									   wSearchOverSea = 'Y',
-									   wWithStore = ISNULL(ert.WithStore,'N')
-								FROM #sDataSet_SetRemittanceExchange ert
-									INNER JOIN RollsMary.dbo.mAgent ma
-										ON ert.AgentCodeIn = ma.wAgentCodeIn
-								WHERE ert.RunID = @sLoopIndex
-								FOR XML RAW('TransferModel'), TYPE
-							),
-							(
-								SELECT RunData = 'Y',
-									   TranID = '1',
-									   DtlID = '1',
-									   wTranSeq = '1',
-									   RowID = 0,
-									   wAgentCodeIn = CASE
-														  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
-															  ert.Store
-														  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
-															  ert.Store
-														  ELSE
-															  ert.AgentCodeIn
-													  END,
-									   wTransferTranType = 'FROM',
-									   wTransferType = 'CHIP',
-									   wType = 'B',
-									   wCompNo = 0,                 --ert.wCompNo,
-									   wCageCodeIn = '',            -- ert.wCageCodeIn,
-									   wCounter = '1',
-									   wAmount = FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END),
-									   wCurrCode = ert.ToCurrCode, --ert.wFromCurrCode,
-									   wFxRate = 1,                 --ert.wFromFxRate	 -- ert.wTrasferredAmt / ert.wAmount
-									   wFxRateToHKD = curr.wFxRate,
-									   wRefNo = ert.RefNo,
-									   wRemark = CASE
-													WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
-														N'存入'
-													WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
-														N'取走'
-													ELSE
-														''
-												 END,
-									   wSysRemark = CONCAT(
-															  N'匯款交易 ',
-															  N' 提取 ',
-															  --ma2.wAgentCode_Display,
-															  CASE
-																  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
-																	  ma2.wAgentCode_Display
-																  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
-																	  ma2.wAgentCode_Display
-																  ELSE
-																	  ma.wAgentCode_Display
-															  END,
-															  ' ',
-															  ert.ToCurrCode,
-															  ' ',
-															  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######'),
-															  N' 存入 ',
-															  --ma.wAgentCode_Display,
-															  CASE
-																  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
-																	  ma.wAgentCode_Display
-																  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
-																	  ma.wAgentCode_Display
-																  ELSE
-																	  ma2.wAgentCode_Display
-															  END,
-															  ' ',
-															  ert.ToCurrCode,
-															  ' ',
-															  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######')
-														  )
-								FROM #sDataSet_SetRemittanceExchange ert
-									INNER JOIN RollsMary.dbo.mAgent ma
-										ON ert.AgentCodeIn = ma.wAgentCodeIn
-									INNER JOIN RollsMary.dbo.mAgent ma2
-										ON ert.Store = ma2.wAgentCodeIn
-									INNER JOIN #sCurrList curr
-										ON ert.ToCurrCode = curr.wCurr
-								WHERE ert.RunID = @sLoopIndex
-								FOR XML RAW('TransferModelDtl'), TYPE
-							),
-							(
-								SELECT DtlID = '1',
-									   wStoreType = 'STORE_C'
-								FOR XML RAW('ChipTranDtl'), TYPE
-							),
-							(
-								SELECT RunData = 'Y',
-									   TranID = '1',
-									   DtlID = '2',
-									   wTranSeq = '2',
-									   RowID = 0,
-									   wAgentCodeIn = CASE
-														  WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
-															  ert.Store
-														  WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
-															  ert.Store
-														  ELSE
-															  ert.AgentCodeIn
-													  END,
-									   wTransferTranType = 'TO',
-									   wTransferType = 'CHIP',
-									   wType = 'B',
-									   wCompNo = @pCompNo,
-									   wCageCodeIn = @pCageCodeIn,
-									   wCounter = '1',
-									   wAmount = FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END),
-									   wCurrCode = ert.ToCurrCode,
-									   wFxRate = 1,
-									   wFxRateToHKD = curr.wFxRate,
-									   wRefNo = ert.RefNo,
-									   wRemark = CASE
-													WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
-														N'存入'
-													WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
-														N'取走'
-													ELSE
-														''
-												 END,
-									   wSysRemark = CONCAT(
-															  N'匯款交易 ',
-															  N' 提取 ',
-															  --ma2.wAgentCode_Display,
-															  CASE
-																  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
-																	  ma2.wAgentCode_Display
-																  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
-																	  ma2.wAgentCode_Display
-																  ELSE
-																	  ma.wAgentCode_Display
-															  END,
-															  ' ',
-															  ert.ToCurrCode,
-															  ' ',
-															  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######'),
-															  N' 存入 ',
-															  --ma.wAgentCode_Display,
-															  CASE
-																  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
-																	  ma.wAgentCode_Display
-																  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
-																	  ma.wAgentCode_Display
-																  ELSE
-																	  ma2.wAgentCode_Display
-															  END,
-															  ' ',
-															  ert.ToCurrCode,
-															  ' ',
-															  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######')
-														  )
-								FROM #sDataSet_SetRemittanceExchange ert
-									INNER JOIN dbo.mAgent ma
-										ON ert.AgentCodeIn = ma.wAgentCodeIn
-									INNER JOIN dbo.mAgent ma2
-										ON ert.Store = ma2.wAgentCodeIn
-									INNER JOIN #sCurrList curr
-										ON ert.ToCurrCode = curr.wCurr
-								WHERE ert.RunID = @sLoopIndex
-								FOR XML RAW('TransferModelDtl'), TYPE
-							),
-							(
-								SELECT DtlID = '2',
-									   wStoreType = 'WIN_R'
-								FOR XML RAW('ChipTranDtl'), TYPE
-							)
-						FOR XML PATH('DataSet')
-					);
-
-					PRINT @sXMLStr;
-
-					INSERT INTO @Result
-					(
-						TranID,
-						DtlID,
-						wTranSeq,
-						wTranSubSeq,
-						wTransferTranType,
-						wTranType,
-						wTransferType,
-						wType,
-						wStoreType,
-						wRefNo,
-						RowID,
-						wTranAgentCodeIn,
-						wTranAgentCode,
-						wTranAgentCode_Display,
-						wRelateAgentCodeIn,
-						wRelateAgentCode,
-						wCompNo,
-						wCompCName,
-						wLocationGrp,
-						wCageCodeIn,
-						wCageCName,
-						wCounter,
-						wCurrCode,
-						wCurDateTime,
-						wRemark,
-						wSysRemark,
-						wIsInternalTran,
-						wAmount,
-						wAmountHKD,
-						wFxRate,
-						wFxRateToHKD,
-						wPenalty,
-						wPenaltyHKD,
-						wAction,
-						wCustomerRID,
-						wCustomer,
-						wPrtPage				
-					)
-					EXEC spa.SetTransferCentre @sXMLStr,
-											   @pTryRun,
-											   '',
-											   'Y',
-											   @sGuid OUTPUT,
-											   @pErrCode OUTPUT,
-											   @pErrMsg OUTPUT;
+					SELECT @sIsCrossStoreCard = IsCrossStoreCard FROM #sDataSet_SetRemittanceExchange ert WHERE ert.RunID = @sLoopIndex 
 
 
-					IF @pErrCode != 0
+					IF	@sIsCrossStoreCard = 'N'
 					BEGIN
-						RAISERROR(@pErrMsg, 16, 1);
-					END;
+						SET @sXMLStr =
+						(
+							SELECT
+								(
+									SELECT wMainCompNo = @pMainCompNo,
+										   wMainCageCodeIn = @pMainCageCodeIn,
+										   wMainCounter = @pMainCounter,
+										   wCompNo = @pCompNo,
+										   wCageCodeIn = @pCageCodeIn,
+										   wCounter = '1',
+										   wUpdBy = @pUpdBy,
+										   wAuthBy = @pAuthBy,
+										   wDepositor = ma.wCName,
+										   wCustomerRid = 0,
+										   wIDNo = '',
+										   wFuncCd = 'spa.SetRemittanceExchange',
+										   wAgentCodeIn = ert.AgentCodeIn,
+										   wSearchOverSea = 'Y',
+										   wWithStore = ISNULL(ert.WithStore,'N')
+									FROM #sDataSet_SetRemittanceExchange ert
+										INNER JOIN RollsMary.dbo.mAgent ma
+											ON ert.AgentCodeIn = ma.wAgentCodeIn
+									WHERE ert.RunID = @sLoopIndex
+									FOR XML RAW('TransferModel'), TYPE
+								),
+								(
+									SELECT RunData = 'Y',
+										   TranID = '1',
+										   DtlID = '1',
+										   wTranSeq = '1',
+										   RowID = 0,
+										   wAgentCodeIn = CASE
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																  ert.Store
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  ert.AgentCodeIn
+														  END,
+										   wTransferTranType = 'FROM',
+										   wTransferType = 'CHIP',
+										   wType = 'B',
+										   wCompNo = 0,                 --ert.wCompNo,
+										   wCageCodeIn = '',            -- ert.wCageCodeIn,
+										   wCounter = '1',
+										   wAmount = FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END),
+										   wCurrCode = ert.ToCurrCode, --ert.wFromCurrCode,
+										   wFxRate = 1,                 --ert.wFromFxRate	 -- ert.wTrasferredAmt / ert.wAmount
+										   wFxRateToHKD = curr.wFxRate,
+										   wRefNo = ert.RefNo,
+										   wRemark = CASE
+														WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+															N'存入'
+														WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+															N'取走'
+														ELSE
+															''
+													 END,
+										   wSysRemark = CONCAT(
+																  N'匯款交易 ',
+																  N' 提取 ',
+																  --ma2.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma2.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma2.wAgentCode_Display
+																	  ELSE
+																		  ma.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######'),
+																  N' 存入 ',
+																  --ma.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma.wAgentCode_Display
+																	  ELSE
+																		  ma2.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######')
+															  )
+									FROM #sDataSet_SetRemittanceExchange ert
+										INNER JOIN RollsMary.dbo.mAgent ma
+											ON ert.AgentCodeIn = ma.wAgentCodeIn
+										INNER JOIN RollsMary.dbo.mAgent ma2
+											ON ert.Store = ma2.wAgentCodeIn
+										INNER JOIN #sCurrList curr
+											ON ert.ToCurrCode = curr.wCurr
+									WHERE ert.RunID = @sLoopIndex
+									FOR XML RAW('TransferModelDtl'), TYPE
+								),
+								(
+									SELECT DtlID = '1',
+										   wStoreType = 'STORE_C'
+									FOR XML RAW('ChipTranDtl'), TYPE
+								),
+								(
+									SELECT RunData = 'Y',
+										   TranID = '1',
+										   DtlID = '2',
+										   wTranSeq = '2',
+										   RowID = 0,
+										   wAgentCodeIn = CASE
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																  ert.Store
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  ert.AgentCodeIn
+														  END,
+										   wTransferTranType = 'TO',
+										   wTransferType = 'CHIP',
+										   wType = 'B',
+										   wCompNo = @pCompNo,
+										   wCageCodeIn = @pCageCodeIn,
+										   wCounter = '1',
+										   wAmount = FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END),
+										   wCurrCode = ert.ToCurrCode,
+										   wFxRate = 1,
+										   wFxRateToHKD = curr.wFxRate,
+										   wRefNo = ert.RefNo,
+										   wRemark = CASE
+														WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+															N'存入'
+														WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+															N'取走'
+														ELSE
+															''
+													 END,
+										   wSysRemark = CONCAT(
+																  N'匯款交易 ',
+																  N' 提取 ',
+																  --ma2.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma2.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma2.wAgentCode_Display
+																	  ELSE
+																		  ma.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######'),
+																  N' 存入 ',
+																  --ma.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma.wAgentCode_Display
+																	  ELSE
+																		  ma2.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######')
+															  )
+									FROM #sDataSet_SetRemittanceExchange ert
+										INNER JOIN dbo.mAgent ma
+											ON ert.AgentCodeIn = ma.wAgentCodeIn
+										INNER JOIN dbo.mAgent ma2
+											ON ert.Store = ma2.wAgentCodeIn
+										INNER JOIN #sCurrList curr
+											ON ert.ToCurrCode = curr.wCurr
+									WHERE ert.RunID = @sLoopIndex
+									FOR XML RAW('TransferModelDtl'), TYPE
+								),
+								(
+									SELECT DtlID = '2',
+										   wStoreType = 'WIN_R'
+									FOR XML RAW('ChipTranDtl'), TYPE
+								)
+							FOR XML PATH('DataSet')
+						);
+
+						PRINT @sXMLStr;
+
+						INSERT INTO @Result
+						(
+							TranID,
+							DtlID,
+							wTranSeq,
+							wTranSubSeq,
+							wTransferTranType,
+							wTranType,
+							wTransferType,
+							wType,
+							wStoreType,
+							wRefNo,
+							RowID,
+							wTranAgentCodeIn,
+							wTranAgentCode,
+							wTranAgentCode_Display,
+							wRelateAgentCodeIn,
+							wRelateAgentCode,
+							wCompNo,
+							wCompCName,
+							wLocationGrp,
+							wCageCodeIn,
+							wCageCName,
+							wCounter,
+							wCurrCode,
+							wCurDateTime,
+							wRemark,
+							wSysRemark,
+							wIsInternalTran,
+							wAmount,
+							wAmountHKD,
+							wFxRate,
+							wFxRateToHKD,
+							wPenalty,
+							wPenaltyHKD,
+							wAction,
+							wCustomerRID,
+							wCustomer,
+							wPrtPage				
+						)
+						EXEC spa.SetTransferCentre @sXMLStr,
+												   @pTryRun,
+												   '',
+												   'Y',
+												   @sGuid OUTPUT,
+												   @pErrCode OUTPUT,
+												   @pErrMsg OUTPUT;
+
+						IF @pErrCode != 0
+						BEGIN
+							RAISERROR(@pErrMsg, 16, 1);
+						END;
+
+					END 
+					--先用人3卡做貨幣轉換 
+					--流程固定為 人:人兌換
+					--中間加入...人:港兌換
+
+					ELSE IF @sIsCrossStoreCard = 'Y'
+					BEGIN
+						DECLARE @sCrossAgentCode NVARCHAR(20) = N'人3',
+							@sCrossAgentCodeIn VARCHAR(14) = '',
+							@sFxRate NUMERIC(12,6)
+						SELECT @sCrossAgentCodeIn = ma.wAgentCodeIn FROM RollsMary.dbo.mAgent ma WHERE ma.wAgentCode = @sCrossAgentCode AND ma.wType = 'STORE'
+
+						SELECT @sFxRate = wFxRate FROM dbo.fnGetCurrList_All('CNY','HKD','','') fgcla
+						
+
+						SET @sXMLStr =
+						(
+							SELECT
+								(
+									SELECT wMainCompNo = @pMainCompNo,
+										   wMainCageCodeIn = @pMainCageCodeIn,
+										   wMainCounter = @pMainCounter,
+										   wCompNo = @pCompNo,
+										   wCageCodeIn = @pCageCodeIn,
+										   wCounter = '1',
+										   wUpdBy = @pUpdBy,
+										   wAuthBy = @pAuthBy,
+										   wDepositor = ma.wCName,
+										   wCustomerRid = 0,
+										   wIDNo = '',
+										   wFuncCd = 'spa.SetRemittanceExchange',
+										   wAgentCodeIn = ert.AgentCodeIn,
+										   wSearchOverSea = 'Y',
+										   wWithStore = ISNULL(ert.WithStore,'N')
+									FROM #sDataSet_SetRemittanceExchange ert
+										INNER JOIN RollsMary.dbo.mAgent ma
+											ON ert.AgentCodeIn = ma.wAgentCodeIn
+									WHERE ert.RunID = @sLoopIndex
+									FOR XML RAW('TransferModel'), TYPE
+								),
+								(
+									SELECT RunData = 'Y',
+										   TranID = '1',
+										   DtlID = '1',
+										   wTranSeq = '1',
+										   RowID = 0,
+										   wAgentCodeIn = CASE
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																  ert.Store
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  ert.AgentCodeIn
+														  END,
+										   wTransferTranType = 'FROM',
+										   wTransferType = 'CHIP',
+										   wType = 'B',
+										   wCompNo = 0,                 --ert.wCompNo,
+										   wCageCodeIn = '',            -- ert.wCageCodeIn,
+										   wCounter = '1',
+										   wAmount = FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END *
+												CASE
+													WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+														@sFxRate
+													WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+														@sFxRate
+													ELSE
+														1
+												END),
+										   wCurrCode = CASE
+															WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																'HKD'
+															WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																'HKD'
+															ELSE
+																ert.ToCurrCode
+														END,
+										   wFxRate = 1,                 --ert.wFromFxRate	 -- ert.wTrasferredAmt / ert.wAmount
+										   wFxRateToHKD = curr.wFxRate,
+										   wRefNo = ert.RefNo,
+										   wRemark = CASE
+														WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+															N'存入'
+														WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+															N'取走'
+														ELSE
+															''
+													 END,
+										   wSysRemark = CONCAT(
+																  N'匯款交易 ',
+																  N' 提取 ',
+																  --ma2.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma2.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma2.wAgentCode_Display
+																	  ELSE
+																		  ma.wAgentCode_Display
+																  END,
+																  ' ',
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																	  	'HKD'
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																	  	'HKD'
+																	  ELSE
+																	  	ert.ToCurrCode
+																  END,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END * CASE
+																		WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																			@sFxRate
+																		WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																			@sFxRate
+																		ELSE
+																			1
+																	END) / 10000, '#,##0.######'),
+																  N' 存入 ',
+																  --ma.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma.wAgentCode_Display
+																	  ELSE
+																		  ma2.wAgentCode_Display
+																  END,
+																  ' ',
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																	  	'HKD'
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																	  	'HKD'
+																	  ELSE
+																	  	ert.ToCurrCode
+																  END,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END * CASE
+																		WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																			@sFxRate
+																		WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																			@sFxRate
+																		ELSE
+																			1
+																	END) / 10000, '#,##0.######')
+															  )
+									FROM #sDataSet_SetRemittanceExchange ert
+										INNER JOIN RollsMary.dbo.mAgent ma
+											ON ma.wAgentCodeIn =  
+														  CASE
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																  ert.Store
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  ert.AgentCodeIn
+														  END
+										INNER JOIN RollsMary.dbo.mAgent ma2
+											ON ma2.wAgentCodeIn = 
+														  CASE
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																  ert.Store
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  @sCrossAgentCodeIn
+														  END
+										INNER JOIN #sCurrList curr
+											ON curr.wCurr = CASE
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																  'HKD'
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																  'HKD'
+															  ELSE
+																  ert.ToCurrCode
+														  END 
+									WHERE ert.RunID = @sLoopIndex
+									FOR XML RAW('TransferModelDtl'), TYPE
+								),
+								(
+									SELECT DtlID = '1',
+										   wStoreType = 'STORE_C'
+									FOR XML RAW('ChipTranDtl'), TYPE
+								),
+								(
+									SELECT RunData = 'Y',
+										   TranID = '1',
+										   DtlID = '2',
+										   wTranSeq = '2',
+										   RowID = 0,
+										   wAgentCodeIn = CASE
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																  ert.Store
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  @sCrossAgentCodeIn
+														  END,
+										   wTransferTranType = 'TO',
+										   wTransferType = 'CHIP',
+										   wType = 'B',
+										   wCompNo = @pCompNo,
+										   wCageCodeIn = @pCageCodeIn,
+										   wCounter = '1',
+										   wAmount = FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END * 
+													CASE
+														WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+															1
+														WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+															1
+														ELSE
+															@sFxRate
+													END),
+										   wCurrCode = CASE
+														WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+															ert.ToCurrCode
+														WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+															ert.ToCurrCode
+														ELSE
+															'HKD'
+													END,
+										   wFxRate = 1,
+										   wFxRateToHKD = curr.wFxRate,
+										   wRefNo = ert.RefNo,
+										   wRemark = CASE
+														WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+															N'存入'
+														WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+															N'取走'
+														ELSE
+															''
+													 END,
+										   wSysRemark = CONCAT(
+																  N'匯款交易 ',
+																  N' 提取 ',
+																  --ma2.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma2.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma2.wAgentCode_Display
+																	  ELSE
+																		  ma.wAgentCode_Display
+																  END,
+																  ' ',
+																  CASE
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																	  	ert.ToCurrCode
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																	  	ert.ToCurrCode
+																	  ELSE
+																	  	'HKD'
+																  END,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END * CASE
+																		WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																			1
+																		WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																			1
+																		ELSE
+																			@sFxRate
+																	END) / 10000, '#,##0.######'),
+																  N' 存入 ',
+																  --ma.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma.wAgentCode_Display
+																	  ELSE
+																		  ma2.wAgentCode_Display
+																  END,
+																  ' ',
+																  CASE
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																	  	ert.ToCurrCode
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																	  	ert.ToCurrCode
+																	  ELSE
+																	  	'HKD'
+																  END,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END * CASE
+																		WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																			1
+																		WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																			1
+																		ELSE
+																			@sFxRate
+																	END) / 10000, '#,##0.######')
+															  )
+									FROM #sDataSet_SetRemittanceExchange ert
+										INNER JOIN dbo.mAgent ma
+											ON ma.wAgentCodeIn =
+														   CASE
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																  ert.Store
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  ert.AgentCodeIn
+														  END
+										INNER JOIN dbo.mAgent ma2
+											ON ma2.wAgentCodeIn =   
+														  CASE
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																  ert.Store
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  @sCrossAgentCodeIn
+														  END
+										INNER JOIN #sCurrList curr
+											ON curr.wCurr = CASE
+														WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+															ert.ToCurrCode
+														WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+															ert.ToCurrCode
+														ELSE
+															'HKD'
+													END 
+									WHERE ert.RunID = @sLoopIndex
+									FOR XML RAW('TransferModelDtl'), TYPE
+								),
+								(
+									SELECT DtlID = '2',
+										   wStoreType = 'WIN_R'
+									FOR XML RAW('ChipTranDtl'), TYPE
+								),
+								(
+									SELECT RunData = 'Y',
+										   TranID = '2',
+										   DtlID = '3',
+										   wTranSeq = '3',
+										   RowID = 0,
+										   wAgentCodeIn = CASE
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																  @sCrossAgentCodeIn																  
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																  @sCrossAgentCodeIn
+															  ELSE
+																  ert.Store
+														  END,
+										   wTransferTranType = 'FROM',
+										   wTransferType = 'CHIP',
+										   wType = 'B',
+										   wCompNo = 0,                 --ert.wCompNo,
+										   wCageCodeIn = '',            -- ert.wCageCodeIn,
+										   wCounter = '1',
+										   wAmount = FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) ,
+										   wCurrCode = ert.ToCurrCode,
+										   wFxRate = 1,                 --ert.wFromFxRate	 -- ert.wTrasferredAmt / ert.wAmount
+										   wFxRateToHKD = curr.wFxRate,
+										   wRefNo = ert.RefNo,
+										   wRemark = CASE
+														WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+															N'存入'
+														WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+															N'取走'
+														ELSE
+															''
+													 END,
+										   wSysRemark = CONCAT(
+																  N'匯款交易 ',
+																  N' 提取 ',
+																  --ma2.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma2.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma2.wAgentCode_Display
+																	  ELSE
+																		  ma.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######'),
+																  N' 存入 ',
+																  --ma.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma.wAgentCode_Display
+																	  ELSE
+																		  ma2.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######')
+															  )
+									FROM #sDataSet_SetRemittanceExchange ert
+										INNER JOIN RollsMary.dbo.mAgent ma
+											ON ert.Store = ma.wAgentCodeIn
+										INNER JOIN RollsMary.dbo.mAgent ma2
+											ON @sCrossAgentCodeIn = ma2.wAgentCodeIn
+										INNER JOIN #sCurrList curr
+											ON curr.wCurr = ert.ToCurrCode
+									WHERE ert.RunID = @sLoopIndex
+									FOR XML RAW('TransferModelDtl'), TYPE
+								),
+								(
+									SELECT DtlID = '3',
+										   wStoreType = 'STORE_C'
+									FOR XML RAW('ChipTranDtl'), TYPE
+								),
+								(
+									SELECT RunData = 'Y',
+										   TranID = '2',
+										   DtlID = '4',
+										   wTranSeq = '4',
+										   RowID = 0,
+										   wAgentCodeIn = CASE
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																  @sCrossAgentCodeIn
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																  @sCrossAgentCodeIn
+															  ELSE
+																  ert.Store
+														  END,
+										   wTransferTranType = 'TO',
+										   wTransferType = 'CHIP',
+										   wType = 'B',
+										   wCompNo = @pCompNo,
+										   wCageCodeIn = @pCageCodeIn,
+										   wCounter = '1',
+										   wAmount = FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) ,
+										   wCurrCode = ert.ToCurrCode,
+										   wFxRate = 1,
+										   wFxRateToHKD = curr.wFxRate,
+										   wRefNo = ert.RefNo,
+										   wRemark = CASE
+														WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+															N'存入'
+														WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+															N'取走'
+														ELSE
+															''
+													 END,
+										   wSysRemark = CONCAT(
+																  N'匯款交易 ',
+																  N' 提取 ',
+																  --ma2.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma2.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma2.wAgentCode_Display
+																	  ELSE
+																		  ma.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######'),
+																  N' 存入 ',
+																  --ma.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma.wAgentCode_Display
+																	  ELSE
+																		  ma2.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######')
+															  )
+									FROM #sDataSet_SetRemittanceExchange ert
+										INNER JOIN dbo.mAgent ma
+											ON ert.Store = ma.wAgentCodeIn
+										INNER JOIN dbo.mAgent ma2
+											ON @sCrossAgentCodeIn = ma2.wAgentCodeIn
+										INNER JOIN #sCurrList curr
+											ON curr.wCurr = ert.ToCurrCode 
+									WHERE ert.RunID = @sLoopIndex
+									FOR XML RAW('TransferModelDtl'), TYPE
+								),
+								(
+									SELECT DtlID = '4',
+										   wStoreType = 'WIN_R'
+									FOR XML RAW('ChipTranDtl'), TYPE
+								),
+								(
+									SELECT RunData = 'Y',
+										   TranID = '3',
+										   DtlID = '5',
+										   wTranSeq = '5',
+										   RowID = 0,
+										   wAgentCodeIn = CASE
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																  ert.Store														  
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  @sCrossAgentCodeIn
+														  END,
+										   wTransferTranType = 'FROM',
+										   wTransferType = 'CHIP',
+										   wType = 'B',
+										   wCompNo = 0,                 --ert.wCompNo,
+										   wCageCodeIn = '',            -- ert.wCageCodeIn,
+										   wCounter = '1',
+										   wAmount = FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) ,
+										   wCurrCode = ert.ToCurrCode,
+										   wFxRate = 1,                 --ert.wFromFxRate	 -- ert.wTrasferredAmt / ert.wAmount
+										   wFxRateToHKD = curr.wFxRate,
+										   wRefNo = ert.RefNo,
+										   wRemark = CASE
+														WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+															N'存入'
+														WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+															N'取走'
+														ELSE
+															''
+													 END,
+										   wSysRemark = CONCAT(
+																  N'匯款交易 ',
+																  N' 提取 ',
+																  --ma2.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma2.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma2.wAgentCode_Display
+																	  ELSE
+																		  ma.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######'),
+																  N' 存入 ',
+																  --ma.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma.wAgentCode_Display
+																	  ELSE
+																		  ma2.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######')
+															  )
+									FROM #sDataSet_SetRemittanceExchange ert
+										INNER JOIN RollsMary.dbo.mAgent ma
+											ON ma.wAgentCodeIn = 
+															CASE
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																  ert.Store
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  ert.AgentCodeIn
+														    END
+										INNER JOIN RollsMary.dbo.mAgent ma2
+											ON ma2.wAgentCodeIn =
+															CASE
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																  ert.Store														  
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  @sCrossAgentCodeIn
+														    END
+										INNER JOIN #sCurrList curr
+											ON curr.wCurr = ert.ToCurrCode
+									WHERE ert.RunID = @sLoopIndex
+									FOR XML RAW('TransferModelDtl'), TYPE
+								),
+								(
+									SELECT DtlID = '5',
+										   wStoreType = 'STORE_C'
+									FOR XML RAW('ChipTranDtl'), TYPE
+								),
+								(
+									SELECT RunData = 'Y',
+										   TranID = '3',
+										   DtlID = '6',
+										   wTranSeq = '6',
+										   RowID = 0,
+										   wAgentCodeIn = CASE
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																  ert.Store
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  ert.AgentCodeIn
+														  END,
+										   wTransferTranType = 'TO',
+										   wTransferType = 'CHIP',
+										   wType = 'B',
+										   wCompNo = @pCompNo,
+										   wCageCodeIn = @pCageCodeIn,
+										   wCounter = '1',
+										   wAmount = FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) ,
+										   wCurrCode = ert.ToCurrCode,
+										   wFxRate = 1,
+										   wFxRateToHKD = curr.wFxRate,
+										   wRefNo = ert.RefNo,
+										   wRemark = CASE
+														WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+															N'存入'
+														WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+															N'取走'
+														ELSE
+															''
+													 END,
+										   wSysRemark = CONCAT(
+																  N'匯款交易 ',
+																  N' 提取 ',
+																  --ma2.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma2.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma2.wAgentCode_Display
+																	  ELSE
+																		  ma.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######'),
+																  N' 存入 ',
+																  --ma.wAgentCode_Display,
+																  CASE
+																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																		  ma.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma.wAgentCode_Display
+																	  ELSE
+																		  ma2.wAgentCode_Display
+																  END,
+																  ' ',
+																  ert.ToCurrCode,
+																  ' ',
+																  FORMAT(FLOOR(CASE WHEN ert.RecStatus = 3 THEN ert.TransferredAmt ELSE ert.RefundedAmt END) / 10000, '#,##0.######')
+															  )
+									FROM #sDataSet_SetRemittanceExchange ert
+										INNER JOIN dbo.mAgent ma
+											ON ma.wAgentCodeIn = 
+															CASE
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 3 THEN
+																  ert.Store
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  ert.AgentCodeIn
+														    END
+										INNER JOIN dbo.mAgent ma2
+											ON ma2.wAgentCodeIn =
+															CASE
+															  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
+																  ert.Store														  
+															  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																  ert.Store
+															  ELSE
+																  @sCrossAgentCodeIn
+														    END
+										INNER JOIN #sCurrList curr
+											ON curr.wCurr = ert.ToCurrCode 
+									WHERE ert.RunID = @sLoopIndex
+									FOR XML RAW('TransferModelDtl'), TYPE
+								),
+								(
+									SELECT DtlID = '6',
+										   wStoreType = 'WIN_R'
+									FOR XML RAW('ChipTranDtl'), TYPE
+								)
 
 
+							FOR XML PATH('DataSet')
+						);
+
+						PRINT @sXMLStr;
+
+						INSERT INTO @Result
+						(
+							TranID,
+							DtlID,
+							wTranSeq,
+							wTranSubSeq,
+							wTransferTranType,
+							wTranType,
+							wTransferType,
+							wType,
+							wStoreType,
+							wRefNo,
+							RowID,
+							wTranAgentCodeIn,
+							wTranAgentCode,
+							wTranAgentCode_Display,
+							wRelateAgentCodeIn,
+							wRelateAgentCode,
+							wCompNo,
+							wCompCName,
+							wLocationGrp,
+							wCageCodeIn,
+							wCageCName,
+							wCounter,
+							wCurrCode,
+							wCurDateTime,
+							wRemark,
+							wSysRemark,
+							wIsInternalTran,
+							wAmount,
+							wAmountHKD,
+							wFxRate,
+							wFxRateToHKD,
+							wPenalty,
+							wPenaltyHKD,
+							wAction,
+							wCustomerRID,
+							wCustomer,
+							wPrtPage				
+						)
+						EXEC spa.SetTransferCentre @sXMLStr,
+												   @pTryRun,
+												   '',
+												   'Y',
+												   @sGuid OUTPUT,
+												   @pErrCode OUTPUT,
+												   @pErrMsg OUTPUT;
+
+						IF @pErrCode != 0
+						BEGIN
+							RAISERROR(@pErrMsg, 16, 1);
+						END;
+					END
+
+					
 					SET @sLoopIndex = @sLoopIndex + 1
 				END 
 			END 
