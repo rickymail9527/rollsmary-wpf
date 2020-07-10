@@ -1937,13 +1937,24 @@ namespace RollsMary.Share {
             string replaceStr = "";
             int _SpaceInt = 0;
 
-            if (Regex.IsMatch(pName, "^[a-zA-Z0-9]*$")) {
+            if (Regex.IsMatch(pName, "^[a-zA-Z]*$")) {
                 _SpaceInt = pName.IndexOf(" ");
                 rtn = pName.Substring(0, _SpaceInt);
-
+            } else if (pIsCust) {
+                _SpaceInt = pName.Length - 1;
+                rtn = pName.Substring(0, _SpaceInt);
+            } else {
+                _SpaceInt = 1;
+                rtn = pName.Substring(0, _SpaceInt);
             }
 
-            return rtn;
+            char[] replaceStrAr = pName.Substring(_SpaceInt).ToArray();
+            foreach (char str in replaceStrAr) {
+                replaceStr += str != ' ' ? "*" : " ";
+            }
+
+            rtn += replaceStr;
+            return "%#%" + pName + "%#%%*%" + rtn + "%*%";
         }
     }
 }
