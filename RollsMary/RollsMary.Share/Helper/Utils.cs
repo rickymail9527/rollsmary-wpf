@@ -1936,25 +1936,28 @@ namespace RollsMary.Share {
             string rtn = "";
             string replaceStr = "";
             int _SpaceInt = 0;
-
-            if (Regex.IsMatch(pName, "^[a-zA-Z]*$")) {
+            if (string.IsNullOrEmpty(pName))
+                pName = "";
+            if (Regex.IsMatch(pName, "^[a-zA-Z0-9]*$")) {
                 _SpaceInt = pName.IndexOf(" ");
-                rtn = pName.Substring(0, _SpaceInt);
             } else if (pIsCust) {
                 _SpaceInt = pName.Length - 1;
-                rtn = pName.Substring(0, _SpaceInt);
             } else {
                 _SpaceInt = 1;
-                rtn = pName.Substring(0, _SpaceInt);
             }
+            if (_SpaceInt > 0) {
+                rtn = pName.Substring(0, _SpaceInt);
 
-            char[] replaceStrAr = pName.Substring(_SpaceInt).ToArray();
-            foreach (char str in replaceStrAr) {
-                replaceStr += str != ' ' ? "*" : " ";
+                char[] replaceStrAr = pName.Substring(_SpaceInt).ToArray();
+                foreach (char str in replaceStrAr) {
+                    replaceStr += str != ' ' ? "*" : " ";
+                }
+            } else {
+                rtn = pName;
             }
 
             rtn += replaceStr;
-            return "%#%" + pName + "%#%%*%" + rtn + "%*%";
+            return "&#&" + pName + "&#&&*&" + rtn + "&*&";
         }
     }
 }

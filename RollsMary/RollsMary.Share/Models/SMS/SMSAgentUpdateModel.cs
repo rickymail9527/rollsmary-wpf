@@ -5,36 +5,42 @@ namespace RollsMary.Share.Models.SMS {
     public class SMSAgentUpdateModel {
         public string wAgentCodeIn { get; set; }
         public string wAgentCode { get; set; }
+
+        private string __wAgentCName;
         public string wAgentCName {
             get {
-                return Utils.GetSMSMaskClientName(wAgentCName);
+                return Utils.GetSMSMaskClientName(__wAgentCName);
             }
-            set {
-                wAgentCName = value;
-            }
+            set { __wAgentCName = value; }
         }
+
+        private string __wAgentEName;
         public string wAgentEName {
             get {
-                return Utils.GetSMSMaskClientName(wAgentEName);
+                return Utils.GetSMSMaskClientName(__wAgentEName);
             }
             set {
-                wAgentEName = value;
+                __wAgentEName = value;
             }
         }
+
+        private string __wAgentAuthCName;
         public string wAgentAuthCName {
             get {
-                return Utils.GetSMSMaskClientName(wAgentAuthCName);
+                return Utils.GetSMSMaskClientName(__wAgentAuthCName);
             }
             set {
-                wAgentAuthCName = value;
+                __wAgentAuthCName = value;
             }
         }
+
+        private string __wAgentAuthEName;
         public string wAgentAuthEName {
             get {
-                return Utils.GetSMSMaskClientName(wAgentAuthEName);
+                return Utils.GetSMSMaskClientName(__wAgentAuthEName);
             }
             set {
-                wAgentAuthEName = value;
+                __wAgentAuthEName = value;
             }
         }
         public string wType { get; set; }
@@ -59,12 +65,14 @@ namespace RollsMary.Share.Models.SMS {
         public string wProvince { get; set; }
         public string wCity { get; set; }
         public string wCounty { get; set; }
+
+        private string __wNickName;
         public string wNickName {
             get {
-                return Utils.GetSMSMaskClientName(wNickName);
+                return Utils.GetSMSMaskClientName(__wNickName);
             }
             set {
-                wNickName = value;
+                __wNickName = value;
             }
         }
         public string wAgentPhoto { get; set; }
