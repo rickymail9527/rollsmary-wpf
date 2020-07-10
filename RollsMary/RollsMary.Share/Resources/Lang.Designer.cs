@@ -74195,7 +74195,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 喜好調查表V2.
+        ///   Looks up a localized string similar to 客戶喜好 V2.
         /// </summary>
         public static string typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE {
             get {
@@ -83580,7 +83580,7 @@ namespace RollsMary.Share.Resources {
                 return ResourceManager.GetString("typeSUNERP_PREFERENCESETTING_CORE", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to 單場單次管理.
         /// </summary>
@@ -91734,6 +91734,15 @@ namespace RollsMary.Share.Resources {
         public static string wHabit {
             get {
                 return ResourceManager.GetString("wHabit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 喜好 V2.
+        /// </summary>
+        public static string wHabitV2 {
+            get {
+                return ResourceManager.GetString("wHabitV2", resourceCulture);
             }
         }
         
