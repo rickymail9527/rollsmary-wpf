@@ -115,9 +115,30 @@
 
         public string wAgentCode_Src { get; set; }
 
-        public string wAgentCName { get; set; }
 
-        public string wAgentEName { get; set; }
+
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
+
+
+
+        private string __wAgentEName;
+
+        public string wAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentEName);
+            }
+            set {
+                __wAgentEName = value;
+            }
+        }
 
         public string wAgentCode_Display { get; set; }
 

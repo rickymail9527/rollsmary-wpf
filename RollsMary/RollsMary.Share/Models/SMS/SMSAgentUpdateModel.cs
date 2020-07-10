@@ -59,12 +59,14 @@ namespace RollsMary.Share.Models.SMS {
         public string wProvince { get; set; }
         public string wCity { get; set; }
         public string wCounty { get; set; }
+
+        private string _wNickName="";
         public string wNickName {
             get {
-                return Utils.GetSMSMaskClientName(wNickName);
+                return Utils.GetSMSMaskClientName(_wNickName);
             }
             set {
-                wNickName = value;
+                _wNickName = value;
             }
         }
         public string wAgentPhoto { get; set; }

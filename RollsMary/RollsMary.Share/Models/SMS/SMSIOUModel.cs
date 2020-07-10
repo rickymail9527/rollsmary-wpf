@@ -1,14 +1,22 @@
-﻿using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Share.Models.SMS {
 
     public class SMSIOUModel {
         public long rowID { get; set; }
 
-        public string wAgentCName { get; set; }
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
 
         public string wAgentCode { get; set; }
 
@@ -16,7 +24,16 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCodeInRoll { get; set; }
 
-        public string wAgentEName { get; set; }
+        private string __wAgentEName;
+        public string wAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentEName);
+            }
+            set {
+                __wAgentEName = value;
+            }
+        }
+
 
         public string wAgentLine { get; set; }
 
