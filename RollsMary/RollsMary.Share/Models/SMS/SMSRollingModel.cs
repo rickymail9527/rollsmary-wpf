@@ -1,9 +1,9 @@
-﻿using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -51,8 +51,28 @@ namespace RollsMary.Share.Models.SMS {
         public string wLeaveRemark { get; set; }
         public string wCageCName { get; set; }
         public string wAgentCode { get; set; }
-        public string wAgentCName { get; set; }
-        public string wAgentEName { get; set; }
+
+
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName, true);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
+
+
+        private string __wAgentEName;
+        public string wAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentEName, true);
+            }
+            set {
+                __wAgentEName = value;
+            }
+        }
         public string wAgentNo { get; set; }
         public string wUpLvlAgentCode { get; set; }
         public System.Nullable<decimal> wCapital { get; set; }

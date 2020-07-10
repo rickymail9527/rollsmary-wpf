@@ -5,7 +5,16 @@
 
         public string wUsrId { get; set; }
 
-        public string wCName { get; set; }
+
+        private string __wCName;
+        public string wCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCName);
+            }
+            set {
+                __wCName = value;
+            }
+        }
 
         public string wDeptCode { get; set; }
 
