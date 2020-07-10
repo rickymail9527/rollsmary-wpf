@@ -204,12 +204,14 @@
             }
         }
 
+
+        private string __wFirstName;
         public string wFirstName {
             get {
                 return "*";
             }
             set {
-                wFirstName = value;
+                __wFirstName = value;
             }
         }
 

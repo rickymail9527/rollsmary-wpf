@@ -64,7 +64,15 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wIDNo { get; set; }
 
-        public string wNickName { get; set; }
+        private string __wNickName;
+        public string wNickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wNickName);
+            }
+            set {
+                __wNickName = value;
+            }
+        }
 
         public string wFeatureRemark { get; set; }
 
@@ -85,9 +93,6 @@ namespace RollsMary.Share.Models.SMS {
         public string wIDNationality { get; set; }
 
         public string wHavephoto { get; set; }
-
-
-
 
         private string __wCName;
         public string wCName {

@@ -203,9 +203,29 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wRemark { get; set; }
 
-        public string wAgentEName { get; set; }
 
-        public string wToAgentEName { get; set; }
+        private string __wAgentEName;
+
+        public string wAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentEName);
+            }
+            set {
+                __wAgentEName = value;
+            }
+        }
+
+
+        private string __wToAgentEName;
+
+        public string wToAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wToAgentEName);
+            }
+            set {
+                __wToAgentEName = value;
+            }
+        }
 
         public string wLocationName { get; set; }
 
