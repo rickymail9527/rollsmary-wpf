@@ -228,6 +228,7 @@ namespace CRM.Inventory.ViewModel {
                             this.LoadItemCallback(_rp);
                         } else {
                             Run_CloseCommand();
+                            base.Run_SaveCommand();
                         }
                     }
                 } catch (Exception e) {
@@ -235,8 +236,6 @@ namespace CRM.Inventory.ViewModel {
                 } finally {
                     IsBusy = false;
                 }
-
-                base.Run_SaveCommand();
             }
         }
 

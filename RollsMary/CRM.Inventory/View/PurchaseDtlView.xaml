@@ -258,7 +258,6 @@
                                                 Style="{StaticResource ButtonStyle_ListView_EditPopUp}"
                                                 CommandParameter="{Binding}"
                                                 Command="{Binding Value.EditItemSerialCommand, Source={StaticResource DataContextProxy}}"
-                                                IsEnabled="{Binding wIsDenyDel, Converter={Comparison}, ConverterParameter='Y'}"
                                                 Visibility="{Binding wIsSerialItem, Converter={ValueToVisibility}, ConverterParameter='Y'}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>

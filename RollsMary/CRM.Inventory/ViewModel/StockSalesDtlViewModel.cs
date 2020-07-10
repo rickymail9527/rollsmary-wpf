@@ -835,6 +835,7 @@ namespace CRM.Inventory.ViewModel {
                     PickupLotNoLst = null;
                 }
 
+                // BTM 如果換了戶口，應該要清空選擇的產品
                 if (value && StockSalesDtlLst?.Count(item => string.IsNullOrEmpty(item.wLotNo)) > 0) {
                     if (_oldValue) {
                         var _lst = StockSalesDtlLst.Select(item => (GetStockSalesDtlLstResult)RollsMary.Share.Utils.CloneObject(item)).ToArray();

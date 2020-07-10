@@ -1065,7 +1065,7 @@ namespace CRM.Inventory.ViewModel {
             ModelBase _param = new ModelBase() {
                 bRowID = result.wItemRid,
                 bData = PurchaseResult,
-                bActionType = ActionType.UPDATE,
+                bActionType = result.wIsDenyDel == "Y" ? ActionType.UPDATE : ActionType.NONE,
                 bFunctionCd = ViewModelCode.PURCHASEDTL
             };
             CreatePopup(typeof(PurchaseItemSerialLstView), string.Empty, _param, true, ActionType.UPDATE, true, false);
