@@ -1,8 +1,8 @@
-﻿using RollsMary.Share.Global;
+﻿using System;
+using System.Collections.Generic;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
 
 namespace RollsMary.Share.Models.SMS {
     public class SMSBirthdayReminderModel {
@@ -12,9 +12,27 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCode_Display { get; set; }
 
-        public string wAgentCName { get; set; }
 
-        public string wAgentNickName { get; set; }
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
+
+
+        private string __wAgentNickName;
+        public string wAgentNickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentNickName);
+            }
+            set {
+                __wAgentNickName = value;
+            }
+        }
 
         public string wAgentCNameStr {
             get {
@@ -24,9 +42,28 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wMDBOSSCodeIn { get; set; }
 
-        public string wMDBOSSCName { get; set; }
 
-        public string wMDBOSSNickName { get; set; }
+
+        private string __wMDBOSSCName;
+        public string wMDBOSSCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wMDBOSSCName);
+            }
+            set {
+                __wMDBOSSCName = value;
+            }
+        }
+
+
+        private string __wMDBOSSNickName;
+        public string wMDBOSSNickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wMDBOSSNickName);
+            }
+            set {
+                __wMDBOSSNickName = value;
+            }
+        }
 
         public string wMDBOSSCNameStr {
             get {

@@ -13,7 +13,16 @@
 
         public string wAgentCodeIn { get; set; }
 
-        public string wShareCName { get; set; }
+
+        private string __wShareCName;
+        public string wShareCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wShareCName);
+            }
+            set {
+                __wShareCName = value;
+            }
+        }
 
         public string wTelSMS { get; set; }
 
@@ -27,7 +36,16 @@
 
         public string wOperateAgent { get; set; }
 
-        public string wCustomerCName { get; set; }
+
+        private string __wCustomerCName;
+        public string wCustomerCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCustomerCName, true);
+            }
+            set {
+                __wCustomerCName = value;
+            }
+        }
         public string wRemark { get; set; }
 
         public string wIsNewOpen { get; set; }
