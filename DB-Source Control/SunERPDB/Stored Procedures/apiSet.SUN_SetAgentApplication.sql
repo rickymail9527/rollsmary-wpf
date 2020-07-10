@@ -395,7 +395,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		--END
 		IF ISNULL(@pAgARowID, 0) <= 0
 		BEGIN
-			SET @sIsCreator = 1
+			SET @sCreatedBy = @pAgAExecutedBy
 		END
 		
 		-- 更改數據會影響到： 跟進人 + 跟進組Leader
