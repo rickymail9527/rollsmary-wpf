@@ -29,7 +29,16 @@
 
         public string wAgentStaff { get; set; }
 
-        public string wBorrower { get; set; }
+         private string __wBorrower;
+
+        public string wBorrower {
+            get {
+                return Utils.GetSMSMaskClientName(__wBorrower);
+            }
+            set {
+                __wBorrower = value;
+            }
+        }
 
         public System.Nullable<System.DateTime> wOrgDate { get; set; }
 

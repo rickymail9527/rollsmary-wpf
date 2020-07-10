@@ -47,7 +47,17 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAuthByUsrId { get; set; }
 
-        public string wBorrower { get; set; }
+        private string __wBorrower;
+
+        public string wBorrower {
+            get {
+                return Utils.GetSMSMaskClientName(__wBorrower);
+            }
+            set {
+                __wBorrower = value;
+            }
+        }
+
 
         public string wBPlayAgentPortionStr { get; set; }
 
