@@ -73,6 +73,15 @@ namespace RollsMary.Share.Models.SMS {
         public DateTime wDate { get; set; }
 
         public string wDepositor { get; set; }
+        //private string __wDepositor = "";
+        //public string wDepositor {
+        //    get {
+        //        return Utils.GetSMSMaskClientName(__wDepositor);
+        //    }
+        //    set {
+        //        __wDepositor = value;
+        //    }
+        //}
 
         public Nullable<decimal> wGrpTotAmt_Cash { get; set; }
 

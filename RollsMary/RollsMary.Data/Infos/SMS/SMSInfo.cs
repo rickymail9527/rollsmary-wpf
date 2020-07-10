@@ -3741,7 +3741,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             wCName = s.wAgentCName,
                                             wGroupNo = s.wGroupNo,
                                             wAgentNo = s.wAgentNo,
-                                            wUseCode = s.wAgentCode + (s.wAgentLevel == 2 ? "" : (" " + s.wAgentCName))
+                                            wUseCode = s.wAgentCode + (s.wAgentLevel == 2 ? "" : (" " + Utils.GetSMSMaskClientName(s.wAgentCName)))
                                         }).ToList();
 
                                     //_trm.wAgentList = _SMSLineIOUOutstanding.Select(s => new Share.Models.SMS.AgentModel() {

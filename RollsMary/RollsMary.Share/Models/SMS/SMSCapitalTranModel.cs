@@ -24,6 +24,15 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCodeIn { get; set; }
 
+        //private string __wDepositor;
+        //public string wDepositor {
+        //    get {
+        //        return Utils.GetSMSMaskClientName(__wDepositor);
+        //    }
+        //    set {
+        //        __wDepositor = value;
+        //    }
+        //}
         public string wDepositor { get; set; }
 
         public string wRefNo { get; set; }

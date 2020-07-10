@@ -78,7 +78,16 @@ namespace RollsMary.Share.Models.SMS {
 
         public DateTime wCurDateTime { get; set; }
 
-        public string wDepositor { get; set; }
+        //public string wDepositor { get; set; }
+        private string __wDepositor = "";
+        public string wDepositor {
+            get {
+                return Utils.GetSMSMaskClientName(__wDepositor);
+            }
+            set {
+                __wDepositor = value;
+            }
+        }
 
         public string wRemark { get; set; }
 
