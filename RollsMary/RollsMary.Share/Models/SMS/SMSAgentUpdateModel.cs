@@ -5,10 +5,38 @@ namespace RollsMary.Share.Models.SMS {
     public class SMSAgentUpdateModel {
         public string wAgentCodeIn { get; set; }
         public string wAgentCode { get; set; }
-        public string wAgentCName { get; set; }
-        public string wAgentEName { get; set; }
-        public string wAgentAuthCName { get; set; }
-        public string wAgentAuthEName { get; set; }
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(wAgentCName);
+            }
+            set {
+                wAgentCName = value;
+            }
+        }
+        public string wAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(wAgentEName);
+            }
+            set {
+                wAgentEName = value;
+            }
+        }
+        public string wAgentAuthCName {
+            get {
+                return Utils.GetSMSMaskClientName(wAgentAuthCName);
+            }
+            set {
+                wAgentAuthCName = value;
+            }
+        }
+        public string wAgentAuthEName {
+            get {
+                return Utils.GetSMSMaskClientName(wAgentAuthEName);
+            }
+            set {
+                wAgentAuthEName = value;
+            }
+        }
         public string wType { get; set; }
         public string wChangedContent { get; set; }
         public string wCageCName { get; set; }
@@ -31,7 +59,14 @@ namespace RollsMary.Share.Models.SMS {
         public string wProvince { get; set; }
         public string wCity { get; set; }
         public string wCounty { get; set; }
-        public string wNickName { get; set; }
+        public string wNickName {
+            get {
+                return Utils.GetSMSMaskClientName(wNickName);
+            }
+            set {
+                wNickName = value;
+            }
+        }
         public string wAgentPhoto { get; set; }
         public string wMDBossPhoto { get; set; }
         public string wEmail { get; set; }
