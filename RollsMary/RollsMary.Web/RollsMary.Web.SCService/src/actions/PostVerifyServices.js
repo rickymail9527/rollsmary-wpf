@@ -22,6 +22,7 @@ export function PostVerify(params) {
   const encryptedOTP = encrypt.encrypt(params.wOneTimePassword);
 
   const url = apisc_root + "/apiSC/v1/SetVerifyAllPassV2/";
+  const urlV2 = apisc_root + "/apiSC/v2/SetVerifyAllPassV2/";
   let jsonBody;
 
   jsonBody = {
@@ -47,7 +48,7 @@ export function PostVerify(params) {
   // console.log(config)
 
   return callApi(
-    url,
+    params.version = "V2" ? urlV2 : url,
     config,
     postVerifyDataRequest(params),
     postVerifyDataSuccess,
