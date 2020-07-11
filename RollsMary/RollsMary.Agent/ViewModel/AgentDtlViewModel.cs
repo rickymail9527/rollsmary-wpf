@@ -6028,8 +6028,8 @@ namespace RollsMary.Agent.ViewModel {
                             Type = Lang.txtBasicInfo,
                             ObjectName = Lang.txtCRMSMS + "(" + _orgItemCRM.wTemplateTypeName + ")",
                             Action = "EDIT",
-                            OldVaue = _orgItemCRM.wStatus == "A" ? Lang.txtUnChecked : Lang.txtChecked,
-                            NewValue = _orgItemCRM.wStatus == "A" ? Lang.txtChecked : Lang.txtUnChecked,
+                            OldVaue = _recCRM.wStatus == "A" ? Lang.txtUnChecked : Lang.txtChecked,
+                            NewValue = _recCRM.wStatus == "A" ? Lang.txtChecked : Lang.txtUnChecked,
                             OrderNum = _orderNumSMS,
                         });
                     }
