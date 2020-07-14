@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -1748,6 +1748,7 @@
     <Compile Include="ResponseModels\Settlement\GetEasyBetMthEndInfoRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranMthForOpenTranRequestRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranComplex_HKDRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetWynnPointByAgentRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetProcessAgentWynnPointSpecialSetRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleInstantV3Rp.cs" />

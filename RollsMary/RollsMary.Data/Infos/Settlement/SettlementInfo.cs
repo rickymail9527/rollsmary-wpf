@@ -15,6 +15,7 @@ namespace RollsMary.Data.Infos.Settlement {
         private readonly string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private readonly string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private readonly string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
+        private readonly string connectionString_sunerp_rpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
 
         #region SettleItemLst
         public List<GetChipResult> GetChip(GetChipRt pRt, ref string pMsg) {
@@ -95,7 +96,7 @@ namespace RollsMary.Data.Infos.Settlement {
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetSettleItemSetResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _rtnList = _dc.SetSettleItemSet(pXML, pRt.pCompNo, pRt.pLineGrp, pRt.pUpdBy, ref pRtnRecRID, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                    _rtnList = _dc.SetSettleItemSet(pXML, pRt.pCompNo, pRt.pLineGrp, pRt.pUpdBy, ref pRtnRecRID, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, pRt.pSpecificCommissionApplicationRID, ref pErrCode, ref pMsg).ToList();
 
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -107,6 +108,22 @@ namespace RollsMary.Data.Infos.Settlement {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult> GetSpecificCommissionApplicationAgentAndAgentFollowDetail(GetSpecificCommissionApplicationAgentAndAgentFollowDetailRt pRt, ref string pMsg) {
+            List<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult> _rtnList;
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString_sunerp_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSpecificCommissionApplicationAgentAndAgentFollowDetail(pRt.pAppRID).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
         }
 
         public List<GetAgentByCodeResult> GetAgentByCode(GetAgentByCodeRt pRt, ref string pMsg) {
@@ -2318,7 +2335,7 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.SetSettleItemSet_Special(pRt.pLocationGrp, pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pChipCode, pRt.pPlayType, pRt.pUpdBy, pRt.pUpdDt);
+                    _dc.SetSettleItemSet_Special(pRt.pLocationGrp, pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pChipCode, pRt.pPlayType, pRt.pUpdBy, pRt.pUpdDt, pRt.pSpecificCommissionApplicationRID);
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {

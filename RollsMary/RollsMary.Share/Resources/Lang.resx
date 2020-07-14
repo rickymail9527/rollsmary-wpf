@@ -34222,9 +34222,6 @@
   <data name="txtVietnam_Contribution" xml:space="preserve">
     <value>越南皇冠</value>
   </data>
-  <data name="txtAustralia" xml:space="preserve">
-    <value>澳洲</value>
-  </data>
   <data name="txtCreditCapital" xml:space="preserve">
     <value>公U</value>
   </data>
@@ -34339,7 +34336,16 @@
   <data name="txtContribution_Winloss" xml:space="preserve">
     <value>上下數</value>
   </data>
-	<data name="txtCreditApplicationWrongEndDate" xml:space="preserve">
+  <data name="txtCreditApplicationWrongEndDate" xml:space="preserve">
     <value>新結束日期不能前於舊結束日期，請取消申請</value>
+  </data>
+  <data name="txtReasonTitle" xml:space="preserve">
+    <value>原因：</value>
+  </data>
+  <data name="txtSettleItemSetLstTeamMemberDisplayFormat" xml:space="preserve">
+    <value>{0}-{1}-{2}</value>
+  </data>
+  <data name="txtTeamLeaderTitle" xml:space="preserve">
+    <value>主管</value>
   </data>
 </root>

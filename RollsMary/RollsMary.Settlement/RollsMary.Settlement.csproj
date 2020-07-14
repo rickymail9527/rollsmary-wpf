@@ -86,6 +86,7 @@
     <Compile Include="Model\GetIOUPenaltySetListResult.cs" />
     <Compile Include="Model\Messages\LstViewErrorMessage.cs" />
     <Compile Include="Model\SettleCommRateLstV3.cs" />
+    <Compile Include="Model\SettleItemSetFilterModel.cs" />
     <Compile Include="Model\SettlementCurrList.cs" />
     <Compile Include="Model\SettleCommRateLst.cs" />
     <Compile Include="Model\CommissionSummary.cs" />
@@ -791,6 +792,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSpecialIOUTran_ByRefNoTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetWynnPointByAgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -859,18 +863,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService112.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService113.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService114.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService2.xsd">

@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -55533,6 +55533,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 原因：.
+        /// </summary>
+        public static string txtReasonTitle {
+            get {
+                return ResourceManager.GetString("txtReasonTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 編碼.
         /// </summary>
         public static string txtRecCode {
@@ -60025,6 +60034,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0}-{1}-{2}.
+        /// </summary>
+        public static string txtSettleItemSetLstTeamMemberDisplayFormat {
+            get {
+                return ResourceManager.GetString("txtSettleItemSetLstTeamMemberDisplayFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 月結其他設定記錄.
         /// </summary>
         public static string txtSettleItemSetOtherLst {
@@ -63819,6 +63837,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTeamAgentDistribute {
             get {
                 return ResourceManager.GetString("txtTeamAgentDistribute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 主管.
+        /// </summary>
+        public static string txtTeamLeaderTitle {
+            get {
+                return ResourceManager.GetString("txtTeamLeaderTitle", resourceCulture);
             }
         }
         
