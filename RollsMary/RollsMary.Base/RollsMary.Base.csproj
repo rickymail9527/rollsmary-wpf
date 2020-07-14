@@ -207,6 +207,7 @@
     <Compile Include="Model\PreferenceProfileModel.cs" />
     <Compile Include="Model\PreferenceTranModel.cs" />
     <Compile Include="Model\CRMBarAgent.cs" />
+    <Compile Include="Model\SettleItemSetFilterModel.cs" />
     <Compile Include="SystemClass\WindowsFormsHostEx.cs" />
     <Compile Include="Helpers\BindingEvaluator.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
@@ -517,7 +518,7 @@
     </Compile>
     <Compile Include="View\Popup\PopupCRMPreferenceProfileSettingView.xaml.cs">
       <DependentUpon>PopupCRMPreferenceProfileSettingView.xaml</DependentUpon>
-	  </Compile>
+    </Compile>
     <Compile Include="View\Popup\PopupMessageQRCodeItemView.xaml.cs">
       <DependentUpon>PopupMessageQRCodeItemView.xaml</DependentUpon>
     </Compile>

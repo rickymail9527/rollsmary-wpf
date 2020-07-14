@@ -1,4 +1,4 @@
-﻿namespace RollsMary.Settlement.Model {
+﻿namespace RollsMary.Base.Model {
     public class SettleItemSetFilterModel {
         public long? SpecificCommissionApplicationRID { get; set; }
     }

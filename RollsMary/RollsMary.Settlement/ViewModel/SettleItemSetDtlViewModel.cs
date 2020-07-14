@@ -1,7 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Settlement.Model;
 using RollsMary.Settlement.Service;
 using RollsMary.Settlement.SettlementService;
 using RollsMary.Share.Global.Constants;
