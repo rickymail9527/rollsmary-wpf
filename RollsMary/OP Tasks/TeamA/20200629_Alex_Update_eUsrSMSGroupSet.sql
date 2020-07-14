@@ -72,7 +72,7 @@ SELECT
 cusgs.wAgentCodeIn,
 cusgs.wCustomerRid,
 cusgs.wOutputType,
-cusgs.wStatus,
+CASE WHEN cusgs.wOutputType = 'APP_UO' THEN 'A' else cusgs.wStatus END AS wStatus,
 cusgs.wUpdBy,
 dbo.fnUTC8Now(),
 'I'

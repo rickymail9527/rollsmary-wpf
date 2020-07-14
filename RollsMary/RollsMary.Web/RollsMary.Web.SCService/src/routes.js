@@ -10,6 +10,14 @@ const routes = [
       loading: Loading
     })
   },
+  {
+    path: "/AUTHV2",
+    name: "AUTHV2",
+    component: Loadable({
+      loader: () => import("./containers/Authorization/AuthRoutesContainersV2"),
+      loading: Loading
+    })
+  },
 
   {
     path: "/AUTH_FIVR_OTP",

@@ -1106,6 +1106,7 @@
     <Compile Include="Models\SCMv2APIRespModel.cs" />
     <Compile Include="Models\SetProcessCustExternalRollModel.cs" />
     <Compile Include="Models\SetRequestModel.cs" />
+    <Compile Include="Models\SettleItemSetLstV2ExParamModel.cs" />
     <Compile Include="Models\SetTransferCentreSMSModel.cs" />
     <Compile Include="Models\SMSResultModel.cs" />
     <Compile Include="Models\CompShiftModel.cs" />
@@ -1965,6 +1966,16 @@
     <Resource Include="Resources\Images\btn_cancel.png" />
     <Resource Include="Resources\Images\btn_complete.png" />
     <Resource Include="Resources\Images\btn_process.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white%402x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white%403x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black%402x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black%403x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
