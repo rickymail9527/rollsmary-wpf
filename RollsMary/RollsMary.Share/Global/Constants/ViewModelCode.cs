@@ -378,6 +378,8 @@
         public const string CREDITCONTROLV3FOLLOWERMANAGEMENT = "CREDITCONTROLV3FOLLOWERMANAGEMENT";
         public const string AGENTPROFILE_CREDITCONTROL = "AGENTPROFILE_CREDITCONTROL";
 
+        public const string SUNERP_CREDITIOUEXCLUDE = "SUNERP_CREDITIOUEXCLUDE";
+
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
 
@@ -583,6 +585,7 @@
         public const string APIAUTHTRANENQUIRY = "APIAUTHTRANENQUIRY";
         //Settlement
         public const string SETTLEITEMSETLST = "SETTLEITEMSETLST";
+        public const string SUNERP_SETTLEITEMSETLSTV2 = "SUNERP_SETTLEITEMSETLSTV2";
         public const string SETTLEITEMSETDTL = "SETTLEITEMSETDTL";
         public const string SETTLEITEMDRINKSETLST = "SETTLEITEMDRINKSETLST";
         public const string SETTLEITEMDRINKSETDTL = "SETTLEITEMDRINKSETDTL";

@@ -419,6 +419,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private char __isBPlayCompany = 'Y';
+        public char IsBPlayCompany {
+            get { return __isBPlayCompany; }
+            set {
+                Set(() => IsBPlayCompany, ref __isBPlayCompany, value);
+            }
+        }
+
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Run_Base_Command(CommandLst.SearchCommand);
@@ -486,6 +494,10 @@ namespace RollsMary.Rolling.ViewModel {
             try {
                 string _pStatus = string.Join(",", _spvm.UcList1VM.ItemList.Where(q => q.IsSelected == true).Select(s => s.Key.ToString()).ToArray());
                 AccessToAgentSummaryUUID = "";
+
+                if (!new List<int>(Share.Global.Func.Get_ValueSource("BPLAYCOMPANY", false).Select(s => int.Parse(s.Key))).Contains(LoginInfo.wCompNo)) {
+                    IsBPlayCompany = 'N';
+                }
 
                 GetPitRequestListRt _rt = new GetPitRequestListRt() {
                     pCompNo = LoginInfo.wCompNo,
@@ -556,7 +568,7 @@ namespace RollsMary.Rolling.ViewModel {
                                                           item.UUID,
                                                           //item.ToAgentCodeIn,
                                                           //item.ToAgentCodeInDisplay
-                                                          item.SourceType,
+                                                          item.SourceType
                                                       } into x
                                                       select new PitTicketItemModel_Normal {
                                                           TicketNumber = x.Key.TicketNumber,
@@ -629,6 +641,10 @@ namespace RollsMary.Rolling.ViewModel {
                         }
 
                         if (GetPitRequestLst_WorkStart.Count() > 0) {
+                            if (IsBPlayCompany == 'N') {
+                                GetPitRequestLst_WorkStart.ForEach(q => q.IsBPlayCompany = IsBPlayCompany);
+                                GetPitRequestLst_WorkStart = GetPitRequestLst_WorkStart.Where(q => q.TickType == "A").ToList();
+                            }
                             var _ticketQuery_WorkStart = from item in GetPitRequestLst_WorkStart
                                                          group item by new {
                                                              item.TicketNumber,
@@ -658,7 +674,7 @@ namespace RollsMary.Rolling.ViewModel {
                                                              //item.RollingCard,
                                                              //item.OperateRemark,
                                                              item.UpdBy,
-                                                             item.UUID
+                                                             item.UUID,
                                                              //item.RecStatus,
                                                              //item.RowID,
                                                              //item.IsAccessAgentSummary,
@@ -1374,7 +1390,7 @@ namespace RollsMary.Rolling.ViewModel {
                 };
                 if (pitReqData.TranType == "TRANSFER") {
                     var _transferList = new List<TransferTypeModel>();
-                    var _otherTranfer = GetPitRequestLst_Normal.Where(q => q.UUID == pitReqData.UUID && q.TranType == "TRANSFER" && q.RowID != pitReqData.RowID).ToList();
+                    var _otherTranfer = GetPitRequestLst_Normal.Where(q => q.UUID == pitReqData.UUID && q.TranType == "TRANSFER" && q.RowID != pitReqData.RowID && q.CurrCode == pitReqData.CurrCode && q.RecStatus == pitReqData.RecStatus).ToList();
 
                     if (_otherTranfer.Count() > 0) {
                         foreach (var item in _otherTranfer) {
@@ -1524,7 +1540,7 @@ namespace RollsMary.Rolling.ViewModel {
             List<SetPitRequestCageActionResult> _sameUUIDListRID = new List<SetPitRequestCageActionResult>();
 
             if (_requestData.TranType != "CHECKIN" && _requestData.TranType != "ADDCAPITAL") {
-                List<GetPitRequestListResult> _sameUUIDList = GetPitRequestLst_Normal.Where(q => q.UUID == _requestData.UUID && q.RowID != _requestData.RowID && q.TranType != "PAYCOMM").ToList();
+                List<GetPitRequestListResult> _sameUUIDList = GetPitRequestLst_Normal.Where(q => q.UUID == _requestData.UUID && q.RowID != _requestData.RowID && q.TranType != "PAYCOMM" && q.RecStatus == _requestData.RecStatus).ToList();
                 if (_sameUUIDList?.Count() > 0) {
                     foreach (var item in _sameUUIDList) {
                         _sameUUIDListRID.Add(new SetPitRequestCageActionResult { RowID = item.RowID });

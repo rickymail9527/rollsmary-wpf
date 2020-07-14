@@ -25,10 +25,13 @@ CREATE PROCEDURE [spa].[SetProcessOperateCustWinDoubleSMS](
 					  <Record wTableName="mCurrencyPeriod" wKey="USD" wValueFirst="7.800000" />
 					  <Record wTableName="mCurrencyPeriod" wKey="VND" wValueFirst="0.000325" />
 					  <Record wTableName="mSysTable" wKey="OPERATE_CUST_WIN_DOUBLE_SMS_GROUPID" wValueFirst="=bw56E" />
+					  <Record wTableName="mSysTable" wKey="SMS_SUNPEOPLE_OPSMAN_TOKEN" wValueFirst="007f6c988553e05a49e129099e969a90" />
 					  <Record wTableName="mSysTable" wKey="SMS_SUNPEOPLE_OPSMAN_URL" wValueFirst="http://api.ops-man.com/api/rtm/message" />
 					</DataSet>'
 
 		EXEC [spa].[SetProcessOperateCustWinDoubleSMS] 'YTA100343', @sXML, @sErrCode OUTPUT, @sErrMsg OUTPUT
+
+		--2020-07-03 修改OPSMAN SUNPEOPLE的Token到mSysTable,因為uat和Live不同
 	*/
 	@pRefNo			VARCHAR(20),
 	@pXML		    XML,
@@ -46,6 +49,7 @@ BEGIN
 			@sAPILogErrMsg				NVARCHAR(2000) ,
 			@sAPILogRtnCode				INT ,
 			@sURL						NVARCHAR(3000),
+			@sToken						NVARCHAR(3000),
 			@sGroupId					NVARCHAR(3000),
 			@sNewLine					CHAR(2) = CHAR(13) + CHAR(10),
 			@sAgentMessage				NVARCHAR(MAX) = '',
@@ -120,6 +124,11 @@ BEGIN
 			WHERE ds.wTableName = 'mSysTable' AND
 				  ds.wKey = 'SMS_SUNPEOPLE_OPSMAN_URL'
 
+			SELECT @sToken = ds.wValueFirst
+			FROM #sDataSet_SetProcessOperateCustWinDoubleSMS ds
+			WHERE ds.wTableName = 'mSysTable' AND
+				  ds.wKey = 'SMS_SUNPEOPLE_OPSMAN_TOKEN'
+
 			SELECT @sGroupId = ds.wValueFirst
 			FROM #sDataSet_SetProcessOperateCustWinDoubleSMS ds
 			WHERE ds.wTableName = 'mSysTable' AND
@@ -184,9 +193,9 @@ BEGIN
 				GROUP BY eotd.wAgentCodeIn, al.wAgentCode_Display, al.wAgentCName, eotd.wIntroducer, ali.wAgentCode_Display, ali.wAgentCName
 			),cteAgentMessage AS(
 				SELECT ROW_NUMBER() OVER(ORDER BY cotd.wAgentCode_Display, cotd.wAgentCName, cotd.wIntroducer_AgentCode_Display, cotd.wIntroducer_AgentCName) AS wRowNum,
-					   CONCAT(N'戶口：', cotd.wAgentCode_Display, ' ', cotd.wAgentCName, '\n',
-					          N'來貨戶口：', cotd.wIntroducer_AgentCode_Display, ' ', cotd.wIntroducer_AgentCName, '\n',
-							  N'成數：提交', IIF(cotd.wMinMutiplyPercentage = cotd.wMaxMutiplyPercentage,[dbo].[FormatNumber](cotd.wMinMutiplyPercentage,4,0),CONCAT([dbo].[FormatNumber](cotd.wMinMutiplyPercentage,4,0),'-',[dbo].[FormatNumber](cotd.wMaxMutiplyPercentage,4,0))), '%/', IIF(cotd.wMinCommRate = cotd.wMaxCommRate, [dbo].[FormatNumber](cotd.wMinCommRate,4,0), CONCAT([dbo].[FormatNumber](cotd.wMinCommRate,4,0),'-',[dbo].[FormatNumber](cotd.wMaxCommRate,4,0))), '\n\n'
+					   CONCAT(N'戶口：', cotd.wAgentCode_Display, ' ', cotd.wAgentCName, @sNewLine,
+					          N'來貨戶口：', cotd.wIntroducer_AgentCode_Display, ' ', cotd.wIntroducer_AgentCName, @sNewLine,
+							  N'成數：提交', IIF(cotd.wMinMutiplyPercentage = cotd.wMaxMutiplyPercentage,[dbo].[FormatNumber](cotd.wMinMutiplyPercentage,4,0),CONCAT([dbo].[FormatNumber](cotd.wMinMutiplyPercentage,4,0),'-',[dbo].[FormatNumber](cotd.wMaxMutiplyPercentage,4,0))), '%/', IIF(cotd.wMinCommRate = cotd.wMaxCommRate, [dbo].[FormatNumber](cotd.wMinCommRate,4,0), CONCAT([dbo].[FormatNumber](cotd.wMinCommRate,4,0),'-',[dbo].[FormatNumber](cotd.wMaxCommRate,4,0))), @sNewLine, @sNewLine
 						      ) AS wAgentMessage
 				FROM cteOperateTranDtl cotd
 			)
@@ -214,14 +223,14 @@ BEGIN
 			--上下數 + 佣金 > 本金的2倍才發送
 			IF @sRealWinLossHKD_10K > 0 AND @sMinOrgCapitalHKD_10K > 0 AND (@sRealWinLossHKD_10K > @sMinOrgCapitalHKD_10K * 2)
 			BEGIN
-				SET @sContent = CONCAT(N'[【客上2倍以上訊息】](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)', '\n', 
-									   N'客人：',@sCustCName,'\n',
+				SET @sContent = CONCAT(N'[【客上2倍以上訊息】](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)', @sNewLine, 
+									   N'客人：',@sCustCName,@sNewLine,
 									   @sAgentMessage, --戶口信息、來貨人、成數
-									   N'本金：[',IIF(@sMinOrgCapitalHKD_10K = @sMaxOrgCapitalHKD_10K,[dbo].[FormatNumber](@sMinOrgCapitalHKD_10K,0,0),CONCAT([dbo].[FormatNumber](@sMinOrgCapitalHKD_10K,0,0),'-',[dbo].[FormatNumber](@sMaxOrgCapitalHKD_10K,0,0))),N'萬](css://text?sp_text_color=#000000&sp_text_style=bold)HKD','\n',
-									   N'總轉碼數：[',[dbo].[FormatNumber](@sRollingHKD_10K,0,0),N'萬](css://text?sp_text_color=#000000&sp_text_style=bold)HKD','\n',
-									   N'總上下數：[客上',[dbo].[FormatNumber](@sWinLossHKD_10K,0,0),N'萬](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)HKD','\n',
-									   N'總上下數(包含佣金)：[客上',[dbo].[FormatNumber](@sRealWinLossHKD_10K,0,0),N'萬](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)HKD','\n\n',
-									   N'發送時間：',FORMAT(@sNow,'yyyy-MM-dd hh:mm'),'\n'
+									   N'本金：[',IIF(@sMinOrgCapitalHKD_10K = @sMaxOrgCapitalHKD_10K,[dbo].[FormatNumber](@sMinOrgCapitalHKD_10K,0,0),CONCAT([dbo].[FormatNumber](@sMinOrgCapitalHKD_10K,0,0),'-',[dbo].[FormatNumber](@sMaxOrgCapitalHKD_10K,0,0))),N'萬](css://text?sp_text_color=#000000&sp_text_style=bold)HKD',@sNewLine,
+									   N'總轉碼數：[',[dbo].[FormatNumber](@sRollingHKD_10K,0,0),N'萬](css://text?sp_text_color=#000000&sp_text_style=bold)HKD',@sNewLine,
+									   N'總上下數：[客上',[dbo].[FormatNumber](@sWinLossHKD_10K,0,0),N'萬](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)HKD',@sNewLine,
+									   N'總上下數(包含佣金)：[客上',[dbo].[FormatNumber](@sRealWinLossHKD_10K,0,0),N'萬](css://text?sp_text_color=#DF0E0D&sp_text_style=bold)HKD',@sNewLine,@sNewLine,
+									   N'發送時間：',CONVERT(VARCHAR(16),@sNow,20),@sNewLine
 									   )
 
 				--SET @sPostData = CONCAT(N'{"names":"",',@sNewLine,
@@ -231,9 +240,9 @@ BEGIN
 				--						N'"group_id":'
 				--						);
 
-				SET @sPostData = CONCAT('text=',@sContent,'&group_id=',@sGroupId,'&token=3c965f6dc63b54041a5b0ae10e193a87')
+				SET @sPostData = CONCAT('text=',@sContent,'&group_id=',@sGroupId,'&token=', @sToken)
 			
-				IF (ISNULL(@sURL,'') <> '' AND ISNULL(@sGroupId, '') <> '')
+				IF (ISNULL(@sURL,'') <> '' AND ISNULL(@sGroupId, '') <> '' AND ISNULL(@sToken, '') <> '')
 				BEGIN                                           
 					EXEC [spa].[WriteApiLog] @pCompNo = @sMainCompNo, @pApiName = N'OperateCustWinDoubleSMSToOpsMan', @pQueryStr = @sURL, @pPostData = @sPostData, @pTranType = 'O', @pSrc = 'MARY', @pResponse = N'', @pFailCnt = 0, @pReferRID = 0, @pStatus = 'O', @pActionDt = NULL, @pType = 'SYNC', @pRtnCode = @sAPILogRtnCode OUTPUT, @pErrMsg = @sAPILogErrMsg OUTPUT;
 				END;

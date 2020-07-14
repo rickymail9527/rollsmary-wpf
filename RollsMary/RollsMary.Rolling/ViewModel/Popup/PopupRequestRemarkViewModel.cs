@@ -116,6 +116,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pActionType == "REJECTREQUEST") {
+                _rt.pResponseRemark = Remark;
                 Save_Data(_rt);
                 base.Run_SaveCommand();
             }

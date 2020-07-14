@@ -127,7 +127,7 @@ namespace RollsMary.Agent.ViewModel {
         //private bool _IsCheckIDNo = false;
         //public bool IsCheckIDNo { get { return _IsCheckIDNo; } set { Set(() => IsCheckIDNo, ref _IsCheckIDNo, value); } }
 
-        private string _BlackListIDNo;
+        private string _BlackListIDNo = "";
         public string BlackListIDNo {
             get {
                 return _BlackListIDNo;

@@ -6748,6 +6748,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未指定客人.
+        /// </summary>
+        public static string global_msgNotSpecifiyCust {
+            get {
+                return ResourceManager.GetString("global_msgNotSpecifiyCust", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 營運結算已刪除.
         /// </summary>
         public static string global_msgOperateSettleDeleted {
@@ -14290,7 +14299,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 請輸入客人或貨幣.
+        ///   Looks up a localized string similar to 請輸入貨幣.
         /// </summary>
         public static string msgImputCustAndCurr {
             get {
@@ -74357,6 +74366,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 喜好調查表V2.
+        /// </summary>
+        public static string typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE {
+            get {
+                return ResourceManager.GetString("typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 票務管理.
         /// </summary>
         public static string typeCRMBOOKING_Core {
@@ -83636,6 +83654,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 豁免借貸單.
+        /// </summary>
+        public static string typeSUNERP_CREDITIOUEXCLUDE_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_CREDITIOUEXCLUDE_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 點餐設定.
         /// </summary>
         public static string typeSUNERP_FoodCategorySetting_Core {
@@ -83733,7 +83760,7 @@ namespace RollsMary.Share.Resources {
                 return ResourceManager.GetString("typeSUNERP_PREFERENCESETTING_CORE", resourceCulture);
             }
         }
-        
+
         /// <summary>
         ///   Looks up a localized string similar to 單場單次管理.
         /// </summary>
@@ -83839,6 +83866,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_SEARCHPANELCONFIG_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_SEARCHPANELCONFIG_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 佣金設定表V2.
+        /// </summary>
+        public static string typeSUNERP_SETTLEITEMSETLSTV2_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_SETTLEITEMSETLSTV2_Core", resourceCulture);
             }
         }
         

@@ -5855,7 +5855,13 @@ namespace RollsMary.Agent.AgentService {
         private RollsMary.Share.Models.BlackListImportDataModel[] pBlackListImportDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pClearDataMaxDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool pIsPreviewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pTotalClearDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pUpdByField;
@@ -5884,6 +5890,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pClearDataMaxDateTime {
+            get {
+                return this.pClearDataMaxDateTimeField;
+            }
+            set {
+                if ((this.pClearDataMaxDateTimeField.Equals(value) != true)) {
+                    this.pClearDataMaxDateTimeField = value;
+                    this.RaisePropertyChanged("pClearDataMaxDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool pIsPreview {
             get {
                 return this.pIsPreviewField;
@@ -5892,6 +5911,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.pIsPreviewField.Equals(value) != true)) {
                     this.pIsPreviewField = value;
                     this.RaisePropertyChanged("pIsPreview");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pTotalClearData {
+            get {
+                return this.pTotalClearDataField;
+            }
+            set {
+                if ((this.pTotalClearDataField.Equals(value) != true)) {
+                    this.pTotalClearDataField = value;
+                    this.RaisePropertyChanged("pTotalClearData");
                 }
             }
         }

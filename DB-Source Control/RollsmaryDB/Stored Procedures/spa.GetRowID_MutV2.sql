@@ -6,6 +6,7 @@ CREATE PROCEDURE [spa].[GetRowID_MutV2] (
 /*
  Remark:超過一定數量的Record 直接Next 將會很慢, V2改為超過1000的用SESTART
  2019-07-03 [spa].[GetRowID_Mut]改爲跟[spa].[GetRowID_MutV2] 一樣
+ 2020-07-07_16:24:06 改爲超過1000就用Reset  For turn OP#29498
 */
 	@pCompNo		INT,
     @pTableName		VARCHAR(50),
@@ -47,7 +48,7 @@ BEGIN
 		SET @sDynamicSql = CONCAT('select @sNextValue = next value for ', @sSeqName);
    		EXEC sp_executesql @sDynamicSql, N'@sNextValue bigint output', @sNextValue OUTPUT;
 	END 
-	ELSE IF @pRecNum < 100000 BEGIN
+	ELSE IF @pRecNum < 1000 BEGIN
 		DECLARE @sJoinTable NVARCHAR(1000)= 
 		';with n as (
 		  select 1 as n
@@ -73,7 +74,7 @@ BEGIN
 		SET @sDynamicSql = CONCAT('select @sNextValue = next value for ', @sSeqName);
    		EXEC sp_executesql @sDynamicSql, N'@sNextValue bigint output', @sNextValue OUTPUT;
 	END 
-	ELSE BEGIN --超過10萬Record 直接Next 將會很慢, 所以用SESTART
+	ELSE BEGIN --超過1千Record 直接Next 將會很慢, 所以用SESTART
 		SET @sDynamicSql = CONCAT('select @sNextValue = next value for ', @sSeqName);
    		EXEC sp_executesql @sDynamicSql, N'@sNextValue bigint output', @sNextValue OUTPUT;
 
@@ -87,4 +88,3 @@ BEGIN
 	
 	SET @pReturnRID = CONCAT(@sCompNo, FORMAT(@sNextValue, '0000000000'));
 END
-GO
