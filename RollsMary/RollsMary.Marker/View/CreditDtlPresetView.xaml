@@ -210,6 +210,23 @@
                                 </AdornerDecorator>
                             </StackPanel>
                         </Border>
+
+                        <Border
+                            Width="auto"
+                            Margin="10,0,0,0"
+                            BorderBrush="LightBlue"
+                            BorderThickness="1"
+                            DockPanel.Dock="Right"
+                            Visibility="{Binding IsAppDeptRemarkShow,Converter={StaticResource BoolToVisibilityConverter}}">
+                            <DockPanel Margin="5,0,5,5">
+                                <TextBlock
+                                        DockPanel.Dock="Top"
+                                        Style="{StaticResource LabelStyle}"
+                                        TextAlignment="Left"
+                                        Text="{x:Static lang:Lang.txtAgentApplicationDeptRemark}" />
+                                <TextBox Text="{Binding AppDeptRemark}" MinWidth="300" VerticalContentAlignment="Top" />
+                            </DockPanel>
+                        </Border>
                     </StackPanel>
                 </DockPanel>
             </ScrollViewer>

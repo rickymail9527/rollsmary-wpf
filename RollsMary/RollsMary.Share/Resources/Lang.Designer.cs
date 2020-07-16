@@ -19978,6 +19978,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 部門備註.
+        /// </summary>
+        public static string txtAgentApplicationDeptRemark {
+            get {
+                return ResourceManager.GetString("txtAgentApplicationDeptRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 評估及意見.
         /// </summary>
         public static string txtAgentAssess {
@@ -83787,7 +83796,7 @@ namespace RollsMary.Share.Resources {
                 return ResourceManager.GetString("typeSUNERP_PREFERENCESETTING_CORE", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to 單場單次管理.
         /// </summary>

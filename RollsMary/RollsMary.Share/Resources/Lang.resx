@@ -33638,10 +33638,10 @@
   <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
-	<data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
+  <data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
-	<data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
+  <data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
     <value>相關戶口</value>
   </data>
   <data name="typeSUNERP_PREFERENCESCENE_CORE" xml:space="preserve">
@@ -34359,5 +34359,8 @@
   </data>
   <data name="txtTeamLeaderTitle" xml:space="preserve">
     <value>主管</value>
+  </data>
+  <data name="txtAgentApplicationDeptRemark" xml:space="preserve">
+    <value>部門備註</value>
   </data>
 </root>

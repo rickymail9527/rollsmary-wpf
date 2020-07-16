@@ -2,7 +2,6 @@
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Settlement.Model;
 using RollsMary.Settlement.Service;
 using RollsMary.Settlement.SettlementService;
 using RollsMary.Settlement.View;
@@ -413,6 +412,9 @@ namespace RollsMary.Settlement.ViewModel {
         public string AppliedReason { get { return __appliedReason; } set { Set(() => AppliedReason, ref __appliedReason, value); } }
         private string __agentFollowMembers;
         public string AgentFollowers { get { return __agentFollowMembers; } set { Set(() => AgentFollowers, ref __agentFollowMembers, value); } }
+        private bool __isApplicationDtlShow;
+        public bool IsApplicationDtlShow { get { return __isApplicationDtlShow; } set { Set(() => IsApplicationDtlShow, ref __isApplicationDtlShow, value); } }
+
         #endregion
 
         #region ICommand
