@@ -612,13 +612,13 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 						WHERE RowID = @pAgARowID
 					END
 				END
-				ELSE IF @pAgARecStatus IN ('F', 'M')
+				ELSE IF @pAgARecStatus IN ('F')
 				BEGIN
 					UPDATE [dbo].[AgentApplication] 
 					SET [RecStatus] = @pAgARecStatus, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, DeptDt = @sNow, DeptBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 					WHERE RowID = @pAgARowID
 				END
-				ELSE IF @pAgARecStatus = 'T'
+				ELSE IF @pAgARecStatus IN ('M', 'T')
 				BEGIN
 					UPDATE [dbo].[AgentApplication] 
 					SET [RecStatus] = @pAgARecStatus, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, DeptRemark = ISNULL(@pAgADeptRemark, DeptRemark), DeptDt = @sNow, DeptBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
