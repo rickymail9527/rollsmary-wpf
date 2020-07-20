@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.SUN.Models.AgentApplication {
     public class GetAgentApplicationListItemRp : GetAgentApplicationBaseRp {
+        [JsonProperty("subRecType")]
+        public string SubRecType { get; set; }
         [JsonProperty("agentAccountType")]
         public string AgentAccountType { get; set; }
         [JsonProperty("agentAccountTypeLabel")]

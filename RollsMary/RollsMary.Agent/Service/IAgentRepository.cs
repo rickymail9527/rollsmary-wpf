@@ -387,8 +387,9 @@ namespace RollsMary.Agent.Service {
         Task<GetBlackList_ByRowIDRp> GetBlackList_ByRowID(long RowID);
         Task<SetBaseRp> SetBlackList(System.Collections.Generic.List<GetBlackList_ByRowIDResult> pBlackListData, char pActionType);
         Task<GetBlackListListRp> GetBlackListLst(GetBlackListListRt pRt);
-        Task<GetBlackListImportRp> GetBlackListImport(GetBlackListImportRt pRt);
-        Task<SetBaseRp> SetBlackListImport(List<BlackListImportDataModel> pBlackListImport);
+        Task<GetBlackListImportDtlRp> GetBlackListImportDtl(GetBlackListImportDtlRt pRt);
+        Task<GetBlackListImportLstRp> GetBlackListImportLst(GetBlackListImportLstRt pRt);
+        Task<SetBlackListImportRp> SetBlackListImport(SetBlackListImportRt pRt);
         Task<GetBlackListByIDNoInEmployeeBlackListRp> GetBlackListByIDNoInEmployeeBlackList(GetBlackListByIDNoInEmployeeBlackListRt pRt);
         #region SUNERP
 

@@ -1016,6 +1016,10 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptSettleItemSet(__valCollect);
                     // _rtnArr = ExportAtRptSettleItemSet(pIsReturnStream);
                     break;
+                case "rSettleItemSetV2":
+                    _rpt = new ExRptSettleItemSetV2(__valCollect);
+                    // _rtnArr = ExportAtRptSettleItemSet(pIsReturnStream);
+                    break;
                 // 月結出糧總表            --ok
                 case "RSALARYSETTLELSTRPT":
                     _rpt = new ExRptSalarySettlementLst(__valCollect);

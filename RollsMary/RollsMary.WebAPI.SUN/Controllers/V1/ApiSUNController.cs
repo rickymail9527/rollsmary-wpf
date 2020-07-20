@@ -1,16 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Configuration;
-using System.Data.Linq;
-using System.Drawing;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Web;
-using System.Web.Http;
-using System.Web.Http.Results;
-using System.Xml.Linq;
-using AcsFabric.Data.Helper;
+﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.Infos.WebApi;
@@ -27,6 +15,18 @@ using RollsMary.WebAPI.SUN.Models;
 using RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels;
 using RollsMary.WebAPI.SUN.Models.ApiSUN.ResponseModels;
 using RollsMary.WebAPI.SUN.Models.RequestModels;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Configuration;
+using System.Data.Linq;
+using System.Drawing;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Web;
+using System.Web.Http;
+using System.Web.Http.Results;
+using System.Xml.Linq;
 using GetAgentByCodeInResult = RollsMary.WebAPI.SUN.DataContext.SUNDataContext.GetAgentByCodeInResult;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
@@ -1410,6 +1410,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
                             tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
                             tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
+                            tel_status = Share.Global.Func.GetStringRemoveLastStr(_m.wTelStatus, ",") ?? "",    //去掉TelStatus后面的","號
                             bindingSunApp = Share.Global.Func.GetStringRemoveLastStr(_m.wSunBinding, ",") ?? "",
                             sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
                             status = _m.wStatus.ToString(),
@@ -1779,6 +1780,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             update_by_name = _m.wUpdByCName,
                             is_expired = _m.wIsExpired,
                             penalty = _m.wPenalty,
+                            ioupenalty_ch_expirydate = _m.wIOUPenalty_CH_ExpiryDate,  //2020-06-30 OP#38950, 加罰息到期日（個人）
                             remark = _m.wRemark
                         });
                     }
@@ -5304,7 +5306,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: agent_code; ";
                         _isValid = false;
-                    }                  
+                    }
                 }
                 if (_isValid) {
                     SUN_GetAgent_ExistResult _result = _dc_api.SUN_GetAgent_Exist(_rt.agentcode).FirstOrDefault();
@@ -5312,15 +5314,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rtn = new SUN_GetAgent_ExistRp() {
                         AgentCodeIn = _result.wAgentCodeIn,
                         IsAgentExist = string.IsNullOrEmpty(_result.wAgentCodeIn) ? "N" : "Y",
-                        IsStoreCard = (_result.wType == "STORE") ? "Y" : "N"};
+                        IsStoreCard = (_result.wType == "STORE") ? "Y" : "N"
+                    };
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
-                } 
+                }
 
             } catch (Exception ex) {
                 _rtn.wSuccess = false;
                 _rtn.ThrowException(ex);
-            
+
             }
 
             return _rtn;

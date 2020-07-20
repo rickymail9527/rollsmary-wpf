@@ -1,9 +1,9 @@
-﻿using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -17,17 +17,54 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCode { get; set; }
 
-        public string wAgentCName { get; set; }
 
-        public string wAgentEName { get; set; }
+        private string __wAgentCName;
+
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
+
+
+        private string __wAgentEName;
+        public string wAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentEName);
+            }
+            set {
+                __wAgentEName = value;
+            }
+        }
 
         public string wAgentWrittenLang { get; set; }
 
         public string wCustomerID { get; set; }
 
-        public string wCustCName { get; set; }
+        private string __wCustCName;
 
-        public string wCustEName { get; set; }
+        public string wCustCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCustCName, true);
+            }
+            set {
+                __wCustCName = value;
+            }
+        }
+
+
+        private string __wCustEName;
+        public string wCustEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCustEName, true);
+            }
+            set {
+                __wCustEName = value;
+            }
+        }
 
         public string wTelebetCustNum { get; set; }
 

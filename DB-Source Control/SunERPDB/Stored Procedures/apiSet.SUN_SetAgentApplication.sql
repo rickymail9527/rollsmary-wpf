@@ -18,6 +18,7 @@ CREATE PROC [apiSet].[SUN_SetAgentApplication]
 	  @pMainCompNo INT,
 	  @pIndividualJson NVARCHAR(MAX),
 	  @pDtlJson NVARCHAR(MAX),
+	  @pNeedReturnResult BIT = 1,
 	  @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	  --@pNonceToken VARCHAR(64) ,
       @pErrCode INT = 0 OUTPUT ,
@@ -675,11 +676,12 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
 		IF @pActionType <> 'I' AND (@pActionType <> 'C' OR @sAgARecStatus <> 'W') AND @sIsResubmit = 0
 		BEGIN
-			DECLARE @sSMSType VARCHAR(30)
-			SET @sSMSType = 'AGENT_APPLICATION'
+			DECLARE @sSMSType VARCHAR(50)
+			SELECT @sSMSType = 'AGENT_APPLICATION'
 			SET @sJsonSMSQueRequest =
 			(
 				SELECT @sSMSType												 AS pSMSType,
+					   @pAgARecType												 AS pRecType,
 					   aga.AgentCodeIn                                            AS pAgentCodeIn,
 					   aga.RowID                                                  AS pRowID,
 					   @sUUID                                                    AS pUUID,
@@ -687,9 +689,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					   NULL                                                      AS pDeptCName,
 					   NULL                                                      AS pDeptEName,
 					   @pMainCompNo                                              AS pCompNo,
-					   ''                                                        AS pAgentCodeIn,
-					   aga.UpdBy                                                  AS pUpdBy,
-					   IIF(@sIsResubmit = 1, 'Y', 'N') AS pIsReSubmit
+					   aga.UpdBy                                                  AS pUpdBy
 				FROM dbo.AgentApplication AS aga
 				WHERE aga.RowID = @sRowID
 				FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES
@@ -740,7 +740,10 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
                 COMMIT;
 			END
         END;
-		SELECT @sRowID AS RowID
+		IF @pNeedReturnResult = 1
+		BEGIN
+			SELECT @sRowID AS RowID
+		END
     END TRY
     BEGIN CATCH
         DECLARE @sErrorNum INT,

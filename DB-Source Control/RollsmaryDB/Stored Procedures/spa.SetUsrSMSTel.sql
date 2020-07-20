@@ -130,6 +130,87 @@ GO
 			FROM cteSetUsrSMSTel cs
 			INNER JOIN #sDataSet_SetUsrSMSTel sdssust ON cs.wAgentCodeIn = sdssust.wAgentCodeIn AND cs.wDialCode = sdssust.wDialCode AND sdssust.wTel = cs.wTel AND sdssust.wSMSGrp = cs.wSMSGrp AND sdssust.wRowNum IS NULL
 
+			--Handle RoliPad新開戶
+			;WITH cteUsrSMSTel_ACCOUNT AS (
+			      SELECT 
+				  RowID,
+			      wAgentCodeIn,
+			      wCustomerRid,
+			      wType,
+			      wUserLineGrp,
+			      wDialCode,
+			      wTel,
+			      wSMSGrp,
+			      wSeq,
+			      wManageLvlAgentCodeIn,
+			      wCountryCode,
+			      wSunBinding,
+			      wUpdBy,
+			      wUpdDt,
+			      wStatus,
+			      RecordState
+				  FROM #sDataSet_SetUsrSMSTel dssust
+				  WHERE dssust.wSMSGrp = 'SMS_GRP_ACCOUNT'
+			),
+			cteUsrSMSTel_AGENTUPD AS (
+			      SELECT 
+				  dssust.wDialCode,
+				  dssust.wTel,
+				  dssust.wSMSGrp
+				  FROM #sDataSet_SetUsrSMSTel dssust
+				  WHERE dssust.wSMSGrp = 'SMS_GRP_AGENTUPD'
+			),
+			cteSetUsrSMSTel AS (
+			SELECT 
+			ROW_NUMBER() OVER(ORDER BY RowID) AS wNewRowNum,
+			0 AS RowID,
+			custa.wAgentCodeIn,
+            custa.wCustomerRid,
+			custa.wType,
+			custa.wUserLineGrp,
+			custa.wDialCode,
+			custa.wTel,
+			'SMS_GRP_AGENTUPD' AS wSMSGrp,
+			custa.wSeq,
+			custa.wManageLvlAgentCodeIn,
+			custa.wCountryCode,
+			custa.wSunBinding,
+			custa.wUpdBy,
+			custa.wUpdDt,
+			custa.wStatus,
+			'I' AS RecordState
+			FROM cteUsrSMSTel_ACCOUNT custa
+			LEFT JOIN cteUsrSMSTel_AGENTUPD custau ON custa.wDialCode = custau.wDialCode AND custa.wTel = custau.wTel 
+			WHERE ISNULL(custau.wDialCode,'') = '' 
+			AND ISNULL(custau.wTel,'') = ''
+			AND custa.RecordState = 'I'
+			)
+			INSERT INTO #sDataSet_SetUsrSMSTel
+			SELECT 
+			(SELECT MAX(sdssust2.wRowNum) FROM #sDataSet_SetUsrSMSTel AS sdssust2) + csust.wNewRowNum,
+			0,
+			csust.wAgentCodeIn,
+            csust.wCustomerRid,
+			csust.wType,
+			csust.wUserLineGrp,
+			csust.wDialCode,
+			csust.wTel,
+			'SMS_GRP_AGENTUPD',
+			csust.wSeq,
+			csust.wManageLvlAgentCodeIn,
+			csust.wCountryCode,
+			csust.wSunBinding,
+			csust.wUpdBy,
+			csust.wUpdDt,
+			csust.wStatus,
+			'I'
+			FROM cteSetUsrSMSTel csust
+			LEFT JOIN dbo.eUsrSMSTel AS eust 
+			ON csust.wAgentCodeIn = eust.wAgentCodeIn AND csust.wDialCode = eust.wDialCode AND csust.wTel = eust.wTel  
+			AND eust.wSMSGrp = 'SMS_GRP_AGENTUPD' AND eust.wStatus = 'A'
+			WHERE ISNULL(eust.RowID,0) = 0
+			
+
 	        IF @sBeginTranCount = 0 BEGIN
 	        	BEGIN TRAN
 	        END

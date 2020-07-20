@@ -1932,5 +1932,39 @@ namespace RollsMary.Share {
             //}
         }
 
+        public static string GetSMSMaskClientName(string pName, bool pIsCust = false) {
+            string rtn = "";
+            string replaceStr = "";
+            int _SpaceInt = 0;
+            if (string.IsNullOrEmpty(pName)) {
+                pName = "";
+                return pName;
+            }
+            if (pName.Contains("&#&")) {
+                return pName;
+            } else {
+                //if (Regex.IsMatch(pName, "^[a-zA-Z0-9]*$")) {
+                if(pName.Contains(" ")) { 
+                    _SpaceInt = pName.IndexOf(" ");
+                } else if (pIsCust) {
+                    _SpaceInt = pName.Length - 1;
+                } else {
+                    _SpaceInt = 1;
+                }
+                if (_SpaceInt > 0) {
+                    rtn = pName.Substring(0, _SpaceInt);
+
+                    char[] replaceStrAr = pName.Substring(_SpaceInt).ToArray();
+                    foreach (char str in replaceStrAr) {
+                        replaceStr += str != ' ' ? "*" : " ";
+                    }
+                } else {
+                    rtn = pName;
+                }
+
+                rtn += replaceStr;
+                return "&#&" + pName + "&#&&*&" + rtn + "&*&";
+            }
+        }
     }
 }

@@ -64,7 +64,7 @@ BEGIN
 		LeaveRemark nvarchar(400), CurrCode VARCHAR(3), WinLoss NUMERIC(18,4), RollingAmt NUMERIC(18,4), TableAmt NUMERIC(18,4),
 		TmpTableAmt NUMERIC(18,4),TableUpAmt NUMERIC(18,4), AuthName NVARCHAR(50),CustName NVARCHAR(50), FromFollowBy BIGINT, ToFollowBy BIGINT, 
 		OperateType VARCHAR(5), Remark NVARCHAR(500),  SMSRemark NVARCHAR(500), FollowBy BIGINT, UpdBy BIGINT, UpdDT DATETIME2, StartDT DATETIME2,
-		EndDT DATETIME2, PitStatus CHAR(1), CustNickName NVARCHAR(50), CapitalAmt NUMERIC(18,4), ChangeSeatType CHAR(1)
+		EndDT DATETIME2, PitStatus CHAR(1), CustNickName NVARCHAR(50), CapitalAmt NUMERIC(18,4), ChangeSeatType CHAR(1), CustBirthDate DATE, CustType VARCHAR(10)
 	)
 
 	EXEC sp_xml_preparedocument @sOldDocHandle OUTPUT, @pOldXML
@@ -82,7 +82,7 @@ BEGIN
 		LeaveRemark nvarchar(400), CurrCode VARCHAR(3), WinLoss NUMERIC(18,4), RollingAmt NUMERIC(18,4), TableAmt NUMERIC(18,4),
 		TmpTableAmt NUMERIC(18,4),TableUpAmt NUMERIC(18,4), AuthName NVARCHAR(50), CustName NVARCHAR(50), FromFollowBy BIGINT, ToFollowBy BIGINT, 
 	    OperateType VARCHAR(5), Remark NVARCHAR(500),  SMSRemark NVARCHAR(500), FollowBy BIGINT, UpdBy BIGINT, UpdDT DATETIME2, StartDT DATETIME2,
-		EndDT DATETIME2,PitStatus CHAR(1), CustNickName NVARCHAR(50), CapitalAmt NUMERIC(18,4), ChangeSeatType CHAR(1)
+		EndDT DATETIME2,PitStatus CHAR(1), CustNickName NVARCHAR(50), CapitalAmt NUMERIC(18,4), ChangeSeatType CHAR(1), CustBirthDate DATE, CustType VARCHAR(10)
 	)
 	    
 	-- better don't put everything within try, for example
@@ -115,7 +115,7 @@ BEGIN
 		--15  SMS備註 SMSRemark
 
 		-- added on 18/02/2020
-		new list as of 17/02/2020
+		new list as of 29/06/2020
 		1 更改座位 ChangeSeatType 
 		2 確認更改座位 ChangeSeatType 
 		3 拒絕/取消更改座位 ChangeSeatType 
@@ -132,6 +132,7 @@ BEGIN
 		14 備註 Remark
 		15 SMS備註 SMSRemark
 		16 客人名稱 CustNickName
+		17 實名客人出生日期 CustBirthDate
 	*/
 	   	
 	    IF @pActionType = 'I' BEGIN											
@@ -174,7 +175,9 @@ BEGIN
 												PitStatus,
 												CustNickName,
 												CapitalAmt, -- added on 18/02/2020
-												ChangeSeatType -- added on 18/02/2020
+												ChangeSeatType, -- added on 18/02/2020
+												CustBirthDate, -- added on 29/06/2020
+												CustType -- added on 29/06/2020
 												FROM dbo.PitTranLog
 					WHERE PitTranRID IN (SELECT PitTranRID FROM #OrgPitTran)
 					ORDER BY RowID DESC

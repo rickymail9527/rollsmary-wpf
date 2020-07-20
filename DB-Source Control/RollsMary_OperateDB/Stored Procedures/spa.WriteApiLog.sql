@@ -25,6 +25,8 @@ CREATE PROCEDURE [spa].[WriteApiLog]
 		----------
 		select top 100 * from Rollex_Sync.dbo.eApiLog order by wCurDateTime desc
 		exec spa.WriteApiLog 10, 'test',N'測試1',N'測試2','O', N'Rollex',N'測試3',0,0,'O',null,'', 0, ''
+
+		2020-06-19 OP#38774,營運SMS - 客上2倍SMS報數
     */
 	@pCompNo		INT,
    	@pApiName 		VARCHAR(50), 
@@ -99,7 +101,7 @@ BEGIN
 		SET @sQueryType = 'SYNCOPSETTLE'
 	ELSE IF @pApiName = 'OperateTableHisSMSToOpsMan'
 		SET @sQueryType = 'SMS_OPSMAN'
-	ELSE IF @pApiName = 'OpsTotalWinLossRollingToOpsMan'
+	ELSE IF @pApiName IN ('OpsTotalWinLossRollingToOpsMan','OperateCustWinDoubleSMSToOpsMan')
 		SET @sQueryType = 'SMS_SUNPEOPLE' 
 	ELSE
 		SET @sQueryType = 'OTHER'
@@ -190,4 +192,6 @@ Begin Catch
 End Catch
 ExitWrite:
 END
+
+
 GO

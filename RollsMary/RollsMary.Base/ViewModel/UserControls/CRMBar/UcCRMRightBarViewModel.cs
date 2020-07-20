@@ -244,7 +244,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentPreferenceAndInterestViewModel.GetAgentPreferenceAndInterest(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarCefAgentPreferenceAndInterestViewModel.GetAgentPreferenceAndInterest(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentExpensesRecordViewModel.GetAgentShoppingRecord(pAgentCodeIn); });
-            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentBenefitToListViewModel.GetAgentBenefitToList(pAgentCodeIn); });
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentBenefitToListViewModel.GetAgentBenefitList(pAgentCodeIn); });
             System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.SystemIdle, (ThreadStart)delegate () { UcCRMBarAgentConsumptionViewModel.LoadData(pAgentCodeIn); });
 
         }
@@ -283,7 +283,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             UcCRMRightBarAgentPerformanceViewModel.IsShowTab = false;
             UcCRMBarAgentCreditCommisionViewModel.IsShowTab = false;
             UcCRMBarAgentScheduleV2ViewModel.IsShowTab = false;
-            UcCRMBarAgentBenefitToListViewModel.IsShowTab = false;
+            UcCRMBarAgentBenefitToListViewModel.IsShowTab = (LoginInfo.wDept == "CS" || LoginInfo.wDept == "ROOM") ? true : false;
             UcCRMBarAgentConsumptionViewModel.IsShowTab = false;
 
             UcCRMBarAgentLastActivityViewModel.UpdateAuthorized(pAuthorized);

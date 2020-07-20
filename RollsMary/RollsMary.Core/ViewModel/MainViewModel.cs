@@ -1,21 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Deployment.Application;
-using System.IO;
-using System.Linq;
-using System.Management;
-using System.Reflection;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Threading;
-using ApplicationInstance.Messaging;
+﻿using ApplicationInstance.Messaging;
 using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Ioc;
 using GalaSoft.MvvmLight.Messaging;
@@ -40,6 +23,23 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helpers.CardReader;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Deployment.Application;
+using System.IO;
+using System.Linq;
+using System.Management;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
 using static RollsMary.Share.Global.Constants.AgentApplication;
 using static RollsMary.Share.Global.Constants.Department;
 
@@ -2356,7 +2356,7 @@ namespace RollsMary.Core.ViewModel {
                 } else {
                     string _agentListStr = "";
 
-                    _rp.wLst.ToList().ForEach(e => _agentListStr += "\r\n" + e.wAgentCode_Display + "(" + e.wCName + ")");
+                    //_rp.wLst.ToList().ForEach(e => _agentListStr += "\r\n" + e.wAgentCode_Display + "(" + e.wCName + ")");
                     CiscoBarVM.TelExtAgentList = _rp.wLst.ToList();
                     CiscoBarVM.TelExtDisplayStr = "(" + _rp.wLst.Count().ToString() + ")";
                     if (_isSIPNumber) {
@@ -3913,7 +3913,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private async void GetUnCompletedApprovedAgentApplicationCount() {
-            if ((LoginInfo.wDept.Equals(DeptCode.CAGE.ToString()) && LoginInfo.wCompNo == CAGE_COMP_NO) || LoginInfo.wDept.Equals(DeptCode.MEMBER.ToString()) ||
+            if ((LoginInfo.wDept.Equals(DeptCode.CAGE.ToString()) && (SysInfo.mSysTable?.Any(r => CAGE_COMP_NO_SYS_ITEM_CODE.Equals(r.wItemCode) && LoginInfo.wCompNo == r.wCompNo && r.wValue.Equals("Y")) ?? false)) || LoginInfo.wDept.Equals(DeptCode.MEMBER.ToString()) ||
                 LoginInfo.wDept.Equals(DeptCode.CENTRALCREDIT.ToString()) || LoginInfo.wDept.Equals(DeptCode.ACCOUNT.ToString())) {
                 try {
                     GetUnCompletedApprovedAgentApplicationCountRt _rt = new GetUnCompletedApprovedAgentApplicationCountRt() {
@@ -5149,10 +5149,8 @@ namespace RollsMary.Core.ViewModel {
         public bool ShowApproval {
             get {
                 return LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "SUNERP_APPROVAL" && q.wActionType == "NOTIFICATION").Any() &&
-                    (SysInfo.mSysTable.Where(w => w.wItemCode == "CA_APPROVAL_COMP" && w.wCompNo == LoginInfo.wCompMainNo && w.wType == "SYS" && w.wValue == "Y").Any() ||
-                    LoginInfo.wDept.Equals("MEMBER") ||
-                    LoginInfo.wDept.Equals("ACCOUNT") ||
-                    LoginInfo.wDept.Equals("CENTRALCREDIT"));
+                    ((LoginInfo.wDept.Equals(DeptCode.CAGE.ToString()) && (SysInfo.mSysTable?.Any(r => CAGE_COMP_NO_SYS_ITEM_CODE.Equals(r.wItemCode) && LoginInfo.wCompNo == r.wCompNo && r.wValue.Equals("Y")) ?? false)) || LoginInfo.wDept.Equals(DeptCode.MEMBER.ToString()) ||
+                LoginInfo.wDept.Equals(DeptCode.CENTRALCREDIT.ToString()) || LoginInfo.wDept.Equals(DeptCode.ACCOUNT.ToString()));
             }
             set {
                 Set(() => ShowApproval, ref __showApproval, value);
@@ -5289,7 +5287,7 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnAgentApplicationCommand() {
             List<SubRecType> selectedSubRecTypes;
-            if (LoginInfo.wDept.Equals(DeptCode.CAGE.ToString()) && LoginInfo.wCompNo == CAGE_COMP_NO) {
+            if (LoginInfo.wDept.Equals(DeptCode.CAGE.ToString()) && (SysInfo.mSysTable?.Any(r => CAGE_COMP_NO_SYS_ITEM_CODE.Equals(r.wItemCode) && LoginInfo.wCompNo == r.wCompNo && r.wValue.Equals("Y")) ?? false)) {
                 selectedSubRecTypes = VALID_CAGE_SUB_REC_TYPE_LIST;
             } else if (LoginInfo.wDept.Equals(DeptCode.MEMBER.ToString())) {
                 selectedSubRecTypes = VALID_MEMBER_SUB_REC_TYPE_LIST;
@@ -5302,7 +5300,7 @@ namespace RollsMary.Core.ViewModel {
             }
             ApprovalFilterModel _filter = new ApprovalFilterModel {
                 recStatusKeys = new List<string> { AgentApplicationStatus.APPROVED.ToString(), AgentApplicationStatus.DEPTFELLOW.ToString() },
-                actionType = "NOTIFICATION",
+                actionCode = "NOTIFICATION",
                 subRecTypes = selectedSubRecTypes.Select(r => r.ToString()).ToList()
             };
             CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.ApprovalCefView", ViewModelCode.SUNERP_APPROVAL, new ModelBase() { bData = _filter }, ActionType.NOTIFICATION);

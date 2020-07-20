@@ -7,6 +7,9 @@ CREATE PROCEDURE [util].[CalMDAgentLossRecover] (
     @pCurDate AS	 DATE
 )
 AS
+--DECLARE
+--	@pAgentCodeIn AS VARCHAR(14) = '',
+--	@pCurDate AS	 DATE = GETDATE();
 BEGIN
     SET NOCOUNT ON;
 
@@ -104,6 +107,7 @@ BEGIN
 	   COUNT(IIF(sadd.wDayDiff > 90 AND sadd.wDayDiff <= 180, 1, NULL)) AS w90DaysLost,
 	   COUNT(IIF(sadd.wDayDiff > 180, 1, NULL)) AS w180DaysLost,
 	   COUNT(IIF(sadd.wDayDiff > 90, 1, NULL))/* - IIF(ISNULL(DATEDIFF(DAY, MAX(sadd.wDate), @pCurDate), 0) > 90, 1, 0)*/ AS wRecovery,
+	   STUFF((SELECT ',' + CONCAT(CAST(sadd2.wDate AS VARCHAR(50)), '|', CAST(sadd2.wDayDiff AS VARCHAR(10))) FROM #sAllDayDiff AS sadd2 WHERE sadd2.wDayDiff > 90 AND sadd2.wAgentCodeIn = sadd.wAgentCodeIn FOR XML PATH('')),1,1, '') AS wRecoveryDateStr,
 	   MAX(sadd.wDate) AS wLastRollDate,
 	   ISNULL(DATEDIFF(DAY, MAX(sadd.wDate), @pCurDate), 0) AS wDaysPassAfterLastRoll
     INTO #sTmpResult
@@ -121,7 +125,7 @@ BEGIN
 		AND mae.wCreditBlackList = 'N'
     GROUP BY sadd.wAgentCodeIn;
 
-    --SELECT * FROM #sTmpResult AS strr ORDER BY strr.wAgentCodeIn;
+    --SELECT * FROM #sTmpResult AS strr WHERE strr.wRecoveryDateStr IS NOT NULL ORDER BY strr.wAgentCodeIn;
 
     UPDATE
 	   malr
@@ -150,7 +154,8 @@ BEGIN
 								   w180DaysLost,
 								   wRecovery,
 								   wLastRollDate,
-								   wDaysPassAfterLastRoll
+								   wDaysPassAfterLastRoll,
+								   wUpdDt
 							    )
     SELECT
 	   sadd.wAgentCodeIn,
@@ -158,10 +163,26 @@ BEGIN
 	   sadd.w180DaysLost,					  /* + IIF(sadd.wDaysPassAfterLastRoll > 180, 1, 0)*/
 	   IIF(sadd.wRecovery < 0, 0, sadd.wRecovery), /* + IIF(sadd.wDaysPassAfterLastRoll > 90, 1, 0)*/
 	   sadd.wLastRollDate,
-	   sadd.wDaysPassAfterLastRoll
+	   sadd.wDaysPassAfterLastRoll,
+	   @sNow
     FROM #sTmpResult AS sadd
     LEFT JOIN dbo.mAgentLossRecover AS malr ON malr.wAgentCodeIn = sadd.wAgentCodeIn
     WHERE malr.wAgentCodeIn IS NULL;
+
+	INSERT INTO dbo.mAgentLossRecoverDtl
+	(
+	    wAgentCodeIn,
+	    wRecoveryDate,
+		wDaysLost,
+		wUpdDt
+	)
+	SELECT str.wAgentCodeIn,
+           SUBSTRING(ss.value, 0, 11) AS wRecoveryDate,
+		   SUBSTRING(ss.value, 12, 10) AS wDaysLost,
+		   @sNow
+	FROM #sTmpResult AS str
+	CROSS APPLY STRING_SPLIT(str.wRecoveryDateStr, ',') AS ss
+	ORDER BY ss.value, str.wAgentCodeIn;
 
     --SELECT * FROM dbo.mAgentLossRecover AS malr;
 

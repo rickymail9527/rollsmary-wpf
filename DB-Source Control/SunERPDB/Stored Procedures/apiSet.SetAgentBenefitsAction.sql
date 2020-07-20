@@ -3,6 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiSet].[SetAgentBenefitsAction]
+    --2020-06-10 OP#38618,[新會籍] 禮遇清單新增兌換日期
 	@pXML			XML,
     @pMainCompNo	INT,
 	@pTestMode INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
@@ -37,7 +38,8 @@ BEGIN
 
 	DECLARE
     	@sBeginTranCount		INT = 0,
-		@sUpdDt					DATETIME2(7) = dbo.fnUTC8Now();	DECLARE @vDataSet_SetAgentBenefits TABLE
+		@sUpdDt					DATETIME2(7) = dbo.fnUTC8Now();
+	DECLARE @vDataSet_SetAgentBenefits TABLE
 		(
 			wRowNum BIGINT IDENTITY(1, 1) PRIMARY KEY ,
 			AgentCodeIn VARCHAR(14) ,
@@ -49,7 +51,8 @@ BEGIN
 			CountTotal INT ,
 			CountUnused INT ,
 			CountExchanging INT ,
-			CountExchanged INT 
+			CountExchanged INT ,
+			UsedTime DATETIME2(7)
 		);
 
 	SET @sBeginTranCount = @@trancount;
@@ -67,7 +70,8 @@ BEGIN
 	CountTotal ,
 	CountUnused ,
 	CountExchanging ,
-	CountExchanged
+	CountExchanged,
+	UsedTime 
 	)
 	SELECT 
 	AgentCodeIn = T.tmp.value('@AgentCodeIn', 'VARCHAR(14)') ,
@@ -79,9 +83,12 @@ BEGIN
 	CountTotal = T.tmp.value('@CountTotal', 'INT') ,
 	CountUnused = T.tmp.value('@CountUnused', 'INT') ,
 	CountExchanging = T.tmp.value('@CountExchanging', 'INT') ,
-	CountExchanged = T.tmp.value('@CountExchanged', 'INT') 
+	CountExchanged = T.tmp.value('@CountExchanged', 'INT'),
+	UsedTime= T.tmp.value('@UsedTime', 'DATETIME2(7)')
 	FROM   @pXML.nodes('/DataSet/Record') T(tmp)
 	WHERE  T.tmp.value('@AgentCodeIn', 'VARCHAR(14)') IS NOT NULL;
+
+	UPDATE @vDataSet_SetAgentBenefits SET UsedTime = null WHERE UsedTime = '1900-01-01'  --默認時間清空
 
 	CREATE TABLE #sTmpUpdatedDataSetRecord (
 		RowID		BIGINT,
@@ -102,6 +109,7 @@ BEGIN
 		CountExchanged INT ,
 		RecStatus CHAR(1) ,
 		UpdDT DATETIME2(7),
+		UsedTime DATETIME2(7),
 		RecordState CHAR(1)
 	)
 
@@ -197,6 +205,7 @@ BEGIN
 		                                    CountExchanged ,
 		                                    RecStatus ,
 		                                    UpdDT ,
+											UsedTime,
 		                                    RecordState )
 		
 		SELECT 0 ,
@@ -211,7 +220,8 @@ BEGIN
 		       vdssab.CountExchanging ,
 		       vdssab.CountExchanged ,
 		       'A' ,
-		       @sUpdDt, 
+		       @sUpdDt,
+			   vdssab.UsedTime,
 			   'I' 	   
 			   FROM #sTmpUpdatedDataSetRecord tmp
 			   INNER JOIN @vDataSet_SetAgentBenefits vdssab
@@ -231,6 +241,7 @@ BEGIN
 		                                    CountExchanged ,
 		                                    RecStatus ,
 		                                    UpdDT ,
+											UsedTime,
 		                                    RecordState )
 		SELECT tmp.RowID ,
                vdssab.AgentCodeIn ,
@@ -244,7 +255,8 @@ BEGIN
 		       vdssab.CountExchanging ,
 		       vdssab.CountExchanged ,
 		       'A' ,
-		       @sUpdDt, 
+		       @sUpdDt,
+			   vdssab.UsedTime,
 			   'U' 	   
 			   FROM #sTmpUpdatedDataSetRecord tmp
 			   INNER JOIN @vDataSet_SetAgentBenefits vdssab
@@ -264,6 +276,7 @@ BEGIN
 		                                    CountExchanged ,
 		                                    RecStatus ,
 		                                    UpdDT ,
+											UsedTime,
 		                                RecordState )
 		SELECT ab.RowID ,
         ab.AgentCodeIn ,
@@ -277,7 +290,8 @@ BEGIN
 		ab.CountExchanging ,
 		ab.CountExchanged ,
 		'T' ,
-		@sUpdDt, 
+		@sUpdDt,
+		ab.UsedTime,
 		'D' 	   
 		FROM #sTmpUpdatedDataSetRecord tmp
 		INNER JOIN SUNERP_Warehouse.dbo.AgentBenefits ab
@@ -300,6 +314,7 @@ BEGIN
                     CountExchanged ,
                     RecStatus ,
                     UpdDT ,
+					UsedTime ,
                     RecordState FROM #sTmpSetAgentBenefits
 				FOR XML RAW('Record'), ROOT('DataSet')
 			);

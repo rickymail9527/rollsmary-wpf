@@ -148,7 +148,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					UPDATE 
 						ca
 					SET 
-						CreditExpiryDate = @pCreditExpiryDate, AppliedAmt = ISNULL(@pAppliedAmt, AppliedAmt), CurrCode = ISNULL(@pCurrCode, CurrCode)
+						CreditExpiryDate = ISNULL(@pCreditExpiryDate, CreditExpiryDate), AppliedAmt = ISNULL(@pAppliedAmt, AppliedAmt), CurrCode = ISNULL(@pCurrCode, CurrCode)
 					FROM
 						[dbo].[CreditApplication] ca
 					INNER JOIN

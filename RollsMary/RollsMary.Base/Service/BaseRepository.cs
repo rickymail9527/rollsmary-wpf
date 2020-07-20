@@ -2687,6 +2687,18 @@ namespace RollsMary.Base.Service {
                 }
             }
         }
+
+        public async Task<GetAgentBenefitsLstRp> GetAgentBenefitsLst(GetAgentBenefitsLstRt pRt) {
+            GetAgentBenefitsLstRp _rtn = new GetAgentBenefitsLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentBenefitsLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
         #endregion
 
         #region "SUNERP Warehouse"

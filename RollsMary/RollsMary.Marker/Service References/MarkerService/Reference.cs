@@ -2328,6 +2328,9 @@ namespace RollsMary.Marker.MarkerService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool pIsCompletedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2345,6 +2348,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
                 }
             }
         }
@@ -40330,6 +40346,9 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wTTLPenaltyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wTTLPenalty_CH_ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTTLPendingAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -40575,6 +40594,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wTTLPenaltyField.Equals(value) != true)) {
                     this.wTTLPenaltyField = value;
                     this.RaisePropertyChanged("wTTLPenalty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wTTLPenalty_CH_ExpiryDate {
+            get {
+                return this.wTTLPenalty_CH_ExpiryDateField;
+            }
+            set {
+                if ((this.wTTLPenalty_CH_ExpiryDateField.Equals(value) != true)) {
+                    this.wTTLPenalty_CH_ExpiryDateField = value;
+                    this.RaisePropertyChanged("wTTLPenalty_CH_ExpiryDate");
                 }
             }
         }
@@ -41199,7 +41231,8 @@ namespace RollsMary.Marker.MarkerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditApplicationListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.MarkerContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditApplicationListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.MarkerC" +
+        "ontext")]
     [System.SerializableAttribute()]
     public partial class GetCreditApplicationListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -41207,7 +41240,7 @@ namespace RollsMary.Marker.MarkerService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal AppliedAmtField;
+        private System.Nullable<decimal> AppliedAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> CreditExpiryDateField;
@@ -41238,7 +41271,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal AppliedAmt {
+        public System.Nullable<decimal> AppliedAmt {
             get {
                 return this.AppliedAmtField;
             }
