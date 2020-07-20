@@ -83330,6 +83330,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 股東分紅數據.
+        /// </summary>
+        public static string typeSUNERP_AGENTDIVIDEND_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_AGENTDIVIDEND_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股東分紅週期數據記錄.
+        /// </summary>
+        public static string typeSUNERP_AGENTDIVIDENDDTL_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_AGENTDIVIDENDDTL_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口設定申請.
         /// </summary>
         public static string typeSUNERP_APPROVAL_ACCOUNT_APPL_Core {

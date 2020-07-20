@@ -34117,6 +34117,12 @@
   <data name="typeSUNERP_CREDITIOUEXCLUDE_CORE" xml:space="preserve">
     <value>豁免借貸單</value>
   </data>
+  <data name="typeSUNERP_AGENTDIVIDEND_CORE" xml:space="preserve">
+    <value>股東分紅數據</value>
+  </data>
+  <data name="typeSUNERP_AGENTDIVIDENDDTL_CORE" xml:space="preserve">
+    <value>股東分紅週期數據記錄</value>
+  </data>
   <data name="typeRMDV5_PROFILE_Core" xml:space="preserve">
     <value> 戶口資料</value>
   </data>

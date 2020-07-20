@@ -787,6 +787,8 @@
         public const string ACCOUNTING_DEPARTMENTLST = "ACCOUNTING_DEPARTMENTLST";
         public const string ACCOUNTING_DEPARTMENTDTL = "ACCOUNTING_DEPARTMENTDTL";
 
+        public const string SUNERP_AGENTDIVIDEND = "SUNERP_AGENTDIVIDEND";
+
         //會計什項
         public const string MISCLST = "MISCLST";
         public const string MISCDTL = "MISCDTL";
