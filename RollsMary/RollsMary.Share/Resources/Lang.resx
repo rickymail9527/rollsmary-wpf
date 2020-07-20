@@ -34351,4 +34351,8 @@
 	<data name="txtCreditApplicationWrongEndDate" xml:space="preserve">
     <value>新結束日期不能前於舊結束日期，請取消申請</value>
   </data>
+  <data name="typeSUNERP_CUSTOMERMANAGEMENT_CORE" xml:space="preserve">
+    <value>實名客人管理</value>
+  </data>
 </root>
+

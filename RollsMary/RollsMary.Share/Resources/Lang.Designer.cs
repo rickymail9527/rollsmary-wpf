@@ -83654,6 +83654,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 實名客人管理.
+        /// </summary>
+        public static string typeSUNERP_CUSTOMERMANAGEMENT_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_CUSTOMERMANAGEMENT_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 點餐設定.
         /// </summary>
         public static string typeSUNERP_FoodCategorySetting_Core {
