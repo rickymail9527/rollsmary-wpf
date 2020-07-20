@@ -820,6 +820,11 @@ namespace RollsMary.Store.ViewModel {
         }
         private void __ucCustomerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
+                case "CustomerData":
+                    if (UcCustomerVM.CustomerData != null) {
+                        wCustIDNo = UcCustomerVM.CustomerData.wIDNo;
+                    }                    
+                    break;
                 case "wRefRID":
                     UcPhotoVM.wRefRID = UcCustomerVM.wRefRID;
                     break;
@@ -1734,11 +1739,11 @@ namespace RollsMary.Store.ViewModel {
 
 
         public int UcAmountFm_Row {
-            get { return FinancialServiceType == "WITHDRAWAL" && AreaType == "O" ? 20 : 14; }
+            get { return FinancialServiceType == "WITHDRAWAL" && AreaType == "O" ? 21 : 15; }
         }
 
         public int UcAmountTo_Row {
-            get { return FinancialServiceType == "WITHDRAWAL" && AreaType == "O" ? 14 : 20; }
+            get { return FinancialServiceType == "WITHDRAWAL" && AreaType == "O" ? 15 : 21; }
         }
 
         //================================================================================
@@ -2405,6 +2410,12 @@ namespace RollsMary.Store.ViewModel {
             set { Set(() => wRefNo, ref __wRefNo, value); }
         }
 
+        private string __wCustIDNo;
+        public string wCustIDNo {
+            get { return __wCustIDNo; }
+            set { Set(() => wCustIDNo, ref __wCustIDNo, value); }
+        }
+
         private short __wDayIssueInterest = (short)DateTime.UtcNow.AddHours(8).Day;
         public short wDayIssueInterest {
             get { return __wDayIssueInterest; }
@@ -2954,6 +2965,8 @@ namespace RollsMary.Store.ViewModel {
              //* 77. 還款單數 MAX 15
              //* 88. 自己轉自己 - Checking
              //* 99. 沒有存款人 - 自動填上AGENT
+
+             // 證件號碼
              */
 
             if (string.IsNullOrEmpty(FinancialServiceType)) {
@@ -3124,6 +3137,16 @@ namespace RollsMary.Store.ViewModel {
                 return false;
 
             }
+
+
+            if (string.IsNullOrEmpty(wCustIDNo)) {
+
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.IDNo));
+                return false;
+
+            }
+
+            
 
             //2018-09-04 OP#20576,會計開戶條件，wIsSpecialCreateQualified為I提款或者轉賬的時候需要check存款提完之後是否滿足條件
             if (__isCheckAgentIsCreateQualified) {
@@ -3400,7 +3423,8 @@ namespace RollsMary.Store.ViewModel {
                 TransferModel pTM = new TransferModel();
                 pTM.wCustomerRid = UcCustomerVM.wCustomerRID;
                 pTM.wDepositor = UcCustomerVM.wCustCName;
-                pTM.wIDNo = UcCustomerVM.CustomerData == null ? "" : UcCustomerVM.CustomerData.wIDNo;
+                //pTM.wIDNo = UcCustomerVM.CustomerData == null ? "" : UcCustomerVM.CustomerData.wIDNo;
+                pTM.wIDNo = wCustIDNo;
                 pTM.wFuncCd = FunctionCd;
                 pTM.TransferDtl = new System.Collections.Generic.List<TransferModelDtl>();
                 pTM.wSearchOverSea = AreaType == "O" ? 'Y' : 'N';
