@@ -34354,4 +34354,7 @@
 	<data name="txtCreditApplicationWrongEndDate" xml:space="preserve">
     <value>新結束日期不能前於舊結束日期，請取消申請</value>
   </data>
+  <data name="wIsAgentNameChanged" xml:space="preserve">
+    <value>戶主名更改</value>
+  </data>
 </root>
