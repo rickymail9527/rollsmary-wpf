@@ -1755,8 +1755,8 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
                     List<OP_GetValue_GetSMSOperateCustWinDoubleResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
-                            OP_GetValue_ByTableCodeKeyListRt _rt = new OP_GetValue_ByTableCodeKeyListRt();
-                            TestCaseRt _utRt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);                      
+                          //  OP_GetValue_ByTableCodeKeyListRt _rt = new OP_GetValue_ByTableCodeKeyListRt();
+                            OP_GetValue_ByTableCodeKeyListRt _rt = JsonConvert.DeserializeObject<OP_GetValue_ByTableCodeKeyListRt>(_t.wInputJson);
                             _rtnList = __info.OP_GetValue_GetSMSOperateCustWinDouble(_rt, ref _rtnMsg);
                         }
 

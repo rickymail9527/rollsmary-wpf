@@ -3001,12 +3001,12 @@ namespace RollsMary.Data.Infos.Marker.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    List<GetCreditApplicationListResult> _rtnList = null;
+                    List<DataContext.SUNERP.MarkerContext.GetCreditApplicationListResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
                             _rtnList = __info.GetCreditApplicationList(JsonConvert.DeserializeObject<GetCreditApplicationListRt>(_t.wInputJson), ref _rtnMsg);
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetCreditApplicationListResult), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.MarkerContext.GetCreditApplicationListResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";

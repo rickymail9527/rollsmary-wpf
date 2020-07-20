@@ -33913,6 +33913,9 @@
   <data name="txtQRCode_Apps_Sys_CName" xml:space="preserve">
     <value>系統姓名</value>
   </data>
+  <data name="typeSUNERP_SETTLEITEMSETLSTV2_Core" xml:space="preserve">
+    <value>佣金設定表V2</value>
+  </data>
   <data name="txtBlackListImportData" xml:space="preserve">
     <value>黑名單匯入</value>
   </data>
@@ -34106,7 +34109,7 @@
     <value>請輸入關聯單號</value>
   </data>
   <data name="msgImputCustAndCurr" xml:space="preserve">
-    <value>請輸入客人或貨幣</value>
+    <value>請輸入貨幣</value>
   </data>
   <data name="txtLastUseAt" xml:space="preserve">
     <value>最後兌換時間:</value>
@@ -34137,6 +34140,9 @@
   </data>
   <data name="typeSUNERP_PITINFOMANAGEMENT_CORE" xml:space="preserve">
     <value>資訊管理</value>
+  </data>
+  <data name="typeSUNERP_CREDITIOUEXCLUDE_CORE" xml:space="preserve">
+    <value>豁免借貸單</value>
   </data>
   <data name="typeRMDV5_PROFILE_Core" xml:space="preserve">
     <value> 戶口資料</value>
@@ -34344,5 +34350,8 @@
   </data>
   <data name="txtContribution_Winloss" xml:space="preserve">
     <value>上下數</value>
+  </data>
+	<data name="txtCreditApplicationWrongEndDate" xml:space="preserve">
+    <value>新結束日期不能前於舊結束日期，請取消申請</value>
   </data>
 </root>

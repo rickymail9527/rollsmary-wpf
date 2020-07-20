@@ -25,6 +25,7 @@
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <uc:UcBusyCtrl x:Key="BusyCtrlOperateTableHis" />
+        <uc:UcBusyCtrl x:Key="BusyCtrlOperateTranTirp" />
         <converter:AmountConvertor x:Key="AmountConvertor" />
         <converter:AverageValue10KNoLangConverter x:Key="AverageValue10KNoLangConverter" />
         <converter:SumValue10KNoLangConverter x:Key="SumValue10KNoLangConverter" />
@@ -2656,6 +2657,8 @@
                                         Grid.Column="0"
                                         Grid.ColumnSpan="4"
                                         VerticalAlignment="Stretch"
+                                        sc:AdornerBehaviour.Control="{StaticResource BusyCtrlOperateTranTirp}"
+                                        sc:AdornerBehaviour.ShowAdorner="{Binding IsBusyCtrlOperateTranTirp}"
                                         ItemsSource="{Binding OperateTranTirpLst}"
                                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                         ScrollViewer.VerticalScrollBarVisibility="Auto">

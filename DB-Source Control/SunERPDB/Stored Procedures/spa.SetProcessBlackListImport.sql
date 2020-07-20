@@ -1,4 +1,4 @@
-﻿SET QUOTED_IDENTIFIER ON
+SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
@@ -9,6 +9,8 @@ CREATE PROCEDURE [spa].[SetProcessBlackListImport]
 	2020-04-23 CREATE SP
 	2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 	2020-06-08 OP#35169 新增 Show Preview
+	2020-07-03_16:39:02 匯入的Field全部轉爲NVARCHAR, 出生日期可以爲N/A，禁止期限可以爲永久等
+	2020-07-06_17:45:24 確認時加參數 TotalClearData, ClearDataMaxDateTime
  */
 	@pBaseJson NVARCHAR(MAX),
     @pJson		  NVARCHAR(MAX),
@@ -28,15 +30,36 @@ CREATE PROCEDURE [spa].[SetProcessBlackListImport]
 								  "UpdBy":1000001432
 						}';
 		SELECT @pJson = N'[{
-							"BlackListType":"DICJ",
-							"BlackListCompNo":0,
+							"BlackListTypeName":"DICJ",
+							"BlackListCompName":0,
 							"BlackListName":"丘嘉興",
 							"BlackListTransliterate":"",
-							"BirthDate":"1979-12-31",
+							"BirthDateStr":"1979-12-31",
 							"IDTypeName":"HK",
 							"IDNo":"H464649(7)",
-							"ProhibitEndDate":"2099-12-31",
-							"Remark":"測試"}]';
+							"ProhibitEndDateStr":"2020-07-30",
+							"Remark":"測試"},
+							{
+							"BlackListTypeName":"DICJ",
+							"BlackListCompName":0,
+							"BlackListName":"丘嘉興",
+							"BlackListTransliterate":"",
+							"BirthDateStr":"N/A",
+							"IDTypeName":"HK",
+							"IDNo":"H464649(7)",
+							"ProhibitEndDateStr":"永久",
+							"Remark":"測試"},
+							{
+							"BlackListTypeName":"DICJ",
+							"BlackListCompName":0,
+							"BlackListName":"丘嘉興",
+							"BlackListTransliterate":"N/A",
+							"BirthDateStr":"N/A",
+							"IDTypeName":"無證",
+							"IDNo":"無證",
+							"ProhibitEndDateStr":"永久",
+							"Remark":"測試"}
+							]';
 		EXEC  [spa].[SetProcessBlackListImport] @pBaseJson, @pJson,10 ,@pErrCode output, @pErrMsg output;
 		select @pErrMsg AS ErrMsg
 	*/
@@ -78,7 +101,12 @@ BEGIN
 		@sUpdateJson   NVARCHAR(MAX);
 
 	DECLARE @sTestMode	INT = 0,
-		@sUpdBy BIGINT = 0;
+		   @pTotalClearData INT = 0,
+		   @pClearDataMaxDateTime DATETIME2(7),
+		   @sUpdBy BIGINT = 0;
+
+	DECLARE @sDbTotalClearData INT = 0,
+		   @sDbClearDataMaxDateTime DATETIME2(7);
 
 	SET @sBeginTranCount = @@trancount;
 
@@ -86,6 +114,8 @@ BEGIN
 
 	CREATE TABLE #sBaseDataSet_BlackListImport (
 		TestMode INT,
+		TotalClearData INT,
+		ClearDataMaxDateTime DATETIME2(7),
 		UpdBy BIGINT,
 		ReturnResultSet CHAR(1)
 	);	
@@ -103,24 +133,30 @@ BEGIN
 	);
 
 	CREATE TABLE #sBlackListImportData(
+		BlackListTypeName NVARCHAR(10), --默認 轉BlackListType爲 DICJ
+		BlackListCompName NVARCHAR(20),--場館， Default 0
+		BirthDateStr  NVARCHAR(30),--出生日期， 轉爲BirthDate , ,N/A--->NULL
+		ProhibitEndDateStr NVARCHAR(30),--禁止日期， 要轉爲ProhibitEndDate 永久='2099-12-31'
 		BlackListType VARCHAR(10),
 		BlackListCompNo INT,
 		BlackListName NVARCHAR(50),
-		BlackListTransliterate NVARCHAR(50) ,
+		BlackListTransliterate NVARCHAR(50) , --N/A -->NULL
 		BirthDate DATE,
-		IDTypeName NVARCHAR(30) ,
-		IDNo VARCHAR(100) ,
+		IDTypeName NVARCHAR(30) , --無證 ->''
+		IDNo NVARCHAR(100) , --無證 ->''
 		ProhibitEndDate DATE,
 		Remark NVARCHAR(200)	
 	);
 
 ----------Base Param------------------------------------
 	BEGIN
-		INSERT INTO #sBaseDataSet_BlackListImport(TestMode, UpdBy, ReturnResultSet)
-			SELECT  TestMode, UpdBy, ReturnResultSet   
+		INSERT INTO #sBaseDataSet_BlackListImport(TestMode,TotalClearData,ClearDataMaxDateTime, UpdBy, ReturnResultSet)
+			SELECT  TestMode, TotalClearData,ClearDataMaxDateTime, UpdBy, ReturnResultSet   
 				FROM OPENJSON(@pBaseJson) 
 				WITH (
 				  TestMode	INT,
+				  TotalClearData INT,
+				  ClearDataMaxDateTime DATETIME2(7),
 				  UpdBy BIGINT,
 				  ReturnResultSet CHAR(1)
 				);
@@ -128,20 +164,34 @@ BEGIN
 		IF EXISTS(SELECT 1 FROM #sBaseDataSet_BlackListImport ds)
 		BEGIN
 			SELECT  @sTestMode = ISNULL(ds.TestMode, 0),
+			        @pTotalClearData = ISNULL(ds.TotalClearData,0),
+					@pClearDataMaxDateTime = ds.ClearDataMaxDateTime,
 					@sUpdBy = ISNULL(ds.UpdBy, 0)
 				FROM #sBaseDataSet_BlackListImport ds
 		END
 
-		INSERT INTO #sBlackListImportData( BlackListType, BlackListCompNo,BlackListName, BlackListTransliterate, BirthDate, IDTypeName, IDNo,
-				ProhibitEndDate, Remark)
-			SELECT  BlackListType, BlackListCompNo, BlackListName, BlackListTransliterate, BirthDate, IDTypeName, IDNo,
-				ProhibitEndDate, Remark
+		SELECT @sDbTotalClearData = COUNT(1)
+			FROM dbo.BlackList AS bl 
+				WHERE bl.CrtTimestamp = bl.UpdDT 
+					AND bl.BlackListType = 'DICJ' 
+					AND bl.RefRID IS NULL ;
+
+		SELECT @sDbClearDataMaxDateTime = max(bl.CrtTimestamp)
+			FROM dbo.BlackList AS bl 
+				WHERE bl.CrtTimestamp = bl.UpdDT 
+					AND bl.BlackListType = 'DICJ' 
+					AND bl.RefRID IS NULL ;
+
+		INSERT INTO #sBlackListImportData( BlackListTypeName, BlackListCompName,BlackListName, BlackListTransliterate, BirthDateStr, IDTypeName, IDNo,
+				ProhibitEndDateStr, Remark)
+			SELECT  BlackListTypeName, BlackListCompName, BlackListName, BlackListTransliterate, BirthDateStr, IDTypeName, IDNo,
+				ProhibitEndDateStr, Remark
 			FROM    
 				OPENJSON(@pJson)		
 			WITH (
-				BlackListType VARCHAR(10),BlackListCompNo INT,BlackListName NVARCHAR(50),BlackListTransliterate NVARCHAR(50) ,
-				BirthDate DATE ,IDTypeName NVARCHAR(30) ,IDNo VARCHAR(100) ,
-				ProhibitEndDate DATE,Remark NVARCHAR(200)
+				BlackListTypeName NVARCHAR(10),BlackListCompName NVARCHAR(10),BlackListName NVARCHAR(50),BlackListTransliterate NVARCHAR(50) ,
+				BirthDateStr NVARCHAR(30) ,IDTypeName NVARCHAR(30) ,IDNo NVARCHAR(100) ,
+				ProhibitEndDateStr NVARCHAR(30),Remark NVARCHAR(200)
 			); 
 	
 	END 
@@ -152,18 +202,62 @@ BEGIN
 			SET  @pErrCode = 1000;
 			SET  @pErrMsg = 'ERR_NO_DATA_TO_SET';
 			RAISERROR(@pErrMsg,16,1);
-		END   
+		END  
+		
+		IF @sTestMode = 0
+		BEGIN
+			IF ISNULL(@sDbTotalClearData,0) <> ISNULL(@pTotalClearData, 0)
+			BEGIN
+				SET  @pErrCode = 1002;
+				SET  @pErrMsg = CONCAT(N'數據有更新， 請重新上傳, 要清除的數據跟現時的不一致，UI清除數：', @pTotalClearData, ', DB現有:' ,@sDbTotalClearData);
+				RAISERROR(@pErrMsg,16,1);
+			END
+
+			IF  @sDbClearDataMaxDateTime <> @pClearDataMaxDateTime
+			BEGIN
+				SET  @pErrCode = 1002;
+				SET  @pErrMsg = CONCAT(N'數據有更新， 請重新上傳, 要清除的數據跟現時的不一致，UI：', @sDbClearDataMaxDateTime, ', DB' ,@pClearDataMaxDateTime);
+				RAISERROR(@pErrMsg,16,1);
+			END
+		END
+
+		UPDATE sblid
+			SET BlackListType = 'DICJ',
+				BlackListCompNo = 0,
+				BirthDateStr = IIF(BirthDateStr IN('N/A','') , NULL,BirthDateStr),
+				ProhibitEndDateStr = IIF(ProhibitEndDateStr IN(N'永久','N/A','','?')  OR ProhibitEndDateStr IS NULL, '2099-12-31', ProhibitEndDateStr),
+				BlackListTransliterate = IIF(BlackListTransliterate = N'N/A', '',BlackListTransliterate),
+				IDTypeName = IIF(IDTypeName IN( N'無證','N/A'), '', IDTypeName),
+				IDNo = IIF(IDNo IN( N'無證','N/A'), '', IDNo),
+				BlackListName = IIF(BlackListName = 'N/A', '',BlackListName)
+			FROM #sBlackListImportData AS sblid
+
+
+		IF EXISTS(SELECT  1  FROM #sBlackListImportData AS sblid WHERE ProhibitEndDateStr IS NOT NULL AND  TRY_CAST(ProhibitEndDateStr AS date) IS NULL)
+		BEGIN
+			SET  @pErrCode = 1002;
+			SET  @pErrMsg = N'禁止日期錯誤:';
+			SELECT  @pErrMsg = @pErrMsg + ProhibitEndDateStr  FROM #sBlackListImportData AS sblid WHERE  ProhibitEndDateStr IS NOT NULL AND  TRY_CAST(ProhibitEndDateStr AS date) IS NULL
+			RAISERROR(@pErrMsg,16,1);
+		END
+
+		IF EXISTS(SELECT  1  FROM #sBlackListImportData AS sblid WHERE BirthDateStr IS NOT NULL AND  TRY_CAST(BirthDateStr AS date) IS NULL)
+		BEGIN
+			SET  @pErrCode = 1002;
+			SET  @pErrMsg = N'出生日期錯誤:' ;
+			SELECT  @pErrMsg = @pErrMsg + BirthDateStr  FROM #sBlackListImportData AS sblid WHERE BirthDateStr IS NOT NULL AND  TRY_CAST(BirthDateStr AS date) IS NULL
+			RAISERROR(@pErrMsg,16,1);
+		END
+		
+		--轉
+		UPDATE sblid
+			SET BirthDate = CAST(IIF(BirthDateStr IS NULL, NULL,BirthDateStr) AS DATE),
+				ProhibitEndDate = CAST(IIF(ProhibitEndDateStr IS NULL, NULL, ProhibitEndDateStr) AS DATE)
+			FROM #sBlackListImportData AS sblid
 
 		SELECT  @sImportOrgData = (
-			SELECT bid.BlackListType, 
-				bid.BlackListCompNo, 
-				bid.BlackListName,
-				bid.BlackListTransliterate, 
-				bid.BirthDate, 
-				bid.IDTypeName, 
-				bid.IDNo,
-				bid.ProhibitEndDate, 
-				bid.Remark
+			SELECT bid.BlackListTypeName, bid.BlackListCompName, bid.BirthDateStr, bid.ProhibitEndDateStr, bid.BlackListType, bid.BlackListCompNo, 
+			bid.BlackListName, bid.BlackListTransliterate, bid.BirthDate, bid.IDTypeName, bid.IDNo, bid.ProhibitEndDate, bid.Remark
 			FROM #sBlackListImportData bid FOR JSON PATH 
 		)
 
@@ -263,6 +357,8 @@ BEGIN
 			IF @xstate <> 0
 				ROLLBACK; 
 				-- Write Log	
+				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pJson, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pBaseJson, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 			END;
 		ELSE

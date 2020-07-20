@@ -5300,7 +5300,7 @@ namespace RollsMary.Core.ViewModel {
             }
             ApprovalFilterModel _filter = new ApprovalFilterModel {
                 recStatusKeys = new List<string> { AgentApplicationStatus.APPROVED.ToString(), AgentApplicationStatus.DEPTFELLOW.ToString() },
-                actionType = "NOTIFICATION",
+                actionCode = "NOTIFICATION",
                 subRecTypes = selectedSubRecTypes.Select(r => r.ToString()).ToList()
             };
             CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.ApprovalCefView", ViewModelCode.SUNERP_APPROVAL, new ModelBase() { bData = _filter }, ActionType.NOTIFICATION);

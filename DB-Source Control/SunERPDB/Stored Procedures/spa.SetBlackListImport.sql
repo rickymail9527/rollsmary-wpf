@@ -9,6 +9,7 @@ CREATE PROCEDURE [spa].[SetBlackListImport]
 	2020-04-23 CREATE SP
 	2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
 	2020-06-08 OP#35169 新增 Show Preview
+	2020-07-06_16:45:31  上次Excel Import的都要Clear, BatchNo IS NULL的也要Clear(只要不手動更新過)
 	*/
 	  @pBaseJson NVARCHAR(MAX),--TestMode, NonceToken & LastUpdDT
       @pJson NVARCHAR(MAX) ,    
@@ -162,8 +163,7 @@ BEGIN
 		FROM SUNERP.dbo.BlackList bl
 		WHERE bl.CrtTimestamp = bl.UpdDT 
 			AND bl.BlackListType = 'DICJ' 
-			AND bl.RefRID IS NULL 
-			AND bl.BatchNo IS NOT NULL 
+			AND bl.RefRID IS NULL ;
 
 		SELECT @sClearDataJson = (	
 			SELECT bl.RowID , bl.CrtTimestamp, bl.BlackListType,bl.BlackListCompNo,bl.BlackListName, bl.BlackListTransliterate,
@@ -171,8 +171,7 @@ BEGIN
 			FROM SUNERP.dbo.BlackList bl
 		    WHERE bl.CrtTimestamp = bl.UpdDT 
 				AND bl.BlackListType = 'DICJ' 
-				AND bl.RefRID IS NULL 
-				AND bl.BatchNo IS NOT NULL 
+				AND bl.RefRID IS NULL 				
 			FOR JSON PATH
 			);
 
@@ -180,8 +179,7 @@ BEGIN
 		FROM  dbo.BlackList 
 		WHERE CrtTimestamp = UpdDT 
 			AND BlackListType = 'DICJ' 
-			AND RefRID IS NULL 
-			AND BatchNo IS NOT NULL
+			AND RefRID IS NULL ;
 		 
 		--insert黑名單的信息 
 	    SELECT @sUpdate_BlackListJson = (
@@ -328,4 +326,3 @@ BEGIN
 		 DROP TABLE #sResultSet_BlackListImport;		 
 		 		
 END;
-GO

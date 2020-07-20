@@ -4000,12 +4000,20 @@ namespace RollsMary.WebAPI.SC.Controllers.V2 {
                 }, ref _rtnCode, ref _rtnMsg);
 
                 _rtn.wMsg = _rtnMsg;
+                
                 if (_rtnCode == 0) {
                     _rtn.wSuccess = true;
                     _rtn.wLst = _rs;
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsgNo = _rtnCode ?? 999;
                 }
 
             } catch (Exception ex) {
+                _rtn.wMsg += ex.Message;
+                _rtn.wSuccess = false;
+                _rtn.wMsgNo = _rtnCode ?? 999;
+
                 _rtn.ThrowException(ex);
             }
             return _rtn;

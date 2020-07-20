@@ -20793,9 +20793,9 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this                            
-                            _rtnList = __info.GetRollingCenterLst(rt.pAgentCodeIn, rt.pCompNo, rt.pStartDate, rt.pEndDate, rt.pRefNo, Convert.ToChar(rt.pStatus),
+                            _rtnList = __info.GetRollingCenterLst(rt.pAgentCodeIn, rt.pLocation, rt.pCompNo, rt.pStartDate, rt.pEndDate, rt.pRefNo, Convert.ToChar(rt.pStatus),
                                                                 rt.pShowOutStanding, (int)rt.pPageSize, (int)rt.pPageNum, rt.pCurrCode, rt.pRefTranNo, rt.pSort);
-                        }
+                        }                     
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRollingCenterLstResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

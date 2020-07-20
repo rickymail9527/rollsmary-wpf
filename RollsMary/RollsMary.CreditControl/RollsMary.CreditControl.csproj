@@ -197,6 +197,7 @@
     <Compile Include="ViewModel\CCAgentIOUReturnViewModel.cs" />
     <Compile Include="ViewModel\CCAgentCreditViewModel.cs" />
     <Compile Include="ViewModel\CashLoanControlCefViewModel.cs" />
+    <Compile Include="ViewModel\SUNERPCefCreditControlIOUExcludeViewModel.cs" />
     <Compile Include="ViewModel\CreditControlV3FollowerManagementViewModel.cs" />
     <Compile Include="ViewModel\CreditControlAppointmentViewModel.cs" />
     <Compile Include="ViewModel\CreditControlAssessViewModel.cs" />
@@ -265,6 +266,9 @@
     </Compile>
     <Compile Include="View\CashLoanControlCefView.xaml.cs">
       <DependentUpon>CashLoanControlCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SUNERPCefCreditControlIOUExcludeView.xaml.cs">
+      <DependentUpon>SUNERPCefCreditControlIOUExcludeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\CreditControlV3FollowerManagementView.xaml.cs">
       <DependentUpon>CreditControlV3FollowerManagementView.xaml</DependentUpon>
@@ -369,7 +373,6 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -770,6 +773,10 @@
     <Page Include="View\CashLoanControlCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SUNERPCefCreditControlIOUExcludeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\CreditControlV3FollowerManagementView.xaml">
       <Generator>MSBuild:Compile</Generator>

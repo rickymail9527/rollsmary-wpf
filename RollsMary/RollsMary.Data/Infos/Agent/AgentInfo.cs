@@ -5242,6 +5242,7 @@ namespace RollsMary.Data.Infos.Agent {
             long? _rtnRowId = -1;
             string _pBaseJson = string.Empty;
             string _pJson = string.Empty;
+            DataContext.SUNERP.AgentContext.SetProcessBlackListResult _rtn = null;
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -5251,11 +5252,12 @@ namespace RollsMary.Data.Infos.Agent {
                     };
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                     _pJson = JsonConvert.SerializeObject(pRt.pBlackListData);
-                    _rtnRowId = _dc.SetProcessBlackList(_pBaseJson, _pJson, pRt.bMainCompNo, 'Y', ref pErrCode, ref pMsg).FirstOrDefault().RowID;
+                    _rtn = _dc.SetProcessBlackList(_pBaseJson, _pJson, pRt.bMainCompNo, 'Y', ref pErrCode, ref pMsg).FirstOrDefault();
                 }
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
+                    _rtnRowId = _rtn.RowID;
                 }
                 return _rtnRowId ?? -1;
             } catch (Exception _ex) {
@@ -5306,8 +5308,10 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                    SetBlackListImportBaseJson _baseJsonModel = new SetBlackListImportBaseJson() {
                         TestMode = pRt.pIsPreview ? "1" : "0",
+                        TotalClearData = pRt.pTotalClearData,
+                        ClearDataMaxDateTime = pRt.pClearDataMaxDateTime,
                         UpdBy = pRt.pUpdBy
                     };
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);

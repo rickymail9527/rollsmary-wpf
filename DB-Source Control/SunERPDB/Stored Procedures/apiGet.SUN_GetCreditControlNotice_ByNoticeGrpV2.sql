@@ -15,7 +15,7 @@ CREATE PROCEDURE [apiGet].[SUN_GetCreditControlNotice_ByNoticeGrpV2]
 		R -- 已拒絕
 		S -- 待主管建議
 		C -- 待總裁建議
-		
+		(現金M同信貸都用CreditCotnrolNotice Table)
 	*/
 	@pNoticeGrp			VARCHAR(10),
 	@pUsrID				BIGINT,
@@ -27,6 +27,8 @@ CREATE PROCEDURE [apiGet].[SUN_GetCreditControlNotice_ByNoticeGrpV2]
 AS
 BEGIN
 	SET NOCOUNT ON;
+
+
 
 	DECLARE 	
 	@sNoticeGrp	    varchar(10) = @pNoticeGrp,
@@ -159,12 +161,13 @@ BEGIN
 		WHERE 
 			af.YearMth = ''
 			AND af.[Status] = 'A'
+
 	;WITH cteLookUpItem AS (
 	SELECT RecType ,
            RecCode ,        
            Title 
           FROM dbo.LookUpItem 
-	WHERE RecType IN ('CREDIT_NOTICE_GRP','CREDIT_NOTICE_TITLE','CREDIT_NOTICE_APPROVAL_STATUS')
+	WHERE RecType IN ('CREDIT_NOTICE_GRP','CREDIT_NOTICE_TITLE','CREDIT_NOTICE_APPROVAL_STATUS', 'CASHLOAN_NOTICE_GRP','CASHLOAN_NOTICE_TITLE')
 	AND RecStatus = 'A'
 	)
 	INSERT INTO #sResult ( RowID ,
@@ -194,7 +197,7 @@ BEGIN
 	                       SupervisorStatus ,
 	                       PresidentSuggestion,
 						   NextLvl)
-	SELECT 
+		SELECT 
 		ccn.RowID,
 		ccn.CompNo,
 		ccn.CageCodeIn,
@@ -239,11 +242,57 @@ BEGIN
 	LEFT JOIN #sTeamList stl 
 		ON stl.AgentCodeIn = ccn.AgentCodeIn
 	WHERE (ISNULL(@sNoticeGrp,'') = '' OR @sNoticeGrp = ccn.NoticeGrp)
-	AND lui.RecType = 'CREDIT_NOTICE_GRP'
-	
+	AND ccn.RecType = 'CREDITCONTROL'
+	UNION ALL
+		SELECT  --現金通報
+		ccn.RowID,
+		ccn.CompNo,
+		ccn.CageCodeIn,
+		ccn.CrtTimestamp,
+		ccn.AgentCodeIn,          
+		ccn.NoticeGrp,
+		lui.Title,
+		ccn.Notice,
+		ccn.NoticeDate,
+		ccn.ApprovalRemark,
+		ccn.ApprovalStatus,
+		lui3.Title,
+		ccn.ApprovedBy,
+		ISNULL(usr2.wCName, N'') AS ApproByCName,
+		ccn.UpdBy,
+		ISNULL(usr.wCName, '') AS UpdByCName,
+		ISNULL(stl.UsrName, N''),
+		N'',
+		ccn.UpdDT, 		
+		'N' AS IsUpdate	,
+		ccn.NoticeTitle, 
+		ISNULL(lui2.Title, ''),
+		ccn.ApproverSuggestion,
+		ccn.SupervisorSuggestion,
+		ccn.SupervisorStatus,
+		ccn.PresidentSuggestion  ,
+		N'小組主管'
+	FROM dbo.CreditControlNotice ccn
+	LEFT JOIN RollsMary.dbo.mUsr usr
+		ON ccn.UpdBy = usr.RowID  
+	INNER JOIN cteLookUpItem lui
+		ON lui.RecCode = ccn.NoticeGrp AND lui.RecType = 'CASHLOAN_NOTICE_GRP'
+	LEFT JOIN cteLookUpItem lui2
+		ON lui2.RecCode = ccn.NoticeTitle
+		AND lui2.RecType = 'CASHLOAN_NOTICE_TITLE'
+	INNER JOIN cteLookUpItem lui3
+		ON lui3.RecCode = ccn.ApprovalStatus
+		AND lui3.RecType = 'CREDIT_NOTICE_APPROVAL_STATUS'
+	--INNER JOIN dbo.creditcontrol cc ON cc.AgentCodeIn = ccn.AgentCodeIn
+	LEFT JOIN RollsMary.dbo.musr usr2
+		ON ccn.ApprovedBy = usr2.RowID 
+	LEFT JOIN #sTeamList stl 
+		ON stl.AgentCodeIn = ccn.AgentCodeIn
+	WHERE (ISNULL(@sNoticeGrp,'') = '' OR @sNoticeGrp = ccn.NoticeGrp)
+	AND ccn.RecType = 'CASHLOAN'
 
-	
-	--待審批/ 已拒絕  直出approvalStatus
+
+	--待審批/ 已拒絕  直出approvalStatus (noticeflow2)
 	UPDATE #sResult 
 	SET SupervisorStatus = '', --如通報需要主管/總裁 審批則顯示 已審批/待審批。如不需要審批則沒有狀態顯示
 	NextLvl = 
@@ -254,7 +303,7 @@ BEGIN
 	FROM #sResult
 	WHERE NoticeTitle = 'SOLUTIONFAILACC' 
 
-	--待主管建議
+	--待主管建議  (noticeflow3)
 	UPDATE #sResult 
 	SET NextLvl = 
 	CASE WHEN ISNULL(ApproverSuggestion, '') = ''  --審批者建議未加入, 所以是待審批
@@ -264,7 +313,7 @@ BEGIN
 	FROM #sResult
 	WHERE NoticeTitle = 'SOLUTIONREPEATFAILACC' 
 	
-	--待總裁建議
+	--待總裁建議 (noticeflow4)
 	UPDATE #sResult 
 	SET NextLvl = 		
 	CASE WHEN ISNULL(ApproverSuggestion, '') = ''  --審批者建議未加入, 所以是待審批
@@ -283,7 +332,9 @@ BEGIN
 	'PRESFAILACC',
 	'PRESAGGRAVATEFAILACC',
 	'ATTTOPRESSOLUTIONFOLLOWUP',
-	'FAILGRPTOBADDEBT')	
+	'FAILGRPTOBADDEBT',
+	--現金M
+	'CASHLOANFAILACC')	
 
 	UPDATE sr
 	SET sr.IsUpdate = 'Y' FROM #sResult sr 
