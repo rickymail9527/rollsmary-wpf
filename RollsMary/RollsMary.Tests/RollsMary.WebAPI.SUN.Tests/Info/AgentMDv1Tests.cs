@@ -373,35 +373,33 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
                     object _rtnListfin = null;
-                    JsonResult<SUNCRMApiResponseBase> _rtnList = null;
+                    JsonResult<SUNCRMApiResponseBase> _rtnLst = null;                   
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
-                            _rtnList = ((JsonResult<SUNCRMApiResponseBase>)__info.GetEAgentMDTelList(JsonConvert.DeserializeObject<GetEAgentMDTelListRt>(_t.wInputJson)));
+                            _rtnLst = ((JsonResult<SUNCRMApiResponseBase>)__info.GetEAgentMDTelList(JsonConvert.DeserializeObject<GetEAgentMDTelListRt>(_t.wInputJson)));
                         }
 
-                        if (_rtnList != null) {
-                            if (_rtnList.Content.wCode == 0) {
+                        if (_rtnLst != null) {
+                            if (_rtnLst.Content.wCode == 0) {
                                 _t.wRtnMsg = "OK";
-                                _rtnMsg = "OK";
-                            } else if (_rtnList.Content.wMessage != null) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
-                                _rtnMsg = _rtnList.Content.wMessage;
-                                _rtnList = null;
+                                _rtnMsg = "OK";                              
+                            } else if (_rtnLst.Content.wMessage != null) {
+                                _t.wRtnMsg = _rtnLst.Content.wMessage;
+                                _rtnMsg = _rtnLst.Content.wMessage;                            
                             } else {
                                 _t.wRtnMsg = "Wrong Parameter";
-                                _rtnMsg = "Wrong Parameter";
-                                _rtnList = null;
+                                _rtnMsg = "Wrong Parameter";                              
                             }
                         }
 
-                        try { _rtnListfin = _rtnList.Content; } catch { _rtnListfin = _rtnList; };
+                        try { _rtnListfin = _rtnLst.Content; } catch { _rtnListfin = _rtnLst; };
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnListfin, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(JsonResult<SUNCRMApiResponseBase>), __testresultlist);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
                         }
                     } catch (Exception _ex) {
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnLst, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         TestResult = "Fail";
                         errMsg = _testResultDtlModel.wTestResultMessage;
                     }

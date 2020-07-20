@@ -1294,18 +1294,20 @@ namespace RollsMary.WebAPI.SC.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();                                     
-                    JsonResult<SC_CheckAgentPointRp> _rtnList = null;
+                    SC_CheckAgentPointRp _rtnList = null;
+                    JsonResult<SC_CheckAgentPointRp> _rtnLst = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) 
-                            _rtnList = __info.CheckAgentPoint(JsonConvert.DeserializeObject<SC_CheckAgentPointRt>(_t.wInputJson));
+                        if (Func.IsUnitTestCase(_t.wType))
+                            _rtnLst = __info.CheckAgentPoint(JsonConvert.DeserializeObject<SC_CheckAgentPointRt>(_t.wInputJson));
 
-                        if (_rtnList != null) {
-                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.wCode);
-                            if (_rtnList.Content.wCode != 1 && _rtnList.Content.wCode != 1000) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
-                                _rtnMsg = _rtnList.Content.wMessage;
+                        if (_rtnLst != null) {
+                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnLst.Content.wCode);
+                            if (_rtnLst.Content.wCode != 0) {
+                                _t.wRtnMsg = _rtnLst.Content.wMessage;
+                                _rtnMsg = _rtnLst.Content.wMessage;
                                 _rtnList = null;
                             } else {
+                                _rtnList = _rtnLst.Content;
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
@@ -1349,18 +1351,20 @@ namespace RollsMary.WebAPI.SC.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    JsonResult<SC_CheckExpenseRp> _rtnList = null;
+                    SC_CheckExpenseRp _rtnList = null;
+                    JsonResult<SC_CheckExpenseRp> _rtnLst = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.CheckExpense(JsonConvert.DeserializeObject<SC_CheckExpenseRt>(_t.wInputJson));
+                            _rtnLst = __info.CheckExpense(JsonConvert.DeserializeObject<SC_CheckExpenseRt>(_t.wInputJson));
 
-                        if (_rtnList != null) {
-                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.wCode);
-                            if (_rtnList.Content.wCode != 1 && _rtnList.Content.wCode != 1000) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
-                                _rtnMsg = _rtnList.Content.wMessage;
+                        if (_rtnLst != null) {
+                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnLst.Content.wCode);
+                            if (_rtnLst.Content.wCode != 1 && _rtnLst.Content.wCode != 1000) {
+                                _t.wRtnMsg = _rtnLst.Content.wMessage;
+                                _rtnMsg = _rtnLst.Content.wMessage;
                                 _rtnList = null;
                             } else {
+                                _rtnList = _rtnLst.Content;
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
