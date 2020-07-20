@@ -2532,7 +2532,56 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
                     }
+                    int sIndexStartM;
+                    int sIndexEndM;
+                    int sIndexStartUM;
+                    int sIndexEndUM;
+                    string sMaskMessage;
+                    string sUnMaskMessage;
+                    string sMaskNameTag;
+                    string sMaskName;
+                    string sUnMaskNameTag;
+                    string sUnMaskName;
                     foreach (SUN_GetAgentSMSByPhoneNoBySequenceResult _m in _resultLst) {
+                        sUnMaskMessage = _m.wMessage;
+                        sMaskMessage = _m.wMessage;
+                        while (sUnMaskMessage.Contains("&#&") || sUnMaskMessage.Contains("&*&")) {
+                            sMaskNameTag = "";
+                            sMaskName = "";
+                            sUnMaskNameTag = "";
+                            sUnMaskName = "";
+
+                            if (sUnMaskMessage.Contains("&*&")) {
+                                sIndexStartM = sMaskMessage.IndexOf("&*&");
+
+                                sIndexEndM = sMaskMessage.IndexOf("&*&", sIndexStartM + 3);
+
+                                sMaskNameTag = sMaskMessage.Substring(sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
+
+                                sMaskName = sMaskMessage.Substring(sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+                            }
+
+                            if (sUnMaskMessage.Contains("&#&")) {
+                                sIndexStartUM = sUnMaskMessage.IndexOf("&#&");
+
+                                sIndexEndUM = sUnMaskMessage.IndexOf("&#&", sIndexStartUM + 3);
+
+                                sUnMaskNameTag = sUnMaskMessage.Substring(sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
+
+                                sUnMaskName = sUnMaskMessage.Substring(sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+
+                            }
+
+                            if (!string.IsNullOrEmpty(sMaskNameTag)) {
+                                sMaskMessage = sMaskMessage.Replace(sMaskNameTag, sMaskName);
+                                sUnMaskMessage = sUnMaskMessage.Replace(sMaskNameTag, "");
+                            }
+                            if (!string.IsNullOrEmpty(sUnMaskNameTag)) {
+                                sUnMaskMessage = sUnMaskMessage.Replace(sUnMaskNameTag, sUnMaskName);
+                                sMaskMessage = sMaskMessage.Replace(sUnMaskNameTag, "");
+                            }
+                        }
+
                         _list.Add(new AgentSMSByPhoneNoBySequence() {
                             agent_codein = _m.wAgentCodeIn,
                             datetime = _m.wSendDateTime,
@@ -2544,7 +2593,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             company_no = _m.wCompNo.GetValueOrDefault(),
                             messageid = _m.wMessageId.GetValueOrDefault(),
                             company_name = _m.wCompCName,
-                            sms_message = _m.wMessage
+                            sms_message = sUnMaskMessage
                         });
                     }
 

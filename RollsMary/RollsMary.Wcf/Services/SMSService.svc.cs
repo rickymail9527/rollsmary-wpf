@@ -150,10 +150,48 @@ namespace RollsMary.Wcf.Services {
         public SetTransferSMSRp SetTransferSMSCentre(SetTransferSMSCentreRt pRt) {
             SetTransferSMSRp _rp = new SetTransferSMSRp();
             string _msg = String.Empty;
+            int sIndexStartM;
+            int sIndexEndM;
+            int sIndexStartUM;
+            int sIndexEndUM;
+            string sMaskMessage;
+            string sUnMaskMessage;
+            string sMaskNameTag;
+            string sMaskName;
+            string UnMaskNameTag;
+            string UnMaskName;
 
             try {
                 SMSInfo _info = new SMSInfo();
                 _rp.wData = _info.SetTransferSMSCentre(pRt, ref _msg);
+                //foreach (Share.Models.SMS.SMSResultModel rtnMsg in _rp.wData) {
+                //    sUnMaskMessage = rtnMsg.wMessage;
+                //    while (sUnMaskMessage.Contains("&#&")) {
+                //        sIndexStartM = CHARINDEX("&*&", sMaskMessage);
+
+                //        IndexEndM = CHARINDEX("&*&", sMaskMessage, sIndexStartM + 3);
+
+                //        sMaskNameTag = SUBSTRING(sMaskMessage, sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
+
+                //        sMaskName = SUBSTRING(sMaskMessage, sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+
+                //        sIndexStartUM = CHARINDEX("&#&", sUnMaskMessage);
+
+                //        sIndexEndUM = CHARINDEX("&#&", sUnMaskMessage, sIndexStartUM + 3);
+
+                //        sUnMaskNameTag = SUBSTRING(sUnMaskMessage, sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
+
+                //        sUnMaskName = SUBSTRING(sUnMaskMessage, sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+
+                //        sMaskMessage = REPLACE(sMaskMessage, sMaskNameTag, sMaskName);
+
+                //        sMaskMessage = REPLACE(sMaskMessage, sUnMaskNameTag, "");
+
+                //        sUnMaskMessage = REPLACE(sUnMaskMessage, sUnMaskNameTag, sUnMaskName);
+
+                //        sUnMaskMessage = REPLACE(sUnMaskMessage, sMaskNameTag, "");
+                //    }
+                //}
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
