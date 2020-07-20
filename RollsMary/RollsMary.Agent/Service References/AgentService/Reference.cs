@@ -27075,6 +27075,9 @@ namespace RollsMary.Agent.AgentService {
         private char wIsActivatePokerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsAgentNameChangedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsCompRelateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27636,6 +27639,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wIsActivatePokerField.Equals(value) != true)) {
                     this.wIsActivatePokerField = value;
                     this.RaisePropertyChanged("wIsActivatePoker");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsAgentNameChanged {
+            get {
+                return this.wIsAgentNameChangedField;
+            }
+            set {
+                if ((this.wIsAgentNameChangedField.Equals(value) != true)) {
+                    this.wIsAgentNameChangedField = value;
+                    this.RaisePropertyChanged("wIsAgentNameChanged");
                 }
             }
         }

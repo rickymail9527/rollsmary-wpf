@@ -2577,6 +2577,20 @@
                                                 ValidatesOnExceptions="True" />
                                         </CheckBox.IsChecked>
                                     </CheckBox>
+                                    <CheckBox
+                                        Margin="20,0,0,0"
+                                        VerticalAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Content="{x:Static lang:Lang.wIsAgentNameChanged}">
+                                        <CheckBox.IsChecked>
+                                            <Binding
+                                                Converter="{StaticResource CheckBoxValConverter}"
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wIsAgentNameChanged"
+                                                ValidatesOnExceptions="True" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
                                 </StackPanel>
 
                                 <StackPanel

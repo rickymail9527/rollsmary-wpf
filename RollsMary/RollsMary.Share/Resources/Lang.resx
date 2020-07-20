@@ -34095,4 +34095,7 @@
 	<data name="wUpLineAgentBossInfo" xml:space="preserve">
     <value>上線幕後老闆資料</value>
   </data>
+  <data name="wIsAgentNameChanged" xml:space="preserve">
+    <value>戶主名更改</value>
+  </data>
 </root>

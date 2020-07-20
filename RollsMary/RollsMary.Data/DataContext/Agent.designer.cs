@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.AgentContext
     #endregion
 		
 		public AgentDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString1, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -92593,6 +92593,8 @@ namespace RollsMary.Data.DataContext.AgentContext
 		
 		private char _wFreeHandlingFee;
 		
+		private char _wIsAgentNameChanged;
+		
 		public GetAgentExtByAgentCodeInResult()
 		{
 		}
@@ -94065,6 +94067,22 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wFreeHandlingFee != value))
 				{
 					this._wFreeHandlingFee = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAgentNameChanged", DbType="Char(1) NOT NULL")]
+		public char wIsAgentNameChanged
+		{
+			get
+			{
+				return this._wIsAgentNameChanged;
+			}
+			set
+			{
+				if ((this._wIsAgentNameChanged != value))
+				{
+					this._wIsAgentNameChanged = value;
 				}
 			}
 		}
