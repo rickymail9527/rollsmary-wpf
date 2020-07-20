@@ -1774,7 +1774,6 @@
       <Column Name="wTel" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="wDialCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="wSunBinding" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="wTelStatus" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
       <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />

@@ -1410,7 +1410,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
                             tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
                             tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
-                            tel_status = Share.Global.Func.GetStringRemoveLastStr(_m.wTelStatus, ",") ?? "",    //去掉TelStatus后面的","號
+                            //tel_status = Share.Global.Func.GetStringRemoveLastStr(_m.wTelStatus, ",") ?? "",    //去掉TelStatus后面的","號
                             bindingSunApp = Share.Global.Func.GetStringRemoveLastStr(_m.wSunBinding, ",") ?? "",
                             sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
                             status = _m.wStatus.ToString(),

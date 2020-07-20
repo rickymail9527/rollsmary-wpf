@@ -21836,7 +21836,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -22300,8 +22300,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 		
 		private string _wSunBinding;
 		
-		private string _wTelStatus;
-		
 		private string _wWrittenLang;
 		
 		private System.Nullable<char> _wStatus;
@@ -22584,22 +22582,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 				if ((this._wSunBinding != value))
 				{
 					this._wSunBinding = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelStatus", DbType="VarChar(1000)")]
-		public string wTelStatus
-		{
-			get
-			{
-				return this._wTelStatus;
-			}
-			set
-			{
-				if ((this._wTelStatus != value))
-				{
-					this._wTelStatus = value;
 				}
 			}
 		}
