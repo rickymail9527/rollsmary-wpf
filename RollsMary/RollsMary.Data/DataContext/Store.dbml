@@ -2212,11 +2212,17 @@
   <Function Name="spq.GetAgentDailyCashOut" Method="GetAgentDailyCashOut">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
     <Parameter Name="pCashOut" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pCustCName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pIsTranfer" Type="System.Char" DbType="Char(1)" />
     <ElementType Name="GetAgentDailyCashOutResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wOutAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wDailyLimit" Type="System.Decimal" DbType="Decimal(21,4)" CanBeNull="true" />
+      <Column Name="wDailyLimit" Type="System.Decimal" DbType="Decimal(23,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wDailyTranferCnt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wDailyCashOutCnt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wIsShowAlert" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAlertHeader" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
       <Column Name="wType" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="wMDCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wMDTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />

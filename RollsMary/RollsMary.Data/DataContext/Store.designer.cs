@@ -615,9 +615,9 @@ namespace RollsMary.Data.DataContext.StoreContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentDailyCashOut")]
-		public ISingleResult<GetAgentDailyCashOutResult> GetAgentDailyCashOut([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCashOut)
+		public ISingleResult<GetAgentDailyCashOutResult> GetAgentDailyCashOut([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCashOut, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pCustCName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsTranfer)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCashOut);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCashOut, pCustCName, pIsTranfer);
 			return ((ISingleResult<GetAgentDailyCashOutResult>)(result.ReturnValue));
 		}
 	}
@@ -30657,7 +30657,15 @@ namespace RollsMary.Data.DataContext.StoreContext
 		
 		private decimal _wOutAmountHKD;
 		
-		private System.Nullable<decimal> _wDailyLimit;
+		private decimal _wDailyLimit;
+		
+		private int _wDailyTranferCnt;
+		
+		private int _wDailyCashOutCnt;
+		
+		private string _wIsShowAlert;
+		
+		private string _wAlertHeader;
 		
 		private string _wType;
 		
@@ -30721,8 +30729,8 @@ namespace RollsMary.Data.DataContext.StoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDailyLimit", DbType="Decimal(21,4)")]
-		public System.Nullable<decimal> wDailyLimit
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDailyLimit", DbType="Decimal(23,4) NOT NULL")]
+		public decimal wDailyLimit
 		{
 			get
 			{
@@ -30733,6 +30741,70 @@ namespace RollsMary.Data.DataContext.StoreContext
 				if ((this._wDailyLimit != value))
 				{
 					this._wDailyLimit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDailyTranferCnt", DbType="Int NOT NULL")]
+		public int wDailyTranferCnt
+		{
+			get
+			{
+				return this._wDailyTranferCnt;
+			}
+			set
+			{
+				if ((this._wDailyTranferCnt != value))
+				{
+					this._wDailyTranferCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDailyCashOutCnt", DbType="Int NOT NULL")]
+		public int wDailyCashOutCnt
+		{
+			get
+			{
+				return this._wDailyCashOutCnt;
+			}
+			set
+			{
+				if ((this._wDailyCashOutCnt != value))
+				{
+					this._wDailyCashOutCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsShowAlert", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsShowAlert
+		{
+			get
+			{
+				return this._wIsShowAlert;
+			}
+			set
+			{
+				if ((this._wIsShowAlert != value))
+				{
+					this._wIsShowAlert = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAlertHeader", DbType="NVarChar(1000) NOT NULL", CanBeNull=false)]
+		public string wAlertHeader
+		{
+			get
+			{
+				return this._wAlertHeader;
+			}
+			set
+			{
+				if ((this._wAlertHeader != value))
+				{
+					this._wAlertHeader = value;
 				}
 			}
 		}

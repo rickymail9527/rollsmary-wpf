@@ -11,6 +11,10 @@ namespace RollsMary.Data.RequestModels.Store {
 
         [DataMember]
         public decimal pCashOut { get; set; }
+        [DataMember]
+        public string pCustCName { get; set; }
+        [DataMember]
+        public char pIsTransfer { get; set; }
 
     }
 }
