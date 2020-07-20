@@ -66,6 +66,8 @@ BEGIN
 		TtlExpRcvAmt			NUMERIC(22,4), -- 累計應收金額
 		TtlExpRtnAmt			NUMERIC(22,4), -- 累計應回本
 		TtlExpInterestAmt		NUMERIC(22,4), -- 累計應回息
+		AssetIOUAmt				NUMERIC(18, 4), -- 假M 單 資產借貸 -- added on 03/07/2020
+		AssetIOUOutstanding		NUMERIC(18, 4)
 	)
 
 	
@@ -112,7 +114,9 @@ BEGIN
 			ReturnAmtHKD,
 			TtlExpRcvAmt, 
 			TtlExpRtnAmt, 
-			TtlExpInterestAmt
+			TtlExpInterestAmt,
+			AssetIOUAmt, -- added on 03/07/2020
+			AssetIOUOutstanding
 		)
 		SELECT 
 			RowID,				
@@ -132,7 +136,9 @@ BEGIN
 			ReturnAmtHKD,
 			TtlExpRcvAmt, 
 			TtlExpRtnAmt, 
-			TtlExpInterestAmt
+			TtlExpInterestAmt,
+			AssetIOUAmt, -- added on 03/07/2020
+			AssetIOUOutstanding
 		FROM OPENJSON (@pInJson) 
 		WITH 
 		(		
@@ -153,8 +159,10 @@ BEGIN
 			ReturnAmtHKD			NUMERIC(18,4)		'$.ReturnAmtHKD',
 			TtlExpRcvAmt			NUMERIC(22,4)		'$.TtlExpRcvAmt',
 			TtlExpRtnAmt			NUMERIC(22,4)		'$.TtlExpRtnAmt',
-			TtlExpInterestAmt		NUMERIC(22,4)		'$.TtlExpInterestAmt'
-			) 
+			TtlExpInterestAmt		NUMERIC(22,4)		'$.TtlExpInterestAmt',
+			AssetIOUAmt				NUMERIC(18,4)		'$.AssetIOUAmt',
+			AssetIOUOutstanding		NUMERIC(18,4)		'$.AssetIOUOutstanding'
+		) 
 
 			
 	END
@@ -216,8 +224,8 @@ BEGIN
            smr.RecStatus,
            smr.IsFail,
            smr.AssetEstValue,
-		   ISNULL(ctl.TtlAmount, 0) AS TtlAmount,
-		   CASE WHEN ISNULL(ctl.TtlAmount, 0) = 0 THEN 0 ELSE CASE WHEN ctl.TtlAmount - ISNULL(smr.ReturnAmtHKD, 0) < 0 THEN 0 ELSE ctl.TtlAmount - ISNULL(smr.ReturnAmtHKD, 0) END END AS OutStanding,
+		   ISNULL(ctl.TtlAmount, 0) + smr.AssetIOUAmt AS TtlAmount,
+		   CASE WHEN ISNULL(ctl.TtlAmount, 0) = 0 THEN 0 ELSE CASE WHEN ctl.TtlAmount - ISNULL(smr.ReturnAmtHKD, 0) < 0 THEN 0 ELSE ctl.TtlAmount - ISNULL(smr.ReturnAmtHKD, 0) END END + smr.AssetIOUOutstanding AS OutStanding,
 		   --ISNULL(ctl.OutStanding, 0) AS OutStanding,
            --smr.IOURefNo,
            smr.TtlCurMthRcvAmt,

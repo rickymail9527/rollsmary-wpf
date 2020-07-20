@@ -112,6 +112,7 @@ EXEC spa.SetProcessCashLoanContact @pBaseJson = N'{"TestMode":0,"NonceToken":""}
 	1.1 Checking
 	1.2 SetProcessCashLoanSolution
 	1.3 SetCashLoanContact
+	1.35 handle 冇轉番有方案 call SetCashLoanSolution
 	1.4 SetCashLoanContactDtl
 	1.5 SetCashLoanContactRecord
 	*/
@@ -859,6 +860,63 @@ EXEC spa.SetProcessCashLoanContact @pBaseJson = N'{"TestMode":0,"NonceToken":""}
 				END;	
 			
 			 SELECT @sNewRowID = RowID FROM #sContactRowID
+
+			 -- 1.35 handle 冇轉番有方案 call SetCashLoanSolution --------------------------------
+
+			 IF (SELECT COUNT(1)
+				FROM #sCashLoanContact sccc
+				WHERE sccc.HaveSolution = 'Y'
+				AND @sOldHaveSolution = 'N'
+				) > 0 
+			BEGIN
+				SET @sJson = ''
+				SELECT @sJson =
+					( SELECT cls.RowID,
+                             cls.RefNo,
+                             cls.CrtTimestamp,
+                             cls.StartDate,
+                             cls.EndDate,
+                             cls.Solution,
+                             cls.Postpone,
+                             cls.SolutionExpDate,
+                             cls.SolutionStatus,
+                             cls.TargetRtnAmt,
+                             cls.TargetPenaltyRtnAmt,
+                             cls.OverdueAmt,
+                             cls.RealRtnAmt,
+                             cls.RealPenaltyRtnAmt,
+                             'T' AS RecStatus,
+                             cls.ReturnType,
+                             cls.TotalRtnAmt,
+                             cls.CurrPeriod,
+                             cls.TotalPeriod,
+							 @sUpdBy AS UpdBy,
+							 @sUpdDt AS UpdDT,
+							 'U' AS RecordState
+							 FROM dbo.CashLoanSolution AS cls
+							 WHERE cls.RowID = @sOldSolutionRID
+						  FOR JSON PATH, INCLUDE_NULL_VALUES)
+
+				IF ISNULL(@sJson , '') <> '' 
+				BEGIN
+					EXEC spa.SetCashLoanSolution	@pBaseJson = @pBaseJson,             -- nvarchar(max)
+													@pJson = @sJson,                 -- nvarchar(max)
+													@pMainCompNo = @pMainCompNo,             -- int
+													@pIsReturnRID = 'N',           -- char(1)
+													@pErrCode = @pErrCode OUTPUT, -- int
+													@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+					
+					IF @pErrCode > 0
+					BEGIN
+						RAISERROR(@pErrMsg, 16, 1);
+					END;	
+				END
+
+			END
+
+			 --------------------------------------
+
+
 			 
 			--1.4 CashLoanContactDtl------------------------------------------------------------------------------------------------------------
 

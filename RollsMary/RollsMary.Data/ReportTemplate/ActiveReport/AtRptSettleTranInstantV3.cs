@@ -658,19 +658,19 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             _subReport_Comm.SetParam(__LangCode, __LangList);
 
             if (__sType == "PREVIEWV3") {
-                if (__SubDataDtlListV3.Where(l => l.wTranType == "PT").Any()) {
+                if (__SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode != "ExpRemainDedByComm").Any()) {
                     List<SetSettleInstantV3Result> _ptList = new List<SetSettleInstantV3Result>();
 
-                    foreach (SetSettleInstantV3Result s in __SubDataDtlListV3.Where(l => l.wTranType == "PT").ToList()) {
+                    foreach (SetSettleInstantV3Result s in __SubDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode != "ExpRemainDedByComm").ToList()) {
                         _ptList.Add(new SetSettleInstantV3Result {
                             wPt_CurrCode = s.wPt_CurrCode,
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
                             wPt_SettleCurrCode = s.wPt_SettleCurrCode,
                             wTranType = s.wTranType,
-                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,
@@ -693,19 +693,19 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                     this.subReport2.Report.DataSource = __SubDataDtlListV3.Where(l => l.wTranType == "RPP" && l.wRpt_ItemCode == "PointTransfer").ToList();
                 }
             } else {
-                if (__SubRptDataDtlListV3.Where(l => l.wTranType == "PT").Any()) {
+                if (__SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode != "ExpRemainDedByComm").Any()) {
                     List<GetSettleInstantPrintOutV3Result> _ptList = new List<GetSettleInstantPrintOutV3Result>();
 
-                    foreach (GetSettleInstantPrintOutV3Result s in __SubRptDataDtlListV3.Where(l => l.wTranType == "PT").ToList()) {
+                    foreach (GetSettleInstantPrintOutV3Result s in __SubRptDataDtlListV3.Where(l => l.wTranType == "PT" && l.wRpt_ItemCode != "ExpRemainDedByComm").ToList()) {
                         _ptList.Add(new GetSettleInstantPrintOutV3Result {
                             wPt_CurrCode = s.wPt_CurrCode,
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
                             wPt_SettleCurrCode = s.wPt_SettleCurrCode,
                             wTranType = s.wTranType,
-                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,
@@ -801,10 +801,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
                             wPt_SettleCurrCode = s.wPt_SettleCurrCode,
                             wTranType = s.wTranType,
-                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,
@@ -836,10 +836,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                             wPt_FxRateDaily = s.wPt_FxRateDaily,
                             wPt_SettleCurrCode = s.wPt_SettleCurrCode,
                             wTranType = s.wTranType,
-                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_ShareSettleAmount : 0,
-                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_Share_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" && s.wPt_IsWynnShare == 'N' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareSettleAmount : 0,
+                            wRpt_Macau_WynnShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" && s.wPt_IsWynnShare == 'Y' ? s.wPt_ShareSettleAmount : 0,
                             wRpt_Macau_NonShare_HKD = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "HKD" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "HKD" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Macau_NonShare_CNY = s.wPt_LocationGrp == "mac01" && s.wPt_CurrCode == "CNY" ? s.wPt_NonShareAmount : s.wPt_SettleLocationGrp == "mac01" && s.wPt_SettleCurrCode == "CNY" ? s.wPt_NonShareSettleAmount : 0,
                             wRpt_Philip_PHP = (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_CurrCode == "PHP" ? s.wPt_ShareAmount : (s.wPt_LocationGrp == "philip01" || s.wPt_LocationGrp == "philip02") && s.wPt_SettleCurrCode == "PHP" ? s.wPt_ShareSettleAmount : 0,
