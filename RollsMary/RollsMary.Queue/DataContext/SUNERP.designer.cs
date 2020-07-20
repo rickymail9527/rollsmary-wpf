@@ -33,7 +33,7 @@ namespace RollsMary.Queue.DataContext
     #endregion
 		
 		public SUNERPDataContext() : 
-				base(global::RollsMary.Queue.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
+				base(global::RollsMary.Queue.Properties.Settings.Default.SUNERPConnectionString3, mappingSource)
 		{
 			OnCreated();
 		}
@@ -126,6 +126,15 @@ namespace RollsMary.Queue.DataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SetSMSQueProcsPitTran10MLossResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessAgentPreferenceDtl")]
+		public ISingleResult<SetProcessAgentPreferenceDtlResult> SetProcessAgentPreferenceDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pProcessCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pProcessCode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SetProcessAgentPreferenceDtlResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1404,6 +1413,32 @@ namespace RollsMary.Queue.DataContext
 				if ((this._IsOver != value))
 				{
 					this._IsOver = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessAgentPreferenceDtlResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetProcessAgentPreferenceDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}
