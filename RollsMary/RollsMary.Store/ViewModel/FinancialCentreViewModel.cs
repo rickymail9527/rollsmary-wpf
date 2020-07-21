@@ -3292,9 +3292,21 @@ namespace RollsMary.Store.ViewModel {
                 //Check CashOut
                 if ((FinancialActionType == "CASH" || FinancialServiceType == "TRANSFER") && wRollingBatchGuid is null && IsFlow == false) {
                     StoreRepository _repository = new StoreRepository();
-                    GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn
+
+                    List<GetAgentDailyCashOut_AgentListRt> TranAgentList = new List<GetAgentDailyCashOut_AgentListRt>() { };
+
+                    if (FinancialServiceType == "TRANSFER") {
+                        foreach (TransferAgentModel item in TransferAgent_Data.Where(q => q.wAmount > 0)) {
+                            TranAgentList.Add(new GetAgentDailyCashOut_AgentListRt() { wAgentCodeIn = item.wAgentCodeIn });
+                        }
+                    }
+
+                    GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() {
+                        pAgentCodeIn = UcAgentVM.wAgentCodeIn
+                        , pTranAgentList = TranAgentList.ToArray()
                         , pCashOut = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * - 1)
                         , pCustCName = UcCustomerVM.wCustCName
+                        , pCustIDNo = wCustIDNo
                         , pIsTransfer = FinancialServiceType == "TRANSFER" ? 'Y':'N'
                     });
 
@@ -3322,33 +3334,33 @@ namespace RollsMary.Store.ViewModel {
                             IsWithdraw = true;
                             __dailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
                             __dailyCashInAmt = _rtn.wLst.FirstOrDefault().wInAmountHKD;
-                            string _DailyLimitWarningMsg = "";
-                            string _DailyLimitWarningMsg2 = "";
-                            switch (_rtn.wLst.FirstOrDefault().wType) {
-                                case "1":
-                                    _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case1;
-                                    break;
-                                case "2":
-                                    _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case2;
-                                    break;
-                                case "3":
-                                    _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case3;
-                                    break;
-                                case "4":
-                                    _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case4;
-                                    break;
-                                default:
-                                    _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case4;
-                                    break;
-                            }
+                            //string _DailyLimitWarningMsg = "";
+                            //string _DailyLimitWarningMsg2 = "";
+                            //switch (_rtn.wLst.FirstOrDefault().wType) {
+                            //    case "1":
+                            //        _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case1;
+                            //        break;
+                            //    case "2":
+                            //        _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case2;
+                            //        break;
+                            //    case "3":
+                            //        _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case3;
+                            //        break;
+                            //    case "4":
+                            //        _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case4;
+                            //        break;
+                            //    default:
+                            //        _DailyLimitWarningMsg = Lang.txtWarningCashOutOverDailyLimitDtl_Case4;
+                            //        break;
+                            //}
 
-                            if (_rtn.wLst.FirstOrDefault().wType != "4") {
-                                _DailyLimitWarningMsg2 = string.Concat(
-                                "\r\n",
-                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_MD, _rtn.wLst.FirstOrDefault().wMDCName, _rtn.wLst.FirstOrDefault().wMDTel),
-                                "\r\n",
-                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_VIP, _rtn.wLst.FirstOrDefault().wVIPCName, _rtn.wLst.FirstOrDefault().wVIPTel));
-                            }
+                            //if (_rtn.wLst.FirstOrDefault().wType != "4") {
+                            //    _DailyLimitWarningMsg2 = string.Concat(
+                            //    "\r\n",
+                            //    string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_MD, _rtn.wLst.FirstOrDefault().wMDCName, _rtn.wLst.FirstOrDefault().wMDTel),
+                            //    "\r\n",
+                            //    string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_VIP, _rtn.wLst.FirstOrDefault().wVIPCName, _rtn.wLst.FirstOrDefault().wVIPTel));
+                            //}
 
                             if (!CreatePopup(typeof(View.Popup.PopupMessageConfirmCashOutView), "", new MessageModel() {
                                 dialogType = DialogType.Warning
@@ -3358,16 +3370,16 @@ namespace RollsMary.Store.ViewModel {
                                 "\r\n",
                                 string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_In, (_rtn.wLst.FirstOrDefault().wInAmountHKD / 10000).ToString(ConstantString.STR_AMT_FORMAT)),
                                 "\r\n",
-                                string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_Bal
-                                    , ((((_rtn.wLst.FirstOrDefault().wDailyLimit) - ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl)) / 10000) * -1).ToString(ConstantString.STR_AMT_FORMAT)),
-                                "\r\n",
+                                //string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_Bal
+                                //    , ((((_rtn.wLst.FirstOrDefault().wDailyLimit) - ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl)) / 10000) * -1).ToString(ConstantString.STR_AMT_FORMAT)),
+                                //"\r\n",
                                 string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_Current
                                     , ((FinancialServiceType == "WITHDRAWAL") ? Lang.txtWithdrawal : (FinancialServiceType == "TRANSFER") ? Lang.txtTransfer : Lang.txtDeposit)
                                     , (((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl) / 10000).ToString(ConstantString.STR_AMT_FORMAT)),
                                 "\r\n",
                                 "\r\n",
-                                _DailyLimitWarningMsg,
-                                _DailyLimitWarningMsg2,
+                                //_DailyLimitWarningMsg,
+                                //_DailyLimitWarningMsg2,
                                 "\r\n")
                             })) {
                                 IsWithdraw = false;
