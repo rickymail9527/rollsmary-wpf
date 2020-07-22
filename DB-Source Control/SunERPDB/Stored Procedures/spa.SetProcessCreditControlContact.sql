@@ -119,6 +119,7 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 	1.2 SetProcessCreditControlSolution
 	1.3 SetCreditControl
 	1.4 SetCreditControlContact
+	1.45 handle 冇轉番有方案 call SetCreditControlSolution
 	1.5 SetCreditControlContactDtl
 	1.6 SetCreditControlContactLabel
 	1.7 SetCreditControlContactRecord
@@ -1201,6 +1202,66 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 				END;	
 			
 			 SELECT @sNewRowID = RowID FROM #sContactRowID
+
+
+
+			 -- 1.45 handle 冇轉番有方案 call SetCreditControlSolution-----------------------------
+
+			  IF (SELECT COUNT(1)
+				FROM #sCreditControlContact AS sccc
+				WHERE sccc.HaveSolution = 'Y'
+				AND @sOldHaveSolution = 'N'
+				) > 0 
+			BEGIN
+				SET @sJson = ''
+				SELECT @sJson =
+					( SELECT ccs.RowID,
+                             ccs.CompNo,
+                             ccs.CageCodeIn,
+                             ccs.CrtTimestamp,
+                             ccs.AgentCodeIn,
+                             ccs.StartDate,
+                             ccs.EndDate,
+                             ccs.Solution,
+                             ccs.Postpone,
+                             ccs.SolutionExpDate,
+                             ccs.SolutionStatus,
+                             ccs.TargetRtnAmt,
+                             ccs.TargetPenaltyRtnAmt,
+                             ccs.OverdueAmt,
+                             ccs.RealRtnAmt,
+                             ccs.RealPenaltyRtnAmt,
+                             'T' AS RecStatus,
+                             ccs.ReturnType,
+                             ccs.TotalRtnAmt,
+                             ccs.CurrPeriod,
+                             ccs.TotalPeriod,
+							 @sUpdBy AS UpdBy,
+							 @sUpdDt AS UpdDT,
+							 'U' AS RecordState
+							 FROM dbo.CreditControlSolution AS ccs
+							 WHERE ccs.RowID = @sOldSolutionRID
+						  FOR JSON PATH, INCLUDE_NULL_VALUES)
+
+				IF ISNULL(@sJson , '') <> '' 
+				BEGIN
+					EXEC spa.SetCreditControlSolution	@pBaseJson = @pBaseJson,             -- nvarchar(max)
+														@pJson = @sJson,                 -- nvarchar(max)
+														@pMainCompNo = @pMainCompNo,             -- int
+														@pIsReturnRID = 'N',           -- char(1)
+														@pErrCode = @pErrCode OUTPUT, -- int
+														@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+					
+					IF @pErrCode > 0
+					BEGIN
+						RAISERROR(@pErrMsg, 16, 1);
+					END;	
+				END
+
+			END
+
+
+			 ------------------------------------------
 
 
 

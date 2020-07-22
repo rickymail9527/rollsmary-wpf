@@ -181,7 +181,10 @@ RETURN;
 			ON ptl.PitTranRID = ptc.PitTranRID AND ptc.CustType IN ('CUST', 'TELBCUST', 'WALKIN')
 		INNER JOIN dbo.CustomerMemberClub cmc
 			ON ptc.ReferRID = cmc.CustomerRID AND cmc.RecStatus = 'A'
-		WHERE ptl.CompNo = @pCompNo AND ptl.CageCodeIn = @pCageCodeIn AND ptl.UpdDT >= @pStartDT AND ptl.UpdDT < = @pEndDT
+		WHERE (ptl.CompNo = @pCompNo OR @pCompNo = 0) 
+		AND (ptl.CageCodeIn = @pCageCodeIn OR @pCageCodeIn = '') 
+		AND ptl.UpdDT >= @pStartDT 
+		AND ptl.UpdDT < = @pEndDT
 		GROUP BY ptl.PitTranRID
 	)
 	INSERT INTO #sPitTranLog
@@ -296,7 +299,10 @@ RETURN;
 	LEFT JOIN RollsMary.dbo.mUsr mu2 ON mu2.RowID = ptl.FollowBy
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = ptl.UpdBy 
 	LEFT JOIN RollsMary.dbo.mTable mt ON mt.RowID = ptl.TableRID
-	WHERE ptl.CompNo = @pCompNo AND ptl.CageCodeIn = @pCageCodeIn AND ptl.UpdDT >= @pStartDT AND ptl.UpdDT < = @pEndDT
+	WHERE (ptl.CompNo = @pCompNo OR @pCompNo = 0) 
+	AND (ptl.CageCodeIn = @pCageCodeIn OR @pCageCodeIn = '') 
+	AND ptl.UpdDT >= @pStartDT 
+	AND ptl.UpdDT < = @pEndDT
 
 	--
 	--SELECT * FROM #sPitTranLog

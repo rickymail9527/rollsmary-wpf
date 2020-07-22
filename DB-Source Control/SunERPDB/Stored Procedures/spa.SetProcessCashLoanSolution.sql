@@ -80,9 +80,10 @@ BEGIN
 	@sToday						DATE = dbo.fnUTC8Now(),
 	@sOrgReturnType				VARCHAR(15), -- added on 19/05/2020
 	@sLatestSolutionRID			BIGINT, -- added on 19/05/2020
-	--@sRefIOUJson				NVARCHAR(MAX) = '',
+    @sStartDate					DATETIME2(7), 
+	@sRefNo						VARCHAR(15),
 	@sJson						NVARCHAR(MAX),
-	@sIsUpdateStartDate			CHAR(1) = 'N' --startDate若被UPDATE, overDueAmt和CreditControlSolutionRefIOU 亦會不同
+	@sIsUpdateStartDate			CHAR(1) = 'N' --startDate若被UPDATE, overDueAmt會不同
 
 	DECLARE @BaseJsonDataTable TABLE(
 		TestMode INT, 
@@ -147,8 +148,7 @@ BEGIN
 
 
 	CREATE TABLE #sAgent_IOU
-	(	RowID				BIGINT,	
-		--AgentCodeIn			VARCHAR(14),
+	(	
 		RefNo				VARCHAR(15),
 		CurrCode			VARCHAR(3),
 		Amt					NUMERIC(22,4),
@@ -298,7 +298,7 @@ BEGIN
 
 	
 		--1.0 checking
-		--Page = Contact唔使做, -->SetProcessCreditControlContact 做左
+		--Page = Contact唔使做, -->SetProcessCashLoanContact 做左
 		IF (SELECT COUNT (1) FROM @vDataSet_SetCashLoanSolution WHERE RowID <> 0 AND @pIsEditSolution = 'N' AND @pPage = 'SOLUTION') > 0 BEGIN
 			IF (SELECT 
 				COUNT(1) 
@@ -332,7 +332,7 @@ BEGIN
 						vdsccs.TotalPeriod <> cls.TotalPeriod -- added on 15/05/2020
 					)
 				) > 0 BEGIN
-					SET @pErrCode = 8;
+					SET @pErrCode = 10; -- 為左唔同SetProcessCashLoanContact 撞ERRCODE , ErrCode由10 開始
 					SET @pErrMsg = N'修改方案時, 不能修改方案延期, 方案內容以外的資料';		
 					RAISERROR(@pErrMsg, 11, 1);
 			END
@@ -343,7 +343,7 @@ BEGIN
 			IF (SELECT COUNT(1) FROM @vDataSet_SetCashLoanSolution
 				WHERE EndDate <= StartDate
 				) > 0 BEGIN
-					SET @pErrCode = 11; -- 為左唔同SetProcessCreditControlContact 撞ERRCODE , ErrCode由11 開始
+					SET @pErrCode = 11; 
 					SET @pErrMsg = N'方案結束日期不能小於或等同於開始日期';		
 					RAISERROR(@pErrMsg, 11, 1);
 			END
@@ -670,48 +670,60 @@ BEGIN
 		
 			IF @sHasNewRowID = 'Y' OR @sIsUpdateStartDate = 'Y' BEGIN
 			-- 1.1 於方案成立前借的未還清MARKER
-			
-			INSERT INTO #sAgent_IOU
-			(	
-				RowID,
-				RefNo,
-			    CurrCode,
-			    Amt,
-			    OverdueAmt,
-			    FreezeAmt,
-			    AmtHKD,
-			    OverdueAmtHKD,
-			    FreezeAmtHKD
-			)
-			SELECT DISTINCT
-			scls.RowID,
-			mai.wRefNo,
-			mai.wCurrCode,			
-			mai.wOutstanding,
-			mai.wOutstanding - mai.wFreezeAmt,
-			mai.wFreezeAmt,	
-			mai.wOutstanding * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1),
-			mai.wOutstanding * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1) - mai.wFreezeAmt * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1),
-			mai.wFreezeAmt * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1)
-		FROM RollsMary.dbo.mAgentIOU mai WITH (NOLOCK)
-		INNER JOIN #sCashLoanSolution AS scls 
-			ON scls.RefNo = mai.wRefNo
-			AND DATEADD(DAY, mai.wCreditDay, mai.wCheckOutDateTime) <= scls.StartDate
-		LEFT JOIN #sCurrRate_IOU scr 
-			ON mai.wCurrCode = scr.CurrCode
-		WHERE 
-		mai.wOutstanding - mai.wFreezeAmt > 0 
+				IF @sHasNewRowID = 'Y' BEGIN
+					SELECT TOP 1 @sStartDate = StartDate,
+					@sRefNo = RefNo
+					FROM #sCashLoanSolution
+					WHERE RowID = 0
+				END
+				ELSE IF @sIsUpdateStartDate = 'Y' BEGIN
+					SELECT TOP 1 @sStartDate = StartDate,
+					@sRefNo = RefNo
+					FROM #sCashLoanSolution
+					WHERE RowID != 0
+				END	
 
-		-- 1.2 計方案定立時總借貸
-		;WITH cteOverDueAmt AS (
-		SELECT RefNo, SUM(OverdueAmtHKD) AS OverdueAmtHKD FROM #sAgent_IOU
-		GROUP BY RefNo
-		)
-		UPDATE scls
-		SET OverdueAmt = coda.OverdueAmtHKD
-		FROM #sCashLoanSolution AS scls 
-		INNER JOIN cteOverDueAmt coda
-		ON coda.RefNo = scls.RefNo
+				INSERT INTO #sAgent_IOU
+				(	
+				
+					RefNo,
+					CurrCode,
+					Amt,
+					OverdueAmt,
+					FreezeAmt,
+					AmtHKD,
+					OverdueAmtHKD,
+					FreezeAmtHKD
+				)
+				SELECT DISTINCT
+			
+				mai.wRefNo,
+				mai.wCurrCode,			
+				mai.wOutstanding,
+				mai.wOutstanding - mai.wFreezeAmt,
+				mai.wFreezeAmt,	
+				mai.wOutstanding * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1),
+				mai.wOutstanding * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1) - mai.wFreezeAmt * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1),
+				mai.wFreezeAmt * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1)
+			FROM RollsMary.dbo.mAgentIOU mai WITH (NOLOCK)
+			LEFT JOIN #sCurrRate_IOU scr 
+				ON mai.wCurrCode = scr.CurrCode
+			WHERE 
+			mai.wRefNo = @sRefNo
+			AND  DATEADD(DAY, mai.wCreditDay, mai.wCheckOutDateTime) <= @sStartDate
+			AND mai.wOutstanding - mai.wFreezeAmt > 0 
+	
+
+			-- 1.2 計方案定立時總借貸
+			;WITH cteOverDueAmt AS (
+			SELECT RefNo, SUM(OverdueAmtHKD) AS OverdueAmtHKD FROM #sAgent_IOU
+			GROUP BY RefNo
+			)
+			UPDATE scls
+			SET OverdueAmt = coda.OverdueAmtHKD
+			FROM #sCashLoanSolution AS scls 
+			INNER JOIN cteOverDueAmt coda
+			ON coda.RefNo = scls.RefNo
 		
 
 
@@ -721,8 +733,8 @@ BEGIN
 		IF (
 			SELECT COUNT(*)  
 			FROM #sCashLoanSolution AS scls 
-			INNER JOIN dbo.CreditControlSolution ccs
-			ON scls.RowID = ccs.RowID
+			INNER JOIN dbo.CashLoanSolution AS cls 
+			ON scls.RowID = cls.RowID
 			WHERE 
 			scls.RecordState = 'U' 
 			AND (scls.SolutionExpDate <> scls.SolutionExpDate OR @sIsUpdateStartDate = 'Y')
@@ -769,9 +781,9 @@ BEGIN
 		ELSE CASE WHEN scls.RealRtnAmt >= scls.TargetRtnAmt AND scls.RealPenaltyRtnAmt >= scls.TargetPenaltyRtnAmt 
 		THEN 'SUCCESS' ELSE 'FAIL' END END
 		FROM #sCashLoanSolution AS scls 
-		INNER JOIN dbo.CreditControlSolution ccs
-		ON scls.RowID = ccs.RowID
-		AND ccs.SolutionExpDate <> scls.SolutionExpDate 
+		INNER JOIN dbo.CashLoanSolution AS cls 
+		ON scls.RowID = cls.RowID
+		AND cls.SolutionExpDate <> scls.SolutionExpDate 
 		WHERE scls.RowID != 0
 
         IF @sBeginTranCount = 0 BEGIN
@@ -888,4 +900,6 @@ BEGIN
         DROP TABLE #sSolutionRowID;
 		
 END
+
+
 GO

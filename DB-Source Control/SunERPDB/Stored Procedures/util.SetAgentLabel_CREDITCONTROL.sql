@@ -100,6 +100,11 @@ BEGIN
 		CannotContactDate		DATE
 	)
 
+	CREATE TABLE #OutstandingList (
+		AgentCodeIn				VARCHAR(14),
+		Outstanding				NUMERIC(18,4)
+	)
+
 	-- Get相關Label
 	INSERT INTO #ShowLabel
 	(
@@ -185,31 +190,66 @@ BEGIN
 			2. 失聯1年 
 			3. 沒有回款1年 ( 現碼回M+佣金回M+匯款回M)
 		*/
-		;WITH cteLastContactList AS (
+
+		-- 1. 有欠款(不包凍結)
+		INSERT INTO #OutstandingList
+		(
+		    AgentCodeIn,
+		    Outstanding
+		)
+		SELECT 
+			DISTINCT
+			mai.wAgentCodeIn AS AgentCodeIn,
+			SUM(mai.wOutstandingHKD) AS Outstanding
+		FROM RollsMary.dbo.mAgentIOU mai
+		LEFT JOIN dbo.CreditBadDebtExcludeLst cbdel
+			ON mai.wAgentCodeIn = cbdel.AgentCodeIn
+			AND cbdel.RecStatus = 'A'
+		WHERE 
+			cbdel.AgentCodeIn IS NULL
+			AND (mai.wAgentCodeIn = @sAgentCodeIn OR @sAgentCodeIn = '' )
+		GROUP BY mai.wAgentCodeIn
+		HAVING SUM(mai.wOutstandingHKD) > 0
+
+		;WITH cteLastContactList AS ( -- 2. 失聯1年
 			SELECT 
 				DISTINCT
 				scccc.AgentCodeIn,
-				SUM(mai.wOutstandingHKD) AS wOutstanding
+				mai.Outstanding
 			FROM #sCurrCreditControlContact scccc
-			INNER JOIN RollsMary.dbo.mAgentIOU mai
-				ON mai.wAgentCodeIn = scccc.AgentCodeIn
+			INNER JOIN #OutstandingList mai
+				ON mai.AgentCodeIn = scccc.AgentCodeIn
 			WHERE 
 				scccc.ResponseStatus IN ('NORECEIVECALL', 'SHUTDOWN', 'CANNOTCONNECT', 'EMPTYNO', 'VOICEMESSAGE')
 				AND DATEDIFF(YEAR, scccc.CannotContactDate, @sNow) >= 1
-			GROUP BY scccc.AgentCodeIn
-			HAVING SUM(mai.wOutstandingHKD) > 0
-		),
-		cteReturnList AS (
+		)
+		-- 2. 失聯1年
+		INSERT INTO #CurrLabelList 
+		( 
+			AgentCodeIn ,
+			LabelCode 
+		)
+		SELECT 
+			crl.AgentCodeIn,
+			'SUGGESTBADDEBT'
+		FROM cteLastContactList crl
+		
+
+		;WITH cteReturnList AS ( -- 3. 沒有回款1年
 			SELECT 
 				clcl.AgentCodeIn,
 				MAX(eit.wCheckOutDateTime) AS ReturnDate
 			FROM RollsMary.dbo.eIOUTran eit
-			INNER JOIN cteLastContactList clcl
+			INNER JOIN #OutstandingList clcl
 				ON clcl.AgentCodeIn = eit.wAgentCodeIn
+			LEFT JOIN #CurrLabelList cll
+				ON cll.AgentCodeIn = eit.wAgentCodeIn
+				AND cll.LabelCode = 'SUGGESTBADDEBT'
 			WHERE 
 				RIGHT(eit.wTranType, 1) = 'R'
 				AND eit.wIOUType <> 'CH'
 				AND eit.wReturnType IN ('C', 'S', 'T')
+				AND cll.AgentCodeIn IS NULL
 			GROUP BY clcl.AgentCodeIn
 
 			UNION ALL
@@ -218,12 +258,16 @@ BEGIN
 				clcl.AgentCodeIn,
 				MAX(esit.wCheckOutDateTime) AS ReturnDate
 			FROM RollsMary.dbo.eSpecialIOUTran esit
-			INNER JOIN cteLastContactList clcl
+			INNER JOIN #OutstandingList clcl
 				ON clcl.AgentCodeIn = esit.wAgentCodeIn
+			LEFT JOIN #CurrLabelList cll
+				ON cll.AgentCodeIn = esit.wAgentCodeIn
+				AND cll.LabelCode = 'SUGGESTBADDEBT'
 			WHERE 
 				RIGHT(esit.wTranType, 1) = 'R'
 				AND esit.wIOUType <> 'CH'
 				AND esit.wReturnType IN ('C', 'S', 'T')
+				AND cll.AgentCodeIn IS NULL
 			GROUP BY clcl.AgentCodeIn
 		)
 		-- 建議壊賬
@@ -394,6 +438,9 @@ BEGIN
 
 	IF object_id('tempdb..#sCurrCreditControlContact') IS NOT NULL
 		DROP TABLE #sCurrCreditControlContact
+
+	IF object_id('tempdb..#OutstandingList') IS NOT NULL
+		DROP TABLE #OutstandingList
 
 END
 
