@@ -77,6 +77,8 @@ namespace RollsMary.Base.ViewModel {
             }
         }
 
+        public bool IsByPassIVR { get; private set; }
+
         public long? UpdateUserRid { get; private set; }
 
         public string UpdateUserActionCd { get; private set; } //經手人明文
@@ -868,8 +870,10 @@ namespace RollsMary.Base.ViewModel {
                         if (m.pResult == PopupResultType.Success) {
 
                             ActionByModel _resultModel = (ActionByModel)m.pResultModel;
-
-
+                            
+                            if (_resultModel.pIVRStatus == IVRStatus.BYPASS) {
+                                IsByPassIVR = true;
+                            }
 
                             //Update AgentLock
                             if (__AgentLockData != null) {
