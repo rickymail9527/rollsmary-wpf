@@ -13,6 +13,23 @@ CREATE PROCEDURE [spq].[GetAgentCreditHistory]
 	********
 	reference SP: [RollsMary].[spq].[GetMDCreditHistory] 
 
+
+	----------------------------
+	首次 睇 IsFirst
+	CreditAmtHKD 信貸額
+	CreditCapitalAmtHKD   臨時公司簽額 / U可簽額
+		- URemark = 'CIOU' -> 臨時公司簽額
+	CapitalAmtHKD 股本
+	ForeignCapitalAmtHKD 海外股本
+	MasterCasinoCreditAmtHKD 娛樂場額
+	MthInterestAmtHKD 月息
+	CreditCapitalPresetAmtHKD 臨時額
+
+	e.g.: 
+	信貸額: 1,792公司簽額臨時: -1,735股本: 12,269娛樂場額: -100月息: 26臨時額: 300
+	信貸額: 1,784U可簽額: -2,914股本: 12,269娛樂場額: -100月息: 26
+
+
 	Example Execution:
 	******************
 	EXEC [spq].[GetAgentCreditHistory] '1000010180', '201910' , 1 , 10
@@ -36,6 +53,7 @@ BEGIN
 	/*
 	DECLARE @sResult TABLE
 	(
+		CreditTranRID				BIGINT,
 		CreditTranType				VARCHAR(10),
 		TotalAmtHKD					NUMERIC(18,4),
 		TotalAmtDiffHKD				NUMERIC(18,4),
@@ -60,14 +78,17 @@ BEGIN
 		StopMCnt					INT,
 		IsFirst						CHAR(1),
 		AgentCreateDT				DATETIME2(7),
-		AppointmentContent			nvarchar(2000)
+		AppointmentContent			nvarchar(2000),
+		CreditTranRemark			NVARCHAR(500)
 	);
+	SELECT * from @sResult RETURN;
 
 	*/
 
 	;WITH cteData AS
     (
 	   SELECT
+		  ect.RowID AS CreditTranRID,
 		  ect.wCompNo,
 		  ect.wCageCodeIn,
 		  ect.wType,
@@ -106,6 +127,7 @@ BEGIN
     (
 	   SELECT
 		  ROW_NUMBER() OVER (PARTITION BY d.wCurrCode ORDER BY d.wCreditStartDate, d.wCurDateTime) AS RN,
+		  d.CreditTranRID,
 		  d.wCompNo,
 		  d.wCageCodeIn,
 		  d.wType,
@@ -136,6 +158,7 @@ BEGIN
 	tResult AS (
 		SELECT
 		   ROW_NUMBER() OVER(PARTITION BY r.wCreditStartDate ORDER BY r.wCurDateTime DESC) AS RowNum,
+		   r.CreditTranRID,
 		   r.wCompNo AS CompNo,
 		   r.wCageCodeIn AS CageCodeIn,
 		   r.wType AS CreditTranType, -- 'LONGTERM'/'TEMP'
@@ -180,6 +203,7 @@ BEGIN
 	),
 	tRtn AS (
 		SELECT 
+			tr.CreditTranRID,
 			tr.RowNum,
 			tr.CreditTranType,
 			tr.TotalAmtHKD,
@@ -205,16 +229,20 @@ BEGIN
 			tr.StopMCnt,
 			tr.IsFirst,
 			tr.AgentCreateDT ,
-			ISNULL(ta.Content, '') AS AppointmentContent
+			ISNULL(ta.Content, '') AS AppointmentContent,
+			ISNULL(ctr.Remark, N'') AS CreditTranRemark
 		FROM tResult tr
 		LEFT JOIN tAppointment ta
 			ON ta.InputDate = tr.CreditStartDate
 			AND ta.RowNum = 1
+		LEFT JOIN dbo.CreditTranRemark AS ctr
+			ON tr.CreditTranRID = ctr.CreditTranRID AND ctr.RecStatus = 'A'
 	)
 	, tCount AS (
 		SELECT COUNT(*) AS wRecordCount FROM tRtn
 	)
 	SELECT 
+		tRtn.CreditTranRID,
 		tRtn.CreditTranType,
         tRtn.TotalAmtHKD,
         tRtn.TotalAmtDiffHKD,
@@ -240,6 +268,7 @@ BEGIN
         tRtn.IsFirst,
         tRtn.AgentCreateDT,
 		tRtn.AppointmentContent,
+		tRtn.CreditTranRemark,
         tCount.wRecordCount  AS RecordCount
 	FROM tRtn,tCount
 	ORDER BY

@@ -4,11 +4,11 @@ SET ANSI_NULLS ON
 GO
 
 CREATE PROCEDURE [spa].[SetProcessPitTranCustEdit]
-	-- @pPitTranRID		BIGINT,
     @pXMLCust       XML,
     @pXMLCustomer   XML,
 	@pXMLCustomerExt XML,
 	@pXMLCustomerMemberClub XML, -- added on 15/04/2020
+	@pXMLCustomerID	 XML, -- added on 15/07/2020
 	@pIsBlackList	 CHAR(1), -- added on 14/04/2020
     @pMainCompNo     INT,
 	@pAuthBy		 BIGINT, -- added on 14/04/2020
@@ -22,6 +22,25 @@ CREATE PROCEDURE [spa].[SetProcessPitTranCustEdit]
 
 AS
 BEGIN
+	/*
+		ErrorCode Ref:
+		1001	客人只能夠在場時進行更改操作人及客人  (3)
+
+		3019	請填寫證件資料
+		3020	證件重覆 + @sDuplicateIDType
+
+		2001	新增客人已有紀錄
+
+		4001	有幕老/戶主 API資料輸入錯誤, 不能更改操作人及客人 (4)
+		4002	更改場面數類型為玩家時不能有實名客人/街客 (5)
+		4003	更改場面數類型為代理時,不能沒有實名客人/街客 (6)
+		4004	更改場面數為幕老/戶主自賭 時, 不能有其他操作人/客人 (7)
+		4005	幕老/戶主帶客時, 操作人不能多於一個人 (8)
+		4006	伙記或幕老/戶主帶客時, 客人不能多於一個人 (9)
+
+		5001	需要經手人確認 (4)
+	
+	*/
 	-- SET NOCOUNT ON added to prevent extra result sets from
     -- interfering with SELECT statements.
     SET NOCOUNT ON;
@@ -59,7 +78,8 @@ BEGIN
 	@sNewCustName			 NVARCHAR(50),
 	@sCustBirthDate_Log		 DATE,
 	@sCustType_Log			 VARCHAR(10),
-	@sIsSendSMS				 CHAR(1) = 'N';
+	@sIsSendSMS				 CHAR(1) = 'N',
+	@sDuplicateIDType			VARCHAR(10);
 
 
 
@@ -87,8 +107,6 @@ BEGIN
         RowID        BIGINT,
         CustomerRID  BIGINT,
         AgentCodeIn  VARCHAR(14),
-        IDType       VARCHAR(10),
-        IDNo         VARCHAR(30),
         CustName     NVARCHAR(50),
         NickName     NVARCHAR(50),
         IsOwner      CHAR(1),
@@ -97,6 +115,11 @@ BEGIN
         UpdBy        BIGINT,
         UpdDT        DATETIME2(7),
 		BirthDate	 DATE,
+		Nationality		VARCHAR(3),
+		ProvinceCode	VARCHAR(14),
+		CityCode		VARCHAR(14),
+		CountyCode		VARCHAR(14),
+		Remark   NVARCHAR(500),
         RecordState  CHAR(1)
     );
 
@@ -108,6 +131,16 @@ BEGIN
         ExtValue     NVARCHAR(200),
         RecordState  CHAR(1)
     );
+
+	-- add on 15/07/2020
+	DECLARE @vDataSet_SetCustomerID TABLE
+	(
+		IDType			VARCHAR(10),
+	    IDNo			VARCHAR(30),
+		IDName			NVARCHAR(50),
+		UpdBy			BIGINT
+		
+	);
 
 
 	 CREATE TABLE #sPitTranSMS
@@ -181,6 +214,10 @@ BEGIN
         IsOwner      CHAR(1),
         Introducer   BIGINT,
         CustRemark   NVARCHAR(500),
+		ProvinceCode	VARCHAR(14),
+		CityCode		VARCHAR(14),
+		CountyCode		VARCHAR(14),
+		Remark		 NVARCHAR(500),
         RecStatus    CHAR(1),
         UpdBy        BIGINT,
         UpdDt        DATETIME2(7),
@@ -218,6 +255,7 @@ BEGIN
         CustomerRID BIGINT,
         AgentCodeIn VARCHAR(14),
         RecStatus   CHAR(1),
+		RecType		VARCHAR(20),
         UpdBy       BIGINT,
         UpdDT       DATETIME2(7),
         RecordState CHAR(1)
@@ -395,8 +433,6 @@ BEGIN
         RowID,
         CustomerRID,
         AgentCodeIn,
-        IDType,
-        IDNo,
         CustName,
         NickName,
         IsOwner,
@@ -404,15 +440,18 @@ BEGIN
         CustRemark,
         UpdBy,
         UpdDT,
-		BirthDate,
+        BirthDate,
+        Nationality,
+        ProvinceCode,
+        CityCode,
+        CountyCode,
+		Remark,
         RecordState
     )
     SELECT
         RowID = T.tmp.value('@RowID', 'BIGINT'),
         CustomerRID = T.tmp.value('@CustomerRID', 'BIGINT'),
         AgentCodeIn = T.tmp.value('@AgentCodeIn', 'VARCHAR(14)'),
-        IDType = T.tmp.value('@IDType', 'VARCHAR(10)'),
-        IDNo = T.tmp.value('@IDNo', 'VARCHAR(30)'),
         CustName = T.tmp.value('@CustName', 'NVARCHAR(50)'),
         NickName = T.tmp.value('@NickName', 'NVARCHAR(50)'),
         IsOwner = T.tmp.value('@IsOwner', 'CHAR(1)'),
@@ -421,6 +460,11 @@ BEGIN
         UpdBy = T.tmp.value('@UpdBy', 'BIGINT'),
         UpdDT = T.tmp.value('@UpdDT', 'DATETIME2(7)'),
         BirthDate = T.tmp.value('@BirthDate', 'DATE'),
+		Nationality = T.tmp.value('@Nationality', 'VARCHAR(3)'),
+		ProvinceCode = T.tmp.value('@ProvinceCode', 'VARCHAR(14)'),
+		CityCode = T.tmp.value('@CityCode', 'VARCHAR(14)'),
+		CountyCode = T.tmp.value('@CountyCode', 'VARCHAR(14)'),
+		Remark = T.tmp.value('@Remark', 'NVARCHAR(500)') ,
 		RecordState = T.tmp.value('@RecordState', 'CHAR(1)')		
     FROM @pXMLCustomer.nodes('/DataSet/Record') T(tmp)
     WHERE
@@ -479,6 +523,22 @@ BEGIN
 		T.tmp.value('@MemberClubCode', 'VARCHAR(30)') IS NOT NULL
 		AND T.tmp.value('@MemberCodeID', 'VARCHAR(50)') IS NOT NULL;
 
+	INSERT INTO @vDataSet_SetCustomerID
+	(
+	    IDType,
+	    IDNo,
+	    IDName,
+	    UpdBy
+	)
+	SELECT
+		IDType = T.tmp.value('@IDType', 'nvarchar(10)'),	
+		IDNo = T.tmp.value('@IDNo', 'nvarchar(30)'),
+		IDName = T.tmp.value('@IDName', 'nvarchar(50)'),
+		UpdBy = T.tmp.value('@UpdBy', 'BIGINT')
+	FROM @pXMLCustomerID.nodes('/DataSet/Record') T(tmp)
+	
+	
+
 	
 
 	SELECT @sIsCustomerNewRowID = 'Y' FROM @vDataSet_SetCustomer vdsptc
@@ -490,16 +550,17 @@ BEGIN
         ExistCust,
         CustomerRID
     )
-    SELECT
+    SELECT DISTINCT
         'Y',
         c.RowID
     FROM @vDataSet_SetCustomer vdsptc
     INNER JOIN dbo.Customer c
         ON c.CustName = vdsptc.CustName
     INNER JOIN dbo.CustomerID cid
-        ON cid.IDNo = vdsptc.IDNo
-           AND cid.IDType = vdsptc.IDType
-		   AND c.RowID = cid.CustomerRID
+        ON c.RowID = cid.CustomerRID
+	INNER JOIN @vDataSet_SetCustomerID AS vdssci
+		ON cid.IDNo = vdssci.IDNo         
+		AND cid.IDType = vdssci.IDType
     WHERE
         @sIsexec_Customer = 'Y'
         AND cid.RecStatus = 'A'
@@ -540,15 +601,19 @@ BEGIN
                  vdsspc.CustName,
                  vdsspc.NickName,
                  vdsspc.BirthDate AS BirthDate,
-                 '' AS Nationality,
+                 vdsspc.Nationality AS Nationality,
                  '' AS PlaceOfBirth,
                  '-' AS Sex,
                  '' AS Lang,
                  '' AS SMSLang,
                  vdsspc.IsOwner,
                  0 AS Introducer,
-                 vdsspc.CustRemark,
-                 vdsspc.RecStatus,
+                 vdsspc.CustRemark,            
+				 vdsspc.ProvinceCode,
+				 vdsspc.CityCode,
+				 vdsspc.CountyCode,
+				 vdsspc.Remark,
+				 vdsspc.RecStatus,
                  vdsspc.UpdBy,
                  @sUpdDT AS UpdDT,
                  vdsspc.RecordState
@@ -566,7 +631,7 @@ BEGIN
                  vdsspc.CustName,
                  vdsspc.NickName,
                  c.BirthDate,
-                 c.Nationality,
+                 vdsspc.Nationality,
                  c.PlaceOfBirth,
                  c.Sex,
                  c.Lang,
@@ -574,6 +639,10 @@ BEGIN
                  vdsspc.IsOwner,
                  c.Introducer,
                  c.CustRemark,
+				 vdsspc.ProvinceCode,
+				 vdsspc.CityCode,
+				 vdsspc.CountyCode,
+				 vdsspc.Remark,
                  vdsspc.RecStatus,
                  vdsspc.UpdBy,
                  @sUpdDT AS UpdDT,
@@ -602,7 +671,11 @@ BEGIN
             IsOwner,
             Introducer,
             CustRemark,
+            ProvinceCode,
+            CityCode,
+            CountyCode,
             RecStatus,
+			Remark,
             UpdBy,
             UpdDt,
             RecordState
@@ -621,8 +694,12 @@ BEGIN
             ctc.SMSLang,
             ctc.IsOwner,
             ctc.Introducer,
-            ctc.CustRemark,
-            ctc.RecStatus,
+            ctc.CustRemark,          
+			ctc.ProvinceCode,
+			ctc.CityCode,
+			ctc.CountyCode,
+			ctc.RecStatus,
+			ctc.Remark,
             ctc.UpdBy,
             ctc.UpdDT,
             ctc.RecordState
@@ -639,7 +716,7 @@ BEGIN
 	-- check if @sPitTranRID's record with Recstatus <> 'A'
 	IF (SELECT RecStatus FROM dbo.PitTran WHERE RowID = @sPitTranRID) <> 'A'
 	BEGIN
-			SET @pErrCode = 3;
+			SET @pErrCode = 1001;
             SET @pErrMsg = N'客人只能夠在場時進行更改操作人及客人';
             RAISERROR(@pErrMsg, 11, 1);
 	END
@@ -723,6 +800,10 @@ BEGIN
                             sc.IsOwner,
                             sc.Introducer,
                             sc.CustRemark,
+							sc.ProvinceCode,
+                            sc.CityCode,
+                            sc.CountyCode,
+							sc.Remark,
                             sc.RecStatus,
                             sc.UpdBy,
                             sc.UpdDt
@@ -735,8 +816,8 @@ BEGIN
                     @sActionType_Customer = RecordState
                 FROM #sCustomer;
 
-                INSERT INTO @CustomerRowId
-                (
+                INSERT INTO @CustomerRowId(
+                
                     RowID
                 )
                 EXEC spa.SetCustomer
@@ -772,42 +853,43 @@ BEGIN
                 WHERE
                     vdssptc.CustType = 'CUST'
 
+				
+				--- checking
+				IF (SELECT COUNT(1) FROM @vDataSet_SetCustomerID AS vdssci) = 0
+				BEGIN
+					SET @pErrCode = 3019;
+					SET @pErrMsg = N'請填寫證件資料';
+					RAISERROR(@pErrMsg, 11, 1);
+				END
+
+
+				SELECT TOP 1 @sDuplicateIDType = IDType FROM @vDataSet_SetCustomerID 
+				GROUP BY IDType
+				HAVING COUNT(1) > 1 
+
+				IF ( @sDuplicateIDType <> '')
+				BEGIN
+					SET @pErrCode = 3020;
+					SET @pErrMsg = N'證件重覆 '+ @sDuplicateIDType;
+					RAISERROR(@pErrMsg, 11, 1);
+				END
+
 
                 --CustomerID
                 ;WITH cteCustomerID AS
                 (
-                    SELECT
-                        0 AS RowID,
-                        vdsspc.CustomerRID,
-                        vdsspc.IDType,
-                        vdsspc.IDNo,
-                        '' AS IDNationality,
-                        vdsspc.CustName AS IDName,
-                        vdsspc.RecStatus,
-                        vdsspc.UpdBy,
-                        @sUpdDT AS UpdDT,
-                        vdsspc.RecordState
-                    FROM @vDataSet_SetCustomer vdsspc
-                    WHERE
-                        vdsspc.RowID = 0
-                    UNION ALL
-                    SELECT
-                        vdsspc.RowID,
-                        vdsspc.CustomerRID,
-                        vdsspc.IDType,
-                        vdsspc.IDNo,
-                        '' AS IDNationality,
-                        vdsspc.CustName AS IDName,
-                        vdsspc.RecStatus,
-                        vdsspc.UpdBy,
-                        @sUpdDT AS UpdDT,
-                        vdsspc.RecordState
-                    FROM @vDataSet_SetCustomer vdsspc
-                    INNER JOIN dbo.CustomerID cid
-                        ON vdsspc.CustomerRID = cid.CustomerRID
-                           AND vdsspc.RowID = cid.RowID
-                    WHERE
-                        vdsspc.RowID > 0
+                   SELECT 
+				    0 AS RowID,
+					@sCustomerRID AS CustomerRID,
+					vdssci.IDType,
+					vdssci.IDNo,
+					'' AS IDNationality,
+					vdssci.IDName,
+					'A' AS RecStatus,
+					vdssci.UpdBy,
+					@sUpdDT AS UpdDT,
+					'I' AS RecordState
+				   FROM @vDataSet_SetCustomerID AS vdssci
                 )
                 INSERT INTO #sCustomerID
                 (
@@ -826,7 +908,7 @@ BEGIN
                 SELECT
                     cid.RowID,
                     cid.CustomerRID,
-                    dbo.fnUTC8Now() AS CrtTimestamp,
+                    @sUpdDT AS CrtTimestamp,
                     cid.IDType,
                     cid.IDNo,
                     cid.IDNationality,
@@ -862,7 +944,7 @@ BEGIN
                        vdsspc.RowID = 0
                ) > 0
             BEGIN
-                SET @pErrCode = 1;
+                SET @pErrCode = 2001;
                 SET @pErrMsg = N'新增客人已有紀錄';
                 RAISERROR(@pErrMsg, 11, 1);
             END
@@ -875,6 +957,7 @@ BEGIN
                     vdsspc.AgentCodeIn,
                     vdsspc.RecStatus,
                     vdsspc.UpdBy,
+					'OTHER' AS RecType,
                     @sUpdDT AS UpdDT,
                     'I' AS RecodState
                 FROM @vDataSet_SetCustomer vdsspc
@@ -886,6 +969,7 @@ BEGIN
                     cr.AgentCodeIn,
                     vdsspc.RecStatus,
                     vdsspc.UpdBy,
+					cr.RecType,
                     @sUpdDT AS UpdDT,
                     'U' AS RecodState
                 FROM @vDataSet_SetCustomer vdsspc
@@ -899,6 +983,7 @@ BEGIN
                 CustomerRID,
                 AgentCodeIn,
                 RecStatus,
+				RecType,
                 UpdBy,
                 UpdDT,
                 RecordState
@@ -907,7 +992,8 @@ BEGIN
                 ccr.CustomerRID,
                 ccr.AgentCodeIn,
                 ccr.RecStatus,
-                ccr.UpdBy,
+                ccr.RecType,
+				ccr.UpdBy,
                 ccr.UpdDT,
                 ccr.RecodState
             FROM cteCustomerRelate ccr;
@@ -947,26 +1033,7 @@ BEGIN
 
 		END
 
-		-- data validation
-		-- 操作人可轉為其他操作人，不能轉為無操作人
-		-- 無操作人不能改成有操作人
-
-		DECLARE 
-		@sOriginalAuthCount INT = 0,
-		@sFinalAuthCount INT = 0
-		
-
-		
-
-
-		SELECT --當pittranCust只有一條 isCust = 'Y', CustType = 'OWNER'/'BOSS' --該OWNER/BOSS既是AUTH又是CUST
-		@sOriginalAuthCount = COUNT(*)
-		FROM dbo.PitTranCust ptc
-			INNER JOIN dbo.PitTran AS pt
-			ON pt.RowID = ptc.PitTranRID AND ptc.CustType = pt.PitAuthType
-		WHERE 
-		ptc.PitTranRID = @sPitTranRID 
-
+		--當pittranCust只有一條 isCust = 'Y', CustType = 'OWNER'/'BOSS' --該OWNER/BOSS既是AUTH又是CUST
 
 		------
 
@@ -1054,31 +1121,7 @@ BEGIN
         
 
 
-		SELECT 
-		@sFinalAuthCount = COUNT(*)
-		FROM #sTmpPitTranCust stptc
-		WHERE 
-		stptc.CustType = @pPitAuthType
-
-
-
-		-- case 1 : 操作人可轉為其他操作人, 不能轉為無操作人
-		IF @sOriginalAuthCount > 0 AND @sFinalAuthCount  = 0 
-		BEGIN
-			SET @pErrCode = 2;
-            SET @pErrMsg = N'本身有操作人的場面數 不能轉為無操作人';
-            RAISERROR(@pErrMsg, 11, 1);
-		END
-
-		-- case 2 : 無操作人不能改成有操作人
-		IF @sOriginalAuthCount = 0 AND @sFinalAuthCount > 0 
-		BEGIN
-			SET @pErrCode = 3;
-            SET @pErrMsg = N'無操作人不能改成有操作人';
-            RAISERROR(@pErrMsg, 11, 1);
-		END
-
-
+		-- data validation
 		IF (
 			(  -- 自賭 CASES
 				@pAgentType = 'GAMBLERS' AND @pPitAuthType IN ('OWNER', 'BOSS')
@@ -1102,7 +1145,7 @@ BEGIN
 			)
 		)
 		BEGIN
-			SET @pErrCode = 4;
+			SET @pErrCode = 4001;
             SET @pErrMsg = N'有幕老/戶主 API資料輸入錯誤, 不能更改操作人及客人';
             RAISERROR(@pErrMsg, 11, 1);
 		END
@@ -1113,7 +1156,7 @@ BEGIN
 			(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('CUST', 'WALKIN', 'TELBCUST') ) > 0
 		)
 		BEGIN
-			SET @pErrCode = 5;
+			SET @pErrCode = 4002;
             SET @pErrMsg = N'更改場面數類型為玩家時不能有實名客人/街客';
             RAISERROR(@pErrMsg, 11, 1);
 		END
@@ -1124,7 +1167,7 @@ BEGIN
 			(SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('CUST', 'WALKIN', 'TELBCUST') ) = 0
 		)
 		BEGIN
-			SET @pErrCode = 6;
+			SET @pErrCode = 4003;
             SET @pErrMsg = N'更改場面數類型為代理時,不能沒有實名客人/街客';
             RAISERROR(@pErrMsg, 11, 1);
 		END
@@ -1136,7 +1179,7 @@ BEGIN
 			(SELECT COUNT(*) FROM #sTmpPitTranCust ) > 1
 		)
 		BEGIN
-			SET @pErrCode = 7;
+			SET @pErrCode = 4004;
             SET @pErrMsg = N'更改場面數為幕老/戶主自賭 時, 不能有其他操作人/客人';
             RAISERROR(@pErrMsg, 11, 1);
 		END
@@ -1147,7 +1190,7 @@ BEGIN
             (SELECT COUNT(*) FROM #sTmpPitTranCust WHERE CustType IN ('OWNER', 'BOSS') ) > 1
 		)
 		BEGIN
-			SET @pErrCode = 8;
+			SET @pErrCode = 4005;
             SET @pErrMsg = N'幕老/戶主帶客時, 操作人不能多於一個人';
             RAISERROR(@pErrMsg, 11, 1);
 		END
@@ -1166,7 +1209,7 @@ BEGIN
 			)
 		)
 		BEGIN
-			SET @pErrCode = 9;
+			SET @pErrCode = 4006;
             SET @pErrMsg = N'伙記或幕老/戶主帶客時, 客人不能多於一個人';
             RAISERROR(@pErrMsg, 11, 1);
 		END
@@ -1190,19 +1233,20 @@ BEGIN
                     scid.IDName,
                     scid.RecStatus,
                     scid.UpdBy,
-                    scid.UpdDT
+                    scid.UpdDT,
+					scid.RecordState
                 FROM #sCustomerID scid
                 FOR XML RAW('Record'), ROOT('DataSet')
             );
 
-        DECLARE @sActionType_CustomerID CHAR(1);
-        SELECT
-            @sActionType_CustomerID = RecordState
-        FROM #sCustomerID;
+        --DECLARE @sActionType_CustomerID CHAR(1);
+        --SELECT
+        --    @sActionType_CustomerID = RecordState
+        --FROM #sCustomerID;
+	
 
         EXEC spa.SetCustomerID
             @pXML = @sXML_CustomerID,               -- xml
-            @pActionType = @sActionType_CustomerID, -- char(1)
             @pMainCompNo = @pMainCompNo,            -- int
             @pTestMode = @pTestMode,                -- int
             @pIsReturnRID = 'N',                    -- char(1)
@@ -1223,6 +1267,7 @@ BEGIN
                     scr.CustomerRID,
                     scr.AgentCodeIn,
                     scr.RecStatus,
+					scr.RecType,
                     scr.UpdBy,
                     scr.UpdDT,
                     scr.RecordState
@@ -1699,7 +1744,7 @@ BEGIN
 
 			IF ISNULL(@pAuthBy, 0) = 0
 			BEGIN
-				SET @pErrCode = 4;
+				SET @pErrCode = 5001;
 				SET @pErrMsg = N'需要經手人確認';
 				RAISERROR(@pErrMsg, 11, 1);
 			END;

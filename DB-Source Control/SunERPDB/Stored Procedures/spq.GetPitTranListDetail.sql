@@ -7,7 +7,7 @@ CREATE PROCEDURE [spq].[GetPitTranListDetail] (
 	/*
 	版面：iPad場面平面圖客人Detail
 
-	EXEC [spq].[GetPitTranListDetail] 90000000010008
+	EXEC [spq].[GetPitTranListDetail] 10000000010282
 	*/
 	@pPitTranRID			BIGINT
 )
@@ -27,8 +27,6 @@ BEGIN
 		RefNoOperate			VARCHAR(200),
 		Ratio					NUMERIC(18,4),
 		RollTranStatus			CHAR(1),
-		IDType					VARCHAR(10),
-		IDNo					VARCHAR(30),
 		MemberCodeID			VARCHAR(50),
 		CustRemark              nvarchar(500),
 		PitAuthType				VARCHAR(10),
@@ -49,9 +47,14 @@ BEGIN
 		IsNextShiftCheckOut		CHAR(1),  -- added on 28/05/2019
 		CheckOutPitDate			DATE, -- null, added on 28/05/2019
 		AgentTypeDisplay		NVARCHAR(50)  代 / 玩
-		BirthDate				DATE
+		BirthDate				DATE,
+		CustomerIDJson			NVARCHAR(MAX)
+
 	)
 	--*/
+
+	DECLARE
+	@sCustomerID NVARCHAR(MAX);
 	
 	CREATE TABLE #sPitTranSeat (
 		PitTranRID				BIGINT,
@@ -76,8 +79,6 @@ BEGIN
 
 	CREATE TABLE #sCustomerDetail(
 		PitTranRID				BIGINT,
-		IDType					VARCHAR(10),
-		IDNo					VARCHAR(30),
 		MemberCodeID			VARCHAR(50),
 		BirthDate				DATE
 		-- CustRemark              nvarchar(500) -- unused with effect from 14/05/2019 as #sCustTypeList is used for getting CustRemark
@@ -249,24 +250,34 @@ BEGIN
 		ptc.PitTranRID = @pPitTranRID
 		AND ptc.CustType = 'CUST'
 
+
+		SET @sCustomerID = (
+			SELECT
+			cid.RowID AS rowID,
+			cid.IDType AS iDType,
+			cid.IDNo AS iDNo
+			FROM dbo.Customer c
+			INNER JOIN dbo.CustomerID cid 
+				ON c.RowID = cid.CustomerRID
+			WHERE c.RowID = @sCustomerRID
+			AND c.RecStatus = 'A'
+			AND cid.RecStatus = 'A'
+			FOR JSON AUTO, INCLUDE_NULL_VALUES
+		);
+
+	
+	
 	INSERT INTO #sCustomerDetail
 	(	PitTranRID,
-	    IDType,
-	    IDNo,
 	    MemberCodeID,
 		BirthDate
-		-- CustRemark
 	)
 	SELECT 
 		@pPitTranRID,
-		cid.IDType,
-		cid.IDNo,
 		ISNULL(cmc.MemberCodeID, ''),
 		c.BirthDate
-		-- CASE WHEN @sCustType = '' THEN '' ELSE c.CustRemark END
+
 	FROM dbo.Customer c
-	INNER JOIN dbo.CustomerID cid 
-		ON c.RowID = cid.CustomerRID
 	LEFT JOIN dbo.CustomerMemberClub cmc 
 		ON c.RowID = cmc.CustomerRID
 	WHERE 
@@ -401,9 +412,7 @@ BEGIN
 		ISNULL(srtd.RefNoBPlay, '') AS RefNoBPlay,
 		ISNULL(srtd.RefNoOperate, '') AS RefNoOperate,
 		ISNULL(srtd.Ratio, 0) AS Ratio,
-		ISNULL(srtd.RollTranStatus, '') AS RollTranStatus,   
-	    ISNULL(scd.IDType, '') AS IDType,
-		ISNULL(scd.IDNo, '') AS IDNo,
+		ISNULL(srtd.RollTranStatus, '') AS RollTranStatus, 
 		ISNULL(scd.MemberCodeID, '') AS MemberCodeID,
 	  	@sCustRemark AS CustRemark,
 		ISNULL(srtd.PitAuthType, '') AS PitAuthType,
@@ -425,7 +434,8 @@ BEGIN
 		pt.IsNextShiftCheckOut,
 		pt.CheckOutPitDate,
 		ISNULL(mlu.wTitle, N'') AS AgentTypeDisplay,
-		scd.BirthDate
+		scd.BirthDate,
+		ISNULL(@sCustomerID, N'') AS CustomerIDJson
 	FROM dbo.PitTran pt
 	LEFT JOIN #sRollTranDetail srtd ON pt.RowID = srtd.PitTranRID
 	LEFT JOIN #sCustomerDetail scd ON pt.RowID = scd.PitTranRID

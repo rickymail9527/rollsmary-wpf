@@ -182,7 +182,8 @@ BEGIN
 				mae.wAgentCodeIn_CompRelate,
 				@sRollCompNo AS wRollCompNo,
 				@sRollTranDtlRID AS wRollTranDtlRID,
-				@sAuthBy AS wAuthBy
+				@sAuthBy AS wAuthBy,
+				mae.wIsAgentNameChanged
 			FROM dbo.mAgentExt mae
 			WHERE mae.wAgentCodeIn = @sAgentCodeIn
 			FOR XML RAW('Record'), ROOT('DataSet')
