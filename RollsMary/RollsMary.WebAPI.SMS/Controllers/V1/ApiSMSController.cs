@@ -325,7 +325,7 @@ namespace RollsMary.WebAPI.SMS.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentSMSByPhoneNoBySequenceResult> _resultLst = _dc_api.SUN_GetAgentSMSByPhoneNoBySequence(_rp.dial_code, _rp.phone_no, _rp.datetime_from, _rp.datetime_to, _rp.top, _rp.sms_type, _rp.sms_grp, _rp.company_no, _rp.message_contain).ToList();
+                    List<SUN_GetAgentSMSByPhoneNoBySequenceResult> _resultLst = _dc_api.SUN_GetAgentSMSByPhoneNoBySequence(_rp.dial_code, _rp.phone_no, _rp.datetime_from, _rp.datetime_to, _rp.top, _rp.sms_type, _rp.sms_group, _rp.company_no, _rp.message_contain).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";

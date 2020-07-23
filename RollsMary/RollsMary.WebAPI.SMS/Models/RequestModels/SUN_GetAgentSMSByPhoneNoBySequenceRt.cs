@@ -17,7 +17,7 @@ namespace RollsMary.WebAPI.SMS.Models.RequestModels {
         [DataMember]
         public string sms_type { get; set; }
         [DataMember]
-        public string sms_grp { get; set; }
+        public string sms_group { get; set; }
         [DataMember]
         public int company_no { get; set; }
         [DataMember]
