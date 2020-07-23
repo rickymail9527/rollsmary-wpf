@@ -2328,16 +2328,13 @@ namespace RollsMary.Marker.MarkerService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pCurrCodeField;
+        private string pCreditTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool pIsCompletedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Global.Constants.AgentApplicationStatus[] pRecStatusKeysField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pSubRecTypeField;
+        private RollsMary.Share.Global.Constants.CreditApplicationStatus[] pRecStatusKeysField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
@@ -2353,14 +2350,14 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pCurrCode {
+        public string pCreditType {
             get {
-                return this.pCurrCodeField;
+                return this.pCreditTypeField;
             }
             set {
-                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
-                    this.pCurrCodeField = value;
-                    this.RaisePropertyChanged("pCurrCode");
+                if ((object.ReferenceEquals(this.pCreditTypeField, value) != true)) {
+                    this.pCreditTypeField = value;
+                    this.RaisePropertyChanged("pCreditType");
                 }
             }
         }
@@ -2379,7 +2376,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Global.Constants.AgentApplicationStatus[] pRecStatusKeys {
+        public RollsMary.Share.Global.Constants.CreditApplicationStatus[] pRecStatusKeys {
             get {
                 return this.pRecStatusKeysField;
             }
@@ -2387,19 +2384,6 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.pRecStatusKeysField, value) != true)) {
                     this.pRecStatusKeysField = value;
                     this.RaisePropertyChanged("pRecStatusKeys");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pSubRecType {
-            get {
-                return this.pSubRecTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pSubRecTypeField, value) != true)) {
-                    this.pSubRecTypeField = value;
-                    this.RaisePropertyChanged("pSubRecType");
                 }
             }
         }
@@ -41246,19 +41230,13 @@ namespace RollsMary.Marker.MarkerService {
         private System.Nullable<System.DateTime> CreditExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string MainTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string MainTypeStringField;
+        private System.Nullable<System.DateTime> EffectiveDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string SubTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -41297,27 +41275,14 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string MainType {
+        public System.Nullable<System.DateTime> EffectiveDate {
             get {
-                return this.MainTypeField;
+                return this.EffectiveDateField;
             }
             set {
-                if ((object.ReferenceEquals(this.MainTypeField, value) != true)) {
-                    this.MainTypeField = value;
-                    this.RaisePropertyChanged("MainType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string MainTypeString {
-            get {
-                return this.MainTypeStringField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.MainTypeStringField, value) != true)) {
-                    this.MainTypeStringField = value;
-                    this.RaisePropertyChanged("MainTypeString");
+                if ((this.EffectiveDateField.Equals(value) != true)) {
+                    this.EffectiveDateField = value;
+                    this.RaisePropertyChanged("EffectiveDate");
                 }
             }
         }
@@ -41344,19 +41309,6 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string SubType {
-            get {
-                return this.SubTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.SubTypeField, value) != true)) {
-                    this.SubTypeField = value;
-                    this.RaisePropertyChanged("SubType");
                 }
             }
         }

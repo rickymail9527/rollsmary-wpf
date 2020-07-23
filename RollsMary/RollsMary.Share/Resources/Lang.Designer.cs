@@ -1195,7 +1195,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 顯示部門處理按鍵.
+        ///   Looks up a localized string similar to 顯示賬房處理按鍵.
         /// </summary>
         public static string action_SHOWDEPTBTN_type {
             get {
@@ -83528,7 +83528,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 客戶業務申請.
+        ///   Looks up a localized string similar to 批額申請.
         /// </summary>
         public static string typeSUNERP_APPROVAL_Core {
             get {
@@ -83600,7 +83600,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 顯示部門處理按鍵.
+        ///   Looks up a localized string similar to 顯示賬房處理按鍵.
         /// </summary>
         public static string typeSUNERP_APPROVAL_SHOWDEPTBTN_Core {
             get {
@@ -83760,7 +83760,7 @@ namespace RollsMary.Share.Resources {
                 return ResourceManager.GetString("typeSUNERP_PREFERENCESETTING_CORE", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to 單場單次管理.
         /// </summary>

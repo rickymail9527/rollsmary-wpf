@@ -164,8 +164,7 @@
                             Margin="10,0,0,0"
                             BorderBrush="LightBlue"
                             BorderThickness="1"
-                            DockPanel.Dock="Right"
-                            Visibility="{Binding IsShowCATable}">
+                            DockPanel.Dock="Right">
                             <StackPanel>
                                 <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                                     <TextBlock

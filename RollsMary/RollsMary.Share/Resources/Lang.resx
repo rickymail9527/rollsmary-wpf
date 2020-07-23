@@ -32565,7 +32565,7 @@
     <value>[優先處理]</value>
   </data>
   <data name="typeSUNERP_APPROVAL_Core" xml:space="preserve">
-    <value>客戶業務申請</value>
+    <value>批額申請</value>
   </data>
   <data name="typeSUNERP_REMITTANCE_MAP_Core" xml:space="preserve">
     <value>匯款配對</value>
@@ -34292,10 +34292,10 @@
     <value>相關月份</value>
   </data>
   <data name="typeSUNERP_APPROVAL_SHOWDEPTBTN_Core" xml:space="preserve">
-    <value>顯示部門處理按鍵</value>
+    <value>顯示賬房處理按鍵</value>
   </data>
   <data name="action_SHOWDEPTBTN_type" xml:space="preserve">
-    <value>顯示部門處理按鍵</value>
+    <value>顯示賬房處理按鍵</value>
   </data>
   <data name="global_txtCash_CH_Penalty" xml:space="preserve">
     <value>個人借貸利息到期日</value>
