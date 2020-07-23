@@ -2025,6 +2025,7 @@
     <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetProcessTelebetTranPlayTypeInfoRt.cs" />
+    <Compile Include="RequestModels\Core\GetUnCompletedApprovedCreditApplicationCountRt.cs" />
     <Compile Include="RequestModels\Core\SetQRCodeRt.cs" />
     <Compile Include="RequestModels\Core\SetQRCodeInfo.cs" />
     <Compile Include="RequestModels\Core\GetAgentCNameRt.cs" />

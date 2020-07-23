@@ -1,47 +1,51 @@
-﻿using Newtonsoft.Json;
-using RollsMary.WebAPI.SUN.DomainService.AgentApplication;
-using RollsMary.WebAPI.SUN.Models.AgentApplication;
+﻿using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
+using RollsMary.WebAPI.SUN.Models.AutoMapper;
 using System;
-using static RollsMary.Share.Global.Constants.AgentApplication;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
-    public class CreditApplicationService : AgentApplicationService, ICreditApplicationService {
+    public class CreditApplicationService : ICreditApplicationService {
         private ICreditApplicationRepository _creditApplicationRepository;
-        public CreditApplicationService(ICreditApplicationRepository pCreditApplicationRepository, IAgentApplicationRepository pAgentApplicationRepository) : base(pAgentApplicationRepository) {
+        public CreditApplicationService(ICreditApplicationRepository pCreditApplicationRepository, IAutoMapper pAutoMapper) {
             _creditApplicationRepository = pCreditApplicationRepository;
+        }
+        public List<GetCreditApplicationTotalItemRp> RetrieveCreditApplicationTotalByStatus(long pUserID, string pCreditType, CreditApplicationStatus? pRecStatusKey, string pKeywords) {
+            var result = _creditApplicationRepository.RetrieveCreditApplicationTotalByStatus(pUserID, pCreditType, pRecStatusKey == null ? null : ((char)pRecStatusKey).ToString(), pKeywords);
+
+            result.Item2.AddRange(Share.Global.Constants.CreditApplication.VALID_STATUS_LIST
+                .Where(status => !result.Item2.Any(r => r.Key == status) && (!result.Item1 || status != CreditApplicationStatus.REVIEWING))
+                .Select(status => new GetCreditApplicationTotalItemRp() { RecStatus = (char)status }));
+            return result.Item2;
+        }
+
+        public Tuple<int, List<GetCreditApplicationListItemRp>> RetrieveCreditApplicationListByStatus(long pUserID, string pCreditType, List<CreditApplicationStatus> pRecStatusKeys, string pKeywords, int pPage, int pPageSize) {
+            return _creditApplicationRepository.RetrieveCreditApplicationListByStatus(pUserID, pCreditType, pRecStatusKeys == null ? null : $"|{string.Join("|", pRecStatusKeys.Distinct().Select(key => (char)key))}|", pKeywords, pPage, pPageSize);
         }
 
         public GetCreditApplicationResultRp RetrieveCreditApplicationBy(long pRowID, long pUserID) {
             return _creditApplicationRepository.RetrieveCreditApplicationBy(pRowID, pUserID);
         }
 
-        public GetCreditApplicationPreloadDataResultRp RetrieveCreditApplicationPreloadDataBy(string pAgentCodeIn, SubRecType pSubRecType, string pSubType, string pCurrCode) {
-            return _creditApplicationRepository.RetrieveCreditApplicationPreloadDataBy(pAgentCodeIn, pSubRecType, pSubType, pCurrCode);
+        public SetCreditApplicationRp CreateCreditApplication(long executedBy, string pAgentCodeIn, string pCreditType, DateTime? pEffectiveDate, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, string pAppliedReason) {
+            return _creditApplicationRepository.SetCreditApplication(null, executedBy, pAgentCodeIn, (char)CreditApplicationStatus.REVIEWING, pCreditType, pEffectiveDate, pCreditExpiryDate, pAppliedAmt, pCurrCode, pAppliedReason, null, 'I', false, ConstantString.MOBILE_MAIN_COMPNO);
         }
 
-        public GetAgentLatestCreditApplicationResultRp RetrieveAgentLatestCreditApplicationBy(string pAgentCodeIn, SubRecType pSubRecType) {
-            return _creditApplicationRepository.RetrieveAgentLatestCreditApplicationBy(pAgentCodeIn, pSubRecType);
+        public SetCreditApplicationRp ExamineCreditApplication(long? rowID, long executedBy, char? pRecStatus, decimal? pAppliedAmt, string pExaminedReason) {
+            return _creditApplicationRepository.SetCreditApplication(rowID, executedBy, null, pRecStatus, null, null, null, pAppliedAmt, null, null, pExaminedReason, 'U', true, ConstantString.MOBILE_MAIN_COMPNO);
         }
 
-        public SetAgentApplicationRp CreateCreditApplication(long pExecutedBy, string pAgentCodeIn, Share.Global.Constants.AgentApplication.SubRecType pSubRecType, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, CreditApplicationDtlDomainRt[] pDtl, string pAppliedReason) {
-            return CreateAgentApplication(Share.Global.Constants.AgentApplication.RecType.CREDIT_APP, pExecutedBy, pAgentCodeIn, pSubRecType, pAppliedReason, JsonConvert.SerializeObject(new CreditApplicationDomainRt(pCreditExpiryDate, pAppliedAmt, pCurrCode)), pDtl == null ? null : JsonConvert.SerializeObject(pDtl));
+        public SetCreditApplicationRp CancelCreditApplication(long? rowID, long executedBy) {
+            return _creditApplicationRepository.SetCreditApplication(rowID, executedBy, null, null, null, null, null, null, null, null, null, 'C', false, ConstantString.MOBILE_MAIN_COMPNO);
         }
 
-        public SetAgentApplicationRp ExamineCreditApplication(long? rowID, long pExecutedBy, char? pRecStatus, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, CreditApplicationDtlDomainRt[] pDtl, string pAppliedReason, string pExaminedReason) {
-            return ExamineAgentApplication(rowID, Share.Global.Constants.AgentApplication.RecType.CREDIT_APP, pExecutedBy, pRecStatus, pAppliedReason, pExaminedReason, JsonConvert.SerializeObject(new CreditApplicationDomainRt(pCreditExpiryDate, pAppliedAmt, pCurrCode)), pDtl == null ? null : JsonConvert.SerializeObject(pDtl));
+        public SetCreditApplicationRp ResubmitCreditApplication(long? rowID, long executedBy, decimal? pAppliedAmt, string pAppliedReason) {
+            return _creditApplicationRepository.SetCreditApplication(rowID, executedBy, null, (char)CreditApplicationStatus.REVIEWING, null, null, null, pAppliedAmt, null, pAppliedReason, null, 'U', false, ConstantString.MOBILE_MAIN_COMPNO);
         }
 
-        public SetAgentApplicationRp CancelCreditApplication(long? rowID, long pExecutedBy) {
-            return CancelAgentApplication(rowID, Share.Global.Constants.AgentApplication.RecType.CREDIT_APP, pExecutedBy);
-        }
-
-        public SetAgentApplicationRp ResubmitCreditApplication(long? rowID, long pExecutedBy, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, CreditApplicationDtlDomainRt[] pDtl, string pAppliedReason) {
-            return ResubmitAgentApplication(rowID, Share.Global.Constants.AgentApplication.RecType.CREDIT_APP, pExecutedBy, pAppliedReason, JsonConvert.SerializeObject(new CreditApplicationDomainRt(pCreditExpiryDate, pAppliedAmt, pCurrCode)), pDtl == null ? null : JsonConvert.SerializeObject(pDtl));
-        }
-
-        public SetAgentApplicationRp SetCreditApplication(long? rowID, long pExecutedBy, char? pRecStatus, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, CreditApplicationDtlDomainRt[] pDtl, string pAppliedReason, string pExaminedReason) {
-            return SetAgentApplication(rowID, Share.Global.Constants.AgentApplication.RecType.CREDIT_APP, pExecutedBy, pRecStatus, pAppliedReason, pExaminedReason, JsonConvert.SerializeObject(new CreditApplicationDomainRt(pCreditExpiryDate, pAppliedAmt, pCurrCode)), pDtl == null ? null : JsonConvert.SerializeObject(pDtl));
+        public SetCreditApplicationRp SetCreditApplication(long? rowID, long executedBy, char? pRecStatus, string pCreditType, DateTime? pEffectiveDate, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, string pAppliedReason, string pExaminedReason) {
+            return _creditApplicationRepository.SetCreditApplication(rowID, executedBy, null, pRecStatus, pCreditType, pEffectiveDate, pCreditExpiryDate, pAppliedAmt, pCurrCode, pAppliedReason, pExaminedReason, 'U', false, ConstantString.MOBILE_MAIN_COMPNO);
         }
     }
 }
