@@ -5,7 +5,9 @@ using CRM.Share.Global.Constants;
 using CRM.Share.Model;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.BaseService;
+using RollsMary.Base.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
@@ -43,6 +45,8 @@ namespace CRM.Master.ViewModel {
         }
         #region private properties
         private IMasterRepository __repository;
+        private IBaseRepository __baseRepository;
+
         string _pattern = @"\+{1}([0-9]{1,3})-[0-9]*$\;?";
         string _pattern1 = "^[0-9]*$";
         private GetPersonAuth_MasterResult _oldPersonResult;
@@ -129,19 +133,35 @@ namespace CRM.Master.ViewModel {
                 Set(() => PersonStatusLst, ref __personStatusList, value);
             }
         }
-
+        private bool __isFirstLoadedPersonResultData = true;
         private GetPersonAuth_MasterResult _PersonResultData;
         public GetPersonAuth_MasterResult PersonResultData {
             get { return _PersonResultData; }
             set {
+                bool _isNeedCheckBlack = false;
+                if (_PersonResultData != null && value != null && (_PersonResultData.wCName != value.wCName || _PersonResultData.wBirthdate != value.wBirthdate)) {
+                    _isNeedCheckBlack = true;
+                }
                 Set(() => PersonResultData, ref _PersonResultData, value);
+                if (_isNeedCheckBlack && !__isFirstLoadedPersonResultData) {
+                    //OP#39426 黑名單增加提示條件
+                    LoadBlackCheck();
+                }
+                __isFirstLoadedPersonResultData = true;
             }
         }
 
         private ObservableCollection<GetPersonTravelDoc_MasterResult> __PersonTravelDocLstData;
         public ObservableCollection<GetPersonTravelDoc_MasterResult> PersonTravelDocLstData {
             get { return __PersonTravelDocLstData; }
-            set { Set(() => PersonTravelDocLstData, ref __PersonTravelDocLstData, value); }
+            set {
+
+                Set(() => PersonTravelDocLstData, ref __PersonTravelDocLstData, value);
+                if (__PersonTravelDocLstData != null && __PersonTravelDocLstData.Count() > 0) {
+                    //OP#39426 黑名單增加提示條件
+                    LoadBlackCheck();
+                }
+            }
         }
 
         private ObservableCollection<SetClientTravelDocInfoResult> __ClientTravelDocData;
@@ -262,8 +282,9 @@ namespace CRM.Master.ViewModel {
             set { Set(() => IsNotAuth, ref __isNotAuth, value); }
         }
 
-        public PersonDtlViewModel(IMasterRepository pRepository) {
+        public PersonDtlViewModel(IMasterRepository pRepository, IBaseRepository pBaseRepository) {
             __repository = pRepository;
+            __baseRepository = pBaseRepository;
         }
 
         public override void Set_ViewModel() {
@@ -1066,6 +1087,9 @@ namespace CRM.Master.ViewModel {
             } finally {
                 IsBusy = false;
             }
+            if (PersonTravelDocLstData != null && PersonTravelDocLstData.Count() > 0) {
+                LoadBlackCheck();
+            }
         }
 
         #endregion
@@ -1280,6 +1304,10 @@ namespace CRM.Master.ViewModel {
                         IsDirty = true;
                     }
                 }
+
+            if (PersonTravelDocLstData != null && PersonTravelDocLstData.Count() > 0) {
+                LoadBlackCheck();
+            }
         }
 
         private void SetClienTravelDocInfoSetting() {
@@ -1330,6 +1358,72 @@ namespace CRM.Master.ViewModel {
                     SetAndSaveDocumentDataInformation();//點擊save時 才執行
                     ImageList.Clear();
                 }
+            }
+
+            //因爲如果PersonTravelDocLstData有Record， 本身已經Handler了LoadBlackCheck
+            if (PersonTravelDocLstData == null || PersonTravelDocLstData.Count() == 0) {
+                // 2020-07-22 16:30 OP#39426 黑名單增加提示條件  訂務內加入客戶資料時 所選的客人 hit中需要有黑名單提示
+                LoadBlackCheck();
+            }
+
+        }
+
+        private void LoadBlackCheck() {
+            // 2020-07-22 16:30 OP#39426 黑名單增加提示條件  訂務內加入客戶資料時 所選的客人 hit中需要有黑名單提示 CUST_TRAVEL &  
+            List<BlackListCheckModel> _blackListCheck = new List<BlackListCheckModel>() {
+                            new BlackListCheckModel { LogType = "CUST_TRAVEL", CustFromDB = "CRM", AgentCodeIn = PersonResultData.wAgentCodeIn, CustName = PersonResultData.wCName ,
+                             CustBirthDate =PersonResultData.wBirthdate  } };
+            foreach (var _doc in PersonTravelDocLstData) {
+                _blackListCheck.Add(new BlackListCheckModel() { LogType = "CUST_TRAVEL_ID", CustFromDB = "CRM", AgentCodeIn = PersonResultData.wAgentCodeIn, CustIDNo = _doc.wIDNo });
+            }
+            LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, _blackListCheck.ToArray());
+
+        }
+
+        private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist) {
+            var _rp = await __baseRepository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            //var _rp = await __repository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT_SUMMARY", AgentCodeIn = pAgentCodeIn, CustFromDB = "", CustomerRID = null, CustIDNo = "", CustName = "", CustBirthDate = null } } });
+            if (_rp.msg == "OK") {
+                List<RollsMary.Base.ViewModel.Popup.BlackListItem> _BlackListItem = new List<RollsMary.Base.ViewModel.Popup.BlackListItem>();
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    string _blackCName = Lang.txtAgentBlackCName;
+                    foreach (var item in _rp.wLst) {
+                        string _blackBirthDate = "";
+                        if (item.BirthDate != null) {
+                            _blackBirthDate = ((DateTime)item.BirthDate).ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+                        }
+                        //string _blackListLogCondition = "";
+                        //_blackListLogCondition = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : RollsMary.Share.Global.OptionLst.LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
+                        string _blackListType = "";
+                        _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : RollsMary.Share.Global.OptionLst.LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
+                        byte[] pbyte = null;
+                        if (item.PhotoData != null) {
+                            pbyte = item.PhotoData.ToArray();
+                        }
+                        _BlackListItem.Add(new RollsMary.Base.ViewModel.Popup.BlackListItem() {
+                            BlackListName = item.BlackListName,
+                            BlackListType = _blackListType,
+                            BlackListCompName = item.BlackListCompName,
+                            IDNo = item.IDNo,
+                            IDTypeName = item.IDTypeName,
+                            BirthDate = item.BirthDate,
+                            IsMatchBirthDate = item.IsMatchBirthDate,
+                            IsMatchIDNo = item.IsMatchIDNo,
+                            IsMatchName = item.IsMatchName,
+                            Remark = item.Remark + (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(" " + Lang.txtCusHitBalckLst, item.CheckName, _blackListType) : ""),
+                            //Photo = _image,
+                            PhotoByte = pbyte,
+                            PhotoGuid = item.PhotoUUID
+                        }); ;
+                    }
+
+                    Messenger.Default.Send(new RollsMary.Base.Model.BlackLstMessage {
+                        Title = Lang.txtBalckLst,
+                        BlackList = _BlackListItem
+                    });
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
         }
         #endregion

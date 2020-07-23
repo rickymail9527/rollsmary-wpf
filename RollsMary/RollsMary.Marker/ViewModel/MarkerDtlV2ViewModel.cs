@@ -262,7 +262,7 @@ namespace RollsMary.Marker.ViewModel {
 
                 RaisePropertyChanged("Vis_IOU");
                 RaisePropertyChanged("Vis_SPIOU");
-                RaisePropertyChanged("Vis_AgentRolling");                
+                RaisePropertyChanged("Vis_AgentRolling");
                 //OP#38950 綜合借貸 顯示個人借貸利息到期日
                 RaisePropertyChanged("Vis_PenaltyCHExpiryDate");
             }
@@ -2804,10 +2804,10 @@ namespace RollsMary.Marker.ViewModel {
             string _yearmth;
             wHoldYearMthopt = new List<Option>() { };
 
-            if (new int[] { 1,2,3,4 }.Contains(((DateTime)LoginInfo.wInputDate).Day)) {
+            if (new int[] { 1, 2, 3, 4 }.Contains(((DateTime)LoginInfo.wInputDate).Day)) {
 
                 _yearmth = new DateTime(int.Parse(__wYear), int.Parse(__wMonth), 1).AddMonths(-1).ToString("yyyyMM");
-                wHoldYearMthopt.Add(new Option() { Key = _yearmth , Title = _yearmth});
+                wHoldYearMthopt.Add(new Option() { Key = _yearmth, Title = _yearmth });
             }
 
             _yearmth = __wYear + __wMonth;
@@ -4753,7 +4753,7 @@ namespace RollsMary.Marker.ViewModel {
 
         //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
         private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist, bool isAddNew) {
-            var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new MarkerService.GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
             if (_rp.msg == "OK") {
                 //記錄有提示的黑名單
                 List<BlackListItem> _BlackListItem = new List<BlackListItem>();
