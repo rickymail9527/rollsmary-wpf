@@ -2572,7 +2572,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
                         AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR" && q.wAuthIdentity != "MDBOSS")
-                            .OrderBy(q => q.wAuthIdentity == "BOSS" ? 1 : q.wAuthIdentity == "OWNER" ? 2 : 3).ThenBy(q => !String.IsNullOrEmpty(q.wRoomAuTypeCode) ? 1 : q.wAuOther == 'Y' ? 2 : 3).ThenBy(q => q.wAuthIdentity));
+                        .OrderBy(q => q.wAuthIdentity == "BOSS" ? 1 : q.wAuthIdentity == "OWNER" ? 2 : 3).ThenBy(q => !String.IsNullOrEmpty(q.wRoomAuTypeCode) ? 1 : q.wAuOther == 'Y' ? 2 : 3).ThenBy(q => q.wAuthIdentity));
                         //.OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
                         //turn AuCode To Lang
@@ -2742,6 +2742,13 @@ namespace RollsMary.Agent.ViewModel {
 
                 //2020-04-14，OP#37040,查數易內相關客人HIT中黑名單時需要彈出提示 
                 // LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, GetAgentSummaryRt.pAgentCodeIn);
+
+
+                // 2020-07-22 16:30 OP#39426 黑名單增加提示條件  AG_SUMMARY_AUTH  查數易 戶口/授權 
+                var _blackListCheckAuth = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AG_SUMMARY_AUTH", CustFromDB = "RollsMary", AgentCodeIn = GetAgentSummaryRt.pAgentCodeIn } };
+                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, _blackListCheckAuth);
+
+
             } finally {
                 this.IsBusy = false;
             }
@@ -9729,17 +9736,17 @@ namespace RollsMary.Agent.ViewModel {
         /// </summary>
         /// <param name="pValues"></param>
         private async void OnSearchLabelCommand(string[] pValues) {
-        var _rp = await __repository.GetAgentAccountTypeLabel(new GetAgentAccountTypeLabelRt() { pAgentCodeIn = pValues[0], pYearMth = pValues[1] });
-        if (_rp.msg == "OK") {
-            IsShowAccLabelN = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE1");
-            IsShowAccLabelG = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE2");
-            IsShowAccLabelA = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE3");
-            IsShowAccLabelS = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE4");
-        } else {
-            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-        }
+            var _rp = await __repository.GetAgentAccountTypeLabel(new GetAgentAccountTypeLabelRt() { pAgentCodeIn = pValues[0], pYearMth = pValues[1] });
+            if (_rp.msg == "OK") {
+                IsShowAccLabelN = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE1");
+                IsShowAccLabelG = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE2");
+                IsShowAccLabelA = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE3");
+                IsShowAccLabelS = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE4");
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
 
-    }
+        }
 
         private Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rp Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(string pAgentCodeIn, char pIsUpAgent, string pType, string pMode) {
             return GetAgentSummaryCredit_UpLvl_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {

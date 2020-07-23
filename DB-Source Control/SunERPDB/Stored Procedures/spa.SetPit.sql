@@ -11,6 +11,7 @@ CREATE PROCEDURE [spa].[SetPit]
     @pXMLPreference			XML,
 	@pXMLCustomerExt		XML,
 	@pXMLCustomerMemberClub XML, -- added on 04/02/2020
+	@pXMLCustomerID			XML, -- added on 15/07/2020
 	@pIsBlackList			CHAR(1), 
 	@pProgramCentreRID		BIGINT = 0, -- added on 16/01/2020
 	@pAuthBy				BIGINT,
@@ -84,7 +85,8 @@ BEGIN
 		1005			系統偵測到有數據更新, 請重新進入版面 (PitTran)
 		1006			系統偵測到有數據更新, 請重新進入版面 (PitTranRoll)
 		1007			系統偵測到有數據更新, 請重新進入版面 (PitTranSeat)
-
+		1098			系統偵測到有數據更新, 請重新進入版面 (CurrPitDate)
+		1099			客人已離場, 請更新數據
 		2001			重覆新增
 
 		3001			SetPitTran
@@ -105,6 +107,9 @@ BEGIN
 		3016			PitLog
 		3017			SetTrip
 		3018			SetProcessTrip
+
+		3019			請填寫證件資料
+		3020			證件重覆 ....
 	*/
 
 	-- #1	Create Tmp Table
@@ -154,6 +159,7 @@ BEGIN
 		IsSendSMS				CHAR(1),
 		IsNextShiftCheckIn		CHAR(1),
 		IsNextShiftCheckOut		CHAR(1),
+		CurrPitDate				DATE,
         UpdBy					BIGINT,
         UpdDT					DATETIME2(7)
     );
@@ -202,14 +208,17 @@ BEGIN
         RowID			BIGINT,
         CustomerRID		BIGINT,
         AgentCodeIn		VARCHAR(14),
-        IDType			VARCHAR(10),
-        IDNo			VARCHAR(30),
         CustName		NVARCHAR(50),
         NickName		NVARCHAR(50),
 		BirthDate		DATE,
         IsOwner			CHAR(1),
         RecStatus		CHAR(1),
         CustRemark		NVARCHAR(500),
+		ProvinceCode    varchar(14),
+		CityCode		VARCHAR(14),
+		CountyCode		VARCHAR(14),
+		Nationality		VARCHAR(3),
+		Remark			NVARCHAR(500),
         UpdBy			BIGINT,
         UpdDT			DATETIME2(7),
         RecordState		CHAR(1)
@@ -250,6 +259,15 @@ BEGIN
 		UpdBy           BIGINT,
         UpdDT           DATETIME2(7),
 		RecordState     VARCHAR(1)
+	);
+
+	-- added on 15/07/2020
+	DECLARE @vDataSet_SetCustomerID TABLE
+	(
+		IDType			VARCHAR(10),
+	    IDNo			VARCHAR(30),
+		IDName			NVARCHAR(50),
+		UpdBy			BIGINT
 	);
 
 	DECLARE @sOrgPitTranLog TABLE (
@@ -482,6 +500,10 @@ BEGIN
         IsOwner      CHAR(1),
         Introducer   BIGINT,
         CustRemark   NVARCHAR(500),
+		ProvinceCode VARCHAR(14),
+		CityCode VARCHAR(14),
+		CountyCode VARCHAR(14),
+		Remark		 NVARCHAR(500),
         RecStatus    CHAR(1),
         UpdBy        BIGINT,
         UpdDt        DATETIME2(7),
@@ -586,6 +608,7 @@ BEGIN
         @sIsexec_Customer			CHAR(1)			= 'Y',
 		@sIsexec_CustomerExt		CHAR(1)			= 'Y',
         @sIsexec_Member				CHAR(1)			= 'Y',
+		@sIsexec_CustomerID			CHAR(1)			= 'Y',  -- added on 15/07/2020
         @sIsexec_Preference			CHAR(1)			= 'Y',
 		@sExistCust					CHAR(1)			= 'N',
 
@@ -626,7 +649,8 @@ BEGIN
 		@sCustBirthDate_Log			DATE,
 		@sCustType_Log				VARCHAR(10),
 		@sMaxPitTranRollDT			DATETIME2(7),
-		@sMaxPitTranSeatDT			DATETIME2(7)
+		@sMaxPitTranSeatDT			DATETIME2(7),
+		@sDuplicateIDType			VARCHAR(10)
 
 	DECLARE 
 		@sIsCallSunFace						CHAR(1)				= 'N',
@@ -691,6 +715,7 @@ BEGIN
 		IsSendSMS,
 		IsNextShiftCheckIn,
 		IsNextShiftCheckOut,
+		CurrPitDate,
         UpdBy,
         UpdDT
     )
@@ -738,6 +763,7 @@ BEGIN
 		IsSendSMS = T.tmp.value('@IsSendSMS', 'CHAR(1)'),
 		IsNextShiftCheckIn = T.tmp.value('@IsNextShiftCheckIn', 'CHAR(1)'),
 		IsNextShiftCheckOut = T.tmp.value('@IsNextShiftCheckOut', 'CHAR(1)'),
+		CurrPitDate = T.tmp.value('@CurrPitDate', 'DATE'),
         UpdBy = T.tmp.value('@UpdBy', 'BIGINT'),
         UpdDT = T.tmp.value('@UpdDT', 'DATETIME2(7)')
     FROM @pXML.nodes('/DataSet/Record') T(tmp)
@@ -824,14 +850,19 @@ BEGIN
         RowID,
         CustomerRID,
         AgentCodeIn,
-        IDType,
-        IDNo,
+        --IDType,
+        --IDNo,
         CustName,
         NickName,
 		BirthDate,
         IsOwner,
         RecStatus,
         CustRemark,
+		ProvinceCode,
+		CityCode,
+		CountyCode,
+		Nationality,
+		Remark,
         UpdBy,
         UpdDT,
         RecordState
@@ -840,14 +871,17 @@ BEGIN
         RowID		= T.tmp.value('@RowID',			'BIGINT'),
         CustomerRID = T.tmp.value('@CustomerRID',	'BIGINT'),
         AgentCodeIn = T.tmp.value('@AgentCodeIn',	'VARCHAR(14)'),
-        IDType		= T.tmp.value('@IDType',		'VARCHAR(10)'),
-        IDNo		= T.tmp.value('@IDNo',			'VARCHAR(30)'),
         CustName	= T.tmp.value('@CustName',		'NVARCHAR(50)'),
         NickName	= T.tmp.value('@NickName',		'NVARCHAR(50)'),
 		BirthDate	= T.tmp.value('@BirthDate',		'DATE'),
         IsOwner		= T.tmp.value('@IsOwner',		'CHAR(1)'),
         RecStatus	= T.tmp.value('@RecStatus',		'CHAR(1)'),
         CustRemark	= T.tmp.value('@CustRemark',	'NVARCHAR(500)'),
+		ProvinceCode = T.tmp.value('@ProvinceCode',	'VARCHAR(14)'),
+		CityCode	= T.tmp.value('@CityCode',	'VARCHAR(14)'),
+		CountyCode	= T.tmp.value('@CountyCode',	'VARCHAR(14)'),
+		Nationality	= T.tmp.value('@Nationality',	'VARCHAR(3)'),
+		Remark		= T.tmp.value('@Remark',	'NVARCHAR(500)'),
         UpdBy		= T.tmp.value('@UpdBy',			'BIGINT'),
         UpdDT		= T.tmp.value('@UpdDT',			'DATETIME2(7)'),
         RecordState = T.tmp.value('@RecordState',	'CHAR(1)')
@@ -929,6 +963,24 @@ BEGIN
 		T.tmp.value('@MemberClubCode', 'VARCHAR(30)') IS NOT NULL
 		AND T.tmp.value('@MemberCodeID', 'VARCHAR(50)') IS NOT NULL;
 
+	INSERT INTO @vDataSet_SetCustomerID
+	(
+	    
+	    IDType,
+	    IDNo,
+	    IDName,
+		UpdBy
+	)
+	SELECT
+		
+		IDType = T.tmp.value('@IDType', 'nvarchar(10)'),	
+		IDNo = T.tmp.value('@IDNo', 'nvarchar(30)'),
+		IDName = T.tmp.value('@IDName', 'nvarchar(50)'),
+		UpdBy = T.tmp.value('@UpdBy', 'BIGINT')
+		
+	FROM @pXMLCustomerID.nodes('/DataSet/Record') T(tmp)
+	
+	
 
 	-- Set value
 	SELECT
@@ -952,6 +1004,7 @@ BEGIN
 	SELECT @sIsexec_CustomerExt = 'N'	FROM @vDataSet_SetCustomerExt vdsce				HAVING COUNT(vdsce.RowID) = 0;
 	SELECT @sIsexec_Preference = 'N'	FROM @vDataSet_SetPreference vdspf				HAVING COUNT(vdspf.RowID) = 0;
 	SELECT @sIsexec_Member = 'N'		FROM @vDataSet_SetCustomerMemberClub vdsscmc	HAVING COUNT(vdsscmc.MemberCodeID) = 0 
+	SELECT @sIsexec_CustomerID = 'N'	FROM @vDataSet_SetCustomerID AS vdssci			HAVING COUNT(vdssci.IDNo) = 0  -- added on 15/07/2020
 
 	SELECT @sIsCustomerNewRowID = 'Y' FROM @vDataSet_SetCustomer vdsptc
 	WHERE vdsptc.RowID = 0 AND @sIsexec_Customer = 'Y'
@@ -967,9 +1020,10 @@ BEGIN
 		INNER JOIN dbo.Customer c
 			ON c.CustName = vdsptc.CustName
 		INNER JOIN dbo.CustomerID cid
-			ON cid.IDNo = vdsptc.IDNo
-			   AND cid.IDType = vdsptc.IDType
-			   AND c.RowID = cid.CustomerRID
+			ON c.RowID = cid.CustomerRID
+		INNER JOIN @vDataSet_SetCustomerID AS vdssci
+			ON cid.IDNo = vdssci.IDNo         
+			AND cid.IDType = vdssci.IDType
 		WHERE
 			cid.RecStatus = 'A'
 			AND c.RecStatus = 'A';
@@ -1106,7 +1160,7 @@ BEGIN
                  vdsspc.CustName,
                  vdsspc.NickName,
                  vdsspc.BirthDate,
-                 '' AS Nationality,
+                 vdsspc.Nationality,
                  '' AS PlaceOfBirth,
                  '-' AS Sex,
                  '' AS Lang,
@@ -1114,6 +1168,10 @@ BEGIN
                  vdsspc.IsOwner,
                  0 AS Introducer,
                  vdsspc.CustRemark,
+				 vdsspc.ProvinceCode,
+				 vdsspc.CityCode,
+				 vdsspc.CountyCode,
+				 vdsspc.Remark,
                  vdsspc.RecStatus,
                  vdsspc.UpdBy,
                  @sUpdDT AS UpdDT,
@@ -1140,6 +1198,10 @@ BEGIN
                  vdsspc.IsOwner,
                  c.Introducer,
                  c.CustRemark,
+				 vdsspc.ProvinceCode,
+				 vdsspc.CityCode,
+				 vdsspc.CountyCode,
+				 vdsspc.Remark,
                  vdsspc.RecStatus,
                  vdsspc.UpdBy,
                  @sUpdDT AS UpdDT,
@@ -1167,6 +1229,10 @@ BEGIN
             IsOwner,
             Introducer,
             CustRemark,
+			ProvinceCode,
+			CityCode,
+			CountyCode,
+			Remark,
             RecStatus,
             UpdBy,
             UpdDt,
@@ -1187,6 +1253,10 @@ BEGIN
             ctc.IsOwner,
             ctc.Introducer,
             ctc.CustRemark,
+			ctc.ProvinceCode,
+			ctc.CityCode,
+			ctc.CountyCode,
+			ctc.Remark,
             ctc.RecStatus,
             ctc.UpdBy,
             ctc.UpdDT,
@@ -2235,6 +2305,16 @@ BEGIN
 
 
 	BEGIN TRY
+		--frontend pass既更期唔UPDATE就要refresh
+		IF (SELECT COUNT(vdsspt.RowID) FROM @vDataSet_SetPitTran AS vdsspt 			
+			WHERE 
+				vdsspt.CurrPitDate != @sCurrPitDate ) > 0
+		BEGIN
+            SET @pErrCode = 1098;
+            SET @pErrMsg = N'系統偵測到有數據更新, 請重新進入版面';
+            RAISERROR(@pErrMsg, 11, 1);
+        END;
+
 		IF (SELECT COUNT(spt.RowID) FROM #sPitTran spt
 			INNER JOIN dbo.PitTran pt
 				ON pt.RowID = spt.RowID
@@ -2305,6 +2385,30 @@ BEGIN
 			SET @pErrMsg = N'系統偵測到有數據更新, 請重新進入版面';
 			RAISERROR(@pErrMsg, 11, 1);
 		END;
+		
+		-- checking added on 21/07/2020
+		IF @sIsexec_Customer = 'Y' AND @sExistCust = 'N'
+		BEGIN
+			IF (SELECT COUNT(1) FROM @vDataSet_SetCustomerID AS vdssci) = 0
+			BEGIN
+				SET @pErrCode = 3019;
+				SET @pErrMsg = N'請填寫證件資料';
+				RAISERROR(@pErrMsg, 11, 1);
+			END
+
+
+			SELECT TOP 1 @sDuplicateIDType = IDType FROM @vDataSet_SetCustomerID 
+			GROUP BY IDType
+			HAVING COUNT(1) > 1 
+
+			IF ( @sDuplicateIDType <> '')
+			BEGIN
+				SET @pErrCode = 3020;
+				SET @pErrMsg = N'證件重覆 '+ @sDuplicateIDType;
+				RAISERROR(@pErrMsg, 11, 1);
+			END
+		END
+
 
 		-- Check 重覆新增
 		IF @sIsDuplicateCheck = 'Y' BEGIN	
@@ -2504,6 +2608,10 @@ BEGIN
 							sc.IsOwner,
 							sc.Introducer,
 							sc.CustRemark,
+							sc.ProvinceCode,
+							sc.CityCode,
+							sc.CountyCode,
+							sc.Remark,
 							sc.RecStatus,
 							sc.UpdBy,
 							sc.UpdDt
@@ -2559,27 +2667,29 @@ BEGIN
 
 
 				-- #6.3 CustomerID
+
+
 				SET @sXML_CustomerID = '';
 				SELECT @sXML_CustomerID = (
 						SELECT
-							0 AS RowID,
-							@sCustomerRID AS CustomerRID,
-							vdsspc.IDType,
-							vdsspc.IDNo,
-							'' AS IDNationality,
-							vdsspc.CustName AS IDName,
-							vdsspc.RecStatus,
-							vdsspc.UpdBy,
-							@sUpdDT AS UpdDT
-						FROM @vDataSet_SetCustomer vdsspc
-						WHERE
-							vdsspc.RowID = 0
+						0 AS RowID,
+                        @sCustomerRID AS CustomerRID,
+						@sUpdDT AS CrtTimestamp,
+                        vdssci.IDType,
+                        vdssci.IDNo,
+						'' AS IDNationality,
+                        vdssci.IDName,
+						'A' AS RecStatus,
+                        vdssci.UpdBy,
+						@sUpdDT AS UpdDT,
+                        'I' AS RecordState
+						FROM @vDataSet_SetCustomerID AS vdssci
 						FOR XML RAW('Record'), ROOT('DataSet')
+
 					);
 
 				EXEC spa.SetCustomerID
 					@pXML = @sXML_CustomerID,               -- xml
-					@pActionType = 'I',						-- char(1)
 					@pMainCompNo = @pMainCompNo,            -- int
 					@pTestMode = @pTestMode,                -- int
 					@pIsReturnRID = 'N',                    -- char(1)
@@ -2601,6 +2711,7 @@ BEGIN
 						vdsspc.CustomerRID,
 						vdsspc.AgentCodeIn,
 						vdsspc.RecStatus,
+						'OTHER' AS RecType,
 						vdsspc.UpdBy,
 						@sUpdDT AS UpdDT,
 						CASE WHEN vdsspc.RowID = 0 OR cr.CustomerRID IS NULL THEN 'I' ELSE 'U' END AS RecordState
@@ -2659,6 +2770,7 @@ BEGIN
 					RAISERROR(@pErrMsg, 16, 1);
 				END;
 			END
+
 
 			-- 6.6 CustomerExt
 			SET @sXML_CustomerExt = '';

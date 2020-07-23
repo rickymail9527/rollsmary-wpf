@@ -142,7 +142,8 @@ BEGIN
 				ae.wCountyCode,
 				ae.wStreetCode,
 				ae.wIsCompRelate,
-				ae.wAgentCodeIn_CompRelate
+				ae.wAgentCodeIn_CompRelate,
+				ae.wIsAgentNameChanged
 			FROM
 				#sDataSet_SetAgentExpCredit lc
 			INNER JOIN

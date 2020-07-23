@@ -16,6 +16,7 @@ CREATE PROCEDURE [spq].[GetCashLoanByRefNo]
 AS
 BEGIN 
 	SET NOCOUNT ON;
+
 declare
 	@sRefNo			VARCHAR(15) = @pRefNo,
 	@sCurrDate		DATE = dbo.fnUTC8Now()
@@ -38,6 +39,7 @@ declare
 			LastPenaltySettleDate	DATE, --最後收息日
 			TotSettlePenaltyAmtHKD	NUMERIC(18,4) --回息總數
 			DueDate					DATE, --借款到期日
+			FreezeAmtHKD			NUMERIC(18,4) 
 		)
 	*/
 
@@ -54,6 +56,8 @@ declare
 		TotSetAmtHKD		NUMERIC(18,4),
 		OutstandingHKD		NUMERIC(18,4),
         PenaltyRate			NUMERIC(18,4),
+		FreezeAmt			NUMERIC(18,4),
+		FreezeAmtHKD		NUMERIC(18,4),
         LastSettleDate		DATE,
 		PenaltyDueDate		DATE
 	)
@@ -75,7 +79,8 @@ declare
 		SolutionStatus		VARCHAR(15),
 		SolutionExpDate		DATE,
 		Postpone			INT,
-		DueDate				DATE
+		DueDate				DATE,
+		FreezeAmtHKD		NUMERIC(18,4)
 	)
 
 	CREATE TABLE #sPenaltyList (
@@ -121,6 +126,8 @@ declare
 			TotSetAmtHKD,
 			OutstandingHKD,
 			PenaltyRate,
+			FreezeAmt,
+			FreezeAmtHKD,
 			LastSettleDate,
 			PenaltyDueDate
 		)
@@ -134,11 +141,15 @@ declare
 			eit.wAmount * ISNULL(CASE WHEN eit.wRateType = 'D' THEN scr.FxRate ELSE eit.wFxRate END, 1) AS AmountHKD,
 			eit.wTotSetAmt * ISNULL(CASE WHEN eit.wRateType = 'D' THEN scr.FxRate ELSE eit.wFxRate END, 1) AS TotSetAmtHKD,
 			(eit.wAmount - eit.wTotSetAmt) * ISNULL(CASE WHEN eit.wRateType = 'D' THEN scr.FxRate ELSE eit.wFxRate END, 1) AS OutstandingHKD,
-			eit.wPenaltyRate AS PenaltyRate,        
+			eit.wPenaltyRate AS PenaltyRate,  
+			0,0,
+			--ISNULL(mai.wFreezeAmt, 0) AS FreezeAmt,
+			--ISNULL(mai.wFreezeAmtHKD, 0) AS FreezeAmtHKD,
 			eit.wLastSettleDate AS LastSettleDate,
 			DATEADD(DAY, 1 + eit.wCreditDay, DATEADD(MONTH, 1, eit.wCheckOutDateTime)) AS PenaltyDueDate
 		FROM RollsMary.dbo.eIOUTran eit WITH (NOLOCK)
-
+		--LEFT JOIN RollsMary.dbo.mAgentIOU mai
+		--	ON mai.wRefNo = eit.wRefNo
 		LEFT JOIN #sCurrRate_IOU scr 
 			ON eit.wCurrCode = scr.CurrCode
 		LEFT JOIN dbo.CashLoanExcludeLst clel
@@ -216,7 +227,8 @@ declare
 	    SolutionStatus,
 	    SolutionExpDate,
 	    Postpone,
-		DueDate
+		DueDate,
+		FreezeAmtHKD
 	)
 	SELECT 
 		stil.AgentCodeIn,
@@ -235,7 +247,8 @@ declare
 		cls.SolutionStatus,
 		cls.SolutionExpDate,
 		cls.Postpone,
-		clcc.DueDate
+		clcc.DueDate,
+		stil.FreezeAmtHKD
 	FROM #sTmpIOUList stil
 	LEFT JOIN dbo.CashLoanControl clcc
 		ON clcc.RefNo = stil.RefNo
@@ -274,7 +287,8 @@ declare
 		strl.PenaltyDueDate,
 		spl.LastPenaltySettleDate,
 		ISNULL(spl.TotSettlePenaltyAmtHKD, 0) AS TotSettlePenaltyAmtHKD,
-		strl.DueDate
+		strl.DueDate,
+		strl.FreezeAmtHKD
 	FROM #sTmpRtnList strl
 	INNER JOIN RollsMary.dbo.mAgent ma
 		ON ma.wAgentCodeIn = strl.AgentCodeIn

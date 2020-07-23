@@ -34357,4 +34357,8 @@
   <data name="wIsAgentNameChanged" xml:space="preserve">
     <value>戶主名更改</value>
   </data>
+  <data name="typeSUNERP_CUSTOMERMANAGEMENT_CORE" xml:space="preserve">
+    <value>實名客人管理</value>
+  </data>
 </root>
+

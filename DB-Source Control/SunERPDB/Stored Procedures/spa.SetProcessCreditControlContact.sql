@@ -1773,7 +1773,8 @@ EXEC spa.SetProcessCreditControlContact @pBaseJson = N'{"TestMode":0,"NonceToken
 						ae.wCountyCode,
 						ae.wStreetCode,
 						ae.wIsCompRelate,
-						ae.wAgentCodeIn_CompRelate
+						ae.wAgentCodeIn_CompRelate,
+						ae.wIsAgentNameChanged
 					FROM RollsMary.dbo.mAgentExt ae				
 					WHERE 
 						ae.wAgentCodeIn = @sAgentCodeIn

@@ -33,6 +33,7 @@ CREATE PROCEDURE [spa].[SetSettleInstantV3]
 
 	/*
 		2020-05-14 OP#38420, 永利1 永利2 永利皇宮(61, 18, 70), AA844 / JK844 轉JK840 
+		2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 
 		#1	Create Tmp Table
 		#2	Insert Log Data
@@ -860,9 +861,9 @@ BEGIN
     	wI_DrinkRate					NUMERIC(18,6) DEFAULT 0,
     	wI_Comm							NUMERIC(18,4) DEFAULT 0,
     	wI_Drink						NUMERIC(18,4) DEFAULT 0,
-    	wCI_CommRate					NUMERIC(18,6) DEFAULT 0,
-    	wCI_DrinkRate					NUMERIC(18,6) DEFAULT 0,
     	wCI_Roll						NUMERIC(22,4) DEFAULT 0,
+		wCI_CommRate					NUMERIC(18,6) DEFAULT 0,
+    	wCI_DrinkRate					NUMERIC(18,6) DEFAULT 0,    	
     	wCI_Comm						NUMERIC(18,4) DEFAULT 0,
     	wCI_Drink						NUMERIC(18,4) DEFAULT 0,
 		wMI_Roll						NUMERIC(22,4) DEFAULT 0,
@@ -908,6 +909,8 @@ BEGIN
 		wFxRateChip						NUMERIC(12,6) DEFAULT(1),
 		wTelbSessionID					VARCHAR(14) NULL,
 		wShowType						VARCHAR(10),
+		wExpirePeriod					VARCHAR(6),
+		wPointType						VARCHAR(20)
 		UNIQUE CLUSTERED (wAgentCodeIn, wCompNo, wRowId)
     )
 
@@ -2644,7 +2647,8 @@ VoidErrorHandle:
 		@sLastCompNo_Share			INT,
 		@sLastCompNo_NonShare		INT,
 		@sLastCageCodeIn_Share		VARCHAR(14),
-		@sLastCageCodeIn_NonShare	VARCHAR(14);
+		@sLastCageCodeIn_NonShare	VARCHAR(14),
+		@sAgentPointType			VARCHAR(20);
 
 
 	
@@ -2658,6 +2662,9 @@ VoidErrorHandle:
 	SET @sNextYearMth = CONVERT(VARCHAR(6), DATEADD(MONTH, 1, @sCurDateTime), 112)
 	SET @sCurDateTime = dbo.fnUTC8Now();
 
+	SELECT @sAgentPointType = IIF(LEFT(aats.AccountType, 1) = 'G', 'NORMAL', 'WYNN') 
+	FROM SUNERP.dbo.AgentAccTypeSnapshot aats
+	WHERE aats.YearMth = @pYearMth AND aats.AgentCodeIn = @pAgentCodeIn
 
 	-- Adjust Actual transaction BY YearMth
 	IF @pMode != 'V'
@@ -2825,7 +2832,7 @@ VoidErrorHandle:
 					wDrinkShareExpirePeriod, wDrinkNonShareExpirePeriod, wAllowToUse, wLocationGrp, wCurrCode, wDeductPriority, wRequestAgentCodeIn )
 		SELECT 
 			e.wCompNo, 
-			e.wCageCodeIn, 
+			MIN(e.wCageCodeIn), 
 			e.wAgentCodeIn, 
 			a.wAgentCode, 
 			e.wCardCodeIn,
@@ -2864,8 +2871,7 @@ VoidErrorHandle:
 			AND s.wYear = @sYear 
 			AND s.wMonth = @sMonth
 		GROUP BY 
-			e.wCompNo, 
-			e.wCageCodeIn, 
+			e.wCompNo,
 			e.wAgentCodeIn, 
 			a.wAgentCode, 
 			e.wCardCodeIn, 
@@ -2932,21 +2938,21 @@ VoidErrorHandle:
 		e.wCurrCode, 
 		e.wFxRate, 
 		e.wExpirePeriod,
-		(((CASE WHEN c.wDrinkGrp = 0 OR e.wPointType IN ('WYNN_POINT', 'NORMAL') THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) ) AS wBFDrinkShare,
-		(((CASE WHEN c.wDrinkGrp = 1 AND e.wPointType NOT IN ('WYNN_POINT', 'NORMAL') THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) ) AS wBFDrinkNonShare,
+		(((CASE WHEN c.wDrinkGrp = 0 OR e.wPointType <> 'WYNN_NONSHARE_POINT' THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) ) AS wBFDrinkShare,
+		(((CASE WHEN c.wDrinkGrp = 1 AND e.wPointType = 'WYNN_NONSHARE_POINT' THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) ) AS wBFDrinkNonShare,
 		0 AS wBFDrinkShareSettle,
 		0 AS wBFDrinkNonShareSettle, 
 		0 AS wBFDRinkShareToCash,
 		0 AS wBFDRinkNonShareToCash, 
-		CASE WHEN e.wPointType IN ('WYNN_POINT', 'NORMAL') THEN 0 ELSE c.wDrinkGrp END, 
+		CASE WHEN e.wPointType <> 'WYNN_NONSHARE_POINT' THEN 0 ELSE 1 END, 
 		0 AS wSettleRID,
 		'' AS wAllowToUse,
 		c.wCurr AS wDrinkCurr,
 		0 AS wGlobalUse, 
 		1 AS wPointFxRate, 
 		1 AS wDeductRatio,
-		((CASE WHEN c.wDrinkGrp = 0 OR e.wPointType IN ('WYNN_POINT', 'NORMAL') THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) AS wBFDrinkShare_Org,
-		((CASE WHEN c.wDrinkGrp = 1 AND e.wPointType NOT IN ('WYNN_POINT', 'NORMAL') THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) AS wBFDrinkNonShare_Org,
+		((CASE WHEN c.wDrinkGrp = 0 OR e.wPointType <> 'WYNN_NONSHARE_POINT' THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) AS wBFDrinkShare_Org,
+		((CASE WHEN c.wDrinkGrp = 1 AND e.wPointType = 'WYNN_NONSHARE_POINT' THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) AS wBFDrinkNonShare_Org,
 		sscps.wPriority AS wSettleSeqNo,
 		cu.wFxRateDaily, 
 		cu.wFxRateDivideDaily, 
@@ -2954,11 +2960,13 @@ VoidErrorHandle:
 		1 AS wCurFxRateDivide_InHKD,
 		ISNULL(e.wPointType,'') AS wPointType,
 		(CASE WHEN e.wPointType ='TELEBET_POINT' THEN
-				1
-			WHEN e.wPointType ='MTHINT_POINT' THEN
-				2
-			WHEN e.wPointType ='NORMAL' THEN
 				3
+			WHEN e.wPointType ='MTHINT_POINT' THEN
+				4
+			WHEN e.wPointType ='WYNN_POINT' THEN
+				7
+			WHEN e.wPointType ='WYNN_NONSHARE_POINT' THEN
+				7
 			ELSE
 				6
 			END)
@@ -3005,31 +3013,33 @@ VoidErrorHandle:
 			e.wCurrCode, 
 			e.wFxRate, 
 			e.wExpirePeriod,
-			ROUND((CASE WHEN c.wDrinkGrp = 0 OR e.wPointType IN ('WYNN_POINT', 'NORMAL') THEN (ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0)) ELSE 0 END) , 4, 1) AS wBFDrinkShare,
-			ROUND((CASE WHEN c.wDrinkGrp = 1 AND e.wPointType NOT IN ('WYNN_POINT', 'NORMAL') THEN (ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0)) ELSE 0 END) , 4, 1) AS wBFDrinkNonShare,
+			ROUND((CASE WHEN c.wDrinkGrp = 0 OR e.wPointType <> 'WYNN_NONSHARE_POINT' THEN (ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0)) ELSE 0 END) , 4, 1) AS wBFDrinkShare,
+			ROUND((CASE WHEN c.wDrinkGrp = 1 AND e.wPointType = 'WYNN_NONSHARE_POINT' THEN (ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0)) ELSE 0 END) , 4, 1) AS wBFDrinkNonShare,
 			0 AS wBFDrinkShareSettle,
 			0 AS wBFDrinkNonShareSettle, 
 			0 AS wBFDRinkShareToCash,
 			0 AS wBFDRinkNonShareToCash, 
-			CASE WHEN e.wPointType IN ('WYNN_POINT', 'NORMAL') THEN 0 ELSE c.wDrinkGrp END, 
+			CASE WHEN e.wPointType <> 'WYNN_NONSHARE_POINT' THEN 0 ELSE c.wDrinkGrp END, 
 			0 AS wSettleRID,
 			'' AS wAllowToUse,
 			sscps.wCurrCode AS wDrinkCurr, 
 			1 AS wGlobalUse,
 			curr.wFxRateDaily AS wPointFxRate, 
 			sscps.wPointRatio AS wDeductRatio,
-			((CASE WHEN c.wDrinkGrp = 0 OR e.wPointType IN ('WYNN_POINT', 'NORMAL') THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) AS wBFDrinkShare_Org,
-			((CASE WHEN c.wDrinkGrp = 1 AND e.wPointType NOT IN ('WYNN_POINT', 'NORMAL') THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) AS wBFDrinkNonShare_Org,
+			((CASE WHEN c.wDrinkGrp = 0 OR e.wPointType <> 'WYNN_NONSHARE_POINT' THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) AS wBFDrinkShare_Org,
+			((CASE WHEN c.wDrinkGrp = 1 AND e.wPointType = 'WYNN_NONSHARE_POINT' THEN ISNULL(e.wInAmt,0) - ISNULL(e.wTotSetAmt,0) ELSE 0 END)) AS wBFDrinkNonShare_Org,
 			sscps.wPriority AS wSettleSeqNo,
 			1 AS wCurFxRate, 
 			1 AS wCurFxRateDivide, 
 			ISNULL(e.wPointType,''),
 			(CASE WHEN e.wPointType ='TELEBET_POINT' THEN
-					1
-				WHEN e.wPointType ='MTHINT_POINT' THEN
-					2
-				WHEN e.wPointType ='NORMAL' THEN
 					3
+				WHEN e.wPointType ='MTHINT_POINT' THEN
+					4
+				WHEN e.wPointType ='WYNN_POINT' THEN
+					7
+				WHEN e.wPointType ='WYNN_NONSHARE_POINT' THEN
+					7
 				ELSE
 					6
 				END)
@@ -4835,12 +4845,12 @@ VoidErrorHandle:
 		MAX(ISNULL(r.wCommRate,0)) AS wCommRate, 		 
 		MAX(ISNULL(r.wDrinkRate,0)) AS wDrinkRate,		
 		CASE WHEN r.wShowType IN ('', 'E') THEN SUM(r.wRolling * r.wCommRate * r.wFxRateChip) ELSE MAX(r.wComm) END AS wCommOrg,
-		SUM(CASE WHEN r.wDrinkGrp = 0 THEN r.wRolling * r.wDrinkRate * r.wFxRateChip ELSE 0 END) AS wDrinkShareOrg,
-		SUM(CASE WHEN r.wDrinkGrp = 1 THEN r.wRolling * r.wDrinkRate * r.wFxRateChip ELSE 0 END) AS wDrinkNonShareOrg,
+		SUM(CASE WHEN (r.wDrinkGrp = 0 OR @sAgentPointType = 'NORMAL') AND @pHavePoint = 'Y' THEN r.wRolling * r.wDrinkRate * r.wFxRateChip ELSE 0 END) AS wDrinkShareOrg,
+		SUM(CASE WHEN (r.wDrinkGrp = 1 AND @sAgentPointType = 'WYNN') AND @pHavePoint = 'Y' THEN r.wRolling * r.wDrinkRate * r.wFxRateChip ELSE 0 END) AS wDrinkNonShareOrg,
 		ROUND(CASE WHEN r.wShowType IN ('', 'E') THEN SUM(r.wRolling * r.wCommRate * r.wFxRateChip) ELSE MAX(r.wComm) END / ISNULL(MAX(cu.wFxRateDivideDaily), 1), 0) AS wComm,
-		ROUND(SUM(CASE WHEN r.wDrinkGrp = 0 THEN r.wRolling * r.wDrinkRate * r.wFxRateChip ELSE 0 END) 
+		ROUND(SUM(CASE WHEN (r.wDrinkGrp = 0 OR @sAgentPointType = 'NORMAL') AND @pHavePoint = 'Y' THEN r.wRolling * r.wDrinkRate * r.wFxRateChip ELSE 0 END) 
 			* ISNULL(MAX(cu.wFxRateDaily), 1) / ISNULL(MAX(cu.wFxRateDivideDaily), 1), 0) AS wDrinkShare,
-		ROUND(SUM(CASE WHEN r.wDrinkGrp = 1 THEN r.wRolling * r.wDrinkRate * r.wFxRateChip ELSE 0 END) 
+		ROUND(SUM(CASE WHEN (r.wDrinkGrp = 1 AND @sAgentPointType = 'WYNN') AND @pHavePoint = 'Y' THEN r.wRolling * r.wDrinkRate * r.wFxRateChip ELSE 0 END) 
 			* ISNULL(MAX(cu.wFxRateDaily), 1) / ISNULL(MAX(cu.wFxRateDivideDaily), 1), 0) AS wDrinkNonShare,
 		r.wDrinkGrp,
 		r.wSettleCurrCode, 
@@ -6559,7 +6569,7 @@ VoidErrorHandle:
 							@sDrinkRid, 
 							@sGLocationGrp, 
 							@sGCurrCode, 
-							@sBfDrinkShareRemain, 
+							@sDrinkShareRemain, 
 							0,
 							@sExpRid, 
 							@sGExpLocationGrp, 
@@ -6655,14 +6665,38 @@ VoidErrorHandle:
 	****************************************************/
 	----- No Current Drink at Instant Settle
 	----- IF have free expense THEN clear (no remain free expense can change to drink at Instant Settle)
+	--2020-06-23 OP#29498 佣金設定優化 (跟貨幣), eSettleItemSet改爲eSettleItemSetV2,  去掉wChipCode，wPlayType這兩個Field
 	INSERT INTO #sSettleSet	(wCompNo, wCageCodeIn, wAgentCodeIn, wDrinkPeriod, wDrinkStatus)		
-	SELECT wCompNo, s.wCageCodeIn, '', 0 AS wDrinkPeriod, 'O' 
-	FROM dbo.eSettleItemSet s
+	SELECT 
+		s.wCompNo, s.wCageCodeIn, s.wAgentCodeIn, MAX(s.wDrinkPeriod), MAX(s.wDrinkStatus)
+	FROM #sCommList c 
+	INNER JOIN eSettleItemSet s 
+		ON s.wCompNo = c.wCompNo 
+		AND s.wCageCodeIn = c.wCageCodeIn 
+		AND s.wAgentCodeIn = c.wAgentCodeIn
+	WHERE 
+		s.wRollTypeCode = 'C' 
+		AND s.wType = 'I' 
+		AND s.wDrinkStatus = 'C'
+		AND (wEffectYearMth <= @pYearMth AND (wExpireYearMth = '' OR wExpireYearMth >= @pYearMth)) 
+	GROUP BY 
+		s.wCompNo, s.wCageCodeIn, s.wAgentCodeIn
+	
+	UNION ALL
+    
+	SELECT 
+		s.wCompNo, s.wCageCodeIn, '', MAX(wDrinkPeriod), 'O' 
+	FROM eSettleItemSet s
+	INNER JOIN #sLocCompList lc 
+		ON lc.wCompNo = s.wCompNo 
+		AND lc.wCageCodeIn = s.wCageCodeIn
 	WHERE 
 		s.wRollTypeCode ='C' 
-		AND s.wType='D'
-		AND (wEffectYearMth <= @pYearMth AND (wExpireYearMth = '' OR wExpireYearMth >= @pYearMth))
-		AND wLineGrp = @pLineGrp
+		AND s.wType = 'D'
+		AND (wEffectYearMth <= @pYearMth AND (wExpireYearMth = '' OR wExpireYearMth >= @pYearMth)) 
+		AND wLineGrp = @pLineGrp					
+	GROUP BY 
+		s.wCompNo, s.wCageCodeIn
 
 
 	UPDATE c 
@@ -6691,7 +6725,7 @@ VoidErrorHandle:
 		AND (c.wExpNonShare - c.wExpNonShareSettle) < 0
 
 
-	---	Apply Default Setting which have no individual Setting (for Current Month Drink)
+	---	Apply Default Setting which have individual Setting (for Current Month Drink)
 	UPDATE c 
 	SET wDrinkShareExpirePeriod = CONVERT(VARCHAR(6), DATEADD(MONTH,
 				(CASE WHEN s.wDrinkPeriod IN (0) THEN 0 ELSE s.wDrinkPeriod END),
@@ -6701,8 +6735,7 @@ VoidErrorHandle:
 		ON c.wCompNo = s.wCompNo 
 		AND c.wCageCodeIn = s.wCageCodeIn -- #1
 	WHERE 
-		s.wDrinkStatus = 'O' 
-		AND c.wAgentCodeIn IS NOT NULL 
+		s.wAgentCodeIn != ''
 		AND c.wDrinkShareExpirePeriod = ''
 		AND c.wDrinkShare > 0
 
@@ -6715,8 +6748,42 @@ VoidErrorHandle:
 		ON c.wCompNo = s.wCompNo 
 		AND c.wCageCodeIn = s.wCageCodeIn -- #1
 	WHERE 
-		s.wDrinkStatus = 'O' 
-		AND c.wAgentCodeIn IS NOT NULL 
+		s.wAgentCodeIn != '' 
+		AND c.wDrinkNonShareExpirePeriod = ''
+		And c.wDrinkNonShare > 0
+
+	-- 當月積分, DrinkGrp = 1, need update defauld CurMonth+1
+	UPDATE scl
+	SET scl.wDrinkNonShareExpirePeriod = CONVERT(VARCHAR(6), DATEADD(MONTH, 1, CONVERT(DATETIME, @sYear + @sMonth + '01')), 112)
+	FROM #sCommList scl
+	WHERE 
+		scl.wDrinkNonShareExpirePeriod = ''
+		And scl.wDrinkNonShare > 0
+
+	---	Apply Default Setting which have no individual Setting (for Current Month Drink)
+	UPDATE c 
+	SET wDrinkShareExpirePeriod = CONVERT(VARCHAR(6), DATEADD(MONTH,
+				(CASE WHEN s.wDrinkPeriod IN (0) THEN 0 ELSE s.wDrinkPeriod END),
+				CONVERT(DATETIME, @sYear + @sMonth + '01')), 112)
+	FROM #sSettleSet s 
+	INNER JOIN #sCommList c 
+		ON c.wCompNo = s.wCompNo 
+		AND c.wCageCodeIn = s.wCageCodeIn -- #1
+	WHERE 
+		s.wAgentCodeIn = ''
+		AND c.wDrinkShareExpirePeriod = ''
+		AND c.wDrinkShare > 0
+
+	UPDATE c 
+	SET wDrinkNonShareExpirePeriod = CONVERT(VARCHAR(6), DATEADD(MONTH,
+				(CASE WHEN s.wDrinkPeriod IN (0) THEN 0 ELSE s.wDrinkPeriod END),
+				CONVERT(DATETIME, @sYear + @sMonth + '01')), 112)
+	FROM #sSettleSet s 
+	INNER JOIN #sCommList c 
+		ON c.wCompNo = s.wCompNo 
+		AND c.wCageCodeIn = s.wCageCodeIn -- #1
+	WHERE 
+		s.wAgentCodeIn = '' 
 		AND c.wDrinkNonShareExpirePeriod = ''
 		And c.wDrinkNonShare > 0
 
@@ -7890,7 +7957,7 @@ VoidErrorHandle:
 				END
 				ELSE
 				BEGIN
-					UPDATE #sCommList SET wDrinkShareSettle = wDrinkShareSettle + (@sBfDrinkShareRemain * -1) WHERE wRID = @sExpRid;
+					UPDATE #sCommList SET wDrinkShareSettle = wDrinkShareSettle + (@sCommRemain * -1) WHERE wRID = @sExpRid;
 					UPDATE #sCommList SET wCommExpSettle = wCommExpSettle + @sCommRemain WHERE wRID = @sCommRid;
 					SET @sCommRemain = 0;
 				END
@@ -7906,7 +7973,7 @@ VoidErrorHandle:
 				END
 				ELSE
 				BEGIN
-					UPDATE #sCommList SET wDrinkNonShareSettle = wDrinkNonShareSettle + (@sBFDrinkNonShareRemain * -1) WHERE wRID = @sExpRid;
+					UPDATE #sCommList SET wDrinkNonShareSettle = wDrinkNonShareSettle + (@sCommRemain * -1) WHERE wRID = @sExpRid;
 					UPDATE #sCommList SET wCommExpSettle = wCommExpSettle + @sCommRemain WHERE wRID = @sCommRid;
 					SET @sCommRemain = 0;
 				END
@@ -8326,7 +8393,7 @@ VoidErrorHandle:
 				wCurTotDrink, wCurTotExp, wCurTotExp_Card, wCurTotDrinkRemain_Share, wCurTotDrinkRemain_NonShare,
 				wDrinkRemain, wDrinkToNextMonth, wDrinkPeriod, wDrinkToCash, wExpRemain, wCommission, wSettleCurrCode, wFxRateCurrToHKD,
 				wFxRateDivideCurrToHKD, wCommissionHKD, wCommissionCutoffHKD, wTranType, wCommission_Org,
-				wIsMthInterestRoll, wIsLocalCapital, wFxRateRoll, wRefNoBPlay, wTelbSessionID, wShowType )
+				wIsMthInterestRoll, wIsLocalCapital, wFxRateRoll, wRefNoBPlay, wTelbSessionID, wShowType, wExpirePeriod, wPointType )
 	SELECT 
 		c.wCompNo, 
 		c.wCageCodeIn, 
@@ -8347,19 +8414,19 @@ VoidErrorHandle:
 		SUM((CASE WHEN c.wRollTypeCode = 'S' THEN wRolling ELSE 0 END)) AS wS_Roll, 
 		0, 
 		0,
-		SUM((CASE WHEN c.wRollTypeCode = 'S' THEN wComm ELSE 0 END)) AS wS_Roll,
+		SUM((CASE WHEN c.wRollTypeCode = 'S' THEN wComm ELSE 0 END)) AS wS_Comm,
 		SUM((CASE WHEN c.wRollTypeCode = 'S' THEN wDrinkShare + wDrinkNonShare ELSE 0 END)) AS wS_Drink,
 
 		SUM((CASE WHEN c.wRollTypeCode = 'I' THEN wRolling ELSE 0 END)) AS wI_Roll, 
 		0, 
 		0,
-		SUM((CASE WHEN c.wRollTypeCode = 'I' THEN wComm ELSE 0 END)) AS wI_Roll,
+		SUM((CASE WHEN c.wRollTypeCode = 'I' THEN wComm ELSE 0 END)) AS wI_Comm,
 		SUM((CASE WHEN c.wRollTypeCode = 'I' THEN wDrinkShare + wDrinkNonShare ELSE 0 END)) AS wI_Drink,
 
 		SUM((CASE WHEN c.wRollTypeCode = 'CI' THEN wRolling ELSE 0 END)) AS wCI_Roll, 
 		0, 
 		0,
-		SUM((CASE WHEN c.wRollTypeCode = 'CI' THEN wComm ELSE 0 END)) AS wCI_Roll,
+		SUM((CASE WHEN c.wRollTypeCode = 'CI' THEN wComm ELSE 0 END)) AS wCI_Comm,
 		SUM((CASE WHEN c.wRollTypeCode = 'CI' THEN wDrinkShare + wDrinkNonShare ELSE 0 END)) AS wCI_Drink,
 
 		SUM((CASE WHEN c.wRollTypeCode = 'MI' THEN wRolling ELSE 0 END)) AS wMI_Roll, 
@@ -8407,7 +8474,9 @@ VoidErrorHandle:
 		0 AS wFxRateRoll, 
 		'' AS wRefNoBPlay, 
 		NULL AS wTelbSessionID, 
-		'' AS wShowType
+		'' AS wShowType,
+		MAX(IIF(c.wDrinkGrp = 1, c.wDrinkNonShareExpirePeriod, c.wDrinkShareExpirePeriod)),
+		IIF(c.wDrinkGrp = 1 AND @sAgentPointType = 'WYNN', 'WYNN_NONSHARE_POINT', 'NORMAL')
 	FROM #sCommList c 
 	LEFT JOIN #sCurrList cu 
 		ON cu.wCurr = c.wSettleCurrCode 
@@ -8416,7 +8485,8 @@ VoidErrorHandle:
 		c.wCompNo, 
 		c.wCageCodeIn, 
 		c.wAgentCodeIn,
-		c.wChipCode
+		c.wChipCode,
+		c.wDrinkGrp
 
 
 	---------------------------------------------------------------------------------
@@ -12185,7 +12255,7 @@ VoidErrorHandle:
 				-- #34 Add BFTran, CurPoint
 				IF (@pHavePoint = 'Y') AND (SELECT SUM(smel.wDrinkRemain) FROM #sMthEndLst smel WHERE smel.wTranType = 'H' AND smel.wDrinkRemain <> 0) > 0
 				BEGIN
-					EXEC spa.GetRowID_Mut @sCompNoMain, 'eExpTran', @sRecCount, @sRID OUTPUT;
+					EXEC spa.GetRowID_Mut @sCompNoMain, 'eBFTran', @sRecCount, @sRID OUTPUT;
 					SET @sStartRID = @sRID - (@sRecCount-1)
 
 					INSERT INTO dbo.eBFTran
@@ -12195,9 +12265,9 @@ VoidErrorHandle:
 								wInAmtHKD, wOutAmtHKD, wTotSetAmtHKD, wExpGroup, wGuid, wPointType, wMonthlyInterestRID, wIsTransfer )
 					SELECT 
 						@sStartRID +(ROW_NUMBER() OVER (ORDER BY smel.wCompNo)) AS RowID, smel.wCompNo, smel.wCageCodeIn, ISNULL(msp.wPeriodCodeIn, CAST(smel.wCompNo AS VARCHAR(2)) +'_' + @pYearMth + '_001'),
-						@sCurDateTime, @sShift, @sCurDateTime, @sStartRID +(ROW_NUMBER() OVER (ORDER BY smel.wCompNo)), smel.wAgentCodeIn, '', smel.wCurrCode, smel.wDrinkRemain, 0, CONVERT(NVARCHAR(6), DATEADD(MONTH, 1, @sCurDateTime) ,112),
+						@sCurDateTime, @sShift, @sCurDateTime, @sStartRID +(ROW_NUMBER() OVER (ORDER BY smel.wCompNo)), smel.wAgentCodeIn, '', smel.wCurrCode, smel.wDrinkRemain, 0, smel.wExpirePeriod,
 						'', 'DRINK', @pYearMth + N'即出', 0, NULL, 'O', @pUpdBy, @sCurDateTime, NULL, ISNULL(msp.wPeriodCodeIn, CAST(smel.wCompNo AS VARCHAR(2)) +'_' + @pYearMth + '_001'), NULL, @sSettleTranNo, 1, 
-						smel.wDrinkRemain, 0, 0, NULL, NULL, 'NORMAL', NULL, 'N'
+						smel.wDrinkRemain, 0, 0, NULL, NULL, smel.wPointType, NULL, 'N'
 					FROM #sMthEndLst smel
 					LEFT JOIN dbo.mSettlePeriod msp 
 						ON msp.wCompNo = smel.wCompNo 
@@ -13443,5 +13513,6 @@ ResultHandle:
 	IF OBJECT_ID('tempdb..#sExpTranInsertList') IS NOT NULL
 		DROP TABLE #sExpTranInsertList
 END
+
 
 GO

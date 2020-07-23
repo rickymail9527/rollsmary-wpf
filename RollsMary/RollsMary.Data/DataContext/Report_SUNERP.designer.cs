@@ -92,7 +92,7 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 		}
 	}
 	
-	public partial class GetRptPitFollowerResult
+public partial class GetRptPitFollowerResult
 	{
 		
 		private System.Nullable<long> _PitTranRID;
@@ -103,43 +103,63 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 		
 		private string _AgentCName;
 		
-		private string _UdByCName;
+		private string _AuthName;
+		
+		private System.Nullable<char> _IsNextShiftCheckIn;
+		
+		private System.Nullable<char> _PitStaus;
+		
+		private System.Nullable<char> _RollTranStatus;
 		
 		private string _OperationType;
 		
 		private string _OperationTypeDisplay;
 		
-		private string _PitAuthType;
-		
-		private string _AgentType;
-		
 		private string _TableCName;
-		
-		private string _SeatType;
-		
-		private System.Nullable<int> _SeatID;
-		
-		private string _SeatStatus;
-		
-		private string _CapitalRemark;
-		
-		private string _LeaveRemark;
-		
-		private string _CurrCode;
-		
-		private System.Nullable<decimal> _WinLoss;
-		
-		private System.Nullable<decimal> _RollingAmt;
-		
-		private System.Nullable<decimal> _TableAmt;
-		
-		private System.Nullable<decimal> _TmpTableAmt;
-		
-		private System.Nullable<decimal> _TableUpAmt;
 		
 		private string _CustName;
 		
-		private string _AuthName;
+		private string _CustRemark;
+		
+		private System.Nullable<System.DateTime> _StartDT;
+		
+		private string _PlayType;
+		
+		private string _CurrCode;
+		
+		private string _CapitalRemark;
+		
+		private System.Nullable<decimal> _LastTableAmt;
+		
+		private System.Nullable<System.DateTime> _EndDT;
+		
+		private string _LeaveRemark;
+		
+		private System.Nullable<decimal> _RollingAmt;
+		
+		private string _MemberCodeID;
+		
+		private string _AgentTranType;
+		
+		private System.Nullable<decimal> _WinLoss;
+		
+		private string _SMSRemark;
+		
+		private string _Remark;
+		
+		private string _RefNoBPlay;
+		
+		private string _RefNoOperate;
+		
+		private System.Nullable<decimal> _TableAmt;
+		
+		private System.Nullable<decimal> _TableUpAmt;
+		
+		private string _CustomerPreference;
+		
+		private string _SunFacePhoto;
+		
+		private System.Nullable<char> _IsEnableContact;
 		
 		private string _HandOverRemark;
 		
@@ -149,11 +169,15 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 		
 		private string _TableFollowStaff;
 		
+		private string _UdByCName;
+		
+		private System.Nullable<System.DateTime> _CustBirthDate;
+		
+		private string _CustType;
+		
+		private string _CustTypeDisplay;
+		
 		private System.Nullable<System.DateTime> _UpdDT;
-		
-		private System.Nullable<System.DateTime> _StartDT;
-		
-		private System.Nullable<System.DateTime> _EndDT;
 		
 		public GetRptPitFollowerResult()
 		{
@@ -223,18 +247,66 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UdByCName", DbType="NVarChar(30)")]
-		public string UdByCName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthName", DbType="NVarChar(50)")]
+		public string AuthName
 		{
 			get
 			{
-				return this._UdByCName;
+				return this._AuthName;
 			}
 			set
 			{
-				if ((this._UdByCName != value))
+				if ((this._AuthName != value))
 				{
-					this._UdByCName = value;
+					this._AuthName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsNextShiftCheckIn", DbType="Char(1)")]
+		public System.Nullable<char> IsNextShiftCheckIn
+		{
+			get
+			{
+				return this._IsNextShiftCheckIn;
+			}
+			set
+			{
+				if ((this._IsNextShiftCheckIn != value))
+				{
+					this._IsNextShiftCheckIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitStaus", DbType="Char(1)")]
+		public System.Nullable<char> PitStaus
+		{
+			get
+			{
+				return this._PitStaus;
+			}
+			set
+			{
+				if ((this._PitStaus != value))
+				{
+					this._PitStaus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollTranStatus", DbType="Char(1)")]
+		public System.Nullable<char> RollTranStatus
+		{
+			get
+			{
+				return this._RollTranStatus;
+			}
+			set
+			{
+				if ((this._RollTranStatus != value))
+				{
+					this._RollTranStatus = value;
 				}
 			}
 		}
@@ -271,38 +343,6 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitAuthType", DbType="VarChar(10)")]
-		public string PitAuthType
-		{
-			get
-			{
-				return this._PitAuthType;
-			}
-			set
-			{
-				if ((this._PitAuthType != value))
-				{
-					this._PitAuthType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentType", DbType="VarChar(15)")]
-		public string AgentType
-		{
-			get
-			{
-				return this._AgentType;
-			}
-			set
-			{
-				if ((this._AgentType != value))
-				{
-					this._AgentType = value;
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableCName", DbType="NVarChar(30)")]
 		public string TableCName
 		{
@@ -319,82 +359,66 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatType", DbType="VarChar(5)")]
-		public string SeatType
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustName", DbType="NVarChar(200)")]
+		public string CustName
 		{
 			get
 			{
-				return this._SeatType;
+				return this._CustName;
 			}
 			set
 			{
-				if ((this._SeatType != value))
+				if ((this._CustName != value))
 				{
-					this._SeatType = value;
+					this._CustName = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatID", DbType="Int")]
-		public System.Nullable<int> SeatID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustRemark", DbType="NVarChar(500)")]
+		public string CustRemark
 		{
 			get
 			{
-				return this._SeatID;
+				return this._CustRemark;
 			}
 			set
 			{
-				if ((this._SeatID != value))
+				if ((this._CustRemark != value))
 				{
-					this._SeatID = value;
+					this._CustRemark = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeatStatus", DbType="Char(10)")]
-		public string SeatStatus
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> StartDT
 		{
 			get
 			{
-				return this._SeatStatus;
+				return this._StartDT;
 			}
 			set
 			{
-				if ((this._SeatStatus != value))
+				if ((this._StartDT != value))
 				{
-					this._SeatStatus = value;
+					this._StartDT = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalRemark", DbType="NVarChar(1000)")]
-		public string CapitalRemark
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PlayType", DbType="VarChar(10)")]
+		public string PlayType
 		{
 			get
 			{
-				return this._CapitalRemark;
+				return this._PlayType;
 			}
 			set
 			{
-				if ((this._CapitalRemark != value))
+				if ((this._PlayType != value))
 				{
-					this._CapitalRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LeaveRemark", DbType="NVarChar(400)")]
-		public string LeaveRemark
-		{
-			get
-			{
-				return this._LeaveRemark;
-			}
-			set
-			{
-				if ((this._LeaveRemark != value))
-				{
-					this._LeaveRemark = value;
+					this._PlayType = value;
 				}
 			}
 		}
@@ -415,18 +439,66 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLoss", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> WinLoss
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalRemark", DbType="NVarChar(1000)")]
+		public string CapitalRemark
 		{
 			get
 			{
-				return this._WinLoss;
+				return this._CapitalRemark;
 			}
 			set
 			{
-				if ((this._WinLoss != value))
+				if ((this._CapitalRemark != value))
 				{
-					this._WinLoss = value;
+					this._CapitalRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LastTableAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> LastTableAmt
+		{
+			get
+			{
+				return this._LastTableAmt;
+			}
+			set
+			{
+				if ((this._LastTableAmt != value))
+				{
+					this._LastTableAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> EndDT
+		{
+			get
+			{
+				return this._EndDT;
+			}
+			set
+			{
+				if ((this._EndDT != value))
+				{
+					this._EndDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LeaveRemark", DbType="NVarChar(400)")]
+		public string LeaveRemark
+		{
+			get
+			{
+				return this._LeaveRemark;
+			}
+			set
+			{
+				if ((this._LeaveRemark != value))
+				{
+					this._LeaveRemark = value;
 				}
 			}
 		}
@@ -447,6 +519,118 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MemberCodeID", DbType="VarChar(50)")]
+		public string MemberCodeID
+		{
+			get
+			{
+				return this._MemberCodeID;
+			}
+			set
+			{
+				if ((this._MemberCodeID != value))
+				{
+					this._MemberCodeID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentTranType", DbType="VarChar(1)")]
+		public string AgentTranType
+		{
+			get
+			{
+				return this._AgentTranType;
+			}
+			set
+			{
+				if ((this._AgentTranType != value))
+				{
+					this._AgentTranType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLoss", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> WinLoss
+		{
+			get
+			{
+				return this._WinLoss;
+			}
+			set
+			{
+				if ((this._WinLoss != value))
+				{
+					this._WinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SMSRemark", DbType="NVarChar(500)")]
+		public string SMSRemark
+		{
+			get
+			{
+				return this._SMSRemark;
+			}
+			set
+			{
+				if ((this._SMSRemark != value))
+				{
+					this._SMSRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(500)")]
+		public string Remark
+		{
+			get
+			{
+				return this._Remark;
+			}
+			set
+			{
+				if ((this._Remark != value))
+				{
+					this._Remark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNoBPlay", DbType="VarChar(200)")]
+		public string RefNoBPlay
+		{
+			get
+			{
+				return this._RefNoBPlay;
+			}
+			set
+			{
+				if ((this._RefNoBPlay != value))
+				{
+					this._RefNoBPlay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNoOperate", DbType="VarChar(200)")]
+		public string RefNoOperate
+		{
+			get
+			{
+				return this._RefNoOperate;
+			}
+			set
+			{
+				if ((this._RefNoOperate != value))
+				{
+					this._RefNoOperate = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TableAmt", DbType="Decimal(18,4)")]
 		public System.Nullable<decimal> TableAmt
 		{
@@ -459,22 +643,6 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 				if ((this._TableAmt != value))
 				{
 					this._TableAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TmpTableAmt", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> TmpTableAmt
-		{
-			get
-			{
-				return this._TmpTableAmt;
-			}
-			set
-			{
-				if ((this._TmpTableAmt != value))
-				{
-					this._TmpTableAmt = value;
 				}
 			}
 		}
@@ -495,34 +663,50 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustName", DbType="NVarChar(50)")]
-		public string CustName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustomerPreference", DbType="VarChar(500)")]
+		public string CustomerPreference
 		{
 			get
 			{
-				return this._CustName;
+				return this._CustomerPreference;
 			}
 			set
 			{
-				if ((this._CustName != value))
+				if ((this._CustomerPreference != value))
 				{
-					this._CustName = value;
+					this._CustomerPreference = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AuthName", DbType="NVarChar(50)")]
-		public string AuthName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SunFacePhoto", DbType="VarChar(1000)")]
+		public string SunFacePhoto
 		{
 			get
 			{
-				return this._AuthName;
+				return this._SunFacePhoto;
 			}
 			set
 			{
-				if ((this._AuthName != value))
+				if ((this._SunFacePhoto != value))
 				{
-					this._AuthName = value;
+					this._SunFacePhoto = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsEnableContact", DbType="Char(1)")]
+		public System.Nullable<char> IsEnableContact
+		{
+			get
+			{
+				return this._IsEnableContact;
+			}
+			set
+			{
+				if ((this._IsEnableContact != value))
+				{
+					this._IsEnableContact = value;
 				}
 			}
 		}
@@ -591,6 +775,70 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UdByCName", DbType="NVarChar(30)")]
+		public string UdByCName
+		{
+			get
+			{
+				return this._UdByCName;
+			}
+			set
+			{
+				if ((this._UdByCName != value))
+				{
+					this._UdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustBirthDate", DbType="Date")]
+		public System.Nullable<System.DateTime> CustBirthDate
+		{
+			get
+			{
+				return this._CustBirthDate;
+			}
+			set
+			{
+				if ((this._CustBirthDate != value))
+				{
+					this._CustBirthDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustType", DbType="VarChar(10)")]
+		public string CustType
+		{
+			get
+			{
+				return this._CustType;
+			}
+			set
+			{
+				if ((this._CustType != value))
+				{
+					this._CustType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustTypeDisplay", DbType="NVarChar(50)")]
+		public string CustTypeDisplay
+		{
+			get
+			{
+				return this._CustTypeDisplay;
+			}
+			set
+			{
+				if ((this._CustTypeDisplay != value))
+				{
+					this._CustTypeDisplay = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> UpdDT
 		{
@@ -603,38 +851,6 @@ namespace RollsMary.Data.DataContext.Report_SUNERPDataContext
 				if ((this._UpdDT != value))
 				{
 					this._UpdDT = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartDT", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> StartDT
-		{
-			get
-			{
-				return this._StartDT;
-			}
-			set
-			{
-				if ((this._StartDT != value))
-				{
-					this._StartDT = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndDT", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> EndDT
-		{
-			get
-			{
-				return this._EndDT;
-			}
-			set
-			{
-				if ((this._EndDT != value))
-				{
-					this._EndDT = value;
 				}
 			}
 		}
