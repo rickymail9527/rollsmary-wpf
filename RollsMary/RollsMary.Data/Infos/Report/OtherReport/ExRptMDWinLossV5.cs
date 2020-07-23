@@ -14594,16 +14594,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 GetRptMDV4CreditControlContactResult _rc = LstCreditControlInfo.FirstOrDefault();
                 GetRptMDV4AgentFreezeAmtResult _rcFreezeAmt = LstCreditControlFreezeAmtInfo.FirstOrDefault();
                 var _daysPass = 0;
-                if ((_rc.wAgent_DayPassed ?? 0) > (_rc.wUpLvlAgent_DayPassed ?? 0)) {
-                    _daysPass = (_rc.wAgent_DayPassed ?? 0);
-                } else {
-                    _daysPass = (_rc.wUpLvlAgent_DayPassed ?? 0);
-                }
-
                 //借貸 
                 CurrRow++;
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtMarker;
-                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wAmountHKD - (decimal)(_rc.wFreezeAmtHKD ?? 0) - (decimal)(_rc.wUplvAgentSumFreezeAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wAmountHKD - (decimal)(_rcFreezeAmt.wFreezedAmtHKDSelf ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtClientWithFreeze;
                 _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rcFreezeAmt.wFreezedAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wDayPassedUPlvl > _rcFreezeAmt.wDayPassedSelf ? _rcFreezeAmt.wDayPassedUPlvl : _rcFreezeAmt.wDayPassedSelf) + " " + Lang.txtday;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -14616,7 +14610,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 //過期
                 CurrRow++;
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtTtlExpireOutstanding;
-                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wOverdueHKD ?? 0) - (decimal)(_rc.wFreezeAmtHKD_OD ?? 0) - (decimal)(_rc.wUplvAgentSumFreezeAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wOverdueHKD ?? 0) - (decimal)(_rcFreezeAmt.wFreezedAmtHKDSelf ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["L" + (CurrRow + 1)].Value = "    " + Lang.txtFreezeByClient;
                 _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rcFreezeAmt.wFreezedAmtHKDSelf ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wDayPassedSelf) + " " + Lang.txtday;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -14629,7 +14623,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 //罰息
                 CurrRow++;
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtPenalty;
-                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wIOUPenaltyHKD, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wIOUPenaltyHKD, ConstantString.STR_AMT_ZEROFOUR_FORMAT) + " " + Lang.txt10K;
                 _ws.Cells["K" + (CurrRow + 1)].Value = "    " + Lang.txtFreezeByLvlAgent;
                 _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rcFreezeAmt.wFreezedAmtHKDUPlvl, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wFreezedAmtHKDUPlvl != 0 ? _rcFreezeAmt.wDayPassedUPlvl : 0) + " " + Lang.txtday;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
