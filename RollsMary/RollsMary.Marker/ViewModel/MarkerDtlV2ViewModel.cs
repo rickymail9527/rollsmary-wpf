@@ -1020,6 +1020,9 @@ namespace RollsMary.Marker.ViewModel {
         private string __wHoldYearMth = "";
         public string wHoldYearMth { get { return __wHoldYearMth; } set { Set(() => wHoldYearMth, ref __wHoldYearMth, value); } }
 
+        private Option __wHoldYearMthItem = new Option() { };
+        public Option wHoldYearMthItem { get { return __wHoldYearMthItem; } set { Set(() => wHoldYearMthItem, ref __wHoldYearMthItem, value); } }
+
         private List<Option> __wHoldYearMthopt;
         public List<Option> wHoldYearMthopt { get { return __wHoldYearMthopt; } set { Set(() => wHoldYearMthopt, ref __wHoldYearMthopt, value); } }
 
@@ -1876,7 +1879,12 @@ namespace RollsMary.Marker.ViewModel {
                         }
                         wRemainFreezeAmount = IOUTranResult.wRemainFreezeAmount ?? 0;
 
-                        wHoldYearMth = IOUTranResult.wHoldYearMth;
+
+                        if (wHoldYearMthopt.Where(q => q.Key == IOUTranResult.wHoldYearMth).Count() == 0) {
+                            wHoldYearMthopt.Add(new Option() { Key = IOUTranResult.wHoldYearMth, Title = IOUTranResult.wHoldYearMth });
+                        }
+                        wHoldYearMthItem = wHoldYearMthopt.Where(q => q.Key == IOUTranResult.wHoldYearMth).FirstOrDefault();
+                        //wHoldYearMth = IOUTranResult.wHoldYearMth;
 
                         LoadIOUTran_ByGuid(IOUTranResult.wGuid);
                     } else {
@@ -2804,7 +2812,6 @@ namespace RollsMary.Marker.ViewModel {
 
             _yearmth = __wYear + __wMonth;
             wHoldYearMthopt.Add(new Option() { Key = _yearmth, Title = _yearmth });
-
 
         }
 
