@@ -2120,6 +2120,10 @@ public partial class GetRptPitFollowerResult
 		private string _LabelName;
 		
 		private System.Nullable<char> _PrimaryContact;
+
+        private int _CompNo;
+
+        private string _CompCName;
 		
 		public GetRptPitContactResult()
 		{
@@ -2505,6 +2509,38 @@ public partial class GetRptPitFollowerResult
 				if ((this._PrimaryContact != value))
 				{
 					this._PrimaryContact = value;
+				}
+			}
+		}
+        
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int")]
+		public int CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+        		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompCName", DbType="NVarChar(30)")]
+		public string CompCName
+		{
+			get
+			{
+				return this._CompCName;
+			}
+			set
+			{
+				if ((this._CompCName != value))
+				{
+					this._CompCName = value;
 				}
 			}
 		}
