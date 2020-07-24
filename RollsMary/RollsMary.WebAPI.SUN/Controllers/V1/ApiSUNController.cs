@@ -139,7 +139,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 string pOutYearMth = "";
                 string pMsg = "";
-                if (!CheckActiveYearMth(_rt.pYearMth, ref pOutYearMth, ref pMsg)) {
+                if (!CheckActiveYearMth(_rt.pYearMth, ref pOutYearMth, ref pMsg) && _rt.pType != "IOU") {
                     _rtn.wSuccess = true;
                     _rtn.wMsg += pMsg;
                     _rt.pYearMth = pOutYearMth;
