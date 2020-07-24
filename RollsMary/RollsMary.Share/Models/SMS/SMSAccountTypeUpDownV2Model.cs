@@ -1,6 +1,6 @@
-﻿using RollsMary.Share.Global;
+﻿using System;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using System;
 
 namespace RollsMary.Share.Models.SMS {
     public class SMSAccountTypeUpDownV2Model {
@@ -10,7 +10,15 @@ namespace RollsMary.Share.Models.SMS {
 
         public DateTime wToday { get; set; }
 
-        public string wAgentCName { get; set; }
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
 
         public string wAgentCode { get; set; }
 

@@ -55,17 +55,17 @@ namespace RollsMary.Base.Helpers {
 
         public void setCRMBarPreferenceHeight(int height)
         {
-            ((UcCRMBarAgentPreferenceAndInterestViewModel)__callbackVM).webHeight = height;
+            ((UcCRMBarCefAgentPreferenceAndInterestViewModel)__callbackVM).webHeight = height;
         }
         public void setCRMBarPreferencePopupWinHeight(int height)
         {
-            ((PopupCRMPreferenceProfileSettingViewModel)__callbackVM).webHeight = height + 30;
+            ((UcCRMBarCefAgentPreferenceAndInterestViewModel)__callbackVM).webHeight = height + 30;
         }
 
 
         public void setSelectedPreferenceProfile(string refRID, string refTable)
         {
-            ((UcCRMBarAgentPreferenceAndInterestViewModel)__callbackVM).selectedPreferenceProfile = new PreferenceProfileModel()
+            ((UcCRMBarCefAgentPreferenceAndInterestViewModel)__callbackVM).selectedPreferenceProfile = new PreferenceProfileModel()
             {
                 RefRID = refRID,
                 RefTable = refTable

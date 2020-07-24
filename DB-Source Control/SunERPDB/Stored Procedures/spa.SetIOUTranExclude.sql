@@ -4,10 +4,9 @@ SET ANSI_NULLS ON
 GO
 
 CREATE PROCEDURE [spa].[SetIOUTranExclude]
-
 	@pBaseJson		NVARCHAR(MAX),
 	@pJson			NVARCHAR(MAX),
-    @pMainCompNo	INT,
+    @pMainCompNo	INT=10,
 	@pIsReturnRID	CHAR(1) = 'Y',
 	@pErrCode		INT = 0 OUTPUT,
     @pErrMsg		NVARCHAR(200) OUTPUT
@@ -15,6 +14,12 @@ AS
 BEGIN	
 	SET NOCOUNT ON;
 
+		
+	IF OBJECT_ID('tempdb..#baseInputDatatable') IS NOT NULL
+        DROP TABLE #baseInputDatatable;
+
+	IF OBJECT_ID('tempdb..#DataSet_SetIOUTranExclude') IS NOT NULL
+        DROP TABLE #DataSet_SetIOUTranExclude;
 
 
 	DECLARE @sBeginTranCount	INT = 0,
@@ -96,7 +101,7 @@ BEGIN
                AgentCodeIn,
                RefNo,
                RefRid,
-               Amount,
+               Amount*10000,
                Remark,
                RecStatus,
                CrtTimestamp,
@@ -128,9 +133,6 @@ BEGIN
 	  SET @sLoopStart = 1
 			WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #DataSet_SetIOUTranExclude))
 			BEGIN
-
-
-				
 
 
 			IF (SELECT RecordState FROM #DataSet_SetIOUTranExclude WHERE RowNum = @sLoopStart) = 'I' BEGIN
@@ -181,7 +183,7 @@ BEGIN
 						   @sExistIOUTran='Y',
 						   @sAgentCodeIn=dsIOUte.AgentCodeIn
 					FROM #DataSet_SetIOUTranExclude dsIOUte		
-					INNER JOIN cteIOUTran cteiou ON cteiou.wRefNo=dsIOUte.RefNo AND (cteiou.wAmount - cteiou.wTotSetAmt) > 0 
+					INNER JOIN cteIOUTran cteiou ON cteiou.wRefNo=dsIOUte.RefNo --AND (cteiou.wAmount - cteiou.wTotSetAmt) > 0 
 					WHERE dsIOUte.RowNum=@sLoopStart
               
 
@@ -272,10 +274,67 @@ BEGIN
 						RowNum = @sLoopStart
 
 				END
-				ELSE IF (SELECT RecordState FROM #DataSet_SetIOUTranExclude where RowNum = @sLoopStart) = 'U' BEGIN
-							
+				ELSE IF (SELECT RecordState FROM #DataSet_SetIOUTranExclude where RowNum = @sLoopStart) = 'U' BEGIN			
 
-							
+					SET @sAmount=0
+					SET @sTotSetAmt=0
+					SET @sExcludeAmt=0
+					SET @sExistIOUTran='N'
+					SET @sAgentCodeIn=''
+					
+					;WITH cteAllIOUTran AS (
+							  SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCustomerRid, wCurDateTime, wCheckOutDateTime, wRefNo, wIOUType,
+								wConditionType, wCurrCode, wTranType, wAmount, wTotSetAmt, wBPlayRefNo, wCreditDay, wRateType, wFxRate, wIsVoid, wStatus ,
+								eit.wSourceCurrCode, eit.wSourceFxRate			
+								FROM RollsMary.dbo.eIOUTran AS eit
+							  UNION ALL
+							  SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCustomerRid, wCurDateTime, wCheckOutDateTime, wRefNo, wIOUType,
+								wConditionType, wCurrCode, wTranType, wAmount, wTotSetAmt, wBPlayRefNo, wCreditDay, wRateType, wFxRate, wIsVoid, wStatus ,
+								vit.wSourceCurrCode, vit.wSourceFxRate
+								FROM RollsMary.arch.vwIOUTran AS vit
+						),cteAllSpecialIOUTran AS (
+							SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCustomerRid, wCurDateTime, wCheckOutDateTime, wRefNo, wIOUType,
+							wConditionType, wCurrCode, wTranType, wAmount, wTotSetAmt, wType, wCreditDay, wRateType, wFxRate, wIsVoid, wStatus,
+							esit.wSourceCurrCode,esit.wSourceFxRate
+							FROM RollsMary.dbo.eSpecialIOUTran AS esit
+							UNION ALL
+							SELECT RowID, wAgentCodeIn, wCompNo, wCageCodeIn, wCustomerRid, wCurDateTime, wCheckOutDateTime, wRefNo, wIOUType,
+							wConditionType, wCurrCode, wTranType, wAmount, wTotSetAmt, wType, wCreditDay, wRateType, wFxRate, wIsVoid, wStatus ,
+							vsit.wSourceCurrCode, vsit.wSourceFxRate
+							FROM RollsMary.arch.vwSpecialIOUTran AS vsit
+						), cteIOUTran AS (
+							SELECT   wRefNo,wCurrCode,wAmount,iou.wTotSetAmt,wTranType,wStatus,wIsVoid 
+							FROM cteAllIOUTran iou
+							WHERE RIGHT(iou.wTranType, 1) = 'O' 
+									AND	ISNULL(iou.wIsVoid,'N') = 'N'    
+							UNION all
+							SELECT TOP 100  wRefNo,wCurrCode,wAmount,siou.wTotSetAmt,wTranType,wStatus,wIsVoid 
+							FROM cteAllSpecialIOUTran siou
+							 WHERE  siou.wType In ('F','Y')
+									AND siou.wTranType IN ('SO','IO','CIO')	
+									AND	ISNULL(siou.wIsVoid,'N') = 'N'    
+						)
+						SELECT @sAmount=cteiou.wAmount ,
+							   @sTotSetAmt=cteiou.wTotSetAmt,
+							   @sExcludeAmt=dsIOUte.Amount,
+							   @sExistIOUTran='Y',
+							   @sAgentCodeIn=dsIOUte.AgentCodeIn
+						FROM #DataSet_SetIOUTranExclude dsIOUte		
+						INNER JOIN cteIOUTran cteiou ON cteiou.wRefNo=dsIOUte.RefNo
+						WHERE dsIOUte.RowNum=@sLoopStart
+              
+
+				
+					   IF(@sAmount=@sTotSetAmt)BEGIN			  
+						   RAISERROR (N'該借款單沒有欠款金額', 16, 1);
+					   END
+
+					   IF (@sExcludeAmt+@sTotSetAmt)>@sAmount
+					   BEGIN
+						  RAISERROR (N'借款單扣除金額大於欠款金額', 16, 1);
+					   END
+
+		
 							UPDATE 
 								ite
 							SET 	

@@ -74393,7 +74393,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 喜好調查表V2.
+        ///   Looks up a localized string similar to 客戶喜好 V2.
         /// </summary>
         public static string typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE {
             get {
@@ -83555,6 +83555,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 股東分紅數據.
+        /// </summary>
+        public static string typeSUNERP_AGENTDIVIDEND_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_AGENTDIVIDEND_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股東分紅週期數據記錄.
+        /// </summary>
+        public static string typeSUNERP_AGENTDIVIDENDDTL_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_AGENTDIVIDENDDTL_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口設定申請.
         /// </summary>
         public static string typeSUNERP_APPROVAL_ACCOUNT_APPL_Core {
@@ -91977,6 +91995,15 @@ namespace RollsMary.Share.Resources {
         public static string wHabit {
             get {
                 return ResourceManager.GetString("wHabit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 喜好 V2.
+        /// </summary>
+        public static string wHabitV2 {
+            get {
+                return ResourceManager.GetString("wHabitV2", resourceCulture);
             }
         }
         

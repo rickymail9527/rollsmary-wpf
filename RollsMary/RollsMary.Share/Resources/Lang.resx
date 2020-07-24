@@ -18022,6 +18022,9 @@
   <data name="wHabit" xml:space="preserve">
     <value>喜好</value>
   </data>
+  <data name="wHabitV2" xml:space="preserve">
+    <value>喜好 V2</value>
+  </data>
   <data name="wHandleBy" xml:space="preserve">
     <value>經手人</value>
   </data>
@@ -23656,6 +23659,9 @@
   </data>
   <data name="typeCRMBAR_PREFERENCE_Core" xml:space="preserve">
     <value>客戶喜好</value>
+  </data>
+  <data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
+    <value>客戶喜好 V2</value>
   </data>
   <data name="txtTravel" xml:space="preserve">
     <value>旅遊</value>
@@ -33638,9 +33644,6 @@
   <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
-	<data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
-    <value>喜好調查表V2</value>
-  </data>
 	<data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
     <value>相關戶口</value>
   </data>
@@ -34143,6 +34146,12 @@
   </data>
   <data name="typeSUNERP_CREDITIOUEXCLUDE_CORE" xml:space="preserve">
     <value>豁免借貸單</value>
+  </data>
+  <data name="typeSUNERP_AGENTDIVIDEND_CORE" xml:space="preserve">
+    <value>股東分紅數據</value>
+  </data>
+  <data name="typeSUNERP_AGENTDIVIDENDDTL_CORE" xml:space="preserve">
+    <value>股東分紅週期數據記錄</value>
   </data>
   <data name="typeRMDV5_PROFILE_Core" xml:space="preserve">
     <value> 戶口資料</value>

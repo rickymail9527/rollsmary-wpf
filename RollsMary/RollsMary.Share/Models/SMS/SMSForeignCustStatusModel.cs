@@ -1,7 +1,7 @@
-﻿using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -16,7 +16,15 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCode_Display { get; set; }
 
-        public string wAgentCName { get; set; }
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
 
         public string wAgentCodeIn { get; set; }
 
@@ -32,7 +40,16 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wRefNo { get; set; }
 
-        public string wCustCName { get; set; }
+        private string __wCustCName;
+        public string wCustCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCustCName, true);
+            }
+            set {
+                __wCustCName = value;
+            }
+        }
+
 
         public string wCapitalCurrCode { get; set; }
 
