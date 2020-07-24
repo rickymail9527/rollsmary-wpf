@@ -34360,5 +34360,10 @@
   <data name="typeSUNERP_CUSTOMERMANAGEMENT_CORE" xml:space="preserve">
     <value>實名客人管理</value>
   </data>
+  <data name="txtAgentHitBlackLst" xml:space="preserve">
+    <value>戶口:{0}吻合{1}</value>
+  </data>
+  <data name="txtAuthHitBlackLst" xml:space="preserve">
+    <value>相關授權人:{0}吻合{1}</value>
+  </data>
 </root>
-
