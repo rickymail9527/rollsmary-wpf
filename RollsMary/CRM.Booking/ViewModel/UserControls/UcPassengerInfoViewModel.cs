@@ -5,6 +5,9 @@ using CRM.Booking.View;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
+using RollsMary.Base.BaseService;
+using RollsMary.Base.Service;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -53,6 +56,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
         #region PRIVATE VARIABLES
         private IBookingRepository __repository;
+        private IBaseRepository __baseRepository;
 
         private List<Option> __commonStatusLst;
         private List<Option> __passengerStatusLst;
@@ -479,6 +483,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         #region CONSTRUCTOR
         public UcPassengerInfoViewModel() {
             __repository = new BookingRepository();
+            __baseRepository = new BaseRepository();
         }
         #endregion CONSTRUCTOR
 
@@ -1603,6 +1608,10 @@ namespace CRM.Booking.ViewModel.UserControls {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
+
+                //OP#39426 黑名單增加提示條件
+                LoadBlackCheck();
+
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             } finally {
@@ -1711,6 +1720,66 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 _ucPassengerInfoModel = (ParamIn.bData as UcPassengerInfoModel) ?? new UcPassengerInfoModel();
                 PersonRid = _ucPassengerInfoModel.GetPassengerDetailsResult.wPersonRid;
+            }
+        }
+
+
+
+        private void LoadBlackCheck() {
+            // 2020-07-22 16:30 OP#39426 黑名單增加提示條件  訂務內加入客戶資料時 所選的客人 hit中需要有黑名單提示 CUST_TRAVEL &  
+            List<BlackListCheckModel> _blackListCheck = new List<BlackListCheckModel>() {
+                            new BlackListCheckModel { LogType = "CUST_TRAVEL", CustFromDB = "CRM", AgentCodeIn = UCAgentVM.wAgentCodeIn , CustName =  SelectedPerson.Title  } };
+            foreach (var _doc in PersonTravelDocLst) {
+                _blackListCheck.Add(new BlackListCheckModel() { LogType = "CUST_TRAVEL_ID", CustFromDB = "CRM", AgentCodeIn = UCAgentVM.wAgentCodeIn, CustIDNo = _doc.wIDNo });
+            }
+            LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, _blackListCheck.ToArray());
+
+        }
+
+        private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist) {
+            var _rp = await __baseRepository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            //var _rp = await __repository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT_SUMMARY", AgentCodeIn = pAgentCodeIn, CustFromDB = "", CustomerRID = null, CustIDNo = "", CustName = "", CustBirthDate = null } } });
+            if (_rp.msg == "OK") {
+                List<RollsMary.Base.ViewModel.Popup.BlackListItem> _BlackListItem = new List<RollsMary.Base.ViewModel.Popup.BlackListItem>();
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    string _blackCName = Lang.txtAgentBlackCName;
+                    foreach (var item in _rp.wLst) {
+                        string _blackBirthDate = "";
+                        if (item.BirthDate != null) {
+                            _blackBirthDate = ((DateTime)item.BirthDate).ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE);
+                        }
+                        //string _blackListLogCondition = "";
+                        //_blackListLogCondition = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : RollsMary.Share.Global.OptionLst.LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
+                        string _blackListType = "";
+                        _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : RollsMary.Share.Global.OptionLst.LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
+                        byte[] pbyte = null;
+                        if (item.PhotoData != null) {
+                            pbyte = item.PhotoData.ToArray();
+                        }
+                        _BlackListItem.Add(new RollsMary.Base.ViewModel.Popup.BlackListItem() {
+                            BlackListName = item.BlackListName,
+                            BlackListType = _blackListType,
+                            BlackListCompName = item.BlackListCompName,
+                            IDNo = item.IDNo,
+                            IDTypeName = item.IDTypeName,
+                            BirthDate = item.BirthDate,
+                            IsMatchBirthDate = item.IsMatchBirthDate,
+                            IsMatchIDNo = item.IsMatchIDNo,
+                            IsMatchName = item.IsMatchName,
+                            Remark = item.Remark + (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(" " + Lang.txtCusHitBalckLst, item.CheckName, _blackListType) : ""),
+                            //Photo = _image,
+                            PhotoByte = pbyte,
+                            PhotoGuid = item.PhotoUUID
+                        }); ;
+                    }
+
+                    Messenger.Default.Send(new RollsMary.Base.Model.BlackLstMessage {
+                        Title = Lang.txtBalckLst,
+                        BlackList = _BlackListItem
+                    });
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
         }
         #endregion

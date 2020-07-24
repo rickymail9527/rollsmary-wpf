@@ -34,6 +34,11 @@ namespace RollsMary.Place.Helper {
             __callbackVM.CreatePopup_AgentSummary(agentCodeIn);
         }
 
+        public void popPageCommand(string pSource, string pPath) {
+            object[] pValue = new object[] { pSource, pPath };
+            __callbackVM.Base_Pop_Page(pValue);
+        }
+
         //public void PassObjectToMary(object test) {
         //    var t = test;
 

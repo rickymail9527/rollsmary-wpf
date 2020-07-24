@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -20455,6 +20455,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口:{0}吻合{1}.
+        /// </summary>
+        public static string txtAgentHitBlackLst {
+            get {
+                return ResourceManager.GetString("txtAgentHitBlackLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 原跟進身份不符合資料庫.
         /// </summary>
         public static string txtAgentIdentifyNotMatch {
@@ -22638,6 +22647,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAuthBy {
             get {
                 return ResourceManager.GetString("txtAuthBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 相關授權人:{0}吻合{1}.
+        /// </summary>
+        public static string txtAuthHitBlackLst {
+            get {
+                return ResourceManager.GetString("txtAuthHitBlackLst", resourceCulture);
             }
         }
         

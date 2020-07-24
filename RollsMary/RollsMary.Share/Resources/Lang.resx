@@ -34369,5 +34369,10 @@
   <data name="typeIOUPenaltyReturnType_EXEMPT" xml:space="preserve">
     <value>免息</value>
   </data>
+  <data name="txtAgentHitBlackLst" xml:space="preserve">
+    <value>戶口:{0}吻合{1}</value>
+  </data>
+  <data name="txtAuthHitBlackLst" xml:space="preserve">
+    <value>相關授權人:{0}吻合{1}</value>
+  </data>
 </root>
-
