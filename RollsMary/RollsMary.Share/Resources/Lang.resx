@@ -34360,5 +34360,14 @@
   <data name="typeSUNERP_CUSTOMERMANAGEMENT_CORE" xml:space="preserve">
     <value>實名客人管理</value>
   </data>
+  <data name="txtIOUPenaltyReturnType" xml:space="preserve">
+    <value>還款類型</value>
+  </data>
+  <data name="typeIOUPenaltyReturnType_REPAYMENT" xml:space="preserve">
+    <value>還款</value>
+  </data>
+  <data name="typeIOUPenaltyReturnType_EXEMPT" xml:space="preserve">
+    <value>免息</value>
+  </data>
 </root>
 

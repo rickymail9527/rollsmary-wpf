@@ -39561,6 +39561,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 還款類型.
+        /// </summary>
+        public static string txtIOUPenaltyReturnType {
+            get {
+                return ResourceManager.GetString("txtIOUPenaltyReturnType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 罰息明細總額.
         /// </summary>
         public static string txtIOUPenaltyTotalDtl {
@@ -76585,6 +76594,24 @@ namespace RollsMary.Share.Resources {
         public static string typeIOUPENALTYADJLST_Y_Core {
             get {
                 return ResourceManager.GetString("typeIOUPENALTYADJLST_Y_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 免息.
+        /// </summary>
+        public static string typeIOUPenaltyReturnType_EXEMPT {
+            get {
+                return ResourceManager.GetString("typeIOUPenaltyReturnType_EXEMPT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 還款.
+        /// </summary>
+        public static string typeIOUPenaltyReturnType_REPAYMENT {
+            get {
+                return ResourceManager.GetString("typeIOUPenaltyReturnType_REPAYMENT", resourceCulture);
             }
         }
         

@@ -212,6 +212,7 @@
     <Compile Include="Global\OptionLst\CRM\CRMTransferRefundTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\AccTypeDateExtendTypeLst.cs" />
     <Compile Include="Global\OptionLst\ExcelImportStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOUPenaltyReturnTypeLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestSourceTypeLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollingIncludeProgramOptLst.cs" />
