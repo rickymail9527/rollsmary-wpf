@@ -1,10 +1,10 @@
-﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Global.Constants;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
+using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.Infos.Report {
     /*
@@ -29,6 +29,10 @@ namespace RollsMary.Data.Infos.Report {
 
             string _templatePath = __currDirectory + "ExcelTemplate\\KPIRptAgentReturnLossRpt.xlsx";
 
+            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+
+
             __excel = ExcelFile.Load(_templatePath);
             ReportInfo _info = new ReportInfo();
 
@@ -49,7 +53,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["A" + _rowNumStr].Value = item.wFollowTeam;
                         _ws.Cells["B" + _rowNumStr].Value = item.wFollowMember;
                         _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Display;
-                        _ws.Cells["D" + _rowNumStr].Value = item.wAgentCName;
+                        _ws.Cells["D" + _rowNumStr].Value = isMask == "Y" ? "***" : item.wAgentCName;
                         _ws.Cells["E" + _rowNumStr].Value = item.wAccountType;
                         _ws.Cells["F" + _rowNumStr].Value = item.wStayArea;
                         _ws.Cells["G" + _rowNumStr].Value = item.wLanguage;
@@ -76,7 +80,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["A" + _rowNumStr].Value = item.wFollowTeam;
                         _ws.Cells["B" + _rowNumStr].Value = item.wFollowMember;
                         _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Display;
-                        _ws.Cells["D" + _rowNumStr].Value = item.wAgentCName;
+                        _ws.Cells["D" + _rowNumStr].Value = isMask == "Y" ? "***" : item.wAgentCName;
                         _ws.Cells["E" + _rowNumStr].Value = item.wAccountType;
                         _ws.Cells["F" + _rowNumStr].Value = item.wStayArea;
                         _ws.Cells["G" + _rowNumStr].Value = item.wLanguage;
@@ -102,7 +106,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["A" + _rowNumStr].Value = item.wFollowTeam;
                         _ws.Cells["B" + _rowNumStr].Value = item.wFollowMember;
                         _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Display;
-                        _ws.Cells["D" + _rowNumStr].Value = item.wAgentCName;
+                        _ws.Cells["D" + _rowNumStr].Value = isMask == "Y" ? "***" : item.wAgentCName;
                         _ws.Cells["E" + _rowNumStr].Value = item.wAccountType;
                         _ws.Cells["F" + _rowNumStr].Value = item.wStayArea;
                         _ws.Cells["G" + _rowNumStr].Value = item.wLanguage;
