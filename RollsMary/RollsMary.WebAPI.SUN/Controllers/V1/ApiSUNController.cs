@@ -63,12 +63,58 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public SUNCRMDataContext _dc_CRM = new SUNCRMDataContext(__cs_api);
 
 
+        public bool CheckActiveYearMth(string pYearMth, ref string pOutYearMth, ref string pMsg) {
+            bool IsActive = false;
+            if (string.IsNullOrEmpty(pYearMth) || pYearMth == ((DateTime.UtcNow.AddHours(8)).ToString("yyyyMM"))
+                || pYearMth == ((DateTime.UtcNow.AddHours(8)).AddMonths(-1).ToString("yyyyMM"))
+                || pYearMth == ((DateTime.UtcNow.AddHours(8)).AddMonths(-2).ToString("yyyyMM"))
+                ) {
+                IsActive = true;
+                pMsg = "";
+            } else {
+                pOutYearMth = ((DateTime.UtcNow.AddHours(8)).ToString("yyyyMM"));
+                pMsg = "只提供本月及兩個月前之記錄查緝";
+            }
+            return IsActive;
+        }
+
+        public bool CheckDateTime(DateTime pDatetime, ref DateTime pOutDateTime, ref string pMsg) {
+            bool IsActive = false;
+            if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))){ 
+                IsActive = true;
+                pMsg = "";
+            } else {
+                pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
+                pMsg = "只提供本月及兩個月前之記錄查緝";
+            }
+            return IsActive;
+        }
+
+        public bool CheckDateTime(DateTime pDatetime, DateTime pToDateTime,ref DateTime pOutDateTime, ref DateTime pOutToDateTime, ref string pMsg) {
+            bool IsActive = false;
+            if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+
+                    IsActive = true;
+                    pMsg = "";
+               
+            } else {
+                if (pOutToDateTime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+                    IsActive = true;
+                    pMsg = "";
+                    pOutDateTime = pOutToDateTime;
+                } else {
+                    pOutToDateTime = ((DateTime.UtcNow.AddHours(8)));
+                    pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
+                }
+                pMsg = "只提供本月及兩個月前之記錄查緝";
+            }
+            return IsActive;
+        }
+
         [HttpPost]
         public string GetVersion() {
             return "v1";
         }
-
-
 
 
         // 1.1   Get Agent Summary (戶口概況)
@@ -90,6 +136,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (string.IsNullOrEmpty(_rt.pYearMth))
                         _rt.pYearMth = "";
                 }
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rt.pYearMth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rt.pYearMth = pOutYearMth;
+                    return Json(_rtn);
+                }
+
                 if (_isValid) {
                     List<SUN_GetAgentSummaryResult> _resultLst = new List<SUN_GetAgentSummaryResult>();
 
