@@ -1,18 +1,14 @@
 ﻿using RollsMary.WebAPI.SUN.DomainService.CreditApplication;
-using RollsMary.WebAPI.SUN.Models.AgentApplication;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
-using RollsMary.WebAPI.SUN.Models.AutoMapper;
 using System;
 using System.Web.Http;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiCreditApplicationController : ApiSUNControllerBase {
         private ICreditApplicationService _creditApplicationService;
-        private readonly IAutoMapper _autoMapper;
-        public ApiCreditApplicationController(ICreditApplicationService pCreditApplicationService, IAutoMapper pAutoMapper) {
+        public ApiCreditApplicationController(ICreditApplicationService pCreditApplicationService) {
             _creditApplicationService = pCreditApplicationService;
-            _autoMapper = pAutoMapper;
         }
         #region 1.0 Creation
         [HttpPost]
@@ -20,10 +16,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
-            var rp = new SetAgentApplicationRp();
-            Func<SUNCRMApiResponseBase, SetAgentApplicationRp> logic = pRp => {
-                SetAgentApplicationRp response = (SetAgentApplicationRp)pRp;
-                response = _creditApplicationService.CreateCreditApplication(pCreditApplicationCreatedRt.CreatedBy, pCreditApplicationCreatedRt.AgentCodeIn, pCreditApplicationCreatedRt.SubRecType, pCreditApplicationCreatedRt.CreditExpiryDate, pCreditApplicationCreatedRt.AppliedAmt, pCreditApplicationCreatedRt.CurrCode, _autoMapper.Mapper.Map<SetCreditApplicationCreatedDtlRt[], CreditApplicationDtlDomainRt[]>(pCreditApplicationCreatedRt.Dtl), pCreditApplicationCreatedRt.AppliedReason);
+            var rp = new SetCreditApplicationRp();
+            Func<SUNCRMApiResponseBase, SetCreditApplicationRp> logic = pRp => {
+                SetCreditApplicationRp response = (SetCreditApplicationRp)pRp;
+                response = _creditApplicationService.CreateCreditApplication(pCreditApplicationCreatedRt.CreatedBy, pCreditApplicationCreatedRt.AgentCodeIn, pCreditApplicationCreatedRt.CreditType, pCreditApplicationCreatedRt.EffectiveDate, pCreditApplicationCreatedRt.CreditExpiryDate, pCreditApplicationCreatedRt.AppliedAmt, pCreditApplicationCreatedRt.CurrCode, pCreditApplicationCreatedRt.AppliedReason);
                 return response;
             };
             return Json(Execute(rp, logic));
@@ -35,10 +31,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
-            var rp = new SetAgentApplicationRp();
-            Func<SUNCRMApiResponseBase, SetAgentApplicationRp> logic = pRp => {
-                SetAgentApplicationRp response = (SetAgentApplicationRp)pRp;
-                response = _creditApplicationService.SetCreditApplication(pCreditApplicationRt.RowID, pCreditApplicationRt.UpdBy, (char)pCreditApplicationRt.RecStatus, pCreditApplicationRt.CreditExpiryDate, pCreditApplicationRt.AppliedAmt, pCreditApplicationRt.CurrCode, _autoMapper.Mapper.Map<SetCreditApplicationDtlRt[], CreditApplicationDtlDomainRt[]>(pCreditApplicationRt.Dtl), pCreditApplicationRt.AppliedReason, pCreditApplicationRt.ExaminedReason);
+            var rp = new SetCreditApplicationRp();
+            Func<SUNCRMApiResponseBase, SetCreditApplicationRp> logic = pRp => {
+                SetCreditApplicationRp response = (SetCreditApplicationRp)pRp;
+                response = _creditApplicationService.SetCreditApplication(pCreditApplicationRt.RowID, pCreditApplicationRt.UpdBy, (char)pCreditApplicationRt.RecStatus, pCreditApplicationRt.CreditType, pCreditApplicationRt.EffectiveDate, pCreditApplicationRt.CreditExpiryDate, pCreditApplicationRt.AppliedAmt, pCreditApplicationRt.CurrCode, pCreditApplicationRt.AppliedReason, pCreditApplicationRt.ExaminedReason);
                 return response;
             };
             return Json(Execute(rp, logic));
@@ -48,22 +44,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
-            var rp = new SetAgentApplicationRp();
-            Func<SUNCRMApiResponseBase, SetAgentApplicationRp> logic = pRp => {
-                SetAgentApplicationRp response = (SetAgentApplicationRp)pRp;
-                response = _creditApplicationService.ExamineCreditApplication(pCreditApplicationExaminedRt.RowID, pCreditApplicationExaminedRt.ExaminedBy, (char)pCreditApplicationExaminedRt.RecStatus, pCreditApplicationExaminedRt.CreditExpiryDate, pCreditApplicationExaminedRt.AppliedAmt, pCreditApplicationExaminedRt.CurrCode, _autoMapper.Mapper.Map<SetCreditApplicationDtlRt[], CreditApplicationDtlDomainRt[]>(pCreditApplicationExaminedRt.Dtl), pCreditApplicationExaminedRt.AppliedReason, pCreditApplicationExaminedRt.ExaminedReason);
+            var rp = new SetCreditApplicationRp();
+            Func<SUNCRMApiResponseBase, SetCreditApplicationRp> logic = pRp => {
+                SetCreditApplicationRp response = (SetCreditApplicationRp)pRp;
+                response = _creditApplicationService.ExamineCreditApplication(pCreditApplicationExaminedRt.RowID, pCreditApplicationExaminedRt.ExaminedBy, (char)pCreditApplicationExaminedRt.RecStatus, pCreditApplicationExaminedRt.AppliedAmt, pCreditApplicationExaminedRt.ExaminedReason);
                 return response;
             };
             return Json(Execute(rp, logic));
         }
         [HttpPost]
-        public IHttpActionResult CancelCreditApplication(SetAgentApplicationCancelledRt pCreditApplicationCancelledRt) {
+        public IHttpActionResult CancelCreditApplication(SetCreditApplicationCancelledRt pCreditApplicationCancelledRt) {
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
-            var rp = new SetAgentApplicationRp();
-            Func<SUNCRMApiResponseBase, SetAgentApplicationRp> logic = pRp => {
-                SetAgentApplicationRp response = (SetAgentApplicationRp)pRp;
+            var rp = new SetCreditApplicationRp();
+            Func<SUNCRMApiResponseBase, SetCreditApplicationRp> logic = pRp => {
+                SetCreditApplicationRp response = (SetCreditApplicationRp)pRp;
                 response = _creditApplicationService.CancelCreditApplication(pCreditApplicationCancelledRt.RowID, pCreditApplicationCancelledRt.UpdBy);
                 return response;
             };
@@ -74,10 +70,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
-            var rp = new SetAgentApplicationRp();
-            Func<SUNCRMApiResponseBase, SetAgentApplicationRp> logic = pRp => {
-                SetAgentApplicationRp response = (SetAgentApplicationRp)pRp;
-                response = _creditApplicationService.ResubmitCreditApplication(pCreditApplicationResubmittedRt.RowID, pCreditApplicationResubmittedRt.ResubmittedBy, pCreditApplicationResubmittedRt.CreditExpiryDate, pCreditApplicationResubmittedRt.AppliedAmt, pCreditApplicationResubmittedRt.CurrCode, _autoMapper.Mapper.Map<SetCreditApplicationDtlRt[], CreditApplicationDtlDomainRt[]>(pCreditApplicationResubmittedRt.Dtl), pCreditApplicationResubmittedRt.AppliedReason);
+            var rp = new SetCreditApplicationRp();
+            Func<SUNCRMApiResponseBase, SetCreditApplicationRp> logic = pRp => {
+                SetCreditApplicationRp response = (SetCreditApplicationRp)pRp;
+                response = _creditApplicationService.ResubmitCreditApplication(pCreditApplicationResubmittedRt.RowID, pCreditApplicationResubmittedRt.ResubmittedBy, pCreditApplicationResubmittedRt.AppliedAmt, pCreditApplicationResubmittedRt.AppliedReason);
                 return response;
             };
             return Json(Execute(rp, logic));
@@ -85,7 +81,37 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
         #region 1.2 Get
         [HttpPost]
-        public IHttpActionResult GetCreditApplication(GetAgentApplicationRt pCreditApplicationRt) {
+        public IHttpActionResult GetTotalCreditApplications(GetCreditApplicationTotalByStatusRt pCreditApplicationTotalByStatusRt) {
+            var checkResult = CheckRequestValid();
+            if (checkResult != null)
+                return checkResult;
+            GetCreditApplicationTotalByStatusRp rp = new GetCreditApplicationTotalByStatusRp();
+            Func<SUNCRMApiResponseBase, GetCreditApplicationTotalByStatusRp> logic = pRp => {
+                GetCreditApplicationTotalByStatusRp response = (GetCreditApplicationTotalByStatusRp)pRp;
+                response.Result = _creditApplicationService.RetrieveCreditApplicationTotalByStatus(pCreditApplicationTotalByStatusRt.UserID, pCreditApplicationTotalByStatusRt.CreditType, null, pCreditApplicationTotalByStatusRt.Keywords);
+                return response;
+            };
+            return Json(Execute(rp, logic));
+        }
+
+        [HttpPost]
+        public IHttpActionResult GetCreditApplicationList(GetCreditApplicationListByStatusRt pCreditApplicationListByStatusRt) {
+            var checkResult = CheckRequestValid();
+            if (checkResult != null)
+                return checkResult;
+            GetCreditApplicationListByStatusRp rp = new GetCreditApplicationListByStatusRp();
+            Func<SUNCRMApiResponseBase, GetCreditApplicationListByStatusRp> logic = pRp => {
+                GetCreditApplicationListByStatusRp response = (GetCreditApplicationListByStatusRp)pRp;
+                var result = _creditApplicationService.RetrieveCreditApplicationListByStatus(pCreditApplicationListByStatusRt.UserID, pCreditApplicationListByStatusRt.CreditType, pCreditApplicationListByStatusRt.RecStatusKeys, pCreditApplicationListByStatusRt.Keywords, pCreditApplicationListByStatusRt.Page, pCreditApplicationListByStatusRt.PageSize);
+                response.RecordCount = result.Item1;
+                response.Result = result.Item2;
+                return response;
+            };
+            return Json(Execute(rp, logic));
+        }
+
+        [HttpPost]
+        public IHttpActionResult GetCreditApplication(GetCreditApplicationRt pCreditApplicationRt) {
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
@@ -93,34 +119,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             Func<SUNCRMApiResponseBase, GetCreditApplicationRp> logic = pRp => {
                 GetCreditApplicationRp response = (GetCreditApplicationRp)pRp;
                 response.Result = _creditApplicationService.RetrieveCreditApplicationBy(pCreditApplicationRt.RowID, pCreditApplicationRt.UserID);
-                return response;
-            };
-            return Json(Execute(rp, logic));
-        }
-
-        [HttpPost]
-        public IHttpActionResult GetCreditApplicationPreloadData(GetCreditApplicationPreloadDataRt pCreditApplicationRt) {
-            var checkResult = CheckRequestValid();
-            if (checkResult != null)
-                return checkResult;
-            GetCreditApplicationPreloadDataRp rp = new GetCreditApplicationPreloadDataRp();
-            Func<SUNCRMApiResponseBase, GetCreditApplicationPreloadDataRp> logic = pRp => {
-                GetCreditApplicationPreloadDataRp response = (GetCreditApplicationPreloadDataRp)pRp;
-                response.Result = _creditApplicationService.RetrieveCreditApplicationPreloadDataBy(pCreditApplicationRt.AgentCodeIn, pCreditApplicationRt.SubRecType, pCreditApplicationRt.SubType, pCreditApplicationRt.CurrCode);
-                return response;
-            };
-            return Json(Execute(rp, logic));
-        }
-
-        [HttpPost]
-        public IHttpActionResult GetAgentLatestCreditApplication(GetAgentLatestCreditApplicationRt pCreditApplicationRt) {
-            var checkResult = CheckRequestValid();
-            if (checkResult != null)
-                return checkResult;
-            GetAgentLatestCreditApplicationRp rp = new GetAgentLatestCreditApplicationRp();
-            Func<SUNCRMApiResponseBase, GetAgentLatestCreditApplicationRp> logic = pRp => {
-                GetAgentLatestCreditApplicationRp response = (GetAgentLatestCreditApplicationRp)pRp;
-                response.Result = _creditApplicationService.RetrieveAgentLatestCreditApplicationBy(pCreditApplicationRt.AgentCodeIn, pCreditApplicationRt.SubRecType);
                 return response;
             };
             return Json(Execute(rp, logic));

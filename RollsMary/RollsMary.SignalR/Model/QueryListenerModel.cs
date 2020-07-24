@@ -290,383 +290,377 @@ namespace RollsMary.SignalR.Model {
         }
 
         public void ProcessDataChanged(DataTable _tbl) {
-                            if (__queryType == QueryType.COUNT) {
-                                if (__queryDBName == "SUNERP") {
-                                    List<SUNERPDataAnalyseCountModel> _dataList = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>();
-                                    if (_dataList.Count() > 0) {
-                                        SUNERPDataAnalyseCountModel _model = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>().OrderByDescending(od => od.UpdDT).FirstOrDefault();
-                                        _model.RecCount = _dataList.Count();
+            if (__queryType == QueryType.COUNT) {
+                if (__queryDBName == "SUNERP") {
+                    List<SUNERPDataAnalyseCountModel> _dataList = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>();
+                    if (_dataList.Count() > 0) {
+                        SUNERPDataAnalyseCountModel _model = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>().OrderByDescending(od => od.UpdDT).FirstOrDefault();
+                        _model.RecCount = _dataList.Count();
 
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
 
 
-                                        if (__queryName == QueryName.CageAgentApplication.ToString()) {
-                                            _context.Clients.All.pushUpdateCageAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                        } else if (__queryName == QueryName.MemberAgentApplication.ToString()) {
-                                            _context.Clients.All.pushUpdateMemberAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                        } else if (__queryName == QueryName.CentralCreditAgentApplication.ToString()) {
-                                            _context.Clients.All.pushUpdateCentralCreditAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                        } else if (__queryName == QueryName.AccountAgentApplication.ToString()) {
-                                            _context.Clients.All.pushUpdateAccountAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                        } else if (__queryName == QueryName.PitRequest.ToString()) {
-                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdatePitRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                        } else if (__queryName == QueryName.RemittanceTranExchange.ToString()) {
-                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceTranExchangeCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                        } else if (__queryName == QueryName.PitShift.ToString()) {
-                                            List<PitNotificationCountModel> _modelList = _tbl.DataTableToList<PitNotificationCountModel>().ToList();
-                                            foreach (var item in _modelList) {
-                                                _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
-                                            }
-                                        } else if (__queryName == QueryName.SUNERP_TelebetTranFundInRequest) {
-                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranFundInRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                        } else if (__queryName == QueryName.SUNERP_TelebetPropsChipTranRequest) {
-                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranFundInRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                        } else if (__queryName == QueryName.SUNERP_TelebetTranList) {
-                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranListCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                        } else if (__queryName == QueryName.SUNERP_PokerTranCentreRequest) {
-                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                        } else if (__queryName == QueryName.RemittanceShift.ToString()) {
-                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceShiftCount(__queryName, _model.RecCount, _model.ShiftDate, _model.UpdByName);
-                                        } else {
-                                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
-                                        }
+                        if (__queryName == QueryName.CreditApplication.ToString()) {
+                            _context.Clients.All.pushUpdateCreditApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        } else if (__queryName == QueryName.PitRequest.ToString()) {
+                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdatePitRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        } else if (__queryName == QueryName.RemittanceTranExchange.ToString()) {
+                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceTranExchangeCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        } else if (__queryName == QueryName.PitShift.ToString()) {
+                            List<PitNotificationCountModel> _modelList = _tbl.DataTableToList<PitNotificationCountModel>().ToList();
+                            foreach (var item in _modelList) {
+                                _context.Clients.Group(item.CageCodeIn).pushPitNotification(item);
+                            }
+                        } else if (__queryName == QueryName.SUNERP_TelebetTranFundInRequest) {
+                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranFundInRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        } else if (__queryName == QueryName.SUNERP_TelebetPropsChipTranRequest) {
+                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranFundInRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        } else if (__queryName == QueryName.SUNERP_TelebetTranList) {
+                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateTelebetTranListCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        } else if (__queryName == QueryName.SUNERP_PokerTranCentreRequest) {
+                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        } else if (__queryName == QueryName.RemittanceShift.ToString()) {
+                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceShiftCount(__queryName, _model.RecCount, _model.ShiftDate, _model.UpdByName);
+                        } else {
+                            _context.Clients.Group(_model.CompNo.ToString()).pushUpdateCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        }
 
-                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, record update count: " + _dataList.Count().ToString())
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
+                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, record update count: " + _dataList.Count().ToString())
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                    }
+                } else {
+                    List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
+                    if (_dataList.Count() > 0) {
+                        DataAnalyseCountModel _model = _tbl.DataTableToList<DataAnalyseCountModel>().OrderByDescending(od => od.wUpdDt).FirstOrDefault();
+                        _model.wCount = _dataList.Count();
+
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+
+                        if (__queryName == QueryName.CompShift.ToString()) {
+                            _context.Clients.Group(_model.wCageCodeIn.ToString()).pushCompShiftCut(_model.wShiftDate, _model.wShift, _model.wUpdByName);
+                        } else if (__queryName == QueryName.PlaceShift.ToString()) {
+                            _context.Clients.Group(_model.wCompNo.ToString()).pushPlaceShiftCut(_model.wShiftDate, _model.wUpdByName);
+                        } else if (__queryName == QueryName.QNData.ToString()) {
+                            _context.Clients.Group("99999").pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                        } else if (__queryName == QueryName.NewDeptNotification.ToString()) {
+                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                        } else if (__queryName == QueryName.CustTelB_ROLLING.ToString()) {
+                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                        } else if (__queryName == QueryName.TelebetTranDtl.ToString()) {
+                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetV2Count(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                        } else if (__queryName == QueryName.CRM_CashTransferRefund) {
+                            _context.Clients.All.pushUpdateCashTransferRefundCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                        } else {
+                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                        }
+
+                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, record update count: " + _dataList.Count().ToString())
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                    }
+                }
+            } else if (__queryType == QueryType.CHANGE) {
+
+                if (__queryName == QueryName.Version.ToString()) {
+                    List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
+                    if (_dataList.Count() > 0) {
+                        VersionChangeModel _model = _tbl.DataTableToList<VersionChangeModel>().OrderByDescending(od => od.RowID).FirstOrDefault();
+
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
+
+                        //Push to all company
+                        foreach (int _compNo in _compNoList) {
+                            if (_model.wType.ToUpper() == "ROLLSMARY") {
+                                _context.Clients.Group(_compNo.ToString()).pushRollsMaryVersion(_model.wVersion, _model.wForceUpdate);
+                            }
+                            if (_model.wType.ToUpper() == "PITPAD") {
+                                _context.Clients.Group(_compNo.ToString()).pushPitPadVersion(_model.wVersion, _model.wForceUpdate);
+                            }
+                        }
+
+                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_model))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                    }
+                } else if (__queryName == QueryName.CurrencyPeriod) {
+                    List<CurrencyChangeModel> _dataList = _tbl.DataTableToList<CurrencyChangeModel>();
+                    if (_dataList.Count() > 0) {
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+
+                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
+
+                        //Push to all company
+                        foreach (int _compNo in _compNoList) {
+                            List<long> _rowIDList = _tbl.DataTableToList<CurrencyChangeModel>().Select(s => s.RowID).ToList();
+                            _context.Clients.Group(_compNo.ToString()).pushUpdateRowID(__queryName, _rowIDList.FirstOrDefault());
+
+                            if (_rowIDList.Count() > 0)
+                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_rowIDList.FirstOrDefault()))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                        }
+                    }
+                } else if (__queryName == QueryName.Function || __queryName == QueryName.RoleFunction) {
+                    List<FunctionChangeModel> _dataList = _tbl.DataTableToList<FunctionChangeModel>();
+                    if (_dataList.Count() > 0) {
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+
+                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
+
+                        //Push to all company
+                        foreach (int _compNo in _compNoList) {
+                            List<string> _functionCdList = _tbl.DataTableToList<FunctionChangeModel>().Select(s => s.wFunctionCd).ToList();
+                            _context.Clients.Group(_compNo.ToString()).pushUpdateStringKey(__queryName, _functionCdList.FirstOrDefault() ?? "");
+
+                            if (_functionCdList.FirstOrDefault() != null)
+                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_functionCdList.FirstOrDefault()))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                        }
+                    }
+                } else if (__queryName == QueryName.SysTable) {
+                    List<SysTableChangeModel> _dataList = _tbl.DataTableToList<SysTableChangeModel>();
+                    if (_dataList.Count() > 0) {
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+
+                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
+
+                        //Push to all company
+                        foreach (int _compNo in _compNoList) {
+                            List<string> _itemCodeList = _tbl.DataTableToList<SysTableChangeModel>().Select(s => s.wItemCode).ToList();
+                            _context.Clients.Group(_compNo.ToString()).pushUpdateStringKey(__queryName, _itemCodeList.FirstOrDefault() ?? "");
+
+                            if (_itemCodeList.FirstOrDefault() != null)
+                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_itemCodeList.FirstOrDefault()))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                        }
+                    }
+                } else if (__queryName == QueryName.UserSettings) {
+                    List<UserSettingsChangeModel> _dataList = _tbl.DataTableToList<UserSettingsChangeModel>();
+                    if (_dataList.Count() > 0) {
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+
+                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
+
+                        //Push to all company
+                        foreach (int _compNo in _compNoList) {
+                            List<string> _userIDList = _tbl.DataTableToList<UserSettingsChangeModel>().Select(s => s.wUsrId).ToList();
+                            _context.Clients.Group(_compNo.ToString()).pushUpdateStringKey(__queryName, _userIDList.FirstOrDefault() ?? "");
+
+                            if (_userIDList.FirstOrDefault() != null)
+                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_userIDList.FirstOrDefault()))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                        }
+                    }
+                } else if (__queryName == QueryName.CustomerTelebetLog) {
+                    List<CustomerTelebetLogChangeModel> _dataList = _tbl.DataTableToList<CustomerTelebetLogChangeModel>();
+                    if (_dataList.Count() > 0) {
+                        CustomerTelebetLogChangeModel _model = _dataList.OrderByDescending(od => od.RowID).FirstOrDefault();
+
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+                        List<long> _rowIDList = _tbl.DataTableToList<CustomerTelebetLogChangeModel>().Select(s => s.RowID).ToList();
+                        _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateRowID(__queryName, _rowIDList.FirstOrDefault());
+
+                        if (_rowIDList.Count() > 0)
+                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_rowIDList.FirstOrDefault()))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                    }
+                } else if (__queryName == QueryName.CustExtRollRequest) {
+                    List<CustExtRollRequestChangeModel> _dataList = _tbl.DataTableToList<CustExtRollRequestChangeModel>();
+                    if (_dataList.Count() > 0) {
+                        CustExtRollRequestChangeModel _model = _dataList.OrderByDescending(od => od.RowID).FirstOrDefault();
+
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+                        List<long> _rowIDList = _tbl.DataTableToList<CustExtRollRequestChangeModel>().Select(s => s.RowID).ToList();
+                        _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateRowID(__queryName, _rowIDList.FirstOrDefault());
+
+                        if (_rowIDList.Count() > 0)
+                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_rowIDList.FirstOrDefault()))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                    }
+                } else if (__queryName == QueryName.PushData) {
+                    List<PushDataChangeModel> _pushDataList = _tbl.DataTableToList<PushDataChangeModel>();
+                    if (_pushDataList.Count() > 0) {
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+
+                        foreach (PushDataChangeModel _pd in _pushDataList) {
+                            _context.Clients.Group(_pd.wType + "_" + _pd.wTarget).pushDeviceData(_pd.wValue, _pd.wType);
+
+                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_pd))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                        }
+                    }
+                } else if (__queryName == QueryName.CompleteDeptNotification.ToString()) {
+                    List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
+                    if (_dataList.Count() > 0) {
+                        CompleteDeptNotificationModel _model = _tbl.DataTableToList<CompleteDeptNotificationModel>().OrderByDescending(od => od.RowID).FirstOrDefault();
+
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
+
+                        foreach (int _compNo in _compNoList) {
+                            _context.Clients.Group(_compNo.ToString()).pushUpdateRowID(__queryName, _model.RowID);
+                        }
+
+                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_model))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                    }
+                } else if (__queryName == QueryName.QuickTranRequest.ToString()) {
+                    //ipad quicktran
+                    List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
+                    if (_dataList.Count() > 0) {
+                        List<QuickTranRequestChangeModel> _modelList = _tbl.DataTableToList<QuickTranRequestChangeModel>().ToList();
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+                        var connectedDeviceID = RollsMaryHub.ConnectedDeviceID;
+                        List<string> lsNoLogin = new List<string>();
+                        List<string> lsLogin = new List<string>();
+                        foreach (var item in _modelList) {
+                            if (item.wAction == "REQUEST") {
+                                if (connectedDeviceID.Contains(item.wToDeviceUID)) {
+                                    _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "request");
+                                    if (!lsLogin.Contains(item.wFromDeviceUID)) {
+                                        lsLogin.Add(item.wFromDeviceUID);
                                     }
                                 } else {
-                                    List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
-                                    if (_dataList.Count() > 0) {
-                                        DataAnalyseCountModel _model = _tbl.DataTableToList<DataAnalyseCountModel>().OrderByDescending(od => od.wUpdDt).FirstOrDefault();
-                                        _model.wCount = _dataList.Count();
-
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-
-                                        if (__queryName == QueryName.CompShift.ToString()) {
-                                            _context.Clients.Group(_model.wCageCodeIn.ToString()).pushCompShiftCut(_model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                        } else if (__queryName == QueryName.PlaceShift.ToString()) {
-                                            _context.Clients.Group(_model.wCompNo.ToString()).pushPlaceShiftCut(_model.wShiftDate, _model.wUpdByName);
-                                        } else if (__queryName == QueryName.QNData.ToString()) {
-                                            _context.Clients.Group("99999").pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                        } else if (__queryName == QueryName.NewDeptNotification.ToString()) {
-                                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                        } else if (__queryName == QueryName.CustTelB_ROLLING.ToString()) {
-                                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                        } else if (__queryName == QueryName.TelebetTranDtl.ToString()) {
-                                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetV2Count(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                        } else if (__queryName == QueryName.CRM_CashTransferRefund) {
-                                            _context.Clients.All.pushUpdateCashTransferRefundCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                        } else {
-                                            _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
-                                        }
-
-                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, record update count: " + _dataList.Count().ToString())
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
+                                    if (!lsNoLogin.Contains(item.wFromDeviceUID)) {
+                                        lsNoLogin.Add(item.wFromDeviceUID);
                                     }
                                 }
-                            } else if (__queryType == QueryType.CHANGE) {
-
-                                if (__queryName == QueryName.Version.ToString()) {
-                                    List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
-                                    if (_dataList.Count() > 0) {
-                                        VersionChangeModel _model = _tbl.DataTableToList<VersionChangeModel>().OrderByDescending(od => od.RowID).FirstOrDefault();
-
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-                                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
-
-                                        //Push to all company
-                                        foreach (int _compNo in _compNoList) {
-                                            if (_model.wType.ToUpper() == "ROLLSMARY") {
-                                                _context.Clients.Group(_compNo.ToString()).pushRollsMaryVersion(_model.wVersion, _model.wForceUpdate);
-                                            }
-                                            if (_model.wType.ToUpper() == "PITPAD") {
-                                                _context.Clients.Group(_compNo.ToString()).pushPitPadVersion(_model.wVersion, _model.wForceUpdate);
-                                            }
-                                        }
-
-                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_model))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                    }
-                                } else if (__queryName == QueryName.CurrencyPeriod) {
-                                    List<CurrencyChangeModel> _dataList = _tbl.DataTableToList<CurrencyChangeModel>();
-                                    if (_dataList.Count() > 0) {
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-
-                                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
-
-                                        //Push to all company
-                                        foreach (int _compNo in _compNoList) {
-                                            List<long> _rowIDList = _tbl.DataTableToList<CurrencyChangeModel>().Select(s => s.RowID).ToList();
-                                            _context.Clients.Group(_compNo.ToString()).pushUpdateRowID(__queryName, _rowIDList.FirstOrDefault());
-
-                                            if (_rowIDList.Count() > 0)
-                                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_rowIDList.FirstOrDefault()))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                        }
-                                    }
-                                } else if (__queryName == QueryName.Function || __queryName == QueryName.RoleFunction) {
-                                    List<FunctionChangeModel> _dataList = _tbl.DataTableToList<FunctionChangeModel>();
-                                    if (_dataList.Count() > 0) {
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-
-                                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
-
-                                        //Push to all company
-                                        foreach (int _compNo in _compNoList) {
-                                            List<string> _functionCdList = _tbl.DataTableToList<FunctionChangeModel>().Select(s => s.wFunctionCd).ToList();
-                                            _context.Clients.Group(_compNo.ToString()).pushUpdateStringKey(__queryName, _functionCdList.FirstOrDefault() ?? "");
-
-                                            if (_functionCdList.FirstOrDefault() != null)
-                                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_functionCdList.FirstOrDefault()))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                        }
-                                    }
-                                } else if (__queryName == QueryName.SysTable) {
-                                    List<SysTableChangeModel> _dataList = _tbl.DataTableToList<SysTableChangeModel>();
-                                    if (_dataList.Count() > 0) {
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-
-                                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
-
-                                        //Push to all company
-                                        foreach (int _compNo in _compNoList) {
-                                            List<string> _itemCodeList = _tbl.DataTableToList<SysTableChangeModel>().Select(s => s.wItemCode).ToList();
-                                            _context.Clients.Group(_compNo.ToString()).pushUpdateStringKey(__queryName, _itemCodeList.FirstOrDefault() ?? "");
-
-                                            if (_itemCodeList.FirstOrDefault() != null)
-                                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_itemCodeList.FirstOrDefault()))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                        }
-                                    }
-                                } else if (__queryName == QueryName.UserSettings) {
-                                    List<UserSettingsChangeModel> _dataList = _tbl.DataTableToList<UserSettingsChangeModel>();
-                                    if (_dataList.Count() > 0) {
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-
-                                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
-
-                                        //Push to all company
-                                        foreach (int _compNo in _compNoList) {
-                                            List<string> _userIDList = _tbl.DataTableToList<UserSettingsChangeModel>().Select(s => s.wUsrId).ToList();
-                                            _context.Clients.Group(_compNo.ToString()).pushUpdateStringKey(__queryName, _userIDList.FirstOrDefault() ?? "");
-
-                                            if (_userIDList.FirstOrDefault() != null)
-                                                Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_userIDList.FirstOrDefault()))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                        }
-                                    }
-                                } else if (__queryName == QueryName.CustomerTelebetLog) {
-                                    List<CustomerTelebetLogChangeModel> _dataList = _tbl.DataTableToList<CustomerTelebetLogChangeModel>();
-                                    if (_dataList.Count() > 0) {
-                                        CustomerTelebetLogChangeModel _model = _dataList.OrderByDescending(od => od.RowID).FirstOrDefault();
-
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-                                        List<long> _rowIDList = _tbl.DataTableToList<CustomerTelebetLogChangeModel>().Select(s => s.RowID).ToList();
-                                        _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateRowID(__queryName, _rowIDList.FirstOrDefault());
-
-                                        if (_rowIDList.Count() > 0)
-                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_rowIDList.FirstOrDefault()))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                    }
-                                } else if (__queryName == QueryName.CustExtRollRequest) {
-                                    List<CustExtRollRequestChangeModel> _dataList = _tbl.DataTableToList<CustExtRollRequestChangeModel>();
-                                    if (_dataList.Count() > 0) {
-                                        CustExtRollRequestChangeModel _model = _dataList.OrderByDescending(od => od.RowID).FirstOrDefault();
-
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-                                        List<long> _rowIDList = _tbl.DataTableToList<CustExtRollRequestChangeModel>().Select(s => s.RowID).ToList();
-                                        _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateRowID(__queryName, _rowIDList.FirstOrDefault());
-
-                                        if (_rowIDList.Count() > 0)
-                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_rowIDList.FirstOrDefault()))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                    }
-                                } else if (__queryName == QueryName.PushData) {
-                                    List<PushDataChangeModel> _pushDataList = _tbl.DataTableToList<PushDataChangeModel>();
-                                    if (_pushDataList.Count() > 0) {
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-
-                                        foreach (PushDataChangeModel _pd in _pushDataList) {
-                                            _context.Clients.Group(_pd.wType + "_" + _pd.wTarget).pushDeviceData(_pd.wValue, _pd.wType);
-
-                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_pd))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                        }
-                                    }
-                                } else if (__queryName == QueryName.CompleteDeptNotification.ToString()) {
-                                    List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
-                                    if (_dataList.Count() > 0) {
-                                        CompleteDeptNotificationModel _model = _tbl.DataTableToList<CompleteDeptNotificationModel>().OrderByDescending(od => od.RowID).FirstOrDefault();
-
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-                                        List<int> _compNoList = Func.GetActiveCompNoList(__connectionStr);
-
-                                        foreach (int _compNo in _compNoList) {
-                                            _context.Clients.Group(_compNo.ToString()).pushUpdateRowID(__queryName, _model.RowID);
-                                        }
-
-                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_model))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                    }
-                                } else if (__queryName == QueryName.QuickTranRequest.ToString()) {
-                                    //ipad quicktran
-                                    List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
-                                    if (_dataList.Count() > 0) {
-                                        List<QuickTranRequestChangeModel> _modelList = _tbl.DataTableToList<QuickTranRequestChangeModel>().ToList();
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-                                        var connectedDeviceID = RollsMaryHub.ConnectedDeviceID;
-                                        List<string> lsNoLogin = new List<string>();
-                                        List<string> lsLogin = new List<string>();
-                                        foreach (var item in _modelList) {
-                                            if (item.wAction == "REQUEST") {
-                                                if (connectedDeviceID.Contains(item.wToDeviceUID)) {
-                                                    _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "request");
-                                                    if (!lsLogin.Contains(item.wFromDeviceUID)) {
-                                                        lsLogin.Add(item.wFromDeviceUID);
-                                                    }
-                                                } else {
-                                                    if (!lsNoLogin.Contains(item.wFromDeviceUID)) {
-                                                        lsNoLogin.Add(item.wFromDeviceUID);
-                                                    }
-                                                }
-                                            } else if (item.wAction == "CONFIRM") {
-                                                _context.Clients.Group("IPAD_" + item.wFromDeviceUID).pushQuickTranRequest(item, "confirm");
-                                                _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "confirm");
-                                            } else if (item.wAction == "CANCEL") {
-                                                _context.Clients.Group("IPAD_" + item.wFromDeviceUID).pushQuickTranRequest(item, "canceled");
-                                                _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "beingCancel");
-                                            } else if (item.wAction == "UPDATE") {
-                                                _context.Clients.Group(item.wCompNo.ToString()).pushUpdateRowIDLst(__queryName, null);
-                                            }
-
-                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(item))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                        }
-
-                                        foreach (var item in lsNoLogin.Except(lsLogin)) {
-                                            _context.Clients.Group("IPAD_" + item).pushQuickTranRequest(_modelList.Where(x => x.wFromDeviceUID == item).FirstOrDefault(), "noLogin");
-                                        }
-                                    }
-                                } else if (__queryName == QueryName.CRM_AllotmentHotelDaily) {
-                                    var _message = string.Empty;
-                                    var _lst = _tbl.DataTableToList<CRM.AllotmentHotelDailyChangeModel>();
-
-                                    if (_lst?.Count > 0)
-                                        _message = JsonConvert.SerializeObject(_lst.Select(item => item.wDate).Distinct(), Formatting.None, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" });
-
-                                    if (!string.IsNullOrWhiteSpace(_message)) {
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
-                                        _context.Clients.All.PushCRMDataChanged(__queryName, _message);
-
-                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, message: " + _message)
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                    }
-                                } else if (__queryName == QueryName.CRM_DeptRespRoom) {
-                                    var _message = string.Empty;
-                                    var _lst = _tbl.DataTableToList<CRM.DeptRespRoomChangeModel>();
-
-                                    if (_lst?.Count(item => item != null) > 0)
-                                        _message = JsonConvert.SerializeObject(_lst.Where(item => item != null).Distinct(), Formatting.None, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" });
-
-                                    if (!string.IsNullOrWhiteSpace(_message)) {
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
-                                        _context.Clients.All.PushCRMDataChanged(__queryName, _message);
-
-                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, message: " + _message)
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                    }
-                                } else if (__queryName == QueryName.CRM_ReqBookingFilterLog) {
-                                    var _lst = _tbl.DataTableToList<CRM.ReqBookingFilterLogChangeModel>();
-
-                                    if (_lst?.Count > 0) {
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
-
-                                        foreach (var item in _lst) {
-                                            _context.Clients.All.PushCRMDataChanged(__queryName, string.Format("Usr={0}&Qty={1}", item.wUserRid.ToString(), item.wProgressQty.ToString()));
-
-                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(item))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                        }
-                                    }
-                                } else if (__queryName == QueryName.IVRActionVerifyRequest) {
-                                    List<IVRActionVerifyRequestChangeModel> _IVRActionVerifyRequestList = _tbl.DataTableToList<IVRActionVerifyRequestChangeModel>();
-                                    if (_IVRActionVerifyRequestList.Count() > 0) {
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-
-                                        foreach (IVRActionVerifyRequestChangeModel _pd in _IVRActionVerifyRequestList) {
-                                            _context.Clients.Group("CISCO_" + _pd.wTelExt_In).pushIVRActionVerifyRequestData(_pd.wGuid, _pd.wStatus);
-
-                                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_pd))
-                                                .LogField("query_db", __queryDBName)
-                                                .LogField("query_name", __queryName)
-                                                .LogField("table_name", __tableName)
-                                                .Log();
-                                        }
-                                    }
-                                } else if (__queryName == QueryName.CRM_DeptReqRoom) {
-                                    var _message = string.Empty;
-                                    var _lst = _tbl.DataTableToList<CRM.DeptReqRoomChangeModel>();
-
-                                    if (_lst?.Count(item => item != null) > 0)
-                                        _message = JsonConvert.SerializeObject(_lst.Where(item => item != null).Distinct(), Formatting.None, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" });
-
-                                    if (!string.IsNullOrWhiteSpace(_message)) {
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
-                                        _context.Clients.All.PushCRMDataChanged(__queryName, _message);
-
-                                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, message: " + _message)
-                                             .LogField("query_db", __queryDBName)
-                                             .LogField("query_name", __queryName)
-                                             .LogField("table_name", __tableName)
-                                             .Log();
-                                    }
-                                }
+                            } else if (item.wAction == "CONFIRM") {
+                                _context.Clients.Group("IPAD_" + item.wFromDeviceUID).pushQuickTranRequest(item, "confirm");
+                                _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "confirm");
+                            } else if (item.wAction == "CANCEL") {
+                                _context.Clients.Group("IPAD_" + item.wFromDeviceUID).pushQuickTranRequest(item, "canceled");
+                                _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "beingCancel");
+                            } else if (item.wAction == "UPDATE") {
+                                _context.Clients.Group(item.wCompNo.ToString()).pushUpdateRowIDLst(__queryName, null);
                             }
+
+                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(item))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                        }
+
+                        foreach (var item in lsNoLogin.Except(lsLogin)) {
+                            _context.Clients.Group("IPAD_" + item).pushQuickTranRequest(_modelList.Where(x => x.wFromDeviceUID == item).FirstOrDefault(), "noLogin");
+                        }
+                    }
+                } else if (__queryName == QueryName.CRM_AllotmentHotelDaily) {
+                    var _message = string.Empty;
+                    var _lst = _tbl.DataTableToList<CRM.AllotmentHotelDailyChangeModel>();
+
+                    if (_lst?.Count > 0)
+                        _message = JsonConvert.SerializeObject(_lst.Select(item => item.wDate).Distinct(), Formatting.None, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" });
+
+                    if (!string.IsNullOrWhiteSpace(_message)) {
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+                        _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+
+                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, message: " + _message)
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                    }
+                } else if (__queryName == QueryName.CRM_DeptRespRoom) {
+                    var _message = string.Empty;
+                    var _lst = _tbl.DataTableToList<CRM.DeptRespRoomChangeModel>();
+
+                    if (_lst?.Count(item => item != null) > 0)
+                        _message = JsonConvert.SerializeObject(_lst.Where(item => item != null).Distinct(), Formatting.None, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" });
+
+                    if (!string.IsNullOrWhiteSpace(_message)) {
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+                        _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+
+                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, message: " + _message)
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                    }
+                } else if (__queryName == QueryName.CRM_ReqBookingFilterLog) {
+                    var _lst = _tbl.DataTableToList<CRM.ReqBookingFilterLogChangeModel>();
+
+                    if (_lst?.Count > 0) {
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+
+                        foreach (var item in _lst) {
+                            _context.Clients.All.PushCRMDataChanged(__queryName, string.Format("Usr={0}&Qty={1}", item.wUserRid.ToString(), item.wProgressQty.ToString()));
+
+                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(item))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                        }
+                    }
+                } else if (__queryName == QueryName.IVRActionVerifyRequest) {
+                    List<IVRActionVerifyRequestChangeModel> _IVRActionVerifyRequestList = _tbl.DataTableToList<IVRActionVerifyRequestChangeModel>();
+                    if (_IVRActionVerifyRequestList.Count() > 0) {
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+
+                        foreach (IVRActionVerifyRequestChangeModel _pd in _IVRActionVerifyRequestList) {
+                            _context.Clients.Group("CISCO_" + _pd.wTelExt_In).pushIVRActionVerifyRequestData(_pd.wGuid, _pd.wStatus);
+
+                            Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, model data: " + JsonConvert.SerializeObject(_pd))
+                                .LogField("query_db", __queryDBName)
+                                .LogField("query_name", __queryName)
+                                .LogField("table_name", __tableName)
+                                .Log();
+                        }
+                    }
+                } else if (__queryName == QueryName.CRM_DeptReqRoom) {
+                    var _message = string.Empty;
+                    var _lst = _tbl.DataTableToList<CRM.DeptReqRoomChangeModel>();
+
+                    if (_lst?.Count(item => item != null) > 0)
+                        _message = JsonConvert.SerializeObject(_lst.Where(item => item != null).Distinct(), Formatting.None, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" });
+
+                    if (!string.IsNullOrWhiteSpace(_message)) {
+                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+                        _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+
+                        Utils.LogInfo(__logger, __queryDBName + " message pushed to SignalR, message: " + _message)
+                             .LogField("query_db", __queryDBName)
+                             .LogField("query_name", __queryName)
+                             .LogField("table_name", __tableName)
+                             .Log();
+                    }
+                }
+            }
         }
 
         #endregion public functions
