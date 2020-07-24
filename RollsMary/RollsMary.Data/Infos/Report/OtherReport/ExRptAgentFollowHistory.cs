@@ -1,9 +1,10 @@
-﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Linq;
+using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -25,6 +26,7 @@ namespace RollsMary.Data.Infos.Report {
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAgentFollowHistory.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptWinLossReward.xlsx");
 
+            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
             try {
                 if (string.IsNullOrEmpty(pYearMth))
@@ -52,7 +54,7 @@ namespace RollsMary.Data.Infos.Report {
                         // _ws.Cells["A" + _rowNumStr].Value = item.wDate.ToString(ConstantString.STR_DATE);
                         _ws.Cells["A" + _rowNumStr].Value = _i.wAgentID;
                         _ws.Cells["B" + _rowNumStr].Value = _i.wAgentCode;
-                        _ws.Cells["C" + _rowNumStr].Value = _i.wAgentName;
+                        _ws.Cells["C" + _rowNumStr].Value = isMask == "Y" ? "***" : _i.wAgentName;
                         _ws.Cells["D" + _rowNumStr].Value = _i.wType;
                         _ws.Cells["E" + _rowNumStr].Value = _i.wAgentTeamName;
                         _ws.Cells["F" + _rowNumStr].Value = _i.wAgentFollowUsrId;

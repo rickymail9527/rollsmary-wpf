@@ -1,12 +1,12 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
+using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
     public class ExRptMDContactTranList : BaseExcelReport, IExcelReport {
@@ -25,7 +25,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             //if (__valCollect["pTeamRID"] is string) long.TryParse(__valCollect["pTeamRID"].ToString(), out pTeamRID);
 
-
+            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\ExRptMDContactTranList.xlsx"; // Server.MapPath("~/ExcelTemplate/RptIOUPenaltyPreview.xlsx");
             __excel = ExcelFile.Load(_templatePath);
@@ -54,7 +54,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Display;
                         _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Old;
 
-                        _ws.Cells["D" + _rowNumStr].Value = item.wAgentCName;
+                        _ws.Cells["D" + _rowNumStr].Value = isMask == "Y" ? "***" : item.wAgentCName;
                         _ws.Cells["E" + _rowNumStr].Value = item.wAgentType;
                         _ws.Cells["F" + _rowNumStr].Value = item.wAccountTypeName;
                         _ws.Cells["G" + _rowNumStr].Value = item.wContactTypeName;

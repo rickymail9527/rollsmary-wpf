@@ -1,9 +1,10 @@
-﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Global.Constants;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Linq;
+using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.Infos.Report {
     public class KPIMDMARKERDTLRPT : BaseExcelReport, IExcelReport {
@@ -29,6 +30,7 @@ namespace RollsMary.Data.Infos.Report {
 
             __excel = ExcelFile.Load(_templatePath);
             ReportInfo _info = new ReportInfo();
+            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
             try {
                 List<SetProcessMDKPICommResult> _Data = new List<SetProcessMDKPICommResult>();
@@ -58,7 +60,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["A" + _rowNumStr].Value = item.wCurDateTime.Value.ToString(ConstantString.STR_DATEMINUTE);
                         _ws.Cells["B" + _rowNumStr].Value = item.wYearMth;
                         _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Display;
-                        _ws.Cells["D" + _rowNumStr].Value = item.wAgentCName;
+                        _ws.Cells["D" + _rowNumStr].Value = isMask == "Y" ? "***" : item.wAgentCName;
                         _ws.Cells["E" + _rowNumStr].Value = item.wRefNo;
                         _ws.Cells["F" + _rowNumStr].Value = FormatAmount(item.wMarkerAmtHKD);
                         _ws.Cells["G" + _rowNumStr].Value = FormatAmount(item.wOutStandingAmtHKD);
@@ -81,7 +83,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["C" + _rowNumStr].Value = item.wCurDateTime.Value.ToString(ConstantString.STR_DATEMINUTE);
                         _ws.Cells["D" + _rowNumStr].Value = item.wYearMth;
                         _ws.Cells["E" + _rowNumStr].Value = item.wAgentCode_Display;
-                        _ws.Cells["F" + _rowNumStr].Value = item.wAgentCName;
+                        _ws.Cells["F" + _rowNumStr].Value = isMask == "Y" ? "***" : item.wAgentCName;
                         _ws.Cells["G" + _rowNumStr].Value = item.wRefNo;
                         _ws.Cells["H" + _rowNumStr].Value = FormatAmount(item.wMarkerAmtHKD);
                         _ws.Cells["I" + _rowNumStr].Value = FormatAmount(item.wOutStandingAmtHKD);
