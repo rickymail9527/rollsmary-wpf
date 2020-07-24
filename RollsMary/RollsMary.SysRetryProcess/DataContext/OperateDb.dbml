@@ -82,6 +82,9 @@
       <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wImportRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wSettleAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGameSite" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

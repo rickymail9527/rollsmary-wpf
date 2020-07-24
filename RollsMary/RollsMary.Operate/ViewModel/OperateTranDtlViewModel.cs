@@ -166,7 +166,8 @@ namespace RollsMary.Operate.ViewModel {
                 return false;
             }
 
-            if (OperateTranDtl.wStatusOperate == "6" && TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
+            //2020-02-19黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
+            if (UcGameSiteVM.GameSiteData.wHaveStaffField == 1 && OperateTranDtl.wStatusOperate == "6" && TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgErrRollAmtCantLessThanlossAmt);
                 return false;
             }
@@ -566,7 +567,25 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        private ICommand _BindOperateRefNoCommand;
+        public ICommand BindOperateRefNoCommand {
+            get {
+                if (_BindOperateRefNoCommand == null) {
+                    _BindOperateRefNoCommand = new RelayCommand(OnBindOperateRefNoCommand);
+                }
+                return _BindOperateRefNoCommand;
+            }
+        }
 
+        private ICommand _CleanBindOperateRefNoCommand;
+        public ICommand CleanBindOperateRefNoCommand {
+            get {
+                if (_CleanBindOperateRefNoCommand == null) {
+                    _CleanBindOperateRefNoCommand = new RelayCommand(OnCleanBindOperateRefNoCommand);
+                }
+                return _CleanBindOperateRefNoCommand;
+            }
+        }
         //private ICommand _RefreshCommand;
         //public ICommand RefreshCommand {
         //    get {
@@ -755,6 +774,16 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        private Visibility _VisComm = Visibility.Collapsed;
+        public Visibility VisComm {
+            get {
+                return _VisComm;
+            }
+            set {
+                Set(() => VisComm, ref _VisComm, value);
+            }
+        }
+
         private Visibility _VisAddSpecialCapital = Visibility.Collapsed;
         public Visibility VisAddSpecialCapital {
             get {
@@ -882,6 +911,19 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        private List<Share.Models.Option> _CommOptLst;
+        public List<Share.Models.Option> CommOptLst {
+            get {
+                if (_CommOptLst == null) {
+                    _CommOptLst = new List<Share.Models.Option>();
+                }
+                return _CommOptLst;
+            }
+            set {
+                Set(() => CommOptLst, ref _CommOptLst, value);
+            }
+        }
+
         private GetOperateTranLstResult _ParamInOperateTranDtl;
         public GetOperateTranLstResult ParamInOperateTranDtl {
             get {
@@ -1000,6 +1042,19 @@ namespace RollsMary.Operate.ViewModel {
             get { return _OperateTranSettleDtlByOperateTranRIDLst; }
             set { Set(() => OperateTranSettleDtlByOperateTranRIDLst, ref _OperateTranSettleDtlByOperateTranRIDLst, value); }
         }
+
+        private ObservableCollection<GetOperateTranTripLstResult> _OperateTranTirpLst_Org;
+        public ObservableCollection<GetOperateTranTripLstResult> OperateTranTirpLst_Org {
+            get { return _OperateTranTirpLst_Org; }
+            set { Set(() => OperateTranTirpLst_Org, ref _OperateTranTirpLst_Org, value); }
+        }
+
+        private ObservableCollection<GetOperateTranTripLstResult> _OperateTranTirpLst;
+        public ObservableCollection<GetOperateTranTripLstResult> OperateTranTirpLst {
+            get { return _OperateTranTirpLst; }
+            set { Set(() => OperateTranTirpLst, ref _OperateTranTirpLst, value); }
+        }
+
 
         private string _TxtAdminPwd;
         public string TxtAdminPwd {
@@ -1188,6 +1243,15 @@ namespace RollsMary.Operate.ViewModel {
                     CalcwAmount();//#35269 2017-07-20 结算金额是可以手动填的，默认是本金 * 汇率
                 }
             }
+        }
+
+        private string _TxtComm;
+        public string TxtComm {
+            get {
+
+                return _TxtComm;
+            }
+            set { Set(() => TxtComm, ref _TxtComm, value); }
         }
 
         private bool _IsEnableCbPlayType = true;
@@ -1632,6 +1696,54 @@ namespace RollsMary.Operate.ViewModel {
                 Set(() => IsBusyCtrlOperateTableHis, ref _IsBusyCtrlOperateTableHis, value);
             }
         }
+
+        private bool _IsBusyCtrlOperateTranTirp;
+        public bool IsBusyCtrlOperateTranTirp {
+            get {
+                return _IsBusyCtrlOperateTranTirp;
+            }
+            set {
+                Set(() => IsBusyCtrlOperateTranTirp, ref _IsBusyCtrlOperateTranTirp, value);
+            }
+        }
+
+        private string _InputBindRefNo;
+        public string InputBindRefNo {
+            get {
+
+                return _InputBindRefNo;
+            }
+            set { Set(() => InputBindRefNo, ref _InputBindRefNo, value); }
+        }
+
+        private bool _IsEnabledBindRefNo;
+        public bool IsEnabledBindRefNo {
+            get {
+                return _IsEnabledBindRefNo;
+            }
+            set {
+                Set(() => IsEnabledBindRefNo, ref _IsEnabledBindRefNo, value);
+            }
+        }
+
+        private bool _IsEnabledCleanBindRefNo;
+        public bool IsEnabledCleanBindRefNo {
+            get {
+                return _IsEnabledCleanBindRefNo;
+            }
+            set {
+                Set(() => IsEnabledCleanBindRefNo, ref _IsEnabledCleanBindRefNo, value);
+            }
+        }
+
+        private string _BindingRefNo;
+        public string BindingRefNo {
+            get {
+
+                return _BindingRefNo;
+            }
+            set { Set(() => BindingRefNo, ref _BindingRefNo, value); }
+        }
         #endregion
 
         #region functions
@@ -1847,7 +1959,46 @@ namespace RollsMary.Operate.ViewModel {
 
             LoadOpTranCustHis();
             LoadOperateTableHis(OperateTranDtl.wOperateTranRID);
+            if (!string.IsNullOrWhiteSpace(OperateTranDtl.wRefNo)) {
+                LoadOperateTranTirp(OperateTranDtl.wRefNo, "", null, "");
+            } else if (__origPageActionType == ActionType.INSERT) {
+                IsEnabledBindRefNo = true;
+                IsEnabledCleanBindRefNo = false;
+            }
         }
+
+        private async void LoadOperateTranTirp(string pRefNo, string pOperateRefNo, long? pCustomerRID, string pCustCurrCode) {
+            try {
+                IsBusyCtrlOperateTranTirp = true;
+                var rt = new GetOperateTranTripLstRt() { pRefNo = pRefNo, pOperateRefNo = pOperateRefNo, pCustomerRID = pCustomerRID, pCustCurrCode = pCustCurrCode };
+                var rp = await __repositoryDb.GetOperateTranTirpLst(rt);
+                if (rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, rp.msg);
+                    return;
+                } else {
+                    OperateTranTirpLst = new ObservableCollection<GetOperateTranTripLstResult>(rp.wLst);
+                    if (string.IsNullOrWhiteSpace(pOperateRefNo)) {
+                        OperateTranTirpLst_Org = new ObservableCollection<GetOperateTranTripLstResult>(rp.wLst); ;
+                    } else {
+                        BindingRefNo = InputBindRefNo.ToUpper();
+                        InputBindRefNo = "";
+                    }
+                }
+                if (OperateTranDtl.wStatusOperate == "11") {
+                    IsEnabledBindRefNo = false;
+                    IsEnabledCleanBindRefNo = false;
+                } else if (OperateTranTirpLst == null || OperateTranTirpLst.Count() == 0) {
+                    IsEnabledBindRefNo = true;
+                    IsEnabledCleanBindRefNo = false;
+                } else {
+                    IsEnabledBindRefNo = false;
+                    IsEnabledCleanBindRefNo = true;
+                }
+            } finally {
+                IsBusyCtrlOperateTranTirp = false;
+            }
+        }
+
         private async void LoadOperateTranDtl(bool pIsPreload = true) {
             try {
                 IsBusy = true;
@@ -2085,7 +2236,7 @@ namespace RollsMary.Operate.ViewModel {
         //}
 
         private void LoadLookUpByTypeLst() {
-            var rp = __repositoryDb.GetLookUpByTypeLst(new GetLookUpByTypeLstRt() { pType = "COMMTYPERATE|COMMTYPE|COMMTYPERATE_D" });//2017-08-23將這個function改成同步的
+            var rp = __repositoryDb.GetLookUpByTypeLst(new GetLookUpByTypeLstRt() { pType = "COMMTYPERATE|COMMTYPE|COMMTYPERATE_D|COMM" });//2017-08-23將這個function改成同步的
 
             if (rp.msg != "OK") {
                 ShowMessage(DialogType.Error, rp.msg);
@@ -2094,6 +2245,10 @@ namespace RollsMary.Operate.ViewModel {
                 if (rp.wRecordCount > 0) {
                     LookUpByTypeLst = new ObservableCollection<GetLookUpByTypeLstResult>(rp.wLst);
                     CommTypeOptLst = LookUpByTypeLst.Where(s => s.wType == "COMMTYPE").Select(x => new Option() {
+                        Key = x.wCode,
+                        Title = x.wTitle
+                    }).ToList();
+                    CommOptLst = LookUpByTypeLst.Where(s => s.wType == "COMM").Select(x => new Option() {
                         Key = x.wCode,
                         Title = x.wTitle
                     }).ToList();
@@ -2107,6 +2262,10 @@ namespace RollsMary.Operate.ViewModel {
 
                     if (CommTypeOptLst != null) {
                         CommTypeOptLst.Clear();
+                    }
+
+                    if (CommOptLst != null) {
+                        CommOptLst.Clear();
                     }
                 }
             }
@@ -2393,8 +2552,8 @@ namespace RollsMary.Operate.ViewModel {
                 } else {
                     if (_rp.wRecordCount > 0) {
                         OperateTableHisLst = new ObservableCollection<GetOperateTableHisListResult>(_rp.wLst);
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    } else {                        
+                        //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 }
             } finally {
@@ -2493,6 +2652,12 @@ namespace RollsMary.Operate.ViewModel {
                 pOperateTranIOULst = new GetOperateTranIOULstResult[] { },
                 pOperateTranCustHisLst = OperateTranCustHisLst == null ? null : OperateTranCustHisLst.ToArray()
             };
+
+            if ((OperateTranTirpLst_Org != null && OperateTranTirpLst_Org.Count > 0 && (OperateTranTirpLst == null || OperateTranTirpLst.Count == 0))
+                || !string.IsNullOrWhiteSpace(BindingRefNo)) {
+                rt.pOperateTranTrip = new OperateTranTripModel { wOperateRefNo = BindingRefNo, wStatus = string.IsNullOrWhiteSpace(BindingRefNo) ? "T" : "A", wUpdBy = base.UpdateUserRid ?? 0 };
+            }
+
             IsBusy = true;
             ActionOperateRp _rp = null;
             try {
@@ -2855,6 +3020,11 @@ namespace RollsMary.Operate.ViewModel {
                         //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
                         _compCommRate = LoginInfo.wOperateCompCommRate;
 
+                        //OP#36187, B數時 佔成佣金率都預設是2.75
+                        if (OperateTranDtl.wCommType == "7") {
+                            _compCommRate = 2.75M;
+                        }
+
                         //即結:  佣金率 2.4, 月結 自己館:  1.9  其他館: 1.8        2017-07-07公司新增佔成的時候佣金率不需要根據天數去判斷
                         //if (OperateTranDtl.wCommType == "1" || OperateTranDtl.wCommType == "3") {
                         //    _compCommRate = GetNewCompanyRate();
@@ -3015,7 +3185,8 @@ namespace RollsMary.Operate.ViewModel {
         }
 
         private void OnNumWinLoseAndRollingLostFocusCommmand() {
-            if (TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
+            //2020-02-19黑色的場地WinLoss<0的時候，Rolling可以為0，新玩法來的，用現金交易交收
+            if (UcGameSiteVM.GameSiteData.wHaveStaffField == 1 && TxtCurSectionWinLoss < 0 && OperateTranDtl.wCurSectionRolling < Math.Abs(TxtCurSectionWinLoss ?? 0) && !Regex.Split(SysInfo.GetLoginInfoSysParam("OP_ROLLAMT_LOSSAMT_NOT_CHECK_COMPANY", ""), @"\D+").ToList().Contains(OperateTranDtl.wGameSite)) {
                 ShowMessage(DialogType.Information, Lang.global_msgErrRollAmtCantLessThanlossAmt);
             }
         }
@@ -3097,6 +3268,31 @@ namespace RollsMary.Operate.ViewModel {
                     LoadOperateTableHis(OperateTranDtl.wOperateTranRID);
                 }
             }
+        }
+
+        private void OnBindOperateRefNoCommand() {
+            if (!string.IsNullOrWhiteSpace(InputBindRefNo)) {
+                if (!string.IsNullOrWhiteSpace(OperateTranDtl.wRefNo)) {
+                    LoadOperateTranTirp(OperateTranDtl.wRefNo, InputBindRefNo, null, "");
+                } else {
+                    if (!string.IsNullOrWhiteSpace(OperateTranDtl.wCustCurrCode)) {
+                        LoadOperateTranTirp("", InputBindRefNo, UcCustomerVM.wCustomerRID, OperateTranDtl.wCustCurrCode);
+                    } else {
+                        ShowMessage(DialogType.Caution, Lang.msgImputCustAndCurr);
+                    }
+                }
+            } else {
+                ShowMessage(DialogType.Caution, Lang.msgImputOperateRefNo);
+            }
+        }
+
+        private void OnCleanBindOperateRefNoCommand() {
+            if (OperateTranTirpLst != null) {
+                OperateTranTirpLst.Clear();
+            }
+            BindingRefNo = "";
+            IsEnabledBindRefNo = true;
+            IsEnabledCleanBindRefNo = false;
         }
 
         private void SetCompControlVisibility() {
@@ -3355,6 +3551,9 @@ namespace RollsMary.Operate.ViewModel {
                         __isModifyOpenAmountStr = true;
                     }
                     break;
+                case "wCustCurrCode":
+                    OnCleanBindOperateRefNoCommand();
+                    break;
             }
         }
 
@@ -3494,6 +3693,7 @@ namespace RollsMary.Operate.ViewModel {
                 _modle.pIsHavePlaceStaff = false;
                 __isHavePlaceStaff = false;
             }
+            _modle.pHaveStaff = OperateTranDtl.wHavePlaceStaff;
             CreatePopup(typeof(PopupOperateSectionRatioView), "SectionRatio", new ModelBase() { bData = _modle }, true, ActionType.INSERT);
         }
 
@@ -3522,7 +3722,7 @@ namespace RollsMary.Operate.ViewModel {
                     OperateTranDtl.wCommRate = 0;
                 }
             }
-
+            SetComm();//2020-02-05 R#67922,OP#36187,營運代理佣金率及SMS修改,這裡的代理佣金只是顯示用，不參與計算
         }
 
         private void SetVisCommDay() {
@@ -3531,6 +3731,18 @@ namespace RollsMary.Operate.ViewModel {
             } else {
 
                 VisCommDay = Visibility.Collapsed;
+            }
+        }
+
+        private void SetComm() {
+            if (CommOptLst != null && CommOptLst.Count() > 0) {
+                TxtComm = Lang.wAgentComm + ":" + CommOptLst.Where(s => s.Key == OperateTranDtl.wCommType).Select(p => p.Title).FirstOrDefault() ?? string.Empty;
+                if (OperateTranDtl != null && OperateTranDtl.wCommType == "7") {
+                    VisComm = Visibility.Visible;
+                } else {
+
+                    VisComm = Visibility.Collapsed;
+                }
             }
         }
 
@@ -3561,6 +3773,10 @@ namespace RollsMary.Operate.ViewModel {
             decimal _compCommRate = LoginInfo.wOperateCompCommRate;
 
             foreach (var _data in OperateTranCompLst) {
+                //OP#36187, B數時 佔成佣金率都預設是2.75
+                if (OperateTranDtl.wCommType == "7") {
+                    _compCommRate = 2.75M;
+                }
                 if (OperateTranDtl.wPlayType != null) {
                     if (OperateTranDtl.wPlayType == "TEL" && _data.wIsMainComp == 'Y') {
                         _compCommRate = 2.2M;
@@ -3745,6 +3961,7 @@ namespace RollsMary.Operate.ViewModel {
 
 
                     }
+                    //OnCleanBindOperateRefNoCommand();
                     break;
                 default:
                     break;

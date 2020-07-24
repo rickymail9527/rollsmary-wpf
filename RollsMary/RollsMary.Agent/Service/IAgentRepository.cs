@@ -385,9 +385,12 @@ namespace RollsMary.Agent.Service {
 
         //BlackList
         Task<GetBlackList_ByRowIDRp> GetBlackList_ByRowID(long RowID);
-        Task<SetBaseRp> SetBlackList(System.Collections.Generic.List<GetBlackList_ByRowIDResult> pAgentRoveData, char pActionType);
+        Task<SetBaseRp> SetBlackList(System.Collections.Generic.List<GetBlackList_ByRowIDResult> pBlackListData, char pActionType);
         Task<GetBlackListListRp> GetBlackListLst(GetBlackListListRt pRt);
-
+        Task<GetBlackListImportDtlRp> GetBlackListImportDtl(GetBlackListImportDtlRt pRt);
+        Task<GetBlackListImportLstRp> GetBlackListImportLst(GetBlackListImportLstRt pRt);
+        Task<SetBlackListImportRp> SetBlackListImport(SetBlackListImportRt pRt);
+        Task<GetBlackListByIDNoInEmployeeBlackListRp> GetBlackListByIDNoInEmployeeBlackList(GetBlackListByIDNoInEmployeeBlackListRt pRt);
         #region SUNERP
 
         Task<GetAgentSummaryProfileNotifyByAgentCodeInRp> GetAgentSummaryProfileNotifyByAgentCodeIn(GetAgentSummaryProfileNotifyByAgentCodeInRt pRt);
@@ -404,6 +407,8 @@ namespace RollsMary.Agent.Service {
 
         Task<SendTelbAgentWebPasswordSMSRp> SendTelbAgentWebPasswordSMSAsync(SendTelbAgentWebPasswordSMSRt pRt);
         Task<SetBaseRp> SetProcessAgentAccountType(SetProcessAgentAccountTypeRt pRt);
+        Task<SetProcessManualAgentAccountTypeV4Rp> SetProcessManualAgentAccountTypeV4(SetProcessManualAgentAccountTypeV4Rt pRt);
+        Task<GetAgentAccTypeInfoByAgentCodeInV4Rp> GetAgentAccTypeInfoByAgentCodeInV4(GetAgentAccTypeInfoByAgentCodeInV4Rt pRt);
         Task<GetAgentUpLvlAccountTypeByAgentCodeInRp> GetAgentUpLvlAccountTypeByAgentCodeIn(GetByAgentCodeIn pRt);
         Task<GetAgentAccountTypeLabelRp> GetAgentAccountTypeLabel(GetAgentAccountTypeLabelRt pRt);
         Task<GetAgentTypeLabelEliteRp> GetAgentTypeLabelElite(GetAgentTypeLabelEliteRt pRt);
@@ -413,9 +418,16 @@ namespace RollsMary.Agent.Service {
 
         CheckAgentIsCategoryInActiveWhiteListRp CheckAgentIsCategoryInActiveWhiteList(CheckAgentIsCategoryInActiveWhiteListRt pRt);
 
-        GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
+        GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
+
+        Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2Async(GetBlackListInfoByMatchKeyV2Rt pRt);
 
         GetDocumentByCategoryTypeRp GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
 
+        CheckAgentAccAppFormVisibilityRp CheckAgentAccAppFormVisibility(CheckAgentAccAppFormVisibilityRt pRt);
+
+        GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt);
+
+        Task<SetProcessImportManualAgentAccountTypeV4Rp> SetProcessImportManualAgentAccountTypeV4(SetProcessImportManualAgentAccountTypeV4Rt pRt);
     }
 }

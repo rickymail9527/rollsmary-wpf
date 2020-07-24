@@ -1,4 +1,7 @@
-﻿using Newtonsoft.Json;
+﻿using System;
+using System.Linq;
+using System.ServiceModel;
+using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.DataContext.MarkerContext;
 using RollsMary.Data.Infos.Marker;
@@ -9,9 +12,6 @@ using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Marker;
 using SwaggerWcf.Attributes;
-using System;
-using System.Linq;
-using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
 
@@ -1157,6 +1157,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+
+        public GetCreditApplicationListRp GetCreditApplicationList(GetCreditApplicationListRt pRt) {
+            GetCreditApplicationListRp _rp = new GetCreditApplicationListRp();
+            string _msg = string.Empty;
+
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetCreditApplicationList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
         public GetCreditTranPresetByRowIDRp GetCreditTranPresetByRowID(GetByRowIdRt pRt) {
             GetCreditTranPresetByRowIDRp _rp = new GetCreditTranPresetByRowIDRp();
             string _msg = string.Empty;
@@ -1183,6 +1201,25 @@ namespace RollsMary.Wcf.Services {
             try {
                 MarkerInfo _info = new MarkerInfo();
                 _rp.wLst = _info.SetCreditTranPreset(pRt, ref _ErrCode, ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+
+            return _rp;
+        }
+
+        public SetCreditTranPresetAmtDateExtendRp SetCreditTranPresetAmtDateExtend(SetCreditTranPresetAmtDateExtendRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            string _rtn = String.Empty;
+            SetCreditTranPresetAmtDateExtendRp _rp = new SetCreditTranPresetAmtDateExtendRp();
+
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.SetCreditTranPresetAmtDateExtend(pRt, ref _ErrCode, ref _msg);
                 _rp.msg = _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -1351,14 +1388,14 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
-            GetBlackListInfoByMatchKeyRp _rp = new GetBlackListInfoByMatchKeyRp();
+        public GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rp = new GetBlackListInfoByMatchKeyV2Rp();
 
             string _msg = String.Empty;
 
             try {
                 MarkerInfo _info = new MarkerInfo();
-                _rp.wLst = _info.GetBlackListInfoByMatchKey(pRt, ref _msg);
+                _rp.wLst = _info.GetBlackListInfoByMatchKeyV2(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

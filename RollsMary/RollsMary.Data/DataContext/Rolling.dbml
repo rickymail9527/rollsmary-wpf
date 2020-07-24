@@ -3013,39 +3013,6 @@
       <Column Name="wCardStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRollingCenterLst" Method="GetRollingCenterLst">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pStartDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pEndDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pShowOutStanding" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pRefTranNo" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
-    <ElementType Name="GetRollingCenterLstResult">
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
-      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wInTime" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wOutTime" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wBatchGuid" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wUsrId" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetRollingCentreSourceStatus" Method="SetRollingCentreSourceStatus">
     <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
@@ -3304,6 +3271,40 @@
       <Column Name="wAgentStaffName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRollingCenterLst" Method="GetRollingCenterLst">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pStartDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pShowOutStanding" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pRefTranNo" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="GetRollingCenterLstResult">
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wInTime" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wOutTime" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wBatchGuid" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

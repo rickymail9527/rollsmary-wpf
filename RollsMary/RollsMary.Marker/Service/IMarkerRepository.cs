@@ -1,6 +1,6 @@
-﻿using RollsMary.Marker.MarkerService;
+﻿using System.Threading.Tasks;
+using RollsMary.Marker.MarkerService;
 using RollsMary.Share.Global.Constants;
-using System.Threading.Tasks;
 
 namespace RollsMary.Marker.Service {
     public interface IMarkerRepository {
@@ -123,9 +123,13 @@ namespace RollsMary.Marker.Service {
 
         Task<GetCreditTranPresetByAgentCodeInRp> GetCreditTranPresetByAgentCodeIn(GetCreditTranPresetByAgentCodeInRt pRt);
 
+        Task<GetCreditApplicationListRp> GetCreditApplicationListAsync(GetCreditApplicationListRt pRt);
+
         Task<GetCreditTranPresetByRowIDRp> GetCreditTranPresetByRowID(GetByRowIdRt pRt);
 
         Task<SetCreditTranPresetRp> SetCreditTranPreset(SetCreditTranPresetRt pRt);
+
+        Task<SetCreditTranPresetAmtDateExtendRp> SetCreditTranPresetAmtDateExtend(SetCreditTranPresetAmtDateExtendRt pRt);
         GetTelebetTranDtlRp GetTelebetTranDtl(GetTelebetTranDtlRt pRt);
         SetTelebetTranDtlRp SetTelebetTranDtl(GetTelebetTranDtlResult pData, char pActionType);
 
@@ -141,7 +145,7 @@ namespace RollsMary.Marker.Service {
 
         Task<SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt);
         Task<GetBPlayTranDtl_MarkerRp> GetBPlayTranDtl_MarkerAsync(GetBPlayTranDtl_MarkerRt pRt);
-        Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
+        Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
 
 
         #region "SUNERP"

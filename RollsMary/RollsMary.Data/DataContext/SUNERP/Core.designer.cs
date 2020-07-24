@@ -97,6 +97,13 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn);
 			return ((ISingleResult<GetHoldChipTranCountResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUnCompletedApprovedAgentApplicationCount")]
+		public ISingleResult<GetUnCompletedApprovedAgentApplicationCountResult> GetUnCompletedApprovedAgentApplicationCount([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCode);
+			return ((ISingleResult<GetUnCompletedApprovedAgentApplicationCountResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetTelebetTranFundInRequestCountResult
@@ -322,6 +329,32 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 				if ((this._UpdDT != value))
 				{
 					this._UpdDT = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetUnCompletedApprovedAgentApplicationCountResult
+	{
+		
+		private System.Nullable<int> _Total;
+		
+		public GetUnCompletedApprovedAgentApplicationCountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Total", DbType="Int")]
+		public System.Nullable<int> Total
+		{
+			get
+			{
+				return this._Total;
+			}
+			set
+			{
+				if ((this._Total != value))
+				{
+					this._Total = value;
 				}
 			}
 		}

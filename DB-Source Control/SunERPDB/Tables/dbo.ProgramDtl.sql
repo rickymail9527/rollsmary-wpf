@@ -1,0 +1,17 @@
+CREATE TABLE [dbo].[ProgramDtl]
+(
+[RowID] [bigint] NOT NULL,
+[CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_ProgramDtl_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
+[ProgramRID] [bigint] NOT NULL CONSTRAINT [DF_ProgramDtl_ProgramRID] DEFAULT ((0)),
+[ProgramDtlName] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ProgramDtl_ProgramDtlName] DEFAULT (''),
+[RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_ProgramDtl_RecStatus] DEFAULT ('A'),
+[UpdBy] [bigint] NOT NULL CONSTRAINT [DF_ProgramDtl_UpdBy] DEFAULT ((0)),
+[UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_ProgramDtl_UpdDT] DEFAULT ([dbo].[fnUTC8Now]())
+)
+GO
+ALTER TABLE [dbo].[ProgramDtl] ADD CONSTRAINT [PK_ProgramDtl] PRIMARY KEY CLUSTERED  ([RowID])
+GO
+CREATE NONCLUSTERED INDEX [ProgramDtl_idx02] ON [dbo].[ProgramDtl] ([ProgramDtlName])
+GO
+CREATE NONCLUSTERED INDEX [ProgramDtl_idx01] ON [dbo].[ProgramDtl] ([ProgramRID])
+GO

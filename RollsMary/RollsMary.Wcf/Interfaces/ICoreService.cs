@@ -1,5 +1,4 @@
-﻿using RollsMary.Data.Helpers;
-using RollsMary.Data.RequestModels.Core;
+﻿using RollsMary.Data.RequestModels.Core;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Core;
 using System.ServiceModel;
@@ -345,6 +344,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUnCompletedApprovedAgentApplicationCount")]
+        GetUnCompletedApprovedAgentApplicationCountRp GetUnCompletedApprovedAgentApplicationCount(GetUnCompletedApprovedAgentApplicationCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestCount")]
         GetPitRequestCountRp GetPitRequestCount(GetPitRequestCountRt pRt);
         [OperationInspectorBehavior]
@@ -387,11 +391,36 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSDisplayTypeList")]
         GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCashTransferRefundCount")]
+        GetCashTransferRefundCountRp GetCashTransferRefundCount(GetCashTransferRefundCountRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCName")]
+        GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetQRCodeInfo")]
+        SetQRCodeInfoRp SetQRCodeInfo(SetQRCodeInfoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUpdateEndPoint")]
+        GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt);
+
         #region SUNAPPS
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SUNAPPS_GetQRCodeData")]
         string SUNAPPS_GetQRCodeData(string pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPitRequestAction_QRCode")]
+        SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt);
         #endregion
     }
 }

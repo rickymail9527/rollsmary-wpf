@@ -79,11 +79,19 @@ namespace RollsMary.Data.DataContext.SUNERP.MarkerContext
 			return ((ISingleResult<GetAgentOverdueMarkerSummaryByAgentCodeInResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBlackListInfoByMatchKey")]
-		public ISingleResult<GetBlackListInfoByMatchKeyResult> GetBlackListInfoByMatchKey([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLogType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pCustFromDB, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustomerRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pCustName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pCustIDNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pCustBirthDate)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBlackListInfoByMatchKeyV2")]
+		public ISingleResult<GetBlackListInfoByMatchKeyV2Result> GetBlackListInfoByMatchKeyV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pRtnResult, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] ref string pResultJson)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pLogType, pAgentCodeIn, pCustFromDB, pCustomerRID, pCustName, pCustIDNo, pCustBirthDate);
-			return ((ISingleResult<GetBlackListInfoByMatchKeyResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pJson, pCompNo, pRtnResult, pResultJson);
+			pResultJson = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<GetBlackListInfoByMatchKeyV2Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditApplicationList")]
+		public ISingleResult<GetCreditApplicationListResult> GetCreditApplicationList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSubRecType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatusKeys, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsCompleted)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pSubRecType, pRecStatusKeys, pIsCompleted);
+			return ((ISingleResult<GetCreditApplicationListResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -849,7 +857,7 @@ namespace RollsMary.Data.DataContext.SUNERP.MarkerContext
 		}
 	}
 	
-	public partial class GetBlackListInfoByMatchKeyResult
+	public partial class GetBlackListInfoByMatchKeyV2Result
 	{
 		
 		private System.Nullable<int> _CompNo;
@@ -865,6 +873,12 @@ namespace RollsMary.Data.DataContext.SUNERP.MarkerContext
 		private System.Nullable<long> _BlackListRID;
 		
 		private string _LogCondition;
+		
+		private string _IsMatchName;
+		
+		private string _IsMatchIDNo;
+		
+		private string _IsMatchBirthDate;
 		
 		private string _BlackListName;
 		
@@ -882,7 +896,19 @@ namespace RollsMary.Data.DataContext.SUNERP.MarkerContext
 		
 		private System.Nullable<int> _BlackListCompNo;
 		
-		public GetBlackListInfoByMatchKeyResult()
+		private string _BlackListCompName;
+		
+		private System.Data.Linq.Binary _PhotoData;
+		
+		private string _PhotoUUID;
+		
+		private System.Nullable<System.DateTime> _ProhibitEndDate;
+		
+		private string _CheckName;
+		
+		private string _Remark;
+		
+		public GetBlackListInfoByMatchKeyV2Result()
 		{
 		}
 		
@@ -994,6 +1020,54 @@ namespace RollsMary.Data.DataContext.SUNERP.MarkerContext
 				if ((this._LogCondition != value))
 				{
 					this._LogCondition = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsMatchName", DbType="VarChar(1)")]
+		public string IsMatchName
+		{
+			get
+			{
+				return this._IsMatchName;
+			}
+			set
+			{
+				if ((this._IsMatchName != value))
+				{
+					this._IsMatchName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsMatchIDNo", DbType="VarChar(1)")]
+		public string IsMatchIDNo
+		{
+			get
+			{
+				return this._IsMatchIDNo;
+			}
+			set
+			{
+				if ((this._IsMatchIDNo != value))
+				{
+					this._IsMatchIDNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsMatchBirthDate", DbType="VarChar(1)")]
+		public string IsMatchBirthDate
+		{
+			get
+			{
+				return this._IsMatchBirthDate;
+			}
+			set
+			{
+				if ((this._IsMatchBirthDate != value))
+				{
+					this._IsMatchBirthDate = value;
 				}
 			}
 		}
@@ -1122,6 +1196,236 @@ namespace RollsMary.Data.DataContext.SUNERP.MarkerContext
 				if ((this._BlackListCompNo != value))
 				{
 					this._BlackListCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlackListCompName", DbType="NVarChar(30)")]
+		public string BlackListCompName
+		{
+			get
+			{
+				return this._BlackListCompName;
+			}
+			set
+			{
+				if ((this._BlackListCompName != value))
+				{
+					this._BlackListCompName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhotoData", DbType="VarBinary(MAX)")]
+		public System.Data.Linq.Binary PhotoData
+		{
+			get
+			{
+				return this._PhotoData;
+			}
+			set
+			{
+				if ((this._PhotoData != value))
+				{
+					this._PhotoData = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhotoUUID", DbType="VarChar(30)")]
+		public string PhotoUUID
+		{
+			get
+			{
+				return this._PhotoUUID;
+			}
+			set
+			{
+				if ((this._PhotoUUID != value))
+				{
+					this._PhotoUUID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProhibitEndDate", DbType="Date")]
+		public System.Nullable<System.DateTime> ProhibitEndDate
+		{
+			get
+			{
+				return this._ProhibitEndDate;
+			}
+			set
+			{
+				if ((this._ProhibitEndDate != value))
+				{
+					this._ProhibitEndDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CheckName", DbType="NVarChar(30)")]
+		public string CheckName
+		{
+			get
+			{
+				return this._CheckName;
+			}
+			set
+			{
+				if ((this._CheckName != value))
+				{
+					this._CheckName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(200)")]
+		public string Remark
+		{
+			get
+			{
+				return this._Remark;
+			}
+			set
+			{
+				if ((this._Remark != value))
+				{
+					this._Remark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCreditApplicationListResult
+	{
+		
+		private long _RowID;
+		
+		private string _RefNo;
+		
+		private string _MainType;
+		
+		private string _MainTypeString;
+		
+		private string _SubType;
+		
+		private System.Nullable<System.DateTime> _CreditExpiryDate;
+		
+		private System.Nullable<decimal> _AppliedAmt;
+		
+		public GetCreditApplicationListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RefNo
+		{
+			get
+			{
+				return this._RefNo;
+			}
+			set
+			{
+				if ((this._RefNo != value))
+				{
+					this._RefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MainType", DbType="VarChar(MAX)")]
+		public string MainType
+		{
+			get
+			{
+				return this._MainType;
+			}
+			set
+			{
+				if ((this._MainType != value))
+				{
+					this._MainType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MainTypeString", DbType="NVarChar(MAX)")]
+		public string MainTypeString
+		{
+			get
+			{
+				return this._MainTypeString;
+			}
+			set
+			{
+				if ((this._MainTypeString != value))
+				{
+					this._MainTypeString = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string SubType
+		{
+			get
+			{
+				return this._SubType;
+			}
+			set
+			{
+				if ((this._SubType != value))
+				{
+					this._SubType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreditExpiryDate", DbType="Date")]
+		public System.Nullable<System.DateTime> CreditExpiryDate
+		{
+			get
+			{
+				return this._CreditExpiryDate;
+			}
+			set
+			{
+				if ((this._CreditExpiryDate != value))
+				{
+					this._CreditExpiryDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> AppliedAmt
+		{
+			get
+			{
+				return this._AppliedAmt;
+			}
+			set
+			{
+				if ((this._AppliedAmt != value))
+				{
+					this._AppliedAmt = value;
 				}
 			}
 		}

@@ -80,6 +80,7 @@
     <Compile Include="Model\CreditDtlPresetModel.cs" />
     <Compile Include="Model\DataItem.cs" />
     <Compile Include="Model\DataService.cs" />
+    <Compile Include="Model\GetCreditApplicationListResult.cs" />
     <Compile Include="Model\GetIOUTranForRoveRefNoResult.cs" />
     <Compile Include="Model\GetSpecialIOUTranByCageResult.cs" />
     <Compile Include="Model\GetIOUBonusWorkListResult.cs" />
@@ -265,7 +266,22 @@
     </None>
     <None Include="Service References\MarkerService\MarkerService10.xsd">
       <SubType>Designer</SubType>
-    </None>   
+    </None>
+    <None Include="Service References\MarkerService\MarkerService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService103.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarkerService\MarkerService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -288,12 +304,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarkerService\MarkerService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarkerService\MarkerService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarkerService\MarkerService92.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.BoolRp.datasource">
@@ -359,7 +369,7 @@
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetAgentSummary_UpLvInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetBlackListInfoByMatchKeyRp.datasource">
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetBlackListInfoByMatchKeyV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetBPlayTranDtl_MarkerRp.datasource">
@@ -383,6 +393,9 @@
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetChipTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCreditApplicationListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCreditTranPresetByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -390,9 +403,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCreditTran_ByKeyRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCustBlackInfoByIDNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetCustWinLossTranOnBoardRp.datasource">
@@ -501,6 +511,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetVwIOUTran_ByRowIDOutStandingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetCreditTranPresetAmtDateExtendRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetCreditTranPresetRp.datasource">

@@ -8,6 +8,7 @@ using RollsMary.Agent.View;
 using RollsMary.Agent.ViewModel.UserControls;
 using RollsMary.Base.Model;
 using RollsMary.Base.View.Popup;
+using RollsMary.Base.ViewModel.Popup;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
@@ -20,9 +21,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Text;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -260,6 +258,8 @@ namespace RollsMary.Agent.ViewModel {
             ShowAdvButtonCommand = new RelayCommand(() => ShowAgentSummaryAuthButton_ADV = !ShowAgentSummaryAuthButton_ADV);
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
             PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
+            PopPage_BPlayCommand = new RelayCommand<object>((param) => Pop_Page_BPlay(param));
+            PopPage_APlayCommand = new RelayCommand<object>((param) => Pop_Page_APlay(param));
             AuthCommand = new RelayCommand(OnAuthCommand);
             ShowIVRStatusCommand = new RelayCommand(OnShowIVRStatusCommand);
             AddNewAgentRemarkHisCommand = new RelayCommand(OnAddNewAgentRemarkHisCommand);
@@ -304,6 +304,7 @@ namespace RollsMary.Agent.ViewModel {
             EditMDAgentCommand = new RelayCommand(OnEditMDAgent);
             EditAgentSMSTypeCommand = new RelayCommand(EditAgentSMSType);
             ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
+            ShowMemberIDTelNoCommand = new RelayCommand<object>((param) => OnShowMemberIDTelNoCommand(param));
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
             Messenger.Default.Register<MessengerAction>(this, OnReladData);
@@ -316,6 +317,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowAdvButtonCommand { get; private set; }
         public RelayCommand<object> ShowDtl_Command { get; private set; }
         public RelayCommand<object> PopPageCommand { get; private set; }
+        public RelayCommand<object> PopPage_BPlayCommand { get; private set; }
+        public RelayCommand<object> PopPage_APlayCommand { get; private set; }
         public RelayCommand AuthCommand { get; private set; }
         public RelayCommand AddNewAgentRemarkHisCommand { get; private set; }
         public RelayCommand EditAgentCommand { get; private set; }
@@ -373,6 +376,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand EditMDAgentCommand { get; private set; }
 
         public RelayCommand EditAgentSMSTypeCommand { get; private set; }
+
+        public RelayCommand<object> ShowMemberIDTelNoCommand { get; private set; }
 
         private ICommand __RemarkHisListCommand;
 
@@ -1618,6 +1623,10 @@ namespace RollsMary.Agent.ViewModel {
                     UcCustPhotoVM.wRefRID = __selectedCustItemData.RowID;
                     UcCustPhotoVM.isVisReadOnly = System.Windows.Visibility.Visible;
                     UcCustPhotoVM.wTagDesc = __selectedCustItemData.wCustCName;
+                    //2020-05-14，OP#38426,[黑名單]新增優化,"相關客人" 只擊該客人才彈出黑名單提示
+                    var checklist = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "CUST", CustFromDB = "RollsMary", CustomerRID = __selectedCustItemData.RowID, CustName = __selectedCustItemData.wCustCName, CustIDNo = __selectedCustItemData.wIDNo } };
+                    LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, checklist);
+
                 } else {
                     UcCustPhotoVM.wRefRID = null;
                     UcCustPhotoVM.isVisReadOnly = System.Windows.Visibility.Hidden;
@@ -1728,7 +1737,7 @@ namespace RollsMary.Agent.ViewModel {
                     var _image = new BitmapImage();
                     try {
 
-                        using (var _ms = new MemoryStream(value.wFileData.Bytes)) {
+                        using (var _ms = new MemoryStream(value.wFileData.ToArray())) {
                             _image.BeginInit();
                             _image.CacheOption = BitmapCacheOption.OnLoad; // here
                             _image.StreamSource = _ms;
@@ -2357,6 +2366,55 @@ namespace RollsMary.Agent.ViewModel {
         #endregion public functions
 
         #region private functions
+
+        private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist) {
+            var _rp = await __repository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            //var _rp = await __repository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT_SUMMARY", AgentCodeIn = pAgentCodeIn, CustFromDB = "", CustomerRID = null, CustIDNo = "", CustName = "", CustBirthDate = null } } });
+            if (_rp.msg == "OK") {
+                List<BlackListItem> _BlackListItem = new List<BlackListItem>();
+                if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                    string _blackCName = Lang.txtAgentBlackCName;
+                    foreach (var item in _rp.wLst) {
+                        string _blackBirthDate = "";
+                        if (item.BirthDate != null) {
+                            _blackBirthDate = ((DateTime)item.BirthDate).ToString(ConstantString.STR_DATE);
+                        }
+                        //string _blackListLogCondition = "";
+                        //_blackListLogCondition = string.IsNullOrWhiteSpace(item.LogCondition) ? "" : RollsMary.Share.Global.OptionLst.LogConditionOptLst.Options.Where(w => w.Key == item.LogCondition).FirstOrDefault()?.Title;
+                        string _blackListType = "";
+                        _blackListType = string.IsNullOrWhiteSpace(item.BlackListType) ? "" : RollsMary.Share.Global.OptionLst.LogBlackListTypeOptLst.Options.Where(w => w.Key == item.BlackListType).FirstOrDefault()?.Title;
+                        byte[] pbyte = null;
+                        if (item.PhotoData != null) {
+                            pbyte = item.PhotoData.ToArray();
+                        }
+                        _BlackListItem.Add(new BlackListItem() {
+                            BlackListName = item.BlackListName,
+                            BlackListType = _blackListType,
+                            BlackListCompName = item.BlackListCompName,
+                            IDNo = item.IDNo,
+                            IDTypeName = item.IDTypeName,
+                            BirthDate = item.BirthDate,
+                            IsMatchBirthDate = item.IsMatchBirthDate,
+                            IsMatchIDNo = item.IsMatchIDNo,
+                            IsMatchName = item.IsMatchName,
+                            Remark = item.Remark + (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(" " + Lang.txtCusHitBalckLst, item.CheckName, _blackListType) : ""),
+                            //Photo = _image,
+                            PhotoByte = pbyte,
+                            PhotoGuid = item.PhotoUUID
+                        }); ;
+                    }
+
+                    Messenger.Default.Send(new BlackLstMessage {
+                        Title = Lang.txtBalckLst,
+                        BlackList = _BlackListItem
+                    });
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+        }
+
+
         private async void LoadAgentSummaryProfileNotify(string agentCodeIn) {
             //OP#30229 2019-06-25 根據個人化設定，顯示提示
             IsReturnIOUNotify = false;
@@ -2514,7 +2572,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
                         AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR" && q.wAuthIdentity != "MDBOSS")
-                            .OrderBy(q => q.wAuthIdentity == "BOSS" ? 1 : q.wAuthIdentity == "OWNER" ? 2 : 3).ThenBy(q => !String.IsNullOrEmpty(q.wRoomAuTypeCode) ? 1 : q.wAuOther == 'Y' ? 2 : 3).ThenBy(q => q.wAuthIdentity));
+                        .OrderBy(q => q.wAuthIdentity == "BOSS" ? 1 : q.wAuthIdentity == "OWNER" ? 2 : 3).ThenBy(q => !String.IsNullOrEmpty(q.wRoomAuTypeCode) ? 1 : q.wAuOther == 'Y' ? 2 : 3).ThenBy(q => q.wAuthIdentity));
                         //.OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
                         //turn AuCode To Lang
@@ -2681,6 +2739,16 @@ namespace RollsMary.Agent.ViewModel {
 
                 //OP#30229 2019-06-25 根據個人化設定，顯示提示
                 LoadAgentSummaryProfileNotify(GetAgentSummaryRt.pAgentCodeIn);
+
+                //2020-04-14，OP#37040,查數易內相關客人HIT中黑名單時需要彈出提示 
+                // LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, GetAgentSummaryRt.pAgentCodeIn);
+
+
+                // 2020-07-22 16:30 OP#39426 黑名單增加提示條件  AG_SUMMARY_AUTH  查數易 戶口/授權 
+                var _blackListCheckAuth = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AG_SUMMARY_AUTH", CustFromDB = "RollsMary", AgentCodeIn = GetAgentSummaryRt.pAgentCodeIn } };
+                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, _blackListCheckAuth);
+
+
             } finally {
                 this.IsBusy = false;
             }
@@ -3040,6 +3108,10 @@ namespace RollsMary.Agent.ViewModel {
 
                 //AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst.Where(p => p.wStatus == 'A'));
                 AgentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>(_agentCardInfoListRp.wLst);//wStatus == 'A'已經放到sp裡面
+                foreach (var info in AgentCardInfoDataList) {
+                    info.IsIDNoEnabled = true;
+                    info.IsTelNoEnabled = true;
+                }
                 _AgentCard_UcPagerVM.RecordCount = AgentCardInfoDataList.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
             } finally {
                 IsMemberCardBusy = false;
@@ -4227,7 +4299,7 @@ namespace RollsMary.Agent.ViewModel {
                 wDocumentRid = doc.wDocumentRid,
                 wFileName = doc.wDocName,
                 wFileExt = doc.wDocExt,
-                wByteFile = doc.wFileData.Bytes,
+                wByteFile = doc.wFileData.ToArray(),
                 pShowType = OrgRelatedFileTypeList,
                 bActionType = ActionType.EDIT
             }, ViewModelCode.POPUPCRMUPLOADFILE);
@@ -4290,7 +4362,7 @@ namespace RollsMary.Agent.ViewModel {
         }
         private void DownLoadAgentDoc(object bData) {
             var obj = bData as GetDocumentByRefRidResult;
-            if (obj != null && obj.wFileData != null && obj.wFileData.Bytes.Length > 0) {
+            if (obj != null && obj.wFileData != null && obj.wFileData.ToArray().Length > 0) {
                 var dialog = new SaveFileDialog {
                     FileName = obj.wDocName,
                     DefaultExt = "." + obj.wDocExt,
@@ -4303,14 +4375,14 @@ namespace RollsMary.Agent.ViewModel {
                         var _imgExtLst = new List<string> { "jpg", "jpeg", "gif", "png" };
 
                         if (_imgExtLst.Contains(Convert.ToString(obj.wDocExt).ToLower())) {
-                            BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.Bytes);
+                            BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.ToArray());
 
                             _ms = new MemoryStream();
                             JpegBitmapEncoder encoder = new JpegBitmapEncoder();
                             encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId, null)));
                             encoder.Save(_ms);
                         } else {
-                            _ms = new MemoryStream(obj.wFileData.Bytes);
+                            _ms = new MemoryStream(obj.wFileData.ToArray());
 
                         }
 
@@ -4330,7 +4402,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private void DownLoadAgentRelatedDoc(object bData) {
             var obj = bData as GetAgentContractLstResult;
-            if (obj != null && obj.wFileData != null && obj.wFileData.Bytes.Length > 0) {
+            if (obj != null && obj.wFileData != null && obj.wFileData.ToArray().Length > 0) {
                 var dialog = new SaveFileDialog {
                     FileName = obj.wDocName,
                     DefaultExt = "." + obj.wDocExt,
@@ -4343,14 +4415,14 @@ namespace RollsMary.Agent.ViewModel {
                         var _imgExtLst = new List<string> { "jpg", "jpeg", "gif", "png" };
 
                         if (_imgExtLst.Contains(obj.wDocExt.ToLower())) {
-                            BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.Bytes);
+                            BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.ToArray());
 
                             _ms = new MemoryStream();
                             JpegBitmapEncoder encoder = new JpegBitmapEncoder();
                             encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId, null)));
                             encoder.Save(_ms);
                         } else {
-                            _ms = new MemoryStream(obj.wFileData.Bytes);
+                            _ms = new MemoryStream(obj.wFileData.ToArray());
 
                         }
 
@@ -4762,7 +4834,6 @@ namespace RollsMary.Agent.ViewModel {
                 case "CREDITCONTROL":
                 case "LASTESTWINLOSS":
                 case "POKERLASTESTWINLOSS":
-                case "MEMBERCARD":
                 case "ROLLINGAMT":
                 case "AGENTDOC":
                 case "AGENTRELATEDDOC":
@@ -4773,6 +4844,24 @@ namespace RollsMary.Agent.ViewModel {
                     __Authorized = Authorized;
 
                     Show_Detail(pFunctionCd);
+
+                    break;
+
+                case "MEMBERCARD":
+                    if (pActionType == "SHOWMEMBERIDNO" && pParam.bType == "ShowMemberIDNo") {
+                        var selectedRecord = (GetAgentCardInfoResult)pParam.bData;
+                        selectedRecord.IsIDNoEnabled = false;
+                        selectedRecord.wShowIDNo = selectedRecord.wIdNo;
+                    } else if (pActionType == "SHOWMEMBERTELNO" && pParam.bType == "ShowMemberTelNo") {
+                        var selectedRecord = (GetAgentCardInfoResult)pParam.bData;
+                        selectedRecord.IsTelNoEnabled = false;
+                        selectedRecord.wShowTelNo = selectedRecord.wTelNo;
+                    } else {
+                        __Authorized = Authorized;
+
+                        Show_Detail(pFunctionCd);
+                    }
+
                     break;
                 case "AGENT_SUMMARY":
 
@@ -4825,9 +4914,9 @@ namespace RollsMary.Agent.ViewModel {
                             }
                         }
 
-
-
                     break;
+
+
                 case "AGENTDTL":
                     if (base.BaseIsTelB) {
                         CreatePage(typeof(AgentDtlV2View).Module.Name, typeof(AgentDtlV2View).FullName, "AGENTDTL", pParam, pParam.bActionType);
@@ -5002,6 +5091,30 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
             }
+        }
+
+        private void OnShowMemberIDTelNoCommand(object pValue) {
+            string _pShowField = (pValue as object[])[0].ToString();
+            string _pValue = (pValue as object[]).Count() > 1 ? (pValue as object[])[1].ToString() : "";
+            object _pRecord = (pValue as object[]).Count() > 2 ? (pValue as object[])[2] : null;
+            GetAgentCardInfoResult GetAgentCardInfoResult = new GetAgentCardInfoResult();
+
+            switch (_pShowField) {
+                case "ShowMemberIDNo":
+                    SearchStr = "會員卡 - 證件號碼";
+                    GetAgentCardInfoResult = _pRecord as GetAgentCardInfoResult;
+                    Check_ActionCodeProcess("SHOWMEMBERIDNO", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bData = GetAgentCardInfoResult, bType = "ShowMemberIDNo" }, "MEMBERCARD", null);
+                    SearchStr = "";
+                    break;
+
+                case "ShowMemberTelNo":
+                    SearchStr = "會員卡 - 電話號碼";
+                    GetAgentCardInfoResult = _pRecord as GetAgentCardInfoResult;
+                    Check_ActionCodeProcess("SHOWMEMBERTELNO", new ModelBase { bFunctionCd = ViewModelCode.AGENT_SUMMARY, bData = GetAgentCardInfoResult, bType = "ShowMemberTelNo" }, "MEMBERCARD", null);
+                    SearchStr = "";
+                    break;
+            }
+
         }
 
         #endregion private functions
@@ -5293,6 +5406,8 @@ namespace RollsMary.Agent.ViewModel {
                 case "CUSTOMER":
                     if (!IsShowCustomerDtl) {
                         Load_CustLst();
+                        //2020-04-28 OP#37040,查數易內Click開相關客人,HIT中黑名單時需要彈出提示 
+                        //LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, GetAgentSummaryRt.pAgentCodeIn);
                     }
                     IsShowCustomerDtl = !IsShowCustomerDtl;
                     break;
@@ -5647,6 +5762,9 @@ namespace RollsMary.Agent.ViewModel {
 
             GridViewColumn _Col_txtwRemainPenalty = new GridViewColumn { Header = Lang.wRemainPenalty, DisplayMemberBinding = new Binding("wOutstandAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_txtwRemainPenalty_RatedTo = new GridViewColumn { Header = Lang.txtShowRemainPenalty_RatedTo, DisplayMemberBinding = new Binding("wOutstandAmt_RatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            //OP#38950 個人借貸Popup
+            GridViewColumn _Col_wIOUPenalty_CH_ExpiryDate = new GridViewColumn { Header = Lang.wIOUPenalty_CH_ExpiryDate, DisplayMemberBinding = new Binding("wIOUPenalty_CH_ExpiryDate") { StringFormat = ConstantString.STR_DATE } };
+            GridViewColumn _Col_wBorrowerDate_CH = new GridViewColumn { Header = Lang.txtBorrowerDate_CH, DisplayMemberBinding = new Binding("wBorrowerDate") { StringFormat = ConstantString.STR_DATE } };
 
             //PopupAgentExpCredit
             GridViewColumn _Col_wExpAgentCode = new GridViewColumn { Header = Lang.mAgentCode, CellTemplate = Application.Current.FindResource("Template_AgentCode_wAgentCode") as DataTemplate };
@@ -6226,6 +6344,27 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wIOUPenalty_RatedTo);
 
                     _GridView.Columns.Add(_Col_wRemark);
+                    _GridView.Columns.Add(_Col_wUpdCName);
+                    break;
+                case "Dev_PopCS_CI_wTTLIOUPenalty_CH"://OP#38950 個人借貸Popup
+                case "Dev_PopCS_CI_wIOUPenalty_CH":
+                    _GridView.Columns.Add(_Col_wCompCName);
+                    _GridView.Columns.Add(_Col_wAgentCode);
+                    _GridView.Columns.Add(_Col_wAgentCName);
+                    _GridView.Columns.Add(_Col_wRefNo);
+                    _GridView.Columns.Add(_Col_wBorrowerDate_CH);
+                    _GridView.Columns.Add(_Col_wPenaltyStartDate);
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wBFRemain);
+                    _GridView.Columns.Add(_Col_wBFRemain_RatedTo);
+                    _GridView.Columns.Add(_Col_wPenaltyRate);
+                    //UI上有重複個人借貸到期日
+                    _GridView.Columns.Add(_Col_wPenaltyDays);
+                    _GridView.Columns.Add(_Col_wInAmt);
+                    _GridView.Columns.Add(_Col_wInAmt_RatedTo);
+                    _GridView.Columns.Add(_Col_txtwRemainPenalty);
+                    _GridView.Columns.Add(_Col_wIOUPenalty_CH_ExpiryDate);
                     _GridView.Columns.Add(_Col_wUpdCName);
                     break;
                 case "PopWinLossEditLog":
@@ -8304,7 +8443,21 @@ namespace RollsMary.Agent.ViewModel {
                     });
 
                     break;
+                case "Dev_PopCS_CI_wTTLIOUPenalty_CH"://OP#38950 個人借貸Popup要特別處理
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_IOUPenalty_V2(_pValue, 'Y', "CH", SelectedCurrency).wLst),
+                        pTitle = Lang.txtDetailInfo
+                    });
+                    break;
 
+                case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 個人借貸Popup要特別處理
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_IOUPenalty_V2(_pValue, 'N', "CH", SelectedCurrency).wLst),
+                        pTitle = Lang.txtDetailInfo
+                    });
+                    break;
                 case "Dev_PopCS_CI_wIOUPenalty_F":
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,
@@ -9533,6 +9686,50 @@ namespace RollsMary.Agent.ViewModel {
 
             #endregion Dev Call Popup
         }
+
+        private async void Pop_Page_BPlay(object pRecord) {
+            try {
+                IsBusy = true;
+                GetCustWinLossTranListResult rst = (GetCustWinLossTranListResult)pRecord;
+
+                if (!string.IsNullOrEmpty(rst.wRefNoBPlay)) {
+                    Base.BaseService.GetBPlayTranDtl_BaseRp _u = await GetBPlayTranDtl_Base(rst.wRefNoBPlay);
+
+                    if (_u.wRecordCount > 0) {
+                        Base.BaseService.GetBPlayTranDtl_BaseResult _bRst = new Base.BaseService.GetBPlayTranDtl_BaseResult();
+                        _bRst = _u.wLst.FirstOrDefault();
+                        CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL,
+                            new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _bRst.wRefNo, pCapitalType = _bRst.wCapitalType, pCapLimit = _bRst.wCapLimit ?? 'N', pBPlayRollSource = _bRst.wRollSource, bActionType = ActionType.EDIT, pRateType = _bRst.wRateType },
+                            new BPlayModel() { bRowID = _bRst.RowID, bRefNo = _bRst.wRefNo, pBPlayTranRID = _bRst.wBPlayTranRID }, ActionType.EDIT);
+                    }
+
+
+                }
+            } catch (Exception) {
+
+            } finally {
+
+                IsBusy = false;
+            }
+
+        }
+
+        private async void Pop_Page_APlay(object pRecord) {
+            try {
+                IsBusy = true;
+                GetCustWinLossTranListResult rst = (GetCustWinLossTranListResult)pRecord;
+                CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView"
+                    , ViewModelCode.ROLLCENTERDTL
+                    , new ModelBase() { bActionType = ActionType.EDIT, bAgentCodeIn = rst.wAgentCodeIn, bGuid = rst.wBatchGuid, bRefNo = rst.wRefNoATA }, ActionType.EDIT);
+            } catch (Exception) {
+
+            } finally {
+
+                IsBusy = false;
+            }
+
+        }
+
 
         /// <summary>
         /// 2019-05-29 OP#28413,獲取月結按XXX，label

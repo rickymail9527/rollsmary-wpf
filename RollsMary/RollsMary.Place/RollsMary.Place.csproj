@@ -79,7 +79,9 @@
     <Reference Include="CefSharp.Wpf">
       <HintPath>..\packages\CefSharp.Wpf.69.0.0\CefSharp\x86\CefSharp.Wpf.dll</HintPath>
     </Reference>
-    <Reference Include="FontAwesome.WPF, Version=4.5.0.37524, Culture=neutral, PublicKeyToken=0758b07a11a4f466, processorArchitecture=MSIL" />
+    <Reference Include="FontAwesome.WPF, Version=4.5.0.37524, Culture=neutral, PublicKeyToken=0758b07a11a4f466, processorArchitecture=MSIL">
+      <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
+    </Reference>
     <Reference Include="GalaSoft.MvvmLight">
       <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
     </Reference>
@@ -160,6 +162,8 @@
     <Compile Include="Service\PlaceRepository.cs" />
     <Compile Include="Service\IPlaceRepository.cs" />
     <Compile Include="ViewModel\CefTableFollowManagementViewModel.cs" />
+    <Compile Include="ViewModel\FoodCategorySettingCefViewModel.cs" />
+    <Compile Include="ViewModel\PitInfoManagementCefViewModel.cs" />
     <Compile Include="ViewModel\PitSupportCefViewModel.cs" />
     <Compile Include="ViewModel\PitCefViewModel.cs" />
     <Compile Include="ViewModel\CefPitRegisterViewModel.cs" />
@@ -196,6 +200,12 @@
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\CefTableFollowManagementView.xaml.cs">
       <DependentUpon>CefTableFollowManagementView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\FoodCategorySettingCefView.xaml.cs">
+      <DependentUpon>FoodCategorySettingCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PitInfoManagementCefView.xaml.cs">
+      <DependentUpon>PitInfoManagementCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PitSupportCefView.xaml.cs">
       <DependentUpon>PitSupportCefView.xaml</DependentUpon>
@@ -300,11 +310,11 @@
     <Compile Include="View\TableTranLstView.xaml.cs">
       <DependentUpon>TableTranLstView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\TableTranView.xaml.cs">
-      <DependentUpon>TableTranView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\PitCefView.xaml.cs">
       <DependentUpon>PitCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TableTranView.xaml.cs">
+      <DependentUpon>TableTranView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcCaptialRollDtlView.xaml.cs">
       <DependentUpon>UcCaptialRollDtlView.xaml</DependentUpon>
@@ -767,6 +777,14 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\FoodCategorySettingCefView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PitInfoManagementCefView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\PitSupportCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -887,11 +905,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\TableTranView.xaml">
+    <Page Include="View\PitCefView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\PitCefView.xaml">
+    <Page Include="View\TableTranView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -1,9 +1,9 @@
-﻿using RollsMary.Marker.MarkerService;
+﻿using System;
+using System.Threading.Tasks;
+using RollsMary.Marker.MarkerService;
 using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using System;
-using System.Threading.Tasks;
 
 namespace RollsMary.Marker.Service {
     public class MarkerRepository : IMarkerRepository {
@@ -934,6 +934,18 @@ namespace RollsMary.Marker.Service {
             return _rtn;
         }
 
+        public async Task<GetCreditApplicationListRp> GetCreditApplicationListAsync(GetCreditApplicationListRt pRt) {
+            GetCreditApplicationListRp _rtn = new GetCreditApplicationListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCreditApplicationListAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetCreditTranPresetByRowIDRp> GetCreditTranPresetByRowID(GetByRowIdRt pRt) {
             GetCreditTranPresetByRowIDRp _rtn = new GetCreditTranPresetByRowIDRp();
             using (var _client = CreateClient()) {
@@ -951,6 +963,18 @@ namespace RollsMary.Marker.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetCreditTranPresetAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetCreditTranPresetAmtDateExtendRp> SetCreditTranPresetAmtDateExtend(SetCreditTranPresetAmtDateExtendRt pRt) {
+            SetCreditTranPresetAmtDateExtendRp _rtn = new SetCreditTranPresetAmtDateExtendRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetCreditTranPresetAmtDateExtendAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -1087,11 +1111,11 @@ namespace RollsMary.Marker.Service {
             }
             return _rtn;
         }
-        public async Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
-            GetBlackListInfoByMatchKeyRp _rtn = new GetBlackListInfoByMatchKeyRp();
+        public async Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rtn = new GetBlackListInfoByMatchKeyV2Rp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetBlackListInfoByMatchKeyAsync(pRt);
+                    _rtn = await _client.GetBlackListInfoByMatchKeyV2Async(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

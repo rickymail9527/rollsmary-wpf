@@ -2,6 +2,8 @@
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
 using Newtonsoft.Json;
 using RollsMary.Data;
+using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
@@ -5183,6 +5185,7 @@ namespace RollsMary.Queue.Infos {
                             List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
                             //mSysTable
                             _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                            _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_TOKEN" });
                             _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" });
 
                             if (__rtnPeriodCodeInList != null && __rtnPeriodCodeInList.Count() > 0) {
@@ -5198,6 +5201,7 @@ namespace RollsMary.Queue.Infos {
                             List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
                             if (_msg == "OK") {
                                 pDateParam.wOpsManSMSUrl = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                                pDateParam.wOpsManSMSToken = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_TOKEN" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
                                 pDateParam.wOpsManSMSGroupID = _valueList.Where(s => s.wKey == "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
 
                                 List<OpsCurrencyPeriodParamModel> _rateList = new List<OpsCurrencyPeriodParamModel>();
@@ -5753,11 +5757,11 @@ namespace RollsMary.Queue.Infos {
                                     _recipientType = RecipientType.SHARE;
                                     _OperateCustShareStatus.wIsNewOpen = _opTel.wIsNewOpen;
                                     //R#41059,OP#11281營運新食貨公司獨立處理場次, 從修改佔成開始算場次 2017-12-28
-                                    if (_isEnable_OperateShareSMS_NewSeqNo == "Y") {
-                                        if ((_opTel.wNewSeqNo ?? 0) > 0) {
-                                            _OperateCustShareStatus.wSeqNo = _opTel.wNewSeqNo;
-                                        }
-                                    }
+                                    //if (_isEnable_OperateShareSMS_NewSeqNo == "Y") {
+                                    //    if ((_opTel.wNewSeqNo ?? 0) > 0) {
+                                    //        _OperateCustShareStatus.wSeqNo = _opTel.wNewSeqNo;
+                                    //    }
+                                    //}
                                     if (_OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Count() > 0) {//R#38527 2017-10-13佔成公司的股東總轉碼和總上下數需要跟單個公司修改佔成開始算
                                         _OperateCustShareStatus.wTotalRolling = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalRolling ?? 0).FirstOrDefault();
                                         _OperateCustShareStatus.wTotalRollingHKD = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalRollingHKD ?? 0).FirstOrDefault();
@@ -5765,6 +5769,19 @@ namespace RollsMary.Queue.Infos {
                                         _OperateCustShareStatus.wTotalWinLoss = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalWinLoss ?? 0).FirstOrDefault();
                                         _OperateCustShareStatus.wTotalWinLossHKD = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalWinLossHKD ?? 0).FirstOrDefault();
                                         _OperateCustShareStatus.wTotalWinLossHKD_Comp = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wTotalWinLossHKD_Comp ?? 0).FirstOrDefault();
+
+                                        //2020-1-7 R#61966,OP#27923 營運新增及修改問題，股東的SMS有修改佔成或者是新加入的公司，金額和場次全部Reset，佔成不變的公司，不發離場和開場訊息，如果有加彩，發加彩訊息
+                                        if (_isEnable_OperateShareSMS_NewSeqNo == "Y") {
+                                            _OperateCustShareStatus.wCapitalSMSStr = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wCapitalSMSStr).FirstOrDefault();
+                                            _OperateCustShareStatus.wCapitalSMS_HKDStr = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wCapitalSMS_HKDStr).FirstOrDefault();
+                                            _OperateCustShareStatus.wCapitalSMS_HKD_CompStr = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wCapitalSMS_HKD_CompStr).FirstOrDefault();
+                                            _OperateCustShareStatus.wOpenAmountSMSStr = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wOpenAmountSMSStr).FirstOrDefault();
+                                            _OperateCustShareStatus.wOpenAmountSMS_HKDStr = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wOpenAmountSMS_HKDStr).FirstOrDefault();
+                                            _OperateCustShareStatus.wOpenAmountSMS_HKD_CompStr = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wOpenAmountSMS_HKD_CompStr).FirstOrDefault();
+                                            _OperateCustShareStatus.wSeqNo = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wCompSeqNo ?? 0).FirstOrDefault();
+                                            _OperateCustShareStatus.wIsNewOpen = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wIsNewOpen).FirstOrDefault();
+                                            _OperateCustShareStatus.wIsNeedSend = _OpSMSShareTotalAmtList.Where(s => s.wOperateTranCompRID == _opTel.wOperateCompRID).Select(p => p.wIsNeedSend ?? false).FirstOrDefault();
+                                        }
                                     }
                                     _smsDataObj = _OperateCustShareStatus;
                                     //先Check是否需要發送
@@ -6640,6 +6657,37 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
+        public void CheckIfNeedCheckInRemindComp(string pAgentCodeIn, string pRollTranNo, ref int? pErrCode, ref string pErrMsg) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+
+                    string _endPoint = _dc.GetSysTable_ByItemCode("BENEFITTOLIST_URL").Select(s => s.wValue).FirstOrDefault();
+                    BenefitToListRt _rt = new BenefitToListRt();
+                    _rt.agent_code_in = pAgentCodeIn;
+
+                    List<BenefitToList_Data> _rtnResult = null;
+                    string _hasBenefit = "N";
+                    try {
+                         _rtnResult = Utils.CallApi<List<BenefitToList_Data>>(_endPoint, "/benefits/withAgentCodeIn", _rt, 5000, Utils.CallApiMethod.POST);
+                        if (_rtnResult != null && _rtnResult.Where(s => s.count_unused > 0 || s.count_unused == -1).Any()) {
+                            _hasBenefit = "Y";
+                        }
+                    } catch (Exception _apiEx) {
+                        pErrCode = 999;
+                        pErrMsg = "Call Api withAgentCodeIn Failed：" + ((_apiEx != null && !string.IsNullOrEmpty(_apiEx.Message)) ? _apiEx.Message : string.Empty);
+                    }
+
+                    if (AcsUtils.IsOutputMessageOK(pErrMsg, pErrCode)) {
+                        using (SUNERPDataContext _sunerpdc = new SUNERPDataContext(SUNERPConnectionString)) {
+                            _sunerpdc.SetSMSQueue_CheckInRemindComp(pRollTranNo, _hasBenefit, ref pErrCode, ref pErrMsg);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("CheckIfNeedCheckInRemindComp", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         public void SetSMSQueProcsPitTran10MLoss(long? pRowID, string pUUID, ref int? pErrCode, ref string ErrMsg) {
             try {
 
@@ -6655,6 +6703,57 @@ namespace RollsMary.Queue.Infos {
 
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetOperateCustWinDoubleSMS(string pRefNo, ref int? pErrCode, ref string pErrMsg) {
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
+                    List<GetSMSOperateCustWinDoubleResult> _rtnList = _dc.GetSMSOperateCustWinDouble(pRefNo).ToList();
+                    if (_rtnList != null && _rtnList.Count > 0) {
+                        List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
+
+                        //mAgent
+                        if (_rtnList.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn)).Any()) {
+                            _rtnList.Where(s => !string.IsNullOrEmpty(s.wAgentCodeIn)).Select(p => p.wAgentCodeIn).Distinct().ToList().ForEach(k => _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() {
+                                wTableName = "mAgent",
+                                wKey = k
+                            }));
+                        }
+
+                        if (_rtnList.Where(s => !string.IsNullOrEmpty(s.wIntroducer)).Any()) {
+                            _rtnList.Where(s => !string.IsNullOrEmpty(s.wIntroducer)).Select(p => p.wIntroducer).Distinct().ToList().ForEach(k => _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() {
+                                wTableName = "mAgent",
+                                wKey = k
+                            }));
+                        }
+
+                        //mCurrencyPeriod
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrencyPeriod", wKey = "" });
+
+                        //mSysTable
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_TOKEN" });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPERATE_CUST_WIN_DOUBLE_SMS_GROUPID" });
+
+
+                        Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt();
+                        _valueRt.pOpTableKeyList = _keyList.ToArray();
+
+                        Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
+                        List<Data.WS_OP.OP_GetValue_GetSMSOperateCustWinDoubleResult> _valueList = _os.OP_GetValue_GetSMSOperateCustWinDouble(_valueRt, ref pErrMsg).ToList();
+                        if (pErrMsg == "OK") {
+                            XElement pXML = null;
+                            string _pXMLStr = Transform.ToXML<Data.WS_OP.OP_GetValue_GetSMSOperateCustWinDoubleResult>(_valueList).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _dc.SetProcessOperateCustWinDoubleSMS(pRefNo, pXML, ref pErrCode, ref pErrMsg);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetProcessOperateCustWinDoubleSMS", _ex);
                 throw new Exception(_ex.Message);
             }
         }

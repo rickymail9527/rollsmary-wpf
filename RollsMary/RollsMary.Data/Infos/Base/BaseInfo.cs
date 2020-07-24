@@ -30,6 +30,7 @@ namespace RollsMary.Data.Infos.Base {
 
     public partial class BaseInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString_MainDB = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString_MainDB;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
@@ -657,7 +658,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<SetUserEnquiryLogResult> SetUserEnquiryLog(SetUserEnquiryLogRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetUserEnquiryLogResult> _rtnLst = null;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_MainDB)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<Share.Models.UserEnquiryLogModel>(pRt.pLst).InnerXml;
@@ -731,7 +732,7 @@ namespace RollsMary.Data.Infos.Base {
 
         public void WriteRequestLog(WriteRequestLogRt pRt) {
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_MainDB)) {
                     _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, (Int64)pRt.pTimeSpent.TotalMilliseconds, pRt.pDataLength, pRt.pTimeSpent,
                         pRt.pTraceID, pRt.pIP, DateTime.Parse(pRt.bClientRtDt), pRt.pTraceRemark);
                 }
@@ -1730,6 +1731,21 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
                     _rtnList = _dc.GetAgentSummaryCredit_UpLvl_Dtl_V3(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pType, pRt.pMode, pRt.pCurrCode).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult> GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt pRt, ref string pMsg) {
+            List<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult> _rtnList = new List<GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommResult>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
+                    _rtnList = _dc.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pType, pRt.pMode, pRt.pCurrCode).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -3648,6 +3664,76 @@ namespace RollsMary.Data.Infos.Base {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("CallModifyBenefits", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetCapitalTran_FreezeSourceResult> GetCapitalTran_FreezeSource(GetCapitalTran_FreezeSourceRt pRt, ref string pMsg) {
+            List<GetCapitalTran_FreezeSourceResult> _rtn = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetCapitalTran_FreezeSource(pRt.pRowID, pRt.pRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCapitalTran_FreezeSource", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetAgentBenefitsLstResult> GetAgentBenefitsLst(GetAgentBenefitsLstRt pRt, ref string pMsg) {
+
+            List<DataContext.SUNERP.BaseContext.GetAgentBenefitsLstResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _rtnList = _dc.GetAgentBenefitsLst(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentBenefitsLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetBPlayTranDtl_BaseResult> GetBPlayTranDtl_Base(GetBPlayTranDtl_BaseRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtl_BaseResult> _rtn = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetBPlayTranDtl_Base(pRt.pBPlayTranRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBPlayTranDtl_Base", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetBlackListInfoByMatchKeyV2Result> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.BaseContext.GetBlackListInfoByMatchKeyV2Result> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetBlackListInfoByMatchKeyV2(JsonConvert.SerializeObject(pRt.pCheckLst), pRt.pCompNo, 'Y', ref strOut).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKeyV2", _ex);
                 throw new Exception(_ex.Message);
             }
         }

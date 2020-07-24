@@ -1,10 +1,10 @@
-﻿using RollsMary.Data.DataContext.MarkerContext;
+﻿using System.ServiceModel;
+using System.ServiceModel.Web;
+using RollsMary.Data.DataContext.MarkerContext;
 using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.Marker;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Marker;
-using System.ServiceModel;
-using System.ServiceModel.Web;
 
 namespace RollsMary.Wcf.Interfaces {
 
@@ -363,6 +363,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCreditApplicationList")]
+        GetCreditApplicationListRp GetCreditApplicationList(GetCreditApplicationListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCreditTranPresetByRowID")]
         GetCreditTranPresetByRowIDRp GetCreditTranPresetByRowID(GetByRowIdRt pRt);
 
@@ -370,6 +375,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCreditTranPreset")]
         SetCreditTranPresetRp SetCreditTranPreset(SetCreditTranPresetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCreditTranPresetAmtDateExtend")]
+        SetCreditTranPresetAmtDateExtendRp SetCreditTranPresetAmtDateExtend(SetCreditTranPresetAmtDateExtendRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -422,8 +432,8 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListInfoByMatchKey")]
-        GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListInfoByMatchKeyV2")]
+        GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
 
         #region "SUNERP"
         [OperationInspectorBehavior]

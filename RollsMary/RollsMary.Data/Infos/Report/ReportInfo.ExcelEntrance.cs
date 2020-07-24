@@ -1,4 +1,6 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Web;
+using GemBox.Spreadsheet;
 using RollsMary.Data.Infos.Report;
 using RollsMary.Data.Infos.Report.CounterReport;
 using RollsMary.Data.Infos.Report.MarketingReport;
@@ -7,8 +9,6 @@ using RollsMary.Data.Infos.Report.Rolling;
 using RollsMary.Data.Infos.Report.Store;
 using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
-using System;
-using System.Web;
 
 namespace RollsMary.Data.Infos {
 
@@ -435,6 +435,11 @@ namespace RollsMary.Data.Infos {
                     // _rtnArr = ExportRptGamingCommission(pIsReturnStream);
                     break;
 
+                //2020-04-23 Op#31884,J11及J12博彩佣金報表V2      --ok
+                case "RGAMINGCOMMISRPTV2":
+                    _rpt = new ExRptGamingCommissionReortV2(__valCollect);
+                    // _rtnArr = ExRptGamingCommissionReortV2(pIsReturnStream);
+                    break;
                 #endregion
 
                 #region 戶口留檯時間報表(RCUSTSTAYINFORPT)
@@ -754,6 +759,15 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 場面預約功能報表(RIOUPENASETTLERPT)
+                // 場面預約功能報表
+                case "RPITTRANREQUESTAPIRPT":
+                    _rpt = new ExRptPitTranRequestApi(__valCollect);
+                    //  _rtnArr = ExRptPitContact(pIsReturnStream);
+                    break;
+                #endregion
+
+
                 #region 埸面跟單人報表(RIOUPENASETTLERPT)
                 // 埸面跟單人報表
                 case "RPITTRANFOLLOWERRPT":
@@ -1002,6 +1016,10 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptSettleItemSet(__valCollect);
                     // _rtnArr = ExportAtRptSettleItemSet(pIsReturnStream);
                     break;
+                case "rSettleItemSetV2":
+                    _rpt = new ExRptSettleItemSetV2(__valCollect);
+                    // _rtnArr = ExportAtRptSettleItemSet(pIsReturnStream);
+                    break;
                 // 月結出糧總表            --ok
                 case "RSALARYSETTLELSTRPT":
                     _rpt = new ExRptSalarySettlementLst(__valCollect);
@@ -1155,7 +1173,11 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAccTypeUpDn(__valCollect);
                     // _rtnArr = ExportRptAccTypeUpDn(pIsReturnStream);
                     break;
-
+                //2019-12-25,OP#35293,尊華會將升級&維持身份報表 
+                case "RACCTYPEWILLUPDNRPT":
+                    _rpt = new ExRptAccTypeWillUpDn(__valCollect);
+                    // _rtnArr = ExportRptAccTypeUpDn(pIsReturnStream);
+                    break;
                 //2019-10-24 OP#34547 查詢-->大額名單報表 ->列印
                 case "RHIGHDEPOSITAGENTLSTRPT":
                     _rpt = new ExRptHighDepositAgent(__valCollect);
@@ -1502,6 +1524,14 @@ namespace RollsMary.Data.Infos {
 
                 #endregion
 
+                #region 會籍導入 Template
+                case "EXAGENTACCOUNTTYPEIMPORTDTL_Template":
+                    _rpt = new ExAgentAccountTypeImportDtl_Template(__valCollect);
+
+                    break;
+
+                #endregion
+
                 #region KPI 業績佣金設置 Template / KPI 職級佣金佔成設定 Template / KPI回M及開發目標設定
                 case "ExKPICommSet_Template": // KPI 業績佣金設置
                 case "ExKPIRoleCommSet_Template": // KPI 職級佣金佔成設定
@@ -1664,7 +1694,6 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-
                 #region 
                 case "POKERCOUNTERBAL":
                     _rpt = new ExRptRptPokerCounterBal(__valCollect);
@@ -1685,6 +1714,18 @@ namespace RollsMary.Data.Infos {
                 //2020-02-19 OP#36299 FEATURE 黑名單管理優化 黑名單報表
                 case "rBlackListReport":
                     _rpt = new ExRptBlackListReport(__valCollect);
+                    break;
+
+                // 2020-04-26 OP#35169,新增黑名單匯入功能 FEATURE
+                case "EXBLACKLISTIMPORTDTL_Template":
+                    _rpt = new ExBlackListImportDtl_Template(__valCollect);
+
+                    break;
+                #endregion
+
+                #region MD戶口復甦報表
+                case "MDAGENTLOSSRECOVER":
+                    _rpt = new ExRptMDAgentLossRecover(__valCollect);
                     break;
                 #endregion
 

@@ -6,6 +6,7 @@ using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -615,8 +616,7 @@ namespace CRM.Booking.ViewModel {
 
 
             if (BookingLeadingResult.wTravelAgencyRid > 0) {
-                var _supplierlst = CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(true);
-                SelectedSupplier = _supplierlst.FirstOrDefault(x => x.Key == BookingLeadingResult.wTravelAgencyRid.ToString());
+                SelectedSupplier = this.SupplierLst?.FirstOrDefault(x => x.Key == BookingLeadingResult.wTravelAgencyRid.ToString());
             }
 
             // SMS keep status for checking
@@ -918,7 +918,7 @@ namespace CRM.Booking.ViewModel {
                         () => _languageLst = Utils.GetLookupList("SPEAK_LANG"),
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                         () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(false));
+                        () => _supplierLst = TravelAgencyList.GetLeadingTravelAgencyLst());
                 });
 
                 RegionLst = _regionLst;
@@ -1704,8 +1704,8 @@ namespace CRM.Booking.ViewModel {
                 IsUpdatingText = !IsUpdatingText;
                 SelectedRegion = RegionLst.FirstOrDefault(x => x.Key == BookingLeadingResult.wRegion);
             }
-            if (!string.IsNullOrEmpty(BookingLeadingResult.wTravelAgencyRid.ToString()) && SupplierLst?.Count > 0) {
-                SelectedSupplier = SupplierLst.FirstOrDefault(x => x.Key == BookingLeadingResult.wTravelAgencyRid.ToString());
+            if (!string.IsNullOrEmpty(BookingLeadingResult.wTravelAgencyRid.ToString())) {
+                SelectedSupplier = this.SupplierLst?.FirstOrDefault(x => x.Key == BookingLeadingResult.wTravelAgencyRid.ToString());
             }
             UcDebitDateVM.UcUpdatedbyVM.wUpdByCName = BookingLeadingResult.wUpdByCName;
             UcDebitDateVM.UcUpdatedbyVM.wUpdDt = BookingLeadingResult.wUpdDt;

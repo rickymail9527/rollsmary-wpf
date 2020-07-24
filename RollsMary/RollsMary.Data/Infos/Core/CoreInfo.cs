@@ -1095,6 +1095,22 @@ namespace RollsMary.Data.Infos.Core {
             return _rtn;
         }
 
+        public DataContext.SUNERP.CoreContext.GetUnCompletedApprovedAgentApplicationCountResult GetUnCompletedApprovedAgentApplicationCount(GetUnCompletedApprovedAgentApplicationCountRt pRt, ref string pMsg) {
+            DataContext.SUNERP.CoreContext.GetUnCompletedApprovedAgentApplicationCountResult _rtn;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetUnCompletedApprovedAgentApplicationCount(pRt.pDeptCode).FirstOrDefault();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetUnCompletedApprovedCreditApplicationCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
         public List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult> GetPitRequestCount(GetPitRequestCountRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult> _rtn = new List<DataContext.SUNERP.CoreContext.GetPitRequestCountResult>();
             try {
@@ -1110,6 +1126,7 @@ namespace RollsMary.Data.Infos.Core {
             }
             return _rtn;
         }
+
         public List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> GetTelebetTranFundInRequestCount(GetTelebetTranFundInRequestCountRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> _rtnList = null;
             try {
@@ -1231,6 +1248,71 @@ namespace RollsMary.Data.Infos.Core {
                 return _rtnList;
             } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetCashTransferRefundCountResult GetCashTransferRefundCount(GetCashTransferRefundCountRt pRt, ref string pMsg) {
+            GetCashTransferRefundCountResult _rtn;
+            try {
+                using (CRMDataContext _dc = new CRMDataContext(__connectionStringCRM)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetCashTransferRefundCount(string.Join("|", pRt.pStatusKeys)).FirstOrDefault();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCashTransferRefundCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<GetAgentCNameResult> GetAgentCName(GetAgentCNameRt pRt, ref string pMsg) {
+            List<GetAgentCNameResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _rtnList = _dc.GetAgentCName(pRt.pAgentCode, pRt.pAgentCName, ref pMsg).ToList();
+                }
+                if (string.IsNullOrEmpty(pMsg)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<SetQRCodeInfoResult> SetQRCodeInfo(SetQRCodeInfoRt pRt, ref string pMsg) {
+            List<SetQRCodeInfoResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _rtnList = _dc.SetQRCodeInfo(pRt.pAgentCode, pRt.pAgentCName, pRt.pQRCodeStr, ref pMsg).ToList();
+                }
+                if (string.IsNullOrEmpty(pMsg)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetPitRequestAction_QRCode(SetQRCodeRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(SUNERPConnectionString)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<Share.Models.SUNAppQRCodeDataModel>(pRt.pRequestList).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetPitRequestAction_QRCode(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetPitRequestAction_QRCode", _ex);
                 throw new Exception(_ex.Message);
             }
         }

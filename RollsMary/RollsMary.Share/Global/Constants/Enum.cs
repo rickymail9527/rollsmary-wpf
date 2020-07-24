@@ -1087,6 +1087,11 @@ namespace RollsMary.Share.Global.Constants {
         /// COPY action
         /// </summary>
         COPY = 1 << 16,
+
+        /// <summary>
+        /// NOTIFICATION action
+        /// </summary>
+        NOTIFICATION = 1 << 17,
     }
 
     public enum RoleFunctionActionType {

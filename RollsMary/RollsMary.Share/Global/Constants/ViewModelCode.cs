@@ -13,12 +13,14 @@
         public const string POPUPCENTROIDPERSONCHECK = "POPUPCENTROIDPERSONCHECK";
         public const string POPUPADDRESS = "POPUPADDRESS";
         public const string POPUPNAMECARD = "POPUPNAMECARD";
+        public const string POPUPAGENTACCOUNTTYPECONFIRMPREVIEW = "POPUPAGENTACCOUNTTYPECONFIRMPREVIEW";
 
         public const string IVR = "IVR";
         public const string IVRACTIONVERIFYREQUEST = "IVRACTIONVERIFYREQUEST";
         public const string IVRDIRECTCALL = "IVRDIRECTCALL";
         public const string IVRSTATUS = "IVRSTATUS";
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
+        public const string POPUPMESSAGECONFIRMCASHOUT = "POPUPMESSAGECONFIRMCASHOUT";
         public const string TRANSFERALLTRAN = "TRANSFERALLTRAN";
         public const string SEARCHPANELCONFIG = "SEARCHPANELCONFIG";
         public const string SUNERP_SEARCHPANELCONFIG = "SUNERP_SEARCHPANELCONFIG";
@@ -56,6 +58,8 @@
         public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
         public const string POPUPIOUREJECT = "POPUPIOUREJECT";
         public const string POPUPMODIFYBENEFITS = "POPUPMODIFYBENEFITS";
+        public const string AGENTLOGCHANGEDTL = "AGENTLOGCHANGEDTL";
+        public const string POPUPAGENTACCTYPEIMPORTPREVIEW = "POPUPAGENTACCTYPEIMPORTPREVIEW";
 
         //Place
         public const string PLACE = "PLACE";
@@ -77,14 +81,14 @@
         public const string PLACEV2MEETUP = "PLACEV2MEETUP";
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
         public const string SUNERP_PIT = "SUNERP_PIT";
+        public const string SUNERP_PITINFOMANAGEMENT = "SUNERP_PITINFOMANAGEMENT";
+        
         public const string CEFPITREGISTER = "CefPitRegister";
         public const string CEFTABLEFOLLOWMANAGEMENT = "CefTableFollowManagement";
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";
         public const string EDITROUTEMACHINEBETTING = "EDITROUTEMACHINEBETTING";
         public const string EDITROUTEMACHINEBETTINGDTL = "EDITROUTEMACHINEBETTINGDTL";
         public const string POPUPGROUPCONTACT = "POPUPGROUPCONTACT";
-        public const string SUNERP_CEFCREDITCONTRLV4 = "SUNERP_CEFCREDITCONTRLV4";
-        public const string SUNERP_CEFCREDITTEAM = "SUNERP_CEFCREDITTEAM";
         public const string AGENTCONTACTLST = "AGENTCONTACTLST";
         public const string AGENTCONTACTDTL = "AGENTCONTACTDTL";
         public const string AGENTLST = "AGENTLST";
@@ -101,6 +105,9 @@
         public const string GROUPMARKERSET = "GROUPMARKERSET";
         public const string BLACKLISTLST = "BLACKLISTLST";
         public const string BLACKLISTDTL = "BLACKLISTDTL";
+        public const string BLACKLISTIMPORTDTL = "BLACKLISTIMPORTDTL";
+        public const string BLACKLISTIMPORTLST = "BLACKLISTIMPORTLST";
+        public const string POPUPBLACKLISTIMPORTPREVIEW = "POPUPBLACKLISTIMPORTPREVIEW";
         //public const string AGENTROVEDTL = "AGENTROVEDTL";
         //public const string AGENTROVELST = "AGENTROVELST";
         //public const string AGENTROVETRANLST = "AGENTROVETRANLST";
@@ -288,8 +295,10 @@
         public const string COMPLAINTNOTIFICATIONSETTING = "COMPLAINTNOTIFICATIONSETTING";
         public const string INACTIVEAGENTLST = "INACTIVEAGENTWHITELISTLST";
         public const string INACTIVEAGENTDTL = "INACTIVEAGENTWHITELISTDTL";
+        public const string EDITABLELOOKUPITEM = "EDITABLELOOKUPITEM";
 
-
+        public const string SUNERP_PREFERENCESETTING = "SUNERP_PREFERENCESETTING";
+        public const string SUNERP_PREFERENCECHANGELOG = "SUNERP_PREFERENCECHANGELOG";
         //User Control
         public const string USRDTL = "USRDTL";
 
@@ -369,6 +378,8 @@
         public const string LYNCSONCREDITRPTDTL = "LYNCSONCREDITRPTDTL";
         public const string CREDITCONTROLV3FOLLOWERMANAGEMENT = "CREDITCONTROLV3FOLLOWERMANAGEMENT";
         public const string AGENTPROFILE_CREDITCONTROL = "AGENTPROFILE_CREDITCONTROL";
+
+        public const string SUNERP_CREDITIOUEXCLUDE = "SUNERP_CREDITIOUEXCLUDE";
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
@@ -531,6 +542,7 @@
         public const string IOUWARNLST = "IOUWARNLST";
         public const string IOUWARNLST_Y = "IOUWARNLST_Y";
         public const string IOUWARNLST_F = "IOUWARNLST_F";
+        public const string IOUWARNLST_CH = "IOUWARNLST_CH";
         public const string ROLLINGDAILY = "ROLLINGDAILY";
         public const string MDSHIFTUSERLST = "MDSHIFTUSERLST";
         public const string CUSTOMERTELBLST = "CUSTOMERTELBLST";
@@ -561,6 +573,7 @@
         public const string LIMOBOOKING = "LIMOBOOKING";
         public const string MDDASHBOARD = "MDDASHBOARD";
         public const string COMPLAINTREQUESTSUMMARY = "COMPLAINTREQUESTSUMMARY";
+        public const string SUNERP_CUSTOMERMANAGEMENT = "SUNERP_CUSTOMERMANAGEMENT"; 
 
         //Enquiry
         public const string TRANLOGENQUIRY = "TRANLOGENQUIRY";
@@ -574,6 +587,7 @@
         public const string APIAUTHTRANENQUIRY = "APIAUTHTRANENQUIRY";
         //Settlement
         public const string SETTLEITEMSETLST = "SETTLEITEMSETLST";
+        public const string SUNERP_SETTLEITEMSETLSTV2 = "SUNERP_SETTLEITEMSETLSTV2";
         public const string SETTLEITEMSETDTL = "SETTLEITEMSETDTL";
         public const string SETTLEITEMDRINKSETLST = "SETTLEITEMDRINKSETLST";
         public const string SETTLEITEMDRINKSETDTL = "SETTLEITEMDRINKSETDTL";
@@ -931,6 +945,7 @@
         public const string LEADINGSERVICELST = "LEADINGSERVICELST";
         public const string CASHTRANSFERLST = "CASHTRANSFERLST";
         public const string CASHTRANSFERDTL = "CASHTRANSFERDTL";
+        public const string CASHTRANSFERREFUNDLST = "CASHTRANSFERREFUNDLST";
 
         public const string TEAMMEMBERBYUSRLST = "TEAMMEMBERBYUSRLST";
         public const string TEAMMEMBERBYUSRDTL = "TEAMMEMBERBYUSRDTL";
@@ -1077,6 +1092,7 @@
         public const string UCMDCHARTDINING = "UCMDCHARTDINING";
         public const string UCMDCHARTRETURNMCOMM = "UCMDCHARTRETURNMCOMM";
         public const string UCMDCHARTAPPOINTDINNER = "UCMDCHARTAPPOINTDINNER";
+        public const string SUNERP_MDAGENTTYPEAPPROVE = "SUNERP_MDAGENTTYPEAPPROVE";
 
         //客戶組別分析
         public const string TEAMANALYSIS = "TEAMANALYSIS";
@@ -1136,6 +1152,7 @@
         public const string MDPERIODFOLLOW = "MDPERIODFOLLOW";
         public const string POPUPMDAGENTCOMPINFO = "POPUPMDAGENTCOMPINFO";
         public const string POPUPMDAGENTOTHERINFO = "POPUPMDAGENTOTHERINFO";
+        public const string SUNERP_PREFERENCEPROFILE = "SUNERP_PREFERENCEPROFILE";
 
 
         //VIP
@@ -1353,5 +1370,13 @@
         //SUNERP Program
         public const string SUNERP_PROGRAMMANAGEMENT = "SUNERP_PROGRAMMANAGEMENT";
         public const string SUNERP_PROGRAMSETTING = "SUNERP_PROGRAMSETTING";
+
+        public const string SUNERP_FOODCATEGORYSETTING = "SUNERP_FOODCATEGORYSETTING";
+
+
+        public const string SUNERP_CEFCREDITCONTRLV4 = "SUNERP_CEFCREDITCONTRLV4";
+        public const string SUNERP_CEFCREDITTEAM = "SUNERP_CEFCREDITTEAM";
+        public const string SUNERP_CREDITASSETSMANAGEMENT = "SUNERP_CREDITASSETSMANAGEMENT";
+        public const string SUNERP_CASHLOANCONTROL = "SUNERP_CASHLOANCONTROL";
     }
 }

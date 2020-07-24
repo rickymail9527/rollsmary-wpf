@@ -48,13 +48,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             string _image = string.Empty;
             try {
                 if (_rt == null) {
-                    _rtn.wSuccess = true;
-                    _rtn.wMsg += "Record Not Found";
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
                     _isValid = false;
 
                 } else if (_rt != null && _rt.Lst.Count == 0) {
-                    _rtn.wSuccess = true;
-                    _rtn.wMsg += "Record Not Found";
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
                     _isValid = false;
                 }
                 if (_isValid) {
@@ -86,44 +86,46 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _pJson = JsonConvert.SerializeObject(_BlackListListData);
                     List<SUN_SetBlackListResult> _resultLst = _dc_sun_sunerp.SUN_SetBlackList(_pBaseJson, _pJson, 10, 'Y', ref __errCode, ref __errMsg).ToList();
                     //保存圖片
-                    if (_resultLst.Any() && _resultLst.Count > 0) {
-                        foreach (var item in _resultLst) {
-                            _docName = _rt.Lst.Where(s => s.RefRID == item.RefRID).FirstOrDefault().BlackListName;
-                            _image = _rt.Lst.Where(s => s.RefRID == item.RefRID).FirstOrDefault().ImageData;
-                            if (!string.IsNullOrEmpty(_image)) {
-                                GetDocumentResult docResult = new GetDocumentResult() {
-                                    RowID = 0,
-                                    wStatus = 'A',
-                                    wUpdDt = DateTime.UtcNow.AddHours(8),
-                                    wUpdBy = 0,
-                                    wType = "PHOTO",
-                                    wRefTable = "BlackList",
-                                    wRefRID = Convert.ToInt64(item.RowID),
-                                    wDocName = _docName,
-                                    wDocExt = "jpg",
-                                    wSizeType = 'O',
-                                    wCategory = "",
-                                    wDesc = "",
-                                    wCompNo = 10,
-                                    wCageCodeIn = "1000000001"
-                                };
+                    if (__errCode == 0) { //Save 黑名單成功， 才Save圖片
+                        if (_resultLst.Any() && _resultLst.Count > 0) {
+                            foreach (var item in _resultLst) {
+                                _docName = _rt.Lst.Where(s => s.RefRID == item.RefRID).FirstOrDefault().BlackListName;
+                                _image = _rt.Lst.Where(s => s.RefRID == item.RefRID).FirstOrDefault().ImageData;
+                                if (!string.IsNullOrEmpty(_image)) {
+                                    GetDocumentResult docResult = new GetDocumentResult() {
+                                        RowID = 0,
+                                        wStatus = 'A',
+                                        wUpdDt = DateTime.UtcNow.AddHours(8),
+                                        wUpdBy = 0,
+                                        wType = "PHOTO",
+                                        wRefTable = "BlackList",
+                                        wRefRID = Convert.ToInt64(item.RowID),
+                                        wDocName = _docName,
+                                        wDocExt = "jpg",
+                                        wSizeType = 'O',
+                                        wCategory = "",
+                                        wDesc = "",
+                                        wCompNo = 10,
+                                        wCageCodeIn = "1000000001"
+                                    };
 
-                                SetDocumentRt pSetDocumentRt = new SetDocumentRt() {
-                                    pByteFile = Convert.FromBase64String(_image),
-                                    bActionType = 'I'
-                                };
+                                    SetDocumentRt pSetDocumentRt = new SetDocumentRt() {
+                                        pByteFile = Convert.FromBase64String(_image),
+                                        bActionType = 'I'
+                                    };
 
-                                pSetDocumentRt.pDocumentModel = new List<GetDocumentResult>();
-                                pSetDocumentRt.pDocumentModel.Add(docResult);
+                                    pSetDocumentRt.pDocumentModel = new List<GetDocumentResult>();
+                                    pSetDocumentRt.pDocumentModel.Add(docResult);
 
-                                var _guid = string.IsNullOrEmpty(pSetDocumentRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ? Share.Global.Func.GenGuid("DOC") : pSetDocumentRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
-                                pSetDocumentRt.pDocumentModel.ForEach(m => m.wGuid = _guid);
+                                    var _guid = string.IsNullOrEmpty(pSetDocumentRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault()) ? Share.Global.Func.GenGuid("DOC") : pSetDocumentRt.pDocumentModel.Select(s => s.wGuid).FirstOrDefault();
+                                    pSetDocumentRt.pDocumentModel.ForEach(m => m.wGuid = _guid);
 
-                                XElement pXML = null;
-                                string _pXMLStr = Transform.ToXML<GetDocumentResult>(pSetDocumentRt.pDocumentModel).InnerXml;
+                                    XElement pXML = null;
+                                    string _pXMLStr = Transform.ToXML<GetDocumentResult>(pSetDocumentRt.pDocumentModel).InnerXml;
 
-                                pXML = XElement.Parse(_pXMLStr);
-                                List<SetDocumentWithThumbnailResult> _rtnLst = _dc_sun_sunerp.SetDocumentWithThumbnail(pXML, pSetDocumentRt.bActionType, 10, pSetDocumentRt.pByteFile, Utils.ResampleJPG(pSetDocumentRt.pByteFile, 750), Utils.ResampleJPG(pSetDocumentRt.pByteFile, 75), 'N', pSetDocumentRt.bNonceToken, ref __errCode, ref __errMsg).ToList();
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    List<SetDocumentWithThumbnailResult> _rtnLst = _dc_sun_sunerp.SetDocumentWithThumbnail(pXML, pSetDocumentRt.bActionType, 10, pSetDocumentRt.pByteFile, Utils.ResampleJPG(pSetDocumentRt.pByteFile, 750), Utils.ResampleJPG(pSetDocumentRt.pByteFile, 75), 'N', pSetDocumentRt.bNonceToken, ref __errCode, ref __errMsg).ToList();
+                                }
                             }
                         }
                     }

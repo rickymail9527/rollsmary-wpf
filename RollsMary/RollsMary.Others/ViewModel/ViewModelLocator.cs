@@ -190,7 +190,7 @@ namespace RollsMary.Others.ViewModel {
         }
 
         public static ApprovalCefViewModel ApprovalCef(string pKey) {
-            string _key = Func.Get_RealKey<ApprovalCefViewModel>(pKey);
+            string _key = Func.Get_OrgTypeKey(typeof(ApprovalCefViewModel));
             ApprovalCefViewModel _vm = ServiceLocator.Current.GetInstance<ApprovalCefViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
@@ -224,7 +224,7 @@ namespace RollsMary.Others.ViewModel {
             SimpleIoc.Default.Unregister<TargetRollingLstViewModel>();
             SimpleIoc.Default.Unregister<TargetRollingDtlViewModel>();
             SimpleIoc.Default.Unregister<RemittanceCefViewModel>();
-            SimpleIoc.Default.Unregister<ApprovalCefViewModel>();
+            //SimpleIoc.Default.Unregister<ApprovalCefViewModel>();
             SimpleIoc.Default.Unregister<RemittanceTranExchangeViewModel>();
             SimpleIoc.Default.Unregister<Popup.RemittanceExchangeCancelViewModel>();
 

@@ -2420,7 +2420,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollingCenterLst(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pStartDate, pRt.pEndDate, pRt.pRefNo, pRt.pStatus, pRt.pShowOutStanding, pRt.pPageSize, pRt.pPageNum, pRt.pCurrCode, pRt.pRefTranNo, pRt.bSort).ToList();
+                    _rtnList = _dc.GetRollingCenterLst(pRt.pAgentCodeIn, pRt.pLocation, pRt.pCompNo, pRt.pStartDate, pRt.pEndDate, pRt.pRefNo, pRt.pStatus, pRt.pShowOutStanding, pRt.pPageSize, pRt.pPageNum, pRt.pCurrCode, pRt.pRefTranNo, pRt.bSort).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }
@@ -2736,7 +2736,7 @@ namespace RollsMary.Data.Infos.Rolling {
             List<GetPitRequestListResult> _rtnList = null;
             try {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetPitRequestList(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo).ToList();
+                    _rtnList = _dc.GetPitRequestList(pRt.pCompNo, pRt.pCageCodeIn, pRt.pAgentCodeIn, pRt.pTicketNumber, pRt.pStartDT, pRt.pEndDT, pRt.pRecStatus, pRt.pReferNo, pRt.pSourceType).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2762,11 +2762,33 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<GetPitRequestTransferAllTranResult> GetPitRequestTransferAllTran(GetPitRequestTransferAllTranRt pRt, ref string pMsg) {
+            List<GetPitRequestTransferAllTranResult> _rtnList = null;
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtnList = _dc.GetPitRequestTransferAllTran(pRt.pPitTranRequestRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public string SetPitRequestCageAction(SetPitRequestCageActionRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.SetPitRequestCageAction(pRt.pCompNo, pRt.pRequestRID, pRt.pResponseRemark, pRt.pAction, pRt.pSettleUUID, pRt.pUpdBy, 0, ref pErrCode, ref pMsg);
+
+                    XElement pFollowUpTogetherRID = null;
+                    if (pRt.pFollowUpTogetherRidXML != null) {
+                        string _pXMLStr = Transform.ToXML<SetPitRequestCageActionResult>(pRt.pFollowUpTogetherRidXML).InnerXml;
+                        pFollowUpTogetherRID = XElement.Parse(_pXMLStr);
+                    }
+
+                    _dc.SetPitRequestCageAction(pRt.pCompNo, pRt.pRequestRID, pFollowUpTogetherRID, pRt.pResponseRemark, pRt.pAction, pRt.pSettleUUID, pRt.pUpdBy, pRt.IsRemark, 0, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -3157,13 +3179,14 @@ namespace RollsMary.Data.Infos.Rolling {
         }
 
         //2020-02-19 戶口名稱中有戶口黑名單時需要彈出提示
-        public List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyResult> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyResult> _rtn = null;
+        public List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyV2Result> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.RollingContext.GetBlackListInfoByMatchKeyV2Result> _rtn = null;
 
             try {
                 using (DataContext.SUNERP.RollingContext.RollingDataContext _dc = new DataContext.SUNERP.RollingContext.RollingDataContext(SUNERPRptConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetBlackListInfoByMatchKey(pRt.pCompNo, pRt.pLogType, pRt.pAgentCodeIn, pRt.pCustFromDB, pRt.pCustomerRID, pRt.pCustName, pRt.pCustIDNo, pRt.pCustBirthDate).ToList();
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetBlackListInfoByMatchKeyV2(JsonConvert.SerializeObject(pRt.pCheckLst), pRt.pCompNo, 'Y', ref strOut).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;

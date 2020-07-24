@@ -1,10 +1,9 @@
-﻿using Newtonsoft.Json;
+﻿using System.Web.Script.Serialization;
+using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
-using RollsMary.Others.Model;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Web.Script.Serialization;
 
 namespace RollsMary.Others.Helper {
     public class MaryToReactFunction {
@@ -76,19 +75,20 @@ namespace RollsMary.Others.Helper {
 
         }
 
-        public void CallCreditPreset(string agentCodeIn, string currCode, string refRID) {
+        public void CallCreditPreset(string agentCodeIn, string currCode, string refRID, string creditType) {
             __callbackVM.CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlPresetView", "CreditDtlPresetView", new ModelBase {
                 bAgentCodeIn = agentCodeIn,
                 bRowID = 0,
                 bActionType = ActionType.INSERT,
                 bCurrCode = currCode,
-                bRefNo = refRID
+                bRefNo = refRID,
+                bMsg = creditType
             }, true, ActionType.INSERT, true, true);
 
         }
 
-        public void CallCredit(string agentCodeIn, string currCode, string refRID) {
-            __callbackVM.CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", ViewModelCode.CREDITDTL, new ModelBase() { bAgentCodeIn = agentCodeIn, bFunctionCd = ViewModelCode.CREDITDTL, bCurrCode = currCode, bRefNo = refRID }, ActionType.EDIT);
+        public void CallCredit(string agentCodeIn, string currCode, string refRID, string subRecType, dynamic mainType, string actionCode) {
+            __callbackVM.CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", ViewModelCode.CREDITDTL, new ModelBase() { bAgentCodeIn = agentCodeIn, bFunctionCd = ViewModelCode.SUNERP_APPROVAL, bCurrCode = currCode, bRefNo = refRID, bMsg = subRecType, bType = actionCode, bCreditMainType = mainType }, ActionType.EDIT);
         }
     }
 }

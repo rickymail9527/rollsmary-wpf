@@ -6,6 +6,7 @@ using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
 using CRM.Booking.ViewModel.UserControls;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.Model;
 using CRM.Share.ShareService;
 using CRM.Share.View;
@@ -625,13 +626,11 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (!string.IsNullOrWhiteSpace(VisaCollectionResult.wTicCollPoint)) {
-                var _lst = CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetVisaTicketCollectionPointLst(true);
-                SelectedCollPoint = _lst.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
+                SelectedCollPoint = this.CollectionPointLst?.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
             }
 
             if (BookingVisaResult.wTravelAgencyRid > 0) {
-                var _lst = CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(true);
-                SelectedSupplier = _lst.FirstOrDefault(item => item.Key == BookingVisaResult.wTravelAgencyRid.ToString());
+                SelectedSupplier = this.SupplierLst?.FirstOrDefault(item => item.Key == BookingVisaResult.wTravelAgencyRid.ToString());
             }
 
             //SMS
@@ -962,8 +961,8 @@ namespace CRM.Booking.ViewModel {
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE"),
                         () => _placeOfIssueLst = Utils.GetLookupList("ID_ISSUE_PLACE"),
                         () => _giftReasonLst = Utils.GetLookupList("GIFT_REASON"),
-                        () => _supplierLst = this.LoadSupplier(),
-                        () => _collectionPointList = this.LoadTicketCollectionPoint());
+                        () => _supplierLst = TravelAgencyList.GetVisaTravelAgencyLst(),
+                        () => _collectionPointList = TicketCollectionPointList.GetVisaTicketCollectionPointLst());
                 });
 
                 PaymentMethodLst = new ObservableCollection<Option>(_paymentMethodLst.Foreach(item => item.IsEnabled = item.Key != "PR"));
@@ -974,14 +973,6 @@ namespace CRM.Booking.ViewModel {
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, e.Message);
             }
-        }
-
-        private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(false);
-        }
-
-        private ObservableCollection<Option> LoadTicketCollectionPoint() {
-            return CRM.Share.Global.OptionLst.TicketCollectionPointLst.GetVisaTicketCollectionPointLst(false);
         }
 
         private void LoadProgramAgentLst() {
@@ -1260,8 +1251,9 @@ namespace CRM.Booking.ViewModel {
             if (_rp?.wLst?.Length > 0) {
                 VisaCollectionResult = _rp.wLst.First();
 
-                if (!string.IsNullOrWhiteSpace(VisaCollectionResult.wTicCollPoint))
-                    SelectedCollPoint = CollectionPointLst?.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
+                if (!string.IsNullOrWhiteSpace(VisaCollectionResult.wTicCollPoint)) {
+                    SelectedCollPoint = this.CollectionPointLst?.FirstOrDefault(item => item.Key == VisaCollectionResult.wTicCollPoint);
+                }
 
                 VisaCollectionResult.wCollDate = VisaCollectionResult.wCollDateTime.TryParse<DateTime>(VisaCollectionResult.wCollDate.GetValueOrDefault());
 
@@ -2110,8 +2102,10 @@ namespace CRM.Booking.ViewModel {
             Quantity = BookingVisaResult.wQuantity;
             ReceiptNo = BookingVisaResult.wReceiptNo;
 
-            if (BookingVisaResult.wTravelAgencyRid > 0 && SupplierLst?.Count > 0)
-                SelectedSupplier = SupplierLst.FirstOrDefault(x => x.Key == BookingVisaResult.wTravelAgencyRid.ToString());
+            if (BookingVisaResult.wTravelAgencyRid > 0) {
+                SelectedSupplier = this.SupplierLst?.FirstOrDefault(item => item.Key == BookingVisaResult.wTravelAgencyRid.ToString());
+            }
+
 
             if (!string.IsNullOrWhiteSpace(BookingVisaResult.wPlaceOfIssue) && PlaceOfIssueLst?.Count > 0)
                 SelectedPlaceOfIssue = PlaceOfIssueLst.FirstOrDefault(x => x.Key == BookingVisaResult.wPlaceOfIssue);

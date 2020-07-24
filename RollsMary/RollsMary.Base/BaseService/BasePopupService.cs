@@ -5,6 +5,7 @@ using RollsMary.Base.Model.Messages;
 using RollsMary.Base.View.Popup;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -13,7 +14,9 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Threading;
 
 namespace RollsMary.Base.ViewModel {
@@ -585,6 +588,61 @@ namespace RollsMary.Base.ViewModel {
                 IsPopupFullScreen = true,
                 pParam = new ModelBase() { bAgentCodeIn = pAgentCodeIn }
             });
+        }
+
+
+        private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
+        public async void CreatePopCapital_FreezeSource(long pIOURid, string pRefNo) {
+            GetCapitalTran_FreezeSourceRp _u = await _repository.GetCapitalTran_FreezeSourceAsync(new GetCapitalTran_FreezeSourceRt() {
+                pRowID = pIOURid,
+                pRefNo = pRefNo
+            });
+
+            if (_u.msg == "OK") {
+                if (_u.wRecordCount > 0) {
+
+                    GridViewColumn _Col_wAgentCodeIn_Display = new GridViewColumn { Header = Lang.global_txtAgent, CellTemplate = Application.Current.FindResource("Template_AgentCodeIn_Display") as DataTemplate };
+                    GridViewColumn _Col_wCompCName = new GridViewColumn { Header = Lang.wComp, DisplayMemberBinding = new Binding("wCompCName") };
+                    GridViewColumn _Col_wCurDateTime = new GridViewColumn { Header = Lang.wCurDateTime, DisplayMemberBinding = new Binding("wCurDateTime") { StringFormat = ConstantString.STR_DATETIME } };
+                    GridViewColumn _Col_wCName = new GridViewColumn { Header = Lang.txtAgentName, DisplayMemberBinding = new Binding("wCName") };
+                    GridViewColumn _Col_wRefNo_Text = new GridViewColumn { Header = Lang.wRefNo, DisplayMemberBinding = new Binding("wRefNo") };
+
+                    GridViewColumn _Col_wLocation = new GridViewColumn { Header = Lang.MD_txtWithDraw + Lang.txtLocation, DisplayMemberBinding = new Binding("wLocation") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.LocationLst.Options } };
+
+                    GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtIOUFreeze + Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+                    GridViewColumn _Col_wCurrCode_Org = new GridViewColumn { Header = Lang.MD_txtWithDraw + Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode_Org") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+
+                    GridViewColumn _Col_wAmount = new GridViewColumn { Header = Lang.wAmount, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+                    GridViewColumn _Col_wAmount_Org = new GridViewColumn { Header = Lang.wAmount, DisplayMemberBinding = new Binding("wAmount_Org") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+
+                    GridViewColumn _Col_wRemark = new GridViewColumn { Header = Lang.wRemark, CellTemplate = Application.Current.FindResource("Template_Remark") as DataTemplate };
+                    GridViewColumn _Col_wSysRemark = new GridViewColumn { Header = Lang.wSysRemark, CellTemplate = Application.Current.FindResource("Template_SysRemark") as DataTemplate };
+
+                    var _GridView = new GridView();
+
+                    _GridView.Columns.Add(_Col_wCompCName);
+                    _GridView.Columns.Add(_Col_wCurDateTime);
+                    _GridView.Columns.Add(_Col_wAgentCodeIn_Display);
+                    _GridView.Columns.Add(_Col_wCName);
+                    _GridView.Columns.Add(_Col_wRefNo_Text);
+                    _GridView.Columns.Add(_Col_wCurrCode_Org);
+                    _GridView.Columns.Add(_Col_wLocation);
+                    _GridView.Columns.Add(_Col_wAmount_Org);
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    _GridView.Columns.Add(_Col_wAmount);
+                    _GridView.Columns.Add(_Col_wRemark);
+                    _GridView.Columns.Add(_Col_wSysRemark);
+
+
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>(_u.wLst),
+                        pDataSet_Summary = new List<PopupList_Summary>() { },
+                        pTitle = Lang.txtDetailInfo
+                    });
+                }
+            }
+
         }
 
         #endregion Special Popup

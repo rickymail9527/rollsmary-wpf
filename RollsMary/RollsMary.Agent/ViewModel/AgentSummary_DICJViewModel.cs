@@ -1611,7 +1611,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (value != null && __DocExt.Contains((value.wDocExt ?? ""))) {
                     var _image = new BitmapImage();
                     try {
-                        using (var _ms = new MemoryStream(value.wFileData.Bytes)) {
+                        using (var _ms = new MemoryStream(value.wFileData.ToArray())) {
                             _image.BeginInit();
                             _image.CacheOption = BitmapCacheOption.OnLoad; // here
                             _image.StreamSource = _ms;
@@ -3854,7 +3854,7 @@ namespace RollsMary.Agent.ViewModel {
                 wDocumentRid = doc.wDocumentRid,
                 wFileName = doc.wDocName,
                 wFileExt = doc.wDocExt,
-                wByteFile = doc.wFileData.Bytes,
+                wByteFile = doc.wFileData.ToArray(),
                 pShowType = OrgRelatedFileTypeList,
                 bActionType = ActionType.EDIT
             }, ViewModelCode.POPUPCRMUPLOADFILE);
@@ -3917,7 +3917,7 @@ namespace RollsMary.Agent.ViewModel {
         }
         private void DownLoadAgentDoc(object bData) {
             var obj = bData as GetDocumentByRefRidResult;
-            if (obj != null && obj.wFileData != null && obj.wFileData.Bytes.Length > 0) {
+            if (obj != null && obj.wFileData != null && obj.wFileData.ToArray().Length > 0) {
                 var dialog = new SaveFileDialog {
                     FileName = obj.wDocName,
                     DefaultExt = "." + obj.wDocExt,
@@ -3930,14 +3930,14 @@ namespace RollsMary.Agent.ViewModel {
                         var _imgExtLst = new List<string> { "jpg", "jpeg", "gif", "png" };
 
                         if (_imgExtLst.Contains(Convert.ToString(obj.wDocExt).ToLower())) {
-                            BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.Bytes);
+                            BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.ToArray());
 
                             _ms = new MemoryStream();
                             JpegBitmapEncoder encoder = new JpegBitmapEncoder();
                             encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId, null)));
                             encoder.Save(_ms);
                         } else {
-                            _ms = new MemoryStream(obj.wFileData.Bytes);
+                            _ms = new MemoryStream(obj.wFileData.ToArray());
 
                         }
 
@@ -3957,7 +3957,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private void DownLoadAgentRelatedDoc(object bData) {
             var obj = bData as GetAgentContractLstResult;
-            if (obj != null && obj.wFileData != null && obj.wFileData.Bytes.Length > 0) {
+            if (obj != null && obj.wFileData != null && obj.wFileData.ToArray().Length > 0) {
                 var dialog = new SaveFileDialog {
                     FileName = obj.wDocName,
                     DefaultExt = "." + obj.wDocExt,
@@ -3970,14 +3970,14 @@ namespace RollsMary.Agent.ViewModel {
                         var _imgExtLst = new List<string> { "jpg", "jpeg", "gif", "png" };
 
                         if (_imgExtLst.Contains(obj.wDocExt.ToLower())) {
-                            BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.Bytes);
+                            BitmapSource bitmap = (BitmapSource)new ImageSourceConverter().ConvertFrom(obj.wFileData.ToArray());
 
                             _ms = new MemoryStream();
                             JpegBitmapEncoder encoder = new JpegBitmapEncoder();
                             encoder.Frames.Add(BitmapFrame.Create(Utils.AddWatermark(bitmap, LoginInfo.wUserId, null)));
                             encoder.Save(_ms);
                         } else {
-                            _ms = new MemoryStream(obj.wFileData.Bytes);
+                            _ms = new MemoryStream(obj.wFileData.ToArray());
 
                         }
 
@@ -5150,6 +5150,9 @@ namespace RollsMary.Agent.ViewModel {
 
             GridViewColumn _Col_txtwRemainPenalty = new GridViewColumn { Header = Lang.wRemainPenalty, DisplayMemberBinding = new Binding("wOutstandAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_txtwRemainPenalty_RatedTo = new GridViewColumn { Header = Lang.txtShowRemainPenalty_RatedTo, DisplayMemberBinding = new Binding("wOutstandAmt_RatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            //OP#38950 個人借貸Popup
+            GridViewColumn _Col_wIOUPenalty_CH_ExpiryDate = new GridViewColumn { Header = Lang.wIOUPenalty_CH_ExpiryDate, DisplayMemberBinding = new Binding("wIOUPenalty_CH_ExpiryDate") { StringFormat = ConstantString.STR_DATE } };
+            GridViewColumn _Col_wBorrowerDate_CH = new GridViewColumn { Header = Lang.txtBorrowerDate_CH, DisplayMemberBinding = new Binding("wBorrowerDate") { StringFormat = ConstantString.STR_DATE } };
 
             //PopupAgentExpCredit
             GridViewColumn _Col_wExpAgentCode = new GridViewColumn { Header = Lang.mAgentCode, CellTemplate = Application.Current.FindResource("Template_AgentCode_wAgentCode") as DataTemplate };
@@ -5696,6 +5699,27 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wIOUPenalty_RatedTo);
 
                     _GridView.Columns.Add(_Col_wRemark);
+                    _GridView.Columns.Add(_Col_wUpdCName);
+                    break;
+                case "Dev_PopCS_CI_wTTLIOUPenalty_CH"://OP#38950 個人借貸Popup
+                case "Dev_PopCS_CI_wIOUPenalty_CH":
+                    _GridView.Columns.Add(_Col_wCompCName);
+                    _GridView.Columns.Add(_Col_wAgentCode);
+                    _GridView.Columns.Add(_Col_wAgentCName);
+                    _GridView.Columns.Add(_Col_wRefNo);
+                    _GridView.Columns.Add(_Col_wBorrowerDate_CH);
+                    _GridView.Columns.Add(_Col_wPenaltyStartDate);
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wBFRemain);
+                    _GridView.Columns.Add(_Col_wBFRemain_RatedTo);
+                    _GridView.Columns.Add(_Col_wPenaltyRate);
+                    //UI上有重複個人借貸到期日
+                    _GridView.Columns.Add(_Col_wPenaltyDays);
+                    _GridView.Columns.Add(_Col_wInAmt);
+                    _GridView.Columns.Add(_Col_wInAmt_RatedTo);
+                    _GridView.Columns.Add(_Col_txtwRemainPenalty);
+                    _GridView.Columns.Add(_Col_wIOUPenalty_CH_ExpiryDate);
                     _GridView.Columns.Add(_Col_wUpdCName);
                     break;
                 case "PopWinLossEditLog":
@@ -7690,6 +7714,21 @@ namespace RollsMary.Agent.ViewModel {
                         pTitle = Lang.txtDetailInfo
                     });
 
+                    break;
+                case "Dev_PopCS_CI_wTTLIOUPenalty_CH"://OP#38950 個人借貸Popup要特別處理
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_IOUPenalty_V2(_pValue, 'Y', "CH", SelectedCurrency).wLst),
+                        pTitle = Lang.txtDetailInfo
+                    });
+                    break;
+
+                case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 個人借貸Popup要特別處理
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = new List<object>(Call_GetAgentSummaryCredit_IOUPenalty_V2(_pValue, 'N', "CH", SelectedCurrency).wLst),
+                        pTitle = Lang.txtDetailInfo
+                    });
                     break;
 
                 case "Dev_PopCS_CI_wIOUPenalty_F":

@@ -956,14 +956,14 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-        public GetBlackListInfoByMatchKeyRp GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt) {
-            GetBlackListInfoByMatchKeyRp _rp = new GetBlackListInfoByMatchKeyRp();
+        public GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rp = new GetBlackListInfoByMatchKeyV2Rp();
 
             string _msg = String.Empty;
 
             try {
                 StoreInfo _info = new StoreInfo();
-                _rp.wLst = _info.GetBlackListInfoByMatchKey(pRt, ref _msg);
+                _rp.wLst = _info.GetBlackListInfoByMatchKeyV2(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -972,6 +972,28 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+
+
+        public GetAgentDailyCashOutRp GetAgentDailyCashOut(GetAgentDailyCashOutRt pRt) {
+            GetAgentDailyCashOutRp _rp = new GetAgentDailyCashOutRp();
+
+            string _msg = String.Empty;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetAgentDailyCashOut(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
         #region "SUNERP"
 
         public SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(SendOpTeleBetMonitoringSMSRt pRt) {
@@ -1072,5 +1094,19 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
         #endregion "SUNERP"
+
+        public SendSunERPSMSResultRp SendSunERPSMSResult(SendSunERPSMSResultRt pRt) {
+            SendSunERPSMSResultRp _rp = new SendSunERPSMSResultRp();
+            string _msg = String.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wResult = _info.SendSunERPSMSResult(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+
+            }
+            return _rp;
+        }
     }
 }

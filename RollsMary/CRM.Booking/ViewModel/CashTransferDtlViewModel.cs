@@ -1,4 +1,12 @@
-﻿using CRM.Booking.BookingService;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Share.ViewModel;
 using GalaSoft.MvvmLight.Command;
@@ -15,14 +23,6 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
 
@@ -116,6 +116,19 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => IsShowCashTransfer, ref __isShowCashTransfer, value);
                 IsIVRProcessEnable = !value;
+
+                RaisePropertyChanged("IsShowCashTransferRefund");
+            }
+        }
+
+        public bool IsShowCashTransferRefund {
+            get {
+                if (CashTransferResultData is null) {
+                    return false;
+                } else {
+                    return IsShowCashTransfer && CashTransferResultData.wCashTransferStatus == "C";
+                }
+
             }
         }
 
@@ -250,6 +263,12 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => CashTransferDtlData, ref __cashTransferDtlData, value); }
         }
 
+        private DataList<GetCashTransferRefund_RefNoResult> __GetCashTransferRefund_RefNoData;
+        public DataList<GetCashTransferRefund_RefNoResult> GetCashTransferRefund_RefNoData {
+            get { return __GetCashTransferRefund_RefNoData; }
+            set { Set(() => GetCashTransferRefund_RefNoData, ref __GetCashTransferRefund_RefNoData, value); }
+        }
+
         private GetCashTransferResult __cashTransferResultData;
         public GetCashTransferResult CashTransferResultData {
             get { return __cashTransferResultData; }
@@ -305,6 +324,28 @@ namespace CRM.Booking.ViewModel {
                 return __resetSelectedBookingRefNoCommand;
             }
         }
+
+
+        private ICommand __addRefundCommand;
+        public ICommand AddRefundCommand {
+            get {
+                if (__addRefundCommand == null) {
+                    __addRefundCommand = new RelayCommand<object>((param) => OnAddRefundCOmmand());
+                }
+                return __addRefundCommand;
+            }
+        }
+
+        private ICommand __saveRefundCommand;
+        public ICommand SaveRefundCommand {
+            get {
+                if (__saveRefundCommand == null) {
+                    __saveRefundCommand = new RelayCommand<object>((param) => OnSaveRefundCOmmand(param));
+                }
+                return __saveRefundCommand;
+            }
+        }
+
 
         private long? __authBy;
         public long? AuthBy {
@@ -786,6 +827,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             __oldCashTransferResultData = CashTransferResultData;
+
             base.Preload();
         }
 
@@ -957,6 +999,8 @@ namespace CRM.Booking.ViewModel {
                 if (_u.msg == "OK" && _u.wLst?.Length > 0) {
                     CashTransferResultData = _u.wLst.FirstOrDefault();
 
+                    LoadCashTransferRefund(CashTransferResultData.wRefNo);
+
                     SetUpdateDateVM();
                     LoadServiceCounter(CashTransferResultData.wInCounterRid);
                     UcInAgentVM.wAgentCodeIn = CashTransferResultData.wInAgentCodeIn;
@@ -1005,6 +1049,9 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
                 IsBusy = false;
+
+                RaisePropertyChanged("IsShowCashTransferRefund");
+
             }
         }
 
@@ -1038,6 +1085,44 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
                 IsBusy = false;
+            }
+        }
+
+        private async void LoadCashTransferRefund(string pRefNo, List<GetCashTransferRefund_RefNoResult> pUIRecord = null) {
+            if (pRefNo == string.Empty)
+                return;
+
+            GetCashTransferRefund_RefNoRt _rt = new GetCashTransferRefund_RefNoRt() {
+                pRefNo = pRefNo,
+                bIp = LoginInfo.wCurrentIp
+            };
+            GetCashTransferRefund_RefNoRp _u = await Task.Factory.StartNew(() => __repository.GetCashTransferRefund_RefNo(_rt));
+
+            if (_u.msg == "OK") {
+                if (_u.wLst?.Length > 0) {
+                    GetCashTransferRefund_RefNoData = new DataList<GetCashTransferRefund_RefNoResult>(_u.wLst);
+
+                    for (int i = 0; i < GetCashTransferRefund_RefNoData.Count(); i++) {
+                        GetCashTransferRefund_RefNoData[i].UI_RunID = i;
+                    }
+
+                    if (pUIRecord != null) {
+                        foreach (var item in pUIRecord) {
+                            item.UI_RunID = GetCashTransferRefund_RefNoData.Max(c => c.UI_RunID) + 1;
+                            GetCashTransferRefund_RefNoData.Add(item);
+                        }
+                    }
+
+                } else {
+                    if (GetCashTransferRefund_RefNoData != null) {
+                        GetCashTransferRefund_RefNoData.Clear();
+                    } else {
+                        GetCashTransferRefund_RefNoData = new DataList<GetCashTransferRefund_RefNoResult>();
+                    }
+                }
+
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
             }
         }
 
@@ -1196,6 +1281,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool ConfirmTransfer() {
+            Gen_Remark();
+
             if (CashTransferResultData != null)
                 wRemark = CashTransferResultData.wRemark;
             TransferCentreModel pTCM = new TransferCentreModel();
@@ -1499,6 +1586,62 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private void OnAddRefundCOmmand() {
+
+            int MaxUI_RunID = 0;
+
+            if (GetCashTransferRefund_RefNoData.Count() > 0) {
+                MaxUI_RunID = GetCashTransferRefund_RefNoData.Max(c => c.UI_RunID) + 1;
+            }
+
+            GetCashTransferRefund_RefNoData.Add(new GetCashTransferRefund_RefNoResult() {
+                UI_RunID = MaxUI_RunID,
+                RowID = 0,
+                wInAgentCodeIn = CashTransferResultData.wOutAgentCodeIn,
+                wInAgentCode_Display = UcOutAgentVM.wAgentCode_DisPlay,
+                wInCName = UcOutAgentVM.wAgentCName,
+                wOutAgentCodeIn = CashTransferResultData.wInAgentCodeIn,
+                wOutAgentCode_Display = UcInAgentVM.wAgentCode_DisPlay,
+                wOutCName = UcInAgentVM.wAgentCName,
+
+                wCurrCode = CashTransferResultData.wInCurrCd,
+                wCashTransferRefNo = CashTransferResultData.wRefNo,
+                wDebitDt = CashTransferResultData.wTranDt,
+                wRefRID = CashTransferResultData.RowID,
+                wStatus = 'P',
+
+                wRemark = ""
+
+
+
+            });
+
+            RaisePropertyChanged("IsShowCashTransferRefund");
+        }
+
+        private void OnSaveRefundCOmmand(object pRecord) {
+
+            GetCashTransferRefund_RefNoData.GetChange();
+            GetCashTransferRefund_RefNoResult _record = (GetCashTransferRefund_RefNoResult)pRecord;
+
+
+            if (_record.wAmount <= 0 || _record.wAmount == null) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.global_txtAmount));
+
+                return;
+            }
+
+            if (string.IsNullOrEmpty(_record.wType)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.global_txtType));
+
+                return;
+            }
+
+
+            Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE, bData = _record }, ViewModelCode.CASHTRANSFERDTL);
+
+        }
+
         private void SetCashTransferResultData() {
             string _relatedBookingRefNo = string.Empty;
 
@@ -1548,6 +1691,7 @@ namespace CRM.Booking.ViewModel {
                 Load_AgentHoldAmount_ByCurrCode(UcOutAgentVM.wAgentCodeIn, UcAmountVM.wCurrCode);
             }
         }
+
         private void Reset_ExchangeRate() {
             if (ParamIn.bActionType.Equals(ActionType.INSERT) || wExchangeFxRate <= 0)
                 if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == UcAmountVM_To.wCurrCode).Any()) {
@@ -1715,5 +1859,49 @@ namespace CRM.Booking.ViewModel {
             }
         }
         #endregion PRIVATE FUNCTIONS
+
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pFunctionCd == "CASHTRANSFERDTL" && pActionType == "UPDATE") {
+
+
+
+                //List<GetCashTransferRefund_RefNoResult> _lst = new List<GetCashTransferRefund_RefNoResult>();
+
+                ((GetCashTransferRefund_RefNoResult)pParam.bData).wUpdBy = UpdateUserRid;
+                if (((GetCashTransferRefund_RefNoResult)pParam.bData).RecordState == "I") {
+                    ((GetCashTransferRefund_RefNoResult)pParam.bData).wCrtBy = UpdateUserRid;
+                }
+
+                var reqRecord = (GetCashTransferRefund_RefNoResult)pParam.bData;
+
+                List<SetCashTransferRefund> _lst = new List<SetCashTransferRefund>();
+                _lst.Add(reqRecord.CastWithPropertyNames<SetCashTransferRefund>());
+
+                SetCashTransferRefundRt _rt = new SetCashTransferRefundRt() {
+                    bIp = LoginInfo.wCurrentIp,
+                    pLst = _lst.ToArray()
+                };
+                SetCashTransferRefundRp _u = __repository.SetCashTransferRefund(_rt);
+
+                if (_u.msg == "OK") {
+                    //RELOAD DATASET & ADD BACK INSERT RECORD
+
+                    GetCashTransferRefund_RefNoData.Remove((GetCashTransferRefund_RefNoResult)pParam.bData);
+
+                    List<GetCashTransferRefund_RefNoResult> _bu = new List<GetCashTransferRefund_RefNoResult>();
+
+                    foreach (var item in GetCashTransferRefund_RefNoData.Where(s => s.RecordState == "I")) {
+                        _bu.Add(item);
+                    }
+
+                    LoadCashTransferRefund(CashTransferResultData.wRefNo, _bu);
+
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            }
+        }
     }
 }

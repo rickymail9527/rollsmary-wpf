@@ -343,7 +343,7 @@ namespace RollsMary.Data.Infos.WebApi {
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetForeignTranDtlInOut(pRt.pCustExtID, pRt.pForeignTourNo).ToList();
+                    _rtnList = _dc.GetForeignTranDtlInOut(pRt.pRefNo, pRt.pForeignTourNo).ToList();
 
                     pMsg = "OK";
                     return _rtnList;
@@ -1989,7 +1989,7 @@ namespace RollsMary.Data.Infos.WebApi {
                 _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, 0, pReferRID, pStatus, pActionDt, pType, ref _errCode, ref _errMessage);
             }
         }
-         
+
         public ApiUOResult Process_AgentCard(Process_AgentCardRt pRt) {
 
             ApiUOResult _rtn = new ApiUOResult() { wResponseCode = "1" };
@@ -4751,6 +4751,8 @@ namespace RollsMary.Data.Infos.WebApi {
                     }
                     if (pIsUnitTestMode == false) {
                         MthEndInfoGenerate(pRt.yearmth, pRt.agent_codein, 1000001713, ref ErrCode, ref pMsg);
+                    } else {
+                        pMsg = "OK";
                     }
                     if (pMsg == "OK") {
                         using (WebApiDataContext _dc_rpt = new WebApiDataContext(connectionString_rpt)) {
@@ -4847,6 +4849,8 @@ namespace RollsMary.Data.Infos.WebApi {
                     }
                     if (pIsUnitTestMode == false) {
                         MthEndInfoGenerate(pRt.yearmth, pRt.agent_codein, 1000001713, ref ErrCode, ref pMsg);
+                    } else {
+                        pMsg = "OK";
                     }
                     if (pMsg == "OK") {
                         using (WebApiDataContext _dc_rpt = new WebApiDataContext(connectionString_rpt)) {
@@ -4897,6 +4901,8 @@ namespace RollsMary.Data.Infos.WebApi {
                     }
                     if (pIsUnitTestMode == false) {
                         MthEndInfoGenerate(pRt.yearmth, pRt.agent_codein, 1000001713, ref ErrCode, ref pMsg);
+                    } else {
+                        pMsg = "OK";
                     }
                     if (pMsg == "OK") {
                         using (WebApiDataContext _dc_rpt = new WebApiDataContext(connectionString_rpt)) {
@@ -9165,6 +9171,25 @@ namespace RollsMary.Data.Infos.WebApi {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("OP_GetLineGrpCompanyName", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<OP_GetValue_GetSMSOperateCustWinDoubleResult> OP_GetValue_GetSMSOperateCustWinDouble(OP_GetValue_ByTableCodeKeyListRt pRt, ref string pMsg) {
+            List<OP_GetValue_GetSMSOperateCustWinDoubleResult> _rtnList = null;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _pXml;
+                    string _pXmlStr = Transform.ToXML<OpTableCodeKeyModel>(pRt.pOpTableKeyList).InnerXml;
+                    _pXml = XElement.Parse(_pXmlStr);
+                    _rtnList = _dc.OP_GetValue_GetSMSOperateCustWinDouble(_pXml).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OP_GetValue_GetSMSOperateCustWinDouble", _ex);
                 throw new Exception(_ex.Message);
             }
         }

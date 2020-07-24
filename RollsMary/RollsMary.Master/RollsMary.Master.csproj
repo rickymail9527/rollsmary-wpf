@@ -58,7 +58,7 @@
     </Reference>
     <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\crm\RollsMary\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+      <HintPath>..\Libs\Microsoft.Expression.Interactions.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -66,7 +66,7 @@
     </Reference>
     <Reference Include="Microstar.Navigator.MvvmSharp, Version=3.5.6409.25476, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\crm\RollsMary\Libs\Microstar.Navigator.MvvmSharp.dll</HintPath>
+      <HintPath>..\Libs\Microstar.Navigator.MvvmSharp.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -80,7 +80,7 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\crm\RollsMary\Libs\System.Windows.Interactivity.dll</HintPath>
+      <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
@@ -99,9 +99,11 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helpers\DownloadHandler.cs" />
     <Compile Include="Helpers\MaryToReactFunction.cs" />
     <Compile Include="Helpers\MenuHandler.cs" />
     <Compile Include="Helpers\RoleUtil.cs" />
+    <Compile Include="Helpers\SerializeStatic.cs" />
     <Compile Include="Model\ActionItemParamModel.cs" />
     <Compile Include="Model\EventArgs\BindableDataGridArgs.cs" />
     <Compile Include="Model\EventArgs\ResultsArgs.cs" />
@@ -130,6 +132,8 @@
     </Compile>
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
+    <Compile Include="ViewModel\PreferenceSettingViewModel.cs" />
+    <Compile Include="ViewModel\EditableLookUpItemLstCefViewModel.cs" />
     <Compile Include="ViewModel\EditableLookUpItemDtlViewModel.cs" />
     <Compile Include="ViewModel\EditableLookUpItemLstViewModel.cs" />
     <Compile Include="ViewModel\InActiveAgentWhiteListDtlViewModel.cs" />
@@ -233,6 +237,12 @@
     </Compile>
     <Compile Include="View\AgentCategoryDtlView.xaml.cs">
       <DependentUpon>AgentCategoryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PreferenceSettingView.xaml.cs">
+      <DependentUpon>PreferenceSettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditableLookUpItemLstCefView.xaml.cs">
+      <DependentUpon>EditableLookUpItemLstCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\RollingCentreSpecialSetLstView.xaml.cs">
       <DependentUpon>RollingCentreSpecialSetLstView.xaml</DependentUpon>
@@ -415,6 +425,14 @@
     <Page Include="View\AgentCategoryDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PreferenceSettingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\EditableLookUpItemLstCefView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\RollingCentreSpecialSetLstView.xaml">
       <Generator>MSBuild:Compile</Generator>

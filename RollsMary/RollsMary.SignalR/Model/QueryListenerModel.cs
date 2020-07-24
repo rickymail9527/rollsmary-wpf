@@ -252,6 +252,44 @@ namespace RollsMary.SignalR.Model {
                         DataTable _tbl = new DataTable();
                         using (SqlDataReader _reader = _sqlAnalyseCmd.ExecuteReader()) {
                             _tbl.Load(_reader);
+
+                            ProcessDataChanged(_tbl);
+
+                            if (__queryType == QueryType.COUNT) {
+                                if (__queryDBName == "SUNERP") {
+                                    DateTime _latestUpdateTime = Func.GetSUNERPLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                                    Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
+                                    LastValue = _latestUpdateTime;
+                                } else {
+                                    DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                                    Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
+                                    LastValue = _latestUpdateTime;
+                                    //long _maxRowID = Func.GetMaxRowID<long>(TableName, __connectionStr);
+                                    //Func.SetMaxRowID(__queryName, _maxRowID, __connectionStr);
+                                }
+                            } else if (__queryType == QueryType.CHANGE) {
+                                DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+
+                                Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
+                                LastValue = _latestUpdateTime;
+                            }
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                Console.WriteLine(_ex.Message);
+                EventLog.WriteEntry("RollsMarySignalRService", "SignalR Push Data Error:" + _ex.Message, EventLogEntryType.Error);
+                Utils.LogError(__logger, __queryDBName + " push data failed: " + _ex.Message)
+                     .LogField("query_db", __queryDBName)
+                     .LogField("query_name", __queryName)
+                     .LogField("table_name", __tableName)
+                     .Log();
+            } finally {
+                RebindDependency();
+            }
+        }
+
+        public void ProcessDataChanged(DataTable _tbl) {
                             if (__queryType == QueryType.COUNT) {
                                 if (__queryDBName == "SUNERP") {
                                     List<SUNERPDataAnalyseCountModel> _dataList = _tbl.DataTableToList<SUNERPDataAnalyseCountModel>();
@@ -262,7 +300,15 @@ namespace RollsMary.SignalR.Model {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
 
 
-                                        if (__queryName == QueryName.PitRequest.ToString()) {
+                                        if (__queryName == QueryName.CageAgentApplication.ToString()) {
+                                            _context.Clients.All.pushUpdateCageAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.MemberAgentApplication.ToString()) {
+                                            _context.Clients.All.pushUpdateMemberAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.CentralCreditAgentApplication.ToString()) {
+                                            _context.Clients.All.pushUpdateCentralCreditAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.AccountAgentApplication.ToString()) {
+                                            _context.Clients.All.pushUpdateAccountAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                                        } else if (__queryName == QueryName.PitRequest.ToString()) {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdatePitRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                                         } else if (__queryName == QueryName.RemittanceTranExchange.ToString()) {
                                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceTranExchangeCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
@@ -291,10 +337,6 @@ namespace RollsMary.SignalR.Model {
                                                 .LogField("table_name", __tableName)
                                                 .Log();
                                     }
-
-                                    DateTime _latestUpdateTime = Func.GetSUNERPLatestUpdateTime<DateTime>(TableName, __connectionStr);
-                                    Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
-                                    LastValue = _latestUpdateTime;
                                 } else {
                                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
                                     if (_dataList.Count() > 0) {
@@ -315,6 +357,8 @@ namespace RollsMary.SignalR.Model {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         } else if (__queryName == QueryName.TelebetTranDtl.ToString()) {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateTelebetV2Count(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
+                                        } else if (__queryName == QueryName.CRM_CashTransferRefund) {
+                                            _context.Clients.All.pushUpdateCashTransferRefundCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         } else {
                                             _context.Clients.Group(_model.wCompNo.ToString()).pushUpdateCount(__queryName, _model.wCount, _model.wShiftDate, _model.wShift, _model.wUpdByName);
                                         }
@@ -325,12 +369,6 @@ namespace RollsMary.SignalR.Model {
                                                 .LogField("table_name", __tableName)
                                                 .Log();
                                     }
-
-                                    DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
-                                    Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
-                                    LastValue = _latestUpdateTime;
-                                    //long _maxRowID = Func.GetMaxRowID<long>(TableName, __connectionStr);
-                                    //Func.SetMaxRowID(__queryName, _maxRowID, __connectionStr);
                                 }
                             } else if (__queryType == QueryType.CHANGE) {
 
@@ -628,26 +666,7 @@ namespace RollsMary.SignalR.Model {
                                              .Log();
                                     }
                                 }
-
-                                DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
-
-                                Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
-                                LastValue = _latestUpdateTime;
                             }
-                        }
-                    }
-                }
-            } catch (Exception _ex) {
-                Console.WriteLine(_ex.Message);
-                EventLog.WriteEntry("RollsMarySignalRService", "SignalR Push Data Error:" + _ex.Message, EventLogEntryType.Error);
-                Utils.LogError(__logger, __queryDBName + " push data failed: " + _ex.Message)
-                     .LogField("query_db", __queryDBName)
-                     .LogField("query_name", __queryName)
-                     .LogField("table_name", __tableName)
-                     .Log();
-            } finally {
-                RebindDependency();
-            }
         }
 
         #endregion public functions

@@ -180,6 +180,8 @@ namespace RollsMary.Rolling.Service {
 
         Task<GetPitRequestListRp> GetPitRequestList(GetPitRequestListRt pRt);
 
+        Task<GetPitRequestTransferAllTranRp> GetPitRequestTransferAllTran(GetPitRequestTransferAllTranRt pRt);
+
         GetPitRequestListCountRp GetPitRequestListCount(GetPitRequestListCountRt pRt);
 
         Task<string> SetPitRequestCageAction(SetPitRequestCageActionRt pRt);
@@ -218,6 +220,6 @@ namespace RollsMary.Rolling.Service {
         Task<GetAgentProfileConditionSetByAgentCodeInRp> GetAgentProfileConditionSetByAgentCodeIn(GetAgentProfileConditionSetByAgentCodeInRt pRt);
 
         Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
-        Task<GetBlackListInfoByMatchKeyRp> GetBlackListInfoByMatchKey(GetBlackListInfoByMatchKeyRt pRt);
+        Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
     }
 }

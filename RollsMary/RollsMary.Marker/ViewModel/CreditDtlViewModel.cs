@@ -1,4 +1,12 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Interactivity;
+using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marker.MarkerService;
 using RollsMary.Marker.Service;
@@ -8,13 +16,8 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Input;
-using System.Windows.Interactivity;
+using static RollsMary.Share.Global.Constants.AgentApplication;
+using static RollsMary.Share.Global.Constants.Department;
 
 namespace RollsMary.Marker.ViewModel {
     public class CreditDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -27,7 +30,8 @@ namespace RollsMary.Marker.ViewModel {
         #region private properties
         private IMarkerRepository __repository;
         private bool __IsAgentSummary = false;
-        private string __ApplicationRefRID;
+        private long __ApplicationRefRID;
+        private bool __IsOpenPresetPopUp = false;
         #endregion private properties
 
         public override void Set_ViewModel() {
@@ -44,7 +48,7 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         public override void Preload() {
-
+            ApprovalFilterModel _filter = new ApprovalFilterModel();
             CreditTranURemarkOptList = new ObservableCollection<Option>(CreditTranURemarkOpt.Options);
             IsNew = PageActionType.HasFlag(ActionType.INSERT);
             LoadSysTable();
@@ -55,20 +59,48 @@ namespace RollsMary.Marker.ViewModel {
                     __prevCurrCode = "HKD";
                     LoadCreditTran(ParamIn.bAgentCodeIn, "HKD");
                     //LoadCreditTran
-                }
-                if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL) {
+                } else if (ParamIn.bFunctionCd == ViewModelCode.CREDITDTL || ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
                     __IsAgentSummary = true;
-                    __ApplicationRefRID = ParamIn.bRefNo;
-                    __prevCurrCode = ParamIn.bCurrCode;
+                    __ApplicationRefRID = long.Parse(ParamIn.bRefNo);
+                    __prevCurrCode = wCurrCode = ParamIn.bCurrCode;
                     LoadCreditTran(ParamIn.bAgentCodeIn, __prevCurrCode);
+                    if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
+                        __IsOpenPresetPopUp = true;
+                    }
+                    if (ParamIn.bType == "NOTIFICATION") {
+                        List<SubRecType> selectedSubRecTypes;
+                        if (LoginInfo.wDept.Equals(DeptCode.CAGE.ToString()) && (SysInfo.mSysTable?.Any(r => CAGE_COMP_NO_SYS_ITEM_CODE.Equals(r.wItemCode) && LoginInfo.wCompNo == r.wCompNo && r.wValue.Equals("Y")) ?? false)) {
+                            selectedSubRecTypes = VALID_CAGE_SUB_REC_TYPE_LIST;
+                        } else if (LoginInfo.wDept.Equals(DeptCode.MEMBER.ToString())) {
+                            selectedSubRecTypes = VALID_MEMBER_SUB_REC_TYPE_LIST;
+                        } else if (LoginInfo.wDept.Equals(DeptCode.CENTRALCREDIT.ToString())) {
+                            selectedSubRecTypes = VALID_CENTRALCREDIT_SUB_REC_TYPE_LIST;
+                        } else if (LoginInfo.wDept.Equals(DeptCode.ACCOUNT.ToString())) {
+                            selectedSubRecTypes = VALID_ACCOUNT_SUB_REC_TYPE_LIST;
+                        } else {
+                            selectedSubRecTypes = new List<SubRecType>();
+                        }
+                        _filter = new ApprovalFilterModel {
+                            recStatusKeys = new List<string> { AgentApplicationStatus.APPROVED.ToString(), AgentApplicationStatus.DEPTFELLOW.ToString() },
+                            actionCode = "NOTIFICATION",
+                            subRecTypes = selectedSubRecTypes.Select(r => r.ToString()).ToList()
+
+                        };
+                    } else if (ParamIn.bType == "NONE") {
+                        _filter = new ApprovalFilterModel {
+                            actionCode = "NONE"
+                        };
+                    }
                 }
             }
             UcAgentCodeVM.wIsEnabled = IsNew;//wIsEnabled must be set before UcAgentCodeVM.wAgentCodeIn Set to avoid show agent remark in edit
-            if (!__IsAgentSummary)
+            if (!__IsAgentSummary) {
                 InitCreditTran(ParamIn.bData as GetAgentCreditResult);
+            }
             UcCompanyVM.IsCurrCodeEnabled = __IsAgentSummary ? __IsAgentSummary : IsNew;
             Set_CommandEnable(CommandLst.AddCommand, false, true);
 
+            ParamOut = new ModelBase() { bData = _filter };
             base.Preload();
         }
 
@@ -175,6 +207,23 @@ namespace RollsMary.Marker.ViewModel {
             set { Set(() => IsCreditTranTmpGridBusy, ref __IsCreditTranTmpGridBusy, value); }
         }
 
+        private ObservableCollection<GetCreditApplicationListResult> __CreditApplicationList;
+        public ObservableCollection<GetCreditApplicationListResult> CreditApplicationList {
+            get { return __CreditApplicationList; }
+            set { Set(() => CreditApplicationList, ref __CreditApplicationList, value); }
+        }
+
+        private bool __IsCreditApplicationGridBusy;
+
+        public bool IsCreditApplicationGridBusy {
+            get { return __IsCreditApplicationGridBusy; }
+            set { Set(() => IsCreditApplicationGridBusy, ref __IsCreditApplicationGridBusy, value); }
+        }
+
+        private bool isCreditApplicationSelected;
+
+        private GetCreditApplicationListResult selectedCreditApplication;
+
         private ObservableCollection<Option> __CreditTranURemarkOptList;
         public ObservableCollection<Option> CreditTranURemarkOptList {
             get { return __CreditTranURemarkOptList; }
@@ -201,8 +250,29 @@ namespace RollsMary.Marker.ViewModel {
         private bool __isNotCentralCredit;
         public bool IsNotCentralCredit {
             get { return __isNotCentralCredit; }
-            set { Set(() => IsNotCentralCredit, ref __isNotCentralCredit, value); }
+            set {
+                Set(() => IsNotCentralCredit, ref __isNotCentralCredit, value);
+                if (!IsNotCentralCredit)
+                    IsCreditCapitalAmtEnabled = false;
+            }
         }
+
+        private bool __isCreditCapitalAmtEnabled = true;
+        public bool IsCreditCapitalAmtEnabled {
+            get { return __isCreditCapitalAmtEnabled; }
+            set {
+                Set(() => IsCreditCapitalAmtEnabled, ref __isCreditCapitalAmtEnabled, value);
+            }
+        }
+
+        private bool __isCreditApplicationListEnabled;
+        public bool IsCreditApplicationListEnabled {
+            get { return __isCreditApplicationListEnabled; }
+            set {
+                Set(() => IsCreditApplicationListEnabled, ref __isCreditApplicationListEnabled, value);
+            }
+        }
+        private bool isPreload = true;
         #endregion
 
         #region ICommand
@@ -253,6 +323,16 @@ namespace RollsMary.Marker.ViewModel {
                     __EditCreditTranPresetCommand = new RelayCommand<GetCreditTranPresetByAgentCodeInResult>((pRecord) => EditCreditTranTmp(pRecord));
                 }
                 return __EditCreditTranPresetCommand;
+            }
+        }
+
+        private RelayCommand<GetCreditApplicationListResult> __SelectCreditApplicationCommand;
+        public RelayCommand<GetCreditApplicationListResult> SelectCreditApplicationCommand {
+            get {
+                if (__SelectCreditApplicationCommand == null) {
+                    __SelectCreditApplicationCommand = new RelayCommand<GetCreditApplicationListResult>((pRecord) => SelectCreditApplication(pRecord));
+                }
+                return __SelectCreditApplicationCommand;
             }
         }
 
@@ -394,8 +474,10 @@ namespace RollsMary.Marker.ViewModel {
                     CreditTranData.wCreditExpiryDate = null;
                 }
             }
-
-            this.LoadCreditTranTmp(CreditTranData.wAgentCodeIn, CreditTranData.wCurrCode);
+            if (!string.IsNullOrEmpty(CreditTranData.wAgentCodeIn)) {
+                this.LoadCreditTranTmp(CreditTranData.wAgentCodeIn, CreditTranData.wCurrCode);
+                LoadApprovedCreditApplications(CreditTranData.wAgentCodeIn, CreditTranData.wCurrCode);
+            }
         }
 
         private string __prevCurrCode = "";
@@ -427,6 +509,15 @@ namespace RollsMary.Marker.ViewModel {
                             CreditCheckExists(UcAgentCodeVM.AgentData.wAgentCodeIn, UcCompanyVM.wCurrCode);
                             __prevAgentCodeIn = UcAgentCodeVM.AgentData.wAgentCodeIn;
                         }
+
+                        //if (isPreload && ParamIn.bMsg != null && ParamIn.bMsg.Equals(AgentApplication.CreditSubRecType.CREDIT_TEMP_APP)) {
+                        //    var creditMainType = ParamIn.bCreditMainType;
+                        //    if (creditMainType.Contains("NEW")) {
+                        //        Task.Run(() => PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo));
+                        //        isPreload = false;
+                        //    }
+
+                        //}
                         //else {
                         //    __prevAgentCodeIn = "";
                         //}
@@ -525,17 +616,80 @@ namespace RollsMary.Marker.ViewModel {
             this.PopupCreditTranTmp(0, ActionType.INSERT);
         }
 
-        private void EditCreditTranTmp(GetCreditTranPresetByAgentCodeInResult pRecord) {
-            this.PopupCreditTranTmp(pRecord.RowID, ActionType.EDIT);
+        private void EditCreditTranTmp(GetCreditTranPresetByAgentCodeInResult pRecord, string pCreditApplicationRID = null) {
+            this.PopupCreditTranTmp(pRecord.RowID, ActionType.EDIT, pCreditApplicationRID);
         }
 
-        private void PopupCreditTranTmp(long pRowID, ActionType pActionType) {
+        private void SelectCreditApplication(GetCreditApplicationListResult pRecord) {
+            var ciouOpt = CreditTranURemarkOptList.Where(r => r.Key.Equals("CIOU")).FirstOrDefault();
+            var pauseOpt = CreditTranURemarkOptList.Where(r => r.Key.Equals("PAUSE")).FirstOrDefault();
+            ciouOpt.IsSelected = false;
+            pauseOpt.IsSelected = false;
+            isCreditApplicationSelected = false;
+
+            CreditTranData.wCreditCapitalAmtDiff = 0;
+            CreditTranData.wCreditAmtDiff = 0;
+            CreditTranData.wPokerCreditAmtDiff = 0;
+            CreditTranData.wCreditAmtForeignDiff = 0;
+            CreditTranData.wCreditAmtYellowDiff = 0;
+            CreditTranData.wCashLoanAmtDiff = 0;
+            CreditTranData.wMasterCasinoCreditAmtDiff = 0;
+            CreditTranData.wExtGrpCreditAmtDiff = 0;
+
+            if (selectedCreditApplication != null)
+                selectedCreditApplication.IsSelected = false;
+            if (selectedCreditApplication != null && selectedCreditApplication.RowID == pRecord.RowID) {
+                selectedCreditApplication = null;
+                if (IsNotCentralCredit) {
+                    IsCreditCapitalAmtEnabled = true;
+                }
+            } else {
+                pRecord.IsSelected = true;
+                __ApplicationRefRID = pRecord.RowID;
+                selectedCreditApplication = pRecord;
+                var mainType = pRecord.MainType;
+
+                switch (pRecord.SubType) {
+                    case "CIOU":
+                    case "IOU":
+                        CreditTranData.wCreditCapitalAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
+                        isCreditApplicationSelected = pRecord.SubType == "CIOU" ? false : true;
+                        break;
+                    case "CREDIT":
+                        CreditTranData.wCreditAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
+                        break;
+                    case "POKER":
+                        CreditTranData.wPokerCreditAmtDiff = mainType == "REDUCE" ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
+                        break;
+                    case "FOREIGN":
+                        CreditTranData.wCreditAmtForeignDiff = mainType == "REDUCE" ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
+                        break;
+                    case "OPERATE":
+                        CreditTranData.wCreditAmtYellowDiff = mainType == "REDUCE" ? pRecord.AppliedAmt.Value * -1 : pRecord.AppliedAmt.Value;
+                        break;
+                }
+                IsCreditCapitalAmtEnabled = false;
+
+                if (!isCreditApplicationSelected) {
+                    ciouOpt.IsSelected = true;
+                    isCreditApplicationSelected = true;
+                }
+            }
+            CreditTranData.wCreditCapitalAmt = CreditTranData.wCreditCapitalAmtOrg + CreditTranData.wCreditCapitalAmtDiff + CreditTranData.wCreditCapitalPresetAmt;
+            CreditTranData.wCreditAmt = CreditTranData.wCreditAmtOrg + CreditTranData.wCreditAmtDiff;
+            CreditTranData.wPokerCreditAmt = CreditTranData.wPokerCreditAmtOrg + CreditTranData.wPokerCreditAmtDiff;
+            CreditTranData.wCreditAmtForeign = CreditTranData.wCreditAmtForeignOrg + CreditTranData.wCreditAmtForeignDiff;
+            CreditTranData.wCreditAmtYellow = CreditTranData.wCreditAmtYellowOrg + CreditTranData.wCreditAmtYellowDiff;
+        }
+
+        private void PopupCreditTranTmp(long pRowID, ActionType pActionType, string pCreditApplicationRID = null) {
             CreatePopup(typeof(CreditDtlPresetView), "CreditDtlPresetView",
                     new ModelBase {
-                        bAgentCodeIn = UcAgentCodeVM.wAgentCodeIn,
+                        bAgentCodeIn = UcAgentCodeVM?.wAgentCodeIn,
                         bRowID = pRowID,
+                        bRefNo = pCreditApplicationRID,
                         bActionType = pActionType,
-                        bCurrCode = CreditTranData.wCurrCode
+                        bCurrCode = CreditTranData?.wCurrCode
                     },
                     true, pActionType);
         }
@@ -687,6 +841,7 @@ namespace RollsMary.Marker.ViewModel {
 
         private async void LoadCreditTranTmp(string pAgentCodeIn, string pCurrCode) {
             IsCreditTranTmpGridBusy = true;
+            var creditMainType = ParamIn.bCreditMainType;
             try {
                 GetCreditTranPresetByAgentCodeInRt _rt = new GetCreditTranPresetByAgentCodeInRt();
                 _rt.pAgentCodeIn = pAgentCodeIn;
@@ -699,13 +854,72 @@ namespace RollsMary.Marker.ViewModel {
                 GetCreditTranPresetByAgentCodeInRp _rp = await __repository.GetCreditTranPresetByAgentCodeIn(_rt);
                 if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
                     CreditTranPresetList = new ObservableCollection<GetCreditTranPresetByAgentCodeInResult>(_rp.wLst);
+                    if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL && ParamIn.bMsg.Equals(CreditApplicationConstants.CREDIT_TEMP_APP) && __IsOpenPresetPopUp) {
+                        if (!creditMainType.Contains("NEW")) {
+                            var pRecord = CreditTranPresetList.Where(s => s.wStatus == 'A').FirstOrDefault();
+                            if (pRecord != null) {
+                                if (creditMainType.Count == 1 && creditMainType.Contains("EXTEND")) {
+                                    this.EditCreditTranTmp(pRecord, ParamIn.bRefNo);
+                                    __IsOpenPresetPopUp = false;
+                                } else if (creditMainType.Contains("INCREASE") || creditMainType.Contains("REDUCE")) {
+                                    PopupCreditTranTmp(pRecord.RowID, ActionType.INSERT, ParamIn.bRefNo);
+                                    __IsOpenPresetPopUp = false;
+                                }
+                            } else {
+                                ShowMessage(DialogType.Error, Lang.txtCA_NoCreditTempData);
+                            }
+                        } else {
+                            PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo);
+                            __IsOpenPresetPopUp = false;
+                        }
+
+                    }
                 } else {
                     if (CreditTranPresetList != null) {
                         CreditTranPresetList.Clear();
                     }
+                    if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL && ParamIn.bMsg.Equals(CreditApplicationConstants.CREDIT_TEMP_APP) && __IsOpenPresetPopUp) {
+                        if (creditMainType.Contains("NEW")) {
+                            PopupCreditTranTmp(0, ActionType.INSERT, ParamIn.bRefNo);
+                            __IsOpenPresetPopUp = false;
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.txtCA_NoCreditTempData);
+                        }
+                    }
                 }
             } finally {
                 IsCreditTranTmpGridBusy = false;
+            }
+        }
+
+        private async void LoadApprovedCreditApplications(string pAgentCodeIn, string pCurrCode) {
+            IsCreditApplicationGridBusy = true;
+            try {
+                GetCreditApplicationListRt _rt = new GetCreditApplicationListRt();
+                _rt.pAgentCodeIn = pAgentCodeIn;
+                _rt.pCurrCode = pCurrCode;
+                _rt.pSubRecType = CreditApplicationConstants.CREDIT_LONG_APP;
+                _rt.pRecStatusKeys = new AgentApplicationStatus[] { AgentApplicationStatus.DEPTFELLOW };
+                _rt.pIsCompleted = false;
+
+                CreditApplicationList = null;
+
+                GetCreditApplicationListRp _rp = await __repository.GetCreditApplicationListAsync(_rt);
+                if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
+                    CreditApplicationList = new ObservableCollection<GetCreditApplicationListResult>(_rp.wLst);
+                    if (__ApplicationRefRID > 0) {
+                        var selectedCA = CreditApplicationList.Where(r => r.RowID == __ApplicationRefRID).FirstOrDefault();
+                        if (selectedCA != null) {
+                            SelectCreditApplication(selectedCA);
+                        } else {
+                            IsCreditApplicationListEnabled = true;
+                        }
+                    } else {
+                        IsCreditApplicationListEnabled = true;
+                    }
+                }
+            } finally {
+                IsCreditApplicationGridBusy = false;
             }
         }
 
@@ -717,10 +931,7 @@ namespace RollsMary.Marker.ViewModel {
                 CreditTranData.wAuthBy = UpdateAuthRid;
             }
 
-            __ApplicationRefRID = "10000000010002";
-            if (__ApplicationRefRID != null) {
-                CreditTranData.wCreditAppRid = long.Parse(__ApplicationRefRID);
-            }
+            CreditTranData.wCreditAppRid = __ApplicationRefRID;
             CreditTranData.wPokerPropsUnlimit = CreditTranData.wIsPokerPropsUnlimit ? 'Y' : 'N';
             CreditTranData.wCentralCreditUpdBy = (IsNotCentralCredit) ? null : UpdateUserRid;
             CreditTranData.wCentralCreditUpdDt = (IsNotCentralCredit) ? (DateTime?)null : DateTime.UtcNow.AddHours(8);

@@ -7388,6 +7388,24 @@ namespace RollsMary.Expense.ExpenseService {
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowBirthDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowCardCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowCountryCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowHolderCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowTelNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTelCountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7700,6 +7718,84 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
                     this.wRemarkField = value;
                     this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowBirthDate {
+            get {
+                return this.wShowBirthDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowBirthDateField, value) != true)) {
+                    this.wShowBirthDateField = value;
+                    this.RaisePropertyChanged("wShowBirthDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowCardCode {
+            get {
+                return this.wShowCardCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowCardCodeField, value) != true)) {
+                    this.wShowCardCodeField = value;
+                    this.RaisePropertyChanged("wShowCardCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowCountryCode {
+            get {
+                return this.wShowCountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowCountryCodeField, value) != true)) {
+                    this.wShowCountryCodeField = value;
+                    this.RaisePropertyChanged("wShowCountryCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowHolderCName {
+            get {
+                return this.wShowHolderCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowHolderCNameField, value) != true)) {
+                    this.wShowHolderCNameField = value;
+                    this.RaisePropertyChanged("wShowHolderCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowIDNo {
+            get {
+                return this.wShowIDNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowIDNoField, value) != true)) {
+                    this.wShowIDNoField = value;
+                    this.RaisePropertyChanged("wShowIDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowTelNo {
+            get {
+                return this.wShowTelNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowTelNoField, value) != true)) {
+                    this.wShowTelNoField = value;
+                    this.RaisePropertyChanged("wShowTelNo");
                 }
             }
         }
@@ -8297,6 +8393,9 @@ namespace RollsMary.Expense.ExpenseService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wExpGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wExpirePeriodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8542,6 +8641,19 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wExpGroup {
+            get {
+                return this.wExpGroupField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wExpGroupField, value) != true)) {
+                    this.wExpGroupField = value;
+                    this.RaisePropertyChanged("wExpGroup");
                 }
             }
         }

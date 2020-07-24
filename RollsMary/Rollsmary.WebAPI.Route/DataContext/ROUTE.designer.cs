@@ -32,6 +32,12 @@ namespace Rollsmary.WebAPI.Route.DataContext
     partial void OnCreated();
     #endregion
 		
+		public ROUTEDataContext() : 
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["SUNERPConnectionString"].ConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public ROUTEDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -64,6 +70,15 @@ namespace Rollsmary.WebAPI.Route.DataContext
 			pErrMsg = ((string)(result.GetParameterValue(2)));
 			return ((ISingleResult<ROUTE_SetTurnoverTranBetHistResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.GetUserInfoByActionCode")]
+		public ISingleResult<GetUserInfoByActionCodeResult> GetUserInfoByActionCode([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pActionCode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<GetUserInfoByActionCodeResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class ROUTE_SetTurnoverTranBetHistResult
@@ -87,6 +102,86 @@ namespace Rollsmary.WebAPI.Route.DataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetUserInfoByActionCodeResult
+	{
+		
+		private System.Nullable<long> _UserRID;
+		
+		private string _UserID;
+		
+		private string _UserName;
+		
+		private System.Nullable<char> _IsSCGunner;
+		
+		public GetUserInfoByActionCodeResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserRID", DbType="BigInt")]
+		public System.Nullable<long> UserRID
+		{
+			get
+			{
+				return this._UserRID;
+			}
+			set
+			{
+				if ((this._UserRID != value))
+				{
+					this._UserRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserID", DbType="VarChar(15)")]
+		public string UserID
+		{
+			get
+			{
+				return this._UserID;
+			}
+			set
+			{
+				if ((this._UserID != value))
+				{
+					this._UserID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserName", DbType="NVarChar(30)")]
+		public string UserName
+		{
+			get
+			{
+				return this._UserName;
+			}
+			set
+			{
+				if ((this._UserName != value))
+				{
+					this._UserName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsSCGunner", DbType="Char(1)")]
+		public System.Nullable<char> IsSCGunner
+		{
+			get
+			{
+				return this._IsSCGunner;
+			}
+			set
+			{
+				if ((this._IsSCGunner != value))
+				{
+					this._IsSCGunner = value;
 				}
 			}
 		}

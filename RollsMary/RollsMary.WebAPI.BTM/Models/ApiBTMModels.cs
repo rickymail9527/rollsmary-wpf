@@ -60,6 +60,17 @@ namespace RollsMary.WebAPI.BTM.Models {
         public string wIdentity { get; set; }
         [JsonProperty(PropertyName = "agent_name")]
         public string wAgentName { get; set; }
+
+        [JsonProperty(PropertyName = "wAuSunTrip")]
+        public bool? wAuSunTrip { get; set; }
+        [JsonProperty(PropertyName = "wAuShopping")]
+        public bool? wAuShopping { get; set; }
+        [JsonProperty(PropertyName = "wAuRest")]
+        public bool? wAuRest { get; set; }
+        [JsonProperty(PropertyName = "out_line")]
+        public bool? wOutLine { get; set; }
+        [JsonProperty(PropertyName = "IVR_locked")]
+        public bool? wIVRLocked { get; set; }
     }
 
     public class SubmitExpenseRp : BTMApiResponseBase {

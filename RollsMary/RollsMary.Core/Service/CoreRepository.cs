@@ -812,6 +812,18 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public async Task<GetUnCompletedApprovedAgentApplicationCountRp> GetUnCompletedApprovedAgentApplicationCountAsync(GetUnCompletedApprovedAgentApplicationCountRt pRt) {
+            GetUnCompletedApprovedAgentApplicationCountRp _rtnList = new GetUnCompletedApprovedAgentApplicationCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetUnCompletedApprovedAgentApplicationCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
         public async Task<GetPitRequestCountRp> GetPitRequestCount(GetPitRequestCountRt pRt) {
             GetPitRequestCountRp _rtnList = new GetPitRequestCountRp();
             using (var _client = CreateClient()) {
@@ -927,6 +939,57 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
+        public async Task<GetCashTransferRefundCountRp> GetCashTransferRefundCountAsync(GetCashTransferRefundCountRt pRt) {
+            GetCashTransferRefundCountRp _rtn = new GetCashTransferRefundCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCashTransferRefundCountAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetUpdateEndPointRp GetUpdateEndPoint(GetUpdateEndPointRt pRt) {
+            GetUpdateEndPointRp _rtn = new GetUpdateEndPointRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUpdateEndPoint(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetAgentCNameRp GetAgentCName(GetAgentCNameRt pRt) {
+            GetAgentCNameRp _rtn;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentCName(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public SetQRCodeInfoRp SetQRCodeInfo(SetQRCodeInfoRt pRt) {
+            SetQRCodeInfoRp _rtn;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetQRCodeInfo(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         #region SUNAPPS
         public string SUNAPPS_GetQRCodeData(string pRt) {
             using (var _client = CreateClient()) {
@@ -937,6 +1000,19 @@ namespace RollsMary.Core.Service {
                     throw ex;
                 }
             }
+        }
+
+        public SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt) {
+            SetQRCodeRp _rtn;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetPitRequestAction_QRCode(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
         }
         #endregion
     }

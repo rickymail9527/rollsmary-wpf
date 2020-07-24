@@ -890,6 +890,10 @@ namespace RollsMary.Base.ViewModel {
             TransferGuid = string.Concat(DateTime.UtcNow.AddHours(8).ToString("yyyyMMddHHmmssfff"), "_", LoginInfo.wCompMainNo.ToString().PadRight(4, '0'), "_", "STC");
         }
 
+        public void GenTransferGuid(String pTransferType) {
+            TransferGuid = string.Concat(DateTime.UtcNow.AddHours(8).ToString("yyyyMMddHHmmssfff"), "_", LoginInfo.wCompMainNo.ToString().PadRight(4, '0'), "_", pTransferType);
+        }
+
         /// <summary>
         ///
         /// </summary>
@@ -975,6 +979,10 @@ namespace RollsMary.Base.ViewModel {
 
         public GetAgentSummaryCredit_UpLvl_Dtl_V2Rp GetAgentSummaryCredit_UpLvl_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt) {
             return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V2(_pRt);
+        }
+
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt _pRt) {
+            return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(_pRt);
         }
 
         public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt) {
@@ -1070,6 +1078,17 @@ namespace RollsMary.Base.ViewModel {
             }
 
             return CheckAgentIVRResult;
+        }
+
+        #endregion
+
+        #region BPlay
+
+        public async Task<GetBPlayTranDtl_BaseRp> GetBPlayTranDtl_Base(string pRefNo) {
+            GetBPlayTranDtl_BaseRp _rtn = new GetBPlayTranDtl_BaseRp();
+            _rtn = await _repository.GetBPlayTranDtl_BaseAsync(new GetBPlayTranDtl_BaseRt() { pBPlayTranRefNo = pRefNo});
+      
+            return _rtn;
         }
 
         #endregion

@@ -1,9 +1,9 @@
 ﻿using CRM.Booking.BookingReceipt;
 using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
-using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Service;
 using CRM.Booking.View;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
@@ -406,7 +406,7 @@ namespace CRM.Booking.ViewModel {
                     if (ParamIn.bPageActionType?.ToString() == "DeptRequestRoom") { // 部門酒店訂房
                         this.__wDeptResponseRoomRid = ParamIn.bRowID;
                         // Mapping Hotel's Default Debit Service Counter
-                        var _debitCounterRid = HotelLst.GetDebitServiceCounter(result.wHotelRid.TryParse(0L));
+                        var _debitCounterRid = Helper.OptionLst.HotelLst.GetDebitServiceCounter(result.wHotelRid.TryParse(0L));
                         if (_debitCounterRid > 0) {
                             __serviceCounterRid = _debitCounterRid;
                         }
@@ -611,7 +611,7 @@ namespace CRM.Booking.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => this.LoadProgramAgentLst(),
-                        () => _travelAgencyLst = this.LoadTravelAgency(),
+                        () => _travelAgencyLst = TravelAgencyList.GetHotelTravelAgencyLst(),
                         () => _paymentMethodLst = Utils.GetLookupList("PAYMENT_TYPE_HOTEL"),
                         () => _regionLst = Utils.GetLookupList("REGION"),
                         () => _bedTypeLst = Utils.GetLookupList("BED_TYPE"));
@@ -626,10 +626,6 @@ namespace CRM.Booking.ViewModel {
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wHotelBooking, ParamIn.bActionType.ToString(), e.Message));
             }
-        }
-
-        private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(false);
         }
 
         private void LoadProgramAgentLst() {
@@ -649,7 +645,6 @@ namespace CRM.Booking.ViewModel {
 
             this.ProgramLst = new ObservableCollection<Option>(_lst);
         }
-
         #endregion
 
         #region Load Booking
