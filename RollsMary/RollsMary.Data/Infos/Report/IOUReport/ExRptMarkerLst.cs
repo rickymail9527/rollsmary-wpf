@@ -194,8 +194,8 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["Q" + _rowId].Value = item.wPassDays;
                             _ws.Cells["R" + _rowId].Value = item.wCreditDay;
                             _ws.Cells["S" + _rowId].Value = item.wOverDueDays;
-                            _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 18, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                            for (int i = 0; i < 18; i++) {
+                            _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 19, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                            for (int i = 0; i < 19; i++) {
                                 ExcelCell _cell = _ws.Cells[startRow - 1, i];
                                 _cell.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                             }
@@ -204,8 +204,8 @@ namespace RollsMary.Data.Infos.Report {
                         }
 
                         // Total of each agent
-                        _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 18, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                        for (int i = 0; i < 18; i++) {
+                        _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 19, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        for (int i = 0; i < 19; i++) {
                             ExcelCell _cell = _ws.Cells[startRow - 1, i];
                             _cell.Style.FillPattern.SetSolid(Color.LightGray);
                             _cell.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
@@ -254,8 +254,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["G" + startRow.ToString()].Value = paddingStr;
                     _ws.Cells["H" + startRow.ToString()].Value = langDict["txtGrandTotal"];
                     _ws.Cells["I" + startRow.ToString()].Value = Lang.txtAltogether + ((int)Total).ToString() + langDict["txt10K"];
-                    _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 18, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                    for (int i = 0; i < 18; i++) {
+                    _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 19, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                    for (int i = 0; i < 19; i++) {
                         ExcelCell _cell = _ws.Cells[startRow - 1, i];
                         _cell.Style.FillPattern.SetSolid(Color.LightGray);
                         _cell.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
