@@ -80,7 +80,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return IsActive;
         }
 
-        public bool CheckDateTime(DateTime pDatetime, ref DateTime pOutDateTime, ref string pMsg) {
+        public bool CheckDateTime(DateTime? pDatetime, ref DateTime pOutDateTime, ref string pMsg) {
             bool IsActive = false;
             if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
                 IsActive = true;
@@ -92,7 +92,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return IsActive;
         }
 
-        public bool CheckDateTime(DateTime pDatetime, DateTime pToDateTime, ref DateTime pOutDateTime, ref DateTime pOutToDateTime, ref string pMsg) {
+        public bool CheckDateTime(DateTime? pDatetime, DateTime? pToDateTime, ref DateTime pOutDateTime, ref DateTime pOutToDateTime, ref string pMsg) {
             bool IsActive = false;
             if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
 
@@ -1164,17 +1164,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.yearmth = "";
                 }
 
-                /*
-                string pOutYearMth = "";
-                string pMsg = "";
-                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
-                    _rtn.wSuccess = true;
-                    _rtn.wMsg += pMsg;
-                    _rp.yearmth = pOutYearMth;
-                    return _rtn;
 
-                }
-                */
                 if (_isValid) {
                     if (string.IsNullOrEmpty(_rp.yearmth)) {
                         GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
@@ -1732,13 +1722,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
 
-                string pOutYearMth = "";
+                DateTime pOutYearMth = new DateTime();
                 string pMsg = "";
-                if (!CheckActiveYearMth(((DateTime)_rp.date).ToString("yyyyMM"), ref pOutYearMth, ref pMsg) && _rp.type != "IOU") {
+
+
+                if (!CheckDateTime(_rp.date, ref pOutYearMth, ref pMsg) && _rp.type != "IOU") {
                     _rtn.wSuccess = true;
                     _rtn.wMsg += pMsg;
                     return _rtn;
                 }
+
 
                 if (_isValid) {
                     bool _firstOrDefault = false;
@@ -2368,18 +2361,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //}
             }
 
-            /*
-             string pOutYearMth = "";
-            string pMsg = "";
-            if (!CheckActiveYearMth(((DateTime)_rp.date_from).ToString("yyyyMM"), ref pOutYearMth, ref pMsg)) {
-                SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
-                _rtn.wSuccess = true;
-                _rtn.wMessage += pMsg;
-                
-                byte[] byteArray = Encoding.UTF8.GetBytes(_rtn.ToString());
-                return byteArray;
-            }
-            */
+
 
 
 
@@ -2430,18 +2412,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             if (_rp != null) {
             }
 
-            /*
-            string pOutYearMth = "";
-            string pMsg = "";
-            if (!CheckActiveYearMth(((DateTime)_rp.date_from).ToString("yyyyMM"), ref pOutYearMth, ref pMsg)) {
-                SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
-                _rtn.wSuccess = true;
-                _rtn.wMessage += pMsg;
 
-                byte[] byteArray = Encoding.UTF8.GetBytes(_rtn.ToString());
-                return byteArray;
-            }
-            */
 
 
             if (_isValid) {
@@ -2482,9 +2453,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
 
 
-            string pOutYearMth = "";
+
+            DateTime pOutYearMth = new DateTime();
+            DateTime pToDateTime = new DateTime();
             string pMsg = "";
-            if (!CheckActiveYearMth(((DateTime)_rp.date_from).ToString("yyyyMM"), ref pOutYearMth, ref pMsg)) {
+
+
+            if (!CheckDateTime(_rp.date_from, _rp.date_to, ref pToDateTime, ref pOutYearMth, ref pMsg)) {
                 SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
                 _rtn.wSuccess = true;
                 _rtn.wMessage += pMsg;
@@ -2492,8 +2467,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 byte[] byteArray = Encoding.UTF8.GetBytes(_rtn.ToString());
                 return byteArray;
             }
-
-
 
 
             if (_isValid) {
@@ -2645,9 +2618,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
 
 
-            string pOutYearMth = "";
+
+            DateTime pOutYearMth = new DateTime();
+            DateTime pToDateTime = new DateTime();
             string pMsg = "";
-            if (!CheckActiveYearMth(((DateTime)_rp.date_from).ToString("yyyyMM"), ref pOutYearMth, ref pMsg)) {
+
+
+            if (!CheckDateTime(_rp.date_from, _rp.date_to, ref pToDateTime, ref pOutYearMth, ref pMsg)) {
                 SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
                 _rtn.wSuccess = true;
                 _rtn.wMessage += pMsg;
@@ -2655,9 +2632,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 byte[] byteArray = Encoding.UTF8.GetBytes(_rtn.ToString());
                 return byteArray;
             }
-
-
-
 
 
 
@@ -2903,15 +2877,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
 
 
-                string pOutYearMth = "";
+                DateTime pOutYearMth = new DateTime();
+                DateTime pToDateTime = new DateTime();
                 string pMsg = "";
-                if (!CheckActiveYearMth(((DateTime)_rp.datetime_from).ToString("yyyyMM"), ref pOutYearMth, ref pMsg)) {
+
+
+                if (!CheckDateTime(_rp.datetime_from, _rp.datetime_to, ref pToDateTime, ref pOutYearMth, ref pMsg)) {
 
                     _rtn.wSuccess = true;
                     _rtn.wMsg += pMsg;
 
                     return _rtn;
                 }
+
+
 
 
 
@@ -3998,13 +3977,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_rt != null) {
 
 
-                    string pOutYearMth = "";
+
+                    DateTime pOutYearMth = new DateTime();
+                    DateTime pToDateTime = new DateTime();
                     string pMsg = "";
-                    if (!CheckActiveYearMth(((DateTime)_rt.StartGamingDate).ToString("yyyyMM"), ref pOutYearMth, ref pMsg)) {
+
+
+                    if (!CheckDateTime(_rt.StartGamingDate, _rt.EndGamingDate, ref pToDateTime, ref pOutYearMth, ref pMsg)) {
                         _rtn.wSuccess = true;
                         _rtn.wMessage += pMsg;
                         return _rtn;
                     }
+
+
 
                     if (_isValid) {
 
@@ -5350,15 +5335,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //checking parameters
                 if (_rt != null) {
 
-                    /*
-                    string pOutYearMth = "";
-                    string pMsg = "";
-                    if (!CheckActiveYearMth(((DateTime)_rt.RecDate).ToString("yyyyMM"), ref pOutYearMth, ref pMsg)) {
-                        _rtn.wSuccess = true;
-                        _rtn.wMessage += pMsg;
-                        return _rtn;
-                    }
-                    */
+
 
                     if (_isValid) {
 
@@ -5395,14 +5372,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //checking parameters
                 if (_rt != null) {
 
-                    /*
-                    string pOutYearMth = "";
-                    string pMsg = "";
-                    if (!CheckActiveYearMth(((DateTime)_rt.RecDate).ToString("yyyyMM"), ref pOutYearMth, ref pMsg)) {
-                        _rtn.wSuccess = true;
-                        _rtn.wMessage += pMsg;
-                        return _rtn;
-                    }*/
+
 
 
                     if (_isValid) {
@@ -5440,14 +5410,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //checking parameters
                 if (_rt != null) {
 
-                    /*
-                    string pOutYearMth = "";
-                    string pMsg = "";
-                    if (!CheckActiveYearMth(((DateTime)_rt.RecDate).ToString("yyyyMM"), ref pOutYearMth, ref pMsg)) {
-                        _rtn.wSuccess = true;
-                        _rtn.wMessage += pMsg;
-                        return _rtn;
-                    }*/
 
 
                     if (_isValid) {
