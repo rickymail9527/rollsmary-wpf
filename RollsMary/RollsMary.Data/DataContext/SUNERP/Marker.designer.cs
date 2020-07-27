@@ -88,9 +88,9 @@ namespace RollsMary.Data.DataContext.SUNERP.MarkerContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditApplicationList")]
-		public ISingleResult<GetCreditApplicationListResult> GetCreditApplicationList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSubRecType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatusKeys, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsCompleted)
+		public ISingleResult<GetCreditApplicationListResult> GetCreditApplicationList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCreditType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecStatusKeys, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Bit")] System.Nullable<bool> pIsCompleted)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pSubRecType, pRecStatusKeys, pIsCompleted);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCreditType, pRecStatusKeys, pIsCompleted);
 			return ((ISingleResult<GetCreditApplicationListResult>)(result.ReturnValue));
 		}
 	}
@@ -1304,11 +1304,7 @@ namespace RollsMary.Data.DataContext.SUNERP.MarkerContext
 		
 		private string _RefNo;
 		
-		private string _MainType;
-		
-		private string _MainTypeString;
-		
-		private string _SubType;
+		private System.Nullable<System.DateTime> _EffectiveDate;
 		
 		private System.Nullable<System.DateTime> _CreditExpiryDate;
 		
@@ -1350,50 +1346,18 @@ namespace RollsMary.Data.DataContext.SUNERP.MarkerContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MainType", DbType="VarChar(MAX)")]
-		public string MainType
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EffectiveDate", DbType="Date")]
+		public System.Nullable<System.DateTime> EffectiveDate
 		{
 			get
 			{
-				return this._MainType;
+				return this._EffectiveDate;
 			}
 			set
 			{
-				if ((this._MainType != value))
+				if ((this._EffectiveDate != value))
 				{
-					this._MainType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MainTypeString", DbType="NVarChar(MAX)")]
-		public string MainTypeString
-		{
-			get
-			{
-				return this._MainTypeString;
-			}
-			set
-			{
-				if ((this._MainTypeString != value))
-				{
-					this._MainTypeString = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string SubType
-		{
-			get
-			{
-				return this._SubType;
-			}
-			set
-			{
-				if ((this._SubType != value))
-				{
-					this._SubType = value;
+					this._EffectiveDate = value;
 				}
 			}
 		}

@@ -1,11 +1,11 @@
-﻿using RollsMary.Data.Infos.Report;
-using RollsMary.Queue.DataContext;
-using RollsMary.Queue.Helper;
-using RollsMary.Queue.Model;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using RollsMary.Data.Infos.Report;
+using RollsMary.Queue.DataContext;
+using RollsMary.Queue.Helper;
+using RollsMary.Queue.Model;
 
 namespace RollsMary.Queue {
     public partial class ApiProcess {
@@ -140,11 +140,11 @@ namespace RollsMary.Queue {
             "MDMONITORLSTSMS","OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS","AGENTSPECIALCREATESMS", "AGENTSPECIALCREATEREMINDSMS","SCMV3_OP_TELEBET_MONITORING_SMS","SCMV3_START_TELEBETTING_SMS","SCMV3_TELB_NEWCUSTOMER_SMS","SCMV3_TELB_RESENDPW_SMS","SCMV3_TELB_RESETPW_SMS",
             "SCMV3_TELB_AGENT_WEBPW_SMS","SCMV3_TELB_EXIT_SMS","SCMV3_TELB_WALLET_AGENT_ASSIGN_POINT_SMS","SCMV3_TELB_WALLET_CUST_FUND_OUT_SMS","SCMV3_TELB_FUND_IN_FROM_EASYBET_SMS","SCMV3_TELEBET_EXCHANGE","SCMV3_TELB_AGENT_DAILY_SUM_SMS","SCMV3_EASYBET_AGENT_DAILY_SMS","SCMV3_TELB_DATA_MONITORING_SMS","SCMV3_EASYBET_SUNPEOPLE_DAILY_SMS",
             "SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT_SMS","SCMV3_SUNPEOPLE_EASYBET_FUND_OUT_SMS","SCMV3_TELEBET_CHANGE_ZONE_SMS","ZONEDAYCUTOFF","SCMV3_MORE_THAN_EIGHT_MILLION_DAILY_SMS","OPERATERMSMS","AGENTPROFILECREDITSET_SMS","POKER_ACTIONSHIFTCUT_PROCESS","SCMV3_TELB_AGENT_RESET_WEBPW_SMS","AGENTPROFILECONDITIONSET_MARKERRETURNDAY_SMS",
-            "SMSIOUFOROVEROUTSTANDINGHALF","AGENTACCOUNTTYPE_G_SMS", "SMSPITTRAN_10MLOSS","CHECK_IF_NEED_CHECKIN_REMIND_COMP","RECAL_CHIPTRAN_FOR_INT","OPERATE_CUST_WIN_DOUBLE_SMS"};
+            "SMSIOUFOROVEROUTSTANDINGHALF","AGENTACCOUNTTYPE_G_SMS", "SMSPITTRAN_10MLOSS","CHECK_IF_NEED_CHECKIN_REMIND_COMP","RECAL_CHIPTRAN_FOR_INT","OPERATE_CUST_WIN_DOUBLE_SMS","PREFERENCE_AGENTPREFERENCEDTL_PROCESS"};
 
             //因為有些類似call api的需要多次Retry,就需要加到_retryProcsType裡面
             //注意：如果是call多次sp,不建議retry,因為暫時沒做RollBack處理
-            string[] _retryProcsType = { "ZONEDAYCUTOFF","RECAL_CHIPTRAN_FOR_INT" };//重試ProcsType
+            string[] _retryProcsType = { "ZONEDAYCUTOFF", "RECAL_CHIPTRAN_FOR_INT" };//重試ProcsType
             int _retryCount = 5;//重試次數
             int _retryIndex = 1;
             int _delayTime = 5000;//重試間隔,單位是毫秒
@@ -1723,7 +1723,7 @@ namespace RollsMary.Queue {
                         }
                         break;
 
-  
+
                     case "SMSPITTRAN_10MLOSS":
                         try {
                             pData.wSpParam = pData.wSpParam.Replace(" ", "");
@@ -1774,6 +1774,34 @@ namespace RollsMary.Queue {
                                 throw new Exception(string.Format("{0}: {1}", _errCode, _errMsg));
                             }
                             __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                        }
+                        break;
+                    case "PREFERENCE_AGENTPREFERENCEDTL_PROCESS"://PREFERENCE AGENTPREFERENCEDTL
+                        try {
+
+
+                            string pProcessCode = "";
+
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pAgentCodeIn")) {
+                                    pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                }
+                                if (spParam.StartsWith("@pProcessCode")) {
+                                    pProcessCode = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                                }
+                            }
+
+
+                            int? _errCode = 0;
+                            ProcessAgentPreferenceDtl(pAgentCodeIn, pProcessCode, ref _errCode, ref pMsg);
+                            if (pMsg == "OK")
+                                __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
 
                         } catch (Exception _ex) {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));

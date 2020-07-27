@@ -1195,7 +1195,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 顯示部門處理按鍵.
+        ///   Looks up a localized string similar to 顯示賬房處理按鍵.
         /// </summary>
         public static string action_SHOWDEPTBTN_type {
             get {
@@ -20455,6 +20455,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口:{0}吻合{1}.
+        /// </summary>
+        public static string txtAgentHitBlackLst {
+            get {
+                return ResourceManager.GetString("txtAgentHitBlackLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 原跟進身份不符合資料庫.
         /// </summary>
         public static string txtAgentIdentifyNotMatch {
@@ -22638,6 +22647,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAuthBy {
             get {
                 return ResourceManager.GetString("txtAuthBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 相關授權人:{0}吻合{1}.
+        /// </summary>
+        public static string txtAuthHitBlackLst {
+            get {
+                return ResourceManager.GetString("txtAuthHitBlackLst", resourceCulture);
             }
         }
         
@@ -39566,6 +39584,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIOUPenaltyDailyNeedReduce {
             get {
                 return ResourceManager.GetString("txtIOUPenaltyDailyNeedReduce", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 還款類型.
+        /// </summary>
+        public static string txtIOUPenaltyReturnType {
+            get {
+                return ResourceManager.GetString("txtIOUPenaltyReturnType", resourceCulture);
             }
         }
         
@@ -74375,7 +74402,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 喜好調查表V2.
+        ///   Looks up a localized string similar to 客戶喜好 V2.
         /// </summary>
         public static string typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE {
             get {
@@ -76594,6 +76621,24 @@ namespace RollsMary.Share.Resources {
         public static string typeIOUPENALTYADJLST_Y_Core {
             get {
                 return ResourceManager.GetString("typeIOUPENALTYADJLST_Y_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 免息.
+        /// </summary>
+        public static string typeIOUPenaltyReturnType_EXEMPT {
+            get {
+                return ResourceManager.GetString("typeIOUPenaltyReturnType_EXEMPT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 還款.
+        /// </summary>
+        public static string typeIOUPenaltyReturnType_REPAYMENT {
+            get {
+                return ResourceManager.GetString("typeIOUPenaltyReturnType_REPAYMENT", resourceCulture);
             }
         }
         
@@ -83519,6 +83564,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 股東分紅數據.
+        /// </summary>
+        public static string typeSUNERP_AGENTDIVIDEND_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_AGENTDIVIDEND_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 股東分紅週期數據記錄.
+        /// </summary>
+        public static string typeSUNERP_AGENTDIVIDENDDTL_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_AGENTDIVIDENDDTL_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口設定申請.
         /// </summary>
         public static string typeSUNERP_APPROVAL_ACCOUNT_APPL_Core {
@@ -83537,7 +83600,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 客戶業務申請.
+        ///   Looks up a localized string similar to 批額申請.
         /// </summary>
         public static string typeSUNERP_APPROVAL_Core {
             get {
@@ -83609,7 +83672,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 顯示部門處理按鍵.
+        ///   Looks up a localized string similar to 顯示賬房處理按鍵.
         /// </summary>
         public static string typeSUNERP_APPROVAL_SHOWDEPTBTN_Core {
             get {
@@ -85218,6 +85281,15 @@ namespace RollsMary.Share.Resources {
         public static string UnCompletedApprovedAgentApplicationTitle {
             get {
                 return ResourceManager.GetString("UnCompletedApprovedAgentApplicationTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批額.
+        /// </summary>
+        public static string UnCompletedApprovedCreditApplicationTitle {
+            get {
+                return ResourceManager.GetString("UnCompletedApprovedCreditApplicationTitle", resourceCulture);
             }
         }
         
@@ -91941,6 +92013,15 @@ namespace RollsMary.Share.Resources {
         public static string wHabit {
             get {
                 return ResourceManager.GetString("wHabit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 喜好 V2.
+        /// </summary>
+        public static string wHabitV2 {
+            get {
+                return ResourceManager.GetString("wHabitV2", resourceCulture);
             }
         }
         

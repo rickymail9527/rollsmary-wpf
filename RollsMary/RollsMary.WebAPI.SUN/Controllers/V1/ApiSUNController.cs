@@ -63,12 +63,58 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public SUNCRMDataContext _dc_CRM = new SUNCRMDataContext(__cs_api);
 
 
+        public bool CheckActiveYearMth(string pYearMth, ref string pOutYearMth, ref string pMsg) {
+            bool IsActive = false;
+            if (string.IsNullOrEmpty(pYearMth) || pYearMth == ((DateTime.UtcNow.AddHours(8)).ToString("yyyyMM"))
+                || pYearMth == ((DateTime.UtcNow.AddHours(8)).AddMonths(-1).ToString("yyyyMM"))
+                || pYearMth == ((DateTime.UtcNow.AddHours(8)).AddMonths(-2).ToString("yyyyMM"))
+                ) {
+                IsActive = true;
+                pMsg = "";
+            } else {
+                pOutYearMth = ((DateTime.UtcNow.AddHours(8)).ToString("yyyyMM"));
+                pMsg = "只提供本月及兩個月前之記錄查緝";
+            }
+            return IsActive;
+        }
+
+        public bool CheckDateTime(DateTime pDatetime, ref DateTime pOutDateTime, ref string pMsg) {
+            bool IsActive = false;
+            if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))){ 
+                IsActive = true;
+                pMsg = "";
+            } else {
+                pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
+                pMsg = "只提供本月及兩個月前之記錄查緝";
+            }
+            return IsActive;
+        }
+
+        public bool CheckDateTime(DateTime pDatetime, DateTime pToDateTime,ref DateTime pOutDateTime, ref DateTime pOutToDateTime, ref string pMsg) {
+            bool IsActive = false;
+            if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+
+                    IsActive = true;
+                    pMsg = "";
+               
+            } else {
+                if (pOutToDateTime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+                    IsActive = true;
+                    pMsg = "";
+                    pOutDateTime = pOutToDateTime;
+                } else {
+                    pOutToDateTime = ((DateTime.UtcNow.AddHours(8)));
+                    pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
+                }
+                pMsg = "只提供本月及兩個月前之記錄查緝";
+            }
+            return IsActive;
+        }
+
         [HttpPost]
         public string GetVersion() {
             return "v1";
         }
-
-
 
 
         // 1.1   Get Agent Summary (戶口概況)
@@ -90,6 +136,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (string.IsNullOrEmpty(_rt.pYearMth))
                         _rt.pYearMth = "";
                 }
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rt.pYearMth, ref pOutYearMth, ref pMsg) && _rt.pType != "IOU") {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rt.pYearMth = pOutYearMth;
+                    return Json(_rtn);
+                }
+
                 if (_isValid) {
                     List<SUN_GetAgentSummaryResult> _resultLst = new List<SUN_GetAgentSummaryResult>();
 
@@ -1410,7 +1466,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
                             tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
                             tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
-                            tel_status = Share.Global.Func.GetStringRemoveLastStr(_m.wTelStatus, ",") ?? "",    //去掉TelStatus后面的","號
+                            //tel_status = Share.Global.Func.GetStringRemoveLastStr(_m.wTelStatus, ",") ?? "",    //去掉TelStatus后面的","號
                             bindingSunApp = Share.Global.Func.GetStringRemoveLastStr(_m.wSunBinding, ",") ?? "",
                             sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
                             status = _m.wStatus.ToString(),
@@ -2532,7 +2588,56 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
                     }
+                    int sIndexStartM;
+                    int sIndexEndM;
+                    int sIndexStartUM;
+                    int sIndexEndUM;
+                    string sMaskMessage;
+                    string sUnMaskMessage;
+                    string sMaskNameTag;
+                    string sMaskName;
+                    string sUnMaskNameTag;
+                    string sUnMaskName;
                     foreach (SUN_GetAgentSMSByPhoneNoBySequenceResult _m in _resultLst) {
+                        sUnMaskMessage = _m.wMessage;
+                        sMaskMessage = _m.wMessage;
+                        while (sUnMaskMessage.Contains("&#&") || sUnMaskMessage.Contains("&*&")) {
+                            sMaskNameTag = "";
+                            sMaskName = "";
+                            sUnMaskNameTag = "";
+                            sUnMaskName = "";
+
+                            if (sUnMaskMessage.Contains("&*&")) {
+                                sIndexStartM = sMaskMessage.IndexOf("&*&");
+
+                                sIndexEndM = sMaskMessage.IndexOf("&*&", sIndexStartM + 3);
+
+                                sMaskNameTag = sMaskMessage.Substring(sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
+
+                                sMaskName = sMaskMessage.Substring(sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+                            }
+
+                            if (sUnMaskMessage.Contains("&#&")) {
+                                sIndexStartUM = sUnMaskMessage.IndexOf("&#&");
+
+                                sIndexEndUM = sUnMaskMessage.IndexOf("&#&", sIndexStartUM + 3);
+
+                                sUnMaskNameTag = sUnMaskMessage.Substring(sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
+
+                                sUnMaskName = sUnMaskMessage.Substring(sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+
+                            }
+
+                            if (!string.IsNullOrEmpty(sMaskNameTag)) {
+                                sMaskMessage = sMaskMessage.Replace(sMaskNameTag, sMaskName);
+                                sUnMaskMessage = sUnMaskMessage.Replace(sMaskNameTag, "");
+                            }
+                            if (!string.IsNullOrEmpty(sUnMaskNameTag)) {
+                                sUnMaskMessage = sUnMaskMessage.Replace(sUnMaskNameTag, sUnMaskName);
+                                sMaskMessage = sMaskMessage.Replace(sUnMaskNameTag, "");
+                            }
+                        }
+
                         _list.Add(new AgentSMSByPhoneNoBySequence() {
                             agent_codein = _m.wAgentCodeIn,
                             datetime = _m.wSendDateTime,
@@ -2544,7 +2649,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             company_no = _m.wCompNo.GetValueOrDefault(),
                             messageid = _m.wMessageId.GetValueOrDefault(),
                             company_name = _m.wCompCName,
-                            sms_message = _m.wMessage
+                            sms_message = sUnMaskMessage
                         });
                     }
 

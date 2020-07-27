@@ -4257,7 +4257,7 @@ namespace RollsMary.Marker.ViewModel {
         }
         //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
         private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist, bool isAddNew) {
-            var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new MarkerService.GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
             if (_rp.msg == "OK") {
                 //記錄有提示的黑名單
                 List<BlackListItem> _BlackListItem = new List<BlackListItem>();
@@ -4295,7 +4295,7 @@ namespace RollsMary.Marker.ViewModel {
                         Title = Lang.txtBalckLst,
                         BlackList = _BlackListItem
                     });
-                } 
+                }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }

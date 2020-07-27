@@ -1,8 +1,8 @@
-﻿using RollsMary.Share.Global;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using RollsMary.Share.Global;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Share.Models.SMS {
     public class SMSAgentFollowUpdModel {
@@ -35,8 +35,29 @@ namespace RollsMary.Share.Models.SMS {
         }
         public string wAgentCodeIn { get; set; }
         public string wAgentCode_Display { get; set; }
-        public string wAgentCName { get; set; }
-        public string wNickName { get; set; }
+
+
+
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
+
+
+        private string __wNickName;
+        public string wNickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wNickName);
+            }
+            set {
+                __wNickName = value;
+            }
+        }
         public string wAgentType {
             get {
                 return "<wtxtAgentType_" + (string.IsNullOrEmpty(_wAgentType) ? "GAMBLERS" : _wAgentType) + ">";

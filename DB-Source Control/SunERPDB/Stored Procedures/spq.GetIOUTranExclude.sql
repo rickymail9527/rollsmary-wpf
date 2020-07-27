@@ -10,8 +10,8 @@ CREATE PROCEDURE [spq].[GetIOUTranExclude]
 			@pAgentCodeIn VARCHAR(14),
 			@pRefNo  VARCHAR(15),
             @pStartDatetime DATETIME2(7),
-			@pEndDatetime DATETIME2(7)
-
+			@pEndDatetime DATETIME2(7),
+			@pRecStatus VARCHAR(1)
     )
 AS
 
@@ -56,8 +56,8 @@ AS
                ite.RefNo,
                ite.RefRid,
 			   eiout.wCurrCode AS CurrCode,
-			   eiout.wAmount AS Amount,
-               ite.Amount AS ExcludeAmount,
+			   eiout.wAmount/10000 AS Amount,
+               ite.Amount/10000 AS ExcludeAmount,
                ite.Remark,
                ite.RecStatus,
                ite.CrtTimestamp,
@@ -73,7 +73,8 @@ AS
 		(ite.AgentCodeIn=@pAgentCodeIn OR ISNULL(@pAgentCodeIn,'')='') AND 
 	 	(ite.RefNo=@pRefNo OR ISNULL(@pRefNo,'')='') AND
         (eiout.wCurDateTime >@pStartDatetime OR ISNULL(@pStartDatetime,'')='') AND 
-	    (eiout.wCurDateTime <@pEndDatetime OR ISNULL(@pEndDatetime,'')='')  
+	    (eiout.wCurDateTime <@pEndDatetime OR ISNULL(@pEndDatetime,'')='')  AND
+        (ite.RecStatus=@pRecStatus OR ISNULL(@pRecStatus,'')='')
 	--	AND eiout.wStatus = 'O'  
 
 
