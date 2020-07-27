@@ -1,4 +1,16 @@
-﻿using DevExpress.Xpf.Grid;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using DevExpress.Xpf.Grid;
 using GalaSoft.MvvmLight.CommandWpf;
 using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
@@ -18,18 +30,6 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 //using RollsMary.Base.View.Popup;
 
@@ -5613,6 +5613,7 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_txtOutstandAmt = new GridViewColumn { Header = Lang.txtOutstandAmt, DisplayMemberBinding = new Binding("wOutstandAmt") { Converter = new ProperDecimalConverter(), ConverterParameter = "N2" } };
             GridViewColumn _Col_wRollTypeCodeCName = new GridViewColumn { Header = Lang.txtRollTypeCode, DisplayMemberBinding = new Binding("wRollTypeCodeCName") };
             GridViewColumn _Col_wGameType = new GridViewColumn { Header = Lang.txtGameType_Poker, DisplayMemberBinding = new Binding("wGameType") };
+            GridViewColumn _Col_wHoldYearMth = new GridViewColumn { Header = Lang.wHoldYearMth, DisplayMemberBinding = new Binding("wHoldYearMth"), Width = 100 };
 
             //DateTime
             GridViewColumn _Col_wCheckOutDateTime = new GridViewColumn { Header = Lang.txtIOUTime, DisplayMemberBinding = new Binding("wCheckOutDateTime") { StringFormat = ConstantString.STR_DATETIME } };
@@ -6121,6 +6122,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wCageCName);
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wAgentCode_wAgentCode);
+                    _GridView.Columns.Add(_Col_wHoldYearMth);
                     _GridView.Columns.Add(_Col_wAgentCName);
                     _GridView.Columns.Add(_Col_wCurDateTime);
                     _GridView.Columns.Add(_Col_wBorrower);

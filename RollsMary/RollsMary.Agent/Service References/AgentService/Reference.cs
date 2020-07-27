@@ -100881,6 +100881,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<int> wDaysPassedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHoldYearMthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIOUTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -101037,6 +101040,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wDaysPassedField.Equals(value) != true)) {
                     this.wDaysPassedField = value;
                     this.RaisePropertyChanged("wDaysPassed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHoldYearMth {
+            get {
+                return this.wHoldYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHoldYearMthField, value) != true)) {
+                    this.wHoldYearMthField = value;
+                    this.RaisePropertyChanged("wHoldYearMth");
                 }
             }
         }

@@ -34360,5 +34360,8 @@
   <data name="typeSUNERP_CUSTOMERMANAGEMENT_CORE" xml:space="preserve">
     <value>實名客人管理</value>
   </data>
+ <data name="txtHoldYearMth" xml:space="preserve">
+    <value>相關月份</value>
+  </data>
 </root>
 

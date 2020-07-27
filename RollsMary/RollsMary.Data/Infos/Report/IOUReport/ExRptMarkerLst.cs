@@ -1,14 +1,14 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Drawing;
+using System.Linq;
+using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Drawing;
-using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -93,6 +93,7 @@ namespace RollsMary.Data.Infos.Report {
                 AddLangDict("txtAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAll", Lang.txtAll, "rMarkerLstReport"));  //All
                 AddLangDict("txtFreezeAmt", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFreezeAmt", Lang.txtRptFreezeAmt, "rMarkerLstReport"));  //All
                 AddLangDict("txtFreezeOutstanding", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFreezeOutstanding", Lang.txtFreezeOutstanding, "rMarkerLstReport"));  //All
+                AddLangDict("txtHoldYearMth", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtHoldYearMth", Lang.txtHoldYearMth, "rMarkerLstReport"));
 
 
                 foreach (RollSourceModel iou in RollSource.Options_RollSource_All)
@@ -145,10 +146,11 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["L" + headerRowStr].Value = langDict["txtUplvlAgent"];
                 _tempWS.Cells["M" + headerRowStr].Value = langDict["txtType"];
                 _tempWS.Cells["N" + headerRowStr].Value = langDict["txtIOUSource"];
-                _tempWS.Cells["O" + headerRowStr].Value = langDict["txtRemark"];
-                _tempWS.Cells["P" + headerRowStr].Value = langDict["txtDays"];
-                _tempWS.Cells["Q" + headerRowStr].Value = langDict["txtDeadline"];
-                _tempWS.Cells["R" + headerRowStr].Value = langDict["txtOverdue"];
+                _tempWS.Cells["O" + headerRowStr].Value = langDict["txtHoldYearMth"];
+                _tempWS.Cells["P" + headerRowStr].Value = langDict["txtRemark"];
+                _tempWS.Cells["Q" + headerRowStr].Value = langDict["txtDays"];
+                _tempWS.Cells["R" + headerRowStr].Value = langDict["txtDeadline"];
+                _tempWS.Cells["S" + headerRowStr].Value = langDict["txtOverdue"];
 
                 _tempWS.Cells["A1"].Value = (pLangCode == "en-GB" ? __compGroupEName : __compGroupName) + " " + langDict["txtTitle"];
                 //_tempWS.Cells["E2"].Value = __wcf.GetCurrCode(pLocation);
@@ -187,10 +189,11 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["L" + _rowId].Value = item.wParentAgent;
                             _ws.Cells["M" + _rowId].Value = item.wTranTypeDesc;
                             _ws.Cells["N" + _rowId].Value = (!string.IsNullOrEmpty(item.wRollSource)) ? ((langDict.ContainsKey(item.wRollSource)) ? langDict[item.wRollSource] : item.wRollSource) : string.Empty;
-                            _ws.Cells["O" + _rowId].Value = item.wRemark;
-                            _ws.Cells["P" + _rowId].Value = item.wPassDays;
-                            _ws.Cells["Q" + _rowId].Value = item.wCreditDay;
-                            _ws.Cells["R" + _rowId].Value = item.wOverDueDays;
+                            _ws.Cells["O" + _rowId].Value = item.wHoldYearMth;
+                            _ws.Cells["P" + _rowId].Value = item.wRemark;
+                            _ws.Cells["Q" + _rowId].Value = item.wPassDays;
+                            _ws.Cells["R" + _rowId].Value = item.wCreditDay;
+                            _ws.Cells["S" + _rowId].Value = item.wOverDueDays;
                             _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 18, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                             for (int i = 0; i < 18; i++) {
                                 ExcelCell _cell = _ws.Cells[startRow - 1, i];

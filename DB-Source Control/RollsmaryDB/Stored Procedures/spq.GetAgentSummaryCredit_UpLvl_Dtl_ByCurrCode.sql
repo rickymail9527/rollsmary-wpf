@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE  [spq].[GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode] (
-	-- exec spq.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode '1000010180','Y', 'AUD'	
+	-- exec spq.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode '1000010180','Y', 'HKD'
 	-- exec spq.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode '1000010180','N', 'PHP'	
 	@pAgentCodeIn VARCHAR(18),
 	@pIsUpAgent varchar(1) = 'N',
@@ -13,33 +13,34 @@ AS
 BEGIN
 	SET NOCOUNT ON
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
-	/*
-	--	For DBML
-	DECLARE @ResultData TABLE
-	(
-		wCompName		NVARCHAR(60)
-		,wCageCName		NVARCHAR(60)
-		,wRefNo			VARCHAR(15)
-		,wAgentCode		NVARCHAR(40)
-		,wAgentCName	NVARCHAR(60)
-		,wCurDateTime	DATETIME2
-		,wBorrower		NVARCHAR(60)
-		,wCurrCode		VARCHAR(3)
-		,wAmount		NUMERIC(18,4)
-		,wOutstanding	NUMERIC(18,4)
-		,wMType			VARCHAR(5)
-		,wRollSource	VARCHAR(15)
-		,wIOUType		VARCHAR(5)
-		,wCreditDay		INT
-		,wDaysPassed	INT
-		,wRemark		NVARCHAR(3000)
-		,wUpdBy			NVARCHAR(60)
-
-	)
 	
-	SELECT * FROM @ResultData
-	RETURN
-	--*/
+	--	For DBML
+	--DECLARE @ResultData TABLE
+	--(
+	--	wCompName		NVARCHAR(60)
+	--	,wCageCName		NVARCHAR(60)
+	--	,wRefNo			VARCHAR(15)
+	--	,wAgentCode		NVARCHAR(40)
+	--	,wHoldYearMth   VARCHAR(6)
+	--	,wAgentCName	NVARCHAR(60)
+	--	,wCurDateTime	DATETIME2
+	--	,wBorrower		NVARCHAR(60)
+	--	,wCurrCode		VARCHAR(3)
+	--	,wAmount		NUMERIC(18,4)
+	--	,wOutstanding	NUMERIC(18,4)
+	--	,wMType			VARCHAR(5)
+	--	,wRollSource	VARCHAR(15)
+	--	,wIOUType		VARCHAR(5)
+	--	,wCreditDay		INT
+	--	,wDaysPassed	INT
+	--	,wRemark		NVARCHAR(3000)
+	--	,wUpdBy			NVARCHAR(60)
+
+	--)
+	
+	--SELECT * FROM @ResultData
+	--RETURN
+	
 
 	CREATE TABLE #RtnData
 	(
@@ -47,6 +48,7 @@ BEGIN
 		,wCageCName		NVARCHAR(60)
 		,wRefNo			VARCHAR(15)
 		,wAgentCode		NVARCHAR(40)
+		,wHoldYearMth	VARCHAR(6)
 		,wAgentCName	NVARCHAR(60)
 		,wCurDateTime	DATETIME2
 		,wBorrower		NVARCHAR(60)
@@ -131,13 +133,14 @@ BEGIN
 
 	-- Update related IOU Info
 	;WITH cteAllIOUTran AS (
-		  SELECT RowID, wRemark, wUpdBy, wCustomerRid FROM dbo.eIOUTran AS eit WITH ( NOLOCK )
+		  SELECT RowID, wRemark, wUpdBy, wCustomerRid, eit.wHoldYearMth FROM dbo.eIOUTran AS eit WITH ( NOLOCK )
 		  UNION ALL
-		  SELECT RowID, wRemark, wUpdBy, wCustomerRid FROM arch.vwIOUTran AS vit WITH ( NOLOCK )
+		  SELECT RowID, wRemark, wUpdBy, wCustomerRid, vit.wHoldYearMth FROM arch.vwIOUTran AS vit WITH ( NOLOCK )
 	)
 	update r set
 		r.wBorrower=ISNULL(mc.wCustCName,''),
 		r.wRemark=isnull(iou.wRemark,''),
+		r.wHoldYearMth = iou.wHoldYearMth,
 		r.wUpdBy =u.wCName
 	from 
 		#RtnData r
@@ -178,7 +181,8 @@ BEGIN
 		wCompName
 		,wCageCName
 		,wRefNo		
-		,wAgentCode	
+		,wAgentCode
+		,ISNULL(wHoldYearMth, '') AS wHoldYearMth
 		,wAgentCName
 		,wCurDateTime
 		,wBorrower	
@@ -203,3 +207,4 @@ BEGIN
 		DROP TABLE #ResultData_UpLvl_Dtl
 
 END
+GO
