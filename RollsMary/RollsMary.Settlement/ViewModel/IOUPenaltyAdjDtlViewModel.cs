@@ -95,7 +95,7 @@ namespace RollsMary.Settlement.ViewModel {
                     _UcInAmountVM.wCurrCode = LoginInfo.wCurrCode;
                     _UcInAmountVM.IsShowAllCurr = true;
                     //_UcInAmountVM.IsEnabledwCurrCode = false;
-                    //_UcInAmountVM.IsReadOnlywFxRate = true;
+                    _UcInAmountVM.IsReadOnlywFxRate = true;
                     _UcInAmountVM.PropertyChanged += _UcInAmountVM_PropertyChanged;
 
 
@@ -120,7 +120,7 @@ namespace RollsMary.Settlement.ViewModel {
                     _UcOutAmountVM.wCurrCode = LoginInfo.wCurrCode;
                     _UcOutAmountVM.IsShowAllCurr = true;
                     //_UcOutAmountVM.IsEnabledwCurrCode = false;
-                    //_UcOutAmountVM.IsReadOnlywFxRate = true;
+                    _UcOutAmountVM.IsReadOnlywFxRate = true;
                 }
                 return _UcOutAmountVM;
             }
