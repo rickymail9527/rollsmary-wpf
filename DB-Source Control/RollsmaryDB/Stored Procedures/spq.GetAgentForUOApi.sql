@@ -14,12 +14,12 @@ BEGIN
 		wAgentCodeIn,
 		wType,
 		wAgentCode,
-		wCName,
-		wEName,
+		wCName = LEFT(wCName,1) + REPLICATE ('?', LEN(wCName) - 1),
+		wEName = LEFT(wEName,1) + REPLICATE ('?', LEN(wEName) - 1),
 		wSex,
 		wNationality,
 		wBirthDate,
-		wIDNo,
+		wIDNo = '?',
 		wIDType,
 		wStatus
 	FROM
