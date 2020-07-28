@@ -25,11 +25,15 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             //if (__valCollect["pTeamRID"] is string) long.TryParse(__valCollect["pTeamRID"].ToString(), out pTeamRID);
 
-            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\ExRptMDContactTranList.xlsx"; // Server.MapPath("~/ExcelTemplate/RptIOUPenaltyPreview.xlsx");
             __excel = ExcelFile.Load(_templatePath);
             ReportInfo _info = new ReportInfo();
+
+            string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+
 
             try {
                 List<GetRptMDContactTranListResult> _Data = new List<GetRptMDContactTranListResult>();

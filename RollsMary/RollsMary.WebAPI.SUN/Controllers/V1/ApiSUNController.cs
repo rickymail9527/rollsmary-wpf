@@ -66,7 +66,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
         public bool CheckActiveYearMth(string pYearMth, ref string pOutYearMth, ref string pMsg) {
-            bool IsActive = false;
+            bool IsActive = true;
             if (string.IsNullOrEmpty(pYearMth) || pYearMth == ((DateTime.UtcNow.AddHours(8)).ToString("yyyyMM"))
                 || pYearMth == ((DateTime.UtcNow.AddHours(8)).AddMonths(-1).ToString("yyyyMM"))
                 || pYearMth == ((DateTime.UtcNow.AddHours(8)).AddMonths(-2).ToString("yyyyMM"))
@@ -81,18 +81,42 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         public bool CheckDateTime(DateTime? pDatetime, ref DateTime pOutDateTime, ref string pMsg) {
-            bool IsActive = false;
+            bool IsActive = true;
             if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
                 IsActive = true;
                 pMsg = "";
             } else {
                 pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
                 pMsg = "只提供本月及兩個月前之記錄查緝";
+                IsActive = false;
             }
             return IsActive;
         }
 
         public bool CheckDateTime(DateTime? pDatetime, DateTime? pToDateTime, ref DateTime pOutDateTime, ref DateTime pOutToDateTime, ref string pMsg) {
+            bool IsActive = true;
+            if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+
+                IsActive = true;
+                pMsg = "";
+
+            } else {
+                if (pToDateTime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+                    IsActive = true;
+                    pMsg = "";
+                    pOutDateTime = pToDateTime ?? ((DateTime.UtcNow.AddHours(8)));
+                    pOutToDateTime = pToDateTime ?? ((DateTime.UtcNow.AddHours(8)));
+                } else {
+                    pOutToDateTime = ((DateTime.UtcNow.AddHours(8)));
+                    pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
+                    IsActive = false;
+                }
+                pMsg = "只提供本月及兩個月前之記錄查緝";
+            }
+            return IsActive;
+        }
+
+        public bool CheckReportDateTime(DateTime? pDatetime, DateTime? pToDateTime, ref DateTime pOutDateTime, ref DateTime pOutToDateTime, ref string pMsg) {
             bool IsActive = false;
             if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
 
@@ -100,10 +124,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 pMsg = "";
 
             } else {
-                if (pOutToDateTime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+                if (pToDateTime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
                     IsActive = true;
                     pMsg = "";
-                    pOutDateTime = pOutToDateTime;
+                    pOutDateTime = DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01"));
+                    pOutToDateTime = pToDateTime ?? ((DateTime.UtcNow.AddHours(8)));
                 } else {
                     pOutToDateTime = ((DateTime.UtcNow.AddHours(8)));
                     pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
@@ -111,6 +136,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 pMsg = "只提供本月及兩個月前之記錄查緝";
             }
             return IsActive;
+
         }
 
         [HttpPost]
@@ -230,6 +256,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.yearmth = "";
 
                 }
+
+
+
+                string pOutYearMth = "";
+                string pMsg = "";
+
+
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg) && _rp.type != "IOU") {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+                }
+
 
 
 
@@ -2461,16 +2501,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             string pMsg = "";
 
 
-            if (!CheckDateTime(_rp.date_from, _rp.date_to, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
+            if (!CheckReportDateTime(_rp.date_from, _rp.date_to, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
                 SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
                 _rtn.wSuccess = true;
                 _rtn.wMessage += pMsg;
                 _rp.date_from = pFromDateTime;
                 _rp.date_to = pToDateTime;
 
-
-                byte[] byteArray = Encoding.UTF8.GetBytes(_rtn.ToString());
+                byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
                 return byteArray;
+            } else {
+
+                _rp.date_from = pFromDateTime;
+                _rp.date_to = pToDateTime;
             }
 
 
@@ -2629,16 +2672,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             string pMsg = "";
 
 
-            if (!CheckDateTime(_rp.date_from, _rp.date_to, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
+            if (!CheckReportDateTime(_rp.date_from, _rp.date_to, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
                 SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
                 _rtn.wSuccess = true;
                 _rtn.wMessage += pMsg;
                 _rp.date_from = pFromDateTime;
-                _rp.date_to = pToDateTime;
 
-                byte[] byteArray = Encoding.UTF8.GetBytes(_rtn.ToString());
+                _rp.date_to = pToDateTime;
+                 byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
+              
                 return byteArray;
+            } else {
+
+                _rp.date_from = pFromDateTime;
+                _rp.date_to = pToDateTime;
             }
+
 
 
 
