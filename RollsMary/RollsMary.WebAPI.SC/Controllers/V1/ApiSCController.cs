@@ -91,7 +91,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
 
         private const string __privateKey_SUNTRIP = __privatekey_SC;
-        
+
         private const string __publickey_PIT_XML = "-----BEGIN PUBLIC KEY-----"
                                                    + "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCt6/+9x3QbZPrpIiS0amTh8aun"
                                                    + "bfSB8Uafw4ILWGDJZ9YI0ph+iUhIComrwka62Fyunzv3/2CDJNmtNv0cVhWWC0X/"
@@ -100,7 +100,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                    + "-----END PUBLIC KEY-----";
         private const string __publickey_PIT = "BgIAAACkAABSU0ExAAQAAAEAAQCxdmy5umTFSiHetj1UKUnbGPS/1f2eymDmOrqgaqNV6LCBhoZQnT62sxCMKC8nwTxuKa+HdE+KOGEk5P7M/0ULlhVWHP02rdkkg2D/9zufrlzYukbCq4kKSEiJfpjSCNZnyWBYC4LDn0bxgfRtp6vx4WRqtCQi6fpkG3THvf/rrQ==";
         private const string __privatekey_PIT = "BwIAAACkAABSU0EyAAQAAAEAAQCxdmy5umTFSiHetj1UKUnbGPS/1f2eymDmOrqgaqNV6LCBhoZQnT62sxCMKC8nwTxuKa+HdE+KOGEk5P7M/0ULlhVWHP02rdkkg2D/9zufrlzYukbCq4kKSEiJfpjSCNZnyWBYC4LDn0bxgfRtp6vx4WRqtCQi6fpkG3THvf/rreuoIMfIU8sGsBgy40H5NvnZgV0HpQ1KNE2zI+hyVYsED0mPaCHWofab1i1yXPa5SUet5GH5uUqXR7qr9f7YJsPTd/SBjSjyELq0h7FXVcHnEK6ECmFiMpLvrmO1W91ZTSOMyb0uncqtR83JE4ZQlDKqcpSqadUT6RhUFq07kSbk6XfyX3i5lpLkNJnZJPJoCYaRtY9KRqJogMGRPXYPP43dFyF/m7KwPfdgfhGSHgnlfpA/JUJ0aFH5xCJU/adZwVUyYryj0AV8BT7Oj9p2dCdipNyHCAWa8QWM/tPW43ThEqhYlnBhzgCMuZdvNdmSmfcKTbAzOkkpUDw82WQtoKPM7hfOPwhr4p/dnH6m4rLFQM83+o+xI4Oj6u7i35k0c214DjJyKrrDrYLm3BtEOYWEzZ/s684AQbGlS5E0oVNH9RYbj+NKAL0pYgvmg5ysReqq4XA8HqH/drpBkTeVEDKm1j9w4Y8N9rfKTUKWPjlhmp+a/wxo3n0PvUYlTcGc/n05q/nxZjnQ2XL3uXFXoW8baOCwuLTgHtesrEE8oGOcb2lNm6KPVeSCi0/GUxgH0YXpuxH5bsPRUnepCfGov5s=";
-        
+
         private const string __publickey_SCService = "BgIAAACkAABSU0ExAAgAAAEAAQDVmGfxNNdy13KdvQP2Mf9z7gwGSGWRZcA3AP3JOHvYNAQvbTEf4LTyyE74Hvzu4GEuR/wPXUatkdDphHRlKMzppqU117u6mveYz3DaLPEuL9WnGdbEjCrt4ola+BROgvOAtvkQV7Sa5My12th75YDq1lHgH6DShjlm/M7eITMO1iLCgL25oUT+OkLqyWjsYtFdZx8yOo/VW3PL/tVn3b51DfccR4TGd3pUukVr/JjAUfXpShJXnZllcvrnUHcNUxZX39gTGnQEuh577xMl9urIsYP274S/yu/LXRxji4dNFl5Ex47K00/Nu9dgDd1xpcGWa6NW6HdmQSLkTEsKIijG";
         private const string __privatekey_SCService = "BwIAAACkAABSU0EyAAgAAAEAAQDVmGfxNNdy13KdvQP2Mf9z7gwGSGWRZcA3AP3JOHvYNAQvbTEf4LTyyE74Hvzu4GEuR/wPXUatkdDphHRlKMzppqU117u6mveYz3DaLPEuL9WnGdbEjCrt4ola+BROgvOAtvkQV7Sa5My12th75YDq1lHgH6DShjlm/M7eITMO1iLCgL25oUT+OkLqyWjsYtFdZx8yOo/VW3PL/tVn3b51DfccR4TGd3pUukVr/JjAUfXpShJXnZllcvrnUHcNUxZX39gTGnQEuh577xMl9urIsYP274S/yu/LXRxji4dNFl5Ex47K00/Nu9dgDd1xpcGWa6NW6HdmQSLkTEsKIijGa2v5p5zNvPEAn8W4kotXOoSF/MG6/keWhdeeL02Ax0lEwYEo8pXsLxXM7eDl+5fowvPq/mytgFm8LCrBKd5ZsHGIXzBnynqQVZ1qNaLCsIch+TQbm4jSssovWPk1THI9Wf2xIcVZcQjc+gRD5cXS06l+e68kh2nSL6LkLUlXEf2/XKKGMmqTg8orwPWcsgJEY3oSMmkG3tjdVoMsLP9jrakOZL8Y9MLxD07cw6TiH3PXWINLMCzVSAq9+m6e3VyoX6ikdeSGKj80DY5UcVQUADpXnU1SujaqWQDlsHVKMWfQogGoYpSbyOjPr/SJD6p9OIOtdj+7JVZXsDtJvOlzyLUJ6tJmxMInX/cQnmEe6MTmF3q1UAb8frcyidiXfs0Jxif0jqFtfErjRW0+10piRCa25vQ8xeFdkk59Nf03RhwstcwF3GF8dlsSzsnnfFKAFsOj0Hfej0tAFKH/6z8Zyay0fxm1IsJ6R3McIFp+ecI0z1wDBuEefuLbBLJKu+6X5TTgJijbg63hKdZAnk0wBAvbbjFVDX3PbEW8wZUGFpcRQonmSk0llACPSb+B9fBRDjQCx2owlUOuvL2CZBFMpnbC1CEO88m+8xULdWdlGTSmuMftBxcNeKr58Wy+lXjRY3VhTnPmVAfC9oDgojEkWBKIpbN29dSeOjRBFaHuP8HAx3AF4DHhQRHde/tvfkAeLIj4kbvjDg/D6eM80yQjMt1WfzLmdVeq3dy4PjBe8Jpza0j9ah5SerzhHdJkRC/A/MuRRSrkjBphXYEL+Yde9n50DCYdiGq/zNL2OOw0uLHrNIws2doYWAO96YO2SmIBFWIm/O/a6508hWwNdss7ve3ppAcJr0sv2akWGTFJr24Mwp6qYQDhmS+8fgVE/fVgfxPqa8zjhm2voKO9O19tZSuN31TkWQRqJhVCCQUjpLD1KRdDa4lmEOW6xFWWiskzTb5Z4oIUtfNsz6C4Bp7TSYcXerC5JIL+viQY2gUDeH8ZEI8fjbtUDh3R+IYPlgiZLFBau+CvcyCcdVIcRa4srXOGImdV/a1SH3H+/PzdO4O0hvEVJHGq2CaBKdzQHMbbyUv3t5SMBOkxR3Zuwtnk4xmGQNcyqtw+eNPS3w5svs63kH9C/j33JjjQW6VCpyZdah5l++Djn14Cpt5pnwQXK7x+ujrGgMxSJJ2DwEwPeKk=";
 
@@ -303,7 +303,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: sys_function ";
                         _isValid = false;
-                    } else if (new string[] { "BTM","SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                    } else if (new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
                         string[] tokenParams;
                         string token = _rp.BTM_SubmitExpense_Data[0].token;
 
@@ -416,7 +416,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     }
 
                     //如果TOKEN 綁定個個REQUEST ID 未用過先可以GET 新REQUEST ID
-                    if (new string[] { "BTM","SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                    if (new string[] { "BTM", "SUNPOS" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
 
                         try {
                             string pToken = _rp.BTM_SubmitExpense_Data[0].token;
@@ -522,7 +522,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                 break;
                         }
 
-                        if (new string[] { "BTM"}.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
+                        if (new string[] { "BTM" }.Contains(_rp.sys_source) && _rp.sys_function == "QR_EXPENSE") {
                             ////call SUN api 
 
                             string pToken = _rp.BTM_SubmitExpense_Data[0].token;
@@ -1297,8 +1297,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 _sMSGroupTypeLst.Add(new Option() { Key = item.wCode, Title = item.wTitle });
                                             }
                                             foreach (var item in _sMSGroupTypeLst) {
-                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A', RecordState = "I" });
-                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A', RecordState = "I" });
+                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "SMS_UO", wStatus = 'A', RecordState = "I", wUpdBy = 1000000000 });
+                                                UsrSMSGroupSet.Add(new GetUsrSMSGroupSetModel() { wSMSGrp = item.Key, wOutputType = "APP_UO", wStatus = 'A', RecordState = "I", wUpdBy = 1000000000 });
                                             }
 
                                             //Generate CountryCode List
@@ -1308,29 +1308,32 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             List<GetUsrSMSTel_ByUserModel> _usrSMSTelChangeList = new List<GetUsrSMSTel_ByUserModel>();
                                             GetUsrSMSTel_ByUserModel _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel();
 
-                                            if (!string.IsNullOrWhiteSpace(_saad.pAuthIdentity) && !string.IsNullOrWhiteSpace(_saad.pAuthIdentity)) {
-                                                _usrSMSTelChangeListItem.RowID = 0;
-                                                _usrSMSTelChangeListItem.wAgentCodeIn = ".";
-                                                _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_TEL";
-                                                _usrSMSTelChangeListItem.wType = "AUTH";
-                                                _usrSMSTelChangeListItem.RecordState = "I";
+                                            _usrSMSTelChangeListItem.RowID = 0;
+                                            _usrSMSTelChangeListItem.wAgentCodeIn = ".";
+                                            _usrSMSTelChangeListItem.wSMSGrp = "TEL_GRP_APP";
+                                            _usrSMSTelChangeListItem.wType = "AUTH";
+                                            _usrSMSTelChangeListItem.RecordState = "I";
 
-                                                for (int i = 0; i < _byTel.Length; i++) {
-                                                    _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
-                                                        RowID = 0,
-                                                        wAgentCodeIn = "",
-                                                        wSMSGrp = "TEL_GRP_TEL",
-                                                        wType = "AUTH",
-                                                        RecordState = "I",
-                                                        wDialCode = _byTelCode[i],
-                                                        wTel = _byTel[i],
-                                                        wCountryCode = _getCountryCode.First(item => item.wDialCode == Int32.Parse(_byTelCode[i])).wCountryCode
+                                            for (int i = 0; i < _byTel.Length; i++) {
+                                                //if ((_byTelCode[i] == "852" && _byTel[i].Length != 8) || (_byTelCode[i] == "86" && (_byTel[i].Length != 7 && _byTel[i].Length != 8 && _byTel[i].Length != 11))) {
+                                                //    ShowMessage(DialogType.Error, Lang.msg_IncorrectLengthofTelNo);
+                                                //    return false;
+                                                //}
 
-                                                    };
-                                                    _usrSMSTelChangeList.Add(_usrSMSTelChangeListItem);
-                                                }
+                                                _usrSMSTelChangeListItem = new GetUsrSMSTel_ByUserModel() {
+                                                    RowID = 0,
+                                                    wAgentCodeIn = "",
+                                                    wSMSGrp = "TEL_GRP_APP",
+                                                    wType = "AUTH",
+                                                    RecordState = "I",
+                                                    wDialCode = _byTelCode[i],
+                                                    wTel = _byTel[i],
+                                                    wCountryCode = _getCountryCode.First(item => item.wDialCode == Int32.Parse(_byTelCode[i])).wCountryCode
 
+                                                };
+                                                _usrSMSTelChangeList.Add(_usrSMSTelChangeListItem);
                                             }
+
 
                                             //Generate AgentDtlResult
                                             GetAgent_ByKeyResult _agentDtlResult = new GetAgent_ByKeyResult();
@@ -1345,8 +1348,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wStatus = 'A',
                                                 wType = _saad.pAgentType,
                                                 wCompNo = 95,
-                                                wSex = _saad.pSex,
-                                                wLang1 = _saad.pLang,
+                                                wSex = ' ',
+                                                wLang1 = "CN",
                                                 wLang2 = "EN",
                                                 wCageCodeIn = "9500000001",
                                                 wGroupNo = UpLvAgent.wGroupNo,
@@ -1385,13 +1388,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                 wTelbCashType = "CREDIT",
                                                 wCName = _saad.pName,
                                                 wNickName = _saad.pNickName,
-                                                wAuthIdentity = _saad.pAuthIdentity,
+                                                wAuthIdentity = "APPSAUTH",
                                                 wAgentType = _saad.pAgentType,
-                                                wIDType = _saad.pIdCardType,
-                                                wIDNo = _saad.pIdCardNo,
+                                                wIDType = "",
+                                                wIDNo = "",
                                                 wUpdBy = 1000000000,
                                                 wSync_IMMEDIATE = "Y",
-                                                wPassptExpiry = _saad.pIdExpireDate
+                                                wPassptExpiry = null//_saad.pIdExpireDate
                                             };
                                             _agentDtlResult.wType = "AUTH";
                                             _agentDtlResult.wGroupNo = UpLvAgent.wGroupNo;
@@ -2092,11 +2095,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         break;
                                     case "RESERVATION_IVR":
                                         #region RESERVATION_IVR
-                                        
-                                        _webApiInfo.SetPitTranRequestApi_IVR(new SetPitTranRequestApi_IVRRt() {pUUID = _requestData.guid,
+
+                                        _webApiInfo.SetPitTranRequestApi_IVR(new SetPitTranRequestApi_IVRRt() {
+                                            pUUID = _requestData.guid,
                                             pRequestID = _rp.wRequestID,
                                             pAgentCodeIn_Auth = (string.IsNullOrEmpty(_requestData.agentcodein_auth) ? _requestData.agentcodein : _requestData.agentcodein_auth),
-                                            pIVRPWD = _IVRPassword }
+                                            pIVRPWD = _IVRPassword
+                                        }
                                         , ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
 
                                         if (_apiDone_ErrCode != 0) {
