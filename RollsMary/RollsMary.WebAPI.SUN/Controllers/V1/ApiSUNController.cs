@@ -1722,13 +1722,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
 
-                DateTime pOutYearMth = new DateTime();
+                DateTime pOutDateTime = new DateTime();
                 string pMsg = "";
 
 
-                if (!CheckDateTime(_rp.date, ref pOutYearMth, ref pMsg) && _rp.type != "IOU") {
+                if (!CheckDateTime(_rp.date, ref pOutDateTime, ref pMsg) && _rp.type != "IOU") {
                     _rtn.wSuccess = true;
                     _rtn.wMsg += pMsg;
+                    _rp.date = pOutDateTime;
                     return _rtn;
                 }
 
@@ -2454,15 +2455,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
-            DateTime pOutYearMth = new DateTime();
+
             DateTime pToDateTime = new DateTime();
+            DateTime pFromDateTime = new DateTime();
             string pMsg = "";
 
 
-            if (!CheckDateTime(_rp.date_from, _rp.date_to, ref pToDateTime, ref pOutYearMth, ref pMsg)) {
+            if (!CheckDateTime(_rp.date_from, _rp.date_to, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
                 SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
                 _rtn.wSuccess = true;
                 _rtn.wMessage += pMsg;
+                _rp.date_from = pFromDateTime;
+                _rp.date_to = pToDateTime;
+
 
                 byte[] byteArray = Encoding.UTF8.GetBytes(_rtn.ToString());
                 return byteArray;
@@ -2619,15 +2624,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
-            DateTime pOutYearMth = new DateTime();
             DateTime pToDateTime = new DateTime();
+            DateTime pFromDateTime = new DateTime();
             string pMsg = "";
 
 
-            if (!CheckDateTime(_rp.date_from, _rp.date_to, ref pToDateTime, ref pOutYearMth, ref pMsg)) {
+            if (!CheckDateTime(_rp.date_from, _rp.date_to, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
                 SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
                 _rtn.wSuccess = true;
                 _rtn.wMessage += pMsg;
+                _rp.date_from = pFromDateTime;
+                _rp.date_to = pToDateTime;
 
                 byte[] byteArray = Encoding.UTF8.GetBytes(_rtn.ToString());
                 return byteArray;
@@ -2877,15 +2884,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
 
 
-                DateTime pOutYearMth = new DateTime();
                 DateTime pToDateTime = new DateTime();
+                DateTime pFromDateTime = new DateTime();
                 string pMsg = "";
 
 
-                if (!CheckDateTime(_rp.datetime_from, _rp.datetime_to, ref pToDateTime, ref pOutYearMth, ref pMsg)) {
+
+
+                if (!CheckDateTime(_rp.datetime_from, _rp.datetime_to, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
 
                     _rtn.wSuccess = true;
                     _rtn.wMsg += pMsg;
+                    _rp.datetime_from = pFromDateTime;
+                    _rp.datetime_to = pToDateTime;
 
                     return _rtn;
                 }
@@ -3978,14 +3989,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
-                    DateTime pOutYearMth = new DateTime();
                     DateTime pToDateTime = new DateTime();
+                    DateTime pFromDateTime = new DateTime();
                     string pMsg = "";
 
 
-                    if (!CheckDateTime(_rt.StartGamingDate, _rt.EndGamingDate, ref pToDateTime, ref pOutYearMth, ref pMsg)) {
+                    if (!CheckDateTime(_rt.StartGamingDate, _rt.EndGamingDate, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
                         _rtn.wSuccess = true;
                         _rtn.wMessage += pMsg;
+
+                        _rt.StartGamingDate = pFromDateTime;
+                        _rt.EndGamingDate = pToDateTime;
+
                         return _rtn;
                     }
 
