@@ -8,6 +8,18 @@ CREATE PROCEDURE [spa].[SupportTools_CheckAgentOutstanding]
 -- 2019-04-26  Support tools log 經手人
 
 EXEC [spa].[SupportTools_CheckAgentOutstanding] '1000010180','201904','N',1000001432
+DECLARE @pDnLine VARCHAR(1), @pRtn INT, @pErrMessage NVARCHAR(2000);
+EXEC spa.SupportTools_CheckAgentOutstanding @pAgentCodeIn = '1000010180',                -- varchar(14)
+                                            @pEffYearMth = '201904',                 -- varchar(6)
+                                            @pCheckDnLv = '',                  -- char(1)
+                                            @pPreview = 'N',                    -- char(1)
+                                            @pUpdBy = 0,                       -- bigint
+                                            @pDnLine = @pDnLine OUTPUT,        -- varchar(1)
+                                            @pRtn = @pRtn OUTPUT,              -- int
+                                            @pErrMessage = @pErrMessage OUTPUT -- nvarchar(2000)
+select @pErrMessage 
+
+
 */
 	--@pAgentCode	NVARCHAR(20),
 	@pAgentCodeIn varchar(14),
@@ -17,7 +29,10 @@ EXEC [spa].[SupportTools_CheckAgentOutstanding] '1000010180','201904','N',100000
 	@pUpdBy BIGINT,
 	@pDnLine VARCHAR(1) OUTPUT,
 	@pRtn int output,
-	@pErrMessage nvarchar(2000) output
+	@pErrMessage nvarchar(2000) OUTPUT
+    /*
+	--2020-07-28_16:02:00 Fix  系統支援工具Bug 假設A係B既下線，A己經停用左，而家要停用埋B，工具會提示有下線不能停用
+	*/
 AS
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
@@ -125,6 +140,7 @@ BEGIN
 		FROM
 			dbo.fnGetLevelListWithFilter(null, @pEffYearMth, 'N', 'N','',@sAgentCodeIn,0,'N') vs 
 			inner join dbo.mAgent a on a.wAgentCodeIn = vs.wAgentCodeIn
+				AND a.wStatus IN('A', 'I')  --2020-07-28_16:02:00 Fix  系統支援工具Bug 假設A係B既下線，A己經停用左，而家要停用埋B，工具會提示有下線不能停用
 	END
 	ELSE 
 	BEGIN
@@ -467,4 +483,3 @@ spExit:
 END
 
 
-GO
