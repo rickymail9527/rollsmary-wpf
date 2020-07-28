@@ -444,6 +444,8 @@ namespace RollsMary.Share.Models {
         public string wOutputType { get; set; }
         public char wStatus { get; set; }
         public string RecordState { get; set; }
+
+        public long wUpdBy { get; set; }
     }
 
     public class GetUsrSMSTel_ByUserModel {
