@@ -75,6 +75,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             } else {
                 pOutYearMth = ((DateTime.UtcNow.AddHours(8)).ToString("yyyyMM"));
                 pMsg = "只提供本月及兩個月前之記錄查緝";
+                IsActive = false;
             }
             return IsActive;
         }
