@@ -34,6 +34,7 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
             try {
                 ReportInfo _info = new ReportInfo();
                 List<GetMDAgentList_MDD_V2Result> _DataSet = _info.GetMDAgentList_MDD_V2(pUpdateUserRid, null, null, pYearMth, "", "LEADER", 0, ' ', 1, 99999999);
+
                 string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptTeamAchieveData.xlsx";

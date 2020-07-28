@@ -29,7 +29,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 List<GetRptMDContactNotesResult> _mdContactNotesReportLst = _info.GetRptMDContactNotes(pCompanies, pCages, pFDate, pTDate, pLineGrp);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptMDContactNotes.xlsx";
-                string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+                string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+                //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
                 __excel = ExcelFile.Load(_templatePath);
 
