@@ -5,7 +5,6 @@ using System.Configuration;
 using System.Data.Linq;
 using System.Drawing;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
@@ -2560,8 +2559,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.wSuccess = true;
                 _rtn.wMessage += pMsg;
                 _rp.period = pOutYearMth;
-
-                byte[] byteArray = Encoding.UTF8.GetBytes(_rtn.ToString());
+                byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
+              
                 return byteArray;
             }
 
@@ -2627,7 +2626,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.wSuccess = true;
                 _rtn.wMessage += pMsg;
 
-                byte[] byteArray = Encoding.UTF8.GetBytes(_rtn.ToString());
+                byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
+              
+               
                 return byteArray;
 
             }
@@ -2738,8 +2739,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.wMessage += pMsg;
                 _rp.period = pOutYearMth;
 
-                byte[] byteArray = Encoding.UTF8.GetBytes(_rtn.ToString());
-                return byteArray;
+                byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
+              return byteArray;
             }
 
 
