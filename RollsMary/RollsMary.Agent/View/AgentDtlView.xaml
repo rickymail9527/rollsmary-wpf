@@ -2663,12 +2663,20 @@
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock
-                                        MinWidth="100"
+                                    <CheckBox
                                         VerticalAlignment="Center"
-                                        Style="{StaticResource LabelStyle}"
-                                        Text="{x:Static lang:Lang.wSunAppTransferLimit}"
-                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                        VerticalContentAlignment="Center"
+                                        Content="{x:Static lang:Lang.wSunAppTransferLimit}"
+                                        Visibility="{Binding Path=AgentDtlResult.wSunAppTransferLimit_Enabled, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <CheckBox.IsChecked>
+                                            <Binding
+                                                Converter="{StaticResource CheckBoxValConverter}"
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wIsSunAppTransfer"
+                                                ValidatesOnExceptions="True" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
                                     <TextBox
                                         Margin="10,0,0,0"
                                         PreviewTextInput="NumberValidationTextBox"

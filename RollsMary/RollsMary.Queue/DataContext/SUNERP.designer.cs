@@ -33,7 +33,7 @@ namespace RollsMary.Queue.DataContext
     #endregion
 		
 		public SUNERPDataContext() : 
-				base(global::RollsMary.Queue.Properties.Settings.Default.SUNERPConnectionString3, mappingSource)
+				base(global::RollsMary.Queue.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
