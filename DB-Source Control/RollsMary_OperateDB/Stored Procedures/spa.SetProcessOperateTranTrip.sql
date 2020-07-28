@@ -2,11 +2,13 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [spa].[SetProcessOperateTranTrip]
 (
 	/*
 	版面：營運記錄-關聯單號保存
 	2020-06-18 OP#38809, 營運記錄 - 加入關聯單號
+	2020-07-07_18:49:12 客人可以不一樣， 但貨幣要一樣(需求 From Terry)
 
 	DECLARE   @pErrCode INT = 0 ,
 	          @pErrMsg NVARCHAR(200);
@@ -141,9 +143,9 @@ AS
 			     RAISERROR(@pErrMsg,16,1);
 			END
 
-			IF (SELECT COUNT(*) FROM (SELECT wCustomerRID,wCustCurrCode FROM #sDataSet_CurOperateTran ot GROUP BY wCustomerRID,wCustCurrCode) d) = 2 BEGIN
+			IF (SELECT COUNT(*) FROM (SELECT wCustCurrCode FROM #sDataSet_CurOperateTran ot GROUP BY wCustCurrCode) d) = 2 BEGIN
 				 SET @pErrCode = 1001;
-				 SET @pErrMsg =  N'不能關聯，該單客人或貨幣不同';
+				 SET @pErrMsg =  N'不能關聯，該單貨幣不同';
 				 RAISERROR(@pErrMsg,16,1);
 			END
 
