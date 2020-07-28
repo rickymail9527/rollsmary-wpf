@@ -28,7 +28,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             var _lst = _info.GetRptMDBusinessAssit(pAgentType, pFDate.Value, pTDate.Value, pMDOnly);
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDAssistTemp.xlsx";// Server.MapPath("~/ExcelTemplate/RptMDAssistTemp.xlsx");
-            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+
             __excel = ExcelFile.Load(_templatePath);
             ExcelWorksheet _ws = __excel.Worksheets[0];
 

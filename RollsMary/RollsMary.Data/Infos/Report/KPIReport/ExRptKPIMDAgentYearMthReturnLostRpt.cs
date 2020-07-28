@@ -29,12 +29,16 @@ namespace RollsMary.Data.Infos.Report {
 
             string _templatePath = __currDirectory + "ExcelTemplate\\KPIRptAgentReturnLossRpt.xlsx";
 
-            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
-
 
 
             __excel = ExcelFile.Load(_templatePath);
             ReportInfo _info = new ReportInfo();
+
+            string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            // string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+
+
 
             try {
                 List<SUNKPI_GetAgentInLostLstResult> _Data = new List<SUNKPI_GetAgentInLostLstResult>();

@@ -24,9 +24,13 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
 
                 var _info = new ReportInfo();
                 List<GetRptMDAgentLossRecoverResult> _mdAgentLossRecoverLst = _info.GetRptMDAgentLossRecover(pStatus, pAccType, pFDate, pTDate);
-                string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+                string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+                //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptMDAgentLossRecover.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
+
+
 
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
 

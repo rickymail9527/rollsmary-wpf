@@ -41,9 +41,14 @@ namespace RollsMary.Data.Infos.Report {
                 var rptInfo = new ReportInfo();
                 List<GetRptAgentAccTypeGInternalCondResult> _allLst = rptInfo.GetRptAgentAccTypeGInternalCond(pAgentCodeIn, pSpecialAccountType, pToYear, pToMth);
 
+                string isMask = rptInfo.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+                //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+
+
                 Dictionary<string, string> dicLogTransferType = new Dictionary<string, string>();
 
-                string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
