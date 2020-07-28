@@ -1193,7 +1193,14 @@ namespace RollsMary.Marker.ViewModel {
                 if (string.IsNullOrEmpty(UcAmountVM.wCurrCode)) {
                     return 0;
                 } else {
-                    return wMaxPenaltyAmount * SysInfo.CurrencyList.Where(q => q.wCurrCode == UcAmountVM.wCurrCode).FirstOrDefault().wFxRate ?? 1;
+
+                    if (UcAmountVM.IsMonthRate == true) {
+                        return wMaxPenaltyAmount * (UcAmountVM.wSourceFxRate * (1 / SysInfo.CurrencyList_All.Where(q => q.wToCurrCode == UcAmountVM.wSourceCurrCode && q.wCurrCode == "HKD").FirstOrDefault().wFxRate ?? 1));
+                    } else {
+                        return wMaxPenaltyAmount * (1 / SysInfo.CurrencyList_All.Where(q => q.wToCurrCode == UcAmountVM.wCurrCode && q.wCurrCode == "HKD").FirstOrDefault().wFxRate ?? 1);
+                    }
+
+                   
                 }
             }
             set { }
