@@ -233,6 +233,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
+                string pOutYearMth = "";
+                string pMsg = "";
+
+
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg) && _rp.type != "IOU") {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+                }
+
+
+
+
                 if (_isValid) {
                     List<SUN_GetAgentSummaryDetailResult> _resultLst = _dc_api_sunerp.SUN_GetAgentSummaryDetail(
                         _rp.agent_codein, _rp.currency_code, _rp.show_type, _rp.show_sub, _rp.yearmth, _rp.type
