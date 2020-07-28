@@ -27031,6 +27031,9 @@ namespace RollsMary.Agent.AgentService {
         private string wIsSpecialCreateQualifiedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSunAppTransferField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsSupremacyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27745,6 +27748,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wIsSpecialCreateQualifiedField, value) != true)) {
                     this.wIsSpecialCreateQualifiedField = value;
                     this.RaisePropertyChanged("wIsSpecialCreateQualified");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSunAppTransfer {
+            get {
+                return this.wIsSunAppTransferField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSunAppTransferField, value) != true)) {
+                    this.wIsSunAppTransferField = value;
+                    this.RaisePropertyChanged("wIsSunAppTransfer");
                 }
             }
         }

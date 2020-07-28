@@ -90935,6 +90935,8 @@ namespace RollsMary.Data.DataContext.AgentContext
 		
 		private decimal _wSunAppTransferLimit;
 		
+		private string _wIsSunAppTransfer;
+		
 		private char _wIsSpecApprovedCredit;
 		
 		private string _wAgentType;
@@ -91807,6 +91809,22 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wSunAppTransferLimit != value))
 				{
 					this._wSunAppTransferLimit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSunAppTransfer", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsSunAppTransfer
+		{
+			get
+			{
+				return this._wIsSunAppTransfer;
+			}
+			set
+			{
+				if ((this._wIsSunAppTransfer != value))
+				{
+					this._wIsSunAppTransfer = value;
 				}
 			}
 		}

@@ -7023,6 +7023,7 @@
       <Column Name="wLabelIsFreeMargin" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wIsFamous" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wSunAppTransferLimit" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsSunAppTransfer" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="wIsSpecApprovedCredit" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wMDBossAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
