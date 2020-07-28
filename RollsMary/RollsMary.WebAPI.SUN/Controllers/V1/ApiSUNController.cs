@@ -66,7 +66,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
         public bool CheckActiveYearMth(string pYearMth, ref string pOutYearMth, ref string pMsg) {
-            bool IsActive = false;
+            bool IsActive = true;
             if (string.IsNullOrEmpty(pYearMth) || pYearMth == ((DateTime.UtcNow.AddHours(8)).ToString("yyyyMM"))
                 || pYearMth == ((DateTime.UtcNow.AddHours(8)).AddMonths(-1).ToString("yyyyMM"))
                 || pYearMth == ((DateTime.UtcNow.AddHours(8)).AddMonths(-2).ToString("yyyyMM"))
@@ -81,19 +81,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         public bool CheckDateTime(DateTime? pDatetime, ref DateTime pOutDateTime, ref string pMsg) {
-            bool IsActive = false;
+            bool IsActive = true;
             if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
                 IsActive = true;
                 pMsg = "";
             } else {
                 pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
                 pMsg = "只提供本月及兩個月前之記錄查緝";
+                IsActive = false;
             }
             return IsActive;
         }
 
         public bool CheckDateTime(DateTime? pDatetime, DateTime? pToDateTime, ref DateTime pOutDateTime, ref DateTime pOutToDateTime, ref string pMsg) {
-            bool IsActive = false;
+            bool IsActive = true;
             if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
 
                 IsActive = true;
@@ -107,6 +108,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 } else {
                     pOutToDateTime = ((DateTime.UtcNow.AddHours(8)));
                     pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
+                    IsActive = false;
                 }
                 pMsg = "只提供本月及兩個月前之記錄查緝";
             }
