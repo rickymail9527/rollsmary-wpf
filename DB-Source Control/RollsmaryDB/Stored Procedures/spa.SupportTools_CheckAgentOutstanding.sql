@@ -31,7 +31,7 @@ select @pErrMessage
 	@pRtn int output,
 	@pErrMessage nvarchar(2000) OUTPUT
     /*
-	--2020-07-28_16:02:00 Fix  系統支援工具Bug 假設A係B既下線，A己經停用左，而家要停用埋B，工具會提示有下線不能停用
+	--2020-07-28_17:57:00 Fix  系統支援工具Bug 假設A係B既下線，A己經停用左，而家要停用埋B，工具會提示有下線不能停用  & 餘額爲0的Data 不Show
 	*/
 AS
 BEGIN
@@ -419,7 +419,11 @@ BEGIN
 	IF(@pPreview = 'Y')
 	BEGIN
 		--SELECT wAgentCode, wAgentCName, wAgentCodeIn, wType, wCurrCode, wCanMove FROM #sAgentRec
-		SELECT * FROM #sAgentRec sar
+			
+
+		SELECT * FROM #sAgentRec sar 
+			WHERE sar.wAmount <> 0 --2020-07-28_17:57:00 Fix  系統支援工具Bug 假設A係B既下線，A己經停用左，而家要停用埋B，工具會提示有下線不能停用  & 餘額爲0的Data 不Show
+
 		--SELECT * FROM #sAgentRec INNER JOIN #sTmpLevelList ON #sAgentRec.wAgentCodeIn = wLvlAgentCodeIn
 		--SELECT * FROM #sTmpLevelList
 	END
