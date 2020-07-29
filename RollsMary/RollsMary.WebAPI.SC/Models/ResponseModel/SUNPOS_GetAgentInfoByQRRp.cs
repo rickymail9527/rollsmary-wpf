@@ -1,7 +1,8 @@
 ﻿using Newtonsoft.Json;
+using RollsMary.Share.Models;
 
 namespace RollsMary.WebAPI.SC.Models.ResponseModel {
-    public class SUNPOS_GetAgentInfoByQRRp : SUNPOS_BaseRp {
+    public class SUNPOS_GetAgentInfoByQRRp : SUNPOS_BaseModel {
         [JsonProperty(PropertyName = "agent_codein")]
         public string wAgentCodeIn { get; set; }
 

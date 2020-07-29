@@ -1,7 +1,8 @@
 ﻿using Newtonsoft.Json;
+using RollsMary.Share.Models;
 
 namespace RollsMary.WebAPI.SC.Models.ResponseModel {
-    public class SUNPOS_CheckExpenseRp : SUNPOS_BaseRp {
+    public class SUNPOS_CheckExpenseRp : SUNPOS_BaseModel {
         [JsonProperty(PropertyName = "detail")]
         public SUNPOS_CheckExpenseDetail[] wDetail { get; set; }
     }

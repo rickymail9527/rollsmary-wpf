@@ -1,4 +1,4 @@
-﻿namespace RollsMary.WebAPI.SC.Models {
+﻿namespace RollsMary.Share.Models {
     public enum SUNPOSErrorCode : int {
         NoError = 0,
         SystemFailed = 999,

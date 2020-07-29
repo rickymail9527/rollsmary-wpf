@@ -28,6 +28,7 @@ using RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels;
 using RollsMary.WebAPI.SUN.Models.ApiSUN.ResponseModels;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 using RollsMary.WebAPI.SUN.Models.RequestModels;
+using RollsMary.WebAPI.SUN.Models.ResponseModels.SUNPOS;
 using GetAgentByCodeInResult = RollsMary.WebAPI.SUN.DataContext.SUNDataContext.GetAgentByCodeInResult;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
@@ -4902,6 +4903,123 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+        /// <summary>
+        /// 10.4 SUNPOS_GetAgentQRCodeImage 
+        /// OP#39743,SUNPOS API,參考 GetAgentQRCode
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SUNPOS_GetAgentQRCodeImageRp SUNPOS_GetAgentQRCodeImage([FromBody] SUNPOS_GetAgentQRCodeImageRt pRt) {
+
+            SUNPOS_GetAgentQRCodeImageRp _rtn = new SUNPOS_GetAgentQRCodeImageRp();
+            _rtn.wQRCode = new byte[0];
+
+            if (pRt == null || !ModelState.IsValid || string.IsNullOrEmpty(pRt.wAgentCodeIn) || string.IsNullOrEmpty(pRt.wDeviceId) || string.IsNullOrEmpty(pRt.wSysSource)) {
+                _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _rtn.wMsg = SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(pRt.wAgentCodeIn, "", null).FirstOrDefault();
+
+                    if (_resultLst != null) {
+                        var _createdDateTime = DateTime.Now;
+                        var _str =
+                            _resultLst.wAgentCode + "|" + string.Empty + "|" +
+                            _resultLst.wCName + "|" + string.Empty + "|" +
+                            _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
+                            _createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
+                            pRt.wAgentCodeIn + "|" + string.Empty + "|" +
+                            pRt.wDeviceId + "|" + string.Empty + "|" +
+                            pRt.wSysSource;
+
+                        Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                        string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                        var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+
+                        ImageConverter converter = new ImageConverter();
+                        _rtn.wQRCode = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+
+                        int? _eCode = 0;
+                        string _eMsg = "";
+                        using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                            _dc.SetQRCodeToken(pRt.wAgentCodeIn, _createdDateTime, _createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
+                            if (_eCode != (int)SUNPOSErrorCode.NoError) {
+                                _rtn.wMsgNo = _eCode ?? 0;
+                                _rtn.wMsg = _eMsg;
+                            }
+                        }
+                    } else {
+                        _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_AGENT_NOT_FOUND;
+                        _rtn.wMsg = SUNPOSErrorCode.ERR_AGENT_NOT_FOUND.ToString();
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("SUNPOS_GetAgentQRCodeImage", _ex);
+                    _rtn.ThrowException(_ex);
+                }
+            }
+
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 10.4 SUNPOS_GetAgentQRCodeImage 
+        /// OP#39743,SUNPOS API,參考 GetAgentQRCode
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SUNPOS_GetAgentQRCodeStrRp SUNPOS_GetAgentQRCodeStr([FromBody] SUNPOS_GetAgentQRCodeStrRt pRt) {
+
+            SUNPOS_GetAgentQRCodeStrRp _rtn = new SUNPOS_GetAgentQRCodeStrRp();
+
+            if (pRt == null || !ModelState.IsValid || string.IsNullOrEmpty(pRt.wAgentCodeIn) || string.IsNullOrEmpty(pRt.wDeviceId) || string.IsNullOrEmpty(pRt.wSysSource)) {
+                _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _rtn.wMsg = SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(pRt.wAgentCodeIn, "", null).FirstOrDefault();
+
+                    if (_resultLst != null) {
+                        var _createdDateTime = DateTime.Now;
+                        var _str =
+                            _resultLst.wAgentCode + "|" + string.Empty + "|" +
+                            _resultLst.wCName + "|" + string.Empty + "|" +
+                            _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
+                            _createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
+                            pRt.wAgentCodeIn + "|" + string.Empty + "|" +
+                            pRt.wDeviceId + "|" + string.Empty + "|" +
+                            pRt.wSysSource;
+
+                        Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                        string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                        var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+
+                        _rtn.wQRCode = "``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z";
+
+                        int? _eCode = 0;
+                        string _eMsg = "";
+                        using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                            _dc.SetQRCodeToken(pRt.wAgentCodeIn, _createdDateTime, _createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
+                            if (_eCode != (int)SUNPOSErrorCode.NoError) {
+                                _rtn.wMsgNo = _eCode ?? 0;
+                                _rtn.wMsg = _eMsg;
+                            }
+                        }
+                    } else {
+                        _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_AGENT_NOT_FOUND;
+                        _rtn.wMsg = SUNPOSErrorCode.ERR_AGENT_NOT_FOUND.ToString();
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("SUNPOS_GetAgentQRCodeImage", _ex);
+                    _rtn.ThrowException(_ex);
+                }
+            }
+
+            return _rtn;
+        }
 
         //----------------------------------------------------------------------------------------------------------------------------------------
 

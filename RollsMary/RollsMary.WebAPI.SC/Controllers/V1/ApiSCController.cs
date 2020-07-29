@@ -4415,7 +4415,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         }
 
         /// <summary>
-        /// 12.11 SUNPOS_GetAgentInfoByQR (OP#39743)  
+        /// 12.11 SUNPOS_GetAgentInfoByQR  
         /// OP#39743,SUNPOS API,參考 GetAgentInfoByQR
         /// </summary>
         /// <param name="pRt"></param>
@@ -4490,7 +4490,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         }
 
         /// <summary>
-        /// 12.12 SUNPOS_CheckExpense ((OP#39743) )
+        /// 12.12 SUNPOS_CheckExpense
         /// OP#39743,SUNPOS API,參考 CheckExpense
         /// </summary>
         /// <param name="pRt"></param>
