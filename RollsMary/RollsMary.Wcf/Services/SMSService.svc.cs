@@ -120,7 +120,58 @@ namespace RollsMary.Wcf.Services {
                 } else {
                     _rp.wData = _info.SetTransferSMS(pRt, ref _msg);
                 }
+                int sIndexStartM;
+                int sIndexEndM;
+                int sIndexStartUM;
+                int sIndexEndUM;
+                string sMaskMessage;
+                string sUnMaskMessage;
+                string sMaskNameTag;
+                string sMaskName;
+                string sUnMaskNameTag;
+                string sUnMaskName;
+                foreach (Share.Models.SMS.SMSResultModel rtnMsg in _rp.wData) {
+                    sUnMaskMessage = rtnMsg.wMessage;
+                    sMaskMessage = rtnMsg.wMessage;
+                    sMaskMessage = sUnMaskMessage;
+                    while (sUnMaskMessage.Contains("&#&") || sUnMaskMessage.Contains("&*&")) {
+                        sMaskNameTag = "";
+                        sMaskName = "";
+                        sUnMaskNameTag = "";
+                        sUnMaskName = "";
 
+                        if (sUnMaskMessage.Contains("&*&")) {
+                            sIndexStartM = sMaskMessage.IndexOf("&*&");
+
+                            sIndexEndM = sMaskMessage.IndexOf("&*&", sIndexStartM + 3);
+
+                            sMaskNameTag = sMaskMessage.Substring(sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
+
+                            sMaskName = sMaskMessage.Substring(sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+                        }
+
+                        if (sUnMaskMessage.Contains("&#&")) {
+                            sIndexStartUM = sUnMaskMessage.IndexOf("&#&");
+
+                            sIndexEndUM = sUnMaskMessage.IndexOf("&#&", sIndexStartUM + 3);
+
+                            sUnMaskNameTag = sUnMaskMessage.Substring(sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
+
+                            sUnMaskName = sUnMaskMessage.Substring(sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+
+                        }
+                        if (!string.IsNullOrEmpty(sMaskNameTag)) {
+                            sMaskMessage = sMaskMessage.Replace(sMaskNameTag, sMaskName);
+                            sUnMaskMessage = sUnMaskMessage.Replace(sMaskNameTag, "");
+                        }
+                        if (!string.IsNullOrEmpty(sUnMaskNameTag)) {
+                            sUnMaskMessage = sUnMaskMessage.Replace(sUnMaskNameTag, sUnMaskName);
+                            sMaskMessage = sMaskMessage.Replace(sUnMaskNameTag, "");
+                        }
+
+                    }
+                    rtnMsg.wMessage = sUnMaskMessage;
+                }
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -139,6 +190,58 @@ namespace RollsMary.Wcf.Services {
                 _rp.wData = _info.SetTransferSMSCRM(pRt, ref _msg);
 
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                int sIndexStartM;
+                int sIndexEndM;
+                int sIndexStartUM;
+                int sIndexEndUM;
+                string sMaskMessage;
+                string sUnMaskMessage;
+                string sMaskNameTag;
+                string sMaskName;
+                string sUnMaskNameTag;
+                string sUnMaskName;
+                foreach (Share.Models.SMS.SMSResultModel rtnMsg in _rp.wData) {
+                    sUnMaskMessage = rtnMsg.wMessage;
+                    sMaskMessage = rtnMsg.wMessage;
+                    sMaskMessage = sUnMaskMessage;
+                    while (sUnMaskMessage.Contains("&#&") || sUnMaskMessage.Contains("&*&")) {
+                        sMaskNameTag = "";
+                        sMaskName = "";
+                        sUnMaskNameTag = "";
+                        sUnMaskName = "";
+
+                        if (sUnMaskMessage.Contains("&*&")) {
+                            sIndexStartM = sMaskMessage.IndexOf("&*&");
+
+                            sIndexEndM = sMaskMessage.IndexOf("&*&", sIndexStartM + 3);
+
+                            sMaskNameTag = sMaskMessage.Substring(sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
+
+                            sMaskName = sMaskMessage.Substring(sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+                        }
+
+                        if (sUnMaskMessage.Contains("&#&")) {
+                            sIndexStartUM = sUnMaskMessage.IndexOf("&#&");
+
+                            sIndexEndUM = sUnMaskMessage.IndexOf("&#&", sIndexStartUM + 3);
+
+                            sUnMaskNameTag = sUnMaskMessage.Substring(sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
+
+                            sUnMaskName = sUnMaskMessage.Substring(sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+
+                        }
+                        if (!string.IsNullOrEmpty(sMaskNameTag)) {
+                            sMaskMessage = sMaskMessage.Replace(sMaskNameTag, sMaskName);
+                            sUnMaskMessage = sUnMaskMessage.Replace(sMaskNameTag, "");
+                        }
+                        if (!string.IsNullOrEmpty(sUnMaskNameTag)) {
+                            sUnMaskMessage = sUnMaskMessage.Replace(sUnMaskNameTag, sUnMaskName);
+                            sMaskMessage = sMaskMessage.Replace(sUnMaskNameTag, "");
+                        }
+
+                    }
+                    rtnMsg.wMessage = sUnMaskMessage;
+                }
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wData = null;
@@ -150,48 +253,72 @@ namespace RollsMary.Wcf.Services {
         public SetTransferSMSRp SetTransferSMSCentre(SetTransferSMSCentreRt pRt) {
             SetTransferSMSRp _rp = new SetTransferSMSRp();
             string _msg = String.Empty;
-            int sIndexStartM;
-            int sIndexEndM;
-            int sIndexStartUM;
-            int sIndexEndUM;
-            string sMaskMessage;
-            string sUnMaskMessage;
-            string sMaskNameTag;
-            string sMaskName;
-            string UnMaskNameTag;
-            string UnMaskName;
+            //int sIndexStartM;
+            //int sIndexEndM;
+            //int sIndexStartUM;
+            //int sIndexEndUM;
+            //string sMaskMessage;
+            //string sUnMaskMessage;
+            //string sMaskNameTag;
+            //string sMaskName;
+            //string UnMaskNameTag;
+            //string UnMaskName;
 
             try {
                 SMSInfo _info = new SMSInfo();
                 _rp.wData = _info.SetTransferSMSCentre(pRt, ref _msg);
-                //foreach (Share.Models.SMS.SMSResultModel rtnMsg in _rp.wData) {
-                //    sUnMaskMessage = rtnMsg.wMessage;
-                //    while (sUnMaskMessage.Contains("&#&")) {
-                //        sIndexStartM = CHARINDEX("&*&", sMaskMessage);
+                int sIndexStartM;
+                int sIndexEndM;
+                int sIndexStartUM;
+                int sIndexEndUM;
+                string sMaskMessage;
+                string sUnMaskMessage;
+                string sMaskNameTag;
+                string sMaskName;
+                string sUnMaskNameTag;
+                string sUnMaskName;
+                foreach (Share.Models.SMS.SMSResultModel rtnMsg in _rp.wData) {
+                    sUnMaskMessage = rtnMsg.wMessage;
+                    sMaskMessage = rtnMsg.wMessage;
+                    sMaskMessage = sUnMaskMessage;
+                    while (sUnMaskMessage.Contains("&#&") || sUnMaskMessage.Contains("&*&")) {
+                        sMaskNameTag = "";
+                        sMaskName = "";
+                        sUnMaskNameTag = "";
+                        sUnMaskName = "";
 
-                //        IndexEndM = CHARINDEX("&*&", sMaskMessage, sIndexStartM + 3);
+                        if (sUnMaskMessage.Contains("&*&")) {
+                            sIndexStartM = sMaskMessage.IndexOf("&*&");
 
-                //        sMaskNameTag = SUBSTRING(sMaskMessage, sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
+                            sIndexEndM = sMaskMessage.IndexOf("&*&", sIndexStartM + 3);
 
-                //        sMaskName = SUBSTRING(sMaskMessage, sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+                            sMaskNameTag = sMaskMessage.Substring(sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
 
-                //        sIndexStartUM = CHARINDEX("&#&", sUnMaskMessage);
+                            sMaskName = sMaskMessage.Substring(sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+                        }
 
-                //        sIndexEndUM = CHARINDEX("&#&", sUnMaskMessage, sIndexStartUM + 3);
+                        if (sUnMaskMessage.Contains("&#&")) {
+                            sIndexStartUM = sUnMaskMessage.IndexOf("&#&");
 
-                //        sUnMaskNameTag = SUBSTRING(sUnMaskMessage, sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
+                            sIndexEndUM = sUnMaskMessage.IndexOf("&#&", sIndexStartUM + 3);
 
-                //        sUnMaskName = SUBSTRING(sUnMaskMessage, sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+                            sUnMaskNameTag = sUnMaskMessage.Substring(sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
 
-                //        sMaskMessage = REPLACE(sMaskMessage, sMaskNameTag, sMaskName);
+                            sUnMaskName = sUnMaskMessage.Substring(sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
 
-                //        sMaskMessage = REPLACE(sMaskMessage, sUnMaskNameTag, "");
+                        }
+                        if (!string.IsNullOrEmpty(sMaskNameTag)) {
+                            sMaskMessage = sMaskMessage.Replace(sMaskNameTag, sMaskName);
+                            sUnMaskMessage = sUnMaskMessage.Replace(sMaskNameTag, "");
+                        }
+                        if (!string.IsNullOrEmpty(sUnMaskNameTag)) {
+                            sUnMaskMessage = sUnMaskMessage.Replace(sUnMaskNameTag, sUnMaskName);
+                            sMaskMessage = sMaskMessage.Replace(sUnMaskNameTag, "");
+                        }
 
-                //        sUnMaskMessage = REPLACE(sUnMaskMessage, sUnMaskNameTag, sUnMaskName);
-
-                //        sUnMaskMessage = REPLACE(sUnMaskMessage, sMaskNameTag, "");
-                //    }
-                //}
+                    }
+                    rtnMsg.wMessage = sUnMaskMessage;
+                }
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

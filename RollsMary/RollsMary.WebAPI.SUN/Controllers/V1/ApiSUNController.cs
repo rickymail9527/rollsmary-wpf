@@ -95,6 +95,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public bool CheckDateTime(DateTime? pDatetime, DateTime? pToDateTime, ref DateTime pOutDateTime, ref DateTime pOutToDateTime, ref string pMsg) {
             bool IsActive = true;
+            pOutDateTime = pDatetime ?? (DateTime.UtcNow.AddHours(8));
             if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
 
                 IsActive = true;
@@ -118,8 +119,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public bool CheckReportDateTime(DateTime? pDatetime, DateTime? pToDateTime, ref DateTime pOutDateTime, ref DateTime pOutToDateTime, ref string pMsg) {
             bool IsActive = false;
+            pOutDateTime = pDatetime ?? (DateTime.UtcNow.AddHours(8));
+            pOutToDateTime = pToDateTime ?? (DateTime.UtcNow.AddHours(8));
             if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
-
                 IsActive = true;
                 pMsg = "";
 
