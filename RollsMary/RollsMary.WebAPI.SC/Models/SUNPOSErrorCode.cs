@@ -1,0 +1,15 @@
+﻿namespace RollsMary.WebAPI.SC.Models {
+    public enum SUNPOSErrorCode : int {
+        NoError = 0,
+        SystemFailed = 999,
+        ERR_REQUIRED_ATTR_MISSING = 30003001,
+        ERR_PARAM_FORMAT = 30003002,
+        ERR_QR_CODE_EXPIRED = 30003003,
+        ERR_AGENTCODEIN_MISSING = 30003004,
+        ERR_AGENT_NOT_FOUND = 30003005,
+        ERR_REQUESTID_NOT_FOUND = 30003006,
+        ERR_RESPONSE_ERROR = 30003007,
+        ERR_REQUEST_CHECKING = 30003008,
+        ERR_NOENOUGH_POINT = 30003009
+    }
+}
