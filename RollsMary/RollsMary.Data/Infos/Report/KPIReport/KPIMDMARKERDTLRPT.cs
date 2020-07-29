@@ -30,7 +30,8 @@ namespace RollsMary.Data.Infos.Report {
 
             __excel = ExcelFile.Load(_templatePath);
             ReportInfo _info = new ReportInfo();
-            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            // string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
             try {
                 List<SetProcessMDKPICommResult> _Data = new List<SetProcessMDKPICommResult>();

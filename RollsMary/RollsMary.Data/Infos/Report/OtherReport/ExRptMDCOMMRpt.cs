@@ -28,7 +28,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             ReportInfo _info = new ReportInfo();
             var _lst = _info.GetRptMDCommFollow(pYearMth, pAgentCodeIn, pUsrId, pUsrCName);
 
-            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDCommRpt.xlsx";// Server.MapPath("~/ExcelTemplate/RptMDAssistTemp.xlsx");
 

@@ -31,7 +31,6 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentCNameSearch"] is string) pAgentCName = __valCollect["pAgentCNameSearch"].ToString();
             if (__valCollect["pRefNo"] is string) pRefNo = __valCollect["pRefNo"].ToString();
-            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDAgentInfoEnquiryHistory.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptWinLossReward.xlsx");
 
@@ -41,6 +40,12 @@ namespace RollsMary.Data.Infos.Report {
                     pYearMth = null;
 
                 ReportInfo _info = new ReportInfo();
+
+
+                string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+                //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+
                 //  List<GetRptAgentFollowHistoryResult> AgentFollowHistoryData = _info.GetRptAgentFollowHistory("1000010180", "");
                 List<GetRptMDAgentInfoEnquiryHistoryResult> AgentFollowHistoryData = _info.GetRptMDAgentInfoEnquiryHistory(pFDate, pTDate, pAgentCodeIn, pAgentCName, pRefNo);
 
