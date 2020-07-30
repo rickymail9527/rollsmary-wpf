@@ -180,7 +180,6 @@
     <Compile Include="Models\ResponseModel\SC_CheckAgentPointRp.cs" />
     <Compile Include="Models\ResponseModel\SC_GetAgentInfoByQRRp.cs" />
     <Compile Include="Models\ResponseModel\SC_NotifyExpenseRp.cs" />
-    <Compile Include="Models\ResponseModel\SUNPOS_BaseRp.cs" />
     <Compile Include="Models\ResponseModel\SUNPOS_CheckAgentPointRp.cs" />
     <Compile Include="Models\ResponseModel\SUNPOS_CheckExpenseRp.cs" />
     <Compile Include="Models\ResponseModel\SUNPOS_GetAgentInfoByQRRp.cs" />
