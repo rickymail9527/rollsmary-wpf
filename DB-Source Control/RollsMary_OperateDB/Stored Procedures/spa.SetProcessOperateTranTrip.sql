@@ -9,27 +9,19 @@ CREATE PROCEDURE [spa].[SetProcessOperateTranTrip]
 	版面：營運記錄-關聯單號保存
 	2020-06-18 OP#38809, 營運記錄 - 加入關聯單號
 	2020-07-07_18:49:12 客人可以不一樣， 但貨幣要一樣(需求 From Terry)
+	2020-07-30 舊DB不支持Json, 參數改為XML方式
 
 	DECLARE   @pErrCode INT = 0 ,
 	          @pErrMsg NVARCHAR(200);
 	EXEC [spa].[SetProcessOperateTranTrip] 
-	N'{
-	    "TestMode": "0",
-		"NonceToken": "",
-		"LastUpdDT": "2020-06-18 11:33:23.46"
-	  }',
-	N'{
-		"wRefNo": "YTA100352",
-		"wOperateRefNo": "YTA100351",
-		"wStatus": "A",
-		"wUpdBy": 1000001432
-		}'
-		,0,'Y',@pErrCode OUTPUT, @pErrMsg OUTPUT
+	     N'<DataSet><Record wRefNo="YTA100352" wOperateRefNo="YTA100351"  wStatus = "A" wUpdBy = "1000001432"/></DataSet>',
+	     10,0,'Y',@pErrCode OUTPUT, @pErrMsg OUTPUT
 	SELECT @pErrCode AS pErrCode, @pErrMsg AS ErrMsg 
 	*/ 
-	  @pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
-      @pJson NVARCHAR(MAX) ,
+	  --@pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
+      @pXML XML,
 	  @pMainCompNo  INT,
+	  @pTestMode INT = 0,
 	  @pReturnResultSet CHAR(1) = 'N',
       @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) OUTPUT
@@ -58,36 +50,45 @@ AS
                 @pErrMsg = ''; 
 
 		----------Base Param------------------------------------
-		DECLARE 
-			@sTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
-			@sNonceToken VARCHAR(64) = '',			
-			@sLastUpdDT datetime2(7) = dbo.fnUTC8Now();  -- For Checking Update is valid
+		--DECLARE 
+		--	@sTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
+		--	@sNonceToken VARCHAR(64) = '',			
+		--	@sLastUpdDT datetime2(7) = dbo.fnUTC8Now();  -- For Checking Update is valid
 
-		SELECT * 
-		INTO #sBaseDataSet_SetProcessOperateTranTrip
-		FROM OPENJSON(@pBaseJson) WITH (			 	  
-			TestMode INT, 
-			NonceToken VARCHAR(64),			
-			LastUpdDT DATETIME2(7) 
-		 );
+		--SELECT * 
+		--INTO #sBaseDataSet_SetProcessOperateTranTrip
+		--FROM OPENJSON(@pBaseJson) WITH (			 	  
+		--	TestMode INT, 
+		--	NonceToken VARCHAR(64),			
+		--	LastUpdDT DATETIME2(7) 
+		-- );
 	
-		IF EXISTS(SELECT 1 FROM #sBaseDataSet_SetProcessOperateTranTrip ds)
-		BEGIN
-			SELECT TOP 1 
-				@sTestMode = ISNULL(ds.TestMode, 0),
-				@sNonceToken = ISNULL(ds.NonceToken, ''),
-				@sLastUpdDT = ISNULL(ds.LastUpdDT, dbo.fnUTC8Now())
-			FROM #sBaseDataSet_SetProcessOperateTranTrip ds
-		END
+		--IF EXISTS(SELECT 1 FROM #sBaseDataSet_SetProcessOperateTranTrip ds)
+		--BEGIN
+		--	SELECT TOP 1 
+		--		@sTestMode = ISNULL(ds.TestMode, 0),
+		--		@sNonceToken = ISNULL(ds.NonceToken, ''),
+		--		@sLastUpdDT = ISNULL(ds.LastUpdDT, dbo.fnUTC8Now())
+		--	FROM #sBaseDataSet_SetProcessOperateTranTrip ds
+		--END
 		---------- END Base Param------------------------------------ 
+		DECLARE @sDocHandleXML INT;
+		EXEC sp_xml_preparedocument @sDocHandleXML OUTPUT, @pXML
 
-		SELECT  RowNum = ROW_NUMBER() OVER ( ORDER BY wOperateRefNo ) ,
-                *
-        INTO    #sDataSet_SetProcessOperateTranTrip
-        FROM    
-			OPENJSON(@pJson)		
-		WITH (
-          wRefNo VARCHAR(20), wOperateRefNo VARCHAR(20), wStatus CHAR(1), wUpdBy BIGINT);        
+		SELECT RowNum = ROW_NUMBER() OVER (ORDER BY wOperateRefNo)
+		       ,* 
+		INTO #sDataSet_SetProcessOperateTranTrip
+		FROM OPENXML(@sDocHandleXML, 'DataSet/Record', 1) WITH (
+           wRefNo VARCHAR(20), wOperateRefNo VARCHAR(20), wStatus CHAR(1), wUpdBy BIGINT
+		)
+
+		--SELECT  RowNum = ROW_NUMBER() OVER ( ORDER BY wOperateRefNo ) ,
+  --              *
+  --      INTO    #sDataSet_SetProcessOperateTranTrip
+  --      FROM    
+		--	OPENJSON(@pJson)		
+		--WITH (
+  --        wRefNo VARCHAR(20), wOperateRefNo VARCHAR(20), wStatus CHAR(1), wUpdBy BIGINT);        
         
 		DECLARE @sRefNo VARCHAR(20),
 		        @sOperateRefNo VARCHAR(20),
@@ -110,7 +111,9 @@ AS
                     BEGIN TRAN;
                 END;
 
-        	DECLARE @sProcessJson NVARCHAR(MAX);
+        	DECLARE @sProcessXML XML,
+			        @sBaseXML XML;
+            SET @sBaseXML = (SELECT TestMode = @pTestMode,NonceToken = '',LastUpdDT = @sNow FOR XML RAW('Record'),ROOT('DataSet'))
 
 		   ;WITH cteOpTranLastSeqNo AS (
 			  SELECT wOperateTranRID,MAX(wSeqNo) wSeqNo 
@@ -199,14 +202,14 @@ AS
 				FROM [dbo].[eOperateTranTrip] WHERE wStatus = 'A' AND wOperateRefNo = @sRefNo
 			END
 
-			SELECT @sProcessJson = (
+			SELECT @sProcessXML = (
 				SELECT *
 				FROM #sData_OperateTranTrip
-				FOR JSON PATH				
+				FOR XML RAW('Record'),ROOT('DataSet')			
 			);
 
-			EXEC [spa].[SetOperateTranTrip] @pBaseJson = @pBaseJson,
-				@pJson = @sProcessJson,
+			EXEC [spa].[SetOperateTranTrip] @pBaseTripXML = @sBaseXML,
+				@pTripXML = @sProcessXML,
 				@pMainCompNo= @pMainCompNo,
 				@pReturnResultSet = @pReturnResultSet,
 				@pErrCode = @pErrCode OUTPUT,
@@ -217,7 +220,7 @@ AS
 			END
 
 	        IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
-	        	IF @sTestMode = 1
+	        	IF @pTestMode = 1
 					ROLLBACK;
 				ELSE
 					COMMIT;
@@ -253,6 +256,8 @@ AS
             ELSE
                 THROW;
 	    END CATCH
+
+		EXEC sp_xml_removedocument @sDocHandleXML
 
 		IF OBJECT_ID('tempdb..#sBaseDataSet_SetProcessOperateTranTrip') IS NOT NULL
             DROP TABLE #sBaseDataSet_SetProcessOperateTranTrip;
