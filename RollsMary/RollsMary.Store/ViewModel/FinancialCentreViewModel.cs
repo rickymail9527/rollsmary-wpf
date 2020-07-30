@@ -512,7 +512,13 @@ namespace RollsMary.Store.ViewModel {
                 }
 
                 if (((FinancialCentreModel)ParamIn).bFlowCd == "ROLLCENTERDTL" || ((FinancialCentreModel)ParamIn).bFlowCd == "PITREQUESTLST") {
-                    UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount + (RequestDtl.TranType == "TRANSFER" ? _pitRequestTransferTotalAmt : 0);
+
+                    if (RequestDtl != null) {
+                        UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount + (RequestDtl.TranType == "TRANSFER" ? _pitRequestTransferTotalAmt : 0);
+                    } else {
+                        UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                    }
+                    
                 }
             }
 
