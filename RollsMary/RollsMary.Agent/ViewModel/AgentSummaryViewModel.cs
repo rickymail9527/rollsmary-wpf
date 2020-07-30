@@ -1,4 +1,16 @@
-﻿using DevExpress.Xpf.Grid;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using DevExpress.Xpf.Grid;
 using GalaSoft.MvvmLight.CommandWpf;
 using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
@@ -18,18 +30,6 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 //using RollsMary.Base.View.Popup;
 
@@ -2367,7 +2367,8 @@ namespace RollsMary.Agent.ViewModel {
 
         #region private functions
 
-        private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist) {
+        private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist, bool pIsCheckCust = true) {
+            string _hitBlackListTitle = pIsCheckCust ? Lang.txtCusHitBalckLst : Lang.txtAuthHitBlackLst;
             var _rp = await __repository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
             //var _rp = await __repository.GetBlackListInfoByMatchKeyV2Async(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AGENT_SUMMARY", AgentCodeIn = pAgentCodeIn, CustFromDB = "", CustomerRID = null, CustIDNo = "", CustName = "", CustBirthDate = null } } });
             if (_rp.msg == "OK") {
@@ -2397,7 +2398,7 @@ namespace RollsMary.Agent.ViewModel {
                             IsMatchBirthDate = item.IsMatchBirthDate,
                             IsMatchIDNo = item.IsMatchIDNo,
                             IsMatchName = item.IsMatchName,
-                            Remark = item.Remark + (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(" " + Lang.txtCusHitBalckLst, item.CheckName, _blackListType) : ""),
+                            Remark = item.Remark + (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(" " + _hitBlackListTitle, item.CheckName, _blackListType) : ""),
                             //Photo = _image,
                             PhotoByte = pbyte,
                             PhotoGuid = item.PhotoUUID
@@ -2572,7 +2573,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
                         AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR" && q.wAuthIdentity != "MDBOSS")
-                            .OrderBy(q => q.wAuthIdentity == "BOSS" ? 1 : q.wAuthIdentity == "OWNER" ? 2 : 3).ThenBy(q => !String.IsNullOrEmpty(q.wRoomAuTypeCode) ? 1 : q.wAuOther == 'Y' ? 2 : 3).ThenBy(q => q.wAuthIdentity));
+                        .OrderBy(q => q.wAuthIdentity == "BOSS" ? 1 : q.wAuthIdentity == "OWNER" ? 2 : 3).ThenBy(q => !String.IsNullOrEmpty(q.wRoomAuTypeCode) ? 1 : q.wAuOther == 'Y' ? 2 : 3).ThenBy(q => q.wAuthIdentity));
                         //.OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
                         //turn AuCode To Lang
@@ -2742,6 +2743,13 @@ namespace RollsMary.Agent.ViewModel {
 
                 //2020-04-14，OP#37040,查數易內相關客人HIT中黑名單時需要彈出提示 
                 // LoadBlackListInfoByMatchKey(LoginInfo.wCompNo, GetAgentSummaryRt.pAgentCodeIn);
+
+
+                // 2020-07-22 16:30 OP#39426 黑名單增加提示條件  AG_SUMMARY_AUTH  查數易 戶口/授權 
+                var _blackListCheckAuth = new BlackListCheckModel[] { new BlackListCheckModel { LogType = "AG_SUMMARY_AUTH", CustFromDB = "RollsMary", AgentCodeIn = GetAgentSummaryRt.pAgentCodeIn } };
+                LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, _blackListCheckAuth, false);
+
+
             } finally {
                 this.IsBusy = false;
             }
@@ -5606,6 +5614,7 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_txtOutstandAmt = new GridViewColumn { Header = Lang.txtOutstandAmt, DisplayMemberBinding = new Binding("wOutstandAmt") { Converter = new ProperDecimalConverter(), ConverterParameter = "N2" } };
             GridViewColumn _Col_wRollTypeCodeCName = new GridViewColumn { Header = Lang.txtRollTypeCode, DisplayMemberBinding = new Binding("wRollTypeCodeCName") };
             GridViewColumn _Col_wGameType = new GridViewColumn { Header = Lang.txtGameType_Poker, DisplayMemberBinding = new Binding("wGameType") };
+            GridViewColumn _Col_wHoldYearMth = new GridViewColumn { Header = Lang.wHoldYearMth, DisplayMemberBinding = new Binding("wHoldYearMth"), Width = 100 };
 
             //DateTime
             GridViewColumn _Col_wCheckOutDateTime = new GridViewColumn { Header = Lang.txtIOUTime, DisplayMemberBinding = new Binding("wCheckOutDateTime") { StringFormat = ConstantString.STR_DATETIME } };
@@ -6114,6 +6123,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wCageCName);
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wAgentCode_wAgentCode);
+                    _GridView.Columns.Add(_Col_wHoldYearMth);
                     _GridView.Columns.Add(_Col_wAgentCName);
                     _GridView.Columns.Add(_Col_wCurDateTime);
                     _GridView.Columns.Add(_Col_wBorrower);
@@ -9729,17 +9739,17 @@ namespace RollsMary.Agent.ViewModel {
         /// </summary>
         /// <param name="pValues"></param>
         private async void OnSearchLabelCommand(string[] pValues) {
-        var _rp = await __repository.GetAgentAccountTypeLabel(new GetAgentAccountTypeLabelRt() { pAgentCodeIn = pValues[0], pYearMth = pValues[1] });
-        if (_rp.msg == "OK") {
-            IsShowAccLabelN = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE1");
-            IsShowAccLabelG = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE2");
-            IsShowAccLabelA = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE3");
-            IsShowAccLabelS = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE4");
-        } else {
-            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-        }
+            var _rp = await __repository.GetAgentAccountTypeLabel(new GetAgentAccountTypeLabelRt() { pAgentCodeIn = pValues[0], pYearMth = pValues[1] });
+            if (_rp.msg == "OK") {
+                IsShowAccLabelN = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE1");
+                IsShowAccLabelG = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE2");
+                IsShowAccLabelA = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE3");
+                IsShowAccLabelS = _rp.wLst.Any(w => w.wLabelCode == "MONTH_ACCOUNT_TYPE4");
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
 
-    }
+        }
 
         private Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rp Call_GetAgentSummaryCredit_UpLvl_Dtl_V2(string pAgentCodeIn, char pIsUpAgent, string pType, string pMode) {
             return GetAgentSummaryCredit_UpLvl_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {

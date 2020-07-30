@@ -1966,5 +1966,42 @@ namespace RollsMary.Share {
                 return "&#&" + pName + "&#&&*&" + rtn + "&*&";
             }
         }
+
+        public static string GetSMSMaskTransferRemark(string pRemark) {
+            string rtn = "";
+            int indexOfGroup = 0;
+            int indexOfNameStart = 0;
+            int NameLength = 0;
+            int startSearchIndex = 0;
+            int lastSearchIndex = 0;
+            string OrgName = "";
+            string maskName = "";
+
+            if (!string.IsNullOrEmpty(pRemark)) {
+                if (pRemark.Contains("轉帳至")) {
+                    pRemark = pRemark.Replace("]", "$]");
+                    pRemark = pRemark.Replace("[", "[$");
+                    while (pRemark.Contains("[$")) {
+                        startSearchIndex = pRemark.LastIndexOf("[$");
+                        lastSearchIndex = pRemark.LastIndexOf("$]");
+                        indexOfNameStart = pRemark.LastIndexOfAny("0123456789".ToCharArray(), lastSearchIndex) + 1;
+                        NameLength = lastSearchIndex - indexOfNameStart;
+                        OrgName = pRemark.Substring(indexOfNameStart, NameLength);
+                        maskName = GetSMSMaskClientName(OrgName);
+                        pRemark = pRemark.Remove(lastSearchIndex, 1);
+                        pRemark = pRemark.Remove(startSearchIndex + 1, 1);
+                        pRemark = pRemark.Replace(OrgName, maskName);
+                    }
+                    rtn = pRemark;
+                } else if (pRemark.Contains("轉入")) {
+                    indexOfNameStart = pRemark.LastIndexOfAny("0123456789".ToCharArray()) + 2;
+                    NameLength = pRemark.LastIndexOf("]") - indexOfNameStart;
+                    OrgName = pRemark.Substring(indexOfNameStart, NameLength);
+                    maskName = GetSMSMaskClientName(OrgName);
+                    rtn = pRemark.Replace(OrgName, maskName);
+                }
+            }
+            return rtn;
+        }
     }
 }

@@ -82,14 +82,22 @@ namespace RollsMary.Share.Models.SMS {
         private string __wDepositor = "";
         public string wDepositor {
             get {
-                return Utils.GetSMSMaskClientName(__wDepositor);
+                return Utils.GetSMSMaskClientName(__wDepositor,true);
             }
             set {
                 __wDepositor = value;
             }
         }
 
-        public string wRemark { get; set; }
+        private string __Remark;
+        public string wRemark {
+            get {
+                return Utils.GetSMSMaskTransferRemark(__Remark);
+            }
+            set {
+                __Remark = value;
+            }
+        }
 
         public string wChipBAmountStr {
             get {

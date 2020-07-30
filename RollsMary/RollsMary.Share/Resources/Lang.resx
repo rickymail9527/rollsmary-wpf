@@ -32574,7 +32574,7 @@
     <value>[優先處理]</value>
   </data>
   <data name="typeSUNERP_APPROVAL_Core" xml:space="preserve">
-    <value>客戶業務申請</value>
+    <value>批額申請</value>
   </data>
   <data name="typeSUNERP_REMITTANCE_MAP_Core" xml:space="preserve">
     <value>匯款配對</value>
@@ -33647,7 +33647,10 @@
   <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
-	<data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
+  <data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
+    <value>喜好調查表V2</value>
+  </data>
+  <data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
     <value>相關戶口</value>
   </data>
   <data name="typeSUNERP_PREFERENCESCENE_CORE" xml:space="preserve">
@@ -34246,9 +34249,6 @@
   <data name="txtVietnam_Contribution" xml:space="preserve">
     <value>越南皇冠</value>
   </data>
-  <data name="txtAustralia" xml:space="preserve">
-    <value>澳洲</value>
-  </data>
   <data name="txtCreditCapital" xml:space="preserve">
     <value>公U</value>
   </data>
@@ -34304,10 +34304,10 @@
     <value>相關月份</value>
   </data>
   <data name="typeSUNERP_APPROVAL_SHOWDEPTBTN_Core" xml:space="preserve">
-    <value>顯示部門處理按鍵</value>
+    <value>顯示賬房處理按鍵</value>
   </data>
   <data name="action_SHOWDEPTBTN_type" xml:space="preserve">
-    <value>顯示部門處理按鍵</value>
+    <value>顯示賬房處理按鍵</value>
   </data>
   <data name="global_txtCash_CH_Penalty" xml:space="preserve">
     <value>個人借貸利息到期日</value>
@@ -34363,7 +34363,34 @@
   <data name="txtContribution_Winloss" xml:space="preserve">
     <value>上下數</value>
   </data>
-	<data name="txtCreditApplicationWrongEndDate" xml:space="preserve">
+  <data name="txtCreditApplicationWrongEndDate" xml:space="preserve">
     <value>新結束日期不能前於舊結束日期，請取消申請</value>
+  </data>
+  <data name="UnCompletedApprovedCreditApplicationTitle" xml:space="preserve">
+    <value>批額</value>
+  </data>
+  <data name="wIsAgentNameChanged" xml:space="preserve">
+    <value>戶主名更改</value>
+  </data>
+  <data name="typeSUNERP_CUSTOMERMANAGEMENT_CORE" xml:space="preserve">
+    <value>實名客人管理</value>
+  </data>
+ <data name="txtHoldYearMth" xml:space="preserve">
+    <value>相關月份</value>
+    </data>
+  <data name="txtIOUPenaltyReturnType" xml:space="preserve">
+    <value>還款類型</value>
+  </data>
+  <data name="typeIOUPenaltyReturnType_REPAYMENT" xml:space="preserve">
+    <value>還款</value>
+  </data>
+  <data name="typeIOUPenaltyReturnType_EXEMPT" xml:space="preserve">
+    <value>免息</value>
+  </data>
+  <data name="txtAgentHitBlackLst" xml:space="preserve">
+    <value>戶口:{0}吻合{1}</value>
+  </data>
+  <data name="txtAuthHitBlackLst" xml:space="preserve">
+    <value>相關授權人:{0}吻合{1}</value>
   </data>
 </root>

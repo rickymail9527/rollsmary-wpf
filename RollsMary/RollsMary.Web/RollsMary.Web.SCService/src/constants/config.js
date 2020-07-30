@@ -1,5 +1,5 @@
 //Local
-// export const apisc_root = "http://localhost/RollsMary.WebAPI.SC";
+export const apisc_root = "http://localhost/RollsMary.WebAPI.SC";
 
 // UAT
 // export const apisc_root = "http://10.201.80.11:8902";
@@ -7,7 +7,7 @@
 // export const apisc_root = "http://rlx-gw-test_8932.scgdomain.com:8932";
 
 //Live
-export const apisc_root = "https://rlx-gw01.scgdomain.com:38902";
+// export const apisc_root = "https://rlx-gw01.scgdomain.com:38902";
 
 export function getLicenseKey(sys_source) {
   let wLicenseKey;

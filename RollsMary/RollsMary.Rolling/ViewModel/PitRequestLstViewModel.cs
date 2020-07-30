@@ -1254,7 +1254,7 @@ namespace RollsMary.Rolling.ViewModel {
                         CallAction_Finish(pData);
                     }
                 } else if (_pData.TranType != "ADDCAPITAL" && _pData.TranType != "CHECKIN") {
-                    var _noTransfer = GetPitRequestLst_Normal.Where(q => q.UUID == _pData.UUID && q.TranType != "PAYCOMM" && q.IsTransferCentre == 'N').ToList();
+                    var _noTransfer = GetPitRequestLst_Normal.Where(q => q.UUID == _pData.UUID && q.TranType != "PAYCOMM" && q.IsTransferCentre == 'N' && q.RecStatus == 'I').ToList();
                     if (_noTransfer?.Count() > 0 && _pData.TranType != "PAYCOMM") {
                         if (MessageBox.Show(Lang.msgNotAllPitRequestHaveTransferRecord, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                             return;

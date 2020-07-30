@@ -11,6 +11,8 @@ namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication {
         public System.Nullable<bool> CanBeApproved { get; set; }
         [JsonProperty("canBeResubmitted")]
         public System.Nullable<bool> CanBeResubmitted { get; set; }
+        [JsonProperty("effectiveDate")]
+        public System.Nullable<System.DateTime> EffectiveDate { get; set; }
         [JsonProperty("creditExpiryDate")]
         public System.Nullable<System.DateTime> CreditExpiryDate { get; set; }
         [JsonProperty("appliedReason")]

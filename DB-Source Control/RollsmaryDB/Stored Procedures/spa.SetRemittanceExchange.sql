@@ -669,11 +669,11 @@ BEGIN
 																  --ma2.wAgentCode_Display,
 																  CASE
 																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
-																		  ma2.wAgentCode_Display
-																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
-																		  ma2.wAgentCode_Display
-																	  ELSE
 																		  ma.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma.wAgentCode_Display
+																	  ELSE
+																		  ma2.wAgentCode_Display
 																  END,
 																  ' ',
 																  CASE
@@ -697,11 +697,11 @@ BEGIN
 																  --ma.wAgentCode_Display,
 																  CASE
 																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
-																		  ma.wAgentCode_Display
-																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
-																		  ma.wAgentCode_Display
-																	  ELSE
 																		  ma2.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma2.wAgentCode_Display
+																	  ELSE
+																		  ma.wAgentCode_Display
 																  END,
 																  ' ',
 																  CASE
@@ -814,11 +814,11 @@ BEGIN
 																  --ma2.wAgentCode_Display,
 																  CASE
 																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
-																		  ma2.wAgentCode_Display
-																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
-																		  ma2.wAgentCode_Display
-																	  ELSE
 																		  ma.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma.wAgentCode_Display
+																	  ELSE
+																		  ma2.wAgentCode_Display
 																  END,
 																  ' ',
 																  CASE
@@ -842,11 +842,11 @@ BEGIN
 																  --ma.wAgentCode_Display,
 																  CASE
 																	  WHEN ert.TranType = 'CS' AND ert.RecStatus = 3 THEN
-																		  ma.wAgentCode_Display
-																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
-																		  ma.wAgentCode_Display
-																	  ELSE
 																		  ma2.wAgentCode_Display
+																	  WHEN ert.TranType = 'CR' AND ert.RecStatus = 7 THEN
+																		  ma2.wAgentCode_Display
+																	  ELSE
+																		  ma.wAgentCode_Display
 																  END,
 																  ' ',
 																  CASE

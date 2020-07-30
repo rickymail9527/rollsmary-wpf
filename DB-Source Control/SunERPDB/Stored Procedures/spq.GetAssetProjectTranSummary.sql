@@ -50,6 +50,7 @@ BEGIN
 	)
 
 	CREATE TABLE #sTempResultJson (
+		TtlAssetIOULoanAmt			NUMERIC(22,4), -- 總資產借貸(萬) -> 總借貸 (假M 單) -- added on 03/07/2020
 		TtlLoanRtnAmt				NUMERIC(22,4), -- 總資產借貸(萬)  -> 已回收
 		
 		TtlCurYearInterestAmt		NUMERIC(22,4), -- 本年收益(萬) -> 利息
@@ -108,6 +109,7 @@ BEGIN
 	BEGIN
 		INSERT INTO #sTempResultJson
 		(
+			TtlAssetIOULoanAmt, -- added on 03/07/2020
 		    TtlLoanRtnAmt,
 		    TtlCurYearInterestAmt,
 		    TtlCurYearIncomeAmt,
@@ -118,6 +120,7 @@ BEGIN
 		    TtlCurYearCumIncomeAmt
 		)
 		SELECT
+			TtlAssetIOULoanAmt, -- added on 03/07/2020
 			TtlLoanRtnAmt,
 		    TtlCurYearInterestAmt,
 		    TtlCurYearIncomeAmt,
@@ -129,6 +132,7 @@ BEGIN
 		FROM OPENJSON (@pTempResultInJson) 
 		WITH 
 		(
+			TtlAssetIOULoanAmt			NUMERIC(22,4)		'$.TtlAssetIOULoanAmt', -- 總資產借貸(萬) -> 總借貸 (假M 單) -- added on 03/07/2020
 			TtlLoanRtnAmt				NUMERIC(22,4)		'$.TtlLoanRtnAmt', -- 總資產借貸(萬)  -> 已回收
 			TtlCurYearInterestAmt		NUMERIC(22,4)		'$.TtlCurYearInterestAmt', -- 本年收益(萬) -> 利息
 			TtlCurYearIncomeAmt			NUMERIC(22,4)		'$.TtlCurYearIncomeAmt', -- 本年收益(萬) -> 項目收益
@@ -193,10 +197,10 @@ BEGIN
 		FROM #sIOUList AS sil
 	)
 	SELECT
-    ISNULL(cis.TtlLoanAmt, 0) AS TtlLoanAmt,
+    ISNULL(cis.TtlLoanAmt, 0) + strj.TtlAssetIOULoanAmt AS TtlLoanAmt, -- updated on 03/07/2020
 	strj.TtlLoanRtnAmt,
-	CASE WHEN ISNULL(cis.TtlLoanAmt, 0) - strj.TtlLoanRtnAmt >= 0 THEN
-		ISNULL(cis.TtlLoanAmt, 0) - strj.TtlLoanRtnAmt
+	CASE WHEN (ISNULL(cis.TtlLoanAmt, 0) + strj.TtlAssetIOULoanAmt) - strj.TtlLoanRtnAmt >= 0 THEN
+		(ISNULL(cis.TtlLoanAmt, 0) + strj.TtlAssetIOULoanAmt )- strj.TtlLoanRtnAmt
 		ELSE 0
 	END AS TtlLoanRmnAmt,
 	strj.TtlCurYearInterestAmt,

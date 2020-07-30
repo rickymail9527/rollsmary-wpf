@@ -204,6 +204,7 @@
     <Compile Include="BaseService\BaseSMSCentreService.cs" />
     <Compile Include="BaseService\BaseTransferService.cs" />
     <Compile Include="Helpers\SerializeStatic.cs" />
+    <Compile Include="Model\Messages\UpdateCreditApplicationCountMessage.cs" />
     <Compile Include="Model\PreferenceProfileModel.cs" />
     <Compile Include="Model\PreferenceTranModel.cs" />
     <Compile Include="Model\CRMBarAgent.cs" />

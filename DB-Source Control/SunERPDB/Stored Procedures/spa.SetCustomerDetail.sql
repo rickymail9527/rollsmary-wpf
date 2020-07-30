@@ -4,6 +4,9 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetCustomerDetail]
     @pXML XML,
+	@pXMLCustomerID XML,
+	@pPitTranRID BIGINT,
+	@pUpdBy BIGINT,
     @pMainCompNo INT,
 	@pMacAddress VARCHAR(100),  -- added on 26/05/2020
     @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
@@ -23,7 +26,7 @@ BEGIN
 			@sXML_PitTranCust   XML,
 			@sXML_SMS		    XML, -- added on 26/05/2020
 			@sUUID                   VARCHAR(30),  -- added on 26/05/2020
-			@sUpdBy					 BIGINT,  -- added on 26/05/2020
+			@sUpdBy					 BIGINT =  @pUpdBy,  -- added on 26/05/2020
 			@sCompNo                 INT, -- added on 26/05/2020
 			@sCageCodeIn			 VARCHAR(14), -- added on 26/05/2020
 			@sAgentCodeIn			 VARCHAR(14), -- added on 26/05/2020
@@ -36,11 +39,13 @@ BEGIN
 			@sIsSendSMS CHAR(1) = 'N',
 			@sIsSendRelatedAgentSMS CHAR(1) = 'N',
 			@sOrgCustBirthDate DATE,
-			@sNewCustBirthDate DATE;
+			@sNewCustBirthDate DATE,
+			@sPitTranRID BIGINT = @pPitTranRID,
+			@sCustomerRID BIGINT,
+			@sDuplicateIDType	VARCHAR(10) = '';
 
 	DECLARE @vDataSet_SetCustomerDetail TABLE
 	(
-		PitTranRID		BIGINT,
 	    CustomerRID		BIGINT,
 	    MemberCodeID	VARCHAR(50),
 	    CustRemark		NVARCHAR(500),
@@ -49,7 +54,21 @@ BEGIN
 		BirthDate		DATE,
 	    IDType			VARCHAR(10),
 	    IDNo			VARCHAR(30),
-	    UpdBy			BIGINT
+		Nationality		VARCHAR(3),
+		ProvinceCode	VARCHAR(14),
+		CityCode		VARCHAR(14),
+		CountyCode		VARCHAR(14),
+		Remark			NVARCHAR(500)  -- 客人備註
+	);
+
+	DECLARE @vDataSet_SetCustomerID TABLE
+	(
+		RowID			BIGINT,
+		CustomerRID		BIGINT,
+		IDType			VARCHAR(10),
+	    IDNo			VARCHAR(30),
+		IDName			NVARCHAR(50),
+		RecordState CHAR(1)
 	);
 
 
@@ -70,6 +89,10 @@ BEGIN
 	    IsOwner CHAR(1),
 	    Introducer BIGINT,
 	    CustRemark NVARCHAR(500),
+		ProvinceCode VARCHAR(14),
+		CityCode VARCHAR(14),
+		CountyCode VARCHAR(14),
+		Remark nvarchar(500),  -- 客人備註
 	    RecStatus CHAR(1),
 	    UpdBy BIGINT,
 	    UpdDt DATETIME2(7)
@@ -97,7 +120,8 @@ BEGIN
 	    IDName NVARCHAR(50),
 	    RecStatus CHAR(1),
 	    UpdBy BIGINT,
-	    UpdDT DATETIME2(7)
+	    UpdDT DATETIME2(7),
+		RecordState CHAR(1)
 	);
 
 
@@ -137,6 +161,16 @@ BEGIN
 			IsCust				VARCHAR(1),
 			RecordState			VARCHAR(1)
 	);
+
+	
+	CREATE TABLE #sUpdatedCustomerID (
+		RowID  BIGINT,
+		CustomerRID  BIGINT,
+		IDType  varchar(10),
+		IDNo  varchar(30),
+		RecStatus CHAR(1)
+	)
+
 
 	DECLARE @sOrgPitTranLog AS TABLE (
 		RowID  BIGINT,
@@ -224,18 +258,21 @@ BEGIN
 
 	INSERT INTO @vDataSet_SetCustomerDetail
 	(
-		PitTranRID,
-		CustomerRID,
-		MemberCodeID,
-		CustRemark,
-		CustName,
-		NickName,
-		BirthDate,
-		IDType,
-		IDNo,
-		UpdBy
+	    CustomerRID,
+	    MemberCodeID,
+	    CustRemark,
+	    CustName,
+	    NickName,
+	    BirthDate,
+	    IDType,
+	    IDNo,
+	    Nationality,
+	    ProvinceCode,
+	    CityCode,
+	    CountyCode,
+		Remark
 	)
-	SELECT PitTranRID = T.tmp.value('@PitTranRID', 'BIGINT'),
+	SELECT 
 		   CustomerRID = T.tmp.value('@CustomerRID', 'BIGINT'),
 		   MemberCodeID = T.tmp.value('@MemberCodeID', 'VARCHAR(50)'),
 		   CustRemark = T.tmp.value('@CustRemark', 'nvarchar(500)'),
@@ -244,24 +281,53 @@ BEGIN
 		   BirthDate = T.tmp.value('@BirthDate', 'DATE'),
 		   IDType = T.tmp.value('@IDType', 'nvarchar(50)'),
 		   IDNo = T.tmp.value('@IDNo', 'nvarchar(50)'),
-		   UpdBy = T.tmp.value('@UpdBy', 'BIGINT')
+		   Nationality = T.tmp.value('@Nationality', 'varchar(3)'),
+		   ProvinceCode = T.tmp.value('@ProvinceCode', 'varchar(14)'),
+		   CityCode = T.tmp.value('@CityCode', 'varchar(14)'),
+		   CountyCode = T.tmp.value('@CountyCode', 'varchar(14)'),
+		   Remark = T.tmp.value('@Remark', 'NVARCHAR(500)') 
 	FROM @pXML.nodes('/DataSet/Record') T(tmp)
 	WHERE T.tmp.value('@CustomerRID', 'BIGINT') IS NOT NULL;
 	
-	
+	-- added on 15/07/2020
+	INSERT INTO @vDataSet_SetCustomerID
+	(
+	    RowID,
+		CustomerRID,
+	    IDType,
+	    IDNo,
+		IDName,
+	    RecordState
+	)
+	SELECT
+		RowID = T.tmp.value('@RowID', 'BIGINT'),
+		CustomerRID =  T.tmp.value('@CustomerRID', 'BIGINT'),
+		IDType = T.tmp.value('@IDType', 'nvarchar(10)'),	
+		IDNo = T.tmp.value('@IDNo', 'nvarchar(30)'),
+		IDName = T.tmp.value('@IDName', 'nvarchar(50)'),
+		RecordState = T.tmp.value('@RecordState', 'char(1)')
+	FROM @pXMLCustomerID.nodes('/DataSet/Record') T(tmp)
+	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
+		
 
     SET @sBeginTranCount = @@trancount;
     SELECT  @pErrCode = 0 , @pErrMsg = '';
+	
 
-	DECLARE @sPitTranRID  BIGINT,
-			@sCustomerRID BIGINT;
 			
-	SELECT  @sPitTranRID	= PitTranRID,
+	SELECT  
 			@sCustomerRID = CustomerRID,
-			@sUpdBy = UpdBy,
 			@sNewCustName = CustName,
 			@sNewCustBirthDate = BirthDate
 	FROM @vDataSet_SetCustomerDetail
+
+	-- param with xml_customerID only
+	IF @sCustomerRID IS NULL AND (SELECT COUNT(1) FROM @vDataSet_SetCustomerID) > 0 
+	BEGIN
+		SELECT TOP 1 
+			@sCustomerRID = CustomerRID
+		FROM @vDataSet_SetCustomerID AS vdssci
+	END
 
 	SELECT
 		@sCompNo = pt.CompNo,
@@ -297,6 +363,10 @@ BEGIN
 			IsOwner,
 			Introducer,
 			CustRemark,
+			ProvinceCode,
+			CityCode,
+			CountyCode,
+			Remark,
 			RecStatus,
 			UpdBy,
 			UpdDt
@@ -307,7 +377,7 @@ BEGIN
 			   vdscd.NickName,
 			   vdscd.BirthDate,
 			   c.CrtTimestamp,
-			   c.Nationality,
+			   vdscd.Nationality,
 			   c.PlaceOfBirth,
 			   c.Sex,
 			   c.Lang,
@@ -315,8 +385,12 @@ BEGIN
 			   c.IsOwner,
 			   c.Introducer,
 			   vdscd.CustRemark,
+			   vdscd.ProvinceCode,
+			   vdscd.CityCode,
+			   vdscd.CountyCode,
+			   vdscd.Remark,
 			   c.RecStatus,
-			   vdscd.UpdBy,
+			   @sUpdBy AS UpdBy,
 			   @sUpdDT 
 		FROM dbo.Customer c
 		INNER JOIN @vDataSet_SetCustomerDetail vdscd 
@@ -340,12 +414,14 @@ BEGIN
 			cmc.MemberClubCode,
 			vdscd.MemberCodeID,
 			cmc.RecStatus,
-			vdscd.UpdBy,
+			@sUpdBy AS UpdBy,
 			@sUpdDT,
 			'U' 
 		FROM dbo.CustomerMemberClub cmc
 		INNER JOIN @vDataSet_SetCustomerDetail vdscd ON vdscd.CustomerRID = cmc.CustomerRID
 		WHERE  cmc.RecStatus = 'A' 
+
+
 
 		INSERT INTO #sCustomerID
 		(
@@ -358,20 +434,60 @@ BEGIN
 			IDName,
 			RecStatus,
 			UpdBy,
-			UpdDT
+			UpdDT,
+			RecordState
 		)
-		SELECT cid.RowID,
-			   cid.CustomerRID,
-			   cid.CrtTimestamp,
-			   vdscd.IDType,
-			   vdscd.IDNo,
-			   cid.IDNationality,
-			   cid.IDName,
-			   cid.RecStatus,
-			   vdscd.UpdBy,
-			   @sUpdDT FROM dbo.CustomerID cid
-		INNER JOIN @vDataSet_SetCustomerDetail vdscd ON vdscd.CustomerRID = cid.CustomerRID
-		WHERE cid.RecStatus = 'A'
+		SELECT
+		vdssci.RowID AS RowID, 
+		vdssci.CustomerRID,
+		@sUpdDT AS CrtTimestamp,
+		vdssci.IDType,
+		vdssci.IDNo,
+		'' AS IDNationality,
+		vdssci.IDName AS IDName,
+		'A' AS RecStatus,
+		@sUpdBy AS UpdBy,
+		@sUpdDT AS UpdDT,
+		'I' AS RecordState
+		FROM @vDataSet_SetCustomerID AS vdssci
+		WHERE
+        vdssci.RowID = 0
+
+		INSERT INTO #sCustomerID
+		(
+		    RowID,
+		    CustomerRID,
+		    CrtTimestamp,
+		    IDType,
+		    IDNo,
+		    IDNationality,
+		    IDName,
+		    RecStatus,
+		    UpdBy,
+		    UpdDT,
+		    RecordState
+		)
+		SELECT
+		vdssci.RowID,
+		vdssci.CustomerRID,
+		ci.CrtTimestamp,
+		vdssci.IDType,
+		vdssci.IDNo,
+		ci.IDNationality,
+		vdssci.IDName,
+		CASE 
+			WHEN vdssci.RecordState = 'U' THEN 'A' 
+			WHEN vdssci.RecordState = 'D' THEN 'T' 
+		END AS RecStatus,
+		@sUpdBy AS UpdBy,
+		@sUpdDT AS UpdDT,
+		vdssci.RecordState
+		FROM @vDataSet_SetCustomerID AS vdssci 
+		INNER JOIN dbo.CustomerID AS ci
+			ON vdssci.RowID = ci.RowID
+		WHERE vdssci.RowID <> 0
+
+
 
 	END -- END of 'CUST' data preparation
 	ELSE
@@ -399,13 +515,11 @@ BEGIN
 			vdscd.CustName,
 			vdscd.NickName,
 			vdscd.CustRemark,
-			vdscd.UpdBy,
+			@sUpdBy AS UpdBy,
 			@sUpdDT AS UpdDT,
 			ptc.IsCust,
 			'U' AS RecordState
-		FROM dbo.PitTranCust ptc
-		INNER JOIN @vDataSet_SetCustomerDetail vdscd 
-		ON ptc.PitTranRID = vdscd.PitTranRID
+		FROM dbo.PitTranCust ptc, @vDataSet_SetCustomerDetail vdscd 
 		WHERE 
 		ptc.PitTranRID = @sPitTranRID 
 		AND 
@@ -417,10 +531,83 @@ BEGIN
 
 	BEGIN TRY
 	-- Try to make the transaction scope as small as possible to reduce locking
+	IF (SELECT COUNT(CustomerRID) FROM @vDataSet_SetCustomerID AS vdssci) > 0 BEGIN
+			INSERT INTO #sUpdatedCustomerID
+			(
+				RowID,
+				CustomerRID,
+				IDType,
+				IDNo,
+				RecStatus
+			)
+			SELECT DISTINCT
+			ci.RowID,
+			ci.CustomerRID,
+			ci.IDType,
+			ci.IDNo ,
+			ci.RecStatus
+			FROM dbo.CustomerID AS ci
+			INNER JOIN @vDataSet_SetCustomerID AS vdssci
+			ON vdssci.CustomerRID = ci.CustomerRID
+			WHERE ci.RecStatus = 'A'
+
+			DELETE suc 
+			FROM #sUpdatedCustomerID suc
+			INNER JOIN @vDataSet_SetCustomerID AS vdssci
+			ON suc.RowID = vdssci.RowID 
+			WHERE vdssci.RecordState = 'D'
+
+			UPDATE suc 
+			SET suc.IDType = vdssci.IDType,
+			suc.IDNo = vdssci.IDNo
+			FROM #sUpdatedCustomerID suc
+			INNER JOIN @vDataSet_SetCustomerID AS vdssci
+			ON suc.RowID = vdssci.RowID 
+			WHERE vdssci.RecordState = 'U' 
+
+
+			INSERT INTO #sUpdatedCustomerID
+			(
+				RowID,
+				CustomerRID,
+				IDType,
+				IDNo,
+				RecStatus
+			)
+			SELECT 
+			RowID,
+			CustomerRID,
+			IDType,
+			IDNo,
+			'A'
+			FROM @vDataSet_SetCustomerID AS vdssci
+			WHERE vdssci.RowID = 0
+
+			IF (SELECT COUNT(1) FROM #sUpdatedCustomerID AS suci
+				WHERE suci.RecStatus = 'A'
+			) = 0 BEGIN
+				SET @pErrCode = 1;
+				SET @pErrMsg = N'請填寫證件資料';
+				RAISERROR(@pErrMsg, 11, 1);
+			END
+
+			SELECT TOP 1 @sDuplicateIDType = IDType FROM #sUpdatedCustomerID 
+			WHERE RecStatus = 'A'
+			GROUP BY IDType
+			HAVING COUNT(1) > 1 
+
+			IF ( @sDuplicateIDType != '')
+			BEGIN
+				SET @pErrCode = 3;
+				SET @pErrMsg = N'證件重覆 '+ @sDuplicateIDType;
+				RAISERROR(@pErrMsg, 11, 1);
+			END
+		END
 		IF @sBeginTranCount = 0
 		BEGIN
 			BEGIN TRAN;
 		END;
+
 
 
 			SELECT @sEnablePitLog = ItemValue FROM dbo.SysTable WHERE ItemCode = 'Is_Enable_PitLog'
@@ -473,138 +660,156 @@ BEGIN
 			IF @sCustomerRID <> 0 
 			BEGIN -- CASE of CUST
 				
-        
-				SET @sXML_Customer = '';					
-				SELECT  @sXML_Customer = (
-				SELECT RowID,
-						CustomerID,
-						CustName,
-						NickName,
-						BirthDate,
-						CrtTimestamp,
-						Nationality,
-						PlaceOfBirth,
-						Sex,
-						Lang,
-						SMSLang,
-						IsOwner,
-						Introducer,
-						CustRemark,
-						RecStatus,
-						UpdBy,
-						UpdDt FROM #sCustomer
-				FOR
-					XML RAW('Record') ,
-						ROOT('DataSet')
-				);
+				IF (SELECT COUNT(1) FROM #sCustomer ) > 0 
+				BEGIN
+					SET @sXML_Customer = '';					
+					SELECT  @sXML_Customer = (
+					SELECT RowID,
+							CustomerID,
+							CustName,
+							NickName,
+							BirthDate,
+							CrtTimestamp,
+							Nationality,
+							PlaceOfBirth,
+							Sex,
+							Lang,
+							SMSLang,
+							IsOwner,
+							Introducer,
+							CustRemark,
+							ProvinceCode,
+							CityCode,
+							CountyCode,
+							Remark,
+							RecStatus,
+							UpdBy,
+							UpdDt FROM #sCustomer
+					FOR
+						XML RAW('Record') ,
+							ROOT('DataSet')
+					);
 
 			    
 
 		
-				EXEC spa.SetCustomer @pXML = @sXML_Customer,                 -- xml
-									 @pActionType = 'U',            -- char(1)
-									 @pMainCompNo = @pMainCompNo,             -- int
-									 @pTestMode = @pTestMode,               -- int
-									 @pNonceToken = '',            -- varchar(64)
-									 @pErrCode = @pErrCode OUTPUT, -- int
-									 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+					EXEC spa.SetCustomer @pXML = @sXML_Customer,                 -- xml
+										 @pActionType = 'U',            -- char(1)
+										 @pMainCompNo = @pMainCompNo,             -- int
+										 @pTestMode = @pTestMode,               -- int
+										 @pNonceToken = '',            -- varchar(64)
+										 @pErrCode = @pErrCode OUTPUT, -- int
+										 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 			
 				
-				IF @pErrCode > 0 BEGIN
-					RAISERROR (@pErrMsg, 16, 1);
+					IF @pErrCode > 0 BEGIN
+						RAISERROR (@pErrMsg, 16, 1);
+					END
 				END
 
-				SET @sXML_CustMemberClub = '';					
-				SELECT @sXML_CustMemberClub = (
-					SELECT CustomerRID,
-						   MemberClubCode,
-						   MemberCodeID,
-						   RecStatus,
-						   UpdBy,
-						   UpdDT,
-						   RecordState
-					FROM #sCustomerMemberClub
-				FOR
-					XML RAW('Record') ,
-						ROOT('DataSet')
-				);
+				IF (SELECT COUNT(1) FROM #sCustomerMemberClub ) > 0 
+				BEGIN
+					SET @sXML_CustMemberClub = '';					
+					SELECT @sXML_CustMemberClub = (
+						SELECT CustomerRID,
+							   MemberClubCode,
+							   MemberCodeID,
+							   RecStatus,
+							   UpdBy,
+							   UpdDT,
+							   RecordState
+						FROM #sCustomerMemberClub
+					FOR
+						XML RAW('Record') ,
+							ROOT('DataSet')
+					);
 
-				EXEC spa.SetCustomerMemberClub @pXML = @sXML_CustMemberClub,                 -- xml
-											   @pMainCompNo = @pMainCompNo,             -- int
-											   @pTestMode = @pTestMode,               -- int
-											   @pNonceToken = '',            -- varchar(64)
-											   @pErrCode = @pErrCode OUTPUT, -- int
-											   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)			
-				IF @pErrCode > 0 BEGIN
-					RAISERROR (@pErrMsg, 16, 1);
+					EXEC spa.SetCustomerMemberClub @pXML = @sXML_CustMemberClub,                 -- xml
+												   @pMainCompNo = @pMainCompNo,             -- int
+												   @pTestMode = @pTestMode,               -- int
+												   @pNonceToken = '',            -- varchar(64)
+												   @pErrCode = @pErrCode OUTPUT, -- int
+												   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)			
+					IF @pErrCode > 0 BEGIN
+						RAISERROR (@pErrMsg, 16, 1);
+					END
 				END
-
 				
-				SET @sXML_CustID = '';					
-				SELECT  @sXML_CustID = (
-				SELECT RowID,
-						CustomerRID,
-						CrtTimestamp,
-						IDType,
-						IDNo,
-						IDNationality,
-						IDName,
-						RecStatus,
-						UpdBy,
-						UpdDT FROM #sCustomerID
-				FOR
-					XML RAW('Record') ,
-						ROOT('DataSet')
-				);
+
+				IF (SELECT COUNT(1) FROM #sCustomerID ) > 0 
+				BEGIN
+					SET @sXML_CustID = '';					
+					SELECT  @sXML_CustID = (
+					SELECT RowID,
+							CustomerRID,
+							CrtTimestamp,
+							IDType,
+							IDNo,
+							IDNationality,
+							IDName,
+							RecStatus,
+							UpdBy,
+							UpdDT,
+							RecordState
+							FROM #sCustomerID
+					FOR
+						XML RAW('Record') ,
+							ROOT('DataSet')
+					);
 
 			    
-				EXEC spa.SetCustomerID @pXML = @sXML_CustID,                 -- xml
-								   @pActionType = 'U',            -- char(1)
-								   @pMainCompNo = @pMainCompNo,             -- int
-								   @pTestMode = @pTestMode,               -- int
-								   @pIsReturnRID = 'N',           -- char(1)
-								   @pNonceToken = '',            -- varchar(64)
-								   @pErrCode = @pErrCode OUTPUT, -- int
-								   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-		
+					EXEC spa.SetCustomerID @pXML = @sXML_CustID,                 -- xml
+									   @pMainCompNo = @pMainCompNo,             -- int
+									   @pTestMode = @pTestMode,               -- int
+									   @pIsReturnRID = 'N',           -- char(1)
+									   @pNonceToken = '',            -- varchar(64)
+									   @pErrCode = @pErrCode OUTPUT, -- int
+									   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+					
+					-- RETURN RowID
+					SELECT @sCustomerRID AS RowID
+					
 			
 				
-				IF @pErrCode > 0 BEGIN
-					RAISERROR (@pErrMsg, 16, 1);
+					IF @pErrCode > 0 BEGIN
+						RAISERROR (@pErrMsg, 16, 1);
+					END
 				END
-
 				
 			END
 			ELSE
 			BEGIN -- Case of WALKIN
-				SET @sXML_PitTranCust = '';					
-					SELECT  @sXML_PitTranCust = (
-					SELECT  ptc.RowID,
-                            ptc.PitTranRID,
-                            ptc.CustType,
-                            ptc.ReferRID,
-                            ptc.CustName,
-                            ptc.NickName,
-                            ptc.CustRemark,
-                            ptc.UpdBy,
-                            ptc.UpdDT,
-                            ptc.IsCust,
-                            ptc.RecordState
-					FROM #sPitTranCust ptc
-				FOR
-					XML RAW('Record') ,
-						ROOT('DataSet')
-				);
-
+				IF (SELECT COUNT(1) FROM #sPitTranCust ) > 0 
+				BEGIN
+					SET @sXML_PitTranCust = '';					
+						SELECT  @sXML_PitTranCust = (
+						SELECT  ptc.RowID,
+								ptc.PitTranRID,
+								ptc.CustType,
+								ptc.ReferRID,
+								ptc.CustName,
+								ptc.NickName,
+								ptc.CustRemark,
+								ptc.UpdBy,
+								ptc.UpdDT,
+								ptc.IsCust,
+								ptc.RecordState
+						FROM #sPitTranCust ptc
+					FOR
+						XML RAW('Record') ,
+							ROOT('DataSet')
+					);
 				
-				EXEC spa.SetPitTranCust @pXML = @sXML_PitTranCust,                 -- xml
-				                        @pMainCompNo = @pMainCompNo,             -- int
-				                        @pTestMode = @pTestMode,               -- int
-				                        @pNonceToken = '',            -- varchar(64)
-				                        @pErrCode = @pErrCode OUTPUT, -- int
-				                        @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-				IF @pErrCode > 0 BEGIN
-					RAISERROR (@pErrMsg, 16, 1);
+				
+					EXEC spa.SetPitTranCust @pXML = @sXML_PitTranCust,                 -- xml
+											@pMainCompNo = @pMainCompNo,             -- int
+											@pTestMode = @pTestMode,               -- int
+											@pNonceToken = '',            -- varchar(64)
+											@pErrCode = @pErrCode OUTPUT, -- int
+											@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+					IF @pErrCode > 0 BEGIN
+						RAISERROR (@pErrMsg, 16, 1);
+					END
 				END
 
 				-- Return RowID affected
@@ -813,7 +1018,7 @@ BEGIN
 			
 		--寫log
 		
-		IF @sEnablePitLog = 'Y' BEGIN
+		IF @sEnablePitLog = 'Y' AND (SELECT COUNT(1) FROM @vDataSet_SetCustomerDetail) > 0 BEGIN
 			INSERT INTO @sNewPitTranLog
 			(	RowID,		 
 			    PitTranRID,
@@ -896,7 +1101,7 @@ BEGIN
 
 			UPDATE swptl 
 			SET
-				swptl.UpdBy = vdsscd.UpdBy,
+				swptl.UpdBy = @sUpdBy,
 				swptl.UpdDT = @sUpdDT,
 				swptl.CustName = vdsscd.CustName,
 				swptl.CustNickName = vdsscd.NickName,
@@ -999,15 +1204,16 @@ BEGIN
 			END		
 		END	
 
+		DECLARE
+			@sVarPitTranRID  VARCHAR(30) = CONVERT(VARCHAR(30), @sPitTranRID),
+			@sVarCompNo VARCHAR(10) = @sCompNo,	
+			@sVarUpdBy VARCHAR(30) = @sUpdBy;
 
 		--場面SMSQue----------------------------------------------------------------------------------------------------------------------------------------------
 		IF @sIsSendSMS = 'Y'
 		BEGIN
-			DECLARE 
-				@sVarPitTranRID  VARCHAR(30) = CONVERT(VARCHAR(30), @sPitTranRID),
-				@sJsonSMSQueRequest NVARCHAR(MAX) = '',
-				@sVarCompNo VARCHAR(10) = @sCompNo,					
-				@sVarUpdBy VARCHAR(30) = @sUpdBy,
+			DECLARE 				
+				@sJsonSMSQueRequest NVARCHAR(MAX) = '',										
 				@sXML_SMSQue	XML
 
 			SET @sJsonSMSQueRequest

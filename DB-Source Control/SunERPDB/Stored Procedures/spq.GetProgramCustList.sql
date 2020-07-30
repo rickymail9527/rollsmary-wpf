@@ -31,14 +31,13 @@ BEGIN
 		NickName		NVARCHAR(40),
 		NameDisplay		NVARCHAR(100),
 		CustRemark		NVARCHAR(500),
-		IDType			VARCHAR(10), -- added on 01/02/2020
-		IDNo			VARCHAR(30),
 		MemberClubNo	VARCHAR(50),
 		Lang			VARCHAR(10),
 		LangCName		NVARCHAR(20),
 		CustType		VARCHAR(20),
 		HaveIVR			CHAR(1),
-		Photo			VARBINARY(MAX) -- null
+		Photo			VARBINARY(MAX), -- null
+		CustomerIDJson	NVARCHAR(MAX)
 	)
 
 	SELECT * FROM @sResult
@@ -54,14 +53,13 @@ BEGIN
 		NickName		NVARCHAR(40),
 		NameDisplay		NVARCHAR(100),
 		CustRemark		NVARCHAR(500), -- added on 14/05/2019
-		IDType			VARCHAR(10), -- added on 01/02/2020
-		IDNo			VARCHAR(30),
 		MemberClubNo	VARCHAR(50),
 		Lang			VARCHAR(10),
 		LangCName		NVARCHAR(20),
 		CustType		VARCHAR(20),
 		HaveIVR			CHAR(1),
-		Photo			VARBINARY(MAX)
+		Photo			VARBINARY(MAX),
+		CustomerIDJson	NVARCHAR(MAX)
 	)
 
 
@@ -73,14 +71,13 @@ BEGIN
 		NickName,
 		NameDisplay,
 		CustRemark,
-		IDType,
-		IDNo,
 		MemberClubNo,
 		Lang,
 		LangCName,
 		CustType,
 		HaveIVR,
-		Photo
+		Photo,
+		CustomerIDJson
 	)
 	SELECT 
 		c.RowID,
@@ -90,13 +87,12 @@ BEGIN
 		c.CustName + CASE WHEN c.NickName <> '' THEN ' (' + c.NickName + ')' ELSE ''END,
 		c.CustRemark,
 		'',
-		'',
-		'',
 		c.Lang,
 		ISNULL(mal.wCName, '') AS LangCName,
 		'CUST',
 		'N',
-		NULL
+		NULL,
+		'' AS CustomerIDJson
 	FROM dbo.CustomerRelate cr
 	INNER JOIN dbo.Customer c
 		ON cr.CustomerRID = c.RowID
@@ -106,29 +102,31 @@ BEGIN
 		cr.RecStatus = 'A'
 		AND cr.AgentCodeIn = @pAgentCodeIn
 		
-	;WITH cteLastID AS (
-		SELECT 
-			ci.CustomerRID,
-			MAX(ci.CrtTimestamp) AS CrtTimestamp		
-		FROM dbo.CustomerID ci
-		INNER JOIN #sCustList scl
-			ON scl.ReferRID = ci.CustomerRID
-		WHERE 
-			ci.RecStatus = 'A'
-		GROUP BY 
-			ci.CustomerRID
-	)
-	UPDATE scl
-	SET 
-	scl.IDType = ci.IDType,
-	scl.IDNo = ci.IDNo
 	
-	FROM dbo.CustomerID ci
-	INNER JOIN cteLastID cli
-		ON cli.CustomerRID = ci.CustomerRID
-		AND cli.CrtTimestamp = ci.CrtTimestamp
-	INNER JOIN #sCustList scl
-		ON scl.ReferRID = ci.CustomerRID
+
+
+	;WITH cteCustomer AS (
+			SELECT
+			ci.CustomerRID,
+			(SELECT 
+			ci.iDType, 
+			ci.iDNo 
+			FOR JSON PATH) AS CustomerIDJson
+			FROM #sCustList AS scl
+			INNER JOIN dbo.CustomerID AS ci
+				ON ci.CustomerRID = scl.ReferRID
+			WHERE 
+			ci.RecStatus = 'A'
+			AND
+			scl.CustType = 'CUST'
+			GROUP BY ci.CustomerRID, ci.IDType, ci.IDNo
+		)
+		UPDATE scl
+		SET 
+		scl.CustomerIDJson = cc.CustomerIDJson
+		FROM #sCustList AS scl
+		INNER JOIN cteCustomer cc
+			ON cc.CustomerRID = scl.ReferRID
 
 
 	SELECT 
@@ -138,14 +136,13 @@ BEGIN
         scl.NickName,
         scl.NameDisplay,
 		scl.CustRemark,
-		scl.IDType,
-        scl.IDNo,
         scl.MemberClubNo,
         scl.Lang,
         scl.LangCName,
         scl.CustType,
         scl.HaveIVR,
-        scl.Photo 
+        scl.Photo,
+		ISNULL(scl.CustomerIDJson , N'') AS CustomerIDJson
 	FROM #sCustList scl
 
 	IF OBJECT_ID('tempdb..#sCustList') IS NOT NULL 
