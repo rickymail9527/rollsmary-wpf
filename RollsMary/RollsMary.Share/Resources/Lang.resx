@@ -23663,6 +23663,9 @@
   <data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>客戶喜好 V2</value>
   </data>
+  <data name="typeSUNERP_PERSONPROFILE_CORE" xml:space="preserve">
+    <value>個人資料</value>
+  </data>
   <data name="txtTravel" xml:space="preserve">
     <value>旅遊</value>
   </data>

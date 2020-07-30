@@ -83708,6 +83708,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 個人資料.
+        /// </summary>
+        public static string typeSUNERP_PERSONPROFILE_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_PERSONPROFILE_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 場面管理V3.
         /// </summary>
         public static string typeSUNERP_PIT_Core {
