@@ -9,6 +9,7 @@ Remark: 用於SaveData  		@ActionOperate,@SaveData  function
 		修改為可以有N場N局(一個營運單可以有N場，一場可以有N局) 2017-1-8
 2020-06-18 OP#38809, 營運記錄 - 加入關聯單號
 2020-06-19 OP#38774,營運SMS - 客上2倍SMS報數
+2020-07-30 舊DB不支持Json, OperateTranTrip改為XML方式
 */
     @pSessionInfo AS NVARCHAR(255) = '',
 	@pMainCompNo AS INT,
@@ -1013,11 +1014,9 @@ BEGIN
 
 		--2020-06-18 OP#38809, 保存關聯單號
 		IF EXISTS(SELECT 1 FROM #sOperateTranTrip) BEGIN 
-			DECLARE @pBaseJson NVARCHAR(MAX),
-                    @pJson NVARCHAR(MAX);
-			SET @pBaseJson = (SELECT TestMode = 0,NonceToken = '',LastUpdDT = @sCurrentDateTime FOR JSON PATH)
-			SET @pJson = (SELECT TOP 1 @pRefNo AS wRefNo, wOperateRefNo, wStatus, wUpdBy FROM #sOperateTranTrip FOR JSON PATH)
-			EXEC [spa].[SetProcessOperateTranTrip] @pBaseJson,@pJson,@pCompNo,'N',@pRtnCode OUTPUT, @pMsg OUTPUT
+			DECLARE @sXML XML;
+			SET @sXML = (SELECT TOP 1 @pRefNo AS wRefNo, wOperateRefNo, wStatus, wUpdBy FROM #sOperateTranTrip FOR XML RAW('Record'),ROOT('DataSet'))
+			EXEC [spa].[SetProcessOperateTranTrip] @sXML,@pCompNo,0,'N',@pRtnCode OUTPUT, @pMsg OUTPUT
 			IF @pRtnCode <> 0 BEGIN
 			   RAISERROR(@pMsg, 16,1);
 			END

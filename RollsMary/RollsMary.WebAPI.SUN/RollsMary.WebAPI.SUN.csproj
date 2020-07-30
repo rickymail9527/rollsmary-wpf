@@ -729,6 +729,8 @@
     <Compile Include="Models\RequestModels\BaseListRt.cs" />
     <Compile Include="Models\RequestModels\GetAgentQRCodeRt.cs" />
     <Compile Include="Models\RequestModels\GetAgentRelationRt.cs" />
+    <Compile Include="Models\RequestModels\SUNPOS\SUNPOS_GetAgentQRCodeImageRt.cs" />
+    <Compile Include="Models\RequestModels\SUNPOS\SUNPOS_GetAgentQRCodeStrRt.cs" />
     <Compile Include="Models\RequestModels\SUN_GetAgent_ExistRt.cs" />
     <Compile Include="Models\RequestModels\SUN_GetAgentSpecDiffCommDetailByTypeRt.cs" />
     <Compile Include="Models\RequestModels\SUN_AgentActiveRankRt.cs" />
@@ -810,6 +812,8 @@
     <Compile Include="Models\RequestModels\V2\SetAgentProfileIndeAgentSelfSetRt.cs" />
     <Compile Include="Models\RequestModels\V2\SetAgentProfileOverdueMarkerSetConfirmRt.cs" />
     <Compile Include="Models\RequestModels\V2\SetAgentProfileOverdueMarkerSetRt.cs" />
+    <Compile Include="Models\ResponseModels\SUNPOS\SUNPOS_GetAgentQRCodeImageRp.cs" />
+    <Compile Include="Models\ResponseModels\SUNPOS\SUNPOS_GetAgentQRCodeStrRp.cs" />
     <Compile Include="Models\ResponseModels\V2\CheckForSetAgentProfileCreditSetRp.cs" />
     <Compile Include="Models\ResponseModels\V2\CheckForSetAgentProfileDownConditionSetRp.cs" />
     <Compile Include="Models\ResponseModels\V2\GetAgentListByUpLvlAgentCodeInRp.cs" />

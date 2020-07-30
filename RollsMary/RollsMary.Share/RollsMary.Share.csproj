@@ -1189,6 +1189,8 @@
     <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
     <Compile Include="Models\SUNERP\PokerSyncEventIDModel.cs" />
+    <Compile Include="Models\SUNPOS\SUNPOSErrorCode.cs" />
+    <Compile Include="Models\SUNPOS\SUNPOS_BaseModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
     <Compile Include="Models\TransferModelExtend.cs" />
