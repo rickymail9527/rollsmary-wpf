@@ -1,20 +1,12 @@
 ﻿using FluentValidation;
-using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.DomainService.OptionList;
-using RollsMary.WebAPI.SUN.Models.ApiAgent;
 using RollsMary.WebAPI.SUN.Models.ApiGeneral;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 
-namespace RollsMary.WebAPI.SUN.Validator.Agent
-{
-    public class GetAgentDocumentListRtValidator : AbstractValidator<GetAgentDocumentListRt>
-    {
+namespace RollsMary.WebAPI.SUN.Validator.Agent {
+    public class GetAgentDocumentListRtValidator : AbstractValidator<Models.ApiAgent.GetAgentDocumentListRt> {
         private IOptionListService _optionListService;
-        public GetAgentDocumentListRtValidator(IOptionListService pOptionListService)
-        {
+        public GetAgentDocumentListRtValidator(IOptionListService pOptionListService) {
             _optionListService = pOptionListService;
             RuleFor(r => r.AgentRowID).NotEmpty();
             RuleFor(r => r.TypeList).Must(CheckTypeList).WithMessage("There are any invalid types.");
@@ -22,8 +14,7 @@ namespace RollsMary.WebAPI.SUN.Validator.Agent
             RuleFor(r => r.PageSize).GreaterThan(0);
         }
 
-        private bool CheckTypeList(string[] typeList)
-        {
+        private bool CheckTypeList(string[] typeList) {
             if (typeList == null)
                 return true;
             var optionList = _optionListService.GetOptionListBy<string>(OptionListKey.DOC_TYPE_AGENTMD);

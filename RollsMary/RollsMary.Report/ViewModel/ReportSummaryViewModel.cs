@@ -1980,6 +1980,8 @@ namespace RollsMary.Report.ViewModel {
                     _strExtend += @"&" + string.Format("pForeignV2={0}", SysInfo.GetLoginInfoSysParam("IS_ENABLE_FOREIGNV2", ""));
                 }
 
+                _strExtend += @"&" + string.Format("pUsrRid={0}", base.UpdateUserRid.ToString());
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Caution, ex.Message.ToString());
                 return "";

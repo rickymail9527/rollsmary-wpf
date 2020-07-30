@@ -6,19 +6,26 @@ GO
 CREATE PROCEDURE [spq].[GetFoodOrderPrepareList]
 	/*
 		PitPad FoodOrder System用
-		exec spq.GetFoodOrderPrepareList 10, 'P'
+		exec spq.GetFoodOrderPrepareList 10, 'P', 80000000010003
 	*/
 
 	@pCompNo		INT,
-	@pStatus		VARCHAR(1) -- P 準備中 / C 已完成
+	@pStatus		VARCHAR(1), -- P 準備中 / C 已完成
+	@pFoodPrintLocSettingRID  BIGINT
 AS
 BEGIN
     SET NOCOUNT ON;
+
+--DECLARE
+--	@pCompNo		INT = 10,
+--	@pStatus		VARCHAR(1) = 'P', -- P 準備中 / C 已完成
+--	@pFoodPrintLocSettingRID  BIGINT = 80000000010003
 	/*
 	DECLARE @RtnResult TABLE  (
 		RecType				VARCHAR(20),
 		CompNo				INT,
-		RowID				BIGINT,
+		FoodOrderRowID		BIGINT,
+		FoodOrderDtlRowID	BIGINT,
 		OrderTranNo			VARCHAR(20),
 		CrtTimestamp		DATETIME2(7),
 		LocationName		NVARCHAR(500),
@@ -36,10 +43,12 @@ BEGIN
 	DECLARE 
 		@sCompNo		INT = @pCompNo,
 		@sStatus		VARCHAR(1) = @pStatus,
+		@sFoodPrintLocSettingRID  bigint = @pFoodPrintLocSettingRID,
 		@sNow			DATETIME2(7) = dbo.fnUTC8Now()
 
 	CREATE TABLE #sTmpFoodOrderList (
-    	RowID				BIGINT,
+    	FoodOrderRowID		BIGINT,
+		FoodOrderDtlRowID	BIGINT,
 		CompNo				INT,
 		OrderTranNo			VARCHAR(20),
 		LocationName		NVARCHAR(500),
@@ -57,7 +66,8 @@ BEGIN
 	CREATE TABLE #sFoodOrderList (
 		RecType				VARCHAR(20),
 		CompNo				INT,
-		RowID				BIGINT,
+		FoodOrderRowID		BIGINT,
+		FoodOrderDtlRowID	BIGINT,
 		OrderTranNo			VARCHAR(20),
 		CrtTimestamp		DATETIME2(7),
 		LocationName		NVARCHAR(500),
@@ -73,7 +83,8 @@ BEGIN
 
 	INSERT INTO #sTmpFoodOrderList
 	(
-	    RowID,
+	    FoodOrderRowID,
+		FoodOrderDtlRowID,
 	    CompNo,
 	    OrderTranNo,
 	    LocationName,
@@ -89,10 +100,11 @@ BEGIN
 	)
 	SELECT 
 		ptfo.RowID,
+		ptfod.RowID,
 		ptfo.CompNo,
 		ptfo.OrderTranNo,
 		ptfo.LocationName,
-		ptfo.RecStatus,
+		ptfod.RecStatus,
 		ptfod.OrderItemRID,
 		oi.SubCategoryCName,
 		ptfod.Qty,
@@ -104,6 +116,8 @@ BEGIN
 	FROM dbo.PitTranFoodOrder ptfo
 	INNER JOIN dbo.PitTranFoodOrderDtl ptfod
 		ON ptfod.PitTranFoodOrderRID = ptfo.RowID
+	INNER JOIN dbo.ItemPrintLocation AS ipl
+		ON ipl.OrderItemRID = ptfod.OrderItemRID
 	INNER JOIN dbo.OrderItem oi
 		ON oi.RowID = ptfod.OrderItemRID
 	INNER JOIN dbo.ItemCategory ic
@@ -112,16 +126,18 @@ BEGIN
 		ON ic2.RowID = ic.CategoryRID
 	WHERE ptfo.CompNo = @sCompNo
 	AND 
-		(ptfo.RecStatus = 'P'
-		OR (ptfo.RecStatus = 'C' AND ptfo.CrtTimestamp > DATEADD(DAY, -1, @sNow)))
-	AND ptfo.RecStatus = @sStatus
+		(ptfod.RecStatus = 'P'
+		OR (ptfod.RecStatus = 'C' AND ptfod.UpdDT > DATEADD(DAY, -1, @sNow)))
+	AND ptfod.RecStatus = @sStatus
+	AND ipl.FoodPrintLocSettingRID = @sFoodPrintLocSettingRID
 
 
 	INSERT INTO #sFoodOrderList
 	(
 	    RecType,
 		CompNo,
-	    RowID,
+	    FoodOrderRowID,
+		FoodOrderDtlRowID,
 	    OrderTranNo,
 	    CrtTimestamp,
 	    LocationName,
@@ -137,7 +153,8 @@ BEGIN
 	SELECT 
 		'HDR',
 		stfol.CompNo,
-		stfol.RowID,
+		stfol.FoodOrderRowID,
+		0,
 		stfol.OrderTranNo,
 		stfol.CrtTimestamp,
 		stfol.LocationName,
@@ -152,7 +169,7 @@ BEGIN
 	FROM #sTmpFoodOrderList stfol
 	GROUP BY 
 		stfol.CompNo,
-        stfol.RowID,
+        stfol.FoodOrderRowID,
         stfol.OrderTranNo,
         stfol.CrtTimestamp,
         stfol.LocationName,
@@ -162,7 +179,8 @@ BEGIN
 	(
 	    RecType,
 		CompNo,
-	    RowID,
+	    FoodOrderRowID,
+		FoodOrderDtlRowID,
 	    OrderTranNo,
 	    CrtTimestamp,
 	    LocationName,
@@ -178,7 +196,8 @@ BEGIN
 	SELECT 
 		'SUB',
 		stfol.CompNo,
-		stfol.RowID,
+		stfol.FoodOrderRowID,
+		0,
 		stfol.OrderTranNo,
 		stfol.CrtTimestamp,
 		'',
@@ -193,7 +212,8 @@ BEGIN
 	FROM #sTmpFoodOrderList stfol
 	GROUP BY 
 		stfol.CompNo,
-        stfol.RowID,
+        stfol.FoodOrderRowID,
+		--stfol.FoodOrderDtlRowID,
         stfol.OrderTranNo,
         stfol.CrtTimestamp,
         stfol.CategoryRID,
@@ -203,7 +223,8 @@ BEGIN
 	(
 	    RecType,
 		CompNo,
-	    RowID,
+	    FoodOrderRowID,
+		FoodOrderDtlRowID,
 	    OrderTranNo,
 	    CrtTimestamp,
 	    LocationName,
@@ -219,7 +240,8 @@ BEGIN
 	SELECT 
 		'ITEM',
 		stfol.CompNo,
-		stfol.RowID,
+		FoodOrderRowID,
+		FoodOrderDtlRowID,
 		stfol.OrderTranNo,
 		stfol.CrtTimestamp,
 		'',

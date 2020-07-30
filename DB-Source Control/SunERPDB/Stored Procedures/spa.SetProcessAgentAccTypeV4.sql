@@ -16,6 +16,7 @@ CREATE PROCEDURE [spa].[SetProcessAgentAccTypeV4]
 	@pPreviewHistJson		NVARCHAR(max) = '' OUTPUT,
 	@pPreviewHistUpdJson	NVARCHAR(max) = '' OUTPUT 
 /*
+2020-05-28_16:00:37 特別延長MemberDate範圍包括所有尊悅G， 尊盈A
 2020-05-20_15:52:32  OP#35292  [新會籍] 手動編輯會籍功能優化  加特批指示 wSpecApprovalType 
 2020-03-13_15:40:34  加上Preview Log
 2020-03-02_16:22:57 OP#35598.P1 升級時記錄計算用到最新的場館： 加wCompNo,wCageCodeIn
@@ -551,15 +552,16 @@ BEGIN
 			BEGIN TRAN
 		END
 
-	--OP#36926 2020-02-28_19:33:19  MemberDate有延長時間 要特別處理 CheckIn
+	--OP#36926 2020-02-28_19:33:19  MemberDate有延長時間 要特別處理 CheckIn,
+	--2020-05-28_16:00:37 特別延長MemberDate範圍包括所有尊悅G， 尊盈A
 	 UPDATE ds
 			SET ds.wHasUpdate = 'N',
 			 ds.wUpdateHasError = 'Y',
-			 ds.wUpdateErrorRemark = CONCAT(N', #SE101A1 A01/G01 MemberDate有延長時間 要特別處理 不用Update,wMemberDate=', 
+			 ds.wUpdateErrorRemark = CONCAT(N', #SE101A1 A/G MemberDate有延長時間 要特別處理 不用Update,wMemberDate=', 
 			 ds.wMemberDate_New,' ',aat.MemberDate,' /,LevelDate= ', ds.wLevelDate_New ,' ', aat.LevelDate ,'/AccountType= ',ds.wAccountType_New,' ',aat.AccountType)
 		FROM #sDataSet_SetProcessAgentAccTypeV4 AS ds
 		INNER JOIN dbo.AgentAccType AS aat ON ds.wAgentCodeIn = aat.AgentCodeIn
-		WHERE ds.wHasUpdate = 'Y' AND @sIsManual = 'N' AND  aat.AccountType = ds.wAccountType_New AND aat.AccountType IN('A01','G01') AND  aat.MemberDate > ds.wMemberDate_New  
+		WHERE ds.wHasUpdate = 'Y' AND @sIsManual = 'N' AND  aat.AccountType = ds.wAccountType_New AND LEFT(aat.AccountType,1) IN('A','G') AND  aat.MemberDate > ds.wMemberDate_New  
 
 		
     --股東,不是手動計算, S02 LevelDate為2099的,不能改小

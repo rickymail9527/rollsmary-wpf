@@ -68,7 +68,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<CefTableFollowManagementViewModel>();
                 SimpleIoc.Default.Register<PopUpGroupContactCefViewModel>();
                 SimpleIoc.Default.Register<FoodCategorySettingCefViewModel>();
-
+                SimpleIoc.Default.Register<PitInfoManagementCefViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.IPlaceRepository, Service.PlaceRepository>();
                 SimpleIoc.Default.Register<LookupCustomerViewModel>();
@@ -106,6 +106,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<CefTableFollowManagementViewModel>();
                 SimpleIoc.Default.Register<PopUpGroupContactCefViewModel>();
                 SimpleIoc.Default.Register<FoodCategorySettingCefViewModel>();
+                SimpleIoc.Default.Register<PitInfoManagementCefViewModel>();
             }
         }
 
@@ -349,6 +350,13 @@ namespace RollsMary.Place.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+        
+        public static PitInfoManagementCefViewModel PitInfoManagementCef(string pKey) {
+            string _key = Func.Get_OrgTypeKey(typeof(PitInfoManagementCefViewModel));
+            PitInfoManagementCefViewModel _vm = ServiceLocator.Current.GetInstance<PitInfoManagementCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IPlaceRepository>();
@@ -386,6 +394,7 @@ namespace RollsMary.Place.ViewModel {
             SimpleIoc.Default.Unregister<CefTableFollowManagementViewModel>();
             SimpleIoc.Default.Unregister<PopUpGroupContactCefViewModel>();
             SimpleIoc.Default.Unregister<FoodCategorySettingCefViewModel>();
+            SimpleIoc.Default.Unregister<PitInfoManagementCefViewModel>();
         }
     }
 }

@@ -461,6 +461,7 @@ namespace RollsMary.Share.Models {
         public string wOutputType { get; set; }
         public char wStatus { get; set; }
         public string RecordState { get; set; }
+        public long wUpdBy { get; set; }
     }
 
     public class GetUsrSMSTel_ByUserModel {
@@ -488,5 +489,10 @@ namespace RollsMary.Share.Models {
         public string SysRemark { get; set; }
         public long UpdBy { get; set; }
         public string ReturnResultSet { get; set; }
+    }
+
+    public class SetBlackListImportBaseJson : BaseJsonModel {
+        public int  TotalClearData { get; set; }
+        public DateTime? ClearDataMaxDateTime { get; set; }
     }
 }

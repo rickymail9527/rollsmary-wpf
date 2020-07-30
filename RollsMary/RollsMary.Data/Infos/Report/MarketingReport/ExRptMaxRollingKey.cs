@@ -1,11 +1,12 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
+using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
 
 namespace RollsMary.Data.Infos.Report {
     public class ExRptMaxRollingKey : BaseExcelReport, IExcelReport {
@@ -21,6 +22,8 @@ namespace RollsMary.Data.Infos.Report {
             decimal _base = 10000;
             decimal pCapitalAmt = 0;
             string pIsMDOnly = "N";
+
+            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
@@ -57,7 +60,7 @@ namespace RollsMary.Data.Infos.Report {
                 foreach (GetRptMaxRollingKeyResult item in _Data) {
 
                     _ws.Cells["A" + _rowNumStr].Value = item.wAgentCode_Old;
-                    _ws.Cells["B" + _rowNumStr].Value = item.wAgentCName;
+                    _ws.Cells["B" + _rowNumStr].Value = isMask == "Y" ? "***" : item.wAgentCName;
                     _ws.Cells["C" + _rowNumStr].Value = item.wAgentType;
                     //_ws.Cells["C" + _rowNumStr].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault() ?? "";
                     _ws.Cells["D" + _rowNumStr].Value = item.wAccountType;

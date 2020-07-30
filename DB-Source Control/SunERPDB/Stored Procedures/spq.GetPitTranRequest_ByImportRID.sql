@@ -70,95 +70,95 @@ BEGIN
 	SELECT @sUUID = UUID FROM dbo.PitTranRequest_Api WHERE ImportRID = @sImportRID
 
 	;WITH ctePitTranRequest_Api AS (
-	SELECT ptr.RowID ,
-		   ptr.ImportRID ,
-		   ptr.CompNo,   -- added on 28/04/2020
-		   ptr.CageCodeIn,   -- added on 28/04/2020
-		   mc.wCName AS CompCName,
-           ptr.TicketNumber ,
-           CASE WHEN ma.wAgentCodeIn IS NOT NULL THEN ma.wAgentCode_Display ELSE N'戶口不符,請聯絡對方確認' END AS AgentCodeDisplay, -- OP# 38269 沒有戶口及戶口名 加入提示字句
-		   ptr.CustType, -- added on 28/04/2020
-		   ptr.CustReferRID, -- added on 28/04/2020
-           ptr.CustName,
-		   ptr.CustTel, -- added on 28/04/2020
-		   ptr.TranType, -- added on 28/04/2020
-		   lui.Title AS TranTypeTitle ,
-		   CASE WHEN ptr.RecStatus = 'A' AND DATEADD(HOUR, 1,ptr.AppointmentDT ) < @sNow THEN 'O' ELSE ptr.RecStatus END AS RecStatus,
-           ptr.ResponseRemark,
-		   ptr.UUID,  -- added on 28/04/2020
-           ptr.IVRPwd ,
-           ptr.SeqNo ,
-		   ptr.AuthAgentCodeIn,  -- added on 28/04/2020
-		   ptr.IVRType,
-           ptr.AppointmentDT ,
-           ptr.RequestID ,
-		   ptr.TableTranRID, -- added on 28/04/2020
-		   ISNULL(mt.wRoomCName, '') + CASE WHEN ISNULL(mt.wTableCName, '') = '' THEN '' ELSE ' - ' + mt.wTableCName END AS RoomCName ,
-           ptr.AppointmentCode ,
-           ptr.Title ,
-           ptr.AppointmentContent ,
-		   ptr.ShowType, -- added on 28/04/2020
-           ptr.CurrCode ,
-           ptr.Amt ,
-		   CASE WHEN ma.wAgentCodeIn IS NOT NULL THEN ma.wAccountType ELSE '' END AS AccountType,
-		   ptr.AgentCodeIn,
-		   CASE WHEN ma.wAgentCodeIn IS NOT NULL THEN ma.wCName ELSE N'戶口姓名不符,請聯絡對方確認' END AS AgentCName,  -- OP# 38269 沒有戶口及戶口名 加入提示字句
-		   ptr.CancelReason, -- added on 28/04/2020
-		   ptr.LoginAppAgentCodeIn, -- added on 28/04/2020
-		   ISNULL(ma2.wAgentCode_Display + ' ', '') + ISNULL(ma2.wCName, '') AS LoginAppAgentCodeInDisplay,
-           ptr.UpdBy ,
-           ptr.UpdDT,
-		   CASE WHEN ISNULL(ma.wIVRPwd, '') = '' THEN 'N' ELSE 'Y' END AS HaveIVR,
-		   CASE WHEN ISNULL(ma3.wIVRPwd, '')  = '' OR ptr.CustType = 'OTHER' THEN 'N' ELSE 'Y' END AS HaveIVR_Auth		  
-		   FROM dbo.PitTranRequest_Api ptr
-		   LEFT JOIN RollsMary.dbo.mAgent ma
-		   ON ptr.AgentCodeIn = ma.wAgentCodeIn
-		   INNER JOIN dbo.LookUpItem lui 
-		   ON lui.RecType = 'CAGE_QUEUE_REQ' AND lui.RecCode = ptr.TranType		  
-		   INNER JOIN RollsMary.dbo.mCompany mc 
-		   ON mc.wCompNo = ptr.CompNo 
-		   LEFT JOIN RollsMary.dbo.eTableTran ett
-		   ON ett.RowID = ptr.TableTranRID 
-		   LEFT JOIN RollsMary.dbo.mTable mt
-		   ON ett.wTableCodeIn = mt.wTableCodeIn
-		   LEFT JOIN RollsMary.dbo.magent ma2
-		   ON ptr.loginAppAgentCodeIn = ma2.wAgentCodeIn
-		   LEFT JOIN RollsMary.dbo.magent ma3
-		   ON ptr.CustReferRID = ma3.RowID
-		   WHERE ptr.UUID = @sUUID
-		)
-		
-		SELECT 	
+		SELECT 
+			ptr.RowID ,
+			ptr.ImportRID ,
+			ptr.CompNo,   -- added on 28/04/2020
+			ptr.CageCodeIn,   -- added on 28/04/2020
+			mc.wCName AS CompCName,
+			ptr.TicketNumber ,
+			CASE WHEN ma.wAgentCodeIn IS NOT NULL THEN ISNULL(ma.wAgentCode_Display + ' ', '') + ISNULL(ma.wCName, '') ELSE N'戶口不符,請聯絡對方確認' END AS AgentCodeDisplay, -- OP# 38269 沒有戶口及戶口名 加入提示字句
+			ptr.CustType, -- added on 28/04/2020
+			ptr.CustReferRID, -- added on 28/04/2020
+			ptr.CustName,
+			ptr.CustTel, -- added on 28/04/2020
+			ptr.TranType, -- added on 28/04/2020
+			lui.Title AS TranTypeTitle ,
+			CASE WHEN ptr.RecStatus = 'A' AND DATEADD(HOUR, 1,ptr.AppointmentDT ) < @sNow THEN 'O' ELSE ptr.RecStatus END AS RecStatus,
+			ptr.ResponseRemark,
+			ptr.UUID,  -- added on 28/04/2020
+			ptr.IVRPwd ,
+			ptr.SeqNo ,
+			ptr.AuthAgentCodeIn,  -- added on 28/04/2020
+			ptr.IVRType,
+			ptr.AppointmentDT ,
+			ptr.RequestID ,
+			ptr.TableTranRID, -- added on 28/04/2020
+			ISNULL(mt.wRoomCName, '') + CASE WHEN ISNULL(mt.wTableCName, '') = '' THEN '' ELSE ' - ' + mt.wTableCName END AS RoomCName ,
+			ptr.AppointmentCode ,
+			ptr.Title ,
+			ptr.AppointmentContent ,
+			ptr.ShowType, -- added on 28/04/2020
+			ptr.CurrCode ,
+			ptr.Amt ,
+			CASE WHEN ma.wAgentCodeIn IS NOT NULL THEN ma.wAccountType ELSE '' END AS AccountType,
+			ptr.AgentCodeIn,
+			CASE WHEN ma.wAgentCodeIn IS NOT NULL THEN ma.wCName ELSE N'戶口姓名不符,請聯絡對方確認' END AS AgentCName,  -- OP# 38269 沒有戶口及戶口名 加入提示字句
+			ptr.CancelReason, -- added on 28/04/2020
+			ptr.LoginAppAgentCodeIn, -- added on 28/04/2020
+			ISNULL(ma2.wAgentCode_Display + ' ', '') + ISNULL(ma2.wCName, '') AS LoginAppAgentCodeInDisplay,
+			ptr.UpdBy ,
+			ptr.UpdDT,
+			CASE WHEN ISNULL(ma.wIVRPwd, '') = '' THEN 'N' ELSE 'Y' END AS HaveIVR,
+			CASE WHEN ISNULL(ma3.wIVRPwd, '')  = '' OR ptr.CustType = 'OTHER' THEN 'N' ELSE 'Y' END AS HaveIVR_Auth		  
+		FROM dbo.PitTranRequest_Api ptr
+		LEFT JOIN RollsMary.dbo.mAgent ma
+			ON ptr.AgentCodeIn = ma.wAgentCodeIn
+		INNER JOIN dbo.LookUpItem lui 
+			ON lui.RecType = 'CAGE_QUEUE_REQ' AND lui.RecCode = ptr.TranType		  
+		INNER JOIN RollsMary.dbo.mCompany mc 
+			ON mc.wCompNo = ptr.CompNo 
+		LEFT JOIN RollsMary.dbo.eTableTran ett
+			ON ett.RowID = ptr.TableTranRID 
+		LEFT JOIN RollsMary.dbo.mTable mt
+			ON ett.wTableCodeIn = mt.wTableCodeIn
+		LEFT JOIN RollsMary.dbo.magent ma2
+			ON ptr.loginAppAgentCodeIn = ma2.wAgentCodeIn
+		LEFT JOIN RollsMary.dbo.magent ma3
+			ON ptr.CustReferRID = ma3.RowID
+		WHERE ptr.UUID = @sUUID
+	)		
+	SELECT 	
 		ptr.RowID,
-        ptr.ImportRID,
+		ptr.ImportRID,
 		ptr.CompNo,   -- added on 28/04/2020
 		ptr.CageCodeIn,   -- added on 28/04/2020
-        ptr.CompCName,
-        ptr.TicketNumber,
-        ptr.AgentCodeDisplay,
+		ptr.CompCName,
+		ptr.TicketNumber,
+		ptr.AgentCodeDisplay,
 		ptr.CustType, -- added on 28/04/2020
 		ptr.CustReferRID, -- added on 28/04/2020
-        ptr.CustName,
+		ptr.CustName,
 		ptr.CustTel,  -- added on 28/04/2020
 		ptr.TranType,  -- added on 28/04/2020
 		ptr.TranTypeTitle,
-        lui2.Title AS RecStatusTitle,      
-        ptr.ResponseRemark,
-        ptr.UUID,  -- added on 28/04/2020
+		lui2.Title AS RecStatusTitle,      
+		ptr.ResponseRemark,
+		ptr.UUID,  -- added on 28/04/2020
 		ptr.IVRPwd,
-        ptr.SeqNo,
+		ptr.SeqNo,
 		ptr.AuthAgentCodeIn, -- added on 28/04/2020
 		ptr.IVRType, -- added on 28/04/2020
-        ptr.AppointmentDT,
-        ptr.RequestID,
+		ptr.AppointmentDT,
+		ptr.RequestID,
 		ptr.TableTranRID, -- added on 28/04/2020
-        ptr.RoomCName,
-        ptr.AppointmentCode,
-        ptr.Title,
-        ptr.AppointmentContent,
+		ptr.RoomCName,
+		ptr.AppointmentCode,
+		ptr.Title,
+		ptr.AppointmentContent,
 		ptr.ShowType,  -- added on 28/04/2020
-        ptr.CurrCode,
-        ptr.Amt,
+		ptr.CurrCode,
+		ptr.Amt,
 		ptr.AccountType,
 		ptr.AgentCodeIn,
 		ptr.RecStatus,
@@ -166,13 +166,14 @@ BEGIN
 		ptr.CancelReason, -- added on 28/04/2020
 		ptr.LoginAppAgentCodeIn, -- added on 28/04/2020
 		ptr.LoginAppAgentCodeInDisplay,  
-        ptr.UpdBy,
-        ptr.UpdDT,
+		ptr.UpdBy,
+		ptr.UpdDT,
 		ptr.HaveIVR,
 		ptr.HaveIVR_Auth
-		FROM ctePitTranRequest_Api ptr
-		INNER JOIN dbo.LookUpItem lui2 
-		ON lui2.RecType = 'CAGE_QUEUE_STATUS' AND lui2.RecCode = ptr.RecStatus
+	FROM ctePitTranRequest_Api ptr
+	INNER JOIN dbo.LookUpItem lui2 
+		ON lui2.RecType = 'CAGE_QUEUE_STATUS' 
+		AND lui2.RecCode = ptr.RecStatus
 
 
 	IF OBJECT_ID('tempdb..#sPitTranRequest_Api') IS NOT NULL 

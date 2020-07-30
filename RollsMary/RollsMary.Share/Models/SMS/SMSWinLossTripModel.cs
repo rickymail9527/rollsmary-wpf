@@ -1,9 +1,9 @@
-﻿using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -16,19 +16,54 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCode_Display { get; set; }
 
-        public string wAgentName { get; set; }
 
-        public string wAgentNickName { get; set; }
+        private string __wAgentName;
+        public string wAgentName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentName);
+            }
+            set {
+                __wAgentName = value;
+            }
+        }
+
+        private string __wAgentNickName;
+        public string wAgentNickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentNickName);
+            }
+            set {
+                __wAgentNickName = value;
+            }
+        }
 
         public string wAgentWrittenLang { get; set; }
 
         public string wUpAgentCode_Display { get; set; }
 
-        public string wUpAgentName { get; set; }
+
+        private string __wUpAgentName;
+        public string wUpAgentName {
+            get {
+                return Utils.GetSMSMaskClientName(__wUpAgentName);
+            }
+            set {
+                __wUpAgentName = value;
+            }
+        }
 
         public string wAgentStaffName { get; set; }
 
-        public string wCustName { get; set; }
+
+        private string __wCustName;
+        public string wCustName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCustName, true);
+            }
+            set {
+                __wCustName = value;
+            }
+        }
 
         public System.Nullable<int> wRollCount { get; set; }
 

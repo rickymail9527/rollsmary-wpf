@@ -81,7 +81,7 @@ BEGIN
 								 ust.wDialCode,
 								 ust.wTel,
 								 '+'+ ust.wDialCode + ust.wTel AS wDialCodeAndTel 
-						 FROM RollsMary.dbo.eUsrSMSTel ust  WHERE ust.wSMSGrp='TEL_GRP_APP' AND wStatus <> 'T'
+						 FROM RollsMary.dbo.eUsrSMSTel ust  WHERE ust.wSMSGrp='TEL_GRP_APP' AND ust.wStatus <> 'T'
 					),
 					cteEqualTel AS (
 					SELECT ctae.wAgentCodeIn,
@@ -244,4 +244,5 @@ END
 
 
 
+GO
 GO

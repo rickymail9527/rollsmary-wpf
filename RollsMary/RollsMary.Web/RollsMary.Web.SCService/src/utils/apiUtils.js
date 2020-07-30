@@ -105,6 +105,7 @@ export function rtnMsgTitle(wMsgNo){
   switch (wMsgNo) {
     case "10000026":
     case "10005002":
+    case "10005007":
     case "10000027":
     case "10005003":
     case "10016011":
@@ -122,6 +123,7 @@ export function rtnMsg(wMsgNo){
     switch(wMsgNo){
       case "10000026":
       case "10005002":
+      case "10005007":
       case "10000027":
       case "10005003":
         return strings.av_title;

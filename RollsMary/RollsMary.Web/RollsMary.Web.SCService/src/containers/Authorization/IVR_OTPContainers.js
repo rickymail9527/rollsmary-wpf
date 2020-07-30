@@ -29,6 +29,8 @@ class IVR_OTPContainers extends Component {
   }
 
   componentDidMount() {
+    console.log(this.props.location.state)
+
     const params = queryString.parse(this.props.location.search);
 
     const decrypt = new JSEncrypt();
@@ -235,6 +237,7 @@ class IVR_OTPContainers extends Component {
     const { notifyURL } = queryString.parse(this.props.location.search);
 
     const params = {
+      version : this.props.location.state,
       wOneTimePassword,
       ivrPassword1,
       ivrPassword2,

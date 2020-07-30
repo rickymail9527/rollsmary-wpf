@@ -1,6 +1,6 @@
-﻿using RollsMary.Share.Global.Constants;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Runtime.Serialization;
+using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.RequestModels.Marker {
 

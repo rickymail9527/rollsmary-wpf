@@ -232,6 +232,11 @@ BEGIN
 	--	,wTTLIOUPenalty_F NUMERIC(18,4)				NOT NULL
 
 	--	,wDnLvlAgentCodeIn VARCHAR(14)
+	
+	--	--OP#38950, 現金M單利息到期日
+	--	,wIOUPenalty_CH NUMERIC(18,4)				NOT NULL
+	--	,wTTLIOUPenalty_CH NUMERIC(18,4)			NOT NULL
+	--	,wIOUPenalty_CH_ExpiryDate DATE         	NULL
 
 	--)
 
@@ -421,6 +426,10 @@ BEGIN
 		,wTTLIOUPenalty NUMERIC(18,4)
 		,wTTLIOUPenalty_Y NUMERIC(18,4)
 		,wTTLIOUPenalty_F NUMERIC(18,4)
+
+	　　,wIOUPenalty_CH NUMERIC(18,4)				
+	　　,wTTLIOUPenalty_CH NUMERIC(18,4)			
+	　　,wIOUPenalty_CH_ExpiryDate DATE         	
 		
 		,PRIMARY KEY (wAgentCodeIn, wAgentLevel)
 	)
@@ -1659,13 +1668,15 @@ BEGIN
 		,wIOUPenalty NUMERIC(18,4)
 		,wIOUPenalty_Y NUMERIC(18,4)
 		,wIOUPenalty_F NUMERIC(18,4)
+		,wIOUPenalty_CH NUMERIC(18,4)
+		,wIOUPenalty_CH_ExpiryDate DATE
 	)
 
 	CREATE CLUSTERED INDEX tmpAgentIOUPenalty_idx ON #tmpAgentIOUPenalty (wAgentCodeIn ASC)
-	
+
 	;WITH cteAllIOUPenalty AS 
 	(
-	   SELECT RowID, wInAmt, wTotSettleAmt, wMType, wAgentCodeIn, wActionType, wStatus, wDisable_Permanent, wDisable_Current, wCurrCode 
+	   SELECT RowID, wInAmt, wTotSettleAmt, wMType, wAgentCodeIn, wActionType, wStatus, wDisable_Permanent, wDisable_Current, wCurrCode, wRefNo, wPeriodCodeIn
 	   FROM dbo.eIOUPenalty AS eip
 	   --UNION ALL
 	   --SELECT RowID, wInAmt, wTotSettleAmt, wMType, wAgentCodeIn, wActionType, wStatus, wDisable_Permanent, wDisable_Current, wCurrCode  
@@ -1673,26 +1684,41 @@ BEGIN
      ),
 	cte_AgentIOUPenalty AS (
 		SELECT al.wAgentCodeIn
-		,ISNULL(SUM((eip.wInAmt - eip.wTotSettleAmt) * curr.wFxRate),0) AS  wIOUPenalty
+		,ISNULL(SUM((eip.wInAmt - eip.wTotSettleAmt) * CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate)) END),0) AS  wIOUPenalty
 		,ISNULL(eip.wMType,'IOU') AS wMType
+		,ISNULL(iou.wIOUType, 'IOU') AS wIOUType
+		,IIF(ISNULL(iou.wIOUType, 'IOU') = 'CH'
+			,MIN(CAST(DATEADD(MONTH,1, DATEADD(DAY,iou.wCreditDay,
+			 IIF(eip.RowID IS NOT NULL,--有罰息
+			 DATEADD(MONTH,DATEDIFF(MONTH,CAST(SUBSTRING(iou.wPeriodCodeIn,4,6) +'01' AS DATE),CAST(SUBSTRING(eip.wPeriodCodeIn,4,6) + '01' AS DATE)),ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)), --借款日期 + 罰息週期的月份差(因爲有些月份會有31日，有些28日，所以要用月份差) 
+			 ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)))) AS DATE))
+			,NULL) AS wIOUPenalty_CH_ExpiryDate
 		FROM #tmpAgentLvl_ASCV2 al
 		INNER JOIN cteAllIOUPenalty eip 
-		ON al.wAgentCodeIn = eip.wAgentCodeIn
-		AND ISNULL(eip.wActionType,'') = ''
-		AND eip.wStatus = 'O'
-		AND eip.wDisable_Permanent != 1
-		AND eip.wDisable_Current != 1
+			ON al.wAgentCodeIn = eip.wAgentCodeIn
+			AND ISNULL(eip.wActionType,'') = ''
+			AND eip.wStatus = 'O'
+			AND eip.wDisable_Permanent != 1
+			AND eip.wDisable_Current != 1
+		LEFT JOIN dbo.eIOUTran iou
+			ON RIGHT(iou.wTranType, 1) = 'O'
+			AND iou.wRefNo = eip.wRefNo
 		LEFT JOIN #tmpCurrRate curr
-		ON eip.wCurrCode = curr.wCurrCode
-		AND curr.wToCurrCode = @pCurrCode
-		GROUP BY al.wAgentCodeIn,ISNULL(eip.wMType,'IOU')
+			ON curr.wCurrCode = @pCurrCode
+			AND curr.wToCurrCode = iou.wCurrCode
+		LEFT JOIN #tmpCurrRate currSrc
+			ON currSrc.wCurrCode = @pCurrCode
+			AND currSrc.wToCurrCode = iou.wSourceCurrCode
+		GROUP BY al.wAgentCodeIn,ISNULL(eip.wMType,'IOU'), ISNULL(iou.wIOUType, 'IOU')
 	) 
 		
 	INSERT INTO #tmpAgentIOUPenalty
 	SELECT ioup.wAgentCodeIn
-	, SUM(CASE WHEN ioup.wMType = 'IOU' THEN ioup.wIOUPenalty ELSE 0 END) AS wIOUPenalty
+	, SUM(CASE WHEN ioup.wMType = 'IOU' AND ioup.wIOUType = 'IOU' THEN ioup.wIOUPenalty ELSE 0 END) AS wIOUPenalty
 	, SUM(CASE WHEN ioup.wMType = 'Y' THEN ioup.wIOUPenalty ELSE 0 END) AS wIOUPenalty_Y
 	, SUM(CASE WHEN ioup.wMType = 'F' THEN ioup.wIOUPenalty ELSE 0 END) AS wIOUPenalty_F
+	, SUM(CASE WHEN ioup.wMType = 'IOU' AND ioup.wIOUType = 'CH' THEN ioup.wIOUPenalty ELSE 0 END) AS wIOUPenalty_CH
+	, MIN(ioup.wIOUPenalty_CH_ExpiryDate) AS wIOUPenalty_CH_ExpiryDate
 	FROM cte_AgentIOUPenalty ioup
 	GROUP BY ioup.wAgentCodeIn
 
@@ -1946,6 +1972,10 @@ BEGIN
 		,wTTLIOUPenalty NUMERIC(18,4)
 		,wTTLIOUPenalty_Y NUMERIC(18,4)
 		,wTTLIOUPenalty_F NUMERIC(18,4)
+
+	　　,wIOUPenalty_CH NUMERIC(18,4)				
+	　　,wTTLIOUPenalty_CH NUMERIC(18,4)			
+	　　,wIOUPenalty_CH_ExpiryDate DATE       
 
 
 	)
@@ -2416,6 +2446,11 @@ BEGIN
 		,ISNULL(taip.wIOUPenalty,0) AS wTTLIOUPenalty 
 		,ISNULL(taip.wIOUPenalty_Y,0) AS wTTLIOUPenalty_Y 
 		,ISNULL(taip.wIOUPenalty_F,0) AS wTTLIOUPenalty_F 
+
+		,ISNULL(taip.wIOUPenalty_CH,0) AS wIOUPenalty_CH 
+		,ISNULL(taip.wIOUPenalty_CH,0) AS wTTLIOUPenalty_CH 
+
+		,taip.wIOUPenalty_CH_ExpiryDate AS wIOUPenalty_CH_ExpiryDate
 	
 	FROM cte_AgentCredit ac
 	LEFT JOIN #tmpAgentIOUPenalty taip
@@ -2439,6 +2474,8 @@ BEGIN
 		,taip.wIOUPenalty
 		,taip.wIOUPenalty_Y
 		,taip.wIOUPenalty_F
+		,taip.wIOUPenalty_CH
+		,taip.wIOUPenalty_CH_ExpiryDate
 
 
 	--SELECT * FROM #tmpAgentCredit_Dtl ORDER BY wAgentLevel desc
@@ -2801,7 +2838,8 @@ BEGIN
 				OR cd.wTTLIOUFreezeAmt_OD > 0
 				OR cd.wTTLIOUPenalty > 0
 				OR cd.wTTLIOUPenalty_Y > 0
-				OR cd.wTTLIOUPenalty_F > 0)
+				OR cd.wTTLIOUPenalty_F > 0
+				OR cd.wTTLIOUPenalty_CH > 0)
 				AND (lv.wIsDirectCreditAcc = 'N' OR @sTopAgentLevel = 1)
 			), cte_downAgent_Sum AS (
 				SELECT wUpLvlAgentCodeIn
@@ -2923,6 +2961,7 @@ BEGIN
 				, SUM(wTTLIOUPenalty) AS wTTLIOUPenalty
 				, SUM(wTTLIOUPenalty_Y) AS wTTLIOUPenalty_Y
 				, SUM(wTTLIOUPenalty_F) AS wTTLIOUPenalty_F
+				, SUM(wTTLIOUPenalty_CH) AS wTTLIOUPenalty_CH
 
 				FROM cte_downAgent
 				GROUP BY wUpLvlAgentCodeIn
@@ -3044,6 +3083,7 @@ BEGIN
 			,cd.wTTLIOUPenalty = cd.wTTLIOUPenalty + da.wTTLIOUPenalty
 			,cd.wTTLIOUPenalty_Y = cd.wTTLIOUPenalty_Y + da.wTTLIOUPenalty_Y
 			,cd.wTTLIOUPenalty_F = cd.wTTLIOUPenalty_F + da.wTTLIOUPenalty_F
+			,cd.wTTLIOUPenalty_CH = cd.wTTLIOUPenalty_CH + da.wTTLIOUPenalty_CH
 
 			FROM cte_downAgent_Sum da
 			INNER JOIN #tmpAgentCredit_Dtl cd
@@ -3215,7 +3255,11 @@ BEGIN
 
 						  wTTLIOUPenalty,
 						  wTTLIOUPenalty_Y,
-						  wTTLIOUPenalty_F
+						  wTTLIOUPenalty_F,
+
+						  wIOUPenalty_CH,
+						  wTTLIOUPenalty_CH,
+						  wIOUPenalty_CH_ExpiryDate
 						)
 			
 				SELECT 
@@ -3383,6 +3427,10 @@ BEGIN
 				,wTTLIOUPenalty
 				,wTTLIOUPenalty_Y
 				,wTTLIOUPenalty_F
+
+				,wIOUPenalty_CH
+				,wTTLIOUPenalty_CH
+				,wIOUPenalty_CH_ExpiryDate
 
 				FROM #tmpAgentCredit_Dtl cd 
 				INNER JOIN #tmpAgentLvl_ASCV2 ag

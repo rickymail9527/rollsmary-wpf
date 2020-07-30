@@ -74,19 +74,19 @@ BEGIN
 		AgentCodeIn				VARCHAR(14),
 		
 		---- AgentExt Data ----- ("w" prefix removed)
-		CreditBlackList			CHAR(1),-- 黑名單 , 壞賬
-		StopM					CHAR(1),  -- 停M
-		SmallAmount				CHAR(1), -- 小額
-		StopMRecoverCount		INT,-- 復M
-		StopSettleTran			CHAR(1),-- 停佣
-		ExpAutoPay				CHAR(1),-- 自動轉帳
-		LabelCashSecretPlay		CHAR(1),-- 偷食現金, -- 兩者皆偷食
-		LabelCreditSecretPlay	CHAR(1),-- 偷食批額, -- 兩者皆偷食
-		LabelIsFreeMargin		CHAR(1),-- 免保證金
-		StatusRecoverCount		INT,-- 復甦×
-		IsSpecialCreateQualified VARCHAR(1),-- 開戶條件不達標停用
-		CreateDate				DATETIME2(7) -- checking 開戶條件不達標停用 (magent)
-
+		CreditBlackList				CHAR(1),-- 黑名單 , 壞賬
+		StopM						CHAR(1),  -- 停M
+		SmallAmount					CHAR(1), -- 小額
+		StopMRecoverCount			INT,-- 復M
+		StopSettleTran				CHAR(1),-- 停佣
+		ExpAutoPay					CHAR(1),-- 自動轉帳
+		LabelCashSecretPlay			CHAR(1),-- 偷食現金, -- 兩者皆偷食
+		LabelCreditSecretPlay		CHAR(1),-- 偷食批額, -- 兩者皆偷食
+		LabelIsFreeMargin			CHAR(1),-- 免保證金
+		StatusRecoverCount			INT,-- 復甦×
+		IsSpecialCreateQualified	VARCHAR(1),-- 開戶條件不達標停用
+		CreateDate					DATETIME2(7), -- checking 開戶條件不達標停用 (magent)
+		IsAgentNameChanged			CHAR(1)
 	)
 
 	-- Get相關Label
@@ -117,7 +117,8 @@ BEGIN
 		LabelIsFreeMargin,
 		StatusRecoverCount,
 		IsSpecialCreateQualified,
-		CreateDate
+		CreateDate,
+		IsAgentNameChanged
 	)
 	SELECT 
 		ma.wAgentCodeIn AS AgentCodeIn,
@@ -132,7 +133,8 @@ BEGIN
 		mae.wLabelIsFreeMargin AS LabelIsFreeMargin,
 		ISNULL(mae.wStatusRecoverCount, 0) AS StatusRecoverCount,
 		mae.wIsSpecialCreateQualified AS IsSpecialCreateQualified,
-		ma.wCreateDate AS CreateDate
+		ma.wCreateDate AS CreateDate,
+		wIsAgentNameChanged
 	FROM RollsMary.dbo.mAgent ma
 	INNER JOIN RollsMary.dbo.mAgentExt mae
 		ON mae.wAgentCodeIn = ma.wAgentCodeIn
@@ -146,19 +148,19 @@ BEGIN
 		-- Get現有Label
 
 			-- 黑名單
-		INSERT INTO #CurrLabelList
-		(
-		    AgentCodeIn,
-		    LabelCode,
-			LabelCount
-		)
-		SELECT 
-			saed.AgentCodeIn,
-			'BLACKLIST',
-			-1
-		FROM #sAgentExtData saed
-		WHERE 
-			saed.CreditBlackList = 'Y'
+		--INSERT INTO #CurrLabelList
+		--(
+		--    AgentCodeIn,
+		--    LabelCode,
+		--	LabelCount
+		--)
+		--SELECT 
+		--	saed.AgentCodeIn,
+		--	'BLACKLIST',
+		--	-1
+		--FROM #sAgentExtData saed
+		--WHERE 
+		--	saed.CreditBlackList = 'Y'
 
 		
 		
@@ -329,6 +331,22 @@ BEGIN
 				saed.IsSpecialCreateQualified = 'F'
 		
 		END
+
+		-- 戶主名更改
+		INSERT INTO #CurrLabelList
+		(
+		    AgentCodeIn,
+		    LabelCode,
+			LabelCount
+		)
+		SELECT 
+			saed.AgentCodeIn,
+			'AGENTNAMECHANGE',
+			-1
+		FROM #sAgentExtData saed
+		WHERE 
+			saed.IsAgentNameChanged = 'Y' 
+
 
 	-----------------------------------------------
 		-- 新增Label

@@ -1,21 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Deployment.Application;
-using System.IO;
-using System.Linq;
-using System.Management;
-using System.Reflection;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Threading;
-using ApplicationInstance.Messaging;
+﻿using ApplicationInstance.Messaging;
 using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Ioc;
 using GalaSoft.MvvmLight.Messaging;
@@ -40,6 +23,23 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helpers.CardReader;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Deployment.Application;
+using System.IO;
+using System.Linq;
+using System.Management;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace RollsMary.Core.ViewModel {
 
@@ -182,6 +182,7 @@ namespace RollsMary.Core.ViewModel {
             __signalRHubService.UnRegisterListener();
             __signalRHubService.RegisterListener();
 
+            ShowApproval = false;
             ShowTelbDet = false;
             ShowSCMv3Telebet = false;
             ShowBtnTelbV2 = false;
@@ -469,7 +470,7 @@ namespace RollsMary.Core.ViewModel {
 
                             } else if (_u.msg != "OK" && string.IsNullOrEmpty(_u.wLst.First().wAgentCodeIn)) {
 
-                                ShowDialogMessage_QRCodeV2(_res, _u.msg, "MISSING_AGENT" ,  DialogType.Information);
+                                ShowDialogMessage_QRCodeV2(_res, _u.msg, "MISSING_AGENT", DialogType.Information);
 
                             } else {
 
@@ -497,7 +498,7 @@ namespace RollsMary.Core.ViewModel {
 
                         } else {
                             ShowDialogMessage_QRCodeV2(_res, "此戶口不存在", "MISSING_AGENT", DialogType.Information);
-                        }                        
+                        }
                     } catch (Exception _ex) {
                         qrCodeUpdateUserRid = 0;
                         MessageBox.Show(_ex.Message);
@@ -575,8 +576,8 @@ namespace RollsMary.Core.ViewModel {
                         //return Lang.txtSMSSCMv3BuyChip;
                         _data.TranType = "CHECKIN";
                         _data.ShowType = "A";
-                        _data.RollType = "CASH";
-                        requestType = "NORMAL";
+                        _data.RollType = "CHIPB";
+                        requestType = "START";
                         break;
                     case 5:
                         _data.TranType = "ADDCAPITAL";
@@ -759,7 +760,7 @@ namespace RollsMary.Core.ViewModel {
                         ShowMessage(DialogType.Error, ex.ToString());
                     }
 
-                    
+
                 } else if (_isEnd) {
                     try {
                         string __QRDataResult = Func.ExtractFromString(__inputKeyStr, _prefix, "``z").FirstOrDefault() ?? "";
@@ -1234,7 +1235,7 @@ namespace RollsMary.Core.ViewModel {
                 if (pCheckCardCode) {
                     UcAgentCdVMCardReader.GetCardCode();
                 }
-                
+
                 UcAgentCdVMCardReader.GetAgentInfo();
             });
         }
@@ -2353,7 +2354,7 @@ namespace RollsMary.Core.ViewModel {
                 } else {
                     string _agentListStr = "";
 
-                    _rp.wLst.ToList().ForEach(e => _agentListStr += "\r\n" + e.wAgentCode_Display + "(" + e.wCName + ")");
+                    //_rp.wLst.ToList().ForEach(e => _agentListStr += "\r\n" + e.wAgentCode_Display + "(" + e.wCName + ")");
                     CiscoBarVM.TelExtAgentList = _rp.wLst.ToList();
                     CiscoBarVM.TelExtDisplayStr = "(" + _rp.wLst.Count().ToString() + ")";
                     if (_isSIPNumber) {
@@ -4359,11 +4360,11 @@ namespace RollsMary.Core.ViewModel {
                 //    OnClearAgentFromCardReader();
 
                 //} else {
-                    CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
-                           , new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bData = SunAppsQRCodeVlaue }
-                           , true, ActionType.NONE, false);
-                    OnClearAgentFromCardReader();
-             
+                CreatePopup("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL
+                       , new ModelBase() { bAgentCodeIn = UcAgentCdVMCardReader.wAgentCodeIn, bActionType = ActionType.INSERT, bRowID = 0, bFunctionCd = FunctionCd, bData = SunAppsQRCodeVlaue }
+                       , true, ActionType.NONE, false);
+                OnClearAgentFromCardReader();
+
                 //}
             }
 
@@ -5137,6 +5138,17 @@ namespace RollsMary.Core.ViewModel {
         //private string __telExtAgentName = "";
         //public string TelExtDisplayStr { get { return __telExtAgentName; } set { Set(() => TelExtDisplayStr, ref __telExtAgentName, value); } }
 
+        private bool __showApproval = true;
+        public bool ShowApproval {
+            get {
+                return LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "SUNERP_APPROVAL" && q.wActionType == "NOTIFICATION").Any() && SysInfo.mSysTable.Where(w => w.wItemCode == "CA_APPROVAL_COMP" && w.wCompNo == LoginInfo.wCompMainNo && w.wType == "SYS" && w.wValue == "Y").Any();
+            }
+            set {
+                Set(() => ShowApproval, ref __showApproval, value);
+            }
+        }
+
+
         private bool __showTelbDet;
 
         public bool ShowTelbDet {
@@ -5267,7 +5279,7 @@ namespace RollsMary.Core.ViewModel {
         private void OnCreditApplicationCommand() {
             ApprovalFilterModel _filter = new ApprovalFilterModel {
                 recStatusKeys = new List<string> { CreditApplicationStatus.APPROVED.ToString() },
-                actionType = "NOTIFICATION"
+                actionCode = "NOTIFICATION"
             };
             CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.ApprovalCefView", ViewModelCode.SUNERP_APPROVAL, new ModelBase() { bData = _filter }, ActionType.NOTIFICATION);
         }

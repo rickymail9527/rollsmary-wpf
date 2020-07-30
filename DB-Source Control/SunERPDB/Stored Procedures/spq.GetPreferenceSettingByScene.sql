@@ -28,7 +28,7 @@ BEGIN
 			left JOIN  dbo.PreferenceTran pt ON pt.PreferenceRID=cte.PreferenceSettingRID
 			WHERE pt.RefTable=@pRefTable AND pt.RefRid=@pRefRID AND   pt.PreferenceRID IS null
 		)
-		SELECT * FROM cteNotExistPreferenceSetting
+		SELECT cte.PreferenceTranRID FROM cteNotExistPreferenceSetting cte
 
 	    
 END

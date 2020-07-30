@@ -39,6 +39,10 @@ AS
             IsOwner CHAR(1) ,
             Introducer BIGINT ,
             CustRemark NVARCHAR(500) ,
+			ProvinceCode VARCHAR(14),
+			CityCode VARCHAR(14),
+			CountyCode VARCHAR(14),
+			Remark nvarchar(500),  -- 客人備註
             RecStatus CHAR(1) ,
             UpdBy BIGINT ,
             UpdDt DATETIME2(7)
@@ -64,6 +68,10 @@ AS
             IsOwner ,
             Introducer ,
             CustRemark ,
+			ProvinceCode,
+			CityCode,
+			CountyCode,
+			Remark,
             RecStatus ,
             UpdBy ,
             UpdDt
@@ -82,6 +90,10 @@ AS
             IsOwner = T.tmp.value('@IsOwner', 'CHAR(1)') ,
             Introducer = T.tmp.value('@Introducer', 'BIGINT') ,
             CustRemark = T.tmp.value('@CustRemark', 'NVARCHAR(500)') ,
+			ProvinceCode = T.tmp.value('@ProvinceCode', 'VARCHAR(14)') ,
+			CityCode = T.tmp.value('@CityCode', 'VARCHAR(14)') ,
+			CountyCode = T.tmp.value('@CountyCode', 'VARCHAR(14)') ,
+			Remark = T.tmp.value('@Remark', 'NVARCHAR(500)') ,
             RecStatus = T.tmp.value('@RecStatus', 'CHAR(1)') ,
             UpdBy = T.tmp.value('@UpdBy', 'BIGINT') ,
             UpdDt = T.tmp.value('@UpdDt', 'DATETIME2(7)')
@@ -125,24 +137,28 @@ AS
 			
 				-- MAIN Logic here, example here is inserting dataset to eChipTran
 				INSERT  INTO dbo.Customer
-				( 
-					RowID ,
-					CustomerID ,
-					CustName ,
-					NickName ,
-					BirthDate ,
-					CrtTimestamp ,
-					Nationality ,
-					PlaceOfBirth ,
-					Sex ,
-					Lang ,
-					SMSLang ,
-					IsOwner ,
-					Introducer ,
-					CustRemark ,
-					RecStatus ,
-					UpdBy ,
-					UpdDt
+				(
+				    RowID,
+				    CustomerID,
+				    CustName,
+				    NickName,
+				    BirthDate,
+				    CrtTimestamp,
+				    Nationality,
+				    PlaceOfBirth,
+				    Sex,
+				    Lang,
+				    SMSLang,
+				    IsOwner,
+				    Introducer,
+				    CustRemark,
+				    ProvinceCode,
+				    CityCode,
+				    CountyCode,
+					Remark,
+				    RecStatus,
+				    UpdBy,
+				    UpdDT
 				)
 				SELECT  
 					RowID ,
@@ -159,6 +175,10 @@ AS
 					IsOwner ,
 					Introducer ,
 					CustRemark ,
+					ProvinceCode,
+				    CityCode,
+				    CountyCode,
+					Remark,
 					RecStatus ,
 					UpdBy ,
 					UpdDt
@@ -184,6 +204,10 @@ AS
                         IsOwner = tmp.IsOwner ,
                         Introducer = tmp.Introducer ,
                         CustRemark = tmp.CustRemark ,
+						ProvinceCode = tmp.ProvinceCode,
+						CityCode = tmp.CityCode,
+						CountyCode = tmp.CountyCode,
+						Remark = tmp.Remark,
                         RecStatus = tmp.RecStatus ,
                         UpdBy = tmp.UpdBy ,
                         UpdDt = tmp.UpdDt

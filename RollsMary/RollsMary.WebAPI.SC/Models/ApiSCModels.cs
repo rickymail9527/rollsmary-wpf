@@ -49,6 +49,11 @@ namespace RollsMary.WebAPI.SC.Models {
         public string wNotifyUrl { get; set; }
     }
 
+    public class SetVerifyAllPassLst_Ext {
+        public string sctoken { get; set; }
+        public string wIVRPassword { get; set; }
+    }
+
     public class SC_SetVerifyAllPass : WsMsg {
         public string wStatus { get; set; }
         public string wStatusMsg { get; set; }
@@ -917,3 +922,5 @@ public class SUN_GetTransferPreviewRp : WsMsg {
     [JsonProperty("SUN_SetTransferCentre_Preview")]
     public List<RollsMary.WebAPI.SC.DataContext.ApiSCDataContext.SUN_GetTransferPreviewResult> wLst { get; set; }
 }
+
+

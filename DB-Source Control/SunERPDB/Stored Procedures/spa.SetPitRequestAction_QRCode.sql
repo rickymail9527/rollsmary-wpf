@@ -70,7 +70,7 @@ BEGIN
 		ShowType			VARCHAR(5),
 		RollTranNo			VARCHAR(14), 
 		RollType			VARCHAR(20),
-		ReferNo				VARCHAR(15), 
+		ReferNo				VARCHAR(30), 
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4),
 		ToAgentCodeIn		varchar(14),

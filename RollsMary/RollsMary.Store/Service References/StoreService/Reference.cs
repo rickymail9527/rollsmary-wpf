@@ -1794,6 +1794,18 @@ namespace RollsMary.Store.StoreService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal pCashOutField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCustCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCustIDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pIsTransferField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Store.StoreService.GetAgentDailyCashOut_AgentListRt[] pTranAgentListField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -1816,6 +1828,58 @@ namespace RollsMary.Store.StoreService {
                 if ((this.pCashOutField.Equals(value) != true)) {
                     this.pCashOutField = value;
                     this.RaisePropertyChanged("pCashOut");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCustCName {
+            get {
+                return this.pCustCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCustCNameField, value) != true)) {
+                    this.pCustCNameField = value;
+                    this.RaisePropertyChanged("pCustCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCustIDNo {
+            get {
+                return this.pCustIDNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCustIDNoField, value) != true)) {
+                    this.pCustIDNoField = value;
+                    this.RaisePropertyChanged("pCustIDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pIsTransfer {
+            get {
+                return this.pIsTransferField;
+            }
+            set {
+                if ((this.pIsTransferField.Equals(value) != true)) {
+                    this.pIsTransferField = value;
+                    this.RaisePropertyChanged("pIsTransfer");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Store.StoreService.GetAgentDailyCashOut_AgentListRt[] pTranAgentList {
+            get {
+                return this.pTranAgentListField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTranAgentListField, value) != true)) {
+                    this.pTranAgentListField = value;
+                    this.RaisePropertyChanged("pTranAgentList");
                 }
             }
         }
@@ -6189,6 +6253,51 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wReportTokenField, value) != true)) {
                     this.wReportTokenField = value;
                     this.RaisePropertyChanged("wReportToken");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentDailyCashOut_AgentListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Store")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentDailyCashOut_AgentListRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
                 }
             }
         }
@@ -31265,16 +31374,22 @@ namespace RollsMary.Store.StoreService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string Column1Field;
+        private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wDailyLimitField;
+        private string wAlertHeaderField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wInAmountHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsShowAlertField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOutAmountHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTranAmountHKDField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -31287,27 +31402,27 @@ namespace RollsMary.Store.StoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Column1 {
+        public string wAgentCodeIn {
             get {
-                return this.Column1Field;
+                return this.wAgentCodeInField;
             }
             set {
-                if ((object.ReferenceEquals(this.Column1Field, value) != true)) {
-                    this.Column1Field = value;
-                    this.RaisePropertyChanged("Column1");
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wDailyLimit {
+        public string wAlertHeader {
             get {
-                return this.wDailyLimitField;
+                return this.wAlertHeaderField;
             }
             set {
-                if ((this.wDailyLimitField.Equals(value) != true)) {
-                    this.wDailyLimitField = value;
-                    this.RaisePropertyChanged("wDailyLimit");
+                if ((object.ReferenceEquals(this.wAlertHeaderField, value) != true)) {
+                    this.wAlertHeaderField = value;
+                    this.RaisePropertyChanged("wAlertHeader");
                 }
             }
         }
@@ -31326,6 +31441,19 @@ namespace RollsMary.Store.StoreService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsShowAlert {
+            get {
+                return this.wIsShowAlertField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsShowAlertField, value) != true)) {
+                    this.wIsShowAlertField = value;
+                    this.RaisePropertyChanged("wIsShowAlert");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wOutAmountHKD {
             get {
                 return this.wOutAmountHKDField;
@@ -31334,6 +31462,19 @@ namespace RollsMary.Store.StoreService {
                 if ((this.wOutAmountHKDField.Equals(value) != true)) {
                     this.wOutAmountHKDField = value;
                     this.RaisePropertyChanged("wOutAmountHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTranAmountHKD {
+            get {
+                return this.wTranAmountHKDField;
+            }
+            set {
+                if ((this.wTranAmountHKDField.Equals(value) != true)) {
+                    this.wTranAmountHKDField = value;
+                    this.RaisePropertyChanged("wTranAmountHKD");
                 }
             }
         }

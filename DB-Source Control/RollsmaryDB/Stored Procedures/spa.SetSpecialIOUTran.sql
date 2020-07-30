@@ -406,6 +406,7 @@ BEGIN
 						wCustomerRid = "' + CONVERT(VARCHAR, wCustomerRid, 20) + '"
 						wRemark = "' + ISNULL(wRemark, '') + '"
 						wSysRemark = "' + ISNULL(wSysRemark, '') + '"
+						wItemType = "REPAYMENT"
 						/>
 						</DataSet>',
 							@sGuid = wGuid,

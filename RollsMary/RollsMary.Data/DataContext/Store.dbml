@@ -2200,14 +2200,29 @@
       <Column Name="wSourceFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSysTable_ByItemCode" Method="GetSysTable_ByItemCode">
+    <Parameter Name="pItemCode" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="GetSysTable_ByItemCodeResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wItemCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetAgentDailyCashOut" Method="GetAgentDailyCashOut">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
+    <Parameter Name="pTranAgentList" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pCashOut" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pCustCName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pCustIDNo" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pIsTranfer" Type="System.Char" DbType="Char(1)" />
     <ElementType Name="GetAgentDailyCashOutResult">
-      <Column Name="" Member="Column1" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wInAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wOutAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wDailyLimit" Type="System.Decimal" DbType="Decimal(21,4)" CanBeNull="true" />
+      <Column Name="wTranAmountHKD" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsShowAlert" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAlertHeader" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

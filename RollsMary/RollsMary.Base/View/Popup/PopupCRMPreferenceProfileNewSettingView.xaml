@@ -1,0 +1,48 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.PopUp.PopupCRMPreferenceProfileNewSettingView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    mc:Ignorable="d" >
+    <DockPanel
+        x:Name="Container"
+        Width="500"
+        Height="700"
+        LastChildFill="True">
+        <DockPanel.Resources>
+            <Style x:Key="AddBtn_Style" TargetType="Button">
+                <Setter Property="Background" Value="#ffffff" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="MaxWidth" Value="30" />
+                <Setter Property="MinWidth" Value="30" />
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Cursor" Value="Hand" />
+            </Style>
+        </DockPanel.Resources>
+        <StackPanel DockPanel.Dock="Top">
+
+            <Button
+                HorizontalAlignment="Right"
+                    Command="{Binding CancelCommand}"
+                    Style="{StaticResource AddBtn_Style}">
+                <StackPanel>
+                    <Image
+                            Width="12"
+                            Height="12"
+                            Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/CRMBarImage/icn-close-black.png" />
+                </StackPanel>
+
+
+            </Button>
+        </StackPanel>
+        <ContentControl Content="{Binding MyWindowsFormsHost}" />
+    </DockPanel>
+
+</local:BaseCore>

@@ -87,7 +87,11 @@ namespace RollsMary.Others.Helper {
 
         }
 
-        public void CallCredit(string agentCodeIn, string currCode, string refRID, string creditType, string actionType) {
+        public void CallCredit(string agentCodeIn, string currCode, string refRID, string subRecType, dynamic mainType, string actionCode) {
+            __callbackVM.CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", ViewModelCode.CREDITDTL, new ModelBase() { bAgentCodeIn = agentCodeIn, bFunctionCd = ViewModelCode.SUNERP_APPROVAL, bCurrCode = currCode, bRefNo = refRID, bMsg = subRecType, bType = actionCode, bCreditMainType = mainType }, ActionType.EDIT);
+        }
+
+        public void CallCreditRollBack(string agentCodeIn, string currCode, string refRID, string creditType, string actionType) {
             __callbackVM.CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", ViewModelCode.CREDITDTL, new ModelBase() { bAgentCodeIn = agentCodeIn, bFunctionCd = ViewModelCode.SUNERP_APPROVAL, bCurrCode = currCode, bRefNo = refRID, bMsg = creditType, bType = actionType }, ActionType.EDIT);
         }
     }

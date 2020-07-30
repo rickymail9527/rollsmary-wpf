@@ -12,6 +12,8 @@ CREATE PROCEDURE [spa].[CheckCreditControlSolutionStatus]
     - 過左TARGET -> UPDATE CreditControlSolution (status + RealRtnAmt + RealPenaltyRtnAmt), 未過 -> 只UPDATE ( RealRtnAmt + RealPenaltyRtnAmt )
 	- Call SetCreditControlSolution
 
+	OP#38842 修改欠M標籤回款計算方式 (拎走贏錢還M)
+
 	Remarks: 
 	********
 	
@@ -257,7 +259,7 @@ BEGIN
 		INNER JOIN RollsMary.dbo.eIOUTran eit
 			ON eit.wRefNo = tccsri.IOURefNo AND eit.wIOUType <> 'CH'
 				AND RIGHT(eit.wTranType, 1) = 'R'	
-				AND eit.wReturnType IN ('C', 'W', 'S', 'T')
+				AND eit.wReturnType IN ('C', 'S', 'T')
 		LEFT JOIN #sCurrRate_IOU scr 
 			ON eit.wCurrCode = scr.CurrCode
 		WHERE eit.wDate BETWEEN stccs.StartDate AND @sNowDate
@@ -277,7 +279,7 @@ BEGIN
 		INNER JOIN RollsMary.dbo.eSpecialIOUTran esit
 			ON esit.wRefNo = tccsri.IOURefNo AND esit.wIOUType <> 'CH'
 				AND RIGHT(esit.wTranType, 1) = 'R'	
-				AND esit.wReturnType IN ('C', 'W', 'S', 'T')
+				AND esit.wReturnType IN ('C', 'S', 'T')
 		LEFT JOIN #sCurrRate_IOU scr 
 			ON esit.wCurrCode = scr.CurrCode
 		WHERE esit.wDate BETWEEN stccs.StartDate AND @sNowDate
@@ -303,31 +305,33 @@ BEGIN
 		-- 1.4  Call SetCreditControlSolution
 		SET @sJson = ''
 				SELECT @sJson =
-				( SELECT  RowID,
-						  CompNo,
-						  CageCodeIn,
-						  CrtTimestamp,
-						  AgentCodeIn,
-						  StartDate,
-						  EndDate,
-						  Solution,
-						  Postpone,
-						  SolutionExpDate,
-						  SolutionStatus,
-						  TargetRtnAmt,
-						  TargetPenaltyRtnAmt,
-						  OverdueAmt,
-						  ISNULL(RealRtnAmt, 0 ) AS RealRtnAmt,
-						  ISNULL(RealPenaltyRtnAmt, 0 ) AS RealPenaltyRtnAmt,
-						  ReturnType, -- added on 15/05/2020
-						  TotalRtnAmt,  -- added on 15/05/2020
-						  CurrPeriod, -- added on 15/05/2020
-						  TotalPeriod, -- added on 15/05/2020
-						  RecStatus,
-						  @pUpdBy AS UpdBy,
+				( SELECT  stccs.RowID,
+						  stccs.CompNo,
+						  stccs.CageCodeIn,
+						  stccs.CrtTimestamp,
+						  stccs.AgentCodeIn,
+						  stccs.StartDate,
+						  stccs.EndDate,
+						  stccs.Solution,
+						  stccs.Postpone,
+						  stccs.SolutionExpDate,
+						  stccs.SolutionStatus,
+						  stccs.TargetRtnAmt,
+						  stccs.TargetPenaltyRtnAmt,
+						  stccs.OverdueAmt,
+						  ISNULL(stccs.RealRtnAmt, 0 ) AS RealRtnAmt,
+						  ISNULL(stccs.RealPenaltyRtnAmt, 0 ) AS RealPenaltyRtnAmt,
+						  stccs.ReturnType, -- added on 15/05/2020
+						  stccs.TotalRtnAmt,  -- added on 15/05/2020
+						  stccs.CurrPeriod, -- added on 15/05/2020
+						  stccs.TotalPeriod, -- added on 15/05/2020
+						  stccs.RecStatus,
+						  ccs.UpdBy,
 						  @pUpdDT AS UpdDT,
 						  'U' AS RecordState		
-						  FROM #sTmpCreditControlSolution
+						  FROM #sTmpCreditControlSolution stccs
+						  INNER JOIN dbo.CreditControlSolution ccs
+							ON ccs.RowID = stccs.RowID
 						  FOR JSON PATH, INCLUDE_NULL_VALUES)	
 						  
 
@@ -357,7 +361,7 @@ BEGIN
                  ccc.Remark ,
                  ccc.NextFollowDate ,
                  ccc.RecStatus ,
-                 @pUpdBy AS UpdBy ,
+                 ccc.UpdBy ,
                  @pUpdDT AS UpdDT ,
                  ccc.AppointmentStatus ,
                  ccc.AppointmentContactDate ,

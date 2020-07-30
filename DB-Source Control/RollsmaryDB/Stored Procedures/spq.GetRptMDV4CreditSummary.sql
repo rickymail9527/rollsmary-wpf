@@ -18,75 +18,79 @@ AS
 BEGIN
 
     SET NOCOUNT ON;
-	/* 
-    DECLARE @sRtn TABLE
-    (
-        wOutstanding_CAP_N        NUMERIC(18, 4),
-        wOutstanding_MTH_N        NUMERIC(18, 4),
-        wOutstanding_MASTER_N     NUMERIC(18, 4),
-        wOutstanding_CREDIT_N     NUMERIC(18, 4),
-        wOutstanding_CIO_N        NUMERIC(18, 4),
-        wOutstanding_CH_N         NUMERIC(18, 4),
-        wOutstanding_Y_N          NUMERIC(18, 4),
-        wOutstanding_F_N          NUMERIC(18, 4),
-		wOutstanding_P_N          NUMERIC(18, 4),
-        wSumOutstanding_N         NUMERIC(18, 4),
-        wOutstanding_CAP_OD       NUMERIC(18, 4),
-        wOutstanding_MTH_OD       NUMERIC(18, 4),
-        wOutstanding_MASTER_OD    NUMERIC(18, 4),
-        wOutstanding_CREDIT_OD    NUMERIC(18, 4),
-        wOutstanding_CIO_OD       NUMERIC(18, 4),
-        wOutstanding_CH_OD        NUMERIC(18, 4),
-        wOutstanding_Y_OD         NUMERIC(18, 4),
-        wOutstanding_F_OD         NUMERIC(18, 4),
-		wOutstanding_P_OD         NUMERIC(18, 4),
-        wSumOutstanding_OD        NUMERIC(18, 4),
-        wTTLOutstanding_CAP_N     NUMERIC(18, 4),
-        wTTLOutstanding_MTH_N     NUMERIC(18, 4),
-        wTTLOutstanding_MASTER_N  NUMERIC(18, 4),
-        wTTLOutstanding_CREDIT_N  NUMERIC(18, 4),
-        wTTLOutstanding_CIO_N     NUMERIC(18, 4),
-        wTTLOutstanding_CH_N      NUMERIC(18, 4),
-        wTTLOutstanding_Y_N       NUMERIC(18, 4),
-        wTTLOutstanding_F_N       NUMERIC(18, 4),
-		wTTLOutstanding_P_N       NUMERIC(18, 4),
-        wSumTTLOutstanding_N      NUMERIC(18, 4),
-        wTTLOutstanding_CAP_OD    NUMERIC(18, 4),
-        wTTLOutstanding_MTH_OD    NUMERIC(18, 4),
-        wTTLOutstanding_MASTER_OD NUMERIC(18, 4),
-        wTTLOutstanding_CREDIT_OD NUMERIC(18, 4),
-        wTTLOutstanding_CIO_OD    NUMERIC(18, 4),
-        wTTLOutstanding_CH_OD     NUMERIC(18, 4),
-        wTTLOutstanding_Y_OD      NUMERIC(18, 4),
-        wTTLOutstanding_F_OD      NUMERIC(18, 4),
-		wTTLOutstanding_P_OD      NUMERIC(18, 4),
-        wSumTTLOutstanding_OD     NUMERIC(18, 4),
-        wMaxDayPassed_CAP         INT,
-        wMaxDayPassed_MTH         INT,
-        wMaxDayPassed_MASTER      INT,
-        wMaxDayPassed_CREDIT      INT,
-        wMaxDayPassed_CIO         INT,
-        wMaxDayPassed_CH          INT,
-        wMaxDayPassed_Y           INT,
-        wMaxDayPassed_F           INT,
-		wMaxDayPassed_P           INT,
-        wMaxDayPassed             INT,
-		wCreditAmt				  NUMERIC(18, 4),	
-	    wCreditCapitalAmt		  NUMERIC(18, 4),	
-	    wCapitalAmt				  NUMERIC(18, 4),
-	    wMthInterestAmt			  NUMERIC(18, 4),
-		wForeignCapitalAmt		  NUMERIC(18, 4),	
-		wMasterCasinoCreditAmt	  NUMERIC(18, 4),	
-		wCashLoanAmt			  NUMERIC(18, 4),	
-		wCreditAmtForeign		  NUMERIC(18, 4),	
-		wCreditAmtYellow		  NUMERIC(18, 4),
-		wPokerCreditAmt			  NUMERIC(18, 4),
-		wCreditPresetAmt		  NUMERIC(18, 4)
-    );
-    SELECT *
-    FROM @sRtn AS sr;
-    RETURN;
-     */
+	
+  --  DECLARE @sRtn TABLE
+  --  (
+  --      wOutstanding_CAP_N        NUMERIC(18, 4),
+  --      wOutstanding_MTH_N        NUMERIC(18, 4),
+  --      wOutstanding_MASTER_N     NUMERIC(18, 4),
+  --      wOutstanding_CREDIT_N     NUMERIC(18, 4),
+  --      wOutstanding_CIO_N        NUMERIC(18, 4),
+  --      wOutstanding_CH_N         NUMERIC(18, 4),
+  --      wOutstanding_Y_N          NUMERIC(18, 4),
+  --      wOutstanding_F_N          NUMERIC(18, 4),
+		--wOutstanding_P_N          NUMERIC(18, 4),
+  --      wSumOutstanding_N         NUMERIC(18, 4),
+  --      wOutstanding_CAP_OD       NUMERIC(18, 4),
+  --      wOutstanding_MTH_OD       NUMERIC(18, 4),
+  --      wOutstanding_MASTER_OD    NUMERIC(18, 4),
+  --      wOutstanding_CREDIT_OD    NUMERIC(18, 4),
+  --      wOutstanding_CIO_OD       NUMERIC(18, 4),
+  --      wOutstanding_CH_OD        NUMERIC(18, 4),
+  --      wOutstanding_Y_OD         NUMERIC(18, 4),
+  --      wOutstanding_F_OD         NUMERIC(18, 4),
+		--wOutstanding_P_OD         NUMERIC(18, 4),
+  --      wSumOutstanding_OD        NUMERIC(18, 4),
+  --      wTTLOutstanding_CAP_N     NUMERIC(18, 4),
+  --      wTTLOutstanding_MTH_N     NUMERIC(18, 4),
+  --      wTTLOutstanding_MASTER_N  NUMERIC(18, 4),
+  --      wTTLOutstanding_CREDIT_N  NUMERIC(18, 4),
+  --      wTTLOutstanding_CIO_N     NUMERIC(18, 4),
+  --      wTTLOutstanding_CH_N      NUMERIC(18, 4),
+  --      wTTLOutstanding_Y_N       NUMERIC(18, 4),
+  --      wTTLOutstanding_F_N       NUMERIC(18, 4),
+		--wTTLOutstanding_P_N       NUMERIC(18, 4),
+  --      wSumTTLOutstanding_N      NUMERIC(18, 4),
+  --      wTTLOutstanding_CAP_OD    NUMERIC(18, 4),
+  --      wTTLOutstanding_MTH_OD    NUMERIC(18, 4),
+  --      wTTLOutstanding_MASTER_OD NUMERIC(18, 4),
+  --      wTTLOutstanding_CREDIT_OD NUMERIC(18, 4),
+  --      wTTLOutstanding_CIO_OD    NUMERIC(18, 4),
+  --      wTTLOutstanding_CH_OD     NUMERIC(18, 4),
+  --      wTTLOutstanding_Y_OD      NUMERIC(18, 4),
+  --      wTTLOutstanding_F_OD      NUMERIC(18, 4),
+		--wTTLOutstanding_P_OD      NUMERIC(18, 4),
+  --      wSumTTLOutstanding_OD     NUMERIC(18, 4),
+  --      wMaxDayPassed_CAP         INT,
+  --      wMaxDayPassed_MTH         INT,
+  --      wMaxDayPassed_MASTER      INT,
+  --      wMaxDayPassed_CREDIT      INT,
+  --      wMaxDayPassed_CIO         INT,
+  --      wMaxDayPassed_CH          INT,
+  --      wMaxDayPassed_Y           INT,
+  --      wMaxDayPassed_F           INT,
+		--wMaxDayPassed_P           INT,
+  --      wMaxDayPassed             INT,
+		--wCreditAmt				  NUMERIC(18, 4),	
+	 --   wCreditCapitalAmt		  NUMERIC(18, 4),	
+	 --   wCapitalAmt				  NUMERIC(18, 4),
+	 --   wMthInterestAmt			  NUMERIC(18, 4),
+		--wForeignCapitalAmt		  NUMERIC(18, 4),	
+		--wMasterCasinoCreditAmt	  NUMERIC(18, 4),	
+		--wCashLoanAmt			  NUMERIC(18, 4),	
+		--wCreditAmtForeign		  NUMERIC(18, 4),	
+		--wCreditAmtYellow		  NUMERIC(18, 4),
+		--wPokerCreditAmt			  NUMERIC(18, 4),
+		--wCreditPresetAmt		  NUMERIC(18, 4),
+		--wFreezeAmt                NUMERIC(18,4),				
+		--wTTLFreezeAmt             NUMERIC(18,4),
+		--wURemark                  VARCHAR(20),
+		--wOverdueAmt				  NUMERIC(18, 4)	
+  --  );
+  --  SELECT *
+  --  FROM @sRtn AS sr;
+  --  RETURN;
+     
 
     DECLARE @sNow DATETIME2 = dbo.fnUTC8Now(),
             @sYearMth VARCHAR(6);
@@ -157,7 +161,11 @@ BEGIN
 		wCreditAmtForeign		  NUMERIC(18, 4),	
 		wCreditAmtYellow		  NUMERIC(18, 4),
 		wPokerCreditAmt			  NUMERIC(18, 4),
-		wCreditPresetAmt		  NUMERIC(18, 4)
+		wCreditPresetAmt		  NUMERIC(18, 4),
+		wFreezeAmt                NUMERIC(18,4),				
+		wTTLFreezeAmt             NUMERIC(18,4),
+		wURemark                  VARCHAR(20),
+		wOverdueAmt				  NUMERIC(18,4)	
     );
 	CREATE TABLE  #GetAgentSummaryCredit_UpLvl_V3_ResultData 
 	(
@@ -339,6 +347,10 @@ BEGIN
 		,wTTLIOUPenalty NUMERIC(18,4)				NOT NULL
 		,wTTLIOUPenalty_Y NUMERIC(18,4)				NOT NULL
 		,wTTLIOUPenalty_F NUMERIC(18,4)				NOT NULL
+
+	　　,wIOUPenalty_CH NUMERIC(18,4)
+	　　,wTTLIOUPenalty_CH NUMERIC(18,4)
+	　　,wIOUPenalty_CH_ExpiryDate DATE
 
 		,wDnLvlAgentCodeIn VARCHAR(14)
 
@@ -584,32 +596,56 @@ BEGIN
 		AND (tala.wAgentCodeIn=@pAgentCodeIn OR @pShowSubLevel='Y' ) 
 		AND (ectfd.wIOURefNo IS NULL  )
     )
-    SELECT IIF(d.wMType = 'IOU',
-               CASE d.wRollSource
+    SELECT 
+			--IIF(d.wMType = 'IOU',
+   --            CASE d.wRollSource
+   --                WHEN 'CAPITAL_M' THEN 'CAPITAL'
+   --                WHEN 'MTHINT_M' THEN 'MTHINT'
+   --                WHEN 'CIOU' THEN 'CIO'
+   --                WHEN 'IOU' THEN 'CIO'
+   --                WHEN '' THEN 'CIO'
+			--	   WHEN 'POKER' THEN 'P'
+   --                ELSE d.wRollSource
+   --            END,
+   --            d.wMType) AS wType,
+			(CASE WHEN ISNULL(wRollSource,'') = '' THEN 
+				(CASE 
+					WHEN wTranType = 'SO' THEN 'CAPITAL'
+					WHEN wTranType = 'IO' THEN 'IOU'
+					WHEN wTranType = 'CIO' THEN 'CIO'
+					WHEN wTranType = 'PO' THEN 'POKER'
+				END)
+			   WHEN wMType = 'IOU' THEN 
+				(CASE wRollSource
                    WHEN 'CAPITAL_M' THEN 'CAPITAL'
                    WHEN 'MTHINT_M' THEN 'MTHINT'
                    WHEN 'CIOU' THEN 'CIO'
                    WHEN 'IOU' THEN 'CIO'
                    WHEN '' THEN 'CIO'
 				   WHEN 'POKER' THEN 'P'
-                   ELSE d.wRollSource
-               END,
-               d.wMType) AS wType,
+                   ELSE wRollSource
+               END) ELSE wMType END) AS wType,
            MAX(d.wDayPassed) AS wMaxDayPassed
     INTO #sIOUDayPassed
     FROM cteIOUData AS d
     WHERE d.wDayPassed > 0
-    GROUP BY IIF(d.wMType = 'IOU',
-                 CASE d.wRollSource
-                     WHEN 'CAPITAL_M' THEN 'CAPITAL'
-                     WHEN 'MTHINT_M' THEN 'MTHINT'
-                     WHEN 'CIOU' THEN 'CIO'
-                     WHEN 'IOU' THEN 'CIO'
-                     WHEN '' THEN 'CIO'
-					 WHEN 'POKER' THEN 'P'
-                     ELSE d.wRollSource
-                 END,
-                 d.wMType);
+    GROUP BY (CASE WHEN ISNULL(wRollSource,'') = '' THEN 
+				(CASE 
+					WHEN wTranType = 'SO' THEN 'CAPITAL'
+					WHEN wTranType = 'IO' THEN 'IOU'
+					WHEN wTranType = 'CIO' THEN 'CIO'
+					WHEN wTranType = 'PO' THEN 'POKER'
+				END)
+			   WHEN wMType = 'IOU' THEN 
+				(CASE wRollSource
+                   WHEN 'CAPITAL_M' THEN 'CAPITAL'
+                   WHEN 'MTHINT_M' THEN 'MTHINT'
+                   WHEN 'CIOU' THEN 'CIO'
+                   WHEN 'IOU' THEN 'CIO'
+                   WHEN '' THEN 'CIO'
+				   WHEN 'POKER' THEN 'P'
+                   ELSE wRollSource
+               END) ELSE wMType END);
 
 
 				
@@ -680,7 +716,11 @@ BEGIN
 		wMaxDayPassed_P,
         wMaxDayPassed_Y,
         wMaxDayPassed_F,
-        wMaxDayPassed
+        wMaxDayPassed,
+		wFreezeAmt,              			
+		wTTLFreezeAmt,          
+		wURemark,
+		wOverdueAmt
     )
     SELECT 
 		   @pAgentCodeIn,
@@ -741,7 +781,13 @@ BEGIN
 		   ISNULL(sidp.wMaxDayPassed_P,0),
            ISNULL(sidp.wMaxDayPassed_Y,0),
            ISNULL(sidp.wMaxDayPassed_F,0),
-           ISNULL(sidp.wMaxDayPassed,0)
+           ISNULL(sidp.wMaxDayPassed,0),
+		   gasculvrd.wFreezeAmt,              			
+		   gasculvrd.wTTLIOUFreezeAmt,          
+		   gasculvrd.wURemark,
+		   gasculvrd.wRealOutstanding_CAP_OD + gasculvrd.wRealOutstanding_MTH_OD + gasculvrd.wRealOutstanding_MASTER_OD + gasculvrd.wRealOutstanding_CREDIT_OD
+		   + gasculvrd.wRealOutstanding_IOU_OD + gasculvrd.wRealOutstanding_CIO_OD + gasculvrd.wRealOutstanding_CH_OD + gasculvrd.wRealOutstanding_Y_OD
+		   + gasculvrd.wRealOutstanding_F_OD + gasculvrd.wRealOutstanding_POKER_OD
     FROM #GetAgentSummaryCredit_UpLvl_V3_ResultData AS gasculvrd,
          cteMaxDayPassed AS sidp;
 
@@ -811,8 +857,27 @@ BEGIN
 		--SELECT * FROM #sRtn
 
       ;WITH cteMAgentIOUWithType AS (
-	          SELECT wAgentCodeIn,wFreezeAmtHKD,wRefNo,wRollSource,wOverdue,wOutstandingHKD,IIF(wMType = 'IOU',
-                   CASE wRollSource
+	          SELECT wAgentCodeIn,wFreezeAmtHKD,wRefNo,wRollSource,wOverdue,wOutstandingHKD,
+			  --IIF(wMType = 'IOU',
+     --              CASE wRollSource
+     --              WHEN 'CAPITAL_M' THEN 'CAPITAL'
+     --              WHEN 'MTHINT_M' THEN 'MTHINT'
+     --              WHEN 'CIOU' THEN 'CIO'
+     --              WHEN 'IOU' THEN 'CIO'
+     --              WHEN '' THEN 'CIO'
+				 --  WHEN 'POKER' THEN 'P'
+     --              ELSE wRollSource
+     --          END,
+     --          wMType) AS wType,
+			   (CASE WHEN ISNULL(wRollSource,'') = '' THEN 
+				(CASE 
+					WHEN wTranType = 'SO' THEN 'CAPITAL'
+					WHEN wTranType = 'IO' THEN 'IOU'
+					WHEN wTranType = 'CIO' THEN 'CIO'
+					WHEN wTranType = 'PO' THEN 'POKER'
+				END)
+			   WHEN wMType = 'IOU' THEN 
+				(CASE wRollSource
                    WHEN 'CAPITAL_M' THEN 'CAPITAL'
                    WHEN 'MTHINT_M' THEN 'MTHINT'
                    WHEN 'CIOU' THEN 'CIO'
@@ -820,8 +885,7 @@ BEGIN
                    WHEN '' THEN 'CIO'
 				   WHEN 'POKER' THEN 'P'
                    ELSE wRollSource
-               END,
-               wMType) AS wType,
+               END) ELSE wMType END) AS wType,
 			   wRateType,
 			   wCurrCode,
 			   wFxRate,

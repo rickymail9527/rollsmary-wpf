@@ -514,6 +514,7 @@ GO
 							@sBPlayTranRefNo AS ReferNo,
 							'' AS CurrCode,
 							0 AS Amt,
+							'' AS ToAgentCodeIn,
 							'' AS SettleUUID,
 							@sUpdBy AS UpdBy,
 							@sNow AS UpdDT,

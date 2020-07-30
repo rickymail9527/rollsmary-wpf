@@ -46,6 +46,8 @@ BEGIN
 			[SysPage] [varchar] (50)  NOT NULL,
 			[UpdBy] [bigint] NOT NULL,
 			[UpdDT] [datetime2] NOT NULL,
+			UUID VARCHAR(30) NOT NULL,
+			DeptCode VARCHAR(20) NOT NULL,
 			RecordState VARCHAR(1)
 	)
 
@@ -94,13 +96,15 @@ BEGIN
 		    SysPage,
 		    UpdBy,
 		    UpdDT,
+			UUID,
+			DeptCode,
 		    RecordState
 		)	
         SELECT  RowNum = ROW_NUMBER() OVER ( ORDER BY RowID ),               
                 RowID,
                 RefTable,
                 RefRid,
-                PreferenceRID,
+                ISNULL(PreferenceRID,0),
                 PreferenceType,
                 IsLike,
                 IsOther,
@@ -111,6 +115,8 @@ BEGIN
                 SysPage,
                 UpdBy,
                 UpdDT,
+				UUID,
+				DeptCode,
                 RecordState
         FROM OPENJSON(@pJson) WITH (		
 			[RowID] [bigint]'$.RowID',
@@ -127,6 +133,8 @@ BEGIN
 			[SysPage] [varchar] (50)  '$.SysPage',
 			[UpdBy] [bigint] '$.UpdBy',
 			[UpdDT] [datetime2]'$.UpdDT',
+			UUID VARCHAR(30) '$.UUID',
+			DeptCode VARCHAR(20) '$.DeptCode',
 			RecordState VARCHAR(1)'$.RecordState'
 		)
 
@@ -142,11 +150,15 @@ BEGIN
 			WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #DataSet_SetPreferenceTran))
 			BEGIN
 				IF (SELECT RecordState FROM #DataSet_SetPreferenceTran WHERE RowNum = @sLoopStart) = 'I' BEGIN
-
+			
+				EXEC spa.GetRowID @pCompNo = @pMainCompNo,                    -- int
+				                  @pTableName = 'PreferenceTran',                -- varchar(50)
+				                  @pReturnRID = @sRowID OUTPUT -- bigint
+				
 
 					INSERT INTO dbo.PreferenceTran
 					(
-					  --  RowID,
+					    RowID,
 					    RefTable,
 					    RefRid,
 					    PreferenceRID,
@@ -159,10 +171,12 @@ BEGIN
 					    RecStatus,
 					    SysPage,
 					    UpdBy,
-					    UpdDT
+					    UpdDT,
+						UUID,
+						DeptCode
 					)
 				SELECT 
-                      -- RowID,
+                       @sRowID,
                        RefTable,
                        RefRid,
                        PreferenceRID,
@@ -175,7 +189,9 @@ BEGIN
                        ISNULL(RecStatus,'A') RecStatus,
                        SysPage,
                        UpdBy,
-                       UpdDT
+                       UpdDT,
+					   UUID,
+					   ISNULL(DeptCode,'') DeptCode
                         FROM #DataSet_SetPreferenceTran
 					   WHERE RowNum = @sLoopStart
 			
@@ -198,7 +214,7 @@ BEGIN
 
 				END
 				ELSE IF (SELECT RecordState FROM #DataSet_SetPreferenceTran where RowNum = @sLoopStart) = 'D' BEGIN
-					SET @pErrCode = 1;
+				--	SET @pErrCode = 1;
 
 						UPDATE 
 						ps

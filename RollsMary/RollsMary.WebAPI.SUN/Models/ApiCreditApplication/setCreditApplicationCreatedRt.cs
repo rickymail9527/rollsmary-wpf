@@ -3,11 +3,9 @@ using Newtonsoft.Json;
 using RollsMary.WebAPI.SUN.Validator.CreditApplication;
 using System;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
-{
+namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication {
     [Validator(typeof(SetCreditApplicationCreatedRtValidator))]
-    public class SetCreditApplicationCreatedRt
-    {
+    public class SetCreditApplicationCreatedRt {
         [JsonProperty("createdBy")]
         public long CreatedBy { get; set; }
         [JsonProperty("agentCodeIn")]

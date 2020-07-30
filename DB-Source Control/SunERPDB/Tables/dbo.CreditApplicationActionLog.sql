@@ -9,7 +9,6 @@ CREATE TABLE [dbo].[CreditApplicationActionLog]
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [CreditType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[EffectiveDate] [date] NOT NULL,
 [CreditExpiryDate] [date] NULL,
 [AppliedAmt] [numeric] (18, 4) NOT NULL,
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -25,8 +24,9 @@ CREATE TABLE [dbo].[CreditApplicationActionLog]
 [CageRemark] [nvarchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [CageBy] [bigint] NULL,
 [CageDt] [datetime2] NULL,
-[NoticeGrp] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+[NoticeGrp] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[EffectiveDate] [date] NULL
 )
 GO
-ALTER TABLE [dbo].[CreditApplicationActionLog] ADD CONSTRAINT [PK__CreditAp__FFEE7451C140E22E] PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[CreditApplicationActionLog] ADD CONSTRAINT [PK__CreditAp__FFEE74512F5966B3] PRIMARY KEY CLUSTERED  ([RowID])
 GO

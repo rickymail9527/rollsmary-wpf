@@ -269,7 +269,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool __IsDisplayImage_Right = false;
         public bool IsDisplayImageRight { get { return __IsDisplayImage_Right; } set { Set(() => IsDisplayImageRight, ref __IsDisplayImage_Right, value); } }
 
-        private int __customerDataIndex = 0;
+        private int __customerDataIndex = -1;
         public int CustomerDataIndex { get { return __customerDataIndex; } set { Set(() => CustomerDataIndex, ref __customerDataIndex, value); } }
 
 

@@ -472,8 +472,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
         #endregion
 
         public decimal wAmount_Ttl {
-            get { return wAmount + wAmount_Win + wAmountHKD_CashChip + wAmountHKD_Cheque + wAmountHKD_Commission + wAmountHKD_RemittanceTran; }
+            get { return wAmount + wAmount_Win + wAmount_CashChip + wAmount_Cheque + wAmount_Commission + wAmount_RemittanceTran; }
         }
+
+        public decimal wAmountHKD_Ttl { get { return wAmount_Ttl * wFxRate; } set { } }
         #endregion
 
         public ShortSearchPanelItemModel ToShortItem() {

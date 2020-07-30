@@ -40,6 +40,7 @@ BEGIN
 		@sCageCodeIn			VARCHAR(14),
 		@sTickType				VARCHAR(5),
 		@sAgentCodeIn			VARCHAR(14)
+
 	
 
 	DECLARE @vDataSet_SetPitRequest TABLE(
@@ -77,7 +78,7 @@ BEGIN
 		ShowType			VARCHAR(5),
 		RollTranNo			VARCHAR(14), 
 		RollType			VARCHAR(20),
-		ReferNo				VARCHAR(15), 
+		ReferNo				VARCHAR(30), 
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4),
 		ToAgentCodeIn		varchar(14),
@@ -127,13 +128,18 @@ BEGIN
 		ShowType			VARCHAR(5), 
 		RollTranNo			VARCHAR(14), 
 		RollType			VARCHAR(20),
-		ReferNo				VARCHAR(15), 
+		ReferNo				VARCHAR(30), 
 		CurrCode			VARCHAR(3), 
 		Amt					NUMERIC(18,4),
 		ToAgentCodeIn		varchar(14),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		RecordState			VARCHAR(1)
+	)
+
+	-- added on 22/07/2020
+	CREATE TABLE #sTempTransfer (
+		ToAgentCodeIn		VARCHAR(14)
 	)
 
 	CREATE TABLE #sPitTranRequestRID (
@@ -221,7 +227,7 @@ BEGIN
 		ShowType			= T.tmp.value('@ShowType',			'VARCHAR(5)'),
 		RollTranNo			= T.tmp.value('@RollTranNo',		'VARCHAR(14)'), 
 		RollType			= T.tmp.value('@RollType',			'VARCHAR(20)'), 
-		ReferNo				= T.tmp.value('@ReferNo',			'VARCHAR(15)'), 
+		ReferNo				= T.tmp.value('@ReferNo',			'VARCHAR(30)'), 
 		CurrCode			= T.tmp.value('@CurrCode',			'VARCHAR(3)'), 
 		Amt					= T.tmp.value('@Amt',				'NUMERIC(18,4)'),
 		ToAgentCodeIn		= T.tmp.value('@ToAgentCodeIn',		'VARCHAR(14)'),
@@ -234,11 +240,11 @@ BEGIN
 	SELECT TOP 1 @sAgentCodeIn = AgentCodeIn FROM @vDataSet_SetPitRequest
     
 	-- 加彩 / 入場的存卡分開新1條	
-	UPDATE vdsspr SET vdsspr.SeqNo = vdsspr.SeqNo + 1
-	FROM @vDataSet_SetPitRequest vdsspr
-	WHERE 
-		vdsspr.TranType IN ('CHECKIN', 'ADDCAPITAL')
-		AND vdsspr.RollType = 'CHIPI' -- updated on 28/11/2019
+	--UPDATE vdsspr SET vdsspr.SeqNo = vdsspr.SeqNo + 1
+	--FROM @vDataSet_SetPitRequest vdsspr
+	--WHERE 
+	--	vdsspr.TranType IN ('CHECKIN', 'ADDCAPITAL')
+	--	AND vdsspr.RollType = 'CHIPI' -- updated on 28/11/2019
 
 	
 	-- Set Data to Insert
@@ -431,6 +437,70 @@ BEGIN
 			RAISERROR(@pErrMsg, 11, 1);
 		END;
 
+		IF (SELECT COUNT(1) FROM #sPitRequestList WHERE SourceType = 'QRCODE' AND RecStatus = 'I' AND ISNULL(UpdBy,0) = 0) > 0
+		BEGIN
+			SET @pErrCode = 3;
+			SET @pErrMsg = N' 經手人不正確 請重新輸入 ';
+			RAISERROR(@pErrMsg, 11, 1);
+		END
+
+
+		-- checking
+		-- INSERT / 要update 既 dtl
+		INSERT INTO #sTempTransfer
+		(
+			ToAgentCodeIn
+		)
+		SELECT
+		vdsspr.ToAgentCodeIn
+		FROM @vDataSet_SetPitRequest AS vdsspr
+		WHERE
+        vdsspr.TranType = 'TRANSFER'
+
+		-- PitTranRequestDtl 本身冇UPDATE 既DATA
+		SELECT  TOP (1)
+		@sTicketNo = vdsspr.TicketNumber,
+		@sUUID = vdsspr.UUID
+		FROM @vDataSet_SetPitRequest AS vdsspr
+
+		INSERT INTO #sTempTransfer
+		(
+			ToAgentCodeIn
+		)
+		SELECT
+		ptrd.ToAgentCodeIn
+		FROM dbo.PitTranRequestDtl AS ptrd
+		INNER JOIN dbo.PitTranRequest AS spr
+			ON  spr.RowID = ptrd.PitTranRequestRID
+		LEFT JOIN @vDataSet_SetPitRequest AS vdsspr 
+			ON spr.RowID = vdsspr.RowID
+		WHERE 
+		spr.TranType = 'TRANSFER'
+		AND
+        spr.TicketNumber = @sTicketNo
+		AND 
+		spr.UUID = @sUUID
+		AND
+		ptrd.ToAgentCodeIn <> ''
+		AND
+		vdsspr.RowID IS NULL
+		
+
+
+		IF 
+		(
+			SELECT TOP (1)
+			ToAgentCodeIn
+			FROM #sTempTransfer AS stt
+			GROUP BY stt.ToAgentCodeIn 
+			HAVING COUNT(1) > 1 ) IS NOT NULL
+		BEGIN
+			SET @pErrCode = 4;
+			SET @pErrMsg = N'轉帳時，不可多次轉帳給同一個戶口';
+			RAISERROR(@pErrMsg, 11, 1);
+		END
+
+
 
         IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN
@@ -438,6 +508,7 @@ BEGIN
 
 			SELECT TOP 1 @sCompNo = sprl.CompNo, @sCageCodeIn = sprl.CageCodeIn, @sTickType = 'PTR_' + sprl.TickType FROM #sPitRequestList sprl
 			
+			SET @sUUID = ''
 			SET @sUUID = RollsMary.dbo.fnGetGuid(@pMainCompNo,'PIT')
 			SET @sTicketNo = ''
 			exec [spa].[GetAutoGenRefNo] @sCompNo, @sCageCodeIn, '', @sTickType, @sTicketNo output;
@@ -596,6 +667,9 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sPitTranRequestRID') IS NOT NULL 
 		DROP TABLE #sPitTranRequestRID
+
+	IF OBJECT_ID('tempdb..#sTempTransfer') IS NOT NULL 
+		DROP TABLE #sTempTransfer
 	
 END
 

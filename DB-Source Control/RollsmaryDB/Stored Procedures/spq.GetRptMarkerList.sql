@@ -10,6 +10,7 @@ CREATE PROCEDURE [spq].[GetRptMarkerList]
 	/*
 	   2020-05-12 OP#38394,HIDE前外團櫃數報表記錄
 	   2020-05-18 OP#38394,HIDE前外團櫃只是外線館的外線記錄,不是全部場館的,要加上外線團的判斷
+	   2020-06-01_15:35:23  OP#38394, OP#38832  原本INNER JOIN mSettlePeriod改爲LEFT JOIN因爲有一些Period不齊全,會拿不出來.
 		declare @sCompNoXML xml
 			set @sCompNoXML=convert(xml,N'<DataSet><Record wCompNo="10"/><Record wCompNo="10"/><Record wCompNo="62"/><Record wCompNo="18"/><Record wCompNo="61"/><Record wCompNo="70"/></DataSet>')
 			declare @sCageXML xml
@@ -22,7 +23,7 @@ CREATE PROCEDURE [spq].[GetRptMarkerList]
 			@pCageXML = @sCageXML,
 			@pRefNo = '', 
 			@pShowOverDueOnly = 'N', 
-			@pCutOffDate = '09/01/2012', 
+			@pCutOffDate = '09/07/2020', 
 			@pShowLineGrp = '', 
 			@pIncludeOthLineGrp = 'Y', 
 			@pLineGrp = '', 
@@ -55,38 +56,39 @@ BEGIN
 	SET NOCOUNT ON
 
 	--dbml
-	/*
-	DECLARE  @RtnResult TABLE  
-	(
-		wCName nvarchar(30),
-		wCompCName_TT NVARCHAR(100),
-		wCageCName NVARCHAR(30),
-		wCageCName_TT NVARCHAR(100),
-		wShareCode nvarchar(20),
-		wShareName nvarchar(30),
-		wAgentCode  nvarchar(20),
-		wAgentCode_Display nvarchar(40),
-		wAgentCName nvarchar(50),
-		wBorrower nvarchar(100),
-		wCurDateTime datetime2,
-		wRefNo varchar(15),
-		wOutstanding NUMERIC(18,4),
-		wParentAgent nvarchar(40),
-		wTranType varchar(5),
-		wTranTypeDesc nvarchar(50),
-		wRemark nvarchar(500),
-		wPassDays int,
-		wCreditDay int,
-		wOverDueDays int,
-		wCurrCode varchar(3) NULL,
-		wRollSource VARCHAR(15),
-		wFreezeAmt NUMERIC(18,4),
-		wRealCustName NVARCHAR(30)
-	)
 
-	SELECT * FROM @RtnResult
-	RETURN
-	--*/
+	--DECLARE  @RtnResult TABLE  
+	--(
+	--	wCName nvarchar(30),
+	--	wCompCName_TT NVARCHAR(100),
+	--	wCageCName NVARCHAR(30),
+	--	wCageCName_TT NVARCHAR(100),
+	--	wShareCode nvarchar(20),
+	--	wShareName nvarchar(30),
+	--	wAgentCode  nvarchar(20),
+	--	wAgentCode_Display nvarchar(40),
+	--	wAgentCName nvarchar(50),
+	--	wBorrower nvarchar(100),
+	--	wCurDateTime datetime2,
+	--	wRefNo varchar(15),
+	--	wOutstanding NUMERIC(18,4),
+	--	wParentAgent nvarchar(40),
+	--	wTranType varchar(5),
+	--	wTranTypeDesc nvarchar(50),
+	--	wRemark nvarchar(500),
+	--	wPassDays int,
+	--	wCreditDay int,
+	--	wOverDueDays int,
+	--	wCurrCode varchar(3) NULL,
+	--	wRollSource VARCHAR(15),
+	--	wFreezeAmt NUMERIC(18,4),
+	--	wRealCustName NVARCHAR(30),
+	--	wHoldYearMth VARCHAR(6)
+	--)
+
+	--SELECT * FROM @RtnResult
+	--RETURN
+
 
 
 	----- use for create complex type at wcf
@@ -176,7 +178,8 @@ BEGIN
 		wSort2 nvarchar(30),
 		wSort3 nvarchar(30),
 		wCurrCode varchar(3) NULL DEFAULT '',
-		wRealCustName NVARCHAR(30)
+		wRealCustName NVARCHAR(30),
+		wHoldYearMth VARCHAR(6)
 	);
 
 	--外線團
@@ -397,15 +400,15 @@ BEGIN
 	-- Normal Marker
 	;WITH cteAllIOUTran AS (
 		  SELECT wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmount, wTotSetAmt, wTranType, wRemark, wCheckOutDateTime, wCreditDay, 
-		  wCurrCode, wAgentCodeIn, wCustomerRid, wLastSettleDate, wIOUType, wStatus, wPeriodCodeIn FROM dbo.eIOUTran AS eit
+		  wCurrCode, wAgentCodeIn, wCustomerRid, wLastSettleDate, wIOUType, wStatus, wPeriodCodeIn, eit.wHoldYearMth FROM dbo.eIOUTran AS eit
 		  UNION ALL
 		  SELECT wCompNo, wCageCodeIn, wCurDateTime, wRefNo, wRollSource, wAmount, wTotSetAmt, wTranType, wRemark, wCheckOutDateTime, wCreditDay, 
-		  wCurrCode, wAgentCodeIn, wCustomerRid, wLastSettleDate, wIOUType, wStatus, wPeriodCodeIn FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
+		  wCurrCode, wAgentCodeIn, wCustomerRid, wLastSettleDate, wIOUType, wStatus, wPeriodCodeIn, vit.wHoldYearMth FROM arch.vwIOUTran AS vit WHERE @sUseArchIOUTran = 'Y'
      )
 	Insert into #MarkerList
 			( wCompNo, wCageCodeIn, wShareCode, wShareName, wAgentCode, wAgentCode_Display, wAgentCName, wBorrower,
 				wCurDateTime, wRefNo, wRollSource, wOutstanding, wParentAgent, wTranType, wTranTypeDesc, wRemark, wPassDays,
-				wCreditDay, wOverDueDays, wSort1, wSort2, wSort3, wCurrCode, wRealCustName  )		
+				wCreditDay, wOverDueDays, wSort1, wSort2, wSort3, wCurrCode, wRealCustName, wHoldYearMth  )		
     SELECT
         iou.wCompNo,
 		iou.wCageCodeIn,
@@ -433,7 +436,8 @@ BEGIN
 		(datediff(day, CONVERT(date, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime)), @pCutOffDate)) + 1-iou.wCreditDay as wOverDueDays ,
 		ag.wSort1, ag.wSort2, ag.wSort3,
 		iou.wCurrCode,
-		CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName
+		CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName,
+		iou.wHoldYearMth
     FROM
         cteAllIOUTran iou
         inner join #sTmpLevelList v on v.wAgentCodeIn=iou.wAgentCodeIn
@@ -445,7 +449,7 @@ BEGIN
 		INNER JOIN @sCompList c ON iou.wCompNo = c.wCompNo
 		INNER JOIN @sCageList ca ON iou.wCageCodeIn = ca.wCageCodeIn
 		LEFT JOIN	dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
-		INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+		LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 		OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND iou.wCompNo = mclg.wCompNo 
@@ -546,7 +550,7 @@ BEGIN
 			INNER JOIN @sCompList c ON iou.wCompNo = c.wCompNo
 			INNER JOIN @sCageList ca ON iou.wCageCodeIn = ca.wCageCodeIn
 			LEFT JOIN	dbo.eIOUNewCreditDayUpdateHistory eicduh ON iou.wRefNo = eicduh.wIOURefNo
-			INNER JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
+			LEFT JOIN [dbo].[mSettlePeriod] sp ON sp.wPeriodCodeIn = iou.wPeriodCodeIn
 			OUTER APPLY(SELECT TOP 1 RowID FROM #sCompanyLineGrp AS mclg --外線團
 							WHERE ag.wLineGrp = mclg.wLineGrp
 								AND iou.wCompNo = mclg.wCompNo 
@@ -621,7 +625,8 @@ BEGIN
 		m.wCurrCode,
 		m.wRollSource,
 		SUM(ISNULL(ectfd.wFreezeAmt,0) - ISNULL(ectfd.wSettleAmt,0)) AS wFreezeAmt,		
-		m.wRealCustName
+		m.wRealCustName,
+		ISNULL(m.wHoldYearMth, '') AS wHoldYearMth
 	from 
 		#MarkerList m
 	INNER JOIN dbo.mCompany mc
@@ -637,7 +642,7 @@ BEGIN
 	GROUP BY mc.wCName,
 		comp.wTitle,mc2.wCName,cage.wTitle,m.wShareCode,m.wShareName,m.wAgentCode,m.wAgentCode_Display,m.wAgentCName,
 		m.wBorrower,m.wCurDateTime,m.wRefNo ,m.wOutstanding ,m.wParentAgent,m.wTranType,m.wTranTypeDesc,m.wRemark,
-		m.wPassDays,m.wCreditDay,m.wOverDueDays,m.wCurrCode,m.wRollSource,m.wSort1, m.wSort2, m.wSort3, m.wRealCustName
+		m.wPassDays,m.wCreditDay,m.wOverDueDays,m.wCurrCode,m.wRollSource,m.wSort1, m.wSort2, m.wSort3, m.wRealCustName, m.wHoldYearMth
 	ORDER BY
 		m.wSort1, 
 		m.wSort2, 

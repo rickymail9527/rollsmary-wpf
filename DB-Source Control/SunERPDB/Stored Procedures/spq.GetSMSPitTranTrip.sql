@@ -42,102 +42,105 @@ BEGIN
     
     --PRINT dbo.fnUTC8Now();
 
-  --  DECLARE @sRtn TABLE
-  --  (
-  --      RowID                    BIGINT,
-  --      TripRid                  BIGINT,
-  --      TripTitle                NVARCHAR(30),
-  --      TripStartDateTime        DATETIME2(7),
-  --      TripEndDateTime          DATETIME2(7),
-  --      TripPlayType             NVARCHAR(10),
-  --      TripType                 VARCHAR(10),
-  --      TripRemark               NVARCHAR(200),
-  --      TripStatus               CHAR(1),
-  --      LastTripRid              BIGINT,
-  --      AgentCodeIn              VARCHAR(14),
-  --      AgentCode                NVARCHAR(20),
-  --      AgentCode_Display        NVARCHAR(30),
-  --      AgentName                NVARCHAR(50),
-  --      AgentNickName            NVARCHAR(40),
-  --      AgentWrittenLang         VARCHAR(50),
-  --      CustName                 NVARCHAR(50),
-  --      RollCount                INT,
-		--IsCageFirst              VARCHAR(1),
-  --      IsGrpFirst               VARCHAR(1),
-  --      Capital                  NUMERIC(18, 4),
-  --      CurrCode                 VARCHAR(3),
-  --      CustWinLoss              NUMERIC(18, 4),
-  --      CustWinLossHKD         NUMERIC(18, 4),
-  --      RecStatus                VARCHAR(1),
-  --      StartTime                DATETIME2(7),
-  --      EndTime                  DATETIME2(7),
-  --      RealStartTime            DATETIME2(7),
-  --      RealEndTime              DATETIME2(7),
-  --      ThisWinLoss              NUMERIC(18, 4),
-  --      WinLoss                  NUMERIC(18, 4),
-  --      Rolling                  NUMERIC(18, 4),
-  --      DaysAfterLastCheckIn     INT,
-  --      DaysAfterLastCheckInComp NVARCHAR(30),
-  --      DaysAfterLastCheckInDate DATETIME2(7),
-  --      PlayType                 VARCHAR(10),
-  --      DaysAfterAgentCreated    INT,
-  --      Country                  NVARCHAR(100),
-  --      Province                 NVARCHAR(20),
-  --      City                     NVARCHAR(20),
-  --      County                   NVARCHAR(20),
-  --      Street                   NVARCHAR(20),
-  --      CRMAgentIdentity         VARCHAR(20),
-  --      FinishAdviceComplaint    INT,
-  --      TotalAdviceComplaint     INT,
-  --      TotalRolling             NUMERIC(18, 4),
-  --      TotalWinLoss             NUMERIC(18, 4),
-  --      MaxRollingKey            NUMERIC(18, 4),
-		--LastTripStartDateTime	 DATETIME2,
-		--LastTripEndDateTime		 DATETIME2,
-  --      LastTripCapital          NUMERIC(18, 4),
-  --      LastTripWinLoss          NUMERIC(18, 4),
-  --      LastTripRolling          NUMERIC(22, 4),
-  --      GiftAmount               NUMERIC(18, 4),
-  --      LastGiftAmount           NUMERIC(18, 4),
-  --      AdviceComplaintType      VARCHAR(30),
-  --      AdviceComplaintRowID     BIGINT,
-  --      GiftRid                  BIGINT,
-  --      LastGiftRid              BIGINT,
-  --      ContactRemark            NVARCHAR(4000),
-  --      OnSiteRemark             NVARCHAR(4000),
-  --      CustRemark               NVARCHAR(500),
-  --      OnSiteContactDatetime    DATETIME2(7),
-  --      OnSiteUsrCName           NVARCHAR(30),
-  --      OnSiteUsrId              VARCHAR(15),
-  --      FollowContactDatetime    DATETIME2(7),
-  --      FollowUsrCName           NVARCHAR(30),
-  --      FollowUsrId              VARCHAR(15),
-  --      BPlayRefNo               VARCHAR(15),
-  --      BPlayAgentPortionStr     NVARCHAR(300),
-  --      ThisRolling              NUMERIC(18, 4),
-  --      OperateType              VARCHAR(5),
-  --      SuggestCompAmt           NUMERIC(18, 4),
-  --      InputType                VARCHAR(10),
-  --      CheckInSMS               CHAR(1),
-  --      CheckOutSMS              CHAR(1),
-  --      EditSMS                  CHAR(1),
-  --      AddCapitalSMS            CHAR(1),
-  --      PotentialSMS             CHAR(1),
-  --      FollowSMS                CHAR(1),
-  --      ThisCompNo               INT,
-  --      ThisCageCodeIn           VARCHAR(14),
-		--IsHighValued			 VARCHAR(1),
-		--IsStar					 VARCHAR(1),
-		--IsCredit				 VARCHAR(1),
-		--SourceType	             NVARCHAR(30),
-		--SourceLocation	         NVARCHAR(50),
-		--AccountType              VARCHAR(15),
-		--LevelType                NVARCHAR(15),
-		--CompNo					 INT,
-		--LineGrpCompCName		 NVARCHAR(40)
-  --  );
-  --  SELECT * FROM @sRtn sr;
-  --  RETURN;
+    DECLARE @sRtn TABLE
+    (
+        RowID                    BIGINT,
+        TripRid                  BIGINT,
+        TripTitle                NVARCHAR(30),
+        TripStartDateTime        DATETIME2(7),
+        TripEndDateTime          DATETIME2(7),
+        TripPlayType             NVARCHAR(10),
+        TripType                 VARCHAR(10),
+        TripRemark               NVARCHAR(200),
+        TripStatus               CHAR(1),
+        LastTripRid              BIGINT,
+        AgentCodeIn              VARCHAR(14),
+        AgentCode                NVARCHAR(20),
+        AgentCode_Display        NVARCHAR(30),
+        AgentName                NVARCHAR(50),
+        AgentNickName            NVARCHAR(40),
+        AgentWrittenLang         VARCHAR(50),
+        CustName                 NVARCHAR(50),
+        RollCount                INT,
+		IsCageFirst              VARCHAR(1),
+        IsGrpFirst               VARCHAR(1),
+        Capital                  NUMERIC(18, 4),
+        CurrCode                 VARCHAR(3),
+        CustWinLoss              NUMERIC(18, 4),
+        CustWinLossHKD         NUMERIC(18, 4),
+        RecStatus                VARCHAR(1),
+        StartTime                DATETIME2(7),
+        EndTime                  DATETIME2(7),
+        RealStartTime            DATETIME2(7),
+        RealEndTime              DATETIME2(7),
+        ThisWinLoss              NUMERIC(18, 4),
+        WinLoss                  NUMERIC(18, 4),
+        Rolling                  NUMERIC(18, 4),
+        DaysAfterLastCheckIn     INT,
+        DaysAfterLastCheckInComp NVARCHAR(30),
+        DaysAfterLastCheckInDate DATETIME2(7),
+        PlayType                 VARCHAR(10),
+        DaysAfterAgentCreated    INT,
+        Country                  NVARCHAR(100),
+        Province                 NVARCHAR(20),
+        City                     NVARCHAR(20),
+        County                   NVARCHAR(20),
+        Street                   NVARCHAR(20),
+        CRMAgentIdentity         VARCHAR(20),
+        FinishAdviceComplaint    INT,
+        TotalAdviceComplaint     INT,
+        TotalRolling             NUMERIC(18, 4),
+        TotalWinLoss             NUMERIC(18, 4),
+        MaxRollingKey            NUMERIC(18, 4),
+		LastTripStartDateTime	 DATETIME2,
+		LastTripEndDateTime		 DATETIME2,
+        LastTripCapital          NUMERIC(18, 4),
+        LastTripWinLoss          NUMERIC(18, 4),
+        LastTripRolling          NUMERIC(22, 4),
+        GiftAmount               NUMERIC(18, 4),
+        LastGiftAmount           NUMERIC(18, 4),
+        AdviceComplaintType      VARCHAR(30),
+        AdviceComplaintRowID     BIGINT,
+        GiftRid                  BIGINT,
+        LastGiftRid              BIGINT,
+        ContactRemark            NVARCHAR(4000),
+        OnSiteRemark             NVARCHAR(4000),
+        CustRemark               NVARCHAR(500),
+        OnSiteContactDatetime    DATETIME2(7),
+        OnSiteUsrCName           NVARCHAR(30),
+        OnSiteUsrId              VARCHAR(15),
+        FollowContactDatetime    DATETIME2(7),
+        FollowUsrCName           NVARCHAR(30),
+        FollowUsrId              VARCHAR(15),
+        BPlayRefNo               VARCHAR(15),
+        BPlayAgentPortionStr     NVARCHAR(300),
+        ThisRolling              NUMERIC(18, 4),
+        OperateType              VARCHAR(5),
+        SuggestCompAmt           NUMERIC(18, 4),
+        InputType                VARCHAR(10),
+        CheckInSMS               CHAR(1),
+        CheckOutSMS              CHAR(1),
+        EditSMS                  CHAR(1),
+        AddCapitalSMS            CHAR(1),
+        PotentialSMS             CHAR(1),
+        FollowSMS                CHAR(1),
+        ThisCompNo               INT,
+        ThisCageCodeIn           VARCHAR(14),
+		IsHighValued			 VARCHAR(1),
+		IsStar					 VARCHAR(1),
+		IsCredit				 VARCHAR(1),
+		SourceType	             NVARCHAR(30),
+		SourceLocation	         NVARCHAR(50),
+		AccountType              VARCHAR(15),
+		LevelType                NVARCHAR(15),
+		CompNo					 INT,
+		LineGrpCompCName		 NVARCHAR(40),
+		CustAgentType			 VARCHAR(15),
+		PitAuthType				 VARCHAR(10),
+		CustType				 VARCHAR(10)
+    );
+    --SELECT * FROM @sRtn sr;
+    --RETURN;
 
     DECLARE @sAgentCodeIn VARCHAR(14),
             @sAgentCode NVARCHAR(20),
@@ -243,33 +246,34 @@ BEGIN
     );
 
     -- For No Booking Trip
-    DECLARE @sTmpCustWinLossTran TABLE
-    (
-        RowID         BIGINT,
-        RollTranNo    VARCHAR(14),
-        CheckInDT     DATETIME2(7),
-        CheckOutDT    DATETIME2(7),
-        RecStatus     CHAR(1),
-        RollingAmt    NUMERIC(18, 4),
-        CompNo        INT,
-        OperateType   VARCHAR(5),
-        UpdBy         BIGINT,
-        CurrCode      VARCHAR(3),
-        PlayType      VARCHAR(10),
-        IsShareGame   CHAR(1),
-        IsTableUp     CHAR(1),
-        TableUpAmt    NUMERIC(18, 4),
-        AgentType     VARCHAR(15),
-        CustRemark    NVARCHAR(500),
-        ShowSMSRemark NVARCHAR(500),
-        SMSRemark     NVARCHAR(500),
-        CageCodeIn    VARCHAR(14),
-        CustomerRid   BIGINT,
-        PitDate       DATE,
-        EndTime       DATETIME2(7),
-        Winloss       NUMERIC(18, 4), 
-		RollTranSection INT
-    );
+	DECLARE @sTmpCustWinLossTran TABLE
+	(
+		RowID           BIGINT,
+		RollTranNo      VARCHAR(14),
+		CheckInDT       DATETIME2(7),
+		CheckOutDT      DATETIME2(7),
+		RecStatus       CHAR(1),
+		RollingAmt      NUMERIC(18, 4),
+		CompNo          INT,
+		OperateType     VARCHAR(5),
+		UpdBy           BIGINT,
+		CurrCode        VARCHAR(3),
+		PlayType        VARCHAR(10),
+		IsShareGame     CHAR(1),
+		IsTableUp       CHAR(1),
+		TableUpAmt      NUMERIC(18, 4),
+		AgentType       VARCHAR(15),
+		CustRemark      NVARCHAR(500),
+		ShowSMSRemark   NVARCHAR(500),
+		SMSRemark       NVARCHAR(500),
+		CageCodeIn      VARCHAR(14),
+		CustomerRid     BIGINT,
+		PitDate         DATE,
+		EndTime         DATETIME2(7),
+		Winloss         NUMERIC(18, 4),
+		RollTranSection INT,
+		PitAuthType     VARCHAR(10)
+	);
 
     DECLARE @sTmpPitTranCapital TABLE
     (
@@ -410,7 +414,8 @@ BEGIN
                    ecwlt.PitDate,
                    ecwlt.CheckOutDT                            AS EndTime,
                    ptr.WinLoss, 
-				   ecwlt.RollTranSection
+				   ecwlt.RollTranSection,
+				   ecwlt.PitAuthType
             FROM dbo.PitTran          AS ecwlt WITH (NOLOCK)
             LEFT JOIN ctePitTranRoll  AS ptr
                 ON ptr.PitTranRID = ecwlt.RowID
@@ -461,7 +466,8 @@ BEGIN
             PitDate,
             EndTime,
             Winloss, 
-			RollTranSection
+			RollTranSection,
+			PitAuthType
         )
         SELECT d.RowID,
                d.RollTranNo,
@@ -486,7 +492,8 @@ BEGIN
                d.PitDate,
                d.EndTime,
                d.WinLoss, 
-			   d.RollTranSection
+			   d.RollTranSection,
+			   d.PitAuthType
         FROM cteData AS d;
         --WHERE @sTripRid = 0
 
@@ -729,7 +736,8 @@ BEGIN
                     PitDate,
                     EndTime,
                     Winloss, 
-					RollTranSection
+					RollTranSection,
+					PitAuthType
                 )
                 SELECT ecwlt.RowID,
                        ecwlt.RollTranNo,
@@ -754,7 +762,8 @@ BEGIN
                        ecwlt.PitDate,
                        ecwlt.CheckOutDT,
                        ptr.WinLoss, 
-					   ecwlt.RollTranSection
+					   ecwlt.RollTranSection,
+					   ecwlt.PitAuthType
                 FROM dbo.PitTran          AS ecwlt
 				LEFT JOIN ctePitTranRoll  AS ptr
 					ON ptr.PitTranRID = ecwlt.RowID
@@ -922,149 +931,153 @@ BEGIN
     WHERE mai.wType IN ( 'HIGHLY_VALUED', 'STAR' )
           AND mai.wAgentCodeIn = @sAgentCodeIn;
 
-    -- Get CustWinLossTran
-    WITH ctePitTranRoll AS
-    (
-        SELECT ROW_NUMBER() OVER (PARTITION BY ptr.PitTranRID ORDER BY ptr.UUID DESC) AS RN,
-               ptr.PitTranRID,
-               ptr.Rolling,
-               ptr.WinLoss
-        FROM dbo.PitTranRoll AS ptr WITH (NOLOCK)
-        WHERE ptr.UUID <= @pUUID
-    ),
-         ctePitTranSeat AS
-    (
-        SELECT ROW_NUMBER() OVER (PARTITION BY pts.PitTranRID ORDER BY pts.UUID DESC) AS RN,
-               pts.IsTableUp,
-               pts.TableUpAmt,
-               pts.PitTranRID
-        FROM dbo.PitTranSeat AS pts WITH (NOLOCK)
-        WHERE pts.UUID <= @pUUID
-    ),
-         cteData AS
-    (
-        SELECT cwt.RowID,
-               cwt.RollTranNo,
-               cwt.CheckInDT,
-               cwt.CheckOutDT,
-               cwt.RecStatus,
-               ptr.Rolling                               AS RollingAmt,
-               cwt.CompNo,
-               cwt.OperateType,
-               cwt.UpdBy,
-               cwt.CurrCode,
-               cwt.PlayType,
-               IIF(cwt.AgentType = 'GAMBLERS', 'Y', 'N') AS IsShareGame,
-               pts.IsTableUp,
-               pts.TableUpAmt,
-               cwt.AgentType,
-               ptc.CustRemark,
-               'Y'                                       AS ShowSMSRemark,
-               cwt.SMSRemark,
-               cwt.CageCodeIn,
-               ISNULL(c.RowID, 0)                        AS CustomerRid,
-               cwt.PitDate,
-               cwt.CheckOutDT                            AS EndTime,
-               ptr.WinLoss,
-			   cwt.RollTranSection
-        FROM dbo.PitTran                  AS cwt
-        INNER JOIN Rollsmary.dbo.eTripDtl AS etd
-            ON etd.wTableName = 'PitTran'
-               AND etd.wTableRid = cwt.RowID
-        LEFT JOIN ctePitTranRoll          AS ptr
-            ON ptr.PitTranRID = cwt.RowID
-               AND ptr.RN = 1
-        LEFT JOIN ctePitTranSeat          AS pts
-            ON pts.PitTranRID = cwt.RowID
-               AND pts.RN = 1
-        LEFT JOIN dbo.PitTranCust         AS ptc WITH (NOLOCK)
-            ON (
-                   ptc.CustType IN ( 'CUST', 'WALKIN' )
-                   AND ptc.PitTranRID = cwt.RowID
-                   AND cwt.AgentType <> 'GAMBLERS'
-               )
-               OR
-               (
-                   ptc.PitTranRID = cwt.RowID
-                   AND cwt.AgentType = 'GAMBLERS'
-               )
-        LEFT JOIN dbo.Customer            AS c WITH (NOLOCK)
-            ON c.RowID = ptc.ReferRID
-        --INNER JOIN #sTmpTrip AS stt ON stt.RowID = etd.wTripRid
-        WHERE etd.wStatus = 'A'
-              AND etd.wTripRid = @sTripRid
+	-- Get CustWinLossTran
+	WITH ctePitTranRoll AS
+	(
+		SELECT ROW_NUMBER() OVER (PARTITION BY ptr.PitTranRID ORDER BY ptr.UUID DESC) AS RN,
+			   ptr.PitTranRID,
+			   ptr.Rolling,
+			   ptr.WinLoss
+		FROM dbo.PitTranRoll AS ptr WITH (NOLOCK)
+		WHERE ptr.UUID <= @pUUID
+	),
+		 ctePitTranSeat AS
+	(
+		SELECT ROW_NUMBER() OVER (PARTITION BY pts.PitTranRID ORDER BY pts.UUID DESC) AS RN,
+			   pts.IsTableUp,
+			   pts.TableUpAmt,
+			   pts.PitTranRID
+		FROM dbo.PitTranSeat AS pts WITH (NOLOCK)
+		WHERE pts.UUID <= @pUUID
+	),
+		 cteData AS
+	(
+		SELECT cwt.RowID,
+			   cwt.RollTranNo,
+			   cwt.CheckInDT,
+			   cwt.CheckOutDT,
+			   cwt.RecStatus,
+			   ptr.Rolling                               AS RollingAmt,
+			   cwt.CompNo,
+			   cwt.OperateType,
+			   cwt.UpdBy,
+			   cwt.CurrCode,
+			   cwt.PlayType,
+			   IIF(cwt.AgentType = 'GAMBLERS', 'Y', 'N') AS IsShareGame,
+			   pts.IsTableUp,
+			   pts.TableUpAmt,
+			   cwt.AgentType,
+			   ptc.CustRemark,
+			   'Y'                                       AS ShowSMSRemark,
+			   cwt.SMSRemark,
+			   cwt.CageCodeIn,
+			   ISNULL(c.RowID, 0)                        AS CustomerRid,
+			   cwt.PitDate,
+			   cwt.CheckOutDT                            AS EndTime,
+			   ptr.WinLoss,
+			   cwt.RollTranSection,
+			   cwt.PitAuthType
+		FROM dbo.PitTran                  AS cwt
+		INNER JOIN RollsMary.dbo.eTripDtl AS etd
+			ON etd.wTableName = 'PitTran'
+			   AND etd.wTableRid = cwt.RowID
+		LEFT JOIN ctePitTranRoll          AS ptr
+			ON ptr.PitTranRID = cwt.RowID
+			   AND ptr.RN = 1
+		LEFT JOIN ctePitTranSeat          AS pts
+			ON pts.PitTranRID = cwt.RowID
+			   AND pts.RN = 1
+		LEFT JOIN dbo.PitTranCust         AS ptc WITH (NOLOCK)
+			ON (
+				   ptc.CustType IN ( 'CUST', 'WALKIN' )
+				   AND ptc.PitTranRID = cwt.RowID
+				   AND cwt.AgentType <> 'GAMBLERS'
+			   )
+			   OR
+			   (
+				   ptc.PitTranRID = cwt.RowID
+				   AND cwt.AgentType = 'GAMBLERS'
+				   AND ptc.IsCust = 'Y'
+			   )
+		LEFT JOIN dbo.Customer            AS c WITH (NOLOCK)
+			ON c.RowID = ptc.ReferRID
+		--INNER JOIN #sTmpTrip AS stt ON stt.RowID = etd.wTripRid
+		WHERE etd.wStatus = 'A'
+			  AND etd.wTripRid = @sTripRid
 			  AND cwt.RecStatus <> 'D'
-        UNION
-        SELECT stcwlt.RowID,
-               stcwlt.RollTranNo,
-               stcwlt.CheckInDT,
-               stcwlt.CheckOutDT,
-               stcwlt.RecStatus,
-               stcwlt.RollingAmt,
-               stcwlt.CompNo,
-               stcwlt.OperateType,
-               stcwlt.UpdBy,
-               stcwlt.CurrCode,
-               stcwlt.PlayType,
-               stcwlt.IsShareGame,
-               stcwlt.IsTableUp,
-               stcwlt.TableUpAmt,
-               stcwlt.AgentType,
-               stcwlt.CustRemark,
-               stcwlt.ShowSMSRemark,
-               stcwlt.SMSRemark,
-               stcwlt.CageCodeIn,
-               stcwlt.CustomerRid,
-               stcwlt.PitDate,
-               stcwlt.EndTime,
-               stcwlt.Winloss, 
-			   stcwlt.RollTranSection
-        FROM @sTmpCustWinLossTran AS stcwlt
-        WHERE @sTripRid = 0
-    --SELECT cwt.*
-    --FROM dbo.eCustWinLossTran AS cwt WITH (NOLOCK)
-    --INNER JOIN @sTmpCustWinLossTran AS stcwlt ON stcwlt.RowID = cwt.RowID
-    --WHERE @sTripRid = 0
-    ),
-         cteTmpResult AS
-    (
-        SELECT ROW_NUMBER() OVER (PARTITION BY cwt.RowID ORDER BY cwt.EndTime DESC) AS RN,
-               cwt.RowID,
-               cwt.RollTranNo,
-               cwt.CheckInDT,
-               cwt.CheckOutDT,
-               cwt.RecStatus,
-               cwt.RollingAmt,
-               cwt.CompNo,
-               cwt.OperateType,
-               cwt.UpdBy,
-               cwt.CurrCode,
-               cwt.PlayType,
-               cwt.IsShareGame,
-               cwt.IsTableUp,
-               cwt.TableUpAmt,
-               cwt.AgentType,
-               cwt.CustRemark,
-               cwt.ShowSMSRemark,
-               cwt.SMSRemark,
-               cwt.CageCodeIn,
-               cwt.CustomerRid,
-               cwt.PitDate,
-               cwt.EndTime,
-               cwt.WinLoss, 
-			   cwt.WinLoss * sacl.wFxRate AS WinLossHKD,
-			   cwt.RollTranSection
-        FROM 
-			cteData AS cwt WITH (NOLOCK)
+		UNION
+		SELECT stcwlt.RowID,
+			   stcwlt.RollTranNo,
+			   stcwlt.CheckInDT,
+			   stcwlt.CheckOutDT,
+			   stcwlt.RecStatus,
+			   stcwlt.RollingAmt,
+			   stcwlt.CompNo,
+			   stcwlt.OperateType,
+			   stcwlt.UpdBy,
+			   stcwlt.CurrCode,
+			   stcwlt.PlayType,
+			   stcwlt.IsShareGame,
+			   stcwlt.IsTableUp,
+			   stcwlt.TableUpAmt,
+			   stcwlt.AgentType,
+			   stcwlt.CustRemark,
+			   stcwlt.ShowSMSRemark,
+			   stcwlt.SMSRemark,
+			   stcwlt.CageCodeIn,
+			   stcwlt.CustomerRid,
+			   stcwlt.PitDate,
+			   stcwlt.EndTime,
+			   stcwlt.Winloss,
+			   stcwlt.RollTranSection,
+			   stcwlt.PitAuthType
+		FROM @sTmpCustWinLossTran AS stcwlt
+		WHERE @sTripRid = 0
+	--SELECT cwt.*
+	--FROM dbo.eCustWinLossTran AS cwt WITH (NOLOCK)
+	--INNER JOIN @sTmpCustWinLossTran AS stcwlt ON stcwlt.RowID = cwt.RowID
+	--WHERE @sTripRid = 0
+	),
+		 cteTmpResult AS
+	(
+		SELECT ROW_NUMBER() OVER (PARTITION BY cwt.RowID ORDER BY cwt.EndTime DESC) AS RN,
+			   cwt.RowID,
+			   cwt.RollTranNo,
+			   cwt.CheckInDT,
+			   cwt.CheckOutDT,
+			   cwt.RecStatus,
+			   cwt.RollingAmt,
+			   cwt.CompNo,
+			   cwt.OperateType,
+			   cwt.UpdBy,
+			   cwt.CurrCode,
+			   cwt.PlayType,
+			   cwt.IsShareGame,
+			   cwt.IsTableUp,
+			   cwt.TableUpAmt,
+			   cwt.AgentType,
+			   cwt.CustRemark,
+			   cwt.ShowSMSRemark,
+			   cwt.SMSRemark,
+			   cwt.CageCodeIn,
+			   cwt.CustomerRid,
+			   cwt.PitDate,
+			   cwt.EndTime,
+			   cwt.WinLoss,
+			   cwt.WinLoss * sacl.wFxRate                                           AS WinLossHKD,
+			   cwt.RollTranSection,
+			   cwt.PitAuthType
+		FROM cteData            AS cwt WITH (NOLOCK)
 		LEFT JOIN @sAllCurrList AS sacl
 			ON sacl.wCurrCode = IIF(ISNULL(cwt.CurrCode, '') = '', 'HKD', cwt.CurrCode)
-    )
-    SELECT ctr.* INTO #sCustWinLossTran
-    FROM cteTmpResult                  AS ctr
-    INNER JOIN Rollsmary.dbo.eRollTran AS ert
-        ON ert.wTranNo = ctr.RollTranNo
-    WHERE ctr.RN = 1
-          AND ISNULL(ert.wTelbSessionID, '') = '';
+	)
+	SELECT ctr.*
+	INTO #sCustWinLossTran
+	FROM cteTmpResult                  AS ctr
+	INNER JOIN RollsMary.dbo.eRollTran AS ert
+		ON ert.wTranNo = ctr.RollTranNo
+	WHERE ctr.RN = 1
+		  AND ISNULL(ert.wTelbSessionID, '') = '';
 
     --SELECT * FROM #sCustWinLossTran AS scwlt;
 
@@ -1954,97 +1967,106 @@ BEGIN
             ON pts.UUID <= @pUUID
                AND cwt.RowID = pts.PitTranRID
     )
-    SELECT cwt.RowID                                                                                                  AS RowID,
-           @slTripRid                                                                                                  AS TripRid,
-           @sTripTitle                                                                                                AS TripTitle,
-           @sTripStartDateTime                                                                                        AS TripStartDateTime, /*(CASE WHEN ISNULL(@sTripPlayType, '') <> '' THEN @sTripStartDateTime ELSE cwt.wRealStartTime END)*/
-           (CASE WHEN ISNULL(@sTripPlayType, '') <> '' THEN @sTripEndDateTime ELSE @sNow END)                         AS TripEndDateTime,
-           IIF(@sTripPlayType = 'BOOKING', N'預約', @sTripPlayType)                                                     AS TripPlayType,
-           @sTripType                                                                                                 AS TripType,
-           @sTripRemark                                                                                               AS TripRemark,
-           @sTripStatus                                                                                               AS TripStatus,
-           ISNULL(@sLastTripRid, 0)                                                                                   AS LastTripRid,
-           @sAgentCodeIn                                                                                              AS AgentCodeIn,
-           @sAgentCode                                                                                                AS AgentCode,
-           @sAgentCode_Display                                                                                        AS AgentCode_Display,
-           @sAgentName                                                                                                AS AgentName,
-           ISNULL(@sAgentNickName, '')                                                                                AS AgentNickName,
-           @sAgentWrittenLang                                                                                         AS AgentWrittenLang,
-           IIF(cwt.AgentType = 'GAMBLERS', ma.wCName, ISNULL(c.CustName, ptc.CustName))                               AS CustName,
-           @sRollCount                                                                                                AS RollCount,
-		   @sIsCageFirst																							  AS IsCageFirst,
-           @sIsGrpFirst                                                                                               AS IsGrpFirst,
-           ISNULL(@sCapital, 0)                                                                                       AS Capital,
-           cwt.CurrCode                                                                                               AS CurrCode,
-           cwt.WinLoss                                                                                                AS CustWinLoss,
-           cwt.WinLossHKD																							  AS CustWinLossHKD,
-           CAST(cwt.RecStatus AS VARCHAR(1))                                                                          AS RecStatus,
-           cwt.CheckInDT                                                                                              AS StartTime,
-           ISNULL(cwt.EndTime, @sNow)                                                                                 AS EndTime,
-           cwt.CheckInDT                                                                                              AS RealStartTime,
-           cwt.CheckOutDT                                                                                             AS RealEndTime,
-           ISNULL(@sThisWinLoss, 0)                                                                                   AS ThisWinLoss,
-           ISNULL(@sWinLoss, 0)                                                                                       AS WinLoss,
-           ISNULL(@sRolling, 0)                                                                                       AS Rolling,
-           ISNULL(@sDaysAfterLastCheckIn, 0)                                                                          AS DaysAfterLastCheckIn,
-           ISNULL(@sDaysAfterLastCheckInComp, '')                                                                     AS DaysAfterLastCheckInComp,
-           @sDaysAfterLastCheckInDate                                                                                 AS DaysAfterLastCheckInDate,
-           cwt.PlayType                                                                                               AS PlayType,
-           @sDaysAfterAgentCreated                                                                                    AS DaysAfterAgentCreated,
-           ISNULL(@sCountry, '')                                                                                      AS Country,
-           ISNULL(@sProvince, '')                                                                                     AS Province,
-           ISNULL(@sCity, '')                                                                                         AS City,
-           ISNULL(@sCounty, '')                                                                                       AS County,
-           ISNULL(@sStreet, '')                                                                                       AS Street,
-           @sAgentIdentity                                                                                            AS CRMAgentIdentity,
-           @sFinishAdviceComplaint                                                                                    AS FinishAdviceComplaint,
-           @sTotalAdviceComplaint                                                                                     AS TotalAdviceComplaint,
-           @sTotalRolling                                                                                             AS TotalRolling,
-           @sTotalWinLoss                                                                                             AS TotalWinLoss,
-           @sMaxRollingKey                                                                                            AS MaxRollingKey,
-		   @sStartDateTime																							  AS LastTripStartDateTime,
-		   @sEndDateTime																							  AS LastTripEndDateTime,
-           @sLastTripCapital                                                                                          AS LastTripCapital,
-           @sLastTripWinLoss                                                                                          AS LastTripWinLoss,
-           @sLastTripRolling                                                                                          AS LastTripRolling,
-           ISNULL(@sGiftAmount, 0)                                                                                    AS GiftAmount,
-           ISNULL(@sLastGiftAmount, 0)                                                                                AS LastGiftAmount,
-           ISNULL(@sAdviceComplaintType, '')                                                                          AS AdviceComplaintType,
-           ISNULL(@sAdviceComplaintRowID, 0)                                                                          AS AdviceComplaintRowID,
-           ISNULL(@sGiftRid, 0)                                                                                       AS GiftRid,
-           ISNULL(@sLastGiftRid, 0)                                                                                   AS LastGiftRid,
-           ISNULL(@sContactRemark, '')                                                                                AS ContactRemark,
-           ISNULL(@sOnSiteRemark, '')                                                                                 AS OnSiteRemark,
-           cwt.CustRemark                                                                                             AS CustRemark,
-           @sOnSiteContactDatetime                                                                                    AS OnSiteContactDatetime,
-           @sOnSiteUsrCName                                                                                           AS OnSiteUsrCName,
-           @sOnSiteUsrId                                                                                              AS OnSiteUsrId,
-           @sFollowContactDatetime                                                                                    AS FollowContactDatetime,
-           @sFollowUsrCName                                                                                           AS FollowUsrCName,
-           @sFollowUsrId                                                                                              AS FollowUsrId,
-           @sBPlayRefNo                                                                                               AS BPlayRefNo,
-           @sAgentPortionStr                                                                                          AS BPlayAgentPortionStr,
-           ISNULL(@sThisRolling, 0)                                                                                   AS ThisRolling,
-           IIF(ISNULL(cwt.OperateType, '') = '', IIF(ISNULL(ert.wRefNoOperate, '') <> '', 'OP', ''), cwt.OperateType) AS OperateType,
-           @pThisMthCompAmount                                                                                        AS SuggestCompAmt,
-           pts.InputType                                                                                              AS InputType,
-           pts.CheckInSMS                                                                                             AS CheckInSMS,
-           pts.CheckOutSMS                                                                                            AS CheckOutSMS,
-           pts.EditSMS                                                                                                AS EditSMS,
-           pts.AddCapitalSMS                                                                                          AS AddCapitalSMS,
-           pts.PotentialSMS                                                                                           AS PotentialSMS,
-           pts.FollowSMS                                                                                              AS FollowSMS,
-           @sThisCompNo                                                                                               AS ThisCompNo,
-           @sThisCageCodeIn                                                                                           AS ThisCageCodeIn,
-           @sIsHighValued                                                                                             AS IsHighValued,
-           @sIsStar                                                                                                   AS IsStar,
-           @sIsCredit                                                                                                 AS IsCredit,
-		   ISNULL(@sSourceType, '')																				      AS SourceType,
-		   ISNULL(@sSourceLocation, '')																				  AS SourceLocation,
+	SELECT cwt.RowID                                                                                                  AS RowID,
+		   @slTripRid                                                                                                 AS TripRid,
+		   @sTripTitle                                                                                                AS TripTitle,
+		   @sTripStartDateTime                                                                                        AS TripStartDateTime, /*(CASE WHEN ISNULL(@sTripPlayType, '') <> '' THEN @sTripStartDateTime ELSE cwt.wRealStartTime END)*/
+		   (CASE
+				WHEN ISNULL(@sTripPlayType, '') <> '' THEN
+					@sTripEndDateTime
+				ELSE
+					@sNow
+			END
+		   )                                                                                                          AS TripEndDateTime,
+		   IIF(@sTripPlayType = 'BOOKING', N'預約', @sTripPlayType)                                                     AS TripPlayType,
+		   @sTripType                                                                                                 AS TripType,
+		   @sTripRemark                                                                                               AS TripRemark,
+		   @sTripStatus                                                                                               AS TripStatus,
+		   ISNULL(@sLastTripRid, 0)                                                                                   AS LastTripRid,
+		   @sAgentCodeIn                                                                                              AS AgentCodeIn,
+		   @sAgentCode                                                                                                AS AgentCode,
+		   @sAgentCode_Display                                                                                        AS AgentCode_Display,
+		   @sAgentName                                                                                                AS AgentName,
+		   ISNULL(@sAgentNickName, '')                                                                                AS AgentNickName,
+		   @sAgentWrittenLang                                                                                         AS AgentWrittenLang,
+		   IIF(cwt.AgentType = 'GAMBLERS', ma.wCName, ISNULL(c.CustName, ptc.CustName))                               AS CustName,
+		   @sRollCount                                                                                                AS RollCount,
+		   @sIsCageFirst                                                                                              AS IsCageFirst,
+		   @sIsGrpFirst                                                                                               AS IsGrpFirst,
+		   ISNULL(@sCapital, 0)                                                                                       AS Capital,
+		   cwt.CurrCode                                                                                               AS CurrCode,
+		   cwt.WinLoss                                                                                                AS CustWinLoss,
+		   cwt.WinLossHKD                                                                                             AS CustWinLossHKD,
+		   CAST(cwt.RecStatus AS VARCHAR(1))                                                                          AS RecStatus,
+		   cwt.CheckInDT                                                                                              AS StartTime,
+		   ISNULL(cwt.EndTime, @sNow)                                                                                 AS EndTime,
+		   cwt.CheckInDT                                                                                              AS RealStartTime,
+		   cwt.CheckOutDT                                                                                             AS RealEndTime,
+		   ISNULL(@sThisWinLoss, 0)                                                                                   AS ThisWinLoss,
+		   ISNULL(@sWinLoss, 0)                                                                                       AS WinLoss,
+		   ISNULL(@sRolling, 0)                                                                                       AS Rolling,
+		   ISNULL(@sDaysAfterLastCheckIn, 0)                                                                          AS DaysAfterLastCheckIn,
+		   ISNULL(@sDaysAfterLastCheckInComp, '')                                                                     AS DaysAfterLastCheckInComp,
+		   @sDaysAfterLastCheckInDate                                                                                 AS DaysAfterLastCheckInDate,
+		   cwt.PlayType                                                                                               AS PlayType,
+		   @sDaysAfterAgentCreated                                                                                    AS DaysAfterAgentCreated,
+		   ISNULL(@sCountry, '')                                                                                      AS Country,
+		   ISNULL(@sProvince, '')                                                                                     AS Province,
+		   ISNULL(@sCity, '')                                                                                         AS City,
+		   ISNULL(@sCounty, '')                                                                                       AS County,
+		   ISNULL(@sStreet, '')                                                                                       AS Street,
+		   @sAgentIdentity                                                                                            AS CRMAgentIdentity,
+		   @sFinishAdviceComplaint                                                                                    AS FinishAdviceComplaint,
+		   @sTotalAdviceComplaint                                                                                     AS TotalAdviceComplaint,
+		   @sTotalRolling                                                                                             AS TotalRolling,
+		   @sTotalWinLoss                                                                                             AS TotalWinLoss,
+		   @sMaxRollingKey                                                                                            AS MaxRollingKey,
+		   @sStartDateTime                                                                                            AS LastTripStartDateTime,
+		   @sEndDateTime                                                                                              AS LastTripEndDateTime,
+		   @sLastTripCapital                                                                                          AS LastTripCapital,
+		   @sLastTripWinLoss                                                                                          AS LastTripWinLoss,
+		   @sLastTripRolling                                                                                          AS LastTripRolling,
+		   ISNULL(@sGiftAmount, 0)                                                                                    AS GiftAmount,
+		   ISNULL(@sLastGiftAmount, 0)                                                                                AS LastGiftAmount,
+		   ISNULL(@sAdviceComplaintType, '')                                                                          AS AdviceComplaintType,
+		   ISNULL(@sAdviceComplaintRowID, 0)                                                                          AS AdviceComplaintRowID,
+		   ISNULL(@sGiftRid, 0)                                                                                       AS GiftRid,
+		   ISNULL(@sLastGiftRid, 0)                                                                                   AS LastGiftRid,
+		   ISNULL(@sContactRemark, '')                                                                                AS ContactRemark,
+		   ISNULL(@sOnSiteRemark, '')                                                                                 AS OnSiteRemark,
+		   cwt.CustRemark                                                                                             AS CustRemark,
+		   @sOnSiteContactDatetime                                                                                    AS OnSiteContactDatetime,
+		   @sOnSiteUsrCName                                                                                           AS OnSiteUsrCName,
+		   @sOnSiteUsrId                                                                                              AS OnSiteUsrId,
+		   @sFollowContactDatetime                                                                                    AS FollowContactDatetime,
+		   @sFollowUsrCName                                                                                           AS FollowUsrCName,
+		   @sFollowUsrId                                                                                              AS FollowUsrId,
+		   @sBPlayRefNo                                                                                               AS BPlayRefNo,
+		   @sAgentPortionStr                                                                                          AS BPlayAgentPortionStr,
+		   ISNULL(@sThisRolling, 0)                                                                                   AS ThisRolling,
+		   IIF(ISNULL(cwt.OperateType, '') = '', IIF(ISNULL(ert.wRefNoOperate, '') <> '', 'OP', ''), cwt.OperateType) AS OperateType,
+		   @pThisMthCompAmount                                                                                        AS SuggestCompAmt,
+		   pts.InputType                                                                                              AS InputType,
+		   pts.CheckInSMS                                                                                             AS CheckInSMS,
+		   pts.CheckOutSMS                                                                                            AS CheckOutSMS,
+		   pts.EditSMS                                                                                                AS EditSMS,
+		   pts.AddCapitalSMS                                                                                          AS AddCapitalSMS,
+		   pts.PotentialSMS                                                                                           AS PotentialSMS,
+		   pts.FollowSMS                                                                                              AS FollowSMS,
+		   @sThisCompNo                                                                                               AS ThisCompNo,
+		   @sThisCageCodeIn                                                                                           AS ThisCageCodeIn,
+		   @sIsHighValued                                                                                             AS IsHighValued,
+		   @sIsStar                                                                                                   AS IsStar,
+		   @sIsCredit                                                                                                 AS IsCredit,
+		   ISNULL(@sSourceType, '')                                                                                   AS SourceType,
+		   ISNULL(@sSourceLocation, '')                                                                               AS SourceLocation,
 		   @sAccountType                                                                                              AS AccountType,
 		   @sLevelType                                                                                                AS LevelType,
 		   cwt.CompNo,
-		   mclg.wLineGrpCompCName																					  AS LineGrpCompCName
+		   mclg.wLineGrpCompCName                                                                                     AS LineGrpCompCName,
+		   cwt.AgentType                                                                                              AS CustAgentType,
+		   cwt.PitAuthType                                                                                            AS PitAuthType,
+		   ptc.CustType																								  AS CustType
     FROM #sCustWinLossTran            AS cwt
     INNER JOIN ctePitTranSMS          AS pts
         ON pts.RowID = cwt.RowID
@@ -2061,6 +2083,7 @@ BEGIN
            (
                ptc.PitTranRID = cwt.RowID
                AND cwt.AgentType = 'GAMBLERS'
+			   AND ptc.IsCust = 'Y'
            )
     LEFT JOIN dbo.Customer            AS c WITH (NOLOCK)
         ON c.RowID = ptc.ReferRID

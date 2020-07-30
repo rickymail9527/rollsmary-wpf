@@ -5,7 +5,7 @@ CREATE TABLE [dbo].[PitTranRequestDtl]
 [ShowType] [varchar] (max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_ShowType] DEFAULT (''),
 [RollTranNo] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [RollType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_RollType] DEFAULT (''),
-[ReferNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_ReferNo] DEFAULT (''),
+[ReferNo] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_ReferNo] DEFAULT (''),
 [CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [Amt] [numeric] (18, 4) NOT NULL,
 [SettleUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PitTranRequestDtl_SettleUUID] DEFAULT (''),
@@ -87,4 +87,11 @@ GO
 ALTER TABLE [dbo].[PitTranRequestDtl] ADD CONSTRAINT [PK_PitTranRequestDtl] PRIMARY KEY CLUSTERED  ([RowID])
 GO
 CREATE NONCLUSTERED INDEX [PitTranRequestDtl_idx01] ON [dbo].[PitTranRequestDtl] ([PitTranRequestRID])
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'IOU  -  出M
+HOLD  - 取暫存
+CASH  -  現金
+CHIPB  -  存卡', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRequestDtl', 'COLUMN', N'RollType'
+GO
+EXEC sp_addextendedproperty N'MS_Description', N'A - A數 / B - B數', 'SCHEMA', N'dbo', 'TABLE', N'PitTranRequestDtl', 'COLUMN', N'ShowType'
 GO

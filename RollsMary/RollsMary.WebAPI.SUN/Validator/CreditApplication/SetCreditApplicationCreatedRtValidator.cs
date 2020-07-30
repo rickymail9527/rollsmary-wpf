@@ -21,13 +21,11 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
             RuleFor(r => r).Must(CheckEffectiveDateNotGreaterThanExpiryDate).WithMessage("Effective Date cannot be greater than Expiry Date.");
         }
 
-        private bool CheckStringValueValid(string pValue)
-        {
+        private bool CheckStringValueValid(string pValue) {
             return !string.IsNullOrWhiteSpace(pValue);
         }
 
-        private bool CheckCreditExpiryDate(SetCreditApplicationCreatedRt r)
-        {
+        private bool CheckCreditExpiryDate(SetCreditApplicationCreatedRt r) {
             return (r.CreditType == CreditApplicationCreditType.LONG_TERM && r.CreditExpiryDate == null) || (r.CreditType != CreditApplicationCreditType.LONG_TERM && r.CreditExpiryDate != null);
         }
 

@@ -7,7 +7,7 @@ CREATE PROCEDURE [spq].[GetPitTranLabelList] (
 	/*
 	版面：MARY agent label 身份級別
 
-	EXEC [spq].[GetPitTranLabelList] 10, '1000000001', '', 'Z'
+	EXEC [spq].[GetPitTranLabelList] 10, '1000000001', '', ''
 
 
 	*/
@@ -20,12 +20,17 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 
-
+	--DECLARE
+	--@pCompNo			INT = 10,
+	--@pCageCodeIn		VARCHAR(14) = '1000000001',
+	--@pPitDate			DATE = '',
+	--@pLineGrp			nvarchar(10) = ''
 	DECLARE
 	@sCompNo			INT = @pCompNo,
 	@sCageCodeIn		VARCHAR(14) = @pCageCodeIn,
 	@sPitDate			DATE = @pPitDate,
-	@sLineGrp			nvarchar(10) = @pLineGrp
+	@sLineGrp			nvarchar(10) = @pLineGrp,
+	@sAgentJson			NVARCHAR(MAX)
 
 	/*
 	DECLARE @sResult TABLE (
@@ -49,12 +54,17 @@ BEGIN
 		TableRID			BIGINT		
 	)
 
-	--CREATE TABLE #sAgentRollLst (
-	--	AgentCodeIn			VARCHAR(14),
-	--	RollTranNo			VARCHAR(14),
-	--	RollTranStatus		CHAR(1)
-	--)
-	--CREATE CLUSTERED INDEX idx_sAgentRollLst ON #sAgentRollLst(AgentCodeIn)
+	CREATE TABLE #sAgentLabelSnapshotRtnList (	
+		AgentCodeIn  VARCHAR(14),
+		LabelCode	 varchar(30),
+		LabelTitle   nvarchar(100),
+		BackgroundColor	VARCHAR(10),
+		FontColor		VARCHAR(10),
+		DeptCode	 varchar(30),
+		LineGrp		 nvarchar(10),
+		LabelType	 varchar(50),
+		Lang		 varchar(5)
+	)
 
 	DECLARE @sPitTranList TABLE (
 		PitTranRID			BIGINT,
@@ -232,7 +242,7 @@ BEGIN
 		AgentCodeIn,
 		TableRID
 	)
-	SELECT 
+	SELECT DISTINCT
 		sarl.wAgentCodeIn,
 		0 AS TableRID
 	FROM cteRollTran sarl
@@ -242,91 +252,52 @@ BEGIN
 	WHERE 
 		sptl.PitTranRID IS NULL
 
-	
-	SET @sXML = (
-		SELECT 
-			DISTINCT sr.AgentCodeIn	 
-		FROM #sDataList sr
-		LEFT JOIN @sFollowList sfl
-			ON sfl.TableRID = sr.TableRID
-		 for xml raw('Record'),root('DataSet'))  
+	SET @sAgentJson = (
+					SELECT DISTINCT 
+						AgentCodeIn AS AgentCodeIn						
+					FROM #sDataList
+					FOR JSON AUTO, INCLUDE_NULL_VALUES
+					);
 
-		 
-	INSERT INTO #sGetAgentLabel
+	INSERT INTO #sAgentLabelSnapshotRtnList
 	(
 	    AgentCodeIn,
 	    LabelCode,
-	    LabelName,
-	    TagColor,
-	    FontColor
+	    LabelTitle,
+	    BackgroundColor,
+	    FontColor,
+	    DeptCode,
+	    LineGrp,
+	    LabelType,
+		Lang
 	)
-	EXEC spq.GetAgentLabel @pXML = @sXML -- xml
 
-	
+		EXEC spq.GetAgentLabelSnapshotList @pJson = @sAgentJson,     -- nvarchar(max)
+									        @pLabelType = 'PIT', -- varchar(50)
+									        @pDeptCode = '',  -- varchar(30)
+									        @pLineGrp = N'',  -- nvarchar(10)
+									        @pLang = '',       -- varchar(5)
+											@pCompNo = @sCompNo
+					   
+	SELECT DISTINCT
+		salsrl.AgentCodeIn,
+		salsrl.LabelCode,
+		salsrl.LabelTitle AS LabelName,
+		salsrl.BackgroundColor AS TagColor,
+		salsrl.FontColor 
+	FROM #sAgentLabelSnapshotRtnList AS salsrl
 
-
-	-- prepare xml for spq.GetPitAgentLabel
-	SET @sPitAgentLabelXML = (
-		SELECT 
-			DISTINCT sr.AgentCodeIn	 
-		FROM #sDataList sr
-		LEFT JOIN @sFollowList sfl
-			ON sfl.TableRID = sr.TableRID
-		LEFT JOIN #sGetAgentLabel snafl
-		ON snafl.AgentCodeIn = sr.AgentCodeIn AND snafl.LabelCode = 'NEWAGENT'
-		--WHERE
-		--	(@sIsShiftCut = 'N' OR 
-		--	(@sIsShiftCut = 'Y' AND sfl.TableRID IS NOT NULL))
-			AND snafl.AgentCodeIn IS NULL -- this means only agents with no NEWAGENT label is selected
-		for xml raw('Record'),root('DataSet'))  
-		
-
-	INSERT INTO #sGetPitAgentLabel
-	(
-	    AgentCodeIn,
-	    LabelCode,
-	    LabelName,
-	    TagColor,
-	    FontColor
-	)
-	EXEC spq.GetPitAgentLabel @pXML = @sPitAgentLabelXML , @pCompNo = @sCompNo , @pCageCodeIn = @sCageCodeIn
-
-
-
-
-	SELECT
-		AgentCodeIn,
-		LabelCode,
-		LabelName,
-		TagColor,
-		FontColor 
-	FROM
-	#sGetPitAgentLabel
-	UNION ALL
-	SELECT
-		AgentCodeIn,
-		LabelCode,
-		LabelName,
-		TagColor,
-		FontColor 
-	FROM
-	#sGetAgentLabel
 
 
 
 	IF OBJECT_ID('tempdb..#sDataList') IS NOT NULL 
 		DROP TABLE #sDataList
-
 	IF OBJECT_ID('tempdb..#sGetAgentLabel') IS NOT NULL 
 		DROP TABLE #sGetAgentLabel
 	IF OBJECT_ID('tempdb..#sGetPitAgentLabel') IS NOT NULL 
 		DROP TABLE #sGetPitAgentLabel
+	IF OBJECT_ID('tempdb..#sAgentLabelSnapshotRtnList') IS NOT NULL 
+		DROP TABLE #sAgentLabelSnapshotRtnList
 
 END
-
-
-
-
-
-
 GO
