@@ -500,6 +500,13 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID);
 			return ((ISingleResult<BTM_GetCheckExpenseResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.BTM_GetAgentCardLimit")]
+		public ISingleResult<BTM_GetAgentCardLimitResult> BTM_GetAgentCardLimit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<BTM_GetAgentCardLimitResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class WriteApiLogResult
@@ -13623,6 +13630,32 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 				if ((this._wQueryStr != value))
 				{
 					this._wQueryStr = value;
+				}
+			}
+		}
+	}
+	
+	public partial class BTM_GetAgentCardLimitResult
+	{
+		
+		private System.Nullable<decimal> _wAgentCardLimitAmt;
+		
+		public BTM_GetAgentCardLimitResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCardLimitAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAgentCardLimitAmt
+		{
+			get
+			{
+				return this._wAgentCardLimitAmt;
+			}
+			set
+			{
+				if ((this._wAgentCardLimitAmt != value))
+				{
+					this._wAgentCardLimitAmt = value;
 				}
 			}
 		}
