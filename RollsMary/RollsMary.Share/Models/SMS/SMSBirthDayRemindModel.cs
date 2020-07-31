@@ -1,15 +1,31 @@
-﻿using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using System;
-using System.Collections.Generic;
+﻿using System;
 
 namespace RollsMary.Share.Models.SMS {
     /// <summary>
     /// OP#16177 生日訊息
     /// </summary>
     public class SMSBirthDayRemindModel {
-        public string wAgentCName { get; set; }
-        public string wAgentNickName { get; set; }
+
+
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
+
+        private string __wAgentNickName;
+        public string wAgentNickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentNickName);
+            }
+            set {
+                __wAgentNickName = value;
+            }
+        }
         public DateTime wBirthDate { get; set; }
         public string wGroupNo { get; set; }
         public string wAgentCode_Old { get; set; }

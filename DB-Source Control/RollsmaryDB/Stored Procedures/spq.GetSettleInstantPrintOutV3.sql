@@ -733,7 +733,23 @@ BEGIN
 		from 
 			cteAllSettleTranInstantDtlSum c with (nolock)
 		where
-			c.wSettleTranNo=@pSettleTranNo and (c.wTranType ='RPT' OR (c.wTranType = 'PT' AND c.wItemCode in ('ExpRemainDedByComm','PointTransfer')))
+			c.wSettleTranNo=@pSettleTranNo 
+			AND (c.wTranType ='RPT' 
+				OR (c.wTranType = 'PT' 
+					AND c.wItemCode 
+					IN (
+					'ExpRemainDedByComm',
+					'BFExpDeductByDrink',
+					'BFExpDeductByExp',
+					'ExpDeductByDrink',
+					'ExpDedByBFShareDrink',
+					'ExpDedByCurDrink',
+					'CardBFExpByFree',
+					'CardBFExpByBFDrink',
+					'CardExpDeductByFree',
+					'CardExpDedByBFDrink',
+					'CardExpDedByCurDrink'
+					)))
 		
 		update s set 
 			s.wAgentCode=h.wAgentCode,

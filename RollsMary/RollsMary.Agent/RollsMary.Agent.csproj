@@ -149,11 +149,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Design\DesignDataService.cs" />
+    <Compile Include="Helper\DownloadHandler.cs" />
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
+    <Compile Include="Helper\SerializeStatic.cs" />
     <Compile Include="Model\GetBlackListImportDtlResult.cs" />
     <Compile Include="Model\GetBlackListListResult.cs" />
     <Compile Include="Model\AgentUpdateInfoViewModel.cs" />
+    <Compile Include="Model\GroupContactModel.cs" />
     <Compile Include="Model\PopupAgentDtlLogModel.cs" />
     <Compile Include="Model\UcTelInputModel.cs" />
     <Compile Include="Model\AgentAuthAccessModel.cs" />
@@ -238,6 +241,7 @@
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardBookingViewModel.cs" />
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardViewModel.cs" />
     <Compile Include="ViewModel\AgentIdentityLstViewModel.cs" />
+    <Compile Include="ViewModel\CustomerManagementCefViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentAccountTypeConfirmPreviewViewModel.cs" />
@@ -331,6 +335,9 @@
     </Compile>
     <Compile Include="View\AgentSummary_DICJView.xaml.cs">
       <DependentUpon>AgentSummary_DICJView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustomerManagementCefView.xaml.cs">
+      <DependentUpon>CustomerManagementCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupAgentAccountTypeConfirmPreviewView.xaml.cs">
       <DependentUpon>PopupAgentAccountTypeConfirmPreviewView.xaml</DependentUpon>
@@ -566,6 +573,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\AgentSummary_DICJView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CustomerManagementCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1275,9 +1286,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListImportLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListImportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListInfoByMatchKeyV2Rp.datasource">

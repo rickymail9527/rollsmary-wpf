@@ -1,8 +1,5 @@
-﻿using RollsMary.Share.Global.Constants;
-using RollsMary.WebAPI.SUN.DomainService.Agent;
-using RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc;
+﻿using RollsMary.WebAPI.SUN.DomainService.Agent;
 using RollsMary.WebAPI.SUN.Models.ApiAgent;
-using RollsMary.WebAPI.SUN.Models.ApiGeneral;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 using System;
 using System.Threading.Tasks;
@@ -10,11 +7,9 @@ using System.Web.Http;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiAgentController : ApiSUNControllerBase {
-        private readonly IAgentService _agentService;
-        private readonly IDocumentService _documentService;
-        public ApiAgentController(IAgentService pAgentService, IDocumentService pDocumentService) {
+        private IAgentService _agentService;
+        public ApiAgentController(IAgentService pAgentService) {
             _agentService = pAgentService;
-            _documentService = pDocumentService;
         }
 
         #region 1.0 Get
@@ -59,48 +54,24 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             };
             return Json(Execute(rp, logic));
         }
-        [HttpPost]
-        public IHttpActionResult GetAgentOtherContactsList([FromBody]GetAgentOtherContactsListRt pAgentOtherContactsRt) {
-            var checkResult = CheckRequestValid();
-            if (checkResult != null)
-                return checkResult;
-            Func<SUNCRMApiResponseBase, GetAgentOtherContactsListRp> logic = pRp => {
-                return _agentService.RetrieveAgentOtherContactsList(pAgentOtherContactsRt.AgentCodeIn);
-            };
-            return Json(Execute(null, logic));
-        }
         #endregion
         #region 1.1 Set
         [HttpPost]
-        public async Task<IHttpActionResult> SetDocuments(SetAgentDocumentsRt pUploadDocumentsRt) {
+        public async Task<IHttpActionResult> SetDocuments(SetDocumentsRt uploadDocumentsRt) {
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;
-            foreach (var doc in pUploadDocumentsRt.FileInfoList) {
-                doc.RefTable = ConstantString.AGENT_TABLE_NAME;
-                doc.RefRID = pUploadDocumentsRt.AgentRowID;
-            }
             SetAgentDocumentsRp rp = new SetAgentDocumentsRp();
-            Func<SUNCRMApiResponseBase, Task<SetAgentDocumentsRp>> logic = async pRp => await SetDocumentsAsync(_documentService, ConstantString.DOCUMENT_CAT_AGENTMD, pUploadDocumentsRt, pRp);
+            Func<SUNCRMApiResponseBase, Task<SetAgentDocumentsRp>> logic = async pRp => await SetDocumentsAsync(uploadDocumentsRt, pRp);
             return Json(await ExecuteAsync(rp, logic));
         }
-        [HttpPost]
-        public IHttpActionResult SetAgentOtherContacts(SetAgentOtherContactsListRt pAgentOtherContactsRt) {
-            var checkResult = CheckRequestValid();
-            if (checkResult != null)
-                return checkResult;
-            Func<SUNCRMApiResponseBase, SetAgentOtherContactsRp> logic = pRp => {
-                var result = _agentService.SetAgentOtherContacts(pAgentOtherContactsRt.AgentCodeIn, pAgentOtherContactsRt.AgentOtherContactsList, pAgentOtherContactsRt.UpdBy);
-                if (result == null) {
-                    return new SetAgentOtherContactsRp() {
-                        wCode = ERR_CODE_NO_RECORD_UPDATE,
-                        wMessage = "No record to be updated since all records don't have valid country codes."
-                    };
-                } else {
-                    return result;
-                }
-            };
-            return Json(Execute(null, logic));
+        private async Task<SetAgentDocumentsRp> SetDocumentsAsync(SetDocumentsRt uploadDocumentsRt, SUNCRMApiResponseBase pRp) {
+            return await _agentService.ManageDocuments(uploadDocumentsRt.AgentRowID, uploadDocumentsRt.FileInfoList, uploadDocumentsRt.UpdBy)
+                                            .ContinueWith(r => {
+                                                SetAgentDocumentsRp response = (SetAgentDocumentsRp)pRp;
+                                                response.DocumentResult = r.Result;
+                                                return response;
+                                            });
         }
         #endregion
     }

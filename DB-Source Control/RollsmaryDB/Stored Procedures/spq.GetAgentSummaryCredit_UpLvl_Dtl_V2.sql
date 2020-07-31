@@ -59,6 +59,7 @@ BEGIN
 	--	,wHoldIOUOutstanding NUMERIC(18,4)
 	--  ,wHoldIOUAmountDiff NUMERIC(18,4)
 	--	,wHoldIOUOutstandingDiff NUMERIC(18,4)
+	--	,wHoldYearMth VARCHAR(6)
 	--)
 
 	--SELECT * FROM @ResultData
@@ -142,10 +143,10 @@ BEGIN
 	--Cal 凍柴
 
 	;WITH cteAllIOUTran AS (
-		  SELECT RowID, wGuid, wMaxIOUHoldAmt, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wRefNo, wStatus 
+		  SELECT RowID, wGuid, wMaxIOUHoldAmt, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wRefNo, wStatus, eit.wHoldYearMth 
 		  FROM dbo.eIOUTran AS eit WITH ( NOLOCK )
 		  UNION ALL
-		  SELECT RowID, wGuid, wMaxIOUHoldAmt, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wRefNo, wStatus  
+		  SELECT RowID, wGuid, wMaxIOUHoldAmt, wAmount, wTotSetAmt, wAgentCodeIn, wTranType, wRefNo, wStatus, vit.wHoldYearMth  
 		  FROM arch.vwIOUTran AS vit WITH ( NOLOCK )
 	),
 	cteMaxIOUHold_u AS (
@@ -478,10 +479,10 @@ BEGIN
 	,iou.wRollSource
 
 	;WITH cteAllIOUTran AS (
-		  SELECT RowID, wCurDateTime, wCheckOutDateTime, wRemark, wSysRemark, wRefNo, wCustomerRid, wUpdBy 
+		  SELECT RowID, wCurDateTime, wCheckOutDateTime, wRemark, wSysRemark, wRefNo, wCustomerRid, wUpdBy, eit.wHoldYearMth
 		  FROM dbo.eIOUTran AS eit WITH ( NOLOCK )
 		  UNION ALL
-		  SELECT RowID, wCurDateTime, wCheckOutDateTime, wRemark, wSysRemark, wRefNo, wCustomerRid, wUpdBy  
+		  SELECT RowID, wCurDateTime, wCheckOutDateTime, wRemark, wSysRemark, wRefNo, wCustomerRid, wUpdBy, vit.wHoldYearMth  
 		  FROM arch.vwIOUTran AS vit WITH ( NOLOCK )
 	)
 	SELECT
@@ -534,7 +535,8 @@ BEGIN
 							   WHEN @pMode = 'N_L' THEN agiou.wOutStanding_N_loan
 						  END - agiou.wHoldIOUOutstanding )
 		END ) AS wHoldIOUOutstandingDiff,
-		CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName
+		CASE WHEN eicduh.wIsUpdate = 'Y' THEN eicduh.wCustomerCName ELSE '' END AS wRealCustName,
+		ISNULL(iou.wHoldYearMth, '') AS wHoldYearMth
 	FROM
 		#tmpAgentIOU agiou
 		INNER JOIN dbo.mAgent ag

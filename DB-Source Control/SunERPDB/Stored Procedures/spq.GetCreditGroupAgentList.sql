@@ -55,7 +55,7 @@ BEGIN
 	ISNULL(cga.AgentCodeIn, ''),
 	ISNULL(ma.wCName, '') AS AgentCName,
 	'',
-	mu.wCName AS UpdByCName,
+	ISNULL(mu.wCName,'') AS UpdByCName,
 	cga.CrtTimestamp,
 	ISNULL(cga.RowID, 0),
 	ISNULL(ma.wAgentCode_Display, '')

@@ -235,6 +235,8 @@ BEGIN
 		FROM  dbo.PitTranCapital  ptc 
 		WHERE ptc.RecType='Capital'
 		AND ptc.RecStatus = 'A'
+		AND 
+		(@pRowID IS NULL OR ptc.PitTranRID = @pRowID)
 		GROUP BY ptc.PitTranRID
 	),
 	ctePitTranLevelAmt AS (
@@ -242,6 +244,8 @@ BEGIN
 		FROM  dbo.PitTranCapital  ptc 
 		WHERE ptc.RecType='Leave'
 		AND ptc.RecStatus = 'A'
+		AND 
+		(@pRowID IS NULL OR ptc.PitTranRID = @pRowID)
 		GROUP BY ptc.PitTranRID
 	),
 	ctePitTranSummary AS (
@@ -250,7 +254,10 @@ BEGIN
 		LEFT JOIN  dbo.PitTranRoll ptr ON ptr.PitTranRID = pt.RowID AND ptr.RecStatus = 'A' AND ptr.IsShiftSum = 'N'
 		LEFT JOIN  ctePitTranCapitalAmt ptc  ON ptc.PitTranRID = pt.RowID
 		LEFT JOIN  ctePitTranLevelAmt ptl ON ptl.PitTranRID = pt.RowID
-		WHERE pt.RecStatus <> 'D'
+		WHERE 
+		pt.RecStatus <> 'D'
+		AND 
+		(@pRowID IS NULL OR pt.RowID = @pRowID)
 	),
 	cteAllCustWinLossTran AS (		
 		
@@ -268,8 +275,11 @@ BEGIN
 		left JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID  AND ptc.CustType = 'CUST' 		
 		LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID=ct.RowID  AND ptc.CustType IN ('OWNER','AUTH','BOSS')
 		LEFT JOIN RollsMary.dbo.mCustomer mcust ON ptc.ReferRID = mcust.RowID
-		INNER JOIN dbo.PitTranSMS ptsms ON ptsy.RowID=pt.RowID AND ptsms.RecStatus='A'
-		WHERE pt.RecStatus <> 'D'
+		INNER JOIN dbo.PitTranSMS ptsms ON ptsms.PitTranRID = pt.RowID AND ptsms.RecStatus='A'
+		WHERE 
+		pt.RecStatus <> 'D'
+		AND 
+		(@pRowID IS NULL OR pt.RowID = @pRowID)
 	/*	UNION ALL
 		SELECT RowID, wCompNo, wCageCodeIn, wRollTranNo, wDate, wcteAllCustWinLossDtlCapitalAmt, wCapitalRemark, wLeaveRemark, wLikeRemark,
 		wCustRemark, wStartTime, wEndTime, wWinLoss, wFxRate, wTableCodeIn, wRealEndTime, wRealStartTime, wCurrCode,
@@ -301,6 +311,23 @@ BEGIN
 		UNION ALL
 		SELECT vrtdbp.wTranNo, vrtdbp.wBPlayTranDtlRID FROM  RollsMary.arch.vwRollTranDtlBPlay AS vrtdbp
 	),
+	cteAllCustomerID AS (
+		
+		SELECT 
+		ROW_NUMBER()  OVER (PARTITION BY ci.CustomerRID ORDER BY ci.RowID) AS RowNum, 
+		ci.CustomerRID,
+		ci.IDType,
+		ci.IDNo
+		FROM cteWinLossTran cwlt
+		INNER JOIN dbo.Customer mc 
+			ON  cwlt.wCustomerRid = mc.RowID AND cwlt.CustType = 'CUST'
+		INNER JOIN dbo.CustomerID ci
+			ON ci.CustomerRID = mc.RowID
+		WHERE 
+			ci.RecStatus = 'A'
+			AND 
+			( @pRowID IS NULL OR cwlt.RowID = @pRowID)
+	),
 	cteData
 	AS (
 		SELECT cwt.RowID,
@@ -311,8 +338,8 @@ BEGIN
 			cwt.wRollTranNo,
 			cwt.wDate,
 			ISNULL(cwt.CustName, N'') AS wCustName,
-			cid.IDNo AS wIDNo,
-			cid.IDType AS wIDType,
+			caci.IDNo AS wIDNo,
+			caci.IDType AS wIDType,
 			 'N' AS wIsCertification,
 			cwt.wCapitalAmt,
 			cwt.wCapitalRemark,
@@ -415,8 +442,8 @@ BEGIN
 			ON u.RowID = cwt.wUpdBy
 		LEFT OUTER JOIN  RollsMary.dbo.mCompany AS c WITH (NOLOCK)
 			ON c.wCompNo = cwt.wCompNo
-		LEFT JOIN dbo.Customer mc ON  cwt.wCustomerRid = mc.RowID AND cwt.CustType = 'CUST'
-		LEFT OUTER JOIN dbo.CustomerID cid ON cid.CustomerRID=mc.RowID
+		LEFT JOIN cteAllCustomerID caci
+			ON caci.CustomerRID = cwt.wCustomerRid AND caci.RowNum = 1
 		LEFT OUTER JOIN  RollsMary.dbo.mTable AS d WITH (NOLOCK)
 			ON d.wTableCodeIn = cwt.wTableCodeIn
 		LEFT OUTER JOIN cteAgentBal AS ab

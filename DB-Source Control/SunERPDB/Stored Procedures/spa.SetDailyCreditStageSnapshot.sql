@@ -12,6 +12,7 @@ BEGIN
 
 	/*
 		OP#38563, 信貸系統狀態分類
+		OP#39295, 信貸系統狀態分類優化 (分有方案(玩家/代理/股東)過期(30/60/100)天)
 		狀態分類/追蹤: 要符合100% 
 		*** 現金借貸 獨立的
 
@@ -23,6 +24,17 @@ BEGIN
 		6. 沒有方案：不屬第5點且方案管理內無方案 (睇2邊)
 		7. 分期付款：方案管理內有方案且有回款期數及每期回款金額 (睇2邊)
 		8. 一般過期有方案：方案管理內有方案 (睇2邊)
+			8.1 有方案 股東過期100天
+			8.2 有方案 股東過期60天
+			8.3 有方案 股東過期30天
+			
+			8.4 有方案 代理過期100天
+			8.5 有方案 代理過期60天
+			8.6 有方案 代理過期30天
+			
+			8.7 有方案 玩家過期100天
+			8.8 有方案 玩家過期60天
+			8.9 有方案 玩家過期30天
 
 		現金借貸：戶口存在個人借貸單 (睇戶口, 信貸先有)
 		CREDITCONTROL/CASHLOAN
@@ -66,7 +78,8 @@ BEGIN
 		RefNo			VARCHAR(15),
 		DayPassed		INT,
 		LastSettleDate	DATETIME2(7),
-		MType			VARCHAR(5)
+		MType			VARCHAR(5),
+		AgentType		VARCHAR(20)
 	)
 
 	CREATE TABLE #sAgentList (
@@ -140,21 +153,44 @@ BEGIN
 	    RefNo,
 	    DayPassed,
 	    LastSettleDate,
-	    MType
+	    MType,
+		AgentType
 	)
 	SELECT 
 		cti.wAgentCodeIn,
 		cti.wRefNo,
         MAX(cti.wDayPassed),
 		MAX(ctr.wLastSettleDate),
-        cti.wMType 
+        cti.wMType,
+		ma.wAgentType
 	FROM cteTmpIOU cti
+	INNER JOIN RollsMary.dbo.mAgent ma
+		ON ma.wAgentCodeIn = cti.wAgentCodeIn
 	LEFT JOIN cteTmpReturnDate ctr
 		ON ctr.wAgentCodeIn = cti.wAgentCodeIn
 	GROUP BY 
 		cti.wAgentCodeIn,
 		cti.wRefNo,
-        cti.wMType
+        cti.wMType,
+		ma.wAgentType
+
+	-- update返股東
+	;WITH cteShareAgent AS (
+		SELECT 
+			sail.AgentCodeIn,
+			'SHARE' AS AgentType
+		FROM #sAgentIOUList sail
+		INNER JOIN Rollsmary.dbo.mAgentBal mab
+			ON sail.AgentCodeIn = mab.wAgentCodeIn
+		WHERE 
+			(mab.wCapitalAmt + mab.wForeignCapitalAmt) > 0
+	)
+	UPDATE sail
+	SET sail.AgentType = csa.AgentType
+	FROM #sAgentIOUList sail
+	INNER JOIN cteShareAgent csa
+		ON csa.AgentCodeIn = sail.AgentCodeIn
+
 
 
 	INSERT INTO #sAgentList
@@ -184,6 +220,7 @@ BEGIN
 	    RecType,
 	    StageCode
 	)
+	-- 1. 壞賬：黑名單標籤 (睇戶口)
 	SELECT 
 		sal.AgentCodeIn,
 		'',
@@ -231,6 +268,7 @@ BEGIN
 	    RecType,
 	    StageCode
 	)
+	-- 2. 訴訟：訴訟情況+開始訴訟日期 (睇2邊)
 	SELECT 
 		stcsl.AgentCodeIn,
 		stcsl.RefNo,
@@ -247,6 +285,7 @@ BEGIN
 	    RecType,
 	    StageCode
 	)
+	-- 3. 資產借貸：資產情況+資產處置日期+資產處置戶口標籤  (同時) (睇信貸only)
 	SELECT 
 		DISTINCT
 		sal.AgentCodeIn,
@@ -257,6 +296,9 @@ BEGIN
 	INNER JOIN dbo.CreditControlContact ccc
 		ON ccc.AgentCodeIn = sal.AgentCodeIn
 		AND ccc.RecStatus = 'A'
+	INNER JOIN dbo.CreditControlContactLabel cccl
+		ON ccc.RowID = cccl.ContactRID
+		AND cccl.LabelCode = 'ASSETDISPOSALACC'
 	INNER JOIN dbo.CreditControlContactDtl cccd
 		ON cccd.ContactRID = ccc.RowID
 		AND cccd.RecType = 'ASSET'
@@ -310,6 +352,7 @@ BEGIN
 	    RecType,
 	    StageCode
 	)
+	-- 4. 連續60天冇回款：戶口欠M最長天期60天或以上+戶口60天以上無現碼回M (睇2邊)
 	SELECT 
 		crl.AgentCodeIn,
 		crl.RefNo,
@@ -435,6 +478,7 @@ BEGIN
 	    RecType,
 	    StageCode
 	)
+	-- 5. 老闆約見不達標：戶口對上通報群組屬老闆約見後方案不達標群且不屬以上情況戶口 (睇信貸only)
 	SELECT 
 		cal.AgentCodeIn,
 		'',
@@ -451,6 +495,7 @@ BEGIN
 	    RecType,
 	    StageCode
 	)
+	-- 6. 沒有方案：不屬第5點且方案管理內無方案 (睇2邊)
 	SELECT 
 		scl.AgentCodeIn,
 		scl.RefNo,
@@ -472,6 +517,7 @@ BEGIN
 	    RecType,
 	    StageCode
 	)
+	-- 7. 分期付款：方案管理內有方案且有回款期數及每期回款金額 (睇2邊)
 	SELECT 
 		scl.AgentCodeIn,
 		scl.RefNo,
@@ -486,6 +532,35 @@ BEGIN
 		AND scsl.AgentCodeIn IS NULL
 
 	-- 一般過期有方案
+	-- 信貸
+	;WITH cteAgentType AS (
+		SELECT 
+			sail.AgentCodeIn,
+			'' AS RefNo,
+			MAX(sail.DayPassed) AS DayPassed,        
+			sail.AgentType 
+		FROM #sAgentIOUList sail
+		WHERE 
+			sail.MType = 'IOU'
+		GROUP BY 
+			sail.AgentCodeIn,
+			sail.AgentType
+
+		UNION ALL
+
+		SELECT 
+			sail.AgentCodeIn,
+			sail.RefNo,
+			MAX(sail.DayPassed) AS DayPassed,        
+			sail.AgentType 
+		FROM #sAgentIOUList sail
+		WHERE 
+			sail.MType = 'CH'
+		GROUP BY 
+			sail.AgentCodeIn,
+			sail.RefNo,
+			sail.AgentType
+	)
 	INSERT INTO #sCreditStageList
 	(
 	    AgentCodeIn,
@@ -497,13 +572,19 @@ BEGIN
 		scl.AgentCodeIn,
 		scl.RefNo,
         scl.RecType,
-        'NORMALSOLUTION' 
+        'NORMAL_' + 
+		CASE WHEN cat.DayPassed >= 100 THEN '100_' ELSE CASE WHEN cat.DayPassed >= 60 THEN '60_' ELSE '30_' END END +
+		cat.AgentType
 	FROM #sContactList scl
+	INNER JOIN cteAgentType cat
+		ON cat.AgentCodeIn = scl.AgentCodeIn
+		AND cat.RefNo = scl.RefNo
 	LEFT JOIN #sCreditStageList scsl
 		ON scsl.AgentCodeIn = scl.AgentCodeIn
 		AND (scsl.RefNo = scl.RefNo OR scsl.RefNo = '') 
 	WHERE 
 		scl.SolReturnType = 'SINGLE'
+		AND cat.DayPassed >= 30
 		AND scsl.AgentCodeIn IS NULL
 
 	-- 現金借貸	

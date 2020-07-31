@@ -116,6 +116,7 @@
     <Compile Include="Class\CustomHttpBinding.cs" />
     <Compile Include="Global\Constants\AccountApplication.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
+    <Compile Include="Global\Constants\CreditApplicationStatus.cs" />
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\AgentApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationConstants.cs" />
@@ -212,6 +213,7 @@
     <Compile Include="Global\OptionLst\CRM\CRMTransferRefundTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\AccTypeDateExtendTypeLst.cs" />
     <Compile Include="Global\OptionLst\ExcelImportStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOUPenaltyReturnTypeLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestSourceTypeLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollingIncludeProgramOptLst.cs" />
@@ -1187,6 +1189,8 @@
     <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
     <Compile Include="Models\SUNERP\PokerSyncEventIDModel.cs" />
+    <Compile Include="Models\SUNPOS\SUNPOSErrorCode.cs" />
+    <Compile Include="Models\SUNPOS\SUNPOS_BaseModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
     <Compile Include="Models\TransferModelExtend.cs" />

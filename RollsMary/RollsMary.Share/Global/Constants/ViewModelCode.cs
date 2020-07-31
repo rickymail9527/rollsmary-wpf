@@ -82,6 +82,7 @@
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
         public const string SUNERP_PIT = "SUNERP_PIT";
         public const string SUNERP_PITINFOMANAGEMENT = "SUNERP_PITINFOMANAGEMENT";
+        
         public const string CEFPITREGISTER = "CefPitRegister";
         public const string CEFTABLEFOLLOWMANAGEMENT = "CefTableFollowManagement";
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";
@@ -572,6 +573,7 @@
         public const string LIMOBOOKING = "LIMOBOOKING";
         public const string MDDASHBOARD = "MDDASHBOARD";
         public const string COMPLAINTREQUESTSUMMARY = "COMPLAINTREQUESTSUMMARY";
+        public const string SUNERP_CUSTOMERMANAGEMENT = "SUNERP_CUSTOMERMANAGEMENT"; 
 
         //Enquiry
         public const string TRANLOGENQUIRY = "TRANLOGENQUIRY";
@@ -790,6 +792,8 @@
 
         public const string ACCOUNTING_DEPARTMENTLST = "ACCOUNTING_DEPARTMENTLST";
         public const string ACCOUNTING_DEPARTMENTDTL = "ACCOUNTING_DEPARTMENTDTL";
+
+        public const string SUNERP_AGENTDIVIDEND = "SUNERP_AGENTDIVIDEND";
 
         //會計什項
         public const string MISCLST = "MISCLST";

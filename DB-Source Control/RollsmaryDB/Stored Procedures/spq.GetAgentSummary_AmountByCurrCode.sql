@@ -300,6 +300,26 @@ BEGIN
 		,@sHoldChipAmt NUMERIC(18, 4) = 0
 		,@sBonusPoints NUMERIC(18, 4) = 0
 
+	-----------------------------------------------------------------
+
+	CREATE TABLE #tmpCurrRate
+	(
+		wCurrCode VARCHAR(3)
+		,wCName NVARCHAR(30)
+		,wEName VARCHAR(30)
+		,wFxRate DECIMAL(18,6)
+		,wFxRateDivide DECIMAL(18,6)
+		,wFxRate_Mth DECIMAL(18,6)
+		,wFxRateDivide_Mth DECIMAL(18,6)
+		,wToCurrCode VARCHAR(3)
+		,wCurrCodeAvailable CHAR(1)
+	)
+
+	INSERT INTO #tmpCurrRate
+	SELECT * FROM [dbo].[fnGetCurrList_All]('', '', '', '')
+
+	-----------------------------------------------------------------
+
 	CREATE TABLE #sCurrRate(
 		wCurrCode varchar(3),
 		wFxRate numeric(12,6),
@@ -950,15 +970,16 @@ BEGIN
 		BEGIN
 			WITH cteAllIOUPenalty AS (
 				 SELECT eip.RowID, eip.wCurrCode, eip.wCurPenalty, eip.wTotSettleAmt, eip.wCurPenaltyHKD, eip.wTotSettleAmtHKD, 
-				 eip.wCompNo, eip.wAgentCodeIn, eip.wActionType, eip.wDisable_Current, eip.wDisable_Permanent, eip.wStatus FROM dbo.eIOUPenalty AS eip
+				 eip.wCompNo, eip.wAgentCodeIn, eip.wActionType, eip.wDisable_Current, eip.wDisable_Permanent, eip.wStatus, eip.wRefNo FROM dbo.eIOUPenalty AS eip
 				--  UNION ALL
 				--  SELECT vip.RowID, vip.wCurrCode, vip.wCurPenalty, vip.wTotSettleAmt, vip.wCurPenaltyHKD, vip.wTotSettleAmtHKD, 
 				--  vip.wCompNo, vip.wAgentCodeIn, vip.wActionType, vip.wDisable_Current, vip.wDisable_Permanent, vip.wStatus FROM arch.vwIOUPenalty AS vip
 			)
 			INSERT INTO #tmpIOUPenalty
 			SELECT mc.wLocation AS wLocation, ip.wCurrCode
-				,wIOUPenalty = sum(isnull(ip.wCurPenalty, 0) - isnull(ip.wTotSettleAmt, 0))
-				,wIOUPenaltyHKD = sum(isnull(ip.wCurPenaltyHKD, 0) - isnull(ip.wTotSettleAmtHKD, 0))
+				,wIOUPenalty = sum(isnull(ip.wCurPenalty, 0) - isnull(ip.wTotSettleAmt, 0)) 
+				--,wIOUPenaltyHKD = sum(isnull(ip.wCurPenaltyHKD, 0) - isnull(ip.wTotSettleAmtHKD, 0))
+				,wIOUPenaltyHKD = sum((ISNULL(ip.wCurPenalty, 0) - isnull(ip.wTotSettleAmt, 0)) * CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate)) END)
 				,ip.wCompNo, cg.wCageCodeIn
 			FROM cteAllIOUPenalty ip
 			INNER JOIN #sTmpLevelList v
@@ -968,7 +989,17 @@ BEGIN
 			INNER JOIN dbo.mCage cg
 				ON mc.wCompNo = cg.wCompNo
 				AND cg.wCageCode = '001'
-			WHERE ip.wActionType = ''
+			LEFT JOIN dbo.eIOUTran iou
+				ON RIGHT(iou.wTranType, 1) = 'O'
+				AND iou.wRefNo = ip.wRefNo
+			LEFT JOIN #tmpCurrRate curr
+				ON curr.wCurrCode = 'HKD'
+				AND curr.wToCurrCode = iou.wCurrCode
+			LEFT JOIN #tmpCurrRate currSrc
+				ON currSrc.wCurrCode = 'HKD'
+				AND currSrc.wToCurrCode = iou.wSourceCurrCode
+
+			WHERE ISNULL(ip.wActionType,'') = ''
 				AND ip.wDisable_Current != 1
 				AND ip.wDisable_Permanent != 1
 				AND ip.wStatus = 'O'
@@ -978,7 +1009,7 @@ BEGIN
 		BEGIN
 			WITH cteAllIOUPenalty AS (
 				SELECT eip.RowID, eip.wCurrCode, eip.wCurPenalty, eip.wTotSettleAmt, eip.wCurPenaltyHKD, eip.wTotSettleAmtHKD, 
-				 eip.wCompNo, eip.wAgentCodeIn, eip.wActionType, eip.wDisable_Current, eip.wDisable_Permanent, eip.wStatus FROM dbo.eIOUPenalty AS eip
+				 eip.wCompNo, eip.wAgentCodeIn, eip.wActionType, eip.wDisable_Current, eip.wDisable_Permanent, eip.wStatus, eip.wRefNo FROM dbo.eIOUPenalty AS eip
 				--  UNION ALL
 				--  SELECT vip.RowID, vip.wCurrCode, vip.wCurPenalty, vip.wTotSettleAmt, vip.wCurPenaltyHKD, vip.wTotSettleAmtHKD, 
 				--  vip.wCompNo, vip.wAgentCodeIn, vip.wActionType, vip.wDisable_Current, vip.wDisable_Permanent, vip.wStatus FROM arch.vwIOUPenalty AS vip
@@ -986,7 +1017,8 @@ BEGIN
 			INSERT INTO #tmpIOUPenalty
 			SELECT mc.wLocation AS wLocation, ip.wCurrCode
 				,wIOUPenalty = sum(isnull(ip.wCurPenalty, 0) - isnull(ip.wTotSettleAmt, 0))
-				,wIOUPenaltyHKD = sum(isnull(ip.wCurPenaltyHKD, 0) - isnull(ip.wTotSettleAmtHKD, 0))
+				--,wIOUPenaltyHKD = sum(isnull(ip.wCurPenaltyHKD, 0) - isnull(ip.wTotSettleAmtHKD, 0))
+				,wIOUPenaltyHKD = sum((ISNULL(ip.wCurPenalty, 0) - isnull(ip.wTotSettleAmt, 0)) * CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate)) END)
 				, ip.wCompNo, cg.wCageCodeIn
 			FROM cteAllIOUPenalty ip
 			INNER JOIN dbo.mCompany mc
@@ -994,7 +1026,16 @@ BEGIN
 			INNER JOIN dbo.mCage cg
 				ON mc.wCompNo = cg.wCompNo
 				AND cg.wCageCode = '001'
-			WHERE ip.wActionType = ''
+			LEFT JOIN dbo.eIOUTran iou
+				ON RIGHT(iou.wTranType, 1) = 'O'
+				AND iou.wRefNo = ip.wRefNo
+			LEFT JOIN #tmpCurrRate curr
+				ON curr.wCurrCode = 'HKD'
+				AND curr.wToCurrCode = iou.wCurrCode
+			LEFT JOIN #tmpCurrRate currSrc
+				ON currSrc.wCurrCode = 'HKD'
+				AND currSrc.wToCurrCode = iou.wSourceCurrCode
+			WHERE ISNULL(ip.wActionType,'') = ''
 				AND ip.wDisable_Current != 1
 				AND ip.wDisable_Permanent != 1
 				AND ip.wStatus = 'O'
@@ -1343,7 +1384,8 @@ BEGIN
 	IF object_id('tempdb..#sAllRollTran') IS NOT NULL
 		DROP TABLE #sAllRollTran
 
-			
+	IF object_id('tempdb..#tmpCurrRate') IS NOT NULL
+		DROP TABLE #tmpCurrRate
 END
 
 

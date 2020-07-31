@@ -109,7 +109,8 @@ BEGIN
 		ISNULL(pa.ExcludePokerComm,'N') AS wExcludePokerComm,
 		mae.wOtherLineGrpStoreNegative,
 		mae.wOtherLineGrpStoreNegativeAmt,
-		mae.wFreeHandlingFee
+		mae.wFreeHandlingFee,
+		mae.wIsAgentNameChanged
 	FROM dbo.mAgentExt mae
 	LEFT JOIN mAgentIdentity mi ON mae.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
 	INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = mae.wAgentCodeIn

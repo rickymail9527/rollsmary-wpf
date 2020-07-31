@@ -40,6 +40,7 @@ BEGIN
 		@sCageCodeIn			VARCHAR(14),
 		@sTickType				VARCHAR(5),
 		@sAgentCodeIn			VARCHAR(14)
+
 	
 
 	DECLARE @vDataSet_SetPitRequest TABLE(
@@ -134,6 +135,11 @@ BEGIN
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		RecordState			VARCHAR(1)
+	)
+
+	-- added on 22/07/2020
+	CREATE TABLE #sTempTransfer (
+		ToAgentCodeIn		VARCHAR(14)
 	)
 
 	CREATE TABLE #sPitTranRequestRID (
@@ -438,12 +444,71 @@ BEGIN
 			RAISERROR(@pErrMsg, 11, 1);
 		END
 
+
+		-- checking
+		-- INSERT / 要update 既 dtl
+		INSERT INTO #sTempTransfer
+		(
+			ToAgentCodeIn
+		)
+		SELECT
+		vdsspr.ToAgentCodeIn
+		FROM @vDataSet_SetPitRequest AS vdsspr
+		WHERE
+        vdsspr.TranType = 'TRANSFER'
+
+		-- PitTranRequestDtl 本身冇UPDATE 既DATA
+		SELECT  TOP (1)
+		@sTicketNo = vdsspr.TicketNumber,
+		@sUUID = vdsspr.UUID
+		FROM @vDataSet_SetPitRequest AS vdsspr
+
+		INSERT INTO #sTempTransfer
+		(
+			ToAgentCodeIn
+		)
+		SELECT
+		ptrd.ToAgentCodeIn
+		FROM dbo.PitTranRequestDtl AS ptrd
+		INNER JOIN dbo.PitTranRequest AS spr
+			ON  spr.RowID = ptrd.PitTranRequestRID
+		LEFT JOIN @vDataSet_SetPitRequest AS vdsspr 
+			ON spr.RowID = vdsspr.RowID
+		WHERE 
+		spr.TranType = 'TRANSFER'
+		AND
+        spr.TicketNumber = @sTicketNo
+		AND 
+		spr.UUID = @sUUID
+		AND
+		ptrd.ToAgentCodeIn <> ''
+		AND
+		vdsspr.RowID IS NULL
+		
+
+
+		IF 
+		(
+			SELECT TOP (1)
+			ToAgentCodeIn
+			FROM #sTempTransfer AS stt
+			GROUP BY stt.ToAgentCodeIn 
+			HAVING COUNT(1) > 1 ) IS NOT NULL
+		BEGIN
+			SET @pErrCode = 4;
+			SET @pErrMsg = N'轉帳時，不可多次轉帳給同一個戶口';
+			RAISERROR(@pErrMsg, 11, 1);
+		END
+
+
+
         IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN
 	    END
 
 			SELECT TOP 1 @sCompNo = sprl.CompNo, @sCageCodeIn = sprl.CageCodeIn, @sTickType = 'PTR_' + sprl.TickType FROM #sPitRequestList sprl
 			
+			SET @sUUID = ''
 			SET @sUUID = RollsMary.dbo.fnGetGuid(@pMainCompNo,'PIT')
 			SET @sTicketNo = ''
 			exec [spa].[GetAutoGenRefNo] @sCompNo, @sCageCodeIn, '', @sTickType, @sTicketNo output;
@@ -602,6 +667,9 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sPitTranRequestRID') IS NOT NULL 
 		DROP TABLE #sPitTranRequestRID
+
+	IF OBJECT_ID('tempdb..#sTempTransfer') IS NOT NULL 
+		DROP TABLE #sTempTransfer
 	
 END
 

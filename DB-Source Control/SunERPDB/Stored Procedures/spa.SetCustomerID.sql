@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetCustomerID]
 	@pXML			XML,
-    @pActionType	CHAR(1), -- I/U/D
+    -- @pActionType	CHAR(1), -- I/U/D
     @pMainCompNo	INT,
 	@pTestMode INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	@pIsReturnRID CHAR(1),
@@ -20,8 +20,9 @@ BEGIN
 	DECLARE
         @sThisTableName			VARCHAR(50) = 'CustomerID', -- For RowID
     	@sBeginTranCount		INT = 0,
-        @sRecCount				INT = 0,
-        @sRuningIndex			INT = 1,
+        --@sRecCount				INT = 0,
+        --@sRuningIndex			INT = 1,
+		@sLoopStart				INT = 1,
         @sRowID					BIGINT = 0
 
 	DECLARE @vDataSet_SetCustomerID TABLE(
@@ -34,7 +35,9 @@ BEGIN
 		IDName				NVARCHAR(50), 
 		RecStatus			CHAR(1), 
 		UpdBy				BIGINT, 
-		UpdDT				DATETIME2(7)
+		UpdDT				DATETIME2(7),
+		RecordState			VARCHAR(1)
+
     );
 
 	SET @sBeginTranCount = @@trancount;
@@ -51,7 +54,8 @@ BEGIN
 		IDName,
 		RecStatus,		
 		UpdBy,
-		UpdDT			
+		UpdDT,
+		RecordState			
 	)
 	 SELECT
 		RowID			= T.tmp.value('@RowID',				'BIGINT'), 
@@ -62,7 +66,8 @@ BEGIN
 		IDName			= T.tmp.value('@IDName',			'NVARCHAR(50)'), 
 		RecStatus		= T.tmp.value('@RecStatus',			'CHAR(1)'), 
 		UpdBy			= T.tmp.value('@UpdBy',				'BIGINT'), 
-		UpdDT			= T.tmp.value('@UpdDT',				'DATETIME2(7)')
+		UpdDT			= T.tmp.value('@UpdDT',				'DATETIME2(7)'),
+		RecordState		= T.tmp.value('@RecordState',	'CHAR(1)')
     FROM @pXML.nodes('/DataSet/Record') T (tmp)
     WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL
 	
@@ -72,72 +77,82 @@ BEGIN
         IF @sBeginTranCount = 0 BEGIN
         	BEGIN TRAN
         END
-        
-        IF @pActionType = 'I' BEGIN
-			-- Set RowID by Sequence
-			UPDATE @vDataSet_SetCustomerID SET RowID = 0;
-			SELECT @sRecCount = COUNT(*) FROM @vDataSet_SetCustomerID
-			WHILE @sRuningIndex <= @sRecCount BEGIN
+
+
+		SET @sLoopStart = 1
+		WHILE (@sLoopStart <= (SELECT COUNT(*) FROM @vDataSet_SetCustomerID))
+		BEGIN
+
+			IF (SELECT RecordState FROM @vDataSet_SetCustomerID WHERE wRowNum = @sLoopStart) = 'I' BEGIN
+
 				EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+
+				INSERT INTO dbo.CustomerID
+				(
+					RowID,
+					CustomerRID,
+					IDType,
+					IDNo,
+					IDNationality,
+					IDName,
+					RecStatus,		
+					UpdBy,
+					UpdDT
+				)						
+				SELECT							
+                    @sRowID,
+					CustomerRID,
+					IDType,
+					IDNo,
+					IDNationality,
+					IDName,
+					RecStatus,		
+					UpdBy,
+					UpdDT                           
+				FROM
+					@vDataSet_SetCustomerID 
+				WHERE 
+					wRowNum = @sLoopStart
+			END
+			ELSE IF (SELECT RecordState FROM @vDataSet_SetCustomerID where wRowNum = @sLoopStart) = 'U' BEGIN
 				
-				UPDATE @vDataSet_SetCustomerID SET RowID = @sRowID WHERE wRowNum = @sRuningIndex
-                SET @sRuningIndex = @sRuningIndex + 1;
-			END    		        
-			
-			-- MAIN Logic here, example here is inserting dataset to eChipTran
-			INSERT INTO dbo.CustomerID
-			(
-			    RowID,
-			    CustomerRID,
-			    CrtTimestamp,
-			    IDType,
-			    IDNo,
-			    IDNationality,
-			    IDName,
-			    RecStatus,
-			    UpdBy,
-			    UpdDT
-			)
-			SELECT
-                RowID,
-                CustomerRID,
-				dbo.fnUTC8Now(),
-                IDType,
-                IDNo,
-                IDNationality,
-                IDName,
-                RecStatus,
-                UpdBy,
-                UpdDT
-			FROM
-				@vDataSet_SetCustomerID
+				UPDATE 
+					ci
+				SET
+					IDType = tmp.IDType, 
+					IDNo = tmp.IDNo, 
+					IDNationality = tmp.IDNationality, 
+					IDName = tmp.IDName, 
+					RecStatus = tmp.RecStatus, 
+					UpdBy = tmp.UpdBy, 
+					UpdDT = tmp.UpdDT
+				FROM dbo.CustomerID ci
+				INNER JOIN
+            		@vDataSet_SetCustomerID tmp 
+				ON tmp.RowID = ci.RowID 
+				WHERE tmp.wRowNum = @sLoopStart 
+
+			END
+			ELSE IF (SELECT RecordState FROM @vDataSet_SetCustomerID where wRowNum = @sLoopStart) = 'D' BEGIN
+				
+				UPDATE 
+					ci
+				SET
+					RecStatus = 'T', 
+					UpdBy = tmp.UpdBy, 
+					UpdDT = tmp.UpdDT
+				FROM dbo.CustomerID ci
+				INNER JOIN
+            		@vDataSet_SetCustomerID tmp 
+				ON tmp.RowID = ci.RowID 
+				WHERE tmp.wRowNum = @sLoopStart 
+
+			END
+
+			Set @sLoopStart = @sLoopStart + 1
         END
-        ELSE IF @pActionType = 'U' BEGIN
-        	-- Comment field(s) not allow to update
-        	-- For exmaple Here, wCashChip & wNNChip is not allowed to update
-			UPDATE 
-				ci
-            SET
-            	RowID = tmp.RowID, 
-				CustomerRID = tmp.CustomerRID, 
-				IDType = tmp.IDType, 
-				IDNo = tmp.IDNo, 
-				IDNationality = tmp.IDNationality, 
-				IDName = tmp.IDName, 
-				RecStatus = tmp.RecStatus, 
-				UpdBy = tmp.UpdBy, 
-				UpdDT = tmp.UpdDT
-            FROM
-            	dbo.CustomerID ci
-            INNER JOIN
-            	@vDataSet_SetCustomerID tmp ON ci.RowID = tmp.RowID
-        END
-        ELSE IF @pActionType = 'D' BEGIN
-        	--DELETE eChipTran WHERE RowID IN (SELECT RowID FROM #sDataSet);
-        	-- Delete is not allowed for many transaction tables, if not sure, just follow Rollex.Web.Service.wcf*
-            SET @pErrCode = 1;
-			RAISERROR ('Deleted operation is not allowed', 16, 1);
-        END
+
+
 
 		-- Return RowID affected
 		IF @pIsReturnRID = 'Y' BEGIN

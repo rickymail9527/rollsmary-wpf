@@ -22,7 +22,8 @@ CREATE TABLE [dbo].[eTransferCentreDtl]
 [wFxRateToHKD] [numeric] (12, 6) NOT NULL,
 [wAmountHKD] [numeric] (18, 4) NOT NULL,
 [wFreeHandlingFee] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
-[wIsTransfer] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
+[wIsTransfer] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wCustomerRid] [bigint] NOT NULL CONSTRAINT [DF_eTransferCentreDtl_wCustRid] DEFAULT ((0))
 )
 GO
 ALTER TABLE [dbo].[eTransferCentreDtl] ADD CONSTRAINT [PK_eTransferCentreDtl_1] PRIMARY KEY CLUSTERED  ([RowID])

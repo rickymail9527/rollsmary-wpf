@@ -76,7 +76,8 @@ BEGIN
 		UpdBy  BIGINT,
 		UpdDT  datetime2(7),
 		RefNo  nvarchar(30), --項目編號
-		IOURefNo	NVARCHAR(2000)
+		IOURefNo	NVARCHAR(2000),
+		AssetIOUAmt numeric(18, 4) -- 假M 單 資產借貸 -- added on 03/07/2020
 	)
 
 	
@@ -105,7 +106,8 @@ BEGIN
 		    UpdBy,
 		    UpdDT,
 		    RefNo,
-			IOURefNo
+			IOURefNo,
+			AssetIOUAmt
 		)
 		SELECT 
 			RowID,
@@ -129,7 +131,8 @@ BEGIN
 			UpdBy,
 			UpdDT,
 			RefNo,
-			IOURefNo
+			IOURefNo,
+			AssetIOUAmt
 		FROM OPENJSON (@pInJson) 
 		WITH  
 		(
@@ -154,7 +157,8 @@ BEGIN
 			UpdBy				BIGINT				'$.UpdBy',
 			UpdDT				datetime2(7)		'$.UpdDT',
 			RefNo				NVARCHAR(30)			'$.RefNo',
-			IOURefNo			NVARCHAR(2000)		'$.IOURefNo'
+			IOURefNo			NVARCHAR(2000)		'$.IOURefNo',
+			AssetIOUAmt			numeric(18, 4)		'$.AssetIOUAmt'
 		) 
 	END
 
@@ -245,28 +249,35 @@ BEGIN
 	CROSS APPLY STRING_SPLIT(smr.IOURefNo, ',') AS ss),
 	cteAgentIOU AS(
 	SELECT 
-	mai.wRefNo AS RefNo,
-	mai.wAgentCodeIn AS AgentCodeIn,
-	ISNULL(mai.wAmount, 0) * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1) AS AmountHKD
+	eit.wRefNo AS RefNo,
+	eit.wAgentCodeIn AS AgentCodeIn,
+	ISNULL(eit.wAmount, 0) * ISNULL(CASE WHEN eit.wRateType = 'D' THEN scr.FxRate ELSE eit.wFxRate END, 1) AS AmountHKD
 	FROM cteIOURefNoList AS ari
-	INNER JOIN RollsMary.dbo.mAgentIOU AS mai
-		ON mai.wRefNo = ari.IOURefNo
+	INNER JOIN RollsMary.dbo.eIOUTran AS eit
+		ON eit.wRefNo = ari.IOURefNo
 	LEFT JOIN #sCurrRate_IOU scr 
-		ON mai.wCurrCode = scr.CurrCode
-	WHERE ari.RowID = @sRowID
+		ON eit.wCurrCode = scr.CurrCode
+	WHERE 
+	ari.RowID = @sRowID
+	AND
+    eit.wIOUType = 'CH'
+	AND RIGHT(eit.wTranType, 1) = 'O'
 	UNION ALL		
 	SELECT 
-	mai.wRefNo AS RefNo,
-	mai.wAgentCodeIn AS AgentCodeIn,		  
-	ISNULL(mai.wAmount, 0) * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1) AS AmountHKD
-	FROM RollsMary.dbo.mAgentIOU AS mai	
+	eit.wRefNo AS RefNo,
+	eit.wAgentCodeIn AS AgentCodeIn,		  
+	ISNULL(eit.wAmount, 0) * ISNULL(CASE WHEN eit.wRateType = 'D' THEN scr.FxRate ELSE eit.wFxRate END, 1) AS AmountHKD
+	FROM RollsMary.dbo.eIOUTran AS eit	
 	LEFT JOIN #sCurrRate_IOU scr 
-		ON mai.wCurrCode = scr.CurrCode
-	WHERE mai.wAgentCodeIn = @sAgentCodeIn
-		  AND mai.wMType = 'CH'
+		ON eit.wCurrCode = scr.CurrCode
+	WHERE eit.wAgentCodeIn = @sAgentCodeIn
+		  AND eit.wIOUType = 'CH'
+		  AND RIGHT(eit.wTranType, 1) = 'O'
 	)
 
-	SELECT @sTotalAmount = SUM(cteAgentIOU.AmountHKD) FROM cteAgentIOU
+	SELECT @sTotalAmount = SUM(cai.AmountHKD) FROM cteAgentIOU cai
+	
+	SELECT @sTotalAmount = ISNULL(@sTotalAmount, 0) + sapt.AssetIOUAmt FROM  #sAssetProjectTran sapt
 
 
 		SELECT sr.RowID,

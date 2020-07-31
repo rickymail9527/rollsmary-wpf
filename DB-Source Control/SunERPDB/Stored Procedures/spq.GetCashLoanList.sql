@@ -48,10 +48,12 @@ BEGIN
 			FollowStatus			CHAR(1),
 			SignStatus				CHAR(1),
 			LastContactDate			DATE,
+			LoanDate				DATE,
 			RefNo					VARCHAR(15),
 			CurrCode				VARCHAR(3),
 			Amount					NUMERIC(18,4),
 			Outstanding				NUMERIC(18,4),
+			FreezeAmt				NUMERIC(18,4),
 			PenaltyRate				NUMERIC(18,4),
 			DueDate					DATE,
 			LastSettleDate			DATE,
@@ -70,32 +72,39 @@ BEGIN
 		AgentCodeIn			VARCHAR(14),
 		RefRowID			BIGINT,
         RefNo				VARCHAR(15),
+		LoanDate			DATE,
         CurrCode			VARCHAR(3),
         Amount				NUMERIC(18,4),
 		TotSetAmt			NUMERIC(18,4),
 		Outstanding			NUMERIC(18,4),
+		FreezeAmt			NUMERIC(18,4),
 		AmountHKD			NUMERIC(18,4),
 		TotSetAmtHKD		NUMERIC(18,4),
 		OutstandingHKD		NUMERIC(18,4),
+		FreezeAmtHKD		NUMERIC(18,4),
         PenaltyRate			NUMERIC(18,4),
         LastSettleDate		DATE,
-		PenaltyDueDate		DATE
+		CheckOutDateTime	DATETIME2(7),
+		PeriodCodeIn		VARCHAR(14),
+		CreditDay			INT
 	)
 
 	CREATE TABLE #sTmpRtnList (
 		AgentCodeIn			VARCHAR(14),
 		RefRowID			BIGINT,
         RefNo				VARCHAR(15),
+		LoanDate			DATE,
         CurrCode			VARCHAR(3),
         Amount				NUMERIC(18,4),
 		TotSetAmt			NUMERIC(18,4),
 		Outstanding			NUMERIC(18,4),
+		FreezeAmt			NUMERIC(18,4),
 		AmountHKD			NUMERIC(18,4),
 		TotSetAmtHKD		NUMERIC(18,4),
 		OutstandingHKD		NUMERIC(18,4),
+		FreezeAmtHKD		NUMERIC(18,4),
         PenaltyRate			NUMERIC(18,4),
         LastSettleDate		DATE,
-		PenaltyDueDate		DATE,
 		LastContactDate		DATE,
 		NextFollowDate		DATE,
 		DueDate				DATE,
@@ -103,7 +112,9 @@ BEGIN
 		Response			NVARCHAR(2000),
 		SolutionStatus		VARCHAR(15),
 		SolutionExpDate		DATE,
-		Postpone			INT
+		Postpone			INT,
+		CheckOutDateTime	DATETIME2(7),		
+		CreditDay			INT
 	)
 
 	CREATE TABLE #sRtnTable (
@@ -116,12 +127,15 @@ BEGIN
 		FollowStatus			CHAR(1),
 		SignStatus				CHAR(1),
 		LastContactDate			DATE,
+		LoanDate				DATE,
         RefNo					VARCHAR(15),
         CurrCode				VARCHAR(3),
         Amount					NUMERIC(18,4),
 		AmountHKD				NUMERIC(18,4),
 		Outstanding				NUMERIC(18,4),
+		FreezeAmt				NUMERIC(18,4),
 		OutstandingHKD			NUMERIC(18,4),
+		FreezeAmtHKD			NUMERIC(18,4),
 		PenaltyRate				NUMERIC(18,4),
 		DueDate					DATE,
 		LastSettleDate			DATE,
@@ -140,7 +154,8 @@ BEGIN
 		RefNo					VARCHAR(15),
 		PenaltyOutStanding		NUMERIC(18,4),		
 		LastPenaltySettleDate	DATE,
-		TotSettlePenaltyAmt			NUMERIC(18,4)
+		TotSettlePenaltyAmt		NUMERIC(18,4),
+		PenaltyPeriodDiff		DATETIME2(7)
 	)
 
 	CREATE TABLE #sCurrRate_IOU (
@@ -292,21 +307,29 @@ BEGIN
 			eit.wAgentCodeIn AS AgentCodeIn,
 			eit.RowID AS RefRowID,
 			eit.wRefNo AS RefNo,
+			eit.wDate AS LoanDate,
 			eit.wCurrCode AS CurrCode,
 			eit.wAmount AS Amount,
 			eit.wTotSetAmt AS TotSetAmt,
-			(eit.wAmount - eit.wTotSetAmt) AS Outstanding,
+			(eit.wAmount - eit.wTotSetAmt - ISNULL(mai.wFreezeAmt, 0)) AS Outstanding,
+			ISNULL(mai.wFreezeAmt, 0) AS FreezeAmt,
 			eit.wAmount * ISNULL(CASE WHEN eit.wRateType = 'D' THEN scr.FxRate ELSE eit.wFxRate END, 1) AS AmountHKD,
 			eit.wTotSetAmt * ISNULL(CASE WHEN eit.wRateType = 'D' THEN scr.FxRate ELSE eit.wFxRate END, 1) AS TotSetAmtHKD,
-			(eit.wAmount - eit.wTotSetAmt) * ISNULL(CASE WHEN eit.wRateType = 'D' THEN scr.FxRate ELSE eit.wFxRate END, 1) AS OutstandingHKD,
+			(eit.wAmount - eit.wTotSetAmt) * ISNULL(CASE WHEN eit.wRateType = 'D' THEN scr.FxRate ELSE eit.wFxRate END, 1) - ISNULL(mai.wFreezeAmtHKD, 0) AS OutstandingHKD,
+			ISNULL(mai.wFreezeAmtHKD, 0) AS FreezeAmtHKD,
 			eit.wPenaltyRate AS PenaltyRate,        
 			eit.wLastSettleDate AS LastSettleDate,
-			DATEADD(DAY, 1 + eit.wCreditDay, DATEADD(MONTH, 1, eit.wCheckOutDateTime)) AS PenaltyDueDate
+			ISNULL(eit.wCheckOutDateTime, eit.wCurDateTime) AS CheckOutDateTime,
+			eit.wPeriodCodeIn AS PeriodCodeIn,
+			eit.wCreditDay AS CreditDay
 		FROM RollsMary.dbo.eIOUTran eit WITH (NOLOCK)
+		LEFT JOIN RollsMary.dbo.mAgentIOU mai
+			ON mai.wRefNo = eit.wRefNo
 		LEFT JOIN #sCurrRate_IOU scr 
 			ON eit.wCurrCode = scr.CurrCode
 		LEFT JOIN dbo.CashLoanExcludeLst clel
 			ON eit.wRefNo = clel.RefNo
+			AND clel.RecStatus = 'A'
 		WHERE 
 			eit.wIOUType = 'CH'
 			AND RIGHT(eit.wTranType, 1) = 'O'
@@ -320,33 +343,43 @@ BEGIN
 	INSERT INTO #sTmpIOUList
 	(
 	    AgentCodeIn,
-		RefRowID,
+	    RefRowID,
 	    RefNo,
+	    LoanDate,
 	    CurrCode,
 	    Amount,
 	    TotSetAmt,
 	    Outstanding,
+	    FreezeAmt,
 	    AmountHKD,
 	    TotSetAmtHKD,
 	    OutstandingHKD,
+	    FreezeAmtHKD,
 	    PenaltyRate,
 	    LastSettleDate,
-		PenaltyDueDate
+	    CheckOutDateTime,
+	    PeriodCodeIn,
+		CreditDay
 	)
 	SELECT 
 		eit.AgentCodeIn,
 		eit.RefRowID,
         eit.RefNo,
+		eit.LoanDate,
         eit.CurrCode,
         eit.Amount,
         eit.TotSetAmt,
         eit.Outstanding,
+		eit.FreezeAmt,
         eit.AmountHKD,
         eit.TotSetAmtHKD,
         eit.OutstandingHKD,
+		eit.FreezeAmtHKD,
         eit.PenaltyRate,
         eit.LastSettleDate,
-		eit.PenaltyDueDate
+		eit.CheckOutDateTime,
+		eit.PeriodCodeIn,
+		eit.CreditDay
 	FROM cteTmpIOUList eit
 	WHERE 
 		((@sAmtFm = 0 AND @sAmtTo = 0) 
@@ -360,14 +393,16 @@ BEGIN
 		SELECT 
 			eip.RowID,
 			eip.wRefNo,
-			eip.wCurPenalty
+			eip.wCurPenalty,
+			DATEADD(MONTH, DATEDIFF(MONTH, CAST(SUBSTRING(stil.PeriodCodeIn,4,6) +'01' AS DATE),CAST(SUBSTRING(eip.wPeriodCodeIn,4,6) + '01' AS DATE)), stil.CheckOutDateTime) AS wPenaltyPeriodDiff
 		FROM RollsMary.dbo.eIOUPenalty eip WITH (NOLOCK)
 		INNER JOIN #sTmpIOUList stil
 			ON eip.wRefNo = stil.RefNo
 		WHERE 
 			eip.wActionType = '' 
+			AND eip.wStatus = 'O'
 			AND eip.wDisable_Current != 1 
-			AND eip.wDisable_Permanent != 1
+			AND eip.wDisable_Permanent != 1			
 	),
 	ctePenaltyRtnList AS (
 		SELECT 
@@ -387,13 +422,15 @@ BEGIN
 	    RefNo,
 	    PenaltyOutStanding,
 	    LastPenaltySettleDate,
-	    TotSettlePenaltyAmt
+	    TotSettlePenaltyAmt,
+		PenaltyPeriodDiff
 	)
 	SELECT 		
         ctpl.wRefNo AS RefNo,
         SUM(ctpl.wCurPenalty - ISNULL(cprl.wTotSettleAmt, 0)) AS PenaltyOutStanding,
         MAX(cprl.wLastSettleDate) AS LastPenaltySettleDate,
-        SUM(ISNULL(cprl.wTotSettleAmt, 0)) AS TotSettlePenaltyAmt
+        SUM(ISNULL(cprl.wTotSettleAmt, 0)) AS TotSettlePenaltyAmt,
+		MIN(ctpl.wPenaltyPeriodDiff) AS PenaltyPeriodDiff
 	FROM cteTmpPenaltyList ctpl
 	LEFT JOIN ctePenaltyRtnList cprl
 		ON ctpl.RowID = cprl.wPenaltyRID
@@ -405,18 +442,20 @@ BEGIN
 	INSERT INTO #sTmpRtnList
 	(
 	    AgentCodeIn,
-		RefRowID,
+	    RefRowID,
 	    RefNo,
+	    LoanDate,
 	    CurrCode,
 	    Amount,
 	    TotSetAmt,
 	    Outstanding,
+	    FreezeAmt,
 	    AmountHKD,
 	    TotSetAmtHKD,
 	    OutstandingHKD,
+	    FreezeAmtHKD,
 	    PenaltyRate,
 	    LastSettleDate,
-		PenaltyDueDate,
 	    LastContactDate,
 	    NextFollowDate,
 	    DueDate,
@@ -424,22 +463,26 @@ BEGIN
 	    Response,
 	    SolutionStatus,
 	    SolutionExpDate,
-	    Postpone
+	    Postpone,
+		CheckOutDateTime,
+		CreditDay
 	)
 	SELECT 
 		stil.AgentCodeIn,
 		stil.RefRowID,
         stil.RefNo,
+		stil.LoanDate,
         stil.CurrCode,
         stil.Amount,
         stil.TotSetAmt,
         stil.Outstanding,
+		stil.FreezeAmt,
         stil.AmountHKD,
         stil.TotSetAmtHKD,
         stil.OutstandingHKD,
+		stil.FreezeAmtHKD,
         stil.PenaltyRate,
         stil.LastSettleDate,
-		stil.PenaltyDueDate,
 		clc.ContactDate AS LastContactDate,
 		clc.NextFollowDate,
 		clcc.DueDate,
@@ -447,7 +490,9 @@ BEGIN
 		clcd.RecRemark AS Response,
 		cls.SolutionStatus,
 		cls.SolutionExpDate,
-		cls.Postpone
+		cls.Postpone,
+		stil.CheckOutDateTime,
+		stil.CreditDay
 	FROM #sTmpIOUList stil
 	LEFT JOIN dbo.CashLoanControl clcc
 		ON clcc.RefNo = stil.RefNo
@@ -539,16 +584,19 @@ BEGIN
 			ISNULL(strl.SignStatus, '') AS SignStatus,
 			strl.LastContactDate,
 			strl.RefRowID,
+			strl.LoanDate,
 			strl.RefNo,
 			strl.CurrCode,
 			strl.Amount,
 			strl.AmountHKD,
 			strl.Outstanding,
+			strl.FreezeAmt,
 			strl.OutstandingHKD,
+			strl.FreezeAmtHKD,
 			strl.PenaltyRate,
 			strl.DueDate,
 			strl.LastSettleDate,
-			strl.PenaltyDueDate,
+			DATEADD(MONTH, 1, DATEADD(DAY, strl.CreditDay, ISNULL(spl.PenaltyPeriodDiff, strl.CheckOutDateTime))) AS PenaltyDueDate,
 			spl.LastPenaltySettleDate,
 			ISNULL(spl.PenaltyOutStanding, 0) AS PenaltyOutStanding,
 			0 AS CurrMthPenalty,
@@ -586,12 +634,15 @@ BEGIN
 	    FollowStatus,
 	    SignStatus,
 	    LastContactDate,
+	    LoanDate,
 	    RefNo,
 	    CurrCode,
 	    Amount,
 	    AmountHKD,
 	    Outstanding,
+	    FreezeAmt,
 	    OutstandingHKD,
+	    FreezeAmtHKD,
 	    PenaltyRate,
 	    DueDate,
 	    LastSettleDate,
@@ -615,12 +666,15 @@ BEGIN
         ctp.FollowStatus,
         ctp.SignStatus,
         ctp.LastContactDate,
+		ctp.LoanDate,
         ctp.RefNo,
         ctp.CurrCode,
         ctp.Amount,
         ctp.AmountHKD,
         ctp.Outstanding,
+		ctp.FreezeAmt,
         ctp.OutstandingHKD,
+		ctp.FreezeAmtHKD,
         ctp.PenaltyRate,
         ctp.DueDate,
         ctp.LastSettleDate,
@@ -635,7 +689,7 @@ BEGIN
 		ctp.RefRowID
 	FROM cteTmpResult ctp
 	WHERE
-		(ctp.Outstanding > 0 OR ctp.PenaltyOutStanding > 0)
+		(ctp.Outstanding > 0 OR ctp.FreezeAmt > 0 OR ctp.PenaltyOutStanding > 0)
 		AND (@sDept = '' OR @sDept = ctp.Dept)
 		AND (@sRecStatus = '' OR @sRecStatus = ctp.Recstatus)
 		AND 
@@ -682,10 +736,12 @@ BEGIN
         srt.FollowStatus,
         srt.SignStatus,
         srt.LastContactDate,
+		srt.LoanDate,
         srt.RefNo,
         srt.CurrCode,
         srt.Amount,
         srt.Outstanding,
+		srt.FreezeAmt,
         srt.PenaltyRate,
         srt.DueDate,
         srt.LastSettleDate,

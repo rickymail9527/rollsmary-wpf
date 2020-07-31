@@ -204,6 +204,7 @@
     <Compile Include="BaseService\BaseSMSCentreService.cs" />
     <Compile Include="BaseService\BaseTransferService.cs" />
     <Compile Include="Helpers\SerializeStatic.cs" />
+    <Compile Include="Model\Messages\UpdateCreditApplicationCountMessage.cs" />
     <Compile Include="Model\PreferenceProfileModel.cs" />
     <Compile Include="Model\PreferenceTranModel.cs" />
     <Compile Include="Model\CRMBarAgent.cs" />
@@ -498,6 +499,7 @@
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentScheduleViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentTypeViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentWinLossViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarCefAgentPreferenceAndInterestViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarCreateDateViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarBirthdayViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarRecentTradeViewModel.cs" />
@@ -517,7 +519,7 @@
     </Compile>
     <Compile Include="View\Popup\PopupCRMPreferenceProfileSettingView.xaml.cs">
       <DependentUpon>PopupCRMPreferenceProfileSettingView.xaml</DependentUpon>
-	  </Compile>
+    </Compile>
     <Compile Include="View\Popup\PopupMessageQRCodeItemView.xaml.cs">
       <DependentUpon>PopupMessageQRCodeItemView.xaml</DependentUpon>
     </Compile>
@@ -532,6 +534,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupModifyBenefitsView.xaml.cs">
       <DependentUpon>PopupModifyBenefitsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarCefAgentPreferenceAndInterestView.xaml.cs">
+      <DependentUpon>UcCRMBarCefAgentPreferenceAndInterestView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\General\UcBadgeView.xaml.cs">
       <DependentUpon>UcBadgeView.xaml</DependentUpon>
@@ -780,6 +785,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopupModifyBenefitsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarCefAgentPreferenceAndInterestView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
