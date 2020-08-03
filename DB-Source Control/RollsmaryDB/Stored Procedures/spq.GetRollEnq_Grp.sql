@@ -338,7 +338,7 @@ AS
 			    FROM dbo.mAgent AS ma
                    INNER JOIN dbo.mAgentLevel AS mal ON ma.wAgentCodeIn = mal.wLvlAgentCodeIn AND mal.wExpireYearMth = ''
                    INNER JOIN dbo.mAgent AS ma2 ON mal.wAgentCodeIn = ma2.wAgentCodeIn
-                WHERE ma.wAgentCode_Old IN (N'ZCD',N'OJ')
+                WHERE ma.wAgentCode_Old IN (N'ZCD')
 		    ),
 			cteRoll AS ( 
 				SELECT   
@@ -511,7 +511,7 @@ AS
 			    FROM dbo.mAgent AS ma
                    INNER JOIN dbo.mAgentLevel AS mal ON ma.wAgentCodeIn = mal.wLvlAgentCodeIn AND mal.wExpireYearMth = ''
                    INNER JOIN dbo.mAgent AS ma2 ON mal.wAgentCodeIn = ma2.wAgentCodeIn
-                WHERE ma.wAgentCode_Old IN (N'ZCD',N'OJ')
+                WHERE ma.wAgentCode_Old IN (N'ZCD')
 		    ),
 			cteRoll AS ( 
 			SELECT   

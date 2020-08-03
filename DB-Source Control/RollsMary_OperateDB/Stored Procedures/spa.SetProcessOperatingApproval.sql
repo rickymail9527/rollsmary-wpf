@@ -9,6 +9,7 @@ CREATE  PROCEDURE [spa].[SetProcessOperatingApproval]
 	 Remark: 營運確認/不批准 		@SetData   function
 	 2019-09-09 fix 營運確認及SMS狀態不對問題, 狀態從db取 
 	 2020-02-17 R#68531,因為出現同時確認的問題，導致SMS發送重複，所以加上狀態改變的Check
+	 2020-06-19 OP#38774,營運SMS - 客上2倍SMS報數
 
 */
  --  From Rollex \Wcf.Views.cs -> OperatingApproval
@@ -468,6 +469,19 @@ BEGIN TRY
 		IF @pErrCode <> 0 RAISERROR (@pErrMsg, 16, 1);
 	END
 
+	--2020-06-19 OP#38774,營運SMS - 客上2倍SMS報數
+	IF(@sStatusOperate = '10' AND @sStatusPlace = '2')
+	BEGIN
+		EXEC spa.SetProcessOperateSMSCustWinDoubleToOpsMan @pRefNo = @pRefNo,                 -- varchar(20)
+		                                                   @pErrCode = @pErrCode OUTPUT, -- int
+		                                                   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+		IF @pErrCode <> 0 
+		BEGIN
+			RAISERROR (@pErrMsg, 16, 1);
+		END
+	END
+
 	IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
 	        COMMIT
 	END
@@ -501,6 +515,7 @@ BEGIN CATCH
 	    -- Write Log
 	    EXEC spa.WriteErrorLog -1, -1, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
 END CATCH
+
 
 
 

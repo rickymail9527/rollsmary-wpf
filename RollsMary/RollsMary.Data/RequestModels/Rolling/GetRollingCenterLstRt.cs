@@ -5,6 +5,8 @@ namespace RollsMary.Data.RequestModels.Rolling {
     public class GetRollingCenterLstRt : BaseListRt {
         [DataMember]
         public string pAgentCodeIn { get; set; }
+        [DataMember]
+        public string pLocation { get; set; }
 
         [DataMember]
         public int pCompNo { get; set; }

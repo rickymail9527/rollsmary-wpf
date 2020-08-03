@@ -21,7 +21,6 @@ namespace RollsMary.Data.Infos.Report {
             long pTeamRID = 0;
             string pIsValid = "";
             string pLangCode = "";
-            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
 
 
@@ -35,6 +34,10 @@ namespace RollsMary.Data.Infos.Report {
             string _templatePath = __currDirectory + "ExcelTemplate\\AgentMDContactNoteRPT.xlsx"; // Server.MapPath("~/ExcelTemplate/RptIOUPenaltyPreview.xlsx");
             __excel = ExcelFile.Load(_templatePath);
             ReportInfo _info = new ReportInfo();
+
+            string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            //    isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
 
             try {
                 List<GetRptAgentMDContactNoteResult> _Data = new List<GetRptAgentMDContactNoteResult>();

@@ -5852,7 +5852,19 @@ namespace RollsMary.Agent.AgentService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.BlackListImportDataModel[] pBlackListImportDataField;
+        private RollsMary.Share.Models.BlackListImportDataModel[] pBlackListImportDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pClearDataMaxDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool pIsPreviewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pTotalClearDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -5865,7 +5877,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.BlackListImportDataModel[] pBlackListImportData {
+        public RollsMary.Share.Models.BlackListImportDataModel[] pBlackListImportData {
             get {
                 return this.pBlackListImportDataField;
             }
@@ -5877,191 +5889,54 @@ namespace RollsMary.Agent.AgentService {
             }
         }
         
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BlackListImportDataModel", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class BlackListImportDataModel : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int BlackListCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string BlackListNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string BlackListTransliterateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string BlackListTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string IDNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string IDTypeNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NationalityField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> ProhibitEndDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RemarkField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long UpdByField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int BlackListCompNo {
+        public System.Nullable<System.DateTime> pClearDataMaxDateTime {
             get {
-                return this.BlackListCompNoField;
+                return this.pClearDataMaxDateTimeField;
             }
             set {
-                if ((this.BlackListCompNoField.Equals(value) != true)) {
-                    this.BlackListCompNoField = value;
-                    this.RaisePropertyChanged("BlackListCompNo");
+                if ((this.pClearDataMaxDateTimeField.Equals(value) != true)) {
+                    this.pClearDataMaxDateTimeField = value;
+                    this.RaisePropertyChanged("pClearDataMaxDateTime");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string BlackListName {
+        public bool pIsPreview {
             get {
-                return this.BlackListNameField;
+                return this.pIsPreviewField;
             }
             set {
-                if ((object.ReferenceEquals(this.BlackListNameField, value) != true)) {
-                    this.BlackListNameField = value;
-                    this.RaisePropertyChanged("BlackListName");
+                if ((this.pIsPreviewField.Equals(value) != true)) {
+                    this.pIsPreviewField = value;
+                    this.RaisePropertyChanged("pIsPreview");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string BlackListTransliterate {
+        public int pTotalClearData {
             get {
-                return this.BlackListTransliterateField;
+                return this.pTotalClearDataField;
             }
             set {
-                if ((object.ReferenceEquals(this.BlackListTransliterateField, value) != true)) {
-                    this.BlackListTransliterateField = value;
-                    this.RaisePropertyChanged("BlackListTransliterate");
+                if ((this.pTotalClearDataField.Equals(value) != true)) {
+                    this.pTotalClearDataField = value;
+                    this.RaisePropertyChanged("pTotalClearData");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string BlackListType {
+        public long pUpdBy {
             get {
-                return this.BlackListTypeField;
+                return this.pUpdByField;
             }
             set {
-                if ((object.ReferenceEquals(this.BlackListTypeField, value) != true)) {
-                    this.BlackListTypeField = value;
-                    this.RaisePropertyChanged("BlackListType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string IDNo {
-            get {
-                return this.IDNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.IDNoField, value) != true)) {
-                    this.IDNoField = value;
-                    this.RaisePropertyChanged("IDNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string IDTypeName {
-            get {
-                return this.IDTypeNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.IDTypeNameField, value) != true)) {
-                    this.IDTypeNameField = value;
-                    this.RaisePropertyChanged("IDTypeName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Nationality {
-            get {
-                return this.NationalityField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NationalityField, value) != true)) {
-                    this.NationalityField = value;
-                    this.RaisePropertyChanged("Nationality");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> ProhibitEndDate {
-            get {
-                return this.ProhibitEndDateField;
-            }
-            set {
-                if ((this.ProhibitEndDateField.Equals(value) != true)) {
-                    this.ProhibitEndDateField = value;
-                    this.RaisePropertyChanged("ProhibitEndDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Remark {
-            get {
-                return this.RemarkField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RemarkField, value) != true)) {
-                    this.RemarkField = value;
-                    this.RaisePropertyChanged("Remark");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long UpdBy {
-            get {
-                return this.UpdByField;
-            }
-            set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
                 }
             }
         }
@@ -22847,9 +22722,9 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetBlackListImportRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBlackListImportDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
-    public partial class GetBlackListImportRt : RollsMary.SMS.SMSService.BaseListRt {
+    public partial class GetBlackListImportDtlRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pBatchNoField;
@@ -22887,6 +22762,26 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pIDNoField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBlackListImportLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetBlackListImportLstRt : RollsMary.SMS.SMSService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pBatchNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pBatchNo {
+            get {
+                return this.pBatchNoField;
+            }
+            set {
+                this.pBatchNoField = value;
             }
         }
     }
@@ -27091,6 +26986,9 @@ namespace RollsMary.Agent.AgentService {
         private char wIsActivatePokerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsAgentNameChangedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsCompRelateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27131,6 +27029,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsSpecialCreateQualifiedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSunAppTransferField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsSupremacyField;
@@ -27657,6 +27558,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsAgentNameChanged {
+            get {
+                return this.wIsAgentNameChangedField;
+            }
+            set {
+                if ((this.wIsAgentNameChangedField.Equals(value) != true)) {
+                    this.wIsAgentNameChangedField = value;
+                    this.RaisePropertyChanged("wIsAgentNameChanged");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wIsCompRelate {
             get {
                 return this.wIsCompRelateField;
@@ -27834,6 +27748,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wIsSpecialCreateQualifiedField, value) != true)) {
                     this.wIsSpecialCreateQualifiedField = value;
                     this.RaisePropertyChanged("wIsSpecialCreateQualified");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSunAppTransfer {
+            get {
+                return this.wIsSunAppTransferField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSunAppTransferField, value) != true)) {
+                    this.wIsSunAppTransferField = value;
+                    this.RaisePropertyChanged("wIsSunAppTransfer");
                 }
             }
         }
@@ -58895,15 +58822,15 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetBlackListImportRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBlackListImportDtlRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
     [System.SerializableAttribute()]
-    public partial class GetBlackListImportRp : RollsMary.Base.BaseService.BaseListRp {
+    public partial class GetBlackListImportDtlRp : RollsMary.Base.BaseService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.GetBlackListImportResult[] wLstField;
+        private RollsMary.Agent.AgentService.GetBlackListImportDtlResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.GetBlackListImportResult[] wLst {
+        public RollsMary.Agent.AgentService.GetBlackListImportDtlResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -58915,16 +58842,19 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetBlackListImportResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.AgentCo" +
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBlackListImportDtlResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.AgentCo" +
         "ntext")]
     [System.SerializableAttribute()]
-    public partial class GetBlackListImportResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetBlackListImportDtlResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string BatchNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> BirthDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string BlackListNameField;
@@ -58936,6 +58866,9 @@ namespace RollsMary.Agent.AgentService {
         private string BlackListTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CompCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime CrtTimestampField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -58945,7 +58878,7 @@ namespace RollsMary.Agent.AgentService {
         private string IDTypeNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NationalityField;
+        private string ImportTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> ProhibitEndDateField;
@@ -58957,19 +58890,13 @@ namespace RollsMary.Agent.AgentService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int TotalClearDataField;
+        private System.Nullable<int> TotalClearDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int TotalImportDataField;
+        private System.Nullable<int> TotalImportDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCompCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRecordCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wUpdByCNameField;
+        private string UpdByCNameField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -58990,6 +58917,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.BatchNoField, value) != true)) {
                     this.BatchNoField = value;
                     this.RaisePropertyChanged("BatchNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> BirthDate {
+            get {
+                return this.BirthDateField;
+            }
+            set {
+                if ((this.BirthDateField.Equals(value) != true)) {
+                    this.BirthDateField = value;
+                    this.RaisePropertyChanged("BirthDate");
                 }
             }
         }
@@ -59034,6 +58974,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CompCName {
+            get {
+                return this.CompCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CompCNameField, value) != true)) {
+                    this.CompCNameField = value;
+                    this.RaisePropertyChanged("CompCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime CrtTimestamp {
             get {
                 return this.CrtTimestampField;
@@ -59073,14 +59026,14 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Nationality {
+        public string ImportType {
             get {
-                return this.NationalityField;
+                return this.ImportTypeField;
             }
             set {
-                if ((object.ReferenceEquals(this.NationalityField, value) != true)) {
-                    this.NationalityField = value;
-                    this.RaisePropertyChanged("Nationality");
+                if ((object.ReferenceEquals(this.ImportTypeField, value) != true)) {
+                    this.ImportTypeField = value;
+                    this.RaisePropertyChanged("ImportType");
                 }
             }
         }
@@ -59125,6 +59078,155 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> TotalClearData {
+            get {
+                return this.TotalClearDataField;
+            }
+            set {
+                if ((this.TotalClearDataField.Equals(value) != true)) {
+                    this.TotalClearDataField = value;
+                    this.RaisePropertyChanged("TotalClearData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> TotalImportData {
+            get {
+                return this.TotalImportDataField;
+            }
+            set {
+                if ((this.TotalImportDataField.Equals(value) != true)) {
+                    this.TotalImportDataField = value;
+                    this.RaisePropertyChanged("TotalImportData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UpdByCName {
+            get {
+                return this.UpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UpdByCNameField, value) != true)) {
+                    this.UpdByCNameField = value;
+                    this.RaisePropertyChanged("UpdByCName");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBlackListImportLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetBlackListImportLstRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Agent.AgentService.GetBlackListImportListResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Agent.AgentService.GetBlackListImportListResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBlackListImportListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.AgentCo" +
+        "ntext")]
+    [System.SerializableAttribute()]
+    public partial class GetBlackListImportListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BatchNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CrtTimestampField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalClearDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalImportDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdByCNameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BatchNo {
+            get {
+                return this.BatchNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BatchNoField, value) != true)) {
+                    this.BatchNoField = value;
+                    this.RaisePropertyChanged("BatchNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CrtTimestamp {
+            get {
+                return this.CrtTimestampField;
+            }
+            set {
+                if ((this.CrtTimestampField.Equals(value) != true)) {
+                    this.CrtTimestampField = value;
+                    this.RaisePropertyChanged("CrtTimestamp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int TotalClearData {
             get {
                 return this.TotalClearDataField;
@@ -59151,19 +59253,6 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCompCName {
-            get {
-                return this.wCompCNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCompCNameField, value) != true)) {
-                    this.wCompCNameField = value;
-                    this.RaisePropertyChanged("wCompCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<int> wRecordCount {
             get {
                 return this.wRecordCountField;
@@ -59185,6 +59274,312 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wUpdByCNameField, value) != true)) {
                     this.wUpdByCNameField = value;
                     this.RaisePropertyChanged("wUpdByCName");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetBlackListImportRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class SetBlackListImportRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Agent.AgentService.SetProcessBlackListImportResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Agent.AgentService.SetProcessBlackListImportResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessBlackListImportResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.AgentCo" +
+        "ntext")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessBlackListImportResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BatchNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> BirthDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BlackListNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BlackListTransliterateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BlackListTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CompCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CrtTimestampField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IDNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IDTypeNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ImportTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> ProhibitEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> TotalClearDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> TotalImportDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UpdByCNameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BatchNo {
+            get {
+                return this.BatchNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BatchNoField, value) != true)) {
+                    this.BatchNoField = value;
+                    this.RaisePropertyChanged("BatchNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> BirthDate {
+            get {
+                return this.BirthDateField;
+            }
+            set {
+                if ((this.BirthDateField.Equals(value) != true)) {
+                    this.BirthDateField = value;
+                    this.RaisePropertyChanged("BirthDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BlackListName {
+            get {
+                return this.BlackListNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BlackListNameField, value) != true)) {
+                    this.BlackListNameField = value;
+                    this.RaisePropertyChanged("BlackListName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BlackListTransliterate {
+            get {
+                return this.BlackListTransliterateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BlackListTransliterateField, value) != true)) {
+                    this.BlackListTransliterateField = value;
+                    this.RaisePropertyChanged("BlackListTransliterate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BlackListType {
+            get {
+                return this.BlackListTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BlackListTypeField, value) != true)) {
+                    this.BlackListTypeField = value;
+                    this.RaisePropertyChanged("BlackListType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CompCName {
+            get {
+                return this.CompCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CompCNameField, value) != true)) {
+                    this.CompCNameField = value;
+                    this.RaisePropertyChanged("CompCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CrtTimestamp {
+            get {
+                return this.CrtTimestampField;
+            }
+            set {
+                if ((this.CrtTimestampField.Equals(value) != true)) {
+                    this.CrtTimestampField = value;
+                    this.RaisePropertyChanged("CrtTimestamp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IDNo {
+            get {
+                return this.IDNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IDNoField, value) != true)) {
+                    this.IDNoField = value;
+                    this.RaisePropertyChanged("IDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IDTypeName {
+            get {
+                return this.IDTypeNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IDTypeNameField, value) != true)) {
+                    this.IDTypeNameField = value;
+                    this.RaisePropertyChanged("IDTypeName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ImportType {
+            get {
+                return this.ImportTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ImportTypeField, value) != true)) {
+                    this.ImportTypeField = value;
+                    this.RaisePropertyChanged("ImportType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> ProhibitEndDate {
+            get {
+                return this.ProhibitEndDateField;
+            }
+            set {
+                if ((this.ProhibitEndDateField.Equals(value) != true)) {
+                    this.ProhibitEndDateField = value;
+                    this.RaisePropertyChanged("ProhibitEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Remark {
+            get {
+                return this.RemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RemarkField, value) != true)) {
+                    this.RemarkField = value;
+                    this.RaisePropertyChanged("Remark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> TotalClearData {
+            get {
+                return this.TotalClearDataField;
+            }
+            set {
+                if ((this.TotalClearDataField.Equals(value) != true)) {
+                    this.TotalClearDataField = value;
+                    this.RaisePropertyChanged("TotalClearData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> TotalImportData {
+            get {
+                return this.TotalImportDataField;
+            }
+            set {
+                if ((this.TotalImportDataField.Equals(value) != true)) {
+                    this.TotalImportDataField = value;
+                    this.RaisePropertyChanged("TotalImportData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UpdByCName {
+            get {
+                return this.UpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UpdByCNameField, value) != true)) {
+                    this.UpdByCNameField = value;
+                    this.RaisePropertyChanged("UpdByCName");
                 }
             }
         }
@@ -100502,6 +100897,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<int> wDaysPassedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHoldYearMthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIOUTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -100658,6 +101056,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wDaysPassedField.Equals(value) != true)) {
                     this.wDaysPassedField = value;
                     this.RaisePropertyChanged("wDaysPassed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHoldYearMth {
+            get {
+                return this.wHoldYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHoldYearMthField, value) != true)) {
+                    this.wHoldYearMthField = value;
+                    this.RaisePropertyChanged("wHoldYearMth");
                 }
             }
         }
@@ -104258,17 +104669,23 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetBlackList", ReplyAction="http://tempuri.org/IAgentService/SetBlackListResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBaseRp> SetBlackListAsync(RollsMary.Agent.AgentService.SetBlackListRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetBlackListImport", ReplyAction="http://tempuri.org/IAgentService/GetBlackListImportResponse")]
-        RollsMary.Agent.AgentService.GetBlackListImportRp GetBlackListImport(RollsMary.Agent.AgentService.GetBlackListImportRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetBlackListImportDtl", ReplyAction="http://tempuri.org/IAgentService/GetBlackListImportDtlResponse")]
+        RollsMary.Agent.AgentService.GetBlackListImportDtlRp GetBlackListImportDtl(RollsMary.Agent.AgentService.GetBlackListImportDtlRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetBlackListImport", ReplyAction="http://tempuri.org/IAgentService/GetBlackListImportResponse")]
-        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetBlackListImportRp> GetBlackListImportAsync(RollsMary.Agent.AgentService.GetBlackListImportRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetBlackListImportDtl", ReplyAction="http://tempuri.org/IAgentService/GetBlackListImportDtlResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetBlackListImportDtlRp> GetBlackListImportDtlAsync(RollsMary.Agent.AgentService.GetBlackListImportDtlRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetBlackListImportLst", ReplyAction="http://tempuri.org/IAgentService/GetBlackListImportLstResponse")]
+        RollsMary.Agent.AgentService.GetBlackListImportLstRp GetBlackListImportLst(RollsMary.Agent.AgentService.GetBlackListImportLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetBlackListImportLst", ReplyAction="http://tempuri.org/IAgentService/GetBlackListImportLstResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetBlackListImportLstRp> GetBlackListImportLstAsync(RollsMary.Agent.AgentService.GetBlackListImportLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetBlackListImport", ReplyAction="http://tempuri.org/IAgentService/SetBlackListImportResponse")]
-        RollsMary.Agent.AgentService.SetBaseRp SetBlackListImport(RollsMary.Agent.AgentService.SetBlackListImportRt pRt);
+        RollsMary.Agent.AgentService.SetBlackListImportRp SetBlackListImport(RollsMary.Agent.AgentService.SetBlackListImportRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetBlackListImport", ReplyAction="http://tempuri.org/IAgentService/SetBlackListImportResponse")]
-        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBaseRp> SetBlackListImportAsync(RollsMary.Agent.AgentService.SetBlackListImportRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBlackListImportRp> SetBlackListImportAsync(RollsMary.Agent.AgentService.SetBlackListImportRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetBlackListByIDNoInEmployeeBlackList", ReplyAction="http://tempuri.org/IAgentService/GetBlackListByIDNoInEmployeeBlackListResponse")]
         RollsMary.Agent.AgentService.GetBlackListByIDNoInEmployeeBlackListRp GetBlackListByIDNoInEmployeeBlackList(RollsMary.Agent.AgentService.GetBlackListByIDNoInEmployeeBlackListRt pRt);
@@ -105994,19 +106411,27 @@ namespace RollsMary.Agent.AgentService {
             return base.Channel.SetBlackListAsync(pRt);
         }
         
-        public RollsMary.Agent.AgentService.GetBlackListImportRp GetBlackListImport(RollsMary.Agent.AgentService.GetBlackListImportRt pRt) {
-            return base.Channel.GetBlackListImport(pRt);
+        public RollsMary.Agent.AgentService.GetBlackListImportDtlRp GetBlackListImportDtl(RollsMary.Agent.AgentService.GetBlackListImportDtlRt pRt) {
+            return base.Channel.GetBlackListImportDtl(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetBlackListImportRp> GetBlackListImportAsync(RollsMary.Agent.AgentService.GetBlackListImportRt pRt) {
-            return base.Channel.GetBlackListImportAsync(pRt);
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetBlackListImportDtlRp> GetBlackListImportDtlAsync(RollsMary.Agent.AgentService.GetBlackListImportDtlRt pRt) {
+            return base.Channel.GetBlackListImportDtlAsync(pRt);
         }
         
-        public RollsMary.Agent.AgentService.SetBaseRp SetBlackListImport(RollsMary.Agent.AgentService.SetBlackListImportRt pRt) {
+        public RollsMary.Agent.AgentService.GetBlackListImportLstRp GetBlackListImportLst(RollsMary.Agent.AgentService.GetBlackListImportLstRt pRt) {
+            return base.Channel.GetBlackListImportLst(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetBlackListImportLstRp> GetBlackListImportLstAsync(RollsMary.Agent.AgentService.GetBlackListImportLstRt pRt) {
+            return base.Channel.GetBlackListImportLstAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.SetBlackListImportRp SetBlackListImport(RollsMary.Agent.AgentService.SetBlackListImportRt pRt) {
             return base.Channel.SetBlackListImport(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBaseRp> SetBlackListImportAsync(RollsMary.Agent.AgentService.SetBlackListImportRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBlackListImportRp> SetBlackListImportAsync(RollsMary.Agent.AgentService.SetBlackListImportRt pRt) {
             return base.Channel.SetBlackListImportAsync(pRt);
         }
         

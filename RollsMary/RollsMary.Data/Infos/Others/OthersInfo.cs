@@ -35,6 +35,7 @@ namespace RollsMary.Data.Infos.Others {
         public List<GetIOUWarnListResult> GetIOUWarnList(GetIOUWarnListRt pRt, ref string pMsg) {
             List<GetIOUWarnListResult> _rtnList = null;
             List<GetSpecialIOUWarnListResult> _sList = null;
+            List<GetIOUWarnListCHResult> _rtnListCH = null;
             try {
                 using (OthersDataContext _dc = new OthersDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -51,6 +52,13 @@ namespace RollsMary.Data.Infos.Others {
 
                         _rtnList = new List<GetIOUWarnListResult>();
                         foreach (var item in _sList) {
+                            _rtnList.Add(item.CastWithPropertyNames<GetIOUWarnListResult>());
+                        }
+                    } else if (pRt.pMType == "CH") {   //個人
+                        _rtnListCH = _dc.GetIOUWarnListCH(pRt.pAgentCodeIn, pRt.pTranType, pRt.pShowSubLevel, pRt.pShowOverDue, pRt.pDate, pRt.pShowLevel, pRt.pShowLineGrp, pRt.pOverDueDays,
+                                                                                                  pRt.pLineGrp, pRt.pGenSMS, pRt.pUpdBy).ToList();
+                        _rtnList = new List<GetIOUWarnListResult>();
+                        foreach (var item in _rtnListCH) {
                             _rtnList.Add(item.CastWithPropertyNames<GetIOUWarnListResult>());
                         }
                     } else { // 普通IOU

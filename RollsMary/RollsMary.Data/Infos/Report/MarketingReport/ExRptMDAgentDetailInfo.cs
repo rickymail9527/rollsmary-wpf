@@ -20,11 +20,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
-            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
 
             ReportInfo _info = new ReportInfo();
             var _lst = _info.GetRptMDAgentDetailInfo(pAgentCodeIn, pIncludeInactiveAccount);
+
+            string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDAgentDetailInfo.xlsx";
 

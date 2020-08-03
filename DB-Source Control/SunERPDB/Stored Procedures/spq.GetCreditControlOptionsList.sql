@@ -27,6 +27,8 @@ CREATE PROCEDURE [spq].[GetCreditControlOptionsList]
 	通報審批狀態	CREDIT_NOTICE_APPROVAL_STATUS
 	通報審批流程 CREDIT_NOTICE_FLOW
 	資產類型 CREDIT_ASSET_TYPE
+	資產附件類型 ASSET_DOC_TYPE
+
 	Remarks: 
 	********
 
@@ -85,7 +87,8 @@ BEGIN
 							'CREDIT_NOTICE_TITLE',
 							'CREDIT_NOTICE_APPROVAL_STATUS',
 							'CREDIT_NOTICE_FLOW',
-							'CREDIT_ASSET_TYPE')
+							'CREDIT_ASSET_TYPE',
+							'ASSET_DOC_TYPE')
 			OR (mlu.RecType = 'AGENT_RELATE' AND mlu.SeqNo IN (1, 999))
 		)
 		AND mlu.RecStatus = 'A'

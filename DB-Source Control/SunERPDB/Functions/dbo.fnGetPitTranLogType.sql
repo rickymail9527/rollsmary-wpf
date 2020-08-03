@@ -57,6 +57,8 @@ BEGIN
 		INSERT INTO @sTableProperty VALUES('PitTranLog','CustName')
 		-- INSERT INTO @sTableProperty VALUES('PitTranLog','CapitalAmt')
 		INSERT INTO @sTableProperty VALUES('PitTranLog','ChangeSeatType')
+		INSERT INTO @sTableProperty VALUES('PitTranLog','CustBirthDate')
+		INSERT INTO @sTableProperty VALUES('PitTranLog','CustType')
 
 	
 
@@ -83,6 +85,7 @@ BEGIN
 		14 備註 Remark
 		15 SMS備註 SMSRemark
 		16 客人名稱 CustNickName
+		17 實名客人出生日期 CustBirthDate
 	*/
 
 	IF @pTableName = 'PitTranLog' BEGIN    
@@ -98,12 +101,17 @@ BEGIN
 
 			DECLARE 
 					@sOldSeaID NVARCHAR(MAX),
-					@sNewSeaID NVARCHAR(MAX)
+					@sNewSeaID NVARCHAR(MAX),
+					@sOldCustType VARCHAR(10),
+					@sNewCustType VARCHAR(10)
 					--,
 					-- @SeatIDFieldName VARCHAR(20) = 'SeatID'
 
 					SELECT @sNewSeaID =  @pXmlNew.value('(/DataSet/Record/@SeatID)[1]' , 'nvarchar(max)')
 					SELECT @sOldSeaID =  @pXMLOrg.value('(/DataSet/Record/@SeatID)[1]' , 'nvarchar(max)');
+
+					SELECT @sNewCustType = @pXmlNew.value('(/DataSet/Record/@CustType)[1]' , 'varchar(10)')
+					SELECT @sOldCustType = @pXMLOrg.value('(/DataSet/Record/@CustType)[1]' , 'varchar(10)')
 
 			IF(@sFieldName <> 'RowID' AND @sFieldName IS NOT NULL) BEGIN
 				IF @sFieldName = 'ChangeSeatType' AND (ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal, '') OR  @sNewSeaID <> @sOldSeaID) BEGIN					
@@ -156,10 +164,17 @@ BEGIN
 					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '15'  
 				END
 				ELSE IF @sFieldName = 'CustName' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN
+					IF CHARINDEX('16', @sLogType) <= 0 BEGIN 
 					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '16'  
+					END
 				END
 				ELSE IF @sFieldName = 'CustNickName' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'')  BEGIN
-					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '16'  
+					IF CHARINDEX('16', @sLogType) <= 0 BEGIN 
+						SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '16'  
+					END
+				END
+				ELSE IF @sFieldName = 'CustBirthDate' AND ISNULL(@sNewVal,'') <> ISNULL(@sOrgVal,'') AND @sNewCustType = 'CUST' AND @sOldCustType = @sNewCustType  BEGIN
+					SET @sLogType = @sLogType + CASE WHEN @sLogType = '' THEN '' ELSE ',' END + '17'  
 				END
 			END
 

@@ -26,6 +26,7 @@ DECLARE @sCustomerID VARCHAR(14) = @pCustomerID,
 		CustomerID		VARCHAR(14), 
 		AgentCodeIn		VARCHAR(14), 
 		RecStatus		CHAR(1), 
+		RecType			VARCHAR(20),
 		UpdBy			BIGINT, 
 		UpdDT			DATETIME2(7),		
 		RecordCount		INT
@@ -38,6 +39,7 @@ DECLARE @sCustomerID VARCHAR(14) = @pCustomerID,
 		c.CustomerID,		
         cr.AgentCodeIn,
         cr.RecStatus,
+		cr.RecType,
         cr.UpdBy,
         cr.UpdDT
 	FROM dbo.CustomerRelate cr

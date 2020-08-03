@@ -232,6 +232,8 @@ namespace RollsMary.Marker.ViewModel {
                 RaisePropertyChanged("Vis_IOU");
                 RaisePropertyChanged("Vis_SPIOU");
                 RaisePropertyChanged("Vis_AgentRolling");
+                //OP#38950 綜合借貸 顯示個人借貸利息到期日
+                RaisePropertyChanged("Vis_PenaltyCHExpiryDate");
             }
         }
 
@@ -1139,6 +1141,19 @@ namespace RollsMary.Marker.ViewModel {
             set { }
         }
 
+
+        // //OP#38950 綜合借貸 顯示個人借貸利息到期日
+        private DateTime? __wTTLPenalty_CH_ExpiryDate;
+        public DateTime? wTTLPenalty_CH_ExpiryDate {
+            get {
+                return __wTTLPenalty_CH_ExpiryDate;
+            }
+            set {
+                Set(() => wTTLPenalty_CH_ExpiryDate, ref __wTTLPenalty_CH_ExpiryDate, value);
+            }
+        }
+
+
         #endregion Binding
 
         #region Checking
@@ -1169,6 +1184,9 @@ namespace RollsMary.Marker.ViewModel {
         public bool Vis_ReturnRecord { get { return !IsPageActionNew; } }
 
         public bool IsVisIOUPenalty { get { return wMaxPenaltyAmount > 0; } }
+
+        //OP#38950 綜合借貸 顯示個人借貸利息到期日
+        public bool Vis_PenaltyCHExpiryDate { get { return PageMarkerType == MarkerType.CH; } }
 
         public bool Vis_Freeze {
             get {
@@ -2191,6 +2209,8 @@ namespace RollsMary.Marker.ViewModel {
                         wTTLMaxIOUHoldAmt = item.wTTLMaxIOUHoldAmt;
 
                         wMaxPenaltyAmount = item.wTTLPenalty;
+                        //OP#38950 綜合借貸 顯示個人借貸利息到期日
+                        wTTLPenalty_CH_ExpiryDate = item.wTTLPenalty_CH_ExpiryDate;
                     }
 
                     foreach (var item in IOUSplitLst.ToList()) {
@@ -4237,7 +4257,7 @@ namespace RollsMary.Marker.ViewModel {
         }
         //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
         private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist, bool isAddNew) {
-            var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new MarkerService.GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
             if (_rp.msg == "OK") {
                 //記錄有提示的黑名單
                 List<BlackListItem> _BlackListItem = new List<BlackListItem>();
@@ -4275,9 +4295,9 @@ namespace RollsMary.Marker.ViewModel {
                         Title = Lang.txtBalckLst,
                         BlackList = _BlackListItem
                     });
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
 
         }

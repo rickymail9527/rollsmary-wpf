@@ -2328,13 +2328,13 @@ namespace RollsMary.Marker.MarkerService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCreditTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool pIsCompletedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Global.Constants.AgentApplicationStatus[] pRecStatusKeysField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pSubRecTypeField;
+        private RollsMary.Share.Global.Constants.CreditApplicationStatus[] pRecStatusKeysField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
@@ -2345,6 +2345,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCreditType {
+            get {
+                return this.pCreditTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCreditTypeField, value) != true)) {
+                    this.pCreditTypeField = value;
+                    this.RaisePropertyChanged("pCreditType");
                 }
             }
         }
@@ -2363,7 +2376,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Global.Constants.AgentApplicationStatus[] pRecStatusKeys {
+        public RollsMary.Share.Global.Constants.CreditApplicationStatus[] pRecStatusKeys {
             get {
                 return this.pRecStatusKeysField;
             }
@@ -2371,19 +2384,6 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.pRecStatusKeysField, value) != true)) {
                     this.pRecStatusKeysField = value;
                     this.RaisePropertyChanged("pRecStatusKeys");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pSubRecType {
-            get {
-                return this.pSubRecTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pSubRecTypeField, value) != true)) {
-                    this.pSubRecTypeField = value;
-                    this.RaisePropertyChanged("pSubRecType");
                 }
             }
         }
@@ -40330,6 +40330,9 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wTTLPenaltyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wTTLPenalty_CH_ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTTLPendingAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -40575,6 +40578,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wTTLPenaltyField.Equals(value) != true)) {
                     this.wTTLPenaltyField = value;
                     this.RaisePropertyChanged("wTTLPenalty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wTTLPenalty_CH_ExpiryDate {
+            get {
+                return this.wTTLPenalty_CH_ExpiryDateField;
+            }
+            set {
+                if ((this.wTTLPenalty_CH_ExpiryDateField.Equals(value) != true)) {
+                    this.wTTLPenalty_CH_ExpiryDateField = value;
+                    this.RaisePropertyChanged("wTTLPenalty_CH_ExpiryDate");
                 }
             }
         }
@@ -41199,7 +41215,8 @@ namespace RollsMary.Marker.MarkerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditApplicationListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.MarkerContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditApplicationListResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.MarkerC" +
+        "ontext")]
     [System.SerializableAttribute()]
     public partial class GetCreditApplicationListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -41207,25 +41224,19 @@ namespace RollsMary.Marker.MarkerService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal AppliedAmtField;
+        private System.Nullable<decimal> AppliedAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> CreditExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string MainTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string MainTypeStringField;
+        private System.Nullable<System.DateTime> EffectiveDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string SubTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -41238,7 +41249,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal AppliedAmt {
+        public System.Nullable<decimal> AppliedAmt {
             get {
                 return this.AppliedAmtField;
             }
@@ -41264,27 +41275,14 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string MainType {
+        public System.Nullable<System.DateTime> EffectiveDate {
             get {
-                return this.MainTypeField;
+                return this.EffectiveDateField;
             }
             set {
-                if ((object.ReferenceEquals(this.MainTypeField, value) != true)) {
-                    this.MainTypeField = value;
-                    this.RaisePropertyChanged("MainType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string MainTypeString {
-            get {
-                return this.MainTypeStringField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.MainTypeStringField, value) != true)) {
-                    this.MainTypeStringField = value;
-                    this.RaisePropertyChanged("MainTypeString");
+                if ((this.EffectiveDateField.Equals(value) != true)) {
+                    this.EffectiveDateField = value;
+                    this.RaisePropertyChanged("EffectiveDate");
                 }
             }
         }
@@ -41311,19 +41309,6 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string SubType {
-            get {
-                return this.SubTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.SubTypeField, value) != true)) {
-                    this.SubTypeField = value;
-                    this.RaisePropertyChanged("SubType");
                 }
             }
         }

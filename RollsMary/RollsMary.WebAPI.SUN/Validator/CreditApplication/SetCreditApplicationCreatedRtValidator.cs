@@ -1,42 +1,45 @@
 ﻿using FluentValidation;
+using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.DomainService.OptionList;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
 using RollsMary.WebAPI.SUN.Models.ApiGeneral;
-using RollsMary.WebAPI.SUN.Validator.AgentApplication;
-using System.Collections.Generic;
 using System.Linq;
 
 namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
     public class SetCreditApplicationCreatedRtValidator : AbstractValidator<SetCreditApplicationCreatedRt> {
-        private readonly List<OptionView> mainTypeLongList, mainTypeTempList, subTypeLongList, currCodeList;
+        private IOptionListService _optionListService;
         public SetCreditApplicationCreatedRtValidator(IOptionListService pOptionListService) {
-            var optionListMap = pOptionListService.GetOptionListBy<string>(new List<OptionListKey> { OptionListKey.CREDIT_APP_LONG_MAIN_TYPE, OptionListKey.CREDIT_APP_TEMP_MAIN_TYPE, OptionListKey.CREDIT_APP_LONG_SUB_TYPE, OptionListKey.CURRCODE });
-            mainTypeLongList = optionListMap[OptionListKey.CREDIT_APP_LONG_MAIN_TYPE];
-            mainTypeTempList = optionListMap[OptionListKey.CREDIT_APP_TEMP_MAIN_TYPE];
-            subTypeLongList = optionListMap[OptionListKey.CREDIT_APP_LONG_SUB_TYPE];
-            currCodeList = optionListMap[OptionListKey.CURRCODE];
-            RuleFor(r => r.SubRecType).Must(CheckSubRecTypeValid).WithMessage(string.Format("The sub rec type must be:[{0}, {1}]", Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP.ToString(), Share.Global.Constants.AgentApplication.SubRecType.CREDIT_TEMP_APP.ToString()));
-            RuleFor(r => r.Dtl).NotEmpty();
-            RuleForEach(r => r.Dtl).SetValidator(new SetCreditApplicationCreatedDtlRtValidator(mainTypeLongList, subTypeLongList)).When(r => r.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP);
-            RuleForEach(r => r.Dtl).SetValidator(new SetCreditApplicationCreatedDtlRtValidator(mainTypeTempList, null)).When(r => r.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_TEMP_APP);
-            RuleFor(r => r).Must(CheckCreditExpiryDate).WithMessage("For long term credit type, please do not input the credit expiry date. For the others, please input the credit expiry date.");
+            _optionListService = pOptionListService;
+            RuleFor(r => r.AgentCodeIn).Must(CheckStringValueValid).WithMessage("Please input a valid agentCodeIn");
             RuleFor(r => r.AppliedAmt).NotNull().GreaterThan(0);
+            RuleFor(r => r.AppliedReason).Must(CheckStringValueValid).WithMessage("Please input the applied reason.");
+            RuleFor(r => r.CreatedBy).NotEmpty().GreaterThan(0).WithMessage("Please input a valid createdBy id.");
+            RuleFor(r => r.EffectiveDate).NotEmpty();
+            RuleFor(r => r).Must(CheckCreditExpiryDate).WithMessage("For long term credit type, please do not input the credit expiry date. For the others, please input the credit expiry date.");
+            RuleFor(r => r.CreditType).NotEmpty().Must(CheckCreditTypeValid).WithMessage("The credit type is not supported.");
             RuleFor(r => r.CurrCode).NotEmpty().Must(CheckCurrCodeValid).WithMessage("The curr Code is not supported.");
-            RuleFor(r => r).SetValidator(new SetAgentApplicationCreatedRtValidator(pOptionListService));
+            RuleFor(r => r).Must(CheckEffectiveDateNotGreaterThanExpiryDate).WithMessage("Effective Date cannot be greater than Expiry Date.");
         }
 
-        private bool CheckSubRecTypeValid(Share.Global.Constants.AgentApplication.SubRecType pSubType) {
-            return pSubType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP || pSubType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_TEMP_APP;
+        private bool CheckStringValueValid(string pValue) {
+            return !string.IsNullOrWhiteSpace(pValue);
         }
 
         private bool CheckCreditExpiryDate(SetCreditApplicationCreatedRt r) {
-            bool isLongTerm = r.SubRecType == Share.Global.Constants.AgentApplication.SubRecType.CREDIT_LONG_APP;
-            return (isLongTerm && r.CreditExpiryDate == null) || (!isLongTerm && r.CreditExpiryDate != null);
+            return (r.CreditType == CreditApplicationCreditType.LONG_TERM && r.CreditExpiryDate == null) || (r.CreditType != CreditApplicationCreditType.LONG_TERM && r.CreditExpiryDate != null);
+        }
+
+        private bool CheckEffectiveDateNotGreaterThanExpiryDate(SetCreditApplicationCreatedRt r) {
+            return r.CreditExpiryDate == null || r.EffectiveDate.CompareTo(r.CreditExpiryDate) <= 0;
+        }
+
+        private bool CheckCreditTypeValid(string pCreditType) {
+            return _optionListService.GetOptionListBy<string>(OptionListKey.CREDITTYPE).Any(opt => opt.Key.Equals(pCreditType));
         }
 
         private bool CheckCurrCodeValid(string pCurrCode) {
 
-            return currCodeList.Any(opt => opt.Key.Equals(pCurrCode));
+            return _optionListService.GetOptionListBy<string>(OptionListKey.CURRCODE).Any(opt => opt.Key.Equals(pCurrCode));
         }
     }
 }

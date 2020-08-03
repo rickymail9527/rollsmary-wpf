@@ -19939,6 +19939,9 @@
   <data name="typeCRMBAR_PREFERENCE_Core" xml:space="preserve">
     <value>Customer preference</value>
   </data>
+  <data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
+    <value>Customer preference V2</value>
+  </data>
   <data name="typeCRMBAR_RIGHT_PERFORMANCE_Core" xml:space="preserve">
     <value>Performance</value>
   </data>
@@ -25269,6 +25272,9 @@
   </data>
   <data name="wHabit" xml:space="preserve">
     <value>Favorite</value>
+  </data>
+  <data name="wHabitV2" xml:space="preserve">
+    <value>Favorite V2</value>
   </data>
   <data name="wHadStockGoods" xml:space="preserve">
     <value>In stock</value>

@@ -9,7 +9,7 @@ CREATE PROCEDURE [spq].[GetCreditControlGroupedMarkerSummary]
 		版面: CreditControl V4 還款紀錄 - 現碼還M, 匯款還M,  WIN C 還M combined
 
 		-- 還款記錄 可睇(還本/還息)(一個月,三個月,半年 SUM數)
-
+		OP#38842 修改欠M標籤回款計算方式 (拎走贏錢還M)
 		exec spq.GetCreditControlGroupedMarkerSummary '1000010180' 
 
 	*/
@@ -206,7 +206,8 @@ BEGIN
 		LEFT JOIN #sCurrRate cr 
 			ON iou.wCurrCode = cr.CurrCode
 		WHERE 
-			RIGHT(iou.wTranType,1)='R' AND iou.wReturnType IN ('C','T','W')
+			RIGHT(iou.wTranType,1)='R' 
+			AND iou.wReturnType IN ('C','T','S')
 			AND ISNULL(wIsVoid,'N') != 'Y'
 			AND iou.wAgentCodeIn = @sAgentCodeIn
 			AND iou.TableName = 'eIOUTran'
@@ -238,7 +239,7 @@ BEGIN
 			ON iou.wCurrCode = cr.CurrCode
 		WHERE 
 			RIGHT(iou.wTranType,1)='R' 
-			AND iou.wReturnType IN ('C','T','W')
+			AND iou.wReturnType IN ('C','T','S')
 			AND iou.wTranType NOT IN ('CWR','TSR')
 			AND ISNULL(wIsVoid,'N') != 'Y'
 			AND iou.wAgentCodeIn = @sAgentCodeIn

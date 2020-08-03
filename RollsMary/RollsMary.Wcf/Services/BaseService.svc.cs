@@ -2348,8 +2348,8 @@ namespace RollsMary.Wcf.Services {
                             count_total = (item.count_total == -1) ? Share.Resources.Lang.txtUnlimited : item.count_total.ToString(),
                             count_unused = (item.count_unused == -1) ? Share.Resources.Lang.txtUnlimited : item.count_unused.ToString(),
                             count_exchanging = item.count_exchanging,
-                            count_exchanged = item.count_exchanged
-
+                            count_exchanged = item.count_exchanged,
+                            last_used_at = item.last_used_at
                         });
                     }
                 }
@@ -3377,6 +3377,22 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+
+        public GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt) {
+            GetBlackListInfoByMatchKeyV2Rp _rp = new GetBlackListInfoByMatchKeyV2Rp();
+            string _msg = String.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetBlackListInfoByMatchKeyV2(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion  "SUNERP"
 
         #region "SUNERP Warehouse"
@@ -3426,6 +3442,23 @@ namespace RollsMary.Wcf.Services {
                 _rp.wResult = null;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
             }
+            return _rp;
+        }
+
+        public GetAgentBenefitsLstRp GetAgentBenefitsLst(GetAgentBenefitsLstRt pRt) {
+            GetAgentBenefitsLstRp _rp = new GetAgentBenefitsLstRp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentBenefitsLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
             return _rp;
         }
         #endregion  "SUNERP"

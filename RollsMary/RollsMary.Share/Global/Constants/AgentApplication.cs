@@ -2,7 +2,7 @@
 
 namespace RollsMary.Share.Global.Constants {
     public class AgentApplication {
-        public const int CAGE_COMP_NO = 95;
+        public const string CAGE_COMP_NO_SYS_ITEM_CODE = "CA_APPROVAL_COMP";
         public enum RecType {
             ACCOUNT_APP,
             CREDIT_APP,
@@ -25,7 +25,7 @@ namespace RollsMary.Share.Global.Constants {
         }
 
         public readonly static List<AgentApplicationStatus> VALID_STATUS_LIST = new List<AgentApplicationStatus>() {
-            AgentApplicationStatus.REVIEWING, AgentApplicationStatus.PENDING, AgentApplicationStatus.APPROVED, AgentApplicationStatus.REJECTED, AgentApplicationStatus.CANCELLED, AgentApplicationStatus.DEPTFELLOW, AgentApplicationStatus.DEPTCOMPLETE, AgentApplicationStatus.DEPTCANCEL
+            AgentApplicationStatus.REVIEWING, AgentApplicationStatus.PENDING, AgentApplicationStatus.APPROVED, AgentApplicationStatus.REJECTED, AgentApplicationStatus.CANCELLED, /*AgentApplicationStatus.DEPTFELLOW,*/ AgentApplicationStatus.DEPTCOMPLETE, AgentApplicationStatus.DEPTCANCEL
         };
 
         public readonly static List<SubRecType> VALID_SUB_REC_TYPE_LIST = new List<SubRecType>() {

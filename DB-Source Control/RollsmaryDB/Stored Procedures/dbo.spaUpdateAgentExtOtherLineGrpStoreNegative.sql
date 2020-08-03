@@ -95,7 +95,8 @@ BEGIN
                ae.wAuRemarkValue,
                ae.wIsSpecialCreateAcct,
                ae.wSpecialCreateDept,
-               ae.wSpecialCreateContent
+               ae.wSpecialCreateContent,
+			   ae.wIsAgentNameChanged
 			  FROM  dbo.mAgentExt AS ae
 			  WHERE ae.wAgentCodeIn = @pAgentCodeIn
 			  FOR XML RAW('Record'), ROOT('DataSet'));

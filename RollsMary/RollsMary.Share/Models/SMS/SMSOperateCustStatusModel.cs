@@ -1,6 +1,6 @@
-﻿using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Runtime.Serialization;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Share.Models.SMS {
     [DataContract]
@@ -19,14 +19,32 @@ namespace RollsMary.Share.Models.SMS {
         public System.Nullable<int> wTotSectionNo { get; set; }
         [DataMember]
         public string wAgentCode_Display { get; set; }
+
+        private string __wAgentCName;
         [DataMember]
-        public string wAgentCName { get; set; }
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
         [DataMember]
         public string wAgentCodeIn { get; set; }
         [DataMember]
         public string wIntroAgentCode_Display { get; set; }
+
+        private string __wIntroAgentCName;
         [DataMember]
-        public string wIntroAgentCName { get; set; }
+        public string wIntroAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wIntroAgentCName);
+            }
+            set {
+                __wIntroAgentCName = value;
+            }
+        }
         [DataMember]
         public string wIntroducerCodeIn { get; set; }
         [DataMember]
@@ -41,8 +59,17 @@ namespace RollsMary.Share.Models.SMS {
         public int? wSeatID { get; set; }
         [DataMember]
         public string wRefNo { get; set; }
+
+        private string __wCustCName;
         [DataMember]
-        public string wCustCName { get; set; }
+        public string wCustCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCustCName, true);
+            }
+            set {
+                __wCustCName = value;
+            }
+        }
         [DataMember]
         public string wCapitalCurrCode { get; set; }
         [DataMember]

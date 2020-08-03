@@ -4415,12 +4415,12 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
-        public GetBlackListImportRp GetBlackListImport(GetBlackListImportRt pRt) {
-            GetBlackListImportRp _rp = new GetBlackListImportRp();
+        public GetBlackListImportDtlRp GetBlackListImportDtl(GetBlackListImportDtlRt pRt) {
+            GetBlackListImportDtlRp _rp = new GetBlackListImportDtlRp();
             string _msg = string.Empty;
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.GetBlackListImport(pRt, ref _msg);
+                _rp.wLst = _info.GetBlackListImportDtl(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
@@ -4431,21 +4431,37 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetBaseRp SetBlackListImport(SetBlackListImportRt pRt) {
+        public GetBlackListImportLstRp GetBlackListImportLst(GetBlackListImportLstRt pRt) {
+            GetBlackListImportLstRp _rp = new GetBlackListImportLstRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetBlackListImportLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public SetBlackListImportRp SetBlackListImport(SetBlackListImportRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;
-            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
+            SetBlackListImportRp _rtn = new SetBlackListImportRp();
 
             try {
                 AgentInfo _info = new AgentInfo();
-                _rtn.ReturnRowID = _info.SetBlackListImport(pRt, ref _ErrCode, ref _msg);
+                _rtn.wLst = _info.SetBlackListImport(pRt, ref _ErrCode, ref _msg);
                 _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rtn.wRecordCount = _rtn.wLst.Count();
             } catch (Exception _ex) {
                 _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rtn.ReturnRowID = -1;
+                _rtn.wLst = null;
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
             }
-            Util.UpdateSetBaseRpReturn(_rtn);
             return _rtn;
         }
 

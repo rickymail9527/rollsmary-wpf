@@ -490,4 +490,9 @@ namespace RollsMary.Share.Models {
         public long UpdBy { get; set; }
         public string ReturnResultSet { get; set; }
     }
+
+    public class SetBlackListImportBaseJson : BaseJsonModel {
+        public int  TotalClearData { get; set; }
+        public DateTime? ClearDataMaxDateTime { get; set; }
+    }
 }

@@ -31,7 +31,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             try {
                 ReportInfo _info = new ReportInfo();
                 List<GetRptMDKPICreditRollingRatioResult> _DataSet = _info.GetRptMDKPICreditRollingRatio(pYearMth, pIncludeProgramRolling);
-                string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+                string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+                //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
 
 
 

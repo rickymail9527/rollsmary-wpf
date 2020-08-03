@@ -114,31 +114,31 @@ BEGIN
 	    CreditControlNoticeRID,
 	    TranType
 	)
-	SELECT cfss.AgentCodeIn,
-	ma.wAgentCode_Display + ' | ' + ma.wCName,
-	cfss.RecStatus,
-	cfss.CreditTeamRID,
-	cfss.CreditFollowRID,
-	cfss.RecDate,
-	cfss.Amt,
-	cfss.OverdueAmt,
-	cfss.FreezeAmt,
-	cfss.PenaltyRtnAmt,
-	cfss.CreditFollowRID,
-	mu.wCName,
-	0,
-	cfss.TranType
+	SELECT 
+		cfss.AgentCodeIn,
+		ma.wAgentCode_Display + ' | ' + ma.wCName,
+		cfss.RecStatus,
+		cfss.CreditTeamRID,
+		cfss.CreditFollowRID,
+		cfss.RecDate,
+		cfss.AmtHKD,
+		cfss.OverdueAmtHKD,
+		cfss.FreezeAmtHKD,
+		cfss.PenaltyRtnAmt,
+		cfss.CreditFollowRID,
+		mu.wCName,
+		0,
+		cfss.TranType
 	FROM dbo.CreditFollowSnapshot  cfss
 	INNER JOIN RollsMary.dbo.mAgent ma
-	ON cfss.AgentCodeIn = ma.wAgentCodeIn
+		ON cfss.AgentCodeIn = ma.wAgentCodeIn
 	INNER JOIN RollsMary.dbo.mUsr mu
-	ON cfss.CreditFollowRID = mu.RowID
+		ON cfss.CreditFollowRID = mu.RowID
 	WHERE 
-	((cfss.RecDate = @sRecDate AND @sDataType = 'DATE')
-	OR (@sDataType = 'LIVE'))
-	AND cfss.DataType = @sDataType
-	AND (cfss.CreditFollowRID = @sUsrID OR @sUsrID = 0)
-	AND (cfss.CreditTeamRID = @sTeamRID OR @sTeamRID = 0)
+		((cfss.RecDate = @sRecDate AND @sDataType = 'DATE')	OR (@sDataType = 'LIVE'))
+		AND cfss.DataType = @sDataType
+		AND (cfss.CreditFollowRID = @sUsrID OR @sUsrID = 0)
+		AND (cfss.CreditTeamRID = @sTeamRID OR @sTeamRID = 0)
 	
 
 

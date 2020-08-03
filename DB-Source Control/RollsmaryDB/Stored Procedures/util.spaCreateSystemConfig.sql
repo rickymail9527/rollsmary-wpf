@@ -10,6 +10,7 @@ CREATE PROCEDURE [util].[spaCreateSystemConfig] (
 		exec [util].[spaCreateSystemConfig] 'GEN_SPECAPP_M_ACC'
 		exec [util].[spaCreateSystemConfig] 'GEN_BPLAYSET'  --2020-04-20_14:30:40 OP#35022,OP#38309 GEN B數佣金設定 因現時加了wYearMth按每月設定 每月5號會Gen 下月的
 	2020-04-29_14:45:08 OP#38309   月結自動複製B數佣金設定到下月 系統每月5號自動抄本月所有B數佣金setting新增到下月
+	2020-07-20_16:57:02  Gen B數佣金設 去掉Check 下月的mSettlePeriod
 	*/
 	@pType VARCHAR(50) -- 'GEN_CURR_LIST'				-- 'GEN_SPECAPP_M_ACC'(要在Sp Daily Call 加上新增的類型(自動生成) OP#16359 [好e投] 設定好E投 [特批M戶口]  20180206) 
 	)
@@ -472,7 +473,8 @@ BEGIN
 
 			IF DATEPART(DAY,@sCurDate) >= 5   --每月5號生成， 如果5號沒有Gen到， 生成RUN時也會GEN
 				AND (SELECT COUNT(1) FROM dbo.mBPlaySet bs WHERE bs.wYearMth = @sNextYearMth) = 0  
-				AND EXISTS(SELECT * FROM dbo.mSettlePeriod msp WHERE msp.wCompNo = 10 AND msp.wYear + msp.wMonth = @sNextYearMth) --Check下一個月mSettlePeriod 存在才Gen
+				--2020-07-20_16:57:02  Gen B數佣金設 去掉Check 下月的mSettlePeriod
+				--AND EXISTS(SELECT * FROM dbo.mSettlePeriod msp WHERE msp.wCompNo = 10 AND msp.wYear + msp.wMonth = @sNextYearMth) --Check下一個月mSettlePeriod 存在還Gen
 			BEGIN
 				CREATE TABLE #sBPlaySet(
 					[RowID] [BIGINT] IDENTITY(1,1) NOT NULL,
@@ -538,4 +540,3 @@ BEGIN
 	END CATCH
 END
 
-GO

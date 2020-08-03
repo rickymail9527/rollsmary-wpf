@@ -24,7 +24,7 @@ VALUES
     GETDATE(), -- wLastestUpdateTime - datetime2(7)
     -1,             -- wLastRowID - bigint
     '',            -- wNoticeID - varchar(100)
-    ''             -- wExtraCondition - varchar(100)
+    'AND m.RecType IN (''ACCOUNT_APP'', ''CREDIT_APP'', ''SHARE_APP'')'             -- wExtraCondition - varchar(100)
     ),
 (   'SUNERP',            -- wDBName - varchar(50)
     'AgentApplication',            -- wTableName - varchar(50)
@@ -36,7 +36,7 @@ VALUES
     GETDATE(), -- wLastestUpdateTime - datetime2(7)
     -1,             -- wLastRowID - bigint
     '',            -- wNoticeID - varchar(100)
-    ''             -- wExtraCondition - varchar(100)
+    'AND m.RecType IN (''POINT_APP'')'             -- wExtraCondition - varchar(100)
     ),
 (   'SUNERP',            -- wDBName - varchar(50)
     'AgentApplication',            -- wTableName - varchar(50)
@@ -48,7 +48,7 @@ VALUES
     GETDATE(), -- wLastestUpdateTime - datetime2(7)
     -1,             -- wLastRowID - bigint
     '',            -- wNoticeID - varchar(100)
-    ''             -- wExtraCondition - varchar(100)
+    'AND m.RecType IN (''PENALTY_APP'', ''RETURNCOMM_APP'')'             -- wExtraCondition - varchar(100)
     ),
 (   'SUNERP',            -- wDBName - varchar(50)
     'AgentApplication',            -- wTableName - varchar(50)
@@ -60,5 +60,7 @@ VALUES
     GETDATE(), -- wLastestUpdateTime - datetime2(7)
     -1,             -- wLastRowID - bigint
     '',            -- wNoticeID - varchar(100)
-    ''             -- wExtraCondition - varchar(100)
+    'AND m.RecType IN (''SPECIFICCOMM_APP'')'             -- wExtraCondition - varchar(100)
     )
+
+DELETE FROM RollsMary.dbo.mQueryNotification WHERE wQueryName = 'CreditApplication' 
