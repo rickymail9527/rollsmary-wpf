@@ -5279,12 +5279,14 @@ namespace RollsMary.Agent.ViewModel {
                             if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
                                 _contentChangeStr += "<wtxtAuthIdentity> \r\n<wtxtFr> " + "<wtxtAuthIdentity_" + _oldAgent.wAuthIdentity + ">" + " <wtxtChangeTo> " + "<wtxtAuthIdentity_" + _newAgent.wAuthIdentity + ">" + Environment.NewLine;
                             }
-                            //if (_oldAgent.wStatus != _newAgent.wStatus) {
-                            //    string _statusStr = "<wtxtAgentStatus>"; // (__orgAgent.wType == "AGENT") ? "<wtxtAgentStatus>" : "<wtxtAuthoriserStatus>";
-                            //    _fromValue = _agentStatusLst.Where(q => q.Key == _oldAgent.wStatus.ToString()).Any() ? _agentStatusLst.Where(q => q.Key == _oldAgent.wStatus.ToString()).FirstOrDefault().Title : "";
-                            //    _toValue = _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).Any() ? _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).FirstOrDefault().Title : "";
-                            //    _contentChangeStr += _statusStr + " \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
-                            //}
+                            string _contentChangeStr_Manage = "";
+                            _contentChangeStr_Manage += Environment.NewLine;
+                            if (_oldAgent.wStatus != _newAgent.wStatus) {
+                                string _statusStr = "<wtxtAgentStatus>"; // (__orgAgent.wType == "AGENT") ? "<wtxtAgentStatus>" : "<wtxtAuthoriserStatus>";
+                                _fromValue = _agentStatusLst.Where(q => q.Key == _oldAgent.wStatus.ToString()).Any() ? _agentStatusLst.Where(q => q.Key == _oldAgent.wStatus.ToString()).FirstOrDefault().Title : "";
+                                _toValue = _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).Any() ? _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).FirstOrDefault().Title : "";
+                                _contentChangeStr_Manage += _statusStr + " \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
+                            }
 
                             if (_newAgent.wType == "AUTH") {
                                 //2018-06-29 授權新修改SMS模板
@@ -5417,6 +5419,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _contentChangeStr = _contentChangeStr.Substring(0, _contentChangeStr.Length - 2);
                             }
                             if (!string.IsNullOrEmpty(_contentChangeStr) && IsSendSMS == true) {
+                                _contentChangeStr += _contentChangeStr_Manage;
                                 List<object> _smsResultList = new List<object>();
                                 if (smsModelList == null)
                                     smsModelList = new List<Share.Models.SMS.SetSMSModel>();
@@ -5441,6 +5444,37 @@ namespace RollsMary.Agent.ViewModel {
 
                                 _smsModel.pOrgSMSTel = new List<string>();
                                 _smsModel.pOrgSMSTel = OrgUsrSMSTel_ByUser.Where(m => m.wSMSGrp == "SMS_GRP_ACCOUNT").Select(s => "+" + s.wDialCode + "-" + s.wTel).ToList();
+
+                                smsModelList.Add(_smsModel);
+                            }
+                            if (!string.IsNullOrEmpty(_contentChangeStr_Manage)) {
+                                _contentChangeStr_Manage = _contentChangeStr_Manage.Substring(0, _contentChangeStr_Manage.Length - 2);
+                            }
+                            if (!string.IsNullOrEmpty(_contentChangeStr_Manage) && IsSendSMS == true) {
+                                List<object> _smsResultList = new List<object>();
+                                if (smsModelList == null)
+                                    smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                                _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                                _smsModel.SMSType = SMSTemplateType.SMS_AGENTUPD_MANAGE;
+                                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                                _smsModel.ActionType = 'I';
+
+                                Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
+                                _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;
+                                _smsTmp.wAgentCName = AgentDtlResult.wCName;
+                                _smsTmp.wAgentEName = AgentDtlResult.wEName;
+                                _smsTmp.wType = AgentDtlResult.wType;
+                                _smsTmp.wChangedContent = _contentChangeStr_Manage;
+                                _smsTmp.wCageCName = LoginInfo.wCageCName;
+                                _smsTmp.wCageEName = LoginInfo.wCageEName;
+                                _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
+                                _smsModel.pAgnetUpdateModel = _smsTmp;
+                                _smsModel.pUpdBy = !__isNew ? (AgentDtlLogModel.pUpdBy ?? 0) : base.UpdateUserRid ?? 0;
+
+                                //_smsModel.pOrgSMSTel = new List<string>();
+                                //_smsModel.pOrgSMSTel = OrgUsrSMSTel_ByUser.Where(m => m.wSMSGrp == "SMS_GRP_ACCOUNT").Select(s => "+" + s.wDialCode + "-" + s.wTel).ToList();
 
                                 smsModelList.Add(_smsModel);
                             }
