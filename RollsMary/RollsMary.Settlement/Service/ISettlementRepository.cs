@@ -20,6 +20,8 @@ namespace RollsMary.Settlement.Service {
 
         Task<GetAgentByCodeRp> GetAgentByCode(GetAgentByCodeRt pRt);
 
+        Task<GetAgentByCodeWithStatusRp> GetAgentByCodeWithStatus(GetAgentByCodeWithStatusRt pRt);
+
         Task<GenAccessTokenRp> GenAccessToken(string pRt);
 
         Task<GetActiveRptRp> GetActiveReport(string pToken);
