@@ -855,6 +855,7 @@
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptGamingCommissionReortV2.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptOperateExternalV2.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReport.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptInteralUseAgentLstReport.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptMembership.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptMonthTotalPoint.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentRemarkHis.cs" />

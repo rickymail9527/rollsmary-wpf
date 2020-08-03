@@ -538,6 +538,11 @@ namespace RollsMary.Data.Infos {
                 case "RROLLTRANNATIONLOGRPT":
                     _rpt = new ExRptRollTranNationLog(__valCollect);
                     break;
+
+                // 內部戶口報表
+                case "RINTERNALUSEAGENTLSTRPT":
+                    _rpt = new ExRptInteralUseAgentLstReport(__valCollect);
+                    break;
                 #endregion Grp_Record_Log
 
                 #region 借貸批額報表(RPTCREDITTRANRPT)

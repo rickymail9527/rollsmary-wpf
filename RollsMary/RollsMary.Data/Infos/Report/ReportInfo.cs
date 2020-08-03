@@ -2756,6 +2756,18 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<GetRptInternalUseAgentLstResult> GetRptInternalUseAgentLst() {
+            List<GetRptInternalUseAgentLstResult> _rtnList = null;
+            try {
+                using (var _dc = new ReportDataContext(connectionString)) {
+                    _rtnList = _dc.GetRptInternalUseAgentLst().ToList();
+                }
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 
 }

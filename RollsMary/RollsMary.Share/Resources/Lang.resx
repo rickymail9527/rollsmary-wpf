@@ -34390,4 +34390,10 @@
   <data name="txtAuthHitBlackLst" xml:space="preserve">
     <value>相關授權人:{0}吻合{1}</value>
   </data>
+  <data name="typeRINTERNALUSEAGENTLSTRPT_Core" xml:space="preserve">
+    <value>內部使用報表</value>
+  </data>
+<data name="typeRINTERNALUSEAGENTLSTRPT_Report" xml:space="preserve">
+    <value>內部使用報表</value>
+  </data>
 </root>
