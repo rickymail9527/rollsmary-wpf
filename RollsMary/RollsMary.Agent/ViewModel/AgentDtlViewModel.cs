@@ -3147,7 +3147,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnAddSMSTelCommand() {
-            UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "86", wCountryCode = "CHN" });
+            UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "86", wCountryCode = "CHN", SMS_GRP_AGENTUPD = 'A' });
         }
 
         private void OnChangeIVRPwdCommand() {
@@ -3717,7 +3717,9 @@ namespace RollsMary.Agent.ViewModel {
                     var _DisplayData = UsrSMSTel_ByUser_Display.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode);
                     if (!_DisplayData.Any()) {
                         Console.WriteLine(item.wTel.ToString());
-                        UsrSMSTel_ByUser_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, wCountryCode = item.wCountryCode });
+                        UsrSMSTel_ByUser_Display.Add(new SMSTelModel() {
+                            wTel = item.wTel, wDialCode = item.wDialCode, wCountryCode = item.wCountryCode, RowID = item.RowID
+                        });
                     }
 
 
