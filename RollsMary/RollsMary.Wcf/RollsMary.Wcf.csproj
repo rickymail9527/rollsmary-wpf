@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -1702,6 +1702,7 @@
     <Compile Include="ResponseModels\Rolling\UpdateTelbStatusRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreExchangeRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeInRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetAgentByCodeWithStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentCommByDrinkGrpRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentSummary_IOUStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentWynnPointSpecialSetByRowIDRp.cs" />

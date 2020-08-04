@@ -1456,13 +1456,17 @@ BEGIN
 						print('----');						
 						if(@cWrittenLang in ('CHN','HKG') OR @cWrittenLang = '') begin
 							Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wDnAgentCode>', isnull(@cDnAgentCode, ''))
-							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+							--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+							--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', '')
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnIOUDate>', isnull(cast(cast(substring(@cDnIOUDateStr,5,2) as int) as nvarchar)+N'月'+
 																							cast(cast(substring(@cDnIOUDateStr,7,2) as int) as nvarchar)+N'日',''))
 						end
 						else begin
 							Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl_Eng, '<wDnAgentCode>', isnull(@cDnAgentCode_Display, ''))
-							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+							--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+							--	Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+							SET @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>','')				
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnIOUDate>', isnull(CONVERT(VARCHAR(10),cast(@cDnIOUDateStr AS DATE), 103),''))
 						end
 					    --轉為多語言 
@@ -2002,7 +2006,10 @@ BEGIN
 					if(@cWrittenLang in ('CHN','HKG') OR @cWrittenLang = '')
 					BEGIN
 						Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wDnAgentCode>', isnull(@cDnAgentCode, ''))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+						--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+						--	Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+							SET @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>','')		
+
 						--1 dtl 設為多貨幣 Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnOutstandAmt>', dbo.FormatNumber(@cDnOutstandAmt, default, default))
 						--2 dtl 設為多貨幣  Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnOverDueAmt>', dbo.FormatNumber(@cDnOverDueAmt, default, default))
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wMaxDnOverdueDay>', dbo.FormatNumber(@cMaxDnOverdueDay, default, default))
@@ -2010,7 +2017,11 @@ BEGIN
 					END
 					ELSE BEGIN
 						Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl_Eng, '<wDnAgentCode>', isnull(@cDnAgentCode_Display, ''))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+
+						--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', '')
+													   
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wMaxDnOverdueDay>', dbo.FormatNumber(@cMaxDnOverdueDay, default, default))
 					END
 
@@ -2295,13 +2306,21 @@ BEGIN
 					if(@cWrittenLang in ('CHN','HKG') OR @cWrittenLang = '')
 					BEGIN
 						Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wDnAgentCode>', isnull(@cDnAgentCode, ''))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+						--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', '')
+
+						
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnPenalty>', dbo.FormatNumber(@cDnPenalty, default, default))
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wMaxDnOverdueDay>',@cMaxDnOverdueDay)							
 					END
 					ELSE BEGIN
 						Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl_Eng, '<wDnAgentCode>', isnull(@cDnAgentCode_Display, ''))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+
+						--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', '')
+					
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wMaxDnOverdueDay>', @cMaxDnOverdueDay)
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnPenalty>', dbo.FormatNumber(@cDnPenalty / 100, default, default))
 					END
