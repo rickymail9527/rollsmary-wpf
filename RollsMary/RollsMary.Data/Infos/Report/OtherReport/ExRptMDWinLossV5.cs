@@ -288,7 +288,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 //*/
 
                 List<Task> _taskLst = new List<Task>();
-                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROFILE" && pProfileFlag == "Y").Any()) {
+                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROFILE").Any() && */ pProfileFlag == "Y") {
                     //LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo, 
                     //LstGetRptMDV4CreditSummary, LstUpLvAgentBossInfo, UpLvAgentBossInfo
                     _IsProfilePermission = true;
@@ -316,7 +316,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _taskLst.Add(_Task_UpLvAgentBossInfo);
                 }
 
-                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_REQUEST" && pRequestFlag == "Y").Any()) {
+                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_REQUEST").Any() && */ pRequestFlag == "Y") {
                     //LsGetRptMDV4UnFinishedComplaint, LsGetRptMDV4UnFinishedComplaintFollow, GetRptMDV4UnFinishedAdviceLst
                     _IsRequestPermission = true;
                     _Task_GetRptMDV4UnFinishedComplaintLst = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintLst(pAgentCodeIn));
@@ -328,7 +328,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PERFORMANCE" && pPerformanceFlag == "Y").Any()) {
+                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_PERFORMANCE").Any() && */ pPerformanceFlag == "Y") {
                     //AllLstMDDtl,LstAchieveChart
                     _IsPerformancePermission = true;
                     _Task_ALLMDDtl = Task.Run(() => _info.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
@@ -338,7 +338,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_CHECKIN" && pCheckInFlag == "Y").Any()) {
+                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_CHECKIN").Any() && */ pCheckInFlag == "Y") {
                     //LstCheckInInfo, LstLastTran, LstMDInfo
                     _IsCheckInPermission = true;
                     _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
@@ -350,7 +350,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_CREDIT" && pCreditFlag == "Y").Any()) {
+                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_CREDIT").Any() && */ pCreditFlag == "Y") {
                     //LstGetRptMDV4CreditDocLst,LstGetRptMDV4CreditHistory,LstGetRptMDV4CreditHistory
                     _IsCreditPermission = true;
                     _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
@@ -362,7 +362,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_ASSETS" && pAssetsFlag == "Y").Any()) {
+                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_ASSETS").Any() && */ pAssetsFlag == "Y") {
                     //LstCreditControlExtSummary,LstCreditControlInfo,LstCreditControlLabel,LstCreditControlFreezeAmtInfo,LstMDAsset,LstAgentFundFlow1,LstAgentFundFlow2,LstAgentFundFlow3,LstAgentFundFlowTotal
                     _IsAssetsPermission = true;
                     _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList());
@@ -386,7 +386,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_EXPENSES" && pExpensesFlag == "Y").Any()) {
+                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_EXPENSES").Any() && */ pExpensesFlag == "Y") {
                     //GetAgentExpensesLst,GetRptMDV4ExpCatRankLst,GetRptMDV4ExpRecordLst,LstMDpoint
                     _IsExpensesPermission = true;
                     _Task_GetAgentExpenses = Task.Run(() => _info.SUNCRM_GetAgentExpensesForMDV5(pAgentCodeIn));
@@ -399,7 +399,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _taskLst.Add(_Task_MDPoint);
                 }
 
-                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROVIDESERVICE" && pProvideServiceFlag == "Y").Any()) {
+                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROVIDESERVICE").Any() && */ pProvideServiceFlag == "Y") {
                     //LsGetRptMDV4Contact,LsGetRptMDV4Gift
                     _IsProvideServicePermission = true;
                     _Task_GetRptMDV4ContactLst = Task.Run(() => _info.GetRptMDV4ContactLst(pAgentCodeIn));
@@ -409,7 +409,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PREFERENCE" && pPreferenceFlag == "Y").Any()) {
+                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_PREFERENCE").Any() && */ pPreferenceFlag == "Y") {
                     //LsGetRptMDV4CorpEvent,LsGetRptMDV4ForeignTour 
                     _IsPreferencePermission = true;
                     _Task_GetRptMDV4CorpEventLst = Task.Run(() => _info.GetRptMDV4CorpEventLst(pAgentCodeIn));
@@ -423,7 +423,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_LOYALTYRATING" && pLoyaltyRatingFlag == "Y").Any()) {
+                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_LOYALTYRATING").Any() && */ pLoyaltyRatingFlag == "Y") {
                     //LsGetRptMDV4CorpEvent,LsGetRptMDV4ForeignTour 
                     _IsLoyaltyRatingPermission = true;
                     _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
@@ -434,7 +434,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
 
-                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROGRAMROLLINGRECORD" && pProgramRollingRecordFlag == "Y").Any()) {
+                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROGRAMROLLINGRECORD").Any() && */pProgramRollingRecordFlag == "Y") {
                     //LstGetRptMDV4AgentProgramRecordLst 
                     _IsProgramRollingPermission = true;
                     _Task_GetRptMDV4AgentProgramRecord = Task.Run(() => _info.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList());
