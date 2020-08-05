@@ -159,7 +159,9 @@ AS
 		SELECT 
 			a.RowID, a.wCompNo, a.wCageCodeIn, a.wAgentCode_Old, a.wAgentCode_Display,
 			a.wAgentCode, a.wAgentCodeIn, a.wCName, a.wNickName, a.wSex, a.wTel, 
-			a.wAgentLevel, a.wUpLvlAgentCodeIn, a.wAccountType, a.wCreateDate, a.wStatus, a.wType, a.wUpdBy, a.wUpdDt, 
+			a.wAgentLevel, a.wUpLvlAgentCodeIn, a.wAccountType, a.wCreateDate, a.wStatus, 
+			wType = CASE mae.wInternalUse WHEN 'Y' THEN 'STORE' ELSE a.wType END, 
+			a.wUpdBy, a.wUpdDt, 
             a.wIsShareGrp, a.wShareLevel, a.wShareGrp, a.wAuthBy,
             wSearchAgentLevel = CASE WHEN ISNULL(a.wAgentLevel-ISNULL(v.wAgentLevel,2) +2, 7)>3 THEN 7 ELSE ISNULL(a.wAgentLevel-ISNULL(v.wAgentLevel,2) +2, 7) END,
 			wAuthIdentity, 
@@ -172,6 +174,7 @@ AS
 			LEFT JOIN #sTmpLevelListGroupBy AS fil ON a.wAgentCodeIn = fil.wAgentCodeIn
 			LEFT OUTER JOIN
 				tSearchAgentLevel v ON v.wAgentCodeIn=a.wAgentCodeIn AND v.wShareLevel=a.wShareLevel
+			INNER JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn = a.wAgentCodeIn
 			--LEFT JOIN mAgent auth ON a.wAgentCodeIn = auth.wUpLvlAgentCodeIn 
 			--AND auth.wType = 'AUTH' AND auth.wAuthIdentity = 'AUTH'
 			--OP#15475 戶口列表顯示問題  wNickName為NULL時 @pStype='0' 顯示不了,  而@pStype='1'可以顯示,  所以加上  ISNULL(a.wNickName,'') 
@@ -200,7 +203,7 @@ AS
 		
 			(@pShowLevel = 0 OR (CASE WHEN ISNULL(a.wAgentLevel-ISNULL(v.wAgentLevel,2) +2, 7)>3 THEN 7 ELSE ISNULL(a.wAgentLevel-ISNULL(v.wAgentLevel,2) +2, 7) END) = @pShowLevel) AND
 			(@pAgentType = '' OR a.wType = @pAgentType) AND 
-			(@pStatus = '' OR a.wStatus = @sStatus  ) AND (a.wStatus NOT IN ('T','H'))  AND
+			(@pStatus = '' OR a.wStatus = @sStatus  ) AND (a.wStatus <> 'H') AND
 			(@pCompNo IS NULL OR @pCompNo=0 OR a.wCompNo = @pCompNo ) AND
 			(@pCageCodeIn = '' OR a.wCageCodeIn = @pCageCodeIn) AND --mod by Ivan Tsang 2017/02/20
             NOT (a.wAuthIdentity = 'ASSISTANT' AND a.wStatus = 'T') AND
