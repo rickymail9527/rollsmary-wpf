@@ -125,6 +125,23 @@ namespace RollsMary.Data.Infos.Settlement {
             }
             return _rtnList;
         }
+
+        public List<GetAgentByCodeWithStatusResult> GetAgentByCodeWithStatus(GetAgentByCodeWithStatusRt pRt, ref string pMsg) {
+            List<GetAgentByCodeWithStatusResult> _rtnList = new List<GetAgentByCodeWithStatusResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentByCodeWithStatus(pRt.pAgentCode, pRt.pLineGrp, pRt.pIncludeTerminate).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentByCodeWithStatus", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
         #endregion
 
         #region IOUPenalty
