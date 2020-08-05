@@ -27029,6 +27029,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 電話.
+        /// </summary>
+        public static string txtCLICK_TO_DIAL {
+            get {
+                return ResourceManager.GetString("txtCLICK_TO_DIAL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 客人取匙備註.
         /// </summary>
         public static string txtClientCollectKeyRemark {
@@ -40376,6 +40385,15 @@ namespace RollsMary.Share.Resources {
         public static string txtItemSerialNo {
             get {
                 return ResourceManager.GetString("txtItemSerialNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to APP/IPAD三寶.
+        /// </summary>
+        public static string txtIVR_PARTIAL {
+            get {
+                return ResourceManager.GetString("txtIVR_PARTIAL", resourceCulture);
             }
         }
         

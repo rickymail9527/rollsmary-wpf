@@ -34393,7 +34393,13 @@
   <data name="typeRINTERNALUSEAGENTLSTRPT_Core" xml:space="preserve">
     <value>內部使用報表</value>
   </data>
-<data name="typeRINTERNALUSEAGENTLSTRPT_Report" xml:space="preserve">
+  <data name="typeRINTERNALUSEAGENTLSTRPT_Report" xml:space="preserve">
     <value>內部使用報表</value>
+  </data>
+  <data name="txtIVR_PARTIAL" xml:space="preserve">
+    <value>APP/IPAD三寶</value>
+  </data>
+  <data name="txtCLICK_TO_DIAL" xml:space="preserve">
+    <value>電話</value>
   </data>
 </root>
