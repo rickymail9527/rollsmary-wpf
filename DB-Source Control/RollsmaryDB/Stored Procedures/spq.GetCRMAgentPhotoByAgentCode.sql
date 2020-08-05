@@ -6,6 +6,7 @@ CREATE PROCEDURE [spq].[GetCRMAgentPhotoByAgentCode]
 (
 	@pAgentCode		AS nvarchar(20)
 
+	--2020-07-01,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
 	-- EXEC [spq].[GetCRMAgentPhotoByAgentCode] N'001組 1'
 
 )
