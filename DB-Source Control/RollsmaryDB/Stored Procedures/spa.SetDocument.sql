@@ -14,6 +14,8 @@ GO
 	    @pNonceToken	VARCHAR(64), 
 	    @pErrCode		INT = 0 OUTPUT,
 	    @pErrMsg		NVARCHAR(200) OUTPUT
+
+		--2020-06-30,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
 	)
 	AS
 	BEGIN
@@ -104,76 +106,76 @@ GO
 					SET @sSyncFile = NULL
 				END
 			END
-			IF EXISTS(SELECT 1 FROM #sDataSet WHERE wRefTable IN ('mAgent','mCustomer') AND wType IN ('ID','PASSPORT','PHOTO','SIGNATURE','APPLICATION')) BEGIN
-				-- For Testing
-				--SELECT * FROM #sDataSet ds WHERE ds.wRefTable = 'mAgent'
+			--IF EXISTS(SELECT 1 FROM #sDataSet WHERE wRefTable IN ('mAgent','mCustomer') AND wType IN ('ID','PASSPORT','PHOTO','SIGNATURE','APPLICATION')) BEGIN
+			--	-- For Testing
+			--	--SELECT * FROM #sDataSet ds WHERE ds.wRefTable = 'mAgent'
 
-				-- make sure mAgentPhoto has such agent record
-				IF EXISTS(SELECT 1 FROM #sDataSet ds LEFT JOIN mAgentPhoto ap ON ds.wRefTable = 'mAgent' AND CAST(ds.wRefRID AS VARCHAR(14)) = ap.wAgentCodeIn WHERE ap.wAgentCodeIn IS NULL) BEGIN
-					EXEC spa.GetRowID @pMainCompNo, 'mAgentPhoto', @sAgentPhotoRID OUTPUT
+			--	-- make sure mAgentPhoto has such agent record
+			--	IF EXISTS(SELECT 1 FROM #sDataSet ds LEFT JOIN mAgentPhoto ap ON ds.wRefTable = 'mAgent' AND CAST(ds.wRefRID AS VARCHAR(14)) = ap.wAgentCodeIn WHERE ap.wAgentCodeIn IS NULL) BEGIN
+			--		EXEC spa.GetRowID @pMainCompNo, 'mAgentPhoto', @sAgentPhotoRID OUTPUT
 
-					INSERT 
-			    		mAgentPhoto (RowID, wCompNo, wCageCodeIn, wAgentCodeIn)
-					SELECT
-			    		TOP 1
-						@sAgentPhotoRID, ds.wCompNo, ds.wCageCodeIn, wRefRID
-					FROM
-			    		#sDataSet ds
-					WHERE
-			    		wRefTable = 'mAgent' AND ds.wType IN ('ID','PASSPORT','PHOTO','SIGNATURE','APPLICATION')
-				END
+			--		INSERT 
+			--    		mAgentPhoto (RowID, wCompNo, wCageCodeIn, wAgentCodeIn)
+			--		SELECT
+			--    		TOP 1
+			--			@sAgentPhotoRID, ds.wCompNo, ds.wCageCodeIn, wRefRID
+			--		FROM
+			--    		#sDataSet ds
+			--		WHERE
+			--    		wRefTable = 'mAgent' AND ds.wType IN ('ID','PASSPORT','PHOTO','SIGNATURE','APPLICATION')
+			--	END
   
-				UPDATE
-					ap
-				SET
-					wIDCopy = CASE WHEN ds.wType = 'ID' THEN @sSyncFile ELSE ap.wIDCopy END,                
-					wIDCopyDt = CASE WHEN ds.wType = 'ID' THEN dbo.fnUTC8Now() ELSE ap.wIDCopyDt END,   
-					wPhoto = CASE WHEN ds.wType = 'PHOTO' THEN @sSyncFile ELSE ap.wPhoto END,                
-					wPhotoDt = CASE WHEN ds.wType = 'PHOTO' THEN dbo.fnUTC8Now() ELSE ap.wPhotoDt END,
-					wPassport = CASE WHEN ds.wType = 'PASSPORT' THEN @sSyncFile ELSE ap.wPassport END,                
-					wPassportDt = CASE WHEN ds.wType = 'PASSPORT' THEN dbo.fnUTC8Now() ELSE ap.wPassportDt END,
-					wAppForm = CASE WHEN ds.wType = 'APPLICATION' THEN @sSyncFile ELSE ap.wAppForm END,                
-					wAppFormDt = CASE WHEN ds.wType = 'APPLICATION' THEN dbo.fnUTC8Now() ELSE ap.wAppFormDt END,
-					wSignature = CASE WHEN ds.wType = 'SIGNATURE' THEN @sSyncFile ELSE ap.wSignature END,                
-					wSignatureDt = CASE WHEN ds.wType = 'SIGNATURE' THEN dbo.fnUTC8Now() ELSE ap.wSignatureDt END,
-					wUpdBy = ds.wUpdBy           
-				FROM
-					mAgentPhoto ap
-				INNER JOIN
-					#sDataSet ds ON ap.wAgentCodeIn = CAST(ds.wRefRID AS VARCHAR(14)) AND wRefTable = 'mAgent' AND ds.wType IN ('ID','PASSPORT','PHOTO','SIGNATURE','APPLICATION')
+			--	UPDATE
+			--		ap
+			--	SET
+			--		wIDCopy = CASE WHEN ds.wType = 'ID' THEN @sSyncFile ELSE ap.wIDCopy END,                
+			--		wIDCopyDt = CASE WHEN ds.wType = 'ID' THEN dbo.fnUTC8Now() ELSE ap.wIDCopyDt END,   
+			--		wPhoto = CASE WHEN ds.wType = 'PHOTO' THEN @sSyncFile ELSE ap.wPhoto END,                
+			--		wPhotoDt = CASE WHEN ds.wType = 'PHOTO' THEN dbo.fnUTC8Now() ELSE ap.wPhotoDt END,
+			--		wPassport = CASE WHEN ds.wType = 'PASSPORT' THEN @sSyncFile ELSE ap.wPassport END,                
+			--		wPassportDt = CASE WHEN ds.wType = 'PASSPORT' THEN dbo.fnUTC8Now() ELSE ap.wPassportDt END,
+			--		wAppForm = CASE WHEN ds.wType = 'APPLICATION' THEN @sSyncFile ELSE ap.wAppForm END,                
+			--		wAppFormDt = CASE WHEN ds.wType = 'APPLICATION' THEN dbo.fnUTC8Now() ELSE ap.wAppFormDt END,
+			--		wSignature = CASE WHEN ds.wType = 'SIGNATURE' THEN @sSyncFile ELSE ap.wSignature END,                
+			--		wSignatureDt = CASE WHEN ds.wType = 'SIGNATURE' THEN dbo.fnUTC8Now() ELSE ap.wSignatureDt END,
+			--		wUpdBy = ds.wUpdBy           
+			--	FROM
+			--		mAgentPhoto ap
+			--	INNER JOIN
+			--		#sDataSet ds ON ap.wAgentCodeIn = CAST(ds.wRefRID AS VARCHAR(14)) AND wRefTable = 'mAgent' AND ds.wType IN ('ID','PASSPORT','PHOTO','SIGNATURE','APPLICATION')
 			
-				-- make sure mCustomerPhoto has such customer record
-				IF EXISTS(SELECT 1 FROM #sDataSet ds LEFT JOIN mCustomerPhoto ap ON ds.wRefTable = 'mCustomer' AND ds.wRefRID = ap.wRefRID WHERE ap.wRefRID IS NULL) BEGIN
-					EXEC spa.GetRowID @pMainCompNo, 'mCustomerPhoto', @sCustomerPhotoRID OUTPUT
-					INSERT 
-			    		mCustomerPhoto (RowID, wRefRID)
-					SELECT
-			    		TOP 1
-						@sCustomerPhotoRID, wRefRID
-					FROM
-			    		#sDataSet ds
-					WHERE
-			    		wRefTable = 'mCustomer' AND ds.wType IN ('ID','PASSPORT','PHOTO','SIGNATURE','APPLICATION')
-				END
+			--	-- make sure mCustomerPhoto has such customer record
+			--	IF EXISTS(SELECT 1 FROM #sDataSet ds LEFT JOIN mCustomerPhoto ap ON ds.wRefTable = 'mCustomer' AND ds.wRefRID = ap.wRefRID WHERE ap.wRefRID IS NULL) BEGIN
+			--		EXEC spa.GetRowID @pMainCompNo, 'mCustomerPhoto', @sCustomerPhotoRID OUTPUT
+			--		INSERT 
+			--    		mCustomerPhoto (RowID, wRefRID)
+			--		SELECT
+			--    		TOP 1
+			--			@sCustomerPhotoRID, wRefRID
+			--		FROM
+			--    		#sDataSet ds
+			--		WHERE
+			--    		wRefTable = 'mCustomer' AND ds.wType IN ('ID','PASSPORT','PHOTO','SIGNATURE','APPLICATION')
+			--	END
   
 			
-				UPDATE
-					ap
-				SET
-					wIDCopy = CASE WHEN ds.wType = 'ID' THEN @sSyncFile ELSE ap.wIDCopy END,                
-					wIDCopyDt = CASE WHEN ds.wType = 'ID' THEN dbo.fnUTC8Now() ELSE ap.wIDCopyDt END,   
-					wPhoto = CASE WHEN ds.wType = 'PHOTO' THEN @sSyncFile ELSE ap.wPhoto END,                
-					wPhotoDt = CASE WHEN ds.wType = 'PHOTO' THEN dbo.fnUTC8Now() ELSE ap.wPhotoDt END,
-					wPassport = CASE WHEN ds.wType = 'PASSPORT' THEN @sSyncFile ELSE ap.wPassport END,                
-					wPassportDt = CASE WHEN ds.wType = 'PASSPORT' THEN dbo.fnUTC8Now() ELSE ap.wPassportDt END,
-					wAppForm = CASE WHEN ds.wType = 'APPLICATION' THEN @sSyncFile ELSE ap.wAppForm END,                
-					wAppFormDt = CASE WHEN ds.wType = 'APPLICATION' THEN dbo.fnUTC8Now() ELSE ap.wAppFormDt END,
-					wUpdBy = ds.wUpdBy       
-				FROM
-					mCustomerPhoto ap
-				INNER JOIN
-					#sDataSet ds ON ap.wRefRid = ds.wRefRID AND wRefTable = 'mCustomer' AND ds.wType IN ('ID','PASSPORT','PHOTO','APPLICATION')
-			END
+			--	UPDATE
+			--		ap
+			--	SET
+			--		wIDCopy = CASE WHEN ds.wType = 'ID' THEN @sSyncFile ELSE ap.wIDCopy END,                
+			--		wIDCopyDt = CASE WHEN ds.wType = 'ID' THEN dbo.fnUTC8Now() ELSE ap.wIDCopyDt END,   
+			--		wPhoto = CASE WHEN ds.wType = 'PHOTO' THEN @sSyncFile ELSE ap.wPhoto END,                
+			--		wPhotoDt = CASE WHEN ds.wType = 'PHOTO' THEN dbo.fnUTC8Now() ELSE ap.wPhotoDt END,
+			--		wPassport = CASE WHEN ds.wType = 'PASSPORT' THEN @sSyncFile ELSE ap.wPassport END,                
+			--		wPassportDt = CASE WHEN ds.wType = 'PASSPORT' THEN dbo.fnUTC8Now() ELSE ap.wPassportDt END,
+			--		wAppForm = CASE WHEN ds.wType = 'APPLICATION' THEN @sSyncFile ELSE ap.wAppForm END,                
+			--		wAppFormDt = CASE WHEN ds.wType = 'APPLICATION' THEN dbo.fnUTC8Now() ELSE ap.wAppFormDt END,
+			--		wUpdBy = ds.wUpdBy       
+			--	FROM
+			--		mCustomerPhoto ap
+			--	INNER JOIN
+			--		#sDataSet ds ON ap.wRefRid = ds.wRefRID AND wRefTable = 'mCustomer' AND ds.wType IN ('ID','PASSPORT','PHOTO','APPLICATION')
+			--END
 		END
         ------------------------------------------------------------------
         -- END This part only for syncing to Rollex, once terminate, can remove

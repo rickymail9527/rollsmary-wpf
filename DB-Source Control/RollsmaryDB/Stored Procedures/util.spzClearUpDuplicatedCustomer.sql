@@ -5,6 +5,9 @@ GO
 CREATE PROCEDURE [util].[spzClearUpDuplicatedCustomer]
 (
 	@pUpdate	BIT = 0
+
+	--EXEC [util].[spzClearUpDuplicatedCustomer]  0
+	--2020-07-01,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
 )
 AS
 BEGIN
@@ -12,14 +15,20 @@ SET NOCOUNT ON
 
 	;WITH cteHasPhoto AS
 	(
-		select wRefRID from mCustomerPhoto cp where 
-		cp.wIDCopy IS NOT NULL
-		OR
-		cp.wAppForm IS NOT NULL
-		OR
-		cp.wPassport IS NOT NULL
-		OR
-		cp.wPhoto IS NOT NULL
+		--select wRefRID from mCustomerPhoto cp where 
+		--cp.wIDCopy IS NOT NULL
+		--OR
+		--cp.wAppForm IS NOT NULL
+		--OR
+		--cp.wPassport IS NOT NULL
+		--OR
+		--cp.wPhoto IS NOT NULL
+		SELECT DISTINCT wRefRID 
+		FROM  RollsMary_Doc.dbo.eDocument
+	    WHERE wRefTable ='mCustomer' 
+			AND wStatus = 'A'
+			AND wType IN ('PHOTO','ID','PASSPORT', 'APPLICATION')
+		    AND wFileData IS NOT NULL 
 	), 
 	cteCustomerDuplicated AS
 	(
@@ -76,5 +85,6 @@ SET NOCOUNT ON
 	END
 
 END
+
 
 GO

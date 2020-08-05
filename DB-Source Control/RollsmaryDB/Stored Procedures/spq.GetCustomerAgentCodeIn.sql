@@ -7,7 +7,10 @@ CREATE PROCEDURE [spq].[GetCustomerAgentCodeIn]
 	@pCustCName     AS nvarchar(30),
 	@pSort			AS varchar(20),
 	@pPageNum		AS int,
-	@pPageSize		AS int
+	@pPageSize		AS INT
+
+	--EXEC  [spq].[GetCustomerAgentCodeIn]   '1000050316','','',1,999
+	--2020-06-30,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
 AS
     SET NOCOUNT ON;
 	SET @pAgentCodeIn = ISNULL(@pAgentCodeIn,'');
@@ -39,7 +42,8 @@ AS
 			mc.wBirthNationality,
 			mc.wIDType,
 			mc.wIDNationality,
-			CASE WHEN (mcp.wIDCopy IS NULL OR  mcp.wIDCopy = '') THEN 'N' ELSE 'Y' END AS wHavephoto,
+			--CASE WHEN (mcp.wIDCopy IS NULL OR  mcp.wIDCopy = '') THEN 'N' ELSE 'Y' END AS wHavephoto,
+			CASE WHEN (e.wFileData IS NULL OR  e.wFileData = '') THEN 'N' ELSE 'Y' END AS wHavephoto,
 			mu.wCName,
 			mc.wStatus,
 			mc.wLikeRemark,
@@ -49,7 +53,8 @@ AS
 			ma.wViewGrp,
 			ma.wAgentCode_Display,
 			ma.wAgentCode_Old,
-			mcp.wIDCopy,
+			--mcp.wIDCopy,
+			e.wFileData AS wIDCopy,
 			mc.wGroup,
 			mc.wImportRid,
 			mc.wTelbCurrCode,
@@ -73,8 +78,17 @@ AS
 			GROUP BY mcb.wCustomerRID
 			) a
 			ON mc.RowID = a.wCustomerRID
-		LEFT OUTER JOIN dbo.mCustomerPhoto AS mcp
-			ON mc.RowID = mcp.wRefRid
+		OUTER APPLY (
+			SELECT TOP 1 ed.wFileData,
+				ed.wRefRID
+			FROM RollsMary_Doc.dbo.eDocument AS ed
+			WHERE ed.wType ='ID'
+				AND  ed.wRefTable ='mCustomer'
+				AND  ed.wSizeType = 'M'
+				AND  ed.wStatus = 'A'
+				AND  mc.RowID = ed.wRefRID 
+			ORDER BY ed.wUpdDt DESC 
+			) AS e
 		LEFT OUTER JOIN dbo.mAgent AS ma
 			ON mc.wAgentCodeIn = ma.wAgentCodeIn
 		LEFT OUTER JOIN dbo.mUsr AS mu

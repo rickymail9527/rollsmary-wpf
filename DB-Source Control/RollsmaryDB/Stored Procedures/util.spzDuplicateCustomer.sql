@@ -18,14 +18,38 @@ BEGIN
 
 */
 
+--2020-07-01,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
 -- CustomerHasData
+
+	CREATE  TABLE #tempDocument 
+    (
+		wRefRid BIGINT ,
+        wPhotoCount INT 
+	);
+
+	;WITH cteDocument AS (
+	SELECT ed.wRefRid , 
+	       (CASE WHEN ed.wType='PHOTO' THEN 1 ELSE 0 END) + (CASE WHEN ed.wType='ID' THEN 1 ELSE 0 END) +
+		   (CASE WHEN ed.wType='PASSPORT' THEN 1 ELSE 0 END) + (CASE WHEN ed.wType='APPLICATION'THEN 1 ELSE 0 END) AS wPhotoCount
+    FROM RollsMary_Doc.dbo.eDocument ed 
+	WHERE ed.wRefTable ='mCustomer' 
+		AND ed.wStatus = 'A'
+		AND wType IN ('PHOTO','ID','PASSPORT', 'APPLICATION')
+		AND wFileData IS NOT NULL 
+	GROUP BY ed.wRefRid,ed.wType
+	)INSERT INTO #tempDocument (wRefRid,wPhotoCount)
+	SELECT  ced.wRefRid ,SUM(ced.wPhotoCount) AS wPhotoCount
+	FROM  cteDocument ced
+	GROUP BY  ced.wRefRid
 
 	SELECT 
 		wAgentCodeIn,wCustCName   into #CustomerHasData
 	FROM 
 		mCustomer as mcb 
-		left join mCustomerPhoto as mcpb 
-		on mcb.RowID=mcpb.wRefRid
+		--left join mCustomerPhoto as mcpb 
+		--on mcb.RowID=mcpb.wRefRid
+		left join #tempDocument as ted 
+		on mcb.RowID=ted.wRefRid
 	where 
 			wAgentCodeIn!='' 
 		and 
@@ -40,13 +64,14 @@ BEGIN
 			or 
 				isnull( mcb.wIDNo,'') != ''
 			or 
-				mcpb.wPhoto is not null
-			or 
-				mcpb.wIDCopy is not null
-			or 
-				mcpb.wPassport is not null
-			or 
-				mcpb.wAppForm is not null
+			--	mcpb.wPhoto is not null
+			--or 
+			--	mcpb.wIDCopy is not null
+			--or 
+			--	mcpb.wPassport is not null
+			--or 
+			--	mcpb.wAppForm is not null
+			ted.wPhotoCount > 0
 		)
 						
 
@@ -58,8 +83,10 @@ BEGIN
 				mca.RowID 
 			From 
 				mcustomer as mca  
-				left join mCustomerPhoto as mcpa 
-				on mca.RowID=mcpa.wRefRid
+				--left join mCustomerPhoto as mcpa 
+				--on mca.RowID=mcpa.wRefRid
+				left join #tempDocument as ted 
+		        ON mca.RowID != ted.wRefRid
 			where 
 				(
 						isnull( mca.wCustEName,'') = ''
@@ -71,14 +98,14 @@ BEGIN
 						isnull( mca.wLikeRemark,'') = ''
 					and 
 						isnull( mca.wIDNo,'') = ''
-					and 
-						mcpa.wPhoto is  NULL 
-					and 
-						mcpa.wIDCopy is  null 
-					and 
-						mcpa.wPassport is  null 
-					and 
-						mcpa.wAppForm is  null
+					--and 
+					--	mcpa.wPhoto is  NULL 
+					--and 
+					--	mcpa.wIDCopy is  null 
+					--and 
+					--	mcpa.wPassport is  null 
+					--and 
+					--	mcpa.wAppForm is  null
 				)
 				and 
 					EXISTS
@@ -127,8 +154,10 @@ BEGIN
 					mca.RowID 
 				from 
 					mcustomer as mca  
-					left join mCustomerPhoto as mcpa 
-					on mca.RowID=mcpa.wRefRid
+					--left join mCustomerPhoto as mcpa 
+					--on mca.RowID=mcpa.wRefRid
+					left join #tempDocument as ted 
+		            ON mca.RowID != ted.wRefRid
 				where 
 				(
 					isnull( mca.wCustEName,'') = ''
@@ -140,14 +169,14 @@ BEGIN
 					isnull( mca.wLikeRemark,'') = ''
 				and 
 					isnull( mca.wIDNo,'') = ''
-				and 
-					mcpa.wPhoto is  NULL 
-				and 
-					mcpa.wIDCopy is  null 
-				and 
-					mcpa.wPassport is  null 
-				and 
-					mcpa.wAppForm is  null
+				--and 
+				--	mcpa.wPhoto is  NULL 
+				--and 
+				--	mcpa.wIDCopy is  null 
+				--and 
+				--	mcpa.wPassport is  null 
+				--and 
+				--	mcpa.wAppForm is  null
 				)
 
 			and 
@@ -169,7 +198,9 @@ BEGIN
 					)
 				)
 
-	END
+	IF OBJECT_ID('tempdb..#tempDocument') IS NOT NULL
+		DROP TABLE #tempDocument;
 
+	END
 
 GO

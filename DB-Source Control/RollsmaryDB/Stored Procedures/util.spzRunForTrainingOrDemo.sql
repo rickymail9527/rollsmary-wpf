@@ -8,6 +8,9 @@ CREATE PROCEDURE [util].[spzRunForTrainingOrDemo]
 (
 	@pSaftyStr		VARCHAR(10),
     @pTrainOrDemo	VARCHAR(10)
+
+	-- EXEC  [util].[spzRunForTrainingOrDemo]  '1234','demo' 
+	-- 2020-07-01,JIRA#SUNERP-1516  Rollex舊版去掉mAgentPhoto & mCustomerPhoto 改爲Rollsmary_Doc.dbo.eDocument 
 )
 AS
 BEGIN
@@ -37,7 +40,7 @@ BEGIN
 
 		if (UPPER(@pTrainOrDemo) = 'DEMO') BEGIN
     		-- mAgentPhoto --
-			TRUNCATE TABLE mAgentPhoto
+			--TRUNCATE TABLE mAgentPhoto
 
         	-- eChipTran --
 			----ALTER TABLE eChipTran DISABLE TRIGGER treChipTranLog;
@@ -57,7 +60,7 @@ BEGIN
 			----ALTER TABLE mCustomer ENABLE TRIGGER trmCustomerLog;
 
 			-- mCusrtomerPhoto --
-    		TRUNCATE TABLE mCustomerPhoto
+    		--TRUNCATE TABLE mCustomerPhoto
 
 			-- eIOU --
 			----ALTER TABLE eIOUTran DISABLE TRIGGER treIOUTranLog;
@@ -89,6 +92,7 @@ BEGIN
 		END
 	END
 END
+
 
 
 GO
