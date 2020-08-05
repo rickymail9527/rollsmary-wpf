@@ -382,7 +382,9 @@
         SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY,
 
         //R#63450,OP#31167,[新會籍] 尊悅客戶升級/降級時需發SMS
-        SMS_AGENTACCOUNTTYPE_G
+        SMS_AGENTACCOUNTTYPE_G,
+
+        SMS_AGENTUPD_MANAGE
     }
 
     public enum Currency {

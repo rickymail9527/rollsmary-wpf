@@ -643,7 +643,7 @@ namespace RollsMary.Rolling.ViewModel {
                         if (GetPitRequestLst_WorkStart.Count() > 0) {
                             if (IsBPlayCompany == 'N') {
                                 GetPitRequestLst_WorkStart.ForEach(q => q.IsBPlayCompany = IsBPlayCompany);
-                                GetPitRequestLst_WorkStart = GetPitRequestLst_WorkStart.Where(q => q.TickType == "A").ToList();
+                                GetPitRequestLst_WorkStart = GetPitRequestLst_WorkStart.Where(q => q.ShowType == "A").ToList();
                             }
                             var _ticketQuery_WorkStart = from item in GetPitRequestLst_WorkStart
                                                          group item by new {
@@ -1254,7 +1254,7 @@ namespace RollsMary.Rolling.ViewModel {
                         CallAction_Finish(pData);
                     }
                 } else if (_pData.TranType != "ADDCAPITAL" && _pData.TranType != "CHECKIN") {
-                    var _noTransfer = GetPitRequestLst_Normal.Where(q => q.UUID == _pData.UUID && q.TranType != "PAYCOMM" && q.IsTransferCentre == 'N').ToList();
+                    var _noTransfer = GetPitRequestLst_Normal.Where(q => q.UUID == _pData.UUID && q.TranType != "PAYCOMM" && q.IsTransferCentre == 'N' && q.RecStatus == 'I').ToList();
                     if (_noTransfer?.Count() > 0 && _pData.TranType != "PAYCOMM") {
                         if (MessageBox.Show(Lang.msgNotAllPitRequestHaveTransferRecord, Lang.msgAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                             return;

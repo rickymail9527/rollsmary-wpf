@@ -1,8 +1,8 @@
-﻿using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Specialized;
 using System.Linq;
+using GemBox.Spreadsheet;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Data.Infos.Report.OtherReport {
     class ExRptMDAssist : BaseExcelReport, IExcelReport {
@@ -28,6 +28,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             var _lst = _info.GetRptMDBusinessAssit(pAgentType, pFDate.Value, pTDate.Value, pMDOnly);
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDAssistTemp.xlsx";// Server.MapPath("~/ExcelTemplate/RptMDAssistTemp.xlsx");
+            string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
 
             __excel = ExcelFile.Load(_templatePath);
             ExcelWorksheet _ws = __excel.Worksheets[0];
@@ -46,7 +49,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 foreach (var rec in _lst) {
 
                     _ws.Cells["A" + currentRowStr].Value = rec.wAgentCode_Display;
-                    _ws.Cells["B" + currentRowStr].Value = rec.wAgentCName;
+                    _ws.Cells["B" + currentRowStr].Value = isMask == "Y" ? "***" : rec.wAgentCName;
                     _ws.Cells["C" + currentRowStr].Value = rec.wAgentLevel;
                     _ws.Cells["D" + currentRowStr].Value = rec.wUpperAgentCode;
                     _ws.Cells["E" + currentRowStr].Value = rec.wAgentType;

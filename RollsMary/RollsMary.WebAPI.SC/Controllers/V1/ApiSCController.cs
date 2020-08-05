@@ -4414,5 +4414,220 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             return Json(_rtn);
         }
 
+        /// <summary>
+        /// 12.11 SUNPOS_GetAgentInfoByQR  
+        /// OP#39743,SUNPOS API,參考 GetAgentInfoByQR
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult<SUNPOS_GetAgentInfoByQRRp> SUNPOS_GetAgentInfoByQR([FromBody] SUNPOS_GetAgentInfoByQRRt _pRt) {
+            SUNPOS_GetAgentInfoByQRRp _rtn = new SUNPOS_GetAgentInfoByQRRp();
+
+            if (_pRt == null || !ModelState.IsValid || string.IsNullOrEmpty(_pRt.wQRString)) {
+                _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _rtn.wMsg = SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    DateTime _createdDateTime = DateTime.UtcNow.AddDays(-10);
+                    long _agentCodeIn = -1;
+
+                    try {
+                        //Let wQRString to be byte array: AGENT_CODE || AGENT_NAME || BTM_CARD_NO || REQUEST_DATETIME || AGENTCODEIN || DEVICE_ID || SYS_SOURCE
+                        string[] _parameters = Func.DecryptAgentQRCode(_pRt.wQRString);
+
+                        if (_parameters != null && _parameters.Count() > 3 && !string.IsNullOrEmpty(_parameters[3])) {
+                            _createdDateTime = Convert.ToDateTime(_parameters[3]);
+                        }
+
+                        if (_parameters != null && _parameters.Count() > 4 && !string.IsNullOrEmpty(_parameters[4])) {
+                            _agentCodeIn = long.Parse(_parameters[4]);
+                        }
+                    } catch {
+                        _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_PARAM_FORMAT;
+                        _rtn.wMsg = SUNPOSErrorCode.ERR_PARAM_FORMAT.ToString();
+                    }
+
+                    if (_rtn.wMsgNo == 0) {
+                        if (_createdDateTime.AddMinutes(1000) < DateTime.UtcNow.AddHours(8)) {
+                            _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_QR_CODE_EXPIRED;
+                            _rtn.wMsg = SUNPOSErrorCode.ERR_QR_CODE_EXPIRED.ToString();
+                        } else if (_agentCodeIn <= 0) {
+                            _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_AGENTCODEIN_MISSING;
+                            _rtn.wMsg = SUNPOSErrorCode.ERR_AGENTCODEIN_MISSING.ToString();
+                        } else {
+                            using (ApiSCDataContext _dc = new ApiSCDataContext(__cs_API)) {
+                                List<SUNPOS_GetAgentInfoByQRResult> _lst = _dc.SUNPOS_GetAgentInfoByQR(_agentCodeIn).ToList();//use agent code to search agent info
+                                if (_lst != null && _lst.Count() > 0) {
+                                    SUNPOS_GetAgentInfoByQRResult _result = new SUNPOS_GetAgentInfoByQRResult();
+                                    _result = _lst.FirstOrDefault();
+
+                                    _rtn.wAgentCodeIn = _result.wAgentCodeIn;
+                                    _rtn.wAgentCodeIn_Auth = _result.wAgentCodeIn_Auth;
+                                    _rtn.wAgentCode = _result.wAgentCode;
+                                    _rtn.wIdentity = _result.wType;
+                                    _rtn.wAgentName = _result.wCName;
+                                    _rtn.wAuSunTrip = _result.wAuSunTrip;
+                                    _rtn.wAuShopping = _result.wAuShopping;
+                                    _rtn.wAuRest = _result.wAuRest;
+                                    _rtn.wOutLine = _result.wOutLine;
+                                    _rtn.wIVRLocked = _result.wIVRLocked;
+                                } else {
+                                    _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_AGENT_NOT_FOUND;
+                                    _rtn.wMsg = SUNPOSErrorCode.ERR_AGENT_NOT_FOUND.ToString();
+                                }
+                            }
+
+                        }
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("SUNPOS_GetAgentInfoByQR", _ex);
+                    _rtn.ThrowException(_ex);
+                }
+            }
+
+            return Json(_rtn);
+        }
+
+        /// <summary>
+        /// 12.12 SUNPOS_CheckExpense
+        /// OP#39743,SUNPOS API,參考 CheckExpense
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult<SUNPOS_CheckExpenseRp> SUNPOS_CheckExpense([FromBody] SUNPOS_CheckExpenseRt pRt) {
+            SUNPOS_CheckExpenseRp _rtn = new SUNPOS_CheckExpenseRp();
+
+            if (pRt == null || !ModelState.IsValid || pRt.wRequestId <= 0) {
+                _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _rtn.wMsg = SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (ApiSCDataContext _dc = new ApiSCDataContext(__cs_API)) {
+                        SUNPOS_GetCheckExpenseResult result = _dc.SUNPOS_GetCheckExpense(pRt.wRequestId).FirstOrDefault();//use agent code to search agent info
+
+                        if (result != null) {
+                            switch (result.wProcessID) {
+                                case "RESPONSE_ERROR":
+                                    _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_RESPONSE_ERROR;
+                                    _rtn.wMsg = SUNPOSErrorCode.ERR_RESPONSE_ERROR.ToString();
+                                    break;
+                                case "REQUEST_CHECKING":
+                                    _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_REQUEST_CHECKING;
+                                    _rtn.wMsg = SUNPOSErrorCode.ERR_REQUEST_CHECKING.ToString();
+                                    break;
+                                case "RESPONSE_FAIL":
+                                    _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_NOENOUGH_POINT;
+                                    _rtn.wMsg = SUNPOSErrorCode.ERR_NOENOUGH_POINT.ToString();
+                                    break;
+                            }
+
+                            if (result.wQueryStr != null) {
+                                var _data = (JObject)JsonConvert.DeserializeObject(result.wQueryStr);
+                                if (_data != null) {
+                                    JToken _detail = _data.SelectToken("BTM_SubmitExpense_Data");
+                                    if (_detail != null) {
+                                        _rtn.wDetail = _detail.ToObject<SUNPOS_CheckExpenseDetail[]>();
+                                    }
+                                }
+                            }
+                        } else {
+                            _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_REQUESTID_NOT_FOUND;
+                            _rtn.wMsg = SUNPOSErrorCode.ERR_REQUESTID_NOT_FOUND.ToString();
+                        }
+                    }
+
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("SUNPOS_CheckExpense", _ex);
+                    _rtn.ThrowException(_ex);
+                }
+            }
+
+            return Json(_rtn);
+        }
+
+        /// <summary>
+        /// 12.13 SUNPOS_CheckAgentPoint  
+        /// OP#39743,SUNPOS API,參考 CheckAgentPoint 
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult<SUNPOS_CheckAgentPointRp> SUNPOS_CheckAgentPoint([FromBody] SUNPOS_CheckAgentPointRt pRt) {
+
+            SUNPOS_CheckAgentPointRp _rtn = new SUNPOS_CheckAgentPointRp();
+
+            if (pRt == null || !ModelState.IsValid || string.IsNullOrEmpty(pRt.wAgentCodeIn)) {
+                _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _rtn.wMsg = SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    string _yearMth = DateTime.Now.ToString("yyyyMM");
+                    int? _code = 0;
+                    string _msg = "";
+                    decimal _pFxRate_HKD = 1;
+                    decimal _pFxRate_CNY = 1;
+                    decimal _pFxRate_PHP = 1;
+                    decimal _pFxRate_AUD = 1;
+                    decimal _pFxRate_KRW = 1;
+                    decimal _pFxRate_USD = 1;
+
+                    using (ApiSCDataContext _dc = new ApiSCDataContext(__cs_API)) {
+                        List<GetMthEndCurrListResult> _currList = new List<GetMthEndCurrListResult>();
+                        _currList = _dc.GetMthEndCurrList(_yearMth).ToList();
+                        if (_currList != null) {
+                            _pFxRate_HKD = _currList.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            _pFxRate_CNY = _currList.Where(x => x.wCurrCode == "CNY" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            _pFxRate_PHP = _currList.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            _pFxRate_AUD = _currList.Where(x => x.wCurrCode == "AUD" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            _pFxRate_KRW = _currList.Where(x => x.wCurrCode == "KRW" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                            _pFxRate_USD = _currList.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault() ?? 0;
+                        }
+
+                        List<GetAgentPointExp_V2Result> _AgentPointExp_V2Result = new List<GetAgentPointExp_V2Result>();
+                        _AgentPointExp_V2Result = _dc.GetAgentPointExp_V2(_yearMth, pRt.wAgentCodeIn, "", ref _code, ref _msg).ToList();
+
+                        if (_AgentPointExp_V2Result != null) {
+                            _rtn.wOutstandingPoints =
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((_pFxRate_HKD == 0) ? 1 : _pFxRate_HKD) +
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((_pFxRate_CNY == 0) ? 1 : _pFxRate_CNY) +
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((_pFxRate_PHP == 0) ? 1 : _pFxRate_PHP) +
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((_pFxRate_AUD == 0) ? 1 : _pFxRate_AUD) +
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((_pFxRate_KRW == 0) ? 1 : _pFxRate_KRW) +
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((_pFxRate_USD == 0) ? 1 : _pFxRate_USD);
+
+                            decimal _totalNonSharePoint =
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((_pFxRate_HKD == 0) ? 1 : _pFxRate_HKD) +
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((_pFxRate_CNY == 0) ? 1 : _pFxRate_CNY) +
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((_pFxRate_PHP == 0) ? 1 : _pFxRate_PHP) +
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((_pFxRate_AUD == 0) ? 1 : _pFxRate_AUD) +
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((_pFxRate_KRW == 0) ? 1 : _pFxRate_KRW) +
+                            _AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((_pFxRate_USD == 0) ? 1 : _pFxRate_USD);
+
+                            //OP#23539,消費計算機的問題，如果永利分Column的總數為負數，才需要加到餘額，否則不需要加
+                            if (_totalNonSharePoint < 0) {
+                                _rtn.wOutstandingPoints = _rtn.wOutstandingPoints + _totalNonSharePoint;
+                            }
+
+                            //OP#23539,消費計算機的問題,積分餘額為負數的時候，不需要改變積分餘額的數，改的是購物餘額，詳情看OP#18807
+                            //if (_rtn.wOutstandingPoints < 0)
+                            //    _rtn.wOutstandingPoints *= 0.8m;   //2018-08-29 OP#18807,當有剔卡外消費且積分餘額為負數時，需 *0.8
+
+                            if (_rtn.wOutstandingPoints >= 0) {
+                                _rtn.wOutstandingShoping = _rtn.wOutstandingPoints * 0.8m;   //2018-08-29 OP#18807,當積分餘額為正數時，需 *0.8
+                            } else {
+                                _rtn.wOutstandingShoping = _rtn.wOutstandingPoints;
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("SUNPOS_CheckAgentPoint", _ex);
+                    _rtn.ThrowException(_ex);
+                }
+            }
+
+            return Json(_rtn);
+        }
     }
 }

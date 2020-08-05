@@ -2026,6 +2026,7 @@
     <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetProcessTelebetTranPlayTypeInfoRt.cs" />
+    <Compile Include="RequestModels\Core\GetUnCompletedApprovedCreditApplicationCountRt.cs" />
     <Compile Include="RequestModels\Core\SetQRCodeRt.cs" />
     <Compile Include="RequestModels\Core\SetQRCodeInfo.cs" />
     <Compile Include="RequestModels\Core\GetAgentCNameRt.cs" />
@@ -2254,6 +2255,7 @@
     <Compile Include="RequestModels\Rolling\SetRollingCentreRtnLastMthRollingRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreResumeRt.cs" />
     <Compile Include="RequestModels\Rolling\SetTelebetPropsChipTranByRowIdRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetAgentByCodeWithStatusRt.cs" />
     <Compile Include="RequestModels\Settlement\GetAgentWynnPointSpecialSetByRowIDRt.cs" />
     <Compile Include="RequestModels\Settlement\GetAgentWynnPointSpecialSetLstRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstant_ChipTranGuidRt.cs" />

@@ -1684,14 +1684,14 @@ BEGIN
      ),
 	cte_AgentIOUPenalty AS (
 		SELECT al.wAgentCodeIn
-		,ISNULL(SUM((eip.wInAmt - eip.wTotSettleAmt) * curr.wFxRate),0) AS  wIOUPenalty
+		,ISNULL(SUM((eip.wInAmt - eip.wTotSettleAmt) * CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate)) END),0) AS  wIOUPenalty
 		,ISNULL(eip.wMType,'IOU') AS wMType
-		,ISNULL(eit.wIOUType, 'IOU') AS wIOUType
-		,IIF(ISNULL(eit.wIOUType, 'IOU') = 'CH'
-			,MIN(CAST(DATEADD(MONTH,1, DATEADD(DAY,eit.wCreditDay,
+		,ISNULL(iou.wIOUType, 'IOU') AS wIOUType
+		,IIF(ISNULL(iou.wIOUType, 'IOU') = 'CH'
+			,MIN(CAST(DATEADD(MONTH,1, DATEADD(DAY,iou.wCreditDay,
 			 IIF(eip.RowID IS NOT NULL,--有罰息
-			 DATEADD(MONTH,DATEDIFF(MONTH,CAST(SUBSTRING(eit.wPeriodCodeIn,4,6) +'01' AS DATE),CAST(SUBSTRING(eip.wPeriodCodeIn,4,6) + '01' AS DATE)),ISNULL(eit.wCheckOutDateTime,eit.wCurDateTime)), --借款日期 + 罰息週期的月份差(因爲有些月份會有31日，有些28日，所以要用月份差) 
-			 ISNULL(eit.wCheckOutDateTime,eit.wCurDateTime)))) AS DATE))
+			 DATEADD(MONTH,DATEDIFF(MONTH,CAST(SUBSTRING(iou.wPeriodCodeIn,4,6) +'01' AS DATE),CAST(SUBSTRING(eip.wPeriodCodeIn,4,6) + '01' AS DATE)),ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)), --借款日期 + 罰息週期的月份差(因爲有些月份會有31日，有些28日，所以要用月份差) 
+			 ISNULL(iou.wCheckOutDateTime,iou.wCurDateTime)))) AS DATE))
 			,NULL) AS wIOUPenalty_CH_ExpiryDate
 		FROM #tmpAgentLvl_ASCV2 al
 		INNER JOIN cteAllIOUPenalty eip 
@@ -1700,13 +1700,16 @@ BEGIN
 			AND eip.wStatus = 'O'
 			AND eip.wDisable_Permanent != 1
 			AND eip.wDisable_Current != 1
-		LEFT JOIN dbo.eIOUTran eit
-			ON RIGHT(eit.wTranType, 1) = 'O'
-			AND eit.wRefNo = eip.wRefNo
+		LEFT JOIN dbo.eIOUTran iou
+			ON RIGHT(iou.wTranType, 1) = 'O'
+			AND iou.wRefNo = eip.wRefNo
 		LEFT JOIN #tmpCurrRate curr
-			ON eip.wCurrCode = curr.wCurrCode
-			AND curr.wToCurrCode = @pCurrCode
-		GROUP BY al.wAgentCodeIn,ISNULL(eip.wMType,'IOU'), ISNULL(eit.wIOUType, 'IOU')
+			ON curr.wCurrCode = @pCurrCode
+			AND curr.wToCurrCode = iou.wCurrCode
+		LEFT JOIN #tmpCurrRate currSrc
+			ON currSrc.wCurrCode = @pCurrCode
+			AND currSrc.wToCurrCode = iou.wSourceCurrCode
+		GROUP BY al.wAgentCodeIn,ISNULL(eip.wMType,'IOU'), ISNULL(iou.wIOUType, 'IOU')
 	) 
 		
 	INSERT INTO #tmpAgentIOUPenalty

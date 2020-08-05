@@ -609,6 +609,7 @@
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryLstRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\BPlay\SetBPlayTranCommRateHistoryRp.cs" />
+    <Compile Include="ResponseModels\Core\GetUnCompletedApprovedCreditApplicationCountRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeInfoRp.cs" />
     <Compile Include="ResponseModels\Core\GetAgentCNameRp.cs" />
@@ -1701,6 +1702,7 @@
     <Compile Include="ResponseModels\Rolling\UpdateTelbStatusRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreExchangeRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeInRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetAgentByCodeWithStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentCommByDrinkGrpRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentSummary_IOUStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentWynnPointSpecialSetByRowIDRp.cs" />

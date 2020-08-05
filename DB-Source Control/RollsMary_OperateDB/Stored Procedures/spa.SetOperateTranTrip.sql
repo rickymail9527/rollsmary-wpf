@@ -2,35 +2,25 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
 CREATE PROCEDURE [spa].[SetOperateTranTrip]
 (
 	/*
 	版面：營運記錄-關聯單號保存
 	2020-06-18 OP#38809, 營運記錄 - 加入關聯單號
-
+	2020-07-30 10：55   OP#38809 Operete DB不支持Json,  改爲XML
+	
+	
 	DECLARE   @pErrCode INT = 0 ,
 	@pErrMsg NVARCHAR(200);
 	EXEC  [spa].[SetOperateTranTrip] 
-	N'{
-	    "TestMode": "0",
-		"NonceToken": "",
-		"LastUpdDT": "2020-06-18 11:33:23.46"
-	  }',
-	N'{
-		"RowID": 0,
-		"wTripGroupNo": "G50001",
-		"wOperateRefNo": "YTA00001",
-		"wSysRemark": "YTA00002-->YTA00001",
-		"wStatus": "A",
-		"wCrtBy": 1000001432,
-		"wUpdBy": 1000001432,
-		"RecordState":"I"}'
+	N'<DataSet><Record TestMode="0" NonceToken="" LastUpdDT="2020-06-18 11:33:23.46"/></DataSet>',
+	N'<DataSet><Record RowID="0" wTripGroupNo="G50001" wOperateRefNo="YTA00001" wSysRemark="YTA00002-->YTA00001" wStatus="A" wCrtBy="1000001432" wUpdBy="1000001432" RecordState="I"/></DataSet>'
 		,0,'Y',@pErrCode OUTPUT, @pErrMsg OUTPUT
 	SELECT @pErrCode AS pErrCode, @pErrMsg AS ErrMsg 
+
 	*/
-	  @pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
-      @pJson NVARCHAR(MAX) ,    
+	  @pBaseTripXML XML,--TestMode,NonceToken & LastUpdDT
+      @pTripXML XML ,    
 	  @pMainCompNo INT,  	  
 	  @pReturnResultSet CHAR(1) = 'N',
       @pErrCode INT = 0 OUTPUT ,
@@ -55,6 +45,9 @@ AS
 	        @sCurrIndex		INT = 1,
 			@sRowID				BIGINT = 0,
 			@sNow				DATETIME2 = dbo.fnUTC8Now();
+
+		DECLARE @sDocHandleBaseTrip INT,
+				@sDocHandleTrip  INT;
         
         SET @sBeginTranCount = @@trancount;
         SELECT  @pErrCode = 0 ,
@@ -65,6 +58,9 @@ AS
 			@sTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 			@sNonceToken VARCHAR(64) = '',			
 			@sLastUpdDT datetime2(7) = dbo.fnUTC8Now();  -- For Checking Update is valid
+
+	  /*
+		轉爲XML
 
 		SELECT * 
 		INTO #sBaseDataSet_SetOperateTranTrip
@@ -90,8 +86,38 @@ AS
         FROM    
 			OPENJSON(@pJson)		
 		WITH (
-         RowID BIGINT, wCurDateTime DATETIME2(7), wTripGroupNo VARCHAR(20), wOperateRefNo VARCHAR(20), wSysRemark NVARCHAR(200), wStatus CHAR(1), wCrtBy BIGINT, wUpdBy BIGINT, wUpdDt DATETIME2(7), RecordState VARCHAR(1));        
-        BEGIN TRY	                
+         RowID BIGINT, wCurDateTime DATETIME2(7), wTripGroupNo VARCHAR(20), wOperateRefNo VARCHAR(20), wSysRemark NVARCHAR(200), wStatus CHAR(1), wCrtBy BIGINT, wUpdBy BIGINT, wUpdDt DATETIME2(7), RecordState VARCHAR(1));    
+		 */
+        BEGIN TRY	   
+		   EXEC sp_xml_preparedocument @sDocHandleBaseTrip OUTPUT, @pBaseTripXML;
+		   EXEC sp_xml_preparedocument  @sDocHandleTrip OUTPUT, @pTripXML;
+
+		  SELECT * 
+		  INTO #sBaseDataSet_SetOperateTranTrip
+		  FROM OPENXML(@sDocHandleBaseTrip, 'DataSet/Record', 1) WITH(
+			  TestMode INT, 
+				NonceToken VARCHAR(64),			
+				LastUpdDT DATETIME2(7) 
+		  );
+
+		IF EXISTS(SELECT 1 FROM #sBaseDataSet_SetOperateTranTrip ds)
+		BEGIN
+			SELECT TOP 1 
+				@sTestMode = ISNULL(ds.TestMode, 0),
+				@sNonceToken = ISNULL(ds.NonceToken, ''),
+				@sLastUpdDT = ISNULL(ds.LastUpdDT, dbo.fnUTC8Now())
+			FROM #sBaseDataSet_SetOperateTranTrip ds
+		END
+
+
+		  SELECT  RowNum = ROW_NUMBER() OVER ( ORDER BY wOperateRefNo ) ,*
+		  INTO #sDataSet_SetOperateTranTrip
+		  FROM OPENXML(@sDocHandleTrip, 'DataSet/Record', 1) WITH(
+			RowID BIGINT, wCurDateTime DATETIME2(7), wTripGroupNo VARCHAR(20), wOperateRefNo VARCHAR(20), wSysRemark NVARCHAR(200), wStatus CHAR(1), wCrtBy BIGINT, wUpdBy BIGINT, wUpdDt DATETIME2(7), RecordState VARCHAR(1)
+			); 
+
+
+			
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;

@@ -2133,30 +2133,6 @@
       <Column Name="wTelebetSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode" Method="GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(18)" />
-    <Parameter Name="pIsUpAgent" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <ElementType Name="GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCodeResult">
-      <Column Name="wCompName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wBorrower" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstanding" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wMType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wRollSource" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wIOUType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wCreditDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wDaysPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRollChkSum_ByCurrCode" Method="GetRollChkSum_ByCurrCode">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pYear" Type="System.String" DbType="VarChar(4)" />
@@ -7047,6 +7023,7 @@
       <Column Name="wLabelIsFreeMargin" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wIsFamous" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wSunAppTransferLimit" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsSunAppTransfer" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="wIsSpecApprovedCredit" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wMDBossAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
@@ -7091,6 +7068,31 @@
       <Column Name="wOtherLineGrpStoreNegativeAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wFreeHandlingFee" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wIsAgentNameChanged" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode" Method="GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(18)" />
+    <Parameter Name="pIsUpAgent" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <ElementType Name="GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCodeResult">
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wHoldYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wBorrower" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstanding" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wRollSource" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wIOUType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wCreditDay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDaysPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

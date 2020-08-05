@@ -6,7 +6,7 @@
         APPROVED = 'A',
         REJECTED = 'R',
         CANCELLED = 'C',
-        DEPTFELLOW = 'F',
+        //DEPTFELLOW = 'F',
         DEPTCOMPLETE = 'M',
         DEPTCANCEL = 'T'
     }

@@ -1,4 +1,10 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.Data.Linq;
+using System.Linq;
+using System.Xml;
+using System.Xml.Linq;
+using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
 using Newtonsoft.Json;
 using RollsMary.Data;
@@ -18,12 +24,6 @@ using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using SMSEngine;
 using SMSEngine.Models;
-using System;
-using System.Collections.Generic;
-using System.Data.Linq;
-using System.Linq;
-using System.Xml;
-using System.Xml.Linq;
 
 
 namespace RollsMary.Queue.Infos {
@@ -6480,6 +6480,21 @@ namespace RollsMary.Queue.Infos {
 
 
 
+        public List<SetProcessAgentPreferenceDtlResult> SetProcessAgentPreferenceDtl(string AgentCodeIn, string ProcessCode, ref int? pErrCode, ref string pMsg) {
+            List<SetProcessAgentPreferenceDtlResult> _rtn = null;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.SetProcessAgentPreferenceDtl(AgentCodeIn, ProcessCode, ref pErrCode, ref pMsg).ToList();
+
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentPreferenceDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+
         public void SetProcessSyncPokerGame(GetPokerTran_ByRowIDResult result) {
             PokerSyncEventIDModel _rtn = new PokerSyncEventIDModel();
 
@@ -6668,7 +6683,7 @@ namespace RollsMary.Queue.Infos {
                     List<BenefitToList_Data> _rtnResult = null;
                     string _hasBenefit = "N";
                     try {
-                         _rtnResult = Utils.CallApi<List<BenefitToList_Data>>(_endPoint, "/benefits/withAgentCodeIn", _rt, 5000, Utils.CallApiMethod.POST);
+                        _rtnResult = Utils.CallApi<List<BenefitToList_Data>>(_endPoint, "/benefits/withAgentCodeIn", _rt, 5000, Utils.CallApiMethod.POST);
                         if (_rtnResult != null && _rtnResult.Where(s => s.count_unused > 0 || s.count_unused == -1).Any()) {
                             _hasBenefit = "Y";
                         }

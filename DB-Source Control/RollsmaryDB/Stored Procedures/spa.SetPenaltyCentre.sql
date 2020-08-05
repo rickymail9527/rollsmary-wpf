@@ -116,7 +116,7 @@ BEGIN
 		wAmount NUMERIC(18, 4), wAmountHKD NUMERIC(18, 4), wOutAmt NUMERIC(18, 4), wOutAmtHKD NUMERIC(18, 4), wPeriodCodeIn VARCHAR(14),
 		wCreateDate DATE, wBFRemain NUMERIC(18, 4), wBFRemainHKD NUMERIC(18, 4) , wPenaltyStartDate DATE , wRtnAmt NUMERIC(18, 4) , wRtnAmtHKD NUMERIC(18, 4),
 		wPenaltyDays INT, wPenaltyRate NUMERIC(12,6), wYearMth VARCHAR(6), wMType varchar(10), wActionType VARCHAR(10), wDisable_Permanent SMALLINT, wDisable_Current SMALLINT,
-		wDisable_Penalty  SMALLINT
+		wDisable_Penalty  SMALLINT, wItemType VARCHAR(15)
 	)
 
 	UPDATE ds SET ds.wPeriodCodeIn = msp.wPeriodCodeIn
@@ -650,7 +650,7 @@ BEGIN
 			,ISNULL(ds.wOutAmt,'0') as wOutAmt
 			,ISNULL(ioup.wSettleTranNo,'') AS wSettleTranNo
 			,ISNULL(ioup.wTotSettleAmt,0) AS wTotSettleAmt
-			,ISNULL(ioup.wItemType,'') AS wItemType
+			,ISNULL(ds.wItemType,'') AS wItemType
 			,ds.wRemark AS wRemark
 			,@pUpdBy AS wUpdBy
 			,@pUpdDt AS wUpdDt
@@ -946,7 +946,7 @@ BEGIN
 				,ioup.wRtnPenalty AS wOutAmt
 				,'' AS wSettleTranNo
 				,0 AS wTotSettleAmt
-				,'' AS wItemType
+				,ds.wItemType AS wItemType
 				,ioup.wRemark AS wRemark
 				,@pUpdBy AS wUpdBy
 				,@pUpdDt AS wUpdDt
@@ -1025,7 +1025,7 @@ BEGIN
 				,SUM(ioup.wRtnPenaltyOrg) AS wOutAmt
 				,'' AS wSettleTranNo
 				,0 AS wTotSettleAmt
-				,'' AS wItemType
+				,ds.wItemType AS wItemType
 				,ds.wRemark AS wRemark
 				,@pUpdBy AS wUpdBy
 				,@pUpdDt AS wUpdDt
@@ -1079,7 +1079,7 @@ BEGIN
 				AND sp.wCageCodeIn = ds.wCageCodeIn
 				AND cs.wDate BETWEEN sp.wStartDate AND sp.wEndDate
 				WHERE ioup.wRtnPenalty > 0
-				GROUP BY ds.RowID, ds.wCompNo, ds.wCageCodeIn, cs.wCageCodeIn, cs.wDate, cs.wShift, ds.wCurDateTime, ISNULL(ds.wPeriodCodeIn,sp.wPeriodCodeIn), ds.wAgentCodeIn, ds.wRemark, ds.wCurrCode, ds.wFxRate, ioup.wIOUType
+				GROUP BY ds.RowID, ds.wCompNo, ds.wCageCodeIn, cs.wCageCodeIn, cs.wDate, cs.wShift, ds.wCurDateTime, ISNULL(ds.wPeriodCodeIn,sp.wPeriodCodeIn), ds.wAgentCodeIn, ds.wRemark, ds.wCurrCode, ds.wFxRate, ioup.wIOUType, ds.wItemType
 				FOR XML RAW('Record'), ROOT('DataSet') )				
 				
 			END   

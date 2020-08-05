@@ -1,4 +1,11 @@
-﻿using Newtonsoft.Json;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Globalization;
+using System.Linq;
+using System.Web;
+using System.Xml.Linq;
+using Newtonsoft.Json;
 using RollsMary.Data.Infos.Report;
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.RequestModels.SMS;
@@ -8,13 +15,6 @@ using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Globalization;
-using System.Linq;
-using System.Web;
-using System.Xml.Linq;
 
 namespace RollsMary.Queue {
     public partial class ApiProcess {
@@ -1707,7 +1707,7 @@ namespace RollsMary.Queue {
                 foreach (SetProcessPokerShiftResult item in wLst) {
                     if (!((item.RowID ?? 0) == 0)) {
                         GetPokerTran_ByRowIDResult result = __info.GetPokerTran_ByRowIDInfo(item.RowID ?? 0);
-                        __info.SetProcessSyncPokerGame(result);
+
                     }
                 }
 
@@ -1720,6 +1720,24 @@ namespace RollsMary.Queue {
             }
         }
 
+
+        public void ProcessAgentPreferenceDtl(string AgentCodeIn, string ProcessCode, ref int? pErrCode, ref string pMsg) {
+            pMsg = String.Empty;
+            List<SetProcessAgentPreferenceDtlResult> wLst = new List<SetProcessAgentPreferenceDtlResult>();
+            try {
+
+                // string pMsg;
+                wLst = __info.SetProcessAgentPreferenceDtl(AgentCodeIn, ProcessCode, ref pErrCode, ref pMsg);
+
+
+                if (pMsg == "")
+                    pMsg = "OK";
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                pMsg = (_ex.Message ?? "") + (pMsg ?? "");
+                throw new Exception(_ex.Message);
+            }
+        }
 
         public void ProcessSCMv3MoreThanEightMillionDailySMS(DateTime pDate, string pTranType) {
             try {
@@ -1748,7 +1766,7 @@ namespace RollsMary.Queue {
             }
         }
 
-        public void ProcessAgentAccountType_GSMS(long pRowID,string pIsSendVIPFollow) {
+        public void ProcessAgentAccountType_GSMS(long pRowID, string pIsSendVIPFollow) {
             try {
                 __info.SetAgentAccountType_GSMS(pRowID, pIsSendVIPFollow);
             } catch (Exception _ex) {

@@ -1,7 +1,7 @@
-﻿using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -127,7 +127,17 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCode { get; set; }
 
-        public string wAgentCName { get; set; }
+
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
+
 
         public string wLineGrp { get; set; }
 
@@ -161,7 +171,17 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wToAgentCode { get; set; }
 
-        public string wToAgentCName { get; set; }
+
+
+        private string __wToAgentCName;
+        public string wToAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wToAgentCName);
+            }
+            set {
+                __wToAgentCName = value;
+            }
+        }
 
         public string wToAgentCode_Display { get; set; }
 
@@ -173,13 +193,42 @@ namespace RollsMary.Share.Models.SMS {
 
         public System.Nullable<long> wCustomerRid { get; set; }
 
-        public string wRecByCName { get; set; }
+
+        private string __wRecByCName;
+        public string wRecByCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wRecByCName);
+            }
+            set {
+                __wRecByCName = value;
+            }
+        }
 
         public string wRemark { get; set; }
 
-        public string wAgentEName { get; set; }
 
-        public string wToAgentEName { get; set; }
+        private string __wAgentEName;
+
+        public string wAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentEName);
+            }
+            set {
+                __wAgentEName = value;
+            }
+        }
+
+
+        private string __wToAgentEName;
+
+        public string wToAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wToAgentEName);
+            }
+            set {
+                __wToAgentEName = value;
+            }
+        }
 
         public string wLocationName { get; set; }
 

@@ -63,6 +63,7 @@ namespace RollsMary.Settlement.ViewModel {
             get {
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.IncludeTerminate = "I";
                 }
                 return _UcAgentVM;
             }

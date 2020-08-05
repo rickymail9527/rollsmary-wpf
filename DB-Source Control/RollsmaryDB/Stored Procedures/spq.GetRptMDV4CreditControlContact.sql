@@ -45,11 +45,6 @@ BEGIN
         wFreezeAmtHKD             NUMERIC(22, 4),
 		wFreezeAmtHKD_OD          NUMERIC(22, 4),
 		wFreezeAmtHKD_N           NUMERIC(22, 4),
-		wLvAgentSumFreezeAmtHKD   NUMERIC(22, 4),  
-		wUplvAgentSumFreezeAmtHKD NUMERIC(22, 4),
-		wAgent_DayPassed          INT,
-		wLvlAgent_DayPassed       INT,
-		wUpLvlAgent_DayPassed     INT,
         wIOUPenaltyHKD            NUMERIC(22, 4),
         wDayPassed                INT,
         wCreditDate               DATE,
@@ -95,11 +90,6 @@ BEGIN
         wFreezeAmtHKD             NUMERIC(22, 4),
 		wFreezeAmtHKD_OD          NUMERIC(22, 4),
 		wFreezeAmtHKD_N           NUMERIC(22, 4),
-		wLvAgentSumFreezeAmtHKD   NUMERIC(22, 4),  
-		wUplvAgentSumFreezeAmtHKD NUMERIC(22, 4),
-		wAgent_DayPassed          INT,
-		wLvlAgent_DayPassed       INT,
-		wUpLvlAgent_DayPassed     INT,
         wIOUPenaltyHKD            NUMERIC(22, 4),
         wDayPassed                INT,
         wCreditDate               DATE,
@@ -534,7 +524,10 @@ BEGIN
                eip.wActionType,
                eip.wDisable_Current,
                eip.wDisable_Permanent,
-               eip.wStatus
+               eip.wStatus,
+			   eip.wInAmt,
+			   eip.wMType,
+			   eip.wRefNo
         FROM dbo.eIOUPenalty AS eip WITH (NOLOCK)
         UNION ALL
         SELECT vip.RowID,
@@ -546,7 +539,10 @@ BEGIN
                vip.wActionType,
                vip.wDisable_Current,
                vip.wDisable_Permanent,
-               vip.wStatus
+               vip.wStatus,
+			   vip.wInAmt,
+			   vip.wMType,
+			   vip.wRefNo
         FROM arch.vwIOUPenalty AS vip WITH (NOLOCK)
     ),
           cteAgentGrouping AS
@@ -560,29 +556,37 @@ BEGIN
           cteIOUPenaltyALL AS
     (
         SELECT fil.wLvlAgentCodeIn AS wAgentCodeIn,
-               SUM(ISNULL(ip.wCurPenalty, 0) - ISNULL(ip.wTotSettleAmt, 0)) AS wIOUPenalty,
-               SUM(ISNULL(ip.wCurPenaltyHKD, 0) - ISNULL(ip.wTotSettleAmtHKD, 0)) AS wIOUPenaltyHKD
+               SUM(ISNULL(ip.wInAmt, 0) - ISNULL(ip.wTotSettleAmt, 0)) AS wIOUPenalty,
+               SUM((ISNULL(ip.wInAmt, 0) - ISNULL(ip.wTotSettleAmt, 0))* CASE WHEN ISNULL(iou.wRateType,'D') = 'D' THEN (1 / curr.wFxRate) ELSE (iou.wSourceFxRate * (1 / currSrc.wFxRate))END) AS wIOUPenaltyHKD,
+			   ISNULL(ip.wMType,'IOU') AS wMType,
+		       ISNULL(iou.wIOUType, 'IOU') AS wIOUType
         FROM cteAllIOUPenalty AS ip
         INNER JOIN cteAgentGrouping AS fil
             ON ip.wAgentCodeIn = fil.wAgentCodeIn
+	    LEFT JOIN dbo.eIOUTran iou
+			ON RIGHT(iou.wTranType, 1) = 'O'
+			AND iou.wRefNo = ip.wRefNo
+	    LEFT JOIN #tmpCurrRate AS curr
+		    ON curr.wCurrCode = 'HKD' AND curr.wToCurrCode = iou.wCurrCode
+		LEFT JOIN #tmpCurrRate AS currSrc
+		    ON currSrc.wCurrCode = 'HKD' AND currSrc.wToCurrCode = iou.wSourceCurrCode
         WHERE ip.wActionType = ''
               AND ip.wDisable_Current != 1
               AND ip.wDisable_Permanent != 1
               AND ip.wStatus = 'O'
-        GROUP BY fil.wLvlAgentCodeIn
-    )
+        GROUP BY fil.wLvlAgentCodeIn,ISNULL(ip.wMType,'IOU'), ISNULL(iou.wIOUType, 'IOU'))
     INSERT INTO #sResult_Penalty
     (
         wAgentCodeIn,
         wIOUPenalty,
         wIOUPenaltyHKD
     )
-    SELECT cteIOUPenaltyALL.wAgentCodeIn,
-           SUM(cteIOUPenaltyALL.wIOUPenalty) AS wIOUPenalty,
-           SUM(cteIOUPenaltyALL.wIOUPenaltyHKD) AS wIOUPenaltyHKD
-    FROM cteIOUPenaltyALL
-    GROUP BY cteIOUPenaltyALL.wAgentCodeIn
-    ORDER BY cteIOUPenaltyALL.wAgentCodeIn;
+    SELECT ioup.wAgentCodeIn,
+           SUM(CASE WHEN ioup.wMType = 'IOU' AND ioup.wIOUType = 'IOU' THEN ioup.wIOUPenalty ELSE 0 END) AS wIOUPenalty,
+           SUM(CASE WHEN ioup.wMType = 'IOU' AND ioup.wIOUType = 'IOU' THEN ioup.wIOUPenaltyHKD ELSE 0 END) AS wIOUPenaltyHKD
+    FROM cteIOUPenaltyALL ioup
+    GROUP BY ioup.wAgentCodeIn
+    ORDER BY ioup.wAgentCodeIn;
 
     WITH cteAllCreditTran AS
     (
@@ -641,22 +645,19 @@ BEGIN
                fil.wAgentCodeIn AS wLvlAgentCodeIn
         FROM #sAgentGrouping AS fil
     ),
-	 cteAgentFreezeData_OD AS (     
+	  cteAgentFreezeData_OD AS (     
 	   SELECT SUM(ISNULL(ectfd.wFreezeAmt - ectfd.wSettleAmt,0) * IIF(miou.wRateType = 'D', 1/currList.wFxRate, miou.wSourceFxRate * (1 / srcurrList.wFxRate))) AS wSumFreezeAmtHKD_OD,
-			  miou.wAgentCodeIn,
-			  MAX(CASE WHEN miou.wMType IN ( 'Y', 'F' ) THEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1 ELSE DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1 END) AS wDayPassed
+			  miou.wAgentCodeIn
 	   FROM dbo.eCapitalTranFreezeDtl AS ectfd 
 	   INNER JOIN mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo
 	   INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
 	   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
-	   WHERE  ectfd.wAgentCodeIn = @pAgentCodeIn AND ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
+	   WHERE  /*ectfd.wAgentCodeIn = @pAgentCodeIn AND */ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
 	   GROUP BY miou.wAgentCodeIn
-	 ),
-	 
-	 ctelvlAgentFreezeData_OD AS (
+	 ),ctelvlAgentFreezeData_OD AS (
+
 		  SELECT  SUM(ISNULL(ectfd.wFreezeAmt - ectfd.wSettleAmt,0) * IIF(miou.wRateType = 'D', 1/currList.wFxRate, miou.wSourceFxRate * (1 / srcurrList.wFxRate))) AS wLvAgentSumFreezeAmtHKD_OD,
-				  tala.wLvlAgentCodeIn  AS wAgentCodeIn,
-				  MAX(CASE WHEN miou.wMType IN ( 'Y', 'F' ) THEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1 ELSE DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1 END) AS wDayPassed  
+				  tala.wLvlAgentCodeIn  AS wAgentCodeIn  
 		   FROM dbo.eCapitalTranFreezeDtl AS ectfd 
 		   INNER JOIN mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo AND ectfd.wAgentCodeIn = @pAgentCodeIn
 		   INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
@@ -665,58 +666,29 @@ BEGIN
 			ON miou.wAgentCodeIn = tala.wAgentCodeIn
 			WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
 			GROUP BY   tala.wLvlAgentCodeIn	 
-	 ),	
-	  cteupLvlAgentFreezeData_OD AS (
-		  SELECT  SUM(ISNULL(ectfd.wFreezeAmt - ectfd.wSettleAmt,0) * IIF(miou.wRateType = 'D', 1/currList.wFxRate, miou.wSourceFxRate * (1 / srcurrList.wFxRate))) AS wUplvAgentSumFreezeAmtHKD_OD,
-				  tala.wAgentCodeIn  AS wAgentCodeIn,
-				  MAX(CASE WHEN miou.wMType IN ( 'Y', 'F' ) THEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1 ELSE DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1 END) AS wDayPassed 
-		   FROM dbo.eCapitalTranFreezeDtl AS ectfd 
-		   INNER JOIN mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo AND ectfd.wIOUAgentCodeIn = @pAgentCodeIn 
-		   INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
-		   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
-		   INNER JOIN cteAgentGrouping AS tala
-			ON miou.wAgentCodeIn = tala.wAgentCodeIn
-			WHERE  tala.wAgentCodeIn  = @pAgentCodeIn AND tala.wLvlAgentCodeIn  <> @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'Y'
-			GROUP BY   tala.wAgentCodeIn	 
-	 ),		
+	 ),
 	  cteAgentFreezeData_N AS (
 	   SELECT SUM(ISNULL(ectfd.wFreezeAmt - ectfd.wSettleAmt,0) * IIF(miou.wRateType = 'D', 1/currList.wFxRate, miou.wSourceFxRate * (1 / srcurrList.wFxRate))) AS wSumFreezeAmtHKD_N,
-			  miou.wAgentCodeIn,
-			  MAX(CASE WHEN miou.wMType IN ( 'Y', 'F' ) THEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1 ELSE DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1 END) AS wDayPassed
+			  miou.wAgentCodeIn
 	   FROM dbo.eCapitalTranFreezeDtl AS ectfd 
 	   INNER JOIN mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo
 	   INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
 	   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
-	   WHERE ectfd.wAgentCodeIn = @pAgentCodeIn AND ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
+	   WHERE /*ectfd.wAgentCodeIn = @pAgentCodeIn AND */ectfd.wIOUAgentCodeIn=@pAgentCodeIn AND  miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
 	   GROUP BY miou.wAgentCodeIn
 	),
 	  ctelvlAgentFreezeData_N AS (
 	   SELECT  SUM(ISNULL(ectfd.wFreezeAmt - ectfd.wSettleAmt,0) * IIF(miou.wRateType = 'D', 1/currList.wFxRate, miou.wSourceFxRate * (1 / srcurrList.wFxRate))) AS wLvAgentSumFreezeAmtHKD_N,
-			   tala.wLvlAgentCodeIn  AS wAgentCodeIn,
-			   MAX(CASE WHEN miou.wMType IN ( 'Y', 'F' ) THEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1 ELSE DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1 END) AS wDayPassed  
+			   tala.wLvlAgentCodeIn  AS wAgentCodeIn  
 	   FROM dbo.eCapitalTranFreezeDtl AS ectfd 
 	   INNER JOIN mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo AND ectfd.wAgentCodeIn = @pAgentCodeIn
 	   INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
 	   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
 	   INNER JOIN cteAgentGrouping AS tala
-       ON miou.wAgentCodeIn = tala.wAgentCodeIn
-       WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
-	   GROUP BY  tala.wLvlAgentCodeIn  
+        ON miou.wAgentCodeIn = tala.wAgentCodeIn
+        WHERE  tala.wLvlAgentCodeIn  = @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
+		GROUP BY  tala.wLvlAgentCodeIn  
 	   ),
-	  cteupLvlAgentFreezeData_N AS (
-	   SELECT  SUM(ISNULL(ectfd.wFreezeAmt - ectfd.wSettleAmt,0) * IIF(miou.wRateType = 'D', 1/currList.wFxRate, miou.wSourceFxRate * (1 / srcurrList.wFxRate))) AS wUplvAgentSumFreezeAmtHKD_N,
-			   tala.wAgentCodeIn  AS wAgentCodeIn,
-			   MAX(CASE WHEN miou.wMType IN ( 'Y', 'F' ) THEN DATEDIFF(DAY, ISNULL(miou.wCheckOutDateTime, miou.wCurDateTime), @sNow) - ISNULL(miou.wCreditDay, 0) + 1 ELSE DATEDIFF(DAY, miou.wCurDateTime, @sNow) - ISNULL(miou.wCreditDay, 0) + 1 END) AS wDayPassed 
-       FROM dbo.eCapitalTranFreezeDtl AS ectfd 
-	   INNER JOIN mAgentIOU miou ON ectfd.wIOUAgentCodeIn = miou.wAgentCodeIn AND ectfd.wIOURefNo = miou.wRefNo AND ectfd.wIOUAgentCodeIn = @pAgentCodeIn 
-	   INNER JOIN #tmpCurrRate currList ON miou.wCurrCode = currList.wToCurrCode AND currList.wCurrCode = 'HKD'
-	   INNER JOIN #tmpCurrRate srcurrList ON miou.wSourceCurrCode = srcurrList.wToCurrCode AND srcurrList.wCurrCode = 'HKD'
-	   INNER JOIN cteAgentGrouping AS tala
-       ON miou.wAgentCodeIn = tala.wAgentCodeIn
-	   WHERE  tala.wAgentCodeIn  = @pAgentCodeIn AND tala.wLvlAgentCodeIn  <> @pAgentCodeIn AND miou.wRollSource NOT IN ( 'HOLD_COMM', 'HOLD_MAXIOU', 'HOLD_STORE' ) AND miou.wOutstandingHKD > 0 AND miou.wOverdue = 'N'
-	   GROUP BY   tala.wAgentCodeIn	 
-	 ),
-
          cteBadDebtAgent AS
     (
         SELECT DISTINCT
@@ -802,16 +774,8 @@ BEGIN
 			   SUM(c2.wLvAgentSumFreezeAmtHKD_OD) AS wLvAgentSumFreezeAmtHKD_OD,
 			   SUM(c3.wSumFreezeAmtHKD_N) AS wFreezeAmtHKD_N,
 			   SUM(c4.wLvAgentSumFreezeAmtHKD_N) AS wLvAgentSumFreezeAmtHKD_N,	
-			   SUM(c5.wUplvAgentSumFreezeAmtHKD_OD) AS wUplvAgentSumFreezeAmtHKD_OD,
-			   SUM(c6.wUplvAgentSumFreezeAmtHKD_N) AS wUplvAgentSumFreezeAmtHKD_N,				
                MAX(ISNULL(srp.wIOUPenaltyHKD, 0)) AS wIOUPenaltyHKD,
                MAX(iou.wDayPassed) AS wDayPassed,
-			   MAX(c1.wDayPassed) AS wAgent_DayPassed_OD,
-			   MAX(c2.wDayPassed) AS wLvlAgent_DayPassed_OD,
-			   MAX(c3.wDayPassed) AS wAgent_DayPassed_N,
-			   MAX(c4.wDayPassed) AS wLvlAgent_DayPassed_N,
-			   MAX(c5.wDayPassed) AS wUpLvlAgent_DayPassed_OD,
-			   MAX(c6.wDayPassed) AS wUpLvlAgent_DayPassed_N,
                @sCreditDate AS wCreditDate,
                @sCreditExpiryDate AS wCreditExpiryDate,
                @sLatestContactDT AS wLatestContactDT,
@@ -822,24 +786,17 @@ BEGIN
             ON srp.wAgentCodeIn = iou.wAgentCodeIn
 		LEFT JOIN cteAgentFreezeData_OD AS c1 ON c1.wAgentCodeIn = iou.wAgentCodeIn
 	    LEFT JOIN ctelvlAgentFreezeData_OD c2 ON c2.wAgentCodeIn = iou.wAgentCodeIn
-		LEFT JOIN cteupLvlAgentFreezeData_OD c5 ON c2.wAgentCodeIn = iou.wAgentCodeIn
      	LEFT JOIN cteAgentFreezeData_N AS c3 ON c1.wAgentCodeIn = iou.wAgentCodeIn
 		LEFT JOIN ctelvlAgentFreezeData_N c4 ON c2.wAgentCodeIn = iou.wAgentCodeIn
-	    LEFT JOIN cteupLvlAgentFreezeData_N c6 ON c2.wAgentCodeIn = iou.wAgentCodeIn 
         GROUP BY iou.wAgentCodeIn
     )
     INSERT INTO #sRtn
     SELECT ISNULL(cir.wAmountHKD,0) AS wAmountHKD,
            ISNULL(cir.wOverdueHKD,0) AS wOverdueHKD,
            --ISNULL(cir.wFreezeAmtHKD,0) AS wFreezeAmtHKD,
-		   ISNULL(cir.wFreezeAmtHKD_OD,0) + ISNULL(cir.wFreezeAmtHKD_N,0) AS wFreezeAmtHKD,--本戶凍結
+		   ISNULL(cir.wFreezeAmtHKD_OD,0) + ISNULL(cir.wFreezeAmtHKD_N,0) AS wFreezeAmtHKD,
 		   ISNULL(cir.wFreezeAmtHKD_OD,0) AS wFreezeAmtHKD_OD,
 		   ISNULL(cir.wFreezeAmtHKD_N,0) AS wFreezeAmtHKD_N,
-		   ISNULL(cir.wLvAgentSumFreezeAmtHKD_OD,0) + ISNULL(cir.wLvAgentSumFreezeAmtHKD_N,0) AS wLvAgentSumFreezeAmtHKD,--本戶凍結下線
-		   ISNULL(cir.wUplvAgentSumFreezeAmtHKD_OD,0) + ISNULL(cir.wUplvAgentSumFreezeAmtHKD_N,0) AS wUplvAgentSumFreezeAmtHKD,--被上線凍結
-		   IIF(cir.wAgent_DayPassed_OD > cir.wAgent_DayPassed_N,cir.wAgent_DayPassed_OD,cir.wAgent_DayPassed_N) AS wAgent_DayPassed,--本戶凍結(天數)
-		   IIF(cir.wLvlAgent_DayPassed_OD > cir.wLvlAgent_DayPassed_N,cir.wLvlAgent_DayPassed_OD,cir.wLvlAgent_DayPassed_N) AS wLvlAgent_DayPassed,--本戶凍結下線(天數)
-		   IIF(cir.wUpLvlAgent_DayPassed_OD > cir.wUpLvlAgent_DayPassed_N,cir.wUpLvlAgent_DayPassed_OD,cir.wUpLvlAgent_DayPassed_N) AS wUpLvlAgent_DayPassed,--被上線凍結(天數)
            ISNULL(cir.wIOUPenaltyHKD,0) AS wIOUPenaltyHKD,
            ISNULL(cir.wDayPassed,0) AS wDayPassed,
            cir.wCreditDate,
