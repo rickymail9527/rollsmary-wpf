@@ -65,7 +65,7 @@
                                         x:Name="cbCurrCode"
                                         MinWidth="100"
                                         DisplayMemberPath="Title"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         ItemsSource="{Binding DataContext.CurrCodeResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                         SelectedValue="{Binding DataContext.wCurrCode, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                         SelectedValuePath="Key" />
@@ -1267,8 +1267,6 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
                                                 <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtCreditApplicationRefNoTitle}" />
-                                                <GridViewColumn DisplayMemberBinding="{Binding MainTypeString}" Header="{x:Static lang:Lang.txtCreditApplicationMainType}" />
-                                                <GridViewColumn DisplayMemberBinding="{Binding SubType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditApplicationSubTypeLst.Options}}" Header="{x:Static lang:Lang.wSubType}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding AppliedAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCreditApplicationAppliedAmtTitle}" />
                                             </GridView>
                                         </b:ListViewEx.View>

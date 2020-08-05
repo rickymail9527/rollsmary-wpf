@@ -8,13 +8,30 @@ namespace RollsMary.Share.Models.SMS {
 
         public System.Nullable<long> wForeignTranRID { get; set; }
 
-        public string wAgentCName { get; set; }
+
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
 
         public string wType { get; set; }
 
         public string wAgentCodeIn { get; set; }
 
-        public string wShareCName { get; set; }
+        private string __wShareCName;
+        public string wShareCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wShareCName);
+            }
+            set {
+                __wShareCName = value;
+            }
+        }
 
         public string wTelSMS { get; set; }
 
@@ -28,13 +45,41 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wForeignAgent { get; set; }
 
-        public string wForeignAgentNickName { get; set; }
+        private string __wForeignAgentNickName;
+        public string wForeignAgentNickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wForeignAgentNickName);
+            }
+            set {
+                __wForeignAgentNickName = value;
+            }
+        }
 
-        public string wCustomerCName { get; set; }
+
+        private string __wCustomerCName;
+
+        public string wCustomerCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCustomerCName, true);
+            }
+            set {
+                __wCustomerCName = value;
+            }
+        }
+
 
         public string wForeignAgentEng { get; set; }
 
-        public string wCustomerEName { get; set; }
+        private string __wCustomerEName;
+
+        public string wCustomerEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCustomerEName, true);
+            }
+            set {
+                __wCustomerEName = value;
+            }
+        }
 
         public List<SMSAgentAuthModel> wSMSAgentAuthLst { get; set; }
 

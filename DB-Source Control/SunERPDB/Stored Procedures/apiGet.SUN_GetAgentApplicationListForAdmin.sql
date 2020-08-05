@@ -120,10 +120,14 @@ SET NOCOUNT ON
 	INSERT INTO
 		@sSelectedTypeMapping
 	SELECT 
-		RecType, ApproverGroupType 
+		m.ParentCode, m.RecCode 
 	FROM 
-		[dbo].[fnGetAgentApplicationTypeMapping]() m
+		dbo.LookUpItem m
 	WHERE
+		RecType = 'APPROVER_TYPE_AGA_GRP_TYPE'
+	AND
+		m.RecStatus = 'A'
+	AND
 		EXISTS(
 			SELECT 
 				1 
@@ -138,7 +142,7 @@ SET NOCOUNT ON
 			AND
 				(@sSubRecTypes = '' OR EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = subRecType.RecCode))
 			AND
-				recType.RecCode = m.RecType)
+				recType.RecCode = m.ParentCode)
 
 	;WITH cteAllApplications AS (
 		SELECT
@@ -290,6 +294,8 @@ SET NOCOUNT ON
 		ON ((aga.SubRecType = 'CREDIT_LONG_APP' AND dtlMainType.RecType = 'CREDIT_APP_LONG_MAIN_TYPE')
 				OR (aga.SubRecType = 'CREDIT_TEMP_APP' AND dtlMainType.RecType = 'CREDIT_APP_TEMP_MAIN_TYPE'))
 			AND dtlMainType.RecStatus = 'A' AND mainType.MainType = dtlMainType.RecCode
+		WHERE
+			(@sSubRecTypes = '' OR  EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = aga.SubRecType))
 		GROUP BY
 			aga.RowID,
 			aga.RefNo,

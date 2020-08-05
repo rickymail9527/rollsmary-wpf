@@ -14,7 +14,7 @@ CREATE PROCEDURE [util].[SetDailyLabelRecal]
 	
 	Example Execution:
 	******************
-	exec [spa].[SetDailyLabelRecal] '1000048718', 'N'
+	exec [util].[SetDailyLabelRecal] '1000048718', 'N'
 	
 	*/
 	@pAgentCodeIn	VARCHAR(14),
@@ -63,6 +63,34 @@ CREATE PROCEDURE [util].[SetDailyLabelRecal]
 			RAISERROR (@pErrMsg, 16, 1);
 		END
 		
+
+		EXEC util.SetAgentLabel_AGENTDATA @pAgentCodeIn = @sAgentCodeIn,           -- varchar(14)
+		                                  @pIsUpdate = @sIsUpdate,              -- char(1)
+		                                  @pErrCode = @pErrCode OUTPUT, -- int
+		                                  @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		IF @pErrCode > 0 BEGIN
+			RAISERROR (@pErrMsg, 16, 1);
+		END
+
+		EXEC util.SetAgentLabel_PITTRAN @pAgentCodeIn = @sAgentCodeIn,           -- varchar(14)
+		                                @pIsUpdate = @sIsUpdate,              -- char(1)
+		                                @pErrCode = @pErrCode OUTPUT, -- int
+		                                @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		IF @pErrCode > 0 BEGIN
+			RAISERROR (@pErrMsg, 16, 1);
+		END
+
+		EXEC util.SetAgentLabel_CREDITCONTROL @pAgentCodeIn = @sAgentCodeIn,    -- varchar(14)
+                                      @pIsUpdate = @sIsUpdate,					-- char(1)
+                                      @pUpdBy = NULL,							-- bigint
+                                      @pIsSysGen = 'Y',							-- varchar(1)
+                                      @pErrCode = @pErrCode OUTPUT,				-- int
+                                      @pErrMsg = @pErrMsg OUTPUT				-- nvarchar(200)
+
+		IF @pErrCode > 0 BEGIN
+			RAISERROR (@pErrMsg, 16, 1);
+		END
+
 	END TRY
 	    BEGIN CATCH
 

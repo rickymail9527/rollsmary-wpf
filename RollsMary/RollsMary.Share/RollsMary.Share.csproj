@@ -116,6 +116,8 @@
     <Compile Include="Class\CustomHttpBinding.cs" />
     <Compile Include="Global\Constants\AccountApplication.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
+    <Compile Include="Global\Constants\CreditApplicationStatus.cs" />
+    <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\AgentApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationConstants.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
@@ -211,6 +213,7 @@
     <Compile Include="Global\OptionLst\CRM\CRMTransferRefundTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\AccTypeDateExtendTypeLst.cs" />
     <Compile Include="Global\OptionLst\ExcelImportStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOUPenaltyReturnTypeLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestSourceTypeLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollingIncludeProgramOptLst.cs" />
@@ -1104,6 +1107,7 @@
     <Compile Include="Models\SCMv2APIRespModel.cs" />
     <Compile Include="Models\SetProcessCustExternalRollModel.cs" />
     <Compile Include="Models\SetRequestModel.cs" />
+    <Compile Include="Models\SettleItemSetLstV2ExParamModel.cs" />
     <Compile Include="Models\SetTransferCentreSMSModel.cs" />
     <Compile Include="Models\SMSResultModel.cs" />
     <Compile Include="Models\CompShiftModel.cs" />
@@ -1185,6 +1189,8 @@
     <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
     <Compile Include="Models\SUNERP\PokerSyncEventIDModel.cs" />
+    <Compile Include="Models\SUNPOS\SUNPOSErrorCode.cs" />
+    <Compile Include="Models\SUNPOS\SUNPOS_BaseModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
     <Compile Include="Models\TransferModelExtend.cs" />
@@ -1963,6 +1969,16 @@
     <Resource Include="Resources\Images\btn_cancel.png" />
     <Resource Include="Resources\Images\btn_complete.png" />
     <Resource Include="Resources\Images\btn_process.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white%402x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white%403x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-add-white.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black%402x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black%403x.png" />
+    <Resource Include="Resources\Images\CRMBarImage\icn-close-black.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

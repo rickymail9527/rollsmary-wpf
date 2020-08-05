@@ -104,6 +104,13 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCode);
 			return ((ISingleResult<GetUnCompletedApprovedAgentApplicationCountResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUnCompletedApprovedCreditApplicationCount")]
+		public ISingleResult<GetUnCompletedApprovedCreditApplicationCountResult> GetUnCompletedApprovedCreditApplicationCount()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetUnCompletedApprovedCreditApplicationCountResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetTelebetTranFundInRequestCountResult
@@ -340,6 +347,32 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 		private System.Nullable<int> _Total;
 		
 		public GetUnCompletedApprovedAgentApplicationCountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Total", DbType="Int")]
+		public System.Nullable<int> Total
+		{
+			get
+			{
+				return this._Total;
+			}
+			set
+			{
+				if ((this._Total != value))
+				{
+					this._Total = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetUnCompletedApprovedCreditApplicationCountResult
+	{
+		
+		private System.Nullable<int> _Total;
+		
+		public GetUnCompletedApprovedCreditApplicationCountResult()
 		{
 		}
 		

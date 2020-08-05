@@ -1,11 +1,11 @@
-﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Global.Constants;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
 using System.Linq;
+using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Global.Constants;
 
 
 namespace RollsMary.Data.Infos.Report {
@@ -34,6 +34,8 @@ namespace RollsMary.Data.Infos.Report {
 
             pIsCurMarketRate = __valCollect["pIsCurMarketRate"];
 
+
+            string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDBusiness.xlsx";
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
@@ -84,7 +86,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Rows[_curRow].Cells["B"].Value = curLstMDInfo[j].wAgentCode_Display;
                             _ws.Rows[_curRow].Cells["C"].Value = curLstMDInfo[j].wAgentCode;
                             _ws.Rows[_curRow].Cells["D"].Value = curLstMDInfo[j].wAgentCode_Old;
-                            _ws.Rows[_curRow].Cells["E"].Value = curLstMDInfo[j].wCName;
+                            _ws.Rows[_curRow].Cells["E"].Value =isMask == "Y" ? "***" : curLstMDInfo[j].wCName;
                             _ws.Rows[_curRow].Cells["F"].Value = curLstMDInfo[j].wProvince;
                             _ws.Rows[_curRow].Cells["G"].Value = curLstMDInfo[j].wCreateDate;
                             _ws.Rows[_curRow].Cells["H"].Value = curLstMDInfo[j].wFirstCreditDate;

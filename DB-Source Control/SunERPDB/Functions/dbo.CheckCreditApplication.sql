@@ -102,7 +102,7 @@ BEGIN
 	BEGIN
 		DECLARE @sIsNonChangableBasicFieldUpdate BIT = 0,
 				@sIsNonChangableSpecificFieldUpdate BIT = 0
-		DECLARE 
+		DECLARE @sIsRowIDExist BIT = 0,
 				@sCACreditExpiryDate DATE,
 				@sCAAppliedAmt NUMERIC(18,4) = NULL,
 				@sCACurrCode VARCHAR(3),
@@ -118,8 +118,8 @@ BEGIN
 				(202, 'The application id does not exist.')
 			RETURN
 		END
-		SELECT @sCACreditExpiryDate = CreditExpiryDate, @sCAAppliedAmt = AppliedAmt, @sCACurrCode = CurrCode FROM [dbo].[CreditApplication] WHERE RowID = @pRowID
-		IF @sCAAppliedAmt IS NULL
+		SELECT @sIsRowIDExist = 1, @sCACreditExpiryDate = CreditExpiryDate, @sCAAppliedAmt = AppliedAmt, @sCACurrCode = CurrCode FROM [dbo].[CreditApplication] WHERE RowID = @pRowID
+		IF @sIsRowIDExist = 0
 		BEGIN
 			INSERT INTO
 				@sResult
@@ -129,6 +129,22 @@ BEGIN
 		END
 		ELSE IF @pActionType = 'U'
 		BEGIN
+			IF @pNewAppliedAmt IS NOT NULL AND (SELECT COUNT(1) FROM dbo.CreditApplicationDtl WHERE RefRID = @pRowID AND RecStatus = 'A' AND MainType != 'EXTEND') = 0
+			BEGIN
+				INSERT INTO
+					@sResult
+				VALUES
+					(220, 'For only EXTEND mainType, please do not provide applied amount. Otherwise, please provide a positive applied amount.')
+				RETURN
+			END
+			ELSE IF @pNewCreditExpiryDate IS NOT NULL AND (SELECT COUNT(1) FROM dbo.CreditApplicationDtl WHERE RefRID = @pRowID AND RecStatus = 'A' AND MainType NOT IN ('INCREASE', 'REDUCE')) = 0
+			BEGIN
+				INSERT INTO
+					@sResult
+				VALUES
+					(221, 'For only INCREASE and REDUCE mainTypes, please do not provide credit expiry date. Otherwise, please provide a valid credit expiry date.')
+				RETURN
+			END
 			IF @pNewAppliedReason <> @sAppliedReason
 			BEGIN
 				SET @sIsNonChangableBasicFieldUpdate = 1

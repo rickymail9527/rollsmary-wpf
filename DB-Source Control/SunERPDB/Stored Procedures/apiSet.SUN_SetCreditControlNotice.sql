@@ -30,14 +30,14 @@ CREATE PROCEDURE [apiSet].[SUN_SetCreditControlNotice]
 							"ApproverSuggestion":"",
 							"SupervisorSuggestion":"",
 							"SupervisorStatus":"A",
-							"PresidentSuggestion":"",
+							"PresidentSuggestion":"testing",
 							"RecordState":"I"}]',      
                            @pBaseJson = N'{"TestMode":0,"NonceToken":""}',                 -- nvarchar(max)
                            @pMainCompNo = 80,             -- int
 						   @pIsReturnRID = 'Y',
                            @pErrCode = @pErrCode OUTPUT, -- int
                            @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-		select * from dbo.CreditControlNotice
+		select * from dbo.CreditControlNotice 
 
 	*/
 	@pBaseJson		NVARCHAR(MAX),
@@ -122,6 +122,7 @@ BEGIN
 			SupervisorSuggestion NVARCHAR(1000),
 			SupervisorStatus CHAR(1),
 			PresidentSuggestion NVARCHAR(1000),
+			RecType VARCHAR(15),
 			RecordState VARCHAR(1)
 		)
 
@@ -142,7 +143,7 @@ BEGIN
 			NoticeTitle,
 			ApproverSuggestion,
 			SupervisorSuggestion,
-			SupervisorStatus,
+			SupervisorStatus,		
 			PresidentSuggestion,
 			RecordState
 		)
@@ -218,46 +219,53 @@ BEGIN
 		                                    SupervisorSuggestion ,
 		                                    SupervisorStatus ,
 		                                    PresidentSuggestion ,
+											RecType,
 		                                    RecordState )
 		SELECT 
-               RowID ,
-               CompNo ,
-               CageCodeIn ,
-               CrtTimestamp ,
-               AgentCodeIn ,
-               NoticeGrp ,
-               Notice ,
-               NoticeDate ,
-               ApprovalRemark ,
+               vdssccn.RowID ,
+               vdssccn.CompNo ,
+               vdssccn.CageCodeIn ,
+               vdssccn.CrtTimestamp ,
+               vdssccn.AgentCodeIn ,
+               vdssccn.NoticeGrp ,
+               vdssccn.Notice ,
+               vdssccn.NoticeDate ,
+               vdssccn.ApprovalRemark ,
 			   'P',
-               ApprovedBy ,
-               UpdBy ,
-               UpdDT ,
-               NoticeTitle ,
-               ApproverSuggestion ,
-               SupervisorSuggestion ,
-               SupervisorStatus ,
-               PresidentSuggestion ,
-               RecordState FROM @vDataSet_SUN_SetCreditControlNotice
+               vdssccn.ApprovedBy ,
+               vdssccn.UpdBy ,
+               vdssccn.UpdDT ,
+               vdssccn.NoticeTitle ,
+               vdssccn.ApproverSuggestion ,
+               vdssccn.SupervisorSuggestion ,
+               vdssccn.SupervisorStatus ,
+               vdssccn.PresidentSuggestion ,
+			   ccn.RecType,
+               vdssccn.RecordState FROM @vDataSet_SUN_SetCreditControlNotice vdssccn
+			   INNER JOIN dbo.CreditControlNotice AS ccn
+			   ON vdssccn.RowID = ccn.RowID
 
-		UPDATE #sCreditControlNotice 
+		UPDATE #sCreditControlNotice  --noticeflow1
 		SET ApprovalStatus = SupervisorStatus
 		FROM #sCreditControlNotice
 		WHERE NoticeTitle IN (
-		'DISCONNECTACC'
-		,'NOSOLUTIONACC'
-		,'APPOINTFAILACC'
-		,'ASSETACC'
-		,'SOLUTIONFOLLOWUPACC'
-		,'SOLUTIONPROCRASTACC'
-		,'DEPTSOLUTIONFOLLOWUPACC'
-		,'PRESSOLUTIONFOLLOWUPACC'
-		,'LITIGATEACC'
-		,'ATTENTIONACC'
+			'DISCONNECTACC'
+			,'NOSOLUTIONACC'
+			,'APPOINTFAILACC'
+			,'ASSETACC'
+			,'SOLUTIONFOLLOWUPACC'
+			,'SOLUTIONPROCRASTACC'
+			,'DEPTSOLUTIONFOLLOWUPACC'
+			,'PRESSOLUTIONFOLLOWUPACC'
+			,'LITIGATEACC'
+			,'ATTENTIONACC'
+			--現金M
+			,'CASHLOANNOSOLUTIONACC'
+			,'CASHLOANSOLUTIONFOLLOWUPACC'
 		)
 
 	
-		--待審批/ 已拒絕  直出approvalStatus
+		--待審批/ 已拒絕  直出approvalStatus --noticeflow2
 		UPDATE ccn 
 		SET ccn.ApprovalStatus = 
 		CASE WHEN ccn.SupervisorStatus IN ('P', 'R') 
@@ -277,7 +285,7 @@ BEGIN
 			AND a.GroupType = 'CREDITNOTICEV2'
 		WHERE NoticeTitle = 'SOLUTIONFAILACC'
 
-		--待主管建議
+		--待主管建議 noticeflow3
 		UPDATE #sCreditControlNotice 
 		SET ApprovalStatus = 
 		CASE WHEN SupervisorStatus IN ('P', 'R') 
@@ -295,7 +303,7 @@ BEGIN
 		FROM #sCreditControlNotice
 		WHERE NoticeTitle = 'SOLUTIONREPEATFAILACC' 
 	
-		--待總裁建議
+		--待總裁建議 noticeflow4
 		UPDATE #sCreditControlNotice 
 		SET ApprovalStatus = 
 		CASE WHEN SupervisorStatus IN ('P', 'R') 
@@ -319,7 +327,11 @@ BEGIN
 		'AGGRAVATEFAILACC',
 		'DEPTSOLUTIONFAILACC',
 		'PRESFAILACC',
-		'PRESAGGRAVATEFAILACC')	
+		'PRESAGGRAVATEFAILACC',
+		'ATTTOPRESSOLUTIONFOLLOWUP',
+		'FAILGRPTOBADDEBT',
+		--現金M
+		'CASHLOANFAILACC')	
 
 
 
@@ -348,6 +360,7 @@ BEGIN
             SupervisorSuggestion ,
             SupervisorStatus ,
             PresidentSuggestion ,
+			RecType,
             RecordState FROM #sCreditControlNotice		 
 			FOR JSON PATH, INCLUDE_NULL_VALUES, WITHOUT_ARRAY_WRAPPER )
 

@@ -199,20 +199,20 @@
                                                                     </StackPanel>
                                                                     <StackPanel x:Name="DetailLst" />
 
-                                                                    <StackPanel>
-                                                                        <ItemsControl ItemsSource="{Binding wDetailPreferenceLst}">
-                                                                            <ItemsControl.ItemTemplate>
-                                                                                <DataTemplate>
-                                                                                    <StackPanel Background="#F0F9FF">
-                                                                                        <TextBlock
+                                                                        <StackPanel>
+                                                                            <ItemsControl ItemsSource="{Binding wDetailPreferenceLst}">
+                                                                                <ItemsControl.ItemTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <StackPanel Background="#F0F9FF">
+                                                                                            <TextBlock
                                                                                             Margin="40,5,0,0"
                                                                                             HorizontalAlignment="left"
                                                                                             Style="{StaticResource TextStyle_CRMBarLargeSubject}"
                                                                                             Text="{Binding wItemName}" />
 
-                                                                                        <ItemsControl ItemsSource="{Binding wDetailPreferenceLst}">
-                                                                                            <ItemsControl.ItemTemplate>
-                                                                                                <DataTemplate>
+                                                                                                <ItemsControl ItemsSource="{Binding wDetailPreferenceLst}">
+                                                                                                    <ItemsControl.ItemTemplate>
+                                                                                                        <DataTemplate>
                                                                                                     <StackPanel Margin="5,5,0,0" Orientation="Horizontal">
                                                                                                         <Image
                                                                                                             Width="5"
@@ -224,16 +224,16 @@
                                                                                                             HorizontalAlignment="Left"
                                                                                                             Style="{StaticResource TextStyle_CRMBarDetailText}"
                                                                                                             Text="{Binding wItemName}" />
-                                                                                                    </StackPanel>
-                                                                                                </DataTemplate>
-                                                                                            </ItemsControl.ItemTemplate>
-                                                                                        </ItemsControl>
-                                                                                    </StackPanel>
-                                                                                </DataTemplate>
-                                                                            </ItemsControl.ItemTemplate>
-                                                                        </ItemsControl>
+                                                                                                            </StackPanel>
+                                                                                                        </DataTemplate>
+                                                                                                    </ItemsControl.ItemTemplate>
+                                                                                                </ItemsControl>
+                                                                                        </StackPanel>
+                                                                                    </DataTemplate>
+                                                                                </ItemsControl.ItemTemplate>
+                                                                            </ItemsControl>
+                                                                        </StackPanel>
                                                                     </StackPanel>
-                                                                </StackPanel>
                                                             </DataTemplate>
                                                         </ItemsControl.ItemTemplate>
                                                     </ItemsControl>
@@ -257,6 +257,4 @@
             </StackPanel>
         </StackPanel>
     </DockPanel>
-</local:BaseCore>
-
-
+ </local:BaseCore>

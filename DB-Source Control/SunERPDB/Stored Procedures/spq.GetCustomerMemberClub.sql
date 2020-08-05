@@ -25,8 +25,10 @@ BEGIN
 	DECLARE @sResult TABLE (
 		CustomerRID		BIGINT, 
 		CustomerID		VARCHAR(14), 
+		MemberClubCode	VARCHAR(30),
 		MemberCodeID	VARCHAR(50), 
 		RecStatus		CHAR(1), 
+		MemberClub      NVARCHAR(50),
 		UpdBy			BIGINT, 
 		UpdDT			DATETIME2(7),		
 		RecordCount		INT
@@ -36,18 +38,23 @@ BEGIN
      ;WITH tResult AS (
 	SELECT 
 		cmc.CustomerRID,
-		c.CustomerID,		
+		c.CustomerID,	
+		cmc.MemberClubCode,
         cmc.MemberCodeID,
         cmc.RecStatus,
+		mlu.wTitle AS MemberClub,
         cmc.UpdBy,
         cmc.UpdDT
 	FROM dbo.CustomerMemberClub cmc
 	INNER JOIN dbo.Customer c
 		ON c.RowID = cmc.CustomerRID
+	INNER JOIN RollsMary.dbo.mLookUp AS mlu
+	ON mlu.wCode = cmc.MemberClubCode
 	WHERE 
 		(@sCustomerID = '' OR c.CustomerID = @sCustomerID)
 		AND (@sMemberCodeID = '' OR cmc.MemberCodeID = @sMemberCodeID)
 		AND (@sRecStatus = 'N' OR cmc.RecStatus = @sRecStatus)
+		AND mlu.wType = 'MEMBERSHIP_CLUB'
 	),tCount AS (
 		SELECT RecordCount = COUNT(*) FROM tResult
 	)

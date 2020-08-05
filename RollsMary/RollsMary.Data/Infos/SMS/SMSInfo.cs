@@ -1,4 +1,10 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Xml.Linq;
+using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
 using Newtonsoft.Json;
 using RollsMary.Data.DataContext;
@@ -15,12 +21,6 @@ using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using SMSEngine;
 using SMSEngine.Models;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.SMS {
     public class SMSInfo {
@@ -1881,6 +1881,45 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsDataObj = pRt.pAgentUpdateModel;
                                 break;
                             #endregion
+                            case SMSTemplateType.SMS_AGENTUPD_MANAGE:
+                                #region SMS_AGENTUPD_MANAGE
+                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_AGENTUPD_MANAGE.ToString()) {
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                if (_agent.wType == "AUTH") {
+                                    GetAgent_ByKeyResult _upAgent = _dc.GetAgent_ByKey(_agent.wUpLvlAgentCodeIn).FirstOrDefault();
+                                    pRt.pAgentUpdateModel.wAgentAuthCName = pRt.pAgentUpdateModel.wAgentCName;
+                                    pRt.pAgentUpdateModel.wAgentAuthEName = pRt.pAgentUpdateModel.wAgentEName;
+                                    pRt.pAgentUpdateModel.wAgentCName = _upAgent.wCName;
+                                    pRt.pAgentUpdateModel.wAgentEName = _upAgent.wEName;
+                                }
+                                _agentupdate = _dc.GetAgentupdateRowID(_agent.RowID).FirstOrDefault();
+                                //_agentDtl = 
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUsrID = _agentupdate.wUsrID;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUpdByCName = _displayUserIdOnly ? "" : _agentupdate.wUsrCName;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByUsrId = _agentupdate.wAuthID;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByCName = _displayUserIdOnly ? "" : _agentupdate.wAuthName;
+                                //GetAgentShareGrp有可能會查不到，比如修改授權卡和過數卡時
+                                var sharegrpM = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault();
+                                if (_agent.wType == "AUTH")
+                                    sharegrp = _dc.GetAgentShareGrp(_agent.wUpLvlAgentCodeIn).FirstOrDefault();
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAgentLine = sharegrpM == null ? "" : sharegrpM.wAgentLine;
+                                _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "", "").ToList();
+                                _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
+                                //if (_agent.wType != "AGENT")
+                                //    _noUplevelFlow = true;
+                                //else
+                                _noUplevelFlow = true;
+                                //AcsUtils.CopyClassProperties(_agent, _SMSAgent);
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _smsEbolaKey = "agentmodify";
+                                _smsType = TemplateType.SMS_AGENTUPD_MANAGE.ToString();
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENTUPD_MANAGE;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENTUPD_MANAGE;
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+                                _smsDataObj = pRt.pAgentUpdateModel;
+                                break;
+                            #endregion
                             case SMSTemplateType.SMS_STORE_NEGATIVE:
                                 #region SMS_STORE_NEGATIVE
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
@@ -3239,7 +3278,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 pRt.pSMSType != SMSTemplateType.SMS_FIRST_ROLL_FOLLOW && pRt.pSMSType != SMSTemplateType.SMS_AGENT_FOLLOW_UPD &&
                                 pRt.pSMSType != SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9 &&
                                 pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 && pRt.pSMSType != SMSTemplateType.SMS_MD_TRIP &&
-                                pRt.pSMSType != SMSTemplateType.SMS_IOU_REJECT) {
+                                pRt.pSMSType != SMSTemplateType.SMS_IOU_REJECT && pRt.pSMSType != SMSTemplateType.SMS_AGENTUPD_MANAGE) {
                                 //  幸運星 - 電投客人不需要收AGENT 開戶SMS
                                 if (!((_agent.wAgentCode_Old == _telb_LuckyStar_AgentCode || _agent.wAgentCode_Old == _telb_Elite_AgentCode || _agent.wAgentCode_Old == _telb_JD_AgentCode) && pRt.pSMSType == SMSTemplateType.SMS_TELB_NEWCUSTOMER)) {
 
@@ -3461,7 +3500,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         pRt.pSMSType == SMSTemplateType.SMS_AGENT_FOLLOW_UPD || pRt.pSMSType == SMSTemplateType.SMS_SPECIAL_AGENT_CATEGORY ||
                                         pRt.pSMSType == SMSTemplateType.SMS_WELCOME_LVL4TO9 || pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 ||
                                         pRt.pSMSType == SMSTemplateType.SMS_MD_TRIP ||
-                                        pRt.pSMSType == SMSTemplateType.SMS_IOU_REJECT) {
+                                        pRt.pSMSType == SMSTemplateType.SMS_IOU_REJECT || pRt.pSMSType == SMSTemplateType.SMS_AGENTUPD_MANAGE) {
                                         _SMSResultModel = new Share.Models.SMS.SMSResultModel();
                                         _SMSResultModel.wAgentCName = _agent.wCName;
                                         _SMSResultModel.wAgentCodeIn = _agent.wAgentCodeIn;
@@ -3741,7 +3780,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             wCName = s.wAgentCName,
                                             wGroupNo = s.wGroupNo,
                                             wAgentNo = s.wAgentNo,
-                                            wUseCode = s.wAgentCode + (s.wAgentLevel == 2 ? "" : (" " + s.wAgentCName))
+                                            wUseCode = s.wAgentCode + (s.wAgentLevel == 2 ? "" : (" " + Utils.GetSMSMaskClientName(s.wAgentCName)))
                                         }).ToList();
 
                                     //_trm.wAgentList = _SMSLineIOUOutstanding.Select(s => new Share.Models.SMS.AgentModel() {
@@ -4487,7 +4526,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                 wCName = s.wAgentCName,
                                                 wGroupNo = s.wGroupNo,
                                                 wAgentNo = s.wAgentNo,
-                                                wUseCode = s.wAgentCode + " " + s.wAgentCName
+                                                wUseCode = s.wAgentCode + " " + Utils.GetSMSMaskClientName(s.wAgentCName)
                                             }).ToList();
                                             _trm.wIOUList = _SMSIOUList.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSIOUModel>()).ToList();
 

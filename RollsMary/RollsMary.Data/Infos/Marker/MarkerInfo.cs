@@ -1446,12 +1446,12 @@ namespace RollsMary.Data.Infos.Marker {
         }
         #endregion
         #region CreditApplication
-        public List<GetCreditApplicationListResult> GetCreditApplicationList(GetCreditApplicationListRt pRt, ref string pMsg) {
-            List<GetCreditApplicationListResult> _rtn;
+        public List<DataContext.SUNERP.MarkerContext.GetCreditApplicationListResult> GetCreditApplicationList(GetCreditApplicationListRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.MarkerContext.GetCreditApplicationListResult> _rtn;
             try {
-                using (MarkerDataContext _dc = new MarkerDataContext(SUNERPRptConnectionString)) {
+                using (DataContext.SUNERP.MarkerContext.MarkerDataContext _dc = new DataContext.SUNERP.MarkerContext.MarkerDataContext(SUNERPRptConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetCreditApplicationList(pRt.pAgentCodeIn, pRt.pSubRecType, string.Join("|", pRt.pRecStatusKeys.Select(r => ((char)r).ToString())), pRt.pIsCompleted).ToList();
+                    _rtn = _dc.GetCreditApplicationList(pRt.pAgentCodeIn, pRt.pCreditType, string.Join("|", pRt.pRecStatusKeys.Select(r => ((char)r).ToString())), pRt.pIsCompleted).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {

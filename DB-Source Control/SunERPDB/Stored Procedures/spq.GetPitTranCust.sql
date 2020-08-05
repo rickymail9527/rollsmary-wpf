@@ -16,11 +16,12 @@ BEGIN
 	SET NOCOUNT ON;
 
 
-	DECLARE @sPitTranRID BIGINT = @pPitTranRID,
-	@sCustType VARCHAR(10) = @pCustType,
-	@sReferRID BIGINT = @pReferRID,
-	@sPageSize INT = @pPageSize,
-	@sPageNum INT = @pPageNum;
+	DECLARE 
+		@sPitTranRID BIGINT = @pPitTranRID,
+		@sCustType VARCHAR(10) = @pCustType,
+		@sReferRID BIGINT = @pReferRID,
+		@sPageSize INT = @pPageSize,
+		@sPageNum INT = @pPageNum;
 	/*
 	DECLARE @sResult TABLE (
 		RowID			BIGINT, 
@@ -34,16 +35,31 @@ BEGIN
 		HaveIVR			CHAR(1),
 		Photo			VARBINARY(MAX),
 		CustRemark		NVARCHAR(500), -- added on 14/05/2019
-		IDType			VARCHAR(10),
-		IDNo			VARCHAR(30),
-		MemberClubJson	NVARCHAR(1000)
+		BirthDate		DATE,
+		ProvinceCode	varchar(14),
+		CityCode		varchar(14),
+		CountyCode		varchar(14),
+		Nationality		varchar(3),	
+		Province		nvarchar(100),
+		City			nvarchar(100),
+		County			nvarchar(100),
+		NationalityTitle nvarchar(100),	
+		Remark			NVARCHAR(500),
+		MemberClubJson	NVARCHAR(MAX),
+		CustomerIDJson	NVARCHAR(MAX)
+
 	)
 	--*/
 
 
-	DECLARE @sMemberClub NVARCHAR(MAX) = (
+	DECLARE
+	@sMemberClub NVARCHAR(MAX) ,
+	@sCustomerID NVARCHAR(MAX);
+
+
+	SET @sMemberClub = (
 	
-		SELECT  
+		SELECT DISTINCT
 		cmc.MemberClubCode AS memberClubCode,
 		cmc.MemberCodeID AS memberCodeID
 		FROM dbo.PitTranCust ptc
@@ -59,23 +75,27 @@ BEGIN
 	
 	);
 
+	SET @sCustomerID = (
+		SELECT DISTINCT
+		ci.IDType AS iDType,
+		ci.IDNo AS iDNo
+		FROM  dbo.PitTranCust ptc
+		INNER JOIN dbo.Customer c
+			ON c.RowID = ptc.ReferRID
+		INNER JOIN dbo.CustomerID ci
+			ON ci.CustomerRID = c.RowID
+		WHERE 
+		(@sPitTranRID = 0 OR ptc.PitTranRID = @sPitTranRID)
+			AND (@sReferRID = 0 OR ptc.ReferRID = @sReferRID)
+			AND ptc.CustType = 'CUST'
+			AND c.RecStatus = 'A'
+			AND ci.RecStatus = 'A'
+		FOR JSON AUTO, INCLUDE_NULL_VALUES
+	);
+	
+
+
 	;WITH 
-	--cteMemberClub AS (
-	--	SELECT 
-	--	ptc.ReferRID,
-	--	cmc.MemberClubCode,
-	--	cmc.MemberCodeID 
-	--	FROM dbo.PitTranCust ptc
-	--	INNER JOIN dbo.Customer c
-	--		ON c.RowID = ptc.ReferRID
-	--	INNER JOIN dbo.CustomerMemberClub cmc ON cmc.CustomerRID = ptc.ReferRID
-	--	WHERE 
-	--	(@sPitTranRID = 0 OR ptc.PitTranRID = @sPitTranRID)
-	--		AND (@sReferRID = 0 OR ptc.ReferRID = @sReferRID)
-	--		AND ptc.CustType = 'CUST'
-	--		AND c.RecStatus = 'A'
-	--	GROUP BY ptc.ReferRID
-	--),
 	tResult AS (
 		SELECT 
 			ptc.RowID,
@@ -89,9 +109,18 @@ BEGIN
 			'N' AS HaveIVR,
 			NULL AS Photo,
 			ptc.CustRemark, -- added on 14/05/2019
-			'' AS IDType,
-			'' AS IDNo,
-			'' AS MemberClubJson
+			NULL AS BirthDate,
+			'' AS ProvinceCode,
+			'' AS CityCode,
+			'' AS CountyCode,
+			'' AS Nationality,
+			'' AS Province,
+			'' AS City,
+			'' AS County,
+			'' AS NationalityTitle,
+			'' AS Remark,
+			'' AS MemberClubJson,
+			'' AS CustomerIDJson
 		FROM dbo.PitTranCust ptc
 		WHERE 
 			(@sPitTranRID = 0 OR ptc.PitTranRID = @sPitTranRID)
@@ -112,13 +141,29 @@ BEGIN
 			'N' AS HaveIVR,
 			NULL AS Photo,
 			c.CustRemark, -- added on 14/05/2019
-			cid.IDType,
-			cid.IDNo,
-			@sMemberClub AS MemberClubJson
+			c.BirthDate,
+			c.ProvinceCode,
+			c.CityCode,
+			c.CountyCode,
+			c.Nationality,
+			ISNULL(mcd.wCName, '') AS Province,
+			ISNULL(mcd2.wCName, '') AS City,
+			ISNULL(mcd3.wCName, '') AS County,
+			ISNULL(mc.wCName, '') AS NationalityTitle,
+			c.Remark,
+			@sMemberClub AS MemberClubJson,
+			@sCustomerID AS CustomerIDJson
 		FROM dbo.PitTranCust ptc
 		INNER JOIN dbo.Customer c
 			ON c.RowID = ptc.ReferRID
-		INNER JOIN dbo.CustomerID cid ON cid.CustomerRID = ptc.ReferRID
+		LEFT JOIN RollsMary.dbo.mCountry AS mc
+		ON mc.wCountryCode = c.Nationality
+		LEFT JOIN RollsMary.dbo.mCountryDtl AS mcd 
+		ON c.ProvinceCode = mcd.wCountryDtlCode
+		LEFT JOIN RollsMary.dbo.mCountryDtl AS mcd2 
+		ON c.CityCode = mcd2.wCountryDtlCode
+		LEFT JOIN RollsMary.dbo.mCountryDtl AS mcd3 
+		ON c.CountyCode = mcd3.wCountryDtlCode
 		WHERE 
 			(@sPitTranRID = 0 OR ptc.PitTranRID = @sPitTranRID)
 			AND (@sReferRID = 0 OR ptc.ReferRID = @sReferRID)
@@ -139,9 +184,18 @@ BEGIN
 			'N' AS HaveIVR,
 			NULL AS Photo,
 			'' AS CustRemark, -- added on 14/05/2019
-			'' AS IDType,
-			'' AS IDNo,
-			'' AS MemberCodeID
+			NULL AS BirthDate,
+			'' AS ProvinceCode,
+			'' AS CityCode,
+			'' AS CountyCode,
+			'' AS Nationality,
+			'' AS Province,
+			'' AS City,
+			'' AS County,
+			'' AS NationalityTitle,
+			'' AS Remark,
+			'' AS MemberClubJson,
+			'' AS CustomerIDJson
 		FROM dbo.PitTranCust ptc
 		INNER JOIN RollsMary.dbo.mCustomer mc
 			ON mc.RowID = ptc.ReferRID
@@ -163,9 +217,18 @@ BEGIN
 			CASE WHEN ISNULL(ma.wIVRPwd, '') = '' THEN 'N' ELSE 'Y' END AS HaveIVR,
 			ed.wFileData AS Photo,
 			'' AS CustRemark, -- added on 14/05/2019
-			'' AS IDType,
-			'' AS IDNo,
-			'' AS MemberClubJson
+			NULL AS BirthDate,
+			'' AS ProvinceCode,
+			'' AS CityCode,
+			'' AS CountyCode,
+			'' AS Nationality,
+			'' AS Province,
+			'' AS City,
+			'' AS County,
+			'' AS NationalityTitle,
+			'' AS Remark,
+			'' AS MemberClubJson,
+			'' AS CustomerIDJson
 		FROM dbo.PitTranCust ptc
 		INNER JOIN Rollsmary.dbo.mAgent ma
 			ON ma.RowID = ptc.ReferRID
@@ -200,9 +263,18 @@ BEGIN
 		   tResult.HaveIVR,
            tResult.Photo,
 		   tResult.CustRemark, -- added on 14/05/2019
-		   tResult.IDType,
-		   tResult.IDNo,
+		   tResult.BirthDate,
+		   tResult.ProvinceCode,
+		   tResult.CityCode,
+		   tResult.CountyCode,
+		   tResult.Nationality,
+		   tResult.Province,
+		   tResult.City,
+		   tResult.County,
+		   tResult.NationalityTitle,
+		   tResult.Remark,
 		   ISNULL(tResult.MemberClubJson, N'') AS MemberClubJson,
+		   ISNULL(tResult.CustomerIDJson, N'') AS CustomerIDJson,
 		   RecordCount
 		FROM tResult,tCount
 		  ORDER BY tResult.RowID

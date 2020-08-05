@@ -30,6 +30,7 @@ BEGIN
 			CountExchanging INT ,
 			BGColor			VARCHAR(15),
 			FontColor		VARCHAR(15), 
+			UsedTime		DATETIME2(7)
 	)
 	--*/
 	CREATE TABLE #sLabelColorList (		ConditionValue	VARCHAR(50) ,		BGColor			VARCHAR(15),
@@ -82,7 +83,8 @@ BEGIN
 		ab.CountUnused ,
 		ab.CountExchanging,
 		ISNULL(slcl.BGColor, '') AS BGColor,
-		ISNULL(slcl.FontColor, '') AS FontColor
+		ISNULL(slcl.FontColor, '') AS FontColor,
+		ab.UsedTime
 	FROM SUNERP_Warehouse.dbo.AgentBenefits ab
 	LEFT JOIN #sLabelColorList slcl
 	ON ab.ConditionValue = slcl.ConditionValue

@@ -53,6 +53,7 @@ BEGIN
 	   wTel		    NVARCHAR(MAX),
 	   wDialCode	    NVARCHAR(MAX),
 	   wSunBinding	VARCHAR(1000),
+	   wTelStatus	VARCHAR(1000),
 	   wWrittenLang   VARCHAR(50),
 	   wStatus	    CHAR(1),
 	   wMemberCardNo VARCHAR(50),
@@ -209,11 +210,19 @@ BEGIN
 			AND (a.wUpdDt >= @pStartDatetime OR @pStartDatetime IS NULL)		
 			AND ISNULL(a.wAuthIdentity,'') <> 'MDBOSS'	
 
-	SELECT eust.RowID, eust.wAgentCodeIn, eust.wDialCode, eust.wTel, eust.wSunBinding 
-	INTO #sUsrSMSTel
+	--SELECT eust.RowID, eust.wAgentCodeIn, eust.wDialCode, eust.wTel, eust.wSunBinding 
+	--INTO #sUsrSMSTel
+	--FROM #sAgentList a
+	--INNER JOIN dbo.eUsrSMSTel AS eust ON eust.wAgentCodeIn = a.wAgentCodeIn
+	--WHERE eust.wSMSGrp = 'TEL_GRP_TEL' AND eust.wStatus <> 'T'
+
+	SELECT eust.wAgentCodeIn,eust.wDialCode,eust.wTel,IIF(SUM(CASE WHEN  eust.wSMSGrp = 'TEL_GRP_APP' THEN 1 ELSE 0 END)>0,'Y','N') AS wSunBinding,
+						       IIF(SUM(CASE WHEN  eust.wStatus = 'A' AND eust.wSMSGrp = 'TEL_GRP_APP' THEN 1 ELSE 0 END)>0,'A','T') AS wStatus
+    INTO #sUsrSMSTel
 	FROM #sAgentList a
 	INNER JOIN dbo.eUsrSMSTel AS eust ON eust.wAgentCodeIn = a.wAgentCodeIn
-	WHERE eust.wSMSGrp = 'TEL_GRP_TEL' AND eust.wStatus <> 'T'
+	WHERE eust.wSMSGrp IN ('TEL_GRP_TEL','TEL_GRP_APP','TEL_GRP_OTHERS') 
+	GROUP BY  eust.wAgentCodeIn,eust.wDialCode,eust.wTel
 
 	-- Get Relate Tel Info
 	--;WITH cteTel AS (
@@ -359,10 +368,14 @@ BEGIN
 				FROM 
 					(SELECT e.wTel FROM #sUsrSMSTel e WHERE e.wAgentCodeIn = a.wAgentCodeIn) AS t FOR XML PATH('')
 			) AS  wTel,
-			(SELECT  IIF(ISNULL(t.wSunBinding,'N') = '','N',ISNULL(t.wSunBinding,'N'))  + ',' 
+			(SELECT  t.wSunBinding  + ',' 
 				FROM 
 					(SELECT e.wSunBinding FROM #sUsrSMSTel e WHERE e.wAgentCodeIn = a.wAgentCodeIn) AS t FOR XML PATH('')
-			) AS  wSunBinding
+			) AS  wSunBinding,
+			(SELECT  t.wStatus  + ',' 
+				FROM 
+					(SELECT e.wStatus FROM #sUsrSMSTel e WHERE e.wAgentCodeIn = a.wAgentCodeIn) AS t FOR XML PATH('')
+			) AS  wTelStatus
 		FROM #sAgentList a
 		GROUP BY a.wAgentCodeIn
 	),cteAgentAccountTypeList AS(
@@ -406,7 +419,7 @@ BEGIN
 	--)
 	SELECT a.wAgentCodeIn, a.wType, a.wAgentCode_Old, a.wAgentCode,
 	       a.wCName, a.wEName, a.wSex, a.wAccountType AS wAccountType, a.wNationality,
-		   a.wBirthDate, a.wIDNo, a.wIDType,ISNULL(ust.wTel, '') AS wTel, ISNULL(ust.wDialCode, '') AS wDialCode,ISNULL(ust.wSunBinding, '') AS wSunBinding, a.wWrittenLang, --a.wTel
+		   a.wBirthDate, a.wIDNo, a.wIDType,ISNULL(ust.wTel, '') AS wTel, ISNULL(ust.wDialCode, '') AS wDialCode,ISNULL(ust.wSunBinding, '') AS wSunBinding,ISNULL(ust.wTelStatus, '') AS wTelStatus, a.wWrittenLang, --a.wTel
 		   a.wStatus, a.wMemberCardNo, a.wCompNo, a.wCompCName, a.wLocation, a.wAccountType AS wAgentTiers,
 		   CASE WHEN  charindex('-',p.wTitle) = 0 THEN p.wTitle ELSE left(p.wTitle,charindex('-',p.wTitle)-1) end as wAccountTypeName,
 		   CASE WHEN  charindex('-',p.wTitle) = 0 THEN NULL ELSE right(p.wTitle, len(p.wTitle)-charindex('-',p.wTitle)) end as wAccountSubTypeName,

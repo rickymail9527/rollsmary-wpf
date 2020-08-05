@@ -5,10 +5,44 @@ namespace RollsMary.Share.Models.SMS {
     public class SMSAgentUpdateModel {
         public string wAgentCodeIn { get; set; }
         public string wAgentCode { get; set; }
-        public string wAgentCName { get; set; }
-        public string wAgentEName { get; set; }
-        public string wAgentAuthCName { get; set; }
-        public string wAgentAuthEName { get; set; }
+
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set { __wAgentCName = value; }
+        }
+
+        private string __wAgentEName;
+        public string wAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentEName);
+            }
+            set {
+                __wAgentEName = value;
+            }
+        }
+
+        private string __wAgentAuthCName;
+        public string wAgentAuthCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentAuthCName);
+            }
+            set {
+                __wAgentAuthCName = value;
+            }
+        }
+
+        private string __wAgentAuthEName;
+        public string wAgentAuthEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentAuthEName);
+            }
+            set {
+                __wAgentAuthEName = value;
+            }
+        }
         public string wType { get; set; }
         public string wChangedContent { get; set; }
         public string wCageCName { get; set; }
@@ -31,7 +65,16 @@ namespace RollsMary.Share.Models.SMS {
         public string wProvince { get; set; }
         public string wCity { get; set; }
         public string wCounty { get; set; }
-        public string wNickName { get; set; }
+
+        private string _wNickName="";
+        public string wNickName {
+            get {
+                return Utils.GetSMSMaskClientName(_wNickName);
+            }
+            set {
+                _wNickName = value;
+            }
+        }
         public string wAgentPhoto { get; set; }
         public string wMDBossPhoto { get; set; }
         public string wEmail { get; set; }

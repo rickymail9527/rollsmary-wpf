@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetCreditControlAgentContactHistory]
 (
-    --EXEC spq.GetCreditControlAgentContactHistory 0, '1000010182','N', 1, 20
+    --EXEC spq.GetCreditControlAgentContactHistory 0, '1000010180','N', 1, 20
 	@pRowID					BIGINT,
 	@pAgentCodeIn			VARCHAR(14), -- necessary
 	@pIncludeSubsidiary		CHAR(1) = 'N',
@@ -208,6 +208,7 @@ BEGIN
 		SELECT AgentCodeIn, 
 			   MAX(NoticeDate) AS LastNoticeDate 
 		FROM dbo.CreditControlNotice ccn
+		WHERE ccn.RecType = 'CREDITCONTROL'
 		GROUP BY ccn.AgentCodeIn
 	)
 	,cteCreditControlContact AS (

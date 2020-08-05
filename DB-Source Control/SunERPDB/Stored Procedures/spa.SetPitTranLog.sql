@@ -53,7 +53,7 @@ BEGIN
 		--15  SMS備註 SMSRemark
 
 		-- added on 18/02/2020
-		new list as of 17/02/2020
+		new list as of 29/06/2020
 		1 更改座位 ChangeSeatType 
 		2 確認更改座位 ChangeSeatType 
 		3 拒絕/取消更改座位 ChangeSeatType 
@@ -70,6 +70,7 @@ BEGIN
 		14 備註 Remark
 		15 SMS備註 SMSRemark
 		16 客人名稱 CustNickName
+		17 實名客人出生日期 CustBirthDate
 	*/
 
 	--SELECT * FROM @sReturnRowID
@@ -87,7 +88,7 @@ BEGIN
 		LeaveRemark nvarchar(400), CurrCode VARCHAR(3), WinLoss NUMERIC(18,4), RollingAmt NUMERIC(18,4), TableAmt NUMERIC(18,4),
 		TmpTableAmt NUMERIC(18,4),TableUpAmt NUMERIC(18,4), AuthName NVARCHAR(50),CustName NVARCHAR(50), FromFollowBy BIGINT, ToFollowBy BIGINT, 
 		 OperateType VARCHAR(5), Remark NVARCHAR(500), SMSRemark NVARCHAR(500), FollowBy BIGINT,UpdBy BIGINT, UpdDT DATETIME2, StartDT DATETIME2,
-		EndDT DATETIME2, PitStatus CHAR(1), CustNickName  NVARCHAR(50) , CapitalAmt NUMERIC(18,4), ChangeSeatType CHAR(1)
+		EndDT DATETIME2, PitStatus CHAR(1), CustNickName  NVARCHAR(50) , CapitalAmt NUMERIC(18,4), ChangeSeatType CHAR(1) , CustBirthDate DATE, CustType VARCHAR(10)
 	);
 
 	INSERT INTO @vDataSet_PitTranLog
@@ -129,7 +130,9 @@ BEGIN
 		PitStatus,
 		CustNickName,
 		CapitalAmt, -- added on 18/02/2020
-		ChangeSeatType -- added on 18/02/2020
+		ChangeSeatType, -- added on 18/02/2020
+		CustBirthDate, -- added on 29/06/2020
+		CustType -- added on 29/06/2020
 	)
 	SELECT RowID = T.tmp.value('@RowID', 'BIGINT'),
 		   PitTranRID = T.tmp.value('@PitTranRID', 'BIGINT'),
@@ -168,7 +171,9 @@ BEGIN
 		   PitStatus = T.tmp.value('@PitStatus', 'CHAR(1)'),
 		   CustNickName = T.tmp.value('@CustNickName', 'NVARCHAR(50)'),
 		   CapitalAmt = T.tmp.value('@CapitalAmt', 'NUMERIC(18, 4)'), -- added on 18/02/2020
-		   ChangeSeatType = T.tmp.value('@ChangeSeatType', 'CHAR(1)') -- added on 18/02/2020
+		   ChangeSeatType = T.tmp.value('@ChangeSeatType', 'CHAR(1)'), -- added on 18/02/2020
+		   CustBirthDate = T.tmp.value('@CustBirthDate', 'DATE'), -- added on 29/06/2020
+		   CustType  = T.tmp.value('@CustType','VARCHAR(10)') -- added on 29/06/2020
 	FROM @pXML.nodes('/DataSet/Record') T(tmp)
 	WHERE T.tmp.value('@RowID', 'BIGINT') IS NOT NULL;
 
@@ -255,7 +260,10 @@ BEGIN
 				PitStatus,
 				CustNickName,
 				CapitalAmt, -- added on 18/02/2020
-				ChangeSeatType -- added on 18/02/2020
+				ChangeSeatType, -- added on 18/02/2020
+				CustBirthDate,-- added on 29/06/2020
+				CustType -- added on 29/06/2020
+
 			)
 			SELECT RowID,
                    PitTranRID,
@@ -294,7 +302,9 @@ BEGIN
 				   PitStatus,
 				   CustNickName,
 				   CapitalAmt, -- added on 18/02/2020
-				   ChangeSeatType  -- added on 18/02/2020
+				   ChangeSeatType,  -- added on 18/02/2020
+				   CustBirthDate, -- added on 29/06/2020
+				   CustType -- added on 29/06/2020
 				   FROM @vDataSet_PitTranLog
 			
 	    END
@@ -337,7 +347,9 @@ BEGIN
 				   ptl.PitStatus = tmp.PitStatus,
 				   CustNickName = tmp.CustNickName,
 				   CapitalAmt = tmp.CapitalAmt, -- added on 18/02/2020
-				   ChangeSeatType = tmp.ChangeSeatType -- added on 18/02/2020
+				   ChangeSeatType = tmp.ChangeSeatType,-- added on 18/02/2020
+				   CustBirthDate = tmp.CustBirthDate, -- added on 29/06/2020
+				   CustType = tmp.CustType -- added on 29/06/2020
 				    FROM dbo.PitTranLog AS ptl
 					INNER JOIN @vDataSet_PitTranLog AS tmp ON ptl.RowId = tmp.RowID
 		

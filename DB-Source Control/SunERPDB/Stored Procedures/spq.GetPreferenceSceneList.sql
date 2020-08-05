@@ -34,10 +34,12 @@ AS
     
 
 		;WITH cteSceneSettingNum AS (
-			SELECT ps.RowID AS PreferenceSceneRID,COUNT(1) AS PreferenceSettingNum 
-			FROM dbo.PreferenceScene ps
-			INNER JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSceneRID=ps.RowID AND psd.RecStatus='A' AND ps.RecStatus='A'
-			GROUP BY ps.RowID
+			SELECT pse.RowID AS PreferenceSceneRID,COUNT(1) AS PreferenceSettingNum 
+			FROM dbo.PreferenceScene pse
+			INNER JOIN dbo.PreferenceSceneDtl psd ON psd.PreferenceSceneRID=pse.RowID AND psd.RecStatus='A'
+			INNER JOIN dbo.PreferenceSetting ps ON ps.RowID=psd.PreferenceSettingRID AND ps.RecStatus='A'
+			WHERE pse.RecStatus='A'
+			GROUP BY pse.RowID
 		)		
 		SELECT 
 		      ps.RowID PreferenceSceneRID,

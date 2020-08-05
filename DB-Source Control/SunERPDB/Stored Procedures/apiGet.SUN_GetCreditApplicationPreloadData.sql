@@ -81,7 +81,7 @@ SET NOCOUNT ON
 	                                        @pPageSize = 2147483647                    -- int
 	
 	SELECT
-		SUM(
+		ISNULL(SUM(
 		CASE @pSubRecType
 			WHEN 'CREDIT_LONG_APP'
 			THEN
@@ -96,7 +96,7 @@ SET NOCOUNT ON
 				END
 			ELSE
 				wCreditCapitalPresetAmt
-		END)
+		END), 0)
 		AS CreditAmt
 	FROM 
 		@sAgentCreditResult

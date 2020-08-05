@@ -87,35 +87,36 @@ namespace RollsMary.Data.Infos.Report {
 
                     foreach (var item in _allLst) {
                         // Settle
-                        _ws.Cells["A" + _startRowNum].Value = item.AgentCodeDisplay;
-                        _ws.Cells["B" + _startRowNum].Value = item.AgentCName;
-                        _ws.Cells["C" + _startRowNum].Value = item.PitAuthType;
-                        _ws.Cells["D" + _startRowNum].Value = item.AgentType;
-                        _ws.Cells["E" + _startRowNum].Value = item.TableCName;
-                        _ws.Cells["F" + _startRowNum].Value = item.SeatType;
-                        _ws.Cells["G" + _startRowNum].Value = item.SeatID;
-                        _ws.Cells["H" + _startRowNum].Value = item.SeatStatus;
-                        _ws.Cells["I" + _startRowNum].Value = item.CapitalRemark;
-                        _ws.Cells["J" + _startRowNum].Value = item.LeaveRemark;
-                        _ws.Cells["K" + _startRowNum].Value = item.CurrCode;
-                        _ws.Cells["L" + _startRowNum].Value = item.WinLoss;
-                        _ws.Cells["M" + _startRowNum].Value = item.RollingAmt;
-                        _ws.Cells["N" + _startRowNum].Value = item.TableAmt;
-                        _ws.Cells["O" + _startRowNum].Value = item.TmpTableAmt;
-                        _ws.Cells["P" + _startRowNum].Value = item.TableUpAmt;
-                        _ws.Cells["Q" + _startRowNum].Value = item.AuthName;
-                        _ws.Cells["R" + _startRowNum].Value = item.CustName;
-                        _ws.Cells["S" + _startRowNum].Value = item.HandOverRemark;
-                        _ws.Cells["T" + _startRowNum].Value = item.StartDT;
-                        _ws.Cells["U" + _startRowNum].Value = item.EndDT;
-
-                        _ws.Cells["V" + _startRowNum].Value = item.Step.ToString();
-                        _ws.Cells["W" + _startRowNum].Value = item.OperationTypeDisplay;
-                        _ws.Cells["X" + _startRowNum].Value = item.TableFollowUsrId;
-                        _ws.Cells["Y" + _startRowNum].Value = item.TableFollowStaff;
-                        _ws.Cells["Z" + _startRowNum].Value = item.UdByCName;
-                        _ws.Cells["AA" + _startRowNum].Value = item.UpdDT;
-
+                        _ws.Cells["A" + _startRowNum].Value = item.OperationTypeDisplay;
+                        _ws.Cells["B" + _startRowNum].Value = item.AgentCodeDisplay;
+                        _ws.Cells["C" + _startRowNum].Value = item.AgentCName;                       
+                        _ws.Cells["D" + _startRowNum].Value = item.AuthName;
+                        _ws.Cells["E" + _startRowNum].Value = item.IsNextShiftCheckIn;
+                        _ws.Cells["F" + _startRowNum].Value = (item.PitStaus == "A" ? Lang.txtOnSite : (item.PitStaus == "T" ? Lang.txtOutSite : ""));
+                        _ws.Cells["G" + _startRowNum].Value = (item.RollTranStatus == 'O' ? Lang.txtOnSite : (item.RollTranStatus == 'C' ? Lang.txtOutSite : ""));                   
+                        _ws.Cells["H" + _startRowNum].Value = item.TableCName;
+                        _ws.Cells["I" + _startRowNum].Value = item.CustName;
+                        _ws.Cells["J" + _startRowNum].Value = item.CustRemark;
+                        _ws.Cells["K" + _startRowNum].Value = (item.StartDT == null) ? "" : item.StartDT.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["L" + _startRowNum].Value = new Share.Helper.Converters.OptionConverter().Convert(item.PlayType, null, Share.Global.OptionLst.PlayTypeLst.Options, null);
+                        _ws.Cells["M" + _startRowNum].Value = item.CurrCode;
+                        _ws.Cells["N" + _startRowNum].Value = item.CapitalRemark;
+                        _ws.Cells["O" + _startRowNum].Value = item.LastTableAmt;
+                        _ws.Cells["P" + _startRowNum].Value = (item.EndDT == null) ? "" : item.EndDT.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["Q" + _startRowNum].Value = item.LeaveRemark;
+                        _ws.Cells["R" + _startRowNum].Value = item.RollingAmt;
+                        //_ws.Cells["S" + _startRowNum].Value = item.MemberCodeID;
+                        _ws.Cells["S" + _startRowNum].Value = item.AgentTranType;
+                        _ws.Cells["T" + _startRowNum].Value = item.WinLoss;
+                        _ws.Cells["U" + _startRowNum].Value = item.SMSRemark;
+                        _ws.Cells["V" + _startRowNum].Value = item.Remark;
+                        _ws.Cells["W" + _startRowNum].Value = item.RefNoBPlay;
+                        _ws.Cells["X" + _startRowNum].Value = item.RefNoOperate;
+                        _ws.Cells["Y" + _startRowNum].Value = item.TableUpAmt;
+                        _ws.Cells["Z" + _startRowNum].Value = item.CustomerPreference;
+                        _ws.Cells["AA" + _startRowNum].Value = item.SunFacePhoto;
+                        _ws.Cells["AB" + _startRowNum].Value = item.IsEnableContact;
+                        _ws.Cells["AC" + _startRowNum].Value = item.UdByCName;
                         _startRowNum++;
 
 

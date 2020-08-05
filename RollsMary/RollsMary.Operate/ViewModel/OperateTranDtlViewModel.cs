@@ -1697,6 +1697,16 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        private bool _IsBusyCtrlOperateTranTirp;
+        public bool IsBusyCtrlOperateTranTirp {
+            get {
+                return _IsBusyCtrlOperateTranTirp;
+            }
+            set {
+                Set(() => IsBusyCtrlOperateTranTirp, ref _IsBusyCtrlOperateTranTirp, value);
+            }
+        }
+
         private string _InputBindRefNo;
         public string InputBindRefNo {
             get {
@@ -1958,29 +1968,34 @@ namespace RollsMary.Operate.ViewModel {
         }
 
         private async void LoadOperateTranTirp(string pRefNo, string pOperateRefNo, long? pCustomerRID, string pCustCurrCode) {
-            var rt = new GetOperateTranTripLstRt() { pRefNo = pRefNo, pOperateRefNo = pOperateRefNo, pCustomerRID = pCustomerRID, pCustCurrCode = pCustCurrCode };
-            var rp = await __repositoryDb.GetOperateTranTirpLst(rt);
-            if (rp.msg != "OK") {
-                ShowMessage(DialogType.Error, rp.msg);
-                return;
-            } else {
-                OperateTranTirpLst = new ObservableCollection<GetOperateTranTripLstResult>(rp.wLst);
-                if (string.IsNullOrWhiteSpace(pOperateRefNo)) {
-                    OperateTranTirpLst_Org = new ObservableCollection<GetOperateTranTripLstResult>(rp.wLst); ;
+            try {
+                IsBusyCtrlOperateTranTirp = true;
+                var rt = new GetOperateTranTripLstRt() { pRefNo = pRefNo, pOperateRefNo = pOperateRefNo, pCustomerRID = pCustomerRID, pCustCurrCode = pCustCurrCode };
+                var rp = await __repositoryDb.GetOperateTranTirpLst(rt);
+                if (rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, rp.msg);
+                    return;
                 } else {
-                    BindingRefNo = InputBindRefNo.ToUpper();
-                    InputBindRefNo = "";
+                    OperateTranTirpLst = new ObservableCollection<GetOperateTranTripLstResult>(rp.wLst);
+                    if (string.IsNullOrWhiteSpace(pOperateRefNo)) {
+                        OperateTranTirpLst_Org = new ObservableCollection<GetOperateTranTripLstResult>(rp.wLst); ;
+                    } else {
+                        BindingRefNo = InputBindRefNo.ToUpper();
+                        InputBindRefNo = "";
+                    }
                 }
-            }
-            if (OperateTranDtl.wStatusOperate == "11") {
-                IsEnabledBindRefNo = false;
-                IsEnabledCleanBindRefNo = false;
-            } else if (OperateTranTirpLst == null || OperateTranTirpLst.Count() == 0) {
-                IsEnabledBindRefNo = true;
-                IsEnabledCleanBindRefNo = false;
-            } else {
-                IsEnabledBindRefNo = false;
-                IsEnabledCleanBindRefNo = true;
+                if (OperateTranDtl.wStatusOperate == "11") {
+                    IsEnabledBindRefNo = false;
+                    IsEnabledCleanBindRefNo = false;
+                } else if (OperateTranTirpLst == null || OperateTranTirpLst.Count() == 0) {
+                    IsEnabledBindRefNo = true;
+                    IsEnabledCleanBindRefNo = false;
+                } else {
+                    IsEnabledBindRefNo = false;
+                    IsEnabledCleanBindRefNo = true;
+                }
+            } finally {
+                IsBusyCtrlOperateTranTirp = false;
             }
         }
 
@@ -2537,8 +2552,8 @@ namespace RollsMary.Operate.ViewModel {
                 } else {
                     if (_rp.wRecordCount > 0) {
                         OperateTableHisLst = new ObservableCollection<GetOperateTableHisListResult>(_rp.wLst);
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    } else {                        
+                        //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 }
             } finally {
@@ -3260,7 +3275,7 @@ namespace RollsMary.Operate.ViewModel {
                 if (!string.IsNullOrWhiteSpace(OperateTranDtl.wRefNo)) {
                     LoadOperateTranTirp(OperateTranDtl.wRefNo, InputBindRefNo, null, "");
                 } else {
-                    if (UcCustomerVM.wCustomerRID != null && UcCustomerVM.wCustomerRID > 0 && !string.IsNullOrWhiteSpace(OperateTranDtl.wCustCurrCode)) {
+                    if (!string.IsNullOrWhiteSpace(OperateTranDtl.wCustCurrCode)) {
                         LoadOperateTranTirp("", InputBindRefNo, UcCustomerVM.wCustomerRID, OperateTranDtl.wCustCurrCode);
                     } else {
                         ShowMessage(DialogType.Caution, Lang.msgImputCustAndCurr);
@@ -3946,7 +3961,7 @@ namespace RollsMary.Operate.ViewModel {
 
 
                     }
-                    OnCleanBindOperateRefNoCommand();
+                    //OnCleanBindOperateRefNoCommand();
                     break;
                 default:
                     break;

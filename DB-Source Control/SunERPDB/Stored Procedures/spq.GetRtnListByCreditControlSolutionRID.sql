@@ -10,6 +10,7 @@ CREATE PROCEDURE [spq].[GetRtnListByCreditControlSolutionRID]
 	Remarks: 
 	********
 	信貸聯絡紀錄更新  -- 方案回數紀錄
+	OP#38842 修改欠M標籤回款計算方式 (拎走贏錢還M)
 	Example Execution:
 	******************
 	EXEC [spq].[GetRtnListByCreditControlSolutionRID] 95000000010256
@@ -52,11 +53,7 @@ BEGIN
 	(   
 		'C', -- ReturnType - varchar(10)
 	    N'現碼還M' -- Title - nvarchar(10)
-	),
-	(   
-		'W', -- ReturnType - varchar(10)
-	    N'贏錢還M' -- Title - nvarchar(10)
-	),
+	),	
 	(   
 		'S', -- ReturnType - varchar(10)
 	    N'佣金回M' -- Title - nvarchar(10)
@@ -86,7 +83,7 @@ BEGIN
 			ccsri.SolutionRID = @sSolutionRID
 			AND eit.wIOUType <> 'CH'
 			AND RIGHT(eit.wTranType, 1) = 'R'	
-			AND eit.wReturnType IN ('C', 'W', 'S', 'T')
+			AND eit.wReturnType IN ('C', 'S', 'T')
 			AND eit.wDate BETWEEN ccs.StartDate AND ccs.SolutionExpDate
 	),
 	cteSpecialIOUTran AS (
@@ -109,7 +106,7 @@ BEGIN
 			ccsri.SolutionRID = @sSolutionRID
 			AND esit.wIOUType <> 'CH'
 			AND RIGHT(esit.wTranType, 1) = 'R'	
-			AND esit.wReturnType IN ('C', 'W', 'S', 'T')
+			AND esit.wReturnType IN ('C', 'S', 'T')
 			AND esit.wDate BETWEEN ccs.StartDate AND ccs.SolutionExpDate
 	)	
 	SELECT 

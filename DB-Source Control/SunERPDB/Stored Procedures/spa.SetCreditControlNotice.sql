@@ -79,6 +79,7 @@ BEGIN
 		SupervisorSuggestion NVARCHAR(1000),
 		SupervisorStatus CHAR(1),
 		PresidentSuggestion NVARCHAR(1000),
+		RecType	varchar(15),
         RecordState CHAR(1)
     );
 
@@ -142,6 +143,7 @@ BEGIN
 		SupervisorSuggestion,
 		SupervisorStatus,
 		PresidentSuggestion,
+		RecType,
         RecordState
     )
     SELECT RowID,
@@ -162,6 +164,7 @@ BEGIN
 		   SupervisorSuggestion,
 		   SupervisorStatus,
 		   PresidentSuggestion,
+		   RecType,
            RecordState
     FROM
         OPENJSON(@pJson)
@@ -185,6 +188,7 @@ BEGIN
 			SupervisorSuggestion	NVARCHAR(1000) '$.SupervisorSuggestion',
 			SupervisorStatus		CHAR(1) '$.SupervisorStatus',
 			PresidentSuggestion		NVARCHAR(1000) '$.PresidentSuggestion',
+			RecType					VARCHAR(15) '$.RecType',
             RecordState				CHAR(1) '$.RecordState'
         );
 	SELECT @sTotalRequestedRecords = COUNT(1) FROM @vDataSet_SetCreditControlNotice
@@ -243,7 +247,8 @@ BEGIN
 				    ApproverSuggestion,
 				    SupervisorSuggestion,
 				    SupervisorStatus,
-				    PresidentSuggestion
+				    PresidentSuggestion,
+					RecType
                 )
                 SELECT @sRowID,
                        CompNo,
@@ -262,7 +267,8 @@ BEGIN
 					   ApproverSuggestion,
 					   SupervisorSuggestion,
 					   SupervisorStatus,
-					   PresidentSuggestion
+					   PresidentSuggestion,
+					   RecType
                 FROM @vDataSet_SetCreditControlNotice
                 WHERE wRowNum = @sLoopStart;
 
@@ -298,7 +304,8 @@ BEGIN
 					ApproverSuggestion = tmp.ApproverSuggestion,
 					SupervisorSuggestion = tmp.SupervisorSuggestion,
 					SupervisorStatus = tmp.SupervisorStatus,
-					PresidentSuggestion = tmp.PresidentSuggestion
+					PresidentSuggestion = tmp.PresidentSuggestion,
+					ccn.RecType = tmp.RecType
                 FROM dbo.CreditControlNotice ccn
                     INNER JOIN @vDataSet_SetCreditControlNotice tmp
                         ON tmp.wRowNum = @sLoopStart
@@ -455,10 +462,11 @@ BEGIN
 				--		'"affectedUsers":', CONCAT('[', STUFF((SELECT CONCAT(',', '{', '"adAccount":"', wADAccount , '","function":"', 'EXAMINE', '","value":', CONVERT(VARCHAR, @sPendingCnt), '}') FROM #sApprover FOR XML PATH('')), 1, 1, N''), ']'), 
 				--	'}'
 				--);
+				
 				SELECT  @sPostData = CONCAT(
 					'{', 
 						'"token":"4f022cc8c8b0cb221f4082b7cb2d750a",',
-						'"timestamp":"', FORMAT(DATEADD(HOUR, DATEDIFF(HOUR, GETDATE(), GETUTCDATE()), @pTimeStamp), 'yyyy-MM-dd HH:mm:ss.fffffff'), '",', -- utc
+						'"timestamp":"', FORMAT(DATEADD(HOUR, DATEDIFF(HOUR, GETDATE(), GETUTCDATE()), @pTimeStamp), 'yyyy-MM-dd HH:mm:ss.fffffff'), '",', -- utc --#39044  Sunepopele 角標推送的timestamp 統一改成UTC+0
 						'"affectedUsers":', CONCAT('[', STUFF((SELECT CONCAT(',', '{', '"adAccount":"', wADAccount , '","function":"', 'EXAMINE', '","value":', CONVERT(VARCHAR, PendingCnt), '}') FROM #sApprover FOR XML PATH('')), 1, 1, N''), ']'), 
 					'}'
 				);

@@ -63,7 +63,7 @@ BEGIN
 		SELECT
 			ae.wAgentCodeIn, ae.wOutsideCreditRemark, ae.wIntroducerCredit, ae.wStopM, ae.wStopMRecoverCount, ae.wStopSettleTran, ae.wCreditBlackList, ae.wLastSettleDt, ae.wLastOverdueSettleDt, ae.wExpCreditAmt, ae.wStopExp, ae.wExpAutoPay, ae.wMarketLevelType, ae.wAccAppFormData, ae.wAccAppFormSignRID, ae.wSmallAmount, ae.wRollSMSUnderAgent, ae.wDownloadSunCityApp, ae.wSubscribeSunCity, ae.wIntroSunChat, ae.wDoNotDistrubList, ae.wCardValidFrom, ae.wFirstChoiceMessage, ae.wMembershipClubRemark, ae.wInternalUse, ae.wPlaceOfIssue, ae.wBindingSunAppTel, ae.wUpdBy, ae.wUpdDt, ae.wIsSupremacy, ae.wStoreOutPeriodLimit, ae.wStoreOutPeriodLimitAmt, ae.wStoreOutOneTimeLimit, ae.wStoreOutOneTimeLimitAmt, ae.wIsManualAgentType, ae.wIsPatron, ae.wIsMDCount, ae.wMDAdjust, 
 			wIsNewsSubscripted = tmp.wIsNewsSubscripted, wIsIntroSunChat = tmp.wIsIntroSunChat, wIsOnDontDisturbList = tmp.wIsOnDontDisturbList, 
-			ae.wAgentTypeRemark, ae.wExtGrpProfitRate, ae.wIsExtGrp, ae.wLabelCashSecretPlay, ae.wLabelCreditSecretPlay, ae.wLabelIsFreeMargin, ae.wIsFamous , ae.wSunAppTransferLimit, ae.wIsSpecApprovedCredit , ae.wPlaceOfIssue, ae.wProvinceCode, ae.wCityCode, ae.wCountyCode, ae.wStreetCode, ae.wIsCompRelate, ae.wAgentCodeIn_CompRelate
+			ae.wAgentTypeRemark, ae.wExtGrpProfitRate, ae.wIsExtGrp, ae.wLabelCashSecretPlay, ae.wLabelCreditSecretPlay, ae.wLabelIsFreeMargin, ae.wIsFamous , ae.wSunAppTransferLimit, ae.wIsSpecApprovedCredit , ae.wPlaceOfIssue, ae.wProvinceCode, ae.wCityCode, ae.wCountyCode, ae.wStreetCode, ae.wIsCompRelate, ae.wAgentCodeIn_CompRelate, ae.wIsAgentNameChanged
 		FROM
 			dbo.mAgentExt ae
 		INNER JOIN

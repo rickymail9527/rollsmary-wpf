@@ -1,42 +1,4 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="Report_SUNERPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Function Name="spq.GetRptPitFollower" Method="GetRptPitFollower">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pStartDT" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pEndDT" Type="System.DateTime" DbType="DateTime2" />
-    <ElementType Name="GetRptPitFollowerResult">
-      <Column Name="PitTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="Step" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="UdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="OperationType" Type="System.String" DbType="VarChar(400)" CanBeNull="true" />
-      <Column Name="OperationTypeDisplay" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
-      <Column Name="PitAuthType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="AgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="TableCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="SeatType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="SeatID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="SeatStatus" Type="System.String" DbType="Char(10)" CanBeNull="true" />
-      <Column Name="CapitalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="LeaveRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="WinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollingAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TableAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TmpTableAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TableUpAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="CustName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AuthName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="HandOverRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="OperateType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="TableFollowUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="TableFollowStaff" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="StartDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="EndDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptMembership" Method="GetRptMembership">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pMembershipCard" Type="System.String" DbType="VarChar(1)" />
@@ -224,6 +186,56 @@
       <Column Name="CancelReason" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
       <Column Name="SyncDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptPitFollower" Method="GetRptPitFollower">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pStartDT" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDT" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="GetRptPitFollowerResult">
+      <Column Name="PitTranRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Step" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AuthName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="IsNextShiftCheckIn" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="PitStaus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="RollTranStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="OperationType" Type="System.String" DbType="VarChar(400)" CanBeNull="true" />
+      <Column Name="OperationTypeDisplay" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="TableCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CustName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CustRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="StartDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="PlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="CurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="CapitalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="LastTableAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="EndDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="LeaveRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="RollingAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="MemberCodeID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AgentTranType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="WinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="SMSRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="RefNoBPlay" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="RefNoOperate" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="TableAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="TableUpAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="CustomerPreference" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="SunFacePhoto" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="IsEnableContact" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="HandOverRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="OperateType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="TableFollowUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="TableFollowStaff" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="UdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CustBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CustType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="CustTypeDisplay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

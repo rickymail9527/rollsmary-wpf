@@ -11,7 +11,7 @@ AS
 BEGIN
 SET NOCOUNT ON
 	SELECT
-		CAST((SUM(wCapitalAmt) / 5000000) AS INT) AS TotalCurrentShares
+		ISNULL(CAST((SUM(wCapitalAmt) / 5000000) AS INT), 0) AS TotalCurrentShares
 	FROM 
 		[RollsMary].[dbo].[mAgentBal]
 	WHERE

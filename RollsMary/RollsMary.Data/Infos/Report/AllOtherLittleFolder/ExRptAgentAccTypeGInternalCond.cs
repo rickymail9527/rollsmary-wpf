@@ -1,11 +1,12 @@
-﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.SUNERP.ReportContext;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
+using System.Linq;
+using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.SUNERP.ReportContext;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Data.Infos.Report {
     /// <summary>
@@ -40,7 +41,13 @@ namespace RollsMary.Data.Infos.Report {
                 var rptInfo = new ReportInfo();
                 List<GetRptAgentAccTypeGInternalCondResult> _allLst = rptInfo.GetRptAgentAccTypeGInternalCond(pAgentCodeIn, pSpecialAccountType, pToYear, pToMth);
 
+                string isMask = rptInfo.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+                //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+
+
                 Dictionary<string, string> dicLogTransferType = new Dictionary<string, string>();
+
 
 
                 __excel = ExcelFile.Load(_templatePath);
@@ -58,7 +65,7 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (var item in _allLst) {
                         _tempWS.Cells["A" + _rowNumStr].Value = item.AgentCodeIn; //戶口ID
                         _tempWS.Cells["B" + _rowNumStr].Value = item.AgentCode_Old;//戶口編號
-                        _tempWS.Cells["C" + _rowNumStr].Value = item.AgentCName;//戶口名稱
+                        _tempWS.Cells["C" + _rowNumStr].Value = isMask == "Y" ? "***" : item.AgentCName;//戶口名稱
                         _tempWS.Cells["D" + _rowNumStr].Value = item.AccountTypeName;//(現時)會籍身份
                         _tempWS.Cells["E" + _rowNumStr].Value = item.SpecialAccountTypeName;//(特批)會籍身份
                         _tempWS.Cells["F" + _rowNumStr].Value = item.ConditionStr;//條件

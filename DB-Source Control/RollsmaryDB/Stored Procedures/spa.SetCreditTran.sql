@@ -77,7 +77,8 @@ BEGIN
 	                wCreditForeign_TypeDiff varchar(2),wIOUContractNo nvarchar(50),wAuthBy bigint,wLocationGrp varchar(15),wCurrCode varchar(3),
 	                wExpiryDateTime datetime2(7),wForeignCapitalAmt numeric(18, 4),wForeignCapitalAmtDiff numeric(18, 4),wFxRate numeric(12, 6),wShareDate DATE, wCreditExpiryDate DATE,
 					wPresetRID BIGINT, wPresetEndRID BIGINT, wExtGrpCreditAmt numeric(18, 4),wExtGrpCreditAmtDiff NUMERIC(18, 4), wCentralCreditUpdBy BIGINT, wCentralCreditUpdDt datetime2(7), wCreditPresetAmt NUMERIC(18,4),
-					wPokerCreditAmt numeric(18, 4), wPokerCreditAmtDiff numeric(18, 4), wIsSyncAgentProfileConditionSet VARCHAR(1) --wIsSyncAgentProfileConditionSet因為eCreditTran存在多種貨幣的原因，當是不停M的時候會出現來回同步的問題，所以加這個字段
+					wPokerCreditAmt numeric(18, 4), wPokerCreditAmtDiff numeric(18, 4), wPokerPropsCreditAmt numeric(18, 4),wPokerProsCreditAmtDiff numeric(18, 4),wPokerPropsUnlimit CHAR(1),
+					wIsSyncAgentProfileConditionSet VARCHAR(1) --wIsSyncAgentProfileConditionSet因為eCreditTran存在多種貨幣的原因，當是不停M的時候會出現來回同步的問題，所以加這個字段
 	)
 
 	-- better don't put everything within try, for example
@@ -149,7 +150,6 @@ BEGIN
 					DEALLOCATE cur2
 
 				END	     
-
 				-- MAIN Logic here, example here is inserting dataset to eCreditTran
 				INSERT INTO 
 					[dbo].[eCreditTran](RowID,wCompNo,wCageCodeIn,wCurDateTime,wAgentCodeIn,
@@ -161,7 +161,7 @@ BEGIN
 						wCashLoanAmtDiff,wCreditAmtYellowDiff,wCreditAmtForeignDiff,wURemarkDiff,wCreditYellow_TypeDiff,
 						wCreditForeign_TypeDiff,wIOUContractNo,wAuthBy,wLocationGrp,wCurrCode,
 						wExpiryDateTime,wForeignCapitalAmt,wForeignCapitalAmtDiff,wFxRate,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff, wCentralCreditUpdBy, wCentralCreditUpdDt, wCreditPresetAmt,
-						wPokerCreditAmt, wPokerCreditAmtDiff)
+						wPokerCreditAmt, wPokerCreditAmtDiff,wPokerPropsCreditAmt,wPokerProsCreditAmtDiff,wPokerPropsUnlimit)
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('eCreditTran','','N','N','N','') to get below string
 					RowID,wCompNo,wCageCodeIn,wCurDateTime,wAgentCodeIn,
@@ -173,7 +173,8 @@ BEGIN
 						wCashLoanAmtDiff,wCreditAmtYellowDiff,wCreditAmtForeignDiff,wURemarkDiff,wCreditYellow_TypeDiff,
 						wCreditForeign_TypeDiff,wIOUContractNo,wAuthBy,wLocationGrp,wCurrCode,
 						wExpiryDateTime,wForeignCapitalAmt,wForeignCapitalAmtDiff,wFxRate,wShareDate,wCreditExpiryDate,ISNULL(wExtGrpCreditAmt, 0), ISNULL(wExtGrpCreditAmtDiff, 0),
-						wCentralCreditUpdBy, wCentralCreditUpdDt, ISNULL(wCreditPresetAmt, 0),ISNULL(wPokerCreditAmt,0),ISNULL(wPokerCreditAmtDiff,0)
+						wCentralCreditUpdBy, wCentralCreditUpdDt, ISNULL(wCreditPresetAmt, 0),ISNULL(wPokerCreditAmt,0),ISNULL(wPokerCreditAmtDiff,0),
+						ISNULL(wPokerPropsCreditAmt,0),ISNULL(wPokerProsCreditAmtDiff,0),wPokerPropsUnlimit
 				FROM
 					#sDataSet_SetCreditTran
 				WHERE wRowNum = @cRowNum;
@@ -271,7 +272,8 @@ BEGIN
 						wIOUContractNo = tmp.wIOUContractNo,wAuthBy = tmp.wAuthBy,wLocationGrp = tmp.wLocationGrp,wCurrCode = tmp.wCurrCode,wExpiryDateTime = tmp.wExpiryDateTime,
 						wForeignCapitalAmt = tmp.wForeignCapitalAmt,wForeignCapitalAmtDiff = tmp.wForeignCapitalAmtDiff,wFxRate = tmp.wFxRate,wShareDate = tmp.wShareDate, wCreditExpiryDate = tmp.wCreditExpiryDate,
 						wExtGrpCreditAmt = ISNULL(tmp.wExtGrpCreditAmt, wExtGrpCreditAmt), wExtGrpCreditAmtDiff = ISNULL(tmp.wExtGrpCreditAmtDiff, wExtGrpCreditAmtDiff), ct.wCentralCreditUpdBy = tmp.wCentralCreditUpdBy, ct.wCentralCreditUpdDt = tmp.wCentralCreditUpdDt,
-						ct.wPokerCreditAmt = ISNULL(tmp.wPokerCreditAmt,0), ct.wPokerCreditAmtDiff = ISNULL(tmp.wPokerCreditAmtDiff,0)
+						ct.wPokerCreditAmt = ISNULL(tmp.wPokerCreditAmt,0), ct.wPokerCreditAmtDiff = ISNULL(tmp.wPokerCreditAmtDiff,0),
+						ct.wPokerPropsCreditAmt = ISNULL(tmp.wPokerPropsCreditAmt,0), ct.wPokerProsCreditAmtDiff = ISNULL(tmp.wPokerProsCreditAmtDiff,0),ct.wPokerPropsUnlimit = tmp.wPokerPropsUnlimit
 				FROM
 	            	[dbo].[eCreditTran] ct 
 				INNER JOIN
@@ -357,6 +359,7 @@ BEGIN
 					,wStreetCode
 					,wIsCompRelate
 					,wAgentCodeIn_CompRelate
+					,wIsAgentNameChanged
 					FROM mAgentExt WHERE wAgentCodeIn = @cAgentCodeIn AND wStopM != @sStopM
 					FOR XML RAW('Record'), ROOT('DataSet'));
 
@@ -531,7 +534,6 @@ BEGIN
 		END
 		CLOSE cur1
 		DEALLOCATE cur1
-
 
 		-- Return RowID affected
 		IF @pRtnTable = 'Y' BEGIN
