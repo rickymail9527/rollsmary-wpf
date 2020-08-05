@@ -141,6 +141,8 @@ using WebApi_YealinkInfo = RollsMary.WebAPI.YEALINK.Controllers;
 using WebApi_YealinkInfoTests = RollsMary.WebAPI.YEALINK.Info.Tests;
 using WebApi_UeInfo = RollsMary.WebAPI.UE.Controllers;
 using WebApi_UeInfoTests = RollsMary.WebAPI.UE.Info.Tests;
+using WebApi_SMSInfo = RollsMary.WebAPI.SMS.Controllers;
+using WebApi_SMSInfoTests = RollsMary.WebAPI.SMS.Info.Tests;
 
 
 namespace MissingUnitTestCases {
@@ -749,6 +751,13 @@ namespace MissingUnitTestCases {
             cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_UeInfoTests.UEv1Tests) });
             lstClasses.Add(cls_Test);
 
+            cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
+            cls_Test.Project = "RollsMary";
+            cls_Test.ClassName = "WebAPI_SMS";
+            cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SMSInfo.V1.ApiSMSController) });
+            cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SMSInfoTests.SMSTests) });
+            lstClasses.Add(cls_Test);
+
             //--------------------------------------------------------------------------
             System.Data.DataTable dtMissTest = new System.Data.DataTable();
             List<MethodDtl> sourceMethods = null;
@@ -828,6 +837,9 @@ namespace MissingUnitTestCases {
 
             foreach (MethodDtl methoditem in sourceMethods) {
                 string srcMethodsName = methoditem.MethodName;
+                if (srcMethodsName.Contains("set_") || srcMethodsName.Contains("get_") || srcMethodsName== "Dispose" || srcMethodsName == "ExecuteAsync" || srcMethodsName == "Validate") {
+                    continue;
+                }
                 itemfind = desMethods.Find(q => q.MethodName.Substring(0, (q.MethodName.LastIndexOf("Test")) >= 0 ? (q.MethodName.LastIndexOf("Test")) : q.MethodName.Length) == srcMethodsName);
                 if (itemfind == null) {
                     if (srcMethodsName.Contains("Get")) {
