@@ -1464,17 +1464,19 @@ namespace RollsMary.WebAPI.SC.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    JsonResult<SUNPOS_GetAgentInfoByQRRp> _rtnList = null;
+                    JsonResult<SUNPOS_GetAgentInfoByQRRp> _rtnLst = null;
+                    object _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.SUNPOS_GetAgentInfoByQR(JsonConvert.DeserializeObject<SUNPOS_GetAgentInfoByQRRt>(_t.wInputJson));
+                            _rtnLst = __info.SUNPOS_GetAgentInfoByQR(JsonConvert.DeserializeObject<SUNPOS_GetAgentInfoByQRRt>(_t.wInputJson));
 
-                        if (_rtnList != null) {                            
-                            if (_rtnList.Content.wMsgNo != 0) {
-                                _t.wRtnMsg = _rtnList.Content.wMsg;
-                                _rtnMsg = _rtnList.Content.wMsg;
-                                _rtnList = null;
+                        if (_rtnLst != null) {                            
+                            if (_rtnLst.Content.wMsgNo != 0) {
+                                _t.wRtnMsg = _rtnLst.Content.wMsg;
+                                _rtnMsg = _rtnLst.Content.wMsg;
+                                _rtnLst = null;
                             } else {
+                                _rtnList = _rtnLst.Content;
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
@@ -1518,17 +1520,19 @@ namespace RollsMary.WebAPI.SC.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    JsonResult<SUNPOS_CheckExpenseRp> _rtnList = null;
+                    JsonResult<SUNPOS_CheckExpenseRp> _rtnLst = null;
+                    object _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.SUNPOS_CheckExpense(JsonConvert.DeserializeObject<SUNPOS_CheckExpenseRt>(_t.wInputJson));
+                            _rtnLst = __info.SUNPOS_CheckExpense(JsonConvert.DeserializeObject<SUNPOS_CheckExpenseRt>(_t.wInputJson));
 
-                        if (_rtnList != null) {
-                            if (_rtnList.Content.wMsgNo != 0) {
-                                _t.wRtnMsg = _rtnList.Content.wMsg;
-                                _rtnMsg = _rtnList.Content.wMsg;
+                        if (_rtnLst != null) {
+                            if (_rtnLst.Content.wMsgNo != 0) {
+                                _t.wRtnMsg = _rtnLst.Content.wMsg;
+                                _rtnMsg = _rtnLst.Content.wMsg;
                                 _rtnList = null;
                             } else {
+                                _rtnList = _rtnLst.Content;
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
@@ -1572,17 +1576,19 @@ namespace RollsMary.WebAPI.SC.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    JsonResult<SUNPOS_CheckAgentPointRp> _rtnList = null;
+                    JsonResult<SUNPOS_CheckAgentPointRp> _rtnLst = null;
+                    object _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.SUNPOS_CheckAgentPoint(JsonConvert.DeserializeObject<SUNPOS_CheckAgentPointRt>(_t.wInputJson));
+                            _rtnLst = __info.SUNPOS_CheckAgentPoint(JsonConvert.DeserializeObject<SUNPOS_CheckAgentPointRt>(_t.wInputJson));
 
-                        if (_rtnList != null) {
-                            if (_rtnList.Content.wMsgNo != 0) {
-                                _t.wRtnMsg = _rtnList.Content.wMsg;
-                                _rtnMsg = _rtnList.Content.wMsg;
+                        if (_rtnLst != null) {
+                            if (_rtnLst.Content.wMsgNo != 0) {
+                                _t.wRtnMsg = _rtnLst.Content.wMsg;
+                                _rtnMsg = _rtnLst.Content.wMsg;
                                 _rtnList = null;
                             } else {
+                                _rtnList = _rtnLst.Content;
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }

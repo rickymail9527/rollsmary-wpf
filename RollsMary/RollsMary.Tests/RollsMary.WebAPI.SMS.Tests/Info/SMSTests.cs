@@ -12,6 +12,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Transactions;
 using RollsMary.WebAPI.SMS.Models;
+using RollsMary.WebAPI.SMS.DataContext;
 
 namespace RollsMary.WebAPI.SMS.Info.Tests {
     [TestFixture()]
@@ -79,7 +80,7 @@ namespace RollsMary.WebAPI.SMS.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentSMSByPhoneNoBySequenceAllGrpLst), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SMS_GetAgentSMSByPhoneNoBySequenceAllGrpResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
@@ -132,7 +133,7 @@ namespace RollsMary.WebAPI.SMS.Info.Tests {
                             }
                         }
 
-                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(AgentSMSByPhoneNoBySequenceLst), __testresultlist);
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SUN_GetAgentSMSByPhoneNoBySequenceResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";

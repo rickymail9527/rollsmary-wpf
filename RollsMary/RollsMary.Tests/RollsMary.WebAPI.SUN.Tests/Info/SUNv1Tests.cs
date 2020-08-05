@@ -5015,17 +5015,16 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                             _flag = __info.CheckActiveYearMth(rt.pYearMth, ref _yearMth, ref _rtnMsg);
                         }
-
-                        if (_rtnList != null) {
-                            if (_flag == true) {
-                                _t.wRtnMsg = "OK";
-                                _rtnMsg = "OK";
-                                _rtnList.Add("Success");
-                            } else {
-                                _t.wRtnMsg = _rtnMsg;
-                                _rtnMsg = "Return null";
-                                _rtnList = null;
-                            }
+                      
+                        if (_flag == true) {
+                            _t.wRtnMsg = "OK";
+                            _rtnMsg = "OK";
+                            _rtnList = new List<string>();
+                            _rtnList.Add("Success");
+                        } else {
+                            _t.wRtnMsg = _rtnMsg;
+                            _rtnMsg = "Return null";
+                            _rtnList = null;
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -5074,19 +5073,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
                             ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                            _flag = __info.CheckDateTime(rt.pDateTime, rt.pToDateTime, ref _outToDateTime, ref _outToDateTime, ref _rtnMsg);
+                            _flag = __info.CheckDateTime(rt.pFromDate, rt.pToDate, ref _outToDateTime, ref _outToDateTime, ref _rtnMsg);
                         }
 
-                        if (_rtnList != null) {
-                            if (_flag == true) {
-                                _t.wRtnMsg = "OK";
-                                _rtnMsg = "OK";
-                                _rtnList.Add("Success");
-                            } else {
-                                _t.wRtnMsg = _rtnMsg;
-                                _rtnMsg = "Return null";
-                                _rtnList = null;
-                            }
+                        if (_flag == true) {
+                            _t.wRtnMsg = "OK";
+                            _rtnMsg = "OK";
+                            _rtnList = new List<string>();
+                            _rtnList.Add("Success");
+                        } else {
+                            _t.wRtnMsg = _rtnMsg;
+                            _rtnMsg = "Return null";
+                            _rtnList = null;
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -5133,19 +5131,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
                             ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                            _flag = __info.CheckDateTime(rt.pDateTime,  ref _outToDateTime, ref _rtnMsg);
+                            _flag = __info.CheckDateTime(rt.pFromDate,  ref _outToDateTime, ref _rtnMsg);
                         }
 
-                        if (_rtnList != null) {
-                            if (_flag == true) {
-                                _t.wRtnMsg = "OK";
-                                _rtnMsg = "OK";
-                                _rtnList.Add("Success");
-                            } else {
-                                _t.wRtnMsg = _rtnMsg;
-                                _rtnMsg = "Return null";
-                                _rtnList = null;
-                            }
+                        if (_flag == true) {
+                            _t.wRtnMsg = "OK";
+                            _rtnMsg = "OK";
+                            _rtnList = new List<string>();
+                            _rtnList.Add("Success");
+                        } else {
+                            _t.wRtnMsg = _rtnMsg;
+                            _rtnMsg = "Return null";
+                            _rtnList = null;
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
@@ -5195,19 +5192,18 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
                             ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);                          
-                            _flag = __info.CheckReportDateTime(rt.pDateTime, rt.pToDateTime, ref _OutToDateTime, ref _OutToDateTime, ref _rtnMsg);
+                            _flag = __info.CheckReportDateTime(rt.pFromDate, rt.pToDate, ref _OutToDateTime, ref _OutToDateTime, ref _rtnMsg);
                         }
 
-                        if (_rtnList != null) {
-                            if (_flag == true) {
-                                _t.wRtnMsg = "OK";
-                                _rtnMsg = "OK";
-                                _rtnList.Add("Success");
-                            } else {
-                                _t.wRtnMsg = _rtnMsg;
-                                _rtnMsg = "Return null";
-                                _rtnList = null;
-                            }
+                        if (_flag == true) {
+                            _t.wRtnMsg = "OK";
+                            _rtnMsg = "OK";
+                            _rtnList = new List<string>();
+                            _rtnList.Add("Success");
+                        } else {
+                            _t.wRtnMsg = _rtnMsg;
+                            _rtnMsg = "Return null";
+                            _rtnList = null;
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
