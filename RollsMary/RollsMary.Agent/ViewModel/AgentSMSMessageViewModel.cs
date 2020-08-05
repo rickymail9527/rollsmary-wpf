@@ -72,7 +72,9 @@ namespace RollsMary.Agent.ViewModel {
                 foreach (var item in UcTelVM2.TelData) {
                     SMSTelModel _stm = new SMSTelModel();
                     _stm = item as SMSTelModel;
-                    if (_stm.SMS_GRP_ACCOUNT == 'T' && _stm.SMS_GRP_COMMISSION == 'T'
+                    if (_stm.SMS_GRP_ACCOUNT == 'T'
+                        && _stm.SMS_GRP_AGENTUPD == 'T'
+                        && _stm.SMS_GRP_COMMISSION == 'T'
                         && _stm.SMS_GRP_BOOKING == 'T'
                         && _stm.SMS_GRP_EXPENSE == 'T' && _stm.SMS_GRP_IOU == 'T'
                         && _stm.SMS_GRP_OTHER == 'T' && _stm.SMS_GRP_PROMO == 'T'
@@ -317,7 +319,7 @@ namespace RollsMary.Agent.ViewModel {
         #region Function
 
         private void OnAddSMSTelCommand() {
-            UcTelVM2.AddCommand(new SMSTelModel() { wDialCode = "86", wCountryCode = "CHN" });
+            UcTelVM2.AddCommand(new SMSTelModel() { wDialCode = "86", wCountryCode = "CHN", SMS_GRP_AGENTUPD = 'A' });
         }
 
         private void LoadData() {
@@ -442,6 +444,7 @@ namespace RollsMary.Agent.ViewModel {
                         wDialCode = model.wDialCode,
                         wSeq = model.wSeq,
                         SMS_GRP_ACCOUNT = model.SMS_GRP_ACCOUNT,
+                        SMS_GRP_AGENTUPD = model.SMS_GRP_AGENTUPD,
                         SMS_GRP_COMMISSION = model.SMS_GRP_COMMISSION,
                         SMS_GRP_BOOKING = model.SMS_GRP_BOOKING,
                         SMS_GRP_EXPENSE = model.SMS_GRP_EXPENSE,
@@ -502,6 +505,7 @@ namespace RollsMary.Agent.ViewModel {
                             wDialCode = model.wDialCode,
                             wSeq = model.wSeq,
                             SMS_GRP_ACCOUNT = model.SMS_GRP_ACCOUNT,
+                            SMS_GRP_AGENTUPD = model.SMS_GRP_AGENTUPD,
                             SMS_GRP_COMMISSION = model.SMS_GRP_COMMISSION,
                             SMS_GRP_BOOKING = model.SMS_GRP_BOOKING,
                             SMS_GRP_EXPENSE = model.SMS_GRP_EXPENSE,
@@ -614,7 +618,9 @@ namespace RollsMary.Agent.ViewModel {
                             foreach (SMSTelModel model in __TelData) {
                                 if (model.SMS_GRP_ACCOUNT == 'A') {
                                     oldTelNoModel.wTelSMS_Account += (oldTelNoModel.wTelSMS_Account.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
-
+                                }
+                                if (model.SMS_GRP_AGENTUPD == 'A') {
+                                    oldTelNoModel.wTelSMS_AGENTUPD += (oldTelNoModel.wTelSMS_AGENTUPD.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
                                 if (model.SMS_GRP_IOU == 'A') {
                                     oldTelNoModel.wTelSMS_IOU += (oldTelNoModel.wTelSMS_IOU.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
@@ -649,6 +655,9 @@ namespace RollsMary.Agent.ViewModel {
                             foreach (SMSTelModel model in UsrSMSTel_ByUser_Display) {
                                 if (model.SMS_GRP_ACCOUNT == 'A') {
                                     newTelNoModel.wTelSMS_Account += (newTelNoModel.wTelSMS_Account.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                }
+                                if (model.SMS_GRP_AGENTUPD == 'A') {
+                                    newTelNoModel.wTelSMS_AGENTUPD += (newTelNoModel.wTelSMS_AGENTUPD.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
                                 if (model.SMS_GRP_IOU == 'A') {
                                     newTelNoModel.wTelSMS_IOU += (newTelNoModel.wTelSMS_IOU.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
@@ -830,6 +839,7 @@ namespace RollsMary.Agent.ViewModel {
                         wDialCode = item.wDialCode,
                         wCountryCode = item.wCountryCode,
                         SMS_GRP_ACCOUNT = item.SMS_GRP_ACCOUNT,
+                        SMS_GRP_AGENTUPD = item.SMS_GRP_AGENTUPD,
                         SMS_GRP_COMMISSION = item.SMS_GRP_COMMISSION,
                         SMS_GRP_BOOKING = item.SMS_GRP_BOOKING,
                         SMS_GRP_EXPENSE = item.SMS_GRP_EXPENSE,
@@ -876,6 +886,7 @@ namespace RollsMary.Agent.ViewModel {
                 foreach (var item in UsrSMSTel_ByUser.Where(q => q.RecordState != "D" && q.wSMSGrp == prop.Name)) {
                     switch (prop.Name) {
                         case "SMS_GRP_ACCOUNT":
+                        case "SMS_GRP_AGENTUPD":
                         case "SMS_GRP_COMMISSION":
                         case "SMS_GRP_OTHER":
                         case "SMS_GRP_PROMO":

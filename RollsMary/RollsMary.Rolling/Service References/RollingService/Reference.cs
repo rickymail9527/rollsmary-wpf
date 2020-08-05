@@ -4022,6 +4022,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<System.DateTime> pEndDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int pPageNumField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4090,6 +4093,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.pEndDateField.Equals(value) != true)) {
                     this.pEndDateField = value;
                     this.RaisePropertyChanged("pEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocation {
+            get {
+                return this.pLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLocationField, value) != true)) {
+                    this.pLocationField = value;
+                    this.RaisePropertyChanged("pLocation");
                 }
             }
         }
@@ -14706,6 +14722,9 @@ namespace RollsMary.Rolling.RollingService {
         private bool IsAccessAgentSummaryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> IsRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14754,6 +14773,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.IsAccessAgentSummaryField.Equals(value) != true)) {
                     this.IsAccessAgentSummaryField = value;
                     this.RaisePropertyChanged("IsAccessAgentSummary");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> IsRemark {
+            get {
+                return this.IsRemarkField;
+            }
+            set {
+                if ((this.IsRemarkField.Equals(value) != true)) {
+                    this.IsRemarkField = value;
+                    this.RaisePropertyChanged("IsRemark");
                 }
             }
         }
@@ -42568,6 +42600,9 @@ namespace RollsMary.Rolling.RollingService {
         private bool IsAccessAgentSummaryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char IsBPlayCompanyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> IsBRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -42659,6 +42694,12 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> TicketRecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ToAgentCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ToAgentCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ToAgentCodeInField;
@@ -43044,6 +43085,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.IsAccessAgentSummaryField.Equals(value) != true)) {
                     this.IsAccessAgentSummaryField = value;
                     this.RaisePropertyChanged("IsAccessAgentSummary");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char IsBPlayCompany {
+            get {
+                return this.IsBPlayCompanyField;
+            }
+            set {
+                if ((this.IsBPlayCompanyField.Equals(value) != true)) {
+                    this.IsBPlayCompanyField = value;
+                    this.RaisePropertyChanged("IsBPlayCompany");
                 }
             }
         }
@@ -43447,6 +43501,32 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.TicketRecStatusField.Equals(value) != true)) {
                     this.TicketRecStatusField = value;
                     this.RaisePropertyChanged("TicketRecStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ToAgentCName {
+            get {
+                return this.ToAgentCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ToAgentCNameField, value) != true)) {
+                    this.ToAgentCNameField = value;
+                    this.RaisePropertyChanged("ToAgentCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ToAgentCode {
+            get {
+                return this.ToAgentCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ToAgentCodeField, value) != true)) {
+                    this.ToAgentCodeField = value;
+                    this.RaisePropertyChanged("ToAgentCode");
                 }
             }
         }

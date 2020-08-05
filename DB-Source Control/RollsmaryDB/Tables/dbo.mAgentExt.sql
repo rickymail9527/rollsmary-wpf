@@ -66,7 +66,8 @@ CREATE TABLE [dbo].[mAgentExt]
 [wIsSpecialCreateQualified] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsSpecialCreateQualified] DEFAULT ('I'),
 [wOtherLineGrpStoreNegative] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wOtherLineGrpStoreNegative] DEFAULT ('N'),
 [wOtherLineGrpStoreNegativeAmt] [numeric] (18, 4) NOT NULL CONSTRAINT [DF_mAgentExt_wOtherLineGrpStoreNegativeAmt] DEFAULT ((0)),
-[wFreeHandlingFee] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wFreeHandlingFee] DEFAULT ('N')
+[wFreeHandlingFee] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wFreeHandlingFee] DEFAULT ('N'),
+[wIsAgentNameChanged] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsAgentNameChanged] DEFAULT ('N')
 )
 GO
 SET QUOTED_IDENTIFIER ON

@@ -2,11 +2,9 @@
 using Newtonsoft.Json;
 using RollsMary.WebAPI.SUN.Validator.Agent;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiAgent
-{
+namespace RollsMary.WebAPI.SUN.Models.ApiAgent {
     [Validator(typeof(GetAgentDocumentListRtValidator))]
-    public class GetAgentDocumentListRt
-    {
+    public class GetAgentDocumentListRt {
         [JsonProperty("agentRowID")]
         public long AgentRowID { get; set; }
         [JsonProperty("typeList")]

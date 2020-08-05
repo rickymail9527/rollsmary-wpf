@@ -2420,7 +2420,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollingCenterLst(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pStartDate, pRt.pEndDate, pRt.pRefNo, pRt.pStatus, pRt.pShowOutStanding, pRt.pPageSize, pRt.pPageNum, pRt.pCurrCode, pRt.pRefTranNo, pRt.bSort).ToList();
+                    _rtnList = _dc.GetRollingCenterLst(pRt.pAgentCodeIn, pRt.pLocation, pRt.pCompNo, pRt.pStartDate, pRt.pEndDate, pRt.pRefNo, pRt.pStatus, pRt.pShowOutStanding, pRt.pPageSize, pRt.pPageNum, pRt.pCurrCode, pRt.pRefTranNo, pRt.bSort).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }
@@ -2788,7 +2788,7 @@ namespace RollsMary.Data.Infos.Rolling {
                         pFollowUpTogetherRID = XElement.Parse(_pXMLStr);
                     }
 
-                    _dc.SetPitRequestCageAction(pRt.pCompNo, pRt.pRequestRID, pFollowUpTogetherRID, pRt.pResponseRemark, pRt.pAction, pRt.pSettleUUID, pRt.pUpdBy, 0, ref pErrCode, ref pMsg);
+                    _dc.SetPitRequestCageAction(pRt.pCompNo, pRt.pRequestRID, pFollowUpTogetherRID, pRt.pResponseRemark, pRt.pAction, pRt.pSettleUUID, pRt.pUpdBy, pRt.IsRemark, 0, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

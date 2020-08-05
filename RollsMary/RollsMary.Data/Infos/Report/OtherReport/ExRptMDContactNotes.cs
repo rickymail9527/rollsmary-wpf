@@ -1,12 +1,13 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Drawing;
+using System.Linq;
+using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Drawing;
 
 namespace RollsMary.Data.Infos.Report.OtherReport {
     public class ExRptMDContactNotes : BaseExcelReport, IExcelReport {
@@ -28,6 +29,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 List<GetRptMDContactNotesResult> _mdContactNotesReportLst = _info.GetRptMDContactNotes(pCompanies, pCages, pFDate, pTDate, pLineGrp);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptMDContactNotes.xlsx";
+                string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+                //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
                 __excel = ExcelFile.Load(_templatePath);
 
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
@@ -48,8 +52,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["B" + _rowNumStr].Value = item.wAgentCodeIn;
                         _tempWS.Cells["C" + _rowNumStr].Value = item.wAgentCode;
                         _tempWS.Cells["D" + _rowNumStr].Value = item.wAgentCode_Old;
-                        _tempWS.Cells["E" + _rowNumStr].Value = item.wAgentCName;
-                        _tempWS.Cells["F" + _rowNumStr].Value = item.wNickName;
+                        _tempWS.Cells["E" + _rowNumStr].Value = isMask == "Y" ? "***" : item.wAgentCName;
+                        _tempWS.Cells["F" + _rowNumStr].Value = isMask == "Y" ? "***" : item.wNickName;
                         _tempWS.Cells["G" + _rowNumStr].Value = item.wAgentTypeTitle;
                         _tempWS.Cells["H" + _rowNumStr].Value = item.wAccountTypeName;
                         _tempWS.Cells["I" + _rowNumStr].Value = item.wInDateTime == null ? null : ((DateTime)item.wInDateTime).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY + " " + ConstantString.STR_DATE_HOURMIN);

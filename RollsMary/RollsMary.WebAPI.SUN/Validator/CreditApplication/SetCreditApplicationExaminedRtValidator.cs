@@ -12,17 +12,14 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
             RuleFor(r => r.ExaminedBy).NotEmpty().GreaterThan(0).WithMessage("Please input a valid examinedBy id.");
         }
 
-        private bool CheckRecStatusValid(CreditApplicationStatus? pRecStatus)
-        {
+        private bool CheckRecStatusValid(CreditApplicationStatus? pRecStatus) {
             return pRecStatus != null && (pRecStatus == CreditApplicationStatus.APPROVED || pRecStatus == CreditApplicationStatus.REJECTED);
         }
 
-        private bool CheckAppliedAmtValid(decimal? pAppliedAmt)
-        {
+        private bool CheckAppliedAmtValid(decimal? pAppliedAmt) {
             return pAppliedAmt == null || pAppliedAmt > 0;
         }
-        private bool CheckExaminedReasonValid(SetCreditApplicationExaminedRt r)
-        {
+        private bool CheckExaminedReasonValid(SetCreditApplicationExaminedRt r) {
             return r.RecStatus != CreditApplicationStatus.REJECTED || !string.IsNullOrWhiteSpace(r.ExaminedReason);
         }
     }

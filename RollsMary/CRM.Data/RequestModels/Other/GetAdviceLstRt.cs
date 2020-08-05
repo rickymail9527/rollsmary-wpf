@@ -11,6 +11,8 @@ namespace CRM.Data.RequestModels.Other {
         [DataMember]
         public string pDeptCd { get; set; }
         [DataMember]
+        public string pAgentCodeIn { get; set; }
+        [DataMember]
         public System.DateTime? pFromDate { get; set; }
         [DataMember]
         public System.DateTime? pToDate { get; set; }

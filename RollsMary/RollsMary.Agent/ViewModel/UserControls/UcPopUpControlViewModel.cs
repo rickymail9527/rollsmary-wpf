@@ -233,6 +233,12 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             GridViewColumn _Col_wRtnAmt = new GridViewColumn { Header = Lang.txtRtnAmt10K, DisplayMemberBinding = new Binding("wRtnAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wRtnDate = new GridViewColumn { Header = Lang.wRtnDate, DisplayMemberBinding = new Binding("wRtnDate") { StringFormat = ConstantString.STR_DATE } };
             GridViewColumn _Col_txtwRemainPenalty = new GridViewColumn { Header = Lang.wRemainPenalty, DisplayMemberBinding = new Binding("wOutstandAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wIOUPenalty_CH_ExpiryDate = new GridViewColumn {Header = Lang.wIOUPenalty_CH_ExpiryDate,DisplayMemberBinding = new Binding("wIOUPenalty_CH_ExpiryDate") { StringFormat = ConstantString.STR_DATE } };
+            GridViewColumn _Col_wBorrowerDate_CH = new GridViewColumn { Header = Lang.txtBorrowerDate_CH, DisplayMemberBinding = new Binding("wBorrowerDate") { StringFormat = ConstantString.STR_DATE } };
+            GridViewColumn _Col_wToCurrCode = new GridViewColumn { Header = Lang.global_txtExchangeCurrCode, DisplayMemberBinding = new Binding("wToCurrCode") };
+            GridViewColumn _Col_wBFRemain_RatedTo = new GridViewColumn { Header = Lang.txtOutstandAmt10K_RatedTo, DisplayMemberBinding = new Binding("wBFRemain_RatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wInAmt_RatedTo = new GridViewColumn { Header = Lang.global_txtPenaltyAmt10K_RatedTo, DisplayMemberBinding = new Binding("wInAmt_RatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+
 
             //PopupAgentExpCredit
             GridViewColumn _Col_wExpAgentCode = new GridViewColumn { Header = Lang.mAgentCode, CellTemplate = Application.Current.FindResource("Template_AgentCode_wAgentCode") as DataTemplate };
@@ -814,6 +820,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                 case "Dev_PopCS_CI_wTTLIOUPenalty_F":
                 case "Dev_PopCS_CI_wTTLIOUPenalty_Y":
                 case "Dev_PopCS_CI_wIOUPenalty":
+
                 case "Dev_PopCS_CI_wIOUPenalty_F":
                 case "Dev_PopCS_CI_wIOUPenalty_Y":
                     _GridView.Columns.Add(_Col_wCompCName);
@@ -836,6 +843,29 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                     _GridView.Columns.Add(_Col_wIOUPenalty);
                     _GridView.Columns.Add(_Col_wRemark);
                     _GridView.Columns.Add(_Col_wUpdCName);
+                    break;
+                case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 新增現金M單利息到期日
+                case "Dev_PopCS_CI_wTTLIOUPenalty_CH":
+                    _GridView.Columns.Add(_Col_wCompCName);
+                    _GridView.Columns.Add(_Col_wAgentCode);
+                    _GridView.Columns.Add(_Col_wAgentCName);
+                    _GridView.Columns.Add(_Col_wRefNo);
+                    _GridView.Columns.Add(_Col_wBorrowerDate_CH);
+                    _GridView.Columns.Add(_Col_wPenaltyStartDate);
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    //因爲罰息不Show， 所以跟原來的， _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wBFRemain);
+                    //因爲罰息不Show， 所以跟原來的，_GridView.Columns.Add(_Col_wBFRemain_RatedTo);
+                    _GridView.Columns.Add(_Col_wPenaltyRate);
+                    //UI上有重複個人借貸到期日
+                    _GridView.Columns.Add(_Col_wPenaltyDays);
+                    _GridView.Columns.Add(_Col_wInAmt);
+                    //因爲罰息不Show， 所以跟原來的，_GridView.Columns.Add(_Col_wInAmt_RatedTo);
+                    _GridView.Columns.Add(_Col_txtwRemainPenalty);
+                    _GridView.Columns.Add(_Col_wIOUPenalty_CH_ExpiryDate);
+                    _GridView.Columns.Add(_Col_wUpdCName);
+
+
                     break;
             }
 
@@ -1648,7 +1678,22 @@ namespace RollsMary.Agent.ViewModel.UserControls {
                     });
 
                     break;
+                case "Dev_PopCS_CI_wIOUPenalty_CH"://OP#38950 新增現金M單利息到期日
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = (List<object>)pValueObj.pObject,
+                        pTitle = Lang.txtDetailInfo
+                    });
 
+                    break;
+                case "Dev_PopCS_CI_wTTLIOUPenalty_CH":
+                    CreatePopup_List(new PopupListModel() {
+                        pView = _GridView,
+                        pDataSet = (List<object>)pValueObj.pObject,
+                        pTitle = Lang.txtDetailInfo
+                    });
+
+                    break;
                 case "Dev_PopCS_CI_wIOUPenalty_F":
                     CreatePopup_List(new PopupListModel() {
                         pView = _GridView,

@@ -275,7 +275,8 @@ BEGIN
 	                                   @pLabelType = 'PROGRAM' , -- varchar(50)
 	                                   @pDeptCode = '' ,  -- varchar(30)
 	                                   @pLineGrp = N'' ,  -- nvarchar(10)
-	                                   @pLang = ''        -- varchar(5)
+	                                   @pLang = '',        -- varchar(5)
+									   @pCompNo = 0			-- int
 
 	SELECT AgentCodeIn ,
            LabelCode ,

@@ -12,6 +12,13 @@ CREATE PROCEDURE [util].[RecalChipTranForInt] (
 		EXEC [util].[RecalChipTranForInt] '1000050268', '2020-04-30', NULL, 0, @sErrCode OUTPUT, @sErrMsg OUTPUT
 
 		SELECT @sErrCode AS pErrCode, @sErrMsg AS pErrMsg
+
+		--2020-06-14 data换db
+					 RollsMary.dbo.eChipTranBalForInt --> Rollsmary_Archive.dbo.eChipTranBalForInt
+					 RollsMary.dbo.eChipTranCalForInt --> Rollsmary_Archive.dbo.eChipTranCalForInt
+					 RollsMary.dbo.eChipTranCalDtlForInt --> Rollsmary_Archive.dbo.eChipTranCalDtlForInt 
+
+		--2020-07-24 特別Skip AK966某條存款回贈,eChipTran的RowID是95000006651385,95000006658424 
 	*/
 	@pAgentCodeIn			VARCHAR(14),
 	@pDate					DATE, --如果有传pDate的话, pFromDateTime和pToDateTime會以pDate的開始時間和結束時間為主
@@ -284,6 +291,11 @@ BEGIN
 		wGuid VARCHAR(30)
 	)
 
+	--Skip eChipTran的某條存款
+	CREATE TABLE #sSkipChipTranList(
+		RowID BIGINT PRIMARY KEY
+	)
+
 	BEGIN TRY
 		IF @sBeginTranCount = 0 BEGIN
 	        BEGIN TRAN
@@ -303,6 +315,18 @@ BEGIN
 				RAISERROR(@pErrMsg,16,1)
 			END
 		END
+
+		--------------------------------------------------------------------------------------------------------------------------------
+
+		--Skip eChipTran的某條存款
+		INSERT INTO #sSkipChipTranList
+		(
+		    RowID
+		)
+		VALUES
+		(95000006651385),
+		(95000006658424)
+
 		--------------------------------------------------------------------------------------------------------------------------------
 
 		INSERT INTO #sRecal_Company
@@ -325,7 +349,8 @@ BEGIN
 				  ect.wCashChip <> 0 AND
 			      ect.wAgentCodeIn = @pAgentCodeIn AND
 				  ect.wCurDateTime >= @sFromDateTime AND
-				  (ect.wCurDateTime < @sToDateTime OR @sToDateTime IS NULL)
+				  (ect.wCurDateTime < @sToDateTime OR @sToDateTime IS NULL) AND
+				  ect.RowID NOT IN(SELECT RowID FROM #sSkipChipTranList)
 			  
 			UNION ALL
 		
@@ -384,35 +409,39 @@ BEGIN
 				  ectfi.wCurDateTime >= @sFromDateTime
 			GROUP BY ectfi.wGuid
 
-			DELETE ectfi
-			FROM dbo.eChipTranForInt ectfi
-			INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectfi.wGuid
+			--存在刪除的記錄，重新Recal
+			IF EXISTS(SELECT 1 FROM #sRecal_Delete_Records)
+			BEGIN
+				DELETE ectfi
+				FROM dbo.eChipTranForInt ectfi
+				INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectfi.wGuid
 
-			DELETE ectcdfi
-			FROM dbo.eChipTranCalDtlForInt ectcdfi
-			INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectcdfi.wGuid
+				DELETE ectcdfi
+				FROM Rollsmary_Archive.dbo.eChipTranCalDtlForInt ectcdfi
+				INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectcdfi.wGuid
 
-			DELETE ectcfi
-			FROM dbo.eChipTranCalForInt ectcfi
-			INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectcfi.wGuid
+				DELETE ectcfi
+				FROM Rollsmary_Archive.dbo.eChipTranCalForInt ectcfi
+				INNER JOIN #sRecal_Delete_Records sdr ON sdr.wGuid = ectcfi.wGuid
 			
-			--還原
-			DELETE ectbfi
-			FROM dbo.eChipTranBalForInt ectbfi
-			WHERE ectbfi.wAgentCodeIn = @pAgentCodeIn
+				--還原
+				DELETE ectbfi
+				FROM Rollsmary_Archive.dbo.eChipTranBalForInt ectbfi
+				WHERE ectbfi.wAgentCodeIn = @pAgentCodeIn
 
-			INSERT INTO dbo.eChipTranBalForInt
-			(
-			    wAgentCodeIn,
-			    wCompNo,
-			    wCageCodeIn,
-			    wCurrCode,
-			    wTotAmt
-			)
-			SELECT ectfi.wAgentCodeIn, ectfi.wCompNo, ectfi.wCageCodeIn, ectfi.wCurrCode, SUM(IIF(ectfi.wTranType = 'CS',ectfi.wAmount,ectfi.wAmount * (-1))) AS wTotAmt
-			FROM dbo.eChipTranForInt ectfi
-			WHERE ectfi.wAgentCodeIn = @pAgentCodeIn
-			GROUP BY ectfi.wAgentCodeIn, ectfi.wCompNo, ectfi.wCageCodeIn, ectfi.wCurrCode
+				INSERT INTO Rollsmary_Archive.dbo.eChipTranBalForInt
+				(
+					wAgentCodeIn,
+					wCompNo,
+					wCageCodeIn,
+					wCurrCode,
+					wTotAmt
+				)
+				SELECT ectfi.wAgentCodeIn, ectfi.wCompNo, ectfi.wCageCodeIn, ectfi.wCurrCode, SUM(IIF(ectfi.wTranType = 'CS',ectfi.wAmount,ectfi.wAmount * (-1))) AS wTotAmt
+				FROM dbo.eChipTranForInt ectfi
+				WHERE ectfi.wAgentCodeIn = @pAgentCodeIn
+				GROUP BY ectfi.wAgentCodeIn, ectfi.wCompNo, ectfi.wCageCodeIn, ectfi.wCurrCode
+			END
 			--------------------------------------------------------------------------------------------------------------------------------
 
 			DECLARE @sMinDate DATE
@@ -503,7 +532,8 @@ BEGIN
 			FROM dbo.eChipTran ect WITH(NOLOCK)
 			WHERE ect.wType = 'B' AND
 				  ect.wAgentCodeIn = @pAgentCodeIn AND
-				  ect.wCurDateTime < @sFromDateTime
+				  ect.wCurDateTime < @sFromDateTime AND
+				  ect.RowID NOT IN(SELECT RowID FROM #sSkipChipTranList)
 			GROUP BY ect.wAgentCodeIn, ect.wCompNo, ect.wCageCodeIn, ect.wCurrCode
 
 			--@sFromDateTime 之前的司警凍結
@@ -1097,7 +1127,7 @@ BEGIN
 						   ectbfi.wCageCodeIn,
 						   ectbfi.wCurrCode,
 						   ectbfi.wTotAmt
-					FROM dbo.eChipTranBalForInt ectbfi
+					FROM Rollsmary_Archive.dbo.eChipTranBalForInt ectbfi
 					WHERE ectbfi.wAgentCodeIn = @sAgentCodeIn
 				)
 				INSERT INTO #sRecal_ChipTranBalForInt
@@ -1194,7 +1224,7 @@ BEGIN
 				--insert data into eChipTranCalForInt
 				IF EXISTS(SELECT 1 FROM #sRecal_ChipTranCalForInt)
 				BEGIN
-					INSERT INTO dbo.eChipTranCalForInt
+					INSERT INTO Rollsmary_Archive.dbo.eChipTranCalForInt
 					(
 						RowID,
 						wAgentCodeIn,
@@ -1237,7 +1267,7 @@ BEGIN
 					SET ctcdfi.RowID = @sRowID + ctcdfi.wRowNum
 					FROM #sRecal_ChipTranCalDtlForInt ctcdfi
 
-					INSERT INTO dbo.eChipTranCalDtlForInt
+					INSERT INTO Rollsmary_Archive.dbo.eChipTranCalDtlForInt
 					(
 						RowID,
 						wAgentCodeIn,
@@ -1276,7 +1306,7 @@ BEGIN
 				--insert or update data into eChipTranBalForInt
 				IF EXISTS(SELECT 1 FROM #sRecal_ChipTranBalForInt)
 				BEGIN
-					INSERT INTO dbo.eChipTranBalForInt
+					INSERT INTO Rollsmary_Archive.dbo.eChipTranBalForInt
 					(
 						wAgentCodeIn,
 						wCompNo,
@@ -1294,7 +1324,7 @@ BEGIN
 
 					UPDATE ectbfi
 					SET ectbfi.wTotAmt = ctbfi.wNewTotAmt
-					FROM dbo.eChipTranBalForInt ectbfi
+					FROM Rollsmary_Archive.dbo.eChipTranBalForInt ectbfi
 					INNER JOIN #sRecal_ChipTranBalForInt ctbfi ON ctbfi.wAgentCodeIn = ectbfi.wAgentCodeIn AND ctbfi.wCompNo = ectbfi.wCompNo AND ctbfi.wCageCodeIn = ectbfi.wCageCodeIn AND ctbfi.wCurrCode = ectbfi.wCurrCode
 					WHERE ctbfi.wRecordStatus = 'U'
 				END
@@ -1477,5 +1507,9 @@ BEGIN
 
 	IF OBJECT_ID('tempdb..#sRecal_NoExistCurrRate') IS NOT NULL
 		DROP TABLE #sRecal_NoExistCurrRate
+
+	IF OBJECT_ID('tempdb..#sSkipChipTranList') IS NOT NULL
+		DROP TABLE #sSkipChipTranList
+		
 END
 GO

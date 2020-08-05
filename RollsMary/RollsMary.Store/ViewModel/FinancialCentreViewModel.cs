@@ -143,6 +143,7 @@ namespace RollsMary.Store.ViewModel {
         public override void Preload() {
             _bwForCheckBlackList.DoWork += Bw_DoWork;
             IsEastBetNewFlow = SysInfo.GetLoginInfoSysParam("IS_EASYBET_V2", "");
+            Decimal _pitRequestTransferTotalAmt = 0;
             if (PageActionType != ActionType.INSERT) {
                 UcAgentVM.wIsEnabled = false;
             }
@@ -212,6 +213,20 @@ namespace RollsMary.Store.ViewModel {
 
                                 if (RequestDtl.TranType == "TRANSFER") {
                                     UcAgentVM_Transfer.wAgentCodeIn = RequestDtl.ToAgentCodeIn;
+
+                                    if (RequestDtl.TransferList?.Count() > 0) {
+                                        foreach (var item in RequestDtl.TransferList) {
+                                            TransferAgent_Data.Add(new TransferAgentModel() {
+                                                wAgentCodeIn = item.ToAgentCodeIn,
+                                                wAgentCode = item.ToAgentCode,
+                                                wAgentCodeDisplay = item.ToAgentCodeInDisplay,
+                                                wCName = item.ToAgentCName,
+                                                wCurrCode = item.CurrCode,
+                                                wAmount = item.Amt
+                                            });
+                                            _pitRequestTransferTotalAmt += item.Amt;
+                                        }
+                                    }
                                     UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                                     UcAmountVM.wCurrCode = RequestDtl.CurrCode;
                                 }
@@ -424,7 +439,6 @@ namespace RollsMary.Store.ViewModel {
                         case "BPlay":
                         case "SCMv3_BPlay":
 
-
                             wRollingCentrePlayType = "B";
                             IsShowBPlayChip_I = true;
 
@@ -498,7 +512,13 @@ namespace RollsMary.Store.ViewModel {
                 }
 
                 if (((FinancialCentreModel)ParamIn).bFlowCd == "ROLLCENTERDTL" || ((FinancialCentreModel)ParamIn).bFlowCd == "PITREQUESTLST") {
-                    UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+
+                    if (RequestDtl != null) {
+                        UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount + (RequestDtl.TranType == "TRANSFER" ? _pitRequestTransferTotalAmt : 0);
+                    } else {
+                        UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                    }
+
                 }
             }
 
@@ -823,7 +843,7 @@ namespace RollsMary.Store.ViewModel {
                 case "CustomerData":
                     if (UcCustomerVM.CustomerData != null) {
                         wCustIDNo = UcCustomerVM.CustomerData.wIDNo;
-                    }                    
+                    }
                     break;
                 case "wRefRID":
                     UcPhotoVM.wRefRID = UcCustomerVM.wRefRID;
@@ -3146,7 +3166,7 @@ namespace RollsMary.Store.ViewModel {
 
             }
 
-            
+
 
             //2018-09-04 OP#20576,會計開戶條件，wIsSpecialCreateQualified為I提款或者轉賬的時候需要check存款提完之後是否滿足條件
             if (__isCheckAgentIsCreateQualified) {
@@ -3290,7 +3310,11 @@ namespace RollsMary.Store.ViewModel {
                 decimal __dailyCashInAmt = decimal.Zero;
 
                 //Check CashOut
-                if ((FinancialActionType == "CASH" || FinancialServiceType == "TRANSFER") && wRollingBatchGuid is null && IsFlow == false) {
+                if (new string[] { "CHIPB", "MTHINTEREST", "CAPITAL" }.Contains(FinancialTranType)
+                    && (FinancialActionType == "CASH" || FinancialServiceType == "TRANSFER")
+                    && wRollingBatchGuid is null && IsFlow == false) {
+
+                    decimal __CashOutAmount = (AreaType == "O") ? UcAmountVM_To.wAmountHKD_Win : UcAmountVM.wAmountHKD;
                     StoreRepository _repository = new StoreRepository();
 
                     List<GetAgentDailyCashOut_AgentListRt> TranAgentList = new List<GetAgentDailyCashOut_AgentListRt>() { };
@@ -3304,10 +3328,10 @@ namespace RollsMary.Store.ViewModel {
                     GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() {
                         pAgentCodeIn = UcAgentVM.wAgentCodeIn
                         , pTranAgentList = TranAgentList.ToArray()
-                        , pCashOut = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * - 1)
+                        , pCashOut = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * -1)
                         , pCustCName = UcCustomerVM.wCustCName
                         , pCustIDNo = wCustIDNo
-                        , pIsTransfer = FinancialServiceType == "TRANSFER" ? 'Y':'N'
+                        , pIsTransfer = FinancialServiceType == "TRANSFER" ? 'Y' : 'N'
                     });
 
                     if ((_rtn.wRecordCount ?? 0) > 0) {
@@ -3403,6 +3427,7 @@ namespace RollsMary.Store.ViewModel {
                                 _jsonRequest.pIsWithdraw = IsWithdraw;
                                 //_jsonRequest.pDailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
                                 _jsonRequest.pFinancialServiceType = FinancialServiceType;
+                                _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
 
                                 pRt = new SendSunERPSMSResultRt();
                                 pRt.RowID = 0;
@@ -5241,6 +5266,7 @@ namespace RollsMary.Store.ViewModel {
                         _jsonRequest.pIsWithdraw = IsWithdraw;
                         _jsonRequest.pDailyCashOutAmt = (decimal)10000000 + ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? ((__dailyCashOutAmt * -1) + __dailyCashInAmt) : ((__dailyCashInAmt * -1) + __dailyCashOutAmt));
                         _jsonRequest.pFinancialServiceType = FinancialServiceType;
+                        _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
                         //_jsonRequest.pDailyCashInAmt = __dailyCashInAmt + ((FinancialServiceType != "WITHDRAWAL")? UcAmount_DepositTypeVM.wAmountHKD_Ttl)
 
                         pRt = new SendSunERPSMSResultRt();
@@ -5659,19 +5685,19 @@ namespace RollsMary.Store.ViewModel {
                                     _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmount_Win), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.typeChip_Win, "]");
                                 }
 
-                                if (UcAmount_DepositTypeVM.wAmountHKD_CashChip > 0) {
-                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmountHKD_CashChip), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtCashTypeCC, "]");
+                                if (UcAmount_DepositTypeVM.wAmount_CashChip > 0) {
+                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmount_CashChip), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtCashTypeCC, "]");
                                 }
 
-                                if (UcAmount_DepositTypeVM.wAmountHKD_Cheque > 0) {
-                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmountHKD_Cheque), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtCashierCheck, "]");
+                                if (UcAmount_DepositTypeVM.wAmount_Cheque > 0) {
+                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmount_Cheque), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtCashierCheck, "]");
                                 }
 
-                                if (UcAmount_DepositTypeVM.wAmountHKD_RemittanceTran > 0) {
-                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmountHKD_RemittanceTran), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtRemittanceTran, "]");
+                                if (UcAmount_DepositTypeVM.wAmount_RemittanceTran > 0) {
+                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmount_RemittanceTran), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtRemittanceTran, "]");
                                 }
-                                if (UcAmount_DepositTypeVM.wAmountHKD_Commission > 0) {
-                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmountHKD_Commission), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtCommission, "]");
+                                if (UcAmount_DepositTypeVM.wAmount_Commission > 0) {
+                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmount_Commission), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtCommission, "]");
                                 }
                             } else {
                                 _Remark_To = string.Concat("[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmountVM_To.wAmount_Ttl), " ", UcAmountVM_To.wCurrCodeCName, "]");
@@ -7949,6 +7975,7 @@ namespace RollsMary.Store.ViewModel {
             public decimal pDailyCashOutAmt { get; set; }
             public decimal pDailyCashInAmt { get; set; }
             public string pFinancialServiceType { get; set; }
+            public DateTime pUpdDT { get; set; }
         }
     }
 

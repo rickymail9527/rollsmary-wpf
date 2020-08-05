@@ -1198,6 +1198,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                             XElement _xmlTranIOULst = null;
                             XElement _xmlTranCustHisLst = null;
                             XElement _xmlTranKeyValue = null;
+                            XElement _xmlOperateTranTrip = null;
 
                             //This function currently not using TranIOU
                             pRt.pOperateTranIOULst = new List<GetOperateTranIOULstResult>();
@@ -1235,6 +1236,13 @@ namespace RollsMary.Data.Infos.OperateDb {
                                 }
                                 string _tranCustHisLstStr = Transform.ToXML<GetOperateTranCustHisLstResult>(pRt.pOperateTranCustHisLst).InnerXml;
                                 _xmlTranCustHisLst = XElement.Parse(_tranCustHisLstStr);
+                            }
+
+                            if (pRt.pOperateTranTrip != null) {
+                                pRt.pOperateTranTrip.wUpdBy = pRt.pOperateTranDtl.wUpdBy;
+
+                                string _OperateTranTripStr = Transform.ToXML<OperateTranTripModel>(new List<OperateTranTripModel> { pRt.pOperateTranTrip }).InnerXml;
+                                _xmlOperateTranTrip = XElement.Parse(_OperateTranTripStr);
                             }
 
                             pDtlRID = pRt.pOperateTranDtl.RowID;
@@ -1293,7 +1301,7 @@ namespace RollsMary.Data.Infos.OperateDb {
                                             pRt.pSettleShift = _settleShiftStr.FirstOrDefault();
                                         }
                                         string _refNo = string.Empty;
-                                        _dc.eOperateTranInsertUpdate("", pRt.pCompMainNo, pRt.pLineGrp, pRt.pIsOutside, _xmlTranDtlLst, _xmlCompLst, _xmlTranIOULst, _xmlTranCustHisLst, _xmlTranKeyValue, pRt.pCompNo, pRt.pDefaultMainCompNo, pRt.pCurSettleDate, pRt.pSettleShift, ref _refNo, ref _rtn, ref pDtlRID, ref _msg);
+                                        _dc.eOperateTranInsertUpdate("", pRt.pCompMainNo, pRt.pLineGrp, pRt.pIsOutside, _xmlTranDtlLst, _xmlCompLst, _xmlTranIOULst, _xmlTranCustHisLst, _xmlTranKeyValue, _xmlOperateTranTrip, pRt.pCompNo, pRt.pDefaultMainCompNo, pRt.pCurSettleDate, pRt.pSettleShift, ref _refNo, ref _rtn, ref pDtlRID, ref _msg);
                                         if (AcsUtils.IsOutputMessageOK(_msg, _rtn) && !string.IsNullOrEmpty(_refNo)) {
                                             OP_SetExt_EOPTranDtlSection(_refNo, pRt.bMainCompNo, ref _msg);//同步營運的信息到RollsMary
                                         }
@@ -4308,6 +4316,25 @@ namespace RollsMary.Data.Infos.OperateDb {
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
                 }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetOperateTranTripLstResult> GetOperateTranTripLst(GetOperateTranTripLstRt pRt, ref string pMsg) {
+            List<GetOperateTranTripLstResult> _rtn = null;
+            int? pErrCode = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetOperateTranTripLst(pRt.pRefNo, pRt.pOperateRefNo, pRt.pCustomerRID, pRt.pCustCurrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);

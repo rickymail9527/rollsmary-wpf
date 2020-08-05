@@ -132,6 +132,8 @@ namespace RollsMary.Core.Service {
 
         Task<GetUnCompletedApprovedCreditApplicationCountRp> GetUnCompletedApprovedCreditApplicationCountAsync(GetUnCompletedApprovedCreditApplicationCountRt pRt);
 
+        Task<GetUnCompletedApprovedAgentApplicationCountRp> GetUnCompletedApprovedAgentApplicationCountAsync(GetUnCompletedApprovedAgentApplicationCountRt pRt);
+
         Task<GetPitRequestCountRp> GetPitRequestCount(GetPitRequestCountRt pRt);
 
         Task<GetTelebetTranFundInRequestCountRp> GetTelebetTranFundInRequestCountAsync(GetTelebetTranFundInRequestCountRt pRt);

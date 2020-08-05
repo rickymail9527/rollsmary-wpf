@@ -12,10 +12,10 @@ BEGIN
 	SET NOCOUNT ON;
 
 	;WITH cteAllChipTran AS (
-		SELECT RowID, wCashChip, wTranType, wGrpTotAmt_Cash, wLocGrpTotAmt_Cash, wAgentCodeIn, wCurrCode, wGuid, wIsInternal, wPrtPage, wStoreType 
+		SELECT RowID, wCashChip, wTranType, wGrpTotAmt_Cash, wLocGrpTotAmt_Cash, wAgentCodeIn, wCurrCode, wGuid, wIsInternal, wPrtPage, wStoreType , ect.wType
 		FROM dbo.eChipTran AS ect WITH (nolock) WHERE ect.wGuid = @pGuid
 		UNION ALL
-		SELECT RowID, wCashChip, wTranType, wGrpTotAmt_Cash, wLocGrpTotAmt_Cash, wAgentCodeIn, wCurrCode, wGuid, wIsInternal, wPrtPage, wStoreType  
+		SELECT RowID, wCashChip, wTranType, wGrpTotAmt_Cash, wLocGrpTotAmt_Cash, wAgentCodeIn, wCurrCode, wGuid, wIsInternal, wPrtPage, wStoreType , vct.wType
 		FROM arch.vwChipTran AS vct WITH (nolock) WHERE vct.wGuid = @pGuid
 	)
 	SELECT SUM(ect.wCashChip) AS wSumCashChip, 
@@ -31,6 +31,7 @@ BEGIN
 	WHERE --ect.wStoreType IN ('STORE_C','WIN') AND 
 		  ect.wIsInternal = 'N' AND   --不需要算內部數的
 		  (ect.wPrtPage = 1 OR ect.wPrtPage IS NULL) -- 只計算prtPage = 1
+		  AND ect.wType = 'B'
 	GROUP BY ect.wTranType
 END
 GO

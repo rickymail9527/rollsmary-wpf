@@ -136,6 +136,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "wLabelIsFreeMargin", Title = Lang.wLabelIsFreeMargin, wDescr = Lang.txtAgentGeneralLabel, KeyID = 102 });
             __lst.Add(new Option() { Key = "wIsExtGrp", Title = Lang.wIsExtGrp, wDescr = Lang.txtAgentGeneralLabel, KeyID = 103 });
             __lst.Add(new Option() { Key = "wSunAppTransferLimit", Title = Lang.wSunAppTransferLimit, wDescr = Lang.txtAgentGeneralLabel, KeyID = 132 });
+            __lst.Add(new Option() { Key = "wIsSunAppTransfer", Title = Lang.wSunAppTransferLimit, wDescr = Lang.txtAgentGeneralLabel, KeyID = 135 });
 
             //特別設定
             __lst.Add(new Option() { Key = "wStoreLock", Title = Lang.wStoreLock, wDescr = Lang.txtAgentSpecialLabel, KeyID = 104 });
@@ -171,9 +172,10 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "SMS_GRP_ROLLING", Title = Lang.type_SMS_GRP_ROLLING, wDescr = "", KeyID = 129 });
             __lst.Add(new Option() { Key = "SMS_GRP_STORE", Title = Lang.type_SMS_GRP_STORE, wDescr = "", KeyID = 130 });
             __lst.Add(new Option() { Key = "SMS_GRP_TELEBET", Title = Lang.type_SMS_GRP_TELEBET, wDescr = "", KeyID = 131 });
+            __lst.Add(new Option() { Key = "SMS_GRP_AGENTUPD", Title = Lang.type_SMS_GRP_AGENTUPD, wDescr = "", KeyID = 133 });
 
 
-            __lst.Add(new Option() { Key = "wFreeHandlingFee", Title = Lang.txtFreeHandlingFee, wDescr = Lang.txtFreeHandlingFee, KeyID = 132 });
+            __lst.Add(new Option() { Key = "wFreeHandlingFee", Title = Lang.txtFreeHandlingFee, wDescr = Lang.txtFreeHandlingFee, KeyID = 134 });
 
 
         }

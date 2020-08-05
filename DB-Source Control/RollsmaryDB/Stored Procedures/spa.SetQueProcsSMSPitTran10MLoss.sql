@@ -32,7 +32,8 @@ BEGIN
         wCrtDt,
         wCrtBy,
         wUpdDt,
-        wUpdBy
+        wUpdBy,
+		wPriority
     )
     SELECT @sRowID,
            99,
@@ -43,7 +44,8 @@ BEGIN
            @sNow,
            1000000000,
            @sNow,
-           1000000000;
+           1000000000,
+		   6;
 END;
 
 

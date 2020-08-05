@@ -9,6 +9,7 @@ CREATE PROCEDURE [spq].[GetRollingCenterLst]
 		版面:一條龍管理 
 	*/
     @pAgentCodeIn AS VARCHAR(14) = NULL,
+	@pLocation AS VARCHAR(50),
     @pCompNo AS INT,
     @pStartDate AS DATETIME2,
     @pEndDate AS DATETIME2,
@@ -63,6 +64,7 @@ BEGIN
 
 	DECLARE
 	@sAgentCodeIn AS VARCHAR(14),
+	@sLocation AS VARCHAR(50),
 	@sCompNo AS INT,
 	@sStartDate AS DATETIME2,
 	@sEndDate AS DATETIME2,
@@ -75,6 +77,7 @@ BEGIN
 	@sRefTranNo AS VARCHAR(15) 
 
     SET @sAgentCodeIn = ISNULL(@pAgentCodeIn, '');
+	SET @sLocation = ISNULL(@pLocation, '');
     SET @sCompNo = ISNULL(@pCompNo, 0);
     SET @sStartDate = ISNULL(@pStartDate, '0001-01-01');
     SET @sEndDate = ISNULL(@pEndDate, '9999-12-31');
@@ -127,7 +130,12 @@ BEGIN
 		ON df.wBatchGuid = rc.wBatchGuid
 		INNER JOIN eRollingCentreDtl dtl WITH (INDEX(PI_eRollingCentreDtl04))
 		ON rc.wBatchGuid = dtl.wBatchGuid
+		INNER JOIN dbo.mCompany mc
+		ON rc.wCompNo = mc.wCompNo
 		WHERE rc.wPlayType = 'A'
+			AND (@sLocation = ''
+				OR mc.wLocation = @sLocation
+			)
 			AND (
 				@sCompNo = 0
 				OR rc.wCompNo = @sCompNo
@@ -252,8 +260,8 @@ BEGIN
                       END
                   ) AS wCompleteCnt,
                COUNT(1) AS wRowCnt,
-               FORMAT(MIN(crcrcd.wInTime), 'yyyy-MM-dd hh:mm') AS wInTime,
-               FORMAT(MAX(crcrcd.wOutTime), 'yyyy-MM-dd hh:mm') AS wOutTime,
+               FORMAT(MIN(crcrcd.wInTime), 'yyyy-MM-dd HH:mm') AS wInTime,
+               FORMAT(MAX(crcrcd.wOutTime), 'yyyy-MM-dd HH:mm') AS wOutTime,
                SUM(rt.wRollingKey) AS wRollingKey,
                SUM(rt.wRolling) AS wRolling
         FROM cteRCRollingDetail crcrcd

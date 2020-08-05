@@ -2,17 +2,15 @@
 using Newtonsoft.Json.Converters;
 using RollsMary.Share.Global.Constants;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
-{
+namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication {
     [JsonObject]
-    public class GetCreditApplicationTotalItemRp
-    {
+    public class GetCreditApplicationTotalItemRp {
         private CreditApplicationStatus _key;
         [JsonProperty("key")]
         [JsonConverter(typeof(StringEnumConverter))]
         public CreditApplicationStatus Key {
             get {
-                if(_key == CreditApplicationStatus.UNKNOWN)
+                if (_key == CreditApplicationStatus.UNKNOWN)
                     _key = (CreditApplicationStatus)RecStatus;
                 return _key;
             }

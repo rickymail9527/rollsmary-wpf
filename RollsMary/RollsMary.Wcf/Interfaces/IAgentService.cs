@@ -1288,13 +1288,18 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListImport")]
-        GetBlackListImportRp GetBlackListImport(GetBlackListImportRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListImportDtl")]
+        GetBlackListImportDtlRp GetBlackListImportDtl(GetBlackListImportDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListImportLst")]
+        GetBlackListImportLstRp GetBlackListImportLst(GetBlackListImportLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetBlackListImport")]
-        ResponseModels.SetBaseRp SetBlackListImport(SetBlackListImportRt pRt);
+        SetBlackListImportRp SetBlackListImport(SetBlackListImportRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

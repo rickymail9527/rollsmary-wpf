@@ -216,6 +216,7 @@ namespace CRM.Other.ViewModel {
                     pAdviceStatus = __statusKey,
                     pType = __typeKey,
                     pDeptCd = __deptKey,
+                    pAgentCodeIn = __spvm.UcAgentCodeVM.wAgentCodeIn,
                     pFromDate = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wFmDate : null,
                     pToDate = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null,
                     pLangCd = LoginInfo.wUsrSysLang,
@@ -376,8 +377,14 @@ namespace CRM.Other.ViewModel {
                         pUcList_ShowType = UcListShowType.ComboBox
                     });
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.DateTimePeriod2,
+                        pControl = SearchControl.AgentCode,
                         pSeq = 4,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.DateTimePeriod2,
+                        pSeq = 5,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
                         pDatePeriod_txtDatePeriod = Lang.wCollectDt,

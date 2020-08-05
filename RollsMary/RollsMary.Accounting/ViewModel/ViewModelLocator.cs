@@ -62,6 +62,7 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<ExpDtlViewModel>();
                 SimpleIoc.Default.Register<BonusAchievementRateSetLstViewModel>();
                 SimpleIoc.Default.Register<BonusAchievementRateSetDtlViewModel>();
+                SimpleIoc.Default.Register<SUNERPCefAgentDividendViewModel>();
             } else {
                 SimpleIoc.Default.Register<Accounting.Service.IAccountingRepository, Accounting.Service.AccountingRepository>();
                 SimpleIoc.Default.Register<ChartOfAccViewModel>();
@@ -97,6 +98,7 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<ExpDtlViewModel>();
                 SimpleIoc.Default.Register<BonusAchievementRateSetLstViewModel>();
                 SimpleIoc.Default.Register<BonusAchievementRateSetDtlViewModel>();
+                SimpleIoc.Default.Register<SUNERPCefAgentDividendViewModel>();
             }
         }
 
@@ -319,6 +321,14 @@ namespace RollsMary.Accounting.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static SUNERPCefAgentDividendViewModel SUNERPCefAgentDividend(string pKey)
+        {
+            string _key = Func.Get_RealKey<SUNERPCefAgentDividendViewModel>(pKey);
+            SUNERPCefAgentDividendViewModel _vm = ServiceLocator.Current.GetInstance<SUNERPCefAgentDividendViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -357,6 +367,7 @@ namespace RollsMary.Accounting.ViewModel {
             SimpleIoc.Default.Unregister<ExpDtlViewModel>();
             SimpleIoc.Default.Unregister<BonusAchievementRateSetLstViewModel>();
             SimpleIoc.Default.Unregister<BonusAchievementRateSetDtlViewModel>();
+            SimpleIoc.Default.Unregister<SUNERPCefAgentDividendViewModel>();
         }
     }
 }

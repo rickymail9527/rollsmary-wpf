@@ -22,13 +22,11 @@ namespace RollsMary.WebAPI.SUN.Validator.CreditApplication {
             RuleFor(r => r.UpdBy).NotEmpty().GreaterThan(0).WithMessage("Please input a valid updBy id.");
         }
 
-        private bool CheckStringValueValid(string pValue)
-        {
+        private bool CheckStringValueValid(string pValue) {
             return !string.IsNullOrWhiteSpace(pValue);
         }
 
-        private bool CheckRecStatusValid(CreditApplicationStatus? pRecStatus)
-        {
+        private bool CheckRecStatusValid(CreditApplicationStatus? pRecStatus) {
             return pRecStatus != null && Share.Global.Constants.CreditApplication.VALID_STATUS_LIST.Any(rs => pRecStatus == rs);
         }
 

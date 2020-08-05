@@ -274,6 +274,11 @@ BEGIN
         wTTLIOUPenalty             NUMERIC(18, 4) NOT NULL,
         wTTLIOUPenalty_Y           NUMERIC(18, 4) NOT NULL,
         wTTLIOUPenalty_F           NUMERIC(18, 4) NOT NULL,
+
+	　　wIOUPenalty_CH			   NUMERIC(18,4),
+	　　wTTLIOUPenalty_CH		   NUMERIC(18,4),
+	　　wIOUPenalty_CH_ExpiryDate  DATE,
+
         wDnLvlAgentCodeIn          VARCHAR(14)
 	)
 	CREATE INDEX ResultData_idx ON #GetAgentSummaryCredit_UpLvl_V3_ResultData (wAgentCodeIn ASC,wAgentLevel ASC)

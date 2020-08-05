@@ -2,7 +2,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-CREATE PROCEDURE [spq].[GetAgentTypeLabelEliteList](
+CREATE  PROCEDURE [spq].[GetAgentTypeLabelEliteList](
 	/*
 	 版面:新查數易- [尊華會]獲取Agent類別Label
 	 2019-08-20  fix 判斷轉碼要包含所有下線
@@ -155,7 +155,7 @@ BEGIN
 	SELECT ma.wAgentCodeIn,al.wLabelCode,wSeqNo = 2,al.wLabelTitle
 	FROM #sAgentList_GetAgentTypeLabelElite ma
 	INNER JOIN dbo.mAgentLabel al ON al.wLabelCode = 'AGENT_TYPE_OVERSEAS'
-	INNER JOIN mAgent ma2 ON ma2.wAgentCodeIn = ma.wAgentCodeIn AND (ma2.wLineGrp in ('RR','F','Q','V','OJ','U','ZCD',N'外OW','P') OR ma2.wViewGrp in ('RR','F','Q','V','OJ','U','ZCD',N'外OW','P'))
+	INNER JOIN mAgent ma2 ON ma2.wAgentCodeIn = ma.wAgentCodeIn AND (ma2.wLineGrp in ('RR','F','Q','V','U','ZCD',N'外OW','P') OR ma2.wViewGrp in ('RR','F','Q','V','U','ZCD',N'外OW','P'))
 	LEFT JOIN #GetAgentLabel_ResultData rd ON rd.wAgentCodeIn = ma.wAgentCodeIn 
 	WHERE rd.wAgentCodeIn IS NULL
 

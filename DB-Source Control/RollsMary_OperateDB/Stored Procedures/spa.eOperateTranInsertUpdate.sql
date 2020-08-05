@@ -7,6 +7,9 @@ CREATE  PROCEDURE [spa].[eOperateTranInsertUpdate](
 版面:	運營管理Dtl
 Remark: 用於SaveData  		@ActionOperate,@SaveData  function
 		修改為可以有N場N局(一個營運單可以有N場，一場可以有N局) 2017-1-8
+2020-06-18 OP#38809, 營運記錄 - 加入關聯單號
+2020-06-19 OP#38774,營運SMS - 客上2倍SMS報數
+2020-07-30 舊DB不支持Json, OperateTranTrip改為XML方式
 */
     @pSessionInfo AS NVARCHAR(255) = '',
 	@pMainCompNo AS INT,
@@ -17,6 +20,7 @@ Remark: 用於SaveData  		@ActionOperate,@SaveData  function
 	@pXMLOperateTranIOULst AS XML,
 	@pXMLOperateTranCustHis AS XML,
 	@pXMLKeyValue AS XML,
+	@pXMLOperateTranTrip AS XML,  --2020-06-18 OP#38809, 營運記錄 - 加入關聯單號
 	@pCompNo AS INT,  --這個字段是臨時結算需要
 	@pDefaultMainCompNo INT,  --這個字段是臨時結算需要
 	@pCurSettleDate DATETIME,  --這個字段是臨時結算需要
@@ -33,11 +37,19 @@ BEGIN
 	SET @pUserLineGrp = ISNULL(@pUserLineGrp, '');
 	SET @pMsg = 'OK';
 
+	----------result set-----------
+	--DECLARE @sResultSet TABLE (
+	--  RowID  BIGINT
+	--)     
+	--SELECT * FROM @sResultSet; RETURN
+	---------end result set--------
+
 	DECLARE @sDocHandleOperateTranDtl INT
 		,@sDocHandleOperateTranComp INT
 		,@sDocHandleOperateTranIOU INT
 		,@sDocHandleOperateTranCustHis INT
 		,@sDocHandleKeyValue INT
+		,@sDocHandleOperateTranTrip INT
 		
 
 	BEGIN TRY
@@ -46,6 +58,7 @@ BEGIN
 		EXEC sp_xml_preparedocument @sDocHandleOperateTranIOU OUTPUT, @pXMLOperateTranIOULst;
 		EXEC sp_xml_preparedocument @sDocHandleOperateTranCustHis OUTPUT, @pXMLOperateTranCustHis
 		EXEC sp_xml_preparedocument @sDocHandleKeyValue OUTPUT, @pXMLKeyValue
+		EXEC sp_xml_preparedocument @sDocHandleOperateTranTrip OUTPUT, @pXMLOperateTranTrip
 
 		SELECT *
 		INTO #sOperateTranDtl
@@ -202,6 +215,15 @@ BEGIN
 				wValueFourth NVARCHAR(100),
 				wValueFifth NVARCHAR(100)
 				)
+        
+		SELECT * 
+		INTO #sOperateTranTrip
+		FROM OPENXML(@sDocHandleOperateTranTrip, 'DataSet/Record', 1) WITH (
+                wOperateRefNo VARCHAR(20),
+				wStatus CHAR(1),
+				wUpdBy BIGINT
+				)
+
 
 		-- CHECKING
 		-- 檢查Status是否可以改
@@ -989,6 +1011,17 @@ BEGIN
 		SELECT @pRefNo = wRefNo
 		FROM dbo.eOperateTran ot
 		WHERE ot.RowID = @sOperateTranRID
+
+		--2020-06-18 OP#38809, 保存關聯單號
+		IF EXISTS(SELECT 1 FROM #sOperateTranTrip) BEGIN 
+			DECLARE @sXML XML;
+			SET @sXML = (SELECT TOP 1 @pRefNo AS wRefNo, wOperateRefNo, wStatus, wUpdBy FROM #sOperateTranTrip FOR XML RAW('Record'),ROOT('DataSet'))
+			EXEC [spa].[SetProcessOperateTranTrip] @sXML,@pCompNo,0,'N',@pRtnCode OUTPUT, @pMsg OUTPUT
+			IF @pRtnCode <> 0 BEGIN
+			   RAISERROR(@pMsg, 16,1);
+			END
+		END
+		 
 
 	-- END eOperateTran, suppose only 1 row data for each call ---------------------------------------------
 		IF @sIsOldSectioNo <> 'Y'
@@ -1995,6 +2028,19 @@ BEGIN
 			FROM dbo.eOperateTranSettleDtl otsd
 			INNER JOIN dbo.eOperateTranDtl otd ON otsd.wOperateTranDtlRID = otd.RowID AND otsd.wSectionNo = otd.wLastSectionNo
 			WHERE otd.RowID = @sOperateTranDtlRID
+
+			--2020-06-19 OP#38774,營運SMS - 客上2倍SMS報數
+			IF @sOrgDtlStatusOperate = '6' AND @sDtlStatusOperate = '10' --從要求離場變為離場
+			BEGIN
+				EXEC spa.SetProcessOperateSMSCustWinDoubleToOpsMan @pRefNo = @pRefNo,                 -- varchar(20)
+																   @pErrCode = @pRtnCode OUTPUT, -- int
+																   @pErrMsg = @pMsg OUTPUT    -- nvarchar(200)
+
+				IF @pRtnCode <> 0 
+				BEGIN
+					RAISERROR (@pMsg, 16, 1);
+				END
+			END
 		END
 		ELSE
 		BEGIN
@@ -2068,6 +2114,8 @@ BEGIN
 
 	EXEC sp_xml_removedocument @sDocHandleKeyValue
 
+	EXEC sp_xml_removedocument @sDocHandleOperateTranTrip
+
 	IF OBJECT_ID('tempdb..#sOperateTranDtl') IS NOT NULL
 				DROP TABLE #sOperateTranDtl
 
@@ -2083,8 +2131,11 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sKeyValue') IS NOT NULL
 				DROP TABLE #sKeyValue
 	IF OBJECT_ID('tempdb..#sOrgOperateTranStaff') IS NOT NULL
-				DROP TABLE #sOrgOperateTranStaff			
+				DROP TABLE #sOrgOperateTranStaff
+	IF OBJECT_ID('tempdb..#sOperateTranTrip') IS NOT NULL
+				DROP TABLE #sOperateTranTrip				
 END
+
 
 
 

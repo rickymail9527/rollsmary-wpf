@@ -6,6 +6,9 @@ CREATE PROCEDURE [util].[Other2Agent_GenAgentAccountTypeUpDownV4]
 (
 /*
 exec [util].[Other2Agent_GenAgentAccountTypeUpDownV4] 'Y'
+
+
+exec [util].[Other2Agent_GenAgentAccountTypeUpDownV4] 'N'
 */
 	@pIsPreview VARCHAR(1) = 'Y' --N/Y  
 )
@@ -101,7 +104,7 @@ BEGIN
 		)
 
 		INSERT INTO #sOtherLine_Old(wLineGrp)
-	     	SELECT wLineGrp FROM [dbo].[fnGetOtherLine]();
+	     	SELECT wLineGrp FROM [dbo].[fnAgentAccountTypeUpDownV4OtherLine] ();
 
 		INSERT INTO #sOtherLine_New(wLineGrp)
 			SELECT wLineGrp FROM [dbo].[fnAgentAccountTypeUpDownV4OtherLine] ();
@@ -128,7 +131,7 @@ BEGIN
 		SELECT DISTINCT ma.wAgentCodeIn 
 		FROM dbo.mAgent ma
 		INNER JOIN #sOtherLine_New AS soln 
-			ON soln.wLineGrp = ma.wLineGrp 
+			ON (soln.wLineGrp = ma.wLineGrp OR soln.wLineGrp = ma.wShareGrp) AND ma.wShareGrp NOT IN('OJ')
 		WHERE
 			ma.wType = 'AGENT' AND ma.wStatus IN('A','I');;	
 			
@@ -173,7 +176,7 @@ BEGIN
 
 	INSERT INTO #sCalAgentAccountTypeUpDownV4RtnList(wRowIndex,wAgentCodeIn, wDate, wAgentType, wRuleGroup, wYearMth, wHasUpdate, wIsNeedUpDown, wIsNeedRefreshDate, wRuleCheckType_Cal, wYearMth_Cal, wAccountType_Org, wAccountType_Cal, wAccountType_New, wRollingAmtHKD_Month, wRollingAmtHKD_OneGame, wRollingDay, wIOUOverDay, wRollingAmtHKD_Month_In_Cal, wRollingAmtHKD_OneGame_In_Cal, wRollingDay_In_Cal, wIOUOverDay_In_Cal, wMemberDate_Org, wMemberDate_Cal, wMemberDate_New, wLevelDate_Org, wLevelDate_Cal, wLevelDate_New, wAccountTypeGroup_Org, wAccountTypeGroup_AgentType, wAccountTypeGroup_Cal, wAccountTypeGroup_New, wRuleGade_Org, wRuleGade_Cal, wRuleGade_New, wComingDegradeDay, wNeedRollingAmtHKD_OneGame_ToNextGade, wMoreRollingAmtHKD_ToNextGade, wThisGameMoreRollingAmtHKD_ToNextGade, wNeedRollingAmtHKD_OneGame_ToKeepGade, wMoreRollingAmtHKD_ToKeepGade, wNewRuleRid, wYearMth_CheckIn)
 	EXEC Rollsmary.spa.CalAgentAccountTypeUpDownV4 @pAgentList=@sAgentList, -- nvarchar(max)
-	    @pDate='2019-10-31', -- date
+	    @pDate='2020-06-04', -- date
 	    @pFilterJson=N'{"IsFirstRun":"Y","ReturnAgentLimitParamIn":"Y"}' -- nvarchar(max)
 
 		DELETE #sCalAgentAccountTypeUpDownV4RtnList WHERE ISNULL(wAccountType_New,'') = ''
@@ -221,7 +224,7 @@ BEGIN
 						wKingCount = 0, 
 						wRollingAmt = ISNULL(scaatudvrl.wRollingAmtHKD_Month,0), 
 						wIsManual = 'N', 
-						wRemark = N'2019-10-31 新會籍更新', 
+						wRemark = N'2020-06-04 新會籍更新', 
 						wMemberDate = scaatudvrl.wMemberDate_New, 
 						wLevelDate = scaatudvrl.wLevelDate_New, 
 						wAgentLabelElite = '', 

@@ -412,7 +412,8 @@ BEGIN
 		@sRequestRID				BIGINT,					-- PitTranRequest RID
 		@sIsSkipSMS					VARCHAR(1) = 'N',		-- 還原交易內容唔出SMS		
 		@sIsRecalStoreType			CHAR(1) = 'N',			-- 轉帳時..如果自己轉自己(跨貨幣) 類型不變, 如果不同戶...現金碼,本票不變, 其他變為現金
-		@sIsFreeHandlingFee			CHAR(1) = 'N'			-- 存款時免手續費
+		@sIsFreeHandlingFee			CHAR(1) = 'N',			-- 存款時免手續費
+		@sFuncCd                    VARCHAR(100) = ''       
 
     SET @sBeginTranCount = @@trancount;
 
@@ -508,7 +509,8 @@ BEGIN
 			@sRequestRID = ISNULL(wRequestRID, 0),
 			@sIsSkipSMS = ISNULL(wIsSkipSMS,'N'),
 			@sIsRecalStoreType = ISNULL(wIsRecalStoreType,'N'),
-			@sIsFreeHandlingFee = ISNULL(wIsFreeHandlingFee,'N')
+			@sIsFreeHandlingFee = ISNULL(wIsFreeHandlingFee,'N'),
+			@sFuncCd = ISNULL(wFuncCd,'')
 			
 		FROM #sTransferModel;
 
@@ -714,7 +716,8 @@ BEGIN
 		wCreditAgentCodeIn		VARCHAR(14),
 		wSourceCurrCode			VARCHAR(3),			--日rate = 原currcode	| 月rate = 對應貨幣
 		wSourceFxRate			NUMERIC(12,6),		--日rate = 1				| 月rate = wSourceCurrCode FxRate
-		wIOUDialRID				BIGINT
+		wIOUDialRID				BIGINT,
+		wHoldYearMth			VARCHAR(6)
     )
 
 	SELECT * INTO #sCapitalTranDtl
@@ -7796,6 +7799,52 @@ BEGIN
 
 		----------------------------------------------------------------------------------------------------------------------------------------
 
+		----Special Checking 
+		----每日APPS+帳房綜合只可以轉帳一次....而嗰一次最多只可以500萬HKD
+		--DECLARE @sIsCustTransfer CHAR(1) = 'N'
+		--DECLARE @sCustTransferHKD NUMERIC(18,4) = 0
+
+		--SELECT @sIsCustTransfer = CASE WHEN COUNT(DISTINCT dtl.wAgentCodeIn) > 1 THEN 'Y' ELSE 'N' END 
+		--FROM #sTransferModelDtl dtl 
+		--INNER JOIN dbo.mAgent ma 
+		--ON dtl.wAgentCodeIn = ma.wAgentCodeIn
+		--WHERE ma.wType = 'AGENT'
+
+		--IF @sIsCustTransfer = 'Y'
+		--BEGIN
+		--	IF (SELECT COUNT(1) FROM dbo.eTransferCentreDtl etcd 
+		--	WHERE etcd.wAgentCodeIn = @sAgentCodeIn AND etcd.wCurDateTime >= FORMAT(GETDATE(),'yyyy-MM-dd')
+		--	AND etcd.wIsTransfer = 'Y'
+		--	AND etcd.wProcessType IN ('SUN','STC')) > 0
+		--	BEGIN
+		--		SET @pErrCode = 10005002
+		--		SET @pErrMsg = CONCAT(CHAR(10),N'已超出每日轉帳次數或金額上限' )
+
+		--	END
+
+		--	;WITH cteToRecordSource AS (
+		--		SELECT tm.TranID, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate, SUM(tm.wAmount) AS wAmount 
+		--		FROM #sTransferModelDtl tm WHERE tm.wTransferTranType = 'TO' AND tm.wPairNum = 0
+		--		GROUP BY tm.TranID, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate
+		--	),cteToRecord AS (
+		--		SELECT rt.* , stccl.wFxRate AS wFxRateToHKD, rt.wAmount * stccl.wFxRate AS wAmountHKD 
+		--		FROM cteToRecordSource rt
+		--		INNER JOIN #sTransferCentreCurrList stccl
+		--		ON rt.wCurrCode = stccl.wCurr
+		--		AND stccl.wToCurr = 'HKD'
+		--	)
+						
+		--	SELECT @sCustTransferHKD = wAmountHKD FROM cteToRecord
+
+		--	IF @sCustTransferHKD > 5000000
+		--	BEGIN
+		--		SET @pErrCode = 10005002
+		--		SET @pErrMsg = CONCAT(CHAR(10),N'已超出每日轉帳次數或金額上限' )
+
+		--	END	
+
+		--END
+
 		--------------------------------------------Run Transaction---------------------------------
 		
 		IF (@pTryRun = 'N' AND @pErrCode = 0)
@@ -7851,95 +7900,8 @@ BEGIN
 				,@sSMSRemark
 				,@sType
 				WHERE 
-				(SELECT COUNT(*) FROM eTransferCentre WHERE wGuid = @pGUID) = 0        
-  
-				------------------------ Insert eTransferCentre Dtl -----------------------------
-
-				BEGIN TRY
-
-					DECLARE @sIsTransfer CHAR(1) = 'N'
-					SELECT @sIsTransfer = CASE WHEN COUNT(DISTINCT wAgentCodeIn) > 1 THEN 'Y' ELSE 'N' END FROM #sTransferModelDtl 
-
-					--SELECT @sIsTransfer AS IsTransfer
-
-					--From
-					;WITH cteFmRecord AS (
-						SELECT tm.TranID, tm.wAgentCodeIn, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate, SUM(tm.wAmount) AS wAmount 
-						FROM #sTransferModelDtl tm WHERE tm.wTransferTranType = 'FROM' 
-						GROUP BY tm.TranID, tm.wAgentCodeIn, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate
-					)
-					--To
-					,cteToRecordSource AS (
-						SELECT tm.TranID, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate, SUM(tm.wAmount) AS wAmount 
-						FROM #sTransferModelDtl tm WHERE tm.wTransferTranType = 'TO'
-						GROUP BY tm.TranID, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate
-					),cteToRecord AS (
-						SELECT rt.* , stccl.wFxRate AS wFxRateToHKD, rt.wAmount * stccl.wFxRate AS wAmountHKD 
-						FROM cteToRecordSource rt
-						INNER JOIN #sTransferCentreCurrList stccl
-						ON rt.wCurrCode = stccl.wCurr
-						AND stccl.wToCurr = 'HKD'
-					)
-
-					INSERT INTO dbo.eTransferCentreDtl
-					(
-					    wGuid,
-					    wCompNo,
-					    wCageCodeIn,
-					    wCurDateTime,
-					    wShiftDate,
-					    wShift,
-					    wPeriodCodeIn,
-						wAgentCodeIn,
-					    wProcessType,
-					    wType,
-					    wSubType,
-					    wRelatType,
-					    wRelatSubType,
-					    wFmCurrCode,
-					    wFmAmount,
-					    wFxRate,
-					    wToCurrCode,
-					    wToAmount,
-					    wFxRateToHKD,
-					    wAmountHKD,
-					    wFreeHandlingFee,
-					    wIsTransfer
-					)
-		
-					SELECT @pGUID,
-						   @pCompNo,
-						   @pCageCodeIn,
-						   dbo.fnUTC8Now() AS wCurDateTime, 
-						   @pMainShiftDate AS wShiftDate,
-						   @pMainShift AS wShift,
-						   sp.wPeriodCodeIn AS wPeriodCodeIn,
-                           fr.wAgentCodeIn,
-                           RIGHT(@pGUID,3) AS wProcessType,
-                           fr.wTransferType AS wType,
-						   fr.wType AS wSubType,
-						   tr.wTransferType AS wRelatType,
-						   tr.wType AS wRelatSubType,
-						   fr.wCurrCode AS wFmCurrCode,
-                           fr.wAmount AS wFmAmount,
-						   fr.wFxRate AS wFxRate,
-                           tr.wCurrCode AS wToCurrCode,
-                           tr.wAmount AS wToAmount,
-						   tr.wFxRateToHKD AS wFxRateToHKD,
-						   tr.wAmountHKD AS wAmountHKD,
-                           @sIsFreeHandlingFee AS wFreeHandlingFee,
-						   @sIsTransfer AS wIsTransfer                           
-					FROM cteFmRecord fr 
-					INNER JOIN cteToRecord tr
-					ON tr.TranID = fr.TranID
-					INNER JOIN mSettlePeriod sp 
-					ON sp.wCompNo = @pCompNo AND sp.wCageCodeIn = @pCageCodeIn AND @pMainShiftDate between sp.wStartDate And sp.wEndDate;
-
-				END TRY
-				BEGIN CATCH
-				END CATCH
-		
-
+				(SELECT COUNT(*) FROM eTransferCentre WHERE wGuid = @pGUID) = 0    
+				
 
 				/****************************************************************************/    
 				     
@@ -8080,7 +8042,101 @@ BEGIN
 				wCustomerCName = (SELECT wCustCName FROM dbo.mCustomer WITH (NOLOCK) WHERE RowID = wCustomerRid)
 				WHERE ISNULL(wCustomerCName,'') = ''  
 				-------------------------------------------------              
-				
+								  
+				------------------------ Insert eTransferCentre Dtl -----------------------------
+				--After Customer
+				BEGIN TRY
+
+					DECLARE @sIsTransfer CHAR(1) = 'N'
+					DECLARE @sAgentCustRid BIGINT
+
+					SELECT TOP 1 @sAgentCustRid = wCustomerRid FROM @TranTable WHERE wTranAgentCodeIn = @sAgentCodeIn
+
+					SELECT @sIsTransfer = CASE WHEN COUNT(DISTINCT wAgentCodeIn) > 1 THEN 'Y' ELSE 'N' END FROM #sTransferModelDtl 
+
+					--SELECT @sIsTransfer AS IsTransfer
+
+					--From
+					;WITH cteFmRecord AS (
+						SELECT tm.TranID, tm.wAgentCodeIn, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate, SUM(tm.wAmount) AS wAmount 
+						FROM #sTransferModelDtl tm WHERE tm.wTransferTranType = 'FROM' AND tm.wPairNum = 0
+						GROUP BY tm.TranID, tm.wAgentCodeIn, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate
+					)
+					--To
+					,cteToRecordSource AS (
+						SELECT tm.TranID, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate, SUM(tm.wAmount) AS wAmount 
+						FROM #sTransferModelDtl tm WHERE tm.wTransferTranType = 'TO' AND tm.wPairNum = 0
+						GROUP BY tm.TranID, tm.wTransferTranType, tm.wTransferType, tm.wType, tm.wCurrCode, tm.wFxRate
+					),cteToRecord AS (
+						SELECT rt.* , stccl.wFxRate AS wFxRateToHKD, rt.wAmount * stccl.wFxRate AS wAmountHKD 
+						FROM cteToRecordSource rt
+						INNER JOIN #sTransferCentreCurrList stccl
+						ON rt.wCurrCode = stccl.wCurr
+						AND stccl.wToCurr = 'HKD'
+					)
+
+					INSERT INTO dbo.eTransferCentreDtl
+					(
+					    wGuid,
+					    wCompNo,
+					    wCageCodeIn,
+					    wCurDateTime,
+					    wShiftDate,
+					    wShift,
+					    wPeriodCodeIn,
+						wAgentCodeIn,
+					    wProcessType,
+					    wType,
+					    wSubType,
+					    wRelatType,
+					    wRelatSubType,
+					    wFmCurrCode,
+					    wFmAmount,
+					    wFxRate,
+					    wToCurrCode,
+					    wToAmount,
+					    wFxRateToHKD,
+					    wAmountHKD,
+					    wFreeHandlingFee,
+					    wIsTransfer,
+						wCustomerRid
+					)
+		
+					SELECT @pGUID,
+						   @pCompNo,
+						   @pCageCodeIn,
+						   dbo.fnUTC8Now() AS wCurDateTime, 
+						   @pMainShiftDate AS wShiftDate,
+						   @pMainShift AS wShift,
+						   sp.wPeriodCodeIn AS wPeriodCodeIn,
+                           fr.wAgentCodeIn,
+                           RIGHT(@pGUID,3) AS wProcessType,
+                           fr.wTransferType AS wType,
+						   fr.wType AS wSubType,
+						   tr.wTransferType AS wRelatType,
+						   tr.wType AS wRelatSubType,
+						   fr.wCurrCode AS wFmCurrCode,
+                           fr.wAmount AS wFmAmount,
+						   fr.wFxRate AS wFxRate,
+                           tr.wCurrCode AS wToCurrCode,
+                           tr.wAmount AS wToAmount,
+						   tr.wFxRateToHKD AS wFxRateToHKD,
+						   tr.wAmountHKD AS wAmountHKD,
+                           @sIsFreeHandlingFee AS wFreeHandlingFee,
+						   @sIsTransfer AS wIsTransfer ,
+						   ISNULL(@sAgentCustRid,-1) AS wCustomerRid                          
+					FROM cteFmRecord fr 
+					INNER JOIN cteToRecord tr
+					ON tr.TranID = fr.TranID
+					INNER JOIN mSettlePeriod sp 
+					ON sp.wCompNo = @pCompNo AND sp.wCageCodeIn = @pCageCodeIn AND @pMainShiftDate between sp.wStartDate And sp.wEndDate;
+
+				END TRY
+				BEGIN CATCH
+				END CATCH
+
+				--------------------------------------------------------------------------------------------------
+
 				SET @sLoopStart = 1
 				WHILE (@sLoopStart <= (SELECT COUNT(*) FROM @TranTable))
 				BEGIN
@@ -8525,6 +8581,7 @@ BEGIN
 									,Dtl.wCreditAgentCodeIn
 									,Dtl.wSourceCurrCode
 									,Dtl.wSourceFxRate
+									,Dtl.wHoldYearMth
 
 								FROM @TranTable tt
 								LEFT JOIN #sIOUTranDtl  Dtl
@@ -9531,7 +9588,7 @@ BEGIN
 						)
 
 						INSERT INTO #sCapitalSourceFm
-						SELECT RunID = (SELECT COUNT(*) FROM #sCapitalSourceFm) + 1,
+						SELECT RunID = (SELECT COUNT(*) FROM #sCapitalSourceFm) + ROW_NUMBER() OVER (ORDER BY fl.wChipStoreType),
                                wCompNo = @pCompNo,
                                wCageCodeIn = @pCageCodeIn,
                                fl.wTransferType,
@@ -9560,7 +9617,7 @@ BEGIN
 							)
 
 							INSERT INTO #sCapitalSourceFm
-							SELECT RunID = (SELECT COUNT(*) FROM #sCapitalSourceFm) + 1,
+							SELECT RunID = (SELECT COUNT(*) FROM #sCapitalSourceFm) + ROW_NUMBER() OVER (ORDER BY fl.wChipStoreType),
 								   wCompNo = @pCompNo,
 								   wCageCodeIn = @pCageCodeIn,
 								   fl.wTransferType,
@@ -9961,6 +10018,56 @@ BEGIN
 				--		RAISERROR (@pErrMsg, 16, 1);
 				--	END			
 				--END
+
+				/****************************************************************************/
+				--Update PitRequest 
+				IF (ISNULL(@sRequestRID,0)<>0 AND @sFuncCd='FINANCIAL_CENTRE')
+				BEGIN
+					DECLARE @sPitRequestDtlXML XML
+                    DECLARE @sUUID VARCHAR(30) = (SELECT ptr.UUID FROM SUNERP.dbo.PitTranRequest AS ptr WHERE ptr.RowID = @sRequestRID)
+					DECLARE @sTranType VARCHAR(20) = (SELECT ptr.TranType FROM SUNERP.dbo.PitTranRequest AS ptr WHERE ptr.RowID = @sRequestRID)
+					DECLARE @sCurrCode VARCHAR(3) = (SELECT TOP(1)ptrd.CurrCode FROM SUNERP.dbo.PitTranRequest AS ptr 
+					                                               INNER JOIN sunerp.dbo.PitTranRequestDtl AS ptrd
+																   ON ptr.RowID = ptrd.PitTranRequestRID
+																   WHERE ptr.RowID = @sRequestRID)
+					
+					SET @sPitRequestDtlXML = ''
+					SELECT @sPitRequestDtlXML = (
+						SELECT 
+							--TOP 1
+							0 AS RowID,
+							ptr.RowID AS PitTranRequestRID,
+							'' AS ShowType,
+							'' AS RollTranNo,
+							'TRANSFER' AS RollType,
+							@pGUID AS ReferNo,
+							'' AS CurrCode,
+							0 AS Amt,
+							'' AS ToAgentCodeIn,
+							'' AS SettleUUID,
+							@sUpdBy AS UpdBy,
+							dbo.fnUTC8Now() AS UpdDT,
+							'I' AS RecordState 
+						FROM SUNERP.dbo.PitTranRequest ptr
+						INNER JOIN sunerp.dbo.PitTranRequestDtl ptrd
+							ON ptrd.PitTranRequestRID = ptr.RowID
+						WHERE 
+							ptr.RowID = @sRequestRID OR (@sTranType = 'TRANSFER' AND ptr.UUID = @sUUID AND ptr.RowID <>@sRequestRID AND ptr.TranType = 'TRANSFER' AND ptrd.CurrCode = @sCurrCode)
+						FOR XML RAW('Record'),
+						ROOT('DataSet'));
+
+					EXEC SUNERP.spa.SetPitTranRequestDtl @pXML = @sPitRequestDtlXML,                 -- xml
+												  @pMainCompNo = @pMainCompNo,             -- int
+												  @pTestMode = 0,               -- int
+												  @pIsReturnRID = 'N',           -- char(1)
+												  @pNonceToken = NULL,            -- varchar(64)
+												  @pErrCode = @pErrCode OUTPUT, -- int
+												  @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+					IF @pErrCode > 0 BEGIN
+						RAISERROR ('UPDATE PitTranRequestDtl ERROR', 16, 1);
+					END
+				END
 								
 				/****************************************************************************/ 
 				-- Run Recal IOU
@@ -10295,6 +10402,7 @@ BEGIN
 
 				-- 海外 - 華1
 				CASE WHEN spiou.wType = 'F' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOUPENALTY_F_CHIPB')
+				WHEN spiou.wType = 'CH' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOUPENALTY_CH_CHIPB')
 				WHEN spiou.wType = 'Y' THEN 
 					-- 營運卡
 					CASE WHEN spiou.wCheckOutDatetime IS NULL OR spiou.wCheckOutDatetime >= '20140301' THEN (SELECT wValue FROM mSysTable WHERE wItemCode = 'IOU_Y_CHIPB01') 

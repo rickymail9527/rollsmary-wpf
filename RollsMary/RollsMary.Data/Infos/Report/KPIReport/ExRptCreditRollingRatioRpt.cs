@@ -1,10 +1,10 @@
-﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
+using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Data.Infos.Report.OtherReport {
     public class ExRptCreditRollingRatioRpt : BaseExcelReport, IExcelReport {
@@ -32,6 +32,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 ReportInfo _info = new ReportInfo();
                 List<GetRptMDKPICreditRollingRatioResult> _DataSet = _info.GetRptMDKPICreditRollingRatio(pYearMth, pIncludeProgramRolling);
 
+                string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+                //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+
+
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptCreditRollingRatio.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
 
@@ -51,7 +56,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _ws.Cells["A" + _rowNumStr].Value = _i.wTeamName;
                         _ws.Cells["B" + _rowNumStr].Value = _i.wUsrName;
                         _ws.Cells["C" + _rowNumStr].Value = _i.wAgentCode_Display;
-                        _ws.Cells["D" + _rowNumStr].Value = _i.wAgentCName;
+                        _ws.Cells["D" + _rowNumStr].Value = isMask == "Y" ? "***" : _i.wAgentCName;
                         _ws.Cells["E" + _rowNumStr].Value = _i.wRollingHKD;
                         _ws.Cells["F" + _rowNumStr].Value = _i.wTtlCredit;
                         _ws.Cells["G" + _rowNumStr].Value = _i.wCreditRollingRatio;
