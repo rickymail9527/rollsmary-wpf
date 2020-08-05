@@ -172,6 +172,7 @@ namespace RollsMary.UnitTest {
                 wFunctionName = sFunctionName,
                 wTestCaseSeqNo = iTestCaseSeqNo,
                 wInputJson = sInputJson,
+                wUrlPath = "",
                 wResultJson = sOutputJson,
                 wTestResult = sTestResult,
                 wResultLen = sResultLen,
