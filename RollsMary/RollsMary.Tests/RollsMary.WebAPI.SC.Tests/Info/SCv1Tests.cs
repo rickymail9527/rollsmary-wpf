@@ -1409,18 +1409,20 @@ namespace RollsMary.WebAPI.SC.Info.Tests {
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
                     Stopwatch _sw = Stopwatch.StartNew();
-                    JsonResult<SC_GetAgentInfoByQRRp> _rtnList = null;
+                    JsonResult<SC_GetAgentInfoByQRRp> _rtnLst = null;
+                    object _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))
-                            _rtnList = __info.GetAgentInfoByQR(JsonConvert.DeserializeObject<GetAgentInfoByQRRt>(_t.wInputJson));
+                            _rtnLst = __info.GetAgentInfoByQR(JsonConvert.DeserializeObject<GetAgentInfoByQRRt>(_t.wInputJson));
 
-                        if (_rtnList != null) {
-                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnList.Content.wCode);
-                            if (_rtnList.Content.wCode != 1 && _rtnList.Content.wCode != 1000) {
-                                _t.wRtnMsg = _rtnList.Content.wMessage;
-                                _rtnMsg = _rtnList.Content.wMessage;
-                                _rtnList = null;
+                        if (_rtnLst != null) {
+                            _t.wRtnErrCode = System.Convert.ToInt32(_rtnLst.Content.wCode);
+                            if (_rtnLst.Content.wCode != 0) {
+                                _t.wRtnMsg = _rtnLst.Content.wMessage;
+                                _rtnMsg = _rtnLst.Content.wMessage;
+                                _rtnLst = null;
                             } else {
+                                _rtnList = _rtnLst.Content;
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                             }
