@@ -460,6 +460,7 @@
     <Content Include="ExcelTemplate\RptBlackListImportDtl_Template.xlsx" />
     <Content Include="ExcelTemplate\RptPitTranRequestApi.xlsx" />
     <Content Include="ExcelTemplate\AtRptSettleItemSetV2.xlsx" />
+    <Content Include="ExcelTemplate\ExRptMEMAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -662,6 +663,7 @@
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementDtl_ImportV2Rp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMemAgentFollowMovementDtl_ImportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamMemberList_ByDeptCodeRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetVIPAgentFollowMovementDtl_ImportRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentFollowInfoByDateRp.cs" />
