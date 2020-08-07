@@ -50,9 +50,9 @@ BEGIN
            wAgentCode,
            wType,
            wCName,
-		   wAuSunTrip = IIF(wType = 'AGENT',1,@sAuSuntrip),
-		   wAuShopping = IIF(wType = 'AGENT',1,@sAuShopping),
-		   wAuRest = IIF(wType = 'AGENT',1,@sAuRest),
+		   wAuSunTrip = CAST(IIF(wType = 'AGENT',1,@sAuSuntrip) AS BIT),
+		   wAuShopping = CAST(IIF(wType = 'AGENT',1,@sAuShopping) AS BIT),
+		   wAuRest = CAST(IIF(wType = 'AGENT',1,@sAuRest) AS BIT),
 		   wOutLine = CAST(IIF(wLineGrp IN ('O', 'Q','U', 'V', 'JZU', N'舊01N', N'舊R', N'舊S1708') OR wShareGrp IN ('O', 'Q','U', 'V', 'JZU', N'舊01N', N'舊R', N'舊S1708'), 1, 0) AS BIT),
 		   wIVRLocked = @sIVRLocked
     FROM dbo.mAgent
