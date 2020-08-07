@@ -114,6 +114,7 @@ namespace RollsMary.Agent.ViewModel {
         private bool _sendSMS = true;
         private string _adminActionCode = "123";
         private bool __isCategoryInActiveWhiteList = false;//OP#33146-->2.加入"不活躍戶口" whitelist功能 (不會變不活躍的list),即是WhiteList不需要check
+        private char _wIsEnableUcTelTab = 'T';
 
         private ObservableCollection<SMSTelModel> __TelData = new ObservableCollection<SMSTelModel>();
         private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
@@ -5966,6 +5967,7 @@ namespace RollsMary.Agent.ViewModel {
                 string _newProvince = string.Empty;
                 string _newCity = string.Empty;
                 string _newCounty = string.Empty;
+                List<string> _ignoreProp = new List<string> { "wIsEnable" };
 
                 string _selectedAreas = string.Join(",", selectedAreas.Select(s => s.wCode));
                 _selectedAreas += (!string.IsNullOrEmpty(OverseasTimesOthers)) ? ((!string.IsNullOrEmpty(_selectedAreas) ? "," : "") + "OTHERS|" + OverseasTimesOthers + "|") : "";
@@ -6001,7 +6003,7 @@ namespace RollsMary.Agent.ViewModel {
                 Cal_UsrSMSTel_ByAgentCodeIn();
                 Fill_SMSTel();
                 List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangedList = UsrSMSTel_ByUser.GetChange().ToList();
-                List<GetUsrSMSGroupSetResult> _usrSMSGroupChangedList = UsrSMSGroupSet.GetChange().ToList();
+                List<GetUsrSMSGroupSetResult> _usrSMSGroupChangedList = UsrSMSGroupSet.GetChangeOnIgnore(_ignoreProp).ToList();
 
                 if (UcTelInputVM != null && UcTelInputVM.InputDataList != null) {
                     //_usrSMSTelChangedList.AddRange(UsrSMSTel_ByAgentCodeIn.GetChange().Where(w => w.RecordState != "N").Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
@@ -6465,6 +6467,22 @@ namespace RollsMary.Agent.ViewModel {
             RaisePropertyChanged("AdminAction");
             if (AdminAction == "#" + _adminActionCode + "#") {
                 IsSendSMS = !IsSendSMS;
+                _wIsEnableUcTelTab = 'A';
+                foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSCRMData) {
+                    _rec.wIsEnable = 'A';
+                }
+
+                foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSEXPData) {
+                    _rec.wIsEnable = 'A';
+                }
+
+                foreach (GetUsrSMSGroupSetResult _rec in UcTelVM.SMSData) {
+                    _rec.wIsEnable = 'A';
+                }
+
+                foreach (GetUsrSMSGroupSetResult _rec in UcTelVM.AppData) {
+                    _rec.wIsEnable = 'A';
+                }
             }
         }
 

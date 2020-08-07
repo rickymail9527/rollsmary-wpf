@@ -3750,6 +3750,9 @@ namespace RollsMary.Agent.AgentService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsEnableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3796,6 +3799,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsEnable {
+            get {
+                return this.wIsEnableField;
+            }
+            set {
+                if ((this.wIsEnableField.Equals(value) != true)) {
+                    this.wIsEnableField = value;
+                    this.RaisePropertyChanged("wIsEnable");
                 }
             }
         }
@@ -12083,6 +12099,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<long> wCustomerRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsEnableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsEnableAgentUpdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12161,6 +12180,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wCustomerRidField.Equals(value) != true)) {
                     this.wCustomerRidField = value;
                     this.RaisePropertyChanged("wCustomerRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsEnable {
+            get {
+                return this.wIsEnableField;
+            }
+            set {
+                if ((this.wIsEnableField.Equals(value) != true)) {
+                    this.wIsEnableField = value;
+                    this.RaisePropertyChanged("wIsEnable");
                 }
             }
         }
