@@ -573,6 +573,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentByCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentByCodeWithStatusRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentCommByDrinkGrpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
