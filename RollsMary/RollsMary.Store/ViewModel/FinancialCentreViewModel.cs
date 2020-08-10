@@ -3310,6 +3310,9 @@ namespace RollsMary.Store.ViewModel {
                 decimal __dailyCashInAmt = decimal.Zero;
 
                 decimal __CashOutAmount = (AreaType == "O") ? UcAmountVM_To.wAmountHKD_Win : UcAmountVM.wAmountHKD;
+                if ((AreaType == "O") && (new string[] { "TRANSFER" }.Contains(FinancialServiceType))) {
+                    __CashOutAmount = UcAmountVM.wAmountHKD_Win;
+                }
 
                 //Check CashOut
                 if (new string[] { "CHIPB", "MTHINTEREST", "CAPITAL" }.Contains(FinancialTranType)
