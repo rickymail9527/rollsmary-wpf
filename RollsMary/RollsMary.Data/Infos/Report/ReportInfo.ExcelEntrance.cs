@@ -1512,6 +1512,7 @@ namespace RollsMary.Data.Infos {
                 //MDAGENTINFO
                 case "ExMDAGENTFOLLOWMOVEMENTDTL_Template":
                 case "ExVIPAGENTFOLLOWMOVEMENTDTL_Template":
+                case "ExMEMAGENTFOLLOWMOVEMENTDTL_Template":
                     _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
                     break;
                 #endregion

@@ -74402,7 +74402,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 客戶喜好 V2.
+        ///   Looks up a localized string similar to 喜好調查表V2.
         /// </summary>
         public static string typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE {
             get {
@@ -77678,11 +77678,38 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口跟進(批量指派).
+        /// </summary>
+        public static string typeMEMAGENTFOLLOWMOVEMENT_Core {
+            get {
+                return ResourceManager.GetString("typeMEMAGENTFOLLOWMOVEMENT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會籍戶口批量編輯.
+        /// </summary>
+        public static string typeMEMAGENTFOLLOWMOVEMENTDTL_Core {
+            get {
+                return ResourceManager.GetString("typeMEMAGENTFOLLOWMOVEMENTDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 會員卡.
         /// </summary>
         public static string typeMEMBERCARD_Core {
             get {
                 return ResourceManager.GetString("typeMEMBERCARD_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 會籍部.
+        /// </summary>
+        public static string typeMEMBERSHIP_Core {
+            get {
+                return ResourceManager.GetString("typeMEMBERSHIP_Core", resourceCulture);
             }
         }
         
