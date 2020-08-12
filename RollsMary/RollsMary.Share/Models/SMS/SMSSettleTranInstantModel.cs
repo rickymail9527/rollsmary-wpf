@@ -93,7 +93,11 @@ namespace RollsMary.Share.Models.SMS {
 
         public System.Nullable<decimal> wCommissionCutoff { get; set; }
 
-        public string wSettleCurrCode { get; set; }
+        public string wSettleCurrCodeDisplay { get; private set; }
+
+        public string _wSettleCurrCode { get; set; }
+        public string wSettleCurrCode { get { return _wSettleCurrCode; } set { _wSettleCurrCode = value; wSettleCurrCodeDisplay = _wSettleCurrCode?.ToSMSLvl3Tag(); } }
+
 
         public System.Nullable<decimal> wSettleFxRate { get; set; }
 
@@ -290,7 +294,7 @@ namespace RollsMary.Share.Models.SMS {
                 string _wPhraseCommissionHKD = "";
                 //_wPhraseCommissionHKD = " (" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wCommissionCutoff), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "<wtxt"+wCurrCode+">" + ")";
                 //Luis format
-                _wPhraseCommissionHKD = Func.FormatAmtWithBillionString(Func.GetValueByBase(wCommissionCutoff), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCodeDisplay;
+                _wPhraseCommissionHKD = Func.FormatAmtWithBillionString(Func.GetValueByBase(wCommissionCutoff), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " " + wCurrCodeDisplay;
 
                 return _wPhraseCommissionHKD;
             }

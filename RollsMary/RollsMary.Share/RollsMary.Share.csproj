@@ -120,6 +120,7 @@
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\AgentApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationConstants.cs" />
+    <Compile Include="Global\Constants\AgentWrittenLang.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationMainTypeLst.cs" />
     <Compile Include="Global\Constants\CashTransferRefundStatus.cs" />
@@ -198,7 +199,7 @@
     <Compile Include="CRM\Utils\ChineseCalendar.cs" />
     <Compile Include="Global\Constants\DocumentType.cs" />
     <Compile Include="Global\Constants\LangList.cs" />
-	<Compile Include="Global\Constants\LookupType.cs" />
+    <Compile Include="Global\Constants\LookupType.cs" />
     <Compile Include="Global\Constants\IsNew.cs" />
     <Compile Include="Global\Constants\NonStandardLossNotice.cs" />
     <Compile Include="Global\Constants\RecordStatus.cs" />

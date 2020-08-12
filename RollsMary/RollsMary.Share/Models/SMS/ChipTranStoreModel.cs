@@ -253,11 +253,11 @@ namespace RollsMary.Share.Models.SMS {
                             }
                             //<wtxtRtnPanaltyAmt>
                             if (result.wAmount > 0) {
-                                _rtnIOU += (_rtnIOUCount > 0 ? "\r\n" : "") + result.wCurrCodeDisplay + ": " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y'));
+                                _rtnIOU += (_rtnIOUCount > 0 ? "\r\n" : "") + result.wCurrCodeDisplay + ":" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y'));
                                 _rtnIOUCount++;
                             }
                             if (result.wPenaltyRtnAmount > 0) {
-                                _rtnPenalty += (_rtnPenaltyCount > 0 ? "\r\n" : "") + (result.wCurrCodeDisplay + ": " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wPenaltyRtnAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')));
+                                _rtnPenalty += (_rtnPenaltyCount > 0 ? "\r\n" : "") + (result.wCurrCodeDisplay + ":" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wPenaltyRtnAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')));
                                 _rtnPenaltyCount++;
                             }
                         }
