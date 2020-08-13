@@ -149,6 +149,13 @@ BEGIN
         GOTO ERRHANDLE;
 	END
 
+	IF NOT EXISTS(SELECT 1 FROM dbo.mCompany WHERE wLocation = @pLocation AND wCurrCode = @pCurrCode AND wStatus = 'A')
+	BEGIN
+		SET @pErrCode_In = 30003012;
+        SET @pErrMsg_In = 'ERR_LOCATION_AND_CURRCODE_NOT_MATCH';
+        GOTO ERRHANDLE;
+	END
+
     --check if the card exists
     --IF
     --(
@@ -265,6 +272,7 @@ BEGIN
 		SELECT TOP 1 @sCompNo = mc.wCompNo
 		FROM dbo.mCompany mc
 		WHERE mc.wLocation = @pLocation AND
+			  mc.wCurrCode = @pCurrCode AND
 		      mc.wStatus = 'A'
 
 		SELECT TOP 1 @sCageCodeIn = mc.wCageCodeIn
