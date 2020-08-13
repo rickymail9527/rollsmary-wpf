@@ -5,10 +5,11 @@ GO
 CREATE PROCEDURE [spq].[GetRptSunPosExpTran](
 	/*
 		版面:SUNPOS消費管理-->報表
-		EXEC [spq].[GetRptSunPosExpTran] 0,'','202008',''
+		EXEC [spq].[GetRptSunPosExpTran] 0,'','','202008',''
 		--2020-08-11 OP#39220, 新會籍SunPos消費
 	*/
 	@pCompNo		INT, 
+	@pCurrCode		VARCHAR(3),
 	@pAgentCodeIn	VARCHAR(14), 
 	@pYearMth		VARCHAR(6),
 	@pLineGrp		NVARCHAR(10)
@@ -46,7 +47,8 @@ BEGIN
 		   ma.wAgentCode_Display,
 		   ma.wCName AS wAgentCName,
 		   auth.wCName AS wAuthCName,
-		   caet.wExpType, 
+		   caet.wExpType,
+		   caet.wCurCode,
 		   caet.wAmount,
 		   caet.wRemark,
 		   mu.wCName AS wUpdByCName
@@ -57,6 +59,7 @@ BEGIN
 	LEFT JOIN dbo.mCompany mc ON mc.wCompNo = caet.wCompNo
 	LEFT JOIN dbo.mUsr mu ON mu.RowID = caet.wUpdBy
 	WHERE (@pCompNo = 0 OR caet.wCompNo = @pCompNo) AND
+		  (ISNULL(@pCurrCode,'') = '' OR caet.wCurCode = @pCurrCode) AND
 		  (ISNULL(@pAgentCodeIn,'') = '' OR caet.wAgentCodeIn = @pAgentCodeIn) AND
           (msp.wYear + msp.wMonth = @pYearMth) AND
 		  (@pLineGrp = '' OR @pLineGrp IN (ma.wLineGrp,ma.wViewGrp)) AND

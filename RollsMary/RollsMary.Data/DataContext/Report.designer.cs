@@ -3851,9 +3851,9 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptSunPosExpTran")]
-		public ISingleResult<GetRptSunPosExpTranResult> GetRptSunPosExpTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp)
+		public ISingleResult<GetRptSunPosExpTranResult> GetRptSunPosExpTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pAgentCodeIn, pYearMth, pLineGrp);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCurrCode, pAgentCodeIn, pYearMth, pLineGrp);
 			return ((ISingleResult<GetRptSunPosExpTranResult>)(result.ReturnValue));
 		}
 	}
@@ -210657,6 +210657,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wExpType;
 		
+		private string _wCurCode;
+		
 		private System.Nullable<decimal> _wAmount;
 		
 		private string _wRemark;
@@ -210807,6 +210809,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wExpType != value))
 				{
 					this._wExpType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurCode", DbType="VarChar(3)")]
+		public string wCurCode
+		{
+			get
+			{
+				return this._wCurCode;
+			}
+			set
+			{
+				if ((this._wCurCode != value))
+				{
+					this._wCurCode = value;
 				}
 			}
 		}

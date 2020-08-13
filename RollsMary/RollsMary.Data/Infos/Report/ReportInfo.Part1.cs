@@ -1484,11 +1484,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptSunPosExpTranResult> GetRptSunPosExpTran(int pCompNo, string pAgentCodeIn, string pYearMth, string pLineGrp) {
+        public List<GetRptSunPosExpTranResult> GetRptSunPosExpTran(int pCompNo, string pCurrCode, string pAgentCodeIn, string pYearMth, string pLineGrp) {
             try {
                 List<GetRptSunPosExpTranResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _return = _spDbCtx.GetRptSunPosExpTran(pCompNo, pAgentCodeIn, pYearMth, pLineGrp).ToList();
+                    _return = _spDbCtx.GetRptSunPosExpTran(pCompNo, pCurrCode, pAgentCodeIn, pYearMth, pLineGrp).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

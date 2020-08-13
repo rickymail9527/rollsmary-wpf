@@ -21,6 +21,7 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
             if (__valCollect["pCompNo"] is string) if (!Int32.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo)) pCompNo = -1;
+            if (__valCollect["pCurrCode"] is string) pCurrCode = __valCollect["pCurrCode"].ToString();
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
@@ -28,7 +29,7 @@ namespace RollsMary.Data.Infos.Report {
             try {
 
                 var _info = new ReportInfo();
-                List<GetRptSunPosExpTranResult> _expList = _info.GetRptSunPosExpTran(pCompNo, pAgentCodeIn, pYearMth, pLineGrp).OrderBy(o => o.wAgentCode).ThenByDescending(od => od.wDate).ThenByDescending(od => od.wCurDateTime).ToList();
+                List<GetRptSunPosExpTranResult> _expList = _info.GetRptSunPosExpTran(pCompNo, pCurrCode, pAgentCodeIn, pYearMth, pLineGrp).OrderBy(o => o.wAgentCode).ThenByDescending(od => od.wDate).ThenByDescending(od => od.wCurDateTime).ToList();
                 if (!__isMacauTime && _expList.Count() > 0) {
                     foreach (var _rec in _expList) {
                         if (_rec.wCurDateTime != null) {
@@ -54,10 +55,14 @@ namespace RollsMary.Data.Infos.Report {
 
                 _ws.Cells["A1"].Value = __compGroupName + Lang.txtRptSunPosExpTran;
                 _ws.Cells["B2"].Value = pCompaniesStr;
-                _ws.Cells["K2"].Value = Lang.txtPrintDate + ": " + __localDateTimeNow.ToString("yyyy-MM-dd HH:mm ");
-                _ws.Cells["K3"].Value = Lang.txtPrintLocation + ": " + __compMainName;
-                _ws.Cells["H2"].Value = (pLineGrp != "") ? Lang.txtLineGrp + ": " + pLineGrp : "";
                 _ws.Cells["B3"].Value = pYearMth;
+                _ws.Cells["E2"].Value = pCurrCode;
+                if (!string.IsNullOrEmpty(pLineGrp)) {
+                    _ws.Cells["G2"].Value = Lang.txtLineGrp + ": ";
+                    _ws.Cells["H2"].Value = pLineGrp;
+                }
+                _ws.Cells["M2"].Value = __localDateTimeNow.ToString("yyyy-MM-dd HH:mm");
+                _ws.Cells["M3"].Value = __compMainName;
 
                 int _startRow = 5;
 
@@ -75,28 +80,29 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["D" + _rowNumStr].Value = item.wAgentCode_Display;
                         _ws.Cells["E" + _rowNumStr].Value = item.wAgentCName;
                         _ws.Cells["F" + _rowNumStr].Value = item.wAuthCName;
-                        _ws.Cells["G" + _rowNumStr].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
-                        _ws.Cells["G" + _rowNumStr].Value = ((item.wExpType == "I") ? (item.wAmount ?? 0) : 0);
+                        _ws.Cells["G" + _rowNumStr].Value = item.wCurCode;
                         _ws.Cells["H" + _rowNumStr].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
-                        _ws.Cells["H" + _rowNumStr].Value = ((item.wExpType == "E") ? (item.wAmount ?? 0) : 0);
-                        _ws.Cells["I" + _rowNumStr].Style.WrapText = true;
-                        _ws.Cells["I" + _rowNumStr].Value = item.wRemark;
-                        _ws.Cells["J" + _rowNumStr].Value = item.wUpdByCName;
+                        _ws.Cells["H" + _rowNumStr].Value = ((item.wExpType == "I") ? (item.wAmount ?? 0) : 0);
+                        _ws.Cells["I" + _rowNumStr].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
+                        _ws.Cells["I" + _rowNumStr].Value = ((item.wExpType == "E") ? (item.wAmount ?? 0) : 0);
+                        _ws.Cells["J" + _rowNumStr].Style.WrapText = true;
+                        _ws.Cells["J" + _rowNumStr].Value = item.wRemark;
+                        _ws.Cells["K" + _rowNumStr].Value = item.wUpdByCName;
 
                         if (_currentAgent == item.wAgentCodeIn) {
                             _agentExpTotal_Int = _agentExpTotal_Int + ((item.wExpType == "I") ? (item.wAmount ?? 0) : 0);
                             _agentExpTotal_Ext = _agentExpTotal_Ext + ((item.wExpType == "E") ? (item.wAmount ?? 0) : 0);
                         } else {
-                            _ws.Cells["K" + (_rowNum - 1).ToString()].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
-                            _ws.Cells["K" + (_rowNum - 1).ToString()].Value = _agentExpTotal_Int;
                             _ws.Cells["L" + (_rowNum - 1).ToString()].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
-                            _ws.Cells["L" + (_rowNum - 1).ToString()].Value = _agentExpTotal_Ext;
+                            _ws.Cells["L" + (_rowNum - 1).ToString()].Value = _agentExpTotal_Int;
+                            _ws.Cells["M" + (_rowNum - 1).ToString()].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
+                            _ws.Cells["M" + (_rowNum - 1).ToString()].Value = _agentExpTotal_Ext;
                             _agentExpTotal_Int = ((item.wExpType == "I") ? (item.wAmount ?? 0) : 0);
                             _agentExpTotal_Ext = ((item.wExpType == "E") ? (item.wAmount ?? 0) : 0);
                             _currentAgent = item.wAgentCodeIn;
                         }
 
-                        char[] _ALChars = "ABCDEFGHIJKL".ToCharArray();
+                        char[] _ALChars = "ABCDEFGHIJKLM".ToCharArray();
                         foreach (char _c in _ALChars) {
                             _ws.Cells[_c + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         }
@@ -104,19 +110,19 @@ namespace RollsMary.Data.Infos.Report {
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();
                     }
-                    _ws.Cells["K" + (_rowNum - 1).ToString()].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
-                    _ws.Cells["K" + (_rowNum - 1).ToString()].Value = _agentExpTotal_Int;
                     _ws.Cells["L" + (_rowNum - 1).ToString()].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
-                    _ws.Cells["L" + (_rowNum - 1).ToString()].Value = _agentExpTotal_Ext;
+                    _ws.Cells["L" + (_rowNum - 1).ToString()].Value = _agentExpTotal_Int;
+                    _ws.Cells["M" + (_rowNum - 1).ToString()].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
+                    _ws.Cells["M" + (_rowNum - 1).ToString()].Value = _agentExpTotal_Ext;
 
                     int _endRow = _startRow + _expList.Count();
                     if (_endRow > 0) {
                         CellRange crr = _ws.Rows[_endRow - 1].Cells;
-                        crr["F"].Value = Lang.txtSum + ":";
-                        _ws.Cells["D2"].Formula = crr["G"].Formula = String.Format("=SUM(G{0}:G{1})", _startRow, _endRow - 1);
-                        _ws.Cells["D2"].Style.NumberFormat = crr["G"].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
-                        _ws.Cells["F2"].Formula = crr["H"].Formula = String.Format("=SUM(H{0}:H{1})", _startRow, _endRow - 1);
-                        _ws.Cells["F2"].Style.NumberFormat = crr["H"].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
+                        crr["G"].Value = Lang.txtSum + ":";
+                        _ws.Cells["E3"].Formula = crr["H"].Formula = String.Format("=SUM(H{0}:H{1})", _startRow, _endRow - 1);
+                        _ws.Cells["E3"].Style.NumberFormat = crr["H"].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
+                        _ws.Cells["H3"].Formula = crr["I"].Formula = String.Format("=SUM(I{0}:I{1})", _startRow, _endRow - 1);
+                        _ws.Cells["H3"].Style.NumberFormat = crr["I"].Style.NumberFormat = "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
                     }
                 } else {
                     _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;

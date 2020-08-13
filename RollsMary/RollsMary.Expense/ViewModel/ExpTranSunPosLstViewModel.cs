@@ -155,16 +155,18 @@ namespace RollsMary.Expense.ViewModel {
         #region private Function
 
         private void OnExcelReport() {
+            string _functionCd = "RSUNPOSEXPTRANRPT";
             int _compNo = (SearchPanelVM.UcCompanyVM.SelectedCompany == null) ? 0 : (SearchPanelVM.UcCompanyVM.SelectedCompany).wCompNo;
+            string _currCode = SearchPanelVM.UcCompanyVM.wCurrCode;
             string _agentCodeIn = (SearchPanelVM.UcAgentCodeVM.AgentData == null) ? "" : SearchPanelVM.UcAgentCodeVM.wAgentCodeIn;
             string _yearMth = SearchPanelVM.UcDateVM.wYearMth;
-            string pFunctionCd = "RSUNPOSEXPTRANRPT";
-            String strExtend = string.Format("pReport={0}&pCompNo={1}&pAgentCodeIn={2}&pYearMth={3}&pLineGrp={4}", pFunctionCd, _compNo, _agentCodeIn, _yearMth, LoginInfo.wLineGrp);
+
+            String strExtend = string.Format("pReport={0}&pCompNo={1}&pCurrCode={2}&pAgentCodeIn={3}&pYearMth={4}&pLineGrp={5}", _functionCd, _compNo, _currCode, _agentCodeIn, _yearMth, LoginInfo.wLineGrp);
 
             Call_ExcelExport(strExtend, base.FunctionCd);
         }
 
-        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null) {
             try {
                 GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
                 if (_rp == null) return;
