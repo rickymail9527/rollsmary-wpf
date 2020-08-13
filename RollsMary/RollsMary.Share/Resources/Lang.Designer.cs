@@ -22651,6 +22651,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 授權人中文名字.
+        /// </summary>
+        public static string txtAuthCName {
+            get {
+                return ResourceManager.GetString("txtAuthCName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 相關授權人:{0}吻合{1}.
         /// </summary>
         public static string txtAuthHitBlackLst {
@@ -58882,6 +58891,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SUNPOS消費記錄報表.
+        /// </summary>
+        public static string txtRptSunPosExpTran {
+            get {
+                return ResourceManager.GetString("txtRptSunPosExpTran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 票單查詢報表.
         /// </summary>
         public static string txtRptVouDtlLst {
@@ -63387,6 +63405,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSunPeopleGrp {
             get {
                 return ResourceManager.GetString("txtSunPeopleGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SUNPOS消費.
+        /// </summary>
+        public static string txtSunPosExp {
+            get {
+                return ResourceManager.GetString("txtSunPosExp", resourceCulture);
             }
         }
         
@@ -75617,6 +75644,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SUNPOS消費記錄.
+        /// </summary>
+        public static string typeEXPTRANSUNPOSDTL_Core {
+            get {
+                return ResourceManager.GetString("typeEXPTRANSUNPOSDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SUNPOS消費管理.
+        /// </summary>
+        public static string typeEXPTRANSUNPOSLST_Core {
+            get {
+                return ResourceManager.GetString("typeEXPTRANSUNPOSLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 船票管理.
         /// </summary>
         public static string typeFERRY_Core {
@@ -83983,6 +84028,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_SETTLEITEMSETLSTV2_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_SETTLEITEMSETLSTV2_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SUNPOS消費.
+        /// </summary>
+        public static string typeSUNPOSEXP_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPOSEXP_Core", resourceCulture);
             }
         }
         

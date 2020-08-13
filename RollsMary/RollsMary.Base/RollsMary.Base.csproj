@@ -208,6 +208,11 @@
     <Compile Include="Model\PreferenceProfileModel.cs" />
     <Compile Include="Model\PreferenceTranModel.cs" />
     <Compile Include="Model\CRMBarAgent.cs" />
+    <Compile Include="Service References\BaseService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="SystemClass\WindowsFormsHostEx.cs" />
     <Compile Include="Helpers\BindingEvaluator.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
@@ -355,11 +360,6 @@
     <Compile Include="Model\TelebetRollingRequestModel.cs" />
     <Compile Include="Model\UploadFileModel.cs" />
     <Compile Include="Provider\AutoCompleteProvider.cs" />
-    <Compile Include="Service References\BaseService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Service References\IVRService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -2035,25 +2035,7 @@
     <None Include="Service References\BaseService\BaseService23.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService231.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService232.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService233.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService234.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService235.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BaseService\BaseService24.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService241.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService3.xsd">
@@ -2297,6 +2279,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBFPointSummary_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBlackListInfoByMatchKeyV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRp.datasource">

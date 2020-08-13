@@ -34398,5 +34398,23 @@
   </data>
   <data name="typeMEMAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
     <value>會籍戶口批量編輯</value>
-  </data>	
+  </data>
+  <data name="txtAuthCName" xml:space="preserve">
+    <value>授權人中文名字</value>
+  </data>
+  <data name="txtSunPosExp" xml:space="preserve">
+    <value>SUNPOS消費</value>
+  </data>
+  <data name="typeEXPTRANSUNPOSDTL_Core" xml:space="preserve">
+    <value>SUNPOS消費記錄</value>
+  </data>
+  <data name="typeEXPTRANSUNPOSLST_Core" xml:space="preserve">
+    <value>SUNPOS消費管理</value>
+  </data>
+  <data name="txtRptSunPosExpTran" xml:space="preserve">
+    <value>SUNPOS消費記錄報表</value>
+  </data>
+  <data name="typeSUNPOSEXP_Core" xml:space="preserve">
+    <value>SUNPOS消費</value>
+  </data>
 </root>
