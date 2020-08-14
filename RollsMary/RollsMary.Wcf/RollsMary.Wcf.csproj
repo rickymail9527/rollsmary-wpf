@@ -578,6 +578,9 @@
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
     <Compile Include="ResponseModels\Agent\GetRemittanceTranListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetSunPosExpTranDtlRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetSunPosExpTranListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetSunPosExpTranSummaryByAgentCageRp.cs" />
     <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\SendTelbAgentResetWebPasswordSMSRp.cs" />
     <Compile Include="ResponseModels\Agent\SendTelbAgentWebPasswordSMSRp.cs" />

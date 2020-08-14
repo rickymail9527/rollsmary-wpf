@@ -200,6 +200,8 @@
         public const string AGENTCARDCREDITTRAN = "AGENTCARDCREDITTRAN";
         public const string SETCREDIT = "SETCREDIT";
         public const string NEWMEMBERCARDLST = "NEWMEMBERCARDLST";
+        public const string EXPTRANSUNPOSLST = "EXPTRANSUNPOSLST";
+        public const string EXPTRANSUNPOSDTL = "EXPTRANSUNPOSDTL";
 
         public const string PRINTPRIVIEWCONFIRM = "PRINTPRIVIEWCONFIRM";
 

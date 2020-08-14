@@ -2,11 +2,14 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
+
 CREATE PROCEDURE [spq].[GetExpenseDtl_EXP]
 /*
     版面：查數易--積分概況 -- 消費/卡消費 popup
 
 	exec [spq].[GetExpenseDtl_EXP]  '201801','1000010180','UO',0,'HKD',''
+
+	--2020-08-12 OP#39220, 新會籍SunPos消費
 */
 	
 	@pYearMth varchar(6),
@@ -148,8 +151,8 @@ BEGIN
 				)
 			) --菲律賓特殊處理,傳philip獲取philip01和philip02
 		AND (	 --2018-07-18 OP#20007, 加消費及卡消費明細&商戶名稱顯示在備註
-				 (ISNULL(@pExpGroup,'') = '' AND (ET.wExpGroup <> 'UO' OR ET.wExpType = 'I')) 
-			  OR (@pExpGroup='UO' AND ET.wExpGroup = @pExpGroup AND ET.wExpType = 'E')
+				 (ISNULL(@pExpGroup,'') = '' AND (ET.wExpGroup NOT IN ('UO','SUNPOS') OR ET.wExpType = 'I')) 
+			  OR (@pExpGroup = 'UO' AND ET.wExpGroup IN ('UO','SUNPOS') AND ET.wExpType = 'E') --2020-08-12 OP#39220, 新會籍SunPos消費，卡消費包SUNPOS卡外消費
 			 )
 	;WITH cetSumDeposie AS (
 		SELECT c.wBookingRid, c.wRefRid, CASE WHEN ISNULL(SUM(ISNULL(c.wAmount, 0)), 0) = 0 THEN 'Y' ELSE 'N' END AS wIsHiddenDeposie 
