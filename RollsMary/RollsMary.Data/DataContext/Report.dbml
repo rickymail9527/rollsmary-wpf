@@ -14853,25 +14853,6 @@
       <Column Name="wFollowedByUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptJ11J12V2" Method="GetRptJ11J12V2">
-    <Parameter Name="pDatePeroid" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pOnlyGreaterThanMaxComm" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetRptJ11J12V2Result">
-      <Column Name="wDnAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wSettleLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wTotalRoll" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wTotalComm" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wTotalDrink" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wDataType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptJ11J12" Method="GetRptJ11J12">
     <Parameter Name="pDatePeroid" Type="System.String" DbType="VarChar(6)" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -15467,9 +15448,9 @@
       <Column Name="wCreditCapitalAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wPokerCreditAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wURemark" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      </ElementType>
+    </ElementType>
   </Function>
- <Function Name="spq.GetRptMarker" Method="GetRptMarker">
+  <Function Name="spq.GetRptMarker" Method="GetRptMarker">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pIOUType" Type="System.String" DbType="VarChar(10)" />
     <Parameter Name="pTranType" Type="System.String" DbType="VarChar(10)" />
@@ -15488,7 +15469,7 @@
     <Parameter Name="pType" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pRollSource" Type="System.String" DbType="VarChar(10)" />
     <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />    
+    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetRptMarkerResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
@@ -15574,6 +15555,27 @@
       <Column Name="wFreezeAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wRealCustName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wHoldYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptJ11J12V2" Method="GetRptJ11J12V2">
+    <Parameter Name="pDatePeroid" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pOnlyGreaterThanMaxComm" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetRptJ11J12V2Result">
+      <Column Name="wDnAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSettleLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTotalRoll" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wTotalComm" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wTotalDrink" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDataType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wBPlayRefNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCommRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
