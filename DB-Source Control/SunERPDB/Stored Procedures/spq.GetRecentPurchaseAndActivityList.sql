@@ -45,6 +45,7 @@ BEGIN
 	/*
 	DECLARE @sResult TABLE (
 			AgentCodeIn VARCHAR(14) ,
+			AgentCodeDisplay NVARCHAR(50), -- added on 25/03/2020
 			RecType VARCHAR(10),
 			CompNo		INT,
 			CompCName	NVARCHAR(30),
@@ -146,7 +147,7 @@ BEGIN
 		'Gift',
 		gt.wCompNo,
 		mc.wCName,
-		'',
+		gt.wRemark, -- updated on 25/03/2020 ,  #OP 36931  最近訂務及禮遇內容優化
 		CONVERT([varchar](10), gt.wUpdDt, 23) + ' ' + 
 		RIGHT('0' + CONVERT([varchar](2), DATEPART(HOUR, gt.wUpdDt)), 2) + ':' +
 		RIGHT('0' + CONVERT([varchar](2), DATEPART(MINUTE, gt.wUpdDt)), 2) + ' | ' + gt.wReqDeptCd,
@@ -165,13 +166,16 @@ BEGIN
 
 	SELECT 
 		AgentCodeIn ,
+		ISNULL( ma.wAgentCode_Display, N'') AS AgentCodeDisplay, -- added on 25/03/2020,  #OP 36931  最近訂務及禮遇內容優化
         RecType ,
         CompNo ,
         CompCName ,
         Remarks ,
         Title ,
         SubTitle 
-	FROM #sResult 
+	FROM #sResult sr
+	LEFT JOIN RollsMary.dbo.mAgent ma
+		ON ma.wAgentCodeIn = sr.AgentCodeIn
 	ORDER BY RecType
 		   
 	IF OBJECT_ID('tempdb..#sResult') IS NOT NULL 

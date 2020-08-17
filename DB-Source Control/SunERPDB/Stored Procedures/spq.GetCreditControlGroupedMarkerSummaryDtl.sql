@@ -6,7 +6,7 @@ CREATE PROCEDURE [spq].[GetCreditControlGroupedMarkerSummaryDtl]
 (
 	/*
 		版面: 還款記錄 - 現碼還M, 匯款還M,  WIN C 還M combined  pop up
-
+		OP#38842 修改欠M標籤回款計算方式 (拎走贏錢還M)
 		EXEC [spq].[GetCreditControlGroupedMarkerSummaryDtl] '1000010180','2015-10-02','HKD'
 	*/
 	
@@ -54,18 +54,19 @@ BEGIN
 		wDate,wRefNo,iou.wCurrCode,wAmount AS wAmount,wPenaltyRtnAmount AS wPenalty ,ISNULL(wAmount, 0) + ISNULL(wPenaltyRtnAmount, 0) AS wTtlReturn, iou.wReturnType
 		FROM RollsMary.dbo.eIOUTran iou
 		WHERE 
-			RIGHT(wTranType,1)='R' AND wReturnType IN ('C','T','W')
-		AND wDate = @sDate
-		AND wCurrCode = @sCurrCode
-		AND ISNULL(wIsVoid,'N') != 'Y'
-		AND wAgentCodeIn = @sAgentCodeIn
+			RIGHT(wTranType,1)='R' 
+			AND wReturnType IN ('C','T','S')
+			AND wDate = @sDate
+			AND wCurrCode = @sCurrCode
+			AND ISNULL(wIsVoid,'N') != 'Y'
+			AND wAgentCodeIn = @sAgentCodeIn
 		UNION ALL
 		SELECT 
 		wDate,wRefNo,iou.wCurrCode,wAmount AS wAmount,wPenaltyRtnAmount AS wPenalty ,ISNULL(wAmount, 0) + ISNULL(wPenaltyRtnAmount, 0) AS wTtlReturn, iou.wReturnType
 		FROM RollsMary.dbo.eSpecialIOUTran iou
 		WHERE 
 			RIGHT(wTranType,1)='R' 
-			AND wReturnType IN ('C','T','W')
+			AND wReturnType IN ('C','T','S')
 			AND wTranType NOT IN ('CWR','TSR')
 			AND wDate = @sDate
 			AND wSettleCurrCode = @sCurrCode

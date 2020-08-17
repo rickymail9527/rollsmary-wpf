@@ -10,7 +10,17 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCode_Display { get; set; }
 
-        public string wAgentCName { get; set; }
+
+
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
 
         public string wTranType { get; set; }
 

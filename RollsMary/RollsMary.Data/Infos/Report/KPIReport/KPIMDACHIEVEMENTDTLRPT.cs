@@ -1,10 +1,11 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
+using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
 
 namespace RollsMary.Data.Infos.Report {
     public class KPIMDACHIEVEMENTDTLRPT : BaseExcelReport, IExcelReport {
@@ -27,6 +28,10 @@ namespace RollsMary.Data.Infos.Report {
 
             __excel = ExcelFile.Load(_templatePath);
             ReportInfo _info = new ReportInfo();
+            string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+            // string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
 
             try {
                 List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "GLOBAL");
@@ -57,7 +62,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["A" + _rowNumStr].Value = item.wTeamName;
                     _ws.Cells["B" + _rowNumStr].Value = item.wUsrCName;
                     _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Display;
-                    _ws.Cells["D" + _rowNumStr].Value = item.wAgentCName;
+                    _ws.Cells["D" + _rowNumStr].Value = isMask == "Y" ? "***" : item.wAgentCName;
                     _ws.Cells["E" + _rowNumStr].Value = item.wLocationCName;
                     _ws.Cells["F" + _rowNumStr].Value = item.wType;
                     _ws.Cells["G" + _rowNumStr].Value = item.wWinLossTypeStr;

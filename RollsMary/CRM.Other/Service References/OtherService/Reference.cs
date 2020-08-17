@@ -1309,6 +1309,9 @@ namespace CRM.Other.OtherService {
         private string pAdviceStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pDeptCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1339,6 +1342,16 @@ namespace CRM.Other.OtherService {
             }
             set {
                 this.pAdviceStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
             }
         }
         

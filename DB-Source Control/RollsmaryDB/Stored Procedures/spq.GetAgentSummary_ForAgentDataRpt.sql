@@ -411,6 +411,9 @@ AS
 			  [wTTLIOUPenalty] DECIMAL(18, 4),
 			  [wTTLIOUPenalty_Y] DECIMAL(18, 4),
 			  [wTTLIOUPenalty_F] DECIMAL(18, 4),
+	　　		  [wIOUPenalty_CH] NUMERIC(18,4),
+			  [wTTLIOUPenalty_CH] NUMERIC(18,4),
+			  [wIOUPenalty_CH_ExpiryDate] DATE,     
 			  [wDnLvlAgentCodeIn] VARCHAR(18)
 			);
 
@@ -559,6 +562,9 @@ AS
 		    wTTLIOUPenalty,
 		    wTTLIOUPenalty_Y,
 		    wTTLIOUPenalty_F,
+			wIOUPenalty_CH,
+			wTTLIOUPenalty_CH,
+			wIOUPenalty_CH_ExpiryDate,
 		    wDnLvlAgentCodeIn
 		)
 				EXEC [spq].[GetAgentSummaryCredit_UpLvl_V3] @pAgentCodeIn,'N','A','HKD';

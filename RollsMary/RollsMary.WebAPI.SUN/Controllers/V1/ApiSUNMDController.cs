@@ -1,6 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext;
 using RollsMary.WebAPI.SUN.Models;
@@ -28,6 +29,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
         public string __cs_API_SUNERP = ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["SUNERPApiConnectionString"].ConnectionString;
+
+        private string __logStringFormat = "Result:{0} {1}, User_id: {2}, agent_codein: {3}";
 
         [HttpPost]
         public string GetVersion() {
@@ -2060,7 +2063,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.wSuccess = false;
                 _rp.wMessage = e.Message;
             }
-
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "RMDWINLOSSRPTV3", "RMDWINLOSSRPTV3", "REPORT", string.Format(__logStringFormat, _rp.wCode, _rp.wMessage/*, string.IsNullOrEmpty(token) ? "--" : token*/
+            , string.IsNullOrEmpty(pRt.wUsrID.ToString()) ? "--" : pRt.wUsrID.ToString(), string.IsNullOrEmpty(pRt.wAgentCodeIn) ? "--" : pRt.wAgentCodeIn), pRt.wUsrID, pRt.wAgentCodeIn);
             return Json(_rp);
         }
 
@@ -2157,7 +2161,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.wSuccess = false;
                 _rp.wMessage = e.Message;
             }
-
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "RMDWINLOSSRPTV4", "RMDWINLOSSRPTV4", "REPORT", string.Format(__logStringFormat, _rp.wCode, _rp.wMessage/*, string.IsNullOrEmpty(token) ? "--" : token*/
+            , string.IsNullOrEmpty(pRt.wUsrID.ToString()) ? "--" : pRt.wUsrID.ToString(), string.IsNullOrEmpty(pRt.wAgentCodeIn) ? "--" : pRt.wAgentCodeIn), pRt.wUsrID, pRt.wAgentCodeIn);
             return Json(_rp);
         }
 
@@ -2257,6 +2262,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.wMessage = e.Message;
             }
 
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "RMDWINLOSSRPTV5", "RMDWINLOSSRPTV5", "REPORT", string.Format(__logStringFormat, _rp.wCode, _rp.wMessage/*, string.IsNullOrEmpty(token) ? "--" : token*/
+            , string.IsNullOrEmpty(pRt.wUsrID.ToString()) ? "--" : pRt.wUsrID.ToString(), string.IsNullOrEmpty(pRt.wAgentCodeIn) ? "--" : pRt.wAgentCodeIn), pRt.wUsrID, pRt.wAgentCodeIn);
             return Json(_rp);
         }
 
@@ -2445,11 +2452,69 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        #region Api Log
+        public void SetUserEnquiryLog(UserEnquiryType pUserEnquiryType, string pPage, string pPageName, string pActionType, string pActionDesc, long pUserRID = 0, string pAgentCodeIn = "") {
+            string pMsg = string.Empty;
+            int? pErrCode = 0;
+
+            try {
+                List<SetUserEnquiryLogResult> _rtn = SetUserEnquiryLog(new List<Share.Models.UserEnquiryLogModel>() {
+                    new Share.Models.UserEnquiryLogModel() {
+                        wRecordType = pUserEnquiryType.ToString()
+                        ,wComputerName = "APISUNMD"
+                        ,wAgentCodeIn =  pAgentCodeIn
+                        ,wPage = pPage
+                        ,wPageName = pPageName
+                        ,wAction = pActionType
+                        ,wImgType = ""
+                        ,wCompNo = Share.Global.LoginInfo.wCompMainNo
+                        ,wUserRID = pUserRID
+                        ,wDateTime = DateTime.UtcNow.AddHours(8)
+                        ,wMacAddress = Share.Global.SysInfo.MacAddress
+                        ,wActionDesc = pActionDesc
+                    }
+                }.ToList(), 'I', Share.Global.LoginInfo.wCompMainNo, "", ref pErrCode, ref pMsg);
+
+            } catch (Exception ex) {
+                throw ex;
+            }
+            #endregion
 
 
+        }
 
+        public List<SetUserEnquiryLogResult> SetUserEnquiryLog(List<Share.Models.UserEnquiryLogModel> pLst, char? pActionType, int? pMainCompNo, string pNonceToken, ref int? pErrCode, ref string pMsg) {
+            List<SetUserEnquiryLogResult> _rtnLst = null;
+            try {
+                using (var _dc = new SUNMDDataContext(__cs_API)) {
+                    _dc.CommandTimeout = 180;
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<Share.Models.UserEnquiryLogModel>(pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetUserEnquiryLog(pXML, pActionType, pMainCompNo, pNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
+        public static bool IsOutputMessageOK(string pMsg, int? pErrCode = 0) {
+            if (pErrCode == null || pErrCode == 0) {
+                if (string.IsNullOrEmpty(pMsg)) {
+                    return true;
+                } else if (pMsg.ToUpper() == "OK") {
+                    return true;
+                }
+            }
 
+            return false;
+        }
 
     }
 }

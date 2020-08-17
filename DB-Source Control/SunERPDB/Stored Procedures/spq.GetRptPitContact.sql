@@ -4,7 +4,7 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetRptPitContact]
 	/*
-		exec [spq].[GetRptPitContact] 80 ,'8000000001', '2019-02-01 10:00:00.0000000', '2020-04-27 10:00:00.0000000'
+		exec [spq].[GetRptPitContact] 0 ,'', '2019-02-01 10:00:00.0000000', '2020-04-27 10:00:00.0000000'
 	*/
 	@pCompNo			INT = 0,
 	@pCageCodeIn		varchar(14) = '',
@@ -75,6 +75,7 @@ BEGIN
 	-- 0.2  declare tables
 	CREATE TABLE #sTmpPitTran (
 		RowID			BIGINT,
+		CompNo			INT,
 		PitDate			DATE,
 		CheckInDT		DATETIME2(7),
 		CheckOutDT		DATETIME2(7),
@@ -105,7 +106,9 @@ BEGIN
 		Step						INT,  -- added on 25/03/2020
 		ContactDetail				NVARCHAR(1000),
 		UpdByCName					NVARCHAR(50),
-		PrimaryContact				CHAR(1)
+		PrimaryContact				CHAR(1),
+		CompNo						INT,
+		CompCName					NVARCHAR(30)
 
 	)
 
@@ -268,6 +271,7 @@ BEGIN
 	INSERT INTO #sTmpPitTran
 	(
 	    RowID,
+		CompNo,
 	    PitDate,
 	    CheckInDT,
 	    CheckOutDT,
@@ -276,6 +280,7 @@ BEGIN
 	)
 	SELECT
 		pt.RowID,
+		pt.CompNo,
 	    pt.PitDate,
 	    pt.CheckInDT,
 	    pt.CheckOutDT,
@@ -336,8 +341,8 @@ BEGIN
 		pc.CustName AS ContactCustName,
 		pc.UpdBy
 	FROM dbo.PitContactLog pc
-	INNER JOIN #sTmpPitTran
-	ON #sTmpPitTran.RowID = pc.PitTranRID
+	INNER JOIN #sTmpPitTran spt
+	ON spt.RowID = pc.PitTranRID
 		  
 
 	-- 1.4  ContactContent 對番FLAG
@@ -444,7 +449,9 @@ BEGIN
 		Step,
 		ContactDetail ,
 		UpdByCName ,
-		PrimaryContact
+		PrimaryContact,
+		CompNo,
+		CompCName
 	)
 	SELECT 
 		stpc.RowID,
@@ -475,9 +482,12 @@ BEGIN
 		stpc.Step,
         stpc.ContactDetail, 
 		mu.wCName,
-		CASE WHEN stpc.PersonalizedContactType = 'PRIMARYCONTACT' THEN 'Y' ELSE 'N' END AS PrimaryContact
+		CASE WHEN stpc.PersonalizedContactType = 'PRIMARYCONTACT' THEN 'Y' ELSE 'N' END AS PrimaryContact,
+		pt.CompNo,
+		mc.wCName
 	FROM #sTmpPitContact stpc 
 	INNER JOIN #sTmpPitTran pt ON pt.RowID = stpc.PitTranRID 
+	INNER JOIN RollsMary.dbo.mCompany AS mc ON mc.wCompNo = pt.CompNo
 	INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = pt.AgentCodeIn
 	LEFT JOIN cteOwnerNames ma2 ON ma2.AgentCodeIn = pt.AgentCodeIn -- added on 03/04/2020 
 	LEFT JOIN #sTmpContactContent stcc ON stcc.PitContactRID = stpc.PitContactRID AND stcc.Step = stpc.Step
@@ -567,13 +577,15 @@ BEGIN
 		st.ContactDetail,
         st.UpdByCName,
 		saal.LabelName,
-		st.PrimaryContact
+		st.PrimaryContact,
+		st.CompNo,
+		st.CompCName
 	FROM #sTmpResult st
 	INNER JOIN #sAggAgentLabel saal
 		ON st.AgentCodeIn = saal.AgentCodeIn
 	LEFT JOIN #sPitCapital spt
 		ON spt.PitTranRID = st.PitTranRID
-	ORDER BY st.PitDate, st.PitTranRID, st.Step
+	ORDER BY st.CompNo, st.PitDate, st.PitTranRID, st.Step
 
 
 

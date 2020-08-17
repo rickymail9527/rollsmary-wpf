@@ -26,6 +26,7 @@ namespace RollsMary.Others.Helper {
                     ((IDictionary<String, Object>)DynamicObj).Add(field.Name, field.GetValue(null));
                     i++;
                 };
+                ((IDictionary<String, Object>)DynamicObj).Add("wApprovalComp", SysInfo.mSysTable.Where(w => w.wItemCode == "CA_APPROVAL_COMP" && w.wCompNo == LoginInfo.wCompMainNo && w.wType == "SYS" && w.wValue == "Y").Any());
                 string _str = JsonConvert.SerializeObject(DynamicObj);
                 return _str;
             } catch {

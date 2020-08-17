@@ -65,7 +65,7 @@ BEGIN
 	SELECT item FROM dbo.fnSplit(@pTypes,''|'') WHERE item <> ''''
 	END
 
-	SELECT doc.RowID, ISNULL(doc.wDocName, '''') AS wDocName,
+	SELECT doc.RowID, doc.wRefRID, ISNULL(doc.wDocName, '''') AS wDocName,
 		ISNULL(doc.wDocExt, '''') AS wDocExt, doc.wType, doc.wDesc, doc.wStatus, ISNULL(doc.wUpdBy, 0) AS wUpdBy, doc.wUpdDt, ISNULL(s.wCName, '''') AS wUpdByCName
 	FROM 
 		' + @sDbName + '_Doc.dbo.eDocument doc

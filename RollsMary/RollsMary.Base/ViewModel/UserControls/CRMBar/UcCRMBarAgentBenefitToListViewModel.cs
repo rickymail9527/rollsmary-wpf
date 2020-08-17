@@ -88,8 +88,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
 
 
-        private List<BenefitToList_Data> __AgentBenefitToList;
-        public List<BenefitToList_Data> AgentBenefitToList {
+        private List<GetAgentBenefitsLstResult> __AgentBenefitToList;
+        public List<GetAgentBenefitsLstResult> AgentBenefitToList {
             get { return __AgentBenefitToList; }
             set {
                 Set(() => AgentBenefitToList, ref __AgentBenefitToList, value);
@@ -104,20 +104,42 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         }
 
 
-        public async void GetAgentBenefitToList(string pAgentCodeIn) {
+        //public async void GetAgentBenefitToList(string pAgentCodeIn) {
+        //    if (wAgentCodeIn != pAgentCodeIn)
+        //        wAgentCodeIn = pAgentCodeIn;
+
+        //    if (IsShowTab) {
+        //        IsBusy = true;
+        //        GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+        //            AgentCodeIn = pAgentCodeIn,
+        //            ShowLang = "zh-TW"
+        //        };
+        //        try {
+        //            BenefitToListRp _rtn = await __repository.GetAgentBenefitToListAsync(_rt);
+        //            if (_rtn != null) {
+        //                AgentBenefitToList = new List<BenefitToList_Data>(_rtn.wData);
+        //            }
+        //        } catch (Exception ex) {
+        //            ShowMessage(DialogType.Error, ex.Message);
+        //        } finally {
+        //            IsBusy = false;
+        //        }
+        //    }
+        //}
+
+        public async void GetAgentBenefitList(string pAgentCodeIn) {
             if (wAgentCodeIn != pAgentCodeIn)
                 wAgentCodeIn = pAgentCodeIn;
 
             if (IsShowTab) {
                 IsBusy = true;
-                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                    AgentCodeIn = pAgentCodeIn,
-                    ShowLang = "zh-TW"
+                GetAgentBenefitsLstRt _rt = new GetAgentBenefitsLstRt() {
+                    pAgentCodeIn = pAgentCodeIn
                 };
                 try {
-                    BenefitToListRp _rtn = await __repository.GetAgentBenefitToListAsync(_rt);
+                    GetAgentBenefitsLstRp _rtn = await __repository.GetAgentBenefitsLst(_rt);
                     if (_rtn != null) {
-                        AgentBenefitToList = new List<BenefitToList_Data>(_rtn.wData);
+                        AgentBenefitToList = new List<GetAgentBenefitsLstResult>(_rtn.wLst);
                     }
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);
@@ -168,7 +190,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "BENEFITTOLIST":
                     IsShowTab = !IsShowTab;
                     if (IsShowTab) {
-                        GetAgentBenefitToList(wAgentCodeIn);
+                        GetAgentBenefitList(wAgentCodeIn);
                     }
                     break;
             }
@@ -177,12 +199,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private void PopupPage(object pParamList) {
             string _pCountType = (pParamList as object[])[0].ToString();
-            BenefitToList_Data _pData = (pParamList as object[])[1] as BenefitToList_Data;
+            GetAgentBenefitsLstResult _pData = (pParamList as object[])[1] as GetAgentBenefitsLstResult;
             if (_pData != null) {
-
-                bool _rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupModifyBenefitsView), "POPUPMODIFYBENEFITS", new ModelBase() { bAgentCodeIn = wAgentCodeIn, bRowID = _pData.id, bType = _pCountType, bMsg = _pData.benefit_type_name });
+                //禮遇兌換改爲 ImportRid， 因爲改爲從Local取Data了:[SUNERP_Warehouse].[dbo].[AgentBenefits] 
+                //兌換時的RowID要改爲原本一熊的， 即ImportRid 2020-08-03
+                bool _rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupModifyBenefitsView), "POPUPMODIFYBENEFITS", new ModelBase() { bAgentCodeIn = wAgentCodeIn, bRowID = _pData.ImportRid, bType = _pCountType, bMsg = _pData.BenefitTypeName });
                 if (_rtnResult) {
-                    GetAgentBenefitToList(wAgentCodeIn);
+                    GetAgentBenefitList(wAgentCodeIn);
                 }
             }
         }

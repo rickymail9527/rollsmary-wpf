@@ -23,7 +23,14 @@ namespace RollsMary.Base.Model {
             }
         }
 
+        public char wIsEnableAgentUpd {
+            get {
+                return (_SMS_GRP_AGENTUPD == 'T' || (_SMS_GRP_AGENTUPD == 'A' && RowID == 0)) ? 'A' : 'T';
+            }
+        }
+
         private char _SMS_GRP_ACCOUNT = 'T';
+        private char _SMS_GRP_AGENTUPD = 'T';
         private char _SMS_GRP_COMMISSION = 'T';
         private char _SMS_GRP_BOOKING = 'T';
         private char _SMS_GRP_EXPENSE = 'T';
@@ -35,6 +42,7 @@ namespace RollsMary.Base.Model {
         private char _SMS_GRP_PROMO = 'T';
 
         public char SMS_GRP_ACCOUNT { get { return _SMS_GRP_ACCOUNT; } set { _SMS_GRP_ACCOUNT = value; } }
+        public char SMS_GRP_AGENTUPD { get { return _SMS_GRP_AGENTUPD; } set { _SMS_GRP_AGENTUPD = value; } }
         public char SMS_GRP_COMMISSION { get { return _SMS_GRP_COMMISSION; } set { _SMS_GRP_COMMISSION = value; } }
         public char SMS_GRP_BOOKING { get { return _SMS_GRP_BOOKING; } set { _SMS_GRP_BOOKING = value; } }
         public char SMS_GRP_EXPENSE { get { return _SMS_GRP_EXPENSE; } set { _SMS_GRP_EXPENSE = value; } }

@@ -981,6 +981,10 @@ namespace RollsMary.Base.ViewModel {
             return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V2(_pRt);
         }
 
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRp GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt _pRt) {
+            return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldComm(_pRt);
+        }
+
         public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt) {
             return _repository.GetAgentSummaryCredit_UpLvl_Dtl_V3(_pRt);
         }

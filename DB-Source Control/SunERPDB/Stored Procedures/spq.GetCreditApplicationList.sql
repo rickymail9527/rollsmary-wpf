@@ -5,7 +5,8 @@ GO
 CREATE PROC [spq].[GetCreditApplicationList]
 (   
 	  @pAgentCodeIn VARCHAR(14),
-	  @pCreditType VARCHAR(10),
+	  @pCurrCode VARCHAR(3),
+	  @pSubRecType VARCHAR(30),
 	  @pRecStatusKeys VARCHAR(20),
 	  @pIsCompleted BIT
 )
@@ -56,20 +57,45 @@ SET NOCOUNT ON
 		
 	SELECT
 		cp.RowID,
-		RefNo,
-		cp.EffectiveDate,
+		aga.RefNo,
+		STRING_AGG(CONVERT(VARCHAR(MAX),cadtl.MainType), '|')  MainType,
+		STRING_AGG(CONVERT(NVARCHAR(MAX), mlp.Title), '|')  MainTypeString,
+		cadtl.SubType,
 		cp.CreditExpiryDate,
-		AppliedAmt
+		cp.AppliedAmt
 	FROM
+		[dbo].[AgentApplication] aga
+	INNER JOIN
 		[dbo].[CreditApplication] cp
+	ON
+		(aga.AppRID = cp.RowID AND aga.RecType = 'CREDIT_APP')
+	INNER JOIN
+		[dbo].CreditApplicationDtl cadtl
+	ON cp.RowID = cadtl.RefRID
+	INNER JOIN 
+		SUNERP.dbo.LookUpItem mlp
+	ON mlp.RecCode = cadtl.MainType 
 	WHERE
-		(@sRecStatusKeys = '' OR cp.RecStatus IN (SELECT RecStatusKey FROM @selectedRecStatuses))
+		(@sRecStatusKeys = '' OR EXISTS(SELECT 1 FROM @selectedRecStatuses WHERE RecStatusKey = aga.RecStatus))
 	AND
-		(ISNULL(@pCreditType, '') = '' OR cp.CreditType = @pCreditType)
+		(ISNULL(@pSubRecType, '') = '' OR aga.SubRecType = @pSubRecType)
 	AND
-		(ISNULL(@pAgentCodeIn, '') = '' OR cp.AgentCodeIn = @pAgentCodeIn)
+		(ISNULL(@pAgentCodeIn, '') = '' OR aga.AgentCodeIn = @pAgentCodeIn)
 	AND
-		((@pIsCompleted IS NULL) OR (@pIsCompleted = 1 AND CreditTranRID IS NOT NULL) OR (@pIsCompleted = 0 AND CreditTranRID IS NULL))
-	ORDER BY CurDateTime DESC
+		((@pIsCompleted IS NULL) OR (@pIsCompleted = 1 AND cp.CreditTranRID IS NOT NULL) OR (@pIsCompleted = 0 AND CreditTranRID IS NULL))
+	AND 
+		((mlp.RecType = 'CREDIT_APP_LONG_MAIN_TYPE' AND @pSubRecType = 'CREDIT_LONG_APP') OR (mlp.RecType = 'CREDIT_APP_TEMP_MAIN_TYPE' AND @pSubRecType = 'CREDIT_TEMP_APP'))
+	AND
+		(cadtl.RecStatus = 'A')
+	AND 
+		(cp.CurrCode = @pCurrCode)
+	GROUP BY
+		cp.RowID,
+		aga.RefNo,
+		cadtl.SubType,
+		cp.CreditExpiryDate,
+		cp.AppliedAmt,
+		aga.UpdDt
+	ORDER BY aga.UpdDt DESC
 END
 GO

@@ -1,13 +1,11 @@
 ﻿using FluentValidation.Attributes;
 using Newtonsoft.Json;
-using RollsMary.WebAPI.SUN.Validator.CreditApplication;
+using RollsMary.WebAPI.SUN.Validator.AgentMD;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD
-{
+namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
     [JsonObject]
     [Validator(typeof(GetEAgentMDRelatedInfoRtValidator))]
-    public class GetEAgentMDRelatedInfoRt
-    {
+    public class GetEAgentMDRelatedInfoRt {
         [JsonProperty("agentCodeIn")]
         public string AgentCodeIn { get; set; }
         [JsonProperty("userID")]

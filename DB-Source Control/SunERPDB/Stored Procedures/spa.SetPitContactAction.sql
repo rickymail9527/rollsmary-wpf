@@ -545,6 +545,59 @@ BEGIN
 			                          @pErrCode = @pErrCode OUTPUT,   -- int
 			                          @pErrMsg = @pErrMsg OUTPUT      -- nvarchar(200)
 
+
+		--SUNERP.util.SetAgentLabel_COMPLAIN---------------------------------------------------------------------------------------------------------------------
+			DECLARE 
+			@sCompNo        INT,
+			@sSpParam	    VARCHAR(2000),
+			@sAgentCodeIn	VARCHAR(14)
+
+		SELECT TOP 1 @sCompNo = spcl.CompNo,
+		@sAgentCodeIn = pt.AgentCodeIn
+		FROM #sPitContactList AS spcl
+		inner JOIN dbo.PitTran AS pt
+		ON spcl.PitTranRID = pt.RowID
+
+		IF ISNULL(@sCompNo, 0) != 0 AND ISNULL(@sAgentCodeIn, '') != ''  BEGIN
+
+		SET @sSpParam = '@pAgentCodeIn = '''+ @sAgentCodeIn +'''' +
+						',@pIsUpdate = ''Y''' +
+						',@pErrCode=@pErrCode OUTPUT' + 
+						',@pErrMsg=@pErrMsg OUTPUT' 
+
+		EXEC RollsMary.spa.GetRowId @sCompNo, 'eQueProcs', @sRowID OUTPUT
+
+		INSERT INTO RollsMary.dbo.eQueProcs
+		(
+			RowID,
+			wCompNo,
+			wProcsType,
+			wSpName,
+			wSpParam,
+			wStatus,
+			wCrtDt,
+			wCrtBy,
+			wUpdDt,
+			wUpdBy,
+			wResponse,
+			wPriority
+		)
+		VALUES
+		(   
+			@sRowID,             -- RowID - bigint
+			@sCompNo,             -- wCompNo - int
+			'SETAGENTLABEL_COMPLAIN',            -- wProcsType - varchar(50)
+			'SUNERP.util.SetAgentLabel_COMPLAIN',            -- wSpName - varchar(50)
+			@sSpParam,           -- wSpParam - nvarchar(max)
+			'O',            -- wStatus - varchar(1)
+			SYSDATETIME(), -- wCrtDt - datetime2(7)
+			@pUpdBy,             -- wCrtBy - bigint
+			SYSDATETIME(), -- wUpdDt - datetime2(7)
+			@pUpdBy,             -- wUpdBy - bigint
+			N'',           -- wResponse - nvarchar(max)
+			5              -- wPriority - int
+		)
+	END
 		
 	IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
             IF @pTestMode = 1

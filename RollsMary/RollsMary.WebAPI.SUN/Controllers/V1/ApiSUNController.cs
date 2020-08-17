@@ -26,7 +26,9 @@ using RollsMary.WebAPI.SUN.DataContext.SUNDataContext;
 using RollsMary.WebAPI.SUN.Models;
 using RollsMary.WebAPI.SUN.Models.ApiSUN.RequestModels;
 using RollsMary.WebAPI.SUN.Models.ApiSUN.ResponseModels;
+using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 using RollsMary.WebAPI.SUN.Models.RequestModels;
+using RollsMary.WebAPI.SUN.Models.ResponseModels.SUNPOS;
 using GetAgentByCodeInResult = RollsMary.WebAPI.SUN.DataContext.SUNDataContext.GetAgentByCodeInResult;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
@@ -63,6 +65,83 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public SUNCRMDataContext _dc_CRM = new SUNCRMDataContext(__cs_api);
 
 
+        public bool CheckActiveYearMth(string pYearMth, ref string pOutYearMth, ref string pMsg) {
+            bool IsActive = true;
+            if (string.IsNullOrEmpty(pYearMth) || pYearMth == ((DateTime.UtcNow.AddHours(8)).ToString("yyyyMM"))
+                || pYearMth == ((DateTime.UtcNow.AddHours(8)).AddMonths(-1).ToString("yyyyMM"))
+                || pYearMth == ((DateTime.UtcNow.AddHours(8)).AddMonths(-2).ToString("yyyyMM"))
+                ) {
+                IsActive = true;
+                pMsg = "";
+            } else {
+                pOutYearMth = ((DateTime.UtcNow.AddHours(8)).ToString("yyyyMM"));
+                pMsg = "只提供本月及兩個月前之記錄查緝";
+                IsActive = false;
+            }
+            return IsActive;
+        }
+
+        public bool CheckDateTime(DateTime? pDatetime, ref DateTime pOutDateTime, ref string pMsg) {
+            bool IsActive = true;
+            if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+                IsActive = true;
+                pMsg = "";
+            } else {
+                pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
+                pMsg = "只提供本月及兩個月前之記錄查緝";
+                IsActive = false;
+            }
+            return IsActive;
+        }
+
+        public bool CheckDateTime(DateTime? pDatetime, DateTime? pToDateTime, ref DateTime pOutDateTime, ref DateTime pOutToDateTime, ref string pMsg) {
+            bool IsActive = true;
+            pOutDateTime = pDatetime ?? (DateTime.UtcNow.AddHours(8));
+            if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+
+                IsActive = true;
+                pMsg = "";
+
+            } else {
+                if (pToDateTime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+                    IsActive = true;
+                    pMsg = "";
+                    pOutDateTime = pToDateTime ?? ((DateTime.UtcNow.AddHours(8)));
+                    pOutToDateTime = pToDateTime ?? ((DateTime.UtcNow.AddHours(8)));
+                } else {
+                    pOutToDateTime = ((DateTime.UtcNow.AddHours(8)));
+                    pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
+                    IsActive = false;
+                }
+                pMsg = "只提供本月及兩個月前之記錄查緝";
+            }
+            return IsActive;
+        }
+
+        public bool CheckReportDateTime(DateTime? pDatetime, DateTime? pToDateTime, ref DateTime pOutDateTime, ref DateTime pOutToDateTime, ref string pMsg) {
+            bool IsActive = false;
+            pOutDateTime = pDatetime ?? (DateTime.UtcNow.AddHours(8));
+            pOutToDateTime = pToDateTime ?? (DateTime.UtcNow.AddHours(8));
+            if (pDatetime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+                IsActive = true;
+                pMsg = "";
+
+            } else {
+                if (pToDateTime >= (DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01")))) {
+                    IsActive = true;
+                    pMsg = "";
+                    pOutDateTime = DateTime.Parse(DateTime.Now.AddMonths(-2).ToString("yyyy-MM-01"));
+                    pOutToDateTime = pToDateTime ?? ((DateTime.UtcNow.AddHours(8)));
+                } else {
+                    pOutToDateTime = ((DateTime.UtcNow.AddHours(8)));
+                    pOutDateTime = ((DateTime.UtcNow.AddHours(8)));
+                }
+                pMsg = "只提供本月及兩個月前之記錄查緝";
+            }
+            return IsActive;
+
+        }
+
         [HttpPost]
         public string GetVersion() {
             return "v1";
@@ -88,6 +167,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (string.IsNullOrEmpty(_rt.pYearMth))
                         _rt.pYearMth = "";
                 }
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rt.pYearMth, ref pOutYearMth, ref pMsg) && _rt.pType != "IOU") {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rt.pYearMth = pOutYearMth;
+                    return Json(_rtn);
+                }
+
                 if (_isValid) {
                     List<SUN_GetAgentSummaryResult> _resultLst = new List<SUN_GetAgentSummaryResult>();
 
@@ -172,6 +261,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
 
 
+
+                string pOutYearMth = "";
+                string pMsg = "";
+
+
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg) && _rp.type != "IOU") {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+                }
+
+
+
+
                 if (_isValid) {
                     List<SUN_GetAgentSummaryDetailResult> _resultLst = _dc_api_sunerp.SUN_GetAgentSummaryDetail(
                         _rp.agent_codein, _rp.currency_code, _rp.show_type, _rp.show_sub, _rp.yearmth, _rp.type
@@ -228,6 +332,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.yearmth = "";
                 }
 
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+                }
+
+
+
                 if (_isValid) {
                     List<SUN_GetAgentCardBalResult> _resultLst = _dc_api.SUN_GetAgentCardBal(_rp.agent_codein, _rp.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -272,6 +388,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (string.IsNullOrEmpty(_rp.yearmth))
                         _rp.yearmth = "";
                 }
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+                }
+
 
                 if (_isValid) {
                     List<SUN_GetAgentSavingDetailResult> _resultLst = _dc_api.SUN_GetAgentSavingDetail(_rp.agent_codein, _rp.currency_code, _rp.yearmth).ToList();
@@ -339,6 +465,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.yearmth = "";
                 }
 
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+
+                }
 
                 if (_isValid) {
                     List<SUN_GetAgentExpenseDetailResult> _resultLst = _dc_api.SUN_GetAgentExpenseDetail(_rp.agent_codein, _rp.currency_code, _rp.yearmth, "").ToList();
@@ -413,10 +548,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.yearmth = "";
                 }
 
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+
+                }
+
 
                 if (_isValid) {
 
-                    string pMsg = "";
+                    //  string pMsg = "";
                     try {
 
                         //Call Month end sp to calculate
@@ -603,6 +748,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
 
 
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+
+                }
+
+
+
                 if (_isValid) {
 
                     List<SUN_GetAgentBFSummaryResult> _resultLst = _dc_api.SUN_GetAgentBFSummary(
@@ -667,6 +824,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     if (string.IsNullOrEmpty(_rp.yearmth))
                         _rp.yearmth = "";
+                }
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+
                 }
 
 
@@ -850,6 +1017,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+
+
                 if (_isValid) {
 
                     List<SUN_GetFreezeDepositDtlResult> _resultLst = _dc_api.SUN_GetFreezeDepositDtl(_rp.agent_codein, _rp.currency_code).ToList();
@@ -905,6 +1075,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (string.IsNullOrEmpty(_rp.yearmth))
                         _rp.yearmth = "";
                 }
+
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+
+                }
                 if (_isValid) {
                     List<SUN_GetAgentCommissionResult> _resultLst = _dc_api.SUN_GetAgentCommission(_rp.agent_codein, _rp.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -951,6 +1132,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                     if (string.IsNullOrEmpty(_rp.yearmth))
                         _rp.yearmth = "";
+                }
+
+
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg) && _rp.type != "IOU") {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+
+
+
                 }
                 if (_isValid) {
 
@@ -1011,6 +1206,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (string.IsNullOrEmpty(_rp.yearmth))
                         _rp.yearmth = "";
                 }
+
+
                 if (_isValid) {
                     if (string.IsNullOrEmpty(_rp.yearmth)) {
                         GetCompShiftResult _compShift = _dc_api.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
@@ -1064,6 +1261,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                     if (string.IsNullOrEmpty(_rp.yearmth))
                         _rp.yearmth = "";
+                }
+
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+
+
+
+
+
                 }
                 if (_isValid) {
                     //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示
@@ -1161,6 +1373,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (string.IsNullOrEmpty(_rp.yearmth))
                         _rp.yearmth = "";
                 }
+
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+
+
+
+
+
+                }
                 if (_isValid) {
                     List<SUN_GetChipiDtlResult> _resultLst = _dc_api.SUN_GetChipiDtl(_rp.agent_codein, _rp.currency_code, _rp.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -1216,6 +1443,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (string.IsNullOrEmpty(_rt.yearmth))
                         _rt.yearmth = "";
                 }
+
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rt.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rt.yearmth = pOutYearMth;
+                    return _rtn;
+                }
+
                 if (_isValid) {
                     List<SUN_GetAgentSpecDiffCommissionResult> _resultLst = _dc_api.SUN_GetAgentSpecDiffCommission(_rt.agent_codein, _rt.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -1268,6 +1506,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rt.yearmth = "";
                     }
                 }
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rt.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rt.yearmth = pOutYearMth;
+                    return _rtn;
+                }
+
+
+
                 if (_isValid) {
                     List<SUN_GetAgentSpecDiffCommDetailByTypeResult> _resultLst = _dc.SUN_GetAgentSpecDiffCommDetailByType(_rt.agent_codein, _rt.currency_code, _rt.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -1335,6 +1585,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //        _isValid = false;
                 //    }
                 //}
+                /*
+                 string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.StartDatetime, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.StartDatetime = pOutYearMth;
+                    return _rtn;
+                }
+
+                */
+
+
                 if (_isValid) {
                     List<SUN_GetAgentResult> _resultLst = _dc_api.SUN_GetAgent(_rp.agentcodein, _rp.agentcode, _rp.StartDatetime).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -1408,6 +1671,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             // R#24861 一熊戶口同步  取得tel和telCode  From  dbo.eUsrSMSTel eust WHERE eust.wSMSGrp IN('TEL_GRP_OTHERS', 'TEL_GRP_TEL')
                             tel_code = Share.Global.Func.GetStringRemoveLastStr(_m.wDialCode, ",") ?? "", //去掉Tel_cole后面的","號
                             tel = Share.Global.Func.GetStringRemoveLastStr(_m.wTel, ",") ?? "",    //去掉Tel后面的","號
+                            //tel_status = Share.Global.Func.GetStringRemoveLastStr(_m.wTelStatus, ",") ?? "",    //去掉TelStatus后面的","號
                             bindingSunApp = Share.Global.Func.GetStringRemoveLastStr(_m.wSunBinding, ",") ?? "",
                             sms_language = Share.Global.Func.CountryCodeToLangCode(_m.wWrittenLang),
                             status = _m.wStatus.ToString(),
@@ -1500,6 +1764,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+                DateTime pOutDateTime = new DateTime();
+                string pMsg = "";
+
+
+                if (!CheckDateTime(_rp.date, ref pOutDateTime, ref pMsg) && _rp.type != "IOU") {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.date = pOutDateTime;
+                    return _rtn;
+                }
+
+
                 if (_isValid) {
                     bool _firstOrDefault = false;
                     List<RollingCageTotalLst> _rollingCageTotal = new List<RollingCageTotalLst>();
@@ -1617,6 +1894,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+
+
                 if (_isValid) {
                     List<SUN_GetAgentInHouseSummaryByCageResult> _resultLst = _dc_api.SUN_GetAgentInHouseSummaryByCage(_rp.agent_codein, "", "", _rp.type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -1659,6 +1939,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             bool _isValid = true;
             try {
 
+
+
+
                 SUN_AgentMarkerSummaryRt _rp = JsonConvert.DeserializeObject<SUN_AgentMarkerSummaryRt>(pData);
                 //checking parameters
                 if (_rp != null) {
@@ -1668,6 +1951,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+
+
+
+
                 if (_isValid) {
 
                     List<SUN_GetAgentMarkerSummaryResult> _resultLst = _dc_api.SUN_GetAgentMarkerSummary(_rp.agent_codein).ToList();
@@ -1740,6 +2028,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+
+
                 if (_isValid) {
 
                     List<SUN_GetAgentMarkerDetailByTypeResult> _resultLst = _dc_api.SUN_GetAgentMarkerDetailByType(_rp.agent_codein, _rp.currency_code, _rp.show_type, 0, 10000).ToList();
@@ -1777,6 +2068,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             update_by_name = _m.wUpdByCName,
                             is_expired = _m.wIsExpired,
                             penalty = _m.wPenalty,
+                            ioupenalty_ch_expirydate = _m.wIOUPenalty_CH_ExpiryDate,  //2020-06-30 OP#38950, 加罰息到期日（個人）
                             remark = _m.wRemark
                         });
                     }
@@ -1816,6 +2108,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
                 if (_isValid) {
 
                     List<SUN_GetPenaltySummaryResult> _resultLst = _dc_api.SUN_GetPenaltySummary(_rp.agent_codein, _rp.currency_code, _rp.show_type).ToList();
@@ -1876,6 +2169,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     //    _isValid = false;
                     //}
                 }
+
+
+
                 if (_isValid) {
 
                     List<SUN_GetFreezeMarkerDtlResult> _resultLst = _dc_api.SUN_GetFreezeMarkerDtl(_rp.agent_codein, _rp.currency_code, _rp.show_subsidiary).ToList();
@@ -1942,6 +2238,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+
+
+
                 if (_isValid) {
 
                     List<SUN_GetFreezePenaltySummaryResult> _resultLst = _dc_api.SUN_GetFreezePenaltySummary(_rp.agent_codein, _rp.currency_code ?? "", _rp.show_type).ToList();
@@ -2104,6 +2404,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //    _isValid = false;
                 //}
             }
+
+
+
+
+
+
+
             if (_isValid) {
                 _rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
                 string strExtend = string.Format("pReport={0}&pAgentCodeIn={1}&pIOUType={2}&pSearchType={3}&pCompanies={4}&pRefNo={5}&pSettleDate={6}&pLineGrp={7}&pShift={8}&pAgentID={9}&" +
@@ -2148,10 +2455,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             //checking parameters
             if (_rp != null) {
             }
+
+
+
+
             if (_isValid) {
                 _rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
                 string _startDate = (_rp.date_from == null) ? "" : ((DateTime)_rp.date_from).ToString("yyyy-MM-dd");
                 string _endDate = (_rp.date_to == null) ? "" : ((DateTime)_rp.date_to).ToString("yyyy-MM-dd");
+
+
 
                 string strExtend = string.Format("pReport={0}&pAgentCodeIn={1}&pCompanies={2}&pFDate={3}&pTDate={4}&pIOUType={5}&pRefNo={6}&pLineGrp={7}&pAgentID={8}&" +
                                  "pAgentCName={9}&pShowSubLevel={10}&pKioskType={11}&pLangCode={12}&pIsFromAPI={13}",
@@ -2182,6 +2495,31 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             //checking parameters
             if (_rp != null) {
             }
+
+
+
+
+            DateTime pToDateTime = new DateTime();
+            DateTime pFromDateTime = new DateTime();
+            string pMsg = "";
+
+
+            if (!CheckReportDateTime(_rp.date_from, _rp.date_to, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
+                SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
+                _rtn.wSuccess = true;
+                _rtn.wMessage += pMsg;
+                _rp.date_from = pFromDateTime;
+                _rp.date_to = pToDateTime;
+
+                byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
+                return byteArray;
+            } else {
+
+                _rp.date_from = pFromDateTime;
+                _rp.date_to = pToDateTime;
+            }
+
+
             if (_isValid) {
                 //_rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
                 string _startDate = (_rp.date_from == null) ? "" : ((DateTime)_rp.date_from).ToString("yyyy-MM-dd");
@@ -2216,6 +2554,23 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             //checking parameters
             if (_rp != null) {
             }
+
+
+            string pOutYearMth = "";
+            string pMsg = "";
+            if (!CheckActiveYearMth(_rp.period, ref pOutYearMth, ref pMsg)) {
+                SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
+                _rtn.wSuccess = true;
+                _rtn.wMessage += pMsg;
+                _rp.period = pOutYearMth;
+                byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
+              
+                return byteArray;
+            }
+
+
+
+
             if (_isValid) {
                 _rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
                 string strExtend = string.Format("pReport={0}&pAgentLevel={1}&pAgentCodeIn={2}&pCompanies={3}&pShowSubLevel={4}&pFDate={5}&pTDate={6}&pYearMth={7}&pAmt={8}&pLineGrp={9}&" +
@@ -2265,6 +2620,23 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             //checking parameters
             if (_rp != null) {
             }
+
+
+
+            string pOutYearMth = "";
+            string pMsg = "";
+            if (!CheckActiveYearMth((_rp.period), ref pOutYearMth, ref pMsg)) {
+                SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
+                _rtn.wSuccess = true;
+                _rtn.wMessage += pMsg;
+
+                byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
+              
+               
+                return byteArray;
+
+            }
+
             if (_isValid) {
                 //_rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
                 string strExtend = string.Format("pReport={0}&pAgentCodeIn={1}&pCompanies={2}&pFDate={3}&pTDate={4}&pYearMth={5}&pAmt={6}&pLevelSet={7}&pLineGrp={8}&pGroupByCardCode={9}&pKioskType={10}&pLangCode={11}&pCurrCode={12}",
@@ -2297,6 +2669,33 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             //checking parameters
             if (_rp != null) {
             }
+
+
+
+            DateTime pToDateTime = new DateTime();
+            DateTime pFromDateTime = new DateTime();
+            string pMsg = "";
+
+
+            if (!CheckReportDateTime(_rp.date_from, _rp.date_to, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
+                SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
+                _rtn.wSuccess = true;
+                _rtn.wMessage += pMsg;
+                _rp.date_from = pFromDateTime;
+
+                _rp.date_to = pToDateTime;
+                 byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
+              
+                return byteArray;
+            } else {
+
+                _rp.date_from = pFromDateTime;
+                _rp.date_to = pToDateTime;
+            }
+
+
+
+
             if (_isValid) {
                 //_rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
                 string _startDate = (_rp.date_from == null) ? "" : ((DateTime)_rp.date_from).ToString("yyyy-MM-dd");
@@ -2334,6 +2733,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             //checking parameters
             if (_rp != null) {
             }
+
+
+            string pOutYearMth = "";
+            string pMsg = "";
+            if (!CheckActiveYearMth(_rp.period, ref pOutYearMth, ref pMsg)) {
+                SUNCRMApiResponseBase _rtn = new SUNCRMApiResponseBase();
+                _rtn.wSuccess = true;
+                _rtn.wMessage += pMsg;
+                _rp.period = pOutYearMth;
+
+                byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
+              return byteArray;
+            }
+
+
+
             if (_isValid) {
                 //_rp.company_no = _webApiInfo.GetCompLst(_rp.company_no);
                 List<RollsMary.Data.DataContext.WebApiContext.GetSettleTranByAgentCodeInYearMthResult> _Lst = _webApiInfo.GetSettleTranByAgentCodeInYearMth(_rp.agent_codein, _rp.period);
@@ -2521,6 +2936,34 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.top = 50;
                     }
                 }
+
+
+                DateTime pToDateTime = new DateTime();
+                DateTime pFromDateTime = new DateTime();
+                string pMsg = "";
+
+
+
+
+                if (!CheckDateTime(_rp.datetime_from, _rp.datetime_to, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.datetime_from = pFromDateTime;
+                    _rp.datetime_to = pToDateTime;
+
+                    return _rtn;
+                }
+
+
+
+
+
+
+
+
+
+
                 if (_isValid) {
                     List<SUN_GetAgentSMSByPhoneNoBySequenceResult> _resultLst = _dc_api.SUN_GetAgentSMSByPhoneNoBySequence(_rp.dial_code, _rp.phone_no, _rp.datetime_from, _rp.datetime_to, _rp.top, _rp.sms_type, _rp.sms_grp, _rp.company_no, _rp.message_contain).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -2528,7 +2971,56 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
                     }
+                    int sIndexStartM;
+                    int sIndexEndM;
+                    int sIndexStartUM;
+                    int sIndexEndUM;
+                    string sMaskMessage;
+                    string sUnMaskMessage;
+                    string sMaskNameTag;
+                    string sMaskName;
+                    string sUnMaskNameTag;
+                    string sUnMaskName;
                     foreach (SUN_GetAgentSMSByPhoneNoBySequenceResult _m in _resultLst) {
+                        sUnMaskMessage = _m.wMessage;
+                        sMaskMessage = _m.wMessage;
+                        while (sUnMaskMessage.Contains("&#&") || sUnMaskMessage.Contains("&*&")) {
+                            sMaskNameTag = "";
+                            sMaskName = "";
+                            sUnMaskNameTag = "";
+                            sUnMaskName = "";
+
+                            if (sUnMaskMessage.Contains("&*&")) {
+                                sIndexStartM = sMaskMessage.IndexOf("&*&");
+
+                                sIndexEndM = sMaskMessage.IndexOf("&*&", sIndexStartM + 3);
+
+                                sMaskNameTag = sMaskMessage.Substring(sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
+
+                                sMaskName = sMaskMessage.Substring(sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+                            }
+
+                            if (sUnMaskMessage.Contains("&#&")) {
+                                sIndexStartUM = sUnMaskMessage.IndexOf("&#&");
+
+                                sIndexEndUM = sUnMaskMessage.IndexOf("&#&", sIndexStartUM + 3);
+
+                                sUnMaskNameTag = sUnMaskMessage.Substring(sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
+
+                                sUnMaskName = sUnMaskMessage.Substring(sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+
+                            }
+
+                            if (!string.IsNullOrEmpty(sMaskNameTag)) {
+                                sMaskMessage = sMaskMessage.Replace(sMaskNameTag, sMaskName);
+                                sUnMaskMessage = sUnMaskMessage.Replace(sMaskNameTag, "");
+                            }
+                            if (!string.IsNullOrEmpty(sUnMaskNameTag)) {
+                                sUnMaskMessage = sUnMaskMessage.Replace(sUnMaskNameTag, sUnMaskName);
+                                sMaskMessage = sMaskMessage.Replace(sUnMaskNameTag, "");
+                            }
+                        }
+
                         _list.Add(new AgentSMSByPhoneNoBySequence() {
                             agent_codein = _m.wAgentCodeIn,
                             datetime = _m.wSendDateTime,
@@ -2540,7 +3032,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             company_no = _m.wCompNo.GetValueOrDefault(),
                             messageid = _m.wMessageId.GetValueOrDefault(),
                             company_name = _m.wCompCName,
-                            sms_message = _m.wMessage
+                            sms_message = sUnMaskMessage
                         });
                     }
 
@@ -2660,6 +3152,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+
+
                 if (_isValid) {
                     _rtn.agent_codein_up = _rp.agent_codein;
                     GetAgentByCodeInResult _agent = _dc_api.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
@@ -2729,6 +3224,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+                }
+
+
+
                 if (_isValid) {
                     SUN_GetAgentInfoResult _result = _dc_api.SUN_GetAgentInfo(_rp.agent_codein).FirstOrDefault();
                     if (_result == null) {
@@ -2999,6 +3506,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.show_months = 3;
                     }
                 }
+
+
                 if (_isValid) {
 
                     List<SUN_GetAgentRollingByMonthsResult> _resultLst = _dc_api.SUN_GetAgentRollingByMonths(_rp.agent_codein, _rp.show_months, _rp.type).ToList();
@@ -3421,6 +3930,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.yearmth, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.yearmth = pOutYearMth;
+                    return _rtn;
+                }
+
                 if (_isValid) {
                     /* List<SUN_GetCompCommDrinkDtlByAgentResult> _resultLst = _dc_api.SUN_GetCompCommDrinkDtlByAgent(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.dnagent_codein, _rp.select_type, _rp.currency_code, _rp.locationgrp).ToList();
                      if (_resultLst == null || _resultLst.Count() == 0) {
@@ -3521,7 +4041,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //checking parameters
                 if (_rt != null) {
 
+
+
+                    DateTime pToDateTime = new DateTime();
+                    DateTime pFromDateTime = new DateTime();
+                    string pMsg = "";
+
+
+                    if (!CheckDateTime(_rt.StartGamingDate, _rt.EndGamingDate, ref pFromDateTime, ref pToDateTime, ref pMsg)) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMessage += pMsg;
+
+                        _rt.StartGamingDate = pFromDateTime;
+                        _rt.EndGamingDate = pToDateTime;
+
+                        return _rtn;
+                    }
+
+
+
                     if (_isValid) {
+
 
                         try {
                             List<SUN_GetRollingRatingByPeriodResult> result = _dc_api.SUN_GetRollingRatingByPeriod(_rt.AgentCodeIn, _rt.StartGamingDate, _rt.EndGamingDate).ToList();
@@ -4126,12 +4666,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //GetAgentQRCodeRt
                 GetAgentQRCodeRt _rp = JsonConvert.DeserializeObject<GetAgentQRCodeRt>(pData);
 
+
+
                 SUN_GetAgentRt _rt = new SUN_GetAgentRt {
                     agentcode = "",
                     agentcodein = _rp.agent_codein,
                     StartDatetime = null
 
                 };
+
 
                 SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
                 if (_resultLst != null) {
@@ -4362,6 +4905,122 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+        /// <summary>
+        /// 10.4 SUNPOS_GetAgentQRCodeImage 
+        /// OP#39743,SUNPOS API,參考 GetAgentQRCode
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SUNPOS_GetAgentQRCodeImageRp SUNPOS_GetAgentQRCodeImage([FromBody] SUNPOS_GetAgentQRCodeImageRt pRt) {
+
+            SUNPOS_GetAgentQRCodeImageRp _rtn = new SUNPOS_GetAgentQRCodeImageRp();
+            _rtn.wQRCode = new byte[0];
+
+            if (pRt == null || !ModelState.IsValid || string.IsNullOrEmpty(pRt.wAgentCodeIn) || string.IsNullOrEmpty(pRt.wDeviceId) || string.IsNullOrEmpty(pRt.wSysSource)) {
+                _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _rtn.wMsg = SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(pRt.wAgentCodeIn, "", null).FirstOrDefault();
+
+                    if (_resultLst != null) {
+                        var _createdDateTime = DateTime.Now;
+                        var _str =
+                            _resultLst.wAgentCode + "|" + string.Empty + "|" +
+                            _resultLst.wCName + "|" + string.Empty + "|" +
+                            _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
+                            _createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
+                            pRt.wAgentCodeIn + "|" + string.Empty + "|" +
+                            pRt.wDeviceId + "|" + string.Empty + "|" +
+                            pRt.wSysSource;
+
+                        Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                        string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                        var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+
+                        ImageConverter converter = new ImageConverter();
+                        _rtn.wQRCode = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+
+                        int? _eCode = 0;
+                        string _eMsg = "";
+                        using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                            _dc.SetQRCodeToken(pRt.wAgentCodeIn, _createdDateTime, _createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
+                            if (_eCode != (int)SUNPOSErrorCode.NoError) {
+                                _rtn.wMsgNo = _eCode ?? 0;
+                                _rtn.wMsg = _eMsg;
+                            }
+                        }
+                    } else {
+                        _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_AGENT_NOT_FOUND;
+                        _rtn.wMsg = SUNPOSErrorCode.ERR_AGENT_NOT_FOUND.ToString();
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("SUNPOS_GetAgentQRCodeImage", _ex);
+                    _rtn.ThrowException(_ex);
+                }
+            }
+
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 10.4 SUNPOS_GetAgentQRCodeImage 
+        /// OP#39743,SUNPOS API,參考 GetAgentQRCode
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SUNPOS_GetAgentQRCodeStrRp SUNPOS_GetAgentQRCodeStr([FromBody] SUNPOS_GetAgentQRCodeStrRt pRt) {
+
+            SUNPOS_GetAgentQRCodeStrRp _rtn = new SUNPOS_GetAgentQRCodeStrRp();
+
+            if (pRt == null || !ModelState.IsValid || string.IsNullOrEmpty(pRt.wAgentCodeIn) || string.IsNullOrEmpty(pRt.wDeviceId) || string.IsNullOrEmpty(pRt.wSysSource)) {
+                _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _rtn.wMsg = SUNPOSErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(pRt.wAgentCodeIn, "", null).FirstOrDefault();
+
+                    if (_resultLst != null) {
+                        var _createdDateTime = DateTime.Now;
+                        var _str =
+                            _resultLst.wAgentCode + "|" + string.Empty + "|" +
+                            _resultLst.wCName + "|" + string.Empty + "|" +
+                            _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
+                            _createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
+                            pRt.wAgentCodeIn + "|" + string.Empty + "|" +
+                            pRt.wDeviceId + "|" + string.Empty + "|" +
+                            pRt.wSysSource;
+
+                        Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                        string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+
+                        _rtn.wQRString = "``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z";
+
+                        int? _eCode = 0;
+                        string _eMsg = "";
+                        using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                            _dc.SetQRCodeToken(pRt.wAgentCodeIn, _createdDateTime, _createdDateTime.ToString("yyyyMMddHHmmssfffffff"), 0, 'I', ref _eCode, ref _eMsg);
+                            if (_eCode != (int)SUNPOSErrorCode.NoError) {
+                                _rtn.wMsgNo = _eCode ?? 0;
+                                _rtn.wMsg = _eMsg;
+                            }
+                        }
+                    } else {
+                        _rtn.wMsgNo = (int)SUNPOSErrorCode.ERR_AGENT_NOT_FOUND;
+                        _rtn.wMsg = SUNPOSErrorCode.ERR_AGENT_NOT_FOUND.ToString();
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("SUNPOS_GetAgentQRCodeImage", _ex);
+                    _rtn.ThrowException(_ex);
+                }
+            }
+
+            return _rtn;
+        }
 
         //----------------------------------------------------------------------------------------------------------------------------------------
 
@@ -4421,7 +5080,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 //checking parameters
                 if (_rt != null) {
-                    if (String.IsNullOrEmpty(_rt.ApproveStatusKeys) || !Enum.IsDefined(typeof(CreditApplicationStatus), _rt.ApproveStatusKeys)) {
+                    if (String.IsNullOrEmpty(_rt.ApproveStatusKeys) || !Enum.IsDefined(typeof(AgentApplicationStatus), _rt.ApproveStatusKeys)) {
                         _isValid = false;
                         _rtn.wSuccess = false;
                         _rtn.wMessage = "Status not find";
@@ -4861,6 +5520,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //checking parameters
                 if (_rt != null) {
 
+
+
                     if (_isValid) {
 
                         try {
@@ -4896,6 +5557,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //checking parameters
                 if (_rt != null) {
 
+
+
+
                     if (_isValid) {
 
                         try {
@@ -4930,6 +5594,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 //checking parameters
                 if (_rt != null) {
+
+
 
                     if (_isValid) {
 
@@ -5006,6 +5672,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 SUN_ShareRollingRankRt _rp = JsonConvert.DeserializeObject<SUN_ShareRollingRankRt>(pData);
 
+
+
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.period, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.period = pOutYearMth;
+                    return _rtn;
+                }
+
+
+
+
+
                 //checking parameters
                 if (_rp != null) {
                     if (String.IsNullOrEmpty(_rp.agent_codein)) {
@@ -5069,6 +5751,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.period, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.period = pOutYearMth;
+                    return _rtn;
+                }
+
+
+
+
                 if (_isValid) {
                     List<SUN_GetAgentRollingRankResult> _resultLst = _dc_api.SUN_GetAgentRollingRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -5120,6 +5816,19 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.period, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.period = pOutYearMth;
+                    return _rtn;
+                }
+
+
+
                 if (_isValid) {
                     List<SUN_GetAgentActiveRankResult> _resultLst = _dc_api.SUN_GetAgentActiveRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -5170,6 +5879,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+
+                string pOutYearMth = "";
+                string pMsg = "";
+                if (!CheckActiveYearMth(_rp.period, ref pOutYearMth, ref pMsg)) {
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg += pMsg;
+                    _rp.period = pOutYearMth;
+                    return _rtn;
+                }
+
+
+
+
                 if (_isValid) {
                     List<SUN_GetAgentWinLossRankResult> _resultLst = _dc_api_sunerp.SUN_GetAgentWinLossRank(_rp.agent_codein, _rp.period, _rp.show_type, _rp.recordNo).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -5221,6 +5944,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _isValid = false;
                     }
                 }
+
+
                 if (_isValid) {
                     List<SUN_GetAgentMarkerRankResult> _resultLst = _dc_api.SUN_GetAgentMarkerRank(_rp.agent_codein, _rp.period, _rp.recordNo).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
@@ -5302,7 +6027,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: agent_code; ";
                         _isValid = false;
-                    }                  
+                    }
                 }
                 if (_isValid) {
                     SUN_GetAgent_ExistResult _result = _dc_api.SUN_GetAgent_Exist(_rt.agentcode).FirstOrDefault();
@@ -5310,15 +6035,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rtn = new SUN_GetAgent_ExistRp() {
                         AgentCodeIn = _result.wAgentCodeIn,
                         IsAgentExist = string.IsNullOrEmpty(_result.wAgentCodeIn) ? "N" : "Y",
-                        IsStoreCard = (_result.wType == "STORE") ? "Y" : "N"};
+                        IsStoreCard = (_result.wType == "STORE") ? "Y" : "N"
+                    };
                     _rtn.wSuccess = true;
                     _rtn.wMsg = "";
-                } 
+                }
 
             } catch (Exception ex) {
                 _rtn.wSuccess = false;
                 _rtn.ThrowException(ex);
-            
+
             }
 
             return _rtn;
@@ -6362,5 +7088,34 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #endregion
+
+        [HttpPost]
+        public RequestRtn SetSunAppTelSync([FromBody] SUN_SetSunAppTelSyncRt pRt) {
+            RequestRtn _rtn = new RequestRtn();
+            bool _isValid = true;
+            try {
+                if (String.IsNullOrEmpty(pRt.agent_codein)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: agent_codein; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    string _pXMLTelStr = Transform.ToXML<SUN_SetSunAppTelSyncModel>(pRt.lst).InnerXml;
+                    XElement pXML = null;
+                    pXML = XElement.Parse(_pXMLTelStr);
+
+                    List<SUN_SetSunAppTelSyncResult> _resultLst = _dc.SUN_SetSunAppTelSync(pRt.agent_codein, pXML, 0, null, ref __errNo, ref __errMsg).ToList();
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "Success.";
+                }
+            } catch (Exception ex) {
+                _rtn.wMsgNo = 999;
+                _rtn.wSuccess = false;
+                _rtn.wMsg = ex.Message;
+            }
+            return _rtn;
+        }
     }
 }

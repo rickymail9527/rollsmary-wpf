@@ -169,6 +169,22 @@ namespace RollsMary.Queue.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTemplateType, pOperateTranDtlRID, pSectionNo, pIsUpdateRatio);
 			return ((ISingleResult<GetSMSOperateCustStatus_ResendResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessOperateCustWinDoubleSMS")]
+		public int SetProcessOperateCustWinDoubleSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pXML, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSOperateCustWinDouble")]
+		public ISingleResult<GetSMSOperateCustWinDoubleResult> GetSMSOperateCustWinDouble([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRefNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo);
+			return ((ISingleResult<GetSMSOperateCustWinDoubleResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSMSOperateTableHisResult
@@ -1136,7 +1152,7 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml")]
 		public System.Xml.Linq.XElement wXMLOperateTranCompLst
 		{
 			get
@@ -4556,6 +4572,50 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wComm != value))
 				{
 					this._wComm = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSOperateCustWinDoubleResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wIntroducer;
+		
+		public GetSMSOperateCustWinDoubleResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIntroducer", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wIntroducer
+		{
+			get
+			{
+				return this._wIntroducer;
+			}
+			set
+			{
+				if ((this._wIntroducer != value))
+				{
+					this._wIntroducer = value;
 				}
 			}
 		}

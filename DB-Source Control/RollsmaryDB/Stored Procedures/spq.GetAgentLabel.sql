@@ -78,6 +78,7 @@ BEGIN
 	INSERT INTO #ShowLabel SELECT 'SMALL_CREDIT', 'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'CREDITEXPIRE', 'AGENTSUMMARY'
 	INSERT INTO #ShowLabel SELECT 'LVL2CREDIT', 'AGENTSUMMARY'
+	INSERT INTO #ShowLabel SELECT 'AGENTNAMECHANGE', 'AGENTSUMMARY'
 
 
 	INSERT INTO #ShowLabel SELECT 'CASHSECRETPLAY', 'AGENTSUMMARY'			--偷食現金
@@ -315,6 +316,10 @@ BEGIN
 		,wTTLIOUPenalty NUMERIC(18,4)
 		,wTTLIOUPenalty_Y NUMERIC(18,4)
 		,wTTLIOUPenalty_F NUMERIC(18,4)
+
+	　　,wIOUPenalty_CH NUMERIC(18,4)				
+	　　,wTTLIOUPenalty_CH NUMERIC(18,4)			
+	　　,wIOUPenalty_CH_ExpiryDate DATE        
 
 		,wDnLvlAgentCodeIn VARCHAR(14)
 
@@ -762,7 +767,7 @@ BEGIN
 	;WITH cteAgentData AS (
 		SELECT ag.wAgentCodeIn, ag.wType, ag.wIVRPwd, ag.wStatus, ag.wIsDirectCreditAcc, ext.wExpAutoPay, ag.wLvl2CreditContractNo,
 			ext.wStopM,ext.wCreditBlackList,ext.wSmallAmount,ext.wLabelCashSecretPlay,ext.wLabelCreditSecretPlay,ext.wLabelIsFreeMargin,ext.wStopSettleTran,ext.wStatusRecoverCount,
-			ISNULL(pa.ExcludePokerComm,'N') AS wExcludePokerComm
+			ISNULL(pa.ExcludePokerComm,'N') AS wExcludePokerComm, ext.wIsAgentNameChanged
 		--INTO #tmpAgentData
 		FROM #sAgentList al
 		INNER JOIN dbo.mAgent ag WITH (nolock) 
@@ -801,6 +806,7 @@ BEGIN
 	OR (ll.wLabel = 'BLACKLIST' AND ISNULL(ag.wCreditBlackList, 'N') = 'Y' AND @pType IN ('ALL','CREDITCONTROL'))
 	OR (ll.wLabel = 'STATUS_RECOVER' AND ISNULL(ag.wStatusRecoverCount, 0) > 0 AND @pType IN ('ALL','AGENTSUMMARY'))	
 	OR (ll.wLabel = 'EXCLUDEPOKERCOMM' AND ISNULL(ag.wExcludePokerComm, 'N') = 'Y')
+	OR (ll.wLabel = 'AGENTNAMECHANGE' AND ISNULL(ag.wIsAgentNameChanged, 'N') = 'Y')
 	)
 	
 

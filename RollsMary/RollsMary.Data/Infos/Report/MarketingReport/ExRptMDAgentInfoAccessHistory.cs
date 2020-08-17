@@ -1,11 +1,12 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
+using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -31,7 +32,6 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pAgentCNameSearch"] is string) pAgentCName = __valCollect["pAgentCNameSearch"].ToString();
             if (__valCollect["pRefNo"] is string) pRefNo = __valCollect["pRefNo"].ToString();
 
-
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDAgentInfoEnquiryHistory.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptWinLossReward.xlsx");
 
 
@@ -40,6 +40,12 @@ namespace RollsMary.Data.Infos.Report {
                     pYearMth = null;
 
                 ReportInfo _info = new ReportInfo();
+
+
+                string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+                //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+
                 //  List<GetRptAgentFollowHistoryResult> AgentFollowHistoryData = _info.GetRptAgentFollowHistory("1000010180", "");
                 List<GetRptMDAgentInfoEnquiryHistoryResult> AgentFollowHistoryData = _info.GetRptMDAgentInfoEnquiryHistory(pFDate, pTDate, pAgentCodeIn, pAgentCName, pRefNo);
 
@@ -59,17 +65,17 @@ namespace RollsMary.Data.Infos.Report {
                     string _rowNumStr = _rowNum.ToString();
                     foreach (var _i in AgentFollowHistoryData) {
                         _ws.Cells["A" + _rowNumStr].Value = _i.wRefNo;
-                        _ws.Cells["C" + _rowNumStr].Value = _i.wCName;
+                        _ws.Cells["C" + _rowNumStr].Value = isMask == "Y" ? "***" : _i.wCName;
                         _ws.Cells["D" + _rowNumStr].Value = _i.wAgentCode_Display;
                         //_ws.Cells["" + _rowNumStr].Value = _i.wIDNo;
                         //_ws.Cells["" + _rowNumStr].Value = _i.wBirthDate;
                         _ws.Cells["E" + _rowNumStr].Value = _i.wSex;
                         _ws.Cells["F" + _rowNumStr].Value = _i.wNationalityCName;
-                                   
+
                         _ws.Cells["G" + _rowNumStr].Value = _i.wEnquiryUsrCName;
                         _ws.Cells["H" + _rowNumStr].Value = _i.wEnquiryUsrId;
                         _ws.Cells["I" + _rowNumStr].Value = _i.wEnquiryUsrTeamName;
-                                   
+
                         _ws.Cells["J" + _rowNumStr].Value = _i.wDateTime;
                         _ws.Cells["K" + _rowNumStr].Value = _i.wFollowByCName;
                         _ws.Cells["L" + _rowNumStr].Value = _i.wFollowByTeamName;

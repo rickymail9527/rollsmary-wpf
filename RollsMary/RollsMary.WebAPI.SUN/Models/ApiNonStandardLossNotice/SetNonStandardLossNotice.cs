@@ -36,11 +36,13 @@ namespace RollsMary.WebAPI.SUN.Models.ApiNonStandardLossNotice {
         [JsonProperty("crtBy")]
         public long CrtBy { get; set; }
 
+        private RecordStatus _recordStatus;
+
         [JsonProperty("recordStatus")]
-        public RecordStatus RecordStatus { get; set; }
+        public RecordStatus RecordStatus { get { return _recordStatus; } set { _recordStatus = value; RecordState = (char)value; } }
 
         [JsonProperty("recordState")]
-        public char RecordState { get { return (char)RecordStatus; } }
+        public char RecordState { get; private set; }
 
         [JsonProperty("isSubmitted")]
         public bool IsSubmitted { get; set; }

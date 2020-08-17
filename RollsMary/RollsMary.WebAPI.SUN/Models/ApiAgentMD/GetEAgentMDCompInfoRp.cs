@@ -35,7 +35,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
         [JsonProperty("county")]
         public string CountyCode { get; set; }
         [JsonProperty("streetCode")]
-        public string StreetAddre { get; set; }
+        public string StreetAddr { get; set; }
         [JsonProperty("house")]
         public string HouseAddr { get; set; }
         [JsonProperty("building")]

@@ -40,7 +40,7 @@ namespace RollsMary.Settlement.ViewModel {
         #region properties
         private ISettlementRepository __repository;
         //用於存全部的記錄        
-        private List<GetAgentByCodeResult> __AgentLst = new List<GetAgentByCodeResult>();
+        private List<GetAgentByCodeWithStatusResult> __AgentLst = new List<GetAgentByCodeWithStatusResult>();
         private string __isOverseaLocation = "N";
         private int __pxCompNo = 0;
 
@@ -1660,8 +1660,8 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private async void LoadAgentLst(string wAgentCode) {
-            GetAgentByCodeRt _rt = new GetAgentByCodeRt() { pAgentCode = wAgentCode, pLineGrp = LoginInfo.wLineGrp };
-            GetAgentByCodeRp _u = await __repository.GetAgentByCode(_rt);
+            GetAgentByCodeWithStatusRt _rt = new GetAgentByCodeWithStatusRt() { pAgentCode = wAgentCode, pLineGrp = LoginInfo.wLineGrp, pIncludeTerminate = "I" };
+            GetAgentByCodeWithStatusRp _u = await __repository.GetAgentByCodeWithStatus(_rt);
             if (_u.wRecordCount > 0) {
                 __AgentLst = _u.wLst.ToList();
                 OnCheckAgentCodeCompleted();
@@ -1670,7 +1670,7 @@ namespace RollsMary.Settlement.ViewModel {
 
         private void OnCheckAgentCodeCompleted() {
             string _agentCodeIn = "";
-            GetAgentByCodeResult _selectedAgent = __AgentLst.FirstOrDefault();
+            GetAgentByCodeWithStatusResult _selectedAgent = __AgentLst.FirstOrDefault();
             if (_selectedAgent == null) {
                 ShowMessage(DialogType.Information, Lang.global_msgInfoAgentNotFound);
                 //__tbAgentCode.Focus();

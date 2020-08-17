@@ -1,7 +1,7 @@
 ﻿using FluentValidation.Attributes;
 using Newtonsoft.Json;
 using RollsMary.Share.Global.Constants;
-using RollsMary.WebAPI.SUN.Validator.CreditApplication;
+using RollsMary.WebAPI.SUN.Validator.AgentMD;
 using System;
 using System.Xml.Serialization;
 

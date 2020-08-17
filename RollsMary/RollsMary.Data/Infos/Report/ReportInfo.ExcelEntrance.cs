@@ -1,4 +1,6 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Web;
+using GemBox.Spreadsheet;
 using RollsMary.Data.Infos.Report;
 using RollsMary.Data.Infos.Report.CounterReport;
 using RollsMary.Data.Infos.Report.MarketingReport;
@@ -7,8 +9,6 @@ using RollsMary.Data.Infos.Report.Rolling;
 using RollsMary.Data.Infos.Report.Store;
 using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
-using System;
-using System.Web;
 
 namespace RollsMary.Data.Infos {
 
@@ -759,8 +759,8 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-                #region 埸面預約功能報表(RIOUPENASETTLERPT)
-                // 埸面預約功能報表
+                #region 場面預約功能報表(RIOUPENASETTLERPT)
+                // 場面預約功能報表
                 case "RPITTRANREQUESTAPIRPT":
                     _rpt = new ExRptPitTranRequestApi(__valCollect);
                     //  _rtnArr = ExRptPitContact(pIsReturnStream);
@@ -1014,6 +1014,10 @@ namespace RollsMary.Data.Infos {
                 // 月結->佣金設定表->報表
                 case "rSettleItemSet":
                     _rpt = new ExRptSettleItemSet(__valCollect);
+                    // _rtnArr = ExportAtRptSettleItemSet(pIsReturnStream);
+                    break;
+                case "rSettleItemSetV2":
+                    _rpt = new ExRptSettleItemSetV2(__valCollect);
                     // _rtnArr = ExportAtRptSettleItemSet(pIsReturnStream);
                     break;
                 // 月結出糧總表            --ok
@@ -1690,7 +1694,6 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-
                 #region 
                 case "POKERCOUNTERBAL":
                     _rpt = new ExRptRptPokerCounterBal(__valCollect);
@@ -1717,6 +1720,12 @@ namespace RollsMary.Data.Infos {
                 case "EXBLACKLISTIMPORTDTL_Template":
                     _rpt = new ExBlackListImportDtl_Template(__valCollect);
 
+                    break;
+                #endregion
+
+                #region MD戶口復甦報表
+                case "MDAGENTLOSSRECOVER":
+                    _rpt = new ExRptMDAgentLossRecover(__valCollect);
                     break;
                 #endregion
 

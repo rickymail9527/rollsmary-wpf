@@ -79,20 +79,20 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			return ((ISingleResult<SetPitRequestCageIVRResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPitRequestCageAction")]
-		public ISingleResult<SetPitRequestCageActionResult> SetPitRequestCageAction([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFollowUpTogetherRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] string pResponseRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSettleUUID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pRequestRID, pFollowUpTogetherRID, pResponseRemark, pAction, pSettleUUID, pUpdBy, pTestMode, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(8)));
-			pErrMsg = ((string)(result.GetParameterValue(9)));
-			return ((ISingleResult<SetPitRequestCageActionResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitRequestTransferAllTran")]
 		public ISingleResult<GetPitRequestTransferAllTranResult> GetPitRequestTransferAllTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pPitTranRequestRID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPitTranRequestRID);
 			return ((ISingleResult<GetPitRequestTransferAllTranResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetPitRequestCageAction")]
+		public ISingleResult<SetPitRequestCageActionResult> SetPitRequestCageAction([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFollowUpTogetherRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] string pResponseRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSettleUUID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pRequestRID, pFollowUpTogetherRID, pResponseRemark, pAction, pSettleUUID, pUpdBy, pIsRemark, pTestMode, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(9)));
+			pErrMsg = ((string)(result.GetParameterValue(10)));
+			return ((ISingleResult<SetPitRequestCageActionResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPitRequestList")]
@@ -395,32 +395,6 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		private System.Nullable<long> _RowID;
 		
 		public SetPitRequestCageIVRResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SetPitRequestCageActionResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SetPitRequestCageActionResult()
 		{
 		}
 		
@@ -1079,6 +1053,32 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		}
 	}
 	
+	public partial class SetPitRequestCageActionResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetPitRequestCageActionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetPitRequestListResult
 	{
 		
@@ -1181,6 +1181,10 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		private System.Nullable<char> _IsTransferCentre;
 		
 		private string _TransferCentreGUID;
+		
+		private string _ToAgentCode;
+		
+		private string _ToAgentCName;
 		
 		public GetPitRequestListResult()
 		{
@@ -1982,6 +1986,38 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._TransferCentreGUID != value))
 				{
 					this._TransferCentreGUID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ToAgentCode", DbType="NVarChar(20)")]
+		public string ToAgentCode
+		{
+			get
+			{
+				return this._ToAgentCode;
+			}
+			set
+			{
+				if ((this._ToAgentCode != value))
+				{
+					this._ToAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ToAgentCName", DbType="NVarChar(50)")]
+		public string ToAgentCName
+		{
+			get
+			{
+				return this._ToAgentCName;
+			}
+			set
+			{
+				if ((this._ToAgentCName != value))
+				{
+					this._ToAgentCName = value;
 				}
 			}
 		}

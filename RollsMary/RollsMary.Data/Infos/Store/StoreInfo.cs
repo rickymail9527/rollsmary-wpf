@@ -1292,7 +1292,14 @@ namespace RollsMary.Data.Infos.Store {
                 using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     string strOut = string.Empty;
-                    _rtn = _dc.GetAgentDailyCashOut(pRt.pAgentCodeIn, pRt.pCashOut).ToList();
+
+                    XElement _pAgentListXML = null;
+                    if (pRt.pTranAgentList != null) {
+                        string _pXMLStr = Transform.ToXML<GetAgentDailyCashOut_AgentListRt>(pRt.pTranAgentList).InnerXml;
+                        _pAgentListXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtn = _dc.GetAgentDailyCashOut(pRt.pAgentCodeIn, _pAgentListXML, pRt.pCashOut, pRt.pCustCName, pRt.pCustIDNo, pRt.pIsTransfer).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;

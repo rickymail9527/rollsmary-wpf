@@ -4,12 +4,10 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.Validator.CreditApplication;
 using System.Collections.Generic;
 
-namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication
-{
+namespace RollsMary.WebAPI.SUN.Models.ApiCreditApplication {
     [JsonObject]
     [Validator(typeof(GetCreditApplicationListByStatusRtValidator))]
-    public class GetCreditApplicationListByStatusRt
-    {
+    public class GetCreditApplicationListByStatusRt {
         [JsonProperty("userID")]
         public long UserID { get; set; }
         [JsonProperty("creditType")]

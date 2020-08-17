@@ -27,8 +27,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
         #region 1.1 Update
         [HttpPost]
-        public IHttpActionResult SetCreditApplication(SetCreditApplicationRt pCreditApplicationRt)
-        {
+        public IHttpActionResult SetCreditApplication(SetCreditApplicationRt pCreditApplicationRt) {
             var checkResult = CheckRequestValid();
             if (checkResult != null)
                 return checkResult;

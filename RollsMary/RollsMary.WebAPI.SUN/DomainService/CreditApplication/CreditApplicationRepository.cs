@@ -1,5 +1,6 @@
 ﻿using RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext;
 using RollsMary.WebAPI.SUN.DomainService.Base;
+using RollsMary.WebAPI.SUN.Models.AgentApplication;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
 using RollsMary.WebAPI.SUN.Models.ApiSUNCRM;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
@@ -15,8 +16,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
         }
         public Tuple<bool, List<GetCreditApplicationTotalItemRp>> RetrieveCreditApplicationTotalByStatus(long pUserID, string pCreditType, string pRecStatusKeys, string pKeywords) {
             Func<SUN_SUNERPDataContext, Tuple<bool, List<GetCreditApplicationTotalItemRp>>> logic =
-                dc =>
-                {
+                dc => {
                     bool? isOnlyApproverRole = null;
                     var result = _autoMapper.Mapper.Map<IEnumerable<SUN_GetCreditApplicationTotalByStatusResult>, IEnumerable<GetCreditApplicationTotalItemRp>>(dc.SUN_GetCreditApplicationTotalByStatus(pUserID, pCreditType, pRecStatusKeys, pKeywords, ref isOnlyApproverRole)).ToList();
                     return new Tuple<bool, List<GetCreditApplicationTotalItemRp>>(isOnlyApproverRole ?? false, result);
@@ -73,8 +73,8 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
                         AppliedBy = record.Key.AppliedBy,
                         AppliedByName = record.Key.AppliedByName,
                         AppliedDt = record.Key.AppliedDt,
-                        AgentAccountTypeLabel = record.Select(r => new GetCreditApplicationListItemAgentLabel() { Title = r.AgentAccountTypeLabelTitle, FontColor = r.AgentAccountTypeLabelFontColor, BackgroundColor = r.AgentAccountTypeLabelBackGroundColor }).ToList(),
-                        AgentTypeLabel = record.Select(r => new GetCreditApplicationListItemAgentLabel() { Title = r.AgentTypeLabelTitle, FontColor = r.AgentTypeLabelFontColor, BackgroundColor = r.AgentTypeLabelBackgroundColor }).ToList()
+                        AgentAccountTypeLabel = record.Select(r => new GetAgentApplicationListItemAgentLabel() { Title = r.AgentAccountTypeLabelTitle, FontColor = r.AgentAccountTypeLabelFontColor, BackgroundColor = r.AgentAccountTypeLabelBackGroundColor }).ToList(),
+                        AgentTypeLabel = record.Select(r => new GetAgentApplicationListItemAgentLabel() { Title = r.AgentTypeLabelTitle, FontColor = r.AgentTypeLabelFontColor, BackgroundColor = r.AgentTypeLabelBackgroundColor }).ToList()
                     }).ToList();
                     return new Tuple<int, List<GetCreditApplicationListItemRp>>(recordCount, result);
                 };
@@ -94,7 +94,7 @@ namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
                     int? errCode = null;
                     string errMsg = null;
                     SetCreditApplicationRp rp = new SetCreditApplicationRp();
-                    var result = dc.SUN_SetCreditApplication(rowID, executedBy, pAgentCodeIn, pRecStatus, pCreditType, pEffectiveDate, pCreditExpiryDate, pAppliedAmt, pCurrCode, pAppliedReason, pExaminedReason, pActionType, pIsExamined, pMainCompNo, 0, ref errCode, ref errMsg).FirstOrDefault();
+                    var result = dc.SUN_SetCreditApplication(rowID, executedBy, pAgentCodeIn, pRecStatus, pCreditType, pEffectiveDate, pCreditExpiryDate, pAppliedAmt, pCurrCode, pAppliedReason, pExaminedReason, null, pActionType, pIsExamined, pMainCompNo, null, 0, ref errCode, ref errMsg).FirstOrDefault();
                     rp.wCode = errCode.GetValueOrDefault();
                     rp.wSuccess = !(errCode > 0);
                     rp.wMessage = errMsg;

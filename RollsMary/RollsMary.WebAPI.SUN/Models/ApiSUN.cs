@@ -53,7 +53,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string id_card_type { get; set; }
         public string tel_code { get; set; }
         public string tel { get; set; }
+        //public string tel_status { get; set; }
         public string bindingSunApp { get; set; }
+        public string tel_status { get; set; }
         public string sms_language { get; set; }
         public string status { get; set; }
         public string location { get; set; }
@@ -831,6 +833,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string update_by_name { get; set; }
         public char is_expired { get; set; }
         public decimal penalty { get; set; }
+        public DateTime? ioupenalty_ch_expirydate { get; set; }
         public string remark { get; set; }
     }
 

@@ -140,7 +140,8 @@ BEGIN
 			wMaxIOUHoldAmt NUMERIC(18, 4),
 			wCreditAgentCodeIn VARCHAR(14),
 			wSourceCurrCode VARCHAR(3),
-			wSourceFxRate NUMERIC(12,6)
+			wSourceFxRate NUMERIC(12,6),
+			wHoldYearMth VARCHAR(6)
 			);
 
 	-- better don't put everything within try, for example
@@ -482,6 +483,7 @@ BEGIN
 							wCustomerRid = "' + CONVERT(VARCHAR, wCustomerRid, 20) + '"
 							wRemark = "' + ISNULL(wRemark, '') + '"
 							wSysRemark = "' + ISNULL(wSysRemark, '') + '"
+							wItemType = "REPAYMENT"
 							/>
 							</DataSet>',
 							@sGuid = wGuid,
@@ -616,7 +618,8 @@ BEGIN
 				wCreditAgentCodeIn,
 				wRoveRefNo,
 				wSourceCurrCode,
-				wSourceFxRate
+				wSourceFxRate,
+				wHoldYearMth
 				)
 			SELECT
 				-- Can use dbo.fnGetAllFieldNameInTable('eIOUTran','','N','N','N','') to get below string
@@ -708,7 +711,8 @@ BEGIN
 					WHEN ISNULL(ds.wCreditAgentCodeIn, '') = '' THEN ds.wAgentCodeIn ELSE ds.wCreditAgentCodeIn END,
 				ISNULL(msn.wPrefix,'') + '-' AS wRoveRefNo,
 				ds.wSourceCurrCode,
-				ds.wSourceFxRate
+				ds.wSourceFxRate,
+				ISNULL(wHoldYearMth,'')
 			FROM #sDataSet_SetIOUTran ds
 			INNER JOIN mSeqNo msn ON msn.wCompNo = ds.wCompNo AND msn.wTableCode = 'IOUREFNO';
 
@@ -1089,7 +1093,8 @@ BEGIN
 				wMaxIOUHoldAmt = ISNULL(tmp.wMaxIOUHoldAmt, '0'),
 				wCreditAgentCodeIn = ISNULL(tmp.wCreditAgentCodeIn, tmp.wAgentCodeIn),
 				wSourceCurrCode = ISNULL(tmp.wSourceCurrCode, tmp.wCurrCode),
-				wSourceFxRate = ISNULL(tmp.wSourceFxRate,1)
+				wSourceFxRate = ISNULL(tmp.wSourceFxRate,1),
+				wHoldYearMth = ISNULL(tmp.wHoldYearMth,'')
 			FROM [dbo].[eIOUTran] ct
 			INNER JOIN #sDataSet_SetIOUTran tmp
 				ON ct.RowID = tmp.RowID;
@@ -1257,7 +1262,8 @@ BEGIN
 					wMaxIOUHoldAmt,
 					wCreditAgentCodeIn,
 					wSourceCurrCode,
-					wSourceFxRate
+					wSourceFxRate,
+					wHoldYearMth
 					)
 				SELECT RowID,
 					wCompNo,
@@ -1332,7 +1338,8 @@ BEGIN
 					ISNULL(wMaxIOUHoldAmt, '0'),
 					ISNULL(wCreditAgentCodeIn, wAgentCodeIn),
 					ISNULL(wSourceCurrCode,wCurrCode),
-					ISNULL(wSourceFxRate, 1)
+					ISNULL(wSourceFxRate, 1),
+					ISNULL(wHoldYearMth,'')
 				FROM #sDataSet_SetIOUTran;
 
 				-->> Sync to Centroid                   			
@@ -1454,7 +1461,8 @@ BEGIN
 					wMaxIOUHoldAmt,
 					wCreditAgentCodeIn,
 					wSourceCurrCode,
-					wSourceFxRate
+					wSourceFxRate,
+					wHoldYearMth
 					)
 				SELECT RowID,
 					wCompNo,
@@ -1529,7 +1537,8 @@ BEGIN
 					ISNULL(wMaxIOUHoldAmt, '0'),
 					ISNULL(wCreditAgentCodeIn, wAgentCodeIn),
 					ISNULL(wSourceCurrCode,wCurrCode),
-					ISNULL(wSourceFxRate,1)
+					ISNULL(wSourceFxRate,1),
+					ISNULL(wHoldYearMth,'')
 				FROM #sDataSet_SetIOUTran;
 
 				-->> Sync to Centroid----------------------------------------------------------------------------------------------------------------------------------------                   			
@@ -1989,7 +1998,8 @@ BEGIN
 			DECLARE 
 			@sQueRefNo VARCHAR(15) = '',
 			@sNowDate  DATE = CAST(dbo.fnUTC8Now() AS DATE),
-			@sBaseJson NVARCHAR(MAX) = N'{"TestMode":0,"NonceToken":""}';
+			@sBaseJson NVARCHAR(MAX) = N'{"TestMode":0,"NonceToken":""}',
+			@sIOUType VARCHAR(10) = '';
 			SELECT @sRecCount = COUNT(*),
 					   @sRuningIndex = 1
 			FROM #sDataSet_SetIOUTran;
@@ -2003,7 +2013,9 @@ BEGIN
 				IF (SELECT RIGHT(eit.wTranType, 1)  FROM #sDataSet_SetIOUTran eit WHERE wRowNum = @sRuningIndex ) = 'R'
 				BEGIN
 
-					SELECT @sQueRefNo = wRefNo FROM #sDataSet_SetIOUTran WHERE wRowNum = @sRuningIndex
+					SELECT @sQueRefNo = wRefNo,
+					@sIOUType = wIOUType 
+					FROM #sDataSet_SetIOUTran WHERE wRowNum = @sRuningIndex
 
 					-- insert eQueProcs only when the @sQueRefNo is related to a current solution and the current solution is not expired yet 
 					IF (SELECT COUNT(*) FROM SUNERP.dbo.CreditControlSolutionRefIOU ccri
@@ -2021,7 +2033,7 @@ BEGIN
 									', @pIsReturnRID=''' + 'N' + '''' +
 									', @pErrCode=@pErrCode OUTPUT' +
 									', @pErrMsg=@pErrMsg OUTPUT';
-				
+
 					INSERT INTO RollsMary.dbo.eQueProcs
 						(   RowID ,
 							wCompNo ,
@@ -2047,7 +2059,54 @@ BEGIN
 							1000000000,
 							@sCurDT
 						);
+						
+					END
 
+					--SUNERP.spa.CheckCashLoanSolutionStatus 
+					-- update CashLoanSolution
+					-- insert eQueProcs only when the @sQueRefNo is related to a current solution and the current solution is not expired yet 
+					IF (SELECT COUNT(*) FROM SUNERP.dbo.CashLoanSolution AS cls 
+						WHERE cls.RefNo = @sQueRefNo AND cls.SolutionExpDate >= @sNowDate AND cls.RecStatus = 'A') > 0 
+					BEGIN 
+					EXEC spa.GetRowID @pMainCompNo, 'eQueProcs', @sQueProcsRowID OUTPUT;
+
+					SET @sSpParam =	'@pIOURefNo=''' + @sQueRefNo + '''' +
+									', @pBaseJson= N''' + @sBaseJson + '''' +
+									', @pUpdBy=' + CONVERT(VARCHAR(14), 1000000000) +
+									', @pUpdDT=''' + CONVERT(VARCHAR(40), @sCurDT) + '''' +
+									', @pMainCompNo=' + CONVERT(VARCHAR(4), @pMainCompNo) +
+									', @pIsReturnRID=''' + 'N' + '''' +
+									', @pErrCode=@pErrCode OUTPUT' +
+									', @pErrMsg=@pErrMsg OUTPUT';
+
+		
+				
+					INSERT INTO RollsMary.dbo.eQueProcs
+						(   RowID ,
+							wCompNo ,
+							wProcsType ,
+							wSpName ,
+							wSpParam ,
+							wStatus ,
+							wCrtBy ,
+							wCrtDt ,
+							wUpdBy ,
+							wUpdDt 
+						)
+						VALUES  
+						(
+							@sQueProcsRowID,
+							@pMainCompNo,
+							'CHECK_CASH_LOAN_SOLUTION_STATUS',
+							'SUNERP.spa.CheckCashLoanSolutionStatus',
+							@sSpParam,
+							'O' ,
+							1000000000,
+							@sCurDT,
+							1000000000,
+							@sCurDT
+						);
+		
 						
 					END
 					
