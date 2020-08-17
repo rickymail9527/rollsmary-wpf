@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -74402,7 +74402,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 客戶喜好 V2.
+        ///   Looks up a localized string similar to 喜好調查表V2.
         /// </summary>
         public static string typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE {
             get {
@@ -83956,6 +83956,141 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_SETTLEITEMSETLSTV2_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_SETTLEITEMSETLSTV2_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SunPeople.
+        /// </summary>
+        public static string typeSUNPEOPLE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPEOPLE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批核申請.
+        /// </summary>
+        public static string typeSUNPPL_APPLICATION_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_APPLICATION_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 集團接觸.
+        /// </summary>
+        public static string typeSUNPPL_COMPCONTACT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_COMPCONTACT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 跟進記錄.
+        /// </summary>
+        public static string typeSUNPPL_COMPLAINT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_COMPLAINT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CRM.
+        /// </summary>
+        public static string typeSUNPPL_CRMBAR_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_CRMBAR_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 車輛預定.
+        /// </summary>
+        public static string typeSUNPPL_LIMO_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_LIMO_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 駐場接觸.
+        /// </summary>
+        public static string typeSUNPPL_MDCONTACT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_MDCONTACT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 市場部 KPI.
+        /// </summary>
+        public static string typeSUNPPL_MDKPI_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_MDKPI_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 通報審批.
+        /// </summary>
+        public static string typeSUNPPL_NOTICE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_NOTICE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 其他部門接觸.
+        /// </summary>
+        public static string typeSUNPPL_OTHERCONTACT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_OTHERCONTACT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 訂務需求.
+        /// </summary>
+        public static string typeSUNPPL_REQUEST_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_REQUEST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 派房管理.
+        /// </summary>
+        public static string typeSUNPPL_ROOMREQUEST_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_ROOMREQUEST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 水錢記錄.
+        /// </summary>
+        public static string typeSUNPPL_TIPS_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_TIPS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 見客系統.
+        /// </summary>
+        public static string typeSUNPPL_VIPINTOUCH_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_VIPINTOUCH_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 記錄系統.
+        /// </summary>
+        public static string typeSUNPPL_VIPSERVICE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_VIPSERVICE_Core", resourceCulture);
             }
         }
         

@@ -34390,4 +34390,49 @@
   <data name="txtAuthHitBlackLst" xml:space="preserve">
     <value>相關授權人:{0}吻合{1}</value>
   </data>
+  <data name="typeSUNPEOPLE_Core" xml:space="preserve">
+    <value>SunPeople</value>
+  </data>
+  <data name="typeSUNPPL_CRMBAR_Core" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="typeSUNPPL_COMPCONTACT_Core" xml:space="preserve">
+    <value>集團接觸</value>
+  </data>  
+  <data name="typeSUNPPL_OTHERCONTACT_Core" xml:space="preserve">
+    <value>其他部門接觸</value>
+  </data>
+  <data name="typeSUNPPL_NOTICE_Core" xml:space="preserve">
+    <value>通報審批</value>
+  </data>
+  <data name="typeSUNPPL_APPLICATION_Core" xml:space="preserve">
+    <value>批核申請</value>
+  </data>
+  <data name="typeSUNPPL_COMPLAINT_Core" xml:space="preserve">
+    <value>跟進記錄</value>
+  </data>
+  <data name="typeSUNPPL_MDKPI_Core" xml:space="preserve">
+    <value>市場部 KPI</value>
+  </data>
+  <data name="typeSUNPPL_MDCONTACT_Core" xml:space="preserve">
+    <value>駐場接觸</value>
+  </data>
+  <data name="typeSUNPPL_VIPINTOUCH_Core" xml:space="preserve">
+    <value>見客系統</value>
+  </data>
+  <data name="typeSUNPPL_VIPSERVICE_Core" xml:space="preserve">
+    <value>記錄系統</value>
+  </data>
+  <data name="typeSUNPPL_TIPS_Core" xml:space="preserve">
+    <value>水錢記錄</value>
+  </data>
+  <data name="typeSUNPPL_LIMO_Core" xml:space="preserve">
+    <value>車輛預定</value>
+  </data>
+  <data name="typeSUNPPL_REQUEST_Core" xml:space="preserve">
+    <value>訂務需求</value>
+  </data>
+  <data name="typeSUNPPL_ROOMREQUEST_Core" xml:space="preserve">
+    <value>派房管理</value>
+  </data>
 </root>
