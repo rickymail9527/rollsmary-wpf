@@ -1,17 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.ComponentModel;
-using System.Data;
-using System.Linq;
-using System.Xml.Linq;
-using AcsFabric.Data.Helper;
+﻿using AcsFabric.Data.Helper;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.Helpers;
 using RollsMary.Data.RequestModels.Report;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Data;
+using System.Linq;
+using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos {
 
@@ -20,6 +20,7 @@ namespace RollsMary.Data.Infos {
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string SUNERPconnectionString_rpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
+        private string SUNERP_WarehouseConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERP_WarehouseConnectionString;
 
         private NameValueCollection __valCollect;
         private string __reportName;
@@ -2737,6 +2738,32 @@ namespace RollsMary.Data.Infos {
                     _rtnList = _dc.GetRptMDAgentLossRecover(pStatus, pAccountType, pStartDate, pEndDate).ToList();
                 }
             } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDV5AgentContributionResult> GetRptMDV5AgentContribution(string pAgentCodeIn) {
+            List<GetRptMDV5AgentContributionResult> _rtnList = null;
+            try {
+                using (var _dc = new ReportDataContext(SUNERP_WarehouseConnectionString)) {
+                    _rtnList = _dc.GetRptMDV5AgentContribution(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV5AgentContribution", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptMDV5AgentCumulativePerformanceResult> GetRptMDV5AgentCumulativePerformance(string pAgentCodeIn) {
+            List<GetRptMDV5AgentCumulativePerformanceResult> _rtnList = null;
+            try {
+                using (var _dc = new ReportDataContext(SUNERP_WarehouseConnectionString)) {
+                    _rtnList = _dc.GetRptMDV5AgentCumulativePerformance(pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDV5AgentCumulativePerformance", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtnList;

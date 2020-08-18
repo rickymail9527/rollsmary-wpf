@@ -30324,6 +30324,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 累計表現(包含特批收益).
+        /// </summary>
+        public static string txtCumulativePerformance {
+            get {
+                return ResourceManager.GetString("txtCumulativePerformance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 累計表現(不包含特批收益).
+        /// </summary>
+        public static string txtCumulativePerformance_Special {
+            get {
+                return ResourceManager.GetString("txtCumulativePerformance_Special", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 當日利息數.
         /// </summary>
         public static string txtCurDayPenalty {
@@ -52459,6 +52477,69 @@ namespace RollsMary.Share.Resources {
         public static string txtPrevYearTotalRolling {
             get {
                 return ResourceManager.GetString("txtPrevYearTotalRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 年初至今.
+        /// </summary>
+        public static string txtPreYearMth_EndLastYear {
+            get {
+                return ResourceManager.GetString("txtPreYearMth_EndLastYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 5年.
+        /// </summary>
+        public static string txtPreYearMth_FiveYears {
+            get {
+                return ResourceManager.GetString("txtPreYearMth_FiveYears", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1個月.
+        /// </summary>
+        public static string txtPreYearMth_OneMonths {
+            get {
+                return ResourceManager.GetString("txtPreYearMth_OneMonths", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1年.
+        /// </summary>
+        public static string txtPreYearMth_OneYear {
+            get {
+                return ResourceManager.GetString("txtPreYearMth_OneYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 6個月.
+        /// </summary>
+        public static string txtPreYearMth_SixMonths {
+            get {
+                return ResourceManager.GetString("txtPreYearMth_SixMonths", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 3個月.
+        /// </summary>
+        public static string txtPreYearMth_ThreeMonths {
+            get {
+                return ResourceManager.GetString("txtPreYearMth_ThreeMonths", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 3年.
+        /// </summary>
+        public static string txtPreYearMth_ThreeYears {
+            get {
+                return ResourceManager.GetString("txtPreYearMth_ThreeYears", resourceCulture);
             }
         }
         

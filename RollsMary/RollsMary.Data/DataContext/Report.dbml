@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.ReportContext" ContextNamespace="RollsMary.Data.DataContext.ReportContext" Class="ReportDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP_Warehouse" EntityNamespace="RollsMary.Data.DataContext.ReportContext" ContextNamespace="RollsMary.Data.DataContext.ReportContext" Class="ReportDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetRptAgentRoveTran" Method="GetRptAgentRoveTran">
     <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
@@ -15393,6 +15393,53 @@
       <Column Name="wFirstDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wSecondDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wThirdDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDV5AgentContribution" Method="GetRptMDV5AgentContribution">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDV5AgentContributionResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="RecLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="WinLoss" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CompIncome" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="IOUPenalty" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CHIOUPenalty" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="Interest" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="ShareDividend" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CommReward" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="IouSpecialComm" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="IouSpecialCommExpire" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="ExemptPenalty" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="IOUOutstanding" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CHIOUOutstanding" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="AssetOustanding" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="OtherAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDV5AgentCumulativePerformance" Method="GetRptMDV5AgentCumulativePerformance">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptMDV5AgentCumulativePerformanceResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="WinLoss" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CompIncome" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="IOUPenalty" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CHIOUPenalty" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="Interest" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="ShareDividend" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CommReward" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="IouSpecialComm" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="IouSpecialCommExpire" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="ExemptPenalty" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="IOUOutstanding" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="CHIOUOutstanding" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="AssetOustanding" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="OtherAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="YearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="YearMthType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Contribution" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="Contribution_NoSpecial" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -3816,6 +3816,20 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pStatus, pAccountType, pStartDate, pEndDate);
 			return ((ISingleResult<GetRptMDAgentLossRecoverResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV5AgentContribution")]
+		public ISingleResult<GetRptMDV5AgentContributionResult> GetRptMDV5AgentContribution([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetRptMDV5AgentContributionResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDV5AgentCumulativePerformance")]
+		public ISingleResult<GetRptMDV5AgentCumulativePerformanceResult> GetRptMDV5AgentCumulativePerformance([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetRptMDV5AgentCumulativePerformanceResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -208019,6 +208033,688 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wThirdDate != value))
 				{
 					this._wThirdDate = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMDV5AgentContributionResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _RecLocation;
+		
+		private System.Nullable<decimal> _WinLoss;
+		
+		private System.Nullable<decimal> _CompIncome;
+		
+		private System.Nullable<decimal> _IOUPenalty;
+		
+		private System.Nullable<decimal> _CHIOUPenalty;
+		
+		private System.Nullable<decimal> _Interest;
+		
+		private System.Nullable<decimal> _ShareDividend;
+		
+		private System.Nullable<decimal> _CommAmt;
+		
+		private System.Nullable<decimal> _CommReward;
+		
+		private System.Nullable<decimal> _IouSpecialComm;
+		
+		private System.Nullable<decimal> _IouSpecialCommExpire;
+		
+		private System.Nullable<decimal> _ExemptPenalty;
+		
+		private System.Nullable<decimal> _IOUOutstanding;
+		
+		private System.Nullable<decimal> _CHIOUOutstanding;
+		
+		private System.Nullable<decimal> _AssetOustanding;
+		
+		private System.Nullable<decimal> _OtherAmt;
+		
+		public GetRptMDV5AgentContributionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecLocation", DbType="VarChar(50)")]
+		public string RecLocation
+		{
+			get
+			{
+				return this._RecLocation;
+			}
+			set
+			{
+				if ((this._RecLocation != value))
+				{
+					this._RecLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLoss", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> WinLoss
+		{
+			get
+			{
+				return this._WinLoss;
+			}
+			set
+			{
+				if ((this._WinLoss != value))
+				{
+					this._WinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompIncome", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CompIncome
+		{
+			get
+			{
+				return this._CompIncome;
+			}
+			set
+			{
+				if ((this._CompIncome != value))
+				{
+					this._CompIncome = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUPenalty", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> IOUPenalty
+		{
+			get
+			{
+				return this._IOUPenalty;
+			}
+			set
+			{
+				if ((this._IOUPenalty != value))
+				{
+					this._IOUPenalty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CHIOUPenalty", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CHIOUPenalty
+		{
+			get
+			{
+				return this._CHIOUPenalty;
+			}
+			set
+			{
+				if ((this._CHIOUPenalty != value))
+				{
+					this._CHIOUPenalty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Interest", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> Interest
+		{
+			get
+			{
+				return this._Interest;
+			}
+			set
+			{
+				if ((this._Interest != value))
+				{
+					this._Interest = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ShareDividend", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> ShareDividend
+		{
+			get
+			{
+				return this._ShareDividend;
+			}
+			set
+			{
+				if ((this._ShareDividend != value))
+				{
+					this._ShareDividend = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommAmt", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CommAmt
+		{
+			get
+			{
+				return this._CommAmt;
+			}
+			set
+			{
+				if ((this._CommAmt != value))
+				{
+					this._CommAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommReward", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CommReward
+		{
+			get
+			{
+				return this._CommReward;
+			}
+			set
+			{
+				if ((this._CommReward != value))
+				{
+					this._CommReward = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IouSpecialComm", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> IouSpecialComm
+		{
+			get
+			{
+				return this._IouSpecialComm;
+			}
+			set
+			{
+				if ((this._IouSpecialComm != value))
+				{
+					this._IouSpecialComm = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IouSpecialCommExpire", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> IouSpecialCommExpire
+		{
+			get
+			{
+				return this._IouSpecialCommExpire;
+			}
+			set
+			{
+				if ((this._IouSpecialCommExpire != value))
+				{
+					this._IouSpecialCommExpire = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExemptPenalty", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> ExemptPenalty
+		{
+			get
+			{
+				return this._ExemptPenalty;
+			}
+			set
+			{
+				if ((this._ExemptPenalty != value))
+				{
+					this._ExemptPenalty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUOutstanding", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> IOUOutstanding
+		{
+			get
+			{
+				return this._IOUOutstanding;
+			}
+			set
+			{
+				if ((this._IOUOutstanding != value))
+				{
+					this._IOUOutstanding = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CHIOUOutstanding", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CHIOUOutstanding
+		{
+			get
+			{
+				return this._CHIOUOutstanding;
+			}
+			set
+			{
+				if ((this._CHIOUOutstanding != value))
+				{
+					this._CHIOUOutstanding = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AssetOustanding", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> AssetOustanding
+		{
+			get
+			{
+				return this._AssetOustanding;
+			}
+			set
+			{
+				if ((this._AssetOustanding != value))
+				{
+					this._AssetOustanding = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OtherAmt", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> OtherAmt
+		{
+			get
+			{
+				return this._OtherAmt;
+			}
+			set
+			{
+				if ((this._OtherAmt != value))
+				{
+					this._OtherAmt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMDV5AgentCumulativePerformanceResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private System.Nullable<decimal> _WinLoss;
+		
+		private System.Nullable<decimal> _CompIncome;
+		
+		private System.Nullable<decimal> _IOUPenalty;
+		
+		private System.Nullable<decimal> _CHIOUPenalty;
+		
+		private System.Nullable<decimal> _Interest;
+		
+		private System.Nullable<decimal> _ShareDividend;
+		
+		private System.Nullable<decimal> _CommAmt;
+		
+		private System.Nullable<decimal> _CommReward;
+		
+		private System.Nullable<decimal> _IouSpecialComm;
+		
+		private System.Nullable<decimal> _IouSpecialCommExpire;
+		
+		private System.Nullable<decimal> _ExemptPenalty;
+		
+		private System.Nullable<decimal> _IOUOutstanding;
+		
+		private System.Nullable<decimal> _CHIOUOutstanding;
+		
+		private System.Nullable<decimal> _AssetOustanding;
+		
+		private System.Nullable<decimal> _OtherAmt;
+		
+		private string _YearMth;
+		
+		private System.Nullable<int> _YearMthType;
+		
+		private System.Nullable<decimal> _Contribution;
+		
+		private System.Nullable<decimal> _Contribution_NoSpecial;
+		
+		public GetRptMDV5AgentCumulativePerformanceResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WinLoss", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> WinLoss
+		{
+			get
+			{
+				return this._WinLoss;
+			}
+			set
+			{
+				if ((this._WinLoss != value))
+				{
+					this._WinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompIncome", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CompIncome
+		{
+			get
+			{
+				return this._CompIncome;
+			}
+			set
+			{
+				if ((this._CompIncome != value))
+				{
+					this._CompIncome = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUPenalty", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> IOUPenalty
+		{
+			get
+			{
+				return this._IOUPenalty;
+			}
+			set
+			{
+				if ((this._IOUPenalty != value))
+				{
+					this._IOUPenalty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CHIOUPenalty", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CHIOUPenalty
+		{
+			get
+			{
+				return this._CHIOUPenalty;
+			}
+			set
+			{
+				if ((this._CHIOUPenalty != value))
+				{
+					this._CHIOUPenalty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Interest", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> Interest
+		{
+			get
+			{
+				return this._Interest;
+			}
+			set
+			{
+				if ((this._Interest != value))
+				{
+					this._Interest = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ShareDividend", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> ShareDividend
+		{
+			get
+			{
+				return this._ShareDividend;
+			}
+			set
+			{
+				if ((this._ShareDividend != value))
+				{
+					this._ShareDividend = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommAmt", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CommAmt
+		{
+			get
+			{
+				return this._CommAmt;
+			}
+			set
+			{
+				if ((this._CommAmt != value))
+				{
+					this._CommAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommReward", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CommReward
+		{
+			get
+			{
+				return this._CommReward;
+			}
+			set
+			{
+				if ((this._CommReward != value))
+				{
+					this._CommReward = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IouSpecialComm", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> IouSpecialComm
+		{
+			get
+			{
+				return this._IouSpecialComm;
+			}
+			set
+			{
+				if ((this._IouSpecialComm != value))
+				{
+					this._IouSpecialComm = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IouSpecialCommExpire", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> IouSpecialCommExpire
+		{
+			get
+			{
+				return this._IouSpecialCommExpire;
+			}
+			set
+			{
+				if ((this._IouSpecialCommExpire != value))
+				{
+					this._IouSpecialCommExpire = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExemptPenalty", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> ExemptPenalty
+		{
+			get
+			{
+				return this._ExemptPenalty;
+			}
+			set
+			{
+				if ((this._ExemptPenalty != value))
+				{
+					this._ExemptPenalty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IOUOutstanding", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> IOUOutstanding
+		{
+			get
+			{
+				return this._IOUOutstanding;
+			}
+			set
+			{
+				if ((this._IOUOutstanding != value))
+				{
+					this._IOUOutstanding = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CHIOUOutstanding", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> CHIOUOutstanding
+		{
+			get
+			{
+				return this._CHIOUOutstanding;
+			}
+			set
+			{
+				if ((this._CHIOUOutstanding != value))
+				{
+					this._CHIOUOutstanding = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AssetOustanding", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> AssetOustanding
+		{
+			get
+			{
+				return this._AssetOustanding;
+			}
+			set
+			{
+				if ((this._AssetOustanding != value))
+				{
+					this._AssetOustanding = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OtherAmt", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> OtherAmt
+		{
+			get
+			{
+				return this._OtherAmt;
+			}
+			set
+			{
+				if ((this._OtherAmt != value))
+				{
+					this._OtherAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_YearMth", DbType="VarChar(6)")]
+		public string YearMth
+		{
+			get
+			{
+				return this._YearMth;
+			}
+			set
+			{
+				if ((this._YearMth != value))
+				{
+					this._YearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_YearMthType", DbType="Int")]
+		public System.Nullable<int> YearMthType
+		{
+			get
+			{
+				return this._YearMthType;
+			}
+			set
+			{
+				if ((this._YearMthType != value))
+				{
+					this._YearMthType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Contribution", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> Contribution
+		{
+			get
+			{
+				return this._Contribution;
+			}
+			set
+			{
+				if ((this._Contribution != value))
+				{
+					this._Contribution = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Contribution_NoSpecial", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> Contribution_NoSpecial
+		{
+			get
+			{
+				return this._Contribution_NoSpecial;
+			}
+			set
+			{
+				if ((this._Contribution_NoSpecial != value))
+				{
+					this._Contribution_NoSpecial = value;
 				}
 			}
 		}
