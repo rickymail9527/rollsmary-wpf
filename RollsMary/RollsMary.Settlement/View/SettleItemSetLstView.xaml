@@ -27,6 +27,28 @@
         <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtRptSettleItemSet}" Style="{StaticResource TextStyle_ModuleHeader}"/>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch">
             <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+            <Border Name="bdLocal" BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5" Padding="5" MaxHeight="500" Visibility="{Binding IsApplicationDtlShow,Converter={StaticResource BoolToVisibilityConverter}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding AgentCode_Old}"></TextBlock>
+                            <TextBlock Text=" | "></TextBlock>
+                            <TextBlock Text="{Binding AgentName}"></TextBlock>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.txtFollowTeam}"></TextBlock>
+                            <TextBlock Text=" | "></TextBlock>
+                            <TextBlock Text="{x:Static lang:Lang.txtCRMMembers}"></TextBlock>
+                        </StackPanel>
+                        <TextBlock Text="{Binding AgentFollowers}"/>
+                        <TextBlock Text="{Binding AgentFollowers}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.txtReasonTitle}"></TextBlock>
+                            <TextBlock Text="{Binding AppliedReason}"></TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
         </StackPanel>
         <Grid DockPanel.Dock="Top" Margin="0,5,0,5">
             <Grid.ColumnDefinitions>

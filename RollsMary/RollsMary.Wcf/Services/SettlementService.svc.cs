@@ -83,6 +83,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp GetSpecificCommissionApplicationAgentAndAgentFollowDetail(GetSpecificCommissionApplicationAgentAndAgentFollowDetailRt pRt) {
+            GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp _rp = new GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp();
+
+            string _msg = String.Empty;
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.GetSpecificCommissionApplicationAgentAndAgentFollowDetail(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
         public GetAgentByCodeRp GetAgentByCode(GetAgentByCodeRt pRt) {
             GetAgentByCodeRp _rp = new GetAgentByCodeRp();
             string _msg = String.Empty;

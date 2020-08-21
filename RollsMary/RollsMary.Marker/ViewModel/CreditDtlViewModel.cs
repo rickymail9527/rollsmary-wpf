@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Input;
-using System.Windows.Interactivity;
-using GalaSoft.MvvmLight.Command;
+﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marker.MarkerService;
@@ -16,6 +9,13 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Interactivity;
 using static RollsMary.Share.Global.Constants.AgentApplication;
 using static RollsMary.Share.Global.Constants.Department;
 
@@ -273,6 +273,22 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
         private bool isPreload = true;
+
+        private bool __isAppDeptRemarkShow;
+        public bool IsAppDeptRemarkShow {
+            get { return __isAppDeptRemarkShow; }
+            set {
+                Set(() => IsAppDeptRemarkShow, ref __isAppDeptRemarkShow, value);
+            }
+        }
+
+        private string __appDeptRemark;
+        public string AppDeptRemark {
+            get { return __appDeptRemark; }
+            set {
+                Set(() => AppDeptRemark, ref __appDeptRemark, value);
+            }
+        }
         #endregion
 
         #region ICommand
@@ -668,6 +684,7 @@ namespace RollsMary.Marker.ViewModel {
                 if (IsNotCentralCredit) {
                     IsCreditCapitalAmtEnabled = true;
                 }
+                IsAppDeptRemarkShow = false;
             } else {
                 pRecord.IsSelected = true;
                 __ApplicationRefRID = pRecord.RowID;
@@ -699,6 +716,8 @@ namespace RollsMary.Marker.ViewModel {
                     ciouOpt.IsSelected = true;
                     isCreditApplicationSelected = true;
                 }
+
+                IsAppDeptRemarkShow = true;
             }
             CreditTranData.wCreditCapitalAmt = CreditTranData.wCreditCapitalAmtOrg + CreditTranData.wCreditCapitalAmtDiff + CreditTranData.wCreditCapitalPresetAmt;
             CreditTranData.wCreditAmt = CreditTranData.wCreditAmtOrg + CreditTranData.wCreditAmtDiff;
@@ -967,6 +986,7 @@ namespace RollsMary.Marker.ViewModel {
             }
 
             CreditTranData.wCreditAppRid = __ApplicationRefRID;
+            CreditTranData.wCreditAppDeptRemark = __ApplicationRefRID > 0 ? AppDeptRemark : null;
             CreditTranData.wPokerPropsUnlimit = CreditTranData.wIsPokerPropsUnlimit ? 'Y' : 'N';
             CreditTranData.wCentralCreditUpdBy = (IsNotCentralCredit) ? null : UpdateUserRid;
             CreditTranData.wCentralCreditUpdDt = (IsNotCentralCredit) ? (DateTime?)null : DateTime.UtcNow.AddHours(8);

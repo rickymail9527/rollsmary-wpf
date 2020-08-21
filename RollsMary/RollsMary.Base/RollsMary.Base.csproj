@@ -208,6 +208,7 @@
     <Compile Include="Model\PreferenceProfileModel.cs" />
     <Compile Include="Model\PreferenceTranModel.cs" />
     <Compile Include="Model\CRMBarAgent.cs" />
+    <Compile Include="Model\SettleItemSetFilterModel.cs" />
     <Compile Include="SystemClass\WindowsFormsHostEx.cs" />
     <Compile Include="Helpers\BindingEvaluator.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />

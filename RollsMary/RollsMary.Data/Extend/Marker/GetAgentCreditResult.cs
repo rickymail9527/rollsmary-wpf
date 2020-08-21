@@ -123,5 +123,12 @@ namespace RollsMary.Data.DataContext.MarkerContext {
             get { return _wCreditAppRid; }
             set { _wCreditAppRid = value; }
         }
+
+        private string _wCreditAppDeptRemark;
+        [DataMember]
+        public string wCreditAppDeptRemark {
+            get { return _wCreditAppDeptRemark; }
+            set { _wCreditAppDeptRemark = value; }
+        }
     }
 }

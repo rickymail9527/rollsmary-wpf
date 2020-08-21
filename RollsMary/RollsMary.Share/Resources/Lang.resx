@@ -34384,4 +34384,16 @@
   <data name="txtAuthHitBlackLst" xml:space="preserve">
     <value>相關授權人:{0}吻合{1}</value>
   </data>
+  <data name="txtReasonTitle" xml:space="preserve">
+    <value>原因：</value>
+  </data>
+  <data name="txtSettleItemSetLstTeamMemberDisplayFormat" xml:space="preserve">
+    <value>{0}-{1}-{2}</value>
+  </data>
+  <data name="txtTeamLeaderTitle" xml:space="preserve">
+    <value>主管</value>
+  </data>
+  <data name="txtAgentApplicationDeptRemark" xml:space="preserve">
+    <value>部門備註</value>
+  </data>
 </root>

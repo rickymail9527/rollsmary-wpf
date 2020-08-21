@@ -19,6 +19,7 @@ CREATE PROCEDURE [spa].[SetSettleItemSet]
 	@pActionType	CHAR(1), -- I/U/D
 	@pMainCompNo	INT,
 	@pNonceToken	VARCHAR(64), 
+	@pAppRID		BIGINT = NULL,
 	@pErrCode		INT = 0 OUTPUT,
 	@pErrMsg		NVARCHAR(200) OUTPUT
 )
@@ -1638,6 +1639,7 @@ BEGIN
 			SET @wStatus = @setRecwStatus
 			-----
 
+			--add or update settleItemSet
 			IF (@addnew = 1)
 			BEGIN
 				INSERT INTO eSettleItemSet 
@@ -2291,6 +2293,7 @@ BEGIN
 				SET @setRecwUpdBy = @pUpdBy
 				SET @setRecwUpdDt = @sNow
 				-----
+				--add or update settleItemSet 2
 				IF (@addnew = 1)
 				BEGIN
 					INSERT INTO eSettleItemSet 
@@ -2716,6 +2719,21 @@ BEGIN
 			END
 		END
 		-----
+		IF @pAppRID > 0
+		BEGIN
+			DECLARE @sSettleItemSetRIDs VARCHAR(MAX)
+			DECLARE @sUpdDt DATETIME2
+			SELECT
+				@sSettleItemSetRIDs = STRING_AGG(RowID, '|')
+			FROM
+				@sRtnSettleItemList
+			EXEC [SUNERP].[spa].[SetSpecificCommissionApplicationSettleItemSetMap] @pAppRID = @pAppRID,
+																				   @pSettleItemSetRIDs = @sSettleItemSetRIDs,
+																				   @pUpdBy = @pUpdBy,
+																				   @pUpdDt = @sNow
+		END
+		
+		
 		DECLARE @vXML XML,
 				@dYearMth AS varchar(6);
 

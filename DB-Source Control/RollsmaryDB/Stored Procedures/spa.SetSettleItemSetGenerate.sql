@@ -37,7 +37,8 @@ CREATE PROCEDURE [spa].[SetSettleItemSetGenerate]
 	@pPlayType			VARCHAR(10),
 	@pShowType			VARCHAR(5),
 	@pUpdBy				BIGINT,
-	@pUpdDt				DATETIME 
+	@pUpdDt				DATETIME,
+	@pAppRID			BIGINT
 
 AS
 BEGIN
@@ -218,6 +219,7 @@ BEGIN
 	);
 
 	CREATE TABLE #SetSettleItemList (
+		SettleItemSetRID	    BIGINT,
 		RowID					BIGINT
 		,wItemSetCodeIn			VARCHAR(14)
 		,wCompNo				INT
@@ -357,8 +359,7 @@ BEGIN
 	IF (@pShowType = 'BX') BEGIN
 		-- 因為宜家同CurrCode會有多過1條, 所以要轉方法
 		--SELECT @sBXChipCode = wChipCode FROM dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @pPlayType AND mrc.wCurrCode = @pCurrCode AND mrc.wShowType = ''
-		--SELECT @sBXChipCode = mc.wSecretPlayGrpChip FROM dbo.mChip mc WHERE mc.wCompNo = @pCompNo AND mc.wCageCodeIn = @pCageCodeIn AND mc.wChipCode = @pChipCode AND mc.wStatus = 'A'
-		SELECT TOP 1 @sBXChipCode = mc.wSecretPlayGrpChip FROM dbo.mChip mc WHERE mc.wCompNo = @pCompNo AND mc.wChipCode = @pChipCode AND mc.wStatus = 'A'
+		SELECT @sBXChipCode = mc.wSecretPlayGrpChip FROM dbo.mChip mc WHERE mc.wCompNo = @pCompNo AND mc.wCageCodeIn = @pCageCodeIn AND mc.wChipCode = @pChipCode AND mc.wStatus = 'A'
 		SET @sIsGenBXSetting = CASE WHEN @sBXChipCode = @pChipCode THEN 'N' ELSE 'Y' END;
 		SET @sIsDefaultStatus = 'Y'
 	END
@@ -1313,6 +1314,13 @@ BEGIN
 		Select @sRecCount = count(*)+1 From #SetSettleItemList s;		
 		EXEC spa.GetRowID_Mut @pCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
 		SET @sStartRID = @sRID - (@sRecCount-1)
+		UPDATE  updateTarget
+		SET     SettleItemSetRID = SettleItemSetRIDGen
+		FROM
+		(
+			SELECT  SettleItemSetRID, @sStartRID + (ROW_NUMBER() over (order by RowID)) AS SettleItemSetRIDGen
+			FROM    #SetSettleItemList tmp
+		) AS updateTarget;
 
 		INSERT INTO dbo.eSettleItemSet
 				( RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn,
@@ -1326,7 +1334,7 @@ BEGIN
 					wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05,
 					wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10, wCurrCode, wFxRate,
 					wSettleCurrCode, wRemark, wPlayType, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01 )
-		SELECT @sStartRID + (ROW_NUMBER() over (order by RowID)) as RowID, ssil.wItemSetCodeIn, ssil.wCompNo, ssil.wPeriodCodeIn, ssil.wChipCode, ssil.wSettleType, ssil.wType,
+		SELECT  SettleItemSetRID, ssil.wItemSetCodeIn, ssil.wCompNo, ssil.wPeriodCodeIn, ssil.wChipCode, ssil.wSettleType, ssil.wType,
 				ssil.wAgentCodeIn, ssil.wCompCodeIn, ssil.wAgentCodeIn01, ssil.wAgentCodeIn02, ssil.wAgentCodeIn03,
 				ssil.wAgentCodeIn04, ssil.wAgentCodeIn05, ssil.wAgentCodeIn06, ssil.wAgentCodeIn07, ssil.wAgentCodeIn08,
 				ssil.wAgentCodeIn09, ssil.wAgentCodeIn10, ssil.wIntroducerCodeIn01, ssil.wIntroducerCodeIn02, ssil.wRollTypeCode,
@@ -1341,6 +1349,20 @@ BEGIN
 				ssil.wAgentLevel07, ssil.wAgentLevel08, ssil.wAgentLevel09, ssil.wAgentLevel10, ssil.wCurrCode, ssil.wFxRate,
 				ssil.wSettleCurrCode, ssil.wRemark, ssil.wPlayType, ssil.wCageCodeIn , ssil.wRewardsCodeIn01, ssil.wRewardsCommRate01, ssil.wRewardsDrinkRate01
 		FROM #SetSettleItemList ssil
+
+		IF @pAppRID > 0
+		BEGIN
+			DECLARE @sSettleItemSetRIDs VARCHAR(MAX)
+		
+			SELECT
+				@sSettleItemSetRIDs = STRING_AGG(SettleItemSetRID, '|')
+			FROM
+				#SetSettleItemList
+			EXEC [SUNERP].[spa].[SetSpecificCommissionApplicationSettleItemSetMap] @pAppRID = @pAppRID,
+																				   @pSettleItemSetRIDs = @sSettleItemSetRIDs,
+																				   @pUpdBy = @pUpdBy,
+																				   @pUpdDt = @pUpdDt
+		END
 		COMMIT TRAN tranSettleItemSet
 	END
 

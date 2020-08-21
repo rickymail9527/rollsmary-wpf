@@ -23,7 +23,8 @@ CREATE PROCEDURE [spa].[SetSettleItemSet_Special]
 	@pChipCode			VARCHAR(10),
 	@pPlayType			VARCHAR(10),
 	@pUpdBy				BIGINT,
-	@pUpdDt				DATETIME 
+	@pUpdDt				DATETIME,
+	@pAppRID			BIGINT = NULL
 
 AS
 BEGIN
@@ -74,7 +75,8 @@ BEGIN
 			@pPlayType = @pPlayType,
 			@pShowType = '',
 			@pUpdBy	= @pUpdBy,
-			@pUpdDt = @pUpdDt
+			@pUpdDt = @pUpdDt,
+			@pAppRID = @pAppRID
 
 END
 GO

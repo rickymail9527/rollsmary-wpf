@@ -17,6 +17,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -44,7 +45,6 @@ namespace RollsMary.Settlement.ViewModel {
         private string __isOverseaLocation = "N";
         private int __pxCompNo = 0;
 
-        private string __playTypeCode;
         private string __currCode;
         private string __chipCode;
 
@@ -61,6 +61,7 @@ namespace RollsMary.Settlement.ViewModel {
         private TextBox __tbAgentCode;
         private string __focusTextBox = string.Empty;
         private bool __needAuth = false;
+        private long? __appRID;
         #endregion
 
         public SettleItemSetLstViewModel(ISettlementRepository pRepository) {
@@ -402,6 +403,18 @@ namespace RollsMary.Settlement.ViewModel {
 
         private string __HideColumnsDef = "30";
         public string HideColumnsDef { get { return __HideColumnsDef; } set { Set(() => HideColumnsDef, ref __HideColumnsDef, value); } }
+
+        private string __agentCode_Old;
+        public string AgentCode_Old { get { return __agentCode_Old; } set { Set(() => AgentCode_Old, ref __agentCode_Old, value); } }
+        private string __agentName;
+        public string AgentName { get { return __agentName; } set { Set(() => AgentName, ref __agentName, value); } }
+        private string __appliedReason;
+        public string AppliedReason { get { return __appliedReason; } set { Set(() => AppliedReason, ref __appliedReason, value); } }
+        private string __agentFollowMembers;
+        public string AgentFollowers { get { return __agentFollowMembers; } set { Set(() => AgentFollowers, ref __agentFollowMembers, value); } }
+        private bool __isApplicationDtlShow;
+        public bool IsApplicationDtlShow { get { return __isApplicationDtlShow; } set { Set(() => IsApplicationDtlShow, ref __isApplicationDtlShow, value); } }
+
         #endregion
 
         #region ICommand
@@ -549,6 +562,7 @@ namespace RollsMary.Settlement.ViewModel {
             }
             __isPreLoad = true;
             LoadRollType();
+            LoadApplicationData();
             base.Preload();
         }
 
@@ -567,7 +581,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.SETTLEITEMDRINKSETDTL };
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.SETTLEITEMDRINKSETDTL, bAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn, bData = ParamIn?.bData };
             CreatePopup(typeof(SettleItemSetDtlView), "", _param, true, ActionType.INSERT);
 
             base.Run_AddCommand();
@@ -1031,6 +1045,15 @@ namespace RollsMary.Settlement.ViewModel {
             LoadMCurrency();
         }
 
+        private void LoadApplicationData() {
+            if (ParamIn?.bData != null && ParamIn.bData is SettleItemSetFilterModel) {
+                __appRID = ((SettleItemSetFilterModel)ParamIn.bData).SpecificCommissionApplicationRID;
+                if (__appRID != null && __appRID > 0) {
+                    LoadSpecificCommissionApplicationAgentAndAgentFollowDetail(__appRID.Value);
+                }
+            }
+        }
+
         private void VersionSetting() {
             //wDisplayComp = "Y";
             //wDisplayAgent08 = "Y";
@@ -1140,10 +1163,10 @@ namespace RollsMary.Settlement.ViewModel {
                 _tempResult.AddRange(GetSettleItemSetLstChange(__SettleItemSetTot, __origSettleItemSetTot).ToList());
             }
 
-            if (_tempResult.Count > 0) {
+            if (_tempResult.Any()) {
                 try {
                     IsBusy = true;
-                    SetSettleItemSetRt _rt = new SetSettleItemSetRt() { pData = _tempResult.ToArray(), pCompNo = _spvm.UcCompanyVM.wCompNo, bMainCompNo = LoginInfo.wCompMainNo, pLineGrp = LoginInfo.wLineGrp, pUpdBy = base.UpdateUserRid ?? 0, bActionType = 'U' };
+                    SetSettleItemSetRt _rt = new SetSettleItemSetRt() { pData = _tempResult.ToArray(), pCompNo = _spvm.UcCompanyVM.wCompNo, bMainCompNo = LoginInfo.wCompMainNo, pLineGrp = LoginInfo.wLineGrp, pUpdBy = base.UpdateUserRid ?? 0, bActionType = 'U', pSpecificCommissionApplicationRID = __appRID };
                     SetSettleItemSetRp _rtn = await __repository.SetSettleItemSet(_rt);
                     if (_rtn.msg == "OK") {
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
@@ -1656,6 +1679,71 @@ namespace RollsMary.Settlement.ViewModel {
             if (textBox != null && __focusTextBox != textBox.Name) {
                 __focusTextBox = textBox.Name;
                 textBox.SelectAll();
+            }
+        }
+
+        private async void LoadSpecificCommissionApplicationAgentAndAgentFollowDetail(long pAppRID) {
+            GetSpecificCommissionApplicationAgentAndAgentFollowDetailRt _rt = new GetSpecificCommissionApplicationAgentAndAgentFollowDetailRt() { pAppRID = pAppRID };
+            GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp _u = await __repository.GetSpecificCommissionApplicationAgentAndAgentFollowDetail(_rt);
+            if (_u.wRecordCount > 0) {
+                var appInfo = _u.wLst[0];
+                AgentCode_Old = appInfo.AgentCode_Old;
+                _spvm.UcAgentCodeVM.wIsEnabled = false;
+                _spvm.UcAgentCodeVM.wAgentCodeIn = appInfo.AgentCodeIn;
+                AgentName = appInfo.AgntCName;
+                AppliedReason = appInfo.AppliedReason;
+                var agentFollowLeaderLst = new List<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult>();
+                var agentFollowMemberMap = new Dictionary<string, List<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult>>();
+                List<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult> memberList;
+                string memberRole = TeamMember.Role.MEMBER.ToString(), leaderRole = TeamMember.Role.LEADER.ToString();
+                foreach (var dtl in _u.wLst) {
+                    if (dtl.TeamRole == null) {
+                        continue;
+                    } else if (dtl.TeamRole.Equals(leaderRole)) {
+                        agentFollowLeaderLst.Add(dtl);
+                    } else {
+                        if (!agentFollowMemberMap.TryGetValue(dtl.TeamName, out memberList)) {
+                            memberList = new List<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult>();
+                            agentFollowMemberMap.Add(dtl.TeamName, memberList);
+                        }
+                        memberList.Add(dtl);
+                    }
+                }
+
+                bool hasLeaders = agentFollowLeaderLst.Any();
+                if (agentFollowMemberMap.Any() || hasLeaders) {
+                    bool isFirst = true;
+                    StringBuilder followers = new StringBuilder();
+                    foreach (var key in agentFollowMemberMap.Keys) {
+                        memberList = agentFollowMemberMap[key];
+                        if (isFirst) {
+                            followers.Append(key);
+                            isFirst = false;
+                        } else {
+                            followers.Append(string.Format("{0}{1}", Environment.NewLine, key));
+                        }
+
+                        foreach (var member in memberList) {
+                            followers.Append(string.Format("{0}{1}", Environment.NewLine, string.Format(Lang.txtSettleItemSetLstTeamMemberDisplayFormat, member.DeptCode, member.UsrCName, member.PrivateTel)));
+                        }
+                    }
+
+                    if (hasLeaders) {
+                        if (isFirst) {
+                            followers.Append(Lang.txtTeamLeaderTitle);
+                        } else {
+                            followers.Append(string.Format("{0}{1}", Environment.NewLine, Lang.txtTeamLeaderTitle));
+                        }
+                        foreach (var leader in agentFollowLeaderLst) {
+                            followers.Append(string.Format("{0}{1}", Environment.NewLine, string.Format(Lang.txtSettleItemSetLstTeamMemberDisplayFormat, leader.DeptCode, leader.UsrCName, leader.PrivateTel)));
+                        }
+                    }
+                    AgentFollowers = followers.ToString();
+                } else {
+                    AgentFollowers = null;
+                }
+            } else {
+                AgentFollowers = null;
             }
         }
 
