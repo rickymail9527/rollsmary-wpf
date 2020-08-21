@@ -23661,7 +23661,7 @@
     <value>客戶喜好</value>
   </data>
   <data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
-    <value>客戶喜好 V2</value>
+    <value>喜好調查表V2</value>
   </data>
   <data name="txtTravel" xml:space="preserve">
     <value>旅遊</value>
@@ -33644,9 +33644,6 @@
   <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
-  <data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
-    <value>喜好調查表V2</value>
-  </data>
   <data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
     <value>相關戶口</value>
   </data>
@@ -34363,18 +34360,15 @@
   <data name="txtCreditApplicationWrongEndDate" xml:space="preserve">
     <value>新結束日期不能前於舊結束日期，請取消申請</value>
   </data>
-  <data name="UnCompletedApprovedCreditApplicationTitle" xml:space="preserve">
-    <value>批額</value>
-  </data>
   <data name="wIsAgentNameChanged" xml:space="preserve">
     <value>戶主名更改</value>
   </data>
   <data name="typeSUNERP_CUSTOMERMANAGEMENT_CORE" xml:space="preserve">
     <value>實名客人管理</value>
   </data>
- <data name="txtHoldYearMth" xml:space="preserve">
+  <data name="txtHoldYearMth" xml:space="preserve">
     <value>相關月份</value>
-    </data>
+  </data>
   <data name="txtIOUPenaltyReturnType" xml:space="preserve">
     <value>還款類型</value>
   </data>

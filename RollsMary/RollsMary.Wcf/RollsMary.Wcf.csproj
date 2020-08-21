@@ -609,7 +609,6 @@
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryLstRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\BPlay\SetBPlayTranCommRateHistoryRp.cs" />
-    <Compile Include="ResponseModels\Core\GetUnCompletedApprovedCreditApplicationCountRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeInfoRp.cs" />
     <Compile Include="ResponseModels\Core\GetAgentCNameRp.cs" />

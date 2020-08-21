@@ -27,8 +27,6 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
             var config = new MapperConfiguration(cfg => {
                 cfg.CreateMap<GetAgentOtherContactsListResult, GetAgentOtherContactsRp>();
                 cfg.CreateMap<GetAgentMDLstResult, GetEAgentMDLstRp>();
-                cfg.CreateMap<GetAgentMDCompInfoResult, GetEAgentMDCompInfoRp>().ForMember(dest => dest.CountryDialCode,
-                    opt => opt.MapFrom(src => src.CountryCode));
                 cfg.CreateMap<GetAgentMDCompInfoWithTelListResult, GetEAgentMDCompInfoRp>().ForMember(dest => dest.CountryDialCode,
                     opt => opt.MapFrom(src => src.CountryCode));
                 cfg.CreateMap<GetAgentMDTelResult, GetEAgentMDTelRp>();
@@ -39,11 +37,6 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
                     opt => opt.MapFrom(src => src.EndDateTime.Value.Year));
                 cfg.CreateMap<GetAgentMDInfoResult, GetEAgentMDInfoRp>();
 
-                cfg.CreateMap<SUN_GetCreditApplicationResult, GetCreditApplicationResultRp>().ForMember(dest => dest.ApplicationGrp,
-                    opt => opt.MapFrom(src => src.NoticeGrp));
-                cfg.CreateMap<SUN_GetCreditApplicationTotalByStatusResult, GetCreditApplicationTotalItemRp>().ForMember(dest => dest.RecStatus,
-                    opt => opt.MapFrom(src => src.RecStatus)).ForMember(dest => dest.Total,
-                    opt => opt.MapFrom(src => src.Total.Value)).ForMember(dest => dest.Key, src => src.Ignore());
                 cfg.CreateMap<SUN_GetAgentApplicationTotalByStatusResult, GetAgentApplicationTotalItemRp>().ForMember(dest => dest.RecStatus,
                     opt => opt.MapFrom(src => src.RecStatus)).ForMember(dest => dest.Total,
                     opt => opt.MapFrom(src => src.Total.Value)).ForMember(dest => dest.Key, src => src.Ignore());
@@ -65,7 +58,8 @@ namespace RollsMary.WebAPI.SUN.Models.AutoMapper {
                 cfg.CreateMap<SetCreditApplicationCreatedDtlRt, CreditApplicationDtlDomainRt>();
                 cfg.CreateMap<SetCreditApplicationDtlRt, CreditApplicationDtlDomainRt>().ForMember(dest => dest.RecordState,
                     opt => opt.MapFrom(src => (char)src.RecordState));
-                cfg.CreateMap<SUN_GetCreditApplicationResult, GetCreditApplicationResultRp>().ForMember(dest => dest.ApplicationGrp,
+                cfg.CreateMap<SUN_GetCreditApplicationResult, GetCreditApplicationResultRp>().ForMember(dest => dest.Dtl,
+                    opt => opt.MapFrom(src => ConvertCreditAppDtlToList(src.DtlRIDList, src.MainTypeList, src.SubTypeList))).ForMember(dest => dest.ApplicationGrp,
                     opt => opt.MapFrom(src => src.NoticeGrp));
                 cfg.CreateMap<SUN_GetCreditApplicationPreloadDataResult, GetCreditApplicationPreloadDataResultRp>();
                 cfg.CreateMap<SUN_GetAgentLatestCreditApplicationResult, GetAgentLatestCreditApplicationResultRp>().ForMember(dest => dest.Dtl,

@@ -566,9 +566,6 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetUnCompletedApprovedAgentApplicationCountRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetUnCompletedApprovedCreditApplicationCountRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetUpdateEndPointRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
