@@ -555,7 +555,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
         /// T = Select All
         /// I = With Inactive
         /// </summary>
-        public string IncludeTerminate { get { return __IncludeTerminate; } set { Set(() => IncludeTerminate, ref __IncludeTerminate, value); } }
+        public string IncludeTerminate {
+            get { return __IncludeTerminate; }
+            set {
+                Set(() => IncludeTerminate, ref __IncludeTerminate, value);
+                RaisePropertyChanged("VisInActive");
+            }
+        }
 
         public string wAgentCode_DisPlay {
             get { return _wAgentCode_DisPlay; }
@@ -829,6 +835,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => VisSpecialAcct, ref _VisSpecialAcct, value); }
         }
 
+        public Visibility VisInActive { get { return IncludeTerminate == "I" ? Visibility.Visible : Visibility.Collapsed; } }
 
         private bool __Vis_AgentRemark = false;
 
