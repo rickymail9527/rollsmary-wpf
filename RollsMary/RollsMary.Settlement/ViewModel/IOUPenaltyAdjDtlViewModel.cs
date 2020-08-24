@@ -61,7 +61,7 @@ namespace RollsMary.Settlement.ViewModel {
             get {
                 //Load when using control
                 if (_UcAgentCodeVM == null) {
-                    _UcAgentCodeVM = new UcAgentViewModel(this.FunctionCd);
+                    _UcAgentCodeVM = new UcAgentViewModel(this.FunctionCd) { IncludeTerminate = "I" };
                     _UcAgentCodeVM.PropertyChanged += _UcAgentCodeVM_PropertyChanged;
                 }
                 return _UcAgentCodeVM;
