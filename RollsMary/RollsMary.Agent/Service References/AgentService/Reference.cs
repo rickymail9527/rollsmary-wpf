@@ -84190,6 +84190,9 @@ namespace RollsMary.Agent.AgentService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRollingAmount_InstantField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wSCC_Bal_beforeField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -84482,6 +84485,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wRollingAmount_InstantField.Equals(value) != true)) {
                     this.wRollingAmount_InstantField = value;
                     this.RaisePropertyChanged("wRollingAmount_Instant");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wSCC_Bal_before {
+            get {
+                return this.wSCC_Bal_beforeField;
+            }
+            set {
+                if ((this.wSCC_Bal_beforeField.Equals(value) != true)) {
+                    this.wSCC_Bal_beforeField = value;
+                    this.RaisePropertyChanged("wSCC_Bal_before");
                 }
             }
         }

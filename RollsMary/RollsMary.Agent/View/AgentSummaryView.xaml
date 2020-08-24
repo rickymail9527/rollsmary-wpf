@@ -2695,22 +2695,29 @@
                                             DisplayMemberBinding="{Binding wCurrCName}"
                                             Header="{x:Static lang:Lang.wCurrCName_AgentSummary}" />
                                         <!--  wBAmount  存卡  -->
-                                        <GridViewColumn Width="150" Header="{x:Static lang:Lang.wBAmount_10k}">
+                                        <GridViewColumn Width="250" Header="{x:Static lang:Lang.wBAmount_10k}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                                        <TextBlock.InputBindings>
-                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
-                                                                <MouseBinding.CommandParameter>
-                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                        <Binding Source="PopCS_CA_ChipTranB" />
-                                                                        <Binding Source="B" />
-                                                                        <Binding />
-                                                                    </MultiBinding>
-                                                                </MouseBinding.CommandParameter>
-                                                            </MouseBinding>
-                                                        </TextBlock.InputBindings>
-                                                    </TextBlock>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                            <TextBlock.InputBindings>
+                                                                <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                    <MouseBinding.CommandParameter>
+                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                            <Binding Source="PopCS_CA_ChipTranB" />
+                                                                            <Binding Source="B" />
+                                                                            <Binding />
+                                                                        </MultiBinding>
+                                                                    </MouseBinding.CommandParameter>
+                                                                </MouseBinding>
+                                                            </TextBlock.InputBindings>
+                                                        </TextBlock>
+                                                        <StackPanel Orientation="Horizontal" Visibility="{Binding DataContext.IsShowSCC_Bal_before, RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                            <TextBlock Text=" (" TextBlock.Foreground="Red" />
+                                                            <TextBlock Text="{Binding wSCC_Bal_before, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextBlock.Foreground="Red" />
+                                                            <TextBlock Text=")" TextBlock.Foreground="Red" />
+                                                        </StackPanel>
+                                                    </StackPanel>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>

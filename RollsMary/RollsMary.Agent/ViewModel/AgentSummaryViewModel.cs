@@ -233,6 +233,16 @@ namespace RollsMary.Agent.ViewModel {
         private Visibility __IsCreditExpire = Visibility.Collapsed;
         public Visibility IsCreditExpire { get { return __IsCreditExpire; } set { Set(() => IsCreditExpire, ref __IsCreditExpire, value); } }
 
+        public Visibility IsShowSCC_Bal_before {
+            get {
+                if (UcCompAllStatusVM.wLocation == "" && UcCompAllStatusVM.wCompNo == 0) {
+                    return Visibility.Visible;
+                } else {
+                    return Visibility.Collapsed;
+                }
+            }
+        }
+
         private bool __IsMarkerHoldComm = false;
         public bool IsMarkerHoldComm { get { return __IsMarkerHoldComm; } set { Set(() => IsMarkerHoldComm, ref __IsMarkerHoldComm, value); } }
 
@@ -1124,6 +1134,7 @@ namespace RollsMary.Agent.ViewModel {
                 case "SelectedCompany":
                 case "SelectedLocation":
                     Load_AgentSummary_CompAll();
+                    RaisePropertyChanged("IsShowSCC_Bal_before");
                     break;
             }
         }
