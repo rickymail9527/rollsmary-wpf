@@ -37420,6 +37420,9 @@ namespace RollsMary.Settlement.SettlementService {
         private string wPeriodCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wRateTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -37442,6 +37445,12 @@ namespace RollsMary.Settlement.SettlementService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wShiftField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSourceCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wSourceFxRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
@@ -38435,6 +38444,19 @@ namespace RollsMary.Settlement.SettlementService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wRateType {
+            get {
+                return this.wRateTypeField;
+            }
+            set {
+                if ((this.wRateTypeField.Equals(value) != true)) {
+                    this.wRateTypeField = value;
+                    this.RaisePropertyChanged("wRateType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRefNo {
             get {
                 return this.wRefNoField;
@@ -38534,6 +38556,32 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.wShiftField.Equals(value) != true)) {
                     this.wShiftField = value;
                     this.RaisePropertyChanged("wShift");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSourceCurrCode {
+            get {
+                return this.wSourceCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSourceCurrCodeField, value) != true)) {
+                    this.wSourceCurrCodeField = value;
+                    this.RaisePropertyChanged("wSourceCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wSourceFxRate {
+            get {
+                return this.wSourceFxRateField;
+            }
+            set {
+                if ((this.wSourceFxRateField.Equals(value) != true)) {
+                    this.wSourceFxRateField = value;
+                    this.RaisePropertyChanged("wSourceFxRate");
                 }
             }
         }
