@@ -586,7 +586,10 @@ namespace RollsMary.Settlement.ViewModel {
             IOUPenaltyResult.wUpdBy = base.UpdateUserRid ?? 0;
             if (IOUPenaltyResult.wOutAmt != 0 && IOUPenaltyResult.wPenaltyRID == 0) {
                 IOUPenaltyResult.wPenaltyRID = null;
-                
+            }
+
+            if (IOUPenaltyResult.wOutAmt != 0) {
+                IOUPenaltyResult.wFxRate = 1;
             }
 
 
@@ -820,6 +823,20 @@ namespace RollsMary.Settlement.ViewModel {
                         wFxRate = (IsRtn) ? UcOutAmountVM.wFxRate : UcInAmountVM.wFxRate
                     };
 
+                    if (IOUPenaltyResult.wPen_RefNo != null) {
+                        var _iouu = await __repository.GetIOUTran_ByRefNo(IOUPenaltyResult.wPen_RefNo);
+                        if (_iouu != null) {
+                            var _rec = _iouu.wLst.FirstOrDefault();
+
+                            if (_rec.wRateType == 'M') {
+                                UcOutAmountVM.IsMonthRate = true;
+                                UcOutAmountVM.wSourceCurrCode = _rec.wSourceCurrCode;
+                                UcOutAmountVM.wSourceFxRate = _rec.wSourceFxRate ?? 0;
+                                UcOutAmountVM.wFxRate = _rec.wFxRate ?? 1;
+                            }
+                        }
+                    }
+
                 } else {
                     ShowMessage(DialogType.Error, _dbU.msg);
                 }
@@ -846,6 +863,18 @@ namespace RollsMary.Settlement.ViewModel {
                 IOUPenaltyResult = _u.wResult;
                 if (IOUPenaltyResult == null) {
                     throw new Exception("Can't find record");
+                } else {
+                    var _iouu = await __repository.GetIOUTran_ByRefNo(IOUPenaltyResult.wRefNo);
+                    if (_iouu != null) {
+                        var _rec = _iouu.wLst.FirstOrDefault();
+
+                        if (_rec.wRateType == 'M') {
+                            UcInAmountVM.IsMonthRate = true;
+                            UcInAmountVM.wSourceCurrCode = _rec.wSourceCurrCode;
+                            UcInAmountVM.wSourceFxRate = _rec.wSourceFxRate ?? 0;
+                            UcInAmountVM.wFxRate = _rec.wFxRate ?? 1;
+                        }
+                    }
                 }
 
                 //if (String.IsNullOrEmpty(IOUPenaltyResult.wSystem)) {
