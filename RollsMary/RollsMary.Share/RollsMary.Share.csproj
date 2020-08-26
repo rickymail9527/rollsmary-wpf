@@ -1030,6 +1030,7 @@
     <Compile Include="Models\KPIRoleCommSetImportModel.cs" />
     <Compile Include="Models\KPICommSetImportModel.cs" />
     <Compile Include="Models\mCountryDtlModel.cs" />
+    <Compile Include="Models\MemAgentFollowImportModel.cs" />
     <Compile Include="Models\mPokerCompanyModel.cs" />
     <Compile Include="Models\mRollComboModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />

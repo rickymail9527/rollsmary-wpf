@@ -1088,7 +1088,7 @@ namespace RollsMary.Data.Infos.Base {
         }
 
         public bool Check_Contains(string source, string toCheck) {
-            return source.IndexOf(toCheck, StringComparison.OrdinalIgnoreCase) >= 0;
+            return (source == null ? "":source).IndexOf(toCheck, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         public List<GetAgentCreditLabelResult> GetAgentCreditLabel(GetAgentCreditLabelRt pRt, ref string pMsg) {
