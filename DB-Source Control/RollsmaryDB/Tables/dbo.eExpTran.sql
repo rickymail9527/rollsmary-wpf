@@ -10,7 +10,7 @@ CREATE TABLE [dbo].[eExpTran]
 [wAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eExpTran__wAgent__200F4ABB] DEFAULT (''),
 [wAgentCodeIn_Auth] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_eExpTran_wAgentCodeIn_Auth] DEFAULT (''),
 [wCardCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eExpTran__wCardC__21036EF4] DEFAULT (''),
-[wCustName] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL CONSTRAINT [DF__eExpTran__wCustN__21F7932D] DEFAULT (''),
+[wCustName] [nvarchar] (200) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NULL CONSTRAINT [DF__eExpTran__wCustN__21F7932D] DEFAULT (''),
 [wShopName] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wExpTypeCode] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [wExpTargetCode] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
