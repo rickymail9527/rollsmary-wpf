@@ -145,6 +145,9 @@ namespace RollsMary.Agent.ViewModel {
         public override void Preload() {
             base.Preload();
             var param = ((EditAgentMessage)ParamIn);
+
+            IsEnabledCageUpdate = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "AGENTDTL" && q.wActionType == "CAGEUPDATE").Select(s => s.wStatus).FirstOrDefault() == 'A';
+
             PageActionType = ParamIn.bActionType;
             RaisePropertyChanged("VisRemarkHis");
 
@@ -852,9 +855,20 @@ namespace RollsMary.Agent.ViewModel {
 
         private bool _IsEnabledOtherPanel = true;
         public bool IsEnabledOtherPanel {
-            get { return _IsEnabledOtherPanel; }
+            get { return _IsEnabledOtherPanel && IsEnabledCageUpdate; }
             set { Set(() => IsEnabledOtherPanel, ref _IsEnabledOtherPanel, value); }
         }
+
+        private bool _IsEnabledCageUpdate = false;
+        public bool IsEnabledCageUpdate {
+            get { return _IsEnabledCageUpdate; }
+            set {
+                Set(() => IsEnabledCageUpdate, ref _IsEnabledCageUpdate, value);
+                UcTelVM.IsEnabledCageUpdate = IsEnabledCageUpdate;
+                RaisePropertyChanged("IsEnabledOtherPanel");
+            }
+        }
+
         #endregion
 
         //spShowAgentCode

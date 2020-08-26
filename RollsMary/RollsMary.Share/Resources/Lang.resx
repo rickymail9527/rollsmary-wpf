@@ -34435,4 +34435,7 @@
   <data name="typeSUNPPL_ROOMREQUEST_Core" xml:space="preserve">
     <value>派房管理</value>
   </data>
+  <data name="action_CAGEUPDATE_type" xml:space="preserve">
+    <value>賬房修改</value>
+  </data>
 </root>
