@@ -34435,4 +34435,32 @@
   <data name="typeSUNPPL_ROOMREQUEST_Core" xml:space="preserve">
     <value>派房管理</value>
   </data>
+  <data name="txtPreYearMth_FiveYears" xml:space="preserve">
+    <value>5年</value>
+  </data>
+  <data name="txtPreYearMth_ThreeYears" xml:space="preserve">
+    <value>3年</value>
+  </data>
+  <data name="txtPreYearMth_OneYear" xml:space="preserve">
+    <value>1年</value>
+  </data>
+  <data name="txtPreYearMth_SixMonths" xml:space="preserve">
+    <value>6個月</value>
+  </data>
+  <data name="txtPreYearMth_ThreeMonths" xml:space="preserve">
+    <value>3個月</value>
+  </data>
+  <data name="txtPreYearMth_OneMonths" xml:space="preserve">
+    <value>1個月</value>
+  </data>
+  <data name="txtPreYearMth_EndLastYear" xml:space="preserve">
+    <value>年初至今</value>
+  </data>
+  <data name="txtCumulativePerformance" xml:space="preserve">
+    <value>累計表現(包含特批收益)</value>
+  </data>
+  <data name="txtCumulativePerformance_Special" xml:space="preserve">
+    <value>累計表現(不包含特批收益)</value>
+  </data>
+
 </root>

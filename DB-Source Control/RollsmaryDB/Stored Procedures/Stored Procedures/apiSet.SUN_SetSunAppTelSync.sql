@@ -94,10 +94,11 @@ BEGIN
 		    'A' AS wStatus,
 			'I' AS RecordState
 		FROM #sDataSet_SunAppTel AS sdssat
-		LEFT JOIN dbo.eUsrSMSTel AS eust ON sdssat.tel_code = eust.wDialCode AND sdssat.tel = eust.wTel AND eust.wSMSGrp = 'TEL_GRP_APP' AND eust.wAgentCodeIn = @pAgentCodeIn AND eust.wStatus <> 'T'
+		LEFT JOIN dbo.eUsrSMSTel AS eust ON sdssat.tel_code = eust.wDialCode AND sdssat.tel = eust.wTel AND eust.wSMSGrp = 'TEL_GRP_APP'  AND eust.wStatus <> 'T'
 		LEFT JOIN dbo.mCountry AS mc ON sdssat.tel_code = mc.wDialCode
 		WHERE ISNULL(eust.RowID,0)=0
 		AND sdssat.recordState = 'I'
+		AND eust.wAgentCodeIn = @pAgentCodeIn
 		UNION ALL
 		SELECT 
 		    eust.RowID,
@@ -118,8 +119,7 @@ BEGIN
 			'D' AS RecordState
 		FROM dbo.eUsrSMSTel AS eust
 		LEFT JOIN #sDataSet_SunAppTel AS sdssat ON sdssat.tel_code = eust.wDialCode AND sdssat.tel = eust.wTel 
-		LEFT JOIN dbo.mCountry AS mc ON sdssat.tel_code = mc.wDialCode
-		WHERE eust.wSMSGrp IN('TEL_GRP_APP','TEL_GRP_OTHERS') AND eust.wStatus <> 'T'
+		WHERE eust.wSMSGrp IN('TEL_GRP_APP') AND eust.wStatus <> 'T'
 		AND sdssat.recordState = 'D'
 		)
 		INSERT INTO #sTmpUsrSMSTel
