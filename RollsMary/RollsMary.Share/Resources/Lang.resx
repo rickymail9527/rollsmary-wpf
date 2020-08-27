@@ -32571,7 +32571,7 @@
     <value>[優先處理]</value>
   </data>
   <data name="typeSUNERP_APPROVAL_Core" xml:space="preserve">
-    <value>批額申請</value>
+    <value>客戶業務申請</value>
   </data>
   <data name="typeSUNERP_REMITTANCE_MAP_Core" xml:space="preserve">
     <value>匯款配對</value>
