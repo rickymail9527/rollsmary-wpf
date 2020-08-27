@@ -15467,9 +15467,9 @@
       <Column Name="wCreditCapitalAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wPokerCreditAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wURemark" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      </ElementType>
+    </ElementType>
   </Function>
- <Function Name="spq.GetRptMarker" Method="GetRptMarker">
+  <Function Name="spq.GetRptMarker" Method="GetRptMarker">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pIOUType" Type="System.String" DbType="VarChar(10)" />
     <Parameter Name="pTranType" Type="System.String" DbType="VarChar(10)" />
@@ -15488,7 +15488,7 @@
     <Parameter Name="pType" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pRollSource" Type="System.String" DbType="VarChar(10)" />
     <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />    
+    <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetRptMarkerResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />

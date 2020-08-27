@@ -51,7 +51,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             //pRt.pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes("2019-12-05 16:16:16,1000001669,201812,127.0.0.1"), true));
 
             //_rsa.FromXmlString(__serverRSAPublic);
-            //pRt.pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes("2019-12-05 16:16:16,1000002268,201812,127.0.0.1"), true));
+            //pRt.pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes("2020-08-11 17:16:16,1000002133,201807,127.0.0.1"), true));
 
             try {
                 _rsa.FromXmlString(__serverRSAPrivate);
@@ -296,8 +296,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             //wRate_CurrReturnM = 0,
                             wTtlReturnMAmt = ReturnMData.wSettleMarkerAmt.GetValueOrDefault(),
                             wRate_TtlReturnM = ReturnMData.wMarkerAmtHKD == null || ReturnMData.wMarkerAmtHKD == 0 ? 0 : ReturnMData.wSettleMarkerAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
-                            wOutstadingM = ReturnMData.wOutStandingAmt.GetValueOrDefault(),
-                            wRate_OutsadingM = ReturnMData.wMarkerAmtHKD == null || ReturnMData.wMarkerAmtHKD == 0 ? 0 : ReturnMData.wOutStandingAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
+                            wOutstandingM = ReturnMData.wOutStandingAmt.GetValueOrDefault(),
+                            wRate_OutstandingM = ReturnMData.wMarkerAmtHKD == null || ReturnMData.wMarkerAmtHKD == 0 ? 0 : ReturnMData.wOutStandingAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
                             wTotalMAmt = ReturnMData.wMarkerAmtHKD.GetValueOrDefault(),
                         };
                         _DataReturnMRatioModel.Add(ReturnMRatioData);
@@ -755,8 +755,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             //wRate_CurrReturnM = 0,
                             wTtlReturnMAmt = ReturnMData.wSettleMarkerAmt.GetValueOrDefault(),
                             wRate_TtlReturnM = ReturnMData.wMarkerAmtHKD.GetValueOrDefault() == 0 ? 0 : ReturnMData.wSettleMarkerAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
-                            wOutstadingM = ReturnMData.wOutStandingAmt.GetValueOrDefault(),
-                            wRate_OutsadingM = ReturnMData.wMarkerAmtHKD.GetValueOrDefault() == 0 ? 0 : ReturnMData.wOutStandingAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
+                            wOutstandingM = ReturnMData.wOutStandingAmt.GetValueOrDefault(),
+                            wRate_OutstandingM = ReturnMData.wMarkerAmtHKD.GetValueOrDefault() == 0 ? 0 : ReturnMData.wOutStandingAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
                             wTotalMAmt = ReturnMData.wMarkerAmtHKD.GetValueOrDefault(),
                         };
                         _DataReturnMRatioModel.Add(ReturnMRatioData);
