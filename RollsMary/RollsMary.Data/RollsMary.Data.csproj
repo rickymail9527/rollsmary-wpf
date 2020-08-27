@@ -865,6 +865,7 @@
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptComMarkerCutPenaltyLstReport.cs" />
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptMarkerCutPenaltyLstReport.cs" />
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptSpecialMarkerCutPenaltyLstReport.cs" />
+    <Compile Include="Infos\Report\ExpenseReport\ExRptSunPosExpTranReport.cs" />
     <Compile Include="Infos\Report\FollowerReport\ExRptPitFollower.cs" />
     <Compile Include="Infos\Report\IOUPenalty\ExRptSplitIOUPenaltyStatus.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
@@ -1971,6 +1972,9 @@
     <Compile Include="RequestModels\Agent\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetDocumentByCategoryTypeRt.cs" />
     <Compile Include="RequestModels\Agent\GetLookUpItemListByTypesRt.cs" />
+    <Compile Include="RequestModels\Agent\GetSunPosExpTranDtlRt.cs" />
+    <Compile Include="RequestModels\Agent\GetSunPosExpTranListRt.cs" />
+    <Compile Include="RequestModels\Agent\GetSunPosExpTranSummaryByAgentCageRt.cs" />
     <Compile Include="RequestModels\Agent\ImmediatelyAgentAccountTypeUpDownV4Rt.cs" />
     <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\AgentTestModel.cs" />
@@ -2064,6 +2068,7 @@
     <Compile Include="RequestModels\Marketing\GetDocumentByCategoryType_MarketingRt.cs" />
     <Compile Include="RequestModels\Marker\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMemAgentFollowMovementDtl_ImportRt.cs" />
     <Compile Include="RequestModels\Master\GetEditableLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />
     <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />

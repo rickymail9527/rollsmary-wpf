@@ -27,6 +27,8 @@ namespace RollsMary.Expense.ViewModel {
                 SimpleIoc.Default.Register<BTMVisaCardDtlViewModel>();
                 SimpleIoc.Default.Register<BTMVisaCardApplyLstViewModel>();
                 SimpleIoc.Default.Register<BTMVisaCardCreditViewModel>();
+                SimpleIoc.Default.Register<ExpTranSunPosLstViewModel>();
+                SimpleIoc.Default.Register<ExpTranSunPosDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.IExpenseRepository, Service.ExpenseRepository>();
 
@@ -45,6 +47,8 @@ namespace RollsMary.Expense.ViewModel {
                 SimpleIoc.Default.Register<BTMVisaCardDtlViewModel>();
                 SimpleIoc.Default.Register<BTMVisaCardApplyLstViewModel>();
                 SimpleIoc.Default.Register<BTMVisaCardCreditViewModel>();
+                SimpleIoc.Default.Register<ExpTranSunPosLstViewModel>();
+                SimpleIoc.Default.Register<ExpTranSunPosDtlViewModel>();
             }
 
 
@@ -152,6 +156,20 @@ namespace RollsMary.Expense.ViewModel {
             return _vm;
         }
 
+        public static ExpTranSunPosLstViewModel ExpTranSunPosLst(string pKey) {
+            string _key = Func.Get_RealKey<ExpTranSunPosLstViewModel>(pKey);
+            ExpTranSunPosLstViewModel _vm = ServiceLocator.Current.GetInstance<ExpTranSunPosLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static ExpTranSunPosDtlViewModel ExpTranSunPosDtl(string pKey) {
+            string _key = Func.Get_RealKey<ExpTranSunPosDtlViewModel>(pKey);
+            ExpTranSunPosDtlViewModel _vm = ServiceLocator.Current.GetInstance<ExpTranSunPosDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
 
             SimpleIoc.Default.Unregister<Service.IExpenseRepository>();
@@ -171,6 +189,8 @@ namespace RollsMary.Expense.ViewModel {
             SimpleIoc.Default.Unregister<BTMVisaCardDtlViewModel>();
             SimpleIoc.Default.Unregister<BTMVisaCardApplyLstViewModel>();
             SimpleIoc.Default.Unregister<BTMVisaCardCreditViewModel>();
+            SimpleIoc.Default.Unregister<ExpTranSunPosLstViewModel>();
+            SimpleIoc.Default.Unregister<ExpTranSunPosDtlViewModel>();
         }
     }
 }

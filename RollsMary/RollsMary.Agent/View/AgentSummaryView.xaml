@@ -44,6 +44,7 @@
             <uc:UcBusyCtrl x:Key="BusyCtrl_MDBoss" />
             <uc:UcBusyCtrl x:Key="BusyCtrl_AgentRelatedDoc" />
             <uc:UcBusyCtrl x:Key="BusyCtrl_Remittance" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl_SunPosExp" />
             <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
             <Style
                 x:Key="BorderStyle_Header_Summary"
@@ -2695,22 +2696,29 @@
                                             DisplayMemberBinding="{Binding wCurrCName}"
                                             Header="{x:Static lang:Lang.wCurrCName_AgentSummary}" />
                                         <!--  wBAmount  存卡  -->
-                                        <GridViewColumn Width="150" Header="{x:Static lang:Lang.wBAmount_10k}">
+                                        <GridViewColumn Width="250" Header="{x:Static lang:Lang.wBAmount_10k}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                                        <TextBlock.InputBindings>
-                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
-                                                                <MouseBinding.CommandParameter>
-                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                        <Binding Source="PopCS_CA_ChipTranB" />
-                                                                        <Binding Source="B" />
-                                                                        <Binding />
-                                                                    </MultiBinding>
-                                                                </MouseBinding.CommandParameter>
-                                                            </MouseBinding>
-                                                        </TextBlock.InputBindings>
-                                                    </TextBlock>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                            <TextBlock.InputBindings>
+                                                                <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                    <MouseBinding.CommandParameter>
+                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                            <Binding Source="PopCS_CA_ChipTranB" />
+                                                                            <Binding Source="B" />
+                                                                            <Binding />
+                                                                        </MultiBinding>
+                                                                    </MouseBinding.CommandParameter>
+                                                                </MouseBinding>
+                                                            </TextBlock.InputBindings>
+                                                        </TextBlock>
+                                                        <StackPanel Orientation="Horizontal" Visibility="{Binding DataContext.IsShowSCC_Bal_before, RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                            <TextBlock Text=" (" TextBlock.Foreground="Red" />
+                                                            <TextBlock Text="{Binding wSCC_Bal_before, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextBlock.Foreground="Red" />
+                                                            <TextBlock Text=")" TextBlock.Foreground="Red" />
+                                                        </StackPanel>
+                                                    </StackPanel>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
@@ -6250,6 +6258,105 @@
                                 x:Name="pvAgentCard"
                                 HorizontalAlignment="Right"
                                 DataContext="{Binding AgentCard_UcPagerVM}" />
+                        </StackPanel>
+                    </StackPanel>
+                </AdornerDecorator>
+
+                <!--  SUNPOS消費  -->
+                <AdornerDecorator Visibility="{Binding IsShowSunPosExp, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel
+                        Margin="0,0,0,10"
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl_SunPosExp}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding IsSunPosExpBusy}">
+                        <Border Style="{StaticResource BorderStyle_Header_Summary}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="MouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding ShowDtl_Command}" CommandParameter="SUNPOSEXP" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <StackPanel Orientation="Horizontal">
+                                <Button
+                                    Command="{Binding ShowDtl_Command}"
+                                    CommandParameter="SUNPOSEXP"
+                                    Style="{StaticResource ButtonStyle_ShowDetail}" />
+                                <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtSunPosExp}" />
+                            </StackPanel>
+                        </Border>
+                        <StackPanel
+                            Margin="5,5,5,0"
+                            Orientation="Horizontal"
+                            Visibility="{Binding IsShowSunPosExpDtl, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <uc:UcDateView DataContext="{Binding UcSunPosExpDateVM}" />
+                            <Button
+                                MinWidth="25"
+                                Margin="5,0,0,0"
+                                Command="{Binding SearchSunPosExpCommand}">
+                                <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding IsShowSunPosExpDtl, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <b:ListViewEx
+                                x:Name="lvAgentSummarySunPosExp"
+                                MaxHeight="500"
+                                b:GridViewSort.DataDetails="AGENT_SUMMARY|GetSunPosExpTranList"
+                                b:GridViewSort.DataSort="True"
+                                b:GridViewSort.PagerObj="{Binding ElementName=pvSunPosExp}"
+                                ItemsSource="{Binding SunPosExpTranList}"
+                                Tag="GetSunPosExpTranListResult">
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_txtCName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCardExp_Int}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{Binding wSunPosExpAmt_Int, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopGetSunPosExpTranSummaryByAgentCage_Int" />
+                                                                        <Binding Source="I" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCardExp_Ext}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{Binding wSunPosExpAmt_Ext, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopGetSunPosExpTranSummaryByAgentCage_Ext" />
+                                                                        <Binding Source="E" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                            <uc:UcPagerView
+                                x:Name="pvSunPosExp"
+                                HorizontalAlignment="Right"
+                                DataContext="{Binding SunPosExp_UcPagerVM}" />
                         </StackPanel>
                     </StackPanel>
                 </AdornerDecorator>

@@ -1247,6 +1247,9 @@ namespace RollsMary.Expense.ExpenseService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeIn_AuthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1577,6 +1580,19 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn_Auth {
+            get {
+                return this.wAgentCodeIn_AuthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeIn_AuthField, value) != true)) {
+                    this.wAgentCodeIn_AuthField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn_Auth");
                 }
             }
         }
@@ -5762,6 +5778,9 @@ namespace RollsMary.Expense.ExpenseService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeIn_AuthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5769,6 +5788,9 @@ namespace RollsMary.Expense.ExpenseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wAmountActual_CRMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
@@ -5956,6 +5978,19 @@ namespace RollsMary.Expense.ExpenseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn_Auth {
+            get {
+                return this.wAgentCodeIn_AuthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeIn_AuthField, value) != true)) {
+                    this.wAgentCodeIn_AuthField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn_Auth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wAgentCode_Display {
             get {
                 return this.wAgentCode_DisplayField;
@@ -5990,6 +6025,19 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((this.wAmountActual_CRMField.Equals(value) != true)) {
                     this.wAmountActual_CRMField = value;
                     this.RaisePropertyChanged("wAmountActual_CRM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthCName {
+            get {
+                return this.wAuthCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthCNameField, value) != true)) {
+                    this.wAuthCNameField = value;
+                    this.RaisePropertyChanged("wAuthCName");
                 }
             }
         }

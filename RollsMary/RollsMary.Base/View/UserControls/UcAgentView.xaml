@@ -251,6 +251,15 @@
                     </Border.Background>
                     <TextBlock Text="{x:Static lang:Lang.wIsSpecApprovedCredit}" />
                 </Border>
+                <Border Visibility="{Binding VisInActive}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#E51400" />
+                            <GradientStop Offset="0.5" Color="#D61300" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{x:Static lang:Lang.typeStatus_I}" />
+                </Border>
                 <CheckBox
                     x:Name="chkCompRelate"
                     Margin="20,0,0,0"

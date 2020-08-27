@@ -45857,6 +45857,9 @@ namespace RollsMary.Base.BaseService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeIn_AuthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -46187,6 +46190,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn_Auth {
+            get {
+                return this.wAgentCodeIn_AuthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeIn_AuthField, value) != true)) {
+                    this.wAgentCodeIn_AuthField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn_Auth");
                 }
             }
         }
@@ -59029,6 +59045,9 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wHoldIOUOutstandingDiffField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHoldYearMthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIOUTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -59298,6 +59317,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wHoldIOUOutstandingDiffField.Equals(value) != true)) {
                     this.wHoldIOUOutstandingDiffField = value;
                     this.RaisePropertyChanged("wHoldIOUOutstandingDiff");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHoldYearMth {
+            get {
+                return this.wHoldYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHoldYearMthField, value) != true)) {
+                    this.wHoldYearMthField = value;
+                    this.RaisePropertyChanged("wHoldYearMth");
                 }
             }
         }

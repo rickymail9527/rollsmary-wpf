@@ -34462,5 +34462,34 @@
   <data name="txtCumulativePerformance_Special" xml:space="preserve">
     <value>累計表現(不包含特批收益)</value>
   </data>
-
+  <data name="action_CAGEUPDATE_type" xml:space="preserve">
+    <value>賬房修改</value>
+  </data>
+  <data name="typeMEMBERSHIP_Core" xml:space="preserve">
+    <value>會籍部</value>
+  </data>
+  <data name="typeMEMAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
+    <value>戶口跟進(批量指派)</value>
+  </data>
+  <data name="typeMEMAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
+    <value>會籍戶口批量編輯</value>
+  </data>
+  <data name="txtAuthCName" xml:space="preserve">
+    <value>授權人中文名字</value>
+  </data>
+  <data name="txtSunPosExp" xml:space="preserve">
+    <value>SUNPOS消費</value>
+  </data>
+  <data name="typeEXPTRANSUNPOSDTL_Core" xml:space="preserve">
+    <value>SUNPOS消費記錄</value>
+  </data>
+  <data name="typeEXPTRANSUNPOSLST_Core" xml:space="preserve">
+    <value>SUNPOS消費管理</value>
+  </data>
+  <data name="txtRptSunPosExpTran" xml:space="preserve">
+    <value>SUNPOS消費記錄報表</value>
+  </data>
+  <data name="typeSUNPOSEXP_Core" xml:space="preserve">
+    <value>SUNPOS消費</value>
+  </data>
 </root>
