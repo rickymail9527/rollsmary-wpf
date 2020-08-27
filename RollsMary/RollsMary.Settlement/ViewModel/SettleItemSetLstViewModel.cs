@@ -1,4 +1,14 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
@@ -12,16 +22,6 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.OptionItem;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
 
 namespace RollsMary.Settlement.ViewModel {
     public class SettleItemSetLstViewModel : ViewModelBase {
@@ -62,6 +62,8 @@ namespace RollsMary.Settlement.ViewModel {
         private string __focusTextBox = string.Empty;
         private bool __needAuth = false;
         private long? __appRID;
+        private int __webWidth = Convert.ToInt32(SystemParameters.PrimaryScreenWidth);
+        private int __webHeight = Convert.ToInt32(SystemParameters.PrimaryScreenHeight);
         #endregion
 
         public SettleItemSetLstViewModel(ISettlementRepository pRepository) {
@@ -414,6 +416,14 @@ namespace RollsMary.Settlement.ViewModel {
         public string AgentFollowers { get { return __agentFollowMembers; } set { Set(() => AgentFollowers, ref __agentFollowMembers, value); } }
         private bool __isApplicationDtlShow;
         public bool IsApplicationDtlShow { get { return __isApplicationDtlShow; } set { Set(() => IsApplicationDtlShow, ref __isApplicationDtlShow, value); } }
+        public int webWidth {
+            get { return __webWidth; }
+            set { Set(() => webWidth, ref __webWidth, value); }
+        }
+        public int webHeight {
+            get { return __webHeight; }
+            set { Set(() => webHeight, ref __webHeight, value); }
+        }
 
         #endregion
 
