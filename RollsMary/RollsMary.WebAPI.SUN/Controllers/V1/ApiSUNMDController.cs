@@ -2486,7 +2486,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public List<SetUserEnquiryLogResult> SetUserEnquiryLog(List<Share.Models.UserEnquiryLogModel> pLst, char? pActionType, int? pMainCompNo, string pNonceToken, ref int? pErrCode, ref string pMsg) {
             List<SetUserEnquiryLogResult> _rtnLst = null;
             try {
-                using (var _dc = new SUNMDDataContext(__cs_API)) {
+                using (var _dc = new SUNMDDataContext(__cs)) {
                     _dc.CommandTimeout = 180;
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<Share.Models.UserEnquiryLogModel>(pLst).InnerXml;
