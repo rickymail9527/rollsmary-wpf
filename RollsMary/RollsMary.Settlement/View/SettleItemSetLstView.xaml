@@ -27,7 +27,7 @@
         <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtRptSettleItemSet}" Style="{StaticResource TextStyle_ModuleHeader}"/>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch">
             <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
-            <Border Name="bdLocal" BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5" Padding="5" MaxHeight="500" Visibility="{Binding IsApplicationDtlShow,Converter={StaticResource BoolToVisibilityConverter}}">
+            <Border Name="bdLocal" BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5" Padding="5" Height="188" VerticalAlignment="TOP" Visibility="{Binding IsApplicationDtlShow,Converter={StaticResource BoolToVisibilityConverter}}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Orientation="Vertical">
                         <StackPanel Orientation="Horizontal">
