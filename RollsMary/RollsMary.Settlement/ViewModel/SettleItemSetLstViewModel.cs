@@ -1687,6 +1687,7 @@ namespace RollsMary.Settlement.ViewModel {
             GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp _u = await __repository.GetSpecificCommissionApplicationAgentAndAgentFollowDetail(_rt);
             if (_u.wRecordCount > 0) {
                 var appInfo = _u.wLst[0];
+                IsApplicationDtlShow = true;
                 AgentCode_Old = appInfo.AgentCode_Old;
                 _spvm.UcAgentCodeVM.wIsEnabled = false;
                 _spvm.UcAgentCodeVM.wAgentCodeIn = appInfo.AgentCodeIn;
@@ -1744,6 +1745,7 @@ namespace RollsMary.Settlement.ViewModel {
                 }
             } else {
                 AgentFollowers = null;
+                IsApplicationDtlShow = false;
             }
         }
 
