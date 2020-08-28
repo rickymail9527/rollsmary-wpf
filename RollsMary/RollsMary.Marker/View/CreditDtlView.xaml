@@ -1289,7 +1289,7 @@
                                         Style="{StaticResource LabelStyle}"
                                         TextAlignment="Left"
                                         Text="{x:Static lang:Lang.txtAgentApplicationDeptRemark}" />
-                                <TextBox Text="{Binding AppDeptRemark}" MinWidth="300" VerticalContentAlignment="Top" />
+                                <TextBox TextWrapping="Wrap" AcceptsReturn="True" Text="{Binding AppDeptRemark}" Width="300" VerticalContentAlignment="Top" />
                             </DockPanel>
                         </Border>
                     </StackPanel>
