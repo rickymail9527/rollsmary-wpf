@@ -35,6 +35,7 @@ BEGIN
 			UpdDT datetime2(7),
 			CrtBy  BIGINT,
 			CrtTimestamp datetime2(7),
+			PersonProfileRID BIGINT,
 			RecordState VARCHAR(1)
 	)
 
@@ -74,6 +75,7 @@ BEGIN
 				UpdDT,
 				CrtBy,
 				CrtTimestamp,
+				PersonProfileRID,
 				RecordState
 		)
         SELECT  RowNum = ROW_NUMBER() OVER ( ORDER BY RowID ),
@@ -86,6 +88,7 @@ BEGIN
 				UpdDT,
 				CrtBy,
 				CrtTimestamp,
+				PersonProfileRID,
 				RecordState
         FROM OPENJSON(@pJson) WITH (
 			RowID			    BIGINT '$.RowID',
@@ -97,6 +100,7 @@ BEGIN
 			UpdDT			    DATETIME2(7) '$.UpdDT',
 			UpdBy			    BIGINT '$.UpdBy',
 			CrtBy			    BIGINT '$.CrtBy',
+			PersonProfileRID BIGINT '$.PersonProfileRID',
 			RecordState		    VARCHAR(1) '$.RecordState'
 		)
 
@@ -112,8 +116,10 @@ BEGIN
 			WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #sDataSet_SetRelation))
 			BEGIN
 				IF (SELECT RecordState FROM #sDataSet_SetRelation WHERE RowNum = @sLoopStart) = 'I' BEGIN
-
-					EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+					SELECT @sRowID = r.RowID FROM #sDataSet_SetRelation r WHERE RowNum = @sLoopStart
+					IF @sRowID = 0 BEGIN
+						EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+					END
 
 					INSERT INTO dbo.Relation
 					(
@@ -125,7 +131,8 @@ BEGIN
 					    UpdBy,
 					    UpdDt,
 					    CrtBy,
-					    CrtTimestamp
+					    CrtTimestamp,
+						PersonProfileRID
 					)
 					SELECT
 						@sRowID,
@@ -136,8 +143,8 @@ BEGIN
 					    UpdBy,
 					    @sUpdDt,
 					    CrtBy,
-					    @sUpdDt
-						
+					    @sUpdDt,
+						PersonProfileRID
 					FROM
 						 #sDataSet_SetRelation AS sdssr
 					WHERE 
@@ -153,8 +160,8 @@ BEGIN
 					SET
 					    RecStatus = tmp.RecStatus,
 					    UpdDT = @sUpdDt,
-					    UpdBy = tmp.UpdBy
-						
+					    UpdBy = tmp.UpdBy,
+						PersonProfileRID = tmp.PersonProfileRID
 					FROM dbo.Relation AS r
 					INNER JOIN #sDataSet_SetRelation AS tmp 
 						ON tmp.RowID = r.RowID
