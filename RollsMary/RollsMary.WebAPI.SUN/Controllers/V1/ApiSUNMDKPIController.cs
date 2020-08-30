@@ -296,8 +296,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             //wRate_CurrReturnM = 0,
                             wTtlReturnMAmt = ReturnMData.wSettleMarkerAmt.GetValueOrDefault(),
                             wRate_TtlReturnM = ReturnMData.wMarkerAmtHKD == null || ReturnMData.wMarkerAmtHKD == 0 ? 0 : ReturnMData.wSettleMarkerAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
-                            wOutstandingM = ReturnMData.wOutStandingAmt.GetValueOrDefault(),
-                            wRate_OutstandingM = ReturnMData.wMarkerAmtHKD == null || ReturnMData.wMarkerAmtHKD == 0 ? 0 : ReturnMData.wOutStandingAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
+                            wOutstadingM = ReturnMData.wOutStandingAmt.GetValueOrDefault(),
+                            wRate_OutsadingM = ReturnMData.wMarkerAmtHKD == null || ReturnMData.wMarkerAmtHKD == 0 ? 0 : ReturnMData.wOutStandingAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
                             wTotalMAmt = ReturnMData.wMarkerAmtHKD.GetValueOrDefault(),
                         };
                         _DataReturnMRatioModel.Add(ReturnMRatioData);
@@ -755,8 +755,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             //wRate_CurrReturnM = 0,
                             wTtlReturnMAmt = ReturnMData.wSettleMarkerAmt.GetValueOrDefault(),
                             wRate_TtlReturnM = ReturnMData.wMarkerAmtHKD.GetValueOrDefault() == 0 ? 0 : ReturnMData.wSettleMarkerAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
-                            wOutstandingM = ReturnMData.wOutStandingAmt.GetValueOrDefault(),
-                            wRate_OutstandingM = ReturnMData.wMarkerAmtHKD.GetValueOrDefault() == 0 ? 0 : ReturnMData.wOutStandingAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
+                            wOutstadingM = ReturnMData.wOutStandingAmt.GetValueOrDefault(),
+                            wRate_OutsadingM = ReturnMData.wMarkerAmtHKD.GetValueOrDefault() == 0 ? 0 : ReturnMData.wOutStandingAmt.GetValueOrDefault() / ReturnMData.wMarkerAmtHKD.GetValueOrDefault() * 100,
                             wTotalMAmt = ReturnMData.wMarkerAmtHKD.GetValueOrDefault(),
                         };
                         _DataReturnMRatioModel.Add(ReturnMRatioData);
