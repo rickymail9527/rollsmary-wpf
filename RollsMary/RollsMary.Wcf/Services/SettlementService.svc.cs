@@ -1843,11 +1843,12 @@ namespace RollsMary.Wcf.Services {
         }
 
         public ResponseModels.OnlyMsgRp SetSettleItemSet_Special(SetSettleItemSet_SpecialRt pRt) {
+            int? _ErrCode = 0;
             string _msg = String.Empty;
             var _rtn = new ResponseModels.OnlyMsgRp();
             try {
                 SettlementInfo _info = new SettlementInfo();
-                _info.SetSettleItemSet_Special(pRt, ref _msg);
+                _info.SetSettleItemSet_Special(pRt, ref _ErrCode, ref _msg);
                 _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");

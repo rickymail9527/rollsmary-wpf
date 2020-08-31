@@ -2730,7 +2730,15 @@ BEGIN
 			EXEC [SUNERP].[spa].[SetSpecificCommissionApplicationSettleItemSetMap] @pAppRID = @pAppRID,
 																				   @pSettleItemSetRIDs = @sSettleItemSetRIDs,
 																				   @pUpdBy = @pUpdBy,
-																				   @pUpdDt = @sNow
+																				   @pUpdDt = @sNow,
+																				   @pMainCompNo = @pMainCompNo,
+																				   @pErrCode = @pErrCode OUTPUT, -- int
+																				   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+            
+				IF @pErrCode <> 0
+				BEGIN
+					RAISERROR(@pErrMsg,16,1);
+				END	
 		END
 		
 		
@@ -2859,7 +2867,7 @@ BEGIN
                                        @pErrCode = @pErrCode OUTPUT, -- int
                                        @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
             
-				IF ISNULL(@pErrMsg,'') <> ''
+				IF @pErrCode <> 0
 				BEGIN
 					RAISERROR(@pErrMsg,16,1);
 				END	

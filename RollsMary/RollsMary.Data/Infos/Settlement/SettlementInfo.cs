@@ -2331,12 +2331,14 @@ namespace RollsMary.Data.Infos.Settlement {
             }
         }
 
-        public void SetSettleItemSet_Special(SetSettleItemSet_SpecialRt pRt, ref string pMsg) {
+        public void SetSettleItemSet_Special(SetSettleItemSet_SpecialRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.SetSettleItemSet_Special(pRt.pLocationGrp, pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pChipCode, pRt.pPlayType, pRt.pUpdBy, pRt.pUpdDt, pRt.pSpecificCommissionApplicationRID);
-                    pMsg = "OK";
+                    _dc.SetSettleItemSet_Special(pRt.pLocationGrp, pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pChipCode, pRt.pPlayType, pRt.pUpdBy, pRt.pUpdDt, pRt.pSpecificCommissionApplicationRID, ref pErrCode, ref pMsg);
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
