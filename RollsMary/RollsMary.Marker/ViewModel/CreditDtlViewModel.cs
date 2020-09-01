@@ -81,7 +81,7 @@ namespace RollsMary.Marker.ViewModel {
                             selectedSubRecTypes = new List<SubRecType>();
                         }
                         _filter = new ApprovalFilterModel {
-                            recStatusKeys = new List<string> { AgentApplicationStatus.APPROVED.ToString() },
+                            recStatusKeys = new List<string> { AgentApplicationStatus.APPROVED.ToString(), AgentApplicationStatus.DEPTFELLOW.ToString() },
                             actionCode = "NOTIFICATION",
                             subRecTypes = selectedSubRecTypes.Select(r => r.ToString()).ToList()
 
