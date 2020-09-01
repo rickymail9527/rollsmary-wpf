@@ -117,7 +117,7 @@ SET NOCOUNT ON
 			aga.CreatedBy,
 			u.wCName AS CreatedByName,
 			aga.RecStatus,
-			ISNULL(subRecType.Title, aga.SubRecType) AS SubRecType,
+			aga.SubRecType,
 			aga.CrtTimestamp,
 			aga.AgentCodeIn,
 			wAgentCode_Display AS AgentCode_Display,
@@ -163,9 +163,6 @@ SET NOCOUNT ON
 		) approver
 		ON map.ApproverGroupType = approver.GroupType
 		LEFT JOIN
-			dbo.LookUpItem subRecType
-		ON subRecType.RecType = 'AGENT_APPLICATION_SUB_REC_TYPE' AND subRecType.RecStatus = 'A' AND aga.SubRecType = subRecType.RecCode
-		LEFT JOIN
 			[RollsMary].[dbo].[mUsr] u
 		ON aga.CreatedBy = u.RowID
 		LEFT JOIN
@@ -199,7 +196,6 @@ SET NOCOUNT ON
 			aga.CreatedBy,
 			u.wCName,
 			aga.RecStatus,
-			subRecType.Title, 
 			aga.SubRecType,
 			aga.CrtTimestamp,
 			aga.AgentCodeIn,
