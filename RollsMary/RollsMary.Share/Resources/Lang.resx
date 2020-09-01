@@ -34384,6 +34384,108 @@
   <data name="txtAuthHitBlackLst" xml:space="preserve">
     <value>相關授權人:{0}吻合{1}</value>
   </data>
+  <data name="typeSUNPEOPLE_Core" xml:space="preserve">
+    <value>SunPeople</value>
+  </data>
+  <data name="typeSUNPPL_CRMBAR_Core" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="typeSUNPPL_COMPCONTACT_Core" xml:space="preserve">
+    <value>集團接觸</value>
+  </data>  
+  <data name="typeSUNPPL_OTHERCONTACT_Core" xml:space="preserve">
+    <value>其他部門接觸</value>
+  </data>
+  <data name="typeSUNPPL_NOTICE_Core" xml:space="preserve">
+    <value>通報審批</value>
+  </data>
+  <data name="typeSUNPPL_APPLICATION_Core" xml:space="preserve">
+    <value>批核申請</value>
+  </data>
+  <data name="typeSUNPPL_COMPLAINT_Core" xml:space="preserve">
+    <value>跟進記錄</value>
+  </data>
+  <data name="typeSUNPPL_MDKPI_Core" xml:space="preserve">
+    <value>市場部 KPI</value>
+  </data>
+  <data name="typeSUNPPL_MDCONTACT_Core" xml:space="preserve">
+    <value>駐場接觸</value>
+  </data>
+  <data name="typeSUNPPL_VIPINTOUCH_Core" xml:space="preserve">
+    <value>見客系統</value>
+  </data>
+  <data name="typeSUNPPL_VIPSERVICE_Core" xml:space="preserve">
+    <value>記錄系統</value>
+  </data>
+  <data name="typeSUNPPL_TIPS_Core" xml:space="preserve">
+    <value>水錢記錄</value>
+  </data>
+  <data name="typeSUNPPL_LIMO_Core" xml:space="preserve">
+    <value>車輛預定</value>
+  </data>
+  <data name="typeSUNPPL_REQUEST_Core" xml:space="preserve">
+    <value>訂務需求</value>
+  </data>
+  <data name="typeSUNPPL_ROOMREQUEST_Core" xml:space="preserve">
+    <value>派房管理</value>
+  </data>
+  <data name="txtPreYearMth_FiveYears" xml:space="preserve">
+    <value>5年</value>
+  </data>
+  <data name="txtPreYearMth_ThreeYears" xml:space="preserve">
+    <value>3年</value>
+  </data>
+  <data name="txtPreYearMth_OneYear" xml:space="preserve">
+    <value>1年</value>
+  </data>
+  <data name="txtPreYearMth_SixMonths" xml:space="preserve">
+    <value>6個月</value>
+  </data>
+  <data name="txtPreYearMth_ThreeMonths" xml:space="preserve">
+    <value>3個月</value>
+  </data>
+  <data name="txtPreYearMth_OneMonths" xml:space="preserve">
+    <value>1個月</value>
+  </data>
+  <data name="txtPreYearMth_EndLastYear" xml:space="preserve">
+    <value>年初至今</value>
+  </data>
+  <data name="txtCumulativePerformance" xml:space="preserve">
+    <value>累計表現(包含特批收益)</value>
+  </data>
+  <data name="txtCumulativePerformance_Special" xml:space="preserve">
+    <value>累計表現(不包含特批收益)</value>
+  </data>
+  <data name="action_CAGEUPDATE_type" xml:space="preserve">
+    <value>賬房修改</value>
+  </data>
+  <data name="typeMEMBERSHIP_Core" xml:space="preserve">
+    <value>會籍部</value>
+  </data>
+  <data name="typeMEMAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
+    <value>戶口跟進(批量指派)</value>
+  </data>
+  <data name="typeMEMAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
+    <value>會籍戶口批量編輯</value>
+  </data>
+  <data name="txtAuthCName" xml:space="preserve">
+    <value>授權人中文名字</value>
+  </data>
+  <data name="txtSunPosExp" xml:space="preserve">
+    <value>SUNPOS消費</value>
+  </data>
+  <data name="typeEXPTRANSUNPOSDTL_Core" xml:space="preserve">
+    <value>SUNPOS消費記錄</value>
+  </data>
+  <data name="typeEXPTRANSUNPOSLST_Core" xml:space="preserve">
+    <value>SUNPOS消費管理</value>
+  </data>
+  <data name="txtRptSunPosExpTran" xml:space="preserve">
+    <value>SUNPOS消費記錄報表</value>
+  </data>
+  <data name="typeSUNPOSEXP_Core" xml:space="preserve">
+    <value>SUNPOS消費</value>
+  </data>
   <data name="txtReasonTitle" xml:space="preserve">
     <value>原因：</value>
   </data>

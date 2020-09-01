@@ -4997,9 +4997,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                         _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                         string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
-                        var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
 
-                        _rtn.wQRCode = "``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z";
+                        _rtn.wQRString = "``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z";
 
                         int? _eCode = 0;
                         string _eMsg = "";

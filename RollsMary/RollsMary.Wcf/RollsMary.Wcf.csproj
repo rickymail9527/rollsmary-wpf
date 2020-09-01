@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -460,6 +460,7 @@
     <Content Include="ExcelTemplate\RptBlackListImportDtl_Template.xlsx" />
     <Content Include="ExcelTemplate\RptPitTranRequestApi.xlsx" />
     <Content Include="ExcelTemplate\AtRptSettleItemSetV2.xlsx" />
+    <Content Include="ExcelTemplate\ExRptMEMAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -577,6 +578,9 @@
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
     <Compile Include="ResponseModels\Agent\GetRemittanceTranListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetSunPosExpTranDtlRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetSunPosExpTranListRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetSunPosExpTranSummaryByAgentCageRp.cs" />
     <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\SendTelbAgentResetWebPasswordSMSRp.cs" />
     <Compile Include="ResponseModels\Agent\SendTelbAgentWebPasswordSMSRp.cs" />
@@ -661,6 +665,7 @@
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementDtl_ImportV2Rp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMemAgentFollowMovementDtl_ImportRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamMemberList_ByDeptCodeRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetVIPAgentFollowMovementDtl_ImportRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentFollowInfoByDateRp.cs" />
@@ -1701,6 +1706,7 @@
     <Compile Include="ResponseModels\Rolling\UpdateTelbStatusRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreExchangeRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeInRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetAgentByCodeWithStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentCommByDrinkGrpRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentSummary_IOUStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentWynnPointSpecialSetByRowIDRp.cs" />

@@ -114,6 +114,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentByCodeWithStatusRp GetAgentByCodeWithStatus(GetAgentByCodeWithStatusRt pRt) {
+            GetAgentByCodeWithStatusRp _rp = new GetAgentByCodeWithStatusRp();
+            string _msg = String.Empty;
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.GetAgentByCodeWithStatus(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
         public RollsMary.Wcf.ResponseModels.GenAccessTokenRp GenAccessToken(RollsMary.Data.RequestModels.GenAccessTokenRt rt) {
             RollsMary.Wcf.ResponseModels.GenAccessTokenRp _rp = new RollsMary.Wcf.ResponseModels.GenAccessTokenRp();
             try {

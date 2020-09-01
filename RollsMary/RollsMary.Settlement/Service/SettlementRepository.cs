@@ -122,6 +122,18 @@ namespace RollsMary.Settlement.Service {
             return _rtnList;
         }
 
+        public async Task<GetAgentByCodeWithStatusRp> GetAgentByCodeWithStatus(GetAgentByCodeWithStatusRt pRt) {
+            GetAgentByCodeWithStatusRp _rtnList = new GetAgentByCodeWithStatusRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetAgentByCodeWithStatusAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
         public async Task<GenAccessTokenRp> GenAccessToken(string pParam) {
             GenAccessTokenRp _rtn = new GenAccessTokenRp();
             using (var _client = CreateClient()) {

@@ -201,8 +201,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             string _pCountType = (pParamList as object[])[0].ToString();
             GetAgentBenefitsLstResult _pData = (pParamList as object[])[1] as GetAgentBenefitsLstResult;
             if (_pData != null) {
-
-                bool _rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupModifyBenefitsView), "POPUPMODIFYBENEFITS", new ModelBase() { bAgentCodeIn = wAgentCodeIn, bRowID = _pData.RowID, bType = _pCountType, bMsg = _pData.BenefitTypeName });
+                //禮遇兌換改爲 ImportRid， 因爲改爲從Local取Data了:[SUNERP_Warehouse].[dbo].[AgentBenefits] 
+                //兌換時的RowID要改爲原本一熊的， 即ImportRid 2020-08-03
+                bool _rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupModifyBenefitsView), "POPUPMODIFYBENEFITS", new ModelBase() { bAgentCodeIn = wAgentCodeIn, bRowID = _pData.ImportRid, bType = _pCountType, bMsg = _pData.BenefitTypeName });
                 if (_rtnResult) {
                     GetAgentBenefitList(wAgentCodeIn);
                 }

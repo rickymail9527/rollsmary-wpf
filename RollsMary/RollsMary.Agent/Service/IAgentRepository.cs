@@ -429,5 +429,11 @@ namespace RollsMary.Agent.Service {
         GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt);
 
         Task<SetProcessImportManualAgentAccountTypeV4Rp> SetProcessImportManualAgentAccountTypeV4(SetProcessImportManualAgentAccountTypeV4Rt pRt);
+
+        Task<GetSunPosExpTranListRp> GetSunPosExpTranList(GetSunPosExpTranListRt pRt);
+
+        GetSunPosExpTranSummaryByAgentCageRp GetSunPosExpTranSummaryByAgentCage(GetSunPosExpTranSummaryByAgentCageRt pRt);
+
+        Task<GetSunPosExpTranDtlRp> GetSunPosExpTranDtl(GetSunPosExpTranDtlRt pRt);
     }
 }

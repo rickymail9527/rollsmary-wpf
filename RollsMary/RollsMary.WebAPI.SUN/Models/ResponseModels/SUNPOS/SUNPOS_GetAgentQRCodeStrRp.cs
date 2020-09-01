@@ -3,7 +3,7 @@ using RollsMary.Share.Models;
 
 namespace RollsMary.WebAPI.SUN.Models.ResponseModels.SUNPOS {
     public class SUNPOS_GetAgentQRCodeStrRp : SUNPOS_BaseModel {
-        [JsonProperty(PropertyName = "qr_code")]
-        public string wQRCode { get; set; }
+        [JsonProperty(PropertyName = "qr_string")]
+        public string wQRString { get; set; }
     }
 }

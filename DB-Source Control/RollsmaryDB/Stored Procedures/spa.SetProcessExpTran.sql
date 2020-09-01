@@ -7,6 +7,7 @@ CREATE PROCEDURE [spa].[SetProcessExpTran]
 	   /*
 	    版面：消費-卡消費管理-記錄保存
 	    2019-08-16 OP#29647,wShopName字段長度由NVARCHAR(30)改為NVARCHAR(100)
+		2020-08-10 OP#39220, 新會籍SunPos消費
 	   */
 	    @pXML		    XML,
 	    @pActionType	CHAR(1), -- I/U/D
@@ -52,7 +53,7 @@ CREATE PROCEDURE [spa].[SetProcessExpTran]
 	    FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
 			RowID bigint,wCompLocation varchar(50),wCompLocationGrp varchar(15),wCompNo int,wCageCodeIn varchar(14),
-	                    wTranNo varchar(14),wDate date,wCurDateTime datetime2(7),wShift char(1),wAgentCodeIn varchar(14),
+	                    wTranNo varchar(14),wDate date,wCurDateTime datetime2(7),wShift char(1),wAgentCodeIn varchar(14), wAgentCodeIn_Auth varchar(14),
 	                    wCardCodeIn varchar(14),wCustName nvarchar(200),wShopName nvarchar(100),wExpTypeCode varchar(30),wCName nvarchar(30),
 	                    wExpTargetCode varchar(30),wExpCode varchar(30),wExpSubCode1 varchar(30),wCurCode varchar(3),wRoomNo nvarchar(200),
 	                    wRoomCfmCode nvarchar(20),wRoomBookDt datetime2(7),wForeignTranRefNo varchar(20),wRoomCheckInDt datetime2(7),wRoomDeptDt datetime2(7),
@@ -102,7 +103,7 @@ CREATE PROCEDURE [spa].[SetProcessExpTran]
 				BEGIN	
 					SET @refRid = NULL;
 					DELETE FROM @tempRowID
-					IF @cExpGroup = 'UO' --  Card Expense
+					IF @cExpGroup IN ('UO','SUNPOS') --  Card Expense Or SunPos Expense
 					BEGIN
 						IF @pActionType = 'I'
 						BEGIN

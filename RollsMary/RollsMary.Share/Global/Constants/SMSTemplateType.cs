@@ -34,6 +34,7 @@
         public const string SMS_CAPITAL_C = "SMS_CAPITAL_C";
         public const string SMS_CAPITAL_Y = "SMS_CAPITAL_Y";
         public const string SMS_AGENTUPD = "SMS_AGENTUPD";
+        public const string SMS_AGENTUPD_MANAGE = "SMS_AGENTUPD_MANAGE";
         public const string SMS_ELITE_CHECKIN = "SMS_ELITE_CHECKIN";
         public const string SMS_CREDIT = "SMS_CREDIT";
         public const string SMS_SUBAGENT_INFO = "SMS_SUBAGENT_INFO";
