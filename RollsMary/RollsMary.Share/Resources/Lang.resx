@@ -34547,22 +34547,22 @@
     <value>客戶接觸</value>
   </data>
   <data name="typeSUNPPL_CONTACT_Core" xml:space="preserve">
-    <value>接觸</value>
+    <value>編輯接觸</value>
   </data>
   <data name="typeSUNPPL_APPOINTMENT_Core" xml:space="preserve">
-    <value>約見</value>
+    <value>編輯約見</value>
   </data>
   <data name="typeSUNPPL_TRIP_Core" xml:space="preserve">
-    <value>旅程</value>
+    <value>編輯旅程</value>
   </data>
   <data name="typeSUNPPL_COMPLAINANDREQ_Core" xml:space="preserve">
     <value>投訴/需求</value>
   </data>
   <data name="typeSUNPPL_COMPLAIN_Core" xml:space="preserve">
-    <value>投訴</value>
+    <value>編輯投訴</value>
   </data>
   <data name="typeSUNPPL_REQ_Core" xml:space="preserve">
-    <value>需求</value>
+    <value>編輯需求</value>
   </data>
   <data name="typeSUNPPL_SHOPPINGHIS_Core" xml:space="preserve">
     <value>購物記錄</value>

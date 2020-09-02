@@ -84239,7 +84239,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 約見.
+        ///   Looks up a localized string similar to 編輯約見.
         /// </summary>
         public static string typeSUNPPL_APPOINTMENT_Core {
             get {
@@ -84275,7 +84275,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 投訴.
+        ///   Looks up a localized string similar to 編輯投訴.
         /// </summary>
         public static string typeSUNPPL_COMPLAIN_Core {
             get {
@@ -84311,7 +84311,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 接觸.
+        ///   Looks up a localized string similar to 編輯接觸.
         /// </summary>
         public static string typeSUNPPL_CONTACT_Core {
             get {
@@ -84509,7 +84509,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 需求.
+        ///   Looks up a localized string similar to 編輯需求.
         /// </summary>
         public static string typeSUNPPL_REQ_Core {
             get {
@@ -84581,7 +84581,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 旅程.
+        ///   Looks up a localized string similar to 編輯旅程.
         /// </summary>
         public static string typeSUNPPL_TRIP_Core {
             get {
