@@ -34498,4 +34498,151 @@
   <data name="txtAgentApplicationDeptRemark" xml:space="preserve">
     <value>部門備註</value>
   </data>
+  <data name="typeSUNPPL_CRMBAR_Core" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="typeSUNPPL_COMPCONTACT_Core" xml:space="preserve">
+    <value>集團接觸</value>
+  </data>
+  <data name="typeSUNPPL_OTHERCONTACT_Core" xml:space="preserve">
+    <value>其他部門接觸</value>
+  </data>
+  <data name="typeSUNPPL_NOTICE_Core" xml:space="preserve">
+    <value>通報審批</value>
+  </data>
+  <data name="typeSUNPPL_APPLICATION_Core" xml:space="preserve">
+    <value>客戶業務申請</value>
+  </data>
+  <data name="typeSUNPPL_COMPLAINT_Core" xml:space="preserve">
+    <value>跟進記錄</value>
+  </data>
+  <data name="typeSUNPPL_MDKPI_Core" xml:space="preserve">
+    <value>市場部KPI</value>
+  </data>
+  <data name="typeSUNPPL_MDCONTACT_Core" xml:space="preserve">
+    <value>駐場接觸</value>
+  </data>
+  <data name="typeSUNPPL_VIPINTOUCH_Core" xml:space="preserve">
+    <value>見客系統</value>
+  </data>
+  <data name="typeSUNPPL_VIPSERVICE_Core" xml:space="preserve">
+    <value>記錄系統</value>
+  </data>
+  <data name="typeSUNPPL_TIPS_Core" xml:space="preserve">
+    <value>水錢記錄</value>
+  </data>
+  <data name="typeSUNPPL_LIMO_Core" xml:space="preserve">
+    <value>車輛預定</value>
+  </data>
+  <data name="typeSUNPPL_REQUEST_Core" xml:space="preserve">
+    <value>訂務需求</value>
+  </data>
+  <data name="typeSUNPPL_ROOMREQUEST_Core" xml:space="preserve">
+    <value>派房管理</value>
+  </data>
+  <data name="typeSUNPPL_ACTIVITY_Core" xml:space="preserve">
+    <value>行程</value>
+  </data>
+  <data name="typeSUNPPL_CUSTCONTACT_Core" xml:space="preserve">
+    <value>客戶接觸</value>
+  </data>
+  <data name="typeSUNPPL_CONTACT_Core" xml:space="preserve">
+    <value>接觸</value>
+  </data>
+  <data name="typeSUNPPL_APPOINTMENT_Core" xml:space="preserve">
+    <value>約見</value>
+  </data>
+  <data name="typeSUNPPL_TRIP_Core" xml:space="preserve">
+    <value>旅程</value>
+  </data>
+  <data name="typeSUNPPL_COMPLAINANDREQ_Core" xml:space="preserve">
+    <value>投訴/需求</value>
+  </data>
+  <data name="typeSUNPPL_COMPLAIN_Core" xml:space="preserve">
+    <value>投訴</value>
+  </data>
+  <data name="typeSUNPPL_REQ_Core" xml:space="preserve">
+    <value>需求</value>
+  </data>
+  <data name="typeSUNPPL_SHOPPINGHIS_Core" xml:space="preserve">
+    <value>購物記錄</value>
+  </data>
+  <data name="typeSUNPPL_PERFORMANCE_Core" xml:space="preserve">
+    <value>業績</value>
+  </data>
+  <data name="typeSUNPPL_GAMBLINGPRODUCT_Core" xml:space="preserve">
+    <value>博彩產品</value>
+  </data>
+  <data name="typeSUNPPL_CREDITCONTROL_Core" xml:space="preserve">
+    <value>信貸</value>
+  </data>
+  <data name="typeSUNPPL_FUND_Core" xml:space="preserve">
+    <value>批額/佣金條件/資金流</value>
+  </data>
+  <data name="typeSUNPPL_FUNDFLOW_Core" xml:space="preserve">
+    <value>資金流</value>
+  </data>
+  <data name="typeSUNPPL_FUNDFLOWMTHSUMMARY_Core" xml:space="preserve">
+    <value>資金流每月匯總</value>
+  </data>
+  <data name="typeSUNPPL_CREDIT_Core" xml:space="preserve">
+    <value>批額歷史</value>
+  </data>
+  <data name="typeSUNPPL_SESSIONANALYSIS_Core" xml:space="preserve">
+    <value>場次分析</value>
+  </data>
+  <data name="typeSUNPPL_AGENTANALYSIS_Core" xml:space="preserve">
+    <value>戶口分析</value>
+  </data>
+  <data name="typeSUNPPL_CONSANALYSIS_Core" xml:space="preserve">
+    <value>消費分析</value>
+  </data>
+  <data name="typeSUNPPL_FAVOURITEPLACE_Core" xml:space="preserve">
+    <value>喜爰場地</value>
+  </data>
+  <data name="typeSUNPPL_OPINION_Core" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="typeSUNPPL_OPINION_Core" xml:space="preserve">
+    <value>意見</value>
+  </data>
+  <data name="typeSUNPPL_SUBOPINION_Core" xml:space="preserve">
+    <value>意見</value>
+  </data>
+  <data name="typeSUNPPL_CHECKIN_Core" xml:space="preserve">
+    <value>入場動態</value>
+  </data>
+  <data name="typeSUNPPL_DNLVLAGENTMGMT_Core" xml:space="preserve">
+    <value>下線管理</value>
+  </data>
+  <data name="typeSUNPPL_AGENTBACKGROUND_Core" xml:space="preserve">
+    <value>客戶背景資料</value>
+  </data>
+  <data name="typeSUNPPL_AGENTBUSINESSBG_Core" xml:space="preserve">
+    <value>業務背景</value>
+  </data>
+  <data name="typeSUNPPL_AGENTGAMBLINGBG_Core" xml:space="preserve">
+    <value>過往博彩經驗歷史</value>
+  </data>
+  <data name="typeSUNPPL_AGENTCREDITCONTROLBG_Core" xml:space="preserve">
+    <value>信貸</value>
+  </data>
+  <data name="typeSUNPPL_ATTACHMENT_Core" xml:space="preserve">
+    <value>附加文件</value>
+  </data>
+  <data name="typeSUNPPL_GIFTLIST_Core" xml:space="preserve">
+    <value>禮遇清單</value>
+  </data>
+  <data name="typeSUNPPL_MDVIEW_Core" xml:space="preserve">
+    <value>MD查詢通行權限</value>
+  </data>
+  <data name="typeSUNPPL_SPECIALAGENTVIEW_Core" xml:space="preserve">
+    <value>特殊戶口查詢</value>
+  </data>
+  <data name="typeSUNPPL_PREFERENCE_Core" xml:space="preserve">
+    <value>喜好</value>
+  </data>
+  <data name="typeSUNPPL_PREFERENCEEDIT_Core" xml:space="preserve">
+    <value>編輯喜好</value>
+  </data>
 </root>
