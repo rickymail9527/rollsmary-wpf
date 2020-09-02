@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -39809,6 +39809,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIP {
             get {
                 return ResourceManager.GetString("txtIP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IPAD三寶.
+        /// </summary>
+        public static string txtIPAD3BO {
+            get {
+                return ResourceManager.GetString("txtIPAD3BO", resourceCulture);
             }
         }
         
@@ -90645,6 +90654,15 @@ namespace RollsMary.Share.Resources {
         public static string wDestination {
             get {
                 return ResourceManager.GetString("wDestination", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 裝置.
+        /// </summary>
+        public static string wDevice {
+            get {
+                return ResourceManager.GetString("wDevice", resourceCulture);
             }
         }
         

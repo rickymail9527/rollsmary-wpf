@@ -34498,4 +34498,11 @@
   <data name="txtAgentApplicationDeptRemark" xml:space="preserve">
     <value>部門備註</value>
   </data>
+  <data name="txtIPAD3BO" xml:space="preserve">
+    <value>IPAD三寶</value>
+  </data>
+  <data name="wDevice" xml:space="preserve">
+    <value>裝置</value>
+  </data>
+  
 </root>
