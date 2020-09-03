@@ -200,6 +200,8 @@
         public const string AGENTCARDCREDITTRAN = "AGENTCARDCREDITTRAN";
         public const string SETCREDIT = "SETCREDIT";
         public const string NEWMEMBERCARDLST = "NEWMEMBERCARDLST";
+        public const string EXPTRANSUNPOSLST = "EXPTRANSUNPOSLST";
+        public const string EXPTRANSUNPOSDTL = "EXPTRANSUNPOSDTL";
 
         public const string PRINTPRIVIEWCONFIRM = "PRINTPRIVIEWCONFIRM";
 
@@ -793,6 +795,8 @@
         public const string ACCOUNTING_DEPARTMENTLST = "ACCOUNTING_DEPARTMENTLST";
         public const string ACCOUNTING_DEPARTMENTDTL = "ACCOUNTING_DEPARTMENTDTL";
 
+        public const string SUNERP_AGENTDIVIDEND = "SUNERP_AGENTDIVIDEND";
+
         //會計什項
         public const string MISCLST = "MISCLST";
         public const string MISCDTL = "MISCDTL";
@@ -1142,6 +1146,8 @@
         public const string MDAGENTFOLLOWMOVEMENT = "MDAGENTFOLLOWMOVEMENT";
         public const string VIPAGENTFOLLOWACTIONDTL = "VIPAGENTFOLLOWACTIONDTL";
         public const string VIPAGENTFOLLOWACTION = "VIPAGENTFOLLOWACTION";
+        public const string MEMAGENTFOLLOWMOVEMENT = "MEMAGENTFOLLOWMOVEMENT";
+        public const string MEMAGENTFOLLOWMOVEMENTDTL = "MEMAGENTFOLLOWMOVEMENTDTL";
         public const string MDAGENTFOLLOWMOVEMENTDTL = "MDAGENTFOLLOWMOVEMENTDTL";
         public const string MDAGENTFOLLOWPREVIEW = "MDAGENTFOLLOWPREVIEW";
         public const string MDAGENTINFODTL = "MDAGENTINFODTL";

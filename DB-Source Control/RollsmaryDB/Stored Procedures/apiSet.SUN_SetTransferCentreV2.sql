@@ -319,6 +319,95 @@ BEGIN
 			END
 
 			--------------------------------------------------------------------------------------------------
+			--Special Checking 
+			--每日APPS+帳房綜合只可以轉帳一次....而嗰一次最多只可以500萬HKD
+			DECLARE @sIsCustTransfer CHAR(1) = 'Y'
+
+			IF @sIsCustTransfer = 'Y'
+			BEGIN
+				IF (SELECT COUNT(1) FROM dbo.eTransferCentreDtl etcd 
+				INNER JOIN #sDataSet_SUN_SetTransferCentre_FM FM
+				ON etcd.wAgentCodeIn = FM.wAgentCodeIn
+				WHERE etcd.wCurDateTime >= FORMAT(GETDATE(),'yyyy-MM-dd')
+				AND etcd.wIsTransfer = 'Y'
+				AND etcd.wProcessType IN ('SUN','STC')) > 0
+				BEGIN
+					SET @pErrCode = 10005002
+					SET @pErrMsg = CONCAT(CHAR(10),N'已超出每日轉帳次數或金額上限' )
+					RAISERROR (@pErrMsg, 16, 1);  
+
+				END
+
+				IF @sCurrWithdrawal + ISNULL(@sTodayWithdrawal,0)  > 5000000
+				BEGIN
+					SET @pErrCode = 10005002
+					SET @pErrMsg = CONCAT(CHAR(10),N'已超出每日轉帳次數或金額上限' )
+					RAISERROR (@pErrMsg, 16, 1);  
+
+				END	
+
+			END
+			--------------------------------------------------------------------------------------------------
+			--Special Checking
+			--2019年10月1號打後到今日為止都無轉碼既
+			--新開戶14日內都唔俾佢用apps轉帳
+
+			IF (SELECT COUNT(1) FROM #sDataSet_SUN_SetTransferCentre_FM fm
+			INNER JOIN dbo.mAgentBalRollingDay mabrd 
+			ON fm.wAgentCodeIn = mabrd.wAgentCodeIn
+			WHERE mabrd.wDate >= '2019-10-01' ) = 0
+			BEGIN
+				SET @pErrCode = 10005007
+				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
+				RAISERROR (@pErrMsg, 16, 1); 
+			END
+
+			;WITH cteRollingCnt AS (
+				SELECT ct.wAgentCodeIn, COUNT(1) AS wCnt
+				FROM #sDataSet_SUN_SetTransferCentre_TO ct
+				INNER JOIN dbo.mAgentBalRollingDay mabrd 
+				ON ct.wAgentCodeIn = mabrd.wAgentCodeIn		
+				WHERE mabrd.wDate >= '2019-10-01' 
+				GROUP BY ct.wAgentCodeIn 
+			)
+
+			SELECT ct.wAgentCodeIn, ISNULL(rc.wCnt,0) AS wCnt
+			INTO #sRollingCnt
+			FROM #sDataSet_SUN_SetTransferCentre_TO ct
+			LEFT JOIN cteRollingCnt rc
+			ON ct.wAgentCodeIn = rc.wAgentCodeIn
+
+			IF (SELECT COUNT(1) FROM #sRollingCnt WHERE wCnt = 0) > 0
+			BEGIN
+				SET @pErrCode = 10005007
+				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
+				RAISERROR (@pErrMsg, 16, 1); 
+			END
+
+			 			
+			IF (SELECT COUNT(1) FROM #sDataSet_SUN_SetTransferCentre_FM fm
+			INNER JOIN dbo.mAgent ma
+			ON fm.wAgentCodeIn = ma.wAgentCodeIn
+			WHERE DATEDIFF(DAY,ma.wCreateDate, GETDATE()) <= 14) > 0
+			BEGIN
+				SET @pErrCode = 10005007
+				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
+				RAISERROR (@pErrMsg, 16, 1); 
+			END
+
+			IF (SELECT COUNT(1) FROM #sDataSet_SUN_SetTransferCentre_TO ct
+			INNER JOIN dbo.mAgent ma
+			ON ct.wAgentCodeIn = ma.wAgentCodeIn
+			WHERE DATEDIFF(DAY,ma.wCreateDate, GETDATE()) <= 14) > 0
+			BEGIN
+				SET @pErrCode = 10005007
+				SET @pErrMsg = CONCAT(CHAR(10),N'不符合轉帳條件' )
+				RAISERROR (@pErrMsg, 16, 1); 
+			END
+
+			--------------------------------------------------------------------------------------------------
+
+			--------------------------------------------------------------------------------------------------
 			--Keep log for run once time.
 
 			SET @sXMLStr = (

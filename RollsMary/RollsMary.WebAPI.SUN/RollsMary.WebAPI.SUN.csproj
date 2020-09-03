@@ -449,6 +449,9 @@
     <Compile Include="Models\ApiCreditApplication\GetCreditApplicationPreloadDataRp.cs" />
     <Compile Include="Models\ApiCreditApplication\GetAgentLatestCreditApplicationResultRp.cs" />
     <Compile Include="Models\ApiCreditApplication\GetAgentLatestCreditApplicationRp.cs" />
+    <Compile Include="Models\ApiCreditApplication\GetCreditApplicationRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\SetCreditApplicationCancelledRt.cs" />
+    <Compile Include="Models\ApiCreditApplication\SetCreditApplicationRp.cs" />
     <Compile Include="Models\ApiPenaltyApplication\GetAgentLatestPenaltyApplicationResultRp.cs" />
     <Compile Include="Models\ApiPenaltyApplication\GetAgentLatestPenaltyApplicationRp.cs" />
     <Compile Include="Models\ApiPointApplication\GetAgentLatestPointApplicationResultRp.cs" />
@@ -717,6 +720,8 @@
     <Compile Include="Models\RequestModels\BaseListRt.cs" />
     <Compile Include="Models\RequestModels\GetAgentQRCodeRt.cs" />
     <Compile Include="Models\RequestModels\GetAgentRelationRt.cs" />
+    <Compile Include="Models\RequestModels\SUNPOS\SUNPOS_GetAgentQRCodeImageRt.cs" />
+    <Compile Include="Models\RequestModels\SUNPOS\SUNPOS_GetAgentQRCodeStrRt.cs" />
     <Compile Include="Models\RequestModels\SUN_GetAgent_ExistRt.cs" />
     <Compile Include="Models\RequestModels\SUN_GetAgentSpecDiffCommDetailByTypeRt.cs" />
     <Compile Include="Models\RequestModels\SUN_AgentActiveRankRt.cs" />
@@ -798,6 +803,8 @@
     <Compile Include="Models\RequestModels\V2\SetAgentProfileIndeAgentSelfSetRt.cs" />
     <Compile Include="Models\RequestModels\V2\SetAgentProfileOverdueMarkerSetConfirmRt.cs" />
     <Compile Include="Models\RequestModels\V2\SetAgentProfileOverdueMarkerSetRt.cs" />
+    <Compile Include="Models\ResponseModels\SUNPOS\SUNPOS_GetAgentQRCodeImageRp.cs" />
+    <Compile Include="Models\ResponseModels\SUNPOS\SUNPOS_GetAgentQRCodeStrRp.cs" />
     <Compile Include="Models\ResponseModels\V2\CheckForSetAgentProfileCreditSetRp.cs" />
     <Compile Include="Models\ResponseModels\V2\CheckForSetAgentProfileDownConditionSetRp.cs" />
     <Compile Include="Models\ResponseModels\V2\GetAgentListByUpLvlAgentCodeInRp.cs" />
@@ -852,6 +859,8 @@
     <Compile Include="Validator\AgentApplication\GetAgentLatestAgentApplicationRtValidator.cs" />
     <Compile Include="Validator\CreditApplication\GetAgentLatestCreditApplicationRtValidator.cs" />
     <Compile Include="Validator\CreditApplication\GetCreditApplicationPreloadDataRtValidator.cs" />
+    <Compile Include="Validator\CreditApplication\GetCreditApplicationRtValidator.cs" />
+    <Compile Include="Validator\CreditApplication\SetCreditApplicationCancelledRtValidator.cs" />
     <Compile Include="Validator\CreditApplication\SetCreditApplicationDtlRtValidator.cs" />
     <Compile Include="Validator\CreditApplication\SetCreditApplicationCreatedDtlRtValidator.cs" />
     <Compile Include="Validator\PointApplication\SetPointApplicationCreatedDtlRtValidator.cs" />

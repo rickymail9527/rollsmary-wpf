@@ -128,6 +128,10 @@
     <Reference Include="GalaSoft.MvvmLight.Platform">
       <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
@@ -204,9 +208,16 @@
     <Compile Include="BaseService\BaseSMSCentreService.cs" />
     <Compile Include="BaseService\BaseTransferService.cs" />
     <Compile Include="Helpers\SerializeStatic.cs" />
+    <Compile Include="Model\Messages\UpdateCreditApplicationCountMessage.cs" />
     <Compile Include="Model\PreferenceProfileModel.cs" />
     <Compile Include="Model\PreferenceTranModel.cs" />
     <Compile Include="Model\CRMBarAgent.cs" />
+    <Compile Include="Service References\BaseService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Model\SettleItemSetFilterModel.cs" />
     <Compile Include="SystemClass\WindowsFormsHostEx.cs" />
     <Compile Include="Helpers\BindingEvaluator.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
@@ -354,11 +365,6 @@
     <Compile Include="Model\TelebetRollingRequestModel.cs" />
     <Compile Include="Model\UploadFileModel.cs" />
     <Compile Include="Provider\AutoCompleteProvider.cs" />
-    <Compile Include="Service References\BaseService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Service References\IVRService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -498,6 +504,7 @@
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentScheduleViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentTypeViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarAgentWinLossViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarCefAgentPreferenceAndInterestViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarCreateDateViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarBirthdayViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMBarRecentTradeViewModel.cs" />
@@ -517,7 +524,7 @@
     </Compile>
     <Compile Include="View\Popup\PopupCRMPreferenceProfileSettingView.xaml.cs">
       <DependentUpon>PopupCRMPreferenceProfileSettingView.xaml</DependentUpon>
-	  </Compile>
+    </Compile>
     <Compile Include="View\Popup\PopupMessageQRCodeItemView.xaml.cs">
       <DependentUpon>PopupMessageQRCodeItemView.xaml</DependentUpon>
     </Compile>
@@ -532,6 +539,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupModifyBenefitsView.xaml.cs">
       <DependentUpon>PopupModifyBenefitsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMBar\UcCRMBarCefAgentPreferenceAndInterestView.xaml.cs">
+      <DependentUpon>UcCRMBarCefAgentPreferenceAndInterestView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\General\UcBadgeView.xaml.cs">
       <DependentUpon>UcBadgeView.xaml</DependentUpon>
@@ -780,6 +790,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopupModifyBenefitsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\CRMBar\UcCRMBarCefAgentPreferenceAndInterestView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -2026,25 +2040,7 @@
     <None Include="Service References\BaseService\BaseService23.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService231.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService232.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService233.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService234.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService235.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BaseService\BaseService24.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService241.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService3.xsd">
@@ -2288,6 +2284,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBFPointSummary_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBlackListInfoByMatchKeyV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetBPlayTranDtl_BaseRp.datasource">

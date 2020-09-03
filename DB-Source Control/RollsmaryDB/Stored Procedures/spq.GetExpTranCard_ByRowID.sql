@@ -2,9 +2,15 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
--- exec  [spq].[GetExpTranCard_ByRowID] '','' 消費->消費管理
 CREATE PROCEDURE [spq].[GetExpTranCard_ByRowID]
-(	@pRowID Bigint,@pLineGrp nvarchar(10)
+(
+	/*
+		版面: 消費-->消費管理, 消費-->卡消費管理, 消費-->SUNPOS消費管理
+		exec  [spq].[GetExpTranCard_ByRowID] 10000000012759,''
+		--2020-08-07 OP#39220, 新會籍SunPos消費
+	*/
+	@pRowID Bigint,
+	@pLineGrp nvarchar(10)
 )
 AS
 BEGIN
@@ -17,7 +23,7 @@ BEGIN
 		  eet.wPeriodCodeIn, eet.wExpType, eet.wExpLocation, eet.wVoucherNo, eet.wExpGroup, eet.wDeductType, eet.wPrtPage, eet.wPrtRow, eet.wTotSetAmt,
 		  eet.wUpdBy, eet.wUpdDt, eet.wExpSite, eet.wIsAdj, eet.wFxRateHKD, eet.wFxRateRMB, eet.wAmountActual_CRM, eet.wExtUpdBy, eet.wExpDesc, eet.wExpCategory, 
 		  eet.wGuid, eet.wIsDeposit, eet.wIsDepositDone, eet.wProductCategory, eet.wProductDetail, eet.wBookingRid, eet.wBookingActionRid, eet.wIsDepositExposed, 
-		  eet.wBookingStatus
+		  eet.wBookingStatus, eet.wAgentCodeIn_Auth
 		  FROM dbo.eExpTran AS eet WITH (NOLOCK)
 		  UNION ALL
 		  SELECT vet.RowID, vet.wCompNo, vet.wCageCodeIn, vet.wTranNo, vet.wDate, vet.wCurDateTime, vet.wShift, vet.wAgentCodeIn, vet.wCardCodeIn, vet.wCustName, 
@@ -26,7 +32,7 @@ BEGIN
 		  vet.wPeriodCodeIn, vet.wExpType, vet.wExpLocation, vet.wVoucherNo, vet.wExpGroup, vet.wDeductType, vet.wPrtPage, vet.wPrtRow, vet.wTotSetAmt,
 		  vet.wUpdBy, vet.wUpdDt, vet.wExpSite, vet.wIsAdj, vet.wFxRateHKD, vet.wFxRateRMB, vet.wAmountActual_CRM, vet.wExtUpdBy, vet.wExpDesc, vet.wExpCategory, 
 		  vet.wGuid, vet.wIsDeposit, vet.wIsDepositDone, vet.wProductCategory, vet.wProductDetail, vet.wBookingRid, vet.wBookingActionRid, vet.wIsDepositExposed, 
-		  vet.wBookingStatus
+		  vet.wBookingStatus, vet.wAgentCodeIn_Auth
 		  FROM arch.vwExpTran AS vet WITH (NOLOCK)
 	)
 	SELECT  e.RowID,c.wLocation as wCompLocation ,c.wLocationGrp as wCompLocationGrp,e.wCompNo, e.wCageCodeIn, e.wTranNo, e.wDate, e.wCurDateTime, e.wShift, e.wAgentCodeIn, e.wCardCodeIn, e.wCustName, e.wShopName, 
@@ -44,7 +50,7 @@ BEGIN
 			THEN em2.wCName ELSE '' END) + (CASE WHEN isnull(em2.wCName, '') <> '' AND isnull(em3.wCName, '') <> '' THEN ' - ' ELSE '' END) 
 			+ (CASE WHEN em3.wCName IS NOT NULL THEN em3.wCName ELSE '' END) AS wExpDesc, sp.wYear + sp.wMonth AS wYearMth, 0 AS wUpdExpItem, 
             a.wAgentCode_Display, e.wFxRateHKD, e.wFxRateRMB, CONVERT(DATE,e.wVoucherDt) AS wFmVoucherDate,CONVERT(DATE,e.wVoucherDt) AS wToVoucherDate,
-		  e.wExpCategory, e.wGuid, e.wIsDeposit, e.wIsDepositDone, e.wProductCategory, e.wProductDetail, e.wBookingRid, e.wBookingActionRid, e.wIsDepositExposed, e.wBookingStatus
+		  e.wExpCategory, e.wGuid, e.wIsDeposit, e.wIsDepositDone, e.wProductCategory, e.wProductDetail, e.wBookingRid, e.wBookingActionRid, e.wIsDepositExposed, e.wBookingStatus, e.wAgentCodeIn_Auth
 	FROM   cteAllExpTran AS e LEFT OUTER JOIN
             dbo.mCompany AS c ON c.wCompNo = e.wCompNo LEFT OUTER JOIN
 			dbo.mCage AS cg ON cg.wCageCodeIn = e.wCageCodeIn LEFT OUTER JOIN

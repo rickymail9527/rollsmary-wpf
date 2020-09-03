@@ -139,9 +139,9 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetCreditApplicationCreatedRt>>().To<SetCreditApplicationCreatedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationRt>>().To<SetCreditApplicationRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationExaminedRt>>().To<SetCreditApplicationExaminedRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<SetCreditApplicationCancelledRt>>().To<SetCreditApplicationCancelledRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationResubmittedRt>>().To<SetCreditApplicationResubmittedRtValidator>().InRequestScope();
-            kernel.Bind<IValidator<GetCreditApplicationPreloadDataRt>>().To<GetCreditApplicationPreloadDataRtValidator>().InRequestScope();
-            kernel.Bind<IValidator<GetAgentLatestCreditApplicationRt>>().To<GetAgentLatestCreditApplicationRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetCreditApplicationRt>>().To<GetCreditApplicationRtValidator>().InRequestScope();
 
             kernel.Bind<IValidator<SetPenaltyApplicationCreatedRt>>().To<SetPenaltyApplicationCreatedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetPenaltyApplicationRt>>().To<SetPenaltyApplicationRtValidator>().InRequestScope();

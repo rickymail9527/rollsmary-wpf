@@ -5303,7 +5303,7 @@ namespace RollsMary.Core.ViewModel {
                 actionCode = "NOTIFICATION",
                 subRecTypes = selectedSubRecTypes.Select(r => r.ToString()).ToList()
             };
-            CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.ApprovalCefView", ViewModelCode.SUNERP_APPROVAL, new ModelBase() { bData = _filter }, ActionType.NOTIFICATION);
+            CreatePage("RollsMary.Others.dll", "RollsMary.Others.View.ApprovalCefView", ViewModelCode.SUNERP_APPROVAL, new ModelBase() { bData = _filter }, ActionType.NAVIGATE);
         }
 
         private void OnPitCommand() {

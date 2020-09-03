@@ -202,7 +202,7 @@
       <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="AuthName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="IsNextShiftCheckIn" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="PitStaus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="PitStaus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="RollTranStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="OperationType" Type="System.String" DbType="VarChar(400)" CanBeNull="true" />
       <Column Name="OperationTypeDisplay" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />

@@ -1795,6 +1795,12 @@ namespace RollsMary.Store.StoreService {
         private decimal pCashOutField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal pCashOutHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCustCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1828,6 +1834,32 @@ namespace RollsMary.Store.StoreService {
                 if ((this.pCashOutField.Equals(value) != true)) {
                     this.pCashOutField = value;
                     this.RaisePropertyChanged("pCashOut");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal pCashOutHKD {
+            get {
+                return this.pCashOutHKDField;
+            }
+            set {
+                if ((this.pCashOutHKDField.Equals(value) != true)) {
+                    this.pCashOutHKDField = value;
+                    this.RaisePropertyChanged("pCashOutHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
                 }
             }
         }

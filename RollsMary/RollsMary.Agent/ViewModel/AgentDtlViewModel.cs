@@ -114,6 +114,7 @@ namespace RollsMary.Agent.ViewModel {
         private bool _sendSMS = true;
         private string _adminActionCode = "123";
         private bool __isCategoryInActiveWhiteList = false;//OP#33146-->2.加入"不活躍戶口" whitelist功能 (不會變不活躍的list),即是WhiteList不需要check
+        private char _wIsEnableUcTelTab = 'T';
 
         private ObservableCollection<SMSTelModel> __TelData = new ObservableCollection<SMSTelModel>();
         private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
@@ -144,6 +145,9 @@ namespace RollsMary.Agent.ViewModel {
         public override void Preload() {
             base.Preload();
             var param = ((EditAgentMessage)ParamIn);
+
+            IsEnabledCageUpdate = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "AGENTDTL" && q.wActionType == "CAGEUPDATE").Select(s => s.wStatus).FirstOrDefault() == 'A';
+
             PageActionType = ParamIn.bActionType;
             RaisePropertyChanged("VisRemarkHis");
 
@@ -851,9 +855,20 @@ namespace RollsMary.Agent.ViewModel {
 
         private bool _IsEnabledOtherPanel = true;
         public bool IsEnabledOtherPanel {
-            get { return _IsEnabledOtherPanel; }
+            get { return _IsEnabledOtherPanel && IsEnabledCageUpdate; }
             set { Set(() => IsEnabledOtherPanel, ref _IsEnabledOtherPanel, value); }
         }
+
+        private bool _IsEnabledCageUpdate = false;
+        public bool IsEnabledCageUpdate {
+            get { return _IsEnabledCageUpdate; }
+            set {
+                Set(() => IsEnabledCageUpdate, ref _IsEnabledCageUpdate, value);
+                UcTelVM.IsEnabledCageUpdate = IsEnabledCageUpdate;
+                RaisePropertyChanged("IsEnabledOtherPanel");
+            }
+        }
+
         #endregion
 
         //spShowAgentCode
@@ -3147,7 +3162,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnAddSMSTelCommand() {
-            UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "86", wCountryCode = "CHN" });
+            UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "86", wCountryCode = "CHN", SMS_GRP_AGENTUPD = 'A' });
         }
 
         private void OnChangeIVRPwdCommand() {
@@ -3410,6 +3425,7 @@ namespace RollsMary.Agent.ViewModel {
                     wStoreOutOneTimeLimitAmt = Decimal.Zero,
                     wStoreOutPeriodLimitAmt = Decimal.Zero,
                     wSunAppTransferLimit = 1000000,
+                    wIsSunAppTransfer = "Y",
                     wAuRemark = 'N',
                     wIsSpecialCreateAcct = "N",
                     wIsSpecialCreateQualified = "I"
@@ -3566,7 +3582,7 @@ namespace RollsMary.Agent.ViewModel {
 
         private void AgentExtResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             List<string> _AuthList = new List<string> { "wSmallAmount", "wRoll", "wRollSMSUnderAgent", "wBindingSunAppTel", "wIsSupremacy", "wInternalUse",
-                "wLabelCashSecretPlay", "wLabelCreditSecretPlay", "wLabelIsFreeMargin", "wIsExtGrp", "wSunAppTransferLimit"};
+                "wLabelCashSecretPlay", "wLabelCreditSecretPlay", "wLabelIsFreeMargin", "wIsExtGrp", "wSunAppTransferLimit", "wIsSunAppTransfer"};
 
             if (_AuthList.Contains(e.PropertyName))
                 __IsAuthNeeded = true;
@@ -3716,7 +3732,9 @@ namespace RollsMary.Agent.ViewModel {
                     var _DisplayData = UsrSMSTel_ByUser_Display.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode);
                     if (!_DisplayData.Any()) {
                         Console.WriteLine(item.wTel.ToString());
-                        UsrSMSTel_ByUser_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, wCountryCode = item.wCountryCode });
+                        UsrSMSTel_ByUser_Display.Add(new SMSTelModel() {
+                            wTel = item.wTel, wDialCode = item.wDialCode, wCountryCode = item.wCountryCode, RowID = item.RowID
+                        });
                     }
 
 
@@ -3934,6 +3952,7 @@ namespace RollsMary.Agent.ViewModel {
                             wStoreOutPeriodLimitAmt = Decimal.Zero,
                             wAgentTypeRemark = "EMPTY",
                             wSunAppTransferLimit = 1000000,
+                            wIsSunAppTransfer = "Y",
                             wAuRemark = 'N',
                             wIsSpecialCreateAcct = "N",
                             wIsSpecialCreateQualified = "I"
@@ -5277,11 +5296,13 @@ namespace RollsMary.Agent.ViewModel {
                             if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
                                 _contentChangeStr += "<wtxtAuthIdentity> \r\n<wtxtFr> " + "<wtxtAuthIdentity_" + _oldAgent.wAuthIdentity + ">" + " <wtxtChangeTo> " + "<wtxtAuthIdentity_" + _newAgent.wAuthIdentity + ">" + Environment.NewLine;
                             }
+                            string _contentChangeStr_Manage = "";
+                            _contentChangeStr_Manage += Environment.NewLine;
                             if (_oldAgent.wStatus != _newAgent.wStatus) {
                                 string _statusStr = "<wtxtAgentStatus>"; // (__orgAgent.wType == "AGENT") ? "<wtxtAgentStatus>" : "<wtxtAuthoriserStatus>";
                                 _fromValue = _agentStatusLst.Where(q => q.Key == _oldAgent.wStatus.ToString()).Any() ? _agentStatusLst.Where(q => q.Key == _oldAgent.wStatus.ToString()).FirstOrDefault().Title : "";
                                 _toValue = _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).Any() ? _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).FirstOrDefault().Title : "";
-                                _contentChangeStr += _statusStr + " \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
+                                _contentChangeStr_Manage += _statusStr + " \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
                             }
 
                             if (_newAgent.wType == "AUTH") {
@@ -5415,6 +5436,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _contentChangeStr = _contentChangeStr.Substring(0, _contentChangeStr.Length - 2);
                             }
                             if (!string.IsNullOrEmpty(_contentChangeStr) && IsSendSMS == true) {
+                                _contentChangeStr += _contentChangeStr_Manage;
                                 List<object> _smsResultList = new List<object>();
                                 if (smsModelList == null)
                                     smsModelList = new List<Share.Models.SMS.SetSMSModel>();
@@ -5439,6 +5461,37 @@ namespace RollsMary.Agent.ViewModel {
 
                                 _smsModel.pOrgSMSTel = new List<string>();
                                 _smsModel.pOrgSMSTel = OrgUsrSMSTel_ByUser.Where(m => m.wSMSGrp == "SMS_GRP_ACCOUNT").Select(s => "+" + s.wDialCode + "-" + s.wTel).ToList();
+
+                                smsModelList.Add(_smsModel);
+                            }
+                            if (!string.IsNullOrEmpty(_contentChangeStr_Manage)) {
+                                _contentChangeStr_Manage = _contentChangeStr_Manage.Substring(0, _contentChangeStr_Manage.Length - 2);
+                            }
+                            if (!string.IsNullOrEmpty(_contentChangeStr_Manage) && IsSendSMS == true) {
+                                List<object> _smsResultList = new List<object>();
+                                if (smsModelList == null)
+                                    smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                                _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                                _smsModel.SMSType = SMSTemplateType.SMS_AGENTUPD_MANAGE;
+                                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                                _smsModel.ActionType = 'I';
+
+                                Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
+                                _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;
+                                _smsTmp.wAgentCName = AgentDtlResult.wCName;
+                                _smsTmp.wAgentEName = AgentDtlResult.wEName;
+                                _smsTmp.wType = AgentDtlResult.wType;
+                                _smsTmp.wChangedContent = _contentChangeStr_Manage;
+                                _smsTmp.wCageCName = LoginInfo.wCageCName;
+                                _smsTmp.wCageEName = LoginInfo.wCageEName;
+                                _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
+                                _smsModel.pAgnetUpdateModel = _smsTmp;
+                                _smsModel.pUpdBy = !__isNew ? (AgentDtlLogModel.pUpdBy ?? 0) : base.UpdateUserRid ?? 0;
+
+                                //_smsModel.pOrgSMSTel = new List<string>();
+                                //_smsModel.pOrgSMSTel = OrgUsrSMSTel_ByUser.Where(m => m.wSMSGrp == "SMS_GRP_ACCOUNT").Select(s => "+" + s.wDialCode + "-" + s.wTel).ToList();
 
                                 smsModelList.Add(_smsModel);
                             }
@@ -5928,6 +5981,7 @@ namespace RollsMary.Agent.ViewModel {
                 string _newProvince = string.Empty;
                 string _newCity = string.Empty;
                 string _newCounty = string.Empty;
+                List<string> _ignoreProp = new List<string> { "wIsEnable" };
 
                 string _selectedAreas = string.Join(",", selectedAreas.Select(s => s.wCode));
                 _selectedAreas += (!string.IsNullOrEmpty(OverseasTimesOthers)) ? ((!string.IsNullOrEmpty(_selectedAreas) ? "," : "") + "OTHERS|" + OverseasTimesOthers + "|") : "";
@@ -5963,7 +6017,7 @@ namespace RollsMary.Agent.ViewModel {
                 Cal_UsrSMSTel_ByAgentCodeIn();
                 Fill_SMSTel();
                 List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangedList = UsrSMSTel_ByUser.GetChange().ToList();
-                List<GetUsrSMSGroupSetResult> _usrSMSGroupChangedList = UsrSMSGroupSet.GetChange().ToList();
+                List<GetUsrSMSGroupSetResult> _usrSMSGroupChangedList = UsrSMSGroupSet.GetChangeOnIgnore(_ignoreProp).ToList();
 
                 if (UcTelInputVM != null && UcTelInputVM.InputDataList != null) {
                     //_usrSMSTelChangedList.AddRange(UsrSMSTel_ByAgentCodeIn.GetChange().Where(w => w.RecordState != "N").Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
@@ -6427,6 +6481,22 @@ namespace RollsMary.Agent.ViewModel {
             RaisePropertyChanged("AdminAction");
             if (AdminAction == "#" + _adminActionCode + "#") {
                 IsSendSMS = !IsSendSMS;
+                _wIsEnableUcTelTab = 'A';
+                foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSCRMData) {
+                    _rec.wIsEnable = 'A';
+                }
+
+                foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSEXPData) {
+                    _rec.wIsEnable = 'A';
+                }
+
+                foreach (GetUsrSMSGroupSetResult _rec in UcTelVM.SMSData) {
+                    _rec.wIsEnable = 'A';
+                }
+
+                foreach (GetUsrSMSGroupSetResult _rec in UcTelVM.AppData) {
+                    _rec.wIsEnable = 'A';
+                }
             }
         }
 
@@ -6703,7 +6773,7 @@ namespace RollsMary.Agent.ViewModel {
                                                               "wStoreLock","wStoreNoInt","wNoIVR","wStoreNegative","wInternalUse","wIsActivatePoker","wIsInsurePoker","wIsPokerMNotic","wExcludePokerComm","wIsSupremacy",
                                                               "wStoreOutPeriodLimit","wStoreOutOneTimeLimit","wAu_Comm","wAu_Store","wAu_Store","wAu_IOU","wAuOther","wAu_ALL_Exp_Auth","wAu_Room","wAu_Free_Car",
                                                               "wAu_Charged_Car","wAu_Place_Expense_Cate_F","wAu_Signthe_Bill","wAu_Boat","wAu_Show_Ticket","wAu_Ticket","wAu_Flight","Au_Private_Plane_Booking",
-                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark","wFreeHandlingFee"
+                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark","wFreeHandlingFee","wIsSunAppTransfer"
             };
             List<string> _dateTypeList = new List<string>() { "wCreateDate", "wShareJoinDate", "wBirthDate", "wTerminateDate", "wPassptExpiry", "wExpireDatetime" };
             bool _isCheckBoxType = false;

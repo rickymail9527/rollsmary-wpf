@@ -5514,5 +5514,56 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetSunPosExpTranListResult> GetSunPosExpTranList(GetSunPosExpTranListRt pRt, ref string pMsg) {
+            List<GetSunPosExpTranListResult> _rtnList = new List<GetSunPosExpTranListResult>();
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetSunPosExpTranList(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSunPosExpTranList", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
+        public List<GetSunPosExpTranSummaryByAgentCageResult> GetSunPosExpTranSummaryByAgentCage(GetSunPosExpTranSummaryByAgentCageRt pRt, ref string pMsg) {
+            List<GetSunPosExpTranSummaryByAgentCageResult> _rtnList = new List<GetSunPosExpTranSummaryByAgentCageResult>();
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetSunPosExpTranSummaryByAgentCage(pRt.pAgentCodeIn, pRt.pAgentCodeIn_Auth, pRt.pExpType,pRt.pYearMth, pRt.pLineGrp).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSunPosExpTranSummaryByAgentCage", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
+        public List<GetSunPosExpTranDtlResult> GetSunPosExpTranDtl(GetSunPosExpTranDtlRt pRt, ref string pMsg) {
+            List<GetSunPosExpTranDtlResult> _rtnList = new List<GetSunPosExpTranDtlResult>();
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetSunPosExpTranDtl(pRt.pAgentCodeIn, pRt.pAgentCodeIn_Auth, pRt.pExpType, pRt.pYearMth, pRt.pLineGrp,pRt.pCompNo,pRt.pCurrCode,pRt.bPageNum,pRt.bPageSize).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSunPosExpTranDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
     }
 }

@@ -1,6 +1,6 @@
-﻿using RollsMary.Share.Helper.Converters;
+﻿using System;
+using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Resources;
-using System;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -13,7 +13,17 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCode_Old { get; set; }
 
-        public string wAgentCName { get; set; }
+
+
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
 
         public string wUpdBy { get; set; }
 

@@ -14,25 +14,95 @@
 
         public string wAgentCode_Display { get; set; }
 
-        public string wAgentCName { get; set; }
 
-        public string wAgentNickName { get; set; }
 
-        public string wMDBOSS_CName { get; set; }
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
 
-        public string wMDBOSS_NickName { get; set; }
+
+        private string __wAgentNickName;
+        public string wAgentNickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentNickName);
+            }
+            set {
+                __wAgentNickName = value;
+            }
+        }
+
+        private string __wMDBOSS_CName;
+        public string wMDBOSS_CName {
+            get {
+                return Utils.GetSMSMaskClientName(__wMDBOSS_CName);
+            }
+            set {
+                __wMDBOSS_CName = value;
+            }
+        }
+
+        private string __wMDBOSS_NickName;
+        public string wMDBOSS_NickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wMDBOSS_NickName);
+            }
+            set {
+                __wMDBOSS_NickName = value;
+            }
+        }
 
         public string wLvlAgentCodeIn { get; set; }
 
         public string wLvlAgentCode_Display { get; set; }
 
-        public string wLvlAgentCName { get; set; }
 
-        public string wLvlAgentNickName { get; set; }
 
-        public string wLvlMDBOSS_CName { get; set; }
+        private string __wLvlAgentCName;
+        public string wLvlAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wLvlAgentCName);
+            }
+            set {
+                __wLvlAgentCName = value;
+            }
+        }
 
-        public string wLvlMDBOSS_NickName { get; set; }
+
+        private string __wLvlAgentNickName;
+        public string wLvlAgentNickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wLvlAgentNickName);
+            }
+            set {
+                __wLvlAgentNickName = value;
+            }
+        }
+
+
+        private string __wLvlMDBOSS_CName;
+        public string wLvlMDBOSS_CName {
+            get {
+                return Utils.GetSMSMaskClientName(__wLvlMDBOSS_CName);
+            }
+            set {
+                __wLvlMDBOSS_CName = value;
+            }
+        }
+        private string __wLvlMDBOSS_NickName;
+        public string wLvlMDBOSS_NickName {
+            get {
+                return Utils.GetSMSMaskClientName(__wLvlMDBOSS_NickName);
+            }
+            set {
+                __wLvlMDBOSS_NickName = value;
+            }
+        }
 
         public string wAgentFollowStr { get; set; }
     }

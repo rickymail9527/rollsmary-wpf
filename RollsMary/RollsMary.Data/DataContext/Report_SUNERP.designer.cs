@@ -107,7 +107,7 @@ public partial class GetRptPitFollowerResult
 		
 		private System.Nullable<char> _IsNextShiftCheckIn;
 		
-		private System.Nullable<char> _PitStaus;
+		private string _PitStaus;
 		
 		private System.Nullable<char> _RollTranStatus;
 		
@@ -279,8 +279,9 @@ public partial class GetRptPitFollowerResult
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitStaus", DbType="Char(1)")]
-		public System.Nullable<char> PitStaus
+        		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitStaus", DbType="VarChar(1)")]
+		public string PitStaus
 		{
 			get
 			{
@@ -294,7 +295,7 @@ public partial class GetRptPitFollowerResult
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollTranStatus", DbType="Char(1)")]
 		public System.Nullable<char> RollTranStatus
 		{

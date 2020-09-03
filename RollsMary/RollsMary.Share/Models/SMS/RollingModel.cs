@@ -1,6 +1,6 @@
-﻿using RollsMary.Share.Global;
+﻿using System;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using System;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -27,7 +27,16 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wChipCode { get; set; }
 
-        public string wCName { get; set; }
+
+        private string __wCName;
+        public string wCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCName);
+            }
+            set {
+                __wCName = value;
+            }
+        }
 
         public int wCompNo { get; set; }
 
@@ -135,11 +144,9 @@ namespace RollsMary.Share.Models.SMS {
                 string _rtn = string.Empty;
                 if (string.IsNullOrEmpty(_rtn)) {
                     _rtn = "Red";
-                }
-                else if (_rtn == "O") {
+                } else if (_rtn == "O") {
                     _rtn = "";
-                }
-                else if (_rtn == "C") {
+                } else if (_rtn == "C") {
                 }
                 return _rtn;
             }
@@ -182,8 +189,7 @@ namespace RollsMary.Share.Models.SMS {
             get {
                 if (wIsOperateTran == "Y" && !string.IsNullOrEmpty(wOpStatusOperate)) {
                     return "Y";
-                }
-                else return "N";
+                } else return "N";
             }
         }
 
@@ -205,8 +211,7 @@ namespace RollsMary.Share.Models.SMS {
                 } // 結算
                 else if (wOpStatusOperate == "11") {
                     return "5";
-                }
-                else { // 停止
+                } else { // 停止
                     return "2";
                 }
             }
@@ -235,5 +240,5 @@ namespace RollsMary.Share.Models.SMS {
                     return false;
             }
         }
-	}
+    }
 }

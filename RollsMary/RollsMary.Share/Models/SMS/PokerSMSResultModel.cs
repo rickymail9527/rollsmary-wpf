@@ -5,13 +5,35 @@ namespace RollsMary.Share.Models.SMS {
     public class PokerSMSResultModel {
         public long RowID { get; set; }
 
-        public string AgentCName { get; set; }
+
+
+
+        private string __AgentCName;
+        public string AgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__AgentCName);
+            }
+            set {
+                __AgentCName = value;
+            }
+        }
 
         public string AgentCode { get; set; }
 
         public string AgentCodeIn { get; set; }
 
-        public string AgentEName { get; set; }
+
+
+        private string __AgentEName;
+        public string AgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__AgentEName);
+            }
+            set {
+                __AgentEName = value;
+            }
+        }
+
 
         public string TelNo { get; set; }
 

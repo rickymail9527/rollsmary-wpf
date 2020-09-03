@@ -190,6 +190,8 @@
     <Compile Include="ViewModel\MDAgentInfoViewModel.cs" />
     <Compile Include="ViewModel\MDAgentTypeApproveViewModel.cs" />
     <Compile Include="ViewModel\MDPeriodFollowViewModel.cs" />
+    <Compile Include="ViewModel\MemAgentFollowMovementDtlViewModel.cs" />
+    <Compile Include="ViewModel\MemAgentFollowMovementViewModel.cs" />
     <Compile Include="ViewModel\PreferenceChangeLogViewModel.cs" />
     <Compile Include="ViewModel\PreferenceProfileViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
@@ -230,6 +232,12 @@
     </Compile>
     <Compile Include="View\MDAgentInfoView.xaml.cs">
       <DependentUpon>MDAgentInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MemAgentFollowMovementDtlView.xaml.cs">
+      <DependentUpon>MemAgentFollowMovementDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MemAgentFollowMovementView.xaml.cs">
+      <DependentUpon>MemAgentFollowMovementView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PreferenceChangeLogView.xaml.cs">
       <DependentUpon>PreferenceChangeLogView.xaml</DependentUpon>
@@ -464,13 +472,13 @@
     <None Include="Service References\MarketingService\MarketingService13.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarketingService\MarketingService131.xsd">
+    <None Include="Service References\MarketingService\MarketingService14.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarketingService\MarketingService132.xsd">
+    <None Include="Service References\MarketingService\MarketingService15.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarketingService\MarketingService133.xsd">
+    <None Include="Service References\MarketingService\MarketingService16.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
@@ -495,30 +503,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService93.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService94.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService95.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService96.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService97.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService98.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GenAccessTokenRp.datasource">
@@ -752,6 +736,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentSpecialIdentityDataAnalysisRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMemAgentFollowMovementDtl_ImportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetReturnMCommSetUsrRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -891,6 +878,14 @@
     <Page Include="View\MDAgentInfoView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MemAgentFollowMovementDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MemAgentFollowMovementView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\PreferenceChangeLogView.xaml">
       <SubType>Designer</SubType>

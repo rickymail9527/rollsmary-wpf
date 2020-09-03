@@ -262,7 +262,7 @@ namespace RollsMary.Marker.ViewModel {
 
                 RaisePropertyChanged("Vis_IOU");
                 RaisePropertyChanged("Vis_SPIOU");
-                RaisePropertyChanged("Vis_AgentRolling");                
+                RaisePropertyChanged("Vis_AgentRolling");
                 //OP#38950 綜合借貸 顯示個人借貸利息到期日
                 RaisePropertyChanged("Vis_PenaltyCHExpiryDate");
             }
@@ -505,7 +505,7 @@ namespace RollsMary.Marker.ViewModel {
         public UcAgentViewModel UcAgentVM {
             get {
                 if (__UcAgentVM == null) {
-                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed };
+                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed, IncludeTerminate = "I" };
                     __UcAgentVM.PropertyChanged += _UcAgentVM_PropertyChanged;
                 }
                 return __UcAgentVM;
@@ -1020,6 +1020,9 @@ namespace RollsMary.Marker.ViewModel {
         private string __wHoldYearMth = "";
         public string wHoldYearMth { get { return __wHoldYearMth; } set { Set(() => wHoldYearMth, ref __wHoldYearMth, value); } }
 
+        private Option __wHoldYearMthItem = new Option() { };
+        public Option wHoldYearMthItem { get { return __wHoldYearMthItem; } set { Set(() => wHoldYearMthItem, ref __wHoldYearMthItem, value); } }
+
         private List<Option> __wHoldYearMthopt;
         public List<Option> wHoldYearMthopt { get { return __wHoldYearMthopt; } set { Set(() => wHoldYearMthopt, ref __wHoldYearMthopt, value); } }
 
@@ -1190,7 +1193,14 @@ namespace RollsMary.Marker.ViewModel {
                 if (string.IsNullOrEmpty(UcAmountVM.wCurrCode)) {
                     return 0;
                 } else {
-                    return wMaxPenaltyAmount * SysInfo.CurrencyList.Where(q => q.wCurrCode == UcAmountVM.wCurrCode).FirstOrDefault().wFxRate ?? 1;
+
+                    if (UcAmountVM.IsMonthRate == true) {
+                        return wMaxPenaltyAmount * (UcAmountVM.wSourceFxRate * (1 / SysInfo.CurrencyList_All.Where(q => q.wToCurrCode == UcAmountVM.wSourceCurrCode && q.wCurrCode == "HKD").FirstOrDefault().wFxRate ?? 1));
+                    } else {
+                        return wMaxPenaltyAmount * (1 / SysInfo.CurrencyList_All.Where(q => q.wToCurrCode == UcAmountVM.wCurrCode && q.wCurrCode == "HKD").FirstOrDefault().wFxRate ?? 1);
+                    }
+
+                   
                 }
             }
             set { }
@@ -1876,7 +1886,12 @@ namespace RollsMary.Marker.ViewModel {
                         }
                         wRemainFreezeAmount = IOUTranResult.wRemainFreezeAmount ?? 0;
 
-                        wHoldYearMth = IOUTranResult.wHoldYearMth;
+
+                        if (wHoldYearMthopt.Where(q => q.Key == IOUTranResult.wHoldYearMth).Count() == 0) {
+                            wHoldYearMthopt.Add(new Option() { Key = IOUTranResult.wHoldYearMth, Title = IOUTranResult.wHoldYearMth });
+                        }
+                        wHoldYearMthItem = wHoldYearMthopt.Where(q => q.Key == IOUTranResult.wHoldYearMth).FirstOrDefault();
+                        //wHoldYearMth = IOUTranResult.wHoldYearMth;
 
                         LoadIOUTran_ByGuid(IOUTranResult.wGuid);
                     } else {
@@ -2796,15 +2811,14 @@ namespace RollsMary.Marker.ViewModel {
             string _yearmth;
             wHoldYearMthopt = new List<Option>() { };
 
-            if (new int[] { 1,2,3,4 }.Contains(((DateTime)LoginInfo.wInputDate).Day)) {
+            if (new int[] { 1, 2, 3, 4 }.Contains(((DateTime)LoginInfo.wInputDate).Day)) {
 
                 _yearmth = new DateTime(int.Parse(__wYear), int.Parse(__wMonth), 1).AddMonths(-1).ToString("yyyyMM");
-                wHoldYearMthopt.Add(new Option() { Key = _yearmth , Title = _yearmth});
+                wHoldYearMthopt.Add(new Option() { Key = _yearmth, Title = _yearmth });
             }
 
             _yearmth = __wYear + __wMonth;
             wHoldYearMthopt.Add(new Option() { Key = _yearmth, Title = _yearmth });
-
 
         }
 
@@ -4746,7 +4760,7 @@ namespace RollsMary.Marker.ViewModel {
 
         //2019-08-19 客人名稱名稱中客人黑名單時需要彈出提示並顯示
         private async void LoadBlackListInfoByMatchKey(int pCompNo, BlackListCheckModel[] pChecklist, bool isAddNew) {
-            var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
+            var _rp = await __repository.GetBlackListInfoByMatchKeyV2(new MarkerService.GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
             if (_rp.msg == "OK") {
                 //記錄有提示的黑名單
                 List<BlackListItem> _BlackListItem = new List<BlackListItem>();

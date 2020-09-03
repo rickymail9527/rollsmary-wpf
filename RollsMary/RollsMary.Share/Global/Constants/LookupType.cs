@@ -11,6 +11,7 @@
         public const string DOC_TYPE_AGENTMD = "MD_AGENT_DOC_TYPE";
         public const string DOC_TYPE_AGENTMDCOMP = "DOC_TYPE_AGENTMDCOMP";
         public const string MDCOMP = "MDCOMP";
+        public const string CREDIT_APP_CREDIT_TYPE = "CREDIT_APP_CREDIT_TYPE";
         public const string LOYALITYRATING_SHARE = "MD_AGENT_LOYALTY_RATING_SHARE";
         public const string LOYALITYRATING_AGENT = "MD_AGENT_LOYALTY_RATING_AGENT";
         public const string LOYALITYRATING_ALL = "MD_AGENT_LOYALTY_RATING_ALL";

@@ -6,6 +6,7 @@ CREATE PROCEDURE [spq].[GetOperateTranTripLst](
 	/*
 	版面:運營管理記錄-搜索關聯營運單號
 	OP#38809, 營運記錄 - 加入關聯單號
+	2020-07-07_18:49:12 客人可以不一樣， 但貨幣要一樣(需求 From Terry)
 
 	exec [spq].[GetOperateTranTripLst] 'YTA100350','YTA100349',null, null,''
 	exec [spq].[GetOperateTranTripLst] 'YTA100350','',null, null,''
@@ -78,13 +79,13 @@ BEGIN
 		END
 
 		IF NOT EXISTS(SELECT 1 FROM #sCurOperateTran ot 
-					  WHERE ot.wCustomerRID = @sCustomerRID AND ot.wCustCurrCode = @sCustCurrCode
+					  WHERE  ot.wCustCurrCode = @sCustCurrCode --ot.wCustomerRID = @sCustomerRID AND
 		) BEGIN
-			SET @pErrMsg = N'不能關聯，該單客人或貨幣不同';
+			SET @pErrMsg = N'不能關聯，該單貨幣不同';
 			RETURN;
 		END
 
-		--在場 或  已離場/已結算的YTA單不超過5天才能關聯(同一個客人貨幣)
+		--在場 或  已離場/已結算的YTA單不超過5天才能關聯(同一個貨幣)
 		IF NOT EXISTS(SELECT 1 FROM #sCurOperateTran ot 
 					  WHERE ((ot.wStatusOperate = '2' AND ot.wStatusPlace = '2') 
 							   OR ot.wStatusOperate IN ('3','5','7') 

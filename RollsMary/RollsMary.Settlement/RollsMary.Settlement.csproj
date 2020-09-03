@@ -573,6 +573,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentByCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentByCodeWithStatusRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentCommByDrinkGrpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -825,6 +828,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSpecialIOUTran_ByRefNoTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetWynnPointByAgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -895,16 +901,7 @@
     <None Include="Service References\SettlementService\SettlementService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SettlementService\SettlementService111.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService112.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService113.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService114.xsd">
+    <None Include="Service References\SettlementService\SettlementService115.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService2.xsd">

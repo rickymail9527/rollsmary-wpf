@@ -1,5 +1,7 @@
-﻿using System.Web.Script.Serialization;
+﻿using System;
+using System.Web.Script.Serialization;
 using Newtonsoft.Json;
+using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -89,6 +91,16 @@ namespace RollsMary.Others.Helper {
 
         public void CallCredit(string agentCodeIn, string currCode, string refRID, string subRecType, dynamic mainType, string actionCode) {
             __callbackVM.CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", ViewModelCode.CREDITDTL, new ModelBase() { bAgentCodeIn = agentCodeIn, bFunctionCd = ViewModelCode.SUNERP_APPROVAL, bCurrCode = currCode, bRefNo = refRID, bMsg = subRecType, bType = actionCode, bCreditMainType = mainType }, ActionType.EDIT);
+        }
+
+        public void CallCreditRollBack(string agentCodeIn, string currCode, string refRID, string creditType, string actionType) {
+            __callbackVM.CreatePage("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", ViewModelCode.CREDITDTL, new ModelBase() { bAgentCodeIn = agentCodeIn, bFunctionCd = ViewModelCode.SUNERP_APPROVAL, bCurrCode = currCode, bRefNo = refRID, bMsg = creditType, bType = actionType }, ActionType.EDIT);
+        }
+
+        public void CallSettleItem(string agentAppRID, string actionCode) {
+            var convertRID = Convert.ToInt64(agentAppRID);
+            SettleItemSetFilterModel specCommRID = new SettleItemSetFilterModel { SpecificCommissionApplicationRID = convertRID };
+            __callbackVM.CreatePopup("RollsMary.Settlement.dll", "RollsMary.Settlement.View.SettleItemSetLstView", "SettleItemSetLstView", new ModelBase() { bFunctionCd = ViewModelCode.SUNERP_APPROVAL, bData = specCommRID, bType = actionCode }, true, ActionType.INSERT, true, true);
         }
     }
 }

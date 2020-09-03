@@ -58,6 +58,22 @@ BEGIN
 	--return;
 
 
+	DECLARE @tmpCurrRate TABLE
+	(
+		wCurrCode VARCHAR(3),
+		wCName NVARCHAR(30),
+		wEName VARCHAR(30),
+		wFxRate DECIMAL(18,6),
+		wFxRateDivide DECIMAL(18,6),
+		wFxRate_Mth DECIMAL(18,6),
+		wFxRateDivide_Mth DECIMAL(18,6),
+		wToCurrCode VARCHAR(3),
+		wCurrCodeAvailable CHAR(1)
+	)
+	
+	INSERT INTO @tmpCurrRate        
+	SELECT * FROM [dbo].[fnGetCurrList_All]('', '', '', '')
+
 	-- SHR_MODE ----------------------------------------------------------------
 	Declare @sDefaultMainCompNo int, @sLocationGrp varchar(15), @sDefaultMainCageCodeIn varchar(14)
 	Declare @sYearMth varchar(6)
@@ -122,14 +138,14 @@ BEGIN
 		  FROM arch.vwIOUPenalty AS vip
      ), 
 	cteAllIOUTran AS (
-		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn FROM dbo.eIOUTran AS eit
+		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM dbo.eIOUTran AS eit
 		  UNION ALL
-		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn FROM arch.vwIOUTran AS vit
+		  SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM arch.vwIOUTran AS vit
 	),
 	cteAllSpecialIOUTran AS (
-		SELECT RowID, wRefNo, wCompNo, wCageCodeIn FROM dbo.eSpecialIOUTran AS esit
+		SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM dbo.eSpecialIOUTran AS esit
 		UNION ALL
-		SELECT RowID, wRefNo, wCompNo, wCageCodeIn FROM arch.vwSpecialIOUTran AS vsit
+		SELECT RowID, wRefNo, wCompNo, wCageCodeIn, wCurrCode, wSourceCurrCode, wRateType, wSourceFxRate, wTranType FROM arch.vwSpecialIOUTran AS vsit
 	),
      cteVw
 	AS (
@@ -165,14 +181,24 @@ BEGIN
 					END, 
 			ip.wCurrCode,
 			wOutstandAmt = sum((isnull(ip.wOutstandAmt,0))),
-			wOutstandAmtHKD = sum((CASE WHEN c.wLocation=@pLocation And ip.wMType = 'IOU' THEN isnull(ip.wOutstandAmt,0) ELSE isnull(ip.wOutstandAmtHKD,0) END)),
+			--wOutstandAmtHKD = sum((CASE WHEN c.wLocation=@pLocation And ip.wMType = 'IOU' THEN isnull(ip.wOutstandAmt,0) ELSE isnull(ip.wOutstandAmtHKD,0) END)),
+			wOutstandAmtHKD = sum(isnull(ip.wOutstandAmt,0) * CASE WHEN ISNULL(i.wRateType,'D') = 'D' THEN (1 / curr.wFxRate) ELSE (i.wSourceFxRate * (1 / currSrc.wFxRate)) END),
 			ip.wMType
 		FROM cteVw ip
 			inner join #sTmpLevelList v on v.wAgentCodeIn=ip.wAgentCodeIn
-			Left Join cteAllIOUTran i on i.RowID = ip.wIOURid
+			Left Join cteAllIOUTran i 				
+				ON RIGHT(i.wTranType, 1) = 'O'
+				AND i.wRefNo = ip.wRefNo
 			LEFT JOIN cteAllSpecialIOUTran siou ON siou.RowID = ip.wIOURid
 			Left Join dbo.mCompany c on c.wCompNo = ISNULL(i.wCompNo, siou.wCompNo)
 			Left JOin dbo.mCage cg on cg.wCageCodeIn = ISNULL(i.wCageCodeIn, siou.wCageCodeIn)
+			LEFT JOIN @tmpCurrRate curr
+				ON curr.wCurrCode = IIF (@pCurrCode = '','HKD',@pCurrCode)
+				AND curr.wToCurrCode = i.wCurrCode
+			LEFT JOIN @tmpCurrRate currSrc
+				ON currSrc.wCurrCode = IIF (@pCurrCode = '','HKD',@pCurrCode)
+			AND currSrc.wToCurrCode = i.wSourceCurrCode
+
 		WHERE ip.wActionType = '' and ip.wDisable_Current != 1 And ip.wDisable_Permanent != 1
 			And (@pOutStandOnly = 'N' Or (@pOutStandOnly = 'Y' And ip.wStatus = 'O'))
 			--And ip.wAgentCodeIn = @pAgentCodeIn
@@ -205,4 +231,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sTmpLevelList') IS NOT NULL
 		DROP TABLE #sTmpLevelList
 END
+
+
+
 GO

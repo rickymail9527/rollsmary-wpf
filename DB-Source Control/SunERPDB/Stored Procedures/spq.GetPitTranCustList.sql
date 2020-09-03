@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetPitTranCustList]
-	--EXEC [spq].[GetPitTranCustList] '','','','1000010180'
+	--EXEC [spq].[GetPitTranCustList] 0,'','','1000010180'
 	@pCompNo			INT,
 	@pCageCodeIn		VARCHAR(14),
 	@pCustType			NVARCHAR(10) = '',
@@ -23,15 +23,14 @@ BEGIN
 		NickName		NVARCHAR(40),
 		NameDisplay		NVARCHAR(100),
 		CustRemark		NVARCHAR(500),
-		IDType			VARCHAR(10), -- added on 07/02/2020
-		IDNo			VARCHAR(30),
 		MemberClubNo	VARCHAR(50),
 		Lang			VARCHAR(10),
 		LangCName		NVARCHAR(20),
 		CustType		VARCHAR(20),
 		HaveIVR			CHAR(1),
 		BirthDate		DATE,
-		Photo			VARBINARY(MAX) -- null
+		Photo			VARBINARY(MAX), -- null
+		CustomerIDJson	NVARCHAR(MAX)
 	)
 
 	SELECT * FROM @sResult
@@ -53,15 +52,14 @@ BEGIN
 		NickName		NVARCHAR(40),
 		NameDisplay		NVARCHAR(100),
 		CustRemark		NVARCHAR(500), -- added on 14/05/2019
-		IDType			VARCHAR(10), -- added on 07/02/2020
-		IDNo			VARCHAR(30),
 		MemberClubNo	VARCHAR(50),
 		Lang			VARCHAR(10),
 		LangCName		NVARCHAR(20),
 		CustType		VARCHAR(20),
 		HaveIVR			CHAR(1),
 		BirthDate		DATE,
-		Photo			VARBINARY(MAX)
+		Photo			VARBINARY(MAX),
+		CustomerIDJson	NVARCHAR(MAX)
 	)
 
 	IF (@pCustType <> 'CUST') BEGIN
@@ -73,15 +71,14 @@ BEGIN
 		    NickName,
 		    NameDisplay,
 			CustRemark, -- added on 14/05/2019
-		    IDType, -- added on 07/02/2020
-			IDNo,
 			MemberClubNo,
 		    Lang,
 		    LangCName,
 			CustType,
 			HaveIVR,
 			BirthDate,
-			Photo
+			Photo,
+			CustomerIDJson
 		)
 		SELECT 
 			ma.RowID,
@@ -90,15 +87,14 @@ BEGIN
 			ma.wNickName AS NickName,
 			ma.wCName + CASE WHEN ma.wNickName <> '' THEN ' (' + ma.wNickName + ')' ELSE ''END,
 			'' AS CustRemark, -- NO CustRemark for Agents
-			'' AS IDType, -- added on 07/02/2020
-			'' AS IDNo,
 			'' AS MemberClubNo,
 			ISNULL(ma.wLang1, '') AS Lang,
 			ISNULL(mal.wCName, '') AS LangCName,
 			ma.wAuthIdentity,
 			CASE WHEN ISNULL(ma.wIVRPwd, '') = '' THEN 'N' ELSE 'Y' END,
 			NULL,
-			ed.wFileData
+			ed.wFileData,
+			'' AS CustomerIDJson
 		FROM RollsMary.dbo.mAgent ma
 		LEFT JOIN RollsMary.dbo.mAgentLang mal
 			ON mal.wLangCode = ma.wLang1
@@ -129,15 +125,14 @@ BEGIN
 		    NickName,
 		    NameDisplay,
 			CustRemark,
-			IDType,-- added on 07/02/2020
-		    IDNo,
 			MemberClubNo,
 		    Lang,
 		    LangCName,
 			CustType,
 			HaveIVR,
 			BirthDate,
-			Photo
+			Photo,
+			CustomerIDJson
 		)
 		SELECT 
 			c.RowID,
@@ -146,15 +141,14 @@ BEGIN
 			c.NickName,
 			c.CustName + CASE WHEN c.NickName <> '' THEN ' (' + c.NickName + ')' ELSE ''END,
 			c.CustRemark,
-			'', -- added on 07/02/2020
-			'',
 			'',
 			c.Lang,
 			ISNULL(mal.wCName, '') AS LangCName,
 			'CUST',
 			'N',
 			c.BirthDate,
-			NULL
+			NULL,
+			'' AS CustomerIDJson
 		FROM dbo.CustomerRelate cr
 		INNER JOIN dbo.Customer c
 			ON cr.CustomerRID = c.RowID
@@ -164,28 +158,34 @@ BEGIN
 			cr.RecStatus = 'A'
 			AND cr.AgentCodeIn = @pAgentCodeIn
 		
-		;WITH cteLastID AS (
-			SELECT 
-				ci.CustomerRID,
-				MAX(ci.CrtTimestamp) AS CrtTimestamp		
-			FROM dbo.CustomerID ci
-			INNER JOIN #sCustList scl
-				ON scl.ReferRID = ci.CustomerRID
+
+
+		
+		;WITH cteCustomer AS (
+			SELECT
+			ci.CustomerRID,
+			CAST((SELECT 
+			ci.iDType, 
+			ci.iDNo 
+			FOR JSON PATH) AS NVARCHAR(MAX)) AS CustomerIDJson
+			FROM #sCustList AS scl
+			INNER JOIN dbo.CustomerID AS ci
+				ON ci.CustomerRID = scl.ReferRID
 			WHERE 
-				ci.RecStatus = 'A'
-			GROUP BY 
-				ci.CustomerRID
+			ci.RecStatus = 'A'
+			AND
+			scl.CustType = 'CUST'
+			GROUP BY ci.CustomerRID, ci.IDType, ci.IDNo
 		)
 		UPDATE scl
 		SET 
-		scl.IDType = ci.IDType, -- added on 07/02/2020
-		scl.IDNo = ci.IDNo
-		FROM dbo.CustomerID ci
-		INNER JOIN cteLastID cli
-			ON cli.CustomerRID = ci.CustomerRID
-			AND cli.CrtTimestamp = ci.CrtTimestamp
-		INNER JOIN #sCustList scl
-			ON scl.ReferRID = ci.CustomerRID
+		scl.CustomerIDJson = cc.CustomerIDJson
+		FROM #sCustList AS scl
+		INNER JOIN cteCustomer cc
+			ON cc.CustomerRID = scl.ReferRID
+			AND scl.CustType = 'CUST'
+			
+	
 		 
 	END
 		
@@ -196,15 +196,14 @@ BEGIN
         scl.NickName,
         scl.NameDisplay,
 		scl.CustRemark, -- added on 14/05/2019
-		scl.IDType, -- added on 07/02/2020
-        scl.IDNo,
         scl.MemberClubNo,
         scl.Lang,
         scl.LangCName,
         scl.CustType,
         scl.HaveIVR,
 		scl.BirthDate,
-        scl.Photo 
+        scl.Photo,
+		ISNULL(scl.CustomerIDJson , N'') AS CustomerIDJson
 	FROM #sCustList scl
 
 	IF OBJECT_ID('tempdb..#sCustList') IS NOT NULL 

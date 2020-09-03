@@ -119,6 +119,8 @@
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\AgentApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationConstants.cs" />
+    <Compile Include="Global\Constants\TeamMember.cs" />
+    <Compile Include="Global\OptionLst\CiscoDeviceLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationMainTypeLst.cs" />
     <Compile Include="Global\Constants\CashTransferRefundStatus.cs" />
@@ -212,6 +214,7 @@
     <Compile Include="Global\OptionLst\CRM\CRMTransferRefundTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\AccTypeDateExtendTypeLst.cs" />
     <Compile Include="Global\OptionLst\ExcelImportStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOUPenaltyReturnTypeLst.cs" />
     <Compile Include="Global\OptionLst\Pit\RequestSourceTypeLst.cs" />
     <Compile Include="Global\OptionLst\RoleStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollingIncludeProgramOptLst.cs" />
@@ -1028,6 +1031,7 @@
     <Compile Include="Models\KPIRoleCommSetImportModel.cs" />
     <Compile Include="Models\KPICommSetImportModel.cs" />
     <Compile Include="Models\mCountryDtlModel.cs" />
+    <Compile Include="Models\MemAgentFollowImportModel.cs" />
     <Compile Include="Models\mPokerCompanyModel.cs" />
     <Compile Include="Models\mRollComboModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
@@ -1187,6 +1191,8 @@
     <Compile Include="Models\SUNERP_EX\GetRptRemittanceTranModel.cs" />
     <Compile Include="Models\SUNERP_EX\GetRemittanceTranExchangeModel.cs" />
     <Compile Include="Models\SUNERP\PokerSyncEventIDModel.cs" />
+    <Compile Include="Models\SUNPOS\SUNPOSErrorCode.cs" />
+    <Compile Include="Models\SUNPOS\SUNPOS_BaseModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
     <Compile Include="Models\TransferModelExtend.cs" />
