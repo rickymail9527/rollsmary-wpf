@@ -84212,7 +84212,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 業務背景.
+        ///   Looks up a localized string similar to 編輯業務背景.
         /// </summary>
         public static string typeSUNPPL_AGENTBUSINESSBG_Core {
             get {
@@ -84221,7 +84221,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 信貸.
+        ///   Looks up a localized string similar to 編輯信貸.
         /// </summary>
         public static string typeSUNPPL_AGENTCREDITCONTROLBG_Core {
             get {
@@ -84230,7 +84230,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 過往博彩經驗歷史.
+        ///   Looks up a localized string similar to 編輯過往博彩經驗歷史.
         /// </summary>
         public static string typeSUNPPL_AGENTGAMBLINGBG_Core {
             get {
@@ -84257,7 +84257,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 附加文件.
+        ///   Looks up a localized string similar to 編輯附加文件.
         /// </summary>
         public static string typeSUNPPL_ATTACHMENT_Core {
             get {
@@ -84572,7 +84572,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 意見.
+        ///   Looks up a localized string similar to 編輯意見.
         /// </summary>
         public static string typeSUNPPL_SUBOPINION_Core {
             get {
