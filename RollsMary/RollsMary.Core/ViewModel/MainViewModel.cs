@@ -179,7 +179,7 @@ namespace RollsMary.Core.ViewModel {
             _CoreSysInfoService.GetRoleList_ByCompNo();
             _CoreSysInfoService.GetTranLogTable();
             _CoreSysInfoService.GetSysTableType();
-            _CoreSysInfoService.GetLineGrpUsr();
+            //_CoreSysInfoService.GetLineGrpUsr();
             //Start SignalR connection after init data ready
             __signalRHubService.UnRegisterListener();
             __signalRHubService.RegisterListener();

@@ -162,6 +162,18 @@
                             ItemsSource="{x:Static opt:UserStatusLst.Options}"
                             SelectedValue="{Binding wStatus}"
                             SelectedValuePath="Key" />
+                        <TextBlock
+                            Foreground="Red"
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.txtSunpplLock}"
+                            Visibility="{Binding DataContext.VisSunpplLock, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={converter:ValueToVisibilityConverter IsInverse=False}}" />
+                        <Button
+                            MinWidth="120"
+                            Margin="5,0,0,0"
+                            Padding="5"
+                            Command="{Binding Path=DataContext.UnLockSunpplCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                            Content="{x:Static lang:Lang.action_REQUESTUNLOCK_type}"
+                            Visibility="{Binding DataContext.VisSunpplLock, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Converter={converter:ValueToVisibilityConverter IsInverse=False}}" />
                     </StackPanel>
 
                     <!--  新密碼  -->
@@ -267,7 +279,7 @@
                             MaxLength="40"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding wADAccount, Mode=TwoWay}" />
-                        <!--  枱頭電話  DeskTel -->
+                        <!--  枱頭電話  DeskTel  -->
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDeskTel}" />
                         <TextBox
                             MaxLength="10"

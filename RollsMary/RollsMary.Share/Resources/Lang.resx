@@ -34648,5 +34648,10 @@
   <data name="wDevice" xml:space="preserve">
     <value>裝置</value>
   </data>
-  
+  <data name="txtSunpplLock" xml:space="preserve">
+    <value>SUNPPL己鎖定</value>
+  </data>
+  <data name="action_UNLOCK_type" xml:space="preserve">
+    <value>解鎖</value>
+  </data>
 </root>

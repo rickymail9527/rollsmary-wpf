@@ -1447,6 +1447,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 解鎖.
+        /// </summary>
+        public static string action_UNLOCK_type {
+            get {
+                return ResourceManager.GetString("action_UNLOCK_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不達標.
         /// </summary>
         public static string Action_Unqualified {
@@ -63540,6 +63549,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSunPosExp {
             get {
                 return ResourceManager.GetString("txtSunPosExp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SUNPPL己鎖定.
+        /// </summary>
+        public static string txtSunpplLock {
+            get {
+                return ResourceManager.GetString("txtSunpplLock", resourceCulture);
             }
         }
         
