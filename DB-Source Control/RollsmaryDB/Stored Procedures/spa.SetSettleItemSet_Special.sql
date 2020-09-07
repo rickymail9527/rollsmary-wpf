@@ -31,7 +31,7 @@ CREATE PROCEDURE [spa].[SetSettleItemSet_Special]
 AS
 BEGIN
 	SET NOCOUNT ON;
-	SET FMTONLY OFF;
+	--SET FMTONLY OFF;
 	DECLARE 
 		@sYearMth VARCHAR(6), 
 		@sCompNo INT, 
