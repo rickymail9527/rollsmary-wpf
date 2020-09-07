@@ -86,9 +86,6 @@ namespace RollsMary.Others.ViewModel {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
 
-
-
-
             //RegisterMessage();
             base.Preload();
         }
@@ -98,6 +95,10 @@ namespace RollsMary.Others.ViewModel {
                 _filter = (ApprovalFilterModel)pRtn.bData;
 
                 ReloadPage();
+            }
+
+            if (pFunctionCd == "SETTLEITEMSETLST") {
+                _winFormsBrowser.ExecuteScriptAsync($"reloadAgentApplicationList('Y')");
             }
         }
 

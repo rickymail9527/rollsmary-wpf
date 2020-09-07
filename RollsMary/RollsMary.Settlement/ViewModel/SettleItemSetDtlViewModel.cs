@@ -1,4 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Settlement.Service;
@@ -29,8 +30,9 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         #region properties
-
         private ISettlementRepository __repository;
+
+        private long? __appRID;
         #endregion
 
         public SettleItemSetDtlViewModel(ISettlementRepository repository) {
@@ -117,7 +119,7 @@ namespace RollsMary.Settlement.ViewModel {
 
         public override void Preload() {
             LoadData();
-
+            LoadApplicationData();
             base.Preload();
         }
 
@@ -240,7 +242,8 @@ namespace RollsMary.Settlement.ViewModel {
                 SetSettleItemSet_SpecialRt _rt = new SetSettleItemSet_SpecialRt() {
                     pLocationGrp = _UcCompanyVM.SelectedLocation.wLocationGrp,
                     pAgentCodeIn = _UcAgentVM.wAgentCodeIn, pChipCode = chipCode, pCurrCode = currCode, pPlayType = playTypeCode, pUpdBy = base.UpdateUserRid ?? 0,
-                    pUpdDt = DateTime.UtcNow.AddHours(8)
+                    pUpdDt = DateTime.UtcNow.AddHours(8),
+                    pSpecificCommissionApplicationRID = __appRID
                 };
 
                 OnlyMsgRp _u = await __repository.SetSettleItemSet_Special(_rt);
@@ -285,6 +288,13 @@ namespace RollsMary.Settlement.ViewModel {
             LoadMCurrency();
         }
 
+        private void LoadApplicationData() {
+            if (ParamIn?.bData != null && ParamIn.bData is SettleItemSetFilterModel) {
+                __appRID = ((SettleItemSetFilterModel)ParamIn.bData).SpecificCommissionApplicationRID;
+                UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                UcAgentVM.wIsEnabled = false;
+            }
+        }
         #endregion
     }
 }

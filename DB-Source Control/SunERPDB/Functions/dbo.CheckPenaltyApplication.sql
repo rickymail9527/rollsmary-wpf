@@ -180,8 +180,8 @@ BEGIN
 					(tmp.RecordState = 'U' AND EXISTS(SELECT 1 FROM PenaltyApplicationDtl aad WHERE aad.RecStatus = 'A' AND aad.RowID = tmp.RowID AND aad.MainType <> tmp.MainType))
 				OR
 					(tmp.RecordState = 'D' AND 
-						((SELECT COUNT(1) AS TOTAL FROM PenaltyApplicationDtl currAad INNER JOIN PenaltyApplicationDtl aad ON currAad.MainType = aad.MainType AND aad.RecStatus = 'A' WHERE currAad.RecStatus = 'A' AND currAad.RowID = tmp.RowID) + 
-						 (SELECT 1 FROM @sDtlTable otherTemp WHERE otherTemp.RecordState = 'I' AND otherTemp.MainType = tmp.MainType)) = 1)
+						((SELECT COUNT(1) AS TOTAL FROM PenaltyApplicationDtl currAad INNER JOIN PenaltyApplicationDtl aad ON currAad.RefRID = aad.RefRID AND aad.RecStatus = 'A' AND currAad.MainType = aad.MainType WHERE currAad.RecStatus = 'A' AND currAad.RowID = tmp.RowID) + 
+						 CASE (SELECT 1 FROM @sDtlTable otherTemp WHERE otherTemp.RecordState = 'I' AND otherTemp.MainType = tmp.MainType) WHEN 1 THEN 1 ELSE 0 END) = 1)
 			) failCases
 		END
 	END

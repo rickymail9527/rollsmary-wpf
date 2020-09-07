@@ -25,7 +25,7 @@ namespace RollsMary.Share.Global.Constants {
         }
 
         public readonly static List<AgentApplicationStatus> VALID_STATUS_LIST = new List<AgentApplicationStatus>() {
-            AgentApplicationStatus.REVIEWING, AgentApplicationStatus.PENDING, AgentApplicationStatus.APPROVED, AgentApplicationStatus.REJECTED, AgentApplicationStatus.CANCELLED, /*AgentApplicationStatus.DEPTFELLOW,*/ AgentApplicationStatus.DEPTCOMPLETE, AgentApplicationStatus.DEPTCANCEL
+            AgentApplicationStatus.REVIEWING, AgentApplicationStatus.PENDING, AgentApplicationStatus.APPROVED, AgentApplicationStatus.REJECTED, AgentApplicationStatus.CANCELLED, AgentApplicationStatus.DEPTFELLOW, AgentApplicationStatus.DEPTCOMPLETE, AgentApplicationStatus.DEPTCANCEL
         };
 
         public readonly static List<SubRecType> VALID_SUB_REC_TYPE_LIST = new List<SubRecType>() {

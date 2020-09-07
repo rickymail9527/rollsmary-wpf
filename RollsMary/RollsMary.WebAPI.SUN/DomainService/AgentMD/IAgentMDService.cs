@@ -1,4 +1,7 @@
 ﻿using RollsMary.WebAPI.SUN.Models.ApiAgentMD;
+using RollsMary.WebAPI.SUN.Models.ApiGeneral;
+using System;
+using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
     public interface IAgentMDService {
@@ -10,8 +13,12 @@ namespace RollsMary.WebAPI.SUN.DomainService.AgentMD {
 
         GetEAgentMDInfoListRp RetrieveEAgentMDInfo(string pAgentCodeIn, string pIsNew);
 
+        GetEAgentMDTelListRp RetrieveEAgentMDTelList(long pRefRID, string pRecType);
+
         SetEAgentMDRp SetProcessEAgentMD(string pAgentCodeIn, SetEAgentMDCompInfo[] pEAgentMDCompInfoList, SetEAgentMDOtherInfo[] pEAgentMDOtherInfoList, long pUpdBy);
 
         SetEAgentMDRp SetEAgentMDInfoByRefRID(string pAgentCodeIn, string pLoyaltyRating, string pFundSourceRemark, long pUpdBy);
+
+        Tuple<int, List<GetDocumentByCategoryTypeRp>> RetrieveCompDocumentList(long pAgentRowID, string[] pTypeList, int pPage, int pPageSize);
     }
 }
