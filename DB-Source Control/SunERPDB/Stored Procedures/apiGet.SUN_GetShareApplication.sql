@@ -143,11 +143,13 @@ SET NOCOUNT ON
 		OR
 			aga.CreatedBy = @pUserID
 		OR
-			((@sIsApprover = 1 OR @sIsReadonly = 1) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (@sIsApprover <> 1 OR aga.RecStatus <> 'W'))
+			((@sIsApprover = 1) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (@sIsApprover <> 1 OR aga.RecStatus <> 'W'))
 		OR
 			@sIsReviewer = 1
+		OR 
+			@sIsReadonly = 1
 		OR
-			(aga.RecStatus IN ('M', 'T') AND (@sIsApprover = 1 OR @sIsReadonly = 1))
+			(aga.RecStatus IN ('M', 'T') AND (@sIsApprover = 1))
 		)
 	GROUP BY
 		aga.RowID,
