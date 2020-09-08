@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
     public class GetEAgentMDCompInfoRp {
@@ -76,5 +77,7 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
         public string UpdCName { get; set; }
         [JsonProperty("updByNickName")]
         public string UpdNickName { get; set; }
+        [JsonProperty("eAgentMDTelList")]
+        public List<GetEAgentMDCompTelRp> AgentMDTelList { get; set; }
     }
 }

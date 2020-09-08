@@ -72,7 +72,7 @@ AS
                             LEFT JOIN dbo.mAgent a ON a.wAgentCodeIn = tr.wAgentCodeIn
                                                       AND a.wStatus = 'A'
 					WHERE tr.wKey = @pGuid
-					AND tr.wType != 'IVR_PARTIAL'
+					--AND tr.wType != 'IVR_PARTIAL'
 
 					UNION ALL
 					--OP#19745 新IVR ACTION流程 2018-06-28 11:49

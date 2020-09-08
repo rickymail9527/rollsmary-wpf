@@ -267,10 +267,22 @@
     <None Include="Service References\MarkerService\MarkerService10.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarkerService\MarkerService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService103.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarkerService\MarkerService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarkerService\MarkerService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarkerService\MarkerService121.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarkerService\MarkerService2.xsd">

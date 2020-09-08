@@ -233,9 +233,47 @@ BEGIN
                 --
             END
 
+			DECLARE @sIndexStartM INT
+			DECLARE @sIndexEndM INT
+			DECLARE @sIndexStartUM INT
+			DECLARE @sIndexEndUM INT
+			DECLARE @sMaskMessage NVARCHAR(max) = @pMessage
+			DECLARE @sUnMaskMessage NVARCHAR(max) = @pMessage
+			DECLARE @sMaskNameTag NVARCHAR(100)
+			DECLARE @sMaskName NVARCHAR(100)
+			DECLARE @sUnMaskNameTag NVARCHAR(100)
+			DECLARE @sUnMaskName NVARCHAR(100)
+			
+			WHILE @sMaskMessage LIKE N'%&*&%' OR @sMaskMessage LIKE N'%&#&%' BEGIN
+			
+				SET @sMaskNameTag = ''
+				SET @sMaskName = ''
+				SET @sUnMaskNameTag = ''
+				SET @sUnMaskName = ''
+				
+				IF @sMaskMessage LIKE N'%&*&%' BEGIN
+				SET @sIndexStartM = CHARINDEX('&*&',@sMaskMessage)
+				SET @sIndexEndM = CHARINDEX('&*&',@sMaskMessage, @sIndexStartM+3)
+				SET @sMaskNameTag = SUBSTRING(@sMaskMessage,@sIndexStartM,((@sIndexEndM+3) - @sIndexStartM))
+				SET @sMaskName = SUBSTRING(@sMaskMessage,@sIndexStartM+3,(@sIndexEndM - (@sIndexStartM+3)))
+				END
+				
+				IF @sMaskMessage LIKE N'%&#&%' BEGIN
+				SET @sIndexStartUM = CHARINDEX('&#&',@sUnMaskMessage)
+				SET @sIndexEndUM = CHARINDEX('&#&',@sUnMaskMessage, @sIndexStartUM+3)
+				SET @sUnMaskNameTag = SUBSTRING(@sUnMaskMessage,@sIndexStartUM,((@sIndexEndUM+3) - @sIndexStartUM))
+				SET @sUnMaskName = SUBSTRING(@sUnMaskMessage,@sIndexStartUM+3,(@sIndexEndUM - (@sIndexStartUM+3)))
+				END 
+				
+				SET @sMaskMessage = REPLACE(@sMaskMessage,@sMaskNameTag,@sMaskName)
+				SET @sMaskMessage = REPLACE(@sMaskMessage,@sUnMaskNameTag,'')
+				SET @sUnMaskMessage = REPLACE(@sUnMaskMessage,@sUnMaskNameTag,@sUnMaskName)
+				SET @sUnMaskMessage = REPLACE(@sUnMaskMessage,@sMaskNameTag,'')
+			END
+
 			INSERT INTO dbo.eSMS (RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType, wLineGrp, wStatus, wUpdBy, wUpdDt
 				,wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid, wActionDt, wSendType)
-				SELECT @sRowID, @pCompNo, @pCageCodeIn, wDate, wCurDateTime, wShift, @pSendGrp, @pMessage, wSendDateTime, @pType, wLineGrp, @pStatus, @pUpdBy, wUpdDt
+				SELECT @sRowID, @pCompNo, @pCageCodeIn, wDate, wCurDateTime, wShift, @pSendGrp, @sUnMaskMessage, wSendDateTime, @pType, wLineGrp, @pStatus, @pUpdBy, wUpdDt
 					,wRelatedAgentCodeIn, @pRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, @pReferRid, wActionDt, @pSendType
 				FROM @dSmsTbl WHERE wRowNum = @sRuningIndex;
 	
@@ -644,12 +682,14 @@ BEGIN
 
 											------------------------
 												DECLARE @sSMSUOSend varchar(1)
-												SET @sSMSUOSend = CASE WHEN @pType = 'SMS_ONETIME_PW' AND @cSMSDtlItem like '%+86%' THEN 'N' ELSE @sdSendSMS END
+												--SET @sSMSUOSend = CASE WHEN @pType = 'SMS_ONETIME_PW' AND @cSMSDtlItem like '%+86%' THEN 'N' ELSE @sdSendSMS END
 												SET @sSMSUOSend = @sdSendSMS
 
 												IF (@sdOutputFlag IN ('1','3')) BEGIN
 													SET @sSMSUOSend = 'N';
 												END
+
+												SET @sSMSUOSend = CASE WHEN @cSMSDtlItem like '%+86%' AND @pType <> 'SMS_ONETIME_PW' THEN 'N' ELSE @sSMSUOSend END
 
 												EXEC [spa].[SetSMSDtl]
 								--(
@@ -704,7 +744,8 @@ BEGIN
 												@pErrMsg		  = @pErrMsg OUTPUT;
 											END
 
-											IF @sUsrSMS_SCStatus = 'A' AND @cSMSDtlItem like '%+86%' BEGIN
+											--IF @sUsrSMS_SCStatus = 'A' AND @cSMSDtlItem like '%+86%' BEGIN --2020/7/10 封+86 唔出SMS, 所以like 改做not like
+											IF @sUsrSMS_SCStatus = 'A' AND @cSMSDtlItem NOT LIKE '%+86%' BEGIN
 												SET @sdSMSProvider = 'SMS_SC'
 												SET @sdSendSMS = 'Y';
 												EXEC [spa].[SetSMSDtl]
@@ -808,6 +849,7 @@ BEGIN
 											------------------------
 											IF (ISNULL(@sSunPeople_Status,'') <> 'A' AND ISNULL(@sSunPeopleID_Status,'') <> 'A')
 											BEGIN
+												SET @sSMSUOSend = CASE WHEN @cSMSDtlItem like '%+86%' THEN 'N' ELSE @sdSendSMS END
 												SET @sdSMSProvider = 'UO'
 													EXEC [spa].[SetSMSDtl]
 								--(
@@ -824,7 +866,7 @@ BEGIN
 													@pAppsID          = @sdAppsID,
 													@pAppsStatus      = @sdAppsStatus,
 													@pAppReadStatus   = @sdAppReadStatus,
-													@pSendSMS         = @sdSendSMS,
+													@pSendSMS         = @sSMSUOSend,
 													@pOutputFlag	  = @sdOutputFlag,
 													@pSMSProvider     = @sdSMSProvider,
 	
@@ -1000,7 +1042,7 @@ BEGIN
 				DEALLOCATE curSend				
 			END
 
-			UPDATE dbo.eSMS SET wCompNo = ISNULL(@pCompNo, wCompNo), wSendGrp = ISNULL(@pSendGrp, wSendGrp), wMessage = ISNULL(@pMessage, wMessage), wType = ISNULL(@pType, wType)
+			UPDATE dbo.eSMS SET wCompNo = ISNULL(@pCompNo, wCompNo), wSendGrp = ISNULL(@pSendGrp, wSendGrp), wMessage = ISNULL(@sUnMaskMessage, wMessage), wType = ISNULL(@pType, wType)
 				,wLineGrp = ISNULL(@pLineGrp, wLineGrp), wStatus = ISNULL(@pStatus, wStatus), wUpdBy = ISNULL(@pUpdBy, wUpdBy)
 				,wRelatedAgentCodeIn = ISNULL(@pReAgentCodeIn, wRelatedAgentCodeIn), wRoomId = ISNULL(@pRoomId, wRoomId), wIsSentUpLvl = ISNULL(@pIsSentUpLvl, wIsSentUpLvl)
 				,wAgentLevel = ISNULL(@pAgentLevel, wAgentLevel), wReferRid = ISNULL(@pReferRid, wReferRid), wSendType = ISNULL(@pSendType, wSendType)			

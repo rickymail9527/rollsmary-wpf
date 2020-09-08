@@ -4,6 +4,26 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiSet].[SUNPOS_SetExpTran]
 (
+	/*	
+		DECLARE @sErrCode_In INT,
+				@sErrMsg_In NVARCHAR(200);
+		EXEC apiSet.SUNPOS_SetExpTran @pAgentCodeIn = '1000010266',                  -- varchar(14)
+									  @pRequestAgentCodeIn = '1000010266',           -- varchar(14)
+									  @pExpType = 'I',                      -- varchar(50)
+									  @pCurrCode = 'HKD',                     -- varchar(3)
+									  @pAmount = 10,                     -- numeric(18, 4)
+									  @pRemark = N'AppleStore Brian',                      -- nvarchar(500)
+									  @pExpLocation = N'12',                 -- nvarchar(20)
+									  @pCardNo = '',                       -- varchar(16)
+									  @pAgentCodeIn_Auth = '',
+									  @pLocation = 'macau',
+									  @pErrCode_In = @sErrCode_In OUTPUT, -- int
+									  @pErrMsg_In = @sErrMsg_In OUTPUT    -- nvarchar(200)
+
+		SELECT @sErrCode_In, @sErrMsg_In
+
+		--2020-08-10 OP#39218, 新會籍SunPos API修改
+	*/
     @pAgentCodeIn VARCHAR(14),
     @pRequestAgentCodeIn VARCHAR(14),
     @pExpType VARCHAR(50),
@@ -12,6 +32,8 @@ CREATE PROCEDURE [apiSet].[SUNPOS_SetExpTran]
     @pRemark NVARCHAR(500),
     @pExpLocation NVARCHAR(20) = '',
     @pCardNo VARCHAR(16) = '',
+	@pAgentCodeIn_Auth VARCHAR(14),
+	@pLocation VARCHAR(50),
     @pErrCode_In INT = 0 OUTPUT,
     @pErrMsg_In NVARCHAR(200) OUTPUT
 )
@@ -68,13 +90,13 @@ BEGIN
         RowID BIGINT
     );
     -- dbml
-    --SELECT * FROM @sReturn; RETURN 
+    -- SELECT * FROM @sReturn; RETURN 
 
     --check if agent exists
     IF
     (
         SELECT COUNT(*)
-        FROM mAgent
+        FROM dbo.mAgent
         WHERE wAgentCodeIn = @pAgentCodeIn
               AND wType IN ( 'AGENT' )
               AND wStatus = 'A'
@@ -84,6 +106,55 @@ BEGIN
         SET @pErrMsg_In = 'Agent number not exists';
         GOTO ERRHANDLE;
     END;
+
+	IF ISNULL(@pAgentCodeIn_Auth,'') <> '' AND 
+	   NOT EXISTS (SELECT RowID 
+				   FROM dbo.mAgent ma WITH (NOLOCK) 
+				   WHERE ma.wAgentCodeIn = @pAgentCodeIn_Auth AND 
+					     ma.wStatus = 'A' AND 
+						 ma.wType = 'AUTH')
+	BEGIN
+		SET @pErrCode_In = 10017003;
+		SET @pErrMsg_In = N'Authorized Agent Not Found';
+		GOTO ERRHANDLE;    
+	END
+
+	IF ISNULL(@pAgentCodeIn_Auth,'') <> '' AND 
+	   NOT EXISTS (SELECT ag.RowID 
+				   FROM dbo.mAgent ag WITH (NOLOCK) 
+				   INNER join dbo.mAgent auth WITH (NOLOCK) on auth.wUpLvlAgentCodeIn = ag.wAgentCodeIn
+				   WHERE ag.wAgentCodeIn = @pAgentCodeIn AND 
+						 ag.wType='AGENT' AND 
+						 ag.wStatus='A' AND
+					     auth.wAgentCodeIn = @pAgentCodeIn_Auth AND
+						 auth.wType='AUTH' AND 
+						 auth.wStatus='A')
+	BEGIN
+		SET @pErrCode_In = 10017004;
+		SET @pErrMsg_In = N'No relation between Agent and Authorizer';
+		GOTO ERRHANDLE;   
+	END	
+
+	IF ISNULL(@pLocation,'') = ''
+	BEGIN
+		SET @pErrCode_In = 30003010;
+        SET @pErrMsg_In = 'ERR_LOCATION_MISSING';
+        GOTO ERRHANDLE;
+	END
+
+	IF NOT EXISTS(SELECT 1 FROM dbo.mCompany WHERE wLocation = @pLocation AND wStatus = 'A')
+	BEGIN
+		SET @pErrCode_In = 30003011;
+        SET @pErrMsg_In = 'ERR_LOCATION_NOT_FOUND';
+        GOTO ERRHANDLE;
+	END
+
+	IF NOT EXISTS(SELECT 1 FROM dbo.mCompany WHERE wLocation = @pLocation AND wCurrCode = @pCurrCode AND wStatus = 'A')
+	BEGIN
+		SET @pErrCode_In = 30003012;
+        SET @pErrMsg_In = 'ERR_LOCATION_AND_CURRCODE_NOT_MATCH';
+        GOTO ERRHANDLE;
+	END
 
     --check if the card exists
     --IF
@@ -198,18 +269,26 @@ BEGIN
         FROM dbo.mAgentCard
         WHERE wCardNo = @pCardNo;
 
-        SELECT @sCompNo = wCompNo,
-               @sShift = wShift,
-               @sCageCodeIn = wCageCodeIn
+		SELECT TOP 1 @sCompNo = mc.wCompNo
+		FROM dbo.mCompany mc
+		WHERE mc.wLocation = @pLocation AND
+			  mc.wCurrCode = @pCurrCode AND
+		      mc.wStatus = 'A'
+
+		SELECT TOP 1 @sCageCodeIn = mc.wCageCodeIn
+		FROM dbo.mCage mc
+		WHERE mc.wCompNo = @sCompNo
+
+        SELECT @sShift = wShift
         FROM dbo.eCompShift
-        WHERE wCompNo = 10
-			  AND wCageCodeIn = '1000000001'
+        WHERE wCompNo = @sCompNo
+			  AND wCageCodeIn = @sCageCodeIn
               AND wComplete = 0;
 
         SELECT @sPeriodCodeIn = wPeriodCodeIn
         FROM dbo.mSettlePeriod
-        WHERE wCompNo = 10
-			  AND wCageCodeIn = '1000000001'
+        WHERE wCompNo = @sCompNo
+			  AND wCageCodeIn = @sCageCodeIn
               AND SYSDATETIME()
               BETWEEN wStartDateTime AND wEndDateTime;
 
@@ -223,6 +302,7 @@ BEGIN
                    wCurDateTime = dbo.fnUTC8Now(), 
                    wShift = @sShift,
                    wAgentCodeIn = @pAgentCodeIn,
+				   wAgentCodeIn_Auth = @pAgentCodeIn_Auth,
                    wRequestAgentCodeIn = @pRequestAgentCodeIn,
                    wCardCodeIn = @sCardCodeIn,
                    wCustName = '',

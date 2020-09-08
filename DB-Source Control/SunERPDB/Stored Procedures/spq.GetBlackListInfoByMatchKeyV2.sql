@@ -8,8 +8,16 @@ CREATE PROCEDURE [spq].[GetBlackListInfoByMatchKeyV2](
   OP#37040: [Cage] 黑名單提示優化  
   條件: 1.姓名+證件號碼+出生日期 : NAME_IDNO_BIRTHDATE   2.證件號碼 IDNO  3.姓名+證件號碼 NAME_IDNO  4.姓名+出生日期: NAME_BIRTHDATE  5.姓名 NAME	
   開戶時條件：1.姓名+證件號碼 2.姓名+出生日期
+
+*/
+	@pJson NVARCHAR(MAX),   -- 需要check的lst，支持多個
+	@pCompNo INT, --用於Check賭場黑名單
+	@pRtnResult CHAR(1) = 'Y', -- Y返回查詢結果， N只返回@pResultJson
+	@pResultJson NVARCHAR(max)  = '' OUTPUT   --@pRtnResult = 'N'時返回json
+/*  
   2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
   2020-07-22 16:30 OP#39426 黑名單增加提示條件  AG_SUMMARY_AUTH  查數易 戶口/授權 
+  2020-08-07  10:57 Fix ProhibitEndDate爲NULL/@pCompNo = 0時 查數易 戶口/客人黑名單查不出來
 
    參數說明:
    LogType VARCHAR(15),--AGENT/CUST/CREATE_ACCOUNT/AGENT_SUMMARY/AG_SUMMARY_AUTH/CUST_TRAVEL,  AGENT:後面的Param只需要傳AgentCodeIn, CUST:後面的參數不用傳AgentCodeIn,CREATE_ACCOUNT:開戶, AGENT_SUMMARY:查數易只傳AgentCodeIn，要check所有相關客人
@@ -50,14 +58,8 @@ CREATE PROCEDURE [spq].[GetBlackListInfoByMatchKeyV2](
 		  "CustIDNo":"E83223279"},{"LogType":"CUST_TRAVEL_ID",
 		  "AgentCodeIn":"10000000010148",
 		  "CustFromDB":"CRM",
-		  "CustIDNo":"E83223279"}]'
-		,0,'Y',''
-
-*/
-	@pJson NVARCHAR(MAX),   -- 需要check的lst，支持多個
-	@pCompNo INT, --用於Check賭場黑名單
-	@pRtnResult CHAR(1) = 'Y', -- Y返回查詢結果， N只返回@pResultJson
-	@pResultJson NVARCHAR(max)  = '' OUTPUT   --@pRtnResult = 'N'時返回json
+		  "CustIDNo":"E83223279"]'
+		,0,'Y',''*/
 )
 AS
 BEGIN
@@ -253,12 +255,12 @@ BEGIN
 					bl.ProhibitEndDate,bl.Remark
 			FROM dbo.BlackList bl 
 			WHERE bl.RecStatus = 'A' 
-				AND bl.ProhibitEndDate >= @sNow
+				AND (bl.ProhibitEndDate >= @sNow OR bl.ProhibitEndDate IS NULL) --2020-08-07 禁止期限爲NULL時也要出
 				AND ( (ISNULL(@sName,'') <> '' AND @sName IN(bl.BlackListName, bl.BlackListTransliterate))  --5.姓名 NAME	
 						OR (EXISTS(SELECT 1 FROM #sIDNoList) AND bl.IDNo IN(SELECT IDNo FROM #sIDNoList))--	2.證件號碼 IDNO 
 					)
 				AND (bl.BlackListType <> 'COMP' 
-						OR (ISNULL(@pCompNo, 0) <> 0 AND bl.BlackListType = 'COMP' AND  bl.BlackListCompNo = @pCompNo)
+						OR (ISNULL(@pCompNo, 0) <> 0 AND bl.BlackListType = 'COMP' AND  bl.BlackListCompNo = @pCompNo) OR (@pCompNo = 0 AND bl.BlackListType = 'COMP') --2020-08-07 @pCompNo爲0時也要出公司黑名單
 						)
 				AND (@sLogType <> 'CREATE_ACCOUNT'  -- 2020-03-31_09:40:59 開戶只要出集團黑名單同員工黑名單就可以了
 				     OR (@sLogType = 'CREATE_ACCOUNT' AND bl.BlackListType IN('GROUP','EMPLOYEE') AND @sName IN(bl.BlackListName, bl.BlackListTransliterate) 
@@ -305,9 +307,10 @@ BEGIN
 			FROM dbo.BlackList bl 
 			LEFT JOIN RollsMary.dbo.mCustomer mc ON mc.wAgentCodeIn = @sAgentCodeIn AND mc.wStatus = 'A' AND bl.IDNo <> '' AND mc.wCustCName IS NOT NULL AND bl.IDNo = mc.wIDNo
 			LEFT JOIN RollsMary.dbo.mCustomer mc2 ON mc2.wAgentCodeIn = @sAgentCodeIn AND mc2.wStatus = 'A' AND mc2.wCustCName IS NOT NULL AND (bl.BlackListName = mc2.wCustCName OR bl.BlackListTransliterate = mc2.wCustCName)
-			WHERE bl.RecStatus = 'A' AND bl.ProhibitEndDate >= @sNow AND (mc.RowID IS NOT NULL OR mc2.RowID IS NOT NULL)
+			WHERE bl.RecStatus = 'A' AND (bl.ProhibitEndDate >= @sNow OR bl.ProhibitEndDate IS NULL)
+			AND (mc.RowID IS NOT NULL OR mc2.RowID IS NOT NULL)
 			  AND (bl.BlackListType <> 'COMP' 
-					 OR (ISNULL(@pCompNo, 0) <> 0 AND bl.BlackListType = 'COMP' AND  bl.BlackListCompNo = @pCompNo)
+					 OR (ISNULL(@pCompNo, 0) <> 0 AND bl.BlackListType = 'COMP' AND  bl.BlackListCompNo = @pCompNo) OR (@pCompNo = 0 AND bl.BlackListType = 'COMP') --2020-08-07 @pCompNo爲0時也要出公司黑名單
 				  )
 		  )
 		  INSERT INTO #sRtnTable(CompNo, LogType, AgentCodeIn, CustFromDB, CustomerRID, BlackListRID, LogCondition, IsMatchName, IsMatchIDNo, IsMatchBirthDate, 
@@ -357,9 +360,10 @@ BEGIN
 			FROM dbo.BlackList bl 
 			LEFT JOIN cteAuth auth_id ON  bl.IDNo <> '' AND  bl.IDNo = auth_id.wIDNo --授權人Hit中身份證
 			LEFT JOIN cteAuth auth_name ON auth_name.wAgentCName IS NOT NULL AND (bl.BlackListName = auth_name.wAgentCName OR bl.BlackListTransliterate = auth_name.wAgentCName) --授權人Hit中姓名
-			WHERE bl.RecStatus = 'A' AND bl.ProhibitEndDate >= @sNow AND (auth_id.RowID IS NOT NULL OR auth_name.RowID IS NOT NULL)
-			  AND (bl.BlackListType <> 'COMP' 
-					 OR (ISNULL(@pCompNo, 0) <> 0 AND bl.BlackListType = 'COMP' AND  bl.BlackListCompNo = @pCompNo)
+			WHERE bl.RecStatus = 'A' AND (bl.ProhibitEndDate >= @sNow OR bl.ProhibitEndDate IS NULL)
+				AND (auth_id.RowID IS NOT NULL OR auth_name.RowID IS NOT NULL)
+			   AND (bl.BlackListType <> 'COMP' 
+					 OR (ISNULL(@pCompNo, 0) <> 0 AND bl.BlackListType = 'COMP' AND  bl.BlackListCompNo = @pCompNo)  OR (@pCompNo = 0 AND bl.BlackListType = 'COMP') --2020-08-07 @pCompNo爲0時也要出公司黑名單
 				  )
 		  )
 		  INSERT INTO #sRtnTable(CompNo, LogType, AgentCodeIn, CustFromDB, CustomerRID, BlackListRID, LogCondition, IsMatchName, IsMatchIDNo, IsMatchBirthDate, 
@@ -418,3 +422,4 @@ BEGIN
         DROP TABLE #sDataSet_InputCheckLst;
 END
 
+GO

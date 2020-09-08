@@ -11,10 +11,13 @@ namespace RollsMary.Data.RequestModels.Marker {
         public string pAgentCodeIn { get; set; }
 
         [DataMember]
-        public string pCreditType { get; set; }
+        public string pCurrCode { get; set; }
 
         [DataMember]
-        public List<CreditApplicationStatus> pRecStatusKeys { get; set; }
+        public string pSubRecType { get; set; }
+
+        [DataMember]
+        public List<AgentApplicationStatus> pRecStatusKeys { get; set; }
 
         [DataMember]
         public bool pIsCompleted { get; set; }
