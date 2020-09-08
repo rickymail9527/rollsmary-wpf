@@ -45,6 +45,10 @@
     <Reference Include="nunit.framework, Version=3.12.0.0, Culture=neutral, PublicKeyToken=2638cd05610744eb, processorArchitecture=MSIL">
       <HintPath>..\..\packages\NUnit.3.12.0\lib\net45\nunit.framework.dll</HintPath>
     </Reference>
+    <Reference Include="RollsMary.Share, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\RollsMary.Share\bin\Debug\RollsMary.Share.dll</HintPath>
+    </Reference>
     <Reference Include="RollsMary.WebAPI.SMS">
       <HintPath>..\..\RollsMary.WebAPI.SMS\bin\RollsMary.WebAPI.SMS.dll</HintPath>
     </Reference>
