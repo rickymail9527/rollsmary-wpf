@@ -184,11 +184,13 @@ SET NOCOUNT ON
 		(
 				aga.CreatedBy = @pUserID
 			OR
-				((approver.IsApprover > 0 OR approver.IsReadOnly > 0) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (approver.IsApprover IS NULL OR approver.IsApprover <= 0 OR aga.RecStatus <> 'W'))
+				((approver.IsApprover > 0) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (approver.IsApprover IS NULL OR approver.IsApprover <= 0 OR aga.RecStatus <> 'W'))
 			OR
 				approver.IsReviewer > 0
+			OR 
+				approver.IsReadOnly > 0
 			OR
-				(aga.RecStatus IN ('M', 'T') AND (approver.IsApprover > 0 OR approver.IsReadOnly > 0))
+				(aga.RecStatus IN ('M', 'T') AND (approver.IsApprover > 0))
 		)
 		GROUP BY
 			aga.RowID,
