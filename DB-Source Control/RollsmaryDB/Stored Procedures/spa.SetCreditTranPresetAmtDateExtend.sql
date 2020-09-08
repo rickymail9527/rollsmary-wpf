@@ -50,7 +50,8 @@ BEGIN
 		RowID BIGINT, wCompNo INT, wAgentCodeIn VARCHAR(14), wCurrCode VARCHAR(3), wStatus CHAR(1), wCreditStartDate DATE, wCreditEndDate DATE, 
 		wCreditCapitalAmt NUMERIC(18,4), wURemark VARCHAR(20), wCreditCapitalAmt_Org NUMERIC(18,4), wURemark_Org VARCHAR(20), wRemark NVARCHAR(1000), wUpdBy BIGINT, wUpdDt DATETIME2,
 		wAuthBy BIGINT,
-		wCreditAppRid BIGINT -- For update CreditApplication
+		wCreditAppRid BIGINT, -- For update CreditApplication
+		wCreditAppDeptRemark NVARCHAR(MAX)
 	)
 
 	BEGIN TRY

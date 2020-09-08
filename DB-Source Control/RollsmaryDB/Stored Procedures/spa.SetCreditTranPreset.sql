@@ -23,6 +23,7 @@ GO
 	        @sRowID						BIGINT = 0,
 			@sCompNo					BIGINT,
 			@sCreditAppRid				BIGINT,
+			@sCreditAppDeptRemark		NVARCHAR(MAX),
 			@sUpdBy						BIGINT,
 	        @sDocHandle					INT,
 			@sCreditTranPresetXMLNew    XML,  --TranLog
@@ -56,7 +57,8 @@ GO
 			RowID BIGINT, wCompNo INT, wAgentCodeIn VARCHAR(14), wCurrCode VARCHAR(3), wStatus CHAR(1), wCreditStartDate DATE, wCreditEndDate DATE, 
 			wCreditCapitalAmt NUMERIC(18,4), wURemark VARCHAR(20), wCreditCapitalAmt_Org NUMERIC(18,4), wURemark_Org VARCHAR(20), wRemark NVARCHAR(1000), wUpdBy BIGINT, wUpdDt DATETIME2,
 			wAuthBy BIGINT,
-			wCreditAppRid BIGINT -- For update CreditApplication
+			wCreditAppRid BIGINT, -- For update CreditApplication
+			wCreditAppDeptRemark NVARCHAR(MAX)
 	    )
 	    
 	    -- better don't put everything within try, for example
@@ -71,20 +73,20 @@ GO
 	        END
 
 			-- Check Start Date & End Date 重覆
-			IF (SELECT COUNT(1) FROM dbo.eCreditTranPreset ectt
-				INNER JOIN #sDataSet_SetCreditTranPreset sdssctt
-					ON sdssctt.wAgentCodeIn = ectt.wAgentCodeIn
-					AND sdssctt.wCurrCode = ectt.wCurrCode
-					AND ectt.RowID <> sdssctt.RowID
-				WHERE 			
-					(sdssctt.wCreditStartDate BETWEEN ectt.wCreditStartDate AND ectt.wCreditEndDate
-					or (sdssctt.wCreditEndDate >= ectt.wCreditStartDate AND ectt.wCreditStartDate > sdssctt.wCreditStartDate))
-					AND ectt.wStatus NOT IN ('C', 'D')) > 0
-			BEGIN
-				SET @pErrCode = 1;
-				SET @pErrMsg = N'實行時間重覆, 請重新選擇'
-				RAISERROR (@pErrMsg, 11, 1)
-			END
+			--IF (SELECT COUNT(1) FROM dbo.eCreditTranPreset ectt
+			--	INNER JOIN #sDataSet_SetCreditTranPreset sdssctt
+			--		ON sdssctt.wAgentCodeIn = ectt.wAgentCodeIn
+			--		AND sdssctt.wCurrCode = ectt.wCurrCode
+			--		AND ectt.RowID <> sdssctt.RowID
+			--	WHERE 			
+			--		(sdssctt.wCreditStartDate BETWEEN ectt.wCreditStartDate AND ectt.wCreditEndDate
+			--		or (sdssctt.wCreditEndDate >= ectt.wCreditStartDate AND ectt.wCreditStartDate > sdssctt.wCreditStartDate))
+			--		AND ectt.wStatus NOT IN ('C', 'D')) > 0
+			--BEGIN
+			--	SET @pErrCode = 1;
+			--	SET @pErrMsg = N'實行時間重覆, 請重新選擇'
+			--	RAISERROR (@pErrMsg, 11, 1)
+			--END
 	        
 	        IF @pActionType = 'I' BEGIN
 				-- Set RowID by Sequence
@@ -276,6 +278,7 @@ GO
 					@sRowID = RowID,
 					@sCompNo = wCompNo,
 					@sCreditAppRid = wCreditAppRid,
+					@sCreditAppDeptRemark = wCreditAppDeptRemark,
 					@sUpdBy = wUpdBy
 				FROM
 					#sDataSet_SetCreditTranPreset 
@@ -303,7 +306,7 @@ GO
 																	 @pAgARecStatus = 'M',          -- char(1)
 																	 @pAgAAppliedReason = NULL,     -- nvarchar(max)
 																	 @pAgAExaminedReason = NULL,    -- nvarchar(max)
-																	 @pAgADeptRemark = NULL,        -- nvarchar(max)
+																	 @pAgADeptRemark = @sCreditAppDeptRemark,        -- nvarchar(max)
 																	 @pActionType = 'U',            -- char(1)
 																	 @pIsExamined = 0,          -- bit
 																	 @pMainCompNo = @sCompNo,             -- int

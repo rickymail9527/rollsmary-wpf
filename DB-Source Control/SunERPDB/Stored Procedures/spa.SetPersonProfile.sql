@@ -3,7 +3,7 @@ GO
 SET ANSI_NULLS ON
 GO
 
-create PROCEDURE [spa].[SetPersonProfile]
+CREATE PROCEDURE [spa].[SetPersonProfile]
 
 	@pBaseJson		NVARCHAR(MAX),
 	@pJson			NVARCHAR(MAX),
@@ -29,6 +29,9 @@ BEGIN
 		    CName		        NVARCHAR(50), 
 		    NickName		    NVARCHAR(50), 
 		    Sex		            CHAR(1), 
+			BirthDate           DATE,
+			Nationality         VARCHAR(3),
+			Education           NVARCHAR(50),
 		    BloodType		    VARCHAR(5), 
 		    Marriage	        NVARCHAR(100), 
 		    Mainhand		    VARCHAR(5), 
@@ -77,6 +80,9 @@ BEGIN
 		        CName, 
 				NickName, 
 				Sex, 
+				BirthDate,
+			    Nationality,
+			    Education,
 				BloodType, 
 				Marriage, 
 				Mainhand, 
@@ -98,6 +104,9 @@ BEGIN
 		        CName, 
 				NickName, 
 				Sex, 
+				BirthDate,
+			    Nationality,
+			    Education,
 				BloodType, 
 				Marriage, 
 				Mainhand, 
@@ -118,6 +127,9 @@ BEGIN
 			NickName           NVARCHAR(50) '$.NickName',
 			CName              NVARCHAR(50) '$.CName',
 			Sex	               CHAR(1) '$.Sex',
+			BirthDate          DATE '$.BirthDate',
+			Nationality        Varchar(3) '$.Nationality',
+			Education          Nvarchar(50)  '$.Education',
 			BloodType		   VARCHAR(5) '$.BloodType', 
 			Marriage           NVARCHAR(100) '$.Marriage',
 			Mainhand	       VARCHAR(5) '$.Mainhand',
@@ -148,7 +160,10 @@ BEGIN
 			BEGIN
 				IF (SELECT RecordState FROM #sDataSet_SetPersonProfile AS sdsspp WHERE RowNum = @sLoopStart) = 'I' BEGIN
 
-					EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+					SELECT @sRowID = r.RowID FROM #sDataSet_SetPersonProfile r WHERE RowNum = @sLoopStart
+					IF @sRowID = 0 BEGIN
+						EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+					END
 
 					INSERT INTO dbo.PersonProfile
 					(
@@ -156,6 +171,9 @@ BEGIN
 					    CName,
 					    NickName,
 					    Sex,
+						BirthDate,
+			            Nationality,
+			            Education,
 					    BloodType,
 					    Marriage,
 					    Mainhand,
@@ -176,6 +194,9 @@ BEGIN
 						 CName,
 					    NickName,
 					    Sex,
+						BirthDate,
+			            Nationality,
+			            Education,
 					    BloodType,
 					    Marriage,
 					    Mainhand,
@@ -201,15 +222,30 @@ BEGIN
 				ELSE IF (SELECT RecordState FROM #sDataSet_SetPersonProfile WHERE RowNum = @sLoopStart) = 'U' BEGIN
 											
 					UPDATE 
-						r
+						pp
 					SET
-					    RecStatus = tmp.RecStatus,
-					    UpdDT = @sUpdDt,
-					    UpdBy = tmp.UpdBy
+						pp.CName = tmp.CName,
+						pp.NickName = tmp.NickName,
+						pp.Sex = tmp.Sex,
+						pp.BloodType = tmp.BloodType,
+						pp.Marriage = tmp.Marriage,
+						pp.Mainhand = tmp.Mainhand,
+						pp.PreferenceContact = tmp.PreferenceContact,
+						pp.Height = tmp.Height,
+						pp.Weight = tmp.Weight,
+						pp.ShoeSize = tmp.ShoeSize,
+						pp.ClotherSize = tmp.ClotherSize,
+						pp.Measurements = tmp.Measurements,
+						pp.BirthDate = tmp.BirthDate,
+						pp.Nationality = tmp.Nationality,
+						pp.Education = tmp.Education,
+					    pp.RecStatus = tmp.RecStatus,
+					    pp.UpdDT = @sUpdDt,
+					    pp.UpdBy = tmp.UpdBy
 						
 					FROM dbo.PersonProfile AS pp
-					INNER JOIN #sDataSet_SetPersonProfile AS sdsspp
-						ON tmp.RowID = sdsspp.RowID
+					INNER JOIN #sDataSet_SetPersonProfile AS tmp
+						ON pp.RowID = tmp.RowID
 					WHERE tmp.RowNum = @sLoopStart 
 				END
 				ELSE IF (SELECT RecordState FROM #sDataSet_SetPersonProfile where RowNum = @sLoopStart) = 'D' BEGIN

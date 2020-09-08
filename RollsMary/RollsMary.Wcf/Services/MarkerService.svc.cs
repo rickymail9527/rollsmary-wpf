@@ -1,7 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.ServiceModel;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.DataContext.MarkerContext;
 using RollsMary.Data.Infos.Marker;
@@ -12,6 +9,9 @@ using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Marker;
 using SwaggerWcf.Attributes;
+using System;
+using System.Linq;
+using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
 

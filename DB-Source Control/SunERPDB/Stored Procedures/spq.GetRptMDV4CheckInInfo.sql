@@ -86,7 +86,7 @@ BEGIN
     );
 
     DECLARE @sRollCount INT,
-            @sThisMthRolling NUMERIC(22, 4) = 0,
+            --@sThisMthRolling NUMERIC(22, 4) = 0,
             @sTotalWinLoss NUMERIC(18, 4),
             @sTotalRolling NUMERIC(18, 4),
             @sMaxRollingKey NUMERIC(18, 4),
@@ -1098,12 +1098,12 @@ BEGIN
 
     -------------------------------------------------------------------------------------------------------------------------------------------
 
-    -- 本月轉碼場數, 本月轉碼數
-    SELECT @sRollCount = COUNT(DISTINCT ert.wTranNo),
-           @sThisMthRolling = SUM(ert.wRolling * ert.wFxRate)
+    -- 累計入場次數
+    SELECT @sRollCount = COUNT(DISTINCT ert.wTranNo)
+           --@sThisMthRolling = SUM(ert.wRolling * ert.wFxRate)
     FROM RollsMary.dbo.eRollTran AS ert WITH (NOLOCK)
-    WHERE ert.wAgentCodeIn = @pAgentCodeIn
-          AND ert.wPeriodCodeIn LIKE '%' + @sYearMth + '%';
+    WHERE ert.wAgentCodeIn = @pAgentCodeIn;
+          --AND ert.wPeriodCodeIn LIKE '%' + @sYearMth + '%'; 因為要計累計入場次數，所以拎走
 
     -- 戶口距上次入場天數
     WITH cteAllRollTran AS

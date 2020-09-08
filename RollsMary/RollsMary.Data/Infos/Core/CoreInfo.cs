@@ -1095,22 +1095,6 @@ namespace RollsMary.Data.Infos.Core {
             return _rtn;
         }
 
-        public DataContext.SUNERP.CoreContext.GetUnCompletedApprovedCreditApplicationCountResult GetUnCompletedApprovedCreditApplicationCount(GetUnCompletedApprovedCreditApplicationCountRt pRt, ref string pMsg) {
-            DataContext.SUNERP.CoreContext.GetUnCompletedApprovedCreditApplicationCountResult _rtn;
-            try {
-                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetUnCompletedApprovedCreditApplicationCount().FirstOrDefault();
-                    pMsg = "OK";
-                }
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetUnCompletedApprovedCreditApplicationCount", _ex);
-                throw new Exception(_ex.Message);
-            }
-            return _rtn;
-        }
-
         public DataContext.SUNERP.CoreContext.GetUnCompletedApprovedAgentApplicationCountResult GetUnCompletedApprovedAgentApplicationCount(GetUnCompletedApprovedAgentApplicationCountRt pRt, ref string pMsg) {
             DataContext.SUNERP.CoreContext.GetUnCompletedApprovedAgentApplicationCountResult _rtn;
             try {
