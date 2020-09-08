@@ -58,15 +58,17 @@ SET NOCOUNT ON
 			@sIsApprover = CASE WHEN @sIsApprover = 1 OR ApproverType = 'APPROVER' THEN 1 ELSE 0 END,
 			@sIsReadonly = CASE WHEN @sIsReadonly = 1 OR ApproverType = 'READONLY' THEN 1 ELSE 0 END
 		FROM 
-			Approver 
+			[dbo].[AgentApplication] aga WITH(NOLOCK)
+		INNER JOIN
+			dbo.LookUpItem lui WITH(NOLOCK)
+		ON
+			lui.RecType = 'APPROVER_TYPE_AGA_GRP_TYPE' AND lui.RecStatus = 'A' AND aga.RecType = lui.ParentCode
+		INNER JOIN
+			Approver a WITH(NOLOCK)
+		ON
+			a.GroupType = lui.RecCode AND a.RecStatus = 'A' AND ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY') AND UserID = @pUserID
 		WHERE 
-			GroupType = 'ACCOUNTAPPLICATION' 
-		AND 
-			RecStatus = 'A' 
-		AND 
-			UserID = @pUserID
-		AND
-			ApproverType IN ('REVIEWER', 'APPROVER', 'READONLY')
+			aga.RowID = @pRowID		
 	END
 	
 
@@ -134,11 +136,13 @@ SET NOCOUNT ON
 		OR
 			aga.CreatedBy = @pUserID
 		OR
-			((@sIsApprover = 1 OR @sIsReadonly = 1) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (@sIsApprover <> 1 OR aga.RecStatus <> 'W'))
+			((@sIsApprover = 1) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (@sIsApprover <> 1 OR aga.RecStatus <> 'W'))
 		OR
 			@sIsReviewer = 1
+		OR 
+			@sIsReadonly = 1
 		OR
-			(aga.RecStatus IN ('M', 'T') AND (@sIsApprover = 1 OR @sIsReadonly = 1))
+			(aga.RecStatus IN ('M', 'T') AND (@sIsApprover = 1))
 		)
 	GROUP BY
 		aga.RowID,

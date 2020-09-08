@@ -146,7 +146,7 @@ BEGIN
 			END
 			
 
-			IF((@pNewRecStatus NOT IN ('W', 'P', 'A') OR @sRecStatus NOT IN ('T', 'W', 'P', 'R')) AND @sIsNonChangableBasicFieldUpdate = 1)
+			IF((@pNewRecStatus NOT IN ('W', 'P', 'A') OR @sRecStatus NOT IN ('T', 'W', 'P', 'A', 'R')) AND @sIsNonChangableBasicFieldUpdate = 1)
 			BEGIN
 				INSERT INTO
 					@sResult
