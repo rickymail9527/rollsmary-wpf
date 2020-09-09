@@ -868,7 +868,7 @@ namespace RollsMary.Settlement.ViewModel {
                     if (_iouu != null) {
                         var _rec = _iouu.wLst.FirstOrDefault();
 
-                        if (_rec.wRateType == 'M') {
+                        if (_rec != null && _rec.wRateType == 'M') {
                             UcInAmountVM.IsMonthRate = true;
                             UcInAmountVM.wSourceCurrCode = _rec.wSourceCurrCode;
                             UcInAmountVM.wSourceFxRate = _rec.wSourceFxRate ?? 0;
