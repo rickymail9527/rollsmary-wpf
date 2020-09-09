@@ -29,7 +29,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         private static IAgentApplicationRepository _agentAppRepository = new AgentApplicationRepository(_autoMapperBase);
         private static ICreditApplicationRepository _creditAppRepository = new CreditApplicationRepository(_autoMapperBase);
         private IAgentApplicationService _agentAppService = new AgentApplicationService(_agentAppRepository);
-        private ICreditApplicationService _creditAppService = new DomainService.CreditApplication.CreditApplicationService(_creditAppRepository, _autoMapperBase);
+        private ICreditApplicationService _creditAppService = new DomainService.CreditApplication.CreditApplicationService(_creditAppRepository, _agentAppRepository);
 
         [OneTimeSetUp]
         public void Setup() {
@@ -42,8 +42,8 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 }
 
                 if (__info == null) {
-                   // IAutoMapper autoMapper = new AutoMapperBase();
-                    __info = new ApiCreditApplicationController(_creditAppService);
+                    // IAutoMapper autoMapper = new AutoMapperBase();
+                    __info = new ApiCreditApplicationController(_creditAppService, _autoMapperBase);
                 }
                 if (__agentInfo == null) {
                     IAutoMapper autoMapper = new AutoMapperBase();
@@ -134,7 +134,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     JsonResult<SUNCRMApiResponseBase> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
-                            _rtnList = ((JsonResult<SUNCRMApiResponseBase>)__info.GetCreditApplication(JsonConvert.DeserializeObject<GetCreditApplicationRt>(_t.wInputJson)));
+                            _rtnList = ((JsonResult<SUNCRMApiResponseBase>)__info.GetCreditApplication(JsonConvert.DeserializeObject<GetAgentApplicationRt>(_t.wInputJson)));
                         }
 
                         if (_rtnList != null) {

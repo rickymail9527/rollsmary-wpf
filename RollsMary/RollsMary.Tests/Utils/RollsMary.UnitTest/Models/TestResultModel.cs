@@ -18,6 +18,7 @@ namespace RollsMary.UnitTest.Models {
         public int wResultLen { get; set; }
         public string wTestResult { get; set; }
         public string wTestResultMessage { get; set; }
+        public int wRtnCode { get; set; }
 
     }
 }

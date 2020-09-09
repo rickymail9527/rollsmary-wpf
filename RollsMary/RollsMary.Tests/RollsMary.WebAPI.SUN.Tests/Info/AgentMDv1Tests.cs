@@ -35,12 +35,12 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         string __testProcessID = null;
         private static AutoMapperBase _autoMapperBase = new AutoMapperBase();
         private static IAgentMDRepository _agentMDRepository = new AgentMDRepository(_autoMapperBase);
-        private static RollsMary.WebAPI.SUN.DomainService.Agent.IAgentRepository _agentRepository = new AgentRepository();
-        private static ICountryOptionRepository _countryOptionRepository = new CountryOptionRepository();      
-       // private static readonly IDocumentRepository _docRepository;
+        private static RollsMary.WebAPI.SUN.DomainService.Agent.IAgentRepository _agentRepository = new AgentRepository(_autoMapperBase);
+        private static ICountryOptionRepository _countryOptionRepository = new CountryOptionRepository();
+        // private static readonly IDocumentRepository _docRepository;
         private static BaseInfo _baseInfo = new BaseInfo();
         private static DocumentRepository _documentRepository = new DocumentRepository(_autoMapperBase);
-        private IAgentMDService _agentMDService = new DomainService.AgentMD.AgentMDService(_agentMDRepository, _countryOptionRepository);
+        private IAgentMDService _agentMDService = new DomainService.AgentMD.AgentMDService(_agentMDRepository, _countryOptionRepository, _documentRepository);
         private IDocumentService _docService = new DomainService.RollsMaryDoc.DocumentService(_documentRepository, _baseInfo, _agentRepository, _autoMapperBase);
 
         [OneTimeSetUp]
@@ -53,7 +53,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 }
 
                 if (__info == null)
-                    __info = new ApiAgentMDController(_agentMDService);
+                    __info = new ApiAgentMDController(_agentMDService, _docService);
 
                 if (__testresultlist == null)
                     __testresultlist = new List<TestResultDtlModel>();

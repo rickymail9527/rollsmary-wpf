@@ -2564,7 +2564,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.wMessage += pMsg;
                 _rp.period = pOutYearMth;
                 byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
-              
+
                 return byteArray;
             }
 
@@ -2631,8 +2631,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.wMessage += pMsg;
 
                 byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
-              
-               
+
+
                 return byteArray;
 
             }
@@ -2684,8 +2684,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.date_from = pFromDateTime;
 
                 _rp.date_to = pToDateTime;
-                 byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
-              
+                byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
+
                 return byteArray;
             } else {
 
@@ -2744,7 +2744,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.period = pOutYearMth;
 
                 byte[] byteArray = Convert.FromBase64String("77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxyZXN1bHQ+DQogIDxNc2c+U3VjY2VzczwvTXNnPg0KICA8RGF0ZXRpbWU+MjAyMC0wNy0yOCAxNzowMDoyNDwvRGF0ZXRpbWU+DQogIDxDb3VudD4wPC9Db3VudD4NCjwvcmVzdWx0Pg==");
-              return byteArray;
+                return byteArray;
             }
 
 
@@ -5207,7 +5207,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
                         try {
-                            _rtn.result = _dc_api_sun_sunerp.SUN_GetTotalCreditApplications(_rt.UsrID).ToList();
+                            _rtn.result = _dc_api_sun_sunerp.SUN_GetCreditApplication(0, _rt.UsrID).ToList();
                             _rtn.wCode = 1;
                             _rtn.wSuccess = true;
                             _rtn.wMessage = "Success";

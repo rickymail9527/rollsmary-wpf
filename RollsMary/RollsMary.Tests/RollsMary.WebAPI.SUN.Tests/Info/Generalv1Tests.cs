@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         private static AutoMapperBase _autoMapperBase = new AutoMapperBase();
         private static DocumentRepository _documentRepository = new DocumentRepository(_autoMapperBase);
         private static BaseInfo _baseInfo = new BaseInfo();
-        private static IAgentRepository _agentRepository = new AgentRepository();
+        private static IAgentRepository _agentRepository = new AgentRepository(_autoMapperBase);
         private static DocumentService _documentService = new DocumentService(_documentRepository, _baseInfo, _agentRepository, _autoMapperBase);       
         private IOptionListService ApiGeneralController = new DomainService.OptionList.OptionListService();
 

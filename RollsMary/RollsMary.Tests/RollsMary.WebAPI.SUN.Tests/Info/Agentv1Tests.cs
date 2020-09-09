@@ -31,12 +31,12 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         string __sGUIDForTestBatchNo = null;
         string __testProcessID = null;
         private static AutoMapperBase _autoMapperBase = new AutoMapperBase();
-        private static IAgentRepository _agentRepository = new AgentRepository();
+        private static IAgentRepository _agentRepository = new AgentRepository(_autoMapperBase);
         private static IAgentMDRepository _agentMDRepository = new AgentMDRepository(_autoMapperBase);
         private static BaseInfo _baseInfo = new BaseInfo();
         private static ICountryOptionRepository _countryOptionRepository = new CountryOptionRepository();
         private static DocumentRepository _documentRepository = new DocumentRepository(_autoMapperBase);
-        private IAgentService _agentService = new DomainService.Agent.AgentService(_agentRepository, _agentMDRepository, _baseInfo, _documentRepository);
+        private IAgentService _agentService = new DomainService.Agent.AgentService(_agentRepository, _agentMDRepository, _baseInfo, _documentRepository, _countryOptionRepository);
         private IDocumentService _docService = new DomainService.RollsMaryDoc.DocumentService(_documentRepository, _baseInfo, _agentRepository, _autoMapperBase);
 
         [OneTimeSetUp]
@@ -49,7 +49,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 }
 
                 if (__info == null)
-                    __info = new ApiAgentController(_agentService);
+                    __info = new ApiAgentController(_agentService, _docService);
 
                 if (__testresultlist == null)
                     __testresultlist = new List<TestResultDtlModel>();
@@ -197,7 +197,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     JsonResult<SUNCRMApiResponseBase> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) { // when wType = [STRUCTURE] skip this 
-                            _rtnList = ((JsonResult<SUNCRMApiResponseBase>)__info.GetAgentDocumentList(JsonConvert.DeserializeObject<RollsMary.WebAPI.SUN.Models.ApiAgent.GetAgentDocumentListRt>(_t.wInputJson)));
+                            _rtnList = ((JsonResult<SUNCRMApiResponseBase>)__info.GetAgentDocumentList(JsonConvert.DeserializeObject<RollsMary.WebAPI.SUN.Models.ApiGeneral.GetAgentDocumentListRt>(_t.wInputJson)));
                         }
 
                         if (_rtnList != null) {
@@ -317,7 +317,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _rtnList = __info.SetDocuments(JsonConvert.DeserializeObject<RollsMary.WebAPI.SUN.Models.ApiAgent.SetDocumentsRt>(_t.wInputJson));
+                                _rtnList = __info.SetDocuments(JsonConvert.DeserializeObject<RollsMary.WebAPI.SUN.Models.ApiGeneral.SetAgentDocumentsRt>(_t.wInputJson));
                             }
 
                             if (_rtnList != null) {

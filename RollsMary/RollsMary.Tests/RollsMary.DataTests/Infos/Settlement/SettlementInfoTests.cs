@@ -5827,7 +5827,7 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                __info.SetSettleItemSet_Special(JsonConvert.DeserializeObject<SetSettleItemSet_SpecialRt>(_t.wInputJson), ref _rtnMsg);
+                                __info.SetSettleItemSet_Special(JsonConvert.DeserializeObject<SetSettleItemSet_SpecialRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
                                 _t.wRtnErrCode = _rtnErrCode;
                                 _t.wRtnMsg = _rtnMsg;
                             }

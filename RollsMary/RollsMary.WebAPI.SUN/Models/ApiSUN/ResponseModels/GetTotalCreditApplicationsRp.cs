@@ -6,6 +6,6 @@ using System.Collections.Generic;
 namespace RollsMary.WebAPI.SUN.Models.ApiSUN.ResponseModels {
     public class GetTotalCreditApplicationsRp : SUNCRMApiResponseBase {
         [JsonProperty("result")]
-        public List<SUN_GetTotalCreditApplicationsResult> result { get; set; }
+        public List<SUN_GetCreditApplicationResult> result { get; set; }
     }
 }
