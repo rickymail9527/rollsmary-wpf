@@ -905,7 +905,7 @@ namespace RollsMary.UnitTest {
                             // test case success
                             _checkDuration = false;
                             if (_testResult != "Fail") {
-                                if (_checkExpect == false && pRtnMsg.ToUpper() != "OK" && pRtnMsg.ToUpper() != "") {
+                                if (_checkExpect == false && pRtnMsg.ToUpper() != "" && !(new[] { "OK", "SUCCESS" }.Contains(pRtnMsg.ToUpper()))) {
                                     _testResult = "Fail";
                                     _sMessage = "Exception Error: ";
                                     _sMessage += (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "");
@@ -965,7 +965,7 @@ namespace RollsMary.UnitTest {
                             // test case success
                             _checkDuration = false;
                             if (_testResult != "Fail") {
-                                if (_checkExpect == false && pRtnMsg.ToUpper() != "OK" && pRtnMsg.ToUpper() != "") {
+                                if (_checkExpect == false && pRtnMsg.ToUpper() != "" && !(new[] { "OK", "SUCCESS" }.Contains(pRtnMsg.ToUpper()))) {
                                     _testResult = "Fail";
                                     _sMessage = "Exception Error: ";
                                     _sMessage += (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "");
@@ -1004,7 +1004,7 @@ namespace RollsMary.UnitTest {
 
                             // test case success
                             if (_testResult != "Fail") {
-                                if (_checkExpect == false && pRtnMsg.ToUpper() != "OK") {
+                                if (_checkExpect == false && pRtnMsg.ToUpper() != "" && !(new[] { "OK", "SUCCESS" }.Contains(pRtnMsg.ToUpper()))) {
                                     _testResult = "Fail";
                                     _sMessage = "Exception Error: ";
                                     _sMessage += (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "");
