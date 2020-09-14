@@ -75,6 +75,7 @@
     <Compile Include="Model\GetBFTranResult.cs" />
     <Compile Include="Model\Messages\EditExpTranCardMessage.cs" />
     <Compile Include="Model\Messages\EditExpTranMessage.cs" />
+    <Compile Include="Model\Messages\EditExpTranSunPosMessage.cs" />
     <Compile Include="Model\Messages\ExpTranOtherMessage.cs" />
     <Compile Include="Model\Messages\HotelRoomPrintoutPreviewMessage.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -90,6 +91,8 @@
     <Compile Include="ViewModel\BTMVisaCardApplyLstViewModel.cs" />
     <Compile Include="ViewModel\BTMVisaCardLstViewModel.cs" />
     <Compile Include="ViewModel\BTMVisaCardCreditViewModel.cs" />
+    <Compile Include="ViewModel\ExpTranSunPosDtlViewModel.cs" />
+    <Compile Include="ViewModel\ExpTranSunPosLstViewModel.cs" />
     <Compile Include="ViewModel\SetCreditViewModel.cs" />
     <Compile Include="ViewModel\AgentCardCashTranViewModel.cs" />
     <Compile Include="ViewModel\AgentCardDtlViewModel.cs" />
@@ -115,6 +118,12 @@
     </Compile>
     <Compile Include="View\BTMVisaCardCreditView.xaml.cs">
       <DependentUpon>BTMVisaCardCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpTranSunPosDtlView.xaml.cs">
+      <DependentUpon>ExpTranSunPosDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExpTranSunPosLstView.xaml.cs">
+      <DependentUpon>ExpTranSunPosLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SetCreditView.xaml.cs">
       <DependentUpon>SetCreditView.xaml</DependentUpon>
@@ -173,6 +182,14 @@
     <Page Include="View\BTMVisaCardCreditView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExpTranSunPosDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ExpTranSunPosLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\SetCreditView.xaml">
       <Generator>MSBuild:Compile</Generator>

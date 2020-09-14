@@ -922,9 +922,6 @@
     <None Include="Service References\AgentService\AgentService19.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\AgentService\AgentService191.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\AgentService\AgentService192.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1538,6 +1535,15 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetStaffFollowLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetSunPosExpTranDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetSunPosExpTranListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetSunPosExpTranSummaryByAgentCageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetTeamList_AgentRp.datasource">

@@ -175,6 +175,7 @@ namespace RollsMary.Store.ViewModel {
 
                 //一條龍自動連本金2
                 if (!string.IsNullOrEmpty(wRollingBatchGuid)) {
+                    GenTransferGuid("RTC");
                     IsWithStore = true;
                 }
 
@@ -438,7 +439,7 @@ namespace RollsMary.Store.ViewModel {
 
                         case "BPlay":
                         case "SCMv3_BPlay":
-
+                            GenTransferGuid("BTC");
                             wRollingCentrePlayType = "B";
                             IsShowBPlayChip_I = true;
 
@@ -518,7 +519,7 @@ namespace RollsMary.Store.ViewModel {
                     } else {
                         UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                     }
-                    
+
                 }
             }
 
@@ -843,7 +844,7 @@ namespace RollsMary.Store.ViewModel {
                 case "CustomerData":
                     if (UcCustomerVM.CustomerData != null) {
                         wCustIDNo = UcCustomerVM.CustomerData.wIDNo;
-                    }                    
+                    }
                     break;
                 case "wRefRID":
                     UcPhotoVM.wRefRID = UcCustomerVM.wRefRID;
@@ -3166,7 +3167,7 @@ namespace RollsMary.Store.ViewModel {
 
             }
 
-            
+
 
             //2018-09-04 OP#20576,會計開戶條件，wIsSpecialCreateQualified為I提款或者轉賬的時候需要check存款提完之後是否滿足條件
             if (__isCheckAgentIsCreateQualified) {
@@ -3309,12 +3310,21 @@ namespace RollsMary.Store.ViewModel {
                 decimal __dailyCashOutAmt = decimal.Zero;
                 decimal __dailyCashInAmt = decimal.Zero;
 
+                string __CashOutCurrCode = (AreaType == "O") ? UcAmountVM_To.wCurrCode : UcAmountVM.wCurrCode;
+                decimal __CashOutAmountHKD = (AreaType == "O") ? UcAmountVM_To.wAmountHKD_Win : UcAmountVM.wAmountHKD;
+                decimal __CashOutAmount = (AreaType == "O") ? UcAmountVM_To.wAmount_Win : UcAmountVM.wAmount;
+
+                if ((AreaType == "O") && (new string[] { "TRANSFER" }.Contains(FinancialServiceType))) {
+                    __CashOutCurrCode = UcAmountVM.wCurrCode;
+                    __CashOutAmountHKD = UcAmountVM.wAmountHKD_Win;
+                    __CashOutAmount = UcAmountVM.wAmount_Win;
+                }
+
                 //Check CashOut
                 if (new string[] { "CHIPB", "MTHINTEREST", "CAPITAL" }.Contains(FinancialTranType)
                     && (FinancialActionType == "CASH" || FinancialServiceType == "TRANSFER")
                     && wRollingBatchGuid is null && IsFlow == false) {
-
-                    decimal __CashOutAmount = (AreaType == "O") ? UcAmountVM_To.wAmountHKD_Win : UcAmountVM.wAmountHKD;
+                                        
                     StoreRepository _repository = new StoreRepository();
 
                     List<GetAgentDailyCashOut_AgentListRt> TranAgentList = new List<GetAgentDailyCashOut_AgentListRt>() { };
@@ -3328,10 +3338,12 @@ namespace RollsMary.Store.ViewModel {
                     GetAgentDailyCashOutRp _rtn = _repository.GetAgentDailyCashOut(new GetAgentDailyCashOutRt() {
                         pAgentCodeIn = UcAgentVM.wAgentCodeIn
                         , pTranAgentList = TranAgentList.ToArray()
-                        , pCashOut = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * - 1)
+                        , pCashOut = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutAmount : UcAmount_DepositTypeVM.wAmount_Ttl * -1)
+                        , pCashOutHKD = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl * -1)
+                        , pCurrCode = ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutCurrCode : UcAmount_DepositTypeVM.wCurrCode)
                         , pCustCName = UcCustomerVM.wCustCName
                         , pCustIDNo = wCustIDNo
-                        , pIsTransfer = FinancialServiceType == "TRANSFER" ? 'Y':'N'
+                        , pIsTransfer = FinancialServiceType == "TRANSFER" ? 'Y' : 'N'
                     });
 
                     if ((_rtn.wRecordCount ?? 0) > 0) {
@@ -3399,7 +3411,7 @@ namespace RollsMary.Store.ViewModel {
                                 //"\r\n",
                                 string.Format(Lang.txtWarningCashOutOverDailyLimitDtl_Current
                                     , ((FinancialServiceType == "WITHDRAWAL") ? Lang.txtWithdrawal : (FinancialServiceType == "TRANSFER") ? Lang.txtTransfer : Lang.txtDeposit)
-                                    , (((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl) / 10000).ToString(ConstantString.STR_AMT_FORMAT)),
+                                    , (((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl) / 10000).ToString(ConstantString.STR_AMT_FORMAT)),
                                 "\r\n",
                                 "\r\n",
                                 //_DailyLimitWarningMsg,
@@ -3421,12 +3433,13 @@ namespace RollsMary.Store.ViewModel {
                                 _jsonRequest.pCageCodeIn = UcCompanyVM.wCageCodeIn;
                                 _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
                                 _jsonRequest.pAuthBy = base.UpdateAuthRid ?? 0;
-                                _jsonRequest.pCashOutAmt = (new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl;
+                                _jsonRequest.pCashOutAmt = (new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl;
                                 _jsonRequest.pDailyCashOutAmt = (decimal)10000000 + ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? ((__dailyCashOutAmt * -1) + __dailyCashInAmt) : ((__dailyCashInAmt * -1) + __dailyCashOutAmt));
                                 _jsonRequest.pRemark = "";
                                 _jsonRequest.pIsWithdraw = IsWithdraw;
                                 //_jsonRequest.pDailyCashOutAmt = _rtn.wLst.FirstOrDefault().wOutAmountHKD;
                                 _jsonRequest.pFinancialServiceType = FinancialServiceType;
+                                _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
 
                                 pRt = new SendSunERPSMSResultRt();
                                 pRt.RowID = 0;
@@ -5260,11 +5273,12 @@ namespace RollsMary.Store.ViewModel {
                         _jsonRequest.pCageCodeIn = UcCompanyVM.wCageCodeIn;
                         _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
                         _jsonRequest.pAuthBy = wCashOutAuthRid ?? 0;
-                        _jsonRequest.pCashOutAmt = (new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? UcAmountVM.wAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl;
+                        _jsonRequest.pCashOutAmt = (new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? __CashOutAmountHKD : UcAmount_DepositTypeVM.wAmountHKD_Ttl;
                         _jsonRequest.pRemark = wSysRemark_Org;
                         _jsonRequest.pIsWithdraw = IsWithdraw;
                         _jsonRequest.pDailyCashOutAmt = (decimal)10000000 + ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) ? ((__dailyCashOutAmt * -1) + __dailyCashInAmt) : ((__dailyCashInAmt * -1) + __dailyCashOutAmt));
                         _jsonRequest.pFinancialServiceType = FinancialServiceType;
+                        _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
                         //_jsonRequest.pDailyCashInAmt = __dailyCashInAmt + ((FinancialServiceType != "WITHDRAWAL")? UcAmount_DepositTypeVM.wAmountHKD_Ttl)
 
                         pRt = new SendSunERPSMSResultRt();
@@ -7973,6 +7987,7 @@ namespace RollsMary.Store.ViewModel {
             public decimal pDailyCashOutAmt { get; set; }
             public decimal pDailyCashInAmt { get; set; }
             public string pFinancialServiceType { get; set; }
+            public DateTime pUpdDT { get; set; }
         }
     }
 

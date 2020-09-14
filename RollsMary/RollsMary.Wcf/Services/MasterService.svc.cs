@@ -1824,6 +1824,20 @@ namespace RollsMary.Wcf.Services {
         }
         #endregion
 
-
+        public SetSunpplActionCodeFailLogRp SetSunpplActionCodeFailLog(SetSunpplActionCodeFailLogRt pRt) {
+            SetSunpplActionCodeFailLogRp _rtn = new SetSunpplActionCodeFailLogRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn.wResult = _info.SetSunpplActionCodeFailLog(pRt, ref _errCode, ref _msg);
+                _rtn.msg = _msg;
+                _rtn.ErrCode = _errCode;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rtn;
+        }
     }
 }

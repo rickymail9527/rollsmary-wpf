@@ -18163,6 +18163,9 @@ namespace RollsMary.Others.OthersService {
         private System.Nullable<short> wNotForRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wPitTelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -18515,6 +18518,19 @@ namespace RollsMary.Others.OthersService {
                 if ((this.wNotForRollingField.Equals(value) != true)) {
                     this.wNotForRollingField = value;
                     this.RaisePropertyChanged("wNotForRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wPitTel {
+            get {
+                return this.wPitTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wPitTelField, value) != true)) {
+                    this.wPitTelField = value;
+                    this.RaisePropertyChanged("wPitTel");
                 }
             }
         }

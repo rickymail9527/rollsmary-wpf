@@ -300,8 +300,14 @@ namespace RollsMary.SignalR.Model {
                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
 
 
-                        if (__queryName == QueryName.CreditApplication.ToString()) {
-                            _context.Clients.All.pushUpdateCreditApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        if (__queryName == QueryName.CageAgentApplication.ToString()) {
+                            _context.Clients.All.pushUpdateCageAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        } else if (__queryName == QueryName.MemberAgentApplication.ToString()) {
+                            _context.Clients.All.pushUpdateMemberAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        } else if (__queryName == QueryName.CentralCreditAgentApplication.ToString()) {
+                            _context.Clients.All.pushUpdateCentralCreditAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        } else if (__queryName == QueryName.AccountAgentApplication.ToString()) {
+                            _context.Clients.All.pushUpdateAccountAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                         } else if (__queryName == QueryName.PitRequest.ToString()) {
                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdatePitRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                         } else if (__queryName == QueryName.RemittanceTranExchange.ToString()) {

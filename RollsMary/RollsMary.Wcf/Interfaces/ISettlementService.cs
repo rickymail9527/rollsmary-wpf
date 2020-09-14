@@ -31,8 +31,18 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSpecificCommissionApplicationAgentAndAgentFollowDetail")]
+        GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp GetSpecificCommissionApplicationAgentAndAgentFollowDetail(GetSpecificCommissionApplicationAgentAndAgentFollowDetailRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentByCode")]
         GetAgentByCodeRp GetAgentByCode(GetAgentByCodeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentByCodeWithStatus")]
+        GetAgentByCodeWithStatusRp GetAgentByCodeWithStatus(GetAgentByCodeWithStatusRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
