@@ -39957,6 +39957,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 餐廳是可BTM，請檢查.
+        /// </summary>
+        public static string txtIsBTMRestaurant {
+            get {
+                return ResourceManager.GetString("txtIsBTMRestaurant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本票責任聲明書.
         /// </summary>
         public static string txtIsCashCheckNotice {
