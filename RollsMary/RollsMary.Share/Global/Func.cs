@@ -382,9 +382,9 @@ namespace RollsMary.Share.Global {
                 _rtn = Convert10kToMil(amt, writtenLang).ToString(numFormat) + _amtUnit;
             } else
                 if (needAmtUnit == 'Y') {
-                _rtn = "(" + "<wtxtHKD>" + " $" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + ")" + _amtUnit;
+                _rtn = "($" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + ")" + _amtUnit + " <wtxtHKD>";
             } else {
-                _rtn = "<wtxtHKD>" + " $" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + _amtUnit;
+                _rtn = "$" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + _amtUnit + " <wtxtHKD>";
             }
 
             return _rtn;
@@ -471,7 +471,7 @@ namespace RollsMary.Share.Global {
             string pNumFormat = ConstantString.STR_AMT_FORMAT;
             _prevtypeName = (prevType == "1" ? "<wtxtCommon>" : prevType == "2" ? "<wtxtSettleAlone>" : FormatAmtString((prev / _base), writtenLang, pNumFormat, 'N'));
             _currtypeName = (currType == "1" ? "<wtxtCommon>" : currType == "2" ? "<wtxtSettleAlone>" : FormatAmtString((curr / _base), writtenLang, pNumFormat, 'N'));
-            string langJP = LangList.jp_JP.ToString(), langKO = LangList.ko_KR.ToString();
+            string langJP = WrittenLang.JPN.ToString(), langKO = WrittenLang.KOR.ToString();
             switch (fieldName) {
                 case "wCreditAmtForeign":
                 case "wCreditAmtYellow":

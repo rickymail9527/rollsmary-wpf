@@ -11,8 +11,6 @@ namespace RollsMary.Share.Models.SMS {
         public string wAgentCode { get; set; }
         public string wAgentCode_Display { get; set; }
 
-        private string __wAgentCName = "";
-
         public string wAgentCName {
             get {
                 return wAgentCode + " " + ((wWrittenLang == "HKG" || wEName == "") ? wCName : wEName);
@@ -44,7 +42,7 @@ namespace RollsMary.Share.Models.SMS {
                     _toCreditAmt = wCreditCapitalAmt ?? 0;
                 }
 
-                _rtn = Func.ConvertSMSDataAmt(_fromCreditAmt, _toCreditAmt, "wCreditAmt", "", "", wWrittenLang) + " " + wCurrCodeDisplay;
+                _rtn = Func.ConvertSMSDataAmt(_fromCreditAmt, _toCreditAmt, "wCreditAmt", "", "", wWrittenLang);
                 return _rtn;
             }
             set { __wCreditAmtStr = value; }

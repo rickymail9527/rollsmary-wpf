@@ -235,10 +235,9 @@ namespace RollsMary.Share.Models.SMS {
                 //        Func.FormatAmtWithBillionString(Func.GetValueByBase(_capital), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') +
                 //        ((wCapitalCurrCode != "HKD") ? " (<txtHKD> " +
                 //        Func.FormatAmtWithBillionString(Func.GetValueByBase(wCapitalHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + ")" :"");
-                _rtn = (/*(wWrittenLang == "HKG" || wWrittenLang == "CHN") ? wCapitalCurrCodeCName : */wCapitalCurrCodeDisplay) + " " +
-                        Func.FormatAmtWithBillionString(Func.GetValueByBase(_capital), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') +
-                        ((wCapitalCurrCode != wCustCurrCode) ? "(" + wCustCurrCodeDisplay + " " +
-                        Func.FormatAmtWithBillionString(Func.GetValueByBase(_capital) * wCapitalFxRate / wCapitalFxRateDiv, wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + ")" : "");
+                _rtn = Func.FormatAmtWithBillionString(Func.GetValueByBase(_capital), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " " + wCapitalCurrCodeDisplay +
+                        ((wCapitalCurrCode != wCustCurrCode) ? "(" +
+                        Func.FormatAmtWithBillionString(Func.GetValueByBase(_capital) * wCapitalFxRate / wCapitalFxRateDiv, wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " " + wCustCurrCodeDisplay + ")" : "");
                 //_rtn = "<wtxt" + wCustCurrCode + ">" + " " +
                 //        Func.FormatAmtWithBillionString(Func.GetValueByBase(_capital), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                 return _rtn;

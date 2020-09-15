@@ -57,8 +57,10 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wUsrId { get; set; }
 
-        public string wWrittenLang { get; set; }
+        private string _wWrittenLang;
+        public string wWrittenLang { get { return _wWrittenLang; } set { _wWrittenLang = value; if (wWrittenLang.Equals(WrittenLang.ENG.ToString())) isNoSpaceAfterAction = true; } }
 
+        private bool isNoSpaceAfterAction;
         public DateTime wCurDateTime { get; set; }
 
         public string wDepositor { get; set; }
@@ -74,9 +76,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wStoreAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wStoreAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 //轉換
@@ -164,9 +166,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wChipIAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wChipIAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -182,9 +184,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalFAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalFAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -200,9 +202,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalMAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalMAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -218,9 +220,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalHAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalHAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -236,10 +238,10 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalCAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
 
                     } else if (wCapitalCAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -255,9 +257,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalSAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalSAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -273,9 +275,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalOAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalOAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -292,9 +294,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalGAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalGAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -322,9 +324,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wStoreAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wStoreAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 //轉換
@@ -353,9 +355,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wChipIAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wChipIAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -371,9 +373,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalFAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalFAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -389,9 +391,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalMAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalMAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -407,9 +409,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalHAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalHAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -425,9 +427,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalCAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalCAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -443,9 +445,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalSAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalSAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -461,9 +463,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalOAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalOAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
@@ -480,9 +482,9 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "  ";
                     currCodeDisplay = currKey.ToSMSLvl3Tag();
                     if (wCapitalGAmtDict[currKey] > 0) {
-                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtWithdraw>" : "<wtxtWithdraw> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     } else if (wCapitalGAmtDict[currKey] < 0) {
-                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
+                        rtnStr += (isNoSpaceAfterAction ? "<wtxtDeposit>" : "<wtxtDeposit> ") + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + currCodeDisplay;
                     }
                 }
                 return rtnStr;
