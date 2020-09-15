@@ -1341,6 +1341,9 @@ namespace RollsMary.Core.CoreService {
         private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wSunpplLockField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSysLangField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1812,6 +1815,19 @@ namespace RollsMary.Core.CoreService {
                 if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wSunpplLock {
+            get {
+                return this.wSunpplLockField;
+            }
+            set {
+                if ((this.wSunpplLockField.Equals(value) != true)) {
+                    this.wSunpplLockField = value;
+                    this.RaisePropertyChanged("wSunpplLock");
                 }
             }
         }
@@ -6484,6 +6500,9 @@ namespace RollsMary.Core.CoreService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAccountTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6523,6 +6542,19 @@ namespace RollsMary.Core.CoreService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAccountType {
+            get {
+                return this.wAccountTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAccountTypeField, value) != true)) {
+                    this.wAccountTypeField = value;
+                    this.RaisePropertyChanged("wAccountType");
+                }
             }
         }
         

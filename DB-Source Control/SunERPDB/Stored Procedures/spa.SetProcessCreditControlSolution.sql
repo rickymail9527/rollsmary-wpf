@@ -26,7 +26,7 @@ CREATE PROCEDURE [spa].[SetProcessCreditControlSolution]
 	SolutionStatus判定
 	SolutionExpDate = EndDate + postpone
 	
-
+	OP#38842 修改欠M標籤回款計算方式 (拎走贏錢還M)
 	*/
 	@pBaseJson		NVARCHAR(MAX),
 	@pJson			NVARCHAR(MAX),
@@ -86,7 +86,8 @@ BEGIN
 	@sLatestSolutionRID			BIGINT, -- added on 19/05/2020
 	@sRefIOUJson				NVARCHAR(MAX) = '',
 	@sJson						NVARCHAR(MAX),
-	@sIsUpdateStartDate			 CHAR(1) = 'N' --startDate若被UPDATE, overDueAmt和CreditControlSolutionRefIOU 亦會不同
+	@sIsUpdateStartDate			CHAR(1) = 'N' --startDate若被UPDATE, overDueAmt和CreditControlSolutionRefIOU 亦會不同
+
 
 	DECLARE @BaseJsonDataTable TABLE(
 		TestMode INT, 
@@ -718,41 +719,81 @@ BEGIN
 		
 			IF @sHasNewRowID = 'Y' OR @sIsUpdateStartDate = 'Y' BEGIN
 			-- 1.1 於方案成立前借的未還清MARKER
+			IF @sHasNewRowID = 'Y' BEGIN
+				INSERT INTO #sAgent_IOU
+				(	
+					RowID,
+					AgentCodeIn,
+					RefNo,
+					CurrCode,
+					Amt,
+					OverdueAmt,
+					FreezeAmt,
+					AmtHKD,
+					OverdueAmtHKD,
+					FreezeAmtHKD
+				)
+				SELECT DISTINCT
+				ccs.RowID,
+				ccs.AgentCodeIn,	
+				mai.wRefNo,
+				mai.wCurrCode,			
+				mai.wOutstanding,
+				mai.wOutstanding - mai.wFreezeAmt,
+				mai.wFreezeAmt,	
+				mai.wOutstanding * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1),
+				mai.wOutstanding * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1) - mai.wFreezeAmt * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1),
+				mai.wFreezeAmt * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1)
+				FROM RollsMary.dbo.mAgentIOU mai WITH (NOLOCK)
+				INNER JOIN #sCreditControlSolution ccs
+				ON ccs.AgentCodeIn = mai.wAgentCodeIn
+				AND DATEADD(DAY, mai.wCreditDay, mai.wCheckOutDateTime) <= ccs.StartDate
+				LEFT JOIN #sCurrRate_IOU scr 
+				ON mai.wCurrCode = scr.CurrCode
+				WHERE 
+				ccs.RowID = 0 
+				AND mai.wMType IN ('IOU', 'Y', 'F')
+				AND mai.wOutstanding - mai.wFreezeAmt > 0 
 			
-			INSERT INTO #sAgent_IOU
-			(	
-				RowID,
-			    AgentCodeIn,
-				RefNo,
-			    CurrCode,
-			    Amt,
-			    OverdueAmt,
-			    FreezeAmt,
-			    AmtHKD,
-			    OverdueAmtHKD,
-			    FreezeAmtHKD
-			)
-			SELECT DISTINCT
-			ccs.RowID,
-			ccs.AgentCodeIn,	
-			mai.wRefNo,
-			mai.wCurrCode,			
-			mai.wOutstanding,
-			mai.wOutstanding - mai.wFreezeAmt,
-			mai.wFreezeAmt,	
-			mai.wOutstanding * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1),
-			mai.wOutstanding * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1) - mai.wFreezeAmt * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1),
-			mai.wFreezeAmt * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1)
-		FROM RollsMary.dbo.mAgentIOU mai WITH (NOLOCK)
-		INNER JOIN #sCreditControlSolution ccs
-			ON ccs.AgentCodeIn = mai.wAgentCodeIn
-			AND DATEADD(DAY, mai.wCreditDay, mai.wCheckOutDateTime) <= ccs.StartDate
-		LEFT JOIN #sCurrRate_IOU scr 
-			ON mai.wCurrCode = scr.CurrCode
-		WHERE 
-			mai.wMType IN ('IOU', 'Y', 'F')
-			AND mai.wOutstanding - mai.wFreezeAmt > 0 
+				END
+				ELSE IF @sIsUpdateStartDate = 'Y' BEGIN
+					INSERT INTO #sAgent_IOU
+				(	
+					RowID,
+					AgentCodeIn,
+					RefNo,
+					CurrCode,
+					Amt,
+					OverdueAmt,
+					FreezeAmt,
+					AmtHKD,
+					OverdueAmtHKD,
+					FreezeAmtHKD
+				)
+				SELECT DISTINCT
+				ccs.RowID,
+				ccs.AgentCodeIn,	
+				mai.wRefNo,
+				mai.wCurrCode,			
+				mai.wOutstanding,
+				mai.wOutstanding - mai.wFreezeAmt,
+				mai.wFreezeAmt,	
+				mai.wOutstanding * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1),
+				mai.wOutstanding * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1) - mai.wFreezeAmt * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1),
+				mai.wFreezeAmt * ISNULL(CASE WHEN mai.wRateType = 'D' THEN scr.FxRate ELSE mai.wFxRate END, 1)
+				FROM RollsMary.dbo.mAgentIOU mai WITH (NOLOCK)
+				INNER JOIN #sCreditControlSolution ccs
+				ON ccs.AgentCodeIn = mai.wAgentCodeIn
+				AND DATEADD(DAY, mai.wCreditDay, mai.wCheckOutDateTime) <= ccs.StartDate
+				LEFT JOIN #sCurrRate_IOU scr 
+				ON mai.wCurrCode = scr.CurrCode
+				WHERE 
+				ccs.RowID != 0 
+				AND mai.wMType IN ('IOU', 'Y', 'F')
+				AND mai.wOutstanding - mai.wFreezeAmt > 0 
+			END	
 
+			
 			
 		
 		-- 1.2 計方案定立時總借貸
@@ -811,7 +852,7 @@ BEGIN
 			INNER JOIN RollsMary.dbo.eIOUTran eit
 				ON eit.wRefNo = tccsri.IOURefNo AND eit.wIOUType <> 'CH'
 					AND RIGHT(eit.wTranType, 1) = 'R'	
-					AND eit.wReturnType IN ('C', 'W', 'S', 'T')
+					AND eit.wReturnType IN ('C', 'S', 'T')
 			LEFT JOIN #sCurrRate_IOU scr 
 				ON eit.wCurrCode = scr.CurrCode
 			WHERE eit.wDate BETWEEN stccs.StartDate AND stccs.SolutionExpDate
@@ -832,7 +873,7 @@ BEGIN
 			INNER JOIN RollsMary.dbo.eSpecialIOUTran esit
 				ON esit.wRefNo = tccsri.IOURefNo AND esit.wIOUType <> 'CH'
 					AND RIGHT(esit.wTranType, 1) = 'R'	
-					AND esit.wReturnType IN ('C', 'W', 'S', 'T')
+					AND esit.wReturnType IN ('C', 'S', 'T')
 			LEFT JOIN #sCurrRate_IOU scr 
 				ON esit.wCurrCode = scr.CurrCode
 			WHERE esit.wDate BETWEEN stccs.StartDate AND stccs.SolutionExpDate

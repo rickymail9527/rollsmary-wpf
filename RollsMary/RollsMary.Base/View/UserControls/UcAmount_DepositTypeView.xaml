@@ -61,9 +61,14 @@
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Visibility="{Binding VisSource}">
-                    <StackPanel Orientation="Horizontal" Width="220">
-                        <TextBlock Text="{Binding wTxtSourceCurrCode}" Style="{StaticResource LabelStyle}"/>
-                        <ComboBox SelectedValue="{Binding wSourceCurrCode}" SelectedValuePath="wToCurrCode" DisplayMemberPath="wToCName" ItemsSource="{Binding SourceCurrCodeResult}" IsEnabled="{Binding IsEnabledwCurrCode}" />
+                    <StackPanel Width="220" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtSourceCurrCode}" />
+                        <ComboBox
+                            DisplayMemberPath="wToCName"
+                            IsEnabled="{Binding IsEnabledwCurrCode}"
+                            ItemsSource="{Binding SourceCurrCodeResult}"
+                            SelectedValue="{Binding wSourceCurrCode}"
+                            SelectedValuePath="wToCurrCode" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrRate}" />
@@ -100,11 +105,15 @@
                             <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
                         </StackPanel>
 
-                        <!--SourceAmt-->
+                        <!--  SourceAmt  -->
                         <StackPanel Orientation="Horizontal" Visibility="{Binding VisSource}">
-                            <TextBlock Text="{Binding wTxtAmount}" Style="{StaticResource LabelStyle}"/>
-                            <TextBox Text="{Binding wSourceAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle}" PreviewTextInput="NumberValidationTextBox" IsReadOnly="True"/>
-                            <TextBlock Text="{x:Static lang:Lang.global_txtTenk}" Style="{StaticResource FooterStyle}"/>
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtAmount}" />
+                            <TextBox
+                                IsReadOnly="True"
+                                PreviewTextInput="NumberValidationTextBox"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding wSourceAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
                         </StackPanel>
                         <!--  HKD  -->
                         <StackPanel Orientation="Horizontal" Visibility="{Binding VisAmountHKD, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -154,7 +163,7 @@
                 <StackPanel Orientation="Vertical" Visibility="{Binding IsShowWin, Converter={StaticResource BoolToVisibilityConverter}}">
 
                     <StackPanel Visibility="{Binding IsShowDepositType, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <!-- 現金碼  -->
+                        <!--  現金碼  -->
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsTenk, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel Width="220" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtAmount_CashChip}" />
@@ -162,11 +171,11 @@
                                 <b:TextBoxEx IsReadOnly="{Binding IsReadOnlywAmount}" Style="{StaticResource TextBoxStyle}">
                                     <TextBox.Text>
                                         <Binding
-                                        Converter="{StaticResource AmountConvertor}"
-                                        ConverterParameter="K0"
-                                        Path="wAmount_CashChip"
-                                        StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
-                                        TargetNullValue="" />
+                                            Converter="{StaticResource AmountConvertor}"
+                                            ConverterParameter="K0"
+                                            Path="wAmount_CashChip"
+                                            StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
+                                            TargetNullValue="" />
                                     </TextBox.Text>
                                 </b:TextBoxEx>
                                 <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
@@ -176,16 +185,16 @@
                             <StackPanel Orientation="Horizontal" Visibility="{Binding VisAmountHKD, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtAmountHKD}" />
                                 <TextBox
-                                IsReadOnly="True"
-                                PreviewTextInput="NumberValidationTextBox"
-                                Style="{StaticResource TextBoxStyle}"
-                                Text="{Binding wAmountHKD_CashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    IsReadOnly="True"
+                                    PreviewTextInput="NumberValidationTextBox"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding wAmountHKD_CashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
                             </StackPanel>
 
                         </StackPanel>
 
-                        <!-- 本票  -->
+                        <!--  本票  -->
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsTenk, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel Width="220" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtAmount_Cheque}" />
@@ -193,11 +202,11 @@
                                 <b:TextBoxEx IsReadOnly="{Binding IsReadOnlywAmount}" Style="{StaticResource TextBoxStyle}">
                                     <TextBox.Text>
                                         <Binding
-                                        Converter="{StaticResource AmountConvertor}"
-                                        ConverterParameter="K0"
-                                        Path="wAmount_Cheque"
-                                        StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
-                                        TargetNullValue="" />
+                                            Converter="{StaticResource AmountConvertor}"
+                                            ConverterParameter="K0"
+                                            Path="wAmount_Cheque"
+                                            StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
+                                            TargetNullValue="" />
                                     </TextBox.Text>
                                 </b:TextBoxEx>
                                 <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
@@ -207,16 +216,16 @@
                             <StackPanel Orientation="Horizontal" Visibility="{Binding VisAmountHKD, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtAmountHKD}" />
                                 <TextBox
-                                IsReadOnly="True"
-                                PreviewTextInput="NumberValidationTextBox"
-                                Style="{StaticResource TextBoxStyle}"
-                                Text="{Binding wAmountHKD_Cheque, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    IsReadOnly="True"
+                                    PreviewTextInput="NumberValidationTextBox"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding wAmountHKD_Cheque, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
                             </StackPanel>
 
                         </StackPanel>
 
-                        <!-- 匯款  -->
+                        <!--  匯款  -->
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsTenk, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel Width="220" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtAmount_RemittanceTran}" />
@@ -224,11 +233,11 @@
                                 <b:TextBoxEx IsReadOnly="{Binding IsReadOnlywAmount}" Style="{StaticResource TextBoxStyle}">
                                     <TextBox.Text>
                                         <Binding
-                                        Converter="{StaticResource AmountConvertor}"
-                                        ConverterParameter="K0"
-                                        Path="wAmount_RemittanceTran"
-                                        StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
-                                        TargetNullValue="" />
+                                            Converter="{StaticResource AmountConvertor}"
+                                            ConverterParameter="K0"
+                                            Path="wAmount_RemittanceTran"
+                                            StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
+                                            TargetNullValue="" />
                                     </TextBox.Text>
                                 </b:TextBoxEx>
                                 <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
@@ -238,16 +247,16 @@
                             <StackPanel Orientation="Horizontal" Visibility="{Binding VisAmountHKD, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtAmountHKD}" />
                                 <TextBox
-                                IsReadOnly="True"
-                                PreviewTextInput="NumberValidationTextBox"
-                                Style="{StaticResource TextBoxStyle}"
-                                Text="{Binding wAmountHKD_RemittanceTran, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    IsReadOnly="True"
+                                    PreviewTextInput="NumberValidationTextBox"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding wAmountHKD_RemittanceTran, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
                             </StackPanel>
 
                         </StackPanel>
 
-                        <!-- 佣金  -->
+                        <!--  佣金  -->
                         <StackPanel Orientation="Horizontal" Visibility="{Binding IsTenk, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel Width="220" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtAmount_Commission}" />
@@ -255,11 +264,11 @@
                                 <b:TextBoxEx IsReadOnly="{Binding IsReadOnlywAmount}" Style="{StaticResource TextBoxStyle}">
                                     <TextBox.Text>
                                         <Binding
-                                        Converter="{StaticResource AmountConvertor}"
-                                        ConverterParameter="K0"
-                                        Path="wAmount_Commission"
-                                        StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
-                                        TargetNullValue="" />
+                                            Converter="{StaticResource AmountConvertor}"
+                                            ConverterParameter="K0"
+                                            Path="wAmount_Commission"
+                                            StringFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}"
+                                            TargetNullValue="" />
                                     </TextBox.Text>
                                 </b:TextBoxEx>
                                 <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
@@ -269,10 +278,10 @@
                             <StackPanel Orientation="Horizontal" Visibility="{Binding VisAmountHKD, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wTxtAmountHKD}" />
                                 <TextBox
-                                IsReadOnly="True"
-                                PreviewTextInput="NumberValidationTextBox"
-                                Style="{StaticResource TextBoxStyle}"
-                                Text="{Binding wAmountHKD_Commission, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    IsReadOnly="True"
+                                    PreviewTextInput="NumberValidationTextBox"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding wAmountHKD_Commission, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 <TextBlock Style="{StaticResource FooterStyle}" Text="{x:Static lang:Lang.global_txtTenk}" />
                             </StackPanel>
 

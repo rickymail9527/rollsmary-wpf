@@ -433,5 +433,12 @@ namespace RollsMary.WebAPI.OP.WebServices {
             return _rtnList;
         }
 
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OP_GetValue_GetSMSOperateCustWinDoubleResult> OP_GetValue_GetSMSOperateCustWinDouble(OP_GetValue_ByTableCodeKeyListRt pRt, ref string pMsg) {
+            WebApiInfo _info = new WebApiInfo();
+            List<OP_GetValue_GetSMSOperateCustWinDoubleResult> _rtnList = _info.OP_GetValue_GetSMSOperateCustWinDouble(pRt, ref pMsg);
+            return _rtnList;
+        }
     }
 }

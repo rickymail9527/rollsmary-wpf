@@ -18,6 +18,7 @@ CREATE PROC [apiSet].[SUN_SetAgentApplication]
 	  @pMainCompNo INT,
 	  @pIndividualJson NVARCHAR(MAX),
 	  @pDtlJson NVARCHAR(MAX),
+	  @pNeedReturnResult BIT = 1,
 	  @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	  --@pNonceToken VARCHAR(64) ,
       @pErrCode INT = 0 OUTPUT ,
@@ -227,17 +228,22 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			--	RETURN;
 			--END
 		END
-		IF (@pIsExamined = 1　OR @pActionType = 'C') AND @sAgARecStatus IN ('A', 'R', 'C')
+		IF @pIsExamined = 1 AND @sAgARecStatus <> 'P'
 		BEGIN
 			SET @pErrCode = 207;
-			SET @pErrMsg = 'The application has been approved/rejected/cancelled.';
+			SET @pErrMsg = 'The application can only be approved/rejected when it is PENDING.';
 			RETURN;
 		END
-		
-		ELSE IF @pActionType = 'C' AND @sIsReviewer <> 1 AND @sIsCreator = 0
+		ELSE IF @pActionType = 'C' AND @sAgARecStatus NOT IN ('W', 'P')
+		BEGIN
+			SET @pErrCode = 251;
+			SET @pErrMsg = 'The application can only be cancelled when it is REVIEWING/PENDING.';
+			RETURN;
+		END
+		ELSE IF @pActionType = 'C' AND @sIsCreator = 0
 		BEGIN
 			SET @pErrCode = 212;
-			SET @pErrMsg = 'The application can only be edited/cancelled by the creator or a reviewer.';
+			SET @pErrMsg = 'The application can only be cancelled by the creator.';
 			RETURN;
 		END
 
@@ -389,7 +395,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		--END
 		IF ISNULL(@pAgARowID, 0) <= 0
 		BEGIN
-			SET @sIsCreator = 1
+			SET @sCreatedBy = @pAgAExecutedBy
 		END
 		
 		-- 更改數據會影響到： 跟進人 + 跟進組Leader
@@ -580,7 +586,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			IF @pIsExamined = 1
 			BEGIN
 				UPDATE [dbo].[AgentApplication] 
-				SET [RecStatus] = @pAgARecStatus, ExaminedReason = @sAgAExaminedReason, ExaminedDt = @sNow, ExaminedBy = @pAgAExecutedBy, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
+				SET [RecStatus] = @pAgARecStatus, AppliedReason = ISNULL(@pAgAAppliedReason, AppliedReason), ExaminedReason = @sAgAExaminedReason, ExaminedDt = @sNow, ExaminedBy = @pAgAExecutedBy, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 				WHERE RowID = @pAgARowID
 			END
 			ELSE
@@ -596,7 +602,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					IF @sAgARecStatus = 'P'
 					BEGIN
 						UPDATE [dbo].[AgentApplication] 
-						SET AppliedReason = @sAgAAppliedReason, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, AppliedDt = @sNow, AppliedBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
+						SET AppliedReason = @sAgAAppliedReason, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 						WHERE RowID = @pAgARowID
 					END
 					ELSE IF @sAgARecStatus = 'W'
@@ -606,13 +612,13 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 						WHERE RowID = @pAgARowID
 					END
 				END
-				ELSE IF @pAgARecStatus IN ('F', 'M')
+				ELSE IF @pAgARecStatus IN ('F')
 				BEGIN
 					UPDATE [dbo].[AgentApplication] 
 					SET [RecStatus] = @pAgARecStatus, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, DeptDt = @sNow, DeptBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 					WHERE RowID = @pAgARowID
 				END
-				ELSE IF @pAgARecStatus = 'T'
+				ELSE IF @pAgARecStatus IN ('M', 'T')
 				BEGIN
 					UPDATE [dbo].[AgentApplication] 
 					SET [RecStatus] = @pAgARecStatus, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, DeptRemark = ISNULL(@pAgADeptRemark, DeptRemark), DeptDt = @sNow, DeptBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
@@ -675,11 +681,12 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
 		IF @pActionType <> 'I' AND (@pActionType <> 'C' OR @sAgARecStatus <> 'W') AND @sIsResubmit = 0
 		BEGIN
-			DECLARE @sSMSType VARCHAR(30)
-			SET @sSMSType = 'AGENT_APPLICATION'
+			DECLARE @sSMSType VARCHAR(50)
+			SELECT @sSMSType = 'AGENT_APPLICATION'
 			SET @sJsonSMSQueRequest =
 			(
 				SELECT @sSMSType												 AS pSMSType,
+					   @pAgARecType												 AS pRecType,
 					   aga.AgentCodeIn                                            AS pAgentCodeIn,
 					   aga.RowID                                                  AS pRowID,
 					   @sUUID                                                    AS pUUID,
@@ -687,9 +694,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					   NULL                                                      AS pDeptCName,
 					   NULL                                                      AS pDeptEName,
 					   @pMainCompNo                                              AS pCompNo,
-					   ''                                                        AS pAgentCodeIn,
-					   aga.UpdBy                                                  AS pUpdBy,
-					   IIF(@sIsResubmit = 1, 'Y', 'N') AS pIsReSubmit
+					   aga.UpdBy                                                  AS pUpdBy
 				FROM dbo.AgentApplication AS aga
 				WHERE aga.RowID = @sRowID
 				FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES
@@ -740,7 +745,10 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
                 COMMIT;
 			END
         END;
-		SELECT @sRowID AS RowID
+		IF @pNeedReturnResult = 1
+		BEGIN
+			SELECT @sRowID AS RowID
+		END
     END TRY
     BEGIN CATCH
         DECLARE @sErrorNum INT,

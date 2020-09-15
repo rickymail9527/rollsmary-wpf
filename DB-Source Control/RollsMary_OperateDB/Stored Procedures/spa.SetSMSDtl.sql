@@ -8,6 +8,8 @@ CREATE PROCEDURE [spa].[SetSMSDtl]
 /*
 	版面:	SMS查詢(營運)
 	Remark:  重發,		@OnResendSMS  function
+
+	--2020-07-03 修改OPSMAN SUNPEOPLE的Token到mSysTable,因為uat和Live不同
 */
 (
     @pKeyValueXML	  xml,
@@ -61,7 +63,7 @@ BEGIN
 
 	DECLARE @lWrittenLang varchar(50) = '', @lRefRowID bigint, @lRoomId smallint, @lRtn bigint, @lSendYear int, @lSnedMth int, @lSeqNoMessage nvarchar(4000) = '',
 			@lMessage	  nvarchar(4000), @lGunterInfo varchar(1000) = '', @lAppsCnt int = 0, @lPushType varchar(100) = 'PUSH_', @lJson nvarchar(max) = '',
-			@lTel		  nvarchar(500),  @lOutputFlag varchar(1), @smsSunPeople_OpsMan_Url VARCHAR(500),
+			@lTel		  nvarchar(500),  @lOutputFlag varchar(1), @smsSunPeople_OpsMan_Url VARCHAR(500), @smsSunPeople_OpsMan_Token NVARCHAR(3000),
 			@smsProvider  varchar(100), @smsProviderUrl varchar(500),@smsSunPeopleUrl varchar(500), @smsid nvarchar(100), @smspw nvarchar(500), @smsFrom nvarchar(500),
 			@dRowId		  bigint, @dSendDateTime datetime2, @dType varchar(50), @dRoomId smallint, @dMessage nvarchar(4000), @dReferRid bigint, 
 			@dCompNo int, @dActionDt datetime2,
@@ -93,6 +95,7 @@ BEGIN
 			SELECT TOP 1 @smspw = wValue FROM @dKeyValue WHERE wKey = 'SMS_PW';
 			SELECT TOP 1 @smsFrom = wValue FROM @dKeyValue WHERE wKey = 'SMS_FROM';
 			SELECT TOP 1 @smsSunPeople_OpsMan_Url = wValue FROM @dKeyValue WHERE wKey = 'SMS_SUNPEOPLE_OPSMAN_URL';
+			SELECT TOP 1 @smsSunPeople_OpsMan_Token = wValue FROM @dKeyValue WHERE wKey = 'SMS_SUNPEOPLE_OPSMAN_TOKEN';
 
 			SET @lTel = dbo.fnTrim(@pTel);
 			SET @lOutputFlag = @pOutputFlag;
@@ -250,7 +253,7 @@ BEGIN
 						BEGIN
 							SET @pStatus = 'O';
 							SET @lJson = ''
-							SET @lJson = @lJson + 'text='+ ISNULL(@lSeqNoMessage,'') +'&group_id='+ ISNULL(@lTel, '') + '&token=3c965f6dc63b54041a5b0ae10e193a87';
+							SET @lJson = @lJson + 'text='+ ISNULL(@lSeqNoMessage,'') +'&group_id='+ ISNULL(@lTel, '') + '&token=' + ISNULL(@smsSunPeople_OpsMan_Token,'');
 
 							EXEC [spa].[WriteApiLog]
 							--(

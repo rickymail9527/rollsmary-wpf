@@ -565,12 +565,13 @@ BEGIN
 					END
 					*/
 				    ;WITH cteUsrSMSTel AS (
-					    SELECT eust.wDialCode,eust.wTel,IIF(SUM(CASE WHEN  eust.wSMSGrp = 'TEL_GRP_APP' THEN 1 ELSE 0 END)>0,'Y','N') AS wSunBinding,eust.wStatus
+					    SELECT eust.wDialCode,eust.wTel,IIF(SUM(CASE WHEN  eust.wSMSGrp = 'TEL_GRP_APP' THEN 1 ELSE 0 END)>0,'Y','N') AS wSunBinding,
+						IIF(SUM(CASE WHEN  eust.wStatus = 'A' AND eust.wSMSGrp = 'TEL_GRP_APP' THEN 1 ELSE 0 END)>0,'A','T') AS wStatus
                         FROM dbo.eUsrSMSTel AS eust 
 						WHERE eust.wAgentCodeIn = @sAgent_AgentCodeIn
 						AND eust.wSMSGrp IN ('TEL_GRP_TEL','TEL_GRP_APP','TEL_GRP_OTHERS') 
 						--AND eust.wStatus <> 'T' 
-						GROUP BY  eust.wDialCode,eust.wTel,eust.wStatus 
+						GROUP BY  eust.wDialCode,eust.wTel
 					)
 					
 					SELECT

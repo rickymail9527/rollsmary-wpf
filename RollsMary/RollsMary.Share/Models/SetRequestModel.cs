@@ -240,6 +240,7 @@ namespace RollsMary.Share.Models {
 
         public string agent_codein { get; set; }
         public string btm_card_no { get; set; }
+        public string location { get; set; }
         public string currency { get; set; }
         public Decimal amount { get; set; }
         public string tx_type { get; set; }
@@ -489,5 +490,10 @@ namespace RollsMary.Share.Models {
         public string SysRemark { get; set; }
         public long UpdBy { get; set; }
         public string ReturnResultSet { get; set; }
+    }
+
+    public class SetBlackListImportBaseJson : BaseJsonModel {
+        public int  TotalClearData { get; set; }
+        public DateTime? ClearDataMaxDateTime { get; set; }
     }
 }

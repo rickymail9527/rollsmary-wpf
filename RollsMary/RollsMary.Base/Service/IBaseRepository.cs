@@ -331,7 +331,7 @@ namespace RollsMary.Base.Service {
         Task<CallModifyBenefitsRp> CallModifyBenefitsAsync(CallModifyBenefitsRt pRt);
 
         Task<GetCapitalTran_FreezeSourceRp> GetCapitalTran_FreezeSourceAsync(GetCapitalTran_FreezeSourceRt pRt);
-        
+
         Task<GetBPlayTranDtl_BaseRp> GetBPlayTranDtl_BaseAsync(GetBPlayTranDtl_BaseRt pRt);
 
 
@@ -351,6 +351,12 @@ namespace RollsMary.Base.Service {
         Task<GetAgentSuggestCompAmountRp> GetSuggestCompAmountAsync(GetSuggestCompAmountRt pRt);
 
         GetLookUpItemListByTypesRp GetLookUpItemListByTypes(GetLookUpItemListByTypesRt pRt);
+
+        Task<GetAgentBenefitsLstRp> GetAgentBenefitsLst(GetAgentBenefitsLstRt pRt);
+
+        GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
+
+        Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2Async(GetBlackListInfoByMatchKeyV2Rt pRt);
         #endregion  "SUNERP"
 
         #region "SUNERP Warehouse"

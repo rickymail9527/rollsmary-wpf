@@ -119,17 +119,17 @@ BEGIN
   --      FollowContactDatetime    DATETIME2(7),
   --      FollowTeam               NVARCHAR(30),
   --      InputType                VARCHAR(10),
-  --      CheckInSMS               CHAR(1),
-  --      CheckOutSMS              CHAR(1),
-  --      EditSMS                  CHAR(1),
+  --      CheckInSMS               CHAR(1),        
   --      AddCapitalSMS            CHAR(1),
   --      PotentialSMS             CHAR(1),
   --      FollowSMS                CHAR(1),
   --      ThisCompNo               INT,
   --      ThisCageCodeIn           VARCHAR(14),
   --      Location                 VARCHAR(50),
-		--IsHighValued			 VARCHAR(1),	
-		--CustType				 VARCHAR(10),*/
+		--IsHighValued			 VARCHAR(1),*/	
+		--CustType				 VARCHAR(10),
+		--CheckOutSMS              CHAR(1),
+  --      EditSMS                  CHAR(1),
 		--ThisMthTotalWinLoss		 NUMERIC(18, 4),
 		--ThisMthTotalRolling		 NUMERIC(18, 4),
 		--Previous2ndMthTotalWinLoss		 NUMERIC(18, 4),
@@ -144,7 +144,8 @@ BEGIN
 		--AgentMDLatestUpdDt		 DATETIME2,
 		--CustIDNo				 VARCHAR(30),
 		--InDateTime				DATETIME2,
-		--OutDateTime				DATETIME2
+		--OutDateTime				DATETIME2,
+		--PitAuthType            VARCHAR(10)
   --  );
   --  SELECT *
   --  FROM @sRtn AS sr;
@@ -330,6 +331,10 @@ BEGIN
         wTTLIOUPenalty             NUMERIC(18, 4) NOT NULL,
         wTTLIOUPenalty_Y           NUMERIC(18, 4) NOT NULL,
         wTTLIOUPenalty_F           NUMERIC(18, 4) NOT NULL,
+
+	　　wIOUPenalty_CH				NUMERIC(18,4),
+	　　wTTLIOUPenalty_CH			NUMERIC(18,4),
+	　　wIOUPenalty_CH_ExpiryDate DATE,
         wDnLvlAgentCodeIn          VARCHAR(14)
     );
 
@@ -390,7 +395,9 @@ BEGIN
 			@sTotalSelfPlayWinLoss NUMERIC(18, 4),
 			@sCreditDate DATE,
 			@sCreditAmt NUMERIC(22, 4),
-			@sAgentMDLatestUpdDt DATETIME2;
+			@sAgentMDLatestUpdDt DATETIME2,
+			@sPitAuthType VARCHAR(10),
+			@sCustType	VARCHAR(10);
 	SET @sLatestRollingAndWinLossMaxDate = CAST(@sNow AS DATE)
 	SET @sLatestRollingAndWinLossMinDate = dateadd(MONTH, -1, DATEFROMPARTS(YEAR(@sLatestRollingAndWinLossMaxDate), MONTH(@sLatestRollingAndWinLossMaxDate), 1))
     SET @sLatestRollingAndWinLossMinYearMth = LEFT(CONVERT(VARCHAR(8), @sLatestRollingAndWinLossMinDate, 112), 6)
@@ -483,7 +490,8 @@ BEGIN
 			   pt.AgentCodeIn																												   AS wAgentCodeIn,
 			   ISNULL(ci.IDNo , '')																											   AS wCustIDNo, 
 			   pt.RollTranSection																												   AS wSection,
-			   ptc.CustType																													   AS wCustType
+			   ptc.CustType																													   AS wCustType,
+			   pt.PitAuthType
         FROM dbo.PitTran                  AS pt WITH (NOLOCK)
         LEFT JOIN ctePitTranRoll          AS ptr
             ON ptr.PitTranRID = pt.RowID
@@ -501,6 +509,7 @@ BEGIN
                (
                    ptc.PitTranRID = pt.RowID
                    AND pt.AgentType = 'GAMBLERS'
+				   AND ptc.IsCust = 'Y'
                )
                OR
                (
@@ -528,7 +537,9 @@ BEGIN
 		   @sCustAgentType       = cwt.wAgentType,
            @sCustRemark          = cwt.wCustRemark,
            @sAgentCodeIn		 = cwt.wAgentCodeIn,
-		   @sCustIDNo		     = cwt.wCustIDNo
+		   @sCustIDNo		     = cwt.wCustIDNo,
+		   @sPitAuthType		 = cwt.PitAuthType,
+		   @sCustType			 = cwt.wCustType
     FROM cteAllCustWinLossTran       AS cwt WITH (NOLOCK)
     LEFT JOIN Rollsmary.dbo.mCompany AS c WITH (NOLOCK)
         ON cwt.wCompNo = c.wCompNo
@@ -966,6 +977,7 @@ BEGIN
 		   @sAppliedBy											  AS AppliedBy,
 		   @sAgentPortionStr                                      AS BPlayAgentPortionStr,
 		   @sBPlayRefNo                                           AS BPlayRefNo,
+		   pts.EditSMS,
 		   pts.CheckOutSMS,
 		   @sCustName                                             AS CustName,
 		   ISNULL(@sCustRemark, '')                               AS CustRemark,
@@ -1013,9 +1025,9 @@ BEGIN
            @sCompNo                                               AS ThisCompNo,
            @sCageCodeIn                                           AS ThisCageCodeIn,
            @sLocation                                             AS Location,
-           @sIsHighValued                                         AS IsHighValued,
+           @sIsHighValued                                         AS IsHighValued,*/
 		   
-		   ISNULL(@sCustType, '')								 AS CustType,*/
+		   ISNULL(@sCustType, '')								 AS CustType,
 		   @sAgentCreateDate									  AS AgentCreateDate,
            @sDaysAfterAgentCreated                                AS DaysAfterAgentCreated,
 		   @sOutstandingIOUSum									  AS OutstandingIOUSum,
@@ -1034,7 +1046,8 @@ BEGIN
 		   @sAgentMDLatestUpdDt									AS AgentMDLatestUpdDt,
 		   @sCustIDNo											AS CustIDNo,
 		   @sInDateTime											AS InDateTime,
-		   @sOutDateTime										AS OutDateTime
+		   @sOutDateTime										AS OutDateTime,
+		   @sPitAuthType										AS PitAuthType
     FROM dbo.PitTranSMS AS pts
     WHERE 
 		pts.UUID = @pUUID

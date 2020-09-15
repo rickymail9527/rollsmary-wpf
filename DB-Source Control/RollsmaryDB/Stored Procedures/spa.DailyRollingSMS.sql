@@ -1009,14 +1009,19 @@ BEGIN TRY
 			e.RowID,
 			u.wAgentCodeIn,
 			u.wSMSType,
-			wTelSMS = dbo.fnFormatTelSMS(wTelSMS),
+			wTelSMS, --= dbo.fnFormatTelSMS(wTelSMS),
 			wWrittenLang
 		FROM #sSMS u
 		INNER JOIN eSMS e
 		ON u.wAgentCodeIn + ';' = e.wSendGrp
 			AND e.wType = u.wSMSType
 			AND e.wBatchNo = @sBatchNo
-		)
+	), cteAgentTel AS (
+		SELECT u.wAgentCodeIn, STRING_AGG('+'+eust.wDialCode+'-'+eust.wTel , ',') AS wTelSMS 
+		FROM #sSMS u
+		INNER JOIN dbo.eUsrSMSTel AS eust ON eust.wAgentCodeIn = u.wAgentCodeIn AND eust.wSMSGrp = 'SMS_GRP_ROLLING' AND eust.wStatus = 'A' AND eust.wDialCode <> '86'
+		GROUP BY u.wAgentCodeIn
+	)
 	INSERT INTO eSMSDtl (
 		RowID,
 		wRefRowID,
@@ -1030,13 +1035,13 @@ BEGIN TRY
 	SELECT u.wRecNum + @sCTRowNo,
 		u.RowID,
 		u.wAgentCodeIn,
-		 dbo.fnFormatTelSMS(u.wTelSMS),
+		ISNULL(ct.wTelSMS,''),-- dbo.fnFormatTelSMS(u.wTelSMS),
 		@sSendDate,
 		'O',
 		'Y',
 		u.wWrittenLang
 	FROM UpdList u
-	
+	LEFT JOIN cteAgentTel ct ON ct.wAgentCodeIn = u.wAgentCodeIn
 			-------------------
 	
 	EXEC dbo.spaGetRowID 10,
@@ -1083,7 +1088,7 @@ BEGIN TRY
 		SELECT	u.wRecNum + @sCTRowNo,
 				@sSendDate,'sms',
 				@sSMSURL,
-				'type=1&returnMode=1&username=' + @sUsrID + '&password=' + @sUsrPw + '&company=0&number=' + dbo.fnFormatTelSMS(u.wTelSMS) +'&content=' + u.wSMS + '&roomId=101&FromSQL=1',
+				'type=1&returnMode=1&username=' + @sUsrID + '&password=' + @sUsrPw + '&company=0&number=' + u.wTelSMS/*dbo.fnFormatTelSMS(u.wTelSMS)*/ +'&content=' + u.wSMS + '&roomId=101&FromSQL=1',
 				'O' ,
 				'Rollex',
 				'',

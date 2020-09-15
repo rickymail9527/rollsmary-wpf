@@ -82,6 +82,7 @@
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
         public const string SUNERP_PIT = "SUNERP_PIT";
         public const string SUNERP_PITINFOMANAGEMENT = "SUNERP_PITINFOMANAGEMENT";
+        
         public const string CEFPITREGISTER = "CefPitRegister";
         public const string CEFTABLEFOLLOWMANAGEMENT = "CefTableFollowManagement";
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";
@@ -105,6 +106,8 @@
         public const string BLACKLISTLST = "BLACKLISTLST";
         public const string BLACKLISTDTL = "BLACKLISTDTL";
         public const string BLACKLISTIMPORTDTL = "BLACKLISTIMPORTDTL";
+        public const string BLACKLISTIMPORTLST = "BLACKLISTIMPORTLST";
+        public const string POPUPBLACKLISTIMPORTPREVIEW = "POPUPBLACKLISTIMPORTPREVIEW";
         //public const string AGENTROVEDTL = "AGENTROVEDTL";
         //public const string AGENTROVELST = "AGENTROVELST";
         //public const string AGENTROVETRANLST = "AGENTROVETRANLST";
@@ -197,6 +200,8 @@
         public const string AGENTCARDCREDITTRAN = "AGENTCARDCREDITTRAN";
         public const string SETCREDIT = "SETCREDIT";
         public const string NEWMEMBERCARDLST = "NEWMEMBERCARDLST";
+        public const string EXPTRANSUNPOSLST = "EXPTRANSUNPOSLST";
+        public const string EXPTRANSUNPOSDTL = "EXPTRANSUNPOSDTL";
 
         public const string PRINTPRIVIEWCONFIRM = "PRINTPRIVIEWCONFIRM";
 
@@ -294,7 +299,7 @@
         public const string INACTIVEAGENTDTL = "INACTIVEAGENTWHITELISTDTL";
         public const string EDITABLELOOKUPITEM = "EDITABLELOOKUPITEM";
 
-        public const string SUNERP_PREFERENCESETTING = "SUNERP_PREFERENCESETTING";        
+        public const string SUNERP_PREFERENCESETTING = "SUNERP_PREFERENCESETTING";
         public const string SUNERP_PREFERENCECHANGELOG = "SUNERP_PREFERENCECHANGELOG";
         //User Control
         public const string USRDTL = "USRDTL";
@@ -375,6 +380,8 @@
         public const string LYNCSONCREDITRPTDTL = "LYNCSONCREDITRPTDTL";
         public const string CREDITCONTROLV3FOLLOWERMANAGEMENT = "CREDITCONTROLV3FOLLOWERMANAGEMENT";
         public const string AGENTPROFILE_CREDITCONTROL = "AGENTPROFILE_CREDITCONTROL";
+
+        public const string SUNERP_CREDITIOUEXCLUDE = "SUNERP_CREDITIOUEXCLUDE";
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
@@ -537,6 +544,7 @@
         public const string IOUWARNLST = "IOUWARNLST";
         public const string IOUWARNLST_Y = "IOUWARNLST_Y";
         public const string IOUWARNLST_F = "IOUWARNLST_F";
+        public const string IOUWARNLST_CH = "IOUWARNLST_CH";
         public const string ROLLINGDAILY = "ROLLINGDAILY";
         public const string MDSHIFTUSERLST = "MDSHIFTUSERLST";
         public const string CUSTOMERTELBLST = "CUSTOMERTELBLST";
@@ -567,6 +575,7 @@
         public const string LIMOBOOKING = "LIMOBOOKING";
         public const string MDDASHBOARD = "MDDASHBOARD";
         public const string COMPLAINTREQUESTSUMMARY = "COMPLAINTREQUESTSUMMARY";
+        public const string SUNERP_CUSTOMERMANAGEMENT = "SUNERP_CUSTOMERMANAGEMENT"; 
 
         //Enquiry
         public const string TRANLOGENQUIRY = "TRANLOGENQUIRY";
@@ -580,6 +589,7 @@
         public const string APIAUTHTRANENQUIRY = "APIAUTHTRANENQUIRY";
         //Settlement
         public const string SETTLEITEMSETLST = "SETTLEITEMSETLST";
+        public const string SUNERP_SETTLEITEMSETLSTV2 = "SUNERP_SETTLEITEMSETLSTV2";
         public const string SETTLEITEMSETDTL = "SETTLEITEMSETDTL";
         public const string SETTLEITEMDRINKSETLST = "SETTLEITEMDRINKSETLST";
         public const string SETTLEITEMDRINKSETDTL = "SETTLEITEMDRINKSETDTL";
@@ -784,6 +794,8 @@
 
         public const string ACCOUNTING_DEPARTMENTLST = "ACCOUNTING_DEPARTMENTLST";
         public const string ACCOUNTING_DEPARTMENTDTL = "ACCOUNTING_DEPARTMENTDTL";
+
+        public const string SUNERP_AGENTDIVIDEND = "SUNERP_AGENTDIVIDEND";
 
         //會計什項
         public const string MISCLST = "MISCLST";
@@ -1134,6 +1146,8 @@
         public const string MDAGENTFOLLOWMOVEMENT = "MDAGENTFOLLOWMOVEMENT";
         public const string VIPAGENTFOLLOWACTIONDTL = "VIPAGENTFOLLOWACTIONDTL";
         public const string VIPAGENTFOLLOWACTION = "VIPAGENTFOLLOWACTION";
+        public const string MEMAGENTFOLLOWMOVEMENT = "MEMAGENTFOLLOWMOVEMENT";
+        public const string MEMAGENTFOLLOWMOVEMENTDTL = "MEMAGENTFOLLOWMOVEMENTDTL";
         public const string MDAGENTFOLLOWMOVEMENTDTL = "MDAGENTFOLLOWMOVEMENTDTL";
         public const string MDAGENTFOLLOWPREVIEW = "MDAGENTFOLLOWPREVIEW";
         public const string MDAGENTINFODTL = "MDAGENTINFODTL";

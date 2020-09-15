@@ -1247,6 +1247,9 @@ namespace RollsMary.Expense.ExpenseService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeIn_AuthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1577,6 +1580,19 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn_Auth {
+            get {
+                return this.wAgentCodeIn_AuthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeIn_AuthField, value) != true)) {
+                    this.wAgentCodeIn_AuthField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn_Auth");
                 }
             }
         }
@@ -5762,6 +5778,9 @@ namespace RollsMary.Expense.ExpenseService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeIn_AuthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5769,6 +5788,9 @@ namespace RollsMary.Expense.ExpenseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wAmountActual_CRMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
@@ -5956,6 +5978,19 @@ namespace RollsMary.Expense.ExpenseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn_Auth {
+            get {
+                return this.wAgentCodeIn_AuthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeIn_AuthField, value) != true)) {
+                    this.wAgentCodeIn_AuthField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn_Auth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wAgentCode_Display {
             get {
                 return this.wAgentCode_DisplayField;
@@ -5990,6 +6025,19 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((this.wAmountActual_CRMField.Equals(value) != true)) {
                     this.wAmountActual_CRMField = value;
                     this.RaisePropertyChanged("wAmountActual_CRM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthCName {
+            get {
+                return this.wAuthCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthCNameField, value) != true)) {
+                    this.wAuthCNameField = value;
+                    this.RaisePropertyChanged("wAuthCName");
                 }
             }
         }
@@ -7382,24 +7430,6 @@ namespace RollsMary.Expense.ExpenseService {
         private string wIdNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool wIsShowBirthDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool wIsShowCardCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool wIsShowCountryCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool wIsShowHolderCNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool wIsShowIDNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool wIsShowTelNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7710,84 +7740,6 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((object.ReferenceEquals(this.wIdNoField, value) != true)) {
                     this.wIdNoField = value;
                     this.RaisePropertyChanged("wIdNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool wIsShowBirthDate {
-            get {
-                return this.wIsShowBirthDateField;
-            }
-            set {
-                if ((this.wIsShowBirthDateField.Equals(value) != true)) {
-                    this.wIsShowBirthDateField = value;
-                    this.RaisePropertyChanged("wIsShowBirthDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool wIsShowCardCode {
-            get {
-                return this.wIsShowCardCodeField;
-            }
-            set {
-                if ((this.wIsShowCardCodeField.Equals(value) != true)) {
-                    this.wIsShowCardCodeField = value;
-                    this.RaisePropertyChanged("wIsShowCardCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool wIsShowCountryCode {
-            get {
-                return this.wIsShowCountryCodeField;
-            }
-            set {
-                if ((this.wIsShowCountryCodeField.Equals(value) != true)) {
-                    this.wIsShowCountryCodeField = value;
-                    this.RaisePropertyChanged("wIsShowCountryCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool wIsShowHolderCName {
-            get {
-                return this.wIsShowHolderCNameField;
-            }
-            set {
-                if ((this.wIsShowHolderCNameField.Equals(value) != true)) {
-                    this.wIsShowHolderCNameField = value;
-                    this.RaisePropertyChanged("wIsShowHolderCName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool wIsShowIDNo {
-            get {
-                return this.wIsShowIDNoField;
-            }
-            set {
-                if ((this.wIsShowIDNoField.Equals(value) != true)) {
-                    this.wIsShowIDNoField = value;
-                    this.RaisePropertyChanged("wIsShowIDNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool wIsShowTelNo {
-            get {
-                return this.wIsShowTelNoField;
-            }
-            set {
-                if ((this.wIsShowTelNoField.Equals(value) != true)) {
-                    this.wIsShowTelNoField = value;
-                    this.RaisePropertyChanged("wIsShowTelNo");
                 }
             }
         }
@@ -8489,6 +8441,9 @@ namespace RollsMary.Expense.ExpenseService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wExpGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wExpirePeriodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8734,6 +8689,19 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wExpGroup {
+            get {
+                return this.wExpGroupField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wExpGroupField, value) != true)) {
+                    this.wExpGroupField = value;
+                    this.RaisePropertyChanged("wExpGroup");
                 }
             }
         }

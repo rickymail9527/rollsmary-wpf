@@ -1288,13 +1288,18 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListImport")]
-        GetBlackListImportRp GetBlackListImport(GetBlackListImportRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListImportDtl")]
+        GetBlackListImportDtlRp GetBlackListImportDtl(GetBlackListImportDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListImportLst")]
+        GetBlackListImportLstRp GetBlackListImportLst(GetBlackListImportLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetBlackListImport")]
-        ResponseModels.SetBaseRp SetBlackListImport(SetBlackListImportRt pRt);
+        SetBlackListImportRp SetBlackListImport(SetBlackListImportRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -1338,5 +1343,20 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessImportManualAgentAccountTypeV4")]
         SetProcessImportManualAgentAccountTypeV4Rp SetProcessImportManualAgentAccountTypeV4(SetProcessImportManualAgentAccountTypeV4Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSunPosExpTranList")]
+        GetSunPosExpTranListRp GetSunPosExpTranList(GetSunPosExpTranListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSunPosExpTranSummaryByAgentCage")]
+        GetSunPosExpTranSummaryByAgentCageRp GetSunPosExpTranSummaryByAgentCage(GetSunPosExpTranSummaryByAgentCageRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSunPosExpTranDtl")]
+        GetSunPosExpTranDtlRp GetSunPosExpTranDtl(GetSunPosExpTranDtlRt pRt);
     }
 }

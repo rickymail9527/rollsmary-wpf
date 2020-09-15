@@ -48,6 +48,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<NewAgentCodeLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListDtlViewModel>();
+                SimpleIoc.Default.Register<BlackListImportLstViewModel>();
                 SimpleIoc.Default.Register<BlackListImportDtlViewModel>();
 
                 SimpleIoc.Default.Register<Popup.PreviewEnlargedImageViewModel>();
@@ -110,7 +111,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<AgentSMSMessageViewModel>();
                 SimpleIoc.Default.Register<AgentSMSMessageWithTelViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupAgentDtlLogChangeViewModel>();
-
+                SimpleIoc.Default.Register<CustomerManagementCefViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<Service.IAgentRepository, Service.AgentRepository>();
@@ -132,6 +133,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<NewAgentCodeLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListLstViewModel>();
                 SimpleIoc.Default.Register<CustBlackListDtlViewModel>();
+                SimpleIoc.Default.Register<BlackListImportLstViewModel>();
                 SimpleIoc.Default.Register<BlackListImportDtlViewModel>();
 
                 SimpleIoc.Default.Register<Popup.PreviewEnlargedImageViewModel>();
@@ -190,6 +192,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<AgentSMSMessageViewModel>();
                 SimpleIoc.Default.Register<AgentSMSMessageWithTelViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupAgentDtlLogChangeViewModel>();
+                SimpleIoc.Default.Register<CustomerManagementCefViewModel>();
             }
 
 
@@ -394,6 +397,14 @@ namespace RollsMary.Agent.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static BlackListImportLstViewModel BlackListImportLst(string pKey) {
+            string _key = Func.Get_RealKey<BlackListImportLstViewModel>(pKey);
+            BlackListImportLstViewModel _vm = ServiceLocator.Current.GetInstance<BlackListImportLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static BlackListImportDtlViewModel BlackListImportDtl(string pKey) {
             string _key = Func.Get_RealKey<BlackListImportDtlViewModel>(pKey);
             BlackListImportDtlViewModel _vm = ServiceLocator.Current.GetInstance<BlackListImportDtlViewModel>(_key);
@@ -617,6 +628,12 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static CustomerManagementCefViewModel CustomerManagementCef(string pKey) {
+            string _key = Func.Get_OrgTypeKey(typeof(CustomerManagementCefViewModel));
+            CustomerManagementCefViewModel _vm = ServiceLocator.Current.GetInstance<CustomerManagementCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IAgentRepository>();
             SimpleIoc.Default.Unregister<AgentDtlViewModel>();
@@ -637,6 +654,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<NewAgentCodeLstViewModel>();
             SimpleIoc.Default.Unregister<CustBlackListLstViewModel>();
             SimpleIoc.Default.Unregister<CustBlackListDtlViewModel>();
+            SimpleIoc.Default.Unregister<BlackListImportLstViewModel>();
             SimpleIoc.Default.Unregister<BlackListImportDtlViewModel>();
 
             SimpleIoc.Default.Unregister<Popup.PreviewEnlargedImageViewModel>();
@@ -697,6 +715,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<AgentSMSMessageViewModel>();
             SimpleIoc.Default.Unregister<AgentSMSMessageWithTelViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupAgentDtlLogChangeViewModel>();
+            SimpleIoc.Default.Unregister<CustomerManagementCefViewModel>();
         }
     }
 }

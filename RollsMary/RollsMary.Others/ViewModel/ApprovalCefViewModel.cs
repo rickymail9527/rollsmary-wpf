@@ -18,7 +18,7 @@ namespace RollsMary.Others.ViewModel {
         private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
         private string _function_url = "agentApplication";
         private ApprovalFilterModel _filter = new ApprovalFilterModel {
-            actionType = "NONE"
+            actionCode = "NONE"
         };
 
         public override void Cleanup() {
@@ -77,7 +77,7 @@ namespace RollsMary.Others.ViewModel {
                 _filter = (ApprovalFilterModel)ParamIn.bData;
             } else {
                 _filter = new ApprovalFilterModel {
-                    actionType = "NONE"
+                    actionCode = "NONE"
                 };
             }
 
@@ -85,9 +85,6 @@ namespace RollsMary.Others.ViewModel {
 
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
-
-
-
 
             //RegisterMessage();
             base.Preload();
@@ -98,6 +95,10 @@ namespace RollsMary.Others.ViewModel {
                 _filter = (ApprovalFilterModel)pRtn.bData;
 
                 ReloadPage();
+            }
+
+            if (pFunctionCd == "SETTLEITEMSETLST") {
+                _winFormsBrowser.ExecuteScriptAsync($"reloadAgentApplicationList('Y')");
             }
         }
 

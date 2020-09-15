@@ -9,6 +9,6 @@ namespace RollsMary.Base.Model {
         public string refNo { get; set; }
         public string appliedReason { get; set; }
         public List<string> recStatusKeys { get; set; }
-        public string actionType { get; set; }
+        public string actionCode { get; set; }
     }
 }

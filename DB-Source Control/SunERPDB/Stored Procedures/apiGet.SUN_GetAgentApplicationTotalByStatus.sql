@@ -61,25 +61,29 @@ SET NOCOUNT ON
 	INSERT INTO
 		@sSelectedTypeMapping
 	SELECT 
-		RecType, ApproverGroupType 
+		m.ParentCode, m.RecCode 
 	FROM 
-		[dbo].[fnGetAgentApplicationTypeMapping]() m
+		dbo.LookUpItem m
 	WHERE
-	EXISTS(
-		SELECT 
-			1 
-		FROM 
-			dbo.LookUpItem subRecType WITH(NOLOCK)
-		INNER JOIN
-			dbo.LookUpItem recType WITH(NOLOCK)
-		ON
-			recType.RecStatus = 'A' AND subRecType.ParentCode = recType.RecCode AND recType.RecType = 'AGENT_APPLICATION_REC_TYPE'
-		WHERE
-			subRecType.RecStatus = 'A' AND subRecType.RecType = 'AGENT_APPLICATION_SUB_REC_TYPE'
-		AND
-			(@sSubRecTypes = '' OR EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = subRecType.RecCode))
-		AND
-			recType.RecCode = m.RecType)
+		RecType = 'APPROVER_TYPE_AGA_GRP_TYPE'
+	AND
+		m.RecStatus = 'A'
+	AND
+		EXISTS(
+			SELECT 
+				1 
+			FROM 
+				dbo.LookUpItem subRecType WITH(NOLOCK)
+			INNER JOIN
+				dbo.LookUpItem recType WITH(NOLOCK)
+			ON
+				recType.RecStatus = 'A' AND subRecType.ParentCode = recType.RecCode AND recType.RecType = 'AGENT_APPLICATION_REC_TYPE'
+			WHERE
+				subRecType.RecStatus = 'A' AND subRecType.RecType = 'AGENT_APPLICATION_SUB_REC_TYPE'
+			AND
+				(@sSubRecTypes = '' OR EXISTS(SELECT 1 FROM @selectedSubRecTypes WHERE SubRecType = subRecType.RecCode))
+			AND
+				recType.RecCode = m.ParentCode)
 
 	DECLARE @sUserRoles TABLE(
 		GroupType VARCHAR(20),
@@ -154,11 +158,13 @@ SET NOCOUNT ON
 	(
 			aga.CreatedBy = @pUserID
 		OR
-			((approver.IsApprover > 0 OR approver.IsReadOnly > 0) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (approver.IsApprover IS NULL OR approver.IsApprover <= 0 OR aga.RecStatus <> 'W'))
+			((approver.IsApprover > 0) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (approver.IsApprover IS NULL OR approver.IsApprover <= 0 OR aga.RecStatus <> 'W'))
 		OR
 			approver.IsReviewer > 0
+		OR 
+			approver.IsReadOnly > 0
 		OR
-			(aga.RecStatus IN ('M', 'T') AND (approver.IsApprover > 0 OR approver.IsReadOnly > 0))
+			(aga.RecStatus IN ('M', 'T') AND (approver.IsApprover > 0))
 	)
 	GROUP BY
 		aga.RecStatus

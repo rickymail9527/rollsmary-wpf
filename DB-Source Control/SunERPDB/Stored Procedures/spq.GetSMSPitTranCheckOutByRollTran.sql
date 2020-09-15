@@ -8,8 +8,8 @@ CREATE PROCEDURE [spq].[GetSMSPitTranCheckOutByRollTran]
     /*SMS TABLEROLL
 		EXEC spq.GetSMSPitTranCheckOutByRollTran '80000000010050'
 		*/
-    @pRollTranNo VARCHAR(14), 
-	@pSection INT = NULL
+    @pRollTranNo VARCHAR(14),
+    @pSection    INT = NULL
 )
 AS
 BEGIN
@@ -33,7 +33,9 @@ BEGIN
            pt.SMSRemark,
            CAST('Y' AS CHAR(1))                                                                                                            AS ShowSMSRemark,
            IIF(ISNULL(ptc.CustType, '') = 'TELBCUST' AND pt.PlayType NOT LIKE '%TEL%', 'TEL', pt.PlayType)                                 AS PlayType,
-           pts.UUID
+           pts.UUID,
+           pt.AgentType                                                                                                                    AS CustAgentType,
+           pt.PitAuthType                                                                                                                  AS PitAuthType
     FROM dbo.PitTran                  AS pt WITH (NOLOCK)
     LEFT JOIN dbo.PitTranSMS          AS pts
         ON pts.PitTranRID = pt.RowID
@@ -51,7 +53,7 @@ BEGIN
            (
                ptc.PitTranRID = pt.RowID
                AND pt.AgentType = 'GAMBLERS'
-			   AND ptc.IsCust = 'Y'
+               AND ptc.IsCust = 'Y'
            )
            OR
            (
@@ -67,7 +69,11 @@ BEGIN
         ON mc.RowID = ptc.ReferRID
     WHERE pt.RollTranNo = @pRollTranNo
           AND pt.RecStatus <> 'D'
-		  AND (@pSection IS NULL OR pt.RollTranSection = @pSection);
+          AND
+          (
+              @pSection IS NULL
+              OR pt.RollTranSection = @pSection
+          );
 
 
 END;

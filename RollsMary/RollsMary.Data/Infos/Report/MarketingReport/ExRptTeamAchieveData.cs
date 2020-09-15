@@ -1,12 +1,12 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
+using GemBox.Spreadsheet;
 using GemBox.Spreadsheet.Tables;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Linq;
 
 namespace RollsMary.Data.Infos.Report.MarketingReport {
     public class ExRptTeamAchieveData : BaseExcelReport, IExcelReport {
@@ -35,6 +35,8 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                 ReportInfo _info = new ReportInfo();
                 List<GetMDAgentList_MDD_V2Result> _DataSet = _info.GetMDAgentList_MDD_V2(pUpdateUserRid, null, null, pYearMth, "", "LEADER", 0, ' ', 1, 99999999);
 
+                string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptTeamAchieveData.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
 
@@ -50,11 +52,11 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                     foreach (var _i in _DataSet) {
                         _ws.Cells["A" + _rowNumStr].Value = _i.wAgentCode_Display;
                         _ws.Cells["B" + _rowNumStr].Value = _i.wAgentCode_Old;
-                        _ws.Cells["C" + _rowNumStr].Value = _i.wCName;
-                        _ws.Cells["D" + _rowNumStr].Value = _i.wNickName;
+                        _ws.Cells["C" + _rowNumStr].Value = isMask == "Y" ? "***" : _i.wCName;
+                        _ws.Cells["D" + _rowNumStr].Value = isMask == "Y" ? "***" : _i.wNickName;
                         _ws.Cells["E" + _rowNumStr].Value = _i.wAgentLevel;
-                        _ws.Cells["F" + _rowNumStr].Value = _i.wMDBossCName;
-                        _ws.Cells["G" + _rowNumStr].Value = _i.wMDBossNickName;
+                        _ws.Cells["F" + _rowNumStr].Value = isMask == "Y" ? "***" : _i.wMDBossCName;
+                        _ws.Cells["G" + _rowNumStr].Value = isMask == "Y" ? "***" : _i.wMDBossNickName;
                         _ws.Cells["H" + _rowNumStr].Value = _i.wAgentType;
                         _ws.Cells["I" + _rowNumStr].Value = _i.wReasonStr;
                         _ws.Cells["I" + _rowNumStr].Style.WrapText = false;

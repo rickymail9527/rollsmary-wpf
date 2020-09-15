@@ -65,7 +65,7 @@
                                         x:Name="cbCurrCode"
                                         MinWidth="100"
                                         DisplayMemberPath="Title"
-                                        IsEnabled="{Binding DataContext.IsNotCentralCredit, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
+                                        IsEnabled="{Binding DataContext.IsCreditCapitalAmtEnabled, RelativeSource={RelativeSource AncestorType=local:BaseCore}}"
                                         ItemsSource="{Binding DataContext.CurrCodeResult, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                         SelectedValue="{Binding DataContext.wCurrCode, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                         SelectedValuePath="Key" />
@@ -1275,6 +1275,22 @@
                                     </b:ListViewEx>
                                 </AdornerDecorator>
                             </StackPanel>
+                        </Border>
+                        <Border
+                            Width="auto"
+                            Margin="10,0,0,0"
+                            BorderBrush="LightBlue"
+                            BorderThickness="1"
+                            DockPanel.Dock="Right"
+                            Visibility="{Binding IsAppDeptRemarkShow,Converter={StaticResource BoolToVisibilityConverter}}">
+                            <DockPanel Margin="5,0,5,5">
+                                <TextBlock
+                                        DockPanel.Dock="Top"
+                                        Style="{StaticResource LabelStyle}"
+                                        TextAlignment="Left"
+                                        Text="{x:Static lang:Lang.txtAgentApplicationDeptRemark}" />
+                                <TextBox TextWrapping="Wrap" AcceptsReturn="True" Text="{Binding AppDeptRemark}" Width="300" VerticalContentAlignment="Top" />
+                            </DockPanel>
                         </Border>
                     </StackPanel>
 

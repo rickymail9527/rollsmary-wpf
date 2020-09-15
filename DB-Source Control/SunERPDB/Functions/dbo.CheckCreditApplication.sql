@@ -102,7 +102,7 @@ BEGIN
 	BEGIN
 		DECLARE @sIsNonChangableBasicFieldUpdate BIT = 0,
 				@sIsNonChangableSpecificFieldUpdate BIT = 0
-		DECLARE 
+		DECLARE @sIsRowIDExist BIT = 0,
 				@sCACreditExpiryDate DATE,
 				@sCAAppliedAmt NUMERIC(18,4) = NULL,
 				@sCACurrCode VARCHAR(3),
@@ -118,8 +118,8 @@ BEGIN
 				(202, 'The application id does not exist.')
 			RETURN
 		END
-		SELECT @sCACreditExpiryDate = CreditExpiryDate, @sCAAppliedAmt = AppliedAmt, @sCACurrCode = CurrCode FROM [dbo].[CreditApplication] WHERE RowID = @pRowID
-		IF @sCAAppliedAmt IS NULL
+		SELECT @sIsRowIDExist = 1, @sCACreditExpiryDate = CreditExpiryDate, @sCAAppliedAmt = AppliedAmt, @sCACurrCode = CurrCode FROM [dbo].[CreditApplication] WHERE RowID = @pRowID
+		IF @sIsRowIDExist = 0
 		BEGIN
 			INSERT INTO
 				@sResult
@@ -129,6 +129,22 @@ BEGIN
 		END
 		ELSE IF @pActionType = 'U'
 		BEGIN
+			IF @pNewAppliedAmt IS NOT NULL AND (SELECT COUNT(1) FROM dbo.CreditApplicationDtl WHERE RefRID = @pRowID AND RecStatus = 'A' AND MainType != 'EXTEND') = 0
+			BEGIN
+				INSERT INTO
+					@sResult
+				VALUES
+					(220, 'For only EXTEND mainType, please do not provide applied amount. Otherwise, please provide a positive applied amount.')
+				RETURN
+			END
+			ELSE IF @pNewCreditExpiryDate IS NOT NULL AND (SELECT COUNT(1) FROM dbo.CreditApplicationDtl WHERE RefRID = @pRowID AND RecStatus = 'A' AND MainType NOT IN ('INCREASE', 'REDUCE')) = 0
+			BEGIN
+				INSERT INTO
+					@sResult
+				VALUES
+					(221, 'For only INCREASE and REDUCE mainTypes, please do not provide credit expiry date. Otherwise, please provide a valid credit expiry date.')
+				RETURN
+			END
 			IF @pNewAppliedReason <> @sAppliedReason
 			BEGIN
 				SET @sIsNonChangableBasicFieldUpdate = 1
@@ -162,7 +178,7 @@ BEGIN
 			BEGIN
 				SET @sIsNonChangableSpecificFieldUpdate = 0
 			END
-			IF(@pNewRecStatus NOT IN ('W', 'P', 'A') AND @sRecStatus NOT IN ('T', 'W', 'P') AND (@sIsNonChangableBasicFieldUpdate = 1 OR @sIsNonChangableSpecificFieldUpdate = 1))
+			IF(@pNewRecStatus NOT IN ('W', 'P', 'A') AND @sRecStatus NOT IN ('T', 'W', 'P', 'A', 'R') AND (@sIsNonChangableBasicFieldUpdate = 1 OR @sIsNonChangableSpecificFieldUpdate = 1))
 			BEGIN
 				INSERT INTO
 					@sResult
@@ -194,8 +210,8 @@ BEGIN
 					(tmp.RecordState = 'U' AND EXISTS(SELECT 1 FROM CreditApplicationDtl aad WHERE aad.RecStatus = 'A' AND aad.RowID = tmp.RowID AND aad.MainType <> tmp.MainType))
 				OR
 					(tmp.RecordState = 'D' AND 
-						((SELECT COUNT(1) AS TOTAL FROM CreditApplicationDtl currAad INNER JOIN CreditApplicationDtl aad ON currAad.MainType = aad.MainType AND aad.RecStatus = 'A' WHERE currAad.RecStatus = 'A' AND currAad.RowID = tmp.RowID) + 
-						 (SELECT 1 FROM @sDtlTable otherTemp WHERE otherTemp.RecordState = 'I' AND otherTemp.MainType = tmp.MainType)) = 1)
+						((SELECT COUNT(1) AS TOTAL FROM CreditApplicationDtl currAad INNER JOIN CreditApplicationDtl aad ON currAad.RefRID = aad.RefRID AND aad.RecStatus = 'A' AND currAad.MainType = aad.MainType WHERE currAad.RecStatus = 'A' AND currAad.RowID = tmp.RowID) + 
+						 CASE (SELECT 1 FROM @sDtlTable otherTemp WHERE otherTemp.RecordState = 'I' AND otherTemp.MainType = tmp.MainType) WHEN 1 THEN 1 ELSE 0 END) = 1)
 			) failCases
 		END
 	END

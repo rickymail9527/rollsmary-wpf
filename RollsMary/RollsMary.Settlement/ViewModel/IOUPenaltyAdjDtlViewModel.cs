@@ -61,7 +61,7 @@ namespace RollsMary.Settlement.ViewModel {
             get {
                 //Load when using control
                 if (_UcAgentCodeVM == null) {
-                    _UcAgentCodeVM = new UcAgentViewModel(this.FunctionCd);
+                    _UcAgentCodeVM = new UcAgentViewModel(this.FunctionCd) { IncludeTerminate = "I" };
                     _UcAgentCodeVM.PropertyChanged += _UcAgentCodeVM_PropertyChanged;
                 }
                 return _UcAgentCodeVM;
@@ -93,8 +93,9 @@ namespace RollsMary.Settlement.ViewModel {
                     _UcInAmountVM.wTxtAmount = Lang.txtPenaltyAmt;
                     _UcInAmountVM.wTxtAmountHKD = Lang.txtPenaltyAmtHKD;
                     _UcInAmountVM.wCurrCode = LoginInfo.wCurrCode;
+                    _UcInAmountVM.IsShowAllCurr = true;
                     //_UcInAmountVM.IsEnabledwCurrCode = false;
-                    //_UcInAmountVM.IsReadOnlywFxRate = true;
+                    _UcInAmountVM.IsReadOnlywFxRate = true;
                     _UcInAmountVM.PropertyChanged += _UcInAmountVM_PropertyChanged;
 
 
@@ -117,8 +118,9 @@ namespace RollsMary.Settlement.ViewModel {
                     _UcOutAmountVM.wTxtAmount = Lang.txtPenaltyRtnAmt;
                     _UcOutAmountVM.wTxtAmountHKD = Lang.txtPenaltyRtnAmtHKD;
                     _UcOutAmountVM.wCurrCode = LoginInfo.wCurrCode;
+                    _UcOutAmountVM.IsShowAllCurr = true;
                     //_UcOutAmountVM.IsEnabledwCurrCode = false;
-                    //_UcOutAmountVM.IsReadOnlywFxRate = true;
+                    _UcOutAmountVM.IsReadOnlywFxRate = true;
                 }
                 return _UcOutAmountVM;
             }
@@ -197,9 +199,11 @@ namespace RollsMary.Settlement.ViewModel {
 
         private string __System;
         public string System { get { return __System; } set { Set(() => System, ref __System, value); } }
+        
+        //private string __wItemType;
+        //public string wItemType { get { return __wItemType; } set { Set(() => wItemType, ref __wItemType, value); } }
 
         private string __HideColumns = "";
-
         public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
 
         private string __txtIOUPenaltyDailyNeedChange;
@@ -351,6 +355,9 @@ namespace RollsMary.Settlement.ViewModel {
             } else if (!IsRtn && IOUPenaltyResult.wInAmt != IOUPenaltyDtlLst.Sum(q => q.wCurPenalty)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMAmountNotMatchDetail);
                 return false;
+            } else if (IsRtn && string.IsNullOrEmpty(IOUPenaltyResult.wItemType)) {
+                ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing + ": " + Lang.txtIOUPenaltyReturnType);
+                return false;
             }
 
             return base.Before_SaveCommand();
@@ -433,7 +440,7 @@ namespace RollsMary.Settlement.ViewModel {
 
         private void OnDisablePenaltyCheckedCommand() {
 
-            UcInAmountVM.IsReadOnlywAmount = false;
+            //UcInAmountVM.IsReadOnlywAmount = false;
 
         }
 
@@ -538,6 +545,7 @@ namespace RollsMary.Settlement.ViewModel {
                             wUpdBy = base.UpdateUserRid ?? 0,
                             wUpdDt = DateTime.UtcNow.AddHours(8),
                             wType = "D",
+                            
                             wRecordState = 0
                         });
                     } else if (obj.wRecordState == 1) {
@@ -579,6 +587,12 @@ namespace RollsMary.Settlement.ViewModel {
             if (IOUPenaltyResult.wOutAmt != 0 && IOUPenaltyResult.wPenaltyRID == 0) {
                 IOUPenaltyResult.wPenaltyRID = null;
             }
+
+            if (IOUPenaltyResult.wOutAmt != 0) {
+                IOUPenaltyResult.wFxRate = 1;
+            }
+
+
             //var _rtn = await __repository.SetProcessIOUPenalty(IOUPenaltyResult, __ChangedIOUPenaltyDtlLst.ToList(), PageActionType);
             var _rtn = await __repository.SetPenaltyCentre(IOUPenaltyResult, __ChangedIOUPenaltyDtlLst.ToList(), PageActionType, UpdateUserRid ?? 0, UpdateAuthRid ?? 0);
             if (_rtn.msg == "OK") {
@@ -628,6 +642,14 @@ namespace RollsMary.Settlement.ViewModel {
 
                                 UcInAmountVM.wCurrCode = _rec.wCurrCode;
                                 UcOutAmountVM.wCurrCode = _rec.wCurrCode;
+
+                                if (_rec.wRateType == 'M') {
+                                    UcInAmountVM.IsMonthRate = true;
+                                    UcInAmountVM.wSourceCurrCode = _rec.wSourceCurrCode;
+                                    UcInAmountVM.wSourceFxRate = _rec.wSourceFxRate ?? 0;
+                                    UcInAmountVM.wFxRate = _rec.wFxRate ?? 1;
+                                }
+
                             }
                         } else if (__PenaltyType == "Y" || __PenaltyType == "F") {
 
@@ -801,6 +823,20 @@ namespace RollsMary.Settlement.ViewModel {
                         wFxRate = (IsRtn) ? UcOutAmountVM.wFxRate : UcInAmountVM.wFxRate
                     };
 
+                    if (IOUPenaltyResult.wPen_RefNo != null) {
+                        var _iouu = await __repository.GetIOUTran_ByRefNo(IOUPenaltyResult.wPen_RefNo);
+                        if (_iouu != null) {
+                            var _rec = _iouu.wLst.FirstOrDefault();
+
+                            if (_rec != null && _rec.wRateType == 'M') {
+                                UcOutAmountVM.IsMonthRate = true;
+                                UcOutAmountVM.wSourceCurrCode = _rec.wSourceCurrCode;
+                                UcOutAmountVM.wSourceFxRate = _rec.wSourceFxRate ?? 0;
+                                UcOutAmountVM.wFxRate = _rec.wFxRate ?? 1;
+                            }
+                        }
+                    }
+
                 } else {
                     ShowMessage(DialogType.Error, _dbU.msg);
                 }
@@ -827,6 +863,18 @@ namespace RollsMary.Settlement.ViewModel {
                 IOUPenaltyResult = _u.wResult;
                 if (IOUPenaltyResult == null) {
                     throw new Exception("Can't find record");
+                } else {
+                    var _iouu = await __repository.GetIOUTran_ByRefNo(IOUPenaltyResult.wRefNo);
+                    if (_iouu != null) {
+                        var _rec = _iouu.wLst.FirstOrDefault();
+
+                        if (_rec != null && _rec.wRateType == 'M') {
+                            UcInAmountVM.IsMonthRate = true;
+                            UcInAmountVM.wSourceCurrCode = _rec.wSourceCurrCode;
+                            UcInAmountVM.wSourceFxRate = _rec.wSourceFxRate ?? 0;
+                            UcInAmountVM.wFxRate = _rec.wFxRate ?? 1;
+                        }
+                    }
                 }
 
                 //if (String.IsNullOrEmpty(IOUPenaltyResult.wSystem)) {
@@ -874,9 +922,9 @@ namespace RollsMary.Settlement.ViewModel {
             System = (__IsSysGen) ? "Y" : "N";
             UcInAmountVM.IsReadOnlywAmount = (!__IsSysGen) ? false : true;
             UcOutAmountVM.IsReadOnlywAmount = (!__IsSysGen) ? false : true;
-            if (IOUPenaltyResult.wDisable_Penalty == 1) {
-                UcInAmountVM.IsReadOnlywAmount = false;
-            }
+            //if (IOUPenaltyResult.wDisable_Penalty == 1) {
+            //    UcInAmountVM.IsReadOnlywAmount = false;
+            //}
             if (!IsNew) {
                 Set_CommandEnable(CommandLst.DelCommand, !__IsSysGen, true);
             }

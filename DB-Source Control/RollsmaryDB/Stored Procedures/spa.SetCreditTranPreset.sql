@@ -23,6 +23,7 @@ GO
 	        @sRowID						BIGINT = 0,
 			@sCompNo					BIGINT,
 			@sCreditAppRid				BIGINT,
+			@sCreditAppDeptRemark		NVARCHAR(MAX),
 			@sUpdBy						BIGINT,
 	        @sDocHandle					INT,
 			@sCreditTranPresetXMLNew    XML,  --TranLog
@@ -56,7 +57,8 @@ GO
 			RowID BIGINT, wCompNo INT, wAgentCodeIn VARCHAR(14), wCurrCode VARCHAR(3), wStatus CHAR(1), wCreditStartDate DATE, wCreditEndDate DATE, 
 			wCreditCapitalAmt NUMERIC(18,4), wURemark VARCHAR(20), wCreditCapitalAmt_Org NUMERIC(18,4), wURemark_Org VARCHAR(20), wRemark NVARCHAR(1000), wUpdBy BIGINT, wUpdDt DATETIME2,
 			wAuthBy BIGINT,
-			wCreditAppRid BIGINT -- For update CreditApplication
+			wCreditAppRid BIGINT, -- For update CreditApplication
+			wCreditAppDeptRemark NVARCHAR(MAX)
 	    )
 	    
 	    -- better don't put everything within try, for example
@@ -71,20 +73,20 @@ GO
 	        END
 
 			-- Check Start Date & End Date 重覆
-			IF (SELECT COUNT(1) FROM dbo.eCreditTranPreset ectt
-				INNER JOIN #sDataSet_SetCreditTranPreset sdssctt
-					ON sdssctt.wAgentCodeIn = ectt.wAgentCodeIn
-					AND sdssctt.wCurrCode = ectt.wCurrCode
-					AND ectt.RowID <> sdssctt.RowID
-				WHERE 			
-					(sdssctt.wCreditStartDate BETWEEN ectt.wCreditStartDate AND ectt.wCreditEndDate
-					or (sdssctt.wCreditEndDate >= ectt.wCreditStartDate AND ectt.wCreditStartDate > sdssctt.wCreditStartDate))
-					AND ectt.wStatus NOT IN ('C', 'D')) > 0
-			BEGIN
-				SET @pErrCode = 1;
-				SET @pErrMsg = N'實行時間重覆, 請重新選擇'
-				RAISERROR (@pErrMsg, 11, 1)
-			END
+			--IF (SELECT COUNT(1) FROM dbo.eCreditTranPreset ectt
+			--	INNER JOIN #sDataSet_SetCreditTranPreset sdssctt
+			--		ON sdssctt.wAgentCodeIn = ectt.wAgentCodeIn
+			--		AND sdssctt.wCurrCode = ectt.wCurrCode
+			--		AND ectt.RowID <> sdssctt.RowID
+			--	WHERE 			
+			--		(sdssctt.wCreditStartDate BETWEEN ectt.wCreditStartDate AND ectt.wCreditEndDate
+			--		or (sdssctt.wCreditEndDate >= ectt.wCreditStartDate AND ectt.wCreditStartDate > sdssctt.wCreditStartDate))
+			--		AND ectt.wStatus NOT IN ('C', 'D')) > 0
+			--BEGIN
+			--	SET @pErrCode = 1;
+			--	SET @pErrMsg = N'實行時間重覆, 請重新選擇'
+			--	RAISERROR (@pErrMsg, 11, 1)
+			--END
 	        
 	        IF @pActionType = 'I' BEGIN
 				-- Set RowID by Sequence
@@ -276,6 +278,7 @@ GO
 					@sRowID = RowID,
 					@sCompNo = wCompNo,
 					@sCreditAppRid = wCreditAppRid,
+					@sCreditAppDeptRemark = wCreditAppDeptRemark,
 					@sUpdBy = wUpdBy
 				FROM
 					#sDataSet_SetCreditTranPreset 
@@ -288,24 +291,31 @@ GO
 
 				IF @sCreditAppRid > 0
 				BEGIN
-					EXEC [SUNERP].[apiSet].[SUN_SetCreditApplication] @pCARowID = @sCreditAppRid,                       -- bigint
-					                                                  @pCAExecutedBy = @sUpdBy,                  -- bigint
-					                                                  @pCAAgentCodeIn = NULL,                -- varchar(14)
-					                                                  @pCARecStatus = 'M',                  -- char(1)
-					                                                  @pCACreditType = NULL,                 -- varchar(10)
-					                                                  @pCAEffectiveDate = NULL,    -- date
-					                                                  @pCACreditExpiryDate = NULL, -- date
-					                                                  @pCAAppliedAmt = NULL,               -- numeric(18, 4)
-					                                                  @pCACurrCode = NULL,                   -- varchar(20)
-					                                                  @pCAAppliedReason = NULL,             -- nvarchar(max)
-					                                                  @pCAExaminedReason = NULL,            -- nvarchar(max)
-					                                                  @pActionType = 'U',                   -- char(1)
-					                                                  @pIsExamined = 0,                 -- bit
-					                                                  @pMainCompNo = @sCompNo,                    -- int
-																	  @pCreditTranRID = @sRowID,			-- bigint
-					                                                  @pTestMode = 0,                      -- int
-					                                                  @pErrCode = @pErrCode OUTPUT,        -- int
-					                                                  @pErrMsg = @pErrMsg OUTPUT           -- nvarchar(200)
+					DECLARE @sIndividualJson NVARCHAR(3000)
+					DECLARE @sAgARowID BIGINT
+					SELECT @sAgARowID = RowID FROM SUNERP.dbo.AgentApplication WHERE AppRID = @sCreditAppRid
+					SET @sIndividualJson = (SELECT 
+							@sRowID AS CreditTranRID
+						FROM SUNERP.dbo.CreditApplication ca WHERE ca.RowID = @sCreditAppRid
+						FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES)
+					EXEC [SUNERP].[apiSet].[SUN_SetAgentApplication] @pAgARowID = @sAgARowID,               -- bigint
+																	 @pAgARecType = 'CREDIT_APP',            -- varchar(30)
+																	 @pAgASubRecType = NULL,         -- varchar(30)
+																	 @pAgAExecutedBy = @sUpdBy,          -- bigint
+																	 @pAgAAgentCodeIn = NULL,        -- varchar(14)
+																	 @pAgARecStatus = 'M',          -- char(1)
+																	 @pAgAAppliedReason = NULL,     -- nvarchar(max)
+																	 @pAgAExaminedReason = NULL,    -- nvarchar(max)
+																	 @pAgADeptRemark = @sCreditAppDeptRemark,        -- nvarchar(max)
+																	 @pActionType = 'U',            -- char(1)
+																	 @pIsExamined = 0,          -- bit
+																	 @pMainCompNo = @sCompNo,             -- int
+																	 @pIndividualJson = @sIndividualJson,       -- nvarchar(max)
+																	 @pDtlJson = NULL,              -- nvarchar(max)
+																	 @pNeedReturnResult = 0,		-- bit true = 1, false = 0
+																	 @pTestMode = 0,               -- int
+																	 @pErrCode = @pErrCode OUTPUT, -- int
+																	 @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 					
 				END
 				SET @sCreditAppRid = 0

@@ -31,9 +31,9 @@
   <xs:element name="GetExpenseType_ReportRt" nillable="true" type="tns:GetExpenseType_ReportRt" />
   <xs:complexType name="GetHotel_ReportRt">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q3="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels" base="q3:BaseListRt">
+      <xs:extension xmlns:q3="http://schemas.datacontract.org/2004/07/RollsMary.Share.Models" base="q3:BaseRt">
         <xs:sequence>
-          <xs:element minOccurs="0" name="pStatus" type="ser:char" />
+          <xs:element minOccurs="0" name="pLangCd" nillable="true" type="xs:string" />
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>

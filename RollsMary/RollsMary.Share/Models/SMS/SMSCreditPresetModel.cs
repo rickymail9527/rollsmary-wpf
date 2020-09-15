@@ -1,6 +1,6 @@
-﻿using RollsMary.Share.Global;
+﻿using System;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using System;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -19,9 +19,25 @@ namespace RollsMary.Share.Models.SMS {
             }
         }
 
-        public string wCName { get; set; }
+        private string __wCName;
+        public string wCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCName);
+            }
+            set {
+                __wCName = value;
+            }
+        }
 
-        public string wEName { get; set; }
+        private string __wEName;
+        public string wEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wEName);
+            }
+            set {
+                __wEName = value;
+            }
+        }
 
         public string wCageCName { get; set; }
 
@@ -43,8 +59,8 @@ namespace RollsMary.Share.Models.SMS {
                     _fromCreditAmt = 0;
                     _toCreditAmt = wCreditCapitalAmt ?? 0;
                 }
-                    
-                    _rtn = Func.ConvertSMSDataAmt(_fromCreditAmt, _toCreditAmt, "wCreditAmt", "", "", wWrittenLang) + " " + wCurrCode;
+
+                _rtn = Func.ConvertSMSDataAmt(_fromCreditAmt, _toCreditAmt, "wCreditAmt", "", "", wWrittenLang) + " " + wCurrCode;
                 return _rtn;
             }
             set { __wCreditAmtStr = value; }

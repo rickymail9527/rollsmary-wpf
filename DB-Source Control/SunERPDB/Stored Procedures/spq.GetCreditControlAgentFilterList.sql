@@ -93,7 +93,7 @@ BEGIN
 		@sHaveFollower					VARCHAR(20) = '',		-- 跟進人: ' ' 所有 / Y 有跟進人 / N 沒有跟進人
 
 		-- ***進階
-		@sShowBadDebt					VARCHAR(1) = '',		-- 壊賬: ' ' 不包壞賬 / Y 包壞賬 
+		@sShowBadDebt					VARCHAR(1) = '',		-- 壊賬: ' ' 不包壞帳,呆賬 / Y 包壞賬 / C 包呆賬 / A 包壊賬,呆賬
 		@sFreezeAmt						VARCHAR(1) = '',		-- 凍結數: ' ' 所有 / O 顯示只有凍結數 / D 扣除凍結數
 		@sShowHoldComm					VARCHAR(1) = '',		-- HOLD佣: ' ' 所有 / Y HOLD佣出M / N 不顯示HOLD佣出M	
 		@sShowShare						VARCHAR(1) = '',		-- 股本: ' ' 所有 / Y 顯示 / N 不顯示股本
@@ -1189,7 +1189,7 @@ BEGIN
 			FROM #sAgentFilterList_Filter saflf
 			LEFT JOIN dbo.AgentLabelSnapshot als
 				ON als.AgentCodeIn = saflf.AgentCodeIn
-				AND als.LabelCode = 'BADDEBT'
+				AND als.LabelCode IN ('BADDEBT', 'CREDITBADDEBT')
 		)
 		DELETE safl
 		FROM #sAgentFilterList_Filter safl
@@ -1197,7 +1197,9 @@ BEGIN
 			ON cta.AgentCodeIn = safl.AgentCodeIn
 		WHERE
 			(@sShowBadDebt = ''  AND cta.LabelCode IS NOT NULL)
-			OR (@sShowBadDebt = 'Y' AND cta.LabelCode IS NULL)
+			OR (@sShowBadDebt = 'Y' AND cta.LabelCode NOT IN ('BADDEBT'))
+			OR (@sShowBadDebt = 'C' AND cta.LabelCode NOT IN ('CREDITBADDEBT'))
+			OR (@sShowBadDebt = 'A' AND cta.LabelCode IS NULL)
 
 		IF (@sShowLog = 'Y')
 		BEGIN
@@ -1496,6 +1498,7 @@ BEGIN
 				ON safl.AgentCodeIn = ccn.AgentCodeIn
 			WHERE
 				ccn.ApprovalStatus IN ('P', 'A')
+				AND ccn.RecType = 'CREDITCONTROL'
 				AND ccn.NoticeDate BETWEEN @sNoticeDateFm AND @sNoticeDateTo
 		)
 		DELETE safl
@@ -1525,6 +1528,7 @@ BEGIN
 				ON safl.AgentCodeIn = ccn.AgentCodeIn
 			WHERE
 				ccn.ApprovalStatus IN ('P', 'A')
+				AND ccn.RecType = 'CREDITCONTROL'
 			GROUP BY safl.AgentCodeIn
 		),
 		cteTmpAgentLst AS (

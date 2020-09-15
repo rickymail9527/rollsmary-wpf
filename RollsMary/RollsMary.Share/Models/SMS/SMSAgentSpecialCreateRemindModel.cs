@@ -6,7 +6,17 @@
 
         public string wUpLvlAgentCodeIn { get; set; }
 
-        public string wUpLvlAgentCName { get; set; }
+
+
+        private string __wUpLvlAgentCName;
+        public string wUpLvlAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wUpLvlAgentCName);
+            }
+            set {
+                __wUpLvlAgentCName = value;
+            }
+        }
 
         public string wUpLvlAgentCode { get; set; }
 
@@ -22,7 +32,18 @@
 
         public string wAgentCodeIn { get; set; }
 
-        public string wAgentCName { get; set; }
+
+
+        private string __wAgentCName;
+
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
 
         public string wAgentCode { get; set; }
 

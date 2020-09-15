@@ -1088,7 +1088,7 @@ namespace RollsMary.Data.Infos.Base {
         }
 
         public bool Check_Contains(string source, string toCheck) {
-            return source.IndexOf(toCheck, StringComparison.OrdinalIgnoreCase) >= 0;
+            return (source == null ? "":source).IndexOf(toCheck, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         public List<GetAgentCreditLabelResult> GetAgentCreditLabel(GetAgentCreditLabelRt pRt, ref string pMsg) {
@@ -3687,6 +3687,21 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public List<DataContext.SUNERP.BaseContext.GetAgentBenefitsLstResult> GetAgentBenefitsLst(GetAgentBenefitsLstRt pRt, ref string pMsg) {
+
+            List<DataContext.SUNERP.BaseContext.GetAgentBenefitsLstResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _rtnList = _dc.GetAgentBenefitsLst(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentBenefitsLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         public List<GetBPlayTranDtl_BaseResult> GetBPlayTranDtl_Base(GetBPlayTranDtl_BaseRt pRt, ref string pMsg) {
             List<GetBPlayTranDtl_BaseResult> _rtn = null;
 
@@ -3701,6 +3716,24 @@ namespace RollsMary.Data.Infos.Base {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetBPlayTranDtl_Base", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetBlackListInfoByMatchKeyV2Result> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.BaseContext.GetBlackListInfoByMatchKeyV2Result> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetBlackListInfoByMatchKeyV2(JsonConvert.SerializeObject(pRt.pCheckLst), pRt.pCompNo, 'Y', ref strOut).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKeyV2", _ex);
                 throw new Exception(_ex.Message);
             }
         }

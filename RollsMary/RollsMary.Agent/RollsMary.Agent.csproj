@@ -149,10 +149,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Design\DesignDataService.cs" />
+    <Compile Include="Helper\DownloadHandler.cs" />
     <Compile Include="Helper\MaryToReactFunction.cs" />
     <Compile Include="Helper\MenuHandler.cs" />
+    <Compile Include="Helper\SerializeStatic.cs" />
+    <Compile Include="Model\GetBlackListImportDtlResult.cs" />
     <Compile Include="Model\GetBlackListListResult.cs" />
     <Compile Include="Model\AgentUpdateInfoViewModel.cs" />
+    <Compile Include="Model\GroupContactModel.cs" />
     <Compile Include="Model\PopupAgentDtlLogModel.cs" />
     <Compile Include="Model\UcTelInputModel.cs" />
     <Compile Include="Model\AgentAuthAccessModel.cs" />
@@ -207,6 +211,7 @@
     <Compile Include="Service\IAgentRepository.cs" />
     <Compile Include="ViewModel\BlackListDtlViewModel.cs" />
     <Compile Include="ViewModel\BlackListImportDtlViewModel.cs" />
+    <Compile Include="ViewModel\BlackListImportLstViewModel.cs" />
     <Compile Include="ViewModel\BlackListLstViewModel.cs" />
     <Compile Include="ViewModel\AgentContactLstViewModel.cs" />
     <Compile Include="ViewModel\AgentDtlViewModel.cs" />
@@ -236,6 +241,7 @@
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardBookingViewModel.cs" />
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardViewModel.cs" />
     <Compile Include="ViewModel\AgentIdentityLstViewModel.cs" />
+    <Compile Include="ViewModel\CustomerManagementCefViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentAccountTypeConfirmPreviewViewModel.cs" />
@@ -290,6 +296,9 @@
     <Compile Include="View\BlackListImportDtlView.xaml.cs">
       <DependentUpon>BlackListImportDtlView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\BlackListImportLstView.xaml.cs">
+      <DependentUpon>BlackListImportLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\BlackListLstView.xaml.cs">
       <DependentUpon>BlackListLstView.xaml</DependentUpon>
     </Compile>
@@ -326,6 +335,9 @@
     </Compile>
     <Compile Include="View\AgentSummary_DICJView.xaml.cs">
       <DependentUpon>AgentSummary_DICJView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustomerManagementCefView.xaml.cs">
+      <DependentUpon>CustomerManagementCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupAgentAccountTypeConfirmPreviewView.xaml.cs">
       <DependentUpon>PopupAgentAccountTypeConfirmPreviewView.xaml</DependentUpon>
@@ -536,6 +548,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\BlackListImportLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\BlackListLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -557,6 +573,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\AgentSummary_DICJView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CustomerManagementCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -900,9 +920,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AgentService\AgentService19.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService191.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AgentService\AgentService192.xsd">
@@ -1262,7 +1279,10 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListByIDNoInEmployeeBlackListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListImportRp.datasource">
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListImportDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListImportLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetBlackListInfoByMatchKeyV2Rp.datasource">
@@ -1517,6 +1537,15 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetStaffFollowLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetSunPosExpTranDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetSunPosExpTranListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetSunPosExpTranSummaryByAgentCageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetTeamList_AgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1569,6 +1598,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetBlackListImportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetCRMAgentSMSPreferenceRp.datasource">

@@ -84,6 +84,21 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetSettleItemSetV2Result> GetSettleItemSetV2(int pCompNo, string pCageCodeIn, string pYearMth, string pRollTypeCode, string pType, string pStatus, string pAgentCodeIn, string pAgentSrcMode,
+                                                                string pAgentCName, string pAgentEName, string pTel, string pLang, DateTime? pOpenFrDate, DateTime? pOpenToDate, decimal? pCommRate,
+                                                                decimal? pDrinkRate, string pRollingOnly, string pUserLineGrp) {
+            try {
+                List<GetSettleItemSetV2Result> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetSettleItemSetV2(pCompNo, pCageCodeIn, pYearMth, pRollTypeCode, null, pType, pStatus, pAgentCodeIn, pAgentSrcMode, pAgentCName, pAgentEName, pTel, pLang, pOpenFrDate,
+                                                          pOpenToDate, pCommRate, pDrinkRate, pRollingOnly, pUserLineGrp).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //public List<spqGetRptOperateWinLossCompResult> GetRptOperateWinLossComp(string pType, long? pOperateCompRID, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pShowType, ref string pMsg) {
         //    try {
         //        List<spqGetRptOperateWinLossCompResult> _return = null;
@@ -2659,12 +2674,12 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
+        public List<GetRollingCenterLstResult> GetRollingCenterLst(string pAgentCodeIn, string pLocation, int pCompNo, DateTime? pStartDate, DateTime? pEndDate, string pRefNo, char? pStatus,
                                                                 char? pShowOutStanding, int pPageSize, int pPageNum, string pCurrCode, string pRefTranNo, string pSort) {
             try {
                 List<GetRollingCenterLstResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRollingCenterLst(pAgentCodeIn, pCompNo, pStartDate, pEndDate, pRefNo, pStatus,
+                    _return = _db.GetRollingCenterLst(pAgentCodeIn, pLocation, pCompNo, pStartDate, pEndDate, pRefNo, pStatus,
                                                       pShowOutStanding, pPageSize, pPageNum, pCurrCode, pRefTranNo, pSort).ToList();
                 }
                 return _return;

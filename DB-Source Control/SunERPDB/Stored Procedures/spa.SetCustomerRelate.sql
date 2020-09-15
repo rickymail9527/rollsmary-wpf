@@ -26,6 +26,7 @@ BEGIN
         CustomerRID			BIGINT, 
 		AgentCodeIn			VARCHAR(14), 
 		RecStatus			CHAR(1), 
+		RecType				varchar(20),
 		UpdBy				BIGINT, 
 		UpdDT				DATETIME2(7),
 		RecordState			VARCHAR(1)
@@ -40,6 +41,7 @@ BEGIN
 	    CustomerRID,
 	    AgentCodeIn,
 	    RecStatus,
+		RecType,
 	    UpdBy,
 	    UpdDT,
 	    RecordState
@@ -48,6 +50,7 @@ BEGIN
 		CustomerRID		= T.tmp.value('@CustomerRID',	'BIGINT'), 
 		AgentCodeIn		= T.tmp.value('@AgentCodeIn',	'VARCHAR(14)'), 
 		RecStatus		= T.tmp.value('@RecStatus',		'CHAR(1)'), 
+		RecType			= T.tmp.value('@RecType',	'VARCHAR(20)'), 
 		UpdBy			= T.tmp.value('@UpdBy',			'BIGINT'), 
 		UpdDT			= T.tmp.value('@UpdDT',			'DATETIME2(7)'),
 		RecordState		= T.tmp.value('@RecordState',	'VARCHAR(1)')
@@ -71,6 +74,7 @@ BEGIN
 						    CustomerRID,
 						    AgentCodeIn,
 						    RecStatus,
+							RecType,
 						    UpdBy,
 						    UpdDT
 						)
@@ -78,6 +82,7 @@ BEGIN
                             CustomerRID,
                             AgentCodeIn,
                             RecStatus,
+							RecType,
                             UpdBy,
                             UpdDT
 						FROM

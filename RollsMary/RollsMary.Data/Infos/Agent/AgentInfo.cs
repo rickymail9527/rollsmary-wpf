@@ -5242,6 +5242,7 @@ namespace RollsMary.Data.Infos.Agent {
             long? _rtnRowId = -1;
             string _pBaseJson = string.Empty;
             string _pJson = string.Empty;
+            DataContext.SUNERP.AgentContext.SetProcessBlackListResult _rtn = null;
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -5251,11 +5252,12 @@ namespace RollsMary.Data.Infos.Agent {
                     };
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                     _pJson = JsonConvert.SerializeObject(pRt.pBlackListData);
-                    _rtnRowId = _dc.SetProcessBlackList(_pBaseJson, _pJson, pRt.bMainCompNo, 'Y', ref pErrCode, ref pMsg).FirstOrDefault().RowID;
+                    _rtn = _dc.SetProcessBlackList(_pBaseJson, _pJson, pRt.bMainCompNo, 'Y', ref pErrCode, ref pMsg).FirstOrDefault();
                 }
                 //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
+                    _rtnRowId = _rtn.RowID;
                 }
                 return _rtnRowId ?? -1;
             } catch (Exception _ex) {
@@ -5266,12 +5268,28 @@ namespace RollsMary.Data.Infos.Agent {
         }
 
         //2020-04-24 OP#35169,新增黑名單匯入功能
-        public List<DataContext.SUNERP.AgentContext.GetBlackListImportResult> GetBlackListImport(GetBlackListImportRt pRt, ref string pMsg) {
-            List<DataContext.SUNERP.AgentContext.GetBlackListImportResult> _rtnList = null;
+        public List<DataContext.SUNERP.AgentContext.GetBlackListImportDtlResult> GetBlackListImportDtl(GetBlackListImportDtlRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetBlackListImportDtlResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetBlackListImport(pRt.pBatchNo, pRt.pBlackListName, pRt.pIDNo, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetBlackListImportDtl(pRt.pBatchNo, pRt.pBlackListName, pRt.pIDNo, pRt.bPageNum, pRt.bPageSize).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<DataContext.SUNERP.AgentContext.GetBlackListImportListResult> GetBlackListImportLst(GetBlackListImportLstRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetBlackListImportListResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetBlackListImportList(pRt.pBatchNo, pRt.bPageNum, pRt.bPageSize).ToList();
 
                     pMsg = "OK";
                     return _rtnList;
@@ -5283,26 +5301,27 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
-        public long SetBlackListImport(SetBlackListImportRt pRt, ref int? pErrCode, ref string pMsg) {
-            long? _rtnRowId = -1;
+        public List<DataContext.SUNERP.AgentContext.SetProcessBlackListImportResult> SetBlackListImport(SetBlackListImportRt pRt, ref int? pErrCode, ref string pMsg) {
             string _pBaseJson = string.Empty;
             string _pJson = string.Empty;
+            List<DataContext.SUNERP.AgentContext.SetProcessBlackListImportResult> _rtnList = null;
             try {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
-                        TestMode = "",
-                        NonceToken = ""
+                    SetBlackListImportBaseJson _baseJsonModel = new SetBlackListImportBaseJson() {
+                        TestMode = pRt.pIsPreview ? "1" : "0",
+                        TotalClearData = pRt.pTotalClearData,
+                        ClearDataMaxDateTime = pRt.pClearDataMaxDateTime,
+                        UpdBy = pRt.pUpdBy
                     };
                     _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                     _pJson = JsonConvert.SerializeObject(pRt.pBlackListImportData);
-                    _rtnRowId = _dc.SetProcessBlackListImport(_pBaseJson, _pJson, pRt.bMainCompNo, 'Y', ref pErrCode, ref pMsg).FirstOrDefault().RowID;
+                    _rtnList = _dc.SetProcessBlackListImport(_pBaseJson, _pJson, pRt.bMainCompNo, ref pErrCode, ref pMsg).ToList();
                 }
-                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
                 }
-                return _rtnRowId ?? -1;
+                return _rtnList;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
@@ -5494,6 +5513,57 @@ namespace RollsMary.Data.Infos.Agent {
                 AcsUtils.WriteEvtLog("SetProcessImportManualAgentAccountTypeV4", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GetSunPosExpTranListResult> GetSunPosExpTranList(GetSunPosExpTranListRt pRt, ref string pMsg) {
+            List<GetSunPosExpTranListResult> _rtnList = new List<GetSunPosExpTranListResult>();
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetSunPosExpTranList(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSunPosExpTranList", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
+        public List<GetSunPosExpTranSummaryByAgentCageResult> GetSunPosExpTranSummaryByAgentCage(GetSunPosExpTranSummaryByAgentCageRt pRt, ref string pMsg) {
+            List<GetSunPosExpTranSummaryByAgentCageResult> _rtnList = new List<GetSunPosExpTranSummaryByAgentCageResult>();
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetSunPosExpTranSummaryByAgentCage(pRt.pAgentCodeIn, pRt.pAgentCodeIn_Auth, pRt.pExpType,pRt.pYearMth, pRt.pLineGrp).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSunPosExpTranSummaryByAgentCage", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
+        public List<GetSunPosExpTranDtlResult> GetSunPosExpTranDtl(GetSunPosExpTranDtlRt pRt, ref string pMsg) {
+            List<GetSunPosExpTranDtlResult> _rtnList = new List<GetSunPosExpTranDtlResult>();
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetSunPosExpTranDtl(pRt.pAgentCodeIn, pRt.pAgentCodeIn_Auth, pRt.pExpType, pRt.pYearMth, pRt.pLineGrp,pRt.pCompNo,pRt.pCurrCode,pRt.bPageNum,pRt.bPageSize).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSunPosExpTranDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
         }
     }
 }

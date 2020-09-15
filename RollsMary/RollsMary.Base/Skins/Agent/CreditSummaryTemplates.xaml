@@ -1888,6 +1888,66 @@
                             </StackPanel>
                         </Border>
                     </Border>
+
+                    <!--
+                        -OP#38950  新增現金M單利息到期日 個人借貸 罰息:
+                        XXX.0000(XXX.0000)
+                        到期日:2020-11-02
+                        wTTLIOUPenalty_CH/wIOUPenalty_CH/wIOUPenalty_CH_ExpiryDate
+                    -->
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="5"
+                        Style="{StaticResource BorderStyle_CreditLeftTop}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Foreground="{StaticResource Brush_AgentSummary_6_Text}"
+                                        Style="{StaticResource TextStyle_Path}"
+                                        Text="{Binding Row.wTTLIOUPenalty_CH, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_wTTLIOUPenalty_CH" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+
+                                    <TextBlock Foreground="{StaticResource Brush_AgentSummary_6_Text}" Text="( " />
+                                    <TextBlock
+                                        Foreground="{StaticResource Brush_AgentSummary_6_Text}"
+                                        Style="{StaticResource TextStyle_Path}"
+                                        Text="{Binding Row.wIOUPenalty_CH, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="Dev_PopCS_CI_wIOUPenalty_CH" />
+                                                        <Binding Path="Row.wAgentCodeIn" />
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                    <TextBlock Foreground="{StaticResource Brush_AgentSummary_6_Text}" Text=" )" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.txtDueDate}" Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
+                                    <TextBlock Text=":" Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
+                                    <TextBlock Text="{Binding Row.wIOUPenalty_CH_ExpiryDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Visibility="{Binding CI_FOREIGN.wVis_IOU_loan_p, Converter={StaticResource YesNoToVisibilityConverter}}" />
+
+                                </StackPanel>
+                            </StackPanel>
+
+
+                        </Border>
+                    </Border>
+
                     <Border
                         Grid.Row="10"
                         Grid.Column="5"

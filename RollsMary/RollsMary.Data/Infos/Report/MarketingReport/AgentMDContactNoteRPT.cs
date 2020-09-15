@@ -1,9 +1,10 @@
-﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Global.Constants;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Linq;
+using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.Infos.Report {
     public class AgentMDContactNoteRPT : BaseExcelReport, IExcelReport {
@@ -21,6 +22,8 @@ namespace RollsMary.Data.Infos.Report {
             string pIsValid = "";
             string pLangCode = "";
 
+
+
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pDeptRID"] is string) if (!long.TryParse(__valCollect["pDeptRID"].ToString(), out pDeptRID)) pDeptRID = -1;
             if (__valCollect["pTeamRID"] is string) if (!long.TryParse(__valCollect["pTeamRID"].ToString(), out pTeamRID)) pTeamRID = -1;
@@ -31,6 +34,10 @@ namespace RollsMary.Data.Infos.Report {
             string _templatePath = __currDirectory + "ExcelTemplate\\AgentMDContactNoteRPT.xlsx"; // Server.MapPath("~/ExcelTemplate/RptIOUPenaltyPreview.xlsx");
             __excel = ExcelFile.Load(_templatePath);
             ReportInfo _info = new ReportInfo();
+
+            string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            //    isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
 
             try {
                 List<GetRptAgentMDContactNoteResult> _Data = new List<GetRptAgentMDContactNoteResult>();
@@ -57,7 +64,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["A" + _rowNumStr].Value = item.wAgentCodeIn;
                     _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Display;
                     _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Old;
-                    _ws.Cells["D" + _rowNumStr].Value = item.wCName;
+                    _ws.Cells["D" + _rowNumStr].Value = isMask == "Y" ? "***" : item.wCName;
                     _ws.Cells["E" + _rowNumStr].Value = item.wAgentType;
                     //_ws.Cells["E" + _rowNumStr].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault() ?? "";
                     _ws.Cells["F" + _rowNumStr].Value = item.wMarketLevelType;

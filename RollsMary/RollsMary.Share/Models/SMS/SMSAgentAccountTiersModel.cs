@@ -5,8 +5,22 @@ namespace RollsMary.Share.Models.SMS {
 
     public class SMSAgentAccountTiersModel {
         public string wAgentCode { get; set; }
-        public string wAgentCName { get { return wCName; } }
-        public string wCName { get; set; }
+        public string wAgentCName {
+            get {
+                return wCName;
+            }
+
+        }
+
+        private string __wCName;
+        public string wCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCName);
+            }
+            set {
+                __wCName = value;
+            }
+        }
         public string wAgentNo { get; set; }
         public string wShareGrp { get; set; }
         public string wAccountCardType { get; set; }

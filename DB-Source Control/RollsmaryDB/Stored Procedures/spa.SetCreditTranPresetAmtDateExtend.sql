@@ -22,7 +22,9 @@ BEGIN
 		@sCreditTranPresetXMLNew    XML,  --TranLog
 		@sCreditTranPresetXMLOrg    XML,  --TranLog
 		@sNow						DATE,
-		@sLoopStart					INT
+		@sLoopStart					INT,
+		@sAgentCodeIn				VARCHAR(14),
+		@sCurrCode					VARCHAR(3)
 
 	DECLARE @sReturnRowID TABLE (
 	    RowID	BIGINT
@@ -48,31 +50,30 @@ BEGIN
 		RowID BIGINT, wCompNo INT, wAgentCodeIn VARCHAR(14), wCurrCode VARCHAR(3), wStatus CHAR(1), wCreditStartDate DATE, wCreditEndDate DATE, 
 		wCreditCapitalAmt NUMERIC(18,4), wURemark VARCHAR(20), wCreditCapitalAmt_Org NUMERIC(18,4), wURemark_Org VARCHAR(20), wRemark NVARCHAR(1000), wUpdBy BIGINT, wUpdDt DATETIME2,
 		wAuthBy BIGINT,
-		wCreditAppRid BIGINT -- For update CreditApplication
+		wCreditAppRid BIGINT, -- For update CreditApplication
+		wCreditAppDeptRemark NVARCHAR(MAX)
 	)
 
 	BEGIN TRY
 		IF @sBeginTranCount = 0 BEGIN
 	        	BEGIN TRAN
 	    END
-
-		-- Delete the latest record in eCreditTranPreset first
-		DECLARE @sDelXML XML, @sDelRowID BIGINT
-		SELECT TOP 1 @sDelRowID = RowID FROM dbo.eCreditTranPreset WHERE wStatus = 'A' ORDER BY wUpdDt DESC
-		IF NOT EXISTS(SELECT @sDelRowID)
+		SELECT @sAgentCodeIn = wAgentCodeIn, @sCurrCode = wCurrCode FROM #sDataSet_SetCreditTranPresetAmountDateExtension
+		-- Delete the latest record in eCreditTranPreset first		
+		-- If the most updated record exists, delete the record first
+		DECLARE @sDelXML XML
+		SET @sDelXML = (
+			SELECT TOP 1 RowID, wCompNo , wAgentCodeIn, wCurrCode, wStatus, wCreditStartDate, wCreditEndDate, 
+			wCreditCapitalAmt, wURemark, wCreditCapitalAmt_Org, wURemark_Org, wRemark, wUpdBy, wUpdDt, wAuthBy 
+			FROM dbo.eCreditTranPreset WHERE wStatus = 'A' AND wAgentCodeIn = @sAgentCodeIn AND wCurrCode = @sCurrCode ORDER BY wUpdDt DESC
+			FOR XML RAW('Record'), ROOT ('DataSet')
+		);
+		IF @sDelXML IS NULL 
 		BEGIN
 			SET @pErrCode = 1;
 			SET @pErrMsg = N'沒有最新的臨時額紀錄，不能繼續操作'
 			RAISERROR(@pErrMsg, 11, 1)
 		END	
-
-		-- If the most updated record exists, delete the record first
-		SET @sDelXML = (
-			SELECT TOP 1 RowID, wCompNo , wAgentCodeIn, wCurrCode, wStatus, wCreditStartDate, wCreditEndDate, 
-			wCreditCapitalAmt, wURemark, wCreditCapitalAmt_Org, wURemark_Org, wRemark, wUpdBy, wUpdDt, wAuthBy 
-			FROM dbo.eCreditTranPreset WHERE wStatus = 'A' ORDER BY wUpdDt DESC
-			FOR XML RAW('Record'), ROOT ('DataSet')
-		);
 
 		-- Catch the deleted RowID
 		INSERT INTO @sReturnRowID

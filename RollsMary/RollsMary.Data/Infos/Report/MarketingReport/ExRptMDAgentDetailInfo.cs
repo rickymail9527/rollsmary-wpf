@@ -1,8 +1,9 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Collections.Specialized;
+using System.Linq;
+using GemBox.Spreadsheet;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Specialized;
 
 namespace RollsMary.Data.Infos.Report.OtherReport {
     class ExRptMDAgentDetailInfo : BaseExcelReport, IExcelReport {
@@ -19,8 +20,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
+
+
             ReportInfo _info = new ReportInfo();
             var _lst = _info.GetRptMDAgentDetailInfo(pAgentCodeIn, pIncludeInactiveAccount);
+
+            string isMask = _info.GetSysTable_ByItemCode("MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+            //string isMask = StaticSysInfo.mSysTable.Where(a => a.wItemCode == "MDREPORT_MASK_AGENTNAME").Select(a => a.wValue).FirstOrDefault();
+
+
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDAgentDetailInfo.xlsx";
 
@@ -40,10 +48,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                     _ws.Cells["A" + currentRowStr].Value = rec.wAgentID;
                     _ws.Cells["B" + currentRowStr].Value = rec.wAgentCode;
-                    _ws.Cells["C" + currentRowStr].Value = rec.wAgentName;
+                    _ws.Cells["C" + currentRowStr].Value = isMask == "Y" ? "***" : rec.wAgentName;
                     _ws.Cells["D" + currentRowStr].Value = rec.wType;
                     _ws.Cells["E" + currentRowStr].Value = rec.wAccountTypeStr;
-                    _ws.Cells["F" + currentRowStr].Value = rec.wNickName;
+                    _ws.Cells["F" + currentRowStr].Value = isMask == "Y" ? "***" : rec.wNickName;
                     _ws.Cells["G" + currentRowStr].Value = rec.wNationalityName;
                     _ws.Cells["H" + currentRowStr].Value = rec.wProvinceCName;
                     _ws.Cells["I" + currentRowStr].Value = rec.wCityCName;

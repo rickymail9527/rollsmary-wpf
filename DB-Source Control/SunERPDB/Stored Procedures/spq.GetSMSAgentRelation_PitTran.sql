@@ -12,13 +12,15 @@ CREATE PROCEDURE [spq].[GetSMSAgentRelation_PitTran]
     @pAgentCodeIn VARCHAR(14),
     @pOtherAgent  CHAR(1)       = 'N', -- N = 相關戶口 | Y = 其他戶口
     @pCustCName   NVARCHAR(100) = N'',
-    @pCustIDNo    VARCHAR(30)   = ''
+    @pCustIDNo    VARCHAR(30)   = '',
+	@pBirthDate	  DATE			= NULL
 AS
 --DECLARE
---	@pAgentCodeIn VARCHAR(14) = '1000061157',
+--	@pAgentCodeIn VARCHAR(14) = '1000031235',
 --    @pOtherAgent  CHAR(1)       = 'N', -- N = 相關戶口 | Y = 其他戶口
---    @pCustCName   NVARCHAR(100) = N'',
---	@pCustIDNo    VARCHAR(30) = ''
+--    @pCustCName   NVARCHAR(100) = N'戶口姓名GG415',
+--	@pCustIDNo    VARCHAR(30) = 'Y854484',
+--	@pBirthDate	  DATE = '1969-09-22'
 BEGIN
     -- SET NOCOUNT ON added to prevent extra result sets from
     -- interfering with SELECT statements.
@@ -262,34 +264,53 @@ BEGIN
     ),
          cteCust_RelateAgent AS
     (
-        SELECT CASE WHEN related.wType = 'AUTH' THEN related.wUpLvlAgentCodeIn ELSE related.wAgentCodeIn END AS wAgentCodeIn,
-               related.wAgentCode,
-               related.wAgentCode_Display,
-               related.wCName                                                                                AS wAgentCName,
-               'AGENT'                                                                                       AS wRelation,
-               related.wAuthIdentity                                                                         AS wAuthIdentity,
-               related.wIDNo,
-               related.wBirthDate,
-               'N'                                                                                           AS wIsManual
-        FROM RollsMary.dbo.mAgent       AS ma
-        INNER JOIN RollsMary.dbo.mAgent AS related
-            ON related.wUpLvlAgentCodeIn = ma.wAgentCodeIn
-        WHERE (
-                  (
-                      related.wType = 'AUTH'
-                      AND related.wAuthIdentity IN ( 'Owner', 'MDBoss', 'Boss' )
-                  )
-                  OR related.wType = 'AGENT'
-              )
-              AND related.wStatus <> 'T'
-              AND ma.wStatus <> 'T'
-              AND related.wCName = @pCustCName
-              AND ISNULL(@pCustCName, '') <> ''
-              AND related.wIDNo = @pCustIDNo
-              AND ISNULL(@pCustIDNo, '') <> ''
-              AND ma.wAgentCodeIn <> @pAgentCodeIn
-              AND ma.wType = 'AGENT'
-    --AND ma.wAgentType = 'GAMBLERS'
+		SELECT CASE
+				   WHEN related.wType = 'AUTH' THEN
+					   related.wUpLvlAgentCodeIn
+				   ELSE
+					   related.wAgentCodeIn
+			   END                   AS wAgentCodeIn,
+			   related.wAgentCode,
+			   related.wAgentCode_Display,
+			   related.wCName        AS wAgentCName,
+			   'AGENT'               AS wRelation,
+			   related.wAuthIdentity AS wAuthIdentity,
+			   related.wIDNo,
+			   related.wBirthDate,
+			   'N'                   AS wIsManual
+		FROM RollsMary.dbo.mAgent       AS ma
+		INNER JOIN RollsMary.dbo.mAgent AS related
+			ON related.wUpLvlAgentCodeIn = ma.wAgentCodeIn
+			   AND related.wCName = @pCustCName
+			   AND ISNULL(@pCustCName, '') <> ''
+			   AND
+			   (
+				   (
+					   related.wIDNo = @pCustIDNo
+					   AND ISNULL(@pCustIDNo, '') <> ''
+				   )
+				   OR
+				   (
+					   related.wBirthDate = @pBirthDate
+					   AND @pBirthDate IS NOT NULL
+				   )
+			   )
+		WHERE (
+				  (
+					  related.wType = 'AUTH'
+					  AND related.wAuthIdentity IN ( 'Owner', 'MDBoss', 'Boss' )
+				  )
+				  OR related.wType = 'AGENT'
+			  )
+			  AND related.wStatus <> 'T'
+			  AND ma.wStatus <> 'T'
+			  --AND related.wCName = @pCustCName
+			  --AND ISNULL(@pCustCName, '') <> ''
+			  --AND related.wIDNo = @pCustIDNo
+			  --AND ISNULL(@pCustIDNo, '') <> ''
+			  AND ma.wAgentCodeIn <> @pAgentCodeIn
+			  AND ma.wType = 'AGENT'
+			  --AND ma.wAgentType = 'GAMBLERS'
     ),
          cteUsr_RelateAgent AS
     (

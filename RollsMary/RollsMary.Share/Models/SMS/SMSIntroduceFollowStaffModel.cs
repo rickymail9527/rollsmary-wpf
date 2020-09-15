@@ -3,7 +3,15 @@
 
         public string wAgentCodeIn { get; set; }
 
-        public string wAgentCName { get; set; }
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
 
         public string wAgentCode { get; set; }
 

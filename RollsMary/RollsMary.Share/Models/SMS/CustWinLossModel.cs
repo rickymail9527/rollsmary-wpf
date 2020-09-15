@@ -7,7 +7,17 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAccountType { get; set; }
 
-        public string wAgentCName { get; set; }
+
+
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
 
         public string wAgentCode { get; set; }
 
@@ -15,7 +25,18 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCodeIn { get; set; }
 
-        public string wAgentEName { get; set; }
+
+
+
+        private string __wAgentEName;
+        public string wAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentEName);
+            }
+            set {
+                __wAgentEName = value;
+            }
+        }
 
         public string wAgentStaffName { get; set; }
 
@@ -51,7 +72,16 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wCurrCode { get; set; }
 
-        public string wCustName { get; set; }
+
+        private string __wCustName;
+        public string wCustName {
+            get {
+                return Utils.GetSMSMaskClientName(__wCustName, true);
+            }
+            set {
+                __wCustName = value;
+            }
+        }
 
         public Nullable<long> wCustomerRid { get; set; }
 
