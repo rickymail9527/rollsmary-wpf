@@ -228,22 +228,17 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			--	RETURN;
 			--END
 		END
-		IF @pIsExamined = 1 AND @sAgARecStatus <> 'P'
+		IF (@pIsExamined = 1　OR @pActionType = 'C') AND @sAgARecStatus IN ('A', 'R', 'C')
 		BEGIN
 			SET @pErrCode = 207;
-			SET @pErrMsg = 'The application can only be approved/rejected when it is PENDING.';
+			SET @pErrMsg = 'The application has been approved/rejected/cancelled.';
 			RETURN;
 		END
-		ELSE IF @pActionType = 'C' AND @sAgARecStatus NOT IN ('W', 'P')
-		BEGIN
-			SET @pErrCode = 251;
-			SET @pErrMsg = 'The application can only be cancelled when it is REVIEWING/PENDING.';
-			RETURN;
-		END
-		ELSE IF @pActionType = 'C' AND @sIsCreator = 0
+		
+		ELSE IF @pActionType = 'C' AND @sIsReviewer <> 1 AND @sIsCreator = 0
 		BEGIN
 			SET @pErrCode = 212;
-			SET @pErrMsg = 'The application can only be cancelled by the creator.';
+			SET @pErrMsg = 'The application can only be edited/cancelled by the creator or a reviewer.';
 			RETURN;
 		END
 
@@ -395,7 +390,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 		--END
 		IF ISNULL(@pAgARowID, 0) <= 0
 		BEGIN
-			SET @sCreatedBy = @pAgAExecutedBy
+			SET @sIsCreator = 1
 		END
 		
 		-- 更改數據會影響到： 跟進人 + 跟進組Leader
@@ -586,7 +581,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			IF @pIsExamined = 1
 			BEGIN
 				UPDATE [dbo].[AgentApplication] 
-				SET [RecStatus] = @pAgARecStatus, AppliedReason = ISNULL(@pAgAAppliedReason, AppliedReason), ExaminedReason = @sAgAExaminedReason, ExaminedDt = @sNow, ExaminedBy = @pAgAExecutedBy, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
+				SET [RecStatus] = @pAgARecStatus, ExaminedReason = @sAgAExaminedReason, ExaminedDt = @sNow, ExaminedBy = @pAgAExecutedBy, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 				WHERE RowID = @pAgARowID
 			END
 			ELSE
@@ -602,7 +597,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					IF @sAgARecStatus = 'P'
 					BEGIN
 						UPDATE [dbo].[AgentApplication] 
-						SET AppliedReason = @sAgAAppliedReason, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
+						SET AppliedReason = @sAgAAppliedReason, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, AppliedDt = @sNow, AppliedBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 						WHERE RowID = @pAgARowID
 					END
 					ELSE IF @sAgARecStatus = 'W'
@@ -612,13 +607,13 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 						WHERE RowID = @pAgARowID
 					END
 				END
-				ELSE IF @pAgARecStatus IN ('F')
+				ELSE IF @pAgARecStatus IN ('F', 'M')
 				BEGIN
 					UPDATE [dbo].[AgentApplication] 
 					SET [RecStatus] = @pAgARecStatus, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, DeptDt = @sNow, DeptBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 					WHERE RowID = @pAgARowID
 				END
-				ELSE IF @pAgARecStatus IN ('M', 'T')
+				ELSE IF @pAgARecStatus = 'T'
 				BEGIN
 					UPDATE [dbo].[AgentApplication] 
 					SET [RecStatus] = @pAgARecStatus, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, DeptRemark = ISNULL(@pAgADeptRemark, DeptRemark), DeptDt = @sNow, DeptBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)

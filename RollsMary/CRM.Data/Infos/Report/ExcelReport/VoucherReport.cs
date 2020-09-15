@@ -97,7 +97,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     //扣數櫃檯
                     ws.Cells[row, 2].Value = item.wDebitCounterName;
                     //扣數戶口
-                    ws.Cells[row, 3].Value = item.wDebitAgentCode;
+                    ws.Cells[row, 3].Value = item.wDebitAgentName;
                     //其他消費單號
                     ws.Cells[row, 4].Value = item.wAddExpRefNo;
                     //總值

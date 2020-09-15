@@ -1267,30 +1267,12 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
                                                 <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtCreditApplicationRefNoTitle}" />
-                                                <GridViewColumn DisplayMemberBinding="{Binding MainTypeString}" Header="{x:Static lang:Lang.txtCreditApplicationMainType}" />
-                                                <GridViewColumn DisplayMemberBinding="{Binding SubType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditApplicationSubTypeLst.Options}}" Header="{x:Static lang:Lang.wSubType}" />
                                                 <GridViewColumn DisplayMemberBinding="{Binding AppliedAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCreditApplicationAppliedAmtTitle}" />
                                             </GridView>
                                         </b:ListViewEx.View>
                                     </b:ListViewEx>
                                 </AdornerDecorator>
                             </StackPanel>
-                        </Border>
-                        <Border
-                            Width="auto"
-                            Margin="10,0,0,0"
-                            BorderBrush="LightBlue"
-                            BorderThickness="1"
-                            DockPanel.Dock="Right"
-                            Visibility="{Binding IsAppDeptRemarkShow,Converter={StaticResource BoolToVisibilityConverter}}">
-                            <DockPanel Margin="5,0,5,5">
-                                <TextBlock
-                                        DockPanel.Dock="Top"
-                                        Style="{StaticResource LabelStyle}"
-                                        TextAlignment="Left"
-                                        Text="{x:Static lang:Lang.txtAgentApplicationDeptRemark}" />
-                                <TextBox TextWrapping="Wrap" AcceptsReturn="True" Text="{Binding AppDeptRemark}" Width="300" VerticalContentAlignment="Top" />
-                            </DockPanel>
                         </Border>
                     </StackPanel>
 

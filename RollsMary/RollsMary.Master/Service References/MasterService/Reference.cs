@@ -2866,9 +2866,6 @@ namespace RollsMary.Master.MasterService {
         private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wSunpplLockField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSysLangField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3366,19 +3363,6 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wSunpplLock {
-            get {
-                return this.wSunpplLockField;
-            }
-            set {
-                if ((this.wSunpplLockField.Equals(value) != true)) {
-                    this.wSunpplLockField = value;
-                    this.RaisePropertyChanged("wSunpplLock");
                 }
             }
         }
@@ -11667,317 +11651,6 @@ namespace RollsMary.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetSunpplActionCodeFailLogRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Master")]
-    [System.SerializableAttribute()]
-    public partial class SetSunpplActionCodeFailLogRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Master.MasterService.ParamBaseJsonDataModel pBaseJsonDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Master.MasterService.ParamJsonDataModel pJsonDataField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Master.MasterService.ParamBaseJsonDataModel pBaseJsonData {
-            get {
-                return this.pBaseJsonDataField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pBaseJsonDataField, value) != true)) {
-                    this.pBaseJsonDataField = value;
-                    this.RaisePropertyChanged("pBaseJsonData");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Master.MasterService.ParamJsonDataModel pJsonData {
-            get {
-                return this.pJsonDataField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pJsonDataField, value) != true)) {
-                    this.pJsonDataField = value;
-                    this.RaisePropertyChanged("pJsonData");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ParamBaseJsonDataModel", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Master")]
-    [System.SerializableAttribute()]
-    public partial class ParamBaseJsonDataModel : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ReturnResultSetField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string SysRemarkField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int TestModelField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long UpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UpdDataActionField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UpdDataSourceField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ReturnResultSet {
-            get {
-                return this.ReturnResultSetField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ReturnResultSetField, value) != true)) {
-                    this.ReturnResultSetField = value;
-                    this.RaisePropertyChanged("ReturnResultSet");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string SysRemark {
-            get {
-                return this.SysRemarkField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.SysRemarkField, value) != true)) {
-                    this.SysRemarkField = value;
-                    this.RaisePropertyChanged("SysRemark");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int TestModel {
-            get {
-                return this.TestModelField;
-            }
-            set {
-                if ((this.TestModelField.Equals(value) != true)) {
-                    this.TestModelField = value;
-                    this.RaisePropertyChanged("TestModel");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long UpdBy {
-            get {
-                return this.UpdByField;
-            }
-            set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string UpdDataAction {
-            get {
-                return this.UpdDataActionField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.UpdDataActionField, value) != true)) {
-                    this.UpdDataActionField = value;
-                    this.RaisePropertyChanged("UpdDataAction");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string UpdDataSource {
-            get {
-                return this.UpdDataSourceField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.UpdDataSourceField, value) != true)) {
-                    this.UpdDataSourceField = value;
-                    this.RaisePropertyChanged("UpdDataSource");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ParamJsonDataModel", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Master")]
-    [System.SerializableAttribute()]
-    public partial class ParamJsonDataModel : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime CrtTimestampField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string LockTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecordStateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long UpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long UsrRIDField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime CrtTimestamp {
-            get {
-                return this.CrtTimestampField;
-            }
-            set {
-                if ((this.CrtTimestampField.Equals(value) != true)) {
-                    this.CrtTimestampField = value;
-                    this.RaisePropertyChanged("CrtTimestamp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string LockType {
-            get {
-                return this.LockTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.LockTypeField, value) != true)) {
-                    this.LockTypeField = value;
-                    this.RaisePropertyChanged("LockType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecordState {
-            get {
-                return this.RecordStateField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
-                    this.RecordStateField = value;
-                    this.RaisePropertyChanged("RecordState");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
-            get {
-                return this.RowIDField;
-            }
-            set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long UpdBy {
-            get {
-                return this.UpdByField;
-            }
-            set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long UsrRID {
-            get {
-                return this.UsrRIDField;
-            }
-            set {
-                if ((this.UsrRIDField.Equals(value) != true)) {
-                    this.UsrRIDField = value;
-                    this.RaisePropertyChanged("UsrRID");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetByRowIdRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
     [System.SerializableAttribute()]
     public partial class GetByRowIdRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -14104,7 +13777,6 @@ namespace RollsMary.Master.MasterService {
     [System.Runtime.Serialization.DataContractAttribute(Name="SetBaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Master.MasterService.SetUsrRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Master.MasterService.SetSunpplActionCodeFailLogRp))]
     public partial class SetBaseRp : RollsMary.Base.BaseService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14169,75 +13841,6 @@ namespace RollsMary.Master.MasterService {
                     this.NewActionCodeField = value;
                     this.RaisePropertyChanged("NewActionCode");
                 }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetSunpplActionCodeFailLogRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Master")]
-    [System.SerializableAttribute()]
-    public partial class SetSunpplActionCodeFailLogRp : RollsMary.Master.MasterService.SetBaseRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Master.MasterService.SetSunpplActionCodeFailLogResult[] wResultField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Master.MasterService.SetSunpplActionCodeFailLogResult[] wResult {
-            get {
-                return this.wResultField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wResultField, value) != true)) {
-                    this.wResultField = value;
-                    this.RaisePropertyChanged("wResult");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetSunpplActionCodeFailLogResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.MasterC" +
-        "ontext")]
-    [System.SerializableAttribute()]
-    public partial class SetSunpplActionCodeFailLogResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> Column1Field;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> Column1 {
-            get {
-                return this.Column1Field;
-            }
-            set {
-                if ((this.Column1Field.Equals(value) != true)) {
-                    this.Column1Field = value;
-                    this.RaisePropertyChanged("Column1");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
@@ -25294,12 +24897,6 @@ namespace RollsMary.Master.MasterService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetLookUpItem", ReplyAction="http://tempuri.org/IMasterService/SetLookUpItemResponse")]
         System.Threading.Tasks.Task<string> SetLookUpItemAsync(RollsMary.Master.MasterService.SetLookUpItemRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetSunpplActionCodeFailLog", ReplyAction="http://tempuri.org/IMasterService/SetSunpplActionCodeFailLogResponse")]
-        RollsMary.Master.MasterService.SetSunpplActionCodeFailLogRp SetSunpplActionCodeFailLog(RollsMary.Master.MasterService.SetSunpplActionCodeFailLogRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetSunpplActionCodeFailLog", ReplyAction="http://tempuri.org/IMasterService/SetSunpplActionCodeFailLogResponse")]
-        System.Threading.Tasks.Task<RollsMary.Master.MasterService.SetSunpplActionCodeFailLogRp> SetSunpplActionCodeFailLogAsync(RollsMary.Master.MasterService.SetSunpplActionCodeFailLogRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -26087,14 +25684,6 @@ namespace RollsMary.Master.MasterService {
         
         public System.Threading.Tasks.Task<string> SetLookUpItemAsync(RollsMary.Master.MasterService.SetLookUpItemRt pRt) {
             return base.Channel.SetLookUpItemAsync(pRt);
-        }
-        
-        public RollsMary.Master.MasterService.SetSunpplActionCodeFailLogRp SetSunpplActionCodeFailLog(RollsMary.Master.MasterService.SetSunpplActionCodeFailLogRt pRt) {
-            return base.Channel.SetSunpplActionCodeFailLog(pRt);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.Master.MasterService.SetSunpplActionCodeFailLogRp> SetSunpplActionCodeFailLogAsync(RollsMary.Master.MasterService.SetSunpplActionCodeFailLogRt pRt) {
-            return base.Channel.SetSunpplActionCodeFailLogAsync(pRt);
         }
     }
 }

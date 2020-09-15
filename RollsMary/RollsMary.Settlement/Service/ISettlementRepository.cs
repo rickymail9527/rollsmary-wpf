@@ -18,11 +18,7 @@ namespace RollsMary.Settlement.Service {
 
         Task<SetSettleItemSetRp> SetSettleItemSet(SetSettleItemSetRt pRt);
 
-        Task<GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp> GetSpecificCommissionApplicationAgentAndAgentFollowDetail(GetSpecificCommissionApplicationAgentAndAgentFollowDetailRt pRt);
-
         Task<GetAgentByCodeRp> GetAgentByCode(GetAgentByCodeRt pRt);
-
-        Task<GetAgentByCodeWithStatusRp> GetAgentByCodeWithStatus(GetAgentByCodeWithStatusRt pRt);
 
         Task<GenAccessTokenRp> GenAccessToken(string pRt);
 

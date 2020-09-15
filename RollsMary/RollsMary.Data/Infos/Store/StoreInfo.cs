@@ -1299,7 +1299,7 @@ namespace RollsMary.Data.Infos.Store {
                         _pAgentListXML = XElement.Parse(_pXMLStr);
                     }
 
-                    _rtn = _dc.GetAgentDailyCashOut(pRt.pAgentCodeIn, _pAgentListXML, pRt.pCashOut, pRt.pCashOutHKD, pRt.pCurrCode, pRt.pCustCName, pRt.pCustIDNo, pRt.pIsTransfer).ToList();
+                    _rtn = _dc.GetAgentDailyCashOut(pRt.pAgentCodeIn, _pAgentListXML, pRt.pCashOut, pRt.pCustCName, pRt.pCustIDNo, pRt.pIsTransfer).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;

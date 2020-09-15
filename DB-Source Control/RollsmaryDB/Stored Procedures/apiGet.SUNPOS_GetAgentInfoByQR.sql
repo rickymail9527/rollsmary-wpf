@@ -5,7 +5,7 @@ GO
 Create PROCEDURE [apiGet].[SUNPOS_GetAgentInfoByQR]
 (
     -- exec [apiGet].[BTM_GetAgentInfoByQR] '10000000010187'
-	--2020-08-07 Agent的wAuSunTrip,wAuShopping,wAuRest 要為true
+
     @pAgentCodeIn BIGINT -- (必填)
 )
 AS
@@ -50,9 +50,9 @@ BEGIN
            wAgentCode,
            wType,
            wCName,
-		   wAuSunTrip = CAST(IIF(wType = 'AGENT',1,@sAuSuntrip) AS BIT),
-		   wAuShopping = CAST(IIF(wType = 'AGENT',1,@sAuShopping) AS BIT),
-		   wAuRest = CAST(IIF(wType = 'AGENT',1,@sAuRest) AS BIT),
+		   wAuSunTrip = @sAuSuntrip,
+		   wAuShopping = @sAuShopping,
+		   wAuRest = @sAuRest,
 		   wOutLine = CAST(IIF(wLineGrp IN ('O', 'Q','U', 'V', 'JZU', N'舊01N', N'舊R', N'舊S1708') OR wShareGrp IN ('O', 'Q','U', 'V', 'JZU', N'舊01N', N'舊R', N'舊S1708'), 1, 0) AS BIT),
 		   wIVRLocked = @sIVRLocked
     FROM dbo.mAgent

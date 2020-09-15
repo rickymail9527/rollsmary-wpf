@@ -1343,20 +1343,5 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessImportManualAgentAccountTypeV4")]
         SetProcessImportManualAgentAccountTypeV4Rp SetProcessImportManualAgentAccountTypeV4(SetProcessImportManualAgentAccountTypeV4Rt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetSunPosExpTranList")]
-        GetSunPosExpTranListRp GetSunPosExpTranList(GetSunPosExpTranListRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetSunPosExpTranSummaryByAgentCage")]
-        GetSunPosExpTranSummaryByAgentCageRp GetSunPosExpTranSummaryByAgentCage(GetSunPosExpTranSummaryByAgentCageRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetSunPosExpTranDtl")]
-        GetSunPosExpTranDtlRp GetSunPosExpTranDtl(GetSunPosExpTranDtlRt pRt);
     }
 }

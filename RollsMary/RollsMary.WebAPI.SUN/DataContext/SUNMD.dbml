@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext" Class="SUNMDDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=SUNERP;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.SUN.Properties.Settings" SettingsPropertyName="SUNERPConnectionString1" Provider="System.Data.SqlClient" />
+  <Connection Mode="WebSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=SUNERP;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="SUNERPConnectionString1" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SUNMD_GetAgentFollowList" Method="SUNMD_GetAgentFollowList">
     <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(30)" />
     <ElementType Name="SUNMD_GetAgentFollowListResult">
@@ -1139,17 +1139,6 @@
       <Column Name="DeptCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="DeptCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="GroupID" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spa.SetUserEnquiryLog" Method="SetUserEnquiryLog">
-    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetUserEnquiryLogResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

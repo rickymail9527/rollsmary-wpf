@@ -2312,13 +2312,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                     wExpenseAmount = requestSubData.amount,
                                                     wRemark = requestSubData.exp_remarks,
                                                     wExpLocation = requestSubData.pos_position,
-                                                    wCardCodeIn = requestSubData.btm_card_no,
-                                                    wAgentCodeIn_Auth = _requestData.agentcodein_auth,
-                                                    wLocation = requestSubData.location
+                                                    wCardCodeIn = requestSubData.btm_card_no
                                                 };
 
                                                 using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
-                                                    _dc.SUNPOS_SetExpTran(_rt.wAgentCodeIn, _rt.wRequestAgentCodeIn, _rt.wType.ToString(), _rt.wCurrCode, _rt.wExpenseAmount, _rt.wRemark, _rt.wExpLocation, _rt.wCardCodeIn, _rt.wAgentCodeIn_Auth, _rt.wLocation, ref _rtnErrCd, ref _rtnMsg);
+                                                    _dc.SUNPOS_SetExpTran(_rt.wAgentCodeIn, _rt.wRequestAgentCodeIn, _rt.wType.ToString(), _rt.wCurrCode, _rt.wExpenseAmount, _rt.wRemark, _rt.wExpLocation, _rt.wCardCodeIn, ref _rtnErrCd, ref _rtnMsg);
                                                 }
                                                 if (_rtnErrCd == 0) {
                                                     _rtn.wStatus = "OK";

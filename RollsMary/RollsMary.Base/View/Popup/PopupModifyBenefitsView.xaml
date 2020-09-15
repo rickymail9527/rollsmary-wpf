@@ -13,41 +13,42 @@
     mc:Ignorable="d ignore">
 
     <local:BaseCore.Resources>
-        <uc:UcBusyCtrl x:Key="BusyCtrl2" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
     </local:BaseCore.Resources>
 
-    <AdornerDecorator>
-        <StackPanel
-        b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}"
+
+
+    <StackPanel
+        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
         b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
         Background="White">
-            <StackPanel Margin="20,0,20,30">
-                <StackPanel Visibility="{Binding IsShowUse, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <StackPanel Margin="0,0,0,20" Orientation="Vertical">
-                        <TextBlock
+        <StackPanel Margin="20,0,20,30">
+            <StackPanel Visibility="{Binding IsShowUse, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel Margin="0,0,0,20" Orientation="Vertical">
+                    <TextBlock
                         HorizontalAlignment="Center"
                         Style="{StaticResource LabelStyle}"
                         Text="{Binding BenefitTypeName}" />
-                    </StackPanel>
+                </StackPanel>
 
-                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                        <Button
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <Button
                         Width="100"
                         Margin="0,0,20,0"
                         Command="{Binding ConfirmCommand}"
                         Content="{x:Static lang:Lang.btnConfirm}" />
-                        <Button
+                    <Button
                         Width="100"
                         Margin="20,0,0,0"
                         Command="{Binding CancelCommand}"
                         Content="{x:Static lang:Lang.global_btnCancel}" />
-                    </StackPanel>
-
                 </StackPanel>
 
-                <StackPanel Visibility="{Binding IsShowExchange, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <StackPanel Margin="0,0,5,35" Orientation="Vertical">
-                        <!--<Button
+            </StackPanel>
+
+            <StackPanel Visibility="{Binding IsShowExchange, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel Margin="0,0,5,35" Orientation="Vertical">
+                    <!--<Button
                         Width="28"
                         Height="28"
                         MinWidth="28"
@@ -61,19 +62,19 @@
                             Source="/RollsMary.Share;Component/Resources/images/icoCross.png"
                             Stretch="Fill" />
                     </Button>-->
-                        <Button
+                    <Button
                         MaxWidth="25"
                         HorizontalAlignment="Right"
                         Command="{Binding CancelCommand}"
                         Style="{StaticResource ButtonStyle_CRM_Close}" />
 
-                    </StackPanel>
-                    <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
-                        <TextBlock
+                </StackPanel>
+                <StackPanel Margin="0,0,0,20" Orientation="Horizontal">
+                    <TextBlock
                         MinWidth="50"
                         Style="{StaticResource LabelStyle}"
                         Text="{x:Static lang:Lang.global_txtRemark}" />
-                        <TextBox
+                    <TextBox
                         Width="300"
                         Height="100"
                         Margin="5,2,60,0"
@@ -82,28 +83,27 @@
                         Style="{Binding TextContentStyle}"
                         Text="{Binding CallModifyBenefitsRequest.pRemark, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
                         TextWrapping="Wrap" />
-                    </StackPanel>
+                </StackPanel>
 
-                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                        <Button
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <Button
                         Width="100"
                         Margin="0,0,0,0"
                         Command="{Binding CompleteExchangeCommand}"
                         Content="{x:Static lang:Lang.global_btnCompleteExchange}" />
-                        <Button
+                    <Button
                         Width="100"
                         Margin="30,0,0,0"
                         Command="{Binding CancelExchangeCommand}"
                         Content="{x:Static lang:Lang.global_btnCancelExchange}" />
 
-                        <!--<Button
+                    <!--<Button
                         Width="100"
                         Margin="30,0,0,0"
                         Command="{Binding CancelCommand}"
                         Content="{x:Static lang:Lang.global_btnGoBack}" />-->
-                    </StackPanel>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
-    </AdornerDecorator>
+    </StackPanel>
 </local:BaseCore>

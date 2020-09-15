@@ -1112,10 +1112,6 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptCardExpenseTranReport(__valCollect);
                     //  _rtnArr = ExportRptCardExpenseTran(pIsReturnStream);
                     break;
-                // SUNPOS消費管理->報表
-                case "RSUNPOSEXPTRANRPT":
-                    _rpt = new ExRptSunPosExpTranReport(__valCollect);
-                    break;
                 // 票單查詢
                 case "rVouDtlLst":
                     _rpt = new ExRptVouDtlLst(__valCollect);
@@ -1521,7 +1517,6 @@ namespace RollsMary.Data.Infos {
                 //MDAGENTINFO
                 case "ExMDAGENTFOLLOWMOVEMENTDTL_Template":
                 case "ExVIPAGENTFOLLOWMOVEMENTDTL_Template":
-                case "ExMEMAGENTFOLLOWMOVEMENTDTL_Template":
                     _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
                     break;
                 #endregion

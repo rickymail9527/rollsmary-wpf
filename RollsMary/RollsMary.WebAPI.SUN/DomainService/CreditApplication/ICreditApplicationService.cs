@@ -1,24 +1,17 @@
-﻿using RollsMary.WebAPI.SUN.Models.AgentApplication;
+﻿using RollsMary.Share.Global.Constants;
 using RollsMary.WebAPI.SUN.Models.ApiCreditApplication;
 using System;
-using static RollsMary.Share.Global.Constants.AgentApplication;
+using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.SUN.DomainService.CreditApplication {
     public interface ICreditApplicationService {
+        List<GetCreditApplicationTotalItemRp> RetrieveCreditApplicationTotalByStatus(long pUserID, string pCreditType, CreditApplicationStatus? pRecStatusKey, string pKeywords);
+        Tuple<int, List<GetCreditApplicationListItemRp>> RetrieveCreditApplicationListByStatus(long pUserID, string pCreditType, List<CreditApplicationStatus> pRecStatusKeys, string pKeywords, int pPage, int pPageSize);
         GetCreditApplicationResultRp RetrieveCreditApplicationBy(long pRowID, long pUserID);
-
-        GetCreditApplicationPreloadDataResultRp RetrieveCreditApplicationPreloadDataBy(string pAgentCodeIn, SubRecType pSubRecType, string pSubType, string pCurrCode);
-
-        GetAgentLatestCreditApplicationResultRp RetrieveAgentLatestCreditApplicationBy(string pAgentCodeIn, SubRecType pSubRecType);
-
-        SetAgentApplicationRp CreateCreditApplication(long pExecutedBy, string pAgentCodeIn, Share.Global.Constants.AgentApplication.SubRecType pSubRecType, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, CreditApplicationDtlDomainRt[] pDtl, string pAppliedReason);
-
-        SetAgentApplicationRp ExamineCreditApplication(long? rowID, long pExecutedBy, char? pRecStatus, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, CreditApplicationDtlDomainRt[] pDtl, string pAppliedReason, string pExaminedReason);
-
-        SetAgentApplicationRp CancelCreditApplication(long? rowID, long pExecutedBy);
-
-        SetAgentApplicationRp ResubmitCreditApplication(long? rowID, long pExecutedBy, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, CreditApplicationDtlDomainRt[] pDtl, string pAppliedReason);
-
-        SetAgentApplicationRp SetCreditApplication(long? rowID, long pExecutedBy, char? pRecStatus, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, CreditApplicationDtlDomainRt[] pDtl, string pAppliedReason, string pExaminedReason);
+        SetCreditApplicationRp CreateCreditApplication(long executedBy, string pAgentCodeIn, string pCreditType, DateTime? pEffectiveDate, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, string pAppliedReason);
+        SetCreditApplicationRp ExamineCreditApplication(long? rowID, long executedBy, char? pRecStatus, decimal? pAppliedAmt, string pExaminedReason);
+        SetCreditApplicationRp CancelCreditApplication(long? rowID, long executedBy);
+        SetCreditApplicationRp ResubmitCreditApplication(long? rowID, long executedBy, decimal? pAppliedAmt, string pAppliedReason);
+        SetCreditApplicationRp SetCreditApplication(long? rowID, long executedBy, char? pRecStatus, string pCreditType, DateTime? pEffectiveDate, DateTime? pCreditExpiryDate, decimal? pAppliedAmt, string pCurrCode, string pAppliedReason, string pExaminedReason);
     }
 }

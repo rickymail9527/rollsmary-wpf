@@ -31,6 +31,7 @@ AS
 SET NOCOUNT ON 
 	
 BEGIN TRY
+
     DECLARE @vProc VARCHAR(50) = 'spa.SetAgentInsert'
 	DECLARE @sSync_IMMEDIATE VARCHAR(1) = 'N' --APP 新增授權人需要即時SEND OUT
 	DECLARE @sBeginTranCount		INT = @@trancount;	--OP#17353 && OP#17113_Fixbug 20180321 
@@ -89,7 +90,7 @@ BEGIN TRY
 	DECLARE @wExpTerminate CHAR(1), @wExpAutoTransfer CHAR(1), @wEliteMember VARCHAR(15)
 	DECLARE @wViewGrp NVARCHAR(10)
 	
-	declare @wImportRid bigint, @wFormNumber varchar(20), @wTelebetCurrCode varchar(3), @wIsSysTelbPw char(1), @wTelbCashType varchar(10), @wBindingSunAppTel NVARCHAR(300), @wSunAppTransferLimit NUMERIC(18, 4), @wIsSunAppTransfer VARCHAR(1)
+	declare @wImportRid bigint, @wFormNumber varchar(20), @wTelebetCurrCode varchar(3), @wIsSysTelbPw char(1), @wTelbCashType varchar(10), @wBindingSunAppTel NVARCHAR(300), @wSunAppTransferLimit NUMERIC(18, 4)
 		
     EXEC sp_xml_preparedocument @vDocHandle OUTPUT, @pMAgent
 	EXEC sp_xml_preparedocument @vDocHandle_UsrSMSTel OUTPUT, @pUsrSMSTel
@@ -260,8 +261,7 @@ BEGIN TRY
 	   @wTelbCashType = wTelbCashType,
 	   @wBindingSunAppTel = '',
 	   @sSync_IMMEDIATE = wSync_IMMEDIATE,
-	   @wSunAppTransferLimit = ISNULL(wSunAppTransferLimit, 0),
-	   @wIsSunAppTransfer = ISNULL(wIsSunAppTransfer,'Y')
+	   @wSunAppTransferLimit = ISNULL(wSunAppTransferLimit, 0)
 
 	  FROM OPENXML (@vDocHandle, 'DataSet/Record', 1)
        WITH (
@@ -304,7 +304,7 @@ BEGIN TRY
 		  ,wPercentAgent NVARCHAR(20) '@wPercentAgent', wPercentPlayer NVARCHAR(20) '@wPercentPlayer', wIsDirectCreditAcc VARCHAR(1) '@wIsDirectCreditAcc'
           ,wNoIVR VARCHAR(1), wImportRid bigint '@wImportRid', wFormNumber varchar(20) '@wFormNumber', wExpTerminate CHAR(1) '@wExpTerminate', wExpAutoTransfer CHAR(1) '@wExpAutoTransfer', wEliteMember VARCHAR(15) '@wEliteMember'
 		  ,wViewGrp nvarchar(10) '@wViewGrp', wTelebetCurrCode varchar(3) '@wTelebetCurrCode', wIsSysTelbPw varchar(1) '@wIsSysTelbPw', wTelbCashType varchar(10) '@wTelbCashType'
-		  ,wSync_IMMEDIATE VARCHAR(1) '@wSync_IMMEDIATE', wSunAppTransferLimit NUMERIC(18,4), wIsSunAppTransfer VARCHAR(1) )
+		  ,wSync_IMMEDIATE VARCHAR(1) '@wSync_IMMEDIATE', wSunAppTransferLimit NUMERIC(18,4) )
 		
 		-- temp
 		IF (@RowID = 0 AND @wAccountType = '1') 
@@ -445,6 +445,7 @@ BEGIN TRY
 			RAISERROR (@pErrMessage, 11, 1)
 		END
 	END 
+
 
     ----------------------------------------------------------------------------------------------
     -- **** For wAgentCode_Old *****
@@ -592,7 +593,7 @@ BEGIN TRY
     SET @vSettleSetLevelRowReserved = @vAgentLevelRowReserved
     EXEC spa.GetRowID_MutV2 @pRowCompNo, 'eSettleItemSetlevel', @vSettleSetLevelRowReserved, @vSettleSetLevelRowID OUTPUT
     SET @vSettleSetLevelRowID -= @vSettleSetLevelRowReserved - 1
-	
+
     -- initial the columns value for mAgent record
     SET @wCurAgentCodeIn = '';
     SET @wCurAgentCode = '';
@@ -918,17 +919,16 @@ BEGIN TRY
 		@wNoIVR,  @wImportRid, @wFormNumber, @wExpTerminate, @wExpAutoTransfer, @wEliteMember, @wViewGrp, @wTelebetCurrCode, @wIsSysTelbPw, @wTelbCashType, @wLineGrp_CompCName, @wGroupID);
 
 	DECLARE @dExtDataXml XML, @sSnapshotXML	XML;
-
 	SET @dExtDataXml = ( 
 		SELECT @wAgentCodeIn AS wAgentCodeIn,
 			   @wBindingSunAppTel AS wBindingSunAppTel,
 			   @wSunAppTransferLimit AS wSunAppTransferLimit,
-			   @wIsSunAppTransfer AS wIsSunAppTransfer,
 			   @wUpdBy AS wUpdBy, 
 			   @wUpdDt AS wUpdDt
 			   FOR XML RAW('Record'), ROOT('DataSet'));
+
 	EXEC [spa].[SetAgentExt] @dExtDataXml, 'I', @pRowCompNo, 'N', '', @pRtnCode, @pErrMessage
-	
+
 	IF (@pRtnCode != 0)
 	begin
 		RAISERROR (@pErrMessage, 11, 1)
@@ -1418,20 +1418,8 @@ BEGIN TRY
 		*/		
 		------------------------------------------------------------------------------------------------
 
-		DECLARE 
-			@SMSTelRowID_Auth	BIGINT = '10000000010000',
-			@sSMSTelCount		INT = 0
-
-		SELECT @sSMSTelCount = COUNT(*) FROM #sDataSet_SetUsrSMSTel_Tmp sdssustt
-		WHERE 
-			sdssustt.wSMSGrp IN ('TEL_GRP_TEL', 'TEL_GRP_OTHERS')
-
-		EXEC spa.GetRowID_Mut @pCompNo = @wCompNo,						-- int
-		                      @pTableName = 'eUsrSMSTel',               -- varchar(50)
-		                      @pRecNum = @sSMSTelCount,                 -- bigint
-		                      @pReturnRID = @SMSTelRowID_Auth OUTPUT	-- bigint
-		SET @SMSTelRowID_Auth = @SMSTelRowID_Auth - @sSMSTelCount
-		 
+		DECLARE @SMSTelRowID_Auth BIGINT = '10000000010000'
+		EXEC spa.GetRowId @wCompNo, 'eUsrSMSTel', @SMSTelRowID_Auth OUTPUT
 
 		INSERT INTO dbo.eUsrSMSTel
 		(
@@ -1452,7 +1440,7 @@ BEGIN TRY
 		    wStatus
 		)
 		SELECT 
-			@SMSTelRowID_Auth + ROW_NUMBER() OVER (ORDER BY RowID),
+			@SMSTelRowID_Auth + ROW_NUMBER() OVER (ORDER BY RowID) - 1,
             @Auth_AgentCodeIn AS wAgentCodeIn,
             sdssustt.wCustomerRid,
             'AUTH' AS wType,
@@ -1685,18 +1673,10 @@ BEGIN TRY
 			END
 		END	
     END
-
-	--PersonProfile & Relation
-	--SELECT 'SetCreatePersonRelation', @wAgentCodeIn, @pRowCompNo
-	EXEC sunerp.spa.SetCreatePersonRelation @pRefTable = 'mAgent',              -- varchar(20)
-	                                        @pRefRid = @wAgentCodeIn,                 -- bigint
-	                                        @pMainCompNo = @pRowCompNo,             -- int
-	                                        @pErrCode = @pRtnCode OUTPUT, -- int
-	                                        @pErrMsg = @pErrMessage OUTPUT    -- nvarchar(200)
-
-	--SELECT '1696', @pRtnCode, @pErrMessage
 	
-	
+
+
+
 
 	---Poker(R#62459, APP新會員註冊)
 	IF @wType = 'AGENT'

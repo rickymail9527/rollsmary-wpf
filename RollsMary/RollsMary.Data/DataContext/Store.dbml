@@ -2213,8 +2213,6 @@
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
     <Parameter Name="pTranAgentList" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pCashOut" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pCashOutHKD" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
     <Parameter Name="pCustCName" Type="System.String" DbType="NVarChar(30)" />
     <Parameter Name="pCustIDNo" Type="System.String" DbType="VarChar(30)" />
     <Parameter Name="pIsTranfer" Type="System.Char" DbType="Char(1)" />

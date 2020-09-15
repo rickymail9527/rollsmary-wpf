@@ -22,7 +22,7 @@ CREATE PROCEDURE [apiGet].[LIMO_GetCustomerProfileByAgentCodeIn]
 	--2019-12-26 2019-12-26 欠M100天包括壞賬和停M戶口
 	--2019-12-27 OP#35026,欠M100天, 所有會籍都不會派放禮遇，2019-12-31生效
 	--2020-01-03 OP#35685,壞賬或停M戶口Sync "arrears_100_days":"Y"
-	--2020-01-23_16:40:07 OP#36540.P3. arrears_100_days更新Limo 扣除個人借貸 [apiGet].[LIMO_GetCustomerProfile] / [apiGet].[LIMO_GetCustomerProfileByAgentCodeIn]
+	--2020-01-23_16:40:07 OP#36540.P3. arrears_100_days更新Limo 扣除個人借貸
 
 -- Sample Call:
 -- Exec apiGet.[LIMO_GetCustomerProfileByAgentCodeIn] @pAgentCodeIn = '1000010180', @pAgentCode = ''
@@ -344,7 +344,7 @@ AS
 			aatl.wMthendName,
 			aatl.wMthendSubname,
 			aatl.wMthendCode,
-			'N' AS wArrears100Days, --IIF(iou.wAgentCodeIn IS NULL,'N','Y') AS wArrears100Days, OP#40444
+			IIF(iou.wAgentCodeIn IS NULL,'N','Y') AS wArrears100Days,
 			--amsp.wMemberDate AS wMembershipDueDateTime,
 			--amsp.wLevelDate  AS wMembershipLevelDueDateTime,
 			aat.MemberDate AS wMembershipDueDateTime,

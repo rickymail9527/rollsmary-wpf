@@ -21,7 +21,7 @@
     <TabControl>
         <TabItem>
             <TabItem.Header>
-                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.global_txtTel}" />
+                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtIVR_PARTIAL}" />
             </TabItem.Header>
             <DockPanel>
                 <DockPanel.Resources>
@@ -47,16 +47,16 @@
                             <TextBlock
                                 Margin="5,0"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding RecordCount_Tel}" />
+                                Text="{Binding RecordCount}" />
                         </StackPanel>
                     </DockPanel>
                     <AdornerDecorator DockPanel.Dock="Left">
                         <b:ListViewEx
-                            x:Name="lvtel"
+                            x:Name="lvCallDtl_IVR"
                             VerticalAlignment="Stretch"
                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                            ItemsSource="{Binding CiscoActionHistoryDtlResult_Tel}"
+                            ItemsSource="{Binding CiscoActionHistoryDtlResult}"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Visible"
                             SelectedItem="{Binding CiscoActionHistoryDtl, Mode=TwoWay}"
@@ -90,13 +90,13 @@
                 </DockPanel>
 
                 <AdornerDecorator
-                    Name="adTEL"
+                    Name="adIVRDtl_IVR"
                     Width="350"
                     Margin="0,20,0,0"
                     DockPanel.Dock="Right"
                     Visibility="{Binding ShowIVRActionVerify, Converter={StaticResource BoolToVisibilityConverter}}">
                     <b:ListViewEx
-                        x:Name="lvIVRDtl_TEL"
+                        x:Name="lvIVRDtl_IVR"
                         VerticalAlignment="Stretch"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                         b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
@@ -117,7 +117,7 @@
         </TabItem>
         <TabItem>
             <TabItem.Header>
-                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtIPAD3BO}" />
+                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtCLICK_TO_DIAL}" />
             </TabItem.Header>
             <DockPanel>
                 <DockPanel.Resources>
@@ -143,16 +143,16 @@
                             <TextBlock
                                 Margin="5,0"
                                 Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding RecordCount_IPAD3BO}" />
+                                Text="{Binding RecordCount}" />
                         </StackPanel>
                     </DockPanel>
                     <AdornerDecorator DockPanel.Dock="Left">
                         <b:ListViewEx
-                            x:Name="lvIPAD3BO"
+                            x:Name="lvCallDtl_Dial"
                             VerticalAlignment="Stretch"
                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                            ItemsSource="{Binding CiscoActionHistoryDtlResult_IPAD3BO}"
+                            ItemsSource="{Binding CiscoActionHistoryDtlResult}"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Visible"
                             SelectedItem="{Binding CiscoActionHistoryDtl, Mode=TwoWay}"
@@ -186,13 +186,13 @@
                 </DockPanel>
 
                 <AdornerDecorator
-                    Name="adIPAD3BO"
+                    Name="adIVRDtl_Dial"
                     Width="350"
                     Margin="0,20,0,0"
                     DockPanel.Dock="Right"
                     Visibility="{Binding ShowIVRActionVerify, Converter={StaticResource BoolToVisibilityConverter}}">
                     <b:ListViewEx
-                        x:Name="lvIVRDtl_IPAD3BO"
+                        x:Name="lvIVRDtl_Dial"
                         VerticalAlignment="Stretch"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                         b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
@@ -211,103 +211,6 @@
                 </AdornerDecorator>
             </DockPanel>
         </TabItem>
-        <TabItem>
-            <TabItem.Header>
-                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtAppsPayAmt}" />
-            </TabItem.Header>
-            <DockPanel>
-                <DockPanel.Resources>
-                    <converters:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-                    <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                </DockPanel.Resources>
-
-                <DockPanel DockPanel.Dock="Left">
-                    <DockPanel DockPanel.Dock="Top">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="GUID" />
-                            <TextBlock Style="{StaticResource TextStyle_Data}" Text=" : " />
-                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Guid}" />
-                        </StackPanel>
-                        <StackPanel
-                            Margin="0,0,20,0"
-                            HorizontalAlignment="Right"
-                            Orientation="Horizontal">
-                            <TextBlock
-                                Margin="5,0"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{x:Static lang:Lang.txtRecordCount}" />
-                            <TextBlock
-                                Margin="5,0"
-                                Style="{StaticResource TextStyle_Data}"
-                                Text="{Binding RecordCount_Apps}" />
-                        </StackPanel>
-                    </DockPanel>
-                    <AdornerDecorator DockPanel.Dock="Left">
-                        <b:ListViewEx
-                            x:Name="lvAPPS"
-                            VerticalAlignment="Stretch"
-                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                            ItemsSource="{Binding CiscoActionHistoryDtlResult_Apps}"
-                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                            ScrollViewer.VerticalScrollBarVisibility="Visible"
-                            SelectedItem="{Binding CiscoActionHistoryDtl, Mode=TwoWay}"
-                            SelectionMode="Single">
-                            <i:Interaction.Triggers>
-                                <i:EventTrigger EventName="SelectionChanged">
-                                    <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvCallDtl}" />
-                                </i:EventTrigger>
-                            </i:Interaction.Triggers>
-                            <b:ListViewEx.View>
-                                <GridView>
-                                    <GridViewColumn DisplayMemberBinding="{Binding wStatus_Datetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
-                                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.global_txtAgent}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wTelNo}" Header="{x:Static lang:Lang.wTel}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CiscoActionStatusLst.OptionsIVR}}" Header="{x:Static lang:Lang.wStatus}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wTelExt_In}" Header="{x:Static lang:Lang.wTelExt_In}" />
-                                    <GridViewColumn CellTemplate="{StaticResource Template_wHasIVR}" Header="IVR" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wIVRResult, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SuccessFailLst.Options}}" Header="{x:Static lang:Lang.wIs_Success}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wDurationTime}" Header="{x:Static lang:Lang.wDurationTime}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wStatusCode}" Header="{x:Static lang:Lang.wStatusCode}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wStatusCodeDesc}" Header="{x:Static lang:Lang.wStatusCodeDesc}" />
-                                    <GridViewColumn
-                                        Width="{Binding ShowDTMFInput}"
-                                        DisplayMemberBinding="{Binding wDTMFInput_ByRole}"
-                                        Header="{Binding ColDTMFInputHeader}" />
-                                </GridView>
-
-                            </b:ListViewEx.View>
-                        </b:ListViewEx>
-                    </AdornerDecorator>
-                </DockPanel>
-
-                <AdornerDecorator
-                    Name="adAPPS"
-                    Width="350"
-                    Margin="0,20,0,0"
-                    DockPanel.Dock="Right"
-                    Visibility="{Binding ShowIVRActionVerify, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <b:ListViewEx
-                        x:Name="lvIVRDtl_APPS"
-                        VerticalAlignment="Stretch"
-                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
-                        ItemsSource="{Binding IVRActionVerifyResult}"
-                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible"
-                        SelectionMode="Single"
-                        Visibility="{Binding ShowIVRActionVerifyFocus, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <b:ListViewEx.View>
-                            <GridView>
-                                <GridViewColumn DisplayMemberBinding="{Binding wSeqNo}" Header="#" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wActionDesc}" Header="{x:Static lang:Lang.wAction}" />
-                            </GridView>
-                        </b:ListViewEx.View>
-                    </b:ListViewEx>
-                </AdornerDecorator>
-            </DockPanel>
-        </TabItem>
-
     </TabControl>
 
 </local:BaseCore>

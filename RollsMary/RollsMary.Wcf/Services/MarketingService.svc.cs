@@ -1825,21 +1825,5 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-
-        public GetMemAgentFollowMovementDtl_ImportRp GetMemAgentFollowMovementDtl_Import(GetMemAgentFollowMovementDtl_ImportRt pRt) {
-            GetMemAgentFollowMovementDtl_ImportRp _rp = new GetMemAgentFollowMovementDtl_ImportRp();
-            string _msg = string.Empty;
-            int? _msgCode = 0;
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _rp.wLst = _info.GetMemAgentFollowMovementDtl_Import(pRt, ref _msgCode, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.wRecordCount = _rp.wLst.Count();
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
     }
 }

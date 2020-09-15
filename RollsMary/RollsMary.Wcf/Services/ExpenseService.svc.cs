@@ -26,7 +26,6 @@ namespace RollsMary.Wcf.Services {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.mLst = _info.GetExpTranCard(pRt, ref _msg);
                 _rp.wRecordCount = _rp.mLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.mLst = null;
@@ -42,7 +41,6 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rp.wLst = _info.GetExpTranCard_ByRowId(pRt, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
@@ -61,7 +59,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 ExpenseInfo _info = new ExpenseInfo();
                 _rtn.wLst = _info.SetExpTranCard(pRt, ref _ErrCode, ref _msg);
-                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rtn.msg = "OK";
             } catch (Exception _ex) {
                 _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
             }

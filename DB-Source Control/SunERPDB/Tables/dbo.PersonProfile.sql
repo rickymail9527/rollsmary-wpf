@@ -1,8 +1,8 @@
 CREATE TABLE [dbo].[PersonProfile]
 (
 [RowID] [bigint] NOT NULL,
-[CName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_PersonProfile_CName] DEFAULT (''),
-[NickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS MASKED WITH (FUNCTION = 'partial(1, "X", 0)') NOT NULL CONSTRAINT [DF_PersonProfile_NickName] DEFAULT (''),
+[CName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PersonProfile_CName] DEFAULT (''),
+[NickName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PersonProfile_NickName] DEFAULT (''),
 [Sex] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PersonProfile_Sex] DEFAULT ('M'),
 [BloodType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PersonProfile_BloodType] DEFAULT (''),
 [Marriage] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_PersonProfile_Marriage] DEFAULT (''),
@@ -17,10 +17,7 @@ CREATE TABLE [dbo].[PersonProfile]
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL,
 [CrtBy] [bigint] NOT NULL,
-[CrtTimestamp] [datetime2] NOT NULL,
-[BirthDate] [date] NOT NULL CONSTRAINT [D_PersonProfile_BirthDate] DEFAULT ([dbo].[fnUTC8Now]()),
-[Nationality] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PersonProfile_Nationality] DEFAULT (''),
-[Education] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [D_PersonProfile_Education] DEFAULT (N'')
+[CrtTimestamp] [datetime2] NOT NULL
 )
 GO
 ALTER TABLE [dbo].[PersonProfile] ADD CONSTRAINT [PK_PersonProfile] PRIMARY KEY CLUSTERED  ([RowID])

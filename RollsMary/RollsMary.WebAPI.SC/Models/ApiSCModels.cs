@@ -815,8 +815,6 @@ public class BTMSubmitExpenseRt {
     public string wRemark { get; set; }
     public string wExpLocation { get; set; }
     public string wCardCodeIn { get; set; }
-    public string wAgentCodeIn_Auth { get; set; }
-    public string wLocation { get; set; }
 }
 
 public enum EXP_TYPE_CODE {

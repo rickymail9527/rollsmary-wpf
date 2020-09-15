@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.SUNERP.MasterContext" ContextNamespace="RollsMary.Data.DataContext.SUNERP.MasterContext" Class="MasterDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" Class="MasterDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Function Name="spq.GetRollingCentreSpecialSetList" Method="GetRollingCentreSpecialSetList">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pRecStatus" Type="System.Char" DbType="Char(1)" />
@@ -25,17 +25,6 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SetProcessRollingCentreSpecialSetResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spa.SetSunpplActionCodeFailLog" Method="SetSunpplActionCodeFailLog">
-    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pIsReturnRID" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="SetSunpplActionCodeFailLogResult">
-      <Column Name="" Member="Column1" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

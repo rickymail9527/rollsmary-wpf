@@ -42,7 +42,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
         private GetChipTranRp _PopChipTranRp = new GetChipTranRp();
         private GetCapitalTranDtl_ByCompRp _PopMthInterestByCompRp = new GetCapitalTranDtl_ByCompRp();
         private GetExpTran_DtlRp __PopExpTranRp = new GetExpTran_DtlRp();
-        private GetSunPosExpTranDtlRp __PopSunPosExpTranDtlRp = new GetSunPosExpTranDtlRp();
 
         public PopupAgentSummaryListViewModel() {
 
@@ -202,16 +201,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     DisplayView_Detail.Columns.Add(_Col_wExpCategory);
 
                     break;
-                case "PopGetSunPosExpTranSummaryByAgentCage_Int":
-                case "PopGetSunPosExpTranSummaryByAgentCage_Ext":
-                    DisplayView_Detail.Columns.Add(_Col_wCurDateTime);
-                    DisplayView_Detail.Columns.Add(_Col_wCompCName);
-                    DisplayView_Detail.Columns.Add(_Col_wCurCode);
-                    DisplayView_Detail.Columns.Add(_Col_wAmount);
-                    DisplayView_Detail.Columns.Add(_Col_wAmountHKD);
-                    DisplayView_Detail.Columns.Add(_Col_wRemark);
-                    DisplayView_Detail.Columns.Add(_Col_wExpType);
-                    break;
                 case "PopCS_CA_ChipTranB":
                     //DisplayView_Detail.Columns.Add(_Col_wCompCName);
                     DisplayView_Detail.Columns.Add(_Col_wCageCName);
@@ -362,21 +351,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                 //LoadDetail();
                             }
                             break;
-                        case "PopGetSunPosExpTranSummaryByAgentCage_Int":
-                        case "PopGetSunPosExpTranSummaryByAgentCage_Ext":
-                            if ((selectedDataSet is GetSunPosExpTranSummaryByAgentCageResult)) {
-                                wCompNo = (int)((GetSunPosExpTranSummaryByAgentCageResult)selectedDataSet).wCompNo;
-                                wCurrCode = ((GetSunPosExpTranSummaryByAgentCageResult)selectedDataSet).wCurCode;
-                                InitDetailCol();
-                                __UcPagerVM.PageNum = 1;
-                            } else if (selectedDataSet.GetType().Name == "GetSunPosExpTranSummaryByAgentCageResult") {
-                                GetSunPosExpTranSummaryByAgentCageResult _result = Share.Utils.CastWithPropertyNames<GetSunPosExpTranSummaryByAgentCageResult>(selectedDataSet);
-                                wCompNo = (int)_result.wCompNo;
-                                wCurrCode = _result.wCurCode;
-                                InitDetailCol();
-                                __UcPagerVM.PageNum = 1;
-                            }
-                            break;
                         case "PopCS_CA_ChipTranB":
                             if ((selectedDataSet is GetAgentSummary_BAmountByCurrCodeResult)) {
                                 wCompNo = (int)((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wCompNo;
@@ -519,36 +493,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         }
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + __PopExpTranRp.msg);
-                    }
-                    break;
-                case "PopGetSunPosExpTranSummaryByAgentCage_Int":
-                case "PopGetSunPosExpTranSummaryByAgentCage_Ext":
-                    VisShowInternalTran = Visibility.Collapsed;
-                    __PopSunPosExpTranDtlRp =
-                      await __repository.GetSunPosExpTranDtl(new GetSunPosExpTranDtlRt() {
-                          pAgentCodeIn = wAgentCodeIn,
-                          pAgentCodeIn_Auth = ((PopupAgentSummaryListModel)ParamIn).pAgentCodeIn_Auth,
-                          pYearMth = ((PopupAgentSummaryListModel)ParamIn).pYearMth,
-                          pExpType = ((PopupAgentSummaryListModel)ParamIn).pExpType,
-                          pLineGrp = LoginInfo.wLineGrp,
-                          pCompNo = wCompNo,
-                          pCurrCode = wCurrCode,
-                          bPageNum = __UcPagerVM.PageNum,
-                          bPageSize = __UcPagerVM.PageSize,
-
-                      });
-                    if (__PopSunPosExpTranDtlRp.msg == "OK") {
-                        if (__PopSunPosExpTranDtlRp.wRecordCount > 0) {
-                            DataSet_Detail = new List<object>(__PopSunPosExpTranDtlRp.wLst);
-                            __UcPagerVM.RecordCount = __PopSunPosExpTranDtlRp.wLst.Select(s=>s.wRecordCount).FirstOrDefault() ?? 0;
-                            DetailRecordCount = __UcPagerVM.RecordCount;
-                        } else {
-                            DetailRecordCount = 0;
-                            DataSet_Detail = new List<object>();
-                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                        }
-                    } else {
-                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + __PopSunPosExpTranDtlRp.msg);
                     }
                     break;
                 case "PopCS_CA_ChipTranB":

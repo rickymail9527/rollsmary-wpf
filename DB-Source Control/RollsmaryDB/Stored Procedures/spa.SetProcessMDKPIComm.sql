@@ -185,8 +185,6 @@ BEGIN
 
 	SET @sBeginTranCount = @@trancount;
 
-	DECLARE @sNow DATETIME2(7) = dbo.fnUTC8Now()
-
 	DECLARE @sCurYearMth VARCHAR(6) ,
             @sCurDateTime DATETIME2(7) ,
             @sCurMonthStartDateTime DATETIME2(7) ,
@@ -499,20 +497,13 @@ BEGIN
 		wTitle NVARCHAR(50),
 		wColor VARCHAR(50)
 	)
-	--INSERT INTO #sTmpLocationColor VALUES (1,'macau',N'澳門','rgb(114, 102, 186)')
-	--INSERT INTO #sTmpLocationColor VALUES (2,'philippines',N'菲律賓','rgb(4, 159, 233)')
-	--INSERT INTO #sTmpLocationColor VALUES (5,'korea',N'韓國','rgb(23, 180, 152)')
-	--INSERT INTO #sTmpLocationColor VALUES (4,'australia',N'澳洲','rgb(153, 195, 33)')
-	--INSERT INTO #sTmpLocationColor VALUES (3,'vietnam',N'越南','rgb(222, 161, 61)')
-	--INSERT INTO #sTmpLocationColor VALUES (6,'cambodia',N'柬埔寨','rgb(209, 89, 104)')
-	--INSERT INTO #sTmpLocationColor VALUES (7,'foreign',N'海外團','rgb(18, 100, 193)')
-	INSERT INTO #sTmpLocationColor VALUES (1,'macau',N'澳門','7266BA')
-	INSERT INTO #sTmpLocationColor VALUES (2,'philippines',N'菲律賓','049FE9')
-	INSERT INTO #sTmpLocationColor VALUES (5,'korea',N'韓國','17B498')
-	INSERT INTO #sTmpLocationColor VALUES (4,'australia',N'澳洲','99C321')
-	INSERT INTO #sTmpLocationColor VALUES (3,'vietnam',N'越南','DEA13D')
-	INSERT INTO #sTmpLocationColor VALUES (6,'cambodia',N'柬埔寨','D15968')
-	INSERT INTO #sTmpLocationColor VALUES (7,'foreign',N'海外團','1264C1')
+	INSERT INTO #sTmpLocationColor VALUES (1,'macau',N'澳門','rgb(114, 102, 186)')
+	INSERT INTO #sTmpLocationColor VALUES (2,'philippines',N'菲律賓','rgb(4, 159, 233)')
+	INSERT INTO #sTmpLocationColor VALUES (5,'korea',N'韓國','rgb(23, 180, 152)')
+	INSERT INTO #sTmpLocationColor VALUES (4,'australia',N'澳洲','rgb(153, 195, 33)')
+	INSERT INTO #sTmpLocationColor VALUES (3,'vietnam',N'越南','rgb(222, 161, 61)')
+	INSERT INTO #sTmpLocationColor VALUES (6,'cambodia',N'柬埔寨','rgb(209, 89, 104)')
+	INSERT INTO #sTmpLocationColor VALUES (7,'foreign',N'海外團','rgb(18, 100, 193)')
 
 	CREATE TABLE #sTmpTypeColor(
 		wSorting INT,
@@ -520,12 +511,9 @@ BEGIN
 		wTitle NVARCHAR(50),
 		wColor VARCHAR(50)
 	)
-	--INSERT INTO #sTmpTypeColor VALUES (1,'A',N'A數','rgb(114, 102, 186)')
-	--INSERT INTO #sTmpTypeColor VALUES (2,'B',N'B數','rgb(23, 180, 152)')
-	--INSERT INTO #sTmpTypeColor VALUES (3,'Y',N'營運','rgb(222, 161, 61)')
-	INSERT INTO #sTmpTypeColor VALUES (1,'A',N'A數','7266BA')
-	INSERT INTO #sTmpTypeColor VALUES (2,'B',N'B數','17B498')
-	INSERT INTO #sTmpTypeColor VALUES (3,'Y',N'營運','DEA13D')
+	INSERT INTO #sTmpTypeColor VALUES (1,'A',N'A數','rgb(114, 102, 186)')
+	INSERT INTO #sTmpTypeColor VALUES (2,'B',N'B數','rgb(23, 180, 152)')
+	INSERT INTO #sTmpTypeColor VALUES (3,'Y',N'營運','rgb(222, 161, 61)')
 
 	CREATE TABLE #sRecentThreeYearMth
 	(
@@ -649,17 +637,6 @@ BEGIN
 	INSERT INTO #sTmpMCommAdj VALUES (N'菲-P 李國民', 0.75)
 	INSERT INTO #sTmpMCommAdj VALUES (N'菲-韓 李旼愛', 0.75)
 
-	CREATE TABLE #sLastRolling
-	(
-		RN                      INT,
-		wUsrRiD                 BIGINT,
-		wLvlAgentCodeIn         BIGINT,
-		wKPIDevelopmentRateType VARCHAR(10),
-		wCompNo                 INT,
-		wDate                   DATE,
-		wYearMth                VARCHAR(6),
-		wIsForeign              VARCHAR(1)
-	);
 
 	--***********Get Usr Team & Role******************************************
 	--If member > Following Agent & LevelList
@@ -841,19 +818,6 @@ BEGIN
 			LEFT JOIN SUNERP.dbo.AgentMDCompInfo AS amci ON amci.RefRID = am.RowID AND amci.RecStatus = 'A'
 			GROUP BY ISNULL(ami.LoyaltyRating, ''),
                      caf.wAgentCodeIn
-		), cteIsCredit AS (
-			SELECT caf.wAgentCodeIn,
-				   (CASE
-						WHEN SUM(ISNULL(ect.wCreditAmt, 0) + ISNULL(ect.wCreditCapitalAmt, 0) + ISNULL(ect.wCreditAmtYellow, 0) + ISNULL(ect.wCreditAmtForeign, 0)) > 0 THEN
-							'Y'
-						ELSE
-							'N'
-					END
-				   ) AS wIsCredit
-			FROM cteAgentFollow       AS caf
-			LEFT JOIN dbo.eCreditTran AS ect
-				ON ect.wAgentCodeIn = caf.wAgentCodeIn AND ect.wStatus = 'O'
-			GROUP BY caf.wAgentCodeIn
 		)
 		INSERT INTO #sTmpAgentMiss
 		(
@@ -884,10 +848,8 @@ BEGIN
 				END
 			   )                                                               AS wIsNationality,
 				0,
-				--IIF(amd.wCompCnt = 0 AND cis.wIsCredit = 'Y', 'Y', 'N') AS wIsMDCompInfo,
-				--IIF((fgai.wIsCapital = 'Y' OR fgai.wAgentType = 'AGENT') AND amd.wLoyaltyRating = '' AND cis.wIsCredit = 'Y', 'Y', 'N') AS wIsMDLoyaltyRating
-				'N' AS wIsMDCompInfo,
-				'N' AS wIsMDLoyaltyRating
+				IIF(amd.wCompCnt = 0, 'Y', 'N') AS wIsMDCompInfo,
+				IIF((fgai.wIsCapital = 'Y' OR fgai.wAgentType = 'AGENT') AND amd.wLoyaltyRating = '', 'Y', 'N') AS wIsMDLoyaltyRating
 		FROM cteAgentFollow                                 AS caf
 		INNER JOIN dbo.mAgent                               AS ma
 			ON ma.wAgentCodeIn = caf.wAgentCodeIn
@@ -896,10 +858,8 @@ BEGIN
 			ON mae.wAgentCodeIn = ma.wAgentCodeIn
 		INNER JOIN cteAgentRollDayCount AS ardc
 			ON ardc.wAgentCodeIn = caf.wAgentCodeIn
-		--INNER JOIN cteAgentMD           AS amd
-		--	ON amd.wAgentCodeIn = caf.wAgentCodeIn
-		--INNER JOIN cteIsCredit AS		cis
-		--	ON cis.wAgentCodeIn = caf.wAgentCodeIn
+		INNER JOIN cteAgentMD           AS amd
+			ON amd.wAgentCodeIn = caf.wAgentCodeIn
 		WHERE (
 				  ISNULL(ma.wNickName, '') = ''
 				  OR
@@ -911,26 +871,25 @@ BEGIN
 						  AND ISNULL(mae.wProvinceCode, '') = ''
 					  )
 				  )
-				  --OR
-				  --(
-					 -- ((
-						--  (
-						--	  fgai.wIsCapital = 'Y'
-						--	  OR fgai.wAgentType = 'AGENT'
-						--  )
-						--  AND
-						--  (
-						--	  amd.wCompCnt = 0
-						--	  OR amd.wLoyaltyRating = ''
-						--  )
-					 -- )
-					 -- OR
-					 -- (
-						--  fgai.wAgentType = 'GAMBLERS'
-						--  AND amd.wCompCnt = 0
-					 -- ))
-					 -- AND cis.wIsCredit = 'Y'
-				  --)
+				  OR
+				  (
+					  (
+						  (
+							  fgai.wIsCapital = 'Y'
+							  OR fgai.wAgentType = 'AGENT'
+						  )
+						  AND
+						  (
+							  amd.wCompCnt = 0
+							  OR amd.wLoyaltyRating = ''
+						  )
+					  )
+					  OR
+					  (
+						  fgai.wAgentType = 'GAMBLERS'
+						  AND amd.wCompCnt = 0
+					  )
+				  )
 			  )
 			  AND ardc.wRollDayCount >= 3;
 
@@ -2167,26 +2126,8 @@ BEGIN
 					   cteData.wIsForeign
 				FROM cteData
 			)
-			INSERT INTO #sLastRolling
-			(
-			    RN,
-			    wUsrRiD,
-			    wLvlAgentCodeIn,
-			    wKPIDevelopmentRateType,
-			    wCompNo,
-			    wDate,
-			    wYearMth,
-			    wIsForeign
-			)
-			SELECT cteLastRolling.RN,
-                   cteLastRolling.wUsrRiD,
-                   cteLastRolling.wLvlAgentCodeIn,
-                   cteLastRolling.wKPIDevelopmentRateType,
-                   cteLastRolling.wCompNo,
-                   cteLastRolling.wDate,
-                   cteLastRolling.wYearMth,
-                   cteLastRolling.wIsForeign
-			--INTO #sLastRolling
+			SELECT *
+			INTO #sLastRolling
 			FROM cteLastRolling
 			WHERE cteLastRolling.RN = 1;
 
@@ -3750,12 +3691,12 @@ BEGIN
 				   END,
 				   0), 0, 1),
 			   ROUND(IIF((crt.wRollCashAmtHKD + crt.wRollIOUAmtHKD) <> 0, crt.wRollIOUAmtHKD / (crt.wRollCashAmtHKD + crt.wRollIOUAmtHKD), 0) * 100, 0, 1) AS wCommM_Rate,
-			   '7266BA',--'rgb(114, 102, 186)',
+			   'rgb(114, 102, 186)',
 			   ROUND(crt.wRollIOUAmtHKD/ 10000, 0, 1),
 			   0,
 			   0,
 			   100 - (ROUND(IIF((crt.wRollCashAmtHKD + crt.wRollIOUAmtHKD) <> 0, crt.wRollIOUAmtHKD / (crt.wRollCashAmtHKD + crt.wRollIOUAmtHKD), 0) * 100, 0, 1)) AS wCommC_Rate,
-			   '17B498',--'rgb(23, 180, 152)',
+			   'rgb(23, 180, 152)',
 			   ROUND(crt.wRollCashAmtHKD / 10000, 0, 1),
 			   0,
 			   0,
@@ -3763,19 +3704,19 @@ BEGIN
 			   ROUND(stmrt.wIOUAmtHKD / 10000, 0, 1),
 			   ROUND(stmrt.wSettleIOUAmtHKD / 10000, 0, 1),
 			   ROUND(stmrt.wActiveRate, 0, 1),
-			   ROUND(IIF(stmrt.wAgentCount<>0,(CAST(stmrt.wActiveCount AS NUMERIC(12, 6)) / CAST(stmrt.wAgentCount AS NUMERIC(12, 6))),0) * 100, 0, 1),
-			   '7266BA',--'rgb(114, 102, 186)',
+			   ROUND((CAST(stmrt.wActiveCount AS NUMERIC(12, 6)) / CAST(stmrt.wAgentCount AS NUMERIC(12, 6))) * 100, 0, 1),
+			   'rgb(114, 102, 186)',
 			   stmrt.wActiveCount,
-			   ROUND(IIF(stmrt.wAgentCount<>0,(CAST(stmrt.wLoseCount AS NUMERIC(12, 6)) / CAST(stmrt.wAgentCount AS NUMERIC(12, 6))),0) * 100, 0, 1),
-			   'D05968',--'rgb(208, 89, 104)',
+			   ROUND((CAST(stmrt.wLoseCount AS NUMERIC(12, 6)) / CAST(stmrt.wAgentCount AS NUMERIC(12, 6))) * 100, 0, 1),
+			   'rgb(208, 89, 104)',
 			   stmrt.wLoseCount,
 			   stmrt.wAgentCount,
 			   stmrt.wCreditRatioTargetCount,
-			   '53B398',--'rgb(83, 179, 152)',
-			   ROUND(IIF(stmrt.wActiveCount<>0,(CAST(stmrt.wCreditRatioTargetCount AS NUMERIC(12, 6)) / CAST(stmrt.wActiveCount AS NUMERIC(12, 6))),0) * 100, 0, 1),
+			   'rgb(83, 179, 152)',
+			   ROUND((CAST(stmrt.wCreditRatioTargetCount AS NUMERIC(12, 6)) / CAST(stmrt.wActiveCount AS NUMERIC(12, 6))) * 100, 0, 1),
 			   ROUND(@sOutStandingAmtHKD/ 10000, 0, 1),ROUND(@sOutStandingComm,0, 1),
-			   stmrt.wMissAgentCount, ROUND(stmrt.wMissAgentRate * 100, 0, 1), ROUND(stmrt.wMissAgentRollHKD/ 10000, 0, 1), '7266BA',--'rgb(114, 102, 186)',
-			   stmrt.wNonMissAgentCount, ROUND(stmrt.wNonMissAgentRate * 100, 0, 1), ROUND(stmrt.wNonMissAgentRollHKD/ 10000, 0, 1),'17B498',--'rgb(23, 180, 152)',
+			   stmrt.wMissAgentCount, ROUND(stmrt.wMissAgentRate * 100, 0, 1), ROUND(stmrt.wMissAgentRollHKD/ 10000, 0, 1), 'rgb(114, 102, 186)',
+			   stmrt.wNonMissAgentCount, ROUND(stmrt.wNonMissAgentRate * 100, 0, 1), ROUND(stmrt.wNonMissAgentRollHKD/ 10000, 0, 1), 'rgb(23, 180, 152)',
 			   ROUND(stmt.wFinalRoleCommAmt,0,1),
 			   cna.wNextTarget,
 			   CEILING(cna.wNextActiveCount),
@@ -3895,7 +3836,7 @@ BEGIN
 			WHERE rtn.wRecordType = 'D'
 			GROUP BY rtn.wUsrRid, rtn.wApiDetailType,rtn.wRecordType
 		), cteRollRollTypeRate AS (
-			SELECT rtn.wUsrRid, rtn.wApiDetailType, rtn.wDetailTitle, ROUND(IIF(crts.wRollComm<>0,(rtn.wRollCashComm + rtn.wRollIOUComm) / crts.wRollComm,0) * 100,0,1) AS wDetailRate
+			SELECT rtn.wUsrRid, rtn.wApiDetailType, rtn.wDetailTitle, ROUND((rtn.wRollCashComm + rtn.wRollIOUComm) / crts.wRollComm * 100,0,1) AS wDetailRate
 			FROM cteRollTypeSUM crts
 			INNER JOIN #sRtn rtn ON rtn.wUsrRid = crts.wUsrRid AND rtn.wApiDetailType = crts.wApiDetailType
 			WHERE crts.wRollComm > 0 AND rtn.wRecordType = 'D'
@@ -4580,128 +4521,7 @@ BEGIN
 
 	IF (@pTryRun = 'Y')
 	BEGIN
-		SELECT 
-		ISNULL(wRecordType,'') AS wRecordType,
-		ISNULL(wUsrRid,0) AS wUsrRid,
-		ISNULL(wUsrID,'') AS wUsrID,
-		ISNULL(wUsrCName,'') AS wUsrCName,
-		ISNULL(wSalesUsrRid,0) AS wSalesUsrRid,
-		ISNULL(wSalesUsrID,'') AS wSalesUsrID,
-		ISNULL(wSalesUsrCName,'') AS wSalesUsrCName,
-		ISNULL(wTeamName,'') AS wTeamName,
-		ISNULL(wTeamRid,0) AS wTeamRid,
-		ISNULL(wRole,'') AS wRole,
-		ISNULL(wRoleCommRate,0) AS wRoleCommRate,
-		ISNULL(wTotalCommAmt,0) AS wTotalCommAmt,
-		ISNULL(wTotalCommAmtRate,0) AS wTotalCommAmtRate,
-		ISNULL(wCommM_Rate,0) AS wCommM_Rate,
-		ISNULL(wCommM_RateColor,'') AS wCommM_RateColor,
-		ISNULL(wCommM_Amt,0) AS wCommM_Amt,
-		ISNULL(wCommM_Win_Amt,0) AS wCommM_Win_Amt,
-		ISNULL(wCommM_Loss_Amt,0) AS wCommM_Loss_Amt,
-		ISNULL(wCommC_Rate,0) AS wCommC_Rate,
-		ISNULL(wCommC_RateColor,'') AS wCommC_RateColor,
-		ISNULL(wCommC_Amt,0) AS wCommC_Amt,
-		ISNULL(wCommC_Win_Amt,0) AS wCommC_Win_Amt,
-		ISNULL(wCommC_Loss_Amt,0) AS wCommC_Loss_Amt,
-		ISNULL(wTotalSettleMRate,0) AS wTotalSettleMRate,
-		ISNULL(wMarkerAmt,0) AS wMarkerAmt,
-		ISNULL(wSettleMarkerAmt,0) AS wSettleMarkerAmt,
-		ISNULL(wTotalActiveRate,0) AS wTotalActiveRate,
-		ISNULL(wActiveRate,0) AS wActiveRate,
-		ISNULL(wActiveRateColor,'') AS wActiveRateColor,
-		ISNULL(wActiveCount,0) AS wActiveCount,
-		ISNULL(wLossRate,0) AS wLossRate,
-		ISNULL(wLossRateColor,'') AS wLossRateColor,
-		ISNULL(wLossCount,0) AS wLossCount,
-		ISNULL(wAgentCount,0) AS wAgentCount,
-		ISNULL(wApiDetailType,'') AS wApiDetailType,
-		ISNULL(wDetailTitle,'') AS wDetailTitle,
-		ISNULL(wCurrCode,'') AS wCurrCode,
-		ISNULL(wLocation,'') AS wLocation,
-		ISNULL(wType,'') AS wType,
-		ISNULL(wWinLossType,'') AS wWinLossType,
-		ISNULL(wColor,'') AS wColor,
-		ISNULL(wDetailRate,0) AS wDetailRate,
-		ISNULL(wRollCashComm,0) AS wRollCashComm,
-		ISNULL(wRollIOUComm,0) AS wRollIOUComm,
-		ISNULL(wRollCashWinComm,0) AS wRollCashWinComm,
-		ISNULL(wRollCashLossComm,0) AS wRollCashLossComm,
-		ISNULL(wRollIOUWinComm,0) AS wRollIOUWinComm,
-		ISNULL(wRollIOULossComm,0) AS wRollIOULossComm,
-		ISNULL(wRollHKDComm,0) AS wRollHKDComm,
-		ISNULL(wRollCNYComm,0) AS wRollCNYComm,
-		ISNULL(wTotalSettleMCommRate,0) AS wTotalSettleMCommRate,
-		ISNULL(wReturnIOUCommAmt,0) AS wReturnIOUCommAmt,
-		ISNULL(wActiveCommRate,0) AS wActiveCommRate,
-		ISNULL(wFinalCashCommAmt,0) AS wFinalCashCommAmt,
-		ISNULL(wFinalIOUCommAmt,0) AS wFinalIOUCommAmt,
-		ISNULL(wFinalRoleCommAmt,0) AS wFinalRoleCommAmt,
-		ISNULL(wCreditRatioTargetCount,0) AS wCreditRatioTargetCount,
-		ISNULL(wCreditRatioTargetRateColor,'') AS wCreditRatioTargetRateColor,
-		ISNULL(wCreditRatioTargetRate,0) AS wCreditRatioTargetRate,
-		ISNULL(wNextTotalActiveRate,0) AS wNextTotalActiveRate,
-		ISNULL(wNextActiveCommRate,0) AS wNextActiveCommRate,
-		ISNULL(wNextActiveCount,0) AS wNextActiveCount,
-		ISNULL(wNextLossCount,0) AS wNextLossCount,
-		ISNULL(wNextFinalRoleCommAmt,0) AS wNextFinalRoleCommAmt,
-		ISNULL(wMarkerAmtHKD,0) AS wMarkerAmtHKD,
-		ISNULL(wOutStandingAmt,0) AS wOutStandingAmt,
-		ISNULL(wOutStandingAmtHKD,0) AS wOutStandingAmtHKD,
-		ISNULL(wOutStandingComm,0) AS wOutStandingComm,
-		ISNULL(wMissAgentCount,0) AS wMissAgentCount,
-		ISNULL(wMissAgentRate,0) AS wMissAgentRate,
-		ISNULL(wMissAgentRollHKD,0) AS wMissAgentRollHKD,
-		ISNULL(wMissAgentRateColor,'') AS wMissAgentRateColor,
-		ISNULL(wNonMissAgentCount,0) AS wNonMissAgentCount,
-		ISNULL(wNonMissAgentRate,0) AS wNonMissAgentRate,
-		ISNULL(wNonMissAgentRollHKD,0) AS wNonMissAgentRollHKD,
-		ISNULL(wNonMissAgentRateColor,'') AS wNonMissAgentRateColor,
-		ISNULL(wAgentCodeIn,'') AS wAgentCodeIn,
-		ISNULL(wAgentCode_Display,'') AS wAgentCode_Display,
-		ISNULL(wAgentCName,'') AS wAgentCName,
-		ISNULL(wAgentNickName,'') AS wAgentNickName,
-		ISNULL(wMDBossCName,'') AS wMDBossCName,
-		ISNULL(wMDBossNickName,'') AS wMDBossNickName,
-		ISNULL(wAccountType,'') AS wAccountType,
-		ISNULL(wStayArea,'') AS wStayArea,
-		ISNULL(wLanguage,'') AS wLanguage,
-		ISNULL(wFollowTeam,'') AS wFollowTeam,
-		ISNULL(wFollowMember,'') AS wFollowMember,
-		ISNULL(wActivePeriodInDays,0) AS wActivePeriodInDays,
-		ISNULL(wLatestCompCName,'') AS wLatestCompCName,
-		wLatestInDateTime,         
-		ISNULL(wIsBossSpecial,'') AS wIsBossSpecial,
-		ISNULL(wCNYRollingAmt,0) AS wCNYRollingAmt,
-		ISNULL(wNonCNYRollingAmt,0) AS wNonCNYRollingAmt,
-		ISNULL(wCNYRollingRatio,0) AS wCNYRollingRatio,
-		ISNULL(wIsCNYRolling,'') AS wIsCNYRolling,
-		ISNULL(wYTARollingAmt,0) AS wYTARollingAmt,
-		ISNULL(wNonYTARollingAmt,0) AS wNonYTARollingAmt,
-		ISNULL(wYTARollingRatio,0) AS wYTARollingRatio,
-		ISNULL(wIsYTARolling,'') AS wIsYTARolling,
-		ISNULL(wDetailRemark,'') AS wDetailRemark,
-		ISNULL(wCurDateTime,@sNow) AS wCurDateTime,
-		wUpdDt, 
-		ISNULL(wStatus,'') AS wStatus,
-		ISNULL(wRefNo,'') AS wRefNo,
-		ISNULL(wYearMth,'') AS wYearMth,
-		ISNULL(wIOUType,'') AS wIOUType,
-		ISNULL(wIsMiss,'') AS wIsMiss,
-		ISNULL(wIsCurMthIOU,'') AS wIsCurMthIOU,
-		ISNULL(wIsCurMthRTN,'') AS wIsCurMthRTN,
-		ISNULL(wStartDate,@sNow) AS wStartDate,                  
-		ISNULL(wEndDate,@sNow) AS wEndDate,                    
-		ISNULL(wOrgCashRoleCommAmt,0) AS wOrgCashRoleCommAmt,
-		ISNULL(wCommM_Amt_Cur,0) AS wCommM_Amt_Cur,
-		ISNULL(wCommM_Amt_Old,0) AS wCommM_Amt_Old,
-		ISNULL(wPreLost1Count,0) AS wPreLost1Count,
-		ISNULL(wPreLost2Count,0) AS wPreLost2Count,
-		ISNULL(wYTAAgentCnt,0) AS wYTAAgentCnt,
-		ISNULL(wNonYTAAgentCnt,0) AS wNonYTAAgentCnt,
-		ISNULL(wCNYAgentCnt,0) AS wCNYAgentCnt,
-		ISNULL(wNonCNYAgentCnt,0) AS wNonCNYAgentCnt,
-		ISNULL(wActiveCommAmt,0) AS wActiveCommAmt	
+		SELECT *
 		FROM #sRtn AS sr;
 	END;
 	ELSE IF(@sHaveHistory = 'N')
@@ -4726,8 +4546,8 @@ BEGIN
 
 		DECLARE @pErrCode INT = 0,
 		        @pErrMsg NVARCHAR(200) = '',
-				@sXML XML;
-				--@sNow DATETIME2 = dbo.fnUTC8Now();
+				@sXML XML,
+				@sNow DATETIME2 = dbo.fnUTC8Now();
 
 		-- SetMDIOUCommAmt
 		--SET @sXML =

@@ -26,8 +26,5 @@ namespace RollsMary.Data.RequestModels.Settlement {
 
         [DataMember]
         public DateTime? pUpdDt { get; set; }
-
-        [DataMember]
-        public long? pSpecificCommissionApplicationRID { get; set; }
     }
 }

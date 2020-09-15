@@ -505,7 +505,7 @@ namespace RollsMary.Marker.ViewModel {
         public UcAgentViewModel UcAgentVM {
             get {
                 if (__UcAgentVM == null) {
-                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed, IncludeTerminate = "I" };
+                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { VisAgentCodeText = Visibility.Collapsed };
                     __UcAgentVM.PropertyChanged += _UcAgentVM_PropertyChanged;
                 }
                 return __UcAgentVM;

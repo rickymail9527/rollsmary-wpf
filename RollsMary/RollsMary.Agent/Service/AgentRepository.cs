@@ -3555,44 +3555,5 @@ namespace RollsMary.Agent.Service {
                 }
             }
         }
-
-        public async Task<GetSunPosExpTranListRp> GetSunPosExpTranList(GetSunPosExpTranListRt pRt) {
-            GetSunPosExpTranListRp _rtn = new GetSunPosExpTranListRp();
-            using (var _client = CreateClient()) {
-                try {
-                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
-                    _rtn = await _client.GetSunPosExpTranListAsync(pRt);
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
-                return _rtn;
-            }
-        }
-
-        public GetSunPosExpTranSummaryByAgentCageRp GetSunPosExpTranSummaryByAgentCage(GetSunPosExpTranSummaryByAgentCageRt pRt) {
-            GetSunPosExpTranSummaryByAgentCageRp _rtn = new GetSunPosExpTranSummaryByAgentCageRp();
-            using (var _client = CreateClient()) {
-                try {
-                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
-                    _rtn = _client.GetSunPosExpTranSummaryByAgentCage(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetSunPosExpTranDtlRp> GetSunPosExpTranDtl(GetSunPosExpTranDtlRt pRt) {
-            GetSunPosExpTranDtlRp _rtn = new GetSunPosExpTranDtlRp();
-            using (var _client = CreateClient()) {
-                try {
-                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
-                    _rtn = await _client.GetSunPosExpTranDtlAsync(pRt);
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
-                return _rtn;
-            }
-        }
     }
 }

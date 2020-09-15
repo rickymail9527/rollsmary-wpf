@@ -1231,17 +1231,5 @@ namespace RollsMary.Master.Service {
         }
         #endregion
 
-
-        public SetSunpplActionCodeFailLogRp SetSunpplActionCodeFailLog(SetSunpplActionCodeFailLogRt pRt) {
-            SetSunpplActionCodeFailLogRp _rtn = new SetSunpplActionCodeFailLogRp();
-            try {
-                using (var _client = CreateClient()) {
-                    _rtn = _client.SetSunpplActionCodeFailLog(pRt);
-                }
-            } catch (Exception ex) {
-                throw ex;
-            }
-            return _rtn;
-        }
     }
 }

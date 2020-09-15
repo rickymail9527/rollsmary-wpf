@@ -141,6 +141,8 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<SetCreditApplicationExaminedRt>>().To<SetCreditApplicationExaminedRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationCancelledRt>>().To<SetCreditApplicationCancelledRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetCreditApplicationResubmittedRt>>().To<SetCreditApplicationResubmittedRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetCreditApplicationTotalByStatusRt>>().To<GetCreditApplicationTotalByStatusRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<GetCreditApplicationListByStatusRt>>().To<GetCreditApplicationListByStatusRtValidator>().InRequestScope();
             kernel.Bind<IValidator<GetCreditApplicationRt>>().To<GetCreditApplicationRtValidator>().InRequestScope();
 
             kernel.Bind<IValidator<SetPenaltyApplicationCreatedRt>>().To<SetPenaltyApplicationCreatedRtValidator>().InRequestScope();
@@ -189,10 +191,10 @@ namespace RollsMary.WebAPI.SUN.App_Start {
             kernel.Bind<IValidator<GetOptionListByAgentCodeInRt>>().To<GetOptionListByAgentCodeInRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetEAgentMDLoyaltyRatingRt>>().To<SetEAgentMDLoyaltyRatingRtValidator>().InRequestScope();
             kernel.Bind<IValidator<GetAgentRt>>().To<GetAgentRtValidator>().InRequestScope();
-            kernel.Bind<IValidator<SetDocumentsRt>>().To<SetDocumentsRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<Models.ApiAgent.SetDocumentsRt>>().To<Validator.Agent.SetDocumentsRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetAgentDocumentsRt>>().To<SetAgentDocumentsRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetAgentMDCompDocumentsRt>>().To<SetGeneralDocumentsRtValidator>().InRequestScope();
-            kernel.Bind<IValidator<GetAgentDocumentListRt>>().To<GetAgentDocumentListRtValidator>().InRequestScope();
+            kernel.Bind<IValidator<Models.ApiAgent.GetAgentDocumentListRt>>().To<Validator.Agent.GetAgentDocumentListRtValidator>().InRequestScope();
             kernel.Bind<IValidator<GetAgentMDCompDocumentListRt>>().To<GetGeneralDocumentListRtValidator>().InRequestScope();
             kernel.Bind<IValidator<DownloadDocumentRt>>().To<DownloadDocumentRtValidator>().InRequestScope();
             kernel.Bind<IValidator<SetNonStandardLossNoticeRt>>().To<SetNonStandardLossNoticeRtValidator>().InRequestScope();

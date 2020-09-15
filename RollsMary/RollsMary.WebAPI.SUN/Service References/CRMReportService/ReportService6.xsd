@@ -72,17 +72,35 @@
   <xs:complexType name="GetHotel_ReportResult">
     <xs:sequence>
       <xs:element minOccurs="0" name="RowID" type="xs:long" />
+      <xs:element minOccurs="0" name="wAddress" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="wCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCreatedByCName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCrtBy" type="xs:long" />
+      <xs:element minOccurs="0" name="wCrtDt" type="xs:dateTime" />
       <xs:element minOccurs="0" name="wCurrCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wCurrency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wDisplayName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wDistrictCd" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="wEname" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wIsAgentHotel" type="xs:int" />
+      <xs:element minOccurs="0" name="wIsAllowedForDelete" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="wIsBase" type="ser:char" />
+      <xs:element minOccurs="0" name="wIsSelected" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="wJname" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="wKname" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="wName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wPriority" type="xs:int" />
+      <xs:element minOccurs="0" name="wRecordCount" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="wRegion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRegionCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wRemark" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="wSeqNo" type="xs:int" />
+      <xs:element minOccurs="0" name="wSmsRemark" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="wStatus" type="ser:char" />
       <xs:element minOccurs="0" name="wThname" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wUpdBy" type="xs:long" />
+      <xs:element minOccurs="0" name="wUpdByCName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="wUpdDt" type="xs:dateTime" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="GetHotel_ReportResult" nillable="true" type="tns:GetHotel_ReportResult" />

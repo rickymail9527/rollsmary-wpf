@@ -37,10 +37,8 @@ CREATE PROCEDURE [spa].[SetSettleItemSetGenerate]
 	@pPlayType			VARCHAR(10),
 	@pShowType			VARCHAR(5),
 	@pUpdBy				BIGINT,
-	@pUpdDt				DATETIME,
-	@pAppRID			BIGINT,
-	@pErrCode			INT = 0 OUTPUT,
-    @pErrMsg			NVARCHAR(200) OUTPUT
+	@pUpdDt				DATETIME 
+
 AS
 BEGIN
 	SET NOCOUNT ON;
@@ -220,7 +218,6 @@ BEGIN
 	);
 
 	CREATE TABLE #SetSettleItemList (
-		SettleItemSetRID	    BIGINT,
 		RowID					BIGINT
 		,wItemSetCodeIn			VARCHAR(14)
 		,wCompNo				INT
@@ -312,8 +309,7 @@ BEGIN
 		@sIsGenBXSetting		CHAR(1) = 'N',
 		@sBXChipCode			VARCHAR(10),
 		@sIsDefaultStatus		CHAR(1) = 'Y',
-		@sCompLineAgentCount	INT = 0,
-		@sBeginTranCount	INT = 0
+		@sCompLineAgentCount	INT = 0
 
 
 	SELECT @sLocationGrp = mc.wLocationGrp FROM dbo.mCompany mc WHERE mc.wCompNo = @pCompNo
@@ -361,7 +357,8 @@ BEGIN
 	IF (@pShowType = 'BX') BEGIN
 		-- 因為宜家同CurrCode會有多過1條, 所以要轉方法
 		--SELECT @sBXChipCode = wChipCode FROM dbo.mRollCombo mrc WHERE mrc.wLocationGrp = @sLocationGrp AND mrc.wPlayType = @pPlayType AND mrc.wCurrCode = @pCurrCode AND mrc.wShowType = ''
-		SELECT @sBXChipCode = mc.wSecretPlayGrpChip FROM dbo.mChip mc WHERE mc.wCompNo = @pCompNo AND mc.wCageCodeIn = @pCageCodeIn AND mc.wChipCode = @pChipCode AND mc.wStatus = 'A'
+		--SELECT @sBXChipCode = mc.wSecretPlayGrpChip FROM dbo.mChip mc WHERE mc.wCompNo = @pCompNo AND mc.wCageCodeIn = @pCageCodeIn AND mc.wChipCode = @pChipCode AND mc.wStatus = 'A'
+		SELECT TOP 1 @sBXChipCode = mc.wSecretPlayGrpChip FROM dbo.mChip mc WHERE mc.wCompNo = @pCompNo AND mc.wChipCode = @pChipCode AND mc.wStatus = 'A'
 		SET @sIsGenBXSetting = CASE WHEN @sBXChipCode = @pChipCode THEN 'N' ELSE 'Y' END;
 		SET @sIsDefaultStatus = 'Y'
 	END
@@ -1311,113 +1308,40 @@ BEGIN
 	-- Start insert table
 	IF (SELECT COUNT(ssil.RowID) FROM #SetSettleItemList ssil) > 0
 	BEGIN
-		SET @sBeginTranCount = @@trancount;
-        SELECT  @pErrCode = 0 ,
-                @pErrMsg = '';
-		BEGIN TRY
-			IF @sBeginTranCount = 0
-			BEGIN
-				BEGIN TRAN;
-			END;			
-			Declare @sRecCount int, @sRID bigint, @sStartRID bigint
-			Select @sRecCount = count(*)+1 From #SetSettleItemList s;		
-			EXEC spa.GetRowID_Mut @pCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
-			SET @sStartRID = @sRID - (@sRecCount-1)
-			UPDATE  updateTarget
-			SET     SettleItemSetRID = SettleItemSetRIDGen
-			FROM
-			(
-				SELECT  SettleItemSetRID, @sStartRID + (ROW_NUMBER() over (order by RowID)) AS SettleItemSetRIDGen
-				FROM    #SetSettleItemList tmp
-			) AS updateTarget;
+		BEGIN TRAN tranSettleItemSet			
+		Declare @sRecCount int, @sRID bigint, @sStartRID bigint
+		Select @sRecCount = count(*)+1 From #SetSettleItemList s;		
+		EXEC spa.GetRowID_Mut @pCompNo, 'eSettleItemSet',@sRecCount, @pReturnRID = @sRID output;
+		SET @sStartRID = @sRID - (@sRecCount-1)
 
-			INSERT INTO dbo.eSettleItemSet
-					( RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn,
-						wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06,
-						wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, wIntroducerCodeIn01, wIntroducerCodeIn02,
-						wRollTypeCode, wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06,
-						wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02, wCompDrinkRate,
-						wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07,
-						wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt,
-						wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth,
-						wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05,
-						wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10, wCurrCode, wFxRate,
-						wSettleCurrCode, wRemark, wPlayType, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01 )
-			SELECT  SettleItemSetRID, ssil.wItemSetCodeIn, ssil.wCompNo, ssil.wPeriodCodeIn, ssil.wChipCode, ssil.wSettleType, ssil.wType,
-					ssil.wAgentCodeIn, ssil.wCompCodeIn, ssil.wAgentCodeIn01, ssil.wAgentCodeIn02, ssil.wAgentCodeIn03,
-					ssil.wAgentCodeIn04, ssil.wAgentCodeIn05, ssil.wAgentCodeIn06, ssil.wAgentCodeIn07, ssil.wAgentCodeIn08,
-					ssil.wAgentCodeIn09, ssil.wAgentCodeIn10, ssil.wIntroducerCodeIn01, ssil.wIntroducerCodeIn02, ssil.wRollTypeCode,
-					ssil.wCompCommRate, ssil.wCommRate01, ssil.wCommRate02, ssil.wCommRate03, ssil.wCommRate04, ssil.wCommRate05,
-					ssil.wCommRate06, ssil.wCommRate07, ssil.wCommRate08, ssil.wCommRate09, ssil.wCommRate10, ssil.wIntroCommRate01,
-					ssil.wIntroCommRate02, ssil.wCompDrinkRate, ssil.wDrinkRate01, ssil.wDrinkRate02, ssil.wDrinkRate03,
-					ssil.wDrinkRate04, ssil.wDrinkRate05, ssil.wDrinkRate06, ssil.wDrinkRate07, ssil.wDrinkRate08, ssil.wDrinkRate09,
-					ssil.wDrinkRate10, ssil.wIntroDrinkRate01, ssil.wIntroDrinkRate02, ssil.wStatus, ssil.wUpdBy, ssil.wUpdDt,
-					ssil.wDrinkToCashRate, ssil.wDrinkPeriod, ssil.wDrinkStatus, ssil.wUpdBy_Drink, ssil.wUpdDt_Drink,
-					ssil.wEffectYearMth, ssil.wExpireYearMth, ssil.wDrinkToCashRate_Share, ssil.wLineGrp, ssil.wAgentLevel01,
-					ssil.wAgentLevel02, ssil.wAgentLevel03, ssil.wAgentLevel04, ssil.wAgentLevel05, ssil.wAgentLevel06,
-					ssil.wAgentLevel07, ssil.wAgentLevel08, ssil.wAgentLevel09, ssil.wAgentLevel10, ssil.wCurrCode, ssil.wFxRate,
-					ssil.wSettleCurrCode, ssil.wRemark, ssil.wPlayType, ssil.wCageCodeIn , ssil.wRewardsCodeIn01, ssil.wRewardsCommRate01, ssil.wRewardsDrinkRate01
-			FROM #SetSettleItemList ssil
-
-			IF @pAppRID > 0
-			BEGIN
-				DECLARE @sSettleItemSetRIDs VARCHAR(MAX)
-		
-				SELECT
-					@sSettleItemSetRIDs = STRING_AGG(SettleItemSetRID, '|')
-				FROM
-					#SetSettleItemList
-				EXEC [SUNERP].[spa].[SetSpecificCommissionApplicationSettleItemSetMap] @pAppRID = @pAppRID,
-																					   @pSettleItemSetRIDs = @sSettleItemSetRIDs,
-																					   @pUpdBy = @pUpdBy,
-																					   @pUpdDt = @pUpdDt,
-																					   @pMainCompNo = @pCompNo,
-																					   @pErrCode = @pErrCode OUTPUT, -- int
-																					   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-            
-				IF @pErrCode <> 0
-				BEGIN
-					RAISERROR(@pErrMsg,16,1);
-				END	
-
-			END
-			IF @sBeginTranCount = 0
-				AND @@trancount > 0
-			BEGIN
-				COMMIT;
-			END;
-		END TRY
-		BEGIN CATCH
-			DECLARE @sErrorNum INT,
-					@sCatchErrorMessage NVARCHAR(4000),
-					@sProcedureName VARCHAR(100),
-					@sRtnCodeLog INT,
-					@sErrMessageLog NVARCHAR(4000),
-					@xstate INT;
-                
-			SET @sProcedureName = OBJECT_NAME(@@PROCID);
-			SET @sErrorNum = ERROR_NUMBER();
-			SET @sCatchErrorMessage = ERROR_MESSAGE();
-			SET @xstate = XACT_STATE();
-        
-
-			IF ISNULL(@pErrCode, 0) = 0
-			BEGIN
-				SET @pErrCode = 999;
-			END;
-			SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
-
-			IF @sBeginTranCount = 0
-			BEGIN
-				IF @xstate <> 0
-					ROLLBACK;
-
-				-- Write Log
-				EXEC spa.WriteErrorLog @pCompNo, @pCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
-			END;
-			ELSE
-				THROW;
-		END CATCH;
+		INSERT INTO dbo.eSettleItemSet
+				( RowID, wItemSetCodeIn, wCompNo, wPeriodCodeIn, wChipCode, wSettleType, wType, wAgentCodeIn, wCompCodeIn,
+					wAgentCodeIn01, wAgentCodeIn02, wAgentCodeIn03, wAgentCodeIn04, wAgentCodeIn05, wAgentCodeIn06,
+					wAgentCodeIn07, wAgentCodeIn08, wAgentCodeIn09, wAgentCodeIn10, wIntroducerCodeIn01, wIntroducerCodeIn02,
+					wRollTypeCode, wCompCommRate, wCommRate01, wCommRate02, wCommRate03, wCommRate04, wCommRate05, wCommRate06,
+					wCommRate07, wCommRate08, wCommRate09, wCommRate10, wIntroCommRate01, wIntroCommRate02, wCompDrinkRate,
+					wDrinkRate01, wDrinkRate02, wDrinkRate03, wDrinkRate04, wDrinkRate05, wDrinkRate06, wDrinkRate07,
+					wDrinkRate08, wDrinkRate09, wDrinkRate10, wIntroDrinkRate01, wIntroDrinkRate02, wStatus, wUpdBy, wUpdDt,
+					wDrinkToCashRate, wDrinkPeriod, wDrinkStatus, wUpdBy_Drink, wUpdDt_Drink, wEffectYearMth, wExpireYearMth,
+					wDrinkToCashRate_Share, wLineGrp, wAgentLevel01, wAgentLevel02, wAgentLevel03, wAgentLevel04, wAgentLevel05,
+					wAgentLevel06, wAgentLevel07, wAgentLevel08, wAgentLevel09, wAgentLevel10, wCurrCode, wFxRate,
+					wSettleCurrCode, wRemark, wPlayType, wCageCodeIn, wRewardsCodeIn01, wRewardsCommRate01, wRewardsDrinkRate01 )
+		SELECT @sStartRID + (ROW_NUMBER() over (order by RowID)) as RowID, ssil.wItemSetCodeIn, ssil.wCompNo, ssil.wPeriodCodeIn, ssil.wChipCode, ssil.wSettleType, ssil.wType,
+				ssil.wAgentCodeIn, ssil.wCompCodeIn, ssil.wAgentCodeIn01, ssil.wAgentCodeIn02, ssil.wAgentCodeIn03,
+				ssil.wAgentCodeIn04, ssil.wAgentCodeIn05, ssil.wAgentCodeIn06, ssil.wAgentCodeIn07, ssil.wAgentCodeIn08,
+				ssil.wAgentCodeIn09, ssil.wAgentCodeIn10, ssil.wIntroducerCodeIn01, ssil.wIntroducerCodeIn02, ssil.wRollTypeCode,
+				ssil.wCompCommRate, ssil.wCommRate01, ssil.wCommRate02, ssil.wCommRate03, ssil.wCommRate04, ssil.wCommRate05,
+				ssil.wCommRate06, ssil.wCommRate07, ssil.wCommRate08, ssil.wCommRate09, ssil.wCommRate10, ssil.wIntroCommRate01,
+				ssil.wIntroCommRate02, ssil.wCompDrinkRate, ssil.wDrinkRate01, ssil.wDrinkRate02, ssil.wDrinkRate03,
+				ssil.wDrinkRate04, ssil.wDrinkRate05, ssil.wDrinkRate06, ssil.wDrinkRate07, ssil.wDrinkRate08, ssil.wDrinkRate09,
+				ssil.wDrinkRate10, ssil.wIntroDrinkRate01, ssil.wIntroDrinkRate02, ssil.wStatus, ssil.wUpdBy, ssil.wUpdDt,
+				ssil.wDrinkToCashRate, ssil.wDrinkPeriod, ssil.wDrinkStatus, ssil.wUpdBy_Drink, ssil.wUpdDt_Drink,
+				ssil.wEffectYearMth, ssil.wExpireYearMth, ssil.wDrinkToCashRate_Share, ssil.wLineGrp, ssil.wAgentLevel01,
+				ssil.wAgentLevel02, ssil.wAgentLevel03, ssil.wAgentLevel04, ssil.wAgentLevel05, ssil.wAgentLevel06,
+				ssil.wAgentLevel07, ssil.wAgentLevel08, ssil.wAgentLevel09, ssil.wAgentLevel10, ssil.wCurrCode, ssil.wFxRate,
+				ssil.wSettleCurrCode, ssil.wRemark, ssil.wPlayType, ssil.wCageCodeIn , ssil.wRewardsCodeIn01, ssil.wRewardsCommRate01, ssil.wRewardsDrinkRate01
+		FROM #SetSettleItemList ssil
+		COMMIT TRAN tranSettleItemSet
 	END
 
 	IF OBJECT_ID('tempdb..#sCompRollTypeList') IS NOT NULL

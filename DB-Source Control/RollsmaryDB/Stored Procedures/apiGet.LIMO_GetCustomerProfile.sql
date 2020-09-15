@@ -320,7 +320,7 @@ AS
 			aatl.wMthendName,
 			aatl.wMthendSubname,
 			aatl.wMthendCode,
-			'N' AS wArrears100Days, --IIF(iou.wAgentCodeIn IS NULL,'N','Y') AS wArrears100Days, OP#40444
+			IIF(iou.wAgentCodeIn IS NULL,'N','Y') AS wArrears100Days,
 			--amsp.wMemberDate AS wMembershipDueDateTime,
 			--amsp.wLevelDate  AS wMembershipLevelDueDateTime,
 			aat.MemberDate AS wMembershipDueDateTime,

@@ -8606,7 +8606,7 @@ namespace RollsMary.Data.DataContext.VIPContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDocumentData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDocumentData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wDocumentData
 		{
 			get
@@ -13168,7 +13168,7 @@ namespace RollsMary.Data.DataContext.VIPContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -13756,7 +13756,7 @@ namespace RollsMary.Data.DataContext.VIPContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftImage", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftImage", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wGiftImage
 		{
 			get
@@ -14876,8 +14876,6 @@ namespace RollsMary.Data.DataContext.VIPContext
 		
 		private string _wDeskTel;
 		
-		private System.Nullable<char> _wSunpplLock;
-		
 		public GetUsr_ByRowIDResult()
 		{
 		}
@@ -15550,22 +15548,6 @@ namespace RollsMary.Data.DataContext.VIPContext
 				if ((this._wDeskTel != value))
 				{
 					this._wDeskTel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSunpplLock", DbType="Char(1)")]
-		public System.Nullable<char> wSunpplLock
-		{
-			get
-			{
-				return this._wSunpplLock;
-			}
-			set
-			{
-				if ((this._wSunpplLock != value))
-				{
-					this._wSunpplLock = value;
 				}
 			}
 		}

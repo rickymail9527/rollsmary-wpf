@@ -25,7 +25,7 @@ namespace RollsMary.Base.Model {
 
         public char wIsEnableAgentUpd {
             get {
-                return (_SMS_GRP_AGENTUPD == 'T' || (_SMS_GRP_AGENTUPD == 'A' && RowID == 0)) ? 'A' : 'T';
+                return _SMS_GRP_AGENTUPD == 'T' ? 'A' : 'T';
             }
         }
 

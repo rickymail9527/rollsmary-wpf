@@ -319,7 +319,7 @@ namespace RollsMary.Agent.ViewModel {
         #region Function
 
         private void OnAddSMSTelCommand() {
-            UcTelVM2.AddCommand(new SMSTelModel() { wDialCode = "86", wCountryCode = "CHN", SMS_GRP_AGENTUPD = 'A' });
+            UcTelVM2.AddCommand(new SMSTelModel() { wDialCode = "86", wCountryCode = "CHN" });
         }
 
         private void LoadData() {

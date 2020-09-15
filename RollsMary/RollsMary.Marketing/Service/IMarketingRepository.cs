@@ -148,7 +148,5 @@ namespace RollsMary.Marketing.Service {
         Task<SetBaseRp> SetProcessMDAgentFollowMovementDtlV2(SetProcessMDAgentFollowMovementDtlRt pRt);
 
         Task<GetEAgentMDCompInfoByRowIDRp> GetEAgentMDCompInfo_ByRowIDAsync(long RowID);
-
-        Task<GetMemAgentFollowMovementDtl_ImportRp> GetMemAgentFollowMovementDtl_ImportAsync(GetMemAgentFollowMovementDtl_ImportRt pRt);
     }
 }

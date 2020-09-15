@@ -43,8 +43,6 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
-                SimpleIoc.Default.Register<MemAgentFollowMovementViewModel>();
-                SimpleIoc.Default.Register<MemAgentFollowMovementDtlViewModel>();
                 SimpleIoc.Default.Register<KPICommSetLstViewModel>();
                 SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
                 SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
@@ -85,8 +83,6 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
-                SimpleIoc.Default.Register<MemAgentFollowMovementViewModel>();
-                SimpleIoc.Default.Register<MemAgentFollowMovementDtlViewModel>();
                 SimpleIoc.Default.Register<KPICommSetLstViewModel>();
                 SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
                 SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
@@ -197,21 +193,6 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
-
-        public static MemAgentFollowMovementViewModel MemAgentFollowMovementView(string pKey) {
-            string _key = Func.Get_RealKey<MemAgentFollowMovementViewModel>(pKey);
-            MemAgentFollowMovementViewModel _vm = ServiceLocator.Current.GetInstance<MemAgentFollowMovementViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-
-
-        public static MemAgentFollowMovementDtlViewModel MemAgentFollowMovementDtlView(string pKey) {
-            string _key = Func.Get_RealKey<MemAgentFollowMovementDtlViewModel>(pKey);
-            MemAgentFollowMovementDtlViewModel _vm = ServiceLocator.Current.GetInstance<MemAgentFollowMovementDtlViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
 
         public static MDAgentInfoViewModel MDAgentInfoView(string pKey) {
             string _key = Func.Get_RealKey<MDAgentInfoViewModel>(pKey);
@@ -411,8 +392,6 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<AgentAppointDinnerViewModel>();
             SimpleIoc.Default.Unregister<MDVIPAgentFollowActionViewModel>();
             SimpleIoc.Default.Unregister<MDVIPAgentFollowActionDtlViewModel>();
-            SimpleIoc.Default.Unregister<MemAgentFollowMovementViewModel>();
-            SimpleIoc.Default.Unregister<MemAgentFollowMovementDtlViewModel>();
             SimpleIoc.Default.Unregister<KPICommSetLstViewModel>();
             SimpleIoc.Default.Unregister<KPICommSetDtlViewModel>();
             SimpleIoc.Default.Unregister<KPIRoleCommissionSettingViewModel>();
@@ -425,7 +404,7 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<PopUpMDAgentInfoDtlCefViewModel>();
             SimpleIoc.Default.Unregister<MDAgentTypeApproveViewModel>();
             SimpleIoc.Default.Unregister<PreferenceProfileViewModel>();
-            SimpleIoc.Default.Unregister<PreferenceChangeLogViewModel>();
+            SimpleIoc.Default.Unregister<PreferenceChangeLogViewModel>();            
         }
     }
 }

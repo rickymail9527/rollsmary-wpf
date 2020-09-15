@@ -9,19 +9,6 @@ CREATE PROCEDURE [spq].[GetBlackListInfoByMatchKey](
   條件: 1.姓名+證件號碼+出生日期 : NAME_IDNO_BIRTHDATE   2.證件號碼 IDNO  3.姓名+證件號碼 NAME_IDNO  4.姓名+出生日期: NAME_BIRTHDATE  5.姓名 NAME		
   注: [spa].[SetProcessBlackListTranLog] 會引用這個SP, 修改Return Value  & Param時,  要同時改這個SP.
 
-*/
-	@pCompNo INT, --用於Check賭場黑名單
-	@pLogType VARCHAR(15),--AGENT/CUST/CREATE_ACCOUNT,  AGENT:後面的Param只需要傳@pAgentCodeIn, CUST:後面的參數不用傳@pAgentCodeIn,其它@pCust的都可能要傳,CREATE_ACCOUNT:開戶
-	@pAgentCodeIn VARCHAR(14),--@pMatchType
-	@pCustFromDB VARCHAR(15) = '', --RollsMary/SUNERP
-	@pCustomerRID BIGINT = NULL ,--傳了 @pCustomerRID > 0, 只會看pCustomerRID,  另外兩個 @pCustName,@pCustIDNo &  @pBirthDate 可以不傳,傳了也會忽略
-	@pCustName NVARCHAR(30) = NULL,
-	@pCustIDNo VARCHAR(30) = NULL, 
-	@pCustBirthDate DATE = NULL, 
-	@pRtnResult CHAR(1) = 'Y',
-	@pResultJson NVARCHAR(max)  = '' OUTPUT
-
-/*  
   2019-08-26 10:49:25 Create  ***s***
   2019-08-27 12:00:00 修改增加類型條件
   2019-08-27 14:49:06 RollsMary Filter時改爲用@sCustCName &  @sCustIDNo
@@ -33,7 +20,6 @@ CREATE PROCEDURE [spq].[GetBlackListInfoByMatchKey](
   2020-03-30_09:20:17 黑名單要return埋禁止期限ProhibitEndDate
   2020-03-31_09:40:59 開戶只要出集團黑名單同員工黑名單就可以了 & 加多兩個Param In， 可以返回Json(用于spa.SetProcessBlackListTranLog)
   2020-05-19 OP#38593,IDNo VARCHAR(30) ->  IDNo VARCHAR(100)
-  2020-08-07  10:57 Fix ProhibitEndDate爲NULL/@pCompNo = 0時 查數易 戶口/客人黑名單查不出來
 
   --1.找某個戶口
   exec  [spq].[GetBlackListInfoByMatchKey] '10','AGENT','1000050182'
@@ -47,8 +33,17 @@ CREATE PROCEDURE [spq].[GetBlackListInfoByMatchKey](
   exec  [spq].[GetBlackListInfoByMatchKey] '10','CUST',NULL, 'SUNERP',NULL,'test','MI121449','1990-03-20'
   --6.開戶check
   exec  [spq].[GetBlackListInfoByMatchKey] '0','CREATE_ACCOUNT',NULL, NULL,NULL,'test01','123456','1990-03-20'
-  
-  */
+*/
+	@pCompNo INT, --用於Check賭場黑名單
+	@pLogType VARCHAR(15),--AGENT/CUST/CREATE_ACCOUNT,  AGENT:後面的Param只需要傳@pAgentCodeIn, CUST:後面的參數不用傳@pAgentCodeIn,其它@pCust的都可能要傳,CREATE_ACCOUNT:開戶
+	@pAgentCodeIn VARCHAR(14),--@pMatchType
+	@pCustFromDB VARCHAR(15) = '', --RollsMary/SUNERP
+	@pCustomerRID BIGINT = NULL ,--傳了 @pCustomerRID > 0, 只會看pCustomerRID,  另外兩個 @pCustName,@pCustIDNo &  @pBirthDate 可以不傳,傳了也會忽略
+	@pCustName NVARCHAR(30) = NULL,
+	@pCustIDNo VARCHAR(30) = NULL, 
+	@pCustBirthDate DATE = NULL, 
+	@pRtnResult CHAR(1) = 'Y',
+	@pResultJson NVARCHAR(max)  = '' OUTPUT
 )
 AS
 BEGIN
@@ -194,12 +189,12 @@ BEGIN
 					bl.ProhibitEndDate
 			FROM dbo.BlackList bl 
 			WHERE bl.RecStatus = 'A' 
-				AND (bl.ProhibitEndDate >= @sNow OR bl.ProhibitEndDate IS NULL) --2020-08-07 禁止期限爲NULL時也要出
+				AND bl.ProhibitEndDate >= @sNow
 				AND ( (ISNULL(@sName,'') <> '' AND @sName IN(bl.BlackListName, bl.BlackListTransliterate))  --5.姓名 NAME	
 						OR (EXISTS(SELECT 1 FROM #sIDNoList) AND bl.IDNo IN(SELECT IDNo FROM #sIDNoList))--	2.證件號碼 IDNO 
 					)
 				AND (bl.BlackListType <> 'COMP' 
-						OR (ISNULL(@pCompNo, 0) <> 0 AND bl.BlackListType = 'COMP' AND  bl.BlackListCompNo = @pCompNo) OR (@pCompNo = 0 AND bl.BlackListType = 'COMP') --2020-08-07 @pCompNo爲0時也要出公司黑名單
+						OR (ISNULL(@pCompNo, 0) <> 0 AND bl.BlackListType = 'COMP' AND  bl.BlackListCompNo = @pCompNo)
 						)
 				AND (@pLogType <> 'CREATE_ACCOUNT'  -- 2020-03-31_09:40:59 開戶只要出集團黑名單同員工黑名單就可以了
 				     OR (@pLogType = 'CREATE_ACCOUNT' AND bl.BlackListType IN('GROUP','EMPLOYEE') AND @sName IN(bl.BlackListName, bl.BlackListTransliterate) 

@@ -125,14 +125,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private bool __SetCheckAll2 = false;
         public bool SetCheckAll2 { get { return __SetCheckAll2; } set { Set(() => SetCheckAll2, ref __SetCheckAll2, value); } }
-
-        private bool _IsEnabledCageUpdate = false;
-        public bool IsEnabledCageUpdate {
-            get { return _IsEnabledCageUpdate; }
-            set {
-                Set(() => IsEnabledCageUpdate, ref _IsEnabledCageUpdate, value);
-            }
-        }
         #endregion
 
         #region Function

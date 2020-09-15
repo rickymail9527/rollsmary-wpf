@@ -62,10 +62,6 @@ namespace RollsMary.Master.ViewModel {
             get { return ((EditUsrMessage)ParamIn).pActionType == 'I'; }
         }
 
-        public bool VisSunpplLock {
-            get { return UsrResult != null && UsrResult.wSunpplLock == 'Y'; }
-        }
-
         private RelayCommand __writeUserIDCommand;
         public RelayCommand WriteUserIDCommand {
             get { return __writeUserIDCommand ?? (__writeUserIDCommand = new RelayCommand(WriteUserID)); }
@@ -96,10 +92,6 @@ namespace RollsMary.Master.ViewModel {
             get { return __BTMCardTransferCommand ?? (__BTMCardTransferCommand = new RelayCommand(BTMCardTransfer)); }
         }
 
-        private RelayCommand __UnLockSunpplCommand;
-        public RelayCommand UnLockSunpplCommand {
-            get { return __UnLockSunpplCommand ?? (__UnLockSunpplCommand = new RelayCommand(UnLockSunppl)); }
-        }
 
         public string TxtGenCardActCode {
             get {
@@ -193,8 +185,6 @@ namespace RollsMary.Master.ViewModel {
                 } else {
                     __roleCodeOrg = UsrResult.wRoleCd;
                 }
-
-                RaisePropertyChanged("VisSunpplLock");
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
             }
@@ -337,38 +327,13 @@ namespace RollsMary.Master.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            if (pParam.bActionType == ActionType.EDIT && pActionType == "UPDATE") {
+            if (pParam.bActionType == ActionType.EDIT) {
                 if (__isUpdateActionCode) {
                     __isUpdateActionCode = false;
                     UsrResult.wActionCode = "";
                 }
                 SaveData();
             }
-
-            if (pActionType == "UNLOCK") {
-                SetSunpplActionCodeFailLogRp _u = __repository.SetSunpplActionCodeFailLog(
-                    new SetSunpplActionCodeFailLogRt() {
-                        pBaseJsonData = new ParamBaseJsonDataModel() {
-                            
-                        },
-                        pJsonData = new ParamJsonDataModel() {
-                            CrtTimestamp = DateTime.Now,
-                            UsrRID = UsrResult.RowID,
-                            LockType = "UNLOCK",
-                            UpdBy = UpdateUserRid ?? 0,
-                            RecordState = "I"
-
-                        }
-                    }
-                 );
-                if (_u.msg == "OK") {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    LoadData();
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                }
-            }
-
         }
 
         private void OnCheckEnData(object obj) {
@@ -496,10 +461,6 @@ namespace RollsMary.Master.ViewModel {
             LoginInfo.RoleFunctionList.Where(w => w.wFunctionCd == "USRDTL" && w.wActionType == "UPDATE").FirstOrDefault().wChkAuthStaffCard = (IsAddNew || __roleCodeOrg == UsrResult.wRoleCd) ? 'N' : 'Y';
         }
 
-        private void UnLockSunppl() {
-            Check_ActionCodeProcess("UNLOCK", new ModelBase() { bRowID = -1, bActionType = ActionType.EDIT });
-        }
-
         #endregion
 
         #region GetActionP
@@ -529,8 +490,6 @@ namespace RollsMary.Master.ViewModel {
         //    }
         //}
         #endregion
-
-
 
     }
 }

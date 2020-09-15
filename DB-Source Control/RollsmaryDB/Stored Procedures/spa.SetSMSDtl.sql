@@ -200,48 +200,6 @@ BEGIN
 						SET @sSunPeopleSender = 'membership.sunpeople@suncity-group.com'--2019-11-14 OP#35099,[新會籍] 每日轉碼 和 尊悅/盈/皇升降級SMS 新增Sunpeople 管理員發送
 					END
 
-					DECLARE @sIndexStartM INT
-					DECLARE @sIndexEndM INT
-					DECLARE @sIndexStartUM INT
-					DECLARE @sIndexEndUM INT
-					DECLARE @sMaskMessage NVARCHAR(max) = @lSeqNoMessage
-					DECLARE @sUnMaskMessage NVARCHAR(max) = @lSeqNoMessage
-					DECLARE @sMaskNameTag NVARCHAR(100)
-					DECLARE @sMaskName NVARCHAR(100)
-					DECLARE @sUnMaskNameTag NVARCHAR(100)
-					DECLARE @sUnMaskName NVARCHAR(100)
-					
-					WHILE @sMaskMessage LIKE N'%&*&%' OR @sMaskMessage LIKE N'%&#&%' BEGIN
-					
-						SET @sMaskNameTag = ''
-						SET @sMaskName = ''
-						SET @sUnMaskNameTag = ''
-						SET @sUnMaskName = ''
-						
-						IF @sMaskMessage LIKE N'%&*&%' BEGIN
-						SET @sIndexStartM = CHARINDEX('&*&',@sMaskMessage)
-						SET @sIndexEndM = CHARINDEX('&*&',@sMaskMessage, @sIndexStartM+3)
-						SET @sMaskNameTag = SUBSTRING(@sMaskMessage,@sIndexStartM,((@sIndexEndM+3) - @sIndexStartM))
-						SET @sMaskName = SUBSTRING(@sMaskMessage,@sIndexStartM+3,(@sIndexEndM - (@sIndexStartM+3)))
-						END
-						
-						IF @sMaskMessage LIKE N'%&#&%' BEGIN
-						SET @sIndexStartUM = CHARINDEX('&#&',@sUnMaskMessage)
-						SET @sIndexEndUM = CHARINDEX('&#&',@sUnMaskMessage, @sIndexStartUM+3)
-						SET @sUnMaskNameTag = SUBSTRING(@sUnMaskMessage,@sIndexStartUM,((@sIndexEndUM+3) - @sIndexStartUM))
-						SET @sUnMaskName = SUBSTRING(@sUnMaskMessage,@sIndexStartUM+3,(@sIndexEndUM - (@sIndexStartUM+3)))
-						END 
-						
-						SET @sMaskMessage = REPLACE(@sMaskMessage,@sMaskNameTag,@sMaskName)
-						SET @sMaskMessage = REPLACE(@sMaskMessage,@sUnMaskNameTag,'')
-						SET @sUnMaskMessage = REPLACE(@sUnMaskMessage,@sUnMaskNameTag,@sUnMaskName)
-						SET @sUnMaskMessage = REPLACE(@sUnMaskMessage,@sMaskNameTag,'')
-					
-					
-					END
-
-					SET @lSeqNoMessage = @sUnMaskMessage;
-
 					IF ISNULL(@lTel, '') <> ''
 					BEGIN
 						IF @pSMSProvider = 'INT' 
@@ -425,7 +383,6 @@ BEGIN
 						ELSE IF @pSMSProvider = 'SMS_SC'
 						BEGIN
 							--IF @dType <> 'SMS_ONETIME_PW' BEGIN
-								SET @lSeqNoMessage = @sMaskMessage;
 								SET @pStatus = 'O';
 								SET @lJson = ''
 
@@ -467,8 +424,6 @@ BEGIN
 						END
 						ELSE --UO
 						BEGIN
-							SET @lSeqNoMessage = @sMaskMessage;
-
 							IF ((@lSeqNoMessage LIKE N'%V%') OR (@lSeqNoMessage LIKE N'%赖%')) AND @lTel LIKE '%+86%' BEGIN
 								SET @dRoomId = IIF(@dRoomId = 301, 503, @dRoomId + 400)
 							END

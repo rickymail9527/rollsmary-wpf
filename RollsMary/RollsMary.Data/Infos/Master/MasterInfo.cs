@@ -1,5 +1,4 @@
 ﻿using AcsFabric.Data.Helper;
-using Newtonsoft.Json;
 using RollsMary.Data.DataContext.MasterContext;
 using RollsMary.Data.RequestModels.Master;
 using RollsMary.Share;
@@ -2137,28 +2136,6 @@ namespace RollsMary.Data.Infos.Master {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-
-        public List<DataContext.SUNERP.MasterContext.SetSunpplActionCodeFailLogResult> SetSunpplActionCodeFailLog(SetSunpplActionCodeFailLogRt pRt, ref int? pErrCode, ref string pMsg) {
-            try {
-                List<DataContext.SUNERP.MasterContext.SetSunpplActionCodeFailLogResult> _rtnList = new List<DataContext.SUNERP.MasterContext.SetSunpplActionCodeFailLogResult>();
-                using (RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext _dc = new RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext(sunerpconnectionString)) {
-
-                    string _pBaseJson = JsonConvert.SerializeObject(pRt.pBaseJsonData);
-                    string _pJson = JsonConvert.SerializeObject(pRt.pJsonData);
-
-                    _rtnList = _dc.SetSunpplActionCodeFailLog(_pBaseJson, _pJson, 99, 'Y', ref pErrCode, ref pMsg).ToList();
-                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                        pMsg = "OK";
-                    }
-                    return _rtnList;
-                }
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetSunpplActionCodeFailLog", _ex);
                 throw new Exception(_ex.Message);
             }
         }

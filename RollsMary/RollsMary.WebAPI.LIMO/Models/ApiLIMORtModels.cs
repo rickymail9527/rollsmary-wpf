@@ -177,11 +177,6 @@ namespace RollsMary.WebAPI.LIMO.Models {
         [DataMember]
         public long wUpdBy { get; set; }
         [DataMember]
-        public int wTripNo { get; set; }
-        [DataMember]
-        public int wManualTripNo { get; set; }
-
-        [DataMember]
         public string wRecordState { get; set; }
 
         [DataMember]

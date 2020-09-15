@@ -819,8 +819,8 @@ BEGIN
     SELECT @sRollCount = COUNT(DISTINCT ert.wTranNo),
            @sThisMthRolling = SUM(ert.wRolling * ert.wFxRate)
     FROM dbo.eRollTran AS ert WITH (NOLOCK)
-    WHERE ert.wAgentCodeIn = @pAgentCodeIn;
-          --AND ert.wPeriodCodeIn LIKE '%' + @sYearMth + '%'; 因為要計累計入場次數，所以拎走
+    WHERE ert.wAgentCodeIn = @pAgentCodeIn
+          AND ert.wPeriodCodeIn LIKE '%' + @sYearMth + '%';
 
     -- 戶口距上次入場天數
     WITH cteAllRollTran AS
@@ -950,7 +950,7 @@ BEGIN
     SELECT @sRollCount AS wRollCount,
            @sTotalWinLoss AS wTotalWinLoss,
            @sTotalRolling AS wTotalRolling,
-           @sMaxRollingKey AS wMaxRollingKey,
+           ISNULL(@sMaxRollingKey, 0) AS wMaxRollingKey,
            @sDaysAfterLastCheckIn AS wDaysAfterLastCheckIn,
            @sDaysAfterLastCheckInDate AS wDaysAfterLastCheckInDate,
            CAST(IIF(@sTotalRolling <> 0, @sTotalWinLoss / @sTotalRolling, 0) * -1 * 100 AS NUMERIC(18, 4)) AS wTotalWinLossRolling,
@@ -964,8 +964,8 @@ BEGIN
            @sTripStartDateTime AS wTripStartDateTime,
            @sTripEndDateTime AS wTripEndDateTime,
            IIF(ISNULL(@sTripPlayType, '') = '', 'WALKIN', @sTripPlayType) AS wTripPlayType,
-           @sCompCName AS wCompCName,
-           @sIsCageFirst AS wIsCageFirst,
+           ISNULL(@sCompCName, '') AS wCompCName,
+           ISNULL(@sIsCageFirst, 'N') AS wIsCageFirst,
            ISNULL(@sRolling,0) AS wTripRolling,
            ISNULL(@sWinLoss,0) AS wTripWinLoss,
            ISNULL(@sCapital,0) AS wTripCapital,
@@ -1000,6 +1000,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
 		DROP TABLE #tmpCurrRate
 END;
+
 
 
 

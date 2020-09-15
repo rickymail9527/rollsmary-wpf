@@ -117,7 +117,7 @@ SET NOCOUNT ON
 			aga.CreatedBy,
 			u.wCName AS CreatedByName,
 			aga.RecStatus,
-			aga.SubRecType,
+			ISNULL(subRecType.Title, aga.SubRecType) AS SubRecType,
 			aga.CrtTimestamp,
 			aga.AgentCodeIn,
 			wAgentCode_Display AS AgentCode_Display,
@@ -163,6 +163,9 @@ SET NOCOUNT ON
 		) approver
 		ON map.ApproverGroupType = approver.GroupType
 		LEFT JOIN
+			dbo.LookUpItem subRecType
+		ON subRecType.RecType = 'AGENT_APPLICATION_SUB_REC_TYPE' AND subRecType.RecStatus = 'A' AND aga.SubRecType = subRecType.RecCode
+		LEFT JOIN
 			[RollsMary].[dbo].[mUsr] u
 		ON aga.CreatedBy = u.RowID
 		LEFT JOIN
@@ -184,13 +187,11 @@ SET NOCOUNT ON
 		(
 				aga.CreatedBy = @pUserID
 			OR
-				((approver.IsApprover > 0) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (approver.IsApprover IS NULL OR approver.IsApprover <= 0 OR aga.RecStatus <> 'W'))
+				((approver.IsApprover > 0 OR approver.IsReadOnly > 0) AND (aga.RecStatus <> 'C' OR aga.AppliedBy IS NOT NULL) AND (approver.IsApprover IS NULL OR approver.IsApprover <= 0 OR aga.RecStatus <> 'W'))
 			OR
 				approver.IsReviewer > 0
-			OR 
-				approver.IsReadOnly > 0
 			OR
-				(aga.RecStatus IN ('M', 'T') AND (approver.IsApprover > 0))
+				(aga.RecStatus IN ('M', 'T') AND (approver.IsApprover > 0 OR approver.IsReadOnly > 0))
 		)
 		GROUP BY
 			aga.RowID,
@@ -198,6 +199,7 @@ SET NOCOUNT ON
 			aga.CreatedBy,
 			u.wCName,
 			aga.RecStatus,
+			subRecType.Title, 
 			aga.SubRecType,
 			aga.CrtTimestamp,
 			aga.AgentCodeIn,

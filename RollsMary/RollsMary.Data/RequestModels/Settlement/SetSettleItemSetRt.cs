@@ -18,8 +18,5 @@ namespace RollsMary.Data.RequestModels.Settlement {
 
         [DataMember]
         public long pUpdBy { get; set; }
-
-        [DataMember]
-        public long? pSpecificCommissionApplicationRID { get; set; }
     }
 }

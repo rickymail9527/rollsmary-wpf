@@ -14,7 +14,6 @@ SELECT
     eet.wCurDateTime,
     eet.wShift,
     eet.wAgentCodeIn,
-	eet.wAgentCodeIn_Auth,
     eet.wCardCodeIn,
     eet.wCustName,
     eet.wRequestAgentCodeIn,

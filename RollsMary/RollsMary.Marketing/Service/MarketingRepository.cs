@@ -1484,17 +1484,5 @@ namespace RollsMary.Marketing.Service {
             }
             return _rp;
         }
-
-        public async Task<GetMemAgentFollowMovementDtl_ImportRp> GetMemAgentFollowMovementDtl_ImportAsync(GetMemAgentFollowMovementDtl_ImportRt pRt) {
-            GetMemAgentFollowMovementDtl_ImportRp _rtn = new GetMemAgentFollowMovementDtl_ImportRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetMemAgentFollowMovementDtl_ImportAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
     }
 }

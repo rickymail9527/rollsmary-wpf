@@ -145,7 +145,6 @@ namespace RollsMary.Agent.ViewModel {
         private ObservableCollection<GetCustWinLossTranListResult> __custWinLossTranDataList = new ObservableCollection<GetCustWinLossTranListResult>();
         private ObservableCollection<GetPokerCustWinLossTranListResult> __PokerCustWinLossTranDataList = new ObservableCollection<GetPokerCustWinLossTranListResult>();
         private ObservableCollection<GetAgentCardInfoResult> __agentCardInfoDataList = new ObservableCollection<GetAgentCardInfoResult>();
-        private ObservableCollection<GetSunPosExpTranListResult> __sunPosExpTranList = new ObservableCollection<GetSunPosExpTranListResult>();
         private ObservableCollection<GetRemittanceTranListResult> __remittanceTranList = new ObservableCollection<GetRemittanceTranListResult>();
         private ObservableCollection<GetRemittanceLabelResult> __remittanceLabelList = new ObservableCollection<GetRemittanceLabelResult>();
         private ObservableCollection<GetAgentSummary_AllIOUTraceResult> __agentSummary_ALLIOUTraceDataList = new ObservableCollection<GetAgentSummary_AllIOUTraceResult>();
@@ -233,16 +232,6 @@ namespace RollsMary.Agent.ViewModel {
 
         private Visibility __IsCreditExpire = Visibility.Collapsed;
         public Visibility IsCreditExpire { get { return __IsCreditExpire; } set { Set(() => IsCreditExpire, ref __IsCreditExpire, value); } }
-
-        public Visibility IsShowSCC_Bal_after {
-            get {
-                if (UcCompAllStatusVM.wLocation == "" && UcCompAllStatusVM.wCompNo == 0) {
-                    return Visibility.Visible;
-                } else {
-                    return Visibility.Collapsed;
-                }
-            }
-        }
 
         private bool __IsMarkerHoldComm = false;
         public bool IsMarkerHoldComm { get { return __IsMarkerHoldComm; } set { Set(() => IsMarkerHoldComm, ref __IsMarkerHoldComm, value); } }
@@ -473,17 +462,6 @@ namespace RollsMary.Agent.ViewModel {
                     _searchAgentCardCommand = new RelayCommand(() => OnSearchAgentCardCommand());
                 }
                 return _searchAgentCardCommand;
-            }
-        }
-
-        private ICommand _searchSunPosExpCommand;
-
-        public ICommand SearchSunPosExpCommand {
-            get {
-                if (_searchSunPosExpCommand == null) {
-                    _searchSunPosExpCommand = new RelayCommand(() => OnSearchSunPosExpCommand());
-                }
-                return _searchSunPosExpCommand;
             }
         }
 
@@ -1146,7 +1124,6 @@ namespace RollsMary.Agent.ViewModel {
                 case "SelectedCompany":
                 case "SelectedLocation":
                     Load_AgentSummary_CompAll();
-                    RaisePropertyChanged("IsShowSCC_Bal_after");
                     break;
             }
         }
@@ -1431,13 +1408,6 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsMemberCardBusy {
             get { return __IsMemberCardBusy; }
             set { Set(() => IsMemberCardBusy, ref __IsMemberCardBusy, value); }
-        }
-
-        private bool __IsSunPosExpBusy;
-
-        public bool IsSunPosExpBusy {
-            get { return __IsSunPosExpBusy; }
-            set { Set(() => IsSunPosExpBusy, ref __IsSunPosExpBusy, value); }
         }
 
         private bool __IsRemittanceBusy;
@@ -1868,13 +1838,6 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        public ObservableCollection<GetSunPosExpTranListResult> SunPosExpTranList {
-            get { return __sunPosExpTranList; }
-            private set {
-                Set(() => SunPosExpTranList, ref __sunPosExpTranList, value);
-            }
-        }
-
         public ObservableCollection<GetRemittanceTranListResult> RemittanceTranList {
             get { return __remittanceTranList; }
             private set {
@@ -1898,18 +1861,6 @@ namespace RollsMary.Agent.ViewModel {
                     _AgentCard_UcPagerVM.PropertyChanged += _AgentCard_UcPagerVM_PropertyChanged;
                 }
                 return _AgentCard_UcPagerVM;
-            }
-        }
-
-        private UcPagerViewModel _SunPosExp_UcPagerVM;
-
-        public UcPagerViewModel SunPosExp_UcPagerVM {
-            get {
-                if (_SunPosExp_UcPagerVM == null) {
-                    _SunPosExp_UcPagerVM = new UcPagerViewModel();
-                    _SunPosExp_UcPagerVM.PropertyChanged += _SunPosExp_UcPagerVM_PropertyChanged;
-                }
-                return _SunPosExp_UcPagerVM;
             }
         }
 
@@ -1944,28 +1895,6 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
                 return _UcMCardDateVM;
-            }
-        }
-
-        private RollsMary.Base.ViewModel.UserControls.UcDateViewModel _UcSunPosExpDateVM;
-
-        public RollsMary.Base.ViewModel.UserControls.UcDateViewModel UcSunPosExpDateVM {
-            get {
-                if (_UcSunPosExpDateVM == null) {
-                    _UcSunPosExpDateVM = new UcDateViewModel();
-                    _UcSunPosExpDateVM.IsShowDate = false;
-                    _UcSunPosExpDateVM.IsShowYear = false;
-                    _UcSunPosExpDateVM.IsShowYearMth = true;
-                    if (!String.IsNullOrWhiteSpace(LoginInfo.wPeriodCodeIn)) {
-                        var array = LoginInfo.wPeriodCodeIn.Split('_');
-                        if (array.Length > 1) {
-                            _UcSunPosExpDateVM.wYearMth = array[1];
-                        }
-                    } else {
-                        _UcSunPosExpDateVM.wYearMth = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATE_YEARMTH);
-                    }
-                }
-                return _UcSunPosExpDateVM;
             }
         }
 
@@ -2776,7 +2705,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         if (AgentSummaryData.wType != "AGENT") {
                             //IsShowPointsStatus = IsShowCreditStatus = IsShowCreditControl = IsShowLastestWinLoss = IsShowMemberCard = false;
-                            IsShowCreditStatus = IsShowCreditStatus_V2 = IsShowCreditControl = IsShowLastestWinLoss = IsShowMemberCard = IsShowSunPosExp = IsShowRemittance = false;
+                            IsShowCreditStatus = IsShowCreditStatus_V2 = IsShowCreditControl = IsShowLastestWinLoss = IsShowMemberCard = IsShowRemittance = false;
                             VisAgentAuth = Visibility.Collapsed;
                         }
 
@@ -2787,7 +2716,6 @@ namespace RollsMary.Agent.ViewModel {
                         if (__isSHR_InterfaceOn == true) {
                             VisAgentAuth = Visibility.Collapsed;
                             IsShowMemberCard = false;
-                            IsShowSunPosExp = false;
                             IsShowLastestWinLoss = false;
                         }
 
@@ -3188,38 +3116,6 @@ namespace RollsMary.Agent.ViewModel {
                 _AgentCard_UcPagerVM.RecordCount = AgentCardInfoDataList.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
             } finally {
                 IsMemberCardBusy = false;
-            }
-        }
-
-        private async void Load_SunPosExp() {
-            try {
-                IsSunPosExpBusy = true;
-                GetSunPosExpTranListRp _sunPosExpTranListRp = await __repository.GetSunPosExpTranList(new GetSunPosExpTranListRt() {
-                    pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
-                    pYear = UcSunPosExpDateVM.wYear,
-                    pMonth = UcSunPosExpDateVM.wMonth,
-                    bSort = SunPosExp_UcPagerVM.SortParam,
-                    bPageNum = SunPosExp_UcPagerVM.PageNum,
-                    bPageSize = SunPosExp_UcPagerVM.PageSize
-                });
-
-                if (_sunPosExpTranListRp != null) {
-                    if (_sunPosExpTranListRp.msg == "OK") {
-                        if (_sunPosExpTranListRp.wRecordCount > 0) {
-                            SunPosExpTranList = new ObservableCollection<GetSunPosExpTranListResult>(_sunPosExpTranListRp.wLst);
-                            SunPosExp_UcPagerVM.RecordCount = _sunPosExpTranListRp.wLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        } else {
-                            SunPosExp_UcPagerVM.RecordCount = 0;
-                            if (SunPosExpTranList != null)
-                                SunPosExpTranList.Clear();
-                        }
-                    } else {
-                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _sunPosExpTranListRp.msg);
-                    }
-                }
-                
-            } finally {
-                IsSunPosExpBusy = false;
             }
         }
 
@@ -4329,10 +4225,6 @@ namespace RollsMary.Agent.ViewModel {
             Load_AgentCard();
         }
 
-        private void OnSearchSunPosExpCommand() {
-            Load_SunPosExp();
-        }
-
         private void OnAddNewAgentRemarkHisCommand() {
             try {
                 if ((!string.IsNullOrEmpty(AgentSummaryData.wAgentCodeIn)) || AgentSummaryData.wAgentCodeIn != ".") {
@@ -4950,7 +4842,6 @@ namespace RollsMary.Agent.ViewModel {
                 case "SCMCUSTSTATUS":
                 case "CREDITSTATUS_V2":
                 case "REMITTANCE":
-                case "SUNPOSEXP":
                     __Authorized = Authorized;
 
                     Show_Detail(pFunctionCd);
@@ -5130,7 +5021,6 @@ namespace RollsMary.Agent.ViewModel {
             IsShowLastestWinLossDtl = false;
             IsShowPokerLastestWinLossDtl = false;
             IsShowMemberCardDtl = false;
-            IsShowSunPosExpDtl = false;
             IsShowRollingAmtDtl = false;
             IsShowAgentDocDtl = false;
             IsShowCreditStatus_V2Dtl = false;
@@ -5295,12 +5185,6 @@ namespace RollsMary.Agent.ViewModel {
 
         public bool IsShowMemberCard { get { return __IsShowMemberCard; } set { Set(() => IsShowMemberCard, ref __IsShowMemberCard, value); } }
         public bool IsShowMemberCardDtl { get { return __IsShowMemberCardDtl; } set { Set(() => IsShowMemberCardDtl, ref __IsShowMemberCardDtl, value); } }
-
-        private bool __IsShowSunPosExp = false;
-        private bool __IsShowSunPosExpDtl = false;
-
-        public bool IsShowSunPosExp { get { return __IsShowSunPosExp; } set { Set(() => IsShowSunPosExp, ref __IsShowSunPosExp, value); } }
-        public bool IsShowSunPosExpDtl { get { return __IsShowSunPosExpDtl; } set { Set(() => IsShowSunPosExpDtl, ref __IsShowSunPosExpDtl, value); } }
 
         private bool __IsShowRemittance = false;
         private bool __IsShowRemittanceDtl = false;
@@ -5495,7 +5379,6 @@ namespace RollsMary.Agent.ViewModel {
             IsShowLastestWinLoss = Check_RoleFunction("VIEW", "LASTESTWINLOSS");
             IsShowPokerLastestWinLoss = Check_RoleFunction("VIEW", "POKERLASTESTWINLOSS");
             IsShowMemberCard = Check_RoleFunction("VIEW", "MEMBERCARD");
-            IsShowSunPosExp = Check_RoleFunction("VIEW", "SUNPOSEXP");
             IsShowRollingAmt = Check_RoleFunction("VIEW", "ROLLINGAMT");
             IsShowAgentDoc = Check_RoleFunction("VIEW", "AGENTDOC");
             IsShowCreditStatus_V2 = Check_RoleFunction("VIEW", "CREDITSTATUS_V2");
@@ -5590,12 +5473,6 @@ namespace RollsMary.Agent.ViewModel {
                         _AgentCard_UcPagerVM.PageNum = 1;
                     }
                     IsShowMemberCardDtl = !IsShowMemberCardDtl;
-                    break;
-                case "SUNPOSEXP":
-                    if (!IsShowSunPosExpDtl) {
-                        SunPosExp_UcPagerVM.PageNum = 1;
-                    }
-                    IsShowSunPosExpDtl = !IsShowSunPosExpDtl;
                     break;
 
                 case "ROLLINGAMT":
@@ -5942,13 +5819,6 @@ namespace RollsMary.Agent.ViewModel {
             switch (_pPage) {
                 case "PopGetExpTranByAgentCage_Int":
                 case "PopGetExpTranByAgentCage_Ext":
-                    _GridView.Columns.Add(_Col_wCompCName);
-                    _GridView.Columns.Add(_Col_wCurCode);
-                    _GridView.Columns.Add(_Col_wAmount_Exp);
-                    _GridView.Columns.Add(_Col_wAmountHKD);
-                    break;
-                case "PopGetSunPosExpTranSummaryByAgentCage_Int":
-                case "PopGetSunPosExpTranSummaryByAgentCage_Ext":
                     _GridView.Columns.Add(_Col_wCompCName);
                     _GridView.Columns.Add(_Col_wCurCode);
                     _GridView.Columns.Add(_Col_wAmount_Exp);
@@ -8353,38 +8223,6 @@ namespace RollsMary.Agent.ViewModel {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp1.msg);
                     }
                     break;
-                case "PopGetSunPosExpTranSummaryByAgentCage_Int":
-                case "PopGetSunPosExpTranSummaryByAgentCage_Ext":
-                    GetSunPosExpTranSummaryByAgentCageRp _getSunPosExpTranSummaryByAgentCageRp =
-                        __repository.GetSunPosExpTranSummaryByAgentCage(new GetSunPosExpTranSummaryByAgentCageRt() {
-                            pAgentCodeIn = AgentCodeIn,
-                            pAgentCodeIn_Auth = ((GetSunPosExpTranListResult)_pRecord).wAgentCodeIn_Auth,
-                            pExpType = _pPage == "PopGetSunPosExpTranSummaryByAgentCage_Int" ? "I" : "E",
-                            pYearMth = UcSunPosExpDateVM.wYearMth,
-                            pLineGrp = LoginInfo.wLineGrp
-                        });
-
-                    if (_getSunPosExpTranSummaryByAgentCageRp.msg == "OK") {
-                        if (_getSunPosExpTranSummaryByAgentCageRp.wRecordCount > 0) {
-                            CreatePopup(typeof(View.Popup.PopupAgentSummaryListView), "",
-                            new PopupAgentSummaryListModel() {
-                                pView = _GridView,
-                                pDataSet = new List<object>(_getSunPosExpTranSummaryByAgentCageRp.wLst),
-                                pTitle = Lang.txtDetailInfo,
-                                pAgentCodeIn = AgentCodeIn,
-                                pPage = _pPage,
-                                pAgentCodeIn_Auth = ((GetSunPosExpTranListResult)_pRecord).wAgentCodeIn_Auth,
-                                pExpType = _pPage == "PopGetSunPosExpTranSummaryByAgentCage_Int" ? "I" : "E",
-                                pYearMth = UcSunPosExpDateVM.wYearMth
-                            },
-                            true, ActionType.INSERT);
-                        } else {
-                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                        }
-                    } else {
-                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _getSunPosExpTranSummaryByAgentCageRp.msg);
-                    }
-                    break;
 
                 case "PopBFDrink":
                     #region "PopBFDrink"
@@ -10176,7 +10014,6 @@ namespace RollsMary.Agent.ViewModel {
                     //__detailTitleLst.Add(ShowTypeLst.CreditStatus);
                     __detailTitleLst.Add(ShowTypeLst.CreditStatus_V2);
                     __detailTitleLst.Add(ShowTypeLst.MemberCard);
-                    __detailTitleLst.Add(ShowTypeLst.SunPosExp);
                     __detailTitleLst.Add(ShowTypeLst.RollingAmt);
                     break;
 
@@ -10191,7 +10028,6 @@ namespace RollsMary.Agent.ViewModel {
                     __detailTitleLst.Add(ShowTypeLst.CreditStatus_V2);
                     __detailTitleLst.Add(ShowTypeLst.LastestWinLoss);
                     __detailTitleLst.Add(ShowTypeLst.MemberCard);
-                    __detailTitleLst.Add(ShowTypeLst.SunPosExp);
                     __detailTitleLst.Add(ShowTypeLst.RollingAmt);
                     break;
 
@@ -10207,7 +10043,6 @@ namespace RollsMary.Agent.ViewModel {
                     __detailTitleLst.Add(ShowTypeLst.CreditControl);
                     __detailTitleLst.Add(ShowTypeLst.LastestWinLoss);
                     __detailTitleLst.Add(ShowTypeLst.MemberCard);
-                    __detailTitleLst.Add(ShowTypeLst.SunPosExp);
                     __detailTitleLst.Add(ShowTypeLst.RollingAmt);
                     __detailTitleLst.Add(ShowTypeLst.AgentDoc);
                     __detailTitleLst.Add(ShowTypeLst.Remittance);
@@ -10383,17 +10218,6 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        //SUNPOS消費
-        private void _SunPosExp_UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    Load_SunPosExp();
-                    break;
-            }
-        }
-
         //匯款概況
         private void _Remittance_UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
@@ -10516,11 +10340,6 @@ namespace RollsMary.Agent.ViewModel {
         /// 會員卡
         /// </summary>
         public static string MemberCard = "MEMBERCARD";
-
-        /// <summary>
-        /// SUNPOS消費
-        /// </summary>
-        public static string SunPosExp = "SUNPOSEXP";
 
         /// <summary>
         /// 轉碼概況

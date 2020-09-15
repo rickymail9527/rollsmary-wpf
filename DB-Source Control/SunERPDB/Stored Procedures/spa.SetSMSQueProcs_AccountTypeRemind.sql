@@ -154,13 +154,12 @@ BEGIN
 			),cteAllRollTran AS(
 			   SELECT CASE WHEN ert.wShowType = 'BE' AND ttapb.AdmissionID IS NOT NULL THEN 'BEX' ELSE ert.wShowType END AS wShowType, ert.wTranNo, ert.wProgramCentreRID
 			   FROM RollsMary.dbo.eRollTran AS ert WITH (NOLOCK)
-			   LEFT JOIN #sTelebetTranAPlayBEX ttapb ON ert.wTelbSessionID = ttapb.AdmissionID
+			   LEFT JOIN #sTelebetTranAPlayBEX ttapb ON wTelbSessionID = ttapb.AdmissionID
 
 			   UNION ALL
 
 			   SELECT CASE WHEN vrt.wShowType = 'BE' AND ttapb.AdmissionID IS NOT NULL THEN 'BEX' ELSE vrt.wShowType END AS wShowType, vrt.wTranNo, vrt.wProgramCentreRID
 			   FROM RollsMary.arch.vwRollTran AS vrt WITH (NOLOCK)
-			   LEFT JOIN #sTelebetTranAPlayBEX ttapb ON vrt.wTelbSessionID = ttapb.AdmissionID
 			),cteRolling AS(
 				SELECT sal.AgentCodeIn,
 					   cartd.wCageCodeIn AS CageCodeIn,
@@ -302,10 +301,10 @@ BEGIN
 		END
 		SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 
-	 --  IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
-		--	-- transaction created within this sp
-		--       ROLLBACK;
-		--END
+	   IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
+			-- transaction created within this sp
+		       ROLLBACK;
+		END
 		
 		-- Write Log
   		EXEC spa.WriteErrorLog 10, 10, 'DB', 'ERROR', @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;

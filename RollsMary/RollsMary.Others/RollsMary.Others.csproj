@@ -331,9 +331,6 @@
     <None Include="Service References\OthersService\OthersService14.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\OthersService\OthersService141.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\OthersService\OthersService2.xsd">
       <SubType>Designer</SubType>
     </None>

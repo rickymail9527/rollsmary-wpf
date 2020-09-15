@@ -1995,25 +1995,5 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
-
-        public List<GetMemAgentFollowMovementDtl_ImportResult> GetMemAgentFollowMovementDtl_Import(GetMemAgentFollowMovementDtl_ImportRt pRt, ref int? pErrCode, ref string pMsg) {
-            List<GetMemAgentFollowMovementDtl_ImportResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<Share.Models.MemAgentFollowImportModel>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-
-                    _rtnLst = _dc.GetMemAgentFollowMovementDtl_Import(pXML, pRt.pUsrRid, pRt.pLineGrp, ref pErrCode, ref pMsg).ToList();
-                }
-                pMsg = "OK";
-                return _rtnLst;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetMemAgentFollowMovementDtl_Import", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
     }
 }

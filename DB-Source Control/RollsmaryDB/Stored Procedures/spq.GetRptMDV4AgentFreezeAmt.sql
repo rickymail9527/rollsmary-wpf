@@ -222,14 +222,14 @@ BEGIN
 	
 	    SELECT 
 		sr.wAgentCodeIn,
-		ISNULL(sr.wFreezedAmtHKD,0) AS wFreezedAmtHKD,
-		ISNULL(sr.wFreezedAmtHKDUPlvl,0) AS wFreezedAmtHKDUPlvl,
-		ISNULL(sr.wFreezedAmtHKDSelf,0) AS wFreezedAmtHKDSelf,
-		ISNULL(sr.wFreezedAmtHKDDownlvl,0) AS wFreezedAmtHKDDownlvl,
+		sr.wFreezedAmtHKD ,
+		sr.wFreezedAmtHKDUPlvl ,
+		sr.wFreezedAmtHKDSelf,
+		sr.wFreezedAmtHKDDownlvl,
 		ISNULL(sr.wDayPassedUPlvl,0) AS wDayPassedUPlvl,
 		ISNULL(sr.wDayPassedSelf,0) AS wDayPassedSelf,
 		ISNULL(sr.wDayPassedDownlvl,0) AS wDayPassedDownlvl,
-		ISNULL(ur.wURemark,'') AS wURemark,
+		ur.wURemark,
 		ur.wURemark_CreateDate
         FROM #sRtn AS sr
 		LEFT JOIN #URemark ur ON sr.wAgentCodeIn = ur.wAgentCodeIn

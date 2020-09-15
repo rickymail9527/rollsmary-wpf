@@ -113,10 +113,7 @@ BEGIN
 			BEGIN
 				IF (SELECT RecordState FROM #sDataSet_SetRelationDtl WHERE RowNum = @sLoopStart) = 'I' BEGIN
 
-					SELECT @sRowID = r.RowID FROM #sDataSet_SetRelationDtl r WHERE RowNum = @sLoopStart
-					IF @sRowID = 0 BEGIN
-						EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
-					END
+					EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
 
 					INSERT INTO dbo.RelationDtl
 					(

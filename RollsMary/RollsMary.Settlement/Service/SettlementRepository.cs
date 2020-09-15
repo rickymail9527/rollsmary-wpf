@@ -100,33 +100,11 @@ namespace RollsMary.Settlement.Service {
             return _rtnList;
         }
 
-        public async Task<GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp> GetSpecificCommissionApplicationAgentAndAgentFollowDetail(GetSpecificCommissionApplicationAgentAndAgentFollowDetailRt pRt) {
-            using (var _client = CreateClient()) {
-                try {
-                    return await _client.GetSpecificCommissionApplicationAgentAndAgentFollowDetailAsync(pRt);
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
-            }
-        }
-
         public async Task<GetAgentByCodeRp> GetAgentByCode(GetAgentByCodeRt pRt) {
             GetAgentByCodeRp _rtnList = new GetAgentByCodeRp();
             using (var _client = CreateClient()) {
                 try {
                     _rtnList = await _client.GetAgentByCodeAsync(pRt);
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
-            }
-            return _rtnList;
-        }
-
-        public async Task<GetAgentByCodeWithStatusRp> GetAgentByCodeWithStatus(GetAgentByCodeWithStatusRt pRt) {
-            GetAgentByCodeWithStatusRp _rtnList = new GetAgentByCodeWithStatusRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtnList = await _client.GetAgentByCodeWithStatusAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

@@ -83,43 +83,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp GetSpecificCommissionApplicationAgentAndAgentFollowDetail(GetSpecificCommissionApplicationAgentAndAgentFollowDetailRt pRt) {
-            GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp _rp = new GetSpecificCommissionApplicationAgentAndAgentFollowDetailRp();
-
-            string _msg = String.Empty;
-            try {
-                SettlementInfo _info = new SettlementInfo();
-                _rp.wLst = _info.GetSpecificCommissionApplicationAgentAndAgentFollowDetail(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
         public GetAgentByCodeRp GetAgentByCode(GetAgentByCodeRt pRt) {
             GetAgentByCodeRp _rp = new GetAgentByCodeRp();
             string _msg = String.Empty;
             try {
                 SettlementInfo _info = new SettlementInfo();
                 _rp.wLst = _info.GetAgentByCode(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
-        public GetAgentByCodeWithStatusRp GetAgentByCodeWithStatus(GetAgentByCodeWithStatusRt pRt) {
-            GetAgentByCodeWithStatusRp _rp = new GetAgentByCodeWithStatusRp();
-            string _msg = String.Empty;
-            try {
-                SettlementInfo _info = new SettlementInfo();
-                _rp.wLst = _info.GetAgentByCodeWithStatus(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
@@ -1858,12 +1827,11 @@ namespace RollsMary.Wcf.Services {
         }
 
         public ResponseModels.OnlyMsgRp SetSettleItemSet_Special(SetSettleItemSet_SpecialRt pRt) {
-            int? _ErrCode = 0;
             string _msg = String.Empty;
             var _rtn = new ResponseModels.OnlyMsgRp();
             try {
                 SettlementInfo _info = new SettlementInfo();
-                _info.SetSettleItemSet_Special(pRt, ref _ErrCode, ref _msg);
+                _info.SetSettleItemSet_Special(pRt, ref _msg);
                 _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");

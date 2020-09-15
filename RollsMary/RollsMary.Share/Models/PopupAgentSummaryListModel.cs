@@ -14,8 +14,6 @@ namespace RollsMary.Share.Models {
 
         public string pAgentCodeIn { get; set; }
 
-        public string pAgentCodeIn_Auth { get; set; }
-
         public string pYear { get; set; }
 
         public string pMonth { get; set; }

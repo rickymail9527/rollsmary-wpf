@@ -1,5 +1,4 @@
-﻿using CefSharp;
-using GalaSoft.MvvmLight.Messaging;
+﻿using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Base.Service;
@@ -58,7 +57,6 @@ namespace RollsMary.Base.ViewModel {
 
         //Constructor
         public ViewModelBase() {
-            CefSharpSettings.ShutdownOnExit = false;
             Set_ViewModel();
         }
 

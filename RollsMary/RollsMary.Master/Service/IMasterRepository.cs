@@ -172,7 +172,5 @@ namespace RollsMary.Master.Service {
         Task<GetLookUpItemByRowIDRp> GetLookUpItemByRowID(long RowID);
 
         Task<String> SetLookUpItem(List<GetLookUpItemByRowIDResult> pLookUpItemData, ActionType pActionType);
-
-        SetSunpplActionCodeFailLogRp SetSunpplActionCodeFailLog(SetSunpplActionCodeFailLogRt pRt);
     }
 }

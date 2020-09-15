@@ -7,13 +7,11 @@ CREATE PROCEDURE [spq].[GetTeamList_Marketing]
 /*
 		版面: 市場部->新代理跟進編輯
 		Remark:
-		[spq].[GetTeamList_Marketing] '','','MEMBER','','A'
-
-		--2020-08-07 OP#39500, fix 查詢有 bug
+		[spq].[GetTeamList_Marketing] '','','','','A'
 */	
 
 	 @pTeamName NVARCHAR(30),
-	 @pDeptRID BIGINT = 0,
+	 @pDeptRID BIGINT,
 	 @pDeptCode VARCHAR(20),
 	 @pLineGrp NVARCHAR(10),
 	 @pStatus VARCHAR(1) = 'A'
@@ -45,9 +43,7 @@ AS
      --   SELECT  *
      --   FROM    @RtnResult;
      --   RETURN;
-	 IF ISNULL(@pDeptRID,0) = 0 AND ISNULL(@pDeptCode,'') <> '' BEGIN
-		SELECT TOP 1 @pDeptRID = RowID FROM dbo.mDepartment AS md WHERE md.wCode = @pDeptCode   --2020-08-07 fix bug
-	 END
+
 
     -- Insert statements for procedure here
 	;WITH cteAllTeamMembers AS (

@@ -9,317 +9,226 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace RollsMary.Data.DataContext.SUNERP.MasterContext
-{
-	using System.Data.Linq;
-	using System.Data.Linq.Mapping;
-	using System.Data;
-	using System.Collections.Generic;
-	using System.Reflection;
-	using System.Linq;
-	using System.Linq.Expressions;
-	using System.ComponentModel;
-	using System;
-	
-	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP")]
-	public partial class MasterDataContext : System.Data.Linq.DataContext
-	{
-		
-		private static System.Data.Linq.Mapping.MappingSource mappingSource = new AttributeMappingSource();
-		
-    #region Extensibility Method Definitions
-    partial void OnCreated();
-    #endregion
-		
-		public MasterDataContext(string connection) : 
-				base(connection, mappingSource)
-		{
-			OnCreated();
-		}
-		
-		public MasterDataContext(System.Data.IDbConnection connection) : 
-				base(connection, mappingSource)
-		{
-			OnCreated();
-		}
-		
-		public MasterDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
-				base(connection, mappingSource)
-		{
-			OnCreated();
-		}
-		
-		public MasterDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
-				base(connection, mappingSource)
-		{
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollingCentreSpecialSetList")]
-		public ISingleResult<GetRollingCentreSpecialSetListResult> GetRollingCentreSpecialSetList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pRecStatus)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pRecStatus);
-			return ((ISingleResult<GetRollingCentreSpecialSetListResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessRollingCentreSpecialSet")]
-		public ISingleResult<SetProcessRollingCentreSpecialSetResult> SetProcessRollingCentreSpecialSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pTestMode, pNonceToken, pReturnResultSet, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
-			pErrMsg = ((string)(result.GetParameterValue(6)));
-			return ((ISingleResult<SetProcessRollingCentreSpecialSetResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetSunpplActionCodeFailLog")]
-		public ISingleResult<SetSunpplActionCodeFailLogResult> SetSunpplActionCodeFailLog([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsReturnRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pMainCompNo, pIsReturnRID, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
-			pErrMsg = ((string)(result.GetParameterValue(5)));
-			return ((ISingleResult<SetSunpplActionCodeFailLogResult>)(result.ReturnValue));
-		}
-	}
-	
-	public partial class GetRollingCentreSpecialSetListResult
-	{
-		
-		private long _RowID;
-		
-		private System.DateTime _CrtTimestamp;
-		
-		private string _AgentCodeIn;
-		
-		private string _IncludeType;
-		
-		private char _RecStatus;
-		
-		private long _UpdBy;
-		
-		private System.DateTime _UpdDT;
-		
-		private string _AgentCode_Display;
-		
-		private string _AgentCName;
-		
-		private string _UpdByCName;
-		
-		public GetRollingCentreSpecialSetListResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2 NOT NULL")]
-		public System.DateTime CrtTimestamp
-		{
-			get
-			{
-				return this._CrtTimestamp;
-			}
-			set
-			{
-				if ((this._CrtTimestamp != value))
-				{
-					this._CrtTimestamp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IncludeType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string IncludeType
-		{
-			get
-			{
-				return this._IncludeType;
-			}
-			set
-			{
-				if ((this._IncludeType != value))
-				{
-					this._IncludeType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
-		public char RecStatus
-		{
-			get
-			{
-				return this._RecStatus;
-			}
-			set
-			{
-				if ((this._RecStatus != value))
-				{
-					this._RecStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
-		public long UpdBy
-		{
-			get
-			{
-				return this._UpdBy;
-			}
-			set
-			{
-				if ((this._UpdBy != value))
-				{
-					this._UpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDT", DbType="DateTime2 NOT NULL")]
-		public System.DateTime UpdDT
-		{
-			get
-			{
-				return this._UpdDT;
-			}
-			set
-			{
-				if ((this._UpdDT != value))
-				{
-					this._UpdDT = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
-		public string AgentCode_Display
-		{
-			get
-			{
-				return this._AgentCode_Display;
-			}
-			set
-			{
-				if ((this._AgentCode_Display != value))
-				{
-					this._AgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
-		public string AgentCName
-		{
-			get
-			{
-				return this._AgentCName;
-			}
-			set
-			{
-				if ((this._AgentCName != value))
-				{
-					this._AgentCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByCName", DbType="NVarChar(30)")]
-		public string UpdByCName
-		{
-			get
-			{
-				return this._UpdByCName;
-			}
-			set
-			{
-				if ((this._UpdByCName != value))
-				{
-					this._UpdByCName = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SetProcessRollingCentreSpecialSetResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SetProcessRollingCentreSpecialSetResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SetSunpplActionCodeFailLogResult
-	{
-		
-		private System.Nullable<long> _Column1;
-		
-		public SetSunpplActionCodeFailLogResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Name="", Storage="_Column1", DbType="BigInt")]
-		public System.Nullable<long> Column1
-		{
-			get
-			{
-				return this._Column1;
-			}
-			set
-			{
-				if ((this._Column1 != value))
-				{
-					this._Column1 = value;
-				}
-			}
-		}
-	}
+namespace RollsMary.Data.DataContext.SUNERP.MasterContext {
+    using System.Data.Linq;
+    using System.Data.Linq.Mapping;
+    using System.Reflection;
+
+
+    [global::System.Data.Linq.Mapping.DatabaseAttribute(Name = "SUNERP")]
+    public partial class MasterDataContext : System.Data.Linq.DataContext {
+
+        private static System.Data.Linq.Mapping.MappingSource mappingSource = new AttributeMappingSource();
+
+        #region Extensibility Method Definitions
+        partial void OnCreated();
+        #endregion
+
+        public MasterDataContext() : base(global::RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString, mappingSource) {
+            {
+                OnCreated();
+            }
+        }
+
+        public MasterDataContext(string connection) :
+                base(connection, mappingSource) {
+            OnCreated();
+        }
+
+        public MasterDataContext(System.Data.IDbConnection connection) :
+                base(connection, mappingSource) {
+            OnCreated();
+        }
+
+        public MasterDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) :
+                base(connection, mappingSource) {
+            OnCreated();
+        }
+
+        public MasterDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) :
+                base(connection, mappingSource) {
+            OnCreated();
+        }
+
+        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "spq.GetRollingCentreSpecialSetList")]
+        public ISingleResult<GetRollingCentreSpecialSetListResult> GetRollingCentreSpecialSetList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Char(1)")] System.Nullable<char> pRecStatus) {
+            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pRecStatus);
+            return ((ISingleResult<GetRollingCentreSpecialSetListResult>)(result.ReturnValue));
+        }
+
+        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "spa.SetProcessRollingCentreSpecialSet")]
+        public ISingleResult<SetProcessRollingCentreSpecialSetResult> SetProcessRollingCentreSpecialSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] ref string pErrMsg) {
+            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pTestMode, pNonceToken, pReturnResultSet, pErrCode, pErrMsg);
+            pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+            pErrMsg = ((string)(result.GetParameterValue(6)));
+            return ((ISingleResult<SetProcessRollingCentreSpecialSetResult>)(result.ReturnValue));
+        }
+    }
+
+    public partial class GetRollingCentreSpecialSetListResult {
+
+        private long _RowID;
+
+        private System.DateTime _CrtTimestamp;
+
+        private string _AgentCodeIn;
+
+        private string _IncludeType;
+
+        private char _RecStatus;
+
+        private long _UpdBy;
+
+        private System.DateTime _UpdDT;
+
+        private string _AgentCode_Display;
+
+        private string _AgentCName;
+
+        private string _UpdByCName;
+
+        public GetRollingCentreSpecialSetListResult() {
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_RowID", DbType = "BigInt NOT NULL")]
+        public long RowID {
+            get {
+                return this._RowID;
+            }
+            set {
+                if ((this._RowID != value)) {
+                    this._RowID = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_CrtTimestamp", DbType = "DateTime2 NOT NULL")]
+        public System.DateTime CrtTimestamp {
+            get {
+                return this._CrtTimestamp;
+            }
+            set {
+                if ((this._CrtTimestamp != value)) {
+                    this._CrtTimestamp = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_AgentCodeIn", DbType = "VarChar(14) NOT NULL", CanBeNull = false)]
+        public string AgentCodeIn {
+            get {
+                return this._AgentCodeIn;
+            }
+            set {
+                if ((this._AgentCodeIn != value)) {
+                    this._AgentCodeIn = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_IncludeType", DbType = "VarChar(20) NOT NULL", CanBeNull = false)]
+        public string IncludeType {
+            get {
+                return this._IncludeType;
+            }
+            set {
+                if ((this._IncludeType != value)) {
+                    this._IncludeType = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_RecStatus", DbType = "Char(1) NOT NULL")]
+        public char RecStatus {
+            get {
+                return this._RecStatus;
+            }
+            set {
+                if ((this._RecStatus != value)) {
+                    this._RecStatus = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_UpdBy", DbType = "BigInt NOT NULL")]
+        public long UpdBy {
+            get {
+                return this._UpdBy;
+            }
+            set {
+                if ((this._UpdBy != value)) {
+                    this._UpdBy = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_UpdDT", DbType = "DateTime2 NOT NULL")]
+        public System.DateTime UpdDT {
+            get {
+                return this._UpdDT;
+            }
+            set {
+                if ((this._UpdDT != value)) {
+                    this._UpdDT = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_AgentCode_Display", DbType = "NVarChar(30)")]
+        public string AgentCode_Display {
+            get {
+                return this._AgentCode_Display;
+            }
+            set {
+                if ((this._AgentCode_Display != value)) {
+                    this._AgentCode_Display = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_AgentCName", DbType = "NVarChar(50)")]
+        public string AgentCName {
+            get {
+                return this._AgentCName;
+            }
+            set {
+                if ((this._AgentCName != value)) {
+                    this._AgentCName = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_UpdByCName", DbType = "NVarChar(30)")]
+        public string UpdByCName {
+            get {
+                return this._UpdByCName;
+            }
+            set {
+                if ((this._UpdByCName != value)) {
+                    this._UpdByCName = value;
+                }
+            }
+        }
+    }
+
+    public partial class SetProcessRollingCentreSpecialSetResult {
+
+        private System.Nullable<long> _RowID;
+
+        public SetProcessRollingCentreSpecialSetResult() {
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_RowID", DbType = "BigInt")]
+        public System.Nullable<long> RowID {
+            get {
+                return this._RowID;
+            }
+            set {
+                if ((this._RowID != value)) {
+                    this._RowID = value;
+                }
+            }
+        }
+    }
 }
 #pragma warning restore 1591

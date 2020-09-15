@@ -240,7 +240,6 @@ namespace RollsMary.Share.Models {
 
         public string agent_codein { get; set; }
         public string btm_card_no { get; set; }
-        public string location { get; set; }
         public string currency { get; set; }
         public Decimal amount { get; set; }
         public string tx_type { get; set; }
