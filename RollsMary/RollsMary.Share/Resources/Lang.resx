@@ -34399,7 +34399,10 @@
   <data name="txtIVR_PARTIAL" xml:space="preserve">
     <value>APP/IPAD三寶</value>
   </data>
-  <data name="txtCLICK_TO_DIAL" xml:space="preserve">
+	<data name="txtCLICK_TO_DIAL" xml:space="preserve">
     <value>電話</value>
+  </data>
+  <data name="txtIsBTMRestaurant" xml:space="preserve">
+    <value>餐廳是可BTM，請檢查</value>
   </data>
 </root>
