@@ -34654,4 +34654,10 @@
   <data name="action_UNLOCK_type" xml:space="preserve">
     <value>解鎖</value>
   </data>
+	<data name="txtCientCName" xml:space="preserve">
+    <value>客戶(中)</value>
+  </data>
+	<data name="txtCientEName" xml:space="preserve">
+    <value>客戶(英)</value>
+  </data>
 </root>
