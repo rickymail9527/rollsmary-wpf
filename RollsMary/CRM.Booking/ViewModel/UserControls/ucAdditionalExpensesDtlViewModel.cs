@@ -475,8 +475,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                         RestaurantOption = this.RestaurantSettingsLst.FirstOrDefault(item => item.Key == value.ToString());
                         IsBTM = value != -1 ? this.RestaurantFullLst.FirstOrDefault(item => item.RowID == value).wIsBtm : 'N';
                         if (IsBTM == 'Y') {
-                            ShowMessage(DialogType.Information, Lang.txtIsBTMRestaurant);
-                            //ShowDialogMessage(Lang.txtIsBTMRestaurant, DialogType.Information);
+                            ShowMessage(DialogType.PopupInfo, Lang.txtIsBTMRestaurant, 6, false, Lang.global_msgInformationHeader);
                         }
                     } else if (!IsExpenseTypeRestaurant)
                         SpaOption = SpaAllLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).FirstOrDefault(obj => obj.Key == value.ToString());
