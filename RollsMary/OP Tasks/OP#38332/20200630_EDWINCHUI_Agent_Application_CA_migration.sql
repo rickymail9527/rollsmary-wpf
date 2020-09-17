@@ -48,6 +48,7 @@ BEGIN TRAN
 	FROM [SUNERP].[dbo].[CreditApplication] ca 
 	WHERE 
 		NOT EXISTS(SELECT 1 FROM dbo.AgentApplication WHERE AppRID = ca.RowID AND RecType = 'CREDIT_APP')
+
 	DECLARE @sRowID BIGINT,
 			@sAppRID BIGINT,
 			@sRefNo VARCHAR(30),
@@ -73,6 +74,7 @@ BEGIN TRAN
 			@sLoopStart INT = 1
 	SELECT * FROM @sCASnapshot ORDER BY RowID
 	SELECT @sTotalPendingUpdatedRecords = COUNT(1) FROM @sCASnapshot
+
 	DECLARE  @sThisTableName	VARCHAR(50) = 'AgentApplication'
 	WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
 	BEGIN
@@ -154,4 +156,70 @@ BEGIN TRAN
 		SET @sLoopStart = @sLoopStart + 1
 	END
 	SELECT * FROM dbo.AgentApplication WHERE RecType = 'CREDIT_APP' AND EXISTS (SELECT 1 FROM @sCASnapshot WHERE RowID = AppRID) ORDER BY AppRID
+	
+	DECLARE @sCADtlSnapshot TABLE(
+		RowNum INT,
+		RefRID BIGINT,
+		SubRecType VARCHAR(30)
+	)
+	DECLARE @sSubRecType VARCHAR(30)
+	INSERT INTO @sCADtlSnapshot
+	SELECT
+		RowNum = ROW_NUMBER() OVER ( ORDER BY ca.RowID ),
+		ca.RowID,
+		aga.SubRecType
+	FROM [SUNERP].[dbo].[CreditApplication] ca 
+	INNER JOIN
+		[SUNERP].[dbo].[AgentApplication] aga
+	ON
+		ca.RowID = aga.AppRID
+	WHERE 
+		aga.RecType = 'CREDIT_APP'
+	AND
+		NOT EXISTS(SELECT 1 FROM dbo.CreditApplicationDtl WHERE RefRID = ca.RowID)
+	SELECT * FROM @sCADtlSnapshot
+	SELECT dtl.* FROM dbo.CreditApplicationDtl dtl INNER JOIN @sCADtlSnapshot tmp ON dtl.RefRID = tmp.RefRID
+
+	SET @sLoopStart = 1
+	SELECT @sTotalPendingUpdatedRecords = COUNT(1) FROM @sCADtlSnapshot
+	DECLARE  @sThisDtlTableName	VARCHAR(50) = 'CreditApplicationDtl'
+	WHILE (@sLoopStart <= @sTotalPendingUpdatedRecords)
+	BEGIN
+			SELECT
+				@sAppRID = RefRID,
+				@sSubRecType = SubRecType
+			FROM
+				@sCADtlSnapshot 
+			WHERE 
+				RowNum = @sLoopStart
+		EXEC spa.GetRowID @sMainCompNo, @sThisDtlTableName, @sRowID OUTPUT;
+
+		INSERT INTO
+		dbo.CreditApplicationDtl
+		(
+		    RowID,
+		    RefRID,
+		    MainType,
+		    SubType,
+		    RecStatus,
+		    CrtTimestamp,
+		    CreatedBy,
+		    UpdDt,
+		    UpdBy
+		)
+		VALUES
+		(   @sRowID,             -- RowID - bigint
+		    @sAppRID,             -- RefRID - bigint
+		    'INCREASE',            -- MainType - varchar(30)
+		    CASE @sSubRecType WHEN 'CREDIT_LONG_APP' THEN 'CIOU' ELSE '' END,            -- SubType - varchar(30)
+		    'A',            -- RecStatus - char(1)
+		    @sCrtTimestamp, -- CrtTimestamp - datetime2(7)
+		    @sCreatedBy,             -- CreatedBy - bigint
+		    @sUpdDt, -- UpdDt - datetime2(7)
+		    @sUpdBy              -- UpdBy - bigint
+		)
+		
+		SET @sLoopStart = @sLoopStart + 1
+	END
+	SELECT dtl.* FROM dbo.CreditApplicationDtl dtl INNER JOIN @sCADtlSnapshot tmp ON dtl.RefRID = tmp.RefRID
 ROLLBACK TRAN

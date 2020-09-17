@@ -478,15 +478,6 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 			return ((ISingleResult<GetAgentPointExp_V2Result>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNPOS_SetExpTran")]
-		public ISingleResult<SUNPOS_SetExpTranResult> SUNPOS_SetExpTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRequestAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pExpType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pExpLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(16)")] string pCardNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode_In, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg_In)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pRequestAgentCodeIn, pExpType, pCurrCode, pAmount, pRemark, pExpLocation, pCardNo, pErrCode_In, pErrMsg_In);
-			pErrCode_In = ((System.Nullable<int>)(result.GetParameterValue(8)));
-			pErrMsg_In = ((string)(result.GetParameterValue(9)));
-			return ((ISingleResult<SUNPOS_SetExpTranResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNPOS_GetCheckExpense")]
 		public ISingleResult<SUNPOS_GetCheckExpenseResult> SUNPOS_GetCheckExpense([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestID)
 		{
@@ -499,6 +490,15 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID);
 			return ((ISingleResult<BTM_GetCheckExpenseResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNPOS_SetExpTran")]
+		public ISingleResult<SUNPOS_SetExpTranResult> SUNPOS_SetExpTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRequestAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pExpType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pExpLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(16)")] string pCardNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn_Auth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode_In, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg_In)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pRequestAgentCodeIn, pExpType, pCurrCode, pAmount, pRemark, pExpLocation, pCardNo, pAgentCodeIn_Auth, pLocation, pErrCode_In, pErrMsg_In);
+			pErrCode_In = ((System.Nullable<int>)(result.GetParameterValue(10)));
+			pErrMsg_In = ((string)(result.GetParameterValue(11)));
+			return ((ISingleResult<SUNPOS_SetExpTranResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -13514,32 +13514,6 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 		}
 	}
 	
-	public partial class SUNPOS_SetExpTranResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SUNPOS_SetExpTranResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SUNPOS_GetCheckExpenseResult
 	{
 		
@@ -13623,6 +13597,32 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 				if ((this._wQueryStr != value))
 				{
 					this._wQueryStr = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNPOS_SetExpTranResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SUNPOS_SetExpTranResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

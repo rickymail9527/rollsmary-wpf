@@ -17,9 +17,5 @@ namespace RollsMary.Share.Global.Constants {
             CREDIT_APP_TEMP_MAIN_TYPE.INCREASE,
             CREDIT_APP_TEMP_MAIN_TYPE.REDUCE
         };
-
-        public readonly static List<CreditApplicationStatus> VALID_STATUS_LIST = new List<CreditApplicationStatus>() {
-            CreditApplicationStatus.REVIEWING, CreditApplicationStatus.PENDING, CreditApplicationStatus.APPROVED, CreditApplicationStatus.REJECTED, CreditApplicationStatus.CANCELLED, CreditApplicationStatus.CAGECOMPLETE, CreditApplicationStatus.CAGECANCEL
-        };
     }
 }

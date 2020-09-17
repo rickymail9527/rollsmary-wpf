@@ -12,6 +12,7 @@
     <Grid>
         <Grid.Resources>
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <converter:MultiBooleanConverter x:Key="MultiBooleanConverter" />
         </Grid.Resources>
         <StackPanel>
             <TabControl>
@@ -60,35 +61,50 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_ACCOUNT}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding SMS_GRP_ACCOUNT, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                            <CheckBox
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding SMS_GRP_ACCOUNT, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}"
+                                                IsEnabled="{Binding Path=DataContext.IsEnabledCageUpdate, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_IOU}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding SMS_GRP_IOU, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                            <CheckBox
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding SMS_GRP_IOU, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}"
+                                                IsEnabled="{Binding Path=DataContext.IsEnabledCageUpdate, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_ROLLING}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding SMS_GRP_ROLLING, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                            <CheckBox
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding SMS_GRP_ROLLING, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}"
+                                                IsEnabled="{Binding Path=DataContext.IsEnabledCageUpdate, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_COMMISSION}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding SMS_GRP_COMMISSION, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                            <CheckBox
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding SMS_GRP_COMMISSION, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}"
+                                                IsEnabled="{Binding Path=DataContext.IsEnabledCageUpdate, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_STORE}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding SMS_GRP_STORE, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                            <CheckBox
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding SMS_GRP_STORE, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}"
+                                                IsEnabled="{Binding Path=DataContext.IsEnabledCageUpdate, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -116,14 +132,20 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_PROMO}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding SMS_GRP_PROMO, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                            <CheckBox
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding SMS_GRP_PROMO, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}"
+                                                IsEnabled="{Binding Path=DataContext.IsEnabledCageUpdate, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_OTHER}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding SMS_GRP_OTHER, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                            <CheckBox
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding SMS_GRP_OTHER, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}"
+                                                IsEnabled="{Binding Path=DataContext.IsEnabledCageUpdate, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -142,7 +164,7 @@
                                 <GridViewColumn Width="60" Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" IsEnabled="{Binding wIsEnable, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -161,7 +183,20 @@
                                 <GridViewColumn Width="60" Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" IsEnabled="{Binding wIsEnableAgentUpd, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}">
+                                                <CheckBox.IsEnabled>
+                                                    <MultiBinding Converter="{StaticResource MultiBooleanConverter}" ConverterParameter="AND">
+                                                        <Binding
+                                                            Converter="{Comparison}"
+                                                            ConverterParameter="A"
+                                                            Path="wIsEnableAgentUpd" />
+                                                        <Binding
+                                                            Converter="{Comparison}"
+                                                            ConverterParameter="A"
+                                                            Path="wIsEnable" />
+                                                    </MultiBinding>
+                                                </CheckBox.IsEnabled>
+                                            </CheckBox>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -201,7 +236,7 @@
                                     <GridViewColumn.HeaderTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <CheckBox Name="chkCheckedAll">
+                                                <CheckBox Name="chkCheckedAll" IsEnabled="False">
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="Checked">
                                                             <i:InvokeCommandAction Command="{Binding DataContext.CheckAllCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
@@ -217,7 +252,7 @@
                                     </GridViewColumn.HeaderTemplate>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" IsEnabled="{Binding wIsEnable, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -240,7 +275,7 @@
                                     <GridViewColumn.HeaderTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <CheckBox>
+                                                <CheckBox IsEnabled="False">
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="Checked">
                                                             <i:InvokeCommandAction Command="{Binding DataContext.CheckAllCommand2, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
@@ -256,7 +291,7 @@
                                     </GridViewColumn.HeaderTemplate>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" IsEnabled="{Binding wIsEnable, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>

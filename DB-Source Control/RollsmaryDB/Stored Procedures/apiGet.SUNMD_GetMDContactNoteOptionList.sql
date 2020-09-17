@@ -45,7 +45,8 @@ BEGIN
 	(cast(4 AS bigint),'MD_IDENTITY', 'AUTH', N'授權人'),
 	(cast(5 AS bigint),'MD_IDENTITY', 'AGENT', N'戶主'),
 	(cast(6 AS bigint),'MD_IDENTITY', 'BOSS', N'幕後老闆'),
-	(cast(7 AS bigint),'MD_IDENTITY', 'MDBOSS', N'幕佬-MD提供')
+	(cast(7 AS bigint),'MD_IDENTITY', 'MDBOSS', N'幕佬-MD提供'),
+	(cast(8 AS bigint),'MD_IDENTITY', 'CLIENT', N'客人')
 
 	SELECT * FROM #tmpMDOptionLst tml
 

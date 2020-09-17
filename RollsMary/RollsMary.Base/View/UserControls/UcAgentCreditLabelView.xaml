@@ -18,7 +18,7 @@
                     <ControlTemplate TargetType="{x:Type b:ListBoxEx}">
                         <Border Name="Border" BorderThickness="0">
                             <ScrollViewer Margin="0" Focusable="false">
-                                <WrapPanel Width="600"  IsItemsHost="True"/>
+                                <WrapPanel Width="600" IsItemsHost="True" />
                             </ScrollViewer>
                         </Border>
                     </ControlTemplate>

@@ -183,6 +183,12 @@ AS
 					UpdBy ,
 					UpdDt
 				FROM @vDataSet_SetCustomer;
+
+				EXEC spa.SetCreatePersonRelation @pRefTable = 'Customer',              -- varchar(20)
+	                                        @pRefRid = @sCustomerID,                 -- bigint
+	                                        @pMainCompNo = @pMainCompNo,             -- int
+	                                        @pErrCode = @pErrCode OUTPUT, -- int
+	                                        @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
             END;
             ELSE
                 IF @pActionType = 'U'

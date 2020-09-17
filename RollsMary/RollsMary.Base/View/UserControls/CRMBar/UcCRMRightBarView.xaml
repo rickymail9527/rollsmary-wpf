@@ -12,10 +12,10 @@
                 <uc:UcCRMBarAgentPreferenceAndInterestView DataContext="{Binding UcCRMBarAgentPreferenceAndInterestViewModel}"  />
             </StackPanel>
 
-            <!--<StackPanel Margin="0,0,0,2">
-                --><!-- 喜好 V2 CRMBarCefAgentPreferenceAndInterest--><!--
+            <StackPanel Margin="0,0,0,2">
+                 <!--喜好 V2 CRMBarCefAgentPreferenceAndInterest-->
                 <uc:UcCRMBarCefAgentPreferenceAndInterestView DataContext="{Binding UcCRMBarCefAgentPreferenceAndInterestViewModel}"  />
-            </StackPanel>-->
+            </StackPanel>
 
             <StackPanel Margin="0,0,0,2">
                 <!--行程 CRMBarAgentConsumption-->

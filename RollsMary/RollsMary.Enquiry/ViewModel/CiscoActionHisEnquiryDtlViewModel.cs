@@ -4,6 +4,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
@@ -37,7 +38,45 @@ namespace RollsMary.Enquiry.ViewModel {
         private ObservableCollection<GetCiscoActionHistoryDtl_EnquiryResult> _CiscoActionHistoryDtlResult;
         public ObservableCollection<GetCiscoActionHistoryDtl_EnquiryResult> CiscoActionHistoryDtlResult {
             get { return _CiscoActionHistoryDtlResult; }
-            set { Set(() => CiscoActionHistoryDtlResult, ref _CiscoActionHistoryDtlResult, value); }
+            set { Set(() => CiscoActionHistoryDtlResult, ref _CiscoActionHistoryDtlResult, value);
+                RaisePropertyChanged("CiscoActionHistoryDtlResult_Tel");
+                RaisePropertyChanged("CiscoActionHistoryDtlResult_IPAD3BO");
+                RaisePropertyChanged("CiscoActionHistoryDtlResult_Apps");
+                RaisePropertyChanged("RecordCount_Tel");
+                RaisePropertyChanged("RecordCount_IPAD3BO");
+                RaisePropertyChanged("RecordCount_Apps");
+            }
+        }
+
+        public List<GetCiscoActionHistoryDtl_EnquiryResult> CiscoActionHistoryDtlResult_Tel {
+            get {
+                if (_CiscoActionHistoryDtlResult != null) {
+                    return _CiscoActionHistoryDtlResult.Where(q => q.wDevice == "TEL").ToList();
+                } else {
+                    return new List<GetCiscoActionHistoryDtl_EnquiryResult>();
+                }
+                
+            }
+        }
+
+        public List<GetCiscoActionHistoryDtl_EnquiryResult> CiscoActionHistoryDtlResult_IPAD3BO {
+            get {
+                if (_CiscoActionHistoryDtlResult != null) {
+                    return _CiscoActionHistoryDtlResult.Where(q => q.wDevice == "IPAD3BO").ToList();
+                } else {
+                    return new List<GetCiscoActionHistoryDtl_EnquiryResult>();
+                }
+            }
+        }
+
+        public List<GetCiscoActionHistoryDtl_EnquiryResult> CiscoActionHistoryDtlResult_Apps {
+            get { 
+                if (_CiscoActionHistoryDtlResult != null) {
+                    return _CiscoActionHistoryDtlResult.Where(q => q.wDevice == "SUN").ToList();
+                } else {
+                    return new List<GetCiscoActionHistoryDtl_EnquiryResult>();
+                }
+            }
         }
 
         private GetCiscoActionHistoryDtl_EnquiryResult _CiscoActionHistoryDtl;
@@ -78,11 +117,18 @@ namespace RollsMary.Enquiry.ViewModel {
             set { Set(() => Guid, ref _Guid, value); }
         }
 
-        private int _RecordCount;
-        public int RecordCount {
-            get { return _RecordCount; }
-            set { Set(() => RecordCount, ref _RecordCount, value); }
+        public int RecordCount_Tel {
+            get { return CiscoActionHistoryDtlResult_Tel != null ? CiscoActionHistoryDtlResult_Tel.Count() : 0; }
         }
+
+        public int RecordCount_IPAD3BO {
+            get { return CiscoActionHistoryDtlResult_IPAD3BO != null ? CiscoActionHistoryDtlResult_IPAD3BO.Count() : 0; }
+        }
+        
+        public int RecordCount_Apps {
+            get { return CiscoActionHistoryDtlResult_Apps != null ? CiscoActionHistoryDtlResult_Apps.Count() : 0; }
+        }
+
 
         private string _ShowDTMFInput;
         public string ShowDTMFInput {
@@ -122,9 +168,7 @@ namespace RollsMary.Enquiry.ViewModel {
                          await _repository.GetCiscoActionHistoryDtl_EnquiryAsync(new GetCiscoActionHistoryDtl_EnquiryRt() {
                              pGuid = Guid
                          });
-                RecordCount = 0;
                 if (_rp.msg == "OK") {
-                    RecordCount = _rp.wRecordCount.Value;
                     if (_rp.wLst.Where(w => w.wType == "IVR_VERIFY_TO_PLAY_ACTION").Count() == 0) {
                         ShowIVRActionVerify = false;
                     } else {

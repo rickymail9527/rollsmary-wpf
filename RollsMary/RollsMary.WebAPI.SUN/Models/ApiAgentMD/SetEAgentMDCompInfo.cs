@@ -104,6 +104,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiAgentMD {
         [XmlAttribute]
         [JsonProperty("registeredFund")]
         public string RegisteredFund { get; set; }
+        [XmlIgnore]
+        [JsonProperty("eAgentMDTelList")]
+        public SetEAgentMDCompTel[] AgentMDTelList { get; set; }
         [XmlAttribute]
         [JsonProperty("recordStatus")]
         public RecordStatus RecordState { get; set; }
