@@ -1,14 +1,4 @@
-﻿using DevExpress.Utils;
-using DevExpress.XtraCharts;
-using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share;
-using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
-using RollsMary.Share.Helper.Converters;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Data.Linq;
@@ -20,6 +10,16 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media.Imaging;
+using DevExpress.Utils;
+using DevExpress.XtraCharts;
+using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper.Converters;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Data.Infos.Report.OtherReport {
     public class ExRptMDWinLossV5 : BaseExcelReport, IExcelReport {
@@ -767,7 +767,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                     GenSectionContributionInfo(_PrintDate, __excel.Worksheets["Contribution"], LstGetRptMDV5AgentContribution, LstGetRptMDV5AgentCumulativePerformance);
                     __excel.Worksheets["Contribution"].Name = Lang.RollSourceType_CREDIT;
-
 
                     //SetArchieveChart_Contribution(__excel.Worksheets["Contribution"]);
                 }
@@ -14213,8 +14212,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 CurrRow++;
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtHighestCaptial;
                 _ws.Cells["D" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wMaxRollingKey, ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.global_txt10k;
+                _ws.Cells["L" + (CurrRow + 1)].Value = Lang.txtHistoryRolling;
+                _ws.Cells["O" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wTotalRolling, ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.global_txt10k;
+
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height += 550;
 
                 CurrRow++;
