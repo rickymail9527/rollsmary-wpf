@@ -34660,4 +34660,7 @@
 	<data name="txtCientEName" xml:space="preserve">
     <value>客戶(英)</value>
   </data>
+    <data name="typeDEPTREQUESTROOM_SUN_TRAVEL_Core" xml:space="preserve">
+    <value>太陽旅遊</value>
+  </data>
 </root>

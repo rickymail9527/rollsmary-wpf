@@ -75320,6 +75320,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 太陽旅遊.
+        /// </summary>
+        public static string typeDEPTREQUESTROOM_SUN_TRAVEL_Core {
+            get {
+                return ResourceManager.GetString("typeDEPTREQUESTROOM_SUN_TRAVEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 滿足度報表.
         /// </summary>
         public static string typeDEPTREQUESTROOMPROGRESSRPT_Core {
