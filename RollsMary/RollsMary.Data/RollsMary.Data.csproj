@@ -2163,6 +2163,7 @@
     <Compile Include="RequestModels\PitPad\SetUserEnquiryLogRt.cs" />
     <Compile Include="RequestModels\PitPad\UserLoginRt.cs" />
     <Compile Include="RequestModels\Place\CallCreateLiveGameAdmissionRt.cs" />
+    <Compile Include="RequestModels\Place\GetFinanceAppsCageInfoRt.cs" />
     <Compile Include="RequestModels\Place\GetMDContactNotesByRefRIDRt.cs" />
     <Compile Include="RequestModels\Place\GetMDContactNotesByRowIDRt.cs" />
     <Compile Include="RequestModels\Place\GetOpenTranRequestDtlLstRt.cs" />

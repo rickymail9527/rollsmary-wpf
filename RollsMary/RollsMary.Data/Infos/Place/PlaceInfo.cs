@@ -3216,6 +3216,22 @@ namespace RollsMary.Data.Infos.Place {
         }
 
         #region "SUNERP"
+        public List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCageInfoResult> GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCageInfoResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPconnectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetFinanceAppsCageInfo(0, pRt.pCompNo, pRt.pCageCode, pRt.pCageName, pRt.pStatus, pRt.pLang).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public DataContext.SUNERP.PlaceContext.GetPitGamingInfoTotalAmtResult GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt, ref string pMsg) {
             DataContext.SUNERP.PlaceContext.GetPitGamingInfoTotalAmtResult _rtn = null;
             try {

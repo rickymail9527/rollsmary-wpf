@@ -44,7 +44,7 @@ namespace RollsMary.Place.ViewModel {
                 var sysMode = SysInfo.mSysTable.Where(w => w.wItemCode == (__sunerp_url_item_code + _foreign) && w.wType == "SYS").FirstOrDefault();
                 if (sysMode == null || string.IsNullOrWhiteSpace(sysMode.wValue)) {
                     // ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
-                    return null;
+                            return null;
                 }
                 //if (_winFormsBrowser == null) {
                 _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);

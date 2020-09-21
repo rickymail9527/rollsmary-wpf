@@ -184,6 +184,7 @@ namespace RollsMary.Place.Service {
         GetPitGamingInfoTotalAmtRp GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt);
         Task<CallCreateLiveGameAdmissionRp> CallCreateLiveGameAdmission(CallCreateLiveGameAdmissionRt pRt);
         GetTelebetCompSetRp GetTelebetCompSet(GetTelebetCompSetRt pRt);
+        GetFinanceAppsCageInfoRp GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt);
         void Add_ErrorLog(Add_ErrorLogRt pRt);
 
 
