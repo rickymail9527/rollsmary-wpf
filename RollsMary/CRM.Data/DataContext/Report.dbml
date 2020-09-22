@@ -1251,24 +1251,6 @@
       <Column Name="wStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptHotelRoomPrice" Method="GetRptHotelRoomPrice">
-    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="GetRptHotelRoomPriceResult">
-      <Column Name="wHotelCode" Type="System.String" DbType="VarChar(32)" CanBeNull="true" />
-      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(256)" CanBeNull="true" />
-      <Column Name="wRoomCode" Type="System.String" DbType="VarChar(32)" CanBeNull="true" />
-      <Column Name="wRoomName" Type="System.String" DbType="NVarChar(256)" CanBeNull="true" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wDateString" Type="System.String" DbType="NVarChar(16)" CanBeNull="true" />
-      <Column Name="wWeekday" Type="System.String" DbType="NVarChar(8)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(16)" CanBeNull="true" />
-      <Column Name="wPrice" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIsSpecial" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptDeptRequestRoomProgress" Method="GetRptDeptRequestRoomProgress">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
@@ -1378,6 +1360,25 @@
       <Column Name="wReceivedDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wDealDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wClosedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptHotelRoomPrice" Method="GetRptHotelRoomPrice">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="GetRptHotelRoomPriceResult">
+      <Column Name="wHotelCode" Type="System.String" DbType="VarChar(32)" CanBeNull="true" />
+      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(256)" CanBeNull="true" />
+      <Column Name="wRoomCode" Type="System.String" DbType="VarChar(32)" CanBeNull="true" />
+      <Column Name="wRoomName" Type="System.String" DbType="NVarChar(256)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wDateString" Type="System.String" DbType="NVarChar(16)" CanBeNull="true" />
+      <Column Name="wWeekday" Type="System.String" DbType="NVarChar(8)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(16)" CanBeNull="true" />
+      <Column Name="wPrice" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCost" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIsSpecial" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
