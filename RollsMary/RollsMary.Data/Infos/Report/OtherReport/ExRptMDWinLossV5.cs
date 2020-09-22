@@ -1908,18 +1908,19 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["G57"].Value = _percent;
                     ws.Cells["H57"].Value = _amount;
                     break;
-                case "Product_Rolling_EasyBet":
-                    ws.Cells["L55"].Value = _percent;
-                    ws.Cells["M55"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetHKD":
-                    ws.Cells["L56"].Value = _percent;
-                    ws.Cells["M56"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetCNY":
-                    ws.Cells["L57"].Value = _percent;
-                    ws.Cells["M57"].Value = _amount;
-                    break;
+                /*
+            case "Product_Rolling_EasyBet":
+                ws.Cells["L55"].Value = _percent;
+                ws.Cells["M55"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetHKD":
+                ws.Cells["L56"].Value = _percent;
+                ws.Cells["M56"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetCNY":
+                ws.Cells["L57"].Value = _percent;
+                ws.Cells["M57"].Value = _amount;
+                break;*/
                 case "Product_Rolling_Foreign":
                     ws.Cells["L59"].Value = _percent;
                     ws.Cells["M59"].Value = _amount;
@@ -1944,19 +1945,19 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["G61"].Value = _percent;
                     ws.Cells["H61"].Value = _amount;
                     break;
-                case "Product_Rolling_Tel":
-                    ws.Cells["L51"].Value = _percent;
-                    ws.Cells["M51"].Value = _amount;
-                    break;
-                case "Product_Rolling_TelHKD":
-                    ws.Cells["L52"].Value = _percent;
-                    ws.Cells["M52"].Value = _amount;
-                    break;
-                case "Product_Rolling_TelCNY":
-                    ws.Cells["L53"].Value = _percent;
-                    ws.Cells["M53"].Value = _amount;
-                    break;
-
+                /*      case "Product_Rolling_Tel":
+                          ws.Cells["L51"].Value = _percent;
+                          ws.Cells["M51"].Value = _amount;
+                          break;
+                      case "Product_Rolling_TelHKD":
+                          ws.Cells["L52"].Value = _percent;
+                          ws.Cells["M52"].Value = _amount;
+                          break;
+                      case "Product_Rolling_TelCNY":
+                          ws.Cells["L53"].Value = _percent;
+                          ws.Cells["M53"].Value = _amount;
+                          break;
+                          */
                 case "Product_Rolling_A_2":
                     ws.Cells["G71"].Value = _percent;
                     ws.Cells["H71"].Value = _amount;
@@ -1981,18 +1982,20 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["G77"].Value = _percent;
                     ws.Cells["H77"].Value = _amount;
                     break;
-                case "Product_Rolling_EasyBet_2":
-                    ws.Cells["L75"].Value = _percent;
-                    ws.Cells["M75"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetHKD_2":
-                    ws.Cells["L76"].Value = _percent;
-                    ws.Cells["M76"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetCNY_2":
-                    ws.Cells["L77"].Value = _percent;
-                    ws.Cells["M77"].Value = _amount;
-                    break;
+                /*
+            case "Product_Rolling_EasyBet_2":
+                ws.Cells["L75"].Value = _percent;
+                ws.Cells["M75"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetHKD_2":
+                ws.Cells["L76"].Value = _percent;
+                ws.Cells["M76"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetCNY_2":
+                ws.Cells["L77"].Value = _percent;
+                ws.Cells["M77"].Value = _amount;
+                break
+                */
                 case "Product_Rolling_Foreign_2":
                     ws.Cells["L79"].Value = _percent;
                     ws.Cells["M79"].Value = _amount;
@@ -2017,19 +2020,20 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["G81"].Value = _percent;
                     ws.Cells["H81"].Value = _amount;
                     break;
-                case "Product_Rolling_Tel_2":
-                    ws.Cells["L71"].Value = _percent;
-                    ws.Cells["M71"].Value = _amount;
-                    break;
-                case "Product_Rolling_TelHKD_2":
-                    ws.Cells["L72"].Value = _percent;
-                    ws.Cells["M72"].Value = _amount;
-                    break;
-                case "Product_Rolling_TelCNY_2":
-                    ws.Cells["L73"].Value = _percent;
-                    ws.Cells["M73"].Value = _amount;
-                    break;
-
+                /*
+            case "Product_Rolling_Tel_2":
+                ws.Cells["L71"].Value = _percent;
+                ws.Cells["M71"].Value = _amount;
+                break;
+            case "Product_Rolling_TelHKD_2":
+                ws.Cells["L72"].Value = _percent;
+                ws.Cells["M72"].Value = _amount;
+                break;
+            case "Product_Rolling_TelCNY_2":
+                ws.Cells["L73"].Value = _percent;
+                ws.Cells["M73"].Value = _amount;
+                break;
+                */
                 case "Contribution_SpecialAppropriation":
                     ws.Cells["G79"].Value = _percent;
                     ws.Cells["H79"].Value = _amount;
@@ -2041,7 +2045,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 case "Contributon_Courtesy":
                     ws.Cells["G81"].Value = _percent;
                     ws.Cells["H81"].Value = _amount;
-                    break;
+                    break;/*
                 case "Contribution_OtherArrears":
                     ws.Cells["L71"].Value = _percent;
                     ws.Cells["M71"].Value = _amount;
@@ -2054,6 +2058,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["L73"].Value = _percent;
                     ws.Cells["M73"].Value = _amount;
                     break;
+                    */
             }
         }
 
@@ -9627,9 +9632,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             // Status
             #region Status
 
-            string[] _typeNameLst = new string[] { "A", "B", Lang.txtShort_Telb, Lang.global_txtShortenOperation, "E" };
-            string[] _typeCodeLst = new string[] { "A", "B", "T", "Y", "E" };
-
+            string[] _typeNameLst = new string[] { "A", "B", Lang.global_txtShortenOperation };
+            // string[] _typeCodeLst = new string[] { "A", "B", "T", "Y", "E" };
+            string[] _typeCodeLst = new string[] { "A", "B", "Y" };
             // string[] _locationLst = new string[] { "macau", "philippines", "australia", "vietnam", "korea", "cambodia", "foreign" };
             int _cnt = 0;
             string _currCode = "CNY";
