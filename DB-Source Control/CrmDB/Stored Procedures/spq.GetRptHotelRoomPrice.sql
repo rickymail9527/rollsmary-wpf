@@ -13,20 +13,21 @@ AS
 
         -- dbml
         -----------------------------------------------------------
-        --DECLARE @vResult TABLE (
-        --    wHotelCode  VARCHAR(32),
-        --    wHotelName  NVARCHAR(256),
-        --    wRoomCode   VARCHAR(32),
-        --    wRoomName   NVARCHAR(256),
-        --    wDate       DATE,
-        --    wDateString NVARCHAR(16),
-        --    wWeekday    NVARCHAR(8),
-        --    wCurrCode   VARCHAR(16),
-        --    wPrice      NUMERIC(18,4),
-        --    wIsSpecial  VARCHAR(1)
-        --);
+      --  DECLARE @vResult TABLE (
+      --      wHotelCode  VARCHAR(32),
+      --      wHotelName  NVARCHAR(256),
+      --      wRoomCode   VARCHAR(32),
+      --      wRoomName   NVARCHAR(256),
+      --      wDate       DATE,
+      --      wDateString NVARCHAR(16),
+      --      wWeekday    NVARCHAR(8),
+      --      wCurrCode   VARCHAR(16),
+      --      wPrice      NUMERIC(18,4),
+		    --wCost		  NUMERIC(18,4),
+      --      wIsSpecial  VARCHAR(1)
+      --  );
 
-        --SELECT * FROM @vResult;
+      --  SELECT * FROM @vResult;
         -----------------------------------------------------------
         DECLARE @sNow DATETIME2(7) = dbo.fnUTC8Now();
         DECLARE @vHotel TABLE (RowID BIGINT PRIMARY KEY);
@@ -116,6 +117,7 @@ AS
             wWeekday    NVARCHAR(8),
             wCurrCode   VARCHAR(16),
             wPrice      NUMERIC(18,4),
+			wCost		NUMERIC(18,4),
             wIsSpecial  VARCHAR(1)
         );
 
@@ -177,7 +179,15 @@ AS
                                                                  WHEN 5 THEN price.wThuRoomPrice
                                                                  WHEN 6 THEN price.wFriRoomPrice
                                                                  WHEN 7 THEN price.wSatRoomPrice
-                                                                 ELSE NULL END
+                                                                 ELSE NULL END,
+					wCost      = CASE DATEPART(WEEKDAY, r.wDate) WHEN 1 THEN price.wSunRoomCost
+																 WHEN 2 THEN price.wMonRoomCost
+                                                                 WHEN 3 THEN price.wTueRoomCost
+                                                                 WHEN 4 THEN price.wWedRoomCost
+                                                                 WHEN 5 THEN price.wThuRoomCost
+                                                                 WHEN 6 THEN price.wFriRoomCost
+                                                                 WHEN 7 THEN price.wSatRoomCost
+																 ELSE NULL END
             FROM #vResult r
             INNER JOIN CRM.dbo.eHotelRoomPricing price WITH(NOLOCK) ON  price.wHotelRoomRid = r.wRoomRID AND price.wStartDate <= r.wDate AND (price.wEndDate IS NULL OR r.wDate <= price.wEndDate)
         )
@@ -185,6 +195,7 @@ AS
         UPDATE r
         SET wCurrCode   = price.wCurrCode,
             wPrice      = price.wPrice,
+			wCost		= price.wCost,
             wIsSpecial  = price.wIsSpecial
         FROM #vResult r
         INNER JOIN cteRoomPrice price ON price.wRoomRID = r.wRoomRID AND price.wDate = r.wDate AND price.RowNum = 1;
@@ -200,6 +211,7 @@ AS
                    wWeekday,
                    wCurrCode,
                    wPrice,
+				   wCost,
                    wIsSpecial
             FROM #vResult;
         END
@@ -214,6 +226,7 @@ AS
                    wWeekday,
                    wCurrCode,
                    wPrice,
+				   wCost,
                    wIsSpecial
             FROM #vResult;
         END
