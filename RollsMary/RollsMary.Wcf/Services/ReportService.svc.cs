@@ -81,7 +81,7 @@ namespace RollsMary.Wcf.Services {
                 }
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_ActiveRpt", _ex, _exParam);
-
+                _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
             }
             return _rp;
         }
