@@ -136,6 +136,18 @@ namespace RollsMary.Place.Service {
 //    return _rtn;
 //}
 
+        public GetFinanceAppsCageInfoRp GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt) {
+            GetFinanceAppsCageInfoRp _rtn = new GetFinanceAppsCageInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetFinanceAppsCageInfo(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
 
         public async Task<GetTableRp> GetTable(int pCompNo, string pCageCodeIn, string pTableCName, string pRoomCName, string pStatus, int pPageSize, int pPageNum) {
             GetTableRp _rtn = new GetTableRp();
@@ -1673,19 +1685,6 @@ namespace RollsMary.Place.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetTelebetCompSet(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-
-            return _rtn;
-        }
-
-        public GetFinanceAppsCageInfoRp GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt) {
-            GetFinanceAppsCageInfoRp _rtn = new GetFinanceAppsCageInfoRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetFinanceAppsCageInfo(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

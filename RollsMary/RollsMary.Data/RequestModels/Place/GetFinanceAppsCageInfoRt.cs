@@ -7,7 +7,7 @@ namespace RollsMary.Data.RequestModels.Place {
         public System.Nullable<int> pCompNo { get; set; }
 
         [DataMember]
-        public string pCageCode { get; set; }
+        public string pCageCodeIn { get; set; }
 
         [DataMember]
         public string pCageName { get; set; }

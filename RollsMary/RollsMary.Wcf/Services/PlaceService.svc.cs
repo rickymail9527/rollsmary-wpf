@@ -100,6 +100,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetFinanceAppsCageInfoRp GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt) {
+            GetFinanceAppsCageInfoRp _rp = new GetFinanceAppsCageInfoRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetFinanceAppsCageInfo(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
         public GetTableRp GetTable(GetTableRt pRt) {
             GetTableRp _rp = new GetTableRp();
             string _msg = String.Empty;
@@ -1776,23 +1794,6 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-        
-        public GetFinanceAppsCageInfoRp GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt) {
-            GetFinanceAppsCageInfoRp _rp = new GetFinanceAppsCageInfoRp();
-            string _msg = String.Empty;
-
-            try {
-                PlaceInfo _info = new PlaceInfo();
-                _rp.wLst = _info.GetFinanceAppsCageInfo(pRt, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
         
     }
 }
