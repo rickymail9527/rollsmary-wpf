@@ -92,6 +92,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         }
 
         public byte[] ExportExcelReport() {
+            Boolean pHavePermission = false;
             pAgentCodeIn = __valCollect["pAgentCodeIn"];
             pShowSubLevel = __valCollect["pShowSubLevel"];
             pLineGrp = __valCollect["pLineGrp"]; //LoginInfo.wLineGrp;
@@ -624,7 +625,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 1. 身份 (Default Mandatory) / 客戶背景資料, Sheet: Profile, Profile_Acct_Comp, Profile_Product, Profile_History
                 if (pProfileFlag == "Y" && _IsProfilePermission) {
-
+                    pHavePermission = true;
                     // GenSection1(_PrintDate, pUpdBy, pYear, wPhoto, wBossPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstGetAgentPreferenceAndInterestV2);
                     // __excel.Worksheets["Profile"].Name = Lang.global_txtAgentInfo;
 
@@ -647,6 +648,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 // 2. 意見/投訴, Sheet: Complaint, Request
                 /*TODO*/
                 if (pRequestFlag == "Y" && _IsRequestPermission) {
+                    pHavePermission = true;
                     GenComplaint_Request(_PrintDate, __excel.Worksheets["Complaint"], LsGetRptMDV4UnFinishedComplaint, LsGetRptMDV4UnFinishedComplaintFollow, GetRptMDV4UnFinishedAdviceLst);
                     __excel.Worksheets["Complaint"].Name = $"{Lang.txtComplain}•{Lang.txtComment} • {Lang.txtRequest}";
 
@@ -662,7 +664,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 3. 業績+博彩項目, Sheet: Achieve, Chart, Remark: NO CHANGE, add % to Chart only
                 if (pPerformanceFlag == "Y" && _IsPerformancePermission) {
-
+                    pHavePermission = true;
                     //GenSection5(_PrintDate, pYear, DateTime.Now.AddYears(-1).Year.ToString(), _showsub, _region, __excel.Worksheets[3], LstMDDtl, LstMDDtl2);
                     GenSection5_1(_PrintDate, pShowSubLevel, _region, __excel.Worksheets["Achieve"], AllLstMDDtl);
                     __excel.Worksheets["Achieve"].Name = Lang.typeCRMDASH_AGENTACHIEVE_Core;
@@ -685,13 +687,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 4. 入場資訊, Sheet: Place
                 if (pCheckInFlag == "Y" && _IsCheckInPermission) {
+                    pHavePermission = true;
                     CheckInInfo(_PrintDate, pYear, __excel.Worksheets["Place"], LstCheckInInfo, LstLastTran, LstMDInfo);
                     __excel.Worksheets["Place"].Name = Lang.txtCheckInInfo;
                 }
 
                 // 5. 批額 + 批額歷史 + 佣金條件, Sheet: Credit, Credit_History
                 if (pCreditFlag == "Y" && _IsCreditPermission) {
-
+                    pHavePermission = true;
                     //GenSection3(_PrintDate, __excel.Worksheets["Credit"], LstMDInfo, LstMDCreditHistory);
 
                     GenSectionCreditInfo(_PrintDate, __excel.Worksheets["Credit"], LstGetRptMDV4CreditSummary, LstGetRptMDV4CreditDocLst, LstGetRptMDV4CreditHistory);
@@ -703,6 +706,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 6. 借貸 + 資金分佈 (資金流), Sheet: IOU_CF_IOU, IOU_CF_CashFlow
                 if (pAssetsFlag == "Y" && _IsAssetsPermission) {
+                    pHavePermission = true;
                     CreditControlExtInfo(_PrintDate, pYear, __excel.Worksheets["IOU_CF_IOU_Ext"], LstCreditControlExtSummary);
                     __excel.Worksheets["IOU_CF_IOU_Ext"].Name = Lang.typeCashType_IOU + " • " + Lang.txtDistributionOfAssets;
                     if (LstCreditControlInfo.Count > 0) {
@@ -716,6 +720,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 // 7. 消費記錄, Sheet: ExpPoint_Exp, ExpPoint_Point
                 /*TODO*/
                 if (pExpensesFlag == "Y" && _IsExpensesPermission) {
+                    pHavePermission = true;
                     GenExpPoint_Exp(_PrintDate, __excel.Worksheets["ExpPoint_Exp"], GetAgentExpensesLst, GetRptMDV4ExpCatRankLst, GetRptMDV4ExpRecordLst);
                     __excel.Worksheets["ExpPoint_Exp"].Name = Lang.txtExpenseRecord;
 
@@ -726,6 +731,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 // 8. 接觸 + 禮遇, Sheet: Contect, Gift, Remark: 可禮遇金額已有Coding, 在function GenSection2
                 /*TODO*/
                 if (pProvideServiceFlag == "Y" && _IsProvideServicePermission) {
+                    pHavePermission = true;
                     GenContact(_PrintDate, __excel.Worksheets["Contect"], LsGetRptMDV4Contact);
                     __excel.Worksheets["Contect"].Name = Lang.txtContect;
                     GenGift(_PrintDate, __excel.Worksheets["Gift"], LsGetRptMDV4Gift);
@@ -735,6 +741,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 // 9. 活動(海外團 + 節目 ) + 喜好, Sheet: Act_Int_Activity, Act_Int_Interest_Agent, Act_Int_Interest_Boss, Remark: 喜好已有Coding, 在function GenSection1
                 /*TODO*/
                 if (pPreferenceFlag == "Y" && _IsPreferencePermission) {
+                    pHavePermission = true;
                     GenActivity(_PrintDate, __excel.Worksheets["Act_Int_Activity"], LsGetRptMDV4CorpEvent, LsGetRptMDV4ForeignTour);
                     __excel.Worksheets["Act_Int_Activity"].Name = Lang.txtAbroad + " • " + Lang.wProgramme;
                     GenActInterestAgent(_PrintDate, __excel.Worksheets["Act_Int_Interest_Agent"], LstGetAgentPreferenceAndInterestV2);
@@ -745,7 +752,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 /*TODO*/
                 if (pLoyaltyRatingFlag == "Y" && _IsLoyaltyRatingPermission) {
                     //  Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo);
-
+                    pHavePermission = true;
                     GenLoyaltyRating(_PrintDate, pYear, __excel.Worksheets["LoyaltyRating"], LstMDInfo, LstProfileHistory);
                     __excel.Worksheets["LoyaltyRating"].Name = Lang.txtLoyaltyRating;
                 }
@@ -754,7 +761,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 /*TODO*/
                 if (pProgramRollingRecordFlag == "Y" && _IsProgramRollingPermission) {
                     //  Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo);
-
+                    pHavePermission = true;
                     GenAgentProgramRolling(_PrintDate, pYear, __excel.Worksheets["ProgramRollingRecord"], LstGetRptMDV4AgentProgramRecordLst);
                     __excel.Worksheets["ProgramRollingRecord"].Name = Lang.txtAgentProgramRecord;
                 }
@@ -764,7 +771,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 if (pContributionFlag == "Y") {
 
                     //SetArchieveChart_Contribution(__excel.Worksheets["Contribution"]);
-
+                    pHavePermission = true;
                     GenSectionContributionInfo(_PrintDate, __excel.Worksheets["Contribution"], LstGetRptMDV5AgentContribution, LstGetRptMDV5AgentCumulativePerformance);
                     __excel.Worksheets["Contribution"].Name = Lang.RollSourceType_CREDIT;
 
@@ -786,15 +793,22 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
                 if (_PrintPDF || _PrintImage) {
+                    AcsUtils.WriteEvtLog(reqString, "RptMDWinLossV5");
 
 
-                    if (_PrintPDF)
+                    if (!pHavePermission) {
 
-                        return ExportPDF(__excel);
-                    //return ExportPDF_ExcelChart(__excel, LstFolder.Select(x => x.wValue).FirstOrDefault());
-                    else
+                        Exception e = new Exception();
+                        throw new Exception("RptMDWinLossV5沒有相關權限", e);
 
-                        return ExportImage(__excel);
+                    } else {
+                        if (_PrintPDF)
+                            return ExportPDF(__excel);
+                        //return ExportPDF_ExcelChart(__excel, LstFolder.Select(x => x.wValue).FirstOrDefault());
+                        else
+                            return ExportImage(__excel);
+
+                    }
                 } else {
                     //ExportImage(__excel);
                     return ExportExcelStream(__excel);
@@ -802,6 +816,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
             } catch (Exception ex) {
                 AcsUtils.WriteEvtLog(ex.Message + reqString, "RptMDWinLossV5", ex);
+                throw new Exception(ex.Message, ex);
             }
             return __streamArr;
         }
@@ -1908,18 +1923,19 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["G57"].Value = _percent;
                     ws.Cells["H57"].Value = _amount;
                     break;
-                case "Product_Rolling_EasyBet":
-                    ws.Cells["L55"].Value = _percent;
-                    ws.Cells["M55"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetHKD":
-                    ws.Cells["L56"].Value = _percent;
-                    ws.Cells["M56"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetCNY":
-                    ws.Cells["L57"].Value = _percent;
-                    ws.Cells["M57"].Value = _amount;
-                    break;
+                /*
+            case "Product_Rolling_EasyBet":
+                ws.Cells["L55"].Value = _percent;
+                ws.Cells["M55"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetHKD":
+                ws.Cells["L56"].Value = _percent;
+                ws.Cells["M56"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetCNY":
+                ws.Cells["L57"].Value = _percent;
+                ws.Cells["M57"].Value = _amount;
+                break;*/
                 case "Product_Rolling_Foreign":
                     ws.Cells["L59"].Value = _percent;
                     ws.Cells["M59"].Value = _amount;
@@ -1944,19 +1960,19 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["G61"].Value = _percent;
                     ws.Cells["H61"].Value = _amount;
                     break;
-                case "Product_Rolling_Tel":
-                    ws.Cells["L51"].Value = _percent;
-                    ws.Cells["M51"].Value = _amount;
-                    break;
-                case "Product_Rolling_TelHKD":
-                    ws.Cells["L52"].Value = _percent;
-                    ws.Cells["M52"].Value = _amount;
-                    break;
-                case "Product_Rolling_TelCNY":
-                    ws.Cells["L53"].Value = _percent;
-                    ws.Cells["M53"].Value = _amount;
-                    break;
-
+                /*      case "Product_Rolling_Tel":
+                          ws.Cells["L51"].Value = _percent;
+                          ws.Cells["M51"].Value = _amount;
+                          break;
+                      case "Product_Rolling_TelHKD":
+                          ws.Cells["L52"].Value = _percent;
+                          ws.Cells["M52"].Value = _amount;
+                          break;
+                      case "Product_Rolling_TelCNY":
+                          ws.Cells["L53"].Value = _percent;
+                          ws.Cells["M53"].Value = _amount;
+                          break;
+                          */
                 case "Product_Rolling_A_2":
                     ws.Cells["G71"].Value = _percent;
                     ws.Cells["H71"].Value = _amount;
@@ -1981,18 +1997,20 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["G77"].Value = _percent;
                     ws.Cells["H77"].Value = _amount;
                     break;
-                case "Product_Rolling_EasyBet_2":
-                    ws.Cells["L75"].Value = _percent;
-                    ws.Cells["M75"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetHKD_2":
-                    ws.Cells["L76"].Value = _percent;
-                    ws.Cells["M76"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetCNY_2":
-                    ws.Cells["L77"].Value = _percent;
-                    ws.Cells["M77"].Value = _amount;
-                    break;
+                /*
+            case "Product_Rolling_EasyBet_2":
+                ws.Cells["L75"].Value = _percent;
+                ws.Cells["M75"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetHKD_2":
+                ws.Cells["L76"].Value = _percent;
+                ws.Cells["M76"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetCNY_2":
+                ws.Cells["L77"].Value = _percent;
+                ws.Cells["M77"].Value = _amount;
+                break
+                */
                 case "Product_Rolling_Foreign_2":
                     ws.Cells["L79"].Value = _percent;
                     ws.Cells["M79"].Value = _amount;
@@ -2017,19 +2035,20 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["G81"].Value = _percent;
                     ws.Cells["H81"].Value = _amount;
                     break;
-                case "Product_Rolling_Tel_2":
-                    ws.Cells["L71"].Value = _percent;
-                    ws.Cells["M71"].Value = _amount;
-                    break;
-                case "Product_Rolling_TelHKD_2":
-                    ws.Cells["L72"].Value = _percent;
-                    ws.Cells["M72"].Value = _amount;
-                    break;
-                case "Product_Rolling_TelCNY_2":
-                    ws.Cells["L73"].Value = _percent;
-                    ws.Cells["M73"].Value = _amount;
-                    break;
-
+                /*
+            case "Product_Rolling_Tel_2":
+                ws.Cells["L71"].Value = _percent;
+                ws.Cells["M71"].Value = _amount;
+                break;
+            case "Product_Rolling_TelHKD_2":
+                ws.Cells["L72"].Value = _percent;
+                ws.Cells["M72"].Value = _amount;
+                break;
+            case "Product_Rolling_TelCNY_2":
+                ws.Cells["L73"].Value = _percent;
+                ws.Cells["M73"].Value = _amount;
+                break;
+                */
                 case "Contribution_SpecialAppropriation":
                     ws.Cells["G79"].Value = _percent;
                     ws.Cells["H79"].Value = _amount;
@@ -2041,7 +2060,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 case "Contributon_Courtesy":
                     ws.Cells["G81"].Value = _percent;
                     ws.Cells["H81"].Value = _amount;
-                    break;
+                    break;/*
                 case "Contribution_OtherArrears":
                     ws.Cells["L71"].Value = _percent;
                     ws.Cells["M71"].Value = _amount;
@@ -2054,6 +2073,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["L73"].Value = _percent;
                     ws.Cells["M73"].Value = _amount;
                     break;
+                    */
             }
         }
 
@@ -9627,9 +9647,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             // Status
             #region Status
 
-            string[] _typeNameLst = new string[] { "A", "B", Lang.txtShort_Telb, Lang.global_txtShortenOperation, "E" };
-            string[] _typeCodeLst = new string[] { "A", "B", "T", "Y", "E" };
-
+            string[] _typeNameLst = new string[] { "A", "B", Lang.global_txtShortenOperation };
+            // string[] _typeCodeLst = new string[] { "A", "B", "T", "Y", "E" };
+            string[] _typeCodeLst = new string[] { "A", "B", "Y" };
             // string[] _locationLst = new string[] { "macau", "philippines", "australia", "vietnam", "korea", "cambodia", "foreign" };
             int _cnt = 0;
             string _currCode = "CNY";

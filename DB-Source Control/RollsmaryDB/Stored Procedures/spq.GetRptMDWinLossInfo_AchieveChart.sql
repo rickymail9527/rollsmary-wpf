@@ -1132,6 +1132,66 @@ BEGIN
 	   */
     END;
 
+	--OP#40356, 移除電投 & 好E投section顯示, 相關舊數據歸類到"A數" & "B數"
+	;WITH cteRollingTel AS(
+		  SELECT 
+               ISNULL(SUM(mabrd.wTelAPlayHKD_WithoutInstant), 0) wTelAPlayHKD_WithoutInstant,
+			   ISNULL(SUM(mabrd.wTelBPlayHKD_WithoutInstant), 0)  wTelBPlayHKD_WithoutInstant,
+               ISNULL(SUM(IIF(tl.wYearMth = @pYearMth, mabrd.wTelAPlayHKD_WithoutInstant , 0)), 0) wCurrMthTelAPlayHKD_WithoutInstant,
+               ISNULL(SUM(IIF(tl.wYearMth = @pYearMth, mabrd.wTelBPlayHKD_WithoutInstant, 0)), 0) wCurrMthTelBPlayHKD_WithoutInstant,
+			   ISNULL(SUM(IIF(tl.wYearMth BETWEEN @sThreeMthBeforeYearMth AND @pYearMth, mabrd.wTelAPlayHKD_WithoutInstant , 0)),0) wSeasonTelAPlayHKD_WithoutInstant,
+			   ISNULL(SUM(IIF(tl.wYearMth BETWEEN @sThreeMthBeforeYearMth AND @pYearMth,  mabrd.wTelBPlayHKD_WithoutInstant, 0)),0) wSeasonTelBPlayHKD_WithoutInstant,			
+			   IIF(mabrd.wCurrCode = 'CNY', 'CNY', 'HKD') AS wCurrCode
+        FROM dbo.mAgentBalRollingMonth AS mabrd WITH (NOLOCK)
+        INNER JOIN #sTmpGrpLevelList AS tl
+            ON tl.wAgentCodeIn = mabrd.wAgentCodeIn
+               AND mabrd.wYearMth = tl.wYearMth
+       GROUP BY IIF(mabrd.wCurrCode = 'CNY', 'CNY', 'HKD')
+	   )
+	   UPDATE rtnt SET wAllRollingHKD=wAllRollingHKD + CASE WHEN rtnt.wGroupCode='Product_Rolling_A' THEN wTelAPlayHKD_WithoutInstant 
+														    WHEN rtnt.wGroupCode='Product_Rolling_B' THEN wTelBPlayHKD_WithoutInstant  
+															ELSE 0 END,
+							 wCurMthRollingHKD=wCurMthRollingHKD + CASE WHEN rtnt.wGroupCode='Product_Rolling_A' THEN wCurrMthTelAPlayHKD_WithoutInstant 
+														    WHEN rtnt.wGroupCode='Product_Rolling_B' THEN wCurrMthTelBPlayHKD_WithoutInstant  
+															ELSE 0 END,
+							 wSeasonRollingHKD=wSeasonRollingHKD + CASE WHEN rtnt.wGroupCode='Product_Rolling_A' THEN wSeasonTelAPlayHKD_WithoutInstant 
+														    WHEN rtnt.wGroupCode='Product_Rolling_B' THEN wSeasonTelBPlayHKD_WithoutInstant  
+															ELSE 0 END
+						FROM #sRtnTable rtnt
+						INNER JOIN  cteRollingTel ctert ON rtnt.wCurrCode=ctert.wCurrCode
+						WHERE rtnt.wGroupCode IN ('Product_Rolling_A','Product_Rolling_B')
+
+
+		;WITH cteEasyBet AS(
+		  SELECT 
+               ISNULL(SUM(mabrd.wEasyBetSettledAPlayHKD_WithoutInstant), 0) wEasyBetSettledAPlayHKD_WithoutInstant,
+			   ISNULL(SUM(mabrd.wEasyBetSettledBPlayHKD_WithoutInstant), 0)  wEasyBetSettledBPlayHKD_WithoutInstant,
+               ISNULL(SUM(IIF(tl.wYearMth = @pYearMth, mabrd.wEasyBetSettledAPlayHKD_WithoutInstant , 0)), 0) wCurrMthEasyBetSettledAPlayHKD_WithoutInstant,
+               ISNULL(SUM(IIF(tl.wYearMth = @pYearMth, mabrd.wEasyBetSettledBPlayHKD_WithoutInstant, 0)), 0) wCurrMthEasyBetSettledBPlayHKD_WithoutInstant,
+			   ISNULL(SUM(IIF(tl.wYearMth BETWEEN @sThreeMthBeforeYearMth AND @pYearMth, mabrd.wEasyBetSettledAPlayHKD_WithoutInstant , 0)),0) wSeasonEasyBetSettledAPlayHKD_WithoutInstant,
+			   ISNULL(SUM(IIF(tl.wYearMth BETWEEN @sThreeMthBeforeYearMth AND @pYearMth,  mabrd.wEasyBetSettledBPlayHKD_WithoutInstant, 0)),0) wSeasonEasyBetSettledBPlayHKD_WithoutInstant,			
+			   IIF(mabrd.wCurrCode = 'CNY', 'CNY', 'HKD') AS wCurrCode
+        FROM dbo.mAgentBalRollingMonth AS mabrd WITH (NOLOCK)
+        INNER JOIN #sTmpGrpLevelList AS tl
+            ON tl.wAgentCodeIn = mabrd.wAgentCodeIn
+               AND mabrd.wYearMth = tl.wYearMth
+       GROUP BY IIF(mabrd.wCurrCode = 'CNY', 'CNY', 'HKD')
+	   )
+	   UPDATE rtnt SET wAllRollingHKD=wAllRollingHKD + CASE WHEN rtnt.wGroupCode='Product_Rolling_A' THEN wEasyBetSettledAPlayHKD_WithoutInstant 
+														    WHEN rtnt.wGroupCode='Product_Rolling_B' THEN wEasyBetSettledBPlayHKD_WithoutInstant  
+															ELSE 0 END,
+							 wCurMthRollingHKD=wCurMthRollingHKD + CASE WHEN rtnt.wGroupCode='Product_Rolling_A' THEN wCurrMthEasyBetSettledAPlayHKD_WithoutInstant 
+														    WHEN rtnt.wGroupCode='Product_Rolling_B' THEN wCurrMthEasyBetSettledBPlayHKD_WithoutInstant  
+															ELSE 0 END,
+							 wSeasonRollingHKD=wSeasonRollingHKD + CASE WHEN rtnt.wGroupCode='Product_Rolling_A' THEN wSeasonEasyBetSettledAPlayHKD_WithoutInstant 
+														    WHEN rtnt.wGroupCode='Product_Rolling_B' THEN wSeasonEasyBetSettledBPlayHKD_WithoutInstant  
+															ELSE 0 END
+						FROM #sRtnTable rtnt
+						INNER JOIN  cteEasyBet ctert ON rtnt.wCurrCode=ctert.wCurrCode
+						WHERE rtnt.wGroupCode IN ('Product_Rolling_A','Product_Rolling_B')
+
+
+
     SELECT sgl.wGroupType,
            sgl.wGroupCode,
            sgl.wGroupName,
