@@ -1,11 +1,11 @@
-﻿using CRM.Data.DataContext.ReportDataContext;
-using GemBox.Spreadsheet;
-using RollsMary.Share.CRM.Utils;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
+using CRM.Data.DataContext.ReportDataContext;
+using GemBox.Spreadsheet;
+using RollsMary.Share.CRM.Utils;
 
 namespace CRM.Data.Infos.Report.ExcelReport {
     public class HotelRoomPriceReport : ExcelReport, IExcelReport {
@@ -51,8 +51,12 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
                 var _hotelRoomTitle = ws.Cells["A4"].StringValue;
                 var _normalPriceTitle = ws.Cells["C4"].StringValue;
-                var _specialPriceTitle = ws.Cells["D4"].StringValue;
-                var _friSatPriceTitle = ws.Cells["E4"].StringValue;
+                var _normalCostTitle = ws.Cells["D4"].StringValue;
+                var _specialPriceTitle = ws.Cells["E4"].StringValue;
+                var _specialCostTitle = ws.Cells["F4"].StringValue;
+                var _friSatPriceTitle = ws.Cells["G4"].StringValue;
+                var _friSatCostTitle = ws.Cells["H4"].StringValue;
+
 
                 var _hotelFontColor = SpreadsheetColor.FromArgb(255, 0, 0);
                 var _roomFontColor = SpreadsheetColor.FromArgb(0, 112, 192);
@@ -88,6 +92,11 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     var _columnIndex = 2;
                     foreach (var date in hotel.GroupBy(item => new { item.wRoomCode, item.wRoomName }).First().OrderBy(item => item.wDate)) {
                         ws.Columns[_columnIndex].SetWidth(128, LengthUnit.Pixel);
+                        ws.Columns[_columnIndex + 1].SetWidth(128, LengthUnit.Pixel);
+                        ws.Cells.GetSubrangeAbsolute(0, _columnIndex, 0, _columnIndex + 1).Merged = true;
+                        ws.Cells.GetSubrangeAbsolute(1, _columnIndex, 1, _columnIndex + 1).Merged = true;
+                        ws.Cells.GetSubrangeAbsolute(2, _columnIndex, 2, _columnIndex + 1).Merged = true;
+                        ws.Cells.GetSubrangeAbsolute(3, _columnIndex, 3, _columnIndex + 1).Merged = true;
 
                         ws.Cells[0, _columnIndex].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                         ws.Cells[0, _columnIndex].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Thin);
@@ -113,11 +122,18 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                         ws.Cells[3, _columnIndex].Style.Font.Size = 12 * 20;
                         ws.Cells[3, _columnIndex].Value = date.wIsSpecial == "Y" ? _specialPriceTitle : (date.wDate.Value.DayOfWeek == DayOfWeek.Friday || date.wDate.Value.DayOfWeek == DayOfWeek.Saturday ? _friSatPriceTitle : _normalPriceTitle);
 
+                        ws.Cells[3, _columnIndex + 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                        ws.Cells[3, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
+                        ws.Cells[3, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Thin);
+                        ws.Cells[3, _columnIndex + 1].Style.Font.Size = 12 * 20;
+                        ws.Cells[3, _columnIndex + 1].Value = date.wIsSpecial == "Y" ? _specialCostTitle : (date.wDate.Value.DayOfWeek == DayOfWeek.Friday || date.wDate.Value.DayOfWeek == DayOfWeek.Saturday ? _friSatCostTitle : _normalCostTitle);
+
                         if (date.wIsSpecial == "Y" || date.wDate.Value.DayOfWeek == DayOfWeek.Friday || date.wDate.Value.DayOfWeek == DayOfWeek.Saturday) {
                             ws.Cells[3, _columnIndex].Style.FillPattern.SetSolid(date.wIsSpecial == "Y" ? _specialBgColor : _friSatBgColor);
+                            ws.Cells[3, _columnIndex + 1].Style.FillPattern.SetSolid(date.wIsSpecial == "Y" ? _specialBgColor : _friSatBgColor);
                         }
 
-                        _columnIndex++;
+                        _columnIndex += 2;
                     }
 
                     ws.Cells[0, _columnIndex - 1].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
@@ -148,11 +164,18 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                             ws.Cells[_rowIndex, _columnIndex].Style.Font.Size = 14 * 20;
                             ws.Cells[_rowIndex, _columnIndex].Value = $"{date.wCurrCode}${date.wPrice?.ToString("#,##0.##")}";
 
+                            ws.Cells[_rowIndex, _columnIndex + 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            ws.Cells[_rowIndex, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
+                            ws.Cells[_rowIndex, _columnIndex + 1].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Thin);
+                            ws.Cells[_rowIndex, _columnIndex + 1].Style.Font.Size = 14 * 20;
+                            ws.Cells[_rowIndex, _columnIndex + 1].Value = $"{date.wCurrCode}${date.wCost?.ToString("#,##0.##")}";
+
                             if (date.wIsSpecial == "Y" || date.wDate.Value.DayOfWeek == DayOfWeek.Friday || date.wDate.Value.DayOfWeek == DayOfWeek.Saturday) {
                                 ws.Cells[_rowIndex, _columnIndex].Style.FillPattern.SetSolid(date.wIsSpecial == "Y" ? _specialBgColor : _friSatBgColor);
+                                ws.Cells[_rowIndex, _columnIndex + 1].Style.FillPattern.SetSolid(date.wIsSpecial == "Y" ? _specialBgColor : _friSatBgColor);
                             }
 
-                            _columnIndex++;
+                            _columnIndex += 2;
                         }
 
                         ws.Cells[_rowIndex, _columnIndex - 1].Style.Borders.SetBorders(MultipleBorders.Right, _borderColor, LineStyle.Medium);
