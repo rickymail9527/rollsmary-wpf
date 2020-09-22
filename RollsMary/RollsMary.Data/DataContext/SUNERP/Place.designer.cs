@@ -31,12 +31,6 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
-	
-		public PlaceDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString, mappingSource)
-		{
-			OnCreated();
-		}
 		
 		public PlaceDataContext(string connection) : 
 				base(connection, mappingSource)
@@ -74,6 +68,13 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pZoneCD);
 			return ((ISingleResult<GetTelebetCompSet_RollingResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetFinanceAppsCageInfo")]
+		public ISingleResult<GetFinanceAppsCageInfoResult> GetFinanceAppsCageInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pCageName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pSysStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLang)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pCompNo, pCageCodeIn, pCageName, pSysStatus, pLang);
+			return ((ISingleResult<GetFinanceAppsCageInfoResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -232,6 +233,194 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
 				if ((this._CageCodeIn != value))
 				{
 					this._CageCodeIn = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetFinanceAppsCageInfoResult
+	{
+		
+		private long _RowID;
+		
+		private int _CompNo;
+		
+		private string _CageCodeIn;
+		
+		private string _CageName;
+		
+		private string _CageAddress;
+		
+		private string _CageDesc;
+		
+		private string _Lang;
+		
+		private string _SysStatus;
+		
+		private long _UpdBy;
+		
+		private System.DateTime _UpdDt;
+		
+		public GetFinanceAppsCageInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int NOT NULL")]
+		public int CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string CageCodeIn
+		{
+			get
+			{
+				return this._CageCodeIn;
+			}
+			set
+			{
+				if ((this._CageCodeIn != value))
+				{
+					this._CageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string CageName
+		{
+			get
+			{
+				return this._CageName;
+			}
+			set
+			{
+				if ((this._CageName != value))
+				{
+					this._CageName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageAddress", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
+		public string CageAddress
+		{
+			get
+			{
+				return this._CageAddress;
+			}
+			set
+			{
+				if ((this._CageAddress != value))
+				{
+					this._CageAddress = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageDesc", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
+		public string CageDesc
+		{
+			get
+			{
+				return this._CageDesc;
+			}
+			set
+			{
+				if ((this._CageDesc != value))
+				{
+					this._CageDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Lang", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string Lang
+		{
+			get
+			{
+				return this._Lang;
+			}
+			set
+			{
+				if ((this._Lang != value))
+				{
+					this._Lang = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SysStatus", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string SysStatus
+		{
+			get
+			{
+				return this._SysStatus;
+			}
+			set
+			{
+				if ((this._SysStatus != value))
+				{
+					this._SysStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
+		public long UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDt
+		{
+			get
+			{
+				return this._UpdDt;
+			}
+			set
+			{
+				if ((this._UpdDt != value))
+				{
+					this._UpdDt = value;
 				}
 			}
 		}
