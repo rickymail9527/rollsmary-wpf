@@ -88,8 +88,8 @@
                                             <StackPanel Orientation="Horizontal">
                                                 <!--<Button x:Name="btnDeleteCage" Margin="10,0,0,0" Command="{Binding DataContext.EditTableCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
                                                         CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"/>-->
-                                                <!--<Button x:Name="btnEdit" Margin="10,0,0,0" Command="{Binding DataContext.EditTableCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
-                                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"/>-->
+                                                <Button x:Name="btnEdit" Margin="10,0,0,0" Command="{Binding DataContext.EditFinanceAppsCageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"
+                                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}"/>
                                             </StackPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
@@ -97,7 +97,17 @@
                                 <GridViewColumn DisplayMemberBinding="{Binding CageAddress}" Header="{x:Static lang:Lang.txtAddress}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding CageDesc}" Header="{x:Static lang:Lang.wRemark}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding Lang}" Header="{x:Static lang:Lang.wSpeakLangCd}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding UpdDt}" Header="{x:Static lang:Lang.wTime}" />
+
+                                <GridViewColumn Header="{x:Static lang:Lang.wTime}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding UpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
+                                <!--<GridViewColumn DisplayMemberBinding="{Binding UpdDt}" Header="{x:Static lang:Lang.wTime}" />-->
+                                
                                 <GridViewColumn DisplayMemberBinding="{Binding UpdBy}" Header="{x:Static lang:Lang.wUpdatedby}" />
                             </GridView>
                         </b:ListViewEx.View>
@@ -112,8 +122,8 @@
                     Padding="10"
                     BorderBrush="LightGray"
                     BorderThickness="1"
-                    CornerRadius="5"
-                    IsEnabled="{Binding IsEnabledUcPhotoVM1}">                    
+                    CornerRadius="5">
+                    <!--IsEnabled="{Binding IsEnabledUcPhotoVM1}">-->                    
                     <uc:UcPhotoView DataContext="{Binding UcPhotoVM1}" />
                 </Border>
             </WrapPanel>

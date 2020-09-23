@@ -148,7 +148,7 @@ namespace RollsMary.Place.ViewModel {
                 if (_ucPhotoVM1 == null) {
                     _ucPhotoVM1 = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "FinanceAppsCageInfo", null, FileType.ID.ToString(), true);
                     _ucPhotoVM1.borderThickness = 0;
-                    _ucPhotoVM1.IsUseWaterMark = true;
+                    _ucPhotoVM1.IsUseWaterMark = true;      
                     _ucPhotoVM1.IsAutoSave = true;
                 }
                 return _ucPhotoVM1;
@@ -158,6 +158,13 @@ namespace RollsMary.Place.ViewModel {
         private bool __isNew = false;
 
         public bool IsNew { get { return __isNew; } set { Set(() => IsNew, ref __isNew, value); } }
+
+        //private bool _IsEnabledUcPhotoVM1 = true;
+
+        //public bool IsEnabledUcPhotoVM1 {
+        //    get { return _IsEnabledUcPhotoVM1; }
+        //    set { Set(() => IsEnabledUcPhotoVM1, ref _IsEnabledUcPhotoVM1, value); }
+        //}
 
 
         private ObservableCollection<GetTableSummaryResult> __TableSummaryList;
@@ -197,6 +204,7 @@ namespace RollsMary.Place.ViewModel {
                 if (__SelectedTableSummary != null) {
                     //LoadTable(__SelectedTableSummary.wCompNo, UcPagerVM1.PageSize, 1);
                     __ucPagerVM1.PageNum = 1;
+                    LoadFinanceAppsCage(__SelectedTableSummary.wCompNo, __SelectedTableSummary.wCageCodeIn);
                 }
             }
         }
@@ -245,7 +253,8 @@ namespace RollsMary.Place.ViewModel {
 
         #region ICommands
 
-        //private RelayCommand<GetFinanceAppsCageInfoResult> __EditFinanceAppsCageCommand;
+        private RelayCommand<GetFinanceAppsCageInfoResult> __EditFinanceAppsCageCommand;
+
         //public RelayCommand<GetFinanceAppsCageInfoResult> EditFinanceAppsCageCommand {
         //    get {
         //        if (__EditFinanceAppsCageCommand == null)

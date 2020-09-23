@@ -257,7 +257,7 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
 		
 		private string _SysStatus;
 		
-		private long _UpdBy;
+		private string _UpdBy;
 		
 		private System.DateTime _UpdDt;
 		
@@ -393,8 +393,8 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
-		public long UpdBy
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="NVarChar(30)")]
+		public string UpdBy
 		{
 			get
 			{

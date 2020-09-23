@@ -43230,7 +43230,7 @@ namespace RollsMary.Place.PlaceService {
         private string SysStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long UpdByField;
+        private string UpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime UpdDtField;
@@ -43350,12 +43350,12 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long UpdBy {
+        public string UpdBy {
             get {
                 return this.UpdByField;
             }
             set {
-                if ((this.UpdByField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.UpdByField, value) != true)) {
                     this.UpdByField = value;
                     this.RaisePropertyChanged("UpdBy");
                 }
