@@ -2713,11 +2713,11 @@
                                                                 </MouseBinding>
                                                             </TextBlock.InputBindings>
                                                         </TextBlock>
-                                                        <StackPanel Orientation="Horizontal" Visibility="{Binding DataContext.IsShowSCC_Bal_before, RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                        <!--<StackPanel Orientation="Horizontal" Visibility="{Binding DataContext.IsShowSCC_Bal_after, RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
                                                             <TextBlock Text=" (" TextBlock.Foreground="Red" />
-                                                            <TextBlock Text="{Binding wSCC_Bal_before, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextBlock.Foreground="Red" />
+                                                            <TextBlock Text="{Binding wSCC_Bal_after, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextBlock.Foreground="Red" />
                                                             <TextBlock Text=")" TextBlock.Foreground="Red" />
-                                                        </StackPanel>
+                                                        </StackPanel>-->
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>

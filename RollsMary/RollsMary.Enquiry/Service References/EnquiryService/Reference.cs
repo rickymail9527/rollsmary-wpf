@@ -5270,6 +5270,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         private System.Nullable<System.DateTime> wAnswerDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeviceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wDurationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5402,6 +5405,19 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((this.wAnswerDtField.Equals(value) != true)) {
                     this.wAnswerDtField = value;
                     this.RaisePropertyChanged("wAnswerDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDevice {
+            get {
+                return this.wDeviceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeviceField, value) != true)) {
+                    this.wDeviceField = value;
+                    this.RaisePropertyChanged("wDevice");
                 }
             }
         }
@@ -5630,13 +5646,16 @@ namespace RollsMary.Enquiry.EnquiryService {
         private string wDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeviceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wDurationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDurationTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wHasIVRField;
+        private string wHasIVRField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIVRResultField;
@@ -5802,6 +5821,19 @@ namespace RollsMary.Enquiry.EnquiryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDevice {
+            get {
+                return this.wDeviceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeviceField, value) != true)) {
+                    this.wDeviceField = value;
+                    this.RaisePropertyChanged("wDevice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int wDuration {
             get {
                 return this.wDurationField;
@@ -5828,12 +5860,12 @@ namespace RollsMary.Enquiry.EnquiryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wHasIVR {
+        public string wHasIVR {
             get {
                 return this.wHasIVRField;
             }
             set {
-                if ((this.wHasIVRField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.wHasIVRField, value) != true)) {
                     this.wHasIVRField = value;
                     this.RaisePropertyChanged("wHasIVR");
                 }

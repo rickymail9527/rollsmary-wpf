@@ -17460,6 +17460,9 @@ namespace RollsMary.Marketing.MarketingService {
         private string wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wSunpplLockField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSysLangField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -17931,6 +17934,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wSunpplLock {
+            get {
+                return this.wSunpplLockField;
+            }
+            set {
+                if ((this.wSunpplLockField.Equals(value) != true)) {
+                    this.wSunpplLockField = value;
+                    this.RaisePropertyChanged("wSunpplLock");
                 }
             }
         }
