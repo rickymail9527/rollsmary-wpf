@@ -621,7 +621,7 @@ namespace RollsMary.Share.Models.SMS {
                     if (_multiStoreAmountLst.Any()) {
                         foreach (var _multiStoretotalAmt in _multiStoreAmountLst.OrderBy(o => o.wSeq)) {
                             //_rtn = "<wtxt" + _multiStoretotalAmt.wCurrCode + ">" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
-                            _rtn += (string.IsNullOrEmpty(_rtn) ? string.Empty : "\r\n") + _multiStoretotalAmt.wCurrCode.ToSMSLvl3Tag() + ":" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                            _rtn += (string.IsNullOrEmpty(_rtn) ? string.Empty : "\r\n") + _multiStoretotalAmt.wCurrCode.ToSMSLvl3Tag() + "：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                         }
                     }
                 }
