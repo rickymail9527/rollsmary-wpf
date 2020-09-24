@@ -85,6 +85,13 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((ISingleResult<SetFinanceAppsCageInfoResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetFinanceAppsCage_ByRowId")]
+		public ISingleResult<GetFinanceAppsCage_ByRowIdResult> GetFinanceAppsCage_ByRowId([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowId)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowId);
+			return ((ISingleResult<GetFinanceAppsCage_ByRowIdResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetPitGamingInfoTotalAmtResult
@@ -435,6 +442,32 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
 		}
 	}
 	
+	public partial class SetFinanceAppsCageInfoResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetFinanceAppsCageInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetFinanceAppsCage_ByRowIdResult
 	{
 		
@@ -618,32 +651,6 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
 				if ((this._UpdDt != value))
 				{
 					this._UpdDt = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SetFinanceAppsCageInfoResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SetFinanceAppsCageInfoResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
 				}
 			}
 		}

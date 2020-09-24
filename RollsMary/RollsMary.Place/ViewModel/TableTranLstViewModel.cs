@@ -181,6 +181,7 @@ namespace RollsMary.Place.ViewModel {
         private ObservableCollection<GetFinanceAppsCageInfoResult> __FinanceAppsCageList;
 
         public ObservableCollection<GetFinanceAppsCageInfoResult> FinanceAppsCageList {
+
             get { return __FinanceAppsCageList; }
             set { Set(() => FinanceAppsCageList, ref __FinanceAppsCageList, value); }
         }
@@ -249,7 +250,7 @@ namespace RollsMary.Place.ViewModel {
 
         public bool IsTableGridBusy { get { return __IsTableGridBusy; } set { Set(() => IsTableGridBusy, ref __IsTableGridBusy, value); } }
 
-        
+
         private bool __IsCageInfoGridBusy;
 
         public bool IsCageInfoGridBusy { get { return __IsCageInfoGridBusy; } set { Set(() => IsCageInfoGridBusy, ref __IsCageInfoGridBusy, value); } }
@@ -369,10 +370,10 @@ namespace RollsMary.Place.ViewModel {
         private void LoadFinanceAppsCage(int pCompNo, string pCageCodeIn) {
             IsCageInfoGridBusy = true;
             try {
-                GetFinanceAppsCageInfoRt _rt = new GetFinanceAppsCageInfoRt()  {
-                        pCompNo = pCompNo,
-                        bCageCodeIn = pCageCodeIn,
-                    };
+                GetFinanceAppsCageInfoRt _rt = new GetFinanceAppsCageInfoRt() {
+                    pCompNo = pCompNo,
+                    bCageCodeIn = pCageCodeIn,
+                };
                 GetFinanceAppsCageInfoRp _rp = __repository.GetFinanceAppsCageInfo(_rt);
                 if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wRecordCount > 0) {
                     FinanceAppsCageList = new ObservableCollection<GetFinanceAppsCageInfoResult>(_rp.wLst);
@@ -440,7 +441,7 @@ namespace RollsMary.Place.ViewModel {
                 ActionType.EDIT);
         }
 
-            private void EditFinanceAppsCage(GetFinanceAppsCageInfoResult pRecord) {
+        private void EditFinanceAppsCage(GetFinanceAppsCageInfoResult pRecord) {
             if (pRecord == null)
                 return;
             CreatePopup(typeof(FinanceAppsCageView),
