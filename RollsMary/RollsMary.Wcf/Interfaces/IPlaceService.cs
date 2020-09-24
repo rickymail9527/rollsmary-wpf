@@ -1,10 +1,10 @@
-﻿using RollsMary.Data.DataContext.PlaceContext;
+﻿using System.Collections.Generic;
+using System.ServiceModel;
+using System.ServiceModel.Web;
+using RollsMary.Data.DataContext.PlaceContext;
 using RollsMary.Data.RequestModels.Place;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Place;
-using System.Collections.Generic;
-using System.ServiceModel;
-using System.ServiceModel.Web;
 
 namespace RollsMary.Wcf.Interfaces {
     // NOTE: You can use the "Rename" command on the "Refactor" menu to change the interface name "IPlaceService" in both code and config file together.
@@ -542,6 +542,12 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetFinanceAppsCageInfo")]
         GetFinanceAppsCageInfoRp GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt);
 
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetFinanceAppsCageInfo")]
+        SetFinanceAppsCageInfoRp SetFinanceAppsCageInfo(SetFinanceAppsCageInfoRt pRt);
+        
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetFinanceAppsCage_ByRowId")]

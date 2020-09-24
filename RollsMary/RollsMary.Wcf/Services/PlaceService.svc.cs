@@ -1,4 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.ServiceModel;
+using Newtonsoft.Json;
 using RollsMary.Data.DataContext.PlaceContext;
 using RollsMary.Data.Infos.Place;
 using RollsMary.Data.Infos.Base;
@@ -8,10 +12,6 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Place;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
@@ -149,6 +149,27 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public SetFinanceAppsCageInfoRp SetFinanceAppsCageInfo(SetFinanceAppsCageInfoRt pRt) {
+            SetFinanceAppsCageInfoRp _rp = new SetFinanceAppsCageInfoRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.SetFinanceAppsCageInfo(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+
 
         public GetTableRp GetTable(GetTableRt pRt) {
             GetTableRp _rp = new GetTableRp();
@@ -1826,6 +1847,6 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-        
+
     }
 }

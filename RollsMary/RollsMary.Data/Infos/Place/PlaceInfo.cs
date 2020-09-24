@@ -1,4 +1,13 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Web;
+using System.Xml;
+using System.Xml.Linq;
+using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data.Api.RequestModels;
 using RollsMary.Data.Api.ResponseModels;
@@ -13,15 +22,6 @@ using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using SMSEngine;
 using SMSEngine.Models;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Web;
-using System.Xml;
-using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.Place {
 
@@ -29,6 +29,7 @@ namespace RollsMary.Data.Infos.Place {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPconnectionString_rpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
         //     private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
@@ -3217,6 +3218,32 @@ namespace RollsMary.Data.Infos.Place {
         }
 
         #region "SUNERP"
+
+        public List<DataContext.SUNERP.PlaceContext.SetFinanceAppsCageInfoResult> SetFinanceAppsCageInfo(SetFinanceAppsCageInfoRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<DataContext.SUNERP.PlaceContext.SetFinanceAppsCageInfoResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                        TestMode = "0",
+                        NonceToken = ""
+                    };
+                    string _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                    string _pJson = JsonConvert.SerializeObject(pRt.pLst);
+                    _rtnList = _dc.SetFinanceAppsCageInfo(_pBaseJson, _pJson, 10, 'Y', ref pErrCode, ref pMsg).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
         public List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCageInfoResult> GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCageInfoResult> _rtnList = null;
             try {

@@ -1,12 +1,12 @@
-﻿using RollsMary.Place.PlaceService;
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using RollsMary.Place.PlaceService;
 using RollsMary.Share;
 using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Model;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace RollsMary.Place.Service {
     public class PlaceRepository : IPlaceRepository {
@@ -114,6 +114,21 @@ namespace RollsMary.Place.Service {
 
             return _rtn;
         }
+
+        public SetFinanceAppsCageInfoRp SetFinanceAppsCageInfo(SetFinanceAppsCageInfoRt pRt) {
+            SetFinanceAppsCageInfoRp _rtn = new SetFinanceAppsCageInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetFinanceAppsCageInfo(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+
+        }
+
 
         public GetFinanceAppsCageInfoRp GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt) {
             GetFinanceAppsCageInfoRp _rtn = new GetFinanceAppsCageInfoRp();
@@ -1684,6 +1699,7 @@ namespace RollsMary.Place.Service {
 
             return _rtn;
         }
+
 
     }
 }
