@@ -115,27 +115,6 @@ namespace RollsMary.Place.Service {
             return _rtn;
         }
 
-//        public async Task<GetTableRp> GetFinanceAppsCageInfo(int RowID, int pCompNo, string pCageCodeIn, string pCageName, char pStatus, string pLang) {
-//    GetFinanceAppsCageInfoRp _rtn = new GetTableRp();
-//    using (var _client = CreateClient()) {
-//        try {
-//            GetTableRt _rt = new GetTableRt() {
-//                pCompNo = pCompNo,
-//                bCageCodeIn = pCageCodeIn,
-//                pTableCName = pTableCName,
-//                pStatus = pStatus,
-//                bPageSize = pPageSize,
-//                bPageNum = pPageNum
-//            };
-//            _rtn = await _client.GetTableAsync(_rt);
-//        } catch (Exception ex) {
-//            throw ex;
-//        }
-//    }
- 
-//    return _rtn;
-//}
-
         public GetFinanceAppsCageInfoRp GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt) {
             GetFinanceAppsCageInfoRp _rtn = new GetFinanceAppsCageInfoRp();
             using (var _client = CreateClient()) {
@@ -147,6 +126,19 @@ namespace RollsMary.Place.Service {
             }
 
             return _rtn;
+        }
+
+        public async Task<GetFinanceAppsCage_ByRowIdRp> GetFinanceAppsCage_ByRowId(GetByRowIdRt pRt) {
+            GetFinanceAppsCage_ByRowIdRp _rp = new GetFinanceAppsCage_ByRowIdRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetFinanceAppsCage_ByRowIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rp;
         }
 
         public async Task<GetTableRp> GetTable(int pCompNo, string pCageCodeIn, string pTableCName, string pRoomCName, string pStatus, int pPageSize, int pPageNum) {

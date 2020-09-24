@@ -10909,6 +10909,10 @@ namespace RollsMary.Place.PlaceService {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+
+        public static implicit operator GetTable_ByRowIdResult(GetFinanceAppsCage_ByRowIdResult v) {
+            throw new NotImplementedException();
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -43387,6 +43391,216 @@ namespace RollsMary.Place.PlaceService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFinanceAppsCage_ByRowIdRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Place")]
+    [System.SerializableAttribute()]
+    public partial class GetFinanceAppsCage_ByRowIdRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Place.PlaceService.GetFinanceAppsCage_ByRowIdResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Place.PlaceService.GetFinanceAppsCage_ByRowIdResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFinanceAppsCage_ByRowIdResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.PlaceCo" +
+        "ntext")]
+    [System.SerializableAttribute()]
+    public partial class GetFinanceAppsCage_ByRowIdResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageAddressField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageDescField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CageNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string LangField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SysStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime UpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageAddress {
+            get {
+                return this.CageAddressField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageAddressField, value) != true)) {
+                    this.CageAddressField = value;
+                    this.RaisePropertyChanged("CageAddress");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageCodeIn {
+            get {
+                return this.CageCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageCodeInField, value) != true)) {
+                    this.CageCodeInField = value;
+                    this.RaisePropertyChanged("CageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageDesc {
+            get {
+                return this.CageDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageDescField, value) != true)) {
+                    this.CageDescField = value;
+                    this.RaisePropertyChanged("CageDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CageName {
+            get {
+                return this.CageNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CageNameField, value) != true)) {
+                    this.CageNameField = value;
+                    this.RaisePropertyChanged("CageName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                if ((this.CompNoField.Equals(value) != true)) {
+                    this.CompNoField = value;
+                    this.RaisePropertyChanged("CompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Lang {
+            get {
+                return this.LangField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.LangField, value) != true)) {
+                    this.LangField = value;
+                    this.RaisePropertyChanged("Lang");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SysStatus {
+            get {
+                return this.SysStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SysStatusField, value) != true)) {
+                    this.SysStatusField = value;
+                    this.RaisePropertyChanged("SysStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                if ((this.UpdByField.Equals(value) != true)) {
+                    this.UpdByField = value;
+                    this.RaisePropertyChanged("UpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime UpdDt {
+            get {
+                return this.UpdDtField;
+            }
+            set {
+                if ((this.UpdDtField.Equals(value) != true)) {
+                    this.UpdDtField = value;
+                    this.RaisePropertyChanged("UpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseSMSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Place.PlaceService.SetSMSTableRollRt))]
@@ -44447,6 +44661,12 @@ namespace RollsMary.Place.PlaceService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetFinanceAppsCageInfo", ReplyAction="http://tempuri.org/IPlaceService/GetFinanceAppsCageInfoResponse")]
         System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetFinanceAppsCageInfoRp> GetFinanceAppsCageInfoAsync(RollsMary.Place.PlaceService.GetFinanceAppsCageInfoRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetFinanceAppsCage_ByRowId", ReplyAction="http://tempuri.org/IPlaceService/GetFinanceAppsCage_ByRowIdResponse")]
+        RollsMary.Place.PlaceService.GetFinanceAppsCage_ByRowIdRp GetFinanceAppsCage_ByRowId(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetFinanceAppsCage_ByRowId", ReplyAction="http://tempuri.org/IPlaceService/GetFinanceAppsCage_ByRowIdResponse")]
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetFinanceAppsCage_ByRowIdRp> GetFinanceAppsCage_ByRowIdAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -45462,6 +45682,14 @@ namespace RollsMary.Place.PlaceService {
         
         public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetFinanceAppsCageInfoRp> GetFinanceAppsCageInfoAsync(RollsMary.Place.PlaceService.GetFinanceAppsCageInfoRt pRt) {
             return base.Channel.GetFinanceAppsCageInfoAsync(pRt);
+        }
+        
+        public RollsMary.Place.PlaceService.GetFinanceAppsCage_ByRowIdRp GetFinanceAppsCage_ByRowId(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
+            return base.Channel.GetFinanceAppsCage_ByRowId(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetFinanceAppsCage_ByRowIdRp> GetFinanceAppsCage_ByRowIdAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
+            return base.Channel.GetFinanceAppsCage_ByRowIdAsync(pRt);
         }
     }
 }

@@ -965,7 +965,8 @@ namespace RollsMary.Share.Global.Constants {
         IOU,
         ROVE,
         AgentMD,
-        POKERNEWS
+        POKERNEWS,
+        FINANCEAPPSCAGEINFO
     }
 
     [Flags]

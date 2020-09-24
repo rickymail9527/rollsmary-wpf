@@ -952,6 +952,7 @@
     <Compile Include="ResponseModels\Master\SetSunpplActionCodeFailLogRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranTripLstRp.cs" />
     <Compile Include="ResponseModels\Place\GetFinanceAppsCageInfoRp.cs" />
+    <Compile Include="ResponseModels\Place\GetFinanceAppsCage_ByRowIdRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDContactNotesByRefRIDRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPitTranCustList_PokerRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollManagementLstRp.cs" />

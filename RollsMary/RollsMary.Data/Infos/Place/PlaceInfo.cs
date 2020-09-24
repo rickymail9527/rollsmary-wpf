@@ -776,6 +776,7 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+
         public List<GetTable_ByRowIdResult> GetTable_ByRowId(RequestModels.GetByRowIdRt pRt, ref string pMsg) {
             List<GetTable_ByRowIdResult> _rtn = new List<GetTable_ByRowIdResult>();
             try {
@@ -3221,7 +3222,7 @@ namespace RollsMary.Data.Infos.Place {
             try {
                 using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPconnectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetFinanceAppsCageInfo(0, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCageName, pRt.pStatus, pRt.pLang).ToList();
+                    _rtnList = _dc.GetFinanceAppsCageInfo(0, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCageName, 'A', pRt.pLang).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -3230,6 +3231,22 @@ namespace RollsMary.Data.Infos.Place {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCage_ByRowIdResult> GetFinanceAppsCage_ByRowId(RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCage_ByRowIdResult> _rtn = new List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCage_ByRowIdResult>();
+            try {
+                using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPconnectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetFinanceAppsCage_ByRowId(pRt.RowID).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetFinanceAppsCage_ByRowId", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
 
         public DataContext.SUNERP.PlaceContext.GetPitGamingInfoTotalAmtResult GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt, ref string pMsg) {

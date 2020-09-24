@@ -34654,4 +34654,7 @@
   <data name="action_UNLOCK_type" xml:space="preserve">
     <value>解鎖</value>
   </data>
+	<data name="txtVIPRoomInfo" xml:space="preserve">
+    <value>貴賓廳資料</value>
+  </data>
 </root>

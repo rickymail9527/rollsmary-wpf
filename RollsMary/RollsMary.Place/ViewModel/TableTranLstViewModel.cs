@@ -8,7 +8,9 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.ObjectModel;
+using System.Windows;
 using System.Linq;
+using System;
 
 namespace RollsMary.Place.ViewModel {
 
@@ -146,9 +148,11 @@ namespace RollsMary.Place.ViewModel {
         public UcPhotoViewModel UcPhotoVM1 {
             get {
                 if (_ucPhotoVM1 == null) {
-                    _ucPhotoVM1 = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.AGENT.ToString(), "FinanceAppsCageInfo", null, FileType.ID.ToString(), true);
+                    _ucPhotoVM1 = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.FINANCEAPPSCAGEINFO.ToString(), "FinanceAppsCageInfo", null, FileType.PHOTO.ToString(), true);
                     _ucPhotoVM1.borderThickness = 0;
-                    _ucPhotoVM1.IsUseWaterMark = true;      
+                    _ucPhotoVM1.IsUseWaterMark = true;
+                    _ucPhotoVM1.isVisReadOnly = Visibility.Visible;
+
                     _ucPhotoVM1.IsAutoSave = true;
                 }
                 return _ucPhotoVM1;
@@ -204,7 +208,13 @@ namespace RollsMary.Place.ViewModel {
                 if (__SelectedTableSummary != null) {
                     //LoadTable(__SelectedTableSummary.wCompNo, UcPagerVM1.PageSize, 1);
                     __ucPagerVM1.PageNum = 1;
+
                     LoadFinanceAppsCage(__SelectedTableSummary.wCompNo, __SelectedTableSummary.wCageCodeIn);
+                    UcPhotoVM1.ClearPhoto();
+                    if (!IsNew) {
+                        UcPhotoVM1.wRefRID = Convert.ToInt64(__SelectedTableSummary.wCageCodeIn);
+                    }
+
                 }
             }
         }
@@ -255,13 +265,13 @@ namespace RollsMary.Place.ViewModel {
 
         private RelayCommand<GetFinanceAppsCageInfoResult> __EditFinanceAppsCageCommand;
 
-        //public RelayCommand<GetFinanceAppsCageInfoResult> EditFinanceAppsCageCommand {
-        //    get {
-        //        if (__EditFinanceAppsCageCommand == null)
-        //            __EditFinanceAppsCageCommand = new RelayCommand<GetFinanceAppsCageInfoResult>((pRecord) => EditTable(pRecord));
-        //        return __EditFinanceAppsCageCommand;
-        //    }
-        //}
+        public RelayCommand<GetFinanceAppsCageInfoResult> EditFinanceAppsCageCommand {
+            get {
+                if (__EditFinanceAppsCageCommand == null)
+                    __EditFinanceAppsCageCommand = new RelayCommand<GetFinanceAppsCageInfoResult>((pRecord) => EditFinanceAppsCage(pRecord));
+                return __EditFinanceAppsCageCommand;
+            }
+        }
 
 
         private RelayCommand<GetTableResult> __NewTableTranCommand;
@@ -367,9 +377,6 @@ namespace RollsMary.Place.ViewModel {
                 if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wRecordCount > 0) {
                     FinanceAppsCageList = new ObservableCollection<GetFinanceAppsCageInfoResult>(_rp.wLst);
                     SelectedFinanceAppsCage = FinanceAppsCageList.FirstOrDefault();
-                    if (!IsNew) {
-                        UcPhotoVM1.wRefRID = SelectedFinanceAppsCage.RowID;
-                    }
                 } else {
                     if (FinanceAppsCageList != null) {
                         FinanceAppsCageList.Clear();
@@ -434,13 +441,13 @@ namespace RollsMary.Place.ViewModel {
         }
 
             private void EditFinanceAppsCage(GetFinanceAppsCageInfoResult pRecord) {
-            //if (pRecord == null)
-            //    return;
-            //CreatePopup(typeof(TableTranView),
-            //    "",
-            //    new ModelBase() { bRowID = pRecord.RowID ?? 0, bData = pRecord.wCompNo },
-            //    true,
-            //    ActionType.EDIT);
+            if (pRecord == null)
+                return;
+            CreatePopup(typeof(FinanceAppsCageView),
+                "",
+                new ModelBase() { bRowID = pRecord.RowID, bData = pRecord.CompNo },
+                true,
+                ActionType.EDIT);
         }
 
         private async void ReloadTableSummary(GetTableSummaryResult obj) {

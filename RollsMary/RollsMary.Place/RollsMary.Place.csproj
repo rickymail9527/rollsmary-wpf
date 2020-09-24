@@ -162,6 +162,7 @@
     <Compile Include="Service\PlaceRepository.cs" />
     <Compile Include="Service\IPlaceRepository.cs" />
     <Compile Include="ViewModel\CefTableFollowManagementViewModel.cs" />
+    <Compile Include="ViewModel\FinanceAppsCageViewModel.cs" />
     <Compile Include="ViewModel\FoodCategorySettingCefViewModel.cs" />
     <Compile Include="ViewModel\PitInfoManagementCefViewModel.cs" />
     <Compile Include="ViewModel\PitSupportCefViewModel.cs" />
@@ -312,6 +313,9 @@
     </Compile>
     <Compile Include="View\PitCefView.xaml.cs">
       <DependentUpon>PitCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\FinanceAppsCageView.xaml.cs">
+      <DependentUpon>FinanceAppsCageView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TableTranView.xaml.cs">
       <DependentUpon>TableTranView.xaml</DependentUpon>
@@ -589,6 +593,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetFinanceAppsCageInfoRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetFinanceAppsCage_ByRowIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetFloorPlanRp.datasource">
@@ -908,6 +918,10 @@
     <Page Include="View\PitCefView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\FinanceAppsCageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\TableTranView.xaml">
       <SubType>Designer</SubType>
