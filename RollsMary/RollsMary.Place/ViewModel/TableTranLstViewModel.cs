@@ -240,7 +240,7 @@ namespace RollsMary.Place.ViewModel {
             set {
                 Set(() => SelectedTable, ref __SelectedTable, value);
                 if (__SelectedTable != null) {
-                    //LoadTableDtl(__SelectedTable.wTableCodeIn, UcPagerVM2.PageSize, 1);
+                    //LoadTableDtl(__SelectedTable.wTableCodeIn, UcPagerVM2.PageSize, 1);rep
                     __ucPagerVM2.PageNum = 1;
                 }
             }
@@ -274,6 +274,16 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private RelayCommand<GetFinanceAppsCageInfoResult> __NewFinanceAppsCageCommand;
+
+        public RelayCommand<GetFinanceAppsCageInfoResult> NewFinanceAppsCageCommand {
+            get {
+                if (__NewFinanceAppsCageCommand == null) {
+                    __NewFinanceAppsCageCommand = new RelayCommand<GetFinanceAppsCageInfoResult>((pRecord) => NewFinanceAppsCage(pRecord));
+                }
+                return __NewFinanceAppsCageCommand;
+            }
+        }
 
         private RelayCommand<GetTableResult> __NewTableTranCommand;
 
@@ -449,6 +459,11 @@ namespace RollsMary.Place.ViewModel {
                 new ModelBase() { bRowID = pRecord.RowID, bData = pRecord.CompNo },
                 true,
                 ActionType.EDIT);
+        }
+
+        private void NewFinanceAppsCage(GetFinanceAppsCageInfoResult pRecord) {
+            if (pRecord == null) return;
+            CreatePopup(typeof(FinanceAppsCageView), "", new ModelBase() { bData = pRecord, bActionType = ActionType.INSERT }, true, ActionType.INSERT);
         }
 
         private async void ReloadTableSummary(GetTableSummaryResult obj) {

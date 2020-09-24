@@ -16,71 +16,37 @@
         <StackPanel Orientation="Vertical">
             <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                 <uc:UcCompanyView DataContext="{Binding UcCompanyVM}"/>
-                <!--<StackPanel Orientation="Horizontal" Margin="20,0,0,0">
-                    <TextBlock Text="{x:Static lang:Lang.wRoomCName}" Style="{StaticResource LabelStyle}"/>
-                    <TextBox Text="{Binding TableResult.wRoomCName}" IsEnabled="{Binding IsEdit}" Style="{StaticResource TextBoxStyle}"/>
-                </StackPanel>-->
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.txtVIPRoom}" Style="{StaticResource LabelStyle}"/>
+                    <TextBox Text="{Binding CageResult.CageCodeIn}" Style="{StaticResource TextBoxStyle}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <TextBlock Text="{x:Static lang:Lang.txtVIPRoomName}" Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding CageResult.CageName}" Style="{StaticResource TextBoxStyle}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <TextBlock Text="{x:Static lang:Lang.global_txtStatus}" Style="{StaticResource LabelStyle}"/>
+                    <b:ListBoxEx ItemsSource="{x:Static opt:ActiveStatusLst.Options}" SelectedValue="{Binding CageResult.SysStatus,Mode=TwoWay}"
+                         SelectedValuePath="Key" DisplayMemberPath="Title"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wSpeakLangCd}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox  x:Name="cbLangType" ItemsSource="{x:Static opt:RptLangLst.Options}" DisplayMemberPath="Title"
+                        SelectedValuePath="Key" SelectedValue="{Binding Path=LangTypeRid,Mode=TwoWay}" IsEnabled="True"/>
+                </StackPanel>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal"  Margin="0,10,0,0">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{x:Static lang:Lang.txtAddress}" Style="{StaticResource LabelStyle}"/>
-                    <TextBox Text="{Binding TableResult.wTableCName}" IsEnabled="{Binding IsEdit}" Style="{StaticResource TextBoxStyle}"/>
-                </StackPanel>
-                <!--<StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{x:Static lang:Lang.wTableStatus}" Style="{StaticResource LabelStyle}"/>
-                    <b:ListBoxEx ItemsSource="{x:Static opt:TableStatusLst.Options}" SelectedValue="{Binding TableResult.wStatus,Mode=TwoWay}"
-                         SelectedValuePath="Key" DisplayMemberPath="Title"/>
-                </StackPanel>-->
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{x:Static lang:Lang.wGame}" Style="{StaticResource LabelStyle}" />
-                    <ComboBox  x:Name="cbGameType" ItemsSource="{x:Static opt:GameTypeLst.OptionsAll}" DisplayMemberPath="Title"
-                        SelectedValuePath="Key" SelectedValue="{Binding Path=GameTypeRid,Mode=TwoWay}" IsEnabled="True"/>
-                </StackPanel>
+                <TextBlock Text="{x:Static lang:Lang.txtAddress}" Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding CageResult.CageAddress}" MinWidth="400" Style="{StaticResource TextBoxStyle}"/>
             </StackPanel>
-            <StackPanel Orientation="Horizontal">
-                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                    <TextBlock Text="{x:Static lang:Lang.wTableStatus}" Style="{StaticResource LabelStyle}"/>
-                    <b:ListBoxEx ItemsSource="{x:Static opt:TableStatusLst.Options}" SelectedValue="{Binding TableResult.wStatus,Mode=TwoWay}"
-                         SelectedValuePath="Key" DisplayMemberPath="Title"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                    <TextBlock Text="{x:Static lang:Lang.wUsagedStatus}" Style="{StaticResource LabelStyle}"/>
-                    <b:ListBoxEx ItemsSource="{x:Static opt:TableBookingStatusLst.Options}" SelectedValue="{Binding TableResult.wUsagedStatus,Mode=TwoWay}"
-                         SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="False"/>
-                </StackPanel>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" >
-                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                    <TextBlock Text="{x:Static lang:Lang.txtOccupiedTable}" Style="{StaticResource LabelStyle}"/>
-                    <CheckBox IsChecked="{Binding TableResult.wOccupiedRoom, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" IsEnabled="true" />
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="50,10,0,0">
-                    <TextBlock Text="{x:Static lang:Lang.txtMinAmt}" Style="{StaticResource LabelStyle}"/>
-                    <ComboBox
-                                            x:Name="cbCurrCode"
-                                            DisplayMemberPath="Title"
-                                            IsEnabled="{Binding AllowCurrCode}"
-                                            ItemsSource="{Binding CurrCodeList}"
-                                            SelectedValue="{Binding Path=TableResult.wCurrCode}"
-                                            SelectedValuePath="Key" />
-                    <TextBox Text="{Binding TableResult.wMinAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"   IsEnabled="True" Style="{StaticResource TextBoxStyle}" />
-                    <TextBlock
-                            Margin="5,0,0,0"
-                            Foreground="Black"
-                            Style="{StaticResource FooterStyle}"
-                            Text="{x:Static lang:Lang.global_txtTenk}"
-                             />
-                    <!--<b:ListBoxEx ItemsSource="{x:Static opt:TableBookingStatusLst.Options}" SelectedValue="{Binding TableResult.wUsagedStatus,Mode=TwoWay}"
-                         SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="False"/>-->
-                </StackPanel>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" Margin="0,10,0,50">
+            <StackPanel Orientation="Horizontal"  Margin="0,10,0,0">
                 <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"/>
-                <TextBox Text="{Binding TableResult.wRemark}"  MinWidth="400" IsEnabled="{Binding IsEdit}" Style="{StaticResource TextBoxStyle}"/>
-                <!--<TextBox Style="{StaticResource TextAreaStyle}" MinWidth="400" AcceptsReturn="True" MinHeight="10" MaxLength="200" 
-                         Text="{Binding TableResult.wRemark}">
-                </TextBox>-->
+                <TextBox Text="{Binding CageResult.CageDesc}" MinWidth="400" Style="{StaticResource TextBoxStyle}"/>
             </StackPanel>
         </StackPanel>
     </DockPanel>

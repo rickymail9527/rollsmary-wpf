@@ -3032,7 +3032,7 @@ namespace RollsMary.Place.PlaceService {
         private string pLangField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char pStatusField;
+        private string pStatusField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pCageCodeIn {
@@ -3087,12 +3087,12 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char pStatus {
+        public string pStatus {
             get {
                 return this.pStatusField;
             }
             set {
-                if ((this.pStatusField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
                     this.pStatusField = value;
                     this.RaisePropertyChanged("pStatus");
                 }
@@ -14831,7 +14831,10 @@ namespace RollsMary.Place.PlaceService {
         private string SysStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UpdByField;
+        private long UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UpdByNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime UpdDtField;
@@ -14964,14 +14967,27 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string UpdBy {
+        public long UpdBy {
             get {
                 return this.UpdByField;
             }
             set {
-                if ((object.ReferenceEquals(this.UpdByField, value) != true)) {
+                if ((this.UpdByField.Equals(value) != true)) {
                     this.UpdByField = value;
                     this.RaisePropertyChanged("UpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UpdByName {
+            get {
+                return this.UpdByNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UpdByNameField, value) != true)) {
+                    this.UpdByNameField = value;
+                    this.RaisePropertyChanged("UpdByName");
                 }
             }
         }

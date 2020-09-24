@@ -68,8 +68,8 @@ namespace RollsMary.Place.ViewModel {
         public string LangTypeRid {
             get { return (CageResult != null) ? CageResult.Lang : ""; }
             set {
-                if (CageResult  != null)
-                    CageResult.Lang= value;
+                if (CageResult != null)
+                    CageResult.Lang = value;
                 RaisePropertyChanged("LangTypeRid");
                 RaisePropertyChanged("CageResult");
             }
@@ -79,7 +79,7 @@ namespace RollsMary.Place.ViewModel {
         private bool _IsEdit = true;
         public bool IsEdit { get { return _IsEdit; } set { Set(() => IsEdit, ref _IsEdit, value); } }
 
-    
+
         #endregion getter and setter
 
         #region ICommand
@@ -107,7 +107,7 @@ namespace RollsMary.Place.ViewModel {
 
         public override bool Before_SaveCommand() {
             /*
-            保存前檢查CageCodeIn, Lang
+            保存前檢查CageCodeIn
             */
             if (string.IsNullOrEmpty(CageResult.CageCodeIn)) {
                 ShowMessage(DialogType.Caution, Lang.txtErrorRoomCName);
@@ -150,13 +150,13 @@ namespace RollsMary.Place.ViewModel {
             if (CageResult != null) {
                 _UcCompanyVM.SelectedCompany = _UcCompanyVM.CompanyResult.Where(r => r.wCompNo == CageResult.CompNo).FirstOrDefault();
             }
-             string _currCodeAvailable = LoginInfo.wCurrCodeAvailable;
+            string _currCodeAvailable = LoginInfo.wCurrCodeAvailable;
             if (LoginInfo.wCompLocationGrp == "mac01") {
-                        _currCodeAvailable += ",HKD";
-                        _currCodeAvailable += ",CNY";
-                    } else {
-                        _currCodeAvailable += ",CNY"; // oversea, if R card, then 'RMB'
-                    }
+                _currCodeAvailable += ",HKD";
+                _currCodeAvailable += ",CNY";
+            } else {
+                _currCodeAvailable += ",CNY"; // oversea, if R card, then 'RMB'
+            }
 
             string[] _includeCurrCode = _currCodeAvailable.Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
             CurrCodeLst _currCodeTypeLst = new CurrCodeLst();
@@ -166,21 +166,37 @@ namespace RollsMary.Place.ViewModel {
         private async void SaveData() {
             List<GetFinanceAppsCage_ByRowIdResult> _tables = new List<GetFinanceAppsCage_ByRowIdResult>();
 
-            
-            //_tables.Add(CageResult);
-            //SetTableRt _rt = new SetTableRt() {
-                
-            //    pData = _tables.ToArray(),
-            //    bActionType = PageActionType == ActionType.INSERT ? 'I' : 'U',
-            //    bMainCompNo = LoginInfo.wCompMainNo
-            //};
-            //OnlyMsgRp _u = await __repository.SetTable(_rt);
-            //if (_u.msg == "OK") {
-            //    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-            //    Run_CloseCommand(PopupResultType.Success);
-            //} else {
-            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _u.msg);
-            //}
+
+            _tables.Add(CageResult);
+            List<RollsMary.Place.PlaceService.GetFinanceAppsCageInfoResult> lst = new List<RollsMary.Place.PlaceService.GetFinanceAppsCageInfoResult>();
+
+            GetFinanceAppsCageInfoResult item = new GetFinanceAppsCageInfoResult() {
+                RowID = PageActionType == ActionType.INSERT ? 0 : CageResult.RowID,
+                CageAddress = CageResult.CageAddress,
+                CageDesc = CageResult.CageDesc,
+                CageCodeIn = CageResult.CageCodeIn,
+                CageName = CageResult.CageName,
+                CompNo = CageResult.CompNo,
+                Lang = CageResult.Lang,
+                SysStatus = CageResult.SysStatus,
+                UpdBy = CageResult.UpdBy,
+                UpdDt = CageResult.UpdDt,
+                RecordState = (PageActionType == ActionType.INSERT ? "I" : "U")
+            };
+            lst.Add(item);
+
+            SetFinanceAppsCageInfoRt _rt = new SetFinanceAppsCageInfoRt() {
+                pLst = lst.ToArray(),
+                bActionType = PageActionType == ActionType.INSERT ? 'I' : 'U',
+                bMainCompNo = LoginInfo.wCompMainNo
+            };
+            SetFinanceAppsCageInfoRp _u = __repository.SetFinanceAppsCageInfo(_rt);
+            if (_u.msg == "OK") {
+                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                Run_CloseCommand(PopupResultType.Success);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _u.msg);
+            }
         }
 
         #endregion private function

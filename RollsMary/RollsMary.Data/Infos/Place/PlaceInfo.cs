@@ -3249,7 +3249,7 @@ namespace RollsMary.Data.Infos.Place {
             try {
                 using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPconnectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetFinanceAppsCageInfo(0, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCageName, 'A', pRt.pLang).ToList();
+                    _rtnList = _dc.GetFinanceAppsCageInfo(0, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCageName, "A", pRt.pLang).ToList();
                 }
                 pMsg = "";
                 return _rtnList;

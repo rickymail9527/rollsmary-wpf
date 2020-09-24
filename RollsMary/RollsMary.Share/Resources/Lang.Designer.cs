@@ -68867,6 +68867,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 貴賓廳名稱.
+        /// </summary>
+        public static string txtVIPRoomName {
+            get {
+                return ResourceManager.GetString("txtVIPRoomName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示的欄位.
         /// </summary>
         public static string txtVisibleColumn {
