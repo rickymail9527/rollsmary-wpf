@@ -52670,7 +52670,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 5年.
+        ///   Looks up a localized string similar to 5年前.
         /// </summary>
         public static string txtPreYearMth_FiveYears {
             get {
@@ -52679,7 +52679,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 1個月.
+        ///   Looks up a localized string similar to 1個月前.
         /// </summary>
         public static string txtPreYearMth_OneMonths {
             get {
@@ -52688,7 +52688,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 1年.
+        ///   Looks up a localized string similar to 1年前.
         /// </summary>
         public static string txtPreYearMth_OneYear {
             get {
@@ -52697,7 +52697,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 6個月.
+        ///   Looks up a localized string similar to 6個月前.
         /// </summary>
         public static string txtPreYearMth_SixMonths {
             get {
@@ -52706,7 +52706,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 3個月.
+        ///   Looks up a localized string similar to 3個月前.
         /// </summary>
         public static string txtPreYearMth_ThreeMonths {
             get {
@@ -52715,7 +52715,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 3年.
+        ///   Looks up a localized string similar to 3年前.
         /// </summary>
         public static string txtPreYearMth_ThreeYears {
             get {

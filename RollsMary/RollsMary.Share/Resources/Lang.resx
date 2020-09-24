@@ -34430,22 +34430,22 @@
     <value>派房管理</value>
   </data>
   <data name="txtPreYearMth_FiveYears" xml:space="preserve">
-    <value>5年</value>
+    <value>5年前</value>
   </data>
   <data name="txtPreYearMth_ThreeYears" xml:space="preserve">
-    <value>3年</value>
+    <value>3年前</value>
   </data>
   <data name="txtPreYearMth_OneYear" xml:space="preserve">
-    <value>1年</value>
+    <value>1年前</value>
   </data>
   <data name="txtPreYearMth_SixMonths" xml:space="preserve">
-    <value>6個月</value>
+    <value>6個月前</value>
   </data>
   <data name="txtPreYearMth_ThreeMonths" xml:space="preserve">
-    <value>3個月</value>
+    <value>3個月前</value>
   </data>
   <data name="txtPreYearMth_OneMonths" xml:space="preserve">
-    <value>1個月</value>
+    <value>1個月前</value>
   </data>
   <data name="txtPreYearMth_EndLastYear" xml:space="preserve">
     <value>年初至今</value>
