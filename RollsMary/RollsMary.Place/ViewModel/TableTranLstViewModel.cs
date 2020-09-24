@@ -11,6 +11,7 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using System.Linq;
 using System;
+using RollsMary.Share.Global;
 
 namespace RollsMary.Place.ViewModel {
 
@@ -274,12 +275,12 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private RelayCommand<GetFinanceAppsCageInfoResult> __NewFinanceAppsCageCommand;
+        private RelayCommand __NewFinanceAppsCageCommand;
 
-        public RelayCommand<GetFinanceAppsCageInfoResult> NewFinanceAppsCageCommand {
+        public RelayCommand NewFinanceAppsCageCommand {
             get {
                 if (__NewFinanceAppsCageCommand == null) {
-                    __NewFinanceAppsCageCommand = new RelayCommand<GetFinanceAppsCageInfoResult>((pRecord) => NewFinanceAppsCage(pRecord));
+                    __NewFinanceAppsCageCommand = new RelayCommand(() => NewFinanceAppsCage());
                 }
                 return __NewFinanceAppsCageCommand;
             }
@@ -461,9 +462,20 @@ namespace RollsMary.Place.ViewModel {
                 ActionType.EDIT);
         }
 
-        private void NewFinanceAppsCage(GetFinanceAppsCageInfoResult pRecord) {
-            if (pRecord == null) return;
-            CreatePopup(typeof(FinanceAppsCageView), "", new ModelBase() { bData = pRecord, bActionType = ActionType.INSERT }, true, ActionType.INSERT);
+        private void NewFinanceAppsCage() {
+
+            GetFinanceAppsCageInfoResult item = new GetFinanceAppsCageInfoResult() {
+                RowID = 0,
+                CageAddress = "",
+                CageDesc = "",
+                CageCodeIn = SelectedTableSummary.wCageCodeIn,
+                CageName = "",
+                CompNo = SelectedTableSummary.wCompNo,
+                Lang = "",
+                SysStatus = "A"
+            };
+
+            CreatePopup(typeof(FinanceAppsCageView), "", new ModelBase() { bData = item, bActionType = ActionType.INSERT }, true, ActionType.INSERT);
         }
 
         private async void ReloadTableSummary(GetTableSummaryResult obj) {
@@ -480,6 +492,8 @@ namespace RollsMary.Place.ViewModel {
                     //重新加载该公司的貴賓枱
 
                     UcPagerVM1.PageNum = 1;
+                    LoadFinanceAppsCage(SelectedTableSummary.wCompNo, SelectedTableSummary.wCageCodeIn);
+
                 }
 
             }

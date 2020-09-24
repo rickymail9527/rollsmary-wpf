@@ -179,8 +179,8 @@ namespace RollsMary.Place.ViewModel {
                 CompNo = CageResult.CompNo,
                 Lang = CageResult.Lang,
                 SysStatus = CageResult.SysStatus,
-                UpdBy = CageResult.UpdBy,
-                UpdDt = CageResult.UpdDt,
+                UpdBy = LoginInfo.wUserRid ?? 0,
+                UpdDt = DateTime.Now,
                 RecordState = (PageActionType == ActionType.INSERT ? "I" : "U")
             };
             lst.Add(item);

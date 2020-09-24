@@ -5,6 +5,7 @@ using RollsMary.Place.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
+using System.Windows;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +17,10 @@ namespace RollsMary.Place.ViewModel {
     public class TableTranViewModel : ViewModelBase {
         public override void Cleanup() {
             base.Cleanup();
+
+            //if (UcPhotoVM1 != null) {
+            //    UcPhotoVM1.ClearPhoto();
+            //}
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TableTranViewModel>(TypeKey);
         }
@@ -76,10 +81,25 @@ namespace RollsMary.Place.ViewModel {
 
         }
 
+        private UcPhotoViewModel _ucPhotoVM1;
+
+        public UcPhotoViewModel UcPhotoVM1 {
+            get {
+                if (_ucPhotoVM1 == null) {
+                    _ucPhotoVM1 = new UcPhotoViewModel(Lang.txtUploadPhoto, FileCategory.FINANCEAPPSCAGEINFO.ToString(), "mTable", null, FileType.PHOTO.ToString(), true);
+                    _ucPhotoVM1.borderThickness = 0;
+                    _ucPhotoVM1.IsUseWaterMark = true;
+                    _ucPhotoVM1.isVisReadOnly = Visibility.Visible;
+                    _ucPhotoVM1.IsAutoSave = true;
+                }
+                return _ucPhotoVM1;
+            }
+        }
+
         private bool _IsEdit = true;
         public bool IsEdit { get { return _IsEdit; } set { Set(() => IsEdit, ref _IsEdit, value); } }
 
-    
+
         #endregion getter and setter
 
         #region ICommand
@@ -140,6 +160,7 @@ namespace RollsMary.Place.ViewModel {
                     wStatus = 'O',
                     wUsagedStatus = "EMPTY"
                 };
+                UcPhotoVM1.wRefRID = 0;
             } else {
                 GetByRowIdRt _rt = new GetByRowIdRt() { RowID = __rowId };
                 GetTable_ByRowIdRp _u = await __repository.GetTable_ByRowId(_rt);
@@ -150,18 +171,19 @@ namespace RollsMary.Place.ViewModel {
                 }
                 IsEdit = false;
                 GameTypeRid = TableResult.wGameRid;
+                UcPhotoVM1.wRefRID = __rowId;
             }
             //顯示公司
             if (TableResult != null) {
                 _UcCompanyVM.SelectedCompany = _UcCompanyVM.CompanyResult.Where(r => r.wCompNo == TableResult.wCompNo).FirstOrDefault();
             }
-             string _currCodeAvailable = LoginInfo.wCurrCodeAvailable;
+            string _currCodeAvailable = LoginInfo.wCurrCodeAvailable;
             if (LoginInfo.wCompLocationGrp == "mac01") {
-                        _currCodeAvailable += ",HKD";
-                        _currCodeAvailable += ",CNY";
-                    } else {
-                        _currCodeAvailable += ",CNY"; // oversea, if R card, then 'RMB'
-                    }
+                _currCodeAvailable += ",HKD";
+                _currCodeAvailable += ",CNY";
+            } else {
+                _currCodeAvailable += ",CNY"; // oversea, if R card, then 'RMB'
+            }
 
             string[] _includeCurrCode = _currCodeAvailable.Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
             CurrCodeLst _currCodeTypeLst = new CurrCodeLst();
@@ -171,10 +193,10 @@ namespace RollsMary.Place.ViewModel {
         private async void SaveData() {
             List<GetTable_ByRowIdResult> _tables = new List<GetTable_ByRowIdResult>();
 
-            
+
             _tables.Add(TableResult);
             SetTableRt _rt = new SetTableRt() {
-                
+
                 pData = _tables.ToArray(),
                 bActionType = PageActionType == ActionType.INSERT ? 'I' : 'U',
                 bMainCompNo = LoginInfo.wCompMainNo
