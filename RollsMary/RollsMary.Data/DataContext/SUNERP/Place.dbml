@@ -39,4 +39,15 @@
       <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetFinanceAppsCageInfo" Method="SetFinanceAppsCageInfo">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pIsReturnRID" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetFinanceAppsCageInfoResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

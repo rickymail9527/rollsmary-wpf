@@ -622,6 +622,7 @@
     <Compile Include="Extend\Place\GetCustWinLossStaffResult.cs" />
     <Compile Include="Extend\Place\GetCustWinLossTranByCompV2Result.cs" />
     <Compile Include="Extend\Place\GetCustWinLoss_PLACEResult.cs" />
+    <Compile Include="Extend\Place\GetFinanceAppsCageInfoResult.cs" />
     <Compile Include="Extend\Place\GetRemark_InReading_PLACEResult.cs" />
     <Compile Include="Extend\Place\GetRollTranInForPlaceByCageV2Result.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentResult.cs" />
@@ -2171,6 +2172,7 @@
     <Compile Include="RequestModels\Place\GetOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Place\GetPitGamingInfoTotalAmtRt.cs" />
     <Compile Include="RequestModels\Place\GetTelebetCompSetRt.cs" />
+    <Compile Include="RequestModels\Place\SetFinanceAppsCageInfoRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Poker\GetPitTranCustList_PokerRt.cs" />
     <Compile Include="RequestModels\Poker\GetPokerAgentRt.cs" />

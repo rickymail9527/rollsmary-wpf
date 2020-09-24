@@ -1,9 +1,9 @@
-﻿using RollsMary.Place.PlaceService;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Model;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using RollsMary.Place.PlaceService;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Model;
 
 namespace RollsMary.Place.Service {
     public interface IPlaceRepository {
@@ -185,6 +185,7 @@ namespace RollsMary.Place.Service {
         Task<CallCreateLiveGameAdmissionRp> CallCreateLiveGameAdmission(CallCreateLiveGameAdmissionRt pRt);
         GetTelebetCompSetRp GetTelebetCompSet(GetTelebetCompSetRt pRt);
         GetFinanceAppsCageInfoRp GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt);
+        SetFinanceAppsCageInfoRp SetFinanceAppsCageInfo(SetFinanceAppsCageInfoRt pRt);
         void Add_ErrorLog(Add_ErrorLogRt pRt);
 
 

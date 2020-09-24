@@ -76,6 +76,15 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pCompNo, pCageCodeIn, pCageName, pSysStatus, pLang);
 			return ((ISingleResult<GetFinanceAppsCageInfoResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetFinanceAppsCageInfo")]
+		public ISingleResult<SetFinanceAppsCageInfoResult> SetFinanceAppsCageInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsReturnRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pMainCompNo, pIsReturnRID, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<SetFinanceAppsCageInfoResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetPitGamingInfoTotalAmtResult
@@ -421,6 +430,32 @@ namespace RollsMary.Data.DataContext.SUNERP.PlaceContext
 				if ((this._UpdDt != value))
 				{
 					this._UpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetFinanceAppsCageInfoResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetFinanceAppsCageInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}
