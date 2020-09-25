@@ -414,16 +414,6 @@ namespace RollsMary.Settlement.ViewModel {
         public string AgentFollowers { get { return __agentFollowMembers; } set { Set(() => AgentFollowers, ref __agentFollowMembers, value); } }
         private bool __isApplicationDtlShow;
         public bool IsApplicationDtlShow { get { return __isApplicationDtlShow; } set { Set(() => IsApplicationDtlShow, ref __isApplicationDtlShow, value); } }
-        private int __webWidth = Convert.ToInt32(SystemParameters.PrimaryScreenWidth);
-        private int __webHeight = Convert.ToInt32(SystemParameters.PrimaryScreenHeight);
-        public int webWidth {
-            get { return __webWidth; }
-            set { Set(() => webWidth, ref __webWidth, value); }
-        }
-        public int webHeight {
-            get { return __webHeight; }
-            set { Set(() => webHeight, ref __webHeight, value); }
-        }
         #endregion
 
         #region ICommand

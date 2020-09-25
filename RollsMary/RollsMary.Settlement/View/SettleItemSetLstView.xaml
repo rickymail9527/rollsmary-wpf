@@ -18,7 +18,7 @@
         xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
         xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
-    <DockPanel MaxWidth="{Binding webWidth}" MaxHeight="{Binding webHeight}">
+    <DockPanel>
         <DockPanel.Resources>
             <convert:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
