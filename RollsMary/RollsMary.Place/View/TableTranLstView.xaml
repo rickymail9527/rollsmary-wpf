@@ -82,9 +82,7 @@
                             <RowDefinition Height="180" />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1200" />
-                            <ColumnDefinition Width="200" />
-                            <!--<ColumnDefinition Width="210" />-->
+                            <ColumnDefinition Width="1400" />
                         </Grid.ColumnDefinitions>
                         <Button
                                 x:Name="btnNewFinanceAppsCage"
