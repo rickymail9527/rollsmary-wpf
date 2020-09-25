@@ -303,7 +303,7 @@ namespace RollsMary.Share.Models.SMS {
                 }
                 if (_multiStoreAmountLst.Any()) {
                     foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
-                        _rtn += (string.IsNullOrEmpty(_rtn) ? string.Empty : "\r\n") + _multiStoretotalAmt.wCurrCodeDisplay + ":" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                        _rtn += (string.IsNullOrEmpty(_rtn) ? string.Empty : "\r\n") + _multiStoretotalAmt.wCurrCodeDisplay + "：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                     }
                 }
 
