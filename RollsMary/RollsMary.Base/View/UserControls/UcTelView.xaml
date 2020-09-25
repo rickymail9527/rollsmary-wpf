@@ -236,7 +236,7 @@
                                     <GridViewColumn.HeaderTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <CheckBox Name="chkCheckedAll">
+                                                <CheckBox Name="chkCheckedAll" IsEnabled="False">
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="Checked">
                                                             <i:InvokeCommandAction Command="{Binding DataContext.CheckAllCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
@@ -275,7 +275,7 @@
                                     <GridViewColumn.HeaderTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <CheckBox>
+                                                <CheckBox IsEnabled="False">
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="Checked">
                                                             <i:InvokeCommandAction Command="{Binding DataContext.CheckAllCommand2, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />

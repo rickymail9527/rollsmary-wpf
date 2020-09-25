@@ -234,7 +234,7 @@ namespace RollsMary.Agent.ViewModel {
         private Visibility __IsCreditExpire = Visibility.Collapsed;
         public Visibility IsCreditExpire { get { return __IsCreditExpire; } set { Set(() => IsCreditExpire, ref __IsCreditExpire, value); } }
 
-        public Visibility IsShowSCC_Bal_before {
+        public Visibility IsShowSCC_Bal_after {
             get {
                 if (UcCompAllStatusVM.wLocation == "" && UcCompAllStatusVM.wCompNo == 0) {
                     return Visibility.Visible;
@@ -1146,7 +1146,7 @@ namespace RollsMary.Agent.ViewModel {
                 case "SelectedCompany":
                 case "SelectedLocation":
                     Load_AgentSummary_CompAll();
-                    RaisePropertyChanged("IsShowSCC_Bal_before");
+                    RaisePropertyChanged("IsShowSCC_Bal_after");
                     break;
             }
         }
@@ -9094,7 +9094,8 @@ namespace RollsMary.Agent.ViewModel {
                 case "Dev_PopCS_wRealOutstanding_Sum":
                     CreatePopup_DevTreeList(new PopupDevGridModel() {
                         pCol = _DevGridCol,
-                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
+                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V3(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() {
+                            pCurrCode = __SelectedCurrency,
                             pAgentCodeIn = _pValue,
                             pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_Sum > 0)),
@@ -9107,7 +9108,8 @@ namespace RollsMary.Agent.ViewModel {
                 case "Dev_PopCS_wRealOutstanding_OD_Sum":
                     CreatePopup_DevTreeList(new PopupDevGridModel() {
                         pCol = _DevGridCol,
-                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
+                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V3(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() {
+                            pCurrCode = __SelectedCurrency,
                             pAgentCodeIn = _pValue,
                             pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_OD_Sum > 0)),
@@ -9120,7 +9122,8 @@ namespace RollsMary.Agent.ViewModel {
                 case "Dev_PopCS_wOutstanding_NSettle":
                     CreatePopup_DevTreeList(new PopupDevGridModel() {
                         pCol = _DevGridCol,
-                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
+                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V3(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() {
+                            pCurrCode = __SelectedCurrency,
                             pAgentCodeIn = _pValue,
                             pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_NSettle > 0)),
@@ -9133,7 +9136,8 @@ namespace RollsMary.Agent.ViewModel {
                 case "Dev_PopCS_wOutstanding_Store":
                     CreatePopup_DevTreeList(new PopupDevGridModel() {
                         pCol = _DevGridCol,
-                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
+                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V3(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() {
+                            pCurrCode = __SelectedCurrency,
                             pAgentCodeIn = _pValue,
                             pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_Store > 0)),
