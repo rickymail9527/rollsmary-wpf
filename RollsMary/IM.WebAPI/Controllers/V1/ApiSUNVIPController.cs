@@ -54,6 +54,8 @@ namespace IM.WebAPI.Controllers.V1 {
                         _rp.wSuccess = false;
                         _rp.wMessage = returnMsg;
                     }
+
+                    Data.Infos.IMInfo.Logging("sendGroupMessage", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(new { ExceptionMsg = returnMsg }), 200, 0, "");
                 }
                 catch (Exception ex) {
                     Data.Infos.IMInfo.Logging("sendGroupMessage", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(new { ExceptionMsg = ex.Message }), 400, 0, "");
@@ -76,6 +78,7 @@ namespace IM.WebAPI.Controllers.V1 {
                 if (returnMessage.StartsWith("SocketError")) {
                     return returnMessage;
                 } else if (returnMessage != "OK") {
+                    Data.Infos.IMInfo.Logging("sendGroupMessage", DateTime.UtcNow, JsonConvert.SerializeObject(new { Function = "SendMessage--XMPPHelper.CreateUser" }), JsonConvert.SerializeObject(new { }), 400, 0, "");
                     isSuccess = await XMPPHelper.CreateUser(userId, XMPPHelper.LoginKey);
                     xmpp = XMPPChatService.GetSingleton();
                     returnMessage = await xmpp.Login(userId, XMPPHelper.LoginKey);
