@@ -2,6 +2,7 @@
 using IM.WebAPI.IMService;
 using IM.WebAPI.RequestModels.API;
 using IM.WebAPI.ResponseModels;
+using Newtonsoft.Json;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -36,21 +37,28 @@ namespace IM.WebAPI.Controllers.V1 {
             }
 
             if (_rp.wSuccess) {
-                //int timeout = 2 * 60 * 1000;
-                var returnMsg = "";
-                var task = SendMessage(pRt.pRequestNo, pRt.pDeptCd_CRM, pRt.pUserId, pRt.pUserName, pRt.pMessage, pRt.pImageData, pRt.pImageExt, pRt.pImageName);
-                using (var timeoutCancellationTokenSource = new CancellationTokenSource()) {
-                    if (await Task.WhenAny(task, Task.Delay(TimeSpan.FromSeconds(90), timeoutCancellationTokenSource.Token)) == task) {
-                        timeoutCancellationTokenSource.Cancel();
-                        returnMsg = task.Result;
-                    } else {
-                        returnMsg = "time out";
+                try {
+                    //int timeout = 2 * 60 * 1000;
+                    var returnMsg = "";
+                    var task = SendMessage(pRt.pRequestNo, pRt.pDeptCd_CRM, pRt.pUserId, pRt.pUserName, pRt.pMessage, pRt.pImageData, pRt.pImageExt, pRt.pImageName);
+                    using (var timeoutCancellationTokenSource = new CancellationTokenSource()) {
+                        if (await Task.WhenAny(task, Task.Delay(TimeSpan.FromSeconds(90), timeoutCancellationTokenSource.Token)) == task) {
+                            timeoutCancellationTokenSource.Cancel();
+                            returnMsg = task.Result;
+                        } else {
+                            returnMsg = "time out";
+                        }
+                    }
+
+                    if (returnMsg != "OK") {
+                        _rp.wSuccess = false;
+                        _rp.wMessage = returnMsg;
                     }
                 }
-
-                if (returnMsg != "OK") {
+                catch (Exception ex) {
+                    Data.Infos.IMInfo.Logging("sendGroupMessage", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(new { ExceptionMsg = ex.Message }), 400, 0, "");
                     _rp.wSuccess = false;
-                    _rp.wMessage = returnMsg;
+                    _rp.wMessage = ex.Message;
                 }
             }
 
