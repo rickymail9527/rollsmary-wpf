@@ -187,7 +187,7 @@ namespace IM.WebAPI.IMService {
         //    }
         //}
 
-        private static void ReleaseResource() {
+        public static void ReleaseResource() {
             __xmppClient.OnRegisterInformation -= __xmppClient_OnRegisterInformation;
             __xmppClient.OnRegistered -= __xmppClient_OnRegistered;
             __xmppClient.OnRegisterError -= __xmppClient_OnRegisterError;

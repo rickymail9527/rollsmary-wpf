@@ -55,7 +55,7 @@ namespace IM.WebAPI.Controllers.V1 {
                         _rp.wMessage = returnMsg;
                     }
 
-                    Data.Infos.IMInfo.Logging("sendGroupMessage", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(new { ExceptionMsg = returnMsg }), 200, 0, "");
+                    Data.Infos.IMInfo.Logging("sendGroupMessage", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(new { returnMsg = returnMsg }), 200, 0, "");
                 }
                 catch (Exception ex) {
                     Data.Infos.IMInfo.Logging("sendGroupMessage", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(new { ExceptionMsg = ex.Message }), 400, 0, "");
@@ -79,6 +79,10 @@ namespace IM.WebAPI.Controllers.V1 {
                     return returnMessage;
                 } else if (returnMessage != "OK") {
                     Data.Infos.IMInfo.Logging("sendGroupMessage", DateTime.UtcNow, JsonConvert.SerializeObject(new { Function = "SendMessage--XMPPHelper.CreateUser" }), JsonConvert.SerializeObject(new { }), 400, 0, "");
+                    //========================================= 
+                    //workaround, no idea why create user here
+                    XMPPHelper.ReleaseResource();
+                    //=========================================
                     isSuccess = await XMPPHelper.CreateUser(userId, XMPPHelper.LoginKey);
                     xmpp = XMPPChatService.GetSingleton();
                     returnMessage = await xmpp.Login(userId, XMPPHelper.LoginKey);
