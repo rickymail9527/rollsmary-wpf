@@ -1286,7 +1286,7 @@ BEGIN
 		Declare @cDnAgentCode nvarchar(20),@cDnAgentCode_Display nvarchar(30), @cDnAgentCodeIn varchar(14), @cDnAgentCName nvarchar(30),@cDnAgentEName nvarchar(40), @cDnIOUDateStr varchar(10), @cDnIOUAmt NUMERIC(18,4), @cDnOutstandAmt NUMERIC(18,4), @cDnOverDueAmt NUMERIC(18,4),
 				@cMaxDnOverdueDay int, @cDnPenalty NUMERIC(18,4)
 		Declare @cCompName nvarchar(30), @cRefNo varchar(15), @cOutStandAmt NUMERIC(18,4), @cOverDueDay int, @cPenalty NUMERIC(18,4)	
-		Declare @cCageCName nvarchar(30), @cCageEName nvarchar(30)
+		Declare @cCageCName nvarchar(30), @cCageEName nvarchar(30), @cPreCageName nvarchar(30)
 		Declare @sCompanyGrpName nvarchar(30), @sCompanyGrpId varchar(30), @sPenaltyDecPls int , @sCompanyGrpName_ENG nvarchar(30)
 		Declare @sAcctPhoneNo_LineA varchar(50), @sAcctPhoneNo_LineOther varchar(50), @sDeptmentName nvarchar(40),@sDeptmentName_Eng nvarchar(40)
 		Select @sCompanyGrpName =  wValue from dbo.mSysTable Where wItemCode ='COMPANY_GROUP'
@@ -1326,8 +1326,8 @@ BEGIN
 				Set @sTemplate_Hdr = N'您好,截到<wWarnDate>閣下' +
 									 (CASE WHEN @pOverDueDays is NULL THEN N'今天到期' WHEN @pOverDueDays = 0 THEN N'今天到期' ELSE N'<wOverDueDays>天後到期' END) + N'簽賬提示: ' + char(13) + --@pOverDueDays is null 參考GetSpecialIOUWarnList 2017-04-10
 									 N'<wAgentCode> 簽賬共 <MULTI_CURR_AMT>' + char(13) +
-									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上10:00至晚上7:30';
+									 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 10:00至19:30';
 
 									 --  <wTotOutstandAmt> 萬
 				Set @sTemplate_MultiCurrAmt = N'<wCurrCodeName> <wTotOutstandAmt> 萬,';
@@ -1348,8 +1348,8 @@ BEGIN
 									 (CASE WHEN @pOverDueDays is NULL THEN N'今天到期' WHEN @pOverDueDays = 0 THEN N'今天到期' ELSE N'<wOverDueDays>天後到期' END) + N'簽賬提示: ' + char(13) + --@pOverDueDays is null 參考GetSpecialIOUWarnList 2017-04-10
 								     N'<SMS_DETAIL>' +
 									 (CASE WHEN @pOverDueDays is null THEN N'' WHEN @pOverDueDays = 0 THEN N'' ELSE N'於<wDueDate>到期' + char(13) END) + --@pOverDueDays is null 參考GetSpecialIOUWarnList 2017-04-10
-									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上10:00至晚上7:30'
+									 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 10:00至19:30'
 				Set @sTemplate_Dtl = N'<wDnAgentCode> <wDnAgentCName> 簽賬共 <DTL_MULTI_CURR_AMT>'
 				 --<wDnOutstandAmt> 萬
 				Set @sTemplate_Dtl_MultiCurrAmt = N'<wCurrCodeName> <wDnOutstandAmt> 萬,';
@@ -1456,13 +1456,17 @@ BEGIN
 						print('----');						
 						if(@cWrittenLang in ('CHN','HKG') OR @cWrittenLang = '') begin
 							Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wDnAgentCode>', isnull(@cDnAgentCode, ''))
-							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+							--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+							--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', '')
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnIOUDate>', isnull(cast(cast(substring(@cDnIOUDateStr,5,2) as int) as nvarchar)+N'月'+
 																							cast(cast(substring(@cDnIOUDateStr,7,2) as int) as nvarchar)+N'日',''))
 						end
 						else begin
 							Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl_Eng, '<wDnAgentCode>', isnull(@cDnAgentCode_Display, ''))
-							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+							--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+							--	Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+							SET @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>','')				
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnIOUDate>', isnull(CONVERT(VARCHAR(10),cast(@cDnIOUDateStr AS DATE), 103),''))
 						end
 					    --轉為多語言 
@@ -1519,8 +1523,8 @@ BEGIN
 		/******* 過期簽賬 (戶口) *********/
 		else if (@pShowOverDue = 'Y' And @pShowSubLevel = 'N') begin	
 			Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 閣下<wAgentCode>逾期簽賬共 <MULTI_CURR_AMT>費用共 <MULTI_CURR_AMT_OTHER>' + char(13) + 
-								 N'<SMS_DETAIL>' + N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-								 N'辦公時間: 早上10:00至晚上7:30';
+								 N'<SMS_DETAIL>' + N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+								 N'辦公時間: 10:00至19:30';
 			Set @sTemplate_MultiCurrAmt = N'<wCurrCodeName> <wTotOverDueAmt> 萬,';
 			SET @sTemplate_MultiCurrAmt_Other=N'<wCurrCodeName> <wTotPenalty> 萬,'
 
@@ -1536,8 +1540,8 @@ BEGIN
 			END
 			ELSE
 			BEGIN
-				SET @sTemplate_Dtl = N'<wCageCName>-單號 <wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, <PENALTY_DETAIL>'
-				Set @sTemplate_Dtl_Eng = N'<wCageCName> – marker number <wRefNo>,<wOutStandAmt> million(s),<PENALTY_DETAIL>'
+				SET @sTemplate_Dtl = N'<wCageCName>單號 <wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, <PENALTY_DETAIL>'
+				Set @sTemplate_Dtl_Eng = N'<wCageCName>marker number <wRefNo>,<wOutStandAmt> million(s),<PENALTY_DETAIL>'
 			END
 			SET @sTemplate_PenaltyDtl = N'逾期 <wOverDueDay> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
 			SET @sTemplate_PenaltyDtl_Eng = N'<wOverDueDay> days overdue,charge <wCurrCodeName> <wPenalty> millions(s),'
@@ -1624,6 +1628,7 @@ BEGIN
 				-----end多貨幣顯示-----------------------------------
 				------------------------------------------------------------------------------------------------------------
 				Set @sSMS_Dtl = '';
+				SET @cPreCageName = NULL;
 				DECLARE smsdtlcursor CURSOR FOR				
 					--Select s.wCompName, s.wRefNo, s.wOutstandAmt, s.wOverdueDay, s.wPenalty
 					Select s.wCageCName,ca.wEName, s.wRefNo, s.wOutstandAmt, s.wOverdueDay, s.wPenalty, ISNULL(c.wCName,s.wCurrCode) , s.wCurrCode, s.wIOUType
@@ -1639,8 +1644,17 @@ BEGIN
 				BEGIN
 					if(@cWrittenLang in ('CHN','HKG') OR @cWrittenLang = '')
 					BEGIN
+						IF @cPreCageName IS NULL OR @cPreCageName <> @cCageCName
+						BEGIN
+							SET @cPreCageName = ISNULL(@cCageCName, '')
+							SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', CONCAT(@cPreCageName, '-'))
+						END
+						ELSE
+						BEGIN
+							SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', '')
+						END
 					--Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCompName>', isnull(@cCompName, ''))
-					Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', isnull(@cCageCName, ''))
+						
 					--轉為多貨幣
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOutStandAmt>', dbo.FormatNumber(@cOutStandAmt, default, default))
 						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))
@@ -1651,7 +1665,15 @@ BEGIN
 						Set @sSMS_PenaltyDtlTmp = REPLACE(@sSMS_PenaltyDtlTmp, '<wCurrCodeName>', @cMultiCurr_CurrCodeName)
 					END
 					ELSE BEGIN
-						Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl_Eng, '<wCageCName>', isnull(@cCageEName, ''))
+						IF @cPreCageName IS NULL OR @cPreCageName <> @cCageEName
+						BEGIN
+							SET @cPreCageName = ISNULL(@cCageEName, '')
+							SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', CONCAT(@cPreCageName, ' – '))
+						END
+						ELSE
+						BEGIN
+							SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', '')
+						END
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOutStandAmt>', dbo.FormatNumber(@cOutStandAmt / 100, default, default))
 						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))
 						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wPenalty>', dbo.FormatNumber(@cPenalty / 100, default, default))
@@ -1718,8 +1740,8 @@ BEGIN
 				IF @pShowSubLevel = 'D'
 				BEGIN
 					Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 您的下線' + char(13) + N'<SMS_DETAIL>' + 
-									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上10:00至晚上7:30';
+									 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 10:00至19:30';
 
 					Set @sTemplate_Hdr_Eng = N'This is to inform you that your Sub-Agent (by <wCutOffDate>):' + char(13) + N'<SMS_DETAIL>' + 
 									 N'For enquires, please contact '+ @sCompanyGrpName_ENG + ' ' + @sDeptmentName_Eng + N': <wAcctDeptPhoneNo>' + char(13) +
@@ -1733,8 +1755,8 @@ BEGIN
 									 N'逾期簽賬: <MULTI_CURR_DUEAMT>' + char(13) + 
 									 N'凍結數: <MULTI_CURR_FREEZEAMT>' + char(13) +							 
 									 N'本月應收費用共 <MULTI_CURR_MTHPENALTY>' + char(13) +
-									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上10:00至晚上7:30';
+									 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 早上10:00至19:30';
 
 					Set @sTemplate_Hdr_Eng = N'This is to inform you that your Sub-Agent (by <wCutOffDate>):' + char(13) + N'<SMS_DETAIL>' + 
 									 N'Outstanding balance: <MULTI_CURR_OSAMT>' + char(13) +
@@ -1749,20 +1771,19 @@ BEGIN
 			BEGIN
 				Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 您的下線' + char(13) + N'<SMS_DETAIL>' + 
 									 N'<wShareGrp> 線本日逾期費用明細如下:' + char(13) + 
-									 N'總簽賬: <MULTI_CURR_OSAMT>' + char(13) + N'長期壞賬: <MULTI_CURR_DEBTAMT>' + char(13) +
+									 N'總簽賬: <MULTI_CURR_OSAMT>' + char(13) +
 									 N'逾期簽賬: <MULTI_CURR_DUEAMT>' + char(13) + N'凍結數: <MULTI_CURR_FREEZEAMT>' + char(13) +
-									 N'CREDIT: <MULTI_CURR_CREDITAMT>' + char(13) +								 
 									 N'全線本日逾期費用 <MULTI_CURR_DATEPENALTY>' + char(13) +
 									 N'本月應收費用共 <MULTI_CURR_MTHPENALTY>' + char(13) +
 									 N'月息存款: <MULTI_CURR_INTERESTAMT>' + char(13) +
 									 -- N'累積費用合共: <wTotPenalty> 萬, ' + char(13) +
-									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上10:00至晚上7:30';
+									 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 10:00至19:30';
 
 				Set @sTemplate_Hdr_Eng = N'This is to inform you that your Sub-Agent (by <wCutOffDate>):' + char(13) + N'<SMS_DETAIL>' + 
-									 N'Outstanding balance: <MULTI_CURR_OSAMT>' + char(13) + N'Bad debt: <MULTI_CURR_DEBTAMT>' + char(13) + 
+									 N'Outstanding balance: <MULTI_CURR_OSAMT>' + char(13) + 
 									 N'Overdue marker(s): <MULTI_CURR_DUEAMT>' + char(13) + N'Freeze amount: <MULTI_CURR_FREEZEAMT>' + char(13) + 
-									 N'Credit: <MULTI_CURR_CREDITAMT>' + char(13) + N'Overdue charge(s): <MULTI_CURR_DATEPENALTY>' + char(13) + 
+									 N'Overdue charge(s): <MULTI_CURR_DATEPENALTY>' + char(13) + 
 									 N'Total charge for current month: <MULTI_CURR_MTHPENALTY>' + char(13) + N'Monthly fix deposit: <MULTI_CURR_INTERESTAMT>' + char(13) +  
 									 N'For enquires, please contact '+ @sCompanyGrpName_ENG + ' ' + @sDeptmentName_Eng + N': <wAcctDeptPhoneNo>' + char(13) +
 									 N'Office hour: 10:00-19:30';
@@ -1776,10 +1797,10 @@ BEGIN
 									 N'(the longest is <wMaxDnOverdueDay> days overdue), charge <DTL_MULTI_CURR_PENALTY> .'
 
 			Set @sTemplate_MC_OsAmt = N'(<wCurrCodeName>) <wTotOutstandAmt> 萬,';
-			Set @sTemplate_MC_DebtAmt = N'(<wCurrCodeName>) <wBadDebtAmt> 萬,';
+			--Set @sTemplate_MC_DebtAmt = N'(<wCurrCodeName>) <wBadDebtAmt> 萬,';
 			Set @sTemplate_MC_DueAmt = N'(<wCurrCodeName>) <wTotOverDueAmt> 萬,';
 			Set @sTemplate_MC_FreezeAmt = N'(<wCurrCodeName>) <wFreezeAmt> 萬,';
-			Set @sTemplate_MC_CreditAmt = N'(<wCurrCodeName>) <wMasterCasinoCreditAmt> 萬,';
+			--Set @sTemplate_MC_CreditAmt = N'(<wCurrCodeName>) <wMasterCasinoCreditAmt> 萬,';
 			Set @sTemplate_MC_DatePenalty = N'(<wCurrCodeName>) <wCurDatePenalty> 萬,';
 			Set @sTemplate_MC_MthPenalty = N'(<wCurrCodeName>) <wCurMthPenalty> 萬,';
 			Set @sTemplate_MC_InterestAmt = N'(<wCurrCodeName>) <wMthInterestAmt> 萬,';
@@ -1789,10 +1810,10 @@ BEGIN
 			Set @sTemplate_Dtl_MC_Penalty = N'(<wCurrCodeName>) <wDnPenalty> 萬,';
 
 			Set @sTemplate_MC_OsAmt_Eng = N'(<wCurrCodeName>) <wTotOutstandAmt> million(s),';
-			Set @sTemplate_MC_DebtAmt_Eng = N'(<wCurrCodeName>) <wBadDebtAmt>  million(s),';
+			--Set @sTemplate_MC_DebtAmt_Eng = N'(<wCurrCodeName>) <wBadDebtAmt>  million(s),';
 			Set @sTemplate_MC_DueAmt_Eng = N'(<wCurrCodeName>) <wTotOverDueAmt>  million(s),';
 			Set @sTemplate_MC_FreezeAmt_Eng = N'(<wCurrCodeName>) <wFreezeAmt>  million(s),';
-			Set @sTemplate_MC_CreditAmt_Eng = N'(<wCurrCodeName>) <wMasterCasinoCreditAmt>  million(s),';
+			--Set @sTemplate_MC_CreditAmt_Eng = N'(<wCurrCodeName>) <wMasterCasinoCreditAmt>  million(s),';
 			Set @sTemplate_MC_DatePenalty_Eng = N'(<wCurrCodeName>) <wCurDatePenalty>  million(s),';
 			Set @sTemplate_MC_MthPenalty_Eng = N'(<wCurrCodeName>) <wCurMthPenalty>  million(s),';
 			Set @sTemplate_MC_InterestAmt_Eng = N'(<wCurrCodeName>) <wMthInterestAmt>  million(s),';
@@ -1895,8 +1916,8 @@ BEGIN
 						SET @sSMS_MC_OsAmtTmp = REPLACE(@sSMS_MC_OsAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName);
 
 						--2 wBadDebtAmt
-						SET @sSMS_MC_DebtAmtTmp = REPLACE(@sTemplate_MC_DebtAmt,'<wBadDebtAmt>', dbo.FormatNumber(@cMultiCurr_DebtAmt, default, default));
-						SET @sSMS_MC_DebtAmtTmp = REPLACE(@sSMS_MC_DebtAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName);
+						--SET @sSMS_MC_DebtAmtTmp = REPLACE(@sTemplate_MC_DebtAmt,'<wBadDebtAmt>', dbo.FormatNumber(@cMultiCurr_DebtAmt, default, default));
+						--SET @sSMS_MC_DebtAmtTmp = REPLACE(@sSMS_MC_DebtAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName);
 
 						--3 wTotOverDueAmt
 						SET @sSMS_MC_DueAmtTmp = REPLACE(@sTemplate_MC_DueAmt,'<wTotOverDueAmt>', dbo.FormatNumber(@cMultiCurr_DueAmt, default, default));
@@ -1907,8 +1928,8 @@ BEGIN
 						SET @sSMS_MC_FreezeAmtTmp = REPLACE(@sSMS_MC_FreezeAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName);
 
 						--5 wMasterCasinoCreditAmt
-						SET @sSMS_MC_CreditAmtTmp = REPLACE(@sTemplate_MC_CreditAmt,'<wMasterCasinoCreditAmt>', dbo.FormatNumber(@cMultiCurr_CreditAmt, default, default));
-						SET @sSMS_MC_CreditAmtTmp = REPLACE(@sSMS_MC_CreditAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName);
+						--SET @sSMS_MC_CreditAmtTmp = REPLACE(@sTemplate_MC_CreditAmt,'<wMasterCasinoCreditAmt>', dbo.FormatNumber(@cMultiCurr_CreditAmt, default, default));
+						--SET @sSMS_MC_CreditAmtTmp = REPLACE(@sSMS_MC_CreditAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName);
 
 						--6 wCurDatePenalty
 						SET @sSMS_MC_DatePenaltyTmp = REPLACE(@sTemplate_MC_DatePenalty,'<wCurDatePenalty>', dbo.FormatNumber(@cMultiCurr_DatePenalty, default, default));
@@ -1928,8 +1949,8 @@ BEGIN
 						SET @sSMS_MC_OsAmtTmp = REPLACE(@sSMS_MC_OsAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName_Eng);
 
 						--2 wBadDebtAmt
-						SET @sSMS_MC_DebtAmtTmp = REPLACE(@sTemplate_MC_DebtAmt_Eng,'<wBadDebtAmt>', dbo.FormatNumber(@cMultiCurr_DebtAmt / 100, default, default));
-						SET @sSMS_MC_DebtAmtTmp = REPLACE(@sSMS_MC_DebtAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName_Eng);
+						--SET @sSMS_MC_DebtAmtTmp = REPLACE(@sTemplate_MC_DebtAmt_Eng,'<wBadDebtAmt>', dbo.FormatNumber(@cMultiCurr_DebtAmt / 100, default, default));
+						--SET @sSMS_MC_DebtAmtTmp = REPLACE(@sSMS_MC_DebtAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName_Eng);
 
 						--3 wTotOverDueAmt
 						SET @sSMS_MC_DueAmtTmp = REPLACE(@sTemplate_MC_DueAmt_Eng,'<wTotOverDueAmt>', dbo.FormatNumber(@cMultiCurr_DueAmt / 100, default, default));
@@ -1940,8 +1961,8 @@ BEGIN
 						SET @sSMS_MC_FreezeAmtTmp = REPLACE(@sSMS_MC_FreezeAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName_Eng);
 
 						--5 wMasterCasinoCreditAmt
-						SET @sSMS_MC_CreditAmtTmp = REPLACE(@sTemplate_MC_CreditAmt_Eng,'<wMasterCasinoCreditAmt>', dbo.FormatNumber(@cMultiCurr_CreditAmt / 100, default, default));
-						SET @sSMS_MC_CreditAmtTmp = REPLACE(@sSMS_MC_CreditAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName_Eng);
+						--SET @sSMS_MC_CreditAmtTmp = REPLACE(@sTemplate_MC_CreditAmt_Eng,'<wMasterCasinoCreditAmt>', dbo.FormatNumber(@cMultiCurr_CreditAmt / 100, default, default));
+						--SET @sSMS_MC_CreditAmtTmp = REPLACE(@sSMS_MC_CreditAmtTmp,'<wCurrCodeName>',@cMultiCurr_CurrCodeName_Eng);
 
 						--6 wCurDatePenalty
 						SET @sSMS_MC_DatePenaltyTmp = REPLACE(@sTemplate_MC_DatePenalty_Eng,'<wCurDatePenalty>', dbo.FormatNumber(@cMultiCurr_DatePenalty / 100, default, default));
@@ -1977,10 +1998,10 @@ BEGIN
 				DEALLOCATE sms_amt_cursor;	
 
 				SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_OSAMT>',@sSMS_MC_OsAmt);
-				SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_DEBTAMT>',@sSMS_MC_DebtAmt);
+				--SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_DEBTAMT>',@sSMS_MC_DebtAmt);
 				SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_DUEAMT>',@sSMS_MC_DueAmt);
 				SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_FREEZEAMT>',@sSMS_MC_FreezeAmt);
-				SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_CREDITAMT>',@sSMS_MC_CreditAmt);
+				--SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_CREDITAMT>',@sSMS_MC_CreditAmt);
 				SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_DATEPENALTY>',@sSMS_MC_DatePenalty);
 				SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_MTHPENALTY>',@sSMS_MC_MthPenalty);
 				SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_INTERESTAMT>',@sSMS_MC_InterestAmt);
@@ -2002,7 +2023,10 @@ BEGIN
 					if(@cWrittenLang in ('CHN','HKG') OR @cWrittenLang = '')
 					BEGIN
 						Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wDnAgentCode>', isnull(@cDnAgentCode, ''))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+						--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+						--	Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+							SET @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>','')		
+
 						--1 dtl 設為多貨幣 Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnOutstandAmt>', dbo.FormatNumber(@cDnOutstandAmt, default, default))
 						--2 dtl 設為多貨幣  Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnOverDueAmt>', dbo.FormatNumber(@cDnOverDueAmt, default, default))
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wMaxDnOverdueDay>', dbo.FormatNumber(@cMaxDnOverdueDay, default, default))
@@ -2010,7 +2034,11 @@ BEGIN
 					END
 					ELSE BEGIN
 						Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl_Eng, '<wDnAgentCode>', isnull(@cDnAgentCode_Display, ''))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+
+						--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', '')
+													   
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wMaxDnOverdueDay>', dbo.FormatNumber(@cMaxDnOverdueDay, default, default))
 					END
 
@@ -2096,17 +2124,17 @@ BEGIN
 		/******* 只有利息 (戶口) *********/
         else if (@pShowOverDue = 'I' AND @pShowSubLevel = 'N') begin	
 				Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 閣下<wAgentCode> 逾期費用共 <MULTI_CURR_AMT>' + char(13) + 
-									 N'<SMS_DETAIL>' + N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上11:00至晚上7:00'
+									 N'<SMS_DETAIL>' + N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 11:00至19:00'
 				SET @sTemplate_MultiCurrAmt = N'<wCurrCodeName> <wTotPenalty> 萬,'
 				--Set @sTemplate_Dtl = N'<wCompName>-單號 <wRefNo>, 逾期 <wOverDueDay> 天,費用 <wPenalty> 萬,'
-				Set @sTemplate_Dtl = N'<wCageCName>-單號 <wRefNo>, 逾期 <wOverDueDay> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
+				Set @sTemplate_Dtl = N'<wCageCName>單號 <wRefNo>, 逾期 <wOverDueDay> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
 				--SET @sTemplate_Dtl_MultiCurrAmt = N'逾期 <wOverDueDay> 天,費用 <wPenalty> 萬'
 				Set @sTemplate_Hdr_Eng = N'This is to inform you that <wAgentCode> have overdue charge is <MULTI_CURR_AMT> (by <wCutOffDate>)' + char(13) +
 									 N'<SMS_DETAIL>' +
 									 N'For enquires, please contact '+ @sCompanyGrpName_ENG + ' ' + @sDeptmentName_Eng + N': <wAcctDeptPhoneNo>' + char(13) +
 									 N'Office hour: 10:00-19:30 ';
-				Set @sTemplate_Dtl_Eng = N'<wCageCName>-marker number <wRefNo>, <wOverDueDay> days overdue, charge (<wCurrCodeName>) <wPenalty> million(s),'
+				Set @sTemplate_Dtl_Eng = N'<wCageCName>marker number <wRefNo>, <wOverDueDay> days overdue, charge (<wCurrCodeName>) <wPenalty> million(s),'
 									 --  <wTotOutstandAmt> 萬
 				Set @sTemplate_MultiCurrAmt_Eng = N'(<wCurrCodeName>) <wTotPenalty> million(s).';
 			-- Generate
@@ -2182,6 +2210,7 @@ BEGIN
 					SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_AMT>',@sSMS_MultiCurrAmt);
 
 					Set @sSMS_Dtl = '';
+					SET @cPreCageName = NULL;
 					DECLARE smsdtlcursor CURSOR FOR				
 						--Select s.wCompName, s.wRefNo, s.wPenalty, s.wOverdueDay
 						Select s.wCageCName, s.wRefNo, s.wPenalty, s.wOverdueDay, ISNULL(c.wCName,s.wCurrCode), ca.wEName , s.wCurrCode
@@ -2197,15 +2226,31 @@ BEGIN
 					WHILE @@FETCH_STATUS = 0
 					BEGIN
 						if(@cWrittenLang in ('CHN','HKG') OR @cWrittenLang = '') begin 
-						--Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCompName>', isnull(@cCompName, ''))
-							Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', isnull(@cCageCName, ''))
+							--Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCompName>', isnull(@cCompName, ''))
+							IF @cPreCageName IS NULL OR @cPreCageName <> @cCageCName
+							BEGIN
+								SET @cPreCageName = ISNULL(@cCageCName, '')
+								SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', CONCAT(@cPreCageName, '-'))
+							END
+							ELSE
+							BEGIN
+								SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', '')
+							END
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wRefNo>', isnull(@cRefNo, ''))
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wPenalty>', dbo.FormatNumber(@cIOUAmt, default, default))
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wCurrCodeName>', isnull(@cMultiCurr_CurrCodeName,''))
 						end
 						else begin
-							Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl_Eng, '<wCageCName>', isnull(@cCageEName, ''))
+							IF @cPreCageName IS NULL OR @cPreCageName <> @cCageEName
+							BEGIN
+								SET @cPreCageName = ISNULL(@cCageEName, '')
+								SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', CONCAT(@cPreCageName, ' – '))
+							END
+							ELSE
+							BEGIN
+								SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', '')
+							END
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wRefNo>', isnull(@cRefNo, ''))
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wPenalty>', dbo.FormatNumber(@cIOUAmt / 100, default, default))
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOverDueDay>', isnull(convert(varchar(5), @cOverDueDay),''))
@@ -2237,8 +2282,8 @@ BEGIN
         else if (@pShowOverDue = 'I' AND @pShowSubLevel IN ('Y','D')) begin	
 			Set @sTemplate_Hdr = N'您好,截到<wCutOffDate>' + N'您的下線' + char(13) +
 									 N'<SMS_DETAIL>' +
-									 N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-									 N'辦公時間: 早上10:00至晚上7:30'
+									 N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+									 N'辦公時間: 10:00至19:30'
 			Set @sTemplate_Dtl = N'<wDnAgentCode> <wDnAgentCName> 逾期費用 <wDnPenalty> 萬 (最長 <wMaxDnOverdueDay> 天),'
 				 --<wDnOutstandAmt> 萬
 			Set @sTemplate_Dtl_MultiCurrAmt = N'<wCurrCodeName> <wPenalty> 萬,';
@@ -2295,13 +2340,21 @@ BEGIN
 					if(@cWrittenLang in ('CHN','HKG') OR @cWrittenLang = '')
 					BEGIN
 						Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wDnAgentCode>', isnull(@cDnAgentCode, ''))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+						--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentCName, ''))
+						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', '')
+
+						
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnPenalty>', dbo.FormatNumber(@cDnPenalty, default, default))
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wMaxDnOverdueDay>',@cMaxDnOverdueDay)							
 					END
 					ELSE BEGIN
 						Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl_Eng, '<wDnAgentCode>', isnull(@cDnAgentCode_Display, ''))
-						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+
+						--2020-08-03 OP#39858 借貸訊息提示訊息內容移除戶口名稱
+						--Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', isnull(@cDnAgentEName, ''))
+						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnAgentCName>', '')
+					
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wMaxDnOverdueDay>', @cMaxDnOverdueDay)
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDnPenalty>', dbo.FormatNumber(@cDnPenalty / 100, default, default))
 					END

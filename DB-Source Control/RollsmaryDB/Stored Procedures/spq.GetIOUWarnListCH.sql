@@ -796,7 +796,7 @@ BEGIN
 		Declare @cDnAgentCode nvarchar(20),@cDnAgentCode_Display nvarchar(30), @cDnAgentCodeIn varchar(14), @cDnAgentCName nvarchar(30),@cDnAgentEName nvarchar(40), @cDnIOUDateStr varchar(10), @cDnIOUAmt NUMERIC(18,4), @cDnOutstandAmt NUMERIC(18,4), @cDnOverDueAmt NUMERIC(18,4),
 				@cMaxDnOverdueDay int, @cDnPenalty NUMERIC(18,4)
 		Declare @cCompName nvarchar(30), @cRefNo varchar(15), @cOutStandAmt NUMERIC(18,4), @cOverDueDay int, @cPenalty NUMERIC(18,4)	
-		Declare @cCageCName nvarchar(30), @cCageEName nvarchar(30)
+		Declare @cCageCName nvarchar(30), @cCageEName nvarchar(30), @cPreCageName nvarchar(30)
 		Declare @sCompanyGrpName nvarchar(30), @sCompanyGrpId varchar(30), @sPenaltyDecPls int , @sCompanyGrpName_ENG nvarchar(30)
 		Declare @sAcctPhoneNo_LineA varchar(50), @sAcctPhoneNo_LineOther varchar(50), @sDeptmentName nvarchar(40),@sDeptmentName_Eng nvarchar(40)
 		Select @sCompanyGrpName =  wValue from dbo.mSysTable Where wItemCode ='COMPANY_GROUP'
@@ -831,8 +831,8 @@ BEGIN
 		/******* 過期簽賬 (戶口) *********/
 		if (@pShowOverDue = 'Y' And @pShowSubLevel = 'N') begin	
 			Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 閣下<wAgentCode>逾期 個人簽賬共 <MULTI_CURR_AMT>費用共 <MULTI_CURR_AMT_OTHER>' + char(13) + char(13) +
-								 N'<SMS_DETAIL>'+ char(13) + N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-								 N'辦公時間: 早上10:00至晚上7:30';
+								 N'<SMS_DETAIL>'+ char(13) + N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+								 N'辦公時間: 10:00至19:30';
 			Set @sTemplate_MultiCurrAmt = N'<wCurrCodeName> <wTotOverDueAmt> 萬,';
 			SET @sTemplate_MultiCurrAmt_Other=N'<wCurrCodeName> <wTotPenalty> 萬 '
 
@@ -849,8 +849,8 @@ BEGIN
 			END
 			ELSE
 			BEGIN
-				SET @sTemplate_Dtl = N'<wCageCName>-單號 <wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, 已簽 <wDaysPassed> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
-			    SET @sTemplate_Dtl_Eng = N'<wCageCName> – marker number <wRefNo>,<wOutStandAmt> million(s),<wDaysPassed> days overdue,charge <wCurrCodeName> <wPenalty> millions(s),'
+				SET @sTemplate_Dtl = N'<wCageCName>單號 <wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, 已簽 <wDaysPassed> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
+			    SET @sTemplate_Dtl_Eng = N'<wCageCName>marker number <wRefNo>,<wOutStandAmt> million(s),<wDaysPassed> days overdue,charge <wCurrCodeName> <wPenalty> millions(s),'
 			END
 			
 			-- Generate
@@ -935,6 +935,7 @@ BEGIN
 				-----end多貨幣顯示-----------------------------------
 				------------------------------------------------------------------------------------------------------------
 				Set @sSMS_Dtl = '';
+				SET @cPreCageName = NULL;
 				DECLARE smsdtlcursor CURSOR FOR				
 					--Select s.wCompName, s.wRefNo, s.wOutstandAmt, s.wOverdueDay, s.wPenalty
 					Select s.wCageCName,ca.wEName, s.wRefNo, s.wOutstandAmt, s.wDaysPassed, s.wPenalty, ISNULL(c.wCName,s.wCurrCode) , s.wCurrCode
@@ -951,7 +952,15 @@ BEGIN
 					if(@cWrittenLang in ('CHN','HKG') OR @cWrittenLang = '')
 					BEGIN
 					--Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCompName>', isnull(@cCompName, ''))
-					Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', isnull(@cCageCName, ''))
+						IF @cPreCageName IS NULL OR @cPreCageName <> @cCageCName
+							BEGIN
+								SET @cPreCageName = ISNULL(@cCageCName, '')
+								SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', CONCAT(@cPreCageName, '-'))
+							END
+							ELSE
+							BEGIN
+								SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', '')
+							END
 					--轉為多貨幣
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOutStandAmt>', dbo.FormatNumber(@cOutStandAmt, default, default))
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDaysPassed>', isnull(convert(varchar(5), @cOverDueDay),''))
@@ -959,7 +968,15 @@ BEGIN
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wCurrCodeName>', @cMultiCurr_CurrCodeName)
 					END
 					ELSE BEGIN
-						Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl_Eng, '<wCageCName>', isnull(@cCageEName, ''))
+						IF @cPreCageName IS NULL OR @cPreCageName <> @cCageEName
+						BEGIN
+							SET @cPreCageName = ISNULL(@cCageEName, '')
+							SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', CONCAT(@cPreCageName, ' – '))
+						END
+						ELSE
+						BEGIN
+							SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', '')
+						END
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOutStandAmt>', dbo.FormatNumber(@cOutStandAmt / 100, default, default))
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wDaysPassed>', isnull(convert(varchar(5), @cOverDueDay),''))
 						Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wPenalty>', dbo.FormatNumber(@cPenalty / 100, default, default))
@@ -1003,8 +1020,8 @@ BEGIN
 				--Set @sTemplate_MultiCurrAmt_Eng = N'(<wCurrCodeName>) <wTotPenalty> million(s).';
 
 				Set @sTemplate_Hdr = N'您好,截到<wCutOffDate> 閣下<wAgentCode>逾期 個人簽賬共 <MULTI_CURR_AMT>費用共 <MULTI_CURR_AMT_OTHER>' + char(13) + char(13) +
-								 N'<SMS_DETAIL>'+ char(13) + N'敬請關注!若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
-								 N'辦公時間: 早上10:00至晚上7:30';
+								 N'<SMS_DETAIL>'+ char(13) + N'若有疑問,歡迎致電'+ @sCompanyGrpName + @sDeptmentName + N':<wAcctDeptPhoneNo>' + char(13) +
+								 N'辦公時間: 10:00至19:30';
 				Set @sTemplate_MultiCurrAmt = N'<wCurrCodeName> <wTotOverDueAmt> 萬,';
 				SET @sTemplate_MultiCurrAmt_Other=N'<wCurrCodeName> <wTotPenalty> 萬 '
 
@@ -1021,8 +1038,8 @@ BEGIN
 				END
 				ELSE
 				BEGIN
-					SET @sTemplate_Dtl = N'<wCageCName>-單號 <wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, 已簽 <wDaysPassed> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
-					SET @sTemplate_Dtl_Eng = N'<wCageCName> – marker number <wRefNo>,<wOutStandAmt> million(s),<wDaysPassed> days overdue,charge <wCurrCodeName> <wPenalty> millions(s),'
+					SET @sTemplate_Dtl = N'<wCageCName>單號 <wRefNo>,<wCurrCodeName> <wOutStandAmt> 萬, 已簽 <wDaysPassed> 天,費用 <wCurrCodeName> <wPenalty> 萬,'
+					SET @sTemplate_Dtl_Eng = N'<wCageCName>marker number <wRefNo>,<wOutStandAmt> million(s),<wDaysPassed> days overdue,charge <wCurrCodeName> <wPenalty> millions(s),'
 				END
 			-- Generate
 			DECLARE smscursor CURSOR FOR		
@@ -1104,6 +1121,7 @@ BEGIN
 					SET @sSMS = REPLACE(@sSMS, '<MULTI_CURR_AMT_OTHER>',@sSMS_MultiCurrAmt_Other);
 
 					Set @sSMS_Dtl = '';
+					SET @cPreCageName = NULL;
 					DECLARE smsdtlcursor CURSOR FOR				
 						--Select s.wCompName, s.wRefNo, s.wPenalty, s.wOverdueDay
 						Select s.wCageCName, s.wRefNo, s.wPenalty, s.wDaysPassed, ISNULL(c.wCName,s.wCurrCode), ca.wEName , s.wCurrCode, s.wOutstandAmt
@@ -1119,7 +1137,15 @@ BEGIN
 					BEGIN
 						if(@cWrittenLang in ('CHN','HKG') OR @cWrittenLang = '') begin 
 						--Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCompName>', isnull(@cCompName, ''))
-							Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', isnull(@cCageCName, ''))
+							IF @cPreCageName IS NULL OR @cPreCageName <> @cCageCName
+							BEGIN
+								SET @cPreCageName = ISNULL(@cCageCName, '')
+								SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', CONCAT(@cPreCageName, '-'))
+							END
+							ELSE
+							BEGIN
+								SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', '')
+							END
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wRefNo>', isnull(@cRefNo, ''))
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOutStandAmt>', dbo.FormatNumber(@cOutStandAmt, default, default))
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wPenalty>', dbo.FormatNumber(@cIOUAmt, default, default))
@@ -1127,7 +1153,15 @@ BEGIN
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wCurrCodeName>', isnull(@cMultiCurr_CurrCodeName,''))
 						end
 						else begin
-							Set @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl_Eng, '<wCageCName>', isnull(@cCageEName, ''))
+							IF @cPreCageName IS NULL OR @cPreCageName <> @cCageEName
+							BEGIN
+								SET @cPreCageName = ISNULL(@cCageEName, '')
+								SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', CONCAT(@cPreCageName, ' – '))
+							END
+							ELSE
+							BEGIN
+								SET @sSMS_DtlTmp = REPLACE(@sTemplate_Dtl, '<wCageCName>', '')
+							END
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wRefNo>', isnull(@cRefNo, ''))
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wOutStandAmt>', dbo.FormatNumber(@cOutStandAmt, default, default))
 							Set @sSMS_DtlTmp = REPLACE(@sSMS_DtlTmp, '<wPenalty>', dbo.FormatNumber(@cIOUAmt / 100, default, default))
