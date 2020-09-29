@@ -13,6 +13,7 @@ namespace IM.WebAPI.Controllers.V1 {
     public class ApiSUNVIPController : ApiController {
         [HttpPost]
         public async Task<JsonResult<sendGroupMessageRp>> sendGroupMessage([FromBody]sendGroupMessageRt pRt) {
+            DateTime _requestTime = DateTime.UtcNow;
             var test = ModelState.IsValid;
             var _rp = new sendGroupMessageRp() {
                 wCode = 0,
@@ -40,7 +41,7 @@ namespace IM.WebAPI.Controllers.V1 {
                 try {
                     //int timeout = 2 * 60 * 1000;
                     var returnMsg = "";
-                    var task = SendMessage(pRt.pRequestNo, pRt.pDeptCd_CRM, pRt.pUserId, pRt.pUserName, pRt.pMessage, pRt.pImageData, pRt.pImageExt, pRt.pImageName);
+                    var task = SendMessage(pRt.pRequestNo, pRt.pDeptCd_CRM, pRt.pUserId, pRt.pUserName, pRt.pMessage, pRt.pImageData, pRt.pImageExt, pRt.pImageName, _requestTime);
                     using (var timeoutCancellationTokenSource = new CancellationTokenSource()) {
                         if (await Task.WhenAny(task, Task.Delay(TimeSpan.FromSeconds(90), timeoutCancellationTokenSource.Token)) == task) {
                             timeoutCancellationTokenSource.Cancel();
@@ -54,9 +55,11 @@ namespace IM.WebAPI.Controllers.V1 {
                         _rp.wSuccess = false;
                         _rp.wMessage = returnMsg;
                     }
+
+                    Data.Infos.IMInfo.Logging("sendGroupMessage", _requestTime, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(new { returnMsg = returnMsg }), 200, 0, "");
                 }
                 catch (Exception ex) {
-                    Data.Infos.IMInfo.Logging("sendGroupMessage", DateTime.UtcNow, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(new { ExceptionMsg = ex.Message }), 400, 0, "");
+                    Data.Infos.IMInfo.Logging("sendGroupMessage", _requestTime, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(new { ExceptionMsg = ex.Message }), 400, 0, "");
                     _rp.wSuccess = false;
                     _rp.wMessage = ex.Message;
                 }
@@ -65,7 +68,7 @@ namespace IM.WebAPI.Controllers.V1 {
             return Json(_rp);
         }
 
-        private async Task<string> SendMessage(string requestNo, string deptCd, string userId, string userCName, string message, string imageData, string imageExt, string imageName) {
+        private async Task<string> SendMessage(string requestNo, string deptCd, string userId, string userCName, string message, string imageData, string imageExt, string imageName, DateTime requestTime) {
             var xmpp = XMPPChatService.GetSingleton();
             var returnMessage = "";
             var isSuccess = false;
@@ -76,7 +79,13 @@ namespace IM.WebAPI.Controllers.V1 {
                 if (returnMessage.StartsWith("SocketError")) {
                     return returnMessage;
                 } else if (returnMessage != "OK") {
+                    Data.Infos.IMInfo.Logging("sendGroupMessage", requestTime, JsonConvert.SerializeObject(new { Function = "SendMessage--XMPPHelper.CreateUser" }), JsonConvert.SerializeObject(new { }), 400, 0, "");
+                    //========================================= 
+                    //workaround, no idea why create user here
+                    XMPPHelper.ReleaseResource();
                     isSuccess = await XMPPHelper.CreateUser(userId, XMPPHelper.LoginKey);
+                    XMPPHelper.ReleaseResource();
+                    //=========================================
                     xmpp = XMPPChatService.GetSingleton();
                     returnMessage = await xmpp.Login(userId, XMPPHelper.LoginKey);
                 }
