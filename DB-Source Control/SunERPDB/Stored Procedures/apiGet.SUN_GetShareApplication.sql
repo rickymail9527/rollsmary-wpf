@@ -77,7 +77,6 @@ SET NOCOUNT ON
 		CASE WHEN aga.RecStatus = 'W' AND @sIsReviewer = 1 THEN 1 ELSE 0 END AS CanBeReviewed,
 		CASE WHEN aga.RecStatus = 'P' AND aga.CreatedBy <> @pUserID AND @sIsApprover = 1 THEN 1 ELSE 0 END AS CanBeApproved,
 		CASE WHEN aga.CreatedBy = @pUserID AND ((aga.RecStatus = 'R' AND aga.ExaminedDt IS NOT NULL AND DATEDIFF_BIG(millisecond, aga.ExaminedDt, @sNow) <= @sOneDayInMilli) OR (aga.RecStatus = 'T' AND aga.DeptDt IS NOT NULL AND DATEDIFF_BIG(millisecond, aga.DeptDt, @sNow) <= @sOneDayInMilli)) THEN 1 ELSE 0 END AS CanBeResubmitted,
-		sa.CapitalTranRID,
 		RefNo,
 		aga.CreatedBy,
 		creator.wUsrId AS CreatedByUsrID,
@@ -111,12 +110,9 @@ SET NOCOUNT ON
 		NoticeGrp
 	FROM
 		[dbo].[AgentApplication] aga
-	INNER JOIN
-		[dbo].[ShareApplication] sa
-	ON aga.AppRID = sa.RowID
 	LEFT JOIN
 		[dbo].[ShareApplicationDtl] sad
-	ON sad.RefRID = sa.RowID AND sad.RecStatus = 'A'
+	ON sad.RefRID = aga.AppRID AND sad.RecStatus = 'A'
 	INNER JOIN
 		[RollsMary].[dbo].[mAgent] a
 	ON aga.AgentCodeIn = a.wAgentCodeIn
@@ -155,7 +151,6 @@ SET NOCOUNT ON
 		aga.RowID,
 		aga.AppRID,
 		aga.SubRecType,
-		sa.CapitalTranRID,
 		aga.RecStatus,
 		RefNo,
 		aga.CreatedBy,

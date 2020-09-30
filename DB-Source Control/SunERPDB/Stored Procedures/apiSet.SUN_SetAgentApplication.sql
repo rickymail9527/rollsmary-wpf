@@ -18,6 +18,7 @@ CREATE PROC [apiSet].[SUN_SetAgentApplication]
 	  @pMainCompNo INT,
 	  @pIndividualJson NVARCHAR(MAX),
 	  @pDtlJson NVARCHAR(MAX),
+	  @pTranJson NVARCHAR(MAX) = NULL,
 	  @pNeedReturnResult BIT = 1,
 	  @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	  --@pNonceToken VARCHAR(64) ,
@@ -479,6 +480,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			  @pIsExamined = @pIsExamined,
 			  @pMainCompNo = @pMainCompNo,
 			  @pDtlJson = @pDtlJson,
+			  @pTranJson = @pTranJson,
 			  @pExecutedBy = @pAgAExecutedBy,
 			  @pTestMode = @pTestMode, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 			  --@pNonceToken VARCHAR(64) ,

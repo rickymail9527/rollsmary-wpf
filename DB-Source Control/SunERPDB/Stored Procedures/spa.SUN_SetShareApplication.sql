@@ -10,6 +10,7 @@ CREATE PROC [spa].[SUN_SetShareApplication]
 	  @pIsExamined BIT,
 	  @pMainCompNo INT,
 	  @pDtlJson NVARCHAR(MAX),
+	  @pTranJson NVARCHAR(MAX),
 	  @pExecutedBy BIGINT,
 	  @pTestMode INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	  --@pNonceToken VARCHAR(64) ,
@@ -39,6 +40,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
             @sLoopStart INT = 1,
             @sBeginTranCount	INT = 0,
 			@sTotalPendingUpdatedRecords INT,
+			@sTotalPendingUpdatedTranRecords INT,
 			@sNow				DATETIME2 = dbo.fnUTC8Now()
 		
         SET @sBeginTranCount = @@trancount;
@@ -72,6 +74,31 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 	MainType VARCHAR(30) '$.MainType',
 	Quantity INT '$.Quantity',
 	RecordState CHAR(1) '$.RecordState')
+
+
+	IF @pTranJson IS NOT NULL
+	BEGIN
+		DECLARE @sCapitalTranRID BIGINT,
+				@sThisTranTableName	VARCHAR(50) = 'ShareApplicationCapitalTran'
+		DECLARE @sTranTable TABLE(
+			RowNum INT,
+			RowID BIGINT,
+			CapitalTranRID BIGINT,
+			RecordState CHAR(1)
+		)
+		INSERT INTO
+			@sTranTable
+		SELECT 
+			RowNum = ROW_NUMBER() OVER ( ORDER BY RowID ),
+			RowID,
+			CapitalTranRID,
+			RecordState
+		FROM OPENJSON(@pTranJson) WITH (
+		RowID BIGINT '$.RowID', 
+		CapitalTranRID BIGINT '$.CapitalTranRID',
+		RecordState CHAR(1) '$.RecordState')
+		SELECT @sTotalPendingUpdatedTranRecords = COUNT(1) FROM @sTranTable
+	END
 	SELECT @sTotalPendingUpdatedRecords = COUNT(1) FROM @sDtlTable
     BEGIN TRY
         -- Try to make the transaction scope as small as possible to reduce locking
@@ -201,6 +228,58 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 						Set @sLoopStart = @sLoopStart + 1
 					END
 				END
+				ELSE IF @pRecStatus= 'M' AND @sRecStatus = 'F'
+				BEGIN
+					WHILE (@sLoopStart <= @sTotalPendingUpdatedTranRecords)
+					BEGIN
+						SELECT
+							@sDtlRowID = RowID,
+							@sCapitalTranRID = CapitalTranRID,
+							@sDtlRecordState = RecordState
+						FROM
+							@sTranTable 
+						WHERE 
+							RowNum = @sLoopStart
+
+						IF @sDtlRecordState = 'I' BEGIN
+							EXEC spa.GetRowID @pMainCompNo, @sThisTranTableName, @sDtlRowID OUTPUT;
+							INSERT INTO 
+								dbo.ShareApplicationCapitalTran
+							(
+								RowID,
+								ShareAppRID,
+								CapitalTranRID,
+								RecStatus,
+								CrtTimestamp,
+								CreatedBy,
+								UpdDt,
+								UpdBy
+							)
+							SELECT
+								@sDtlRowID, 
+								@sRowID,
+								@sCapitalTranRID,
+								'A',
+								@sNow,
+								@pExecutedBy,
+								@sNow,
+								@pExecutedBy	
+						END
+						ELSE IF @sDtlRecordState = 'D' BEGIN			
+							UPDATE 
+								sad
+							SET
+								RecStatus = 'T',
+								UpdBy = @pExecutedBy,
+								UpdDT = @sNow
+							FROM 
+								dbo.ShareApplicationCapitalTran sad
+							WHERE 
+								sad.RowID = @sDtlRowID
+						END
+						Set @sLoopStart = @sLoopStart + 1
+					END
+				END
 			END
 			ELSE IF @pActionType = 'D'
 			BEGIN
@@ -214,12 +293,19 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					dbo.ShareApplicationDtl sad
 				WHERE 
 					sad.RefRID = @sRowID
+
+				UPDATE 
+					sad
+				SET
+					RecStatus = 'T',
+					UpdBy = @pExecutedBy,
+					UpdDT = @sNow
+				FROM 
+					dbo.ShareApplicationCapitalTran sad
+				WHERE 
+					sad.ShareAppRID = @sRowID
 			END
 		END
-		IF @pErrCode > 0
-		BEGIN
-			RAISERROR(@pErrMsg, 16, 1);
-		END;
 
         IF @sBeginTranCount = 0
            AND @@trancount > 0
@@ -247,10 +333,9 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
         SET @xstate = XACT_STATE();
         
 
-        IF ISNULL(@pErrCode, 0) = 0
-        BEGIN
-            SET @pErrCode = 999;
-        END;
+
+        SET @pErrCode = 999;
+
         SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @stchErrorMessage);
 
         IF @sBeginTranCount = 0

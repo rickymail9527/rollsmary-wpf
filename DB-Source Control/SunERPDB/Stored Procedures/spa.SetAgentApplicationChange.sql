@@ -74,6 +74,7 @@ BEGIN
 		FROM dbo.CreditApplication AS ca
 		WHERE ca.RowID = @pAppRID
 		FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES)
+	
 	END
 	ELSE IF @pRecTypeKey = @sRecTypeKeyPNA
 	BEGIN
@@ -115,6 +116,20 @@ BEGIN
 			WHERE
 				sad.RefRID = @pAppRID
 			FOR JSON AUTO) AS Dtl,
+			(SELECT
+				sad.RowID,
+				sad.ShareAppRID,
+				sad.CapitalTranRID,
+				sad.RecStatus,
+				sad.CrtTimestamp,
+				sad.CreatedBy,
+				sad.UpdDt,
+				sad.UpdBy
+			FROM
+				dbo.ShareApplicationCapitalTran sad
+			WHERE
+				sad.ShareAppRID = @pAppRID
+			FOR JSON AUTO) AS TranDtl,
 			sa.CapitalTranRID
 		FROM dbo.ShareApplication AS sa
 		WHERE sa.RowID = @pAppRID
