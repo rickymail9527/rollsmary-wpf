@@ -624,6 +624,9 @@
     <None Include="Service References\MasterService\MasterService12.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MasterService\MasterService121.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -853,6 +856,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetSpecialSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetSunpplActionCodeFailLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetTeamMember_ByUsrRp.datasource">

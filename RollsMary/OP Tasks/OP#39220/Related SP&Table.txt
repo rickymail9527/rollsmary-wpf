@@ -1,0 +1,257 @@
+1.[RollsMary].[dbo].[eExpTran]
+2.[RollsMary].[arch].[vwExpTran]
+3.[RollsMary].[spq].[GetSunPosExpTranList]
+4.[RollsMary].[spq].[GetSunPosExpTranSummaryByAgentCage]
+5.[RollsMary].[spq].[GetSunPosExpTranDtl]
+6.[RollsMary].[spq].[GetExpTranCard]
+7.[RollsMary].[spq].[GetExpTranCard_ByRowID] 
+8.[RollsMary].[spa].[SetProcessExpTran]
+9.[RollsMary].[spq].[GetRptSunPosExpTran]
+10.[RollsMary].[spq].[GetExpenseDtl_EXP]
+
+11. insert data
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'SUNPOSEXP')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction
+	(
+	    wFunctionCd,
+	    wParentCd,
+	    wNamespace,
+	    wActionType,
+	    wStatus,
+	    wDllName,
+	    wSort,
+	    wChkStaffCard,
+	    wChkActionCode,
+	    wChkAuthStaffCard,
+	    wChkAuthActionCode,
+	    wChkIVR,
+	    wIsKeepLog,
+	    wReqAgentLock,
+	    wDesc
+	)
+	VALUES
+	(   'SUNPOSEXP', -- wFunctionCd - varchar(40)
+	    'AGENT_SUMMARY', -- wParentCd - varchar(40)
+	    'RollsMary.Agent.View.AgentSummaryView', -- wNamespace - varchar(100)
+	    'VIEW', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Agent.dll', -- wDllName - varchar(30)
+	    1,  -- wSort - int
+	    'Y', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'Y', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'SUNPOS消費' -- wDesc - nvarchar(50)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunctionSort WHERE wFunctionCd = 'AGENT_SUMMARY' AND wDataType = 'GetSunPosExpList')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunctionSort
+	(
+	    wFunctionCd,
+	    wDataType,
+	    wDefaultSort,
+	    wAvailableSort
+	)
+	VALUES
+	(   'AGENT_SUMMARY', -- wFunctionCd - varchar(40)
+	    'GetSunPosExpTranList', -- wDataType - varchar(50)
+	    '|wCName|', -- wDefaultSort - varchar(500)
+	    '|wCName_DESC|wSunPosExpAmt_Int_DESC|wSunPosExpAmt_Ext_DESC|'  -- wAvailableSort - varchar(500)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'EXPTRANSUNPOSLST')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction
+	(
+	    wFunctionCd,
+	    wParentCd,
+	    wNamespace,
+	    wActionType,
+	    wStatus,
+	    wDllName,
+	    wSort,
+	    wChkStaffCard,
+	    wChkActionCode,
+	    wChkAuthStaffCard,
+	    wChkAuthActionCode,
+	    wChkIVR,
+	    wIsKeepLog,
+	    wReqAgentLock,
+	    wDesc
+	)
+	VALUES
+	(   'EXPTRANSUNPOSLST', -- wFunctionCd - varchar(40)
+	    'EXPENSE', -- wParentCd - varchar(40)
+	    'RollsMary.Expense.View.ExpTranSunPosLstView', -- wNamespace - varchar(100)
+	    'EDIT', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Expense.dll', -- wDllName - varchar(30)
+	    3,  -- wSort - int
+	    'N', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'N', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    ),
+	(   'EXPTRANSUNPOSLST', -- wFunctionCd - varchar(40)
+	    'EXPENSE', -- wParentCd - varchar(40)
+	    'RollsMary.Expense.View.ExpTranSunPosLstView', -- wNamespace - varchar(100)
+	    'EXPORT', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Expense.dll', -- wDllName - varchar(30)
+	    3,  -- wSort - int
+	    'Y', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'Y', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    ),
+	(   'EXPTRANSUNPOSLST', -- wFunctionCd - varchar(40)
+	    'EXPENSE', -- wParentCd - varchar(40)
+	    'RollsMary.Expense.View.ExpTranSunPosLstView', -- wNamespace - varchar(100)
+	    'INSERT', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Expense.dll', -- wDllName - varchar(30)
+	    3,  -- wSort - int
+	    'N', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'N', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    ),
+	(   'EXPTRANSUNPOSLST', -- wFunctionCd - varchar(40)
+	    'EXPENSE', -- wParentCd - varchar(40)
+	    'RollsMary.Expense.View.ExpTranSunPosLstView', -- wNamespace - varchar(100)
+	    'MENU', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Expense.dll', -- wDllName - varchar(30)
+	    3,  -- wSort - int
+	    'N', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'N', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    ),
+	(   'EXPTRANSUNPOSLST', -- wFunctionCd - varchar(40)
+	    'EXPENSE', -- wParentCd - varchar(40)
+	    'RollsMary.Expense.View.ExpTranSunPosLstView', -- wNamespace - varchar(100)
+	    'REFRESH', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Expense.dll', -- wDllName - varchar(30)
+	    3,  -- wSort - int
+	    'N', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'N', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    ),
+	(   'EXPTRANSUNPOSLST', -- wFunctionCd - varchar(40)
+	    'EXPENSE', -- wParentCd - varchar(40)
+	    'RollsMary.Expense.View.ExpTranSunPosLstView', -- wNamespace - varchar(100)
+	    'RESET', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Expense.dll', -- wDllName - varchar(30)
+	    3,  -- wSort - int
+	    'N', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'N', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    ),
+	(   'EXPTRANSUNPOSLST', -- wFunctionCd - varchar(40)
+	    'EXPENSE', -- wParentCd - varchar(40)
+	    'RollsMary.Expense.View.ExpTranSunPosLstView', -- wNamespace - varchar(100)
+	    'SEARCH', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Expense.dll', -- wDllName - varchar(30)
+	    3,  -- wSort - int
+	    'Y', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'Y', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'EXPTRANSUNPOSDTL')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction
+	(
+	    wFunctionCd,
+	    wParentCd,
+	    wNamespace,
+	    wActionType,
+	    wStatus,
+	    wDllName,
+	    wSort,
+	    wChkStaffCard,
+	    wChkActionCode,
+	    wChkAuthStaffCard,
+	    wChkAuthActionCode,
+	    wChkIVR,
+	    wIsKeepLog,
+	    wReqAgentLock,
+	    wDesc
+	)
+	VALUES
+	(   'EXPTRANSUNPOSDTL', -- wFunctionCd - varchar(40)
+	    'EXPTRANSUNPOSLST', -- wParentCd - varchar(40)
+	    'RollsMary.Expense.View.ExpTranSunPosDtlView', -- wNamespace - varchar(100)
+	    'DELETE', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Expense.dll', -- wDllName - varchar(30)
+	    3,  -- wSort - int
+	    'Y', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'N', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    ),
+	(   'EXPTRANSUNPOSDTL', -- wFunctionCd - varchar(40)
+	    'EXPTRANSUNPOSLST', -- wParentCd - varchar(40)
+	    'RollsMary.Expense.View.ExpTranSunPosDtlView', -- wNamespace - varchar(100)
+	    'UPDATE', -- wActionType - varchar(15)
+	    'A', -- wStatus - char(1)
+	    'RollsMary.Expense.dll', -- wDllName - varchar(30)
+	    3,  -- wSort - int
+	    'Y', -- wChkStaffCard - char(1)
+	    'N', -- wChkActionCode - char(1)
+	    'N', -- wChkAuthStaffCard - char(1)
+	    'N', -- wChkAuthActionCode - char(1)
+	    'N', -- wChkIVR - char(1)
+	    'N', -- wIsKeepLog - char(1)
+	    'N', -- wReqAgentLock - char(1)
+	    N'' -- wDesc - nvarchar(50)
+	    )
+END
