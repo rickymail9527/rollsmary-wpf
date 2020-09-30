@@ -2811,8 +2811,12 @@ namespace RollsMary.Marker.ViewModel {
             string _yearmth;
             wHoldYearMthopt = new List<Option>() { };
 
-            if (new int[] { 1, 2, 3, 4 }.Contains(((DateTime)LoginInfo.wInputDate).Day)) {
+            int Logininputdate = ((DateTime)LoginInfo.wInputDate).Day;
 
+            bool va = new int[] { 1, 2, 3, 4 }.Contains(Logininputdate);
+            bool vb = ((DateTime)LoginInfo.wInputDate).ToString("yyyyMM") != __wYear + __wMonth;
+
+            if (va || vb) {
                 _yearmth = new DateTime(int.Parse(__wYear), int.Parse(__wMonth), 1).AddMonths(-1).ToString("yyyyMM");
                 wHoldYearMthopt.Add(new Option() { Key = _yearmth, Title = _yearmth });
             }
