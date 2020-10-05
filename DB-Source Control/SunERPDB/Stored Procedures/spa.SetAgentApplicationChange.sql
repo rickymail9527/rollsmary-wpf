@@ -129,8 +129,7 @@ BEGIN
 				dbo.ShareApplicationCapitalTran sad
 			WHERE
 				sad.ShareAppRID = @pAppRID
-			FOR JSON AUTO) AS TranDtl,
-			sa.CapitalTranRID
+			FOR JSON AUTO) AS TranDtl
 		FROM dbo.ShareApplication AS sa
 		WHERE sa.RowID = @pAppRID
 		FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES)
