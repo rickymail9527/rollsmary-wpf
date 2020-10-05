@@ -5205,6 +5205,7 @@
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock
+                                                    Foreground="Red"
                                                     Style="{StaticResource TextStyle_Path}"
                                                     Text="{Binding RowData.Row.wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                     ToolTip="{x:Static lang:Lang.txtToolTip_RealOutstanding_OD_Sum}">
