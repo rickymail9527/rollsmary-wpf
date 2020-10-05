@@ -2730,5 +2730,29 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<GetRptRollingGiftRatingByPeriodResult> GetRptRollingGiftRatingByPeriod(DateTime pDateTime) {
+            try {
+                List<GetRptRollingGiftRatingByPeriodResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptRollingGiftRatingByPeriod(pDateTime).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptRollingGiftRatingDtlByPeriodResult> GetRptRollingGiftRatingDtlByPeriod(string pAgentCodeIn, DateTime pDateTime) {
+            try {
+                List<GetRptRollingGiftRatingDtlByPeriodResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptRollingGiftRatingDtlByPeriod(pAgentCodeIn, pDateTime).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

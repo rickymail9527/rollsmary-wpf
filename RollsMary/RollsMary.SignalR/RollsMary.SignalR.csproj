@@ -127,6 +127,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>QueryNotification.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\QueryNotificationV3.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>QueryNotificationV3.dbml</DependentUpon>
+    </Compile>
     <Compile Include="Func\Func.cs" />
     <Compile Include="Helper\Enum.cs" />
     <Compile Include="Helper\ExponentialBackoffWaitTime.cs" />
@@ -196,6 +201,14 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <SubType>Designer</SubType>
     </Content>
+    <None Include="DataContext\QueryNotificationV3.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>QueryNotificationV3.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataContext\QueryNotificationV3.dbml.layout">
+      <DependentUpon>QueryNotificationV3.dbml</DependentUpon>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

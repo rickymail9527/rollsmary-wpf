@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="LIMODBDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.WebAPI.LIMO.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-SVR01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.WebAPI.LIMO.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.LIMO_GetCustomerProfile_Tel" Method="LIMO_GetCustomerProfile_Tel">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <ElementType Name="LIMO_GetCustomerProfile_TelResult">
@@ -119,16 +119,6 @@
       <Column Name="wErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wErrMsg" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
-  </Function>
-  <Function Name="apiSet.LIMO_SetProcessLimoOrder" Method="LIMO_SetProcessLimoOrder">
-    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pXMLDtl" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="System.Int32" />
   </Function>
   <Function Name="apiGet.LIMO_GetLimoOrderMaxUpdDt" Method="LIMO_GetLimoOrderMaxUpdDt">
     <Parameter Name="pMaxUpdDt" Type="System.DateTime" DbType="DateTime" Direction="InOut" />
@@ -361,5 +351,15 @@
       <Column Name="ProgramName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
+  </Function>
+  <Function Name="apiSet.LIMO_SetProcessLimoOrder" Method="LIMO_SetProcessLimoOrder">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pXMLDtl" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

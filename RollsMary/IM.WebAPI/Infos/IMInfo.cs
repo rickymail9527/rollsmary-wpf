@@ -295,7 +295,7 @@ namespace IM.Data.Infos {
                 throw new Exception(pErrMsg);
         }
 
-        private void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid, string pAdditionalKey) {
+        public static void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid, string pAdditionalKey) {
             if (ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {
                 string _elasticEndpoint = ConfigurationManager.AppSettings["ElasticSearchEndPoint"].ToString();
                 string _indexName = "rollsmary-webapi-im-" + Utils.Now.ToString("yyyyMMdd");

@@ -14,7 +14,7 @@ namespace RollsMary.QueryNotification {
         private const string CRM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.CRMConnectionString";
         private const string SUNERP_CONNECTION_STR = "RollsMary.Data.Properties.Settings.SUNERPConnectionString";
 
-        private List<GetQueryNotificationResult> __observeQueryLst = new List<GetQueryNotificationResult>();
+        private List<GetQueryNotificationV3Result> __observeQueryLst;
         private Dictionary<string, QueryListenerModel> __nameToQueryListener = new Dictionary<string, QueryListenerModel>();
         private string __connectionStr = ConfigurationManager.ConnectionStrings[RM_CONNECTION_STR].ConnectionString;
         private string __crmConnectionStr = ConfigurationManager.ConnectionStrings[CRM_CONNECTION_STR].ConnectionString;
@@ -55,7 +55,7 @@ namespace RollsMary.QueryNotification {
         }
 
         public Core() {
-            if (string.IsNullOrEmpty(__connectionStr)) {
+            if (string.IsNullOrEmpty(__sunerpConnectionStr)) {
                 string _errStr = "Invalid broker connection string";
                 __logger.Error(_errStr);
                 throw new Exception(_errStr);
@@ -81,17 +81,17 @@ namespace RollsMary.QueryNotification {
             }
             __observeQueryLst = GetQueryNotification();
 
-            foreach (GetQueryNotificationResult _qn in __observeQueryLst) {
+            foreach (GetQueryNotificationV3Result _qn in __observeQueryLst) {
                 //if (_qn.wLastRowID < 0) {
-                //    long _maxRID = _qn.wLastRowID > 0 ? _qn.wLastRowID : SignalR.Func.GetMaxRowID<long>(_qn.wTableName, __connectionStr);
+                //    long _maxRID = _qn.wLastRowID > 0 ? _qn.wLastRowID : SignalR.Func.GetMaxRowID<long>(_qn.wTableName, __sunerpConnectionStr);
 
                 //    if (_maxRID > 0) {
                 //        _qn.wLastRowID = _maxRID;
-                //        SignalR.Func.SetMaxRowID(_qn.wQueryName, _qn.wLastRowID, __connectionStr);
+                //        SignalR.Func.SetMaxRowID(_qn.wQueryName, _qn.wLastRowID, __sunerpConnectionStr);
                 //    }
                 //}
 
-                string _dbStrName = ConfigurationManager.AppSettings[_qn.wDBName + "_CONNECTION_STR"];
+                string _dbStrName = ConfigurationManager.AppSettings[_qn.DBName + "_CONNECTION_STR"];
 
                 if (!string.IsNullOrEmpty(_dbStrName)) {
                     string _dbConnStr = ConfigurationManager.ConnectionStrings[_dbStrName].ConnectionString;
@@ -99,21 +99,21 @@ namespace RollsMary.QueryNotification {
                     if (!string.IsNullOrEmpty(_dbConnStr)) {
                         if (!IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY) {
                             // Update RollsMary.dbo.mQueryNotification's wLastestUpdateTime
-                            if (_qn.wLastestUpdateTime == null) {
+                            if (_qn.LastestUpdateTime == null) {
                                 DateTime _latestUpdateTime;
-                                if (_qn.wDBName == "SUNERP") {
-                                    _latestUpdateTime = SignalR.Func.GetSUNERPLatestUpdateTime<DateTime>(_qn.wTableName, _dbConnStr);
+                                if (_qn.DBName == "SUNERP") {
+                                    _latestUpdateTime = SignalR.Func.GetSUNERPLatestUpdateTime<DateTime>(_qn.TableName, _dbConnStr);
                                 } else {
-                                    _latestUpdateTime = SignalR.Func.GetLatestUpdateTime<DateTime>(_qn.wTableName, _dbConnStr);
+                                    _latestUpdateTime = SignalR.Func.GetLatestUpdateTime<DateTime>(_qn.TableName, _dbConnStr);
                                 }
                                 if (_latestUpdateTime != null) {
-                                    _qn.wLastestUpdateTime = _latestUpdateTime;
-                                    SignalR.Func.SetLatestUpdateTime(_qn.wQueryName, _qn.wLastestUpdateTime, __connectionStr);
+                                    _qn.LastestUpdateTime = _latestUpdateTime;
+                                    SignalR.Func.SetLatestUpdateTime(_qn.QueryName, _qn.LastestUpdateTime, __sunerpConnectionStr);
                                 }
                             }
                         }
 
-                        __nameToQueryListener[_qn.wQueryName] = new QueryListenerModel(_dbConnStr, _qn.wQueryName, _qn.wType, _qn.wObserveCmd, _qn.wAnalyseCmd, _qn.wLastestUpdateTime ?? DateTime.Now, _qn.wTableName, _qn.wExtraCondition, _qn.wDBName);
+                        __nameToQueryListener[_qn.QueryName] = new QueryListenerModel(_dbConnStr, _qn.QueryName, _qn.RecType, _qn.ObserveCmd, _qn.AnalyseCmd, _qn.LastestUpdateTime ?? DateTime.Now, _qn.TableName, _qn.ExtraCondition, _qn.DBName);
                     }
                 }
             }
@@ -136,12 +136,12 @@ namespace RollsMary.QueryNotification {
             }
         }
 
-        public List<GetQueryNotificationResult> GetQueryNotification() {
-            List<GetQueryNotificationResult> _rtnList = new List<GetQueryNotificationResult>();
+        private List<GetQueryNotificationV3Result> GetQueryNotification() {
+            var _rtnList = new List<GetQueryNotificationV3Result>();
             try {
-                using (QueryNotificationDataContext _db = new QueryNotificationDataContext(__connectionStr)) {
+                using (var _db = new QueryNotificationV3DataContext(__sunerpConnectionStr)) {
                     string _errMsg = "";
-                    _rtnList = _db.GetQueryNotification().ToList();
+                    _rtnList = _db.GetQueryNotificationV3().ToList();
 
                     if (_errMsg != "")
                         throw new Exception(_errMsg);

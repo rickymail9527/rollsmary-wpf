@@ -740,6 +740,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pUserID);
 			return ((ISingleResult<SUN_GetCreditApplicationResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetTotalCreditApplications")]
+		public ISingleResult<SUN_GetTotalCreditApplicationsResult> SUN_GetTotalCreditApplications([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserID);
+			return ((ISingleResult<SUN_GetTotalCreditApplicationsResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUN_GetAuthAgentTelListResult
@@ -27651,6 +27658,68 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUN_SUNERPDataContext
 				if ((this._NoticeGrp != value))
 				{
 					this._NoticeGrp = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUN_GetTotalCreditApplicationsResult
+	{
+		
+		private string _KeyValue;
+		
+		private System.Nullable<int> _Total;
+		
+		private System.Nullable<int> _NeedToBeFollowed;
+		
+		public SUN_GetTotalCreditApplicationsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_KeyValue", DbType="VarChar(10)")]
+		public string KeyValue
+		{
+			get
+			{
+				return this._KeyValue;
+			}
+			set
+			{
+				if ((this._KeyValue != value))
+				{
+					this._KeyValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Total", DbType="Int")]
+		public System.Nullable<int> Total
+		{
+			get
+			{
+				return this._Total;
+			}
+			set
+			{
+				if ((this._Total != value))
+				{
+					this._Total = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NeedToBeFollowed", DbType="Int")]
+		public System.Nullable<int> NeedToBeFollowed
+		{
+			get
+			{
+				return this._NeedToBeFollowed;
+			}
+			set
+			{
+				if ((this._NeedToBeFollowed != value))
+				{
+					this._NeedToBeFollowed = value;
 				}
 			}
 		}

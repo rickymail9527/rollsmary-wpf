@@ -4,7 +4,6 @@ using RollsMary.SignalR.Infos;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace RollsMary.SignalR.Process {
@@ -18,14 +17,13 @@ namespace RollsMary.SignalR.Process {
 
 		public void CheckSignalRIdle() {
 			Task.Factory.StartNew(async () => {
-				List<GetQueryNotificationResult> _lst = new List<GetQueryNotificationResult>();
 				string _gmailID = __info.GetSysTableValue_ByItemCode("GMAIL_ID");
 				string _gmailPW = __info.GetSysTableValue_ByItemCode("GMAIL_PW");
 				DateTime _lastUpdateTime;
 				while (true) {
 					try {
-						_lst = __info.GetQueryNotification();
-						_lastUpdateTime = _lst.Where(w => w.wQueryName != "QNData").Select(s => s.wLastestUpdateTime).Max().Value;
+                        List<GetQueryNotificationV3Result> _lst = __info.GetQueryNotification();
+						_lastUpdateTime = _lst.Where(w => w.QueryName != "QNData").Select(s => s.LastestUpdateTime).Max().Value;
 						if (_lastUpdateTime != null) {
 							if (((DateTime.UtcNow.AddHours(8)) - _lastUpdateTime).TotalMinutes > 30) {
 								Utils.SendEmail(_gmailID, _gmailPW);

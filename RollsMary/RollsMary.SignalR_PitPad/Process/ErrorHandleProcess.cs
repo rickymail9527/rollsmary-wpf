@@ -4,7 +4,6 @@ using RollsMary.SignalR_PitPad.Infos;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace RollsMary.SignalR_PitPad.Process {
@@ -18,13 +17,12 @@ namespace RollsMary.SignalR_PitPad.Process {
 
 		public void CheckSignalRIdle() {
 			Task.Factory.StartNew(async () => {
-				List<GetQueryNotification_PitPadResult> _lst = new List<GetQueryNotification_PitPadResult>();
 				string _gmailID = __info.GetSysTable_ByItemCode("GMAIL_ID");
 				string _gmailPW = __info.GetSysTable_ByItemCode("GMAIL_PW");
 				DateTime _lastUpdateTime;
 				while (true) {
 					try {
-						_lst = __info.GetQueryNotification();
+						List<GetQueryNotificationV3Result> _lst = __info.GetQueryNotification();
 						_lastUpdateTime = _lst.Where(w => w.QueryName != "QNData").Select(s => s.LastestUpdateTime).Max().Value;
 						if (_lastUpdateTime != null) {
 							if (((DateTime.UtcNow.AddHours(8)) - _lastUpdateTime).TotalMinutes > 30) {
