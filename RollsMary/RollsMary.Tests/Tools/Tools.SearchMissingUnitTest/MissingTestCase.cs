@@ -474,6 +474,12 @@ namespace MissingUnitTestCases {
             cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(ShareInfoTests) });
             lstClasses.Add(cls_Test);
 
+            // WebApi (Use postman to Test, the file move to SunErp Project - test_e2e folder)
+            //--------------------------------------------------------------------------------
+            /*
+                RollsMary.WebAPI.Finance
+            */
+
             // WebApi
             //--------------------------------------------------------------------------------
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
