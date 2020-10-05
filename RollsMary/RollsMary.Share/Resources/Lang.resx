@@ -34660,4 +34660,11 @@
 	<data name="txtVIPRoomName" xml:space="preserve">
     <value>貴賓廳名稱</value>
   </data>
+	<data name="txtErrorVIPRoomCName" xml:space="preserve">
+    <value>貴賓廳名稱不能為空！</value>
+  </data>
+	<data name="txtErrorVIPRoomLang" xml:space="preserve">
+    <value>貴賓廳語言不能為空！</value>
+  </data>
+
 </root>

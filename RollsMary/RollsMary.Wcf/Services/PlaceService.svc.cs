@@ -17,7 +17,7 @@ namespace RollsMary.Wcf.Services {
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
     public class PlaceService : IPlaceService {
         public GetCustWinLossTranByCompRp GetCustWinLossTranByComp(GetCustWinLossTranByCompRt pRt) {
-                        GetCustWinLossTranByCompRp _rp = new GetCustWinLossTranByCompRp();
+            GetCustWinLossTranByCompRp _rp = new GetCustWinLossTranByCompRp();
             string _msg = String.Empty;
 
             try {
@@ -118,7 +118,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-            public  RollsMary.Wcf.ResponseModels.Base.GetLookUpItemListByTypesRp GetLookUpItemListByTypes(RollsMary.Data.RequestModels.Base.GetLookUpItemListByTypesRt pRt) {
+        public RollsMary.Wcf.ResponseModels.Base.GetLookUpItemListByTypesRp GetLookUpItemListByTypes(RollsMary.Data.RequestModels.Base.GetLookUpItemListByTypesRt pRt) {
             RollsMary.Wcf.ResponseModels.Base.GetLookUpItemListByTypesRp _rp = new RollsMary.Wcf.ResponseModels.Base.GetLookUpItemListByTypesRp();
             string _msg = string.Empty;
             try {
@@ -128,7 +128,7 @@ namespace RollsMary.Wcf.Services {
                 _rp.wRecordCount = _rp.wResult.Sum(r => r.Value.Count);
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wResult = null;                
+                _rp.wResult = null;
             }
             return _rp;
         }
@@ -140,7 +140,7 @@ namespace RollsMary.Wcf.Services {
             try {
                 PlaceInfo _info = new PlaceInfo();
                 _rp.wLst = _info.GetFinanceAppsCage_ByRowId(pRt, ref _msg);
-                _rp.msg = _msg;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

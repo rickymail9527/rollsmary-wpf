@@ -77,13 +77,13 @@ namespace RollsMary.Place.ViewModel {
         public override void Run_AddCommand() {
             GetTableSummaryResult _data = SelectedTableSummary;
             if (_data != null) {
+                GetTableResult item = new GetTableResult() {
+                    RowID = 0,
+                    wCompNo = _data.wCompNo,
+                    wCageCodeIn = _data.wCageCodeIn                    
+                };
 
-                CreatePopup(typeof(TableTranView),
-                    "",
-                    new ModelBase() { bRowID = -1, bData = _data.wCompNo },
-                    true,
-                    ActionType.INSERT,
-                    true);
+                CreatePopup(typeof(TableTranView), "", new ModelBase() { bRowID = -1, bData = item }, true, ActionType.INSERT, true);
             }
             base.Run_AddCommand();
         }
@@ -286,6 +286,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+
         private RelayCommand<GetTableResult> __NewTableTranCommand;
 
         public RelayCommand<GetTableResult> NewTableTranCommand {
@@ -320,6 +321,33 @@ namespace RollsMary.Place.ViewModel {
         #endregion ICommands
 
         #region private functions
+
+        private void NewFinanceAppsCage() {
+
+            GetFinanceAppsCageInfoResult item = new GetFinanceAppsCageInfoResult() {
+                RowID = 0,
+                CageAddress = "",
+                CageDesc = "",
+                CageCodeIn = SelectedTableSummary.wCageCodeIn,
+                CageName = "",
+                CompNo = SelectedTableSummary.wCompNo,
+                Lang = "",
+                SysStatus = "A"
+            };
+
+            CreatePopup(typeof(FinanceAppsCageView), "", new ModelBase() { bData = item, bActionType = ActionType.INSERT }, true, ActionType.INSERT);
+        }
+
+        private void EditFinanceAppsCage(GetFinanceAppsCageInfoResult pRecord) {
+            if (pRecord == null)
+                return;
+            CreatePopup(typeof(FinanceAppsCageView),
+                "",
+                new ModelBase() { bRowID = pRecord.RowID, bData = pRecord.CompNo },
+                true,
+                ActionType.EDIT);
+        }
+
 
         private void NewTableTran(GetTableResult pRecord) {
             if (pRecord == null) return;
@@ -452,31 +480,6 @@ namespace RollsMary.Place.ViewModel {
                 ActionType.EDIT);
         }
 
-        private void EditFinanceAppsCage(GetFinanceAppsCageInfoResult pRecord) {
-            if (pRecord == null)
-                return;
-            CreatePopup(typeof(FinanceAppsCageView),
-                "",
-                new ModelBase() { bRowID = pRecord.RowID, bData = pRecord.CompNo },
-                true,
-                ActionType.EDIT);
-        }
-
-        private void NewFinanceAppsCage() {
-
-            GetFinanceAppsCageInfoResult item = new GetFinanceAppsCageInfoResult() {
-                RowID = 0,
-                CageAddress = "",
-                CageDesc = "",
-                CageCodeIn = SelectedTableSummary.wCageCodeIn,
-                CageName = "",
-                CompNo = SelectedTableSummary.wCompNo,
-                Lang = "",
-                SysStatus = "A"
-            };
-
-            CreatePopup(typeof(FinanceAppsCageView), "", new ModelBase() { bData = item, bActionType = ActionType.INSERT }, true, ActionType.INSERT);
-        }
 
         private async void ReloadTableSummary(GetTableSummaryResult obj) {
             GetByRowIdRt _rt = new GetByRowIdRt() { bMainCompNo = obj.wCompNo, bMainCageCodeIn = obj.wCageCodeIn };

@@ -54,7 +54,6 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-
         List<Option> __currCodeList = new List<Option>();
         public List<Option> CurrCodeList {
             get { return __currCodeList; }
@@ -63,7 +62,10 @@ namespace RollsMary.Place.ViewModel {
 
 
         private GetFinanceAppsCage_ByRowIdResult _CageResult;
-        public GetFinanceAppsCage_ByRowIdResult CageResult { get { return _CageResult; } set { Set(() => CageResult, ref _CageResult, value); } }
+        public GetFinanceAppsCage_ByRowIdResult CageResult {
+            get { return _CageResult; }
+            set { Set(() => CageResult, ref _CageResult, value); }
+        }
 
         public string LangTypeRid {
             get { return (CageResult != null) ? CageResult.Lang : ""; }
@@ -97,11 +99,35 @@ namespace RollsMary.Place.ViewModel {
         }
 
         public override void Preload() {
-            if (ParamIn != null) {
-                __rowId = ParamIn.bRowID;
-                __compNo = ParamIn.bData as int?;
+            switch (PageActionType) {
+                case ActionType.INSERT:
+                    if (ParamIn.bData is GetFinanceAppsCageInfoResult) {
+                        var _obj = ParamIn.bData as GetFinanceAppsCageInfoResult;
+                        CageResult = new GetFinanceAppsCage_ByRowIdResult() {
+                            CompNo = _obj.CompNo,
+                            CageCodeIn = _obj.CageCodeIn,
+                            CageAddress = _obj.CageAddress,
+                            CageDesc = _obj.CageDesc,
+                            CageName = _obj.CageName,
+                            Lang = _obj.Lang,
+                            SysStatus = "A"
+                        };
+
+                        UcCompanyVM.wCageCodeIn = _obj.CageCodeIn;
+                        UcCompanyVM.wCompNo = _obj.CompNo;
+                    }
+                    Set_CommandEnable(CommandLst.DelCommand, false);
+                    break;
+
+                case ActionType.EDIT:
+                    if (ParamIn != null) {
+                        __rowId = ParamIn.bRowID;
+                        __compNo = ParamIn.bData as int?;
+                        LoadData();
+                    }
+                    break;
             }
-            LoadData();
+
             base.Preload();
         }
 
@@ -113,8 +139,15 @@ namespace RollsMary.Place.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.txtErrorRoomCName);
                 return false;
             }
-            CageResult.UpdBy = LoginInfo.wUserRid ?? 0;
-            CageResult.UpdDt = DateTime.Now;
+            if (string.IsNullOrEmpty(CageResult.CageName)) {
+                ShowMessage(DialogType.Caution, Lang.txtErrorVIPRoomCName);
+                return false;
+            }
+            if (string.IsNullOrEmpty(CageResult.Lang)) {
+                ShowMessage(DialogType.Caution, Lang.txtErrorVIPRoomLang);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -128,27 +161,24 @@ namespace RollsMary.Place.ViewModel {
         #region private function
 
         private async void LoadData() {
-            //"EMPTY"
-            if (PageActionType == ActionType.INSERT) {
-                CageResult = new GetFinanceAppsCage_ByRowIdResult() {
-                    CompNo = LoginInfo.wCompNo,
-                    CageCodeIn = LoginInfo.wCageCodeIn,
-                    SysStatus = "A"
-                };
+
+            GetByRowIdRt _rt = new GetByRowIdRt() { RowID = __rowId };
+            GetFinanceAppsCage_ByRowIdRp _u = await __repository.GetFinanceAppsCage_ByRowId(_rt);
+            if (_u.msg == "OK") {
+                CageResult = _u.wLst.FirstOrDefault();
+                UcCompanyVM.wCageCodeIn = CageResult.CageCodeIn;
+                UcCompanyVM.wCompNo = CageResult.CompNo;
+
             } else {
-                GetByRowIdRt _rt = new GetByRowIdRt() { RowID = __rowId };
-                GetFinanceAppsCage_ByRowIdRp _u = await __repository.GetFinanceAppsCage_ByRowId(_rt);
-                if (_u.msg == "OK") {
-                    CageResult = _u.wLst.FirstOrDefault();
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                }
-                IsEdit = false;
-                LangTypeRid = CageResult.Lang;
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
             }
+            IsEdit = false;
+            LangTypeRid = CageResult.Lang;
+
             //顯示公司
             if (CageResult != null) {
                 _UcCompanyVM.SelectedCompany = _UcCompanyVM.CompanyResult.Where(r => r.wCompNo == CageResult.CompNo).FirstOrDefault();
+
             }
             string _currCodeAvailable = LoginInfo.wCurrCodeAvailable;
             if (LoginInfo.wCompLocationGrp == "mac01") {
@@ -166,20 +196,19 @@ namespace RollsMary.Place.ViewModel {
         private async void SaveData() {
             List<GetFinanceAppsCage_ByRowIdResult> _tables = new List<GetFinanceAppsCage_ByRowIdResult>();
 
-
             _tables.Add(CageResult);
             List<RollsMary.Place.PlaceService.GetFinanceAppsCageInfoResult> lst = new List<RollsMary.Place.PlaceService.GetFinanceAppsCageInfoResult>();
 
             GetFinanceAppsCageInfoResult item = new GetFinanceAppsCageInfoResult() {
                 RowID = PageActionType == ActionType.INSERT ? 0 : CageResult.RowID,
-                CageAddress = CageResult.CageAddress,
-                CageDesc = CageResult.CageDesc,
+                CageAddress = CageResult.CageAddress ?? "",
+                CageDesc = CageResult.CageDesc ?? "",
                 CageCodeIn = CageResult.CageCodeIn,
                 CageName = CageResult.CageName,
                 CompNo = CageResult.CompNo,
                 Lang = CageResult.Lang,
                 SysStatus = CageResult.SysStatus,
-                UpdBy = LoginInfo.wUserRid ?? 0,
+                UpdBy = base.UpdateUserRid ?? 0,
                 UpdDt = DateTime.Now,
                 RecordState = (PageActionType == ActionType.INSERT ? "I" : "U")
             };

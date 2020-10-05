@@ -3232,7 +3232,6 @@ namespace RollsMary.Data.Infos.Place {
                     string _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                     string _pJson = JsonConvert.SerializeObject(pRt.pLst);
                     _rtnList = _dc.SetFinanceAppsCageInfo(_pBaseJson, _pJson, 10, 'Y', ref pErrCode, ref pMsg).ToList();
-                    pMsg = "OK";
                 }
                 return _rtnList;
             } catch (Exception _ex) {
@@ -3266,7 +3265,6 @@ namespace RollsMary.Data.Infos.Place {
                 using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPconnectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetFinanceAppsCage_ByRowId(pRt.RowID).ToList();
-                    pMsg = "OK";
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;

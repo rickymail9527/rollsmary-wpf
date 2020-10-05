@@ -117,10 +117,6 @@ namespace RollsMary.Place.ViewModel {
         }
 
         public override void Preload() {
-            if (ParamIn != null) {
-                __rowId = ParamIn.bRowID;
-                __compNo = ParamIn.bData as int?;
-            }
             LoadData();
             base.Preload();
         }
@@ -137,8 +133,6 @@ namespace RollsMary.Place.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.txtErrorTableCName);
                 return false;
             }
-            TableResult.wUpdBy = LoginInfo.wUserRid ?? 0;
-            TableResult.wUpdDt = DateTime.Now;
             return base.Before_SaveCommand();
         }
 
@@ -154,18 +148,31 @@ namespace RollsMary.Place.ViewModel {
         private async void LoadData() {
             //"EMPTY"
             if (PageActionType == ActionType.INSERT) {
-                TableResult = new GetTable_ByRowIdResult() {
-                    wCompNo = LoginInfo.wCompNo,
-                    wCageCodeIn = LoginInfo.wCageCodeIn,
-                    wStatus = 'O',
-                    wUsagedStatus = "EMPTY"
+                if (ParamIn.bData is GetTableResult) {
+                    var _obj = ParamIn.bData as GetTableResult;
+                    TableResult = new GetTable_ByRowIdResult() {
+                        wCompNo = _obj.wCompNo ?? 0,
+                        wCageCodeIn = _obj.wCageCodeIn,
+                        wStatus = 'O',
+                        wOccupiedRoom = 'N',
+                        wUsagedStatus = "EMPTY"
+                    };
+                    UcCompanyVM.wCageCodeIn = _obj.wCageCodeIn;
+                    UcCompanyVM.wCompNo = _obj.wCompNo ?? 0;
                 };
                 UcPhotoVM1.wRefRID = 0;
+
             } else {
+                if (ParamIn != null) {
+                    __rowId = ParamIn.bRowID;
+                }
                 GetByRowIdRt _rt = new GetByRowIdRt() { RowID = __rowId };
                 GetTable_ByRowIdRp _u = await __repository.GetTable_ByRowId(_rt);
                 if (_u.msg == "OK") {
                     TableResult = _u.wLst.FirstOrDefault();
+                    UcCompanyVM.wCageCodeIn = TableResult.wCageCodeIn;
+                    UcCompanyVM.wCompNo = TableResult.wCompNo;
+
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
@@ -192,14 +199,15 @@ namespace RollsMary.Place.ViewModel {
 
         private async void SaveData() {
             List<GetTable_ByRowIdResult> _tables = new List<GetTable_ByRowIdResult>();
-
+            TableResult.wUpdBy = base.UpdateUserRid ?? 0;
+            TableResult.wUpdDt = DateTime.Now;
 
             _tables.Add(TableResult);
             SetTableRt _rt = new SetTableRt() {
 
                 pData = _tables.ToArray(),
                 bActionType = PageActionType == ActionType.INSERT ? 'I' : 'U',
-                bMainCompNo = LoginInfo.wCompMainNo
+                bMainCompNo = LoginInfo.wCompMainNo,
             };
             OnlyMsgRp _u = await __repository.SetTable(_rt);
             if (_u.msg == "OK") {
