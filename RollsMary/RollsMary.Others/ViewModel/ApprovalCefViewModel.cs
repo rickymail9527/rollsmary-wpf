@@ -50,6 +50,7 @@ namespace RollsMary.Others.ViewModel {
                 }
                 if (_winFormsBrowser == null) {
                     _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + _function_url);
+                    //_winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser("http://localhost:3000/" + _function_url);
                     _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
                     _winFormsBrowser.MenuHandler = new MenuHandler();
                     _winFormsBrowser.DownloadHandler = new DownloadHandler();
@@ -97,7 +98,7 @@ namespace RollsMary.Others.ViewModel {
                 ReloadPage();
             }
 
-            if (pFunctionCd == "SETTLEITEMSETLST") {
+            if (pFunctionCd == "SETTLEITEMSETLST" || pFunctionCd == ViewModelCode.FINANCIAL_CENTRE) {
                 _winFormsBrowser.ExecuteScriptAsync($"reloadAgentApplicationList('Y')");
             }
         }
@@ -105,6 +106,7 @@ namespace RollsMary.Others.ViewModel {
         private void ReloadPage() {
             var sysMode = Share.Global.SysInfo.mSysTable.Where(w => w.wItemCode == __sunerp_url_item_code && w.wType == "SYS").FirstOrDefault();
             WinFormsBrowser.Load(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + _function_url);
+            //WinFormsBrowser.Load("http://localhost:3000/" + _function_url);
             WinFormsBrowser.FrameLoadEnd += (sender, args) => {
                 if (args.Frame.IsMain) {
                     _winFormsBrowser.ExecuteScriptAsync($"setApprovalFilterInfo('{SerializeFilterInfo.ToJson(_filter)}')");

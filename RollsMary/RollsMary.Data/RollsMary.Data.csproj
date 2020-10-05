@@ -2000,6 +2000,7 @@
     <Compile Include="RequestModels\Agent\SetProcessImportManualAgentAccountTypeV4Rt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessManualAgentAccountTypeV4Rt.cs" />
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
+    <Compile Include="RequestModels\Base\SetShareApplicationCapitalTranRIDRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentBenefitsLstRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />

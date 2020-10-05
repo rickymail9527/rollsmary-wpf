@@ -1,4 +1,13 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Data;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
 using RollsMary.Base.Model;
@@ -13,15 +22,6 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.Store.Service;
 using RollsMary.Store.StoreService;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Collections.Specialized;
-using System.ComponentModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Data;
-using System.Windows.Input;
 
 namespace RollsMary.Store.ViewModel {
     public class FinancialCentreViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -302,6 +302,19 @@ namespace RollsMary.Store.ViewModel {
                 __wIVRActionVerifyRequestDtlRid = ((FinancialCentreModel)ParamIn).wIVRActionVerifyRequestDtlRid;
                 UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                 UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+            }
+
+            // OP#40716 Agent Application 股東設定後續
+            if (((FinancialCentreModel)ParamIn).bFunctionCd == "SUNERP_APPROVAL") {
+                if (((FinancialCentreModel)ParamIn).bType == "REDUCE") {
+                    FinancialActionType = "CHIPB";
+                } else {
+                    FinancialActionType = "CAPITAL";
+                    UcAmountVM.wCurrCode = "HKD";
+                    UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount * 5000000;
+                }
+                AreaType = "L";
+                UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
             }
 
             // Flow
@@ -3324,7 +3337,7 @@ namespace RollsMary.Store.ViewModel {
                 if (new string[] { "CHIPB", "MTHINTEREST", "CAPITAL" }.Contains(FinancialTranType)
                     && (FinancialActionType == "CASH" || FinancialServiceType == "TRANSFER")
                     && wRollingBatchGuid is null && IsFlow == false) {
-                                        
+
                     StoreRepository _repository = new StoreRepository();
 
                     List<GetAgentDailyCashOut_AgentListRt> TranAgentList = new List<GetAgentDailyCashOut_AgentListRt>() { };
@@ -5254,6 +5267,14 @@ namespace RollsMary.Store.ViewModel {
                         pTCM.pTME = new TransferModelExtend();
                     }
                     pTCM.pTME.FlowCd = ViewModelCode.AGENTPROFILEHOLDCHIPTRANLST;
+                    pTCM.pTME.RefNo = ParamIn.bRefNo;
+                }
+
+                if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
+                    if (pTCM.pTME == null) {
+                        pTCM.pTME = new TransferModelExtend();
+                    }
+                    pTCM.pTME.FlowCd = ViewModelCode.SUNERP_APPROVAL;
                     pTCM.pTME.RefNo = ParamIn.bRefNo;
                 }
 

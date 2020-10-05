@@ -1,17 +1,4 @@
-﻿using AcsFabric.Data.Helper;
-using Newtonsoft.Json;
-using RollsMary.Data.Api.RequestModels;
-using RollsMary.Data.Api.ResponseModels;
-using RollsMary.Data.DataContext.BaseContext;
-using RollsMary.Data.RequestModels.Base;
-using RollsMary.Data.ResultModels.Base;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
-using RollsMary.Share.Helper.GoogleTranslate;
-using RollsMary.Share.Models;
-using StackExchange.Redis;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
@@ -25,6 +12,19 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Transactions;
 using System.Xml.Linq;
+using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
+using RollsMary.Data.DataContext.BaseContext;
+using RollsMary.Data.RequestModels.Base;
+using RollsMary.Data.ResultModels.Base;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Helper.GoogleTranslate;
+using RollsMary.Share.Models;
+using StackExchange.Redis;
 
 namespace RollsMary.Data.Infos.Base {
 
@@ -1088,7 +1088,7 @@ namespace RollsMary.Data.Infos.Base {
         }
 
         public bool Check_Contains(string source, string toCheck) {
-            return (source == null ? "":source).IndexOf(toCheck, StringComparison.OrdinalIgnoreCase) >= 0;
+            return (source == null ? "" : source).IndexOf(toCheck, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         public List<GetAgentCreditLabelResult> GetAgentCreditLabel(GetAgentCreditLabelRt pRt, ref string pMsg) {
@@ -3734,6 +3734,24 @@ namespace RollsMary.Data.Infos.Base {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKeyV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetShareApplicationCapitalTranRIDResult> SetShareApplicationCapitalTranRID(SetShareApplicationCapitalTranRIDRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                List<SetShareApplicationCapitalTranRIDResult> _rtnList = null;
+
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _rtnList = _dc.SetShareApplicationCapitalTranRID(pRt.pGuid, pRt.pShareAppRid, pRt.pMainCompNo, pRt.pUpdBy, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetShareApplicationCapitalTranRID", _ex);
                 throw new Exception(_ex.Message);
             }
         }

@@ -1,4 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.ServiceModel;
+using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.Helpers;
@@ -10,10 +14,6 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Wcf.ResponseModels.Base;
 using RollsMary.Wcf.ResponseModels.CRMBar;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.ServiceModel;
 
 
 namespace RollsMary.Wcf.Services {
@@ -266,6 +266,14 @@ namespace RollsMary.Wcf.Services {
                         };
 
                         _info.SetProcessAgentProfileHoldChipTranStatus(_rt, ref _ErrCode, ref _msg);
+                    } else if (pRt.pTransferModelExtend.FlowCd == "SUNERP_APPROVAL") {
+                        SetShareApplicationCapitalTranRIDRt rt = new SetShareApplicationCapitalTranRIDRt() {
+                            pGuid = pGUID,
+                            pShareAppRid = Convert.ToInt64(pRt.pTransferModelExtend.RefNo),
+                            pMainCompNo = pRt.pTransferModel.wCompNo,
+                            pUpdBy = pRt.pTransferModel.wUpdBy.Value
+                        };
+                        _info.SetShareApplicationCapitalTranRID(rt, ref _ErrCode, ref _msg);
                     }
                 }
             } catch (Exception _ex) {
