@@ -4,6 +4,7 @@ using RollsMary.Data.DataContext.CoreContext;
 using RollsMary.Data.DataContext.CRMDataContext;
 using RollsMary.Data.DataContext.SUNERP.CoreContext;
 using RollsMary.Data.RequestModels.Core;
+using RollsMary.Share.Global.Constants;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
 using System;
@@ -31,7 +32,7 @@ namespace RollsMary.Data.Infos.Core.Tests {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
                 UnitTest.Data.Repository.InitRepository("CRM");
                 UnitTest.Data.Repository.InitRepository("SUNERP");
-                UnitTest.Data.Repository.InitRepository("SUNERPRPT"); 
+                UnitTest.Data.Repository.InitRepository("SUNERPRPT");
 
                 if (__testCaseList == null) {
                     __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "Core");
@@ -2867,9 +2868,9 @@ namespace RollsMary.Data.Infos.Core.Tests {
                     List<TestReturnModel> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
-                           string _rtn = "";
-                           _rtn = __info.HealthCheck();
-                           if (_rtn ==  "SUCCESS" || _rtn == "UNDER_MAINTENANCE") {
+                            string _rtn = "";
+                            _rtn = __info.HealthCheck();
+                            if (_rtn == "SUCCESS" || _rtn == "UNDER_MAINTENANCE") {
                                 _rtnMsg = "OK";
                                 _t.wRtnMsg = _rtnMsg;
                             }
@@ -2918,7 +2919,7 @@ namespace RollsMary.Data.Infos.Core.Tests {
                     List<GetSMSDisplayTypeListResult> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetSMSDisplayTypeList(ref _rtnMsg);
+                            _rtnList = __info.GetSMSDisplayTypeList(new GetSMSDisplayTypeListRt() { pRecSourceList = new string[] { SMSDisplayType.RecSource.RollsMary.ToString(), SMSDisplayType.RecSource.SUNERP.ToString() } }, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetSMSDisplayTypeListResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

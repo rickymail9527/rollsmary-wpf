@@ -389,7 +389,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSDisplayTypeList")]
-        GetSMSDisplayTypeListRp GetSMSDisplayTypeList();
+        GetSMSDisplayTypeListRp GetSMSDisplayTypeList(GetSMSDisplayTypeListRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

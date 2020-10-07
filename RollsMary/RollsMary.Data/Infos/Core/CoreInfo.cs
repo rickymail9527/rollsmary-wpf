@@ -1237,12 +1237,12 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
-        public List<GetSMSDisplayTypeListResult> GetSMSDisplayTypeList(ref string pMsg) {
+        public List<GetSMSDisplayTypeListResult> GetSMSDisplayTypeList(GetSMSDisplayTypeListRt pRt, ref string pMsg) {
             List<GetSMSDisplayTypeListResult> _rtnList = null;
             try {
                 using (CoreDataContext _dc = new CoreDataContext(SUNERPRptConnectionString)) {
                     //pRt.pToCurrCode = (string.IsNullOrEmpty(pRt.pToCurrCode)) ? "HKD" : (pRt.pToCurrCode == "*") ? "" : pRt.pToCurrCode;
-                    _rtnList = _dc.GetSMSDisplayTypeList().ToList();
+                    _rtnList = _dc.GetSMSDisplayTypeList(pRt.pRecSourceList != null ? string.Join("|", pRt.pRecSourceList) : null, pRt.pCategoryList != null ? string.Join("|", pRt.pCategoryList) : null).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

@@ -1082,14 +1082,6 @@
       <Column Name="wDeskTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSMSDisplayTypeList" Method="GetSMSDisplayTypeList">
-    <ElementType Name="GetSMSDisplayTypeListResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="DisplayType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="Title" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentCName" Method="GetAgentCName">
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
     <Parameter Name="pAgentCName" Type="System.String" DbType="NVarChar(100)" />
@@ -1134,6 +1126,17 @@
       <Column Name="wIVRPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
       <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSDisplayTypeList" Method="GetSMSDisplayTypeList">
+    <Parameter Name="pRecSources" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pCategories" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="GetSMSDisplayTypeListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="DisplayType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Category" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

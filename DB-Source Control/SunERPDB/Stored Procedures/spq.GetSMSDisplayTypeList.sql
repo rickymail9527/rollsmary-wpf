@@ -3,6 +3,10 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetSMSDisplayTypeList]
+(
+	@pRecSources VARCHAR(20)='',
+	@pCategories VARCHAR(100)=''
+)
 /*
 	Description:
 	************
@@ -19,13 +23,43 @@ CREATE PROCEDURE [spq].[GetSMSDisplayTypeList]
 	*/
 AS
 BEGIN
+	DECLARE @sRecSources VARCHAR(20),
+			@sCategories VARCHAR(100)
+
+	SET @sRecSources = ISNULL(@pRecSources, '')
+	DECLARE @selectedRecSources TABLE(
+		RecSource VARCHAR(50)
+	)
+	IF @sRecSources <> ''
+	BEGIN
+	INSERT INTO
+		@selectedRecSources
+	SELECT item FROM dbo.fnSplit(@pRecSources,'|') WHERE item <> ''
+	END
+
+	SET @sCategories = ISNULL(@pCategories, '')
+	DECLARE @selectedCategories TABLE(
+		Category VARCHAR(50)
+	)
+	IF @sCategories <> ''
+	BEGIN
+	INSERT INTO
+		@selectedCategories
+	SELECT item FROM dbo.fnSplit(@pCategories,'|') WHERE item <> ''
+	END
     SELECT 
 		dt.RowID,
 		dt.DisplayType,
 		dt.Title,
+		dt.Category,
 		dt.RecStatus
 	FROM dbo.SMSDisplayType dt
 	WHERE
 		dt.RecStatus = 'A'
+	AND
+		(@sRecSources = '' OR EXISTS(SELECT 1 FROM @selectedRecSources srs WHERE srs.RecSource = dt.RecSource))
+	AND
+		(@sCategories = '' OR EXISTS(SELECT 1 FROM @selectedCategories sc WHERE sc.Category = dt.Category))
+	ORDER BY dt.Seq;
 END
 GO

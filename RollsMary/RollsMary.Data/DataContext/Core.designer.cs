@@ -490,13 +490,6 @@ namespace RollsMary.Data.DataContext.CoreContext
 			return ((ISingleResult<GetUsr_ByRowIDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSDisplayTypeList")]
-		public ISingleResult<GetSMSDisplayTypeListResult> GetSMSDisplayTypeList()
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
-			return ((ISingleResult<GetSMSDisplayTypeListResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentCName")]
 		public ISingleResult<GetAgentCNameResult> GetAgentCName([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pAgentCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pAgentCName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] ref string pMsg)
 		{
@@ -527,6 +520,13 @@ namespace RollsMary.Data.DataContext.CoreContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTel, pDialCode);
 			return ((ISingleResult<GetAgentByTelNoResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSDisplayTypeList")]
+		public ISingleResult<GetSMSDisplayTypeListResult> GetSMSDisplayTypeList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRecSources, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pCategories)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRecSources, pCategories);
+			return ((ISingleResult<GetSMSDisplayTypeListResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -13564,86 +13564,6 @@ namespace RollsMary.Data.DataContext.CoreContext
 		}
 	}
 	
-	public partial class GetSMSDisplayTypeListResult
-	{
-		
-		private long _RowID;
-		
-		private string _DisplayType;
-		
-		private string _Title;
-		
-		private char _RecStatus;
-		
-		public GetSMSDisplayTypeListResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DisplayType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string DisplayType
-		{
-			get
-			{
-				return this._DisplayType;
-			}
-			set
-			{
-				if ((this._DisplayType != value))
-				{
-					this._DisplayType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string Title
-		{
-			get
-			{
-				return this._Title;
-			}
-			set
-			{
-				if ((this._Title != value))
-				{
-					this._Title = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
-		public char RecStatus
-		{
-			get
-			{
-				return this._RecStatus;
-			}
-			set
-			{
-				if ((this._RecStatus != value))
-				{
-					this._RecStatus = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetAgentCNameResult
 	{
 		
@@ -13951,6 +13871,104 @@ namespace RollsMary.Data.DataContext.CoreContext
 				if ((this._wAccountType != value))
 				{
 					this._wAccountType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSDisplayTypeListResult
+	{
+		
+		private long _RowID;
+		
+		private string _DisplayType;
+		
+		private string _Title;
+		
+		private string _Category;
+		
+		private char _RecStatus;
+		
+		public GetSMSDisplayTypeListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DisplayType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string DisplayType
+		{
+			get
+			{
+				return this._DisplayType;
+			}
+			set
+			{
+				if ((this._DisplayType != value))
+				{
+					this._DisplayType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string Title
+		{
+			get
+			{
+				return this._Title;
+			}
+			set
+			{
+				if ((this._Title != value))
+				{
+					this._Title = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Category", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string Category
+		{
+			get
+			{
+				return this._Category;
+			}
+			set
+			{
+				if ((this._Category != value))
+				{
+					this._Category = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
 				}
 			}
 		}

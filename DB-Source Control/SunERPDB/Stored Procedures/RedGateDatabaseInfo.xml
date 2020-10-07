@@ -5,8 +5,8 @@
   <DefaultSchema>dbo</DefaultSchema>
   <DefaultUser>dbo</DefaultUser>
   <DefaultFilegroup>PRIMARY</DefaultFilegroup>
-  <DatabaseVersion>14</DatabaseVersion>
-  <ServerVersion>14.0</ServerVersion>
+  <DatabaseVersion>15</DatabaseVersion>
+  <ServerVersion>15.0</ServerVersion>
   <IsAzure>False</IsAzure>
   <ScriptFolderType>Default</ScriptFolderType>
   <MaxDataFileSize>10485760</MaxDataFileSize>

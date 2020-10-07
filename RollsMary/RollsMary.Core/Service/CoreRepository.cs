@@ -926,11 +926,11 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
 
-        public GetSMSDisplayTypeListRp GetSMSDisplayTypeList() {
+        public GetSMSDisplayTypeListRp GetSMSDisplayTypeList(GetSMSDisplayTypeListRt pRt) {
             GetSMSDisplayTypeListRp _rtn;
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetSMSDisplayTypeList();
+                    _rtn = _client.GetSMSDisplayTypeList(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

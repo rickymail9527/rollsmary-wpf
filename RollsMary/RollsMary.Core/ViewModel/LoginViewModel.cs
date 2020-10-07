@@ -1270,7 +1270,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void GetSMSDisplayTypeList() {
-            GetSMSDisplayTypeListRp _rp = __repository.GetSMSDisplayTypeList();
+            GetSMSDisplayTypeListRp _rp = __repository.GetSMSDisplayTypeList(new GetSMSDisplayTypeListRt() { pRecSourceList = new string[] { SMSDisplayType.RecSource.SUNERP.ToString() } });
 
             if (_rp?.wLst != null)
                 _rp.wLst.ToList().ForEach(e => SMSTypeLst.Options.Add(new Option() { Key = e.DisplayType, Title = e.Title }));
