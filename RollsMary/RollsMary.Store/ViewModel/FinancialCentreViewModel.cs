@@ -305,7 +305,7 @@ namespace RollsMary.Store.ViewModel {
             }
 
             // OP#40716 Agent Application 股東設定後續
-            if (((FinancialCentreModel)ParamIn).bFunctionCd == "SUNERP_APPROVAL") {
+            if (((FinancialCentreModel)ParamIn).bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
                 if (((FinancialCentreModel)ParamIn).bType == "REDUCE") {
                     FinancialActionType = "CHIPB";
                 } else {
@@ -5270,6 +5270,7 @@ namespace RollsMary.Store.ViewModel {
                     pTCM.pTME.RefNo = ParamIn.bRefNo;
                 }
 
+                
                 if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
                     if (pTCM.pTME == null) {
                         pTCM.pTME = new TransferModelExtend();

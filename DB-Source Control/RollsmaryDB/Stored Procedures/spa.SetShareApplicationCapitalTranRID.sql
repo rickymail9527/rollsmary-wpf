@@ -19,11 +19,10 @@ BEGIN
 	SET NOCOUNT ON;
 
 	DECLARE @sBeginTranCount		INT = 0,
-			@sTotalCAUpdatedRecords INT = 0,
-			@sLoopStart				INT = 0,
-			@sCapitalTranRid		BIGINT = 0,	
+			@sSARowID				BIGINT,
 			@sShareAppRid			BIGINT,
 			@sUpdBy					BIGINT
+			
 
 	DECLARE @sReturnRowID TABLE (
 	    RowID	BIGINT
@@ -55,85 +54,65 @@ BEGIN
 		  BEGIN TRAN;
 	   END;
 
-	   SELECT @sTotalCAUpdatedRecords = COUNT(1) FROM #sDataSetProcess
-		SET @sLoopStart = 1
-		WHILE (@sLoopStart <= @sTotalCAUpdatedRecords)
+		SET @sShareAppRid = @pShareAppRid
+		SET @sUpdBy = @pUpdBy
+
+		IF @sShareAppRid > 0
 			BEGIN
-				SELECT
-					@sCapitalTranRid = wCapitalTranRid
-				FROM
-					#sDataSetProcess 
-				WHERE 
-					@pShareAppRid IS NOT NULL
-				AND
-					@pShareAppRid > 0
-				AND 
-					wRowNum = @sLoopStart
+				DECLARE @sAgARowID BIGINT
+				SELECT @sAgARowID = RowID, @sSARowID = AppRID FROM SUNERP.dbo.AgentApplication WHERE AppRID = @sShareAppRid AND RecType = 'SHARE_APP'
 
-			SET @sShareAppRid = @pShareAppRid
-			SET @sUpdBy = @pUpdBy
-			
-			--SELECT @pShareAppRid, @sCapitalTranRid
-			IF @sShareAppRid > 0
-				BEGIN
-					DECLARE @sAgARowID BIGINT
-					SELECT @sAgARowID = RowID FROM SUNERP.dbo.AgentApplication WHERE AppRID = @sShareAppRid AND RecType = 'SHARE_APP'
+				DECLARE @sTranJson NVARCHAR(MAX)
+				SET @sTranJson = (
+					SELECT 
+						@sSARowID AS RowID,
+						sa.wCapitalTranRid AS CapitalTranRID,
+						RecordState = 'I'
+					FROM #sDataSetProcess sa
+					FOR JSON AUTO)			
 
-					DECLARE @sTranJson NVARCHAR(MAX)
-					SET @sTranJson = (
-						SELECT 
-							@sShareAppRid AS RowID,
-							CapitalTranRID = @sCapitalTranRid,
-							RecordState = 'I'
-						FROM SUNERP.dbo.ShareApplication sa WHERE sa.RowID = @sShareAppRid
-						FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES)
-
-					INSERT INTO @sReturnRowID
-					(
-					    RowID
-					)
-					EXEC [SUNERP].[apiSet].[SUN_SetAgentApplication] @pAgARowID = @sAgARowID,               -- bigint
-																	 @pAgARecType = 'SHARE_APP',            -- varchar(30)
-																	 @pAgASubRecType = NULL,				-- varchar(30)
-																	 @pAgAExecutedBy = @sUpdBy,				-- bigint
-																	 @pAgAAgentCodeIn = NULL,				-- varchar(14)
-																	 @pAgARecStatus = 'M',					-- char(1)
-																	 @pAgAAppliedReason = NULL,				-- nvarchar(max)
-																	 @pAgAExaminedReason = NULL,			-- nvarchar(max)
-																	 @pAgADeptRemark = NULL,				-- nvarchar(max)
-																	 @pActionType = 'U',					-- char(1)
-																	 @pIsExamined = 0,						-- bit
-																	 @pMainCompNo = @pMainCompNo,           -- int
-																	 @pIndividualJson = NULL,				-- nvarchar(max)
-																	 @pDtlJson = NULL,						-- nvarchar(max)
-																	 @pTranJson = @sTranJson,				-- nvarchar(max)
-																	 @pNeedReturnResult = 1,				-- bit
-																	 @pTestMode = 0,						-- int
-																	 @pErrCode = @pErrCode OUTPUT,			-- int
-																	 @pErrMsg = @pErrMsg OUTPUT				-- nvarchar(200)
+				INSERT INTO @sReturnRowID
+				(
+					RowID
+				)
+				EXEC [SUNERP].[apiSet].[SUN_SetAgentApplication] @pAgARowID = @sAgARowID,               -- bigint
+																	@pAgARecType = 'SHARE_APP',            -- varchar(30)
+																	@pAgASubRecType = NULL,				-- varchar(30)
+																	@pAgAExecutedBy = @sUpdBy,				-- bigint
+																	@pAgAAgentCodeIn = NULL,				-- varchar(14)
+																	@pAgARecStatus = 'M',					-- char(1)
+																	@pAgAAppliedReason = NULL,				-- nvarchar(max)
+																	@pAgAExaminedReason = NULL,			-- nvarchar(max)
+																	@pAgADeptRemark = NULL,				-- nvarchar(max)
+																	@pActionType = 'U',					-- char(1)
+																	@pIsExamined = 0,						-- bit
+																	@pMainCompNo = @pMainCompNo,           -- int
+																	@pIndividualJson = NULL,				-- nvarchar(max)
+																	@pDtlJson = NULL,						-- nvarchar(max)
+																	@pTranJson = @sTranJson,				-- nvarchar(max)
+																	@pNeedReturnResult = 1,				-- bit
+																	@pTestMode = 0,						-- int
+																	@pErrCode = @pErrCode OUTPUT,			-- int
+																	@pErrMsg = @pErrMsg OUTPUT				-- nvarchar(200)
 				
-			END
-				
-			SET @pShareAppRid = 0
-			SET @sLoopStart = @sLoopStart + 1
+		END	
 
-			IF @pErrCode > 0
-			BEGIN
-				RAISERROR(@pErrMsg, 16, 1);
-			END;
+		IF @pErrCode > 0
+		BEGIN
+			RAISERROR(@pErrMsg, 16, 1);
+		END;
 
-			-- Return RowID affected
-			SELECT
-				RowID
-			FROM
-				@sReturnRowID
+		-- Return RowID affected
+		SELECT
+			RowID
+		FROM
+			@sReturnRowID
 
-			IF @sBeginTranCount = 0
-			 AND @@trancount > 0
-			BEGIN
-				COMMIT;
-				--ROLLBACK
-			END;
+		IF @sBeginTranCount = 0
+			AND @@trancount > 0
+		BEGIN
+			COMMIT;
+			--ROLLBACK;
 		END;
 	END TRY
 	BEGIN CATCH
