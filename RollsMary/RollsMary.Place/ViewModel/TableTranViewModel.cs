@@ -16,12 +16,12 @@ using RollsMary.Share.Global.OptionLst;
 namespace RollsMary.Place.ViewModel {
     public class TableTranViewModel : ViewModelBase {
         public override void Cleanup() {
+
+            if (UcPhotoVM1 != null) {
+                UcPhotoVM1.ClearPhoto();
+            }
+
             base.Cleanup();
-
-            //if (UcPhotoVM1 != null) {
-            //    UcPhotoVM1.ClearPhoto();
-            //}
-
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TableTranViewModel>(TypeKey);
         }
 
@@ -30,6 +30,7 @@ namespace RollsMary.Place.ViewModel {
         private IPlaceRepository __repository;
         private long __rowId;
         private int? __compNo;
+
 
         #endregion private properties
 
@@ -90,7 +91,7 @@ namespace RollsMary.Place.ViewModel {
                     _ucPhotoVM1.borderThickness = 0;
                     _ucPhotoVM1.IsUseWaterMark = true;
                     _ucPhotoVM1.isVisReadOnly = Visibility.Visible;
-                    _ucPhotoVM1.IsAutoSave = true;
+                    _ucPhotoVM1.IsAutoSave = false;
                 }
                 return _ucPhotoVM1;
             }
@@ -112,11 +113,12 @@ namespace RollsMary.Place.ViewModel {
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.TABLETRAN;
-            SetDtlTitleName(Lang.global_txtVIPRoom);
+            SetDtlTitleName(Lang.global_txtGambleTable);
             base.Set_ViewModel();
         }
 
         public override void Preload() {
+
             LoadData();
             base.Preload();
         }
@@ -160,7 +162,9 @@ namespace RollsMary.Place.ViewModel {
                     UcCompanyVM.wCageCodeIn = _obj.wCageCodeIn;
                     UcCompanyVM.wCompNo = _obj.wCompNo ?? 0;
                 };
-                UcPhotoVM1.wRefRID = 0;
+                UcPhotoVM1.IsAutoSave = false;
+                UcPhotoVM1.isVisReadOnly = Visibility.Visible;
+                // UcPhotoVM1.wRefRID = 0;
 
             } else {
                 if (ParamIn != null) {
@@ -201,6 +205,7 @@ namespace RollsMary.Place.ViewModel {
             List<GetTable_ByRowIdResult> _tables = new List<GetTable_ByRowIdResult>();
             TableResult.wUpdBy = base.UpdateUserRid ?? 0;
             TableResult.wUpdDt = DateTime.Now;
+            bool _PhotoSaveResult = false;
 
             _tables.Add(TableResult);
             SetTableRt _rt = new SetTableRt() {
@@ -209,8 +214,13 @@ namespace RollsMary.Place.ViewModel {
                 bActionType = PageActionType == ActionType.INSERT ? 'I' : 'U',
                 bMainCompNo = LoginInfo.wCompMainNo,
             };
-            OnlyMsgRp _u = await __repository.SetTable(_rt);
+
+            SetTableRp _u = await __repository.SetTable(_rt);
             if (_u.msg == "OK") {
+                if (UcPhotoVM1.NewPhoto == true) {
+                    _PhotoSaveResult = UcPhotoVM1.SaveFile(_u.wLst.RowID.ToString(), base.UpdateUserRid);
+                }
+
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 Run_CloseCommand(PopupResultType.Success);
             } else {

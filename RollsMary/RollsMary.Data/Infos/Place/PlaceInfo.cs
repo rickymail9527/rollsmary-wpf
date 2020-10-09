@@ -794,24 +794,26 @@ namespace RollsMary.Data.Infos.Place {
             return _rtn;
         }
 
-        public string SetTable(SetTableRt pRt, ref int? pErrCode, ref string pMsg) {
+
+        public SetTableResult SetTable(SetTableRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
+                SetTableResult _rtnList = new SetTableResult();
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement _pXML = null;
                     string _pXMLStr = Transform.ToXML<GetTable_ByRowIdResult>(pRt.pData).InnerXml;
                     _pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetTable(_pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _rtnList = _dc.SetTable(_pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).FirstOrDefault();
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                         pMsg = "OK";
                     }
+                    return _rtnList;
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetTable", _ex);
                 throw new Exception(_ex.Message);
             }
-            return pMsg;
         }
 
 

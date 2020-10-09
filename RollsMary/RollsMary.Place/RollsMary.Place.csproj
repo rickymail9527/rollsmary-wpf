@@ -336,6 +336,7 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
+    <None Include="RollsMary.Base.BaseService.GetLookUpItemListByTypesRp.datasource" />
     <None Include="Service References\PlaceService\PlaceService.wsdl" />
     <None Include="Service References\PlaceService\PlaceService.xsd">
       <SubType>Designer</SubType>
@@ -467,6 +468,15 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService212.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService22.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService221.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService222.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService3.xsd">
@@ -721,9 +731,6 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetWinLossAmtResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.OnlyMsgRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetAgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -737,6 +744,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetCustWinLossTableStaffRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetFinanceAppsCageInfoRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetFloorPlanRp.datasource">
@@ -776,6 +786,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetSMSTableRollRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetTableRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>

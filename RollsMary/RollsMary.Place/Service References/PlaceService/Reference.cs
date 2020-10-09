@@ -17345,13 +17345,6 @@ namespace RollsMary.Place.PlaceService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OnlyMsgRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
-    [System.SerializableAttribute()]
-    public partial class OnlyMsgRp : RollsMary.Base.BaseService.BaseRp {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GenAccessTokenRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
     public partial class GenAccessTokenRp : RollsMary.Base.BaseService.BaseRp {
@@ -28302,6 +28295,71 @@ namespace RollsMary.Place.PlaceService {
             }
             set {
                 this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTableRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Place")]
+    [System.SerializableAttribute()]
+    public partial class SetTableRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Place.PlaceService.SetTableResult wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Place.PlaceService.SetTableResult wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTableResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.PlaceContext")]
+    [System.SerializableAttribute()]
+    public partial class SetTableResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
@@ -44323,10 +44381,10 @@ namespace RollsMary.Place.PlaceService {
         System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetTable_ByRowIdRp> GetTable_ByRowIdAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/SetTable", ReplyAction="http://tempuri.org/IPlaceService/SetTableResponse")]
-        RollsMary.Place.PlaceService.OnlyMsgRp SetTable(RollsMary.Place.PlaceService.SetTableRt pRt);
+        RollsMary.Place.PlaceService.SetTableRp SetTable(RollsMary.Place.PlaceService.SetTableRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/SetTable", ReplyAction="http://tempuri.org/IPlaceService/SetTableResponse")]
-        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.OnlyMsgRp> SetTableAsync(RollsMary.Place.PlaceService.SetTableRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetTableRp> SetTableAsync(RollsMary.Place.PlaceService.SetTableRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetTableSummary_ByCompNo", ReplyAction="http://tempuri.org/IPlaceService/GetTableSummary_ByCompNoResponse")]
         RollsMary.Place.PlaceService.GetTableSummary_ByCompNoRp GetTableSummary_ByCompNo(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
@@ -45178,11 +45236,11 @@ namespace RollsMary.Place.PlaceService {
             return base.Channel.GetTable_ByRowIdAsync(pRt);
         }
         
-        public RollsMary.Place.PlaceService.OnlyMsgRp SetTable(RollsMary.Place.PlaceService.SetTableRt pRt) {
+        public RollsMary.Place.PlaceService.SetTableRp SetTable(RollsMary.Place.PlaceService.SetTableRt pRt) {
             return base.Channel.SetTable(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.OnlyMsgRp> SetTableAsync(RollsMary.Place.PlaceService.SetTableRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetTableRp> SetTableAsync(RollsMary.Place.PlaceService.SetTableRt pRt) {
             return base.Channel.SetTableAsync(pRt);
         }
         

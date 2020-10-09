@@ -75,7 +75,7 @@ namespace RollsMary.Place.Service {
 
         Task<GetTable_ByRowIdRp> GetTable_ByRowId(GetByRowIdRt pRt);
 
-        Task<OnlyMsgRp> SetTable(SetTableRt pRt);
+        Task<SetTableRp> SetTable(SetTableRt pRt);
 
         Task<GetTableSummary_ByCompNoRp> GetTableSummary_ByCompNo(GetByRowIdRt pRt);
 
@@ -185,7 +185,7 @@ namespace RollsMary.Place.Service {
         Task<CallCreateLiveGameAdmissionRp> CallCreateLiveGameAdmission(CallCreateLiveGameAdmissionRt pRt);
         GetTelebetCompSetRp GetTelebetCompSet(GetTelebetCompSetRt pRt);
         GetFinanceAppsCageInfoRp GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt);
-        Task<GetFinanceAppsCage_ByRowIdRp> GetFinanceAppsCage_ByRowId(GetByRowIdRt pRt);     
+        Task<GetFinanceAppsCage_ByRowIdRp> GetFinanceAppsCage_ByRowId(GetByRowIdRt pRt);
         SetFinanceAppsCageInfoRp SetFinanceAppsCageInfo(SetFinanceAppsCageInfoRt pRt);
         void Add_ErrorLog(Add_ErrorLogRt pRt);
 

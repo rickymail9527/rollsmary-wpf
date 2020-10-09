@@ -767,8 +767,8 @@ namespace RollsMary.Place.Service {
             return _rp;
         }
 
-        public async Task<OnlyMsgRp> SetTable(SetTableRt pRt) {
-            OnlyMsgRp _rp = new OnlyMsgRp();
+        public async Task<SetTableRp> SetTable(SetTableRt pRt) {
+            SetTableRp _rp = new SetTableRp();
             using (var _client = CreateClient()) {
                 try {
                     _rp = await _client.SetTableAsync(pRt);

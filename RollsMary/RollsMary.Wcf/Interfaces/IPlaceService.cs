@@ -163,7 +163,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTable")]
-        ResponseModels.OnlyMsgRp SetTable(SetTableRt pRt);
+        SetTableRp SetTable(SetTableRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -547,7 +547,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetFinanceAppsCageInfo")]
         SetFinanceAppsCageInfoRp SetFinanceAppsCageInfo(SetFinanceAppsCageInfoRt pRt);
-        
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetFinanceAppsCage_ByRowId")]
@@ -557,7 +557,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetLookUpItemListByTypes")]
-       RollsMary.Wcf.ResponseModels.Base.GetLookUpItemListByTypesRp GetLookUpItemListByTypes(RollsMary.Data.RequestModels.Base.GetLookUpItemListByTypesRt pRt);
+        RollsMary.Wcf.ResponseModels.Base.GetLookUpItemListByTypesRp GetLookUpItemListByTypes(RollsMary.Data.RequestModels.Base.GetLookUpItemListByTypesRt pRt);
 
     }
 }

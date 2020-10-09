@@ -595,13 +595,15 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public ResponseModels.OnlyMsgRp SetTable(SetTableRt pRt) {
-            ResponseModels.OnlyMsgRp _rp = new ResponseModels.OnlyMsgRp();
+        public SetTableRp SetTable(SetTableRt pRt) {
+            SetTableRp _rp = new SetTableRp();
             int? _errCode = 0;
             string _msg = string.Empty;
+
             try {
                 PlaceInfo _info = new PlaceInfo();
-                _rp.msg = _info.SetTable(pRt, ref _errCode, ref _msg);
+                _rp.wLst = _info.SetTable(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
