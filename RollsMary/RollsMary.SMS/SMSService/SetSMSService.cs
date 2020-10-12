@@ -419,5 +419,28 @@ namespace RollsMary.SMS.ViewModel {
 
             await __repository.SetOneTimePassword(pRt);
         }
+
+        public async Task<string> SendBaseSunERPSMSResult(Share.Models.SMS.SetSunERPSMSModel sunERPSMS) {
+
+            SendBaseSunERPSMSResultRt pRt = new SendBaseSunERPSMSResultRt();
+            pRt.RowID = sunERPSMS.RowID;
+            pRt.CompNo = sunERPSMS.CompNo;
+            pRt.SMSType = sunERPSMS.SMSType;
+            pRt.ReferRID = sunERPSMS.ReferRID;
+            pRt.UUID = sunERPSMS.UUID;
+            pRt.JsonRequest = sunERPSMS.JsonRequest;
+            pRt.JsonContent = sunERPSMS.JsonContent;
+            pRt.RecStatus = sunERPSMS.RecStatus;
+            pRt.CrtDT = sunERPSMS.CrtDT;
+            pRt.CrtBy = sunERPSMS.CrtBy;
+            pRt.UpdDT = sunERPSMS.UpdDT;
+            pRt.UpdBy = sunERPSMS.UpdBy;
+            pRt.Response = sunERPSMS.Response;
+            pRt.Priority = sunERPSMS.Priority;
+            pRt.ActionDT = sunERPSMS.ActionDT;
+
+            SendBaseSunERPSMSResultRp _rp = await __repository.SendBaseSunERPSMSResultAsync(pRt);
+            return _rp.wResult;
+        }
     }
 }

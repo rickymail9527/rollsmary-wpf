@@ -336,7 +336,6 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
-    <None Include="RollsMary.Base.BaseService.GetLookUpItemListByTypesRp.datasource" />
     <None Include="Service References\PlaceService\PlaceService.wsdl" />
     <None Include="Service References\PlaceService\PlaceService.xsd">
       <SubType>Designer</SubType>

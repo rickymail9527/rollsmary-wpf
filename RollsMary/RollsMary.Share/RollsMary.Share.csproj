@@ -1120,6 +1120,7 @@
     <Compile Include="Models\SMS\CustWinLossRemarkModel.cs" />
     <Compile Include="Models\SMS\GetOperateTranDtl_PLACEModel.cs" />
     <Compile Include="Models\SMS\SetSMSCentreModel.cs" />
+    <Compile Include="Models\SMS\SetSunERPSMSModel.cs" />
     <Compile Include="Models\SMS\SetSMSPreviewModel.cs" />
     <Compile Include="Models\SMS\SMSAccountTypeUpDownV2Model.cs" />
     <Compile Include="Models\SMS\SMSAgentAuthModel.cs" />

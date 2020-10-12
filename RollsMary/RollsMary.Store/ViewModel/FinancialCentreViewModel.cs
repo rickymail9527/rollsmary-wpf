@@ -5302,6 +5302,46 @@ namespace RollsMary.Store.ViewModel {
                         await _repository.SendSunERPSMSResultAsync(pRt);
                     }
 
+                    if ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) && __CashOutAmountHKD >= 200000 && base.IsByPassIVR) {
+                        _jsonRequest = new WithdrawLimitSMSRequest();
+                        _jsonRequest.pSMSType = "WITHDRAWAL_BYPASS_IVR";
+                        _jsonRequest.pAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                        _jsonRequest.pRowID = 0;
+                        _jsonRequest.pUUID = "";
+                        _jsonRequest.pCageCName = LoginInfo.wCageCName;
+                        _jsonRequest.pCageEName = LoginInfo.wCageEName;
+                        _jsonRequest.pCompNo = UcCompanyVM.wCompNo;
+                        _jsonRequest.pCageCodeIn = UcCompanyVM.wCageCodeIn;
+                        _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
+                        _jsonRequest.pAuthBy = wCashOutAuthRid ?? 0;
+                        _jsonRequest.pCashOutAmt = __CashOutAmountHKD;
+                        _jsonRequest.pRemark = wSysRemark_Org;
+                        _jsonRequest.pFinancialServiceType = FinancialServiceType;
+                        _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
+                        _jsonRequest.pDepositor = UcCustomerVM.wCustCName;
+                        //_jsonRequest.pDailyCashInAmt = __dailyCashInAmt + ((FinancialServiceType != "WITHDRAWAL")? UcAmount_DepositTypeVM.wAmountHKD_Ttl)
+
+                        pRt = new SendSunERPSMSResultRt();
+                        pRt.RowID = 0;
+                        pRt.CompNo = UcCompanyVM.wCompNo;
+                        pRt.SMSType = "WITHDRAWAL_BYPASS_IVR";
+                        pRt.ReferRID = UcAgentVM.AgentData.RowID;
+                        pRt.UUID = "";
+                        pRt.JsonRequest = JsonConvert.SerializeObject(_jsonRequest);
+                        pRt.JsonContent = "";
+                        pRt.RecStatus = "O";
+                        pRt.CrtDT = DateTime.UtcNow.AddHours(8);
+                        pRt.CrtBy = base.UpdateUserRid ?? 0;
+                        pRt.UpdDT = DateTime.UtcNow.AddHours(8);
+                        pRt.UpdBy = base.UpdateUserRid ?? 0;
+                        pRt.Response = "";
+                        pRt.Priority = 5;
+                        pRt.ActionDT = DateTime.UtcNow.AddHours(8);
+
+                        StoreRepository _repository = new StoreRepository();
+                        await _repository.SendSunERPSMSResultAsync(pRt);
+                    }
+
                     if (FinancialTranType == "CAPITAL" && _Fm_CurrCode == "HKD")
                         BecomeShareHolderSMS();
                     __CustomerRID = pTCM.TransferCentreResult.FirstOrDefault().wCustomerRID.ToString();
@@ -7988,6 +8028,7 @@ namespace RollsMary.Store.ViewModel {
             public decimal pDailyCashInAmt { get; set; }
             public string pFinancialServiceType { get; set; }
             public DateTime pUpdDT { get; set; }
+            public string pDepositor { get; set; }
         }
     }
 

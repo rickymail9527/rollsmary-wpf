@@ -68,5 +68,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetOneTimePassword")]
         string SetOneTimePassword(SetOneTimePWRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SendBaseSunERPSMSResult")]
+        SendBaseSunERPSMSResultRp SendBaseSunERPSMSResult(SendBaseSunERPSMSResultRt pRt);
     }
 }
