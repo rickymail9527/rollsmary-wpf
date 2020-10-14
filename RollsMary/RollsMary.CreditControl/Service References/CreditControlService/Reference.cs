@@ -36128,10 +36128,52 @@ namespace RollsMary.CreditControl.CreditControlService {
         private System.Nullable<decimal> wBAmountHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_CashField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_CashChipField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_CashChipHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_CashHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_ChequeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_ChequeHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBChip_StoreField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_StoreHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_CommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_CommHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_RemittanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_RemittanceHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_WinField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_WinHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBChip_WinField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_WinHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
@@ -36152,7 +36194,16 @@ namespace RollsMary.CreditControl.CreditControlService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsHideCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wSCC_Bal_afterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wSCC_Bal_after_CashField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -36217,6 +36268,84 @@ namespace RollsMary.CreditControl.CreditControlService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_Cash {
+            get {
+                return this.wBChip_S_CashField;
+            }
+            set {
+                if ((this.wBChip_S_CashField.Equals(value) != true)) {
+                    this.wBChip_S_CashField = value;
+                    this.RaisePropertyChanged("wBChip_S_Cash");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_CashChip {
+            get {
+                return this.wBChip_S_CashChipField;
+            }
+            set {
+                if ((this.wBChip_S_CashChipField.Equals(value) != true)) {
+                    this.wBChip_S_CashChipField = value;
+                    this.RaisePropertyChanged("wBChip_S_CashChip");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_CashChipHKD {
+            get {
+                return this.wBChip_S_CashChipHKDField;
+            }
+            set {
+                if ((this.wBChip_S_CashChipHKDField.Equals(value) != true)) {
+                    this.wBChip_S_CashChipHKDField = value;
+                    this.RaisePropertyChanged("wBChip_S_CashChipHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_CashHKD {
+            get {
+                return this.wBChip_S_CashHKDField;
+            }
+            set {
+                if ((this.wBChip_S_CashHKDField.Equals(value) != true)) {
+                    this.wBChip_S_CashHKDField = value;
+                    this.RaisePropertyChanged("wBChip_S_CashHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_Cheque {
+            get {
+                return this.wBChip_S_ChequeField;
+            }
+            set {
+                if ((this.wBChip_S_ChequeField.Equals(value) != true)) {
+                    this.wBChip_S_ChequeField = value;
+                    this.RaisePropertyChanged("wBChip_S_Cheque");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_ChequeHKD {
+            get {
+                return this.wBChip_S_ChequeHKDField;
+            }
+            set {
+                if ((this.wBChip_S_ChequeHKDField.Equals(value) != true)) {
+                    this.wBChip_S_ChequeHKDField = value;
+                    this.RaisePropertyChanged("wBChip_S_ChequeHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wBChip_Store {
             get {
                 return this.wBChip_StoreField;
@@ -36230,6 +36359,97 @@ namespace RollsMary.CreditControl.CreditControlService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_StoreHKD {
+            get {
+                return this.wBChip_StoreHKDField;
+            }
+            set {
+                if ((this.wBChip_StoreHKDField.Equals(value) != true)) {
+                    this.wBChip_StoreHKDField = value;
+                    this.RaisePropertyChanged("wBChip_StoreHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_Comm {
+            get {
+                return this.wBChip_W_CommField;
+            }
+            set {
+                if ((this.wBChip_W_CommField.Equals(value) != true)) {
+                    this.wBChip_W_CommField = value;
+                    this.RaisePropertyChanged("wBChip_W_Comm");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_CommHKD {
+            get {
+                return this.wBChip_W_CommHKDField;
+            }
+            set {
+                if ((this.wBChip_W_CommHKDField.Equals(value) != true)) {
+                    this.wBChip_W_CommHKDField = value;
+                    this.RaisePropertyChanged("wBChip_W_CommHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_Remittance {
+            get {
+                return this.wBChip_W_RemittanceField;
+            }
+            set {
+                if ((this.wBChip_W_RemittanceField.Equals(value) != true)) {
+                    this.wBChip_W_RemittanceField = value;
+                    this.RaisePropertyChanged("wBChip_W_Remittance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_RemittanceHKD {
+            get {
+                return this.wBChip_W_RemittanceHKDField;
+            }
+            set {
+                if ((this.wBChip_W_RemittanceHKDField.Equals(value) != true)) {
+                    this.wBChip_W_RemittanceHKDField = value;
+                    this.RaisePropertyChanged("wBChip_W_RemittanceHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_Win {
+            get {
+                return this.wBChip_W_WinField;
+            }
+            set {
+                if ((this.wBChip_W_WinField.Equals(value) != true)) {
+                    this.wBChip_W_WinField = value;
+                    this.RaisePropertyChanged("wBChip_W_Win");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_WinHKD {
+            get {
+                return this.wBChip_W_WinHKDField;
+            }
+            set {
+                if ((this.wBChip_W_WinHKDField.Equals(value) != true)) {
+                    this.wBChip_W_WinHKDField = value;
+                    this.RaisePropertyChanged("wBChip_W_WinHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wBChip_Win {
             get {
                 return this.wBChip_WinField;
@@ -36238,6 +36458,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((this.wBChip_WinField.Equals(value) != true)) {
                     this.wBChip_WinField = value;
                     this.RaisePropertyChanged("wBChip_Win");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_WinHKD {
+            get {
+                return this.wBChip_WinHKDField;
+            }
+            set {
+                if ((this.wBChip_WinHKDField.Equals(value) != true)) {
+                    this.wBChip_WinHKDField = value;
+                    this.RaisePropertyChanged("wBChip_WinHKD");
                 }
             }
         }
@@ -36321,6 +36554,19 @@ namespace RollsMary.CreditControl.CreditControlService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsHideCurrCode {
+            get {
+                return this.wIsHideCurrCodeField;
+            }
+            set {
+                if ((this.wIsHideCurrCodeField.Equals(value) != true)) {
+                    this.wIsHideCurrCodeField = value;
+                    this.RaisePropertyChanged("wIsHideCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLocation {
             get {
                 return this.wLocationField;
@@ -36329,6 +36575,32 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((object.ReferenceEquals(this.wLocationField, value) != true)) {
                     this.wLocationField = value;
                     this.RaisePropertyChanged("wLocation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wSCC_Bal_after {
+            get {
+                return this.wSCC_Bal_afterField;
+            }
+            set {
+                if ((this.wSCC_Bal_afterField.Equals(value) != true)) {
+                    this.wSCC_Bal_afterField = value;
+                    this.RaisePropertyChanged("wSCC_Bal_after");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wSCC_Bal_after_Cash {
+            get {
+                return this.wSCC_Bal_after_CashField;
+            }
+            set {
+                if ((this.wSCC_Bal_after_CashField.Equals(value) != true)) {
+                    this.wSCC_Bal_after_CashField = value;
+                    this.RaisePropertyChanged("wSCC_Bal_after_Cash");
                 }
             }
         }

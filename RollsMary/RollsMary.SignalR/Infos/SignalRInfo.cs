@@ -3,21 +3,21 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace RollsMary.SignalR.Infos {
 	public class SignalRInfo {
 		private const string RM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.RollsMaryConnectionString";
+        private const string SUNERP_CONNECTION_STR = "RollsMary.Data.Properties.Settings.SUNERPConnectionString";
 
 		private string __connectionStr = ConfigurationManager.ConnectionStrings[RM_CONNECTION_STR].ConnectionString;
+        private string __sunerpConnectionStr = ConfigurationManager.ConnectionStrings[SUNERP_CONNECTION_STR].ConnectionString;
 
-		public List<GetQueryNotificationResult> GetQueryNotification() {
-			List<GetQueryNotificationResult> _rtnList = new List<GetQueryNotificationResult>();
+		public List<GetQueryNotificationV3Result> GetQueryNotification() {
+			var _rtnList = new List<GetQueryNotificationV3Result>();
 			try {
-				using (QueryNotificationDataContext _db = new QueryNotificationDataContext(__connectionStr)) {
+				using (var _db = new QueryNotificationV3DataContext(__sunerpConnectionStr)) {
 					string _errMsg = "";
-					_rtnList = _db.GetQueryNotification().ToList();
+					_rtnList = _db.GetQueryNotificationV3().ToList();
 
 					if (_errMsg != "")
 						throw new Exception(_errMsg);

@@ -2087,4 +2087,12 @@
       <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUN_GetTotalCreditApplications" Method="SUN_GetTotalCreditApplications">
+    <Parameter Name="pUserID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUN_GetTotalCreditApplicationsResult">
+      <Column Name="KeyValue" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NeedToBeFollowed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -461,6 +461,8 @@
     <Content Include="ExcelTemplate\RptPitTranRequestApi.xlsx" />
     <Content Include="ExcelTemplate\AtRptSettleItemSetV2.xlsx" />
     <Content Include="ExcelTemplate\ExRptMEMAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
+    <Content Include="ExcelTemplate\RptRollingGiftRatingByPeriod.xlsx" />
+    <Content Include="ExcelTemplate\RptRollingGiftRatingDtlByPeriod.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -949,6 +951,7 @@
     <Compile Include="ResponseModels\Master\GetLookUpItemByRowIDRp.cs" />
     <Compile Include="ResponseModels\Master\GetEditableLookUpItemTypesRp.cs" />
     <Compile Include="ResponseModels\Master\GetEditableLookUpItemRp.cs" />
+    <Compile Include="ResponseModels\Master\SetSunpplActionCodeFailLogRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranTripLstRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDContactNotesByRefRIDRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPitTranCustList_PokerRp.cs" />

@@ -586,7 +586,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 			IF @pIsExamined = 1
 			BEGIN
 				UPDATE [dbo].[AgentApplication] 
-				SET [RecStatus] = @pAgARecStatus, ExaminedReason = @sAgAExaminedReason, ExaminedDt = @sNow, ExaminedBy = @pAgAExecutedBy, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
+				SET [RecStatus] = @pAgARecStatus, AppliedReason = ISNULL(@pAgAAppliedReason, AppliedReason), ExaminedReason = @sAgAExaminedReason, ExaminedDt = @sNow, ExaminedBy = @pAgAExecutedBy, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 				WHERE RowID = @pAgARowID
 			END
 			ELSE
@@ -602,7 +602,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 					IF @sAgARecStatus = 'P'
 					BEGIN
 						UPDATE [dbo].[AgentApplication] 
-						SET AppliedReason = @sAgAAppliedReason, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, AppliedDt = @sNow, AppliedBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
+						SET AppliedReason = @sAgAAppliedReason, UpdDt = @sNow, UpdBy = @pAgAExecutedBy, NoticeGrp = ISNULL(NoticeGrp, @sDefaultNoticeGrp)
 						WHERE RowID = @pAgARowID
 					END
 					ELSE IF @sAgARecStatus = 'W'

@@ -22,7 +22,8 @@ CREATE PROCEDURE [apiGet].[SUNCRM_GetAgentMeetUpV2]
 	/*
 		EXEC [apiGet].[SUNCRM_GetAgentMeetUpV2] '1000031235'
 	*/
-    @pAgentCodeIn VARCHAR(14)
+	--DECLARE
+    @pAgentCodeIn VARCHAR(14) --= '1000010290'
 AS
     BEGIN
         SET NOCOUNT ON;
@@ -210,9 +211,62 @@ AS
                             INNER JOIN dbo.eMDContactNotes AS mdcn ON rt.wTranNo = mdcn.wRollTranNo
                             LEFT JOIN dbo.mUsr AS uOnSite ON uOnSite.RowID = mdcn.wOnSiteContactBy
                             LEFT JOIN dbo.mUsr AS uFlw ON uFlw.RowID = mdcn.wFollowBy
-                            LEFT JOIN dbo.eMDContactNotesDtl AS mdcnd ON mdcnd.wMDContactNotesRid = mdcn.RowID
+                            LEFT JOIN dbo.eMDContactNotesDtl AS mdcnd ON mdcnd.wMDContactNotesRid = mdcn.RowID AND mdcnd.wCategory <> 'MD_IDENTITY'
                             LEFT JOIN dbo.mLookUp AS mo ON mo.wType = mdcnd.wCategory
                                                            AND mo.wCode = mdcnd.wOption
+                    WHERE   rt.wAgentCodeIn = @pAgentCodeIn;
+
+		 WITH    cteAllRollTran
+                  AS ( SELECT   RowID ,
+                                wTranNo ,
+                                wAgentCodeIn
+                       FROM     arch.vwRollTran WITH ( NOLOCK )
+                       UNION ALL
+                       SELECT   RowID ,
+                                wTranNo ,
+                                wAgentCodeIn
+                       FROM     dbo.eRollTran WITH ( NOLOCK )
+                     )
+            INSERT  INTO #tmpRtnMeetup
+                    ( RowID ,
+                      wType ,
+                      wCategory ,
+                      wSubCategory ,
+                      wAgentType ,
+                      wContactRemark ,
+                      wOnSiteRemark ,
+                      wUpdDt ,
+                      wUpdByName ,
+                      wIsReceived ,
+                      wFollowByName ,
+                      wRemark ,
+                      wStatus ,
+                      wMDContactCategory ,
+                      wMDContactOptionName ,
+                      wMDContactValue
+                    )
+                    SELECT  rt.RowID ,
+                            'MD_CONTACT' AS wType ,
+                            '' AS wCategory ,
+                            '' AS wSubCategory ,
+                            mdcn.wAgentType ,
+                            mdcn.wContactRemark ,
+                            mdcn.wOnSiteRemark ,
+                            mdcn.wUpdDt ,
+                            uOnSite.wCName AS wUpdByName ,
+                            ' ' AS wIsReceived ,
+                            uFlw.wCName AS wFollowByName ,
+                            '' AS wRemark ,
+                            ' ' AS wStatus ,
+                            'MD_IDENTITY' AS wMDContactCategory ,
+                            mo.wTitle AS wMDContactOptionName ,
+                            mdcn.wAuthIdentity AS wMDContactValue
+                    FROM    cteAllRollTran AS rt
+                            INNER JOIN dbo.eMDContactNotes AS mdcn ON rt.wTranNo = mdcn.wRollTranNo
+                            LEFT JOIN dbo.mUsr AS uOnSite ON uOnSite.RowID = mdcn.wOnSiteContactBy
+                            LEFT JOIN dbo.mUsr AS uFlw ON uFlw.RowID = mdcn.wFollowBy
+                            LEFT JOIN dbo.mLookUp AS mo ON mo.wType = 'AUTH_IDENTITY'
+                                                           AND mo.wCode = mdcn.wAuthIdentity
                     WHERE   rt.wAgentCodeIn = @pAgentCodeIn;
 
 	   --  “MD_FLOOR” = [MD 駐場接觸], “MD_REP” = [MD原跟進接觸], 系統未做

@@ -869,9 +869,11 @@
     <Compile Include="Infos\Report\FollowerReport\ExRptPitFollower.cs" />
     <Compile Include="Infos\Report\IOUPenalty\ExRptSplitIOUPenaltyStatus.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptRollingGiftRatingDtlByPeriod.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentLossRecover.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentDetailInfo.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptRollingGiftRatingByPeriod.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptSettleItemSetV2.cs" />
     <Compile Include="Infos\Report\OperateReport\ExRptOperateReport.cs" />
     <Compile Include="Infos\Report\OtherReport\ChartSeriesModel.cs" />
@@ -2094,6 +2096,7 @@
     <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\Master\SetLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\SetProcessRollingCentreSpecialSetRt.cs" />
+    <Compile Include="RequestModels\Master\SetSunpplActionCodeFailLogRt.cs" />
     <Compile Include="RequestModels\Master\SetUsrSMSTel1Rt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranTripLstRt.cs" />
     <Compile Include="RequestModels\Others\GetRptRemittanceTranCageRt.cs" />
