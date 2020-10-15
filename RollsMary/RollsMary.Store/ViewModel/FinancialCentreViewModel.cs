@@ -310,10 +310,12 @@ namespace RollsMary.Store.ViewModel {
                     FinancialActionType = "CHIPB";
                 } else {
                     FinancialActionType = "CAPITAL";
-                    UcAmountVM.wCurrCode = "HKD";
                     UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount * 5000000;
                 }
                 AreaType = "L";
+                UcAmountVM.wCurrCode = "HKD";
+                UcAmountVM.IsEnabledwCurrCode = false;
+                UcAmountVM.IsReadOnlywAmount = true;
                 UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
             }
 
@@ -5270,7 +5272,7 @@ namespace RollsMary.Store.ViewModel {
                     pTCM.pTME.RefNo = ParamIn.bRefNo;
                 }
 
-                
+
                 if (ParamIn.bFunctionCd == ViewModelCode.SUNERP_APPROVAL) {
                     if (pTCM.pTME == null) {
                         pTCM.pTME = new TransferModelExtend();
