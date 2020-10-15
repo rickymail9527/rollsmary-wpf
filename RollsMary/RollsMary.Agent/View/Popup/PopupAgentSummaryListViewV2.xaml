@@ -349,7 +349,7 @@
                                 Foreground="red"
                                 Style="{StaticResource TextStyle_Header_Sub}"
                                 Text="{Binding wChip_S_Cash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <TextBlock
+                            <!--<TextBlock
                                 Margin="5,0,0,0"
                                 Foreground="Blue"
                                 Style="{StaticResource TextStyle_Header_Sub}"
@@ -366,7 +366,7 @@
                                 Foreground="Blue"
                                 Style="{StaticResource TextStyle_Header_Sub}"
                                 Text=")"
-                                Visibility="{Binding ViswChip_S_Cash_After}" />
+                                Visibility="{Binding ViswChip_S_Cash_After}" />-->
                             <TextBlock
                                 Margin="5,0,0,0"
                                 Foreground="red"
