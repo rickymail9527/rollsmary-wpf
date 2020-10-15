@@ -1,4 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.ServiceModel;
+using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.Infos;
@@ -7,10 +11,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Report;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
 
@@ -72,10 +72,16 @@ namespace RollsMary.Wcf.Services {
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_ActiveRpt", _re, _exParam);
                 _rp.msg = _re.Message;
             } catch (Exception _ex) {
+
+                if (_ex.Message.StartsWith("RptMDWinLossV5")) {
+                    _rp.msgInfo = _ex.Message.Substring(14);
+                } else {
+                    _rp.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+
+                }
                 string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
                 AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "ReportService_ActiveRpt", _ex, _exParam);
                 _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
-                _rp.msgInfo = AcsUtils.GetExceptionMsg(_ex);
             }
             return _rp;
         }

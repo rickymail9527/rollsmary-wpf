@@ -34024,6 +34024,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 貴賓廳名稱不能為空！.
+        /// </summary>
+        public static string txtErrorVIPRoomCName {
+            get {
+                return ResourceManager.GetString("txtErrorVIPRoomCName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 貴賓廳語言不能為空！.
+        /// </summary>
+        public static string txtErrorVIPRoomLang {
+            get {
+                return ResourceManager.GetString("txtErrorVIPRoomLang", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 沒找到存單.
         /// </summary>
         public static string txtErrSearchChipI {
@@ -68854,6 +68872,24 @@ namespace RollsMary.Share.Resources {
         public static string txtVIPRoom {
             get {
                 return ResourceManager.GetString("txtVIPRoom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 貴賓廳資料.
+        /// </summary>
+        public static string txtVIPRoomInfo {
+            get {
+                return ResourceManager.GetString("txtVIPRoomInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 貴賓廳名稱.
+        /// </summary>
+        public static string txtVIPRoomName {
+            get {
+                return ResourceManager.GetString("txtVIPRoomName", resourceCulture);
             }
         }
         

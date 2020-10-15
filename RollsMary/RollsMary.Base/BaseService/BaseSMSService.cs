@@ -432,5 +432,12 @@ namespace RollsMary.Base.ViewModel {
             SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
             _sms.SetOneTimePassword(pDialCode, pTel, pAgentCodeIn, pOneTimePassword, pRequestID);
         }
+
+        public async Task<string> SendBaseSunERPSMSResultAsync(Share.Models.SMS.SetSunERPSMSModel sunERPSMS) {
+            SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
+
+            return await _sms.SendBaseSunERPSMSResult(sunERPSMS);
+
+        }
     }
 }
