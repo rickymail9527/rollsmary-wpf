@@ -112,6 +112,8 @@
       <Column Name="UpdByCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="LabelName" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="PrimaryContact" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetRptCustWinLoss" Method="GetRptCustWinLoss">
