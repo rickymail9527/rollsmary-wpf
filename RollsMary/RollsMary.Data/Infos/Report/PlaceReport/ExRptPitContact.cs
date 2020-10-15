@@ -80,13 +80,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     foreach (var item in _allLst) {
                         // Settle
-                        _ws.Cells["A" + _startRowNum].Value = (item.PitDate == null) ? "" : item.PitDate.Value.ToString(ConstantString.STR_DATE); 
-                        _ws.Cells["B" + _startRowNum].Value = (item.CheckInDT == null) ? "" : item.CheckInDT.Value.ToString(ConstantString.STR_DATEMINUTE);
-                        _ws.Cells["C" + _startRowNum].Value = (item.CheckOutDT == null) ? "" : item.CheckOutDT.Value.ToString(ConstantString.STR_DATEMINUTE);
-                        _ws.Cells["D" + _startRowNum].Value = (item.CrtTimestamp == null) ? "" : item.CrtTimestamp.Value.ToString(ConstantString.STR_DATEMINUTE);
-                        _ws.Cells["E" + _startRowNum].Value = item.AgentCodeDisplay;
-                        _ws.Cells["F" + _startRowNum].Value = item.AgentCName;
-                        _ws.Cells["G" + _startRowNum].Value = item.AgentOwnerCName;
+                        _ws.Cells["A" + _startRowNum].Value = item.CompCName;
+                        _ws.Cells["B" + _startRowNum].Value = (item.PitDate == null) ? "" : item.PitDate.Value.ToString(ConstantString.STR_DATE); 
+                        _ws.Cells["C" + _startRowNum].Value = (item.CheckInDT == null) ? "" : item.CheckInDT.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["D" + _startRowNum].Value = (item.CheckOutDT == null) ? "" : item.CheckOutDT.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["E" + _startRowNum].Value = (item.CrtTimestamp == null) ? "" : item.CrtTimestamp.Value.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["F" + _startRowNum].Value = item.AgentCodeDisplay;
+                        _ws.Cells["G" + _startRowNum].Value = item.AgentCName;
+                        //_ws.Cells["G" + _startRowNum].Value = item.AgentOwnerCName;
                         _ws.Cells["H" + _startRowNum].Value = item.LabelName;
                         _ws.Cells["I" + _startRowNum].Value = item.CapitalDisplay;
                         _ws.Cells["J" + _startRowNum].Value = item.ContactCodeDisplay;
