@@ -183,6 +183,51 @@ BEGIN
 						((SELECT COUNT(1) AS TOTAL FROM PenaltyApplicationDtl currAad INNER JOIN PenaltyApplicationDtl aad ON currAad.RefRID = aad.RefRID AND aad.RecStatus = 'A' AND currAad.MainType = aad.MainType WHERE currAad.RecStatus = 'A' AND currAad.RowID = tmp.RowID) + 
 						 CASE (SELECT 1 FROM @sDtlTable otherTemp WHERE otherTemp.RecordState = 'I' AND otherTemp.MainType = tmp.MainType) WHEN 1 THEN 1 ELSE 0 END) = 1)
 			) failCases
+			IF EXISTS(SELECT 1 FROM @sResult)
+			BEGIN
+				RETURN
+			END
+		END
+	END
+	IF @pActionType IN ('I', 'U')
+	BEGIN
+		IF EXISTS(SELECT 
+			TOP 1 1
+		FROM(
+			SELECT
+				tmp.CurrCode,
+				COUNT(1) AS Total
+			FROM
+				@sDtlTable tmp
+			WHERE
+				@pActionType = 'I' OR tmp.RecordState = 'I'
+			GROUP BY
+				tmp.CurrCode
+			UNION ALL
+			SELECT
+				pad.CurrCode,
+				COUNT(1) AS Total
+			FROM
+				PenaltyApplicationDtl pad
+			WHERE
+				pad.RefRID = @pRowID
+			AND
+				pad.RecStatus = 'A'
+			AND
+				NOT EXISTS(SELECT 1 FROM @sDtlTable tmp2 WHERE tmp2.RowID = pad.RowID AND tmp2.RecordState = 'D')
+			GROUP BY
+				CurrCode
+		) pad
+		GROUP BY
+			CurrCode
+		HAVING
+			SUM(Total) > 1)
+		BEGIN
+			INSERT INTO
+				@sResult
+			VALUES
+				(222, 'The application can have only one record for each currCode in Dtl.')
+			RETURN
 		END
 	END
 	RETURN
