@@ -124,7 +124,7 @@ namespace RollsMary.Agent.ViewModel {
                     sunERPSMSModel.RowID = 0;
                     sunERPSMSModel.CompNo = LoginInfo.wCompNo;
                     sunERPSMSModel.SMSType = "AGENTSUMMARY_SEARCH";
-                    sunERPSMSModel.ReferRID = Int32.Parse(GetAgentSummaryRt.pAgentCodeIn);
+                    sunERPSMSModel.ReferRID = Int64.Parse(GetAgentSummaryRt.pAgentCodeIn);
                     sunERPSMSModel.UUID = "";
                     sunERPSMSModel.JsonRequest = JsonConvert.SerializeObject(_jsonRequest);
                     sunERPSMSModel.JsonContent = "";
