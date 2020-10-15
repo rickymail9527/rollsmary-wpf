@@ -31,12 +31,15 @@ namespace RollsMary.Base.ViewModel {
             pTCM.pTM.wAuthBy = UpdateAuthRid;
             pTCM.pTM.wAgentCodeIn = __PageAgentCodeIn;
             pTCM.pTM.wCheckGuid = 'Y';
+            pTCM.IsByPassIVR = IsByPassIVR;
+
 
             SetTransferCentreRt _rt = new SetTransferCentreRt();
             _rt.pTransferModel = pTCM.pTM;
             _rt.pTransferModelExtend = pTCM.pTME; // Special Handle for Easybet FundIn
             _rt.pTryRun = TryRun ? 'Y' : 'N'; // Try Run Need to PopUp and Confirm Again
             _rt.pGUID = pTCM.pGUID;
+            
 
             SetTransferCentreRp _u = Set_TransferCentre(_rt);
             if (_u.ErrCode == 0) {
