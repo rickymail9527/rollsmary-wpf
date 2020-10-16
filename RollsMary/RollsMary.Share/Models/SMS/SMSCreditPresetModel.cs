@@ -1,6 +1,6 @@
-﻿using System;
-using RollsMary.Share.Global;
+﻿using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using System;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -11,33 +11,15 @@ namespace RollsMary.Share.Models.SMS {
         public string wAgentCode { get; set; }
         public string wAgentCode_Display { get; set; }
 
-        private string __wAgentCName = "";
-
         public string wAgentCName {
             get {
                 return wAgentCode + " " + ((wWrittenLang == "HKG" || wEName == "") ? wCName : wEName);
             }
         }
 
-        private string __wCName;
-        public string wCName {
-            get {
-                return Utils.GetSMSMaskClientName(__wCName);
-            }
-            set {
-                __wCName = value;
-            }
-        }
+        public string wCName { get; set; }
 
-        private string __wEName;
-        public string wEName {
-            get {
-                return Utils.GetSMSMaskClientName(__wEName);
-            }
-            set {
-                __wEName = value;
-            }
-        }
+        public string wEName { get; set; }
 
         public string wCageCName { get; set; }
 
@@ -60,7 +42,7 @@ namespace RollsMary.Share.Models.SMS {
                     _toCreditAmt = wCreditCapitalAmt ?? 0;
                 }
 
-                _rtn = Func.ConvertSMSDataAmt(_fromCreditAmt, _toCreditAmt, "wCreditAmt", "", "", wWrittenLang) + " " + wCurrCode;
+                _rtn = Func.ConvertSMSDataAmt(_fromCreditAmt, _toCreditAmt, "wCreditAmt", "", "", wWrittenLang);
                 return _rtn;
             }
             set { __wCreditAmtStr = value; }
@@ -78,7 +60,10 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wCurrCodeCName { get; set; }
 
-        public string wCurrCode { get; set; }
+        public string wCurrCodeDisplay { get; private set; }
+
+        public string _wCurrCode { get; set; }
+        public string wCurrCode { get { return _wCurrCode; } set { _wCurrCode = value; wCurrCodeDisplay = _wCurrCode?.ToSMSLvl3Tag(); } }
         public string wWrittenLang { get; set; }
         public string wAgentLine { get; set; }
         public string wAuthByUsrId { get; set; }
@@ -90,8 +75,12 @@ namespace RollsMary.Share.Models.SMS {
         private string __wDateRangeStr = "";
         public string wDateRangeStr {
             get {
-                string _rtn = "";
-                _rtn = wCreditStartDate.ToString(ConstantString.STR_DATE) + " <wtxtTo> " + wCreditEndDate.ToString(ConstantString.STR_DATE);
+                string _rtn;
+
+                if (wWrittenLang.Equals(LangList.jp_JP.ToString()))
+                    _rtn = wCreditStartDate.ToString(ConstantString.STR_DATE) + " <wtxtFr> " + wCreditEndDate.ToString(ConstantString.STR_DATE) + " <wtxtTo>";
+                else
+                    _rtn = wCreditStartDate.ToString(ConstantString.STR_DATE) + " <wtxtTo> " + wCreditEndDate.ToString(ConstantString.STR_DATE);
                 return _rtn;
             }
             set { __wDateRangeStr = value; }
