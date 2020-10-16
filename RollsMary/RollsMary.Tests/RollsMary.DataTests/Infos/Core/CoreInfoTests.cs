@@ -2560,7 +2560,7 @@ namespace RollsMary.Data.Infos.Core.Tests {
         [Test()]
         public void GetSuncityGrpEmployeeIDTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetSuncityGrpEmployeeID")) {
-            
+
                 //IP: Hard coded for Productuction
                 //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSuncityGrpEmployeeID").ToList();
                 //    DateTime dtStart = DateTime.Now;
@@ -2600,6 +2600,7 @@ namespace RollsMary.Data.Infos.Core.Tests {
                 //    __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 //    Assert.Fail(msg);
                 //}
+              }
             }
 
         [Test()]
