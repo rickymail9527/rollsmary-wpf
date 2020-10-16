@@ -94,10 +94,17 @@
       <Project>{6f647b59-df08-4cef-bee0-eb9dae39259d}</Project>
       <Name>AcsFabric.Data</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{A3AD43AE-44FC-4FFD-949C-0DD2B51C7CF5}</Project>
+      <Name>RollsMary.Data</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{A2D7CEC1-7725-4769-B7CA-BE67EB15552C}</Project>
       <Name>RollsMary.Share</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
