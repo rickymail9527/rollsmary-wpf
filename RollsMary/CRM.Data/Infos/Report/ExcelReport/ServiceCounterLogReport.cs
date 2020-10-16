@@ -1,12 +1,12 @@
-﻿using CRM.Data.DataContext.ReportDataContext;
-using CRM.Data.RequestModels.Report;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Specialized;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using CRM.Data.DataContext.ReportDataContext;
+using CRM.Data.RequestModels.Report;
+using GemBox.Spreadsheet;
+using RollsMary.Share.Resources;
 
 namespace CRM.Data.Infos.Report.ExcelReport {
     public class ServiceCounterLogReport : ExcelReport, IExcelReport {
@@ -156,6 +156,10 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                                 case "31":
                                     rowIDBE++;
                                     this.BookingEvents(obj, workSheet, ref rowNumber, rowIDBE);
+                                    break;
+                                case "32":
+                                    rowIDBE++;
+                                    this.LimoEvents(obj, workSheet, ref rowNumber, rowIDBE);
                                     break;
                                 default:
                                     break;
@@ -661,6 +665,73 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             tmpRowNumber++;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Merged = true;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Value = Lang.wBookingEvent;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Style = tiTleCellStyle;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Style.FillPattern.SetSolid(Color.FromArgb(139, 90, 0));
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Style.Font.Color = Color.FromArgb(255, 255, 255);
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
+
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).Merged = true;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).Value = obj.wTitle;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).Style = conTextBoldCellStyle;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).Style.FillPattern.SetSolid(Color.FromArgb(212, 202, 170));
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber, 2).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
+
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).Value = RowID.ToString();
+            workSheet.Cells[tmpRowNumber, 3].Style.Font.Size = 14 * 20;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 3, tmpRowNumber, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
+
+            tmpRowNumber++;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).Merged = true;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).Value = obj.wRelateAgentName;
+            workSheet.Rows[tmpRowNumber + 1].Height = 30 * 20;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).Style = conTextBoldCellStyle;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
+
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Merged = true;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Style = conTextCellStyle;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Style.Font.Color = Color.FromArgb(66, 222, 69);
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Value = obj.wLogStatus == "Y" ? Lang.global_txtAlready + Lang.global_txtComplete : Lang.global_txtInProgress;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
+
+            tmpRowNumber = tmpRowNumber + 2;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).Merged = true;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).Value = obj.wDeptName;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).Style = conTextBoldCellStyle;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
+
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Merged = true;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Value = obj.wCounterName;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Style = conTextCellStyle;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
+
+            tmpRowNumber = tmpRowNumber + 2;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 3, 3).Merged = true;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 3, 3).Value = obj.wContent;
+            workSheet.Rows[tmpRowNumber + 3].Height = 150 * 20;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 3, 3).Style = conTextCellStyle;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 3, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
+
+            tmpRowNumber = tmpRowNumber + 4;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).Merged = true;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).Style = conTextCellStyle;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).Value = Lang.global_txtActionCode + ":" + obj.wUsrName;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 1).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
+
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Merged = true;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Value = obj.wDateTime.ToString("g");
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Style = conTextCellStyle;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
+
+            tmpRowNumber = tmpRowNumber + 2;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber, 3).Merged = true;
+        }
+        #endregion
+
+        #region 車務事項
+        public void LimoEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber, int RowID) {
+            tmpRowNumber++;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Merged = true;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Value = Lang.wLimoEvent;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Style = tiTleCellStyle;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Style.FillPattern.SetSolid(Color.FromArgb(139, 90, 0));
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Style.Font.Color = Color.FromArgb(255, 255, 255);
