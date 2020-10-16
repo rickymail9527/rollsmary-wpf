@@ -4434,6 +4434,9 @@ namespace CRM.Other.OtherService {
         private System.DateTime wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wDealDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsHighPriorityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4604,6 +4607,19 @@ namespace CRM.Other.OtherService {
                 if ((this.wDateField.Equals(value) != true)) {
                     this.wDateField = value;
                     this.RaisePropertyChanged("wDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wDealDt {
+            get {
+                return this.wDealDtField;
+            }
+            set {
+                if ((this.wDealDtField.Equals(value) != true)) {
+                    this.wDealDtField = value;
+                    this.RaisePropertyChanged("wDealDt");
                 }
             }
         }
