@@ -95223,9 +95223,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 車務事項.
         /// </summary>
-        public static string wLimoEvent {
+        public static string wLimoIssues {
             get {
-                return ResourceManager.GetString("wLimoEvent", resourceCulture);
+                return ResourceManager.GetString("wLimoIssues", resourceCulture);
             }
         }
         

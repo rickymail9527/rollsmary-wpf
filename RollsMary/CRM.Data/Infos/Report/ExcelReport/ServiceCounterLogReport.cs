@@ -159,7 +159,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                                     break;
                                 case "32":
                                     rowIDBE++;
-                                    this.LimoEvents(obj, workSheet, ref rowNumber, rowIDBE);
+                                    this.LimoIssuesEvent(obj, workSheet, ref rowNumber, rowIDBE);
                                     break;
                                 default:
                                     break;
@@ -728,10 +728,10 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         #endregion
 
         #region 車務事項
-        public void LimoEvents(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber, int RowID) {
+        public void LimoIssuesEvent(GetRptCounterLogResult obj, ExcelWorksheet workSheet, ref int tmpRowNumber, int RowID) {
             tmpRowNumber++;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Merged = true;
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Value = Lang.wLimoEvent;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Value = Lang.wLimoIssues;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Style = tiTleCellStyle;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Style.FillPattern.SetSolid(Color.FromArgb(139, 90, 0));
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 0, tmpRowNumber + 10, 0).Style.Font.Color = Color.FromArgb(255, 255, 255);
