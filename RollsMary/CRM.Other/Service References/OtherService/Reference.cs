@@ -4422,6 +4422,9 @@ namespace CRM.Other.OtherService {
         private string wAimField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wClosedDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wContentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4555,6 +4558,19 @@ namespace CRM.Other.OtherService {
                 if ((object.ReferenceEquals(this.wAimField, value) != true)) {
                     this.wAimField = value;
                     this.RaisePropertyChanged("wAim");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wClosedDt {
+            get {
+                return this.wClosedDtField;
+            }
+            set {
+                if ((this.wClosedDtField.Equals(value) != true)) {
+                    this.wClosedDtField = value;
+                    this.RaisePropertyChanged("wClosedDt");
                 }
             }
         }

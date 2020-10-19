@@ -17965,6 +17965,8 @@ namespace CRM.Data.DataContext.ReportDataContext
 		
 		private System.DateTime _wDealDt;
 		
+		private System.DateTime _wClosedDt;
+		
 		public GetRptAdviceResult()
 		{
 		}
@@ -18237,6 +18239,22 @@ namespace CRM.Data.DataContext.ReportDataContext
 				if ((this._wDealDt != value))
 				{
 					this._wDealDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wClosedDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wClosedDt
+		{
+			get
+			{
+				return this._wClosedDt;
+			}
+			set
+			{
+				if ((this._wClosedDt != value))
+				{
+					this._wClosedDt = value;
 				}
 			}
 		}

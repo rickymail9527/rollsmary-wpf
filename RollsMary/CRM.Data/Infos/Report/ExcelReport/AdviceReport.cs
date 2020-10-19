@@ -80,8 +80,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells[row, 14].Value = item.wRelateUsrNo;
                     //收集時間
                     ws.Cells[row, 15].Value = item.wReceivedDt.ToString("yyyy-MM-dd HH:mm:ss");
-                     //已處理跟進時間
-                    ws.Cells[row, 16].Value = item.wDealDt.ToString("yyyy-MM-dd HH:mm:ss");
+                    //已處理跟進時間
+                    ws.Cells[row, 16].Value = item.wClosedDt.ToString("yyyy-MM-dd HH:mm:ss");
 
                     ws.Rows[row].Style.WrapText = true; // 自動換行
                 }
