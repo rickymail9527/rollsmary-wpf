@@ -114,10 +114,12 @@ namespace RollsMary.Agent.ViewModel {
                           new ModelBase() { bRt = GetAgentSummaryRt },
                           ActionType.NAVIGATE);
 
+                    long _updateUserRid = GetAgentSummaryRt.bUsrId == "" ? 0 : Convert.ToInt64(GetAgentSummaryRt.bUsrId);
+
                     AgentSearchRequest _jsonRequest = new AgentSearchRequest(); 
                     _jsonRequest.pSMSType = "AGENTSUMMARY_SEARCH";
                     _jsonRequest.pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;              
-                    _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;  
+                    _jsonRequest.pUpdBy = _updateUserRid;
                     _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
                     //_jsonRequest.pDailyCashInAmt = __dailyCashInAmt + ((FinancialServiceType != "WITHDRAWAL")? UcAmount_DepositTypeVM.wAmountHKD_Ttl)
                     Share.Models.SMS.SetSunERPSMSModel sunERPSMSModel = new Share.Models.SMS.SetSunERPSMSModel();
@@ -130,9 +132,9 @@ namespace RollsMary.Agent.ViewModel {
                     sunERPSMSModel.JsonContent = "";
                     sunERPSMSModel.RecStatus = "O";
                     sunERPSMSModel.CrtDT = DateTime.UtcNow.AddHours(8);
-                    sunERPSMSModel.CrtBy = base.UpdateUserRid ?? 0;
+                    sunERPSMSModel.CrtBy = _updateUserRid;
                     sunERPSMSModel.UpdDT = DateTime.UtcNow.AddHours(8);
-                    sunERPSMSModel.UpdBy = base.UpdateUserRid ?? 0;
+                    sunERPSMSModel.UpdBy = _updateUserRid;
                     sunERPSMSModel.Response = "";
                     sunERPSMSModel.Priority = 5;
                     sunERPSMSModel.ActionDT = DateTime.UtcNow.AddHours(8);
