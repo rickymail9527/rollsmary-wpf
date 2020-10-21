@@ -12,20 +12,20 @@ using System.Windows.Forms.Integration;
 
 namespace RollsMary.Rolling.ViewModel {
 
-    public class ReferrerCommSetCefViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+    public class ReferrerExChangeCefViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
             base.Cleanup();
             _winFormsBrowser.Dispose();
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ReferrerCommSetCefViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ReferrerExChangeCefViewModel>(TypeKey);
         }
 
         private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
-        private string __function_url = "ReferrerCommSet";
+        private string __function_url = "ReferrerExChange";
 
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.SUNERP_REFERRERCOMMSET;
-            ModuleTitle = Lang.typeSUNERP_REFERRERCOMMSET_Core;
-            TitleName = Lang.typeSUNERP_REFERRERCOMMSET_Core;
+            FunctionCd = ViewModelCode.SUNERP_REFERREREXCHANGE;
+            ModuleTitle = Lang.typeSUNERP_REFERREREXCHANGE_Core;
+            TitleName = Lang.typeSUNERP_REFERREREXCHANGE_Core;
             //this.PropertyChanged += VMPropertyChanged;
             base.Set_ViewModel();
         }
@@ -70,6 +70,8 @@ namespace RollsMary.Rolling.ViewModel {
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.SearchCommand, false);
+            Set_CommandEnable(CommandLst.DelCommand, false);
             RegisterMessage();
             base.Preload();
         }

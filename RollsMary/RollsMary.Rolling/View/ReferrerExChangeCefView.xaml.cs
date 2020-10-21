@@ -5,15 +5,15 @@ namespace RollsMary.Rolling.View {
     /// <summary>
     /// Description for CurrencyRateLst.
     /// </summary>
-    public partial class ReferrerCommSetCefView : BaseCore {
+    public partial class ReferrerExChangeCefView : BaseCore {
 
-        public ReferrerCommSetCefView() {
-            this.DataContext = ViewModel.ViewModelLocator.ReferrerCommSetCef(null);
+        public ReferrerExChangeCefView() {
+            this.DataContext = ViewModel.ViewModelLocator.ReferrerExChangeCef(null);
             InitializeComponent();
         }
 
-        public ReferrerCommSetCefView(string pKey = null) {
-            this.DataContext = ViewModel.ViewModelLocator.ReferrerCommSetCef(pKey);
+        public ReferrerExChangeCefView(string pKey = null) {
+            this.DataContext = ViewModel.ViewModelLocator.ReferrerExChangeCef(pKey);
             InitializeComponent();
         }
 

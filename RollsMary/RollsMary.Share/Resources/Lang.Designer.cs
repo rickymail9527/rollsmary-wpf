@@ -84185,20 +84185,11 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 推薦人佣金設定.
+        ///   Looks up a localized string similar to 推薦人佣金交易.
         /// </summary>
-        public static string typeSUNERP_REFERRERCOMMSET_Core {
+        public static string typeSUNERP_REFERREREXCHANGE_Core {
             get {
-                return ResourceManager.GetString("typeSUNERP_REFERRERCOMMSET_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 推薦人佣金結算.
-        /// </summary>
-        public static string typeSUNERP_REFERRERSETTLE_Core {
-            get {
-                return ResourceManager.GetString("typeSUNERP_REFERRERSETTLE_Core", resourceCulture);
+                return ResourceManager.GetString("typeSUNERP_REFERREREXCHANGE_Core", resourceCulture);
             }
         }
         

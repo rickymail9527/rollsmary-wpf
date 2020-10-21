@@ -34681,10 +34681,7 @@
   <data name="typeSUNERP_REFERRER_Core" xml:space="preserve">
     <value>推薦人設定</value>
   </data>
-  <data name="typeSUNERP_REFERRERCOMMSET_Core" xml:space="preserve">
-    <value>推薦人佣金設定</value>
-  </data>
-  <data name="typeSUNERP_REFERRERSETTLE_Core" xml:space="preserve">
-    <value>推薦人佣金結算</value>
+  <data name="typeSUNERP_REFERREREXCHANGE_Core" xml:space="preserve">
+    <value>推薦人佣金交易</value>
   </data>
 </root>

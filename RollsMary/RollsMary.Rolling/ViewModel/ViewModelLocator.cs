@@ -49,8 +49,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<ProgramManagementCefViewModel>();
                 SimpleIoc.Default.Register<ProgramSettingCefViewModel>();
                 SimpleIoc.Default.Register<ReferrerCefViewModel>();
-                SimpleIoc.Default.Register<ReferrerCommSetCefViewModel>();
-                SimpleIoc.Default.Register<ReferrerSettleCefViewModel>();
+                SimpleIoc.Default.Register<ReferrerExChangeCefViewModel>();
             } else {
                 SimpleIoc.Default.Register<Rolling.Service.IRollingRepository, Rolling.Service.RollingRepository>();
                 SimpleIoc.Default.Register<BuyChipCurrMthViewModel>();
@@ -90,8 +89,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<ProgramManagementCefViewModel>();
                 SimpleIoc.Default.Register<ProgramSettingCefViewModel>();
                 SimpleIoc.Default.Register<ReferrerCefViewModel>();
-                SimpleIoc.Default.Register<ReferrerCommSetCefViewModel>();
-                SimpleIoc.Default.Register<ReferrerSettleCefViewModel>();
+                SimpleIoc.Default.Register<ReferrerExChangeCefViewModel>();
             }
 
 
@@ -344,16 +342,9 @@ namespace RollsMary.Rolling.ViewModel {
             return _vm;
         }
 
-        public static ReferrerCommSetCefViewModel ReferrerCommSetCef(string pKey) {
-            string _key = Func.Get_RealKey<ReferrerCommSetCefViewModel>(pKey);
-            ReferrerCommSetCefViewModel _vm = ServiceLocator.Current.GetInstance<ReferrerCommSetCefViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-
-        public static ReferrerSettleCefViewModel ReferrerSettleCef(string pKey) {
-            string _key = Func.Get_RealKey<ReferrerSettleCefViewModel>(pKey);
-            ReferrerSettleCefViewModel _vm = ServiceLocator.Current.GetInstance<ReferrerSettleCefViewModel>(_key);
+        public static ReferrerExChangeCefViewModel ReferrerExChangeCef(string pKey) {
+            string _key = Func.Get_RealKey<ReferrerExChangeCefViewModel>(pKey);
+            ReferrerExChangeCefViewModel _vm = ServiceLocator.Current.GetInstance<ReferrerExChangeCefViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -397,8 +388,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<ProgramManagementCefViewModel>();
             SimpleIoc.Default.Unregister<ProgramSettingCefViewModel>();
             SimpleIoc.Default.Unregister<ReferrerCefViewModel>();
-            SimpleIoc.Default.Unregister<ReferrerCommSetCefViewModel>();
-            SimpleIoc.Default.Unregister<ReferrerSettleCefViewModel>();
+            SimpleIoc.Default.Unregister<ReferrerExChangeCefViewModel>();
         }
     }
 }
