@@ -13,8 +13,8 @@ AS
                 @sMainCompNo    INT = 10,
                 @sNow           DATETIME2(7) = dbo.fnUTC8Now();
 
-        DECLARE --@sToken         NVARCHAR(64) = '007f6c988553e05a49e129099e969a90',
-                --@sGroupID       NVARCHAR(64),
+        DECLARE @sToken         NVARCHAR(64) = '007f6c988553e05a49e129099e969a90',
+                @sGroupID       NVARCHAR(64),
                 @sSender        NVARCHAR(64),
                 @sPostData      NVARCHAR(MAX),
                 @sAPILogErrCode INT,
@@ -27,6 +27,8 @@ AS
         DECLARE @vDeptRespRoom_DataSet TABLE (
             RowNum              INT,            -- 行號
             wRequestNo          VARCHAR(32),    -- 需求編號
+            wDeptReqRoomRID     BIGINT,         -- dbo.eDeptReqRoom.RowID
+            wDeptRespRoomRID    BIGINT,         -- dbo.eDeptRespRoom.RowID
             wAgentCode_Display  NVARCHAR(64),   -- 戶口號碼
             wAgentCode_Name     NVARCHAR(64),   -- 戶口名稱
             wApplyStaff         NVARCHAR(64),   -- 要求人
@@ -39,6 +41,8 @@ AS
         INSERT INTO @vDeptRespRoom_DataSet (
             RowNum,
             wRequestNo,
+            wDeptReqRoomRID,
+            wDeptRespRoomRID,
             wAgentCode_Display,
             wAgentCode_Name,
             wApplyStaff,
@@ -49,6 +53,8 @@ AS
         )
         SELECT  RowNum              = ROW_NUMBER() OVER (ORDER BY @sNow),
                 wRequestNo          = T.tmp.value('@wRequestNo',            'VARCHAR(32)'),
+                wDeptReqRoomRID     = T.tmp.value('@wDeptReqRoomRID',       'BIGINT'),
+                wDeptRespRoomRID    = T.tmp.value('@wDeptRespRoomRID',      'BIGINT'),
                 wAgentCode_Display  = T.tmp.value('@wAgentCode_Display',    'NVARCHAR(64)'),
                 wAgentCode_Name     = T.tmp.value('@wAgentCode_Name',       'NVARCHAR(64)'),
                 wApplyStaff         = T.tmp.value('@wApplyStaff',           'NVARCHAR(64)'),
@@ -61,6 +67,8 @@ AS
         -- Write Api Log
         ----------------------------------------------------------------
         DECLARE @pRequestNo          NVARCHAR(256),
+                @pDeptReqRoomRID     BIGINT,
+                @pDeptRespRoomRID    BIGINT,
                 @pAgentCode_Display  NVARCHAR(64),
                 @pAgentCode_Name     NVARCHAR(64),
                 @pApplyStaff         NVARCHAR(64),
@@ -80,6 +88,8 @@ AS
             SET @sRuningIndex = @sRuningIndex + 1;
 
             SELECT  @pRequestNo          = wRequestNo,
+                    @pDeptReqRoomRID     = wDeptReqRoomRID,
+                    @pDeptRespRoomRID    = wDeptRespRoomRID,
                     @pAgentCode_Display  = wAgentCode_Display,
                     @pAgentCode_Name     = wAgentCode_Name,
                     @pApplyStaff         = wApplyStaff,
@@ -107,12 +117,11 @@ AS
 
                 SET @sPostData = CONCAT(
                     '{', 
-                        '"usernames":["', @pApplyStaff, '"]',
-                        ',"roomId":""',
+                        '"names":"', @pApplyStaff, '"',
+                        ',"token":"', @sToken, '"',
                         ',"sender":"', @sSender, '"',
-						',"messages":[{',
-                        '"text":"', N'訂單編號：', @pAgentCode_Display, ' ', @pAgentCode_Name, ' ', @pRequestNo, N'狀態轉變為：', @pDeptStatusName, N'，請至派房管理內查閱並回覆狀態。"',
-                        ',"order": 1, "imageUrl": "", "imageCaption": "", "imageDescription": ""}]',
+                        ',"text":"', N'訂單編號：', @pAgentCode_Display, ' ', @pAgentCode_Name, ' ', @pRequestNo, N'狀態轉變為：', @pDeptStatusName, N'，請至派房管理內查閱並回覆狀態。"',
+                        ',"group_id":"', @sGroupID, '"',
                     '}'
                 );
             END
@@ -123,12 +132,11 @@ AS
             BEGIN
                 SET @sPostData = CONCAT(
                     '{', 
-                        '"usernames":["', @pApplyStaff, '"]',
-                        ',"roomId":""',
+                        '"names":"', @pApplyStaff, '"',
+                        ',"token":"', @sToken, '"',
                         ',"sender":"', @sSender, '"',
-						',"messages":[{',
-                        '"text":', N'"訂單編號：', @pAgentCode_Display, ' ', @pAgentCode_Name, ' ', @pRequestNo, N'，有一則新留言，請至派房管理內查閱並回覆。"',
-                        ',"order": 1, "imageUrl": "", "imageCaption": "", "imageDescription": ""}]',
+                        ',"text":', N'"訂單編號：', @pAgentCode_Display, ' ', @pAgentCode_Name, ' ', @pRequestNo, N'，有一則新留言，請至派房管理內查閱並回覆。"',
+                        ',"group_id":"', @sGroupID, '"',
                     '}'
                 );
             END
@@ -139,12 +147,11 @@ AS
             BEGIN
                 SET @sPostData = CONCAT(
                     '{', 
-                        '"usernames":["', @pApplyStaff, '"]',
-                        ',"roomId":""',
+                        '"names":"', @pApplyStaff, '"',
+                        ',"token":"', @sToken, '"',
                         ',"sender":"', @sSender, '"',
-						',"messages":[{',
-                        '"text":', N'"訂單編號：', @pAgentCode_Display, ' ', @pAgentCode_Name, ' ', @pRequestNo, N'已有跟進人：', @pFollowStaff, N'，請至派房管理內查閱。"',
-                        ',"order": 1, "imageUrl": "", "imageCaption": "", "imageDescription": ""}]',
+                        ',"text":', N'"訂單編號：', @pAgentCode_Display, ' ', @pAgentCode_Name, ' ', @pRequestNo, N'已有跟進人：', @pFollowStaff, N'，請至派房管理內查閱。"',
+                        ',"group_id":"', @sGroupID, '"',
                     '}'
                 );
             END
@@ -155,12 +162,11 @@ AS
             BEGIN
                 SET @sPostData = CONCAT(
                     '{', 
-                        '"usernames":["', @pApplyStaff, '"]',
-                        ',"roomId":""',
+                        '"names":"', @pApplyStaff, '"',
+                        ',"token":"', @sToken, '"',
                         ',"sender":"', @sSender, '"',
-						',"messages":[{',
-                        '"text":', N'"訂單編號：', @pAgentCode_Display, ' ', @pAgentCode_Name, ' ', @pRequestNo, N'已完成，請至派房管理內查閱。"',
-                        ',"order": 1, "imageUrl": "", "imageCaption": "", "imageDescription": ""}]',
+                        ',"text":', N'"訂單編號：', @pAgentCode_Display, ' ', @pAgentCode_Name, ' ', @pRequestNo, N'已完成，請至派房管理內查閱。"',
+                        ',"group_id":"', @sGroupID, '"',
                     '}'
                 );
             END
@@ -171,12 +177,11 @@ AS
             BEGIN
                 SET @sPostData = CONCAT(
                     '{', 
-                        '"usernames":["', @pApplyStaff, '"]',
-                        ',"roomId":""',
+                        '"names":"', @pApplyStaff, '"',
+                        ',"token":"', @sToken, '"',
                         ',"sender":"', @sSender, '"',
-						',"messages":[{',
-                        '"text":', N'"訂單編號：', @pAgentCode_Display, ' ', @pAgentCode_Name, ' ', @pRequestNo, N'已取消，請至派房管理內查閱。"',
-                        ',"order": 1, "imageUrl": "", "imageCaption": "", "imageDescription": ""}]',
+                        ',"text":', N'"訂單編號：', @pAgentCode_Display, ' ', @pAgentCode_Name, ' ', @pRequestNo, N'已取消，請至派房管理內查閱。"',
+                        ',"group_id":"', @sGroupID, '"',
                     '}'
                 );
             END
