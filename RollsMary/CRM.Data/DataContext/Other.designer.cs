@@ -5002,6 +5002,10 @@ namespace CRM.Data.DataContext.OtherDataContext
 		
 		private string _wUpdByName;
 		
+		private System.DateTime _wDealDt;
+		
+		private System.DateTime _wClosedDt;
+		
 		private System.Nullable<int> _wRecordCount;
 		
 		public GetAdviceLstResult()
@@ -5388,6 +5392,38 @@ namespace CRM.Data.DataContext.OtherDataContext
 				if ((this._wUpdByName != value))
 				{
 					this._wUpdByName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDealDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wDealDt
+		{
+			get
+			{
+				return this._wDealDt;
+			}
+			set
+			{
+				if ((this._wDealDt != value))
+				{
+					this._wDealDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wClosedDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wClosedDt
+		{
+			get
+			{
+				return this._wClosedDt;
+			}
+			set
+			{
+				if ((this._wClosedDt != value))
+				{
+					this._wClosedDt = value;
 				}
 			}
 		}

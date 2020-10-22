@@ -34684,4 +34684,7 @@
   <data name="typeSUNERP_REFERREREXCHANGE_Core" xml:space="preserve">
     <value>推薦人佣金交易</value>
   </data>
+	<data name="txtDealDt" xml:space="preserve">
+    <value>已處理跟進時間</value>
+  </data>
 </root>
