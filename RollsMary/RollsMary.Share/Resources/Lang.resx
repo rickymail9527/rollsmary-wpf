@@ -34666,4 +34666,22 @@
 	<data name="typeRROLLINGGIFTRATINGDTLBYPERIOD_Report" xml:space="preserve">
     <value>每場轉碼明細</value>
   </data>
+	<data name="txtVIPRoomInfo" xml:space="preserve">
+    <value>貴賓廳資料</value>
+  </data>
+	<data name="txtVIPRoomName" xml:space="preserve">
+    <value>貴賓廳名稱</value>
+  </data>
+	<data name="txtErrorVIPRoomCName" xml:space="preserve">
+    <value>貴賓廳名稱不能為空！</value>
+  </data>
+	<data name="txtErrorVIPRoomLang" xml:space="preserve">
+    <value>貴賓廳語言不能為空！</value>
+  </data>
+  <data name="typeSUNERP_REFERRER_Core" xml:space="preserve">
+    <value>推薦人設定</value>
+  </data>
+  <data name="typeSUNERP_REFERREREXCHANGE_Core" xml:space="preserve">
+    <value>推薦人佣金交易</value>
+  </data>
 </root>

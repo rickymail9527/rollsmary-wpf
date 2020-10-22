@@ -236,7 +236,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public Visibility IsShowSCC_Bal_after {
             get {
-                if (UcCompAllStatusVM.wLocation == "" && UcCompAllStatusVM.wCompNo == 0) {
+                if (UcCompAllStatusVM.wLocation == "" && UcCompAllStatusVM.wCompNo == 0 && LoginInfo.wDept == "IT") {
                     return Visibility.Visible;
                 } else {
                     return Visibility.Collapsed;

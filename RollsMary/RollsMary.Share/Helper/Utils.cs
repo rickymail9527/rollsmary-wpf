@@ -1932,6 +1932,10 @@ namespace RollsMary.Share {
             //}
         }
 
+        public static string ToSMSLvl3Tag(this string str, string format = "<wtxt{0}>") {
+            return string.Format(format, str);
+        }
+
         public static string GetSMSMaskClientName(string pName, bool pIsCust = false) {
             string rtn = "";
             string replaceStr = "";
@@ -1944,7 +1948,7 @@ namespace RollsMary.Share {
                 return pName;
             } else {
                 //if (Regex.IsMatch(pName, "^[a-zA-Z0-9]*$")) {
-                if(pName.Contains(" ")) { 
+                if (pName.Contains(" ")) {
                     _SpaceInt = pName.IndexOf(" ");
                 } else if (pIsCust) {
                     _SpaceInt = pName.Length - 1;

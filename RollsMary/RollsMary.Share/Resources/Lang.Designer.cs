@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -34020,6 +34020,24 @@ namespace RollsMary.Share.Resources {
         public static string txtErrorTableCName {
             get {
                 return ResourceManager.GetString("txtErrorTableCName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 貴賓廳名稱不能為空！.
+        /// </summary>
+        public static string txtErrorVIPRoomCName {
+            get {
+                return ResourceManager.GetString("txtErrorVIPRoomCName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 貴賓廳語言不能為空！.
+        /// </summary>
+        public static string txtErrorVIPRoomLang {
+            get {
+                return ResourceManager.GetString("txtErrorVIPRoomLang", resourceCulture);
             }
         }
         
@@ -68858,6 +68876,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 貴賓廳資料.
+        /// </summary>
+        public static string txtVIPRoomInfo {
+            get {
+                return ResourceManager.GetString("txtVIPRoomInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 貴賓廳名稱.
+        /// </summary>
+        public static string txtVIPRoomName {
+            get {
+                return ResourceManager.GetString("txtVIPRoomName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 顯示的欄位.
         /// </summary>
         public static string txtVisibleColumn {
@@ -84136,6 +84172,24 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_PROGRAMSETTING_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_PROGRAMSETTING_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 推薦人設定.
+        /// </summary>
+        public static string typeSUNERP_REFERRER_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REFERRER_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 推薦人佣金交易.
+        /// </summary>
+        public static string typeSUNERP_REFERREREXCHANGE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REFERREREXCHANGE_Core", resourceCulture);
             }
         }
         

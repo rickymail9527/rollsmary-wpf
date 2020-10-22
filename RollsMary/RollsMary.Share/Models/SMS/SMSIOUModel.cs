@@ -80,7 +80,10 @@ namespace RollsMary.Share.Models.SMS {
 
         public DateTime wCurDateTime { get; set; }
 
-        public string wCurrCode { get; set; }
+        public string wCurrCodeDisplay { get; private set; }
+
+        public string _wCurrCode { get; set; }
+        public string wCurrCode { get { return _wCurrCode; } set { _wCurrCode = value; wCurrCodeDisplay = _wCurrCode?.ToSMSLvl3Tag(); } }
 
         public DateTime wDate { get; set; }
 
@@ -273,16 +276,16 @@ namespace RollsMary.Share.Models.SMS {
                             }
                             //<wtxtRtnPanaltyAmt>
                             if (result.wAmount > 0) {
-                                _rtnIOU += (_rtnIOUCount > 0 ? "\r\n" : "") + result.wCurrCode + ": " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y'));
+                                _rtnIOU += (_rtnIOUCount > 0 ? "\r\n" : "") + Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " " + result.wCurrCodeDisplay;
                                 _rtnIOUCount++;
                             }
                             if (result.wPenaltyRtnAmount > 0) {
-                                _rtnPenalty += (_rtnPenaltyCount > 0 ? "\r\n" : "") + (result.wCurrCode + ": " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wPenaltyRtnAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')));
+                                _rtnPenalty += (_rtnPenaltyCount > 0 ? "\r\n" : "") + Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wPenaltyRtnAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " " + result.wCurrCodeDisplay;
                                 _rtnPenaltyCount++;
                             }
                         }
-                        _rtn += string.IsNullOrEmpty(_rtnIOU) ? "" : ((string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + _strReturnType);
-                        _rtn += string.IsNullOrEmpty(_rtnIOU) ? "" : ("\r\n" + _rtnIOU);
+                        _rtn += string.IsNullOrEmpty(_rtnIOU) ? "" : ((string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + _strReturnType + "：");
+                        _rtn += string.IsNullOrEmpty(_rtnIOU) ? "" : _rtnIOU;
                         _rtn += (string.IsNullOrEmpty(_rtnPenalty) ? "" : ((string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + "<wtxtRtnPanaltyAmt>" + "\r\n" + _rtnPenalty));
 
                     }
@@ -298,7 +301,7 @@ namespace RollsMary.Share.Models.SMS {
                 wIsVoidRemark = true;
                 string rtnStr = "<wtxtSystemRollBack> [";
                 if (wTranType.Contains("O")) {
-                    rtnStr += " <wtxtWithdrawM> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wIOUAmountV2), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + wCurrCode;
+                    rtnStr += " <wtxtWithdrawM> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wIOUAmountV2), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + " " + wCurrCodeDisplay;
                 } else if (!string.IsNullOrEmpty(wIOUTranRtnStr)) {
                     rtnStr += wIOUTranRtnStr;
                 }

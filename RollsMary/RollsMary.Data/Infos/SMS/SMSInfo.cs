@@ -7588,5 +7588,37 @@ namespace RollsMary.Data.Infos.SMS {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public string SendBaseSunERPSMSResult(SendBaseSunERPSMSResultRt pRt, ref string pMsg) {
+
+
+            string _rtn = string.Empty;
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            int? pErrCode = 0;
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+            try {
+                using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode_SMS("SMS_API_URL").ToList().FirstOrDefault().wValue;
+                    _syncURL += "/ApiSMS/v1/Send";
+                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(pRt), "SendSunERPSMSResult", 5000, true, "PostDataToRESTSimple");
+
+                    if (!_res.StartsWith("[Err]")) {
+
+                        _rtn = _res;
+
+                    } else {
+                        pErrCode = 999;
+                        pMsg = _res;
+                    }
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("SendBaseSunERPSMSResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

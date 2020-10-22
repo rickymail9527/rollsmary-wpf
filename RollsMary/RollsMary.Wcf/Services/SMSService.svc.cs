@@ -365,5 +365,19 @@ namespace RollsMary.Wcf.Services {
             }
             return _rtnList;
         }
+
+        public SendBaseSunERPSMSResultRp SendBaseSunERPSMSResult(SendBaseSunERPSMSResultRt pRt) {
+            SendBaseSunERPSMSResultRp _rp = new SendBaseSunERPSMSResultRp();
+            string _msg = String.Empty;
+            try {
+                SMSInfo _info = new SMSInfo();
+                _rp.wResult = _info.SendBaseSunERPSMSResult(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+
+            }
+            return _rp;
+        }
     }
 }

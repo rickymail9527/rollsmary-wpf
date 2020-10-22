@@ -3930,7 +3930,9 @@ namespace RollsMary.Rolling.ViewModel {
                 */
                 _SeqNo = CardListData.Max(x => x.wSeqNo) + 1;
             }
-            bool bProgramCentreDefaultLoaded = ProgramCentreAgentLst != null && ProgramCentreAgentLst.Count() == 2;
+            //OP#40822 [單場單次] 移除一條龍開數時自動選取PROGRAM
+            //bool bProgramCentreDefaultLoaded = ProgramCentreAgentLst != null && ProgramCentreAgentLst.Count() == 2;
+            bool bProgramCentreDefaultLoaded = false;
             GetRollTranDtlByTranNoResult NewRst = new GetRollTranDtlByTranNoResult() {
                 RowID = 0,
                 wCompNo = LoginInfo.wCompNo,

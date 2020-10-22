@@ -163,6 +163,9 @@
     <None Include="Service References\SMSService\RollsMary.SMS.SMSService.GetSMSLvl3TemplateRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SMSService\RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SMSService\RollsMary.SMS.SMSService.SetTransferSMSRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -174,6 +177,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SMSService\SMSService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SMSService\SMSService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SMSService\SMSService2.xsd">
