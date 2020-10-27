@@ -31927,6 +31927,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已處理跟進時間.
+        /// </summary>
+        public static string txtDealDt {
+            get {
+                return ResourceManager.GetString("txtDealDt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 扣數場館.
         /// </summary>
         public static string txtDebitCompNo {

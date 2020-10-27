@@ -1,4 +1,5 @@
 ﻿using GalaSoft.MvvmLight.CommandWpf;
+using Newtonsoft.Json;
 using RollsMary.Agent.AgentService;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Helpers.SerialPort;
@@ -113,6 +114,33 @@ namespace RollsMary.Agent.ViewModel {
                           new ModelBase() { bRt = GetAgentSummaryRt },
                           ActionType.NAVIGATE);
 
+                    long _updateUserRid = GetAgentSummaryRt.bUsrId == "" ? 0 : Convert.ToInt64(GetAgentSummaryRt.bUsrId);
+
+                    AgentSearchRequest _jsonRequest = new AgentSearchRequest(); 
+                    _jsonRequest.pSMSType = "AGENTSUMMARY_SEARCH";
+                    _jsonRequest.pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;              
+                    _jsonRequest.pUpdBy = _updateUserRid;
+                    _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
+                    //_jsonRequest.pDailyCashInAmt = __dailyCashInAmt + ((FinancialServiceType != "WITHDRAWAL")? UcAmount_DepositTypeVM.wAmountHKD_Ttl)
+                    Share.Models.SMS.SetSunERPSMSModel sunERPSMSModel = new Share.Models.SMS.SetSunERPSMSModel();
+                    sunERPSMSModel.RowID = 0;
+                    sunERPSMSModel.CompNo = LoginInfo.wCompNo;
+                    sunERPSMSModel.SMSType = "AGENTSUMMARY_SEARCH";
+                    sunERPSMSModel.ReferRID = Int32.Parse(GetAgentSummaryRt.pAgentCodeIn);
+                    sunERPSMSModel.UUID = "";
+                    sunERPSMSModel.JsonRequest = JsonConvert.SerializeObject(_jsonRequest);
+                    sunERPSMSModel.JsonContent = "";
+                    sunERPSMSModel.RecStatus = "O";
+                    sunERPSMSModel.CrtDT = DateTime.UtcNow.AddHours(8);
+                    sunERPSMSModel.CrtBy = _updateUserRid;
+                    sunERPSMSModel.UpdDT = DateTime.UtcNow.AddHours(8);
+                    sunERPSMSModel.UpdBy = _updateUserRid;
+                    sunERPSMSModel.Response = "";
+                    sunERPSMSModel.Priority = 5;
+                    sunERPSMSModel.ActionDT = DateTime.UtcNow.AddHours(8);
+
+                    //StoreRepository _repository = new StoreRepository();
+                    SendBaseSunERPSMSResultAsync(sunERPSMSModel);
                     //}
 
                 } else if (_rp.wData.Count() > 1) {
@@ -205,5 +233,12 @@ namespace RollsMary.Agent.ViewModel {
 
 
         #endregion private functions
+
+        public class AgentSearchRequest {
+            public string pSMSType { get; set; }
+            public string pAgentCodeIn { get; set; }
+            public long? pUpdBy { get; set; }
+            public DateTime pUpdDT { get; set; }
+        }
     }
 }

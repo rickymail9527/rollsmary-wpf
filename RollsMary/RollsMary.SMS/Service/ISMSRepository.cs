@@ -21,5 +21,7 @@ namespace RollsMary.SMS.Service {
         Task<string> SetSMSRecovery(SetSMSRecoveryRt pRt);
 
         Task<string> SetOneTimePassword(SetOneTimePWRt pRt);
+
+        Task<SendBaseSunERPSMSResultRp> SendBaseSunERPSMSResultAsync(SendBaseSunERPSMSResultRt pRt);
     }
 }
