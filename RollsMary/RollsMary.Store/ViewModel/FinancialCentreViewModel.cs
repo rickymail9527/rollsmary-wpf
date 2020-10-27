@@ -794,9 +794,7 @@ namespace RollsMary.Store.ViewModel {
                     }
                     //LoadAgentBlackList();
 
-                    if (Vis_Program) {
-                        LoadProgramCentreAgent(UcAgentVM.wAgentCodeIn);
-                    }
+                    LoadProgramCentreAgent(UcAgentVM.wAgentCodeIn);
 
                     break;
                 case "AgentData":
@@ -7087,7 +7085,7 @@ namespace RollsMary.Store.ViewModel {
                 if (programCentreRp.msg == "OK") {
                     if (programCentreRp.wLst != null && programCentreRp.wLst.Any()) {
                         ProgramCentreAgentLst = new ObservableCollection<GetProgramCentreAgentResult>()
-                        { new GetProgramCentreAgentResult() { RowID = 0, ProgramName = string.Empty } };
+                        { new GetProgramCentreAgentResult() { RowID = 0, ProgramName = string.Empty, RefNo = string.Empty  } };
 
                         foreach (var item in programCentreRp.wLst) {
                             ProgramCentreAgentLst.Add(item);
