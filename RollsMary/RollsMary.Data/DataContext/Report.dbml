@@ -15648,4 +15648,21 @@
       <Column Name="wDetailRemark" Type="System.String" DbType="NVarChar(11) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetPersonalPerformance" Method="GetPersonalPerformance">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetPersonalPerformanceResult">
+      <Column Name="RowNum" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="SeqNo" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="AccountTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TargetRollAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="ThisRollAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="IsMeetTarget" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="MeetTargetDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="MeetTargetNum" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
