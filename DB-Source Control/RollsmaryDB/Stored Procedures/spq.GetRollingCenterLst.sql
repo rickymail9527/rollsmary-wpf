@@ -20,8 +20,9 @@ CREATE PROCEDURE [spq].[GetRollingCenterLst]
     @pPageNum INT = 1,
     @pCurrCode VARCHAR(3),
     @pRefTranNo AS VARCHAR(15), 
+	@pCustomerRID AS BIGINT,
+    @pDepositor AS NVARCHAR(50),
 	@pSort VARCHAR(200) = NULL
-
 AS
 --DECLARE
 --@pAgentCodeIn AS VARCHAR(14) = NULL,
@@ -39,29 +40,29 @@ AS
 BEGIN
 
     SET NOCOUNT ON;
-
-	--DECLARE @result TABLE (
-	--	wAgentCode_Display NVARCHAR,
- --       wCName NVARCHAR,
- --       wRefNo VARCHAR,
- --       wCurrCode VARCHAR,
- --       wRollingKey NUMERIC,
- --       wType VARCHAR,
- --       wRolling NUMERIC,
- --       wSettleCurrCode VARCHAR,
- --       wStatus VARCHAR,
- --       wInTime VARCHAR,
- --       wOutTime VARCHAR,
- --       wAgentCodeIn VARCHAR,
- --       wBatchGuid VARCHAR,
-	--	wCompNo INT,
-	--	wUpdDt DATETIME2,
-	--	wUsrId VARCHAR,
-	--	wRecordCount INT
-	--)
-	--select * FROM @result
-	--return
-
+		/*
+		DECLARE @result TABLE (
+			wAgentCode_Display NVARCHAR,
+			wCName NVARCHAR,
+			wRefNo VARCHAR,
+			wCurrCode VARCHAR,
+			wRollingKey NUMERIC,
+			wType VARCHAR,
+			wRolling NUMERIC,
+			wSettleCurrCode VARCHAR,
+			wStatus VARCHAR,
+			wInTime VARCHAR,
+			wOutTime VARCHAR,
+			wAgentCodeIn VARCHAR,
+			wBatchGuid VARCHAR,
+			wCompNo INT,
+			wUpdDt DATETIME2,
+			wUsrId VARCHAR,
+			wRecordCount INT
+		)
+		select * FROM @result
+		return
+		--*/
 	DECLARE
 	@sAgentCodeIn AS VARCHAR(14),
 	@sLocation AS VARCHAR(50),
@@ -159,6 +160,12 @@ BEGIN
 			(
 				@sRefTranNo = ''
 				OR dtl.wRefNo LIKE @sRefTranNo + '%'
+			) AND
+			( ISNULL(@pCustomerRID,0)=0
+		   	  OR rc.wCustomerRid=@pCustomerRID
+			) AND
+			( ISNULL(@pDepositor,'')=''
+		   	  OR rc.wDepositor=@pDepositor
 			)
 		GROUP BY rc.wBatchGuid,
 		rc.wAgentCodeIn,

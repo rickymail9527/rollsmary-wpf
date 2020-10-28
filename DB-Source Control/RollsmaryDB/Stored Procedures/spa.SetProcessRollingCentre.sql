@@ -27,6 +27,9 @@ CREATE PROCEDURE [spa].[SetProcessRollingCentre]
 	@pPlayType				VARCHAR(15),
 	@pFxRate				NUMERIC(12,6),
 	@pRemark				NVARCHAR(200) = null,
+	@pCustomerRid			BIGINT=0,
+	@pDepositor				NVARCHAR(50)='',
+	@pIDNo					VARCHAR(50)='',
     @pErrCode				INT = 0 OUTPUT,
     @pErrMsg				NVARCHAR(200) OUTPUT
 
@@ -147,7 +150,9 @@ BEGIN
 					--如果POKER 轉左做A 數唔可以轉返轉頭
 					CASE WHEN erc.wPlayType = 'A' THEN erc.wPlayType ELSE ISNULL(@pPlayType,erc.wPlayType) END  AS wPlayType, 
 					ISNULL(@pCompNo, 0) AS wCompNo,
-					@pUpdBy AS wUpdBy, @pUpdDt AS wUpdDt, ISNULL(@pFxRate,erc.wFxRate) AS wFxRate, ISNULL(@pRemark, erc.wRemark) AS wRemark
+					@pUpdBy AS wUpdBy, @pUpdDt AS wUpdDt, ISNULL(@pFxRate,erc.wFxRate) AS wFxRate, ISNULL(@pRemark, erc.wRemark) AS wRemark,
+					ISNULL(@pCustomerRid, erc.wCustomerRid) as	wCustomerRid,	ISNULL(@pDepositor, erc.wDepositor) as	wDepositor,	
+					ISNULL(@pIDNo, erc.wIDNo) as	wIDNo
 				FROM dbo.eRollingCentre erc WHERE @pBatchGuid = erc.wBatchGuid
 				FOR XML RAW('Record'),
 				ROOT('DataSet')
@@ -165,7 +170,9 @@ BEGIN
 				SELECT 0 AS RowID, @pBatchGuid AS wBatchGuid, ISNULL(@pSystage,0) AS wSystage, 'O' AS wStatus, @pAgentCodeIn AS wAgentCodeIn,
 					ISNULL(@pChipCode,'') AS wChipCode, ISNULL(@pCurrCode,'') AS wCurrCode,ISNULL( @pRateType,'') AS wRateType, 
 					ISNULL(@pIsSkipNation,'') AS wIsSkipNation, ISNULL(@pSettleCurrCode,'') AS wSettleCurrCode, @sRefNo AS wRefNo, ISNULL(@pPlayType,'') AS wPlayType, ISNULL(@pCompNo, 0) AS wCompNo, 
-					@pUpdBy AS wUpdBy, @pUpdDt AS wUpdDt, ISNULL(@pFxRate,1) AS wFxRate, ISNULL(@pRemark, '') AS wRemark
+					@pUpdBy AS wUpdBy, @pUpdDt AS wUpdDt, ISNULL(@pFxRate,1) AS wFxRate, ISNULL(@pRemark, '') AS wRemark,
+					ISNULL(@pCustomerRid, 0) as	wCustomerRid,	ISNULL(@pDepositor,'') as	wDepositor,	
+					ISNULL(@pIDNo, '') as	wIDNo
 				FOR XML RAW('Record'),
 				ROOT('DataSet')
 			)

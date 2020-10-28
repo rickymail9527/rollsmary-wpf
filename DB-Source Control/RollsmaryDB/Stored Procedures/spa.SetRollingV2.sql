@@ -4,7 +4,6 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetRollingV2]
 	/*版面:轉碼管理,轉碼管理,即出*/
-
 	/*
 		Remark: #1 - 2017-07-20 - 現時Agent做任何轉碼時都會Gen佣金設定 (新SP: [spa].[SetSettleItemSetGenerate])
 				#2 - 2018-06-04 - spa.SetSettleItemSetGenerate 搬入去eQueProcs
@@ -21,10 +20,10 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 	@pOpListXML				XML,
 	@pErrCode				int OUTPUT,
 	@pErrMsg				NVARCHAR(200) OUTPUT
-	)
+)
 	AS
 	BEGIN
-		SET NOCOUNT ON;
+	SET NOCOUNT ON;
 		/*
 		DECLARE for XML
 		#sDataSet_SetRollTranHdr 
@@ -162,7 +161,10 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			wMIOUAmt NUMERIC(22,4),
 			wSetType varchar(5),
 			wRateType varchar(14),
-			wRemark NVARCHAR(200)
+			wRemark NVARCHAR(200),
+			wIDNo VARCHAR(50),
+			wCustomerRid BIGINT ,
+			wDepositor NVARCHAR(50)
 	    )
 
 		INSERT INTO #sDataSet_SetRollTranHdr(
@@ -205,7 +207,10 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			wMIOUAmt,
 			wSetType,
 			wRateType,
-			wRemark
+			wRemark,
+			wIDNo ,
+			wCustomerRid  ,
+			wDepositor 
 		)
 		SELECT
 	        wTmpRowID,
@@ -247,7 +252,10 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			wMIOUAmt,
 			wSetType,
 			wRateType,
-			wRemark
+			wRemark,
+			wIDNo ,
+			wCustomerRid,
+			wDepositor 
 	    FROM OPENXML (@sDocHdrHandle, 'DataSet/Record', 1)
 		WITH (
 			wTmpRowID bigint,
@@ -289,7 +297,10 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 			wMIOUAmt NUMERIC(22,4),
 			wSetType varchar(5),
 			wRateType varchar(14),
-			wRemark NVARCHAR(200)
+			wRemark NVARCHAR(200),
+			wIDNo VARCHAR(50),
+			wCustomerRid  BIGINT,
+			wDepositor NVARCHAR(50)
 	    );
 
 		CREATE TABLE #sDataSet_SetRollTranBody(
@@ -2554,7 +2565,10 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 						@sFxRate		NUMERIC(9,6),
 						@sPlayType		VARCHAR(10),
 						@sShowType		VARCHAR(3),
-						@sRemark        NVARCHAR(200)
+						@sRemark        NVARCHAR(200),
+						@sCustomerRid   BIGINT,
+						@sDepositor		nvarchar(50),
+						@sIDNo			varchar(50)
 
 				SELECT 
 					@sRateType = sdh.wRateType, 
@@ -2568,7 +2582,10 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 					@sPlayType = sdh.wPlayType,
 					@sUpdBy=sdh.wUpdBy,
 					@sUpdDt=sdh.wUpdDt,
-					@sRemark = sdh.wRemark
+					@sRemark = sdh.wRemark,
+					@sCustomerRid=sdh.wCustomerRid,
+					@sDepositor=sdh.wDepositor,
+					@sIDNo=sdh.wIDNo
 				FROM #sDataSet_SetRollTranHdr sdh
 
 				SELECT TOP 1 @sShowType = sdssrtb.wShowType				
@@ -2848,6 +2865,127 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 				--Carey test 20190326
 				--SELECT '2499', @sRollCentreDtlXML
 
+				
+					IF ((ISNULL(@sCustomerRid,0)=0 AND ISNULL(@sDepositor,'') != '')) BEGIN
+						DECLARE @sXMLStr	NVARCHAR(MAX);			-- For Update Record
+						SELECT @sXMLStr = (
+							SELECT
+							0 as RowID
+							,@sCompNo AS  wCompNo
+							,@sCageCodeIn AS wCageCodeIn
+							,@wAgentCodeIn AS wAgentCodeIn
+							,@sDepositor AS wCustCName
+							--,wCustEName
+							--,wNickName
+							--,wFeatureRemark
+							--,wLikeRemark
+							--,wAddress
+							--,wOccupation
+							--,wPost
+							--,wSex
+							--,wBirthDate
+							--,wBirthNationality
+							--,wIDType
+							--,wIDNationality
+							,'A' AS wStatus
+							,'CHIP' AS wType
+							,@sUpdBy AS wUpdBy
+							,@sUpdDt AS wUpdDt
+							,@sIDNo  AS wIDNo
+							--,wEliteCodeIn
+							,NULL AS wGroup
+							--,wImportRid
+							,'N' AS wIsTelbet
+							--,wTelbCustomerID
+							--,wTelbPw
+							--,wTelbSMS
+							--,wTelbCreditType
+							--,wTelbCredit
+							--,wTelbExpireDate
+							--,wTelbCurrCode
+							--,wTelbWrittenLang						
+							FOR XML RAW('Record'), ROOT('DataSet'))
+							
+							IF (ISNULL(@sXMLStr,'') != '' AND ISNULL(@sDepositor,'') != '')
+							BEGIN
+								EXEC [spa].[SetCustomer] @sXMLStr,'I',@pMainCompNo,'','N',@sCustomerRID OUTPUT,@pErrCode OUTPUT,@pErrMsg OUTPUT
+							END 
+
+							IF @pErrCode > 0 BEGIN
+							RAISERROR ('UPDATE CUSTOMER TRAN ERROR', 16, 1);
+							END			
+					END
+					ELSE
+						BEGIN						
+							IF ((SELECT TOP 1 wIDNo	FROM [dbo].[mCustomer] WITH (NOLOCK) WHERE RowID = @sCustomerRID) != ISNULL(@sIDNo,''))
+							BEGIN								
+									;WITH cteCustomerUpdate AS(									
+										SELECT TOP 1 RowID,
+                                                     wCompNo,
+                                                     wCageCodeIn,
+                                                     wAgentCodeIn,
+                                                     wCustCName,
+                                                     wCustEName,
+                                                     wNickName,
+                                                     wFeatureRemark,
+                                                     wLikeRemark,
+                                                     wAddress,
+                                                     wOccupation,
+                                                     wPost,
+                                                     wSex,
+                                                     wBirthDate,
+                                                     wBirthNationality,
+                                                     wIDType,
+                                                     wIDNationality,
+                                                     wStatus,
+                                                     wType,
+                                                     wUpdBy,
+                                                     wUpdDt,
+                                                     @sIDNo wIDNo,
+                                                     wEliteCodeIn,
+                                                     wGroup,
+                                                     wImportRid,
+                                                     wIsTelbet,
+                                                     wTelbCustomerID,
+                                                     wTelbPw,
+                                                     wTelbSMS,
+                                                     wTelbCreditType,
+                                                     wTelbCredit,
+                                                     wTelbExpireDate,
+                                                     wTelbCurrCode,
+                                                     wTelbWrittenLang,
+                                                     wGameOpUserId,
+                                                     wTelbBPlayRatio,
+                                                     wTelbCustomerNumID,
+                                                     wTelbShadowLoginID,
+                                                     wTelbShadowLoginPw,
+                                                     wCreateDateTime,
+                                                     wTelbNotifyAgent,
+                                                     wIsSysTelbPw,
+                                                     wToUpdateRID,
+                                                     wRemark,
+                                                     wIsTelbPremiumAcc,
+                                                     wUpLvlCustomerRid,
+                                                     wTelbAcctVer,
+                                                     wPlatform,
+                                                     wIsCertification FROM [dbo].[mCustomer] WITH (NOLOCK) WHERE RowID = @sCustomerRID
+									)
+								SELECT @sXMLStr = (SELECT * 
+									FROM cteCustomerUpdate
+									FOR XML RAW('Record'), ROOT('DataSet'));
+				
+								IF (ISNULL(@sXMLStr,'') != '' AND ISNULL(@sIDNo,'') != '')
+								BEGIN
+									EXEC [spa].[SetCustomer] @sXMLStr,'U',@pMainCompNo,'','N',@sCustomerRID OUTPUT,@pErrCode OUTPUT,@pErrMsg OUTPUT;
+								END
+                            
+								IF @pErrCode > 0 BEGIN
+									RAISERROR ('UPDATE CUSTOMER TRAN ERROR', 16, 1);
+								END
+							END                         
+  
+  						END    
+
 				EXEC [spa].[SetProcessRollingCentre] 
 					@pRollingCentreDtlXML	= @sRollCentreDtlXML,
 					@pRollingCentreRatioXML	= @sRollCentreRatioXML,
@@ -2869,6 +3007,9 @@ CREATE PROCEDURE [spa].[SetRollingV2]
 					@pPlayType				= 'A',
 					@pFxRate				= null,
 					@pRemark				= @sRemark,
+					@pCustomerRid			= @sCustomerRid,
+					@pDepositor				= @sDepositor,
+					@pIDNo					= @sIDNo,
 					@pErrCode				=@pErrCode OUTPUT,
 					@pErrMsg				=@pErrMsg OUTPUT
 			END
