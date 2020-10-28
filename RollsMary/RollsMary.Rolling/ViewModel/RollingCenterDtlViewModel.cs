@@ -1,4 +1,13 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.Popup;
@@ -14,15 +23,6 @@ using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 
 namespace RollsMary.Rolling.ViewModel {
     public class RollingCenterDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -44,7 +44,6 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
             if (__UcNationVM != null) {
-
                 __UcNationVM.Cleanup();
             }
 
@@ -94,7 +93,9 @@ namespace RollsMary.Rolling.ViewModel {
             if (e.PropertyName == "AgentData") {
 
                 String _ucAgentVM_AgentData_wAgentCodeIn = UcAgentVM.AgentData == null ? "" : UcAgentVM.AgentData.wAgentCodeIn;
+
                 Reset();
+                UcCustomerVM.wAgentCodeIn = _ucAgentVM_AgentData_wAgentCodeIn;
 
                 if (!string.IsNullOrEmpty(_ucAgentVM_AgentData_wAgentCodeIn)) {
                     LoadProgramCentreAgent(_ucAgentVM_AgentData_wAgentCodeIn);
@@ -763,6 +764,20 @@ namespace RollsMary.Rolling.ViewModel {
             //}
         }
 
+        private UcCustomerViewModel _UcCustomerVM;
+
+        public UcCustomerViewModel UcCustomerVM {
+            get {
+                //Load when using control
+                if (_UcCustomerVM == null) {
+                    _UcCustomerVM = new UcCustomerViewModel();
+                    _UcCustomerVM.PropertyChanged -= _UcCustomerVM_PropertyChanged;
+                    _UcCustomerVM.PropertyChanged += _UcCustomerVM_PropertyChanged;
+                }
+                return _UcCustomerVM;
+            }
+
+        }
 
         private string __wShowType = "";
         public string wShowType {
@@ -885,6 +900,15 @@ namespace RollsMary.Rolling.ViewModel {
                 Set(() => wRemark, ref _wRemark, value);
             }
         }
+
+        public string _wIDNo = "";
+        public string wIDNo {
+            get { return _wIDNo; }
+            set {
+                Set(() => wIDNo, ref _wIDNo, value);
+            }
+        }
+
 
         private decimal _wMthRate = 1;
         public decimal wMthRate {
@@ -2422,9 +2446,10 @@ namespace RollsMary.Rolling.ViewModel {
                     wCIOUAmt = wRollCIOUAmt,
                     wMIOUAmt = wRollMIOUAmt,
                     wSetType = (wDrawAmount > 0 || ChipTranLst.Count > 0 || IOULst.Count > 0) ? "KEY" : "NORM",
-                    wRemark = wRemark
-
-
+                    wRemark = wRemark,
+                    wIDNo = wIDNo,
+                    wCustomerRid = UcCustomerVM.wCustomerRID ?? 0,
+                    wDepositor = UcCustomerVM.wCustCName
                 });
 
                 string _iouRemark = string.Empty;
@@ -2622,6 +2647,10 @@ namespace RollsMary.Rolling.ViewModel {
                     agentStaffName = _info.wAgentStaffName;
                     wMthRate = _info.wFxRate;
                     wRemark = _info.wRemark;
+                    wIDNo = _info.wIDNo;
+                    UcCustomerVM.wAgentCodeIn = _info.wAgentCodeIn;
+                    UcCustomerVM.wCustomerRID = _info.wCustomerRid;
+                    UcCustomerVM.wCustCName = _info.wDepositor;
 
                     if (GetRollingCentreAgentInfoLst.FirstOrDefault().wCompNo != LoginInfo.wCompNo) {
                         Set_CommandEnable(CommandLst.SaveCommand, false);
@@ -2637,8 +2666,8 @@ namespace RollsMary.Rolling.ViewModel {
             } finally {
                 IsBusy = false;
             }
-
         }
+
         private bool _EnableManualProcessing;
         public bool EnableManualProcessing {
             get {
@@ -2656,8 +2685,9 @@ namespace RollsMary.Rolling.ViewModel {
             if (ShowDialogMessage(Lang.msgAskConfirmUseSource, DialogType.WarningConfirm)) {
                 Check_ActionCodeProcess("UPDATE", new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = "UpdateSource" }, ViewModelCode.ROLLCENTERDTL);
             }
-
         }
+
+
         private async void UpdateSource() {
 
             string pJson = "[";
@@ -3568,7 +3598,10 @@ namespace RollsMary.Rolling.ViewModel {
                     bFunctionCd = FunctionCd,
                     bFlowCd = FunctionCd,
                     wAmount = pAmount,
-                    RequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0)
+                    RequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0),
+                    wCustomerRID = UcCustomerVM.wCustomerRID ?? 0,
+                    wCustName = UcCustomerVM.wCustCName,
+                    wIDNo = wIDNo
                 }, true, ActionType.NONE, false);
             } else {
 
@@ -3636,7 +3669,10 @@ namespace RollsMary.Rolling.ViewModel {
                         MarkerActionType = pMarkerActionType,
                         wSettleCurrCode = wSettleCurrCode,
                         wRateType = RateType,
-                        RequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0)
+                        RequestRID = (ParamIn != null ? ((ParamIn.bFunctionCd == ViewModelCode.PITREQUESTLST) ? ((GetPitRequestDtlRp)ParamIn.bData).wLst.FirstOrDefault().PitTranRequestRID : 0) : 0),
+                        wCustomerRID = UcCustomerVM.wCustomerRID ?? 0,
+                        wCustName = UcCustomerVM.wCustCName,
+                        wIDNo = wIDNo
                     }, true, ActionType.INSERT, false);
 
             } else {
@@ -4026,6 +4062,15 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        private void _UcCustomerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wRefRID":
+                    wIDNo = UcCustomerVM.wIDNo;
+                    break;
+            }
+
+
+        }
         private void OnInputSourceCommand() {
             //戶口必填
             if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {

@@ -1,4 +1,13 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
@@ -15,15 +24,6 @@ using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
 
 namespace RollsMary.Marker.ViewModel {
     /*
@@ -801,9 +801,14 @@ namespace RollsMary.Marker.ViewModel {
 
         private void __ucCustomerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
+                case "CustomerData":
+                    if (UcCustomerVM.CustomerData != null) {
+                        wIDNo = UcCustomerVM.CustomerData.wIDNo;
+                    }
+                    break;
                 case "wRefRID":
                     UcPhotoVM.wRefRID = UcCustomerVM.wRefRID;
-                    wIDNo = UcCustomerVM.wIDNo;
+                  //  wIDNo = UcCustomerVM.wIDNo;
                     break;
 
                 case "IsFocusText":
@@ -1200,7 +1205,7 @@ namespace RollsMary.Marker.ViewModel {
                         return wMaxPenaltyAmount * (1 / SysInfo.CurrencyList_All.Where(q => q.wToCurrCode == UcAmountVM.wCurrCode && q.wCurrCode == "HKD").FirstOrDefault().wFxRate ?? 1);
                     }
 
-                   
+
                 }
             }
             set { }
@@ -1646,6 +1651,11 @@ namespace RollsMary.Marker.ViewModel {
                     IsLockRateType = true;
                     UcAmountVM.IsReadOnlywFxRate = true;
                     UcAmountVM.IsEnabledwCurrCode = false;
+
+                    UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
+                    UcCustomerVM.wCustCName = ((FinancialCentreModel)ParamIn).wCustName;
+                    wIDNo = ((FinancialCentreModel)ParamIn).wIDNo;
+
 
                     if (wRateType == 'M') {
 
