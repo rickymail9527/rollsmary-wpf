@@ -1,5 +1,5 @@
 ﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.Report_SUNERPDataContext;
+using RollsMary.Data.DataContext.SUNERP.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -77,9 +77,9 @@ namespace RollsMary.Data.Infos.Report {
 
                     foreach (var item in _allLst) {
                         // Settle
-                        _ws.Cells["A" + _startRowNum].Value = item.CageCName; 
+                        _ws.Cells["A" + _startRowNum].Value = item.CageCName;
                         _ws.Cells["B" + _startRowNum].Value = (item.CrtTimeStamp == null) ? "" : item.CrtTimeStamp.Value.ToString(ConstantString.STR_DATEMINUTE);
-                        _ws.Cells["C" + _startRowNum].Value = (item.AppointmentDT == null) ? "" : item.AppointmentDT.Value.ToString(ConstantString.STR_DATEMINUTE);                       
+                        _ws.Cells["C" + _startRowNum].Value = (item.AppointmentDT == null) ? "" : item.AppointmentDT.Value.ToString(ConstantString.STR_DATEMINUTE);
                         _ws.Cells["D" + _startRowNum].Value = item.AgentCode_Display;
                         _ws.Cells["E" + _startRowNum].Value = item.AgentCName;
                         _ws.Cells["F" + _startRowNum].Value = item.AuthAgentCName;
@@ -88,7 +88,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["I" + _startRowNum].Value = item.CurrCodeTitle;
                         _ws.Cells["J" + _startRowNum].Value = item.Amt;
                         _ws.Cells["K" + _startRowNum].Value = item.RecStatusTitle;
-                        _ws.Cells["L" + _startRowNum].Value = item.CancelReason;                      
+                        _ws.Cells["L" + _startRowNum].Value = item.CancelReason;
                         _ws.Cells["M" + _startRowNum].Value = (item.SyncDT == null) ? "" : item.SyncDT.Value.ToString(ConstantString.STR_DATEMINUTE);
                         _ws.Cells["N" + _startRowNum].Value = item.UpdByCName;
 

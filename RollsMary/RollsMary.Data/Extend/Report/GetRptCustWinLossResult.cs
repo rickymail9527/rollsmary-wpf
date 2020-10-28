@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RollsMary.Data.DataContext.Report_SUNERPDataContext{
+namespace RollsMary.Data.DataContext.SUNERP.ReportContext {
     public partial class GetRptCustWinLossResult {
         public decimal? rWin {
             get {
