@@ -1386,7 +1386,7 @@ namespace RollsMary.Rolling.ViewModel {
                     Action = pitReqData.TranType == "RETURN" ? "REPAYMENT" : "CASH",
                     ToAgentCodeIn = pitReqData.TranType == "TRANSFER" ? pitReqData.ToAgentCodeIn : "",
                     CurrCode = pitReqData.CurrCode,
-                    HaveIVR = pitReqData.IsIVR ?? 'N',
+                    HaveIVR = 'N',//pitReqData.IsIVR ?? 'N',
                 };
                 if (pitReqData.TranType == "TRANSFER") {
                     var _transferList = new List<TransferTypeModel>();
