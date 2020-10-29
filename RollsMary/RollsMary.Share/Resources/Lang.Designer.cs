@@ -38319,6 +38319,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包括二線股東股本.
+        /// </summary>
+        public static string txtIncludeShareS2 {
+            get {
+                return ResourceManager.GetString("txtIncludeShareS2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 包括已終止戶口.
         /// </summary>
         public static string txtIncludeTerminalAgent {

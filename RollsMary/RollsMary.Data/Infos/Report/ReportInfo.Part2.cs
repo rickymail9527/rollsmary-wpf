@@ -1,12 +1,12 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml.Linq;
+using AcsFabric.Data.Helper;
 using RollsMary.Data.DataContext.Report_SUNERPDataContext;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.RequestModels.Report;
 using RollsMary.Share;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos {
 
@@ -422,14 +422,14 @@ namespace RollsMary.Data.Infos {
 
         //GetMarkerListResult
         public List<GetRptMarkerListResult> GetMarkerList(string pAgentCodeIn, string pCompNo, string pCageCodeIn, string pRefNo, string pShowSubLevel, string pLineGrp, string pShowOverDueOnly,
-                                                           DateTime? pCutOffDate, string pShowLineGrp, string pIncludeOthLineGrp, string pType, string pIOUSource, string pLang, string pIncludeInactiveAccount = "Y") {
+                                                           DateTime? pCutOffDate, string pShowLineGrp, string pIncludeOthLineGrp, string pType, string pIOUSource, string pLang, string pIncludeInactiveAccount = "Y", string pIncludeShareS2 = "N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
 
                 List<GetRptMarkerListResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptMarkerList(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pRefNo, pShowOverDueOnly, pCutOffDate, pShowLineGrp, pIncludeOthLineGrp, pLineGrp, pType, pIOUSource, pLang, pIncludeInactiveAccount).ToList();
+                    _return = _db.GetRptMarkerList(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pRefNo, pShowOverDueOnly, pCutOffDate, pShowLineGrp, pIncludeOthLineGrp, pLineGrp, pType, pIOUSource, pLang, pIncludeInactiveAccount, pIncludeShareS2).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
