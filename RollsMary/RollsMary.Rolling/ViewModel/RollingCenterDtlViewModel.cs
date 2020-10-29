@@ -2098,12 +2098,17 @@ namespace RollsMary.Rolling.ViewModel {
             if (!Save_Checking()) {
                 return false;
             }
+
+
+
             //個人化 (OP#30229, 股東下線設定 附屬功能) 帪房出碼電話通知 符合條件時 保存彈出提示框  
             if (IsBeforeMarkerNotify || IsCashInRolling) {
                 if (MessageBox.Show(Lang.msgAskConfirmTelInformUpLvl, "", MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                     return false;
                 }
             }
+
+
 
             return base.Before_SaveCommand();
         }
@@ -2269,6 +2274,17 @@ namespace RollsMary.Rolling.ViewModel {
                 return false;
             }
 
+            //OP#40127 一條龍開數時需要輸入出碼人與證件號碼才能SAVE
+            if (UcCustomerVM.wCustCName == "") {
+                ShowMessage(DialogType.Error, Lang.msgInfoInputMissing + " (" + Lang.txtRollBy + ")");
+                return false;
+            }
+
+            if (wIDNo == "") {
+                ShowMessage(DialogType.Error, Lang.msgInfoInputMissing + " (" + Lang.IDNo + ")");
+                return false;
+            }
+
             decimal totalCardRolling = CardListData.Sum(x => x.wRolling);
             //如果有資金來源..轉碼數必須相同...如沒有為普通轉碼而非加彩
             if (wRollSourceAmt > 0) {
@@ -2318,6 +2334,8 @@ namespace RollsMary.Rolling.ViewModel {
                     return false;
                 }
             }
+
+
 
             if (CardListData.Where(q => !string.IsNullOrEmpty(q.wTranType) && string.IsNullOrEmpty(q.wRefTranNo)).Count() > 0) {
                 ShowMessage(DialogType.Error, Lang.msgInfoInputMissing + " (" + Lang.txtOperateRefNo + ")");

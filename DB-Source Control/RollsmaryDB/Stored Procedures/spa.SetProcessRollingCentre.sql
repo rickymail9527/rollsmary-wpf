@@ -151,8 +151,9 @@ BEGIN
 					CASE WHEN erc.wPlayType = 'A' THEN erc.wPlayType ELSE ISNULL(@pPlayType,erc.wPlayType) END  AS wPlayType, 
 					ISNULL(@pCompNo, 0) AS wCompNo,
 					@pUpdBy AS wUpdBy, @pUpdDt AS wUpdDt, ISNULL(@pFxRate,erc.wFxRate) AS wFxRate, ISNULL(@pRemark, erc.wRemark) AS wRemark,
-					ISNULL(@pCustomerRid, erc.wCustomerRid) as	wCustomerRid,	ISNULL(@pDepositor, erc.wDepositor) as	wDepositor,	
-					ISNULL(@pIDNo, erc.wIDNo) as	wIDNo
+					CASE WHEN ISNULL(@pCustomerRid,0)=0 THEN  erc.wCustomerRid ELSE @pCustomerRid END  as	wCustomerRid,	
+					CASE WHEN ISNULL(@pDepositor,'')='' THEN erc.wDepositor ELSE @pDepositor END  AS wDepositor,	
+					CASE WHEN ISNULL(@pIDNo,'')='' THEN erc.wIDNo ELSE @pIDNo END   as	wIDNo
 				FROM dbo.eRollingCentre erc WHERE @pBatchGuid = erc.wBatchGuid
 				FOR XML RAW('Record'),
 				ROOT('DataSet')

@@ -38387,6 +38387,12 @@ namespace RollsMary.Rolling.RollingService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCustomerRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDepositorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wInTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -38503,6 +38509,32 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCustomerRid {
+            get {
+                return this.wCustomerRidField;
+            }
+            set {
+                if ((this.wCustomerRidField.Equals(value) != true)) {
+                    this.wCustomerRidField = value;
+                    this.RaisePropertyChanged("wCustomerRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDepositor {
+            get {
+                return this.wDepositorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDepositorField, value) != true)) {
+                    this.wDepositorField = value;
+                    this.RaisePropertyChanged("wDepositor");
                 }
             }
         }
