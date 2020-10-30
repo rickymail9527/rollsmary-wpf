@@ -4422,7 +4422,7 @@ namespace CRM.Other.OtherService {
         private string wAimField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wClosedDtField;
+        private System.Nullable<System.DateTime> wClosedDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wContentField;
@@ -4437,7 +4437,7 @@ namespace CRM.Other.OtherService {
         private System.DateTime wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wDealDtField;
+        private System.Nullable<System.DateTime> wDealDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsHighPriorityField;
@@ -4563,7 +4563,7 @@ namespace CRM.Other.OtherService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wClosedDt {
+        public System.Nullable<System.DateTime> wClosedDt {
             get {
                 return this.wClosedDtField;
             }
@@ -4628,7 +4628,7 @@ namespace CRM.Other.OtherService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wDealDt {
+        public System.Nullable<System.DateTime> wDealDt {
             get {
                 return this.wDealDtField;
             }

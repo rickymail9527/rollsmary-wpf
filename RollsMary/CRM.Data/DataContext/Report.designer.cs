@@ -17955,7 +17955,7 @@ namespace CRM.Data.DataContext.ReportDataContext
 		
 		private string _wUsrName;
 		
-		private System.DateTime _wLastFollowDt;
+		private System.Nullable<System.DateTime> _wLastFollowDt;
 		
 		private string _wRelatedUsrName;
 		
@@ -17963,9 +17963,9 @@ namespace CRM.Data.DataContext.ReportDataContext
 		
 		private System.DateTime _wReceivedDt;
 		
-		private System.DateTime _wDealDt;
+		private System.Nullable<System.DateTime> _wDealDt;
 		
-		private System.DateTime _wClosedDt;
+		private System.Nullable<System.DateTime> _wClosedDt;
 		
 		public GetRptAdviceResult()
 		{
@@ -17987,7 +17987,7 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceStatus", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceStatus", DbType="VarChar(20)")]
 		public string wAdviceStatus
 		{
 			get
@@ -18163,8 +18163,8 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastFollowDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wLastFollowDt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastFollowDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wLastFollowDt
 		{
 			get
 			{
@@ -18179,7 +18179,7 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelatedUsrName", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelatedUsrName", DbType="NVarChar(MAX)")]
 		public string wRelatedUsrName
 		{
 			get
@@ -18195,7 +18195,7 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelateUsrNo", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelateUsrNo", DbType="NVarChar(MAX)")]
 		public string wRelateUsrNo
 		{
 			get
@@ -18227,8 +18227,8 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDealDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wDealDt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDealDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wDealDt
 		{
 			get
 			{
@@ -18243,8 +18243,8 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wClosedDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wClosedDt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wClosedDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wClosedDt
 		{
 			get
 			{

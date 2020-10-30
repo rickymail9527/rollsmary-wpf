@@ -1360,7 +1360,7 @@
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
     <ElementType Name="GetRptAdviceResult">
       <Column Name="wRefNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAdviceStatus" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wAdviceStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
       <Column Name="wAim" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
@@ -1371,12 +1371,12 @@
       <Column Name="wContent" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
       <Column Name="wDepartment" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wUsrName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wLastFollowDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wRelatedUsrName" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="wRelateUsrNo" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="wLastFollowDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRelatedUsrName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wRelateUsrNo" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="wReceivedDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wDealDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wClosedDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wDealDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wClosedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -1,5 +1,5 @@
 ﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.Report_SUNERPDataContext;
+using RollsMary.Data.DataContext.SUNERP.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -93,7 +93,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["J" + _startRowNum].Value = item.ContactCodeDisplay;
                         _ws.Cells["K" + _startRowNum].Value = item.ContactPersonDisplay;
                         _ws.Cells["L" + _startRowNum].Value = (item.PrimaryContact == 'Y' ? Lang.global_txtYes : "");
-                        _ws.Cells["M" + _startRowNum].Value = item.PersonalizedContactDisplay;                      
+                        _ws.Cells["M" + _startRowNum].Value = item.PersonalizedContactDisplay;
                         _ws.Cells["N" + _startRowNum].Value = (item.IsBooking == 'Y' ? Lang.global_txtYes : "");
                         _ws.Cells["O" + _startRowNum].Value = (item.IsGift == 'Y' ? Lang.global_txtYes : "");
                         _ws.Cells["P" + _startRowNum].Value = (item.IsSchedule == 'Y' ? Lang.global_txtYes : "");

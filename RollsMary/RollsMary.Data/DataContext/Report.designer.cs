@@ -3884,6 +3884,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNoXML, pCageXML, pFromDate, pToDate, pLineGrp);
 			return ((ISingleResult<GetRptMDContactNotesResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPersonalPerformance")]
+		public ISingleResult<GetPersonalPerformanceResult> GetPersonalPerformance([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetPersonalPerformanceResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -212013,6 +212020,230 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wAbsentRemark != value))
 				{
 					this._wAbsentRemark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetPersonalPerformanceResult
+	{
+		
+		private System.Nullable<int> _RowNum;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode_Display;
+		
+		private string _AgentCName;
+		
+		private string _AccountType;
+		
+		private System.Nullable<short> _SeqNo;
+		
+		private string _AccountTypeTitle;
+		
+		private System.Nullable<decimal> _TargetRollAmt;
+		
+		private System.Nullable<decimal> _ThisRollAmt;
+		
+		private string _IsMeetTarget;
+		
+		private System.Nullable<System.DateTime> _MeetTargetDate;
+		
+		private System.Nullable<int> _MeetTargetNum;
+		
+		public GetPersonalPerformanceResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowNum", DbType="Int")]
+		public System.Nullable<int> RowNum
+		{
+			get
+			{
+				return this._RowNum;
+			}
+			set
+			{
+				if ((this._RowNum != value))
+				{
+					this._RowNum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
+		public string AgentCode_Display
+		{
+			get
+			{
+				return this._AgentCode_Display;
+			}
+			set
+			{
+				if ((this._AgentCode_Display != value))
+				{
+					this._AgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCName", DbType="NVarChar(50)")]
+		public string AgentCName
+		{
+			get
+			{
+				return this._AgentCName;
+			}
+			set
+			{
+				if ((this._AgentCName != value))
+				{
+					this._AgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountType", DbType="VarChar(10)")]
+		public string AccountType
+		{
+			get
+			{
+				return this._AccountType;
+			}
+			set
+			{
+				if ((this._AccountType != value))
+				{
+					this._AccountType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeqNo", DbType="SmallInt")]
+		public System.Nullable<short> SeqNo
+		{
+			get
+			{
+				return this._SeqNo;
+			}
+			set
+			{
+				if ((this._SeqNo != value))
+				{
+					this._SeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AccountTypeTitle", DbType="NVarChar(50)")]
+		public string AccountTypeTitle
+		{
+			get
+			{
+				return this._AccountTypeTitle;
+			}
+			set
+			{
+				if ((this._AccountTypeTitle != value))
+				{
+					this._AccountTypeTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TargetRollAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> TargetRollAmt
+		{
+			get
+			{
+				return this._TargetRollAmt;
+			}
+			set
+			{
+				if ((this._TargetRollAmt != value))
+				{
+					this._TargetRollAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ThisRollAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> ThisRollAmt
+		{
+			get
+			{
+				return this._ThisRollAmt;
+			}
+			set
+			{
+				if ((this._ThisRollAmt != value))
+				{
+					this._ThisRollAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsMeetTarget", DbType="VarChar(1)")]
+		public string IsMeetTarget
+		{
+			get
+			{
+				return this._IsMeetTarget;
+			}
+			set
+			{
+				if ((this._IsMeetTarget != value))
+				{
+					this._IsMeetTarget = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MeetTargetDate", DbType="Date")]
+		public System.Nullable<System.DateTime> MeetTargetDate
+		{
+			get
+			{
+				return this._MeetTargetDate;
+			}
+			set
+			{
+				if ((this._MeetTargetDate != value))
+				{
+					this._MeetTargetDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MeetTargetNum", DbType="Int")]
+		public System.Nullable<int> MeetTargetNum
+		{
+			get
+			{
+				return this._MeetTargetNum;
+			}
+			set
+			{
+				if ((this._MeetTargetNum != value))
+				{
+					this._MeetTargetNum = value;
 				}
 			}
 		}

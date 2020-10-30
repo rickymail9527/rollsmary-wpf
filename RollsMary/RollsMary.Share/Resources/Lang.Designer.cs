@@ -78551,6 +78551,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 個人表現獎報表.
+        /// </summary>
+        public static string typePERSONALPERFORMRPT_Report {
+            get {
+                return ResourceManager.GetString("typePERSONALPERFORMRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賭場卡.
         /// </summary>
         public static string typePERSONCASINOCARDDTL_Core {
@@ -84442,6 +84451,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNPPL_CONTACT_Core {
             get {
                 return ResourceManager.GetString("typeSUNPPL_CONTACT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 貢獻.
+        /// </summary>
+        public static string typeSUNPPL_CONTRIBUTION_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_CONTRIBUTION_Core", resourceCulture);
             }
         }
         

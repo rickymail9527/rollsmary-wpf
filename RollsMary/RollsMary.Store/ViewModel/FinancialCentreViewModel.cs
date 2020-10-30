@@ -5300,7 +5300,7 @@ namespace RollsMary.Store.ViewModel {
                         await _repository.SendSunERPSMSResultAsync(pRt);
                     }
 
-                    if ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) && __CashOutAmountHKD >= 200000 && base.IsByPassIVR) {
+                    if ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) && __CashOutAmountHKD >= 200000 && pTCM.IsByPassIVR) {
                         _jsonRequest = new WithdrawLimitSMSRequest();
                         _jsonRequest.pSMSType = "WITHDRAWAL_BYPASS_IVR";
                         _jsonRequest.pAgentCodeIn = UcAgentVM.wAgentCodeIn;

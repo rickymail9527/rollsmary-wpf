@@ -34630,6 +34630,9 @@
 	<data name="typeSUNPPL_GIFTLIST_Core" xml:space="preserve">
     <value>禮遇清單</value>
   </data>
+	<data name="typeSUNPPL_CONTRIBUTION_Core" xml:space="preserve">
+    <value>貢獻</value>
+  </data>
 	<data name="typeSUNPPL_MDVIEW_Core" xml:space="preserve">
     <value>MD查詢通行權限</value>
   </data>
@@ -34684,6 +34687,9 @@
   <data name="typeSUNERP_REFERREREXCHANGE_Core" xml:space="preserve">
     <value>推薦人佣金交易</value>
   </data>
+  <data name="typePERSONALPERFORMRPT_Report" xml:space="preserve">
+    <value>個人表現獎報表</value>
+      </data>
 	<data name="txtDealDt" xml:space="preserve">
     <value>已處理跟進時間</value>
   </data>

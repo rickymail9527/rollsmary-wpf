@@ -5002,9 +5002,9 @@ namespace CRM.Data.DataContext.OtherDataContext
 		
 		private string _wUpdByName;
 		
-		private System.DateTime _wDealDt;
+		private System.Nullable<System.DateTime> _wDealDt;
 		
-		private System.DateTime _wClosedDt;
+		private System.Nullable<System.DateTime> _wClosedDt;
 		
 		private System.Nullable<int> _wRecordCount;
 		
@@ -5396,8 +5396,8 @@ namespace CRM.Data.DataContext.OtherDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDealDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wDealDt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDealDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wDealDt
 		{
 			get
 			{
@@ -5412,8 +5412,8 @@ namespace CRM.Data.DataContext.OtherDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wClosedDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wClosedDt
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wClosedDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wClosedDt
 		{
 			get
 			{
