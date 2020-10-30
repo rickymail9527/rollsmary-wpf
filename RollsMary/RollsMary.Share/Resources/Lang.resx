@@ -34669,6 +34669,9 @@
 	<data name="txtErrorVIPRoomLang" xml:space="preserve">
     <value>貴賓廳語言不能為空！</value>
   </data>
+	<data name="typePERSONALPERFORMRPT_Report" xml:space="preserve">
+    <value>個人表現獎報表</value>
+      </data>
 	<data name="txtDealDt" xml:space="preserve">
     <value>已處理跟進時間</value>
   </data>

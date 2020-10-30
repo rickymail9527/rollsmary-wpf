@@ -73,7 +73,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     //收集員工
                     ws.Cells[row, 11].Value = item.wUsrName;
                     //最近跟進時間
-                    ws.Cells[row, 12].Value = item.wLastFollowDt.ToString("yyyy-MM-dd HH:mm:ss");
+                    ws.Cells[row, 12].Value = item.wLastFollowDt != null ? item.wLastFollowDt.Value.ToString("yyyy-MM-dd HH:mm:ss") : "";
                     //跟進員工（跟工作日誌 --> 相關員工）
                     ws.Cells[row, 13].Value = item.wRelatedUsrName;
                     //跟進員工號碼
@@ -81,7 +81,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     //收集時間
                     ws.Cells[row, 15].Value = item.wReceivedDt.ToString("yyyy-MM-dd HH:mm:ss");
                     //已處理跟進時間
-                    ws.Cells[row, 16].Value = item.wClosedDt.ToString("yyyy-MM-dd HH:mm:ss");
+                    ws.Cells[row, 16].Value = item.wClosedDt != null ? item.wClosedDt.Value.ToString("yyyy-MM-dd HH:mm:ss") : "";
 
                     ws.Rows[row].Style.WrapText = true; // 自動換行
                 }

@@ -78551,6 +78551,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 個人表現獎報表.
+        /// </summary>
+        public static string typePERSONALPERFORMRPT_Report {
+            get {
+                return ResourceManager.GetString("typePERSONALPERFORMRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賭場卡.
         /// </summary>
         public static string typePERSONCASINOCARDDTL_Core {
