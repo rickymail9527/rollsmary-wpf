@@ -32,13 +32,29 @@ namespace RollsMary.Share.Models.SMS {
         public string wHasIOU { get; set; }
 
         //std
-        public string wAgentCName { get; set; }
+        private string __wAgentCName;
+        public string wAgentCName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentCName);
+            }
+            set {
+                __wAgentCName = value;
+            }
+        }
 
         public string wAgentCode { get; set; }
 
         public string wAgentCodeIn { get; set; }
 
-        public string wAgentEName { get; set; }
+        private string __wAgentEName;
+        public string wAgentEName {
+            get {
+                return Utils.GetSMSMaskClientName(__wAgentEName);
+            }
+            set {
+                __wAgentEName = value;
+            }
+        }
 
         public string wAgentLine { get; set; }
 
@@ -58,14 +74,41 @@ namespace RollsMary.Share.Models.SMS {
         public string wUsrId { get; set; }
 
         private string _wWrittenLang;
-        public string wWrittenLang { get { return _wWrittenLang; } set { _wWrittenLang = value; if (wWrittenLang.Equals(WrittenLang.ENG.ToString())) isNoSpaceAfterAction = true; } }
+        public string wWrittenLang {
+            get {
+                return _wWrittenLang;
+            }
+            set {
+                _wWrittenLang = value ?? string.Empty;
+
+                if (wWrittenLang.Equals(WrittenLang.ENG.ToString()))
+                    isNoSpaceAfterAction = true;
+            }
+        }
 
         private bool isNoSpaceAfterAction;
         public DateTime wCurDateTime { get; set; }
 
-        public string wDepositor { get; set; }
+        //public string wDepositor { get; set; }
+        private string __wDepositor = "";
+        public string wDepositor {
+            get {
+                return Utils.GetSMSMaskClientName(__wDepositor, true);
+            }
+            set {
+                __wDepositor = value;
+            }
+        }
 
-        public string wRemark { get; set; }
+        private string __Remark;
+        public string wRemark {
+            get {
+                return Utils.GetSMSMaskTransferRemark(__Remark);
+            }
+            set {
+                __Remark = value;
+            }
+        }
 
         public string wChipBAmountStr {
             get {
