@@ -1912,16 +1912,16 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["H53"].Value = _amount;
                     break;
                 case "Product_Rolling_B":
-                    ws.Cells["G55"].Value = _percent;
-                    ws.Cells["H55"].Value = _amount;
+                    ws.Cells["L51"].Value = _percent;
+                    ws.Cells["M51"].Value = _amount;
                     break;
                 case "Product_Rolling_BHKD":
-                    ws.Cells["G56"].Value = _percent;
-                    ws.Cells["H56"].Value = _amount;
+                    ws.Cells["L52"].Value = _percent;
+                    ws.Cells["M52"].Value = _amount;
                     break;
                 case "Product_Rolling_BCNY":
-                    ws.Cells["G57"].Value = _percent;
-                    ws.Cells["H57"].Value = _amount;
+                    ws.Cells["L53"].Value = _percent;
+                    ws.Cells["M53"].Value = _amount;
                     break;
                 /*
             case "Product_Rolling_EasyBet":
@@ -1937,28 +1937,28 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 ws.Cells["M57"].Value = _amount;
                 break;*/
                 case "Product_Rolling_Foreign":
-                    ws.Cells["L59"].Value = _percent;
-                    ws.Cells["M59"].Value = _amount;
+                    ws.Cells["L55"].Value = _percent;
+                    ws.Cells["M55"].Value = _amount;
                     break;
                 case "Product_Rolling_ForeignHKD":
-                    ws.Cells["L60"].Value = _percent;
-                    ws.Cells["M60"].Value = _amount;
+                    ws.Cells["L56"].Value = _percent;
+                    ws.Cells["M56"].Value = _amount;
                     break;
                 case "Product_Rolling_ForeignCNY":
-                    ws.Cells["L61"].Value = _percent;
-                    ws.Cells["M61"].Value = _amount;
+                    ws.Cells["L57"].Value = _percent;
+                    ws.Cells["M57"].Value = _amount;
                     break;
                 case "Product_Rolling_Op":
-                    ws.Cells["G59"].Value = _percent;
-                    ws.Cells["H59"].Value = _amount;
+                    ws.Cells["G55"].Value = _percent;
+                    ws.Cells["H55"].Value = _amount;
                     break;
                 case "Product_Rolling_OpHKD":
-                    ws.Cells["G60"].Value = _percent;
-                    ws.Cells["H60"].Value = _amount;
+                    ws.Cells["G56"].Value = _percent;
+                    ws.Cells["H56"].Value = _amount;
                     break;
                 case "Product_Rolling_OpCNY":
-                    ws.Cells["G61"].Value = _percent;
-                    ws.Cells["H61"].Value = _amount;
+                    ws.Cells["G57"].Value = _percent;
+                    ws.Cells["H57"].Value = _amount;
                     break;
                 /*      case "Product_Rolling_Tel":
                           ws.Cells["L51"].Value = _percent;
@@ -1986,16 +1986,16 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["H73"].Value = _amount;
                     break;
                 case "Product_Rolling_B_2":
-                    ws.Cells["G75"].Value = _percent;
-                    ws.Cells["H75"].Value = _amount;
+                    ws.Cells["L71"].Value = _percent;
+                    ws.Cells["M71"].Value = _amount;
                     break;
                 case "Product_Rolling_BHKD_2":
-                    ws.Cells["G76"].Value = _percent;
-                    ws.Cells["H76"].Value = _amount;
+                    ws.Cells["L72"].Value = _percent;
+                    ws.Cells["M72"].Value = _amount;
                     break;
                 case "Product_Rolling_BCNY_2":
-                    ws.Cells["G77"].Value = _percent;
-                    ws.Cells["H77"].Value = _amount;
+                    ws.Cells["L73"].Value = _percent;
+                    ws.Cells["M73"].Value = _amount;
                     break;
                 /*
             case "Product_Rolling_EasyBet_2":
@@ -2012,28 +2012,28 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 break
                 */
                 case "Product_Rolling_Foreign_2":
-                    ws.Cells["L79"].Value = _percent;
-                    ws.Cells["M79"].Value = _amount;
+                    ws.Cells["L75"].Value = _percent;
+                    ws.Cells["M75"].Value = _amount;
                     break;
                 case "Product_Rolling_ForeignHKD_2":
-                    ws.Cells["L80"].Value = _percent;
-                    ws.Cells["M80"].Value = _amount;
+                    ws.Cells["L76"].Value = _percent;
+                    ws.Cells["M76"].Value = _amount;
                     break;
                 case "Product_Rolling_ForeignCNY_2":
-                    ws.Cells["L81"].Value = _percent;
-                    ws.Cells["M81"].Value = _amount;
+                    ws.Cells["L77"].Value = _percent;
+                    ws.Cells["M77"].Value = _amount;
                     break;
                 case "Product_Rolling_Op_2":
-                    ws.Cells["G79"].Value = _percent;
-                    ws.Cells["H79"].Value = _amount;
+                    ws.Cells["G75"].Value = _percent;
+                    ws.Cells["H75"].Value = _amount;
                     break;
                 case "Product_Rolling_OpHKD_2":
-                    ws.Cells["G80"].Value = _percent;
-                    ws.Cells["H80"].Value = _amount;
+                    ws.Cells["G76"].Value = _percent;
+                    ws.Cells["H76"].Value = _amount;
                     break;
                 case "Product_Rolling_OpCNY_2":
-                    ws.Cells["G81"].Value = _percent;
-                    ws.Cells["H81"].Value = _amount;
+                    ws.Cells["G77"].Value = _percent;
+                    ws.Cells["H77"].Value = _amount;
                     break;
                 /*
             case "Product_Rolling_Tel_2":
