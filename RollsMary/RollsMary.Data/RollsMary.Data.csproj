@@ -358,11 +358,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ReportOperateDb.dbml</DependentUpon>
     </Compile>
-    <Compile Include="DataContext\Report_SUNERP.designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Report_SUNERP.dbml</DependentUpon>
-    </Compile>
     <Compile Include="DataContext\Rolling.cs">
       <DependentUpon>Rolling.dbml</DependentUpon>
     </Compile>
@@ -875,6 +870,7 @@
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentDetailInfo.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptRollingGiftRatingByPeriod.cs" />
+    <Compile Include="Infos\Report\MarketingReport\RptPersonalPerformance.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptSettleItemSetV2.cs" />
     <Compile Include="Infos\Report\OperateReport\ExRptOperateReport.cs" />
     <Compile Include="Infos\Report\OtherReport\ChartSeriesModel.cs" />
@@ -4290,11 +4286,6 @@
       <LastGenOutput>Poker.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
-    <None Include="DataContext\Report_SUNERP.dbml">
-      <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>Report_SUNERP.designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
     <None Include="DataContext\Rolling_SUNERP.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>Rolling_SUNERP.designer.cs</LastGenOutput>
@@ -5154,9 +5145,6 @@
     </None>
     <None Include="DataContext\Place_PitPad.dbml.layout">
       <DependentUpon>Place_PitPad.dbml</DependentUpon>
-    </None>
-    <None Include="DataContext\Report_SUNERP.dbml.layout">
-      <DependentUpon>Report_SUNERP.dbml</DependentUpon>
     </None>
     <None Include="DataContext\Poker.dbml.layout">
       <DependentUpon>Poker.dbml</DependentUpon>

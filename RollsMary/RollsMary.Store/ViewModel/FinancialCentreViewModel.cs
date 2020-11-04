@@ -794,9 +794,7 @@ namespace RollsMary.Store.ViewModel {
                     }
                     //LoadAgentBlackList();
 
-                    if (Vis_Program) {
-                        LoadProgramCentreAgent(UcAgentVM.wAgentCodeIn);
-                    }
+                    LoadProgramCentreAgent(UcAgentVM.wAgentCodeIn);
 
                     break;
                 case "AgentData":
@@ -5302,7 +5300,7 @@ namespace RollsMary.Store.ViewModel {
                         await _repository.SendSunERPSMSResultAsync(pRt);
                     }
 
-                    if ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) && __CashOutAmountHKD >= 200000 && base.IsByPassIVR) {
+                    if ((new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType)) && __CashOutAmountHKD >= 200000 && pTCM.IsByPassIVR) {
                         _jsonRequest = new WithdrawLimitSMSRequest();
                         _jsonRequest.pSMSType = "WITHDRAWAL_BYPASS_IVR";
                         _jsonRequest.pAgentCodeIn = UcAgentVM.wAgentCodeIn;
@@ -5313,7 +5311,7 @@ namespace RollsMary.Store.ViewModel {
                         _jsonRequest.pCompNo = UcCompanyVM.wCompNo;
                         _jsonRequest.pCageCodeIn = UcCompanyVM.wCageCodeIn;
                         _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;
-                        _jsonRequest.pAuthBy = wCashOutAuthRid ?? 0;
+                        _jsonRequest.pAuthBy = pTM.wAuthBy;
                         _jsonRequest.pCashOutAmt = __CashOutAmountHKD;
                         _jsonRequest.pRemark = wSysRemark_Org;
                         _jsonRequest.pFinancialServiceType = FinancialServiceType;
@@ -7087,7 +7085,7 @@ namespace RollsMary.Store.ViewModel {
                 if (programCentreRp.msg == "OK") {
                     if (programCentreRp.wLst != null && programCentreRp.wLst.Any()) {
                         ProgramCentreAgentLst = new ObservableCollection<GetProgramCentreAgentResult>()
-                        { new GetProgramCentreAgentResult() { RowID = 0, ProgramName = string.Empty } };
+                        { new GetProgramCentreAgentResult() { RowID = 0, ProgramName = string.Empty, RefNo = string.Empty  } };
 
                         foreach (var item in programCentreRp.wLst) {
                             ProgramCentreAgentLst.Add(item);

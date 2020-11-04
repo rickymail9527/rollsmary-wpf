@@ -1835,7 +1835,7 @@
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <ComboBox
                                     Margin="10,0"
-                                    DisplayMemberPath="ProgramName"
+                                    DisplayMemberPath="RefNo"
                                     ItemsSource="{Binding ProgramCentreAgentLst}"
                                     SelectedValue="{Binding wProgramCentreRID}"
                                     SelectedValuePath="RowID" />

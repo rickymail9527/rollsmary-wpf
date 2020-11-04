@@ -114,31 +114,34 @@ namespace RollsMary.Agent.ViewModel {
                           new ModelBase() { bRt = GetAgentSummaryRt },
                           ActionType.NAVIGATE);
 
-                    AgentSearchRequest _jsonRequest = new AgentSearchRequest(); 
-                    _jsonRequest.pSMSType = "AGENTSUMMARY_SEARCH";
-                    _jsonRequest.pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;              
-                    _jsonRequest.pUpdBy = base.UpdateUserRid ?? 0;  
-                    _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
-                    //_jsonRequest.pDailyCashInAmt = __dailyCashInAmt + ((FinancialServiceType != "WITHDRAWAL")? UcAmount_DepositTypeVM.wAmountHKD_Ttl)
-                    Share.Models.SMS.SetSunERPSMSModel sunERPSMSModel = new Share.Models.SMS.SetSunERPSMSModel();
-                    sunERPSMSModel.RowID = 0;
-                    sunERPSMSModel.CompNo = LoginInfo.wCompNo;
-                    sunERPSMSModel.SMSType = "AGENTSUMMARY_SEARCH";
-                    sunERPSMSModel.ReferRID = Int64.Parse(GetAgentSummaryRt.pAgentCodeIn);
-                    sunERPSMSModel.UUID = "";
-                    sunERPSMSModel.JsonRequest = JsonConvert.SerializeObject(_jsonRequest);
-                    sunERPSMSModel.JsonContent = "";
-                    sunERPSMSModel.RecStatus = "O";
-                    sunERPSMSModel.CrtDT = DateTime.UtcNow.AddHours(8);
-                    sunERPSMSModel.CrtBy = base.UpdateUserRid ?? 0;
-                    sunERPSMSModel.UpdDT = DateTime.UtcNow.AddHours(8);
-                    sunERPSMSModel.UpdBy = base.UpdateUserRid ?? 0;
-                    sunERPSMSModel.Response = "";
-                    sunERPSMSModel.Priority = 5;
-                    sunERPSMSModel.ActionDT = DateTime.UtcNow.AddHours(8);
+                    long _updateUserRid = GetAgentSummaryRt.bUsrId == "" ? 0 : Convert.ToInt64(GetAgentSummaryRt.bUsrId);
+                    if (_updateUserRid != 0) {
+                        AgentSearchRequest _jsonRequest = new AgentSearchRequest();
+                        _jsonRequest.pSMSType = "AGENTSUMMARY_SEARCH";
+                        _jsonRequest.pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                        _jsonRequest.pUpdBy = _updateUserRid;
+                        _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
+                        //_jsonRequest.pDailyCashInAmt = __dailyCashInAmt + ((FinancialServiceType != "WITHDRAWAL")? UcAmount_DepositTypeVM.wAmountHKD_Ttl)
+                        Share.Models.SMS.SetSunERPSMSModel sunERPSMSModel = new Share.Models.SMS.SetSunERPSMSModel();
+                        sunERPSMSModel.RowID = 0;
+                        sunERPSMSModel.CompNo = LoginInfo.wCompNo;
+                        sunERPSMSModel.SMSType = "AGENTSUMMARY_SEARCH";
+                        sunERPSMSModel.ReferRID = Int64.Parse(GetAgentSummaryRt.pAgentCodeIn);
+                        sunERPSMSModel.UUID = "";
+                        sunERPSMSModel.JsonRequest = JsonConvert.SerializeObject(_jsonRequest);
+                        sunERPSMSModel.JsonContent = "";
+                        sunERPSMSModel.RecStatus = "O";
+                        sunERPSMSModel.CrtDT = DateTime.UtcNow.AddHours(8);
+                        sunERPSMSModel.CrtBy = _updateUserRid;
+                        sunERPSMSModel.UpdDT = DateTime.UtcNow.AddHours(8);
+                        sunERPSMSModel.UpdBy = _updateUserRid;
+                        sunERPSMSModel.Response = "";
+                        sunERPSMSModel.Priority = 5;
+                        sunERPSMSModel.ActionDT = DateTime.UtcNow.AddHours(8);
 
-                    //StoreRepository _repository = new StoreRepository();
-                    SendBaseSunERPSMSResultAsync(sunERPSMSModel);
+                        //StoreRepository _repository = new StoreRepository();
+                        SendBaseSunERPSMSResultAsync(sunERPSMSModel);
+                    }
                     //}
 
                 } else if (_rp.wData.Count() > 1) {

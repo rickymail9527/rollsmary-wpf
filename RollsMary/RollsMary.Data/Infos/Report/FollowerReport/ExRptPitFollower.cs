@@ -1,5 +1,5 @@
 ﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.Report_SUNERPDataContext;
+using RollsMary.Data.DataContext.SUNERP.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -89,11 +89,11 @@ namespace RollsMary.Data.Infos.Report {
                         // Settle
                         _ws.Cells["A" + _startRowNum].Value = item.OperationTypeDisplay;
                         _ws.Cells["B" + _startRowNum].Value = item.AgentCodeDisplay;
-                        _ws.Cells["C" + _startRowNum].Value = item.AgentCName;                       
+                        _ws.Cells["C" + _startRowNum].Value = item.AgentCName;
                         _ws.Cells["D" + _startRowNum].Value = item.AuthName;
                         _ws.Cells["E" + _startRowNum].Value = item.IsNextShiftCheckIn;
                         _ws.Cells["F" + _startRowNum].Value = (item.PitStaus == "A" ? Lang.txtOnSite : (item.PitStaus == "T" ? Lang.txtOutSite : ""));
-                        _ws.Cells["G" + _startRowNum].Value = (item.RollTranStatus == 'O' ? Lang.txtOnSite : (item.RollTranStatus == 'C' ? Lang.txtOutSite : ""));                   
+                        _ws.Cells["G" + _startRowNum].Value = (item.RollTranStatus == 'O' ? Lang.txtOnSite : (item.RollTranStatus == 'C' ? Lang.txtOutSite : ""));
                         _ws.Cells["H" + _startRowNum].Value = item.TableCName;
                         _ws.Cells["I" + _startRowNum].Value = item.CustName;
                         _ws.Cells["J" + _startRowNum].Value = item.CustRemark;

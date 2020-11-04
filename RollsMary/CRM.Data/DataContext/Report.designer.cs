@@ -241,13 +241,6 @@ namespace CRM.Data.DataContext.ReportDataContext
 			return ((ISingleResult<GetRptGiftResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAdvice")]
-		public ISingleResult<GetRptAdviceResult> GetRptAdvice([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAdviceStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pFromDt, pToDt, pAdviceStatus, pLangCd);
-			return ((ISingleResult<GetRptAdviceResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptComplaint")]
 		public ISingleResult<GetRptComplaintResult> GetRptComplaint([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pComplaintStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
 		{
@@ -389,6 +382,13 @@ namespace CRM.Data.DataContext.ReportDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<GetRptDeptRequestRoomProgressResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAdvice")]
+		public ISingleResult<GetRptAdviceResult> GetRptAdvice([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pAdviceStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pFromDt, pToDt, pAdviceStatus, pLangCd);
+			return ((ISingleResult<GetRptAdviceResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -11674,302 +11674,6 @@ namespace CRM.Data.DataContext.ReportDataContext
 		}
 	}
 	
-	public partial class GetRptAdviceResult
-	{
-		
-		private long _wRefNo;
-		
-		private string _wAdviceStatus;
-		
-		private System.DateTime _wDate;
-		
-		private string _wAim;
-		
-		private string _wAgentCode_Old;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wAdviceType;
-		
-		private string _wAdviceSubType;
-		
-		private char _wIsHighPriority;
-		
-		private string _wContent;
-		
-		private string _wDepartment;
-		
-		private string _wUsrName;
-		
-		private System.Nullable<System.DateTime> _wLastFollowDt;
-		
-		private string _wRelatedUsrName;
-		
-		private string _wRelateUsrNo;
-		
-		private System.DateTime _wReceivedDt;
-		
-		public GetRptAdviceResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="BigInt NOT NULL")]
-		public long wRefNo
-		{
-			get
-			{
-				return this._wRefNo;
-			}
-			set
-			{
-				if ((this._wRefNo != value))
-				{
-					this._wRefNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceStatus", DbType="NVarChar(50)")]
-		public string wAdviceStatus
-		{
-			get
-			{
-				return this._wAdviceStatus;
-			}
-			set
-			{
-				if ((this._wAdviceStatus != value))
-				{
-					this._wAdviceStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
-		public System.DateTime wDate
-		{
-			get
-			{
-				return this._wDate;
-			}
-			set
-			{
-				if ((this._wDate != value))
-				{
-					this._wDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAim", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string wAim
-		{
-			get
-			{
-				return this._wAim;
-			}
-			set
-			{
-				if ((this._wAim != value))
-				{
-					this._wAim = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
-		public string wAgentCode_Old
-		{
-			get
-			{
-				return this._wAgentCode_Old;
-			}
-			set
-			{
-				if ((this._wAgentCode_Old != value))
-				{
-					this._wAgentCode_Old = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceType", DbType="NVarChar(50)")]
-		public string wAdviceType
-		{
-			get
-			{
-				return this._wAdviceType;
-			}
-			set
-			{
-				if ((this._wAdviceType != value))
-				{
-					this._wAdviceType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceSubType", DbType="NVarChar(50)")]
-		public string wAdviceSubType
-		{
-			get
-			{
-				return this._wAdviceSubType;
-			}
-			set
-			{
-				if ((this._wAdviceSubType != value))
-				{
-					this._wAdviceSubType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsHighPriority", DbType="Char(1) NOT NULL")]
-		public char wIsHighPriority
-		{
-			get
-			{
-				return this._wIsHighPriority;
-			}
-			set
-			{
-				if ((this._wIsHighPriority != value))
-				{
-					this._wIsHighPriority = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContent", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
-		public string wContent
-		{
-			get
-			{
-				return this._wContent;
-			}
-			set
-			{
-				if ((this._wContent != value))
-				{
-					this._wContent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDepartment", DbType="NVarChar(100)")]
-		public string wDepartment
-		{
-			get
-			{
-				return this._wDepartment;
-			}
-			set
-			{
-				if ((this._wDepartment != value))
-				{
-					this._wDepartment = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrName", DbType="NVarChar(40)")]
-		public string wUsrName
-		{
-			get
-			{
-				return this._wUsrName;
-			}
-			set
-			{
-				if ((this._wUsrName != value))
-				{
-					this._wUsrName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastFollowDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wLastFollowDt
-		{
-			get
-			{
-				return this._wLastFollowDt;
-			}
-			set
-			{
-				if ((this._wLastFollowDt != value))
-				{
-					this._wLastFollowDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelatedUsrName", DbType="NVarChar(MAX)")]
-		public string wRelatedUsrName
-		{
-			get
-			{
-				return this._wRelatedUsrName;
-			}
-			set
-			{
-				if ((this._wRelatedUsrName != value))
-				{
-					this._wRelatedUsrName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelateUsrNo", DbType="NVarChar(MAX)")]
-		public string wRelateUsrNo
-		{
-			get
-			{
-				return this._wRelateUsrNo;
-			}
-			set
-			{
-				if ((this._wRelateUsrNo != value))
-				{
-					this._wRelateUsrNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReceivedDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wReceivedDt
-		{
-			get
-			{
-				return this._wReceivedDt;
-			}
-			set
-			{
-				if ((this._wReceivedDt != value))
-				{
-					this._wReceivedDt = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetRptComplaintResult
 	{
 		
@@ -18219,6 +17923,338 @@ namespace CRM.Data.DataContext.ReportDataContext
 				if ((this._wReqRoomStatusQty != value))
 				{
 					this._wReqRoomStatusQty = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAdviceResult
+	{
+		
+		private System.Nullable<long> _wRefNo;
+		
+		private string _wAdviceStatus;
+		
+		private System.DateTime _wDate;
+		
+		private string _wAim;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAdviceType;
+		
+		private string _wAdviceSubType;
+		
+		private char _wIsHighPriority;
+		
+		private string _wContent;
+		
+		private string _wDepartment;
+		
+		private string _wUsrName;
+		
+		private System.Nullable<System.DateTime> _wLastFollowDt;
+		
+		private string _wRelatedUsrName;
+		
+		private string _wRelateUsrNo;
+		
+		private System.DateTime _wReceivedDt;
+		
+		private System.Nullable<System.DateTime> _wDealDt;
+		
+		private System.Nullable<System.DateTime> _wClosedDt;
+		
+		public GetRptAdviceResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="BigInt")]
+		public System.Nullable<long> wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceStatus", DbType="VarChar(20)")]
+		public string wAdviceStatus
+		{
+			get
+			{
+				return this._wAdviceStatus;
+			}
+			set
+			{
+				if ((this._wAdviceStatus != value))
+				{
+					this._wAdviceStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
+		public System.DateTime wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAim", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string wAim
+		{
+			get
+			{
+				return this._wAim;
+			}
+			set
+			{
+				if ((this._wAim != value))
+				{
+					this._wAim = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceType", DbType="NVarChar(50)")]
+		public string wAdviceType
+		{
+			get
+			{
+				return this._wAdviceType;
+			}
+			set
+			{
+				if ((this._wAdviceType != value))
+				{
+					this._wAdviceType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceSubType", DbType="NVarChar(50)")]
+		public string wAdviceSubType
+		{
+			get
+			{
+				return this._wAdviceSubType;
+			}
+			set
+			{
+				if ((this._wAdviceSubType != value))
+				{
+					this._wAdviceSubType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsHighPriority", DbType="Char(1) NOT NULL")]
+		public char wIsHighPriority
+		{
+			get
+			{
+				return this._wIsHighPriority;
+			}
+			set
+			{
+				if ((this._wIsHighPriority != value))
+				{
+					this._wIsHighPriority = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContent", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
+		public string wContent
+		{
+			get
+			{
+				return this._wContent;
+			}
+			set
+			{
+				if ((this._wContent != value))
+				{
+					this._wContent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDepartment", DbType="NVarChar(100)")]
+		public string wDepartment
+		{
+			get
+			{
+				return this._wDepartment;
+			}
+			set
+			{
+				if ((this._wDepartment != value))
+				{
+					this._wDepartment = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrName", DbType="NVarChar(40)")]
+		public string wUsrName
+		{
+			get
+			{
+				return this._wUsrName;
+			}
+			set
+			{
+				if ((this._wUsrName != value))
+				{
+					this._wUsrName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastFollowDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wLastFollowDt
+		{
+			get
+			{
+				return this._wLastFollowDt;
+			}
+			set
+			{
+				if ((this._wLastFollowDt != value))
+				{
+					this._wLastFollowDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelatedUsrName", DbType="NVarChar(MAX)")]
+		public string wRelatedUsrName
+		{
+			get
+			{
+				return this._wRelatedUsrName;
+			}
+			set
+			{
+				if ((this._wRelatedUsrName != value))
+				{
+					this._wRelatedUsrName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelateUsrNo", DbType="NVarChar(MAX)")]
+		public string wRelateUsrNo
+		{
+			get
+			{
+				return this._wRelateUsrNo;
+			}
+			set
+			{
+				if ((this._wRelateUsrNo != value))
+				{
+					this._wRelateUsrNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReceivedDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wReceivedDt
+		{
+			get
+			{
+				return this._wReceivedDt;
+			}
+			set
+			{
+				if ((this._wReceivedDt != value))
+				{
+					this._wReceivedDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDealDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wDealDt
+		{
+			get
+			{
+				return this._wDealDt;
+			}
+			set
+			{
+				if ((this._wDealDt != value))
+				{
+					this._wDealDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wClosedDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wClosedDt
+		{
+			get
+			{
+				return this._wClosedDt;
+			}
+			set
+			{
+				if ((this._wClosedDt != value))
+				{
+					this._wClosedDt = value;
 				}
 			}
 		}
