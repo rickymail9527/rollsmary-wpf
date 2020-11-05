@@ -84401,6 +84401,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 貢獻.
+        /// </summary>
+        public static string typeSUNPPL_CONTRIBUTION_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_CONTRIBUTION_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 批額歷史.
         /// </summary>
         public static string typeSUNPPL_CREDIT_Core {

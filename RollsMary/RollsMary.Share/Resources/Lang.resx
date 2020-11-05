@@ -34630,6 +34630,9 @@
 	<data name="typeSUNPPL_GIFTLIST_Core" xml:space="preserve">
     <value>禮遇清單</value>
   </data>
+	<data name="typeSUNPPL_CONTRIBUTION_Core" xml:space="preserve">
+    <value>貢獻</value>
+  </data>
 	<data name="typeSUNPPL_MDVIEW_Core" xml:space="preserve">
     <value>MD查詢通行權限</value>
   </data>

@@ -1,17 +1,17 @@
-﻿using AcsFabric.Data.Helper;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Data.Helpers;
-using RollsMary.Data.RequestModels.Report;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Data;
 using System.Linq;
 using System.Xml.Linq;
+using AcsFabric.Data.Helper;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.Helpers;
+using RollsMary.Data.RequestModels.Report;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
 
 namespace RollsMary.Data.Infos {
 
@@ -2783,6 +2783,249 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_AgentDividendResult> SetProcessAgentContributionCurrMth_AgentDividend(string pAgentCodeIn) {
+            List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_AgentDividendResult> _rtnList = null;
+            int? ErrCode = 0;
+            string ErrMsg = "";
+
+            try {
+                using (var _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERP_WarehouseConnectionString)) {
+
+                    _rtnList = _dc.SetProcessAgentContributionCurrMth_AgentDividend(pAgentCodeIn, 10, ref ErrCode, ref ErrMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(ErrMsg, ErrCode)) {
+                    ErrMsg = "OK";
+                }
+                return _rtnList;
+
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentContributionCurrMth_AgentDividend", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_CHIOU_OutStandingResult> SetProcessAgentContributionCurrMth_CHIOU_OutStanding(string pAgentCodeIn) {
+            List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_CHIOU_OutStandingResult> _rtnList = null;
+            int? ErrCode = 0;
+            string ErrMsg = "";
+
+            try {
+                using (var _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERP_WarehouseConnectionString)) {
+
+                    _rtnList = _dc.SetProcessAgentContributionCurrMth_CHIOU_OutStanding(pAgentCodeIn, 10, ref ErrCode, ref ErrMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(ErrMsg, ErrCode)) {
+                    ErrMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentContributionCurrMth_CHIOU_OutStanding", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_CommRewardResult> SetProcessAgentContributionCurrMth_CommReward(string pAgentCodeIn) {
+            List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_CommRewardResult> _rtnList = null;
+            int? ErrCode = 0;
+            string ErrMsg = "";
+
+            try {
+                using (var _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERP_WarehouseConnectionString)) {
+
+                    _rtnList = _dc.SetProcessAgentContributionCurrMth_CommReward(pAgentCodeIn, 10, ref ErrCode, ref ErrMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(ErrMsg, ErrCode)) {
+                    ErrMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentContributionCurrMth_CommReward", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_GiftResult> SetProcessAgentContributionCurrMth_Gift(string pAgentCodeIn) {
+            List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_GiftResult> _rtnList = null;
+            int? ErrCode = 0;
+            string ErrMsg = "";
+
+            try {
+                using (var _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERP_WarehouseConnectionString)) {
+
+                    _rtnList = _dc.SetProcessAgentContributionCurrMth_Gift(pAgentCodeIn, 10, ref ErrCode, ref ErrMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(ErrMsg, ErrCode)) {
+                    ErrMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentContributionCurrMth_Gift", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_InterestResult> SetProcessAgentContributionCurrMth_Interest(string pAgentCodeIn) {
+            List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_InterestResult> _rtnList = null;
+            int? ErrCode = 0;
+            string ErrMsg = "";
+
+            try {
+                using (var _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERP_WarehouseConnectionString)) {
+
+                    _rtnList = _dc.SetProcessAgentContributionCurrMth_Interest(pAgentCodeIn, 10, ref ErrCode, ref ErrMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(ErrMsg, ErrCode)) {
+                    ErrMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentContributionCurrMth_Interest", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_IOU_OutStandingResult> SetProcessAgentContributionCurrMth_IOU_OutStanding(string pAgentCodeIn) {
+            List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_IOU_OutStandingResult> _rtnList = null;
+            int? ErrCode = 0;
+            string ErrMsg = "";
+
+            try {
+                using (var _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERP_WarehouseConnectionString)) {
+
+                    _rtnList = _dc.SetProcessAgentContributionCurrMth_IOU_OutStanding(pAgentCodeIn, 10, ref ErrCode, ref ErrMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(ErrMsg, ErrCode)) {
+                    ErrMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentContributionCurrMth_IOU_OutStanding", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_MonthlyInterestResult> SetProcessAgentContributionCurrMth_MonthlyInterest(string pAgentCodeIn) {
+            List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_MonthlyInterestResult> _rtnList = null;
+            int? ErrCode = 0;
+            string ErrMsg = "";
+
+            try {
+                using (var _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERP_WarehouseConnectionString)) {
+
+                    _rtnList = _dc.SetProcessAgentContributionCurrMth_MonthlyInterest(pAgentCodeIn, 10, ref ErrCode, ref ErrMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(ErrMsg, ErrCode)) {
+                    ErrMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentContributionCurrMth_MonthlyInterest", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_PenaltyResult> SetProcessAgentContributionCurrMth_Penalty(string pAgentCodeIn) {
+            List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_PenaltyResult> _rtnList = null;
+            int? ErrCode = 0;
+            string ErrMsg = "";
+
+            try {
+                using (var _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERP_WarehouseConnectionString)) {
+
+                    _rtnList = _dc.SetProcessAgentContributionCurrMth_Penalty(pAgentCodeIn, 10, ref ErrCode, ref ErrMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(ErrMsg, ErrCode)) {
+                    ErrMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentContributionCurrMth_Penalty", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_SettleTranResult> SetProcessAgentContributionCurrMth_SettleTran(string pAgentCodeIn) {
+            List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_SettleTranResult> _rtnList = null;
+            int? ErrCode = 0;
+            string ErrMsg = "";
+
+            try {
+                using (var _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERP_WarehouseConnectionString)) {
+
+                    _rtnList = _dc.SetProcessAgentContributionCurrMth_SettleTran(pAgentCodeIn, 10, ref ErrCode, ref ErrMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(ErrMsg, ErrCode)) {
+                    ErrMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentContributionCurrMth_SettleTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_SettleTranInstantResult> SetProcessAgentContributionCurrMth_SettleTranInstant(string pAgentCodeIn) {
+            List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_SettleTranInstantResult> _rtnList = null;
+            int? ErrCode = 0;
+            string ErrMsg = "";
+
+            try {
+                using (var _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERP_WarehouseConnectionString)) {
+
+                    _rtnList = _dc.SetProcessAgentContributionCurrMth_SettleTranInstant(pAgentCodeIn, 10, ref ErrCode, ref ErrMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(ErrMsg, ErrCode)) {
+                    ErrMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentContributionCurrMth_SettleTranInstant", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_WinLossResult> SetProcessAgentContributionCurrMth_WinLoss(string pAgentCodeIn) {
+            List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_WinLossResult> _rtnList = null;
+            int? ErrCode = 0;
+            string ErrMsg = "";
+
+            try {
+                using (var _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERP_WarehouseConnectionString)) {
+
+                    _rtnList = _dc.SetProcessAgentContributionCurrMth_WinLoss(pAgentCodeIn, 10, ref ErrCode, ref ErrMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(ErrMsg, ErrCode)) {
+                    ErrMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessAgentContributionCurrMth_WinLoss", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
 
         public List<GetPersonalPerformanceResult> GetPersonalPerformance(string pAgentCodeIn) {
             try {
