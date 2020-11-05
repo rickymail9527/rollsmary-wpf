@@ -826,7 +826,16 @@ namespace RollsMary.UnitTest {
                                 } else {
                                     List<ResultSetModel> resultSetDataTable = RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure(_testSPInfo.wSchema, _testSPInfo.wStoredProceName, _testSPInfo.wProjectName);
 
-                                    if (resultSetDataTable.Count == 1 && resultSetDataTable[0].wColumnName == null && resultSetDataTable[0].wTypeStr == null) {
+                                    bool _getColumn = false;
+                                    foreach (ResultSetModel resultSet in resultSetDataTable) {
+                                        if (resultSet.wColumnName != null && resultSet.wTypeStr != null) {
+                                            _getColumn = true;
+                                            break;
+                                        }
+                                    }
+
+                                    //if (resultSetDataTable.Count == 1 && resultSetDataTable[0].wColumnName == null && resultSetDataTable[0].wTypeStr == null) {
+                                    if (_getColumn == false) {
                                         _testResult = "Fail";
                                         _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Can't get SP's result column/ SP without result column: " + _testSPInfo.wProjectName + "." + _testSPInfo.wSchema + "." + _testSPInfo.wStoredProceName;
                                     } else {

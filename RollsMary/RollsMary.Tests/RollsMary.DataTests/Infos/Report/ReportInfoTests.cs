@@ -1,6 +1,6 @@
 ﻿using Newtonsoft.Json;
 using NUnit.Framework;
-using RollsMary.Data.DataContext.Report_SUNERPDataContext;
+using RollsMary.Data.DataContext.SUNERP.ReportContext;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.DataContext.StaticSysContext;
 using RollsMary.Data.RequestModels.Report;
@@ -4274,7 +4274,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     List<GetRptAgentInfoResult> _rtnList = null;
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                        if (Func.IsUnitTestCase(_t.wType)) {                                                       
+                        if (Func.IsUnitTestCase(_t.wType)) {
                             dynamic stuff = JsonConvert.DeserializeObject(_t.wInputJson);
                             rt.pFCreateDate = DateTime.Today.Date.AddMonths(-5);
                             rt.pTCreateDate = DateTime.Today.Date;
@@ -19977,7 +19977,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<OP_GetValue_RptOperateResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) 
+                        if (Func.IsUnitTestCase(_t.wType))
                             _rtnList = __info.OP_GetValue_RptOperate(_rt, ref _rtnMsg);
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(OP_GetValue_RptOperateResult), __testresultlist);
@@ -20432,7 +20432,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetActionAuthority_ReportPermissionResult), __testresultlist);
-                     
+
                         if (_testResultDtlModel.wTestResult == "Fail") {
                             TestResult = "Fail";
                             errMsg = _testResultDtlModel.wTestResultMessage;
@@ -20548,7 +20548,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
             }
         }
 
-        
+
 
         [Test()]
         public void SetCounterBalV3Test() {
@@ -20812,7 +20812,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                         if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this                            
                             _rtnList = __info.GetRollingCenterLst(rt.pAgentCodeIn, rt.pLocation, rt.pCompNo, rt.pStartDate, rt.pEndDate, rt.pRefNo, Convert.ToChar(rt.pStatus),
                                                                 rt.pShowOutStanding, (int)rt.pPageSize, (int)rt.pPageNum, rt.pCurrCode, rt.pRefTranNo, rt.pSort);
-                        }                     
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRollingCenterLstResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -21128,7 +21128,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this                            
-                            _rtnList = __info.GetRptAgentAccTypeGInternalCond(rt.pAgentCodeIn, rt.pSpecialIdentity,rt.pToYear, rt.pToMth);
+                            _rtnList = __info.GetRptAgentAccTypeGInternalCond(rt.pAgentCodeIn, rt.pSpecialIdentity, rt.pToYear, rt.pToMth);
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.ReportContext.GetRptAgentAccTypeGInternalCondResult), __testresultlist);
@@ -21489,7 +21489,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                     try {
                         ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                         if (Func.IsUnitTestCase(_t.wType)) {  // when wType = [STRUCTURE] skip this                            
-                            _rtnList = __info.GetRptPitTranRequestApi(rt.pFromDate, rt.pToDate, rt.pTranType, rt.pCompNo, rt.pCageCodeIn, rt.pAgentCodeIn);                            
+                            _rtnList = __info.GetRptPitTranRequestApi(rt.pFromDate, rt.pToDate, rt.pTranType, rt.pCompNo, rt.pCageCodeIn, rt.pAgentCodeIn);
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetRptPitTranRequestApiResult), __testresultlist);
@@ -21537,7 +21537,7 @@ namespace RollsMary.Data.Infos.Report.Tests {
                             _rtnList = __info.GetSettleItemSetV2(rt.pCompNo, rt.pCageCodeIn, rt.pYearMth, rt.pRollTypeCode, rt.pType, rt.pStatus, rt.pAgentCodeIn, rt.pAgentSrcMode,
                                                                 rt.pAgentCName, rt.pAgentEName, rt.pTel, rt.pLang, rt.pOpenFrDate, rt.pOpenToDate, rt.pCommRate, rt.pDrinkRate, rt.pRollingOnly, rt.pUserLineGrp);
 
-                            
+
                         }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetSettleItemSetV2Result), __testresultlist);

@@ -4030,7 +4030,7 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
         }
 
 
-        [Test()]
+        [Test(), Timeout(60000)]
         public void GetChipTranForInterestTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetChipTranForInterest")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetChipTranForInterest").ToList();

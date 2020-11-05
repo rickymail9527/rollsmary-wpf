@@ -478,7 +478,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                         if (Func.IsUnitTestCase(_t.wType)) {// when wType = [STRUCTURE] skip this
                             GetCustWinLossTranListRt _rt = JsonConvert.DeserializeObject<GetCustWinLossTranListRt>(_t.wInputJson);
                             _rtnList = __info.GetCustWinLossTranList(_rt.pAgentCodeIn, _rt.pLineGrp, _rt.pStartDate, _rt.pEndDate, _rt.pPlayType, _rt.pChipType, _rt.bSort, _rt.bPageSize, _rt.bPageNum, ref _rtnMsg);
-                                                           
+
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
@@ -5700,7 +5700,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetAgentFollowDtlResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {                            
+                        if (Func.IsUnitTestCase(_t.wType)) {
                             _rtnList = __info.GetAgentFollowDtl(JsonConvert.DeserializeObject<GetAgentFollowDtlRt>(_t.wInputJson), ref _rtnMsg);
                         }
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(GetAgentFollowDtlResult), __testresultlist);
@@ -11826,8 +11826,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                             TestResult = "Fail";
                             rtnMsg = _testResultDtlModel.wTestResultMessage;
                         }
-                    }
-                    catch (Exception _ex) {
+                    } catch (Exception _ex) {
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);
                         TestResult = "Fail";
@@ -11838,13 +11837,11 @@ namespace RollsMary.Data.Infos.Agent.Tests {
 
                 if (TestResult == "Fail") {
                     Assert.Fail(rtnMsg);
-                }
-                else {
+                } else {
                     Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
                 }
 
-            }
-            else {
+            } else {
                 Stopwatch _sw = Stopwatch.StartNew();
                 string msg = "No insert record into qa.mUnitTest table for testing.";
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
@@ -12090,8 +12087,8 @@ namespace RollsMary.Data.Infos.Agent.Tests {
         }
 
         [Test()]
-        public void GetBlackListImportDtlTest() {            
-              if (__testCaseList.Any(x => x.wFunctionName == "GetBlackListImportDtl")) {
+        public void GetBlackListImportDtlTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetBlackListImportDtl")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBlackListImportDtl").ToList();
                 DateTime dtStart = DateTime.Now;
                 int iTestCaseSeqNo = 1;
@@ -12283,9 +12280,9 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     List<TestReturnModel> _rtnList = null;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
-                           bool _rtn = false;
-                           _rtn= __info.IsOperateNewDbFlow();
-                           if (_rtn == true) {
+                            bool _rtn = false;
+                            _rtn = __info.IsOperateNewDbFlow();
+                            if (_rtn == true) {
                                 _rtnMsg = "OK";
                                 _t.wRtnMsg = _rtnMsg;
                                 _rtnList = new List<TestReturnModel>();
@@ -12388,7 +12385,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _result = __info.SetBlackListImport(JsonConvert.DeserializeObject<SetBlackListImportRt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
                                 _rtnList = new List<string>();
-                                _rtnList.Add(_result.ToString());                                
+                                _rtnList.Add(_result.ToString());
                             }
                         }
 
@@ -12437,7 +12434,7 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
-                                _result = __info.SetProcessImportManualAgentAccountTypeV4(JsonConvert.DeserializeObject<SetProcessImportManualAgentAccountTypeV4Rt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);                            
+                                _result = __info.SetProcessImportManualAgentAccountTypeV4(JsonConvert.DeserializeObject<SetProcessImportManualAgentAccountTypeV4Rt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
                             }
                         }
 
@@ -12480,14 +12477,14 @@ namespace RollsMary.Data.Infos.Agent.Tests {
                     string _rtnMsg = "";
                     int? _rtnErrCode = null;
                     Stopwatch _sw = Stopwatch.StartNew();
-                  //  object _result = null;
+                    //  object _result = null;
                     List<DataContext.SUNERP.AgentContext.SetProcessManualAgentAccountTypeV4Result> _rtnList = null;
 
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {
                             using (TransactionScope scope = new TransactionScope()) {
                                 _rtnList = __info.SetProcessManualAgentAccountTypeV4(JsonConvert.DeserializeObject<SetProcessManualAgentAccountTypeV4Rt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
-                               
+
                             }
                         }
 
