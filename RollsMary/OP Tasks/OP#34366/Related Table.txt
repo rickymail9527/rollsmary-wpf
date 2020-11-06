@@ -1,0 +1,9 @@
+INSERT  INTO dbo.mSysTable( wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+VALUES(   'BENEFITTOLIST_URL',  N'²é”µÒ×¶YÓöÇå†Î',  N'http://103.233.191.21','SYS',  0,    0,  '')
+
+
+INSERT INTO dbo.mFunction VALUES
+( 'BENEFITTOLIST', 'AGENTCRMBAR', 'RollsMary.Agent.View.AgentSummaryView', 'VIEW', 'A', 'RollsMary.Agent.dll', 15, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' )
+
+INSERT INTO dbo.mRoleFunction VALUES
+( 1000000001, 10, '1000000001', 'Administrator', 'BENEFITTOLIST', 'VIEW', 'A', NULL, SYSDATETIME(), NULL, SYSDATETIME() )
