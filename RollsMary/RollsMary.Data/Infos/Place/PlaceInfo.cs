@@ -1,4 +1,13 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Web;
+using System.Xml;
+using System.Xml.Linq;
+using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data.Api.RequestModels;
 using RollsMary.Data.Api.ResponseModels;
@@ -13,15 +22,6 @@ using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using SMSEngine;
 using SMSEngine.Models;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Web;
-using System.Xml;
-using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.Place {
 
@@ -29,6 +29,7 @@ namespace RollsMary.Data.Infos.Place {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPconnectionString_rpt = RollsMary.Data.Properties.Settings.Default.SUNERPRptConnectionString;
+        private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
         //     private string connectionString_sunerp = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
 
@@ -776,6 +777,7 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+
         public List<GetTable_ByRowIdResult> GetTable_ByRowId(RequestModels.GetByRowIdRt pRt, ref string pMsg) {
             List<GetTable_ByRowIdResult> _rtn = new List<GetTable_ByRowIdResult>();
             try {
@@ -792,24 +794,26 @@ namespace RollsMary.Data.Infos.Place {
             return _rtn;
         }
 
-        public string SetTable(SetTableRt pRt, ref int? pErrCode, ref string pMsg) {
+
+        public SetTableResult SetTable(SetTableRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
+                SetTableResult _rtnList = new SetTableResult();
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement _pXML = null;
                     string _pXMLStr = Transform.ToXML<GetTable_ByRowIdResult>(pRt.pData).InnerXml;
                     _pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetTable(_pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _rtnList = _dc.SetTable(_pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).FirstOrDefault();
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                         pMsg = "OK";
                     }
+                    return _rtnList;
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetTable", _ex);
                 throw new Exception(_ex.Message);
             }
-            return pMsg;
         }
 
 
@@ -3216,6 +3220,62 @@ namespace RollsMary.Data.Infos.Place {
         }
 
         #region "SUNERP"
+
+        public List<DataContext.SUNERP.PlaceContext.SetFinanceAppsCageInfoResult> SetFinanceAppsCageInfo(SetFinanceAppsCageInfoRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<DataContext.SUNERP.PlaceContext.SetFinanceAppsCageInfoResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                        TestMode = "0",
+                        NonceToken = ""
+                    };
+                    string _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                    string _pJson = JsonConvert.SerializeObject(pRt.pLst);
+                    _rtnList = _dc.SetFinanceAppsCageInfo(_pBaseJson, _pJson, 10, 'Y', ref pErrCode, ref pMsg).ToList();
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+        public List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCageInfoResult> GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCageInfoResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPconnectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetFinanceAppsCageInfo(0, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCageName, "A", pRt.pLang).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCage_ByRowIdResult> GetFinanceAppsCage_ByRowId(RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCage_ByRowIdResult> _rtn = new List<DataContext.SUNERP.PlaceContext.GetFinanceAppsCage_ByRowIdResult>();
+            try {
+                using (DataContext.SUNERP.PlaceContext.PlaceDataContext _dc = new DataContext.SUNERP.PlaceContext.PlaceDataContext(SUNERPconnectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetFinanceAppsCage_ByRowId(pRt.RowID).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetFinanceAppsCage_ByRowId", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
         public DataContext.SUNERP.PlaceContext.GetPitGamingInfoTotalAmtResult GetPitGamingInfoTotalAmt(GetPitGamingInfoTotalAmtRt pRt, ref string pMsg) {
             DataContext.SUNERP.PlaceContext.GetPitGamingInfoTotalAmtResult _rtn = null;
             try {

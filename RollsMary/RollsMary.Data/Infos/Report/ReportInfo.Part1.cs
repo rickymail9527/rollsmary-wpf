@@ -1,6 +1,5 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
-using RollsMary.Data.DataContext.Report_SUNERPDataContext;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
@@ -1431,10 +1430,10 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<GetRptPitFollowerResult> GetRptPitFollower(int pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate) {
+        public List<DataContext.SUNERP.ReportContext.GetRptPitFollowerResult> GetRptPitFollower(int pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate) {
             try {
-                List<GetRptPitFollowerResult> _return = null;
-                using (Report_SUNERPDataContext _spDbSUNERPCtx = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
+                List<DataContext.SUNERP.ReportContext.GetRptPitFollowerResult> _return = null;
+                using (DataContext.SUNERP.ReportContext.ReportDataContext _spDbSUNERPCtx = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _return = _spDbSUNERPCtx.GetRptPitFollower(pCompNo, pCageCodeIn, pFromDate, pToDate).ToList();
 
                 }
@@ -1443,10 +1442,10 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-        public List<GetRptPitContactResult> GetRptPitContact(int pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate) {
+        public List<DataContext.SUNERP.ReportContext.GetRptPitContactResult> GetRptPitContact(int pCompNo, string pCageCodeIn, DateTime? pFromDate, DateTime? pToDate) {
             try {
-                List<GetRptPitContactResult> _return = null;
-                using (Report_SUNERPDataContext _spDbSUNERPCtx = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
+                List<DataContext.SUNERP.ReportContext.GetRptPitContactResult> _return = null;
+                using (DataContext.SUNERP.ReportContext.ReportDataContext _spDbSUNERPCtx = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _return = _spDbSUNERPCtx.GetRptPitContact(pCompNo, pCageCodeIn, pFromDate, pToDate).ToList();
                 }
                 return _return;
@@ -1455,32 +1454,27 @@ namespace RollsMary.Data.Infos {
             }
         }
         //GetRptCusWinLossResult
-        public List<GetRptCustWinLossResult> GetWinLoss(string pLocation, string pLocationGrp, int pCompNo, string pCageCodeIn, string pAgentCode, DateTime? pFDate, DateTime? pTDate, decimal? pAmt, string pLineGrp, string pIncludeOthLineGrp, string pIncludeInactiveAccount = "Y")
-        {
-            try
-            {
-                List<GetRptCustWinLossResult> _return = null;
-                using (Report_SUNERPDataContext _spDbSUNERPCtx = new Report_SUNERPDataContext(SUNERPconnectionString_rpt))
-                {
+        public List<DataContext.SUNERP.ReportContext.GetRptCustWinLossResult> GetWinLoss(string pLocation, string pLocationGrp, int pCompNo, string pCageCodeIn, string pAgentCode, DateTime? pFDate, DateTime? pTDate, decimal? pAmt, string pLineGrp, string pIncludeOthLineGrp, string pIncludeInactiveAccount = "Y") {
+            try {
+                List<DataContext.SUNERP.ReportContext.GetRptCustWinLossResult> _return = null;
+                using (DataContext.SUNERP.ReportContext.ReportDataContext _spDbSUNERPCtx = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _return = _spDbSUNERPCtx.GetRptCustWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp, pIncludeInactiveAccount).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
         //
-        public List<GetRptPitTranRequestApiResult> GetRptPitTranRequestApi(DateTime? pFromDate, DateTime? pToDate, string pTranType, int pCompNo, string pCageCodeIn, string pAgentCodeIn) {
+        public List<DataContext.SUNERP.ReportContext.GetRptPitTranRequestApiResult> GetRptPitTranRequestApi(DateTime? pFromDate, DateTime? pToDate, string pTranType, int pCompNo, string pCageCodeIn, string pAgentCodeIn) {
             try {
-                List<GetRptPitTranRequestApiResult> _return = null;
-                using (Report_SUNERPDataContext _spDbSUNERPCtx = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
+                List<DataContext.SUNERP.ReportContext.GetRptPitTranRequestApiResult> _return = null;
+                using (DataContext.SUNERP.ReportContext.ReportDataContext _spDbSUNERPCtx = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _return = _spDbSUNERPCtx.GetRptPitTranRequestApi(pFromDate, pToDate, pTranType, pCompNo, pCageCodeIn, pAgentCodeIn).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
-            throw new Exception(_ex.Message);
+                throw new Exception(_ex.Message);
             }
         }
 

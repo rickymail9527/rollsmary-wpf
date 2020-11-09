@@ -953,7 +953,11 @@
     <Compile Include="ResponseModels\Master\GetEditableLookUpItemRp.cs" />
     <Compile Include="ResponseModels\Master\SetSunpplActionCodeFailLogRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranTripLstRp.cs" />
+    <Compile Include="ResponseModels\Place\GetFinanceAppsCageInfoRp.cs" />
+    <Compile Include="ResponseModels\Place\GetFinanceAppsCage_ByRowIdRp.cs" />
     <Compile Include="ResponseModels\Place\GetMDContactNotesByRefRIDRp.cs" />
+    <Compile Include="ResponseModels\Place\SetFinanceAppsCageInfoRp.cs" />
+    <Compile Include="ResponseModels\Place\SetTableRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPitTranCustList_PokerRp.cs" />
     <Compile Include="ResponseModels\Poker\GetPokerAgentRollManagementLstRp.cs" />
     <Compile Include="ResponseModels\Poker\GetAgentByCodeRp.cs" />
@@ -1796,6 +1800,7 @@
     <Compile Include="ResponseModels\SMS\BaseSMSRp.cs" />
     <Compile Include="ResponseModels\SMS\GetDataTableRp.cs" />
     <Compile Include="ResponseModels\SMS\GetListStringRp.cs" />
+    <Compile Include="ResponseModels\SMS\SendBaseSunERPSMSResultRp.cs" />
     <Compile Include="ResponseModels\SMS\SetTransferSMSRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentIsCreateQualifiedRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentOverdueMarkerSummaryByAgentCodeInRp.cs" />

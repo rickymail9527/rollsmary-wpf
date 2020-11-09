@@ -911,6 +911,13 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 個人表現獎報表
+                case "PERSONALPERFORMRPT":
+                    _rpt = new RptPersonalPerformance(__valCollect);
+                    break;
+                #endregion
+
+
                 #region EMI
                 case "EMIDEPOSITWITHDRAWRPT":
                     _rpt = new ExRptEMIDepositWithdraw(__valCollect);

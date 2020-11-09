@@ -1,7 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using RollsMary.Share.Global;
+﻿using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -93,7 +94,11 @@ namespace RollsMary.Share.Models.SMS {
             }
         }
 
-        public string wCurrCode { get; set; }
+        public string wCurrCodeDisplay { get; private set; }
+
+        public string _wCurrCode { get; set; }
+        public string wCurrCode { get { return _wCurrCode; } set { _wCurrCode = value; wCurrCodeDisplay = _wCurrCode?.ToSMSLvl3Tag(); } }
+
 
         public System.Nullable<decimal> wMthInterestAmt { get; set; }
 
@@ -161,24 +166,24 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wBPlayAgentPortionStr { get; set; }
 
-        private string __wAgentName = "";
+        private string __wAgentName = string.Empty;
 
         public string wAgentName {
             get {
-                return ((wWrittenLang == "HKG" || wAgentEName == "") ? wAgentCName : wAgentEName);
+                return ((wWrittenLang == "HKG" || wAgentEName == string.Empty) ? wAgentCName : wAgentEName);
             }
             set { __wAgentName = value; }
         }
 
-        private string _wTranTypeStr = "";
+        private string _wTranTypeStr = string.Empty;
 
         public string wTranTypeStr { get; set; }
 
-        private string _wAmountStr = "";
+        private string _wAmountStr = string.Empty;
 
         public string wAmountStr {
             get {
-                string _rtn = "";
+                string _rtn = string.Empty;
                 _rtn = Func.FormatAmtWithBillionString(Func.GetValueByBase(wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                 return _rtn;
             }
@@ -187,14 +192,14 @@ namespace RollsMary.Share.Models.SMS {
             }
         }
 
-        private string _wCurrCodeStr = "";
+        private string _wCurrCodeStr = string.Empty;
         public string wCurrCodeStr { get; set; }
 
-        private string _wBalanceStr = "";
+        private string _wBalanceStr = string.Empty;
 
         public string wBalanceStr {
             get {
-                string _rtn = "";
+                string _rtn = string.Empty;
                 _rtn = Func.FormatAmtWithBillionString(Func.GetValueByBase(wGrpTotAmt), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                 return _rtn;
             }
@@ -203,11 +208,11 @@ namespace RollsMary.Share.Models.SMS {
             }
         }
 
-        private string _wGrpAmtStr = "";
+        private string _wGrpAmtStr = string.Empty;
 
         public string wGrpAmtStr {
             get {
-                string _rtn = "";
+                string _rtn = string.Empty;
                 switch (wType) {
                     case 'M':
                         _rtn = wMthInterestAmtStr;
@@ -283,7 +288,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wtagGrpTtlDtl {
             get {
-                string _rtn = "";
+                string _rtn = string.Empty;
                 List<Share.Models.MultiCurrAmtModel> _multiStoreAmountLst = new List<Share.Models.MultiCurrAmtModel>();
 
                 string[] _multiCurrAmt = wGrpAmtStr.Split("||".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
@@ -296,11 +301,9 @@ namespace RollsMary.Share.Models.SMS {
                         _multiStoreAmountLst.Add(_multiStoretotalAmount);
                     }
                 }
-                if (_multiStoreAmountLst.Count > 0) {
-                    string _msgStoretttl = "";
+                if (_multiStoreAmountLst.Any()) {
                     foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
-                        //_rtn = "<wtxt" + _multiStoretotalAmt.wCurrCode + ">" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
-                        _rtn += (string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + _multiStoretotalAmt.wCurrCode + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                        _rtn += (string.IsNullOrEmpty(_rtn) ? string.Empty : "\r\n") + _multiStoretotalAmt.wCurrCodeDisplay + "：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                     }
                 }
 
@@ -313,7 +316,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wGrpTtlAmtHKDStr {
             get {
-                string _rtn = "";
+                string _rtn = string.Empty;
                 _rtn = Func.FormatAmtWithBillionString(Func.GetValueByBase(wGrpAmtHKD), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                 return _rtn;
             }

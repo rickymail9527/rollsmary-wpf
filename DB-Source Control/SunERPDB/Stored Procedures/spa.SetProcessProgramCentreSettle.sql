@@ -88,6 +88,8 @@ BEGIN
 	    NetRewardsAmtHKD,
 	    UpdBy,
 	    UpdDT,
+		ReferrerCommAmt,
+		ReferrerCommAmtHKD,
 		'I' AS RecordState
 	INTO #tmpProgramCentreSettle
 	FROM dbo.ProgramCentreSettle
@@ -114,6 +116,9 @@ BEGIN
 	    FxRate,
 	    UpdBy,
 	    UpdDT,
+		ReferrerCommRate,
+		ReferrerCommAmt,
+		ReferrerCommAmtHKD,
 		'I' AS RecordState
 	INTO #tmpProgramCentreSettleDtl
 	FROM dbo.ProgramCentreSettleDtl
@@ -166,14 +171,22 @@ BEGIN
 		SELECT @sTotalRolling = SUM(tr.RollingAmt)
 		FROM #tmpRolling AS tr
 
+		DECLARE @sReferrerCommRate NUMERIC(12,6)
+		SELECT @sReferrerCommRate = rcsd.CommRate FROM dbo.ProgramCentre AS pc
+		INNER JOIN dbo.Referrer AS r ON r.RowID = pc.ReferrerRID
+		LEFT JOIN dbo.ReferrerCommSetDtl AS rcsd ON pc.ProgramGroupRID = rcsd.ProgramGroupRID AND DATEDIFF(DAY,r.StartDate,pc.StartDate) >= rcsd.RangeStart AND DATEDIFF(DAY,r.StartDate,pc.StartDate) < rcsd.RangeEnd
+		WHERE pc.RowID = @pProgramCentreRID
+
 		INSERT INTO #tmpProgramCentreSettleDtl 
 		(
 		    RowID, CrtTimestamp, ProgramCentreSettleRID, ProgramDtlRID, RecStatus, UUID, CurrCode, CompNo, CageCodeIn, LocationGrp, RollingAmt,
-			CommRate, RewardsRate, CommAmt, CommAmtHKD, RewardsAmt, RewardsAmtHKD, FxRate, UpdBy, UpdDT, RecordState 
+			CommRate, RewardsRate, CommAmt, CommAmtHKD, RewardsAmt, RewardsAmtHKD, FxRate, UpdBy, UpdDT, RecordState, ReferrerCommRate,ReferrerCommAmt,ReferrerCommAmtHKD
 		)
 		SELECT 0, @sNow, 0, pd.RowID, 'A',@sUUID, p.CurrCode,tr.CompNo, tr.CageCodeIn, tr.LocationGrp, SUM(tr.RollingAmt), 
 			ISNULL(pcomm.CommRate,0), ISNULL(pcomm.RewardsRate,0), SUM(ISNULL(tr.RollingAmt,0) * ISNULL(pcomm.CommRate,0)/100 * ISNULL(cr.wFxRate,1)), SUM(ISNULL(tr.RollingAmt,0) * ISNULL(pcomm.CommRate,0)/100 * ISNULL(cr.wFxRate,1) * ISNULL(cr2.wFxRate,1)), 
 			SUM(ISNULL(tr.RollingAmt,0) * ISNULL(pcomm.RewardsRate,0)/100 * ISNULL(cr.wFxRate,1)), SUM(ISNULL(tr.RollingAmt,0) * ISNULL(pcomm.RewardsRate,0)/100 * ISNULL(cr.wFxRate,1) * ISNULL(cr2.wFxRate,1)), ISNULL(cr2.wFxRate,1), @pUpdBy, @sNow, 'I'
+			,@sReferrerCommRate, SUM(ISNULL(tr.RollingAmt,0) * ISNULL(@sReferrerCommRate,0)/100 * ISNULL(cr.wFxRate,1)), 
+			SUM(ISNULL(tr.RollingAmt,0) * ISNULL(@sReferrerCommRate,0)/100 * ISNULL(cr.wFxRate,1)  * ISNULL(cr2.wFxRate,1))
 		FROM dbo.ProgramCentre AS pc
 		INNER JOIN #tmpRolling AS tr ON pc.RowID = tr.ProgramCentreRID
 		INNER JOIN dbo.Program AS p ON pc.ProgramRID = p.RowID
@@ -218,11 +231,11 @@ BEGIN
 		    RowID, CrtTimestamp, ProgramCentreRID, RecStatus, UUID, CurrCode, LocationGrp, RollingAmt, 
 			CommAmt, CommAmtHKD, RewardsAmt, RewardsAmtHKD, ExpFreeAmt, ExpFreeAmtHKD, ExpAmt, ExpAmtHKD,
 		    FxRate, NetCommAmt, NetCommAmtHKD, NetRewardsAmt, NetRewardsAmtHKD,
-		    UpdBy, UpdDT, RecordState
+		    UpdBy, UpdDT, ReferrerCommAmt, ReferrerCommAmtHKD, RecordState
 		)
 		SELECT 0, @sNow, @pProgramCentreRID, 'A', @sUUID, tpcsd.CurrCode,  'mac01'/*tpcsd.LocationGrp*/, SUM(RollingAmt), 
 			SUM(tpcsd.CommAmt), SUM(tpcsd.CommAmtHKD), SUM(tpcsd.RewardsAmt), SUM(tpcsd.RewardsAmtHKD), 0, 0, ISNULL(@sOrgExpAmt,0), ISNULL(@sOrgExpAmtHKD,0),
-			0, 0, 0, 0, 0, @pUpdBy, @sNow, 'I'
+			0, 0, 0, 0, 0, @pUpdBy, @sNow, SUM(tpcsd.ReferrerCommAmt), SUM(tpcsd.ReferrerCommAmtHKD), 'I'
 		FROM #tmpProgramCentreSettleDtl AS tpcsd
 		INNER JOIN dbo.ProgramDtl AS pd ON pd.RowID = tpcsd.ProgramDtlRID AND pd.RecStatus = 'A'
 		INNER JOIN dbo.Program AS p ON p.RowID = pd.ProgramRID
@@ -254,6 +267,9 @@ BEGIN
 		SET @sOrgExpCommAmt = CASE WHEN (@sOrgExpAmt) - (@sOrgExpFreeAmt + @sOrgRewardsAmt) > 0 THEN (@sOrgExpAmt) - (@sOrgExpFreeAmt + @sOrgRewardsAmt) ELSE 0 END
 		SET @sTmpExpAmt = @sOrgExpAmt
 		SET @sTmpExpCommAmt = @sOrgExpCommAmt
+
+		------------------------------------------------
+
 	
 	END
 
@@ -342,6 +358,8 @@ BEGIN
 		    NetRewardsAmtHKD,
 		    UpdBy,
 		    UpdDT,
+			ReferrerCommAmt,
+			ReferrerCommAmtHKD,
 			RecordState
 		)
 		SELECT RowID,
@@ -367,6 +385,8 @@ BEGIN
 			NetRewardsAmtHKD,
 			@pUpdBy,
 			@sNow,
+			pcs.ReferrerCommAmt,
+			pcs.ReferrerCommAmtHKD,
 			'U' AS RecordState
 		FROM dbo.ProgramCentreSettle AS pcs 
 		WHERE pcs.ProgramCentreRID = @pProgramCentreRID AND pcs.RecStatus = 'A'
@@ -393,6 +413,9 @@ BEGIN
 		    FxRate,
 		    UpdBy,
 		    UpdDT,
+			ReferrerCommRate,
+			ReferrerCommAmt,
+			ReferrerCommAmtHKD,
 			RecordState
 		)SELECT 
 			pcsd.RowID,
@@ -415,6 +438,9 @@ BEGIN
 			pcsd.FxRate,
 			@pUpdBy,
 			@sNow,
+			pcsd.ReferrerCommRate,
+			pcsd.ReferrerCommAmt,
+			pcsd.ReferrerCommAmtHKD,
 			'U' AS RecordState
 		FROM ProgramCentreSettleDtl pcsd
 		INNER JOIN dbo.ProgramCentreSettle AS pcs ON pcsd.ProgramCentreSettleRID = pcs.RowID
@@ -493,6 +519,8 @@ BEGIN
 				NetRewardsAmtHKD,
 				UpdBy,
 				UpdDT,
+				ReferrerCommAmt,
+				ReferrerCommAmtHKD,
 				RecordState
 			FROM #tmpProgramCentreSettle
 			FOR JSON PATH
@@ -527,6 +555,9 @@ BEGIN
 				FxRate,
 				UpdBy,
 				UpdDT,
+				ReferrerCommRate,
+				ReferrerCommAmt,
+				ReferrerCommAmtHKD,
 				RecordState
 			FROM #tmpProgramCentreSettleDtl
 			FOR JSON PATH

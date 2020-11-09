@@ -48,7 +48,11 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wRole { get; set; }
 
-        public string wCurrCode { get; set; }
+        public string wCurrCodeDisplay { get; private set; }
+
+        public string _wCurrCode { get; set; }
+        public string wCurrCode { get { return _wCurrCode; } set { _wCurrCode = value; wCurrCodeDisplay = _wCurrCode?.ToSMSLvl3Tag(); } }
+
 
         public Nullable<decimal> wAmount { get; set; }
 
@@ -71,16 +75,16 @@ namespace RollsMary.Share.Models.SMS {
                 string _rtn = string.Empty;
                 switch (wRole) {
                     case "OWNER":
-                        _rtn = Share.Resources.Lang.global_AuthIdentityOWNER + " " + wAgentCName;
+                        _rtn = "<wtxtAuthIdentity_OWNER> " + wAgentCName;
                         break;
                     case "CUSTOMER":
-                        _rtn = Share.Resources.Lang.AuthIdentityCLIENT + " " + wCustCName;
+                        _rtn = "<wtxtAuthIdentity_CLIENT> " + wCustCName;
                         break;
                     case "AUTH":
-                        _rtn = Share.Resources.Lang.AuthIdentityAUTH + " " + wAgentCodeIn_Auth_Display;
+                        _rtn = "<wtxtAuthIdentity_AUTH> " + wAgentCodeIn_Auth_Display;
                         break;
                     case "TELEBET":
-                        _rtn = Share.Resources.Lang.wTelbCustomerID + " " + wTelbCustomerID;
+                        _rtn = "<wtxtAuthIdentity_TELB> " + wTelbCustomerID;
                         break;
                 }
                 return _rtn;

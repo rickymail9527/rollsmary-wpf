@@ -1245,6 +1245,9 @@
                                                                                                                 <DataTrigger Binding="{Binding IsEnableFollowUpTogether}" Value="N">
                                                                                                                     <Setter Property="IsEnabled" Value="False" />
                                                                                                                 </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding IsTransferCentre}" Value="Y">
+                                                                                                                    <Setter Property="IsEnabled" Value="False" />
+                                                                                                                </DataTrigger>
                                                                                                             </Style.Triggers>
                                                                                                         </Style>
                                                                                                     </Button.Style>
@@ -1274,9 +1277,19 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtReject}"
-                                                                                                Style="{StaticResource ButtonStyle_Global}"
+                                                                                                Content="{x:Static lang:Lang.txtReject}"                                                                                             
                                                                                                 Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                        <!--<Setter Property="Visibility" Value="Visible" />-->
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsTransferCentre}" Value="Y">
+                                                                                                                <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
+
                                                                                                 <!--<Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />

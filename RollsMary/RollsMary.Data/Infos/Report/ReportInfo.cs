@@ -2783,6 +2783,19 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<GetPersonalPerformanceResult> GetPersonalPerformance(string pAgentCodeIn) {
+            try {
+                List<GetPersonalPerformanceResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetPersonalPerformance(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 
 }

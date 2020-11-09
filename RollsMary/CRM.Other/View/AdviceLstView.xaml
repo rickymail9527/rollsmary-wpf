@@ -110,6 +110,8 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wLatestFollowUpDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wLatestFollowUpDt}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wLatestFollowUpByCName}" Header="{x:Static lang:Lang.wLatestFollowUpBy}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wCollectDateTime}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wClosedDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtDealDt}" />
+
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>
