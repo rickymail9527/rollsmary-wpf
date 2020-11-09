@@ -3703,7 +3703,7 @@
       <Column Name="wEndTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTableCodeIn" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wTableCodeIn" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wRealStartTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
@@ -3782,8 +3782,6 @@
       <Column Name="wLastRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wLastStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wLastPotentialSMS" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAdmissionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wZoneCD" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
