@@ -26,7 +26,7 @@ namespace RollsMary.Wcf.Inspectors {
         }
 
         private int __threadID = 0;
-        private const int MAX_LENGTH = Int32.MaxValue;
+        private const int MAX_LENGTH = 2000;
 
         public void AfterCall(string operationName, object[] outputs, object returnValue, object correlationState) {
             LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");

@@ -463,8 +463,5 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pBlackListType { get; set; }
         public DateTime? pProhibitBeginDate { get; set; }
         public DateTime? pProhibitEndDate { get; set; }
-        public string pIncludeInactiveAgent { get; set; }
-        public string pOnlyGreaterThanMaxComm { get; set; }
-        public string pFunctionCd { get; set; }
     }
 }

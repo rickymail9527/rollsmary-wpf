@@ -34693,4 +34693,10 @@
 	<data name="txtDealDt" xml:space="preserve">
     <value>已處理跟進時間</value>
   </data>
+  <data name="wSourceOfFund_Roli" xml:space="preserve">
+    <value>主要資金來源</value>
+  </data>
+  <data name="typeSUNPPL_PITCOUNT_Core" xml:space="preserve">
+    <value>實時在場數</value>
+  </data>
 </root>

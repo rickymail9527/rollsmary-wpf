@@ -250,6 +250,24 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private ObservableCollection<mLookupModel> _professionList;
+
+        public ObservableCollection<mLookupModel> ProfessionList {
+            get { return _professionList; }
+            set {
+                Set(() => ProfessionList, ref _professionList, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> _sourceOfFundList;
+
+        public ObservableCollection<mLookupModel> SourceOfFundList {
+            get { return _sourceOfFundList; }
+            set {
+                Set(() => SourceOfFundList, ref _sourceOfFundList, value);
+            }
+        }
+
         private List<Option> __agentAccountTypeLst;
         public List<Option> AgentAccountTypeLst {
             //OP#12731 - 代理,玩家及股東級別
@@ -551,6 +569,12 @@ namespace RollsMary.Agent.ViewModel {
             ContactMethodList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ACCT_COMMU" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
             ContactMethodList.Insert(0, new mLookupModel() { wType = "ACCT_COMMU", wSeqNo = -1, wCode = "", wTitle = "" });
 
+            ProfessionList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ROLI_PROFESSION" && x.wLang == "CHN_T").OrderBy(q => q.wSeqNo));
+            ProfessionList.Insert(0, new mLookupModel() { wType = "ROLI_PROFESSION", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            SourceOfFundList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ROLI_SOURCE_OF_FUND" && x.wLang == "CHN_T").OrderBy(q => q.wSeqNo));
+            SourceOfFundList.Insert(0, new mLookupModel() { wType = "ROLI_SOURCE_OF_FUND", wSeqNo = -1, wCode = "", wTitle = "" });
+
             // IsNewFormatAgentCodeLineGrpVList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "CHK_AGENTCODE" && x.wCode == "V"));
 
             List<string> _areasList = (AgentDtlResult.wOverseasArea ?? "").Split(',').ToList();
@@ -647,6 +671,16 @@ namespace RollsMary.Agent.ViewModel {
 
             if (!Check_AgentNickname(AgentDtlResult.wNickName)) {
                 ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
+
+            if (AgentExtByAgentCodeIn.wProfessionCode == "OTHERS" && string.IsNullOrEmpty(AgentExtByAgentCodeIn.wProfessionRemark)) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissData + ": " + Lang.wOccupation + Lang.global_txtRemark);
+                return false;
+            }
+
+            if (AgentExtByAgentCodeIn.wSourceOfFundCode == "OTHERS" && string.IsNullOrEmpty(AgentExtByAgentCodeIn.wSourceOfFundRemark)) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissData + ": " + Lang.wSourceOfFund_Roli + Lang.global_txtRemark);
                 return false;
             }
 
