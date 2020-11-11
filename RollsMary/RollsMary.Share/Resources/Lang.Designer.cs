@@ -84635,6 +84635,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 實時在場數.
+        /// </summary>
+        public static string typeSUNPPL_PITCOUNT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_PITCOUNT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 喜好.
         /// </summary>
         public static string typeSUNPPL_PREFERENCE_Core {
