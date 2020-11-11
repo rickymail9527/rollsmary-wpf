@@ -4574,7 +4574,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("getCaptcha", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("GetCaptcha", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -5142,7 +5142,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                         //                   "p7Xgc237A9wOtM7/JGZpxBWDJE/gNHxXak09tWesYI4g7In5yxBXtuT65qP1FIthOKghz3p7OD7qQ5Oto=";
 
                         string _decryptedStr = Share.Helper.API_Cryptography.DecryptAppsQRCode(__privateKey_apps, pRt.pQRCodeStr);
-
 
                         QRCodeContentDataForActiveAgentModel qrCodeInfo = null;
                         if (!string.IsNullOrEmpty(_decryptedStr)) {

@@ -1051,7 +1051,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //13.1 Set Live Pit Request  戶口交易-設置戶口交易服務
         [ActionName("setLivePitRequest")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult SetLivePitRequest([FromBody] SetLivePitRequestRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.SetLivePitRequest(pRt);
@@ -1063,7 +1062,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //13.2 Cancel Live Pit Request  戶口交易-取消戶口交易服務
         [ActionName("cancelLivePitRequest")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult CancelLivePitRequest([FromBody] CancelLivePitRequestRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.CancelLivePitRequest(pRt);
@@ -1075,7 +1073,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //13.3 Get Live Pit Request List  戶口交易-獲取戶口交易服務列表
         [ActionName("getLivePitRequestList")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetLivePitRequestList([FromBody] GetLivePitRequestListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetLivePitRequestList(pRt);
@@ -1087,7 +1084,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //13.4 Get Live Pit Request Detail  戶口交易-獲取戶口交易服務詳情
         [ActionName("getLivePitRequestDtl")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetLivePitRequestDtl([FromBody] GetLivePitRequestDtlRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetLivePitRequestDtl(pRt);
@@ -1099,7 +1095,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //13.5 Get Appointment Pit Request Service List 戶口交易-獲取戶口預約服務列表
         [ActionName("getAppointmentPitRequestList")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetAppointmentPitRequestList([FromBody] GetAppointmentPitRequestListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetAppointmentPitRequestList(pRt);
@@ -1111,7 +1106,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //13.6 Get Appointment Pit Request Detail 戶口交易-獲取戶口預約服務詳情
         [ActionName("getAppointmentPitRequestDtl")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetAppointmentPitRequestDtl([FromBody] GetAppointmentPitRequestDtlRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetAppointmentPitRequestDtl(pRt);
@@ -1123,7 +1117,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //13.7 Set Cancel Appointment Pit Request  戶口交易-取消戶口預約服務
         [ActionName("setCancelAppointmentPitRequest")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult SetCancelAppointmentPitRequest([FromBody] SetCancelAppointmentPitRequestRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.SetCancelAppointmentPitRequest(pRt);
@@ -1135,7 +1128,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //13.8 Get Active Appointment Pit Request Service List 戶口交易-獲取生效中戶口預約服務列表
         [ActionName("getActiveAppointmentPitRequestList")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetActiveAppointmentPitRequestList([FromBody] GetActiveAppointmentPitRequestListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetActiveAppointmentPitRequestList(pRt);
@@ -1147,7 +1139,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
         [ActionName("getTableTranList")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetTableTranList([FromBody] GetTableTranListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetTableTranList(pRt);
@@ -1159,7 +1150,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //14.2 Get Table Summary 實時包房-獲取貴賓廳列表
         [ActionName("getTableSummary")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetTableSummary([FromBody] GetTableSummaryRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetTableSummary(pRt);
@@ -1239,7 +1229,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
 
         #region 15.7 [BO] 停用/啟用戶口電話號碼
         ///15.7 Set Agent Tel SysStatus [BO] 停用/啟用戶口電話號碼
-       [ActionName("setAgentTelSysStatus")]
+        [ActionName("setAgentTelSysStatus")]
         [HttpPost]
         public IHttpActionResult SetAgentTelSysStatus([FromBody] SetAgentTelSysStatusRt pRt)
         {
