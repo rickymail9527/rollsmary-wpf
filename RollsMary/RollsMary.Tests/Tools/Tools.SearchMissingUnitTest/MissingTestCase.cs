@@ -121,8 +121,8 @@ using WebApi_OpApiInfoTests = RollsMary.WebAPI.OPAPI.Info.Tests;
 //using WebApi_OpDbInfoTests = RollsMary.WebAPI.OPDB.Info.Tests;
 using WebApi_PokerInfo = RollsMary.WebAPI.POKER.Info;
 using WebApi_PokerInfoTests = RollsMary.WebAPI.POKER.Info.Tests;
-using WebApi_RoliPadInfo = RollsMary.WebAPI.RoliPad.Controllers;
-using WebApi_RoliPadInfoTests = RollsMary.WebAPI.RoliPad.Info.Tests;
+//using WebApi_RoliPadInfo = RollsMary.WebAPI.RoliPad.Controllers;
+//using WebApi_RoliPadInfoTests = RollsMary.WebAPI.RoliPad.Info.Tests;
 using WebApi_RouteInfo = Rollsmary.WebAPI.Route.Controllers;
 using WebApi_RouteInfoTests = RollsMary.WebAPI.Route.Info.Tests;
 using WebApi_ScInfo = RollsMary.WebAPI.SC.Controllers;
@@ -578,12 +578,14 @@ namespace MissingUnitTestCases {
             cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_PokerInfoTests.POKERv1Tests) });
             lstClasses.Add(cls_Test);
 
+            /* no use
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_Test.Project = "RollsMary";
             cls_Test.ClassName = "WebAPI_RoliPad";
             cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_RoliPadInfo.V1.ApiIPADController) });
             cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_RoliPadInfoTests.RoliPadv1Tests) });
             lstClasses.Add(cls_Test);
+            */
 
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_Test.Project = "RollsMary";

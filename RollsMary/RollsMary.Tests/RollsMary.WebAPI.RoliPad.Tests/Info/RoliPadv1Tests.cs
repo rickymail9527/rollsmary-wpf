@@ -3,9 +3,9 @@ using NUnit.Framework;
 using RollsMary.Share.Helper;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
-using RollsMary.WebAPI.RoliPad.Controllers.V1;
-using RollsMary.WebAPI.RoliPad.Models.RequestModels;
-using RollsMary.WebAPI.RoliPad.Models.ResponseModels;
+//using RollsMary.WebAPI.RoliPad.Controllers.V1;
+//using RollsMary.WebAPI.RoliPad.Models.RequestModels;
+//using RollsMary.WebAPI.RoliPad.Models.ResponseModels;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -15,6 +15,7 @@ using System.Web.Http.Results;
 namespace RollsMary.WebAPI.RoliPad.Info.Tests {
     [TestFixture()]
     public class RoliPadv1Tests {
+        /* Remove RoliPad (No Use, Dev Request)
         private List<TestCaseModel> __testCaseList = null;
         private ApiIPADController __info = null;
         private List<TestResultDtlModel> __testresultlist = null;
@@ -896,5 +897,6 @@ namespace RollsMary.WebAPI.RoliPad.Info.Tests {
                 System.Configuration.ConfigurationManager.ConnectionStrings["UnitTest.Data.Properties.Settings.UnitTestConnectionString"].ConnectionString, __testProcessID);
 
         }
+        */
     }
 }
