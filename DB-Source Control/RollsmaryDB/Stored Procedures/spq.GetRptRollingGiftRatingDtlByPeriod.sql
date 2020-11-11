@@ -28,6 +28,7 @@ BEGIN
 	INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(2, '2020-10-12 08:00:00', '2020-10-19 07:59:59')
 	INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(3, '2020-10-19 08:00:00', '2020-10-26 07:59:59')
 	INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(4, '2020-10-26 08:00:00', '2020-11-02 07:59:59')
+	INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(5, '2020-11-14 08:00:00', '2020-12-01 07:59:59')
 	--INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(1, '2020-10-01', '2020-10-11') --UAT
 	--INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(2, '2020-10-12', '2020-10-18')
 	--INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(3, '2020-10-19', '2020-10-25')
@@ -41,7 +42,7 @@ BEGIN
 	DECLARE @sStartDateWeek1 NVARCHAR(20)= '2020-10-01',
 			@sNow DATETIME2(7) = @pDateTime;
  
-	CREATE TABLE #tmpVirtualAgentRollingdtl  (
+	CREATE TABLE #tmpVirtualAgentRollingDtl  (
 		wAgentCode_Old  NVARCHAR(20),
 		wAgentCode NVARCHAR(20),
 		wAgentCodeIn VARCHAR(14),
@@ -53,7 +54,7 @@ BEGIN
 	)
 
 	---尊皇卡+尊盈卡 虛擬戶口 Rolling
- 	INSERT INTO #tmpVirtualAgentRollingdtl
+ 	INSERT INTO #tmpVirtualAgentRollingDtl
 	(
 		wAgentCode_Old,
 		wAgentCode,
@@ -303,7 +304,7 @@ BEGIN
 
 
 	---尊悅卡 虛擬戶口 Rolling
-	INSERT INTO #tmpVirtualAgentRollingdtl
+	INSERT INTO #tmpVirtualAgentRollingDtl
 	(
 	    wAgentCode_Old,
 	    wAgentCode,
@@ -553,6 +554,7 @@ BEGIN
 	(N'JJ90115',N'456組 90115','',N'(JJ) 456組 90115','2020-11-2 1:34','2020-11-2 2:06',536,'B')
 
 
+
 	SELECT tpp.PeroidNo AS wPeroidNo, ma.wAgentCode_Display, ma.wCName, SUM(IIF(ertd.wSetType = 'KEY',ertd.wRollingHKD,0)) AS wRollingKeyHKD, SUM(ertd.wRollingHKD) AS wRollingHKD,
 		IIF(ert.wOutDateTime BETWEEN tpp.StartDate AND tpp.EndDate, ert.wWinLoss, 0) AS wWinLoss, ert.wCurrCode, ert.wInDateTime, ert.wOutDateTime, mc.wCName AS wCompCName
 	--FROM @tmpPromotionPeroid AS tpp
@@ -570,15 +572,45 @@ BEGIN
 	WHERE 
 		ert.wStatus = 'C' 
 		AND ert.wShowType IN ('','BX') 
-		AND (ert.wInDateTime BETWEEN '2020-10-01' AND '2020-11-03' OR  ert.wOutDateTime BETWEEN '2020-10-01' AND '2020-11-03')
+		AND ert.wOutDateTime BETWEEN '2020-10-01' AND '2020-11-03'
 	GROUP BY tpp.PeroidNo, ma.wAgentCode_Display, ma.wCName, ert.wCurrCode,ert.wWinLoss, tpp.StartDate, tpp.EndDate, ert.wInDateTime, ert.wOutDateTime, mc.wCName
 	UNION ALL
 	SELECT tpp.PeroidNo AS wPeroidNo, tvar.wAgentCode_Display, '' AS wCName, 0 AS wRollingKeyHKD, tvar.wRollingAPlayHKD * 10000 AS wRollingHKD,
 		0 AS wWinLoss, 'HKD' AS wCurrCode, tvar.wStartDatetime AS wInDateTime, tvar.wEndDatetime AS wOutDateTime, '' AS wCompCName
-	FROM #tmpVirtualAgentRollingdtl AS tvar
+	FROM #tmpVirtualAgentRollingDtl AS tvar
 	INNER JOIN @tmpPromotionPeroid AS tpp ON 
-	(CASE WHEN  DATEPART(HOUR, tvar.wEndDatetime) < 8 THEN DATEADD(DAY,-1, cast(tvar.wEndDatetime AS date)) ELSE cast(tvar.wEndDatetime AS date) END) BETWEEN tpp.StartDate AND tpp.EndDate
+	(CASE WHEN  DATEPART(HOUR, tvar.wEndDatetime) < 8 THEN DATEADD(DAY,-1, cast(tvar.wEndDatetime AS date)) ELSE cast(tvar.wEndDatetime AS date) END) BETWEEN tpp.StartDate AND tpp.EndDate AND tpp.PeroidNo <= 4
 	WHERE tvar.wEndDatetime < @sNow
+
+	UNION ALL
+
+	/* Period 5 */
+	SELECT tpp.PeroidNo AS wPeroidNo, ma.wAgentCode_Display, ma.wCName, SUM(IIF(ertd.wSetType = 'KEY',ertd.wRollingHKD,0)) AS wRollingKeyHKD, SUM(ertd.wRollingHKD) AS wRollingHKD,
+		IIF(ert.wOutDateTime BETWEEN tpp.StartDate AND tpp.EndDate, ert.wWinLoss, 0) AS wWinLoss, ert.wCurrCode, ert.wInDateTime, ert.wOutDateTime, mc.wCName AS wCompCName
+	FROM dbo.eRollTran AS ert
+	INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = ert.wAgentCodeIn
+	INNER JOIN dbo.mCompany AS mc ON ert.wCompNo = mc.wCompNo --AND mc.wLocation = 'macau'
+	INNER JOIN RollsMary.dbo.eRollTranDtl AS ertd ON ISNULL(ertd.wSettleInstantTranNo,'') = '' AND ertd.wAgentCodeIn = ert.wAgentCodeIn AND ert.wTranNo = ertd.wTranNo
+	--INNER JOIN @tmpPromotionPeroid AS tpp ON ertd.wDate BETWEEN tpp.StartDate AND tpp.EndDate -- #OP 41143 龍虎榜的每期時間段改用實際離場時候做判斷
+	INNER JOIN @tmpPromotionPeroid AS tpp ON ert.wOutDateTime BETWEEN tpp.StartDate AND tpp.EndDate
+	WHERE 
+		ert.wStatus = 'C' 
+		AND ISNULL(ert.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND ertd.wCurrCode <> 'PHP' AND 
+	   ert.wOutDateTime BETWEEN '2020-11-14' AND '2020-12-03'
+	GROUP BY tpp.PeroidNo, ma.wAgentCode_Display, ma.wCName, ert.wCurrCode,ert.wWinLoss, tpp.StartDate, tpp.EndDate, ert.wInDateTime, ert.wOutDateTime, mc.wCName
+	UNION ALL
+	SELECT tpp.PeroidNo AS wPeroidNo, tvar.wAgentCode_Display, '' AS wCName, 0 AS wRollingKeyHKD, tvar.wRollingAPlayHKD * 10000 AS wRollingHKD,
+		0 AS wWinLoss, 'HKD' AS wCurrCode, tvar.wStartDatetime AS wInDateTime, tvar.wEndDatetime AS wOutDateTime, '' AS wCompCName
+	FROM #tmpVirtualAgentRollingDtl AS tvar
+	INNER JOIN @tmpPromotionPeroid AS tpp ON 
+	(CASE WHEN  DATEPART(HOUR, tvar.wEndDatetime) < 8 THEN DATEADD(DAY,-1, cast(tvar.wEndDatetime AS date)) ELSE cast(tvar.wEndDatetime AS date) END) BETWEEN tpp.StartDate AND tpp.EndDate AND tpp.PeroidNo = 5
+	WHERE tvar.wEndDatetime < @sNow
+    
+
+	IF OBJECT_ID('tempdb..#tmpVirtualAgentRolling') IS NOT NULL
+		DROP TABLE #tmpVirtualAgentRolling
+	IF OBJECT_ID('tempdb..#tmpVirtualAgentRollingDtl') IS NOT NULL
+		DROP TABLE #tmpVirtualAgentRollingDtl
 
 END;
 

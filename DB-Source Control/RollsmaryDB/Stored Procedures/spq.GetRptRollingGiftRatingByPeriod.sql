@@ -10,12 +10,15 @@ CREATE PROCEDURE [spq].[GetRptRollingGiftRatingByPeriod]
 	 @pDateTime DATETIME2(7)
 )
 AS
+
 --DECLARE
 --	@pRollTranID AS BIGINT = 23000000050270, 
 -- @pSection AS INT = NULL
+
+
 BEGIN
     SET NOCOUNT ON;
-	--SET @pDateTime = '2020-10-15'
+	--SET @pDateTime = '2020-12-31'
 
 	DECLARE @tmpPromotionPeroid TABLE(
 		PeroidNo INT,
@@ -26,6 +29,7 @@ BEGIN
 	INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(2, '2020-10-12 08:00:00', '2020-10-19 07:59:59')
 	INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(3, '2020-10-19 08:00:00', '2020-10-26 07:59:59')
 	INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(4, '2020-10-26 08:00:00', '2020-11-02 07:59:59')
+	INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(5, '2020-11-14 08:00:00', '2020-12-01 07:59:59')
 	--INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(1, '2020-10-01', '2020-10-11') --UAT
 	--INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(2, '2020-10-12', '2020-10-18')
 	--INSERT INTO @tmpPromotionPeroid(PeroidNo, StartDate, EndDate)VALUES(3, '2020-10-19', '2020-10-25')
@@ -36,18 +40,33 @@ BEGIN
 	--INSERT INTO @tmpPromotionPeroid(StartDate,EndDate)VALUES('2020-07-20', '2020-07-26')
 	--INSERT INTO @tmpPromotionPeroid(StartDate,EndDate)VALUES('2020-07-27', '2020-08-03')
 
-	DECLARE @tmpRollingGiftMap TABLE(
+	DECLARE @tmpRollingGiftMap1 TABLE(
 		GiftRank INT,
 		PlayerRolling NUMERIC(18,4),
 		AgentRolling NUMERIC(18,4),
 		GiftAmount NUMERIC(18,4)
 	)
 
-	INSERT INTO @tmpRollingGiftMap(GiftRank,PlayerRolling,AgentRolling,GiftAmount)VALUES(1,8880000,18880000,5000)
-	INSERT INTO @tmpRollingGiftMap(GiftRank,PlayerRolling,AgentRolling,GiftAmount)VALUES(2,16880000,38880000,10000)
-	INSERT INTO @tmpRollingGiftMap(GiftRank,PlayerRolling,AgentRolling,GiftAmount)VALUES(3,38880000,68880000,15000)
-	INSERT INTO @tmpRollingGiftMap(GiftRank,PlayerRolling,AgentRolling,GiftAmount)VALUES(4,68880000,128880000,20000)
-	INSERT INTO @tmpRollingGiftMap(GiftRank,PlayerRolling,AgentRolling,GiftAmount)VALUES(5,108880000,228880000,50000)
+	INSERT INTO @tmpRollingGiftMap1(GiftRank,PlayerRolling,AgentRolling,GiftAmount)VALUES(1,8880000,18880000,5000)
+	INSERT INTO @tmpRollingGiftMap1(GiftRank,PlayerRolling,AgentRolling,GiftAmount)VALUES(2,16880000,38880000,10000)
+	INSERT INTO @tmpRollingGiftMap1(GiftRank,PlayerRolling,AgentRolling,GiftAmount)VALUES(3,38880000,68880000,15000)
+	INSERT INTO @tmpRollingGiftMap1(GiftRank,PlayerRolling,AgentRolling,GiftAmount)VALUES(4,68880000,128880000,20000)
+	INSERT INTO @tmpRollingGiftMap1(GiftRank,PlayerRolling,AgentRolling,GiftAmount)VALUES(5,108880000,228880000,50000)
+
+
+	DECLARE @tmpRollingGiftMap5 TABLE(
+		GiftRank INT,
+		RollingAmt NUMERIC(18,4),
+		GiftAmount NUMERIC(18,4)
+	)
+
+	INSERT INTO @tmpRollingGiftMap5(GiftRank,RollingAmt,GiftAmount)VALUES(1,40000000,10000)
+	INSERT INTO @tmpRollingGiftMap5(GiftRank,RollingAmt,GiftAmount)VALUES(2,80000000,20000)
+	INSERT INTO @tmpRollingGiftMap5(GiftRank,RollingAmt,GiftAmount)VALUES(3,150000000,60000)
+	INSERT INTO @tmpRollingGiftMap5(GiftRank,RollingAmt,GiftAmount)VALUES(4,200000000,80000)
+	INSERT INTO @tmpRollingGiftMap5(GiftRank,RollingAmt,GiftAmount)VALUES(5,250000000,140000)
+	INSERT INTO @tmpRollingGiftMap5(GiftRank,RollingAmt,GiftAmount)VALUES(6,350000000,200000)
+
 
 	DECLARE @sStartDateWeek1 NVARCHAR(20)= '2020-10-01',
 				@sNow DATETIME2(7) = @pDateTime;
@@ -63,7 +82,7 @@ BEGIN
 		wAgentGrp   VARCHAR(1)
 	)
  
-	CREATE TABLE #tmpVirtualAgentRollingdtl  (
+	CREATE TABLE #tmpVirtualAgentRollingDtl  (
 		wAgentCode_Old  NVARCHAR(20),
 		wAgentCode NVARCHAR(20),
 		wAgentCodeIn VARCHAR(14),
@@ -75,7 +94,7 @@ BEGIN
 	)
  
  	---尊皇卡+尊盈卡 虛擬戶口 Rolling
- 		INSERT INTO #tmpVirtualAgentRollingdtl
+ 		INSERT INTO #tmpVirtualAgentRollingDtl
 			(
 				wAgentCode_Old,
 				wAgentCode,
@@ -325,7 +344,7 @@ BEGIN
 
 
 	---尊悅卡 虛擬戶口 Rolling
-	INSERT INTO #tmpVirtualAgentRollingdtl
+	INSERT INTO #tmpVirtualAgentRollingDtl
 	(
 	    wAgentCode_Old,
 	    wAgentCode,
@@ -576,8 +595,7 @@ BEGIN
 	(N'JJ90115',N'456組 90115','',N'(JJ) 456組 90115','2020-11-1 13:59','2020-11-1 14:15',1191,'B'),
 	(N'JJ90115',N'456組 90115','',N'(JJ) 456組 90115','2020-11-2 1:34','2020-11-2 2:06',536,'B')
 
-
-	;WITH cteVirtualAgentRollingdtl AS (
+	;WITH cteVirtualAgentRollingDtl AS (
 		SELECT wAgentCode_Old,
 			   wAgentCode,
 			   wAgentCodeIn,
@@ -587,7 +605,7 @@ BEGIN
 			   wRollingAPlayHKD,
 			   wAgentGrp,
 			   CASE WHEN  DATEPART(HOUR, wEndDatetime) < 8 THEN DATEADD(DAY,-1, cast(wEndDatetime AS date)) ELSE cast(wEndDatetime AS date) END ShiftDate
-		FROM #tmpVirtualAgentRollingdtl
+		FROM #tmpVirtualAgentRollingDtl
 			  WHERE wEndDatetime < @sNow
 	)
 	INSERT INTO #tmpVirtualAgentRolling
@@ -609,7 +627,7 @@ BEGIN
            cte.ShiftDate,
            SUM(wRollingAPlayHKD) AS wRollingAPlayHKD,
 		   cte.wAgentGrp
-    FROM cteVirtualAgentRollingdtl  cte
+    FROM cteVirtualAgentRollingDtl  cte
 	INNER JOIN @tmpPromotionPeroid AS tpp ON cte.ShiftDate BETWEEN tpp.StartDate AND tpp.EndDate
 	GROUP BY tpp.PeroidNo,
 		     cte.wAgentCode_Old,
@@ -620,11 +638,8 @@ BEGIN
 			 cte.wAgentGrp
 	
 
-	
 
-
-
-	;WITH cteRollingHKD AS (
+	;WITH cteRollingHKD1 AS (
 		SELECT tpp.PeroidNo, ert.wAgentCodeIn, ma.wAgentCode_Display, ma.wCName, ma.wAccountType, SUM(ertd.wRollingHKD) AS wRollingHKD, 
 			IIF(LEFT(ma.wAccountType, 1) IN ('S','A'), 'A',  IIF(LEFT(ma.wAccountType, 1) IN ('G'), 'B', 'C')) wAgentGroup
 		FROM dbo.eRollTran AS ert
@@ -632,19 +647,49 @@ BEGIN
 		INNER JOIN dbo.mCompany AS mc ON ert.wCompNo = mc.wCompNo AND mc.wLocation = 'macau'
 		INNER JOIN RollsMary.dbo.eRollTranDtl AS ertd ON ISNULL(ertd.wSettleInstantTranNo,'') = '' AND ertd.wAgentCodeIn = ert.wAgentCodeIn AND ert.wTranNo = ertd.wTranNo
 		--INNER JOIN @tmpPromotionPeroid AS tpp ON ertd.wDate BETWEEN tpp.StartDate AND tpp.EndDate -- #OP 41143 龍虎榜的每期時間段改用實際離場時候做判斷
-		INNER JOIN @tmpPromotionPeroid AS tpp ON ert.wOutDateTime BETWEEN tpp.StartDate AND tpp.EndDate
+		INNER JOIN @tmpPromotionPeroid AS tpp ON (ert.wOutDateTime BETWEEN tpp.StartDate AND tpp.EndDate) AND tpp.PeroidNo <= 4
 		WHERE ert.wStatus = 'C' AND ert.wShowType IN ('','BX')
 		GROUP BY ert.wAgentCodeIn, tpp.PeroidNo, ma.wAgentCode_Display, ma.wCName, ma.wAccountType, ma.wAccountType
 		UNION ALL
 		SELECT tvar.wPeroidNo, tvar.wAgentCodeIn, tvar.wAgentCode_Display, '' AS wCName, IIF(wAgentGrp = 'A', 'A', 'G'), SUM(wRollingAPlayHKD*10000) AS wRollingHKD, tvar.wAgentGrp as wAgentGroup
-		FROM #tmpVirtualAgentRolling tvar
+		FROM #tmpVirtualAgentRolling tvar 
+		INNER JOIN @tmpPromotionPeroid AS tpp ON (tvar.wDate BETWEEN tpp.StartDate AND tpp.EndDate) AND tpp.PeroidNo <= 4
+		--WHERE wEndDatetime <= (SELECT EndDate FROM @tmpPromotionPeroid WHERE PeroidNo=4)
 		GROUP BY tvar.wAgentCodeIn, tvar.wPeroidNo, tvar.wAgentCode_Display, tvar.wAgentGrp
 	)
-	SELECT cr.wAgentCodeIn, cr.PeroidNo AS wPeroidNo, cr.wAgentCode_Display, cr.wCName, cr.wAgentGroup, cr.wAccountType, cr.wRollingHKD, MAX(ISNULL(trgm.GiftRank,0)) AS wGiftRank, MAX(ISNULL(trgm.GiftAmount,0)) AS wGiftAmount
-	FROM cteRollingHKD cr 
-	LEFT JOIN @tmpRollingGiftMap AS trgm ON wRollingHKD > IIF(LEFT(cr.wAccountType, 1) = 'G', trgm.PlayerRolling, trgm.AgentRolling)
-	GROUP BY cr.wAgentCodeIn, cr.PeroidNo, cr.wAgentCode_Display, cr.wCName, cr.wAgentGroup, cr.wAccountType, cr.wRollingHKD
-	ORDER BY cr.PeroidNo, cr.wAgentGroup, cr.wRollingHKD DESC
+	, cteRollingHKD5 AS (
+		SELECT tpp.PeroidNo, ert.wAgentCodeIn, ma.wAgentCode_Display, ma.wCName, ma.wAccountType, SUM(ertd.wRollingHKD) AS wRollingHKD, 
+			IIF(LEFT(ma.wAccountType, 1) IN ('S','A'), 'A',  IIF(LEFT(ma.wAccountType, 1) IN ('G'), 'B', 'C')) wAgentGroup
+		FROM dbo.eRollTran AS ert
+		INNER JOIN dbo.mAgent AS ma ON ma.wAgentCodeIn = ert.wAgentCodeIn AND LEFT(ma.wAccountType, 1) IN ('S','A','G')
+		INNER JOIN dbo.mCompany AS mc ON ert.wCompNo = mc.wCompNo --AND mc.wLocation = 'macau'
+		INNER JOIN RollsMary.dbo.eRollTranDtl AS ertd ON ISNULL(ertd.wSettleInstantTranNo,'') = '' AND ertd.wAgentCodeIn = ert.wAgentCodeIn AND ert.wTranNo = ertd.wTranNo
+		--INNER JOIN @tmpPromotionPeroid AS tpp ON ertd.wDate BETWEEN tpp.StartDate AND tpp.EndDate -- #OP 41143 龍虎榜的每期時間段改用實際離場時候做判斷
+		INNER JOIN @tmpPromotionPeroid AS tpp ON ert.wOutDateTime BETWEEN tpp.StartDate AND tpp.EndDate AND tpp.PeroidNo = 5
+		WHERE ert.wStatus = 'C' AND ISNULL(ert.wShowType, '') IN ('', 'BX', 'BEX', 'E') AND ertd.wCurrCode <> 'PHP'
+		GROUP BY ert.wAgentCodeIn, tpp.PeroidNo, ma.wAgentCode_Display, ma.wCName, ma.wAccountType, ma.wAccountType
+		UNION ALL
+		SELECT tvar.wPeroidNo, tvar.wAgentCodeIn, tvar.wAgentCode_Display, '' AS wCName, IIF(wAgentGrp = 'A', 'A', 'G'), SUM(wRollingAPlayHKD*10000) AS wRollingHKD, tvar.wAgentGrp as wAgentGroup
+		FROM #tmpVirtualAgentRolling tvar 
+		INNER JOIN @tmpPromotionPeroid AS tpp ON tvar.wDate BETWEEN tpp.StartDate AND tpp.EndDate AND tpp.PeroidNo = 5
+		GROUP BY tvar.wAgentCodeIn, tvar.wPeroidNo, tvar.wAgentCode_Display, tvar.wAgentGrp
+	)
+	SELECT cr1.wAgentCodeIn, cr1.PeroidNo AS wPeroidNo, cr1.wAgentCode_Display, cr1.wCName, cr1.wAgentGroup, cr1.wAccountType, cr1.wRollingHKD, MAX(ISNULL(trgm1.GiftRank,0)) AS wGiftRank, MAX(ISNULL(trgm1.GiftAmount,0)) AS wGiftAmount
+	FROM cteRollingHKD1 cr1
+	LEFT JOIN @tmpRollingGiftMap1 AS trgm1 ON wRollingHKD > IIF(LEFT(cr1.wAccountType, 1) = 'G', trgm1.PlayerRolling, trgm1.AgentRolling)
+	GROUP BY cr1.wAgentCodeIn, cr1.PeroidNo, cr1.wAgentCode_Display, cr1.wCName, cr1.wAgentGroup, cr1.wAccountType, cr1.wRollingHKD
+	UNION ALL 
+	SELECT cr5.wAgentCodeIn, cr5.PeroidNo AS wPeroidNo, cr5.wAgentCode_Display, cr5.wCName, cr5.wAgentGroup, cr5.wAccountType, cr5.wRollingHKD, MAX(ISNULL(trgm5.GiftRank,0)) AS wGiftRank, MAX(ISNULL(trgm5.GiftAmount,0)) AS wGiftAmount
+	FROM cteRollingHKD5 cr5
+	LEFT JOIN @tmpRollingGiftMap5 AS trgm5 ON wRollingHKD > RollingAmt
+	GROUP BY cr5.wAgentCodeIn, cr5.PeroidNo, cr5.wAgentCode_Display, cr5.wCName, cr5.wAgentGroup, cr5.wAccountType, cr5.wRollingHKD
+	ORDER BY PeroidNo, wAgentGroup, wRollingHKD DESC
+
+
+	IF OBJECT_ID('tempdb..#tmpVirtualAgentRolling') IS NOT NULL
+		DROP TABLE #tmpVirtualAgentRolling
+	IF OBJECT_ID('tempdb..#tmpVirtualAgentRollingDtl') IS NOT NULL
+		DROP TABLE #tmpVirtualAgentRollingDtl
 
 END;
 
