@@ -1,0 +1,87 @@
+﻿CREATE PROCEDURE  [apiGet].[SC_GetAgentWinLossByMonths]
+(	
+	/*
+	Suncity Internal Host Apps, 
+	1.1   Agent Profile
+	三個月上下數
+	*/
+
+	-- exec apiGet.SC_GetAgentWinLossByMonths '', 'AA1'
+
+	@pAgentCodeIn	VARCHAR(14),		-- AgentCodeIn
+	@pAgentCode		NVARCHAR(20)		-- 戶口
+)
+AS
+BEGIN
+	SET NOCOUNT ON
+
+/*
+	declare @sRtnLst as TABLE
+	(
+		--wAgentCodeIn		VARCHAR(14) NOT NULL,	-- AgentCodeIn
+		--wAgentCode			NVARCHAR(20) NOT NULL,	-- AgentCode
+		--wAgentCName			NVARCHAR(30) NOT NULL,	-- Agent中文名稱
+		wYear				VARCHAR(4) NOT NULL,	-- 年份
+		wMonth				VARCHAR(2) NOT NULL,	-- 月份
+		wCurrCode			VARCHAR(3) NOT NULL,	-- 貨幣
+		wWinLoss			DECIMAL(22,4) NOT NULL,	-- 上下數 - 本戶
+		wWinLoss_DnLvl		DECIMAL(22,4) NOT NULL	-- 上下數 - 下線
+	);
+	select * from @sRtnLst
+	return	
+*/
+	DECLARE @sSearchKey NVARCHAR(50) = replace(@pAgentCode,' ','')
+	DECLARE @sAgentCodeIn NVARCHAR(14) = @pAgentCodeIn
+	DECLARE @sShowMonths INT = 3
+    
+	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
+	--------------------------------------------------------------------------------------------------------------------------------
+	--Find AgentCodeIn if use key to search
+	IF ISNULL(@pAgentCodeIn, '') = ''
+		AND NOT ISNULL(@pAgentCode, '') = ''
+	BEGIN
+		SELECT @sAgentCodeIn = wAgentCodeIn 
+		FROM mAgent a 
+		WHERE(@sSearchKey = '' Or replace(a.wAgentCode,' ','') = @sSearchKey Or replace(a.wAgentCode_Old,' ','') = @sSearchKey 
+			Or replace(a.wAgentCode_Src,' ','') = @sSearchKey Or replace(a.wCName,' ','') like '%'+@sSearchKey+'%') 
+			AND wType = 'AGENT' AND wStatus = 'A'
+	END
+	-- Get YearMth
+	DECLARE @sYear CHAR(4), @sMonth CHAR(2),
+			@sFromYearMth CHAR(6)
+	SELECT @sYear = MAX(wYear), @sMonth = MAX(wMonth) FROM mSettlePeriod sp WHERE GETDATE() BETWEEN sp.wStartDateTime AND sp.wEndDateTime
+
+	-- testing purpose
+	IF @@SERVERNAME = 'V2-DB01'
+	BEGIN
+		SET @sYear = '2014'
+		SET @sMonth = '06'
+	END
+	SET @sFromYearMth = substring(convert(NVARCHAR, (dateadd(month, (@sShowMonths - 1)*-1, convert(DATE, @sYear+@sMonth + '01'))), 112), 1, 6)
+
+	--get 下線
+	SELECT * INTO #subAgentCodeInRolling FROM dbo.fnGetLevelListWithFilter(NULL, @sYear + @sMonth, 'N', 'Y', '', @sAgentCodeIn, 0, 'N')
+
+	--SELECT * FROM #subAgentCodeInRolling; return
+	--------------------------------------------------------------------------------------------------------------------------------
+
+			SELECT s.wYear, s.wMonth, ISNULL(cwt.wCurrCode, 'HKD') AS wCurrCode,
+				CAST(SUM(CASE WHEN rt.wAgentCodeIn = @sAgentCodeIn THEN cwt.wWinloss ELSE 0 END) AS NUMERIC(22,4)) AS wWinLoss,
+				CAST(SUM(CASE WHEN rt.wAgentCodeIn <> @sAgentCodeIn THEN cwt.wWinloss ELSE 0 END) AS NUMERIC(22,4)) AS wWinLoss_DnLvl
+			FROM eCustWinLossTran cwt
+			INNER JOIN eRollTran rt ON rt.wTranNo = cwt.wRollTranNo
+			INNER JOIN mSettlePeriod s ON rt.wPeriodCodeIn = s.wPeriodCodeIn 
+			INNER JOIN
+        		#subAgentCodeInRolling al ON rt.wAgentCodeIn = al.wAgentCodeIn	
+			WHERE
+				cwt.wStatus = 'C'
+				AND 
+					wRealEndTime IS NOT NULL
+				AND 
+					ISNULL(rt.wShowType,'') in ('','BX')
+				AND
+					s.wYear+ s.wMonth >= @sFromYearMth
+				AND
+					DATEDIFF(MONTH, convert(DATE, s.wYear+ s.wMonth + '01'), convert(DATE, @sYear+@sMonth + '01')) +1  > 0
+					GROUP BY s.wYear, s.wMonth, cwt.wCurrCode
+END

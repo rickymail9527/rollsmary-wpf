@@ -1,0 +1,4763 @@
+{
+	"info": {
+		"_postman_id": "5e4b5dba-e148-44f3-bab0-786a52af0382",
+		"name": "Finance",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "GetLoginTelStatus",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"appsId\": \"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\" : \"1\",\n    \"tel\" : \"23123123\",\n    \"captchaID\": \"9c682550-0f0a-413d-8a85-76943c136d34\",\n    \"captchaText\" : \"11111\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetLoginTelStatus",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetLoginTelStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TelLogin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"853\",\n    \"tel\":\"66660000\",\n    \"agentCodeIn\":\"1000010856\",\n    \"appsPassword\":\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/TelLogin",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"TelLogin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetAgentLoginPassword",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"86\",\n    \"tel\":\"77777777\",\n    \"agentCodeIn\" : \"1000031235\",\n    \"actionType\":\"RESET\",\n    \"oldAppsPassword\" :\"123456\",\n    \"newAppsPassword\":\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetAgentLoginPassword",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetAgentLoginPassword"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetLoginTelAgentList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"86\",\n    \"tel\":\"77777777\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetLoginTelAgentList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetLoginTelAgentList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentAccList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"agentCode\": \"66630005\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentAccList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentAccList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CheckTelBindingStatus",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"agentCodeIn\": \"1000010053\",\n  \"dialCode\": \"852\",\n  \"tel\": \"29293399\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/CheckTelBindingStatus",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"CheckTelBindingStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for TEL_ONETIME_LOGIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"TEL_ONETIME_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"96054050\",\n    \"passwordType\":\"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for TEL_ONETIME_LOGIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\" : \"TEL_ONETIME_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"requestId\" : \"99000000010048\",\n    \"oneTimePassword\":\"123456\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for APPS_TEL_FIRST_LOGIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"APPS_TEL_FIRST_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for APPS_TEL_FIRST_LOGIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\" : \"APPS_TEL_FIRST_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"62352001\",\n    \"requestId\" : \"99000000011088\",\n    \"appsPassword\":\"12321\",\n    \"oneTimePassword\":\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for SET_AGENT_LOGIN_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"SET_AGENT_LOGIN_PW\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\",\n    \"agentCodeIn\" : \"1000010181\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for SET_AGENT_LOGIN_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\" : \"SET_AGENT_LOGIN_PW\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"852\",\n    \"tel\": \"96054052\",\n    \"agentCodeIn\" : \"10000000015883\",\n    \"requestId\" : \"99000000010048\",\n    \"appsPassword\" :\"123456\",\n    \"oneTimePassword\" :\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for TEL_FORGOT_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"TEL_FORGOT_PASSWORD\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\",\n    \"passwordType\":\"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for TEL_FORGOT_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\" : \"TEL_FORGOT_PASSWORD\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"852\",\n    \"tel\": \"96054052\",\n    \"requestId\" : \"99000000010048\",\n    \"oneTimePassword\" :\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for AGENT_FORGOT_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"AGENT_FORGOT_PASSWORD\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\",\n    \"agentCodeIn\" : \"1000010181\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for AGENT_FORGOT_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\" : \"AGENT_FORGOT_PASSWORD\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"852\",\n    \"tel\": \"96054052\",\n    \"agentCodeIn\" : \"10000000015883\",\n    \"requestId\" : \"99000000010048\",\n    \"appsPassword\" :\"123456\",\n    \"oneTimePassword\" :\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for AGENT_ACTIVE_ACC",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"AGENT_ACTIVE_ACC\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for AGENT_ACTIVE_ACC",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\" : \"AGENT_ACTIVE_ACC\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000010180\",\n    \"requestId\" : \"99000000010048\",\n    \"oneTimePassword\":\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for SET_TRANSFER_CENTRE",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"SET_TRANSFER_CENTRE\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"12345678\",\n    \"agentCodeIn\" : \"10000000015860\",\n    \"sfAppsSetTransferCentreData\":\n        [{\n            \"currCode\":\"HKD\",\n            \"amt\": \"1\",\n            \"subData\":[\n                {\n                    \"agentCodeIn\":\"1000048719\",\n                    \"currCode\":\"HKD\",\n                    \"amt\":\"2\",\n                    \"location\":\"macau\"\n                }   ,\n                {\n                    \"agentCodeIn\":\"1000048719\",\n                    \"currCode\":\"HKD\",\n                    \"amt\":\"2\",\n                    \"location\":\"\"\n                }   \n            ]\n        }]\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for SET_TRANSFER_CENTRE",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"SET_TRANSFER_CENTRE\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"12345678\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n\t\"requestId\":\"99000000011259\",\n\t\"oneTimePassword\" :\"34543543\",\n\t\"ivrPassword\" :\"43534535\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\",\n    \"agentCodeIn\" : \"10000000015860\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for SET_AGENT_AUTH",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"SET_AGENT_AUTH\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"96054052\",\n    \"agentCodeIn\" : \"10000000015883\",\n    \"sfAppsSetAgentAuthData\":  [{\n        \"agentCName\": \"HongAlex_20181224\",\n        \"nickName\": \"HongAlex\",\n        \"authIdentity\": \"APPSAUTH\",\n        \"dialCode\": \"852,853\",\n        \"tel\": \"12345678,12358888\",\n        \"idCardType\": \"\",\n        \"idCardNo\": \"\",\n        \"idCardPhoto\": \"\",\n        \"sex\": \"M\",\n        \"idExpireDate\": \"\",\n        \"subData\": [\n            {\"type\": \"AU_TICKET\",\"value\":\"Y\"},\n            {\"type\": \"AU_FLIGHT\", \"value\": \"Y\"},\n            {\"type\": \"AU_SHOW_TICKET\", \"value\": \"Y\"}\n        ],\n        \"agentPermission\": [\n            {\"permissions\": \"AccountHistory\"},\n            {\"permissions\": \"AccountStory\"},\n            {\"permissions\": \"Transfer\"}\n        ]\n    }]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for SET_AGENT_AUTH",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"SET_AGENT_AUTH\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"96054052\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n\t\"requestId\":\"99000000011248\",\n\t\"oneTimePassword\" :\"23423423423423\",\n\t\"ivrPassword\" :\"234234234\",\n    \"agentCodeIn\" : \"10000000015883\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for SET_PIT_REQUEST",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"SET_PIT_REQUEST\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"68678\",\n    \"agentCodeIn\" : \"1000031235\",\n    \"sfAppsSetPitRequestData\":  [{\n        \"rowID\": \"0\",\n        \"compNo\": \"80\",\n        \"cageCodeIn\": \"8000000001\",\n        \"agentCodeIn\": \"1000031235\",\n        \"agentCName\": \"陳姓口\",\n        \"custAgentCodeIn\": \"1000049257\",\n        \"custCName\": \"陳姓口\",\n        \"custTel\": \"26118000\",\n        \"tranType\": \"DEPOSIT\",\n        \"remarks\" : \"APPMT 1\",\n        \"seqNo\": \"1\",\n        \"appointmentDt\": \"2020-10-29T02:30:00Z\",\n        \"tableTranRID\": 0,\n        \"appointmentCode\": \"R2Y7H7\",\n        \"title\": \"存款標題\",\n        \"appointmentContent\": \"存款\",\n        \"loginAgentCodeIn\": \"36000000010000\",\n        \"currCode\": \"HKD\",\n        \"amt\": \"40000\",\n        \"updBy\": \"1000000000\"\n    },{\n        \"rowID\": \"0\",\n        \"compNo\": \"80\",\n        \"cageCodeIn\": \"8000000001\",\n        \"agentCodeIn\": \"1000031235\",\n        \"agentCName\": \"陳姓口\",\n        \"custAgentCodeIn\": \"1000049257\",\n        \"custCName\": \"陳姓口\",\n        \"custTel\": \"26118000\",\n        \"tranType\": \"DEPOSIT\",\n        \"remarks\" : \"APPMT 2\",\n        \"seqNo\": \"2\",\n        \"appointmentDt\": \"2020-02-29T02:30:00Z\",\n        \"tableTranRID\": 0,\n        \"appointmentCode\": \"R2Y7H7\",\n        \"title\": \"存款標題\",\n        \"appointmentContent\": \"存款\",\n        \"loginAgentCodeIn\": \"36000000010000\",\n        \"currCode\": \"CNY\",\n        \"amt\": \"40000\",\n        \"updBy\": \"1000000000\"\n    },{\n        \"rowID\": \"0\",\n        \"compNo\": \"80\",\n        \"cageCodeIn\": \"8000000001\",\n        \"agentCodeIn\": \"1000031235\",\n        \"agentCName\": \"陳姓口\",\n        \"custAgentCodeIn\": \"1000049257\",\n        \"custCName\": \"陳姓口\",\n        \"custTel\": \"26118000\",\n        \"tranType\": \"DEPOSIT\",\n        \"remarks\" : \"APPMT 3\",\n        \"seqNo\": \"3\",\n        \"appointmentDt\": \"2020-02-29T02:30:00Z\",\n        \"tableTranRID\": 0,\n        \"appointmentCode\": \"R2Y7H7\",\n        \"title\": \"存款標題\",\n        \"appointmentContent\": \"存款\",\n        \"loginAgentCodeIn\": \"36000000010000\",\n        \"currCode\": \"HKD\",\n        \"amt\": \"40000\",\n        \"updBy\": \"1000000000\"\n    },{\n        \"rowID\": \"0\",\n        \"compNo\": \"80\",\n        \"cageCodeIn\": \"8000000001\",\n        \"agentCodeIn\": \"1000031235\",\n        \"agentCName\": \"陳姓口\",\n        \"custAgentCodeIn\": \"1000049257\",\n        \"custCName\": \"陳姓口\",\n        \"custTel\": \"26118000\",\n        \"tranType\": \"DEPOSIT\",\n        \"remarks\" : \"APPMT 4\",\n        \"seqNo\": \"1\",\n        \"appointmentDt\": \"2020-02-29T02:30:00Z\",\n        \"tableTranRID\": 0,\n        \"appointmentCode\": \"R2Y7H7\",\n        \"title\": \"存款標題\",\n        \"appointmentContent\": \"存款\",\n        \"loginAgentCodeIn\": \"36000000010000\",\n        \"currCode\": \"HKD\",\n        \"amt\": \"40000\",\n        \"updBy\": \"1000000000\"\n    },{\n        \"rowID\": \"0\",\n        \"compNo\": \"80\",\n        \"cageCodeIn\": \"8000000001\",\n        \"agentCodeIn\": \"1000031235\",\n        \"agentCName\": \"陳姓口\",\n        \"custAgentCodeIn\": \"1000049257\",\n        \"custCName\": \"陳姓口\",\n        \"custTel\": \"26118000\",\n        \"tranType\": \"DEPOSIT\",\n        \"remarks\" : \"APPMT 5\",\n        \"seqNo\": \"5\",\n        \"appointmentDt\": \"2020-02-29T02:30:00Z\",\n        \"tableTranRID\": 0,\n        \"appointmentCode\": \"R2Y7H7\",\n        \"title\": \"存款標題\",\n        \"appointmentContent\": \"存款\",\n        \"loginAgentCodeIn\": \"36000000010000\",\n        \"currCode\": \"HKD\",\n        \"amt\": \"40000\",\n        \"updBy\": \"1000000000\"\n    }]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for SET_PIT_REQUEST",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"SET_PIT_REQUEST\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\",\n    \"agentCodeIn\" : \"1000031235\",\n\t\"requestId\":\"99000000010366\",\n\t\"oneTimePassword\" :\"2342342343\",\n\t\"ivrPassword\" :\"2342343234\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetSkipVerifyAllPass for SET_PIT_REQUEST",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"SET_PIT_REQUEST\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\",\n    \"agentCodeIn\" : \"1000031235\",\n\t\"requestId\":\"99000000010366\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetSkipVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetSkipVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for SET_AGENT_PRIVATE_PERM",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"SET_AGENT_PRIVATE_PERM\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\" : \"123\",\n    \"tel\" : \"66660000\",\n    \"agentCodeIn\" : \"1000010856\",\n    \"sfAppsSetAgentPrivatePermData\":  [\n        {\"permissions\": \"AccountHistory\"},\n        {\"permissions\": \"AccountStory\"},\n        {\"permissions\": \"AccountSummary\"},\n        {\"permissions\": \"DownlineMangement\"},\n        {\"permissions\": \"SMS\"},\n        {\"permissions\": \"Transfer\"}\n   ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for SET_AGENT_PRIVATE_PERM",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"SET_AGENT_PRIVATE_PERM\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"123\",\n    \"tel\" : \"66660000\",\n\t\"requestId\":\"99000000010547\",\n\t\"oneTimePassword\" :\"12222\",\n\t\"ivrPassword\" :\"27275\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\",\n    \"agentCodeIn\" : \"99000000010048\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for RESET_PRIVATE_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\":\"RESET_PRIVATE_PASSWORD\",\n    \"appsId\":\"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"853\",\n    \"tel\":\"66660000\",\n    \"agentCodeIn\":\"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for RESET_PRIVATE_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\":\"RESET_PRIVATE_PASSWORD\",\n    \"appsId\":\"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"853\",\n    \"tel\":\"66660000\",\n    \"requestId\":\"99000000010166\",\n    \"oneTimePassword\":\"538925\",\n    \"appsPrivatePassword\":\"Abc123\",\n    \"newAppsPrivatePassword\":\"Abc123\",\n    \"agentCodeIn\":\"1000010856\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for SET_PRIVATE_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"SET_PRIVATE_PASSWORD\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\",\n     \"agentCodeIn\" : \"1000010856\",\n    \"sfAppsSetAgentPrivatePermData\":  [\n        {\"permissions\": \"AccountHistory\"},\n        {\"permissions\": \"AccountStory\"}\n   ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for SET_PRIVATE_PASSWORD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"SET_PRIVATE_PASSWORD\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"1\",\n    \"tel\" : \"23123123\",\n\t\"requestId\":\"99000000010175\",\n\t\"oneTimePassword\" :\"kLsrGEEDkg24XU4TWm9n3G+eGg8v6+DHVZNKn7UnTo6S7+YzD1MNhcLeDNrT+7tBnVpYiofxkky8MFly+dW1P6UN2Kn5ssQaPQI52KZGtxh2Fp60cTzDjFEFNyDyZCaXv+RVLie/zY08GYeC4gjaJu+4SRa9WnUiGfRSR2qjrJA=\",\n\t\"ivrPassword\" :\"kLsrGEEDkg24XU4TWm9n3G+eGg8v6+DHVZNKn7UnTo6S7+YzD1MNhcLeDNrT+7tBnVpYiofxkky8MFly+dW1P6UN2Kn5ssQaPQI52KZGtxh2Fp60cTzDjFEFNyDyZCaXv+RVLie/zY08GYeC4gjaJu+4SRa9WnUiGfRSR2qjrJA=\",\n    \"newAppsPrivatePassword\" : \"123456\",\n    \"agentCodeIn\":\"10000000015527\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for SET_PIT_REQUEST_NON_CHECKIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"SET_PIT_REQUEST_NON_CHECKIN\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\" : \"1\",\n    \"tel\" : \"23123123\",\n    \"agentCodeIn\" : \"1000010856\",\n    \"sfAppsSetPitRequestNonCheckInData\":  [\n        {\n            \"title\": \"ACS1232\",\n            \"compNo\": \"10\",\n            \"cageCodeIn\": \"1000000001\",\n            \"appointmentDt\": \"2020-02-29T02:30:00Z\",\n            \"uuid\": \"20201015162443997_9700_PIT\"\n        },\n         {\n            \"title\": \"ACS1232\",\n            \"compNo\": \"10\",\n            \"cageCodeIn\": \"1000000001\",\n            \"appointmentDt\": \"2020-02-29T02:30:00Z\",\n            \"uuid\": \"20201014120514337_9700_PIT\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for SET_PIT_REQUEST_NON_CHECKIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"SET_PIT_REQUEST_NON_CHECKIN\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\",\n    \"agentCodeIn\" : \"1000031235\",\n\t\"requestId\":\"99000000011262\",\n\t\"oneTimePassword\" :\"123456\",\n\t\"ivrPassword\" :\"123456\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetSkipVerifyAllPass for SET_PIT_REQUEST_NON_CHECKIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"SET_PIT_REQUEST_NON_CHECKIN\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"123456789\",\n    \"agentCodeIn\" : \"1000031235\",\n\t\"requestId\":\"99000000011262\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetSkipVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetSkipVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for RESET_AGENT_LOGIN_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"RESET_AGENT_LOGIN_PW\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"agentCodeIn\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for RESET_AGENT_LOGIN_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"RESET_AGENT_LOGIN_PW\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"96054052\",\n    \"agentCodeIn\" : \"10000000015883\",\n\t\"requestId\":\"99000000010967\",\n\t\"oneTimePassword\" :\"1323132\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\",\n    \"actionType\":\"RESET\",\n    \"oldAppsPassword\" :\"123456\",\n    \"newAppsPassword\":\"123456\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for UPDATE_AGENT_AUTH",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"UPDATE_AGENT_AUTH\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"96054052\",\n    \"agentCodeIn\" : \"1000234234\",\n    \"sfAppsUpdateAgentAuthData\":  [{\n        \"agentCodeIn\" : \"10000000015883\",\n        \"agentCName\": \"呂大一\",\n        \"nickName\": \"呂大二\",\n        \"authIdentity\": \"AUTH\",\n        \"telData\": [\n            {\n                \"rowID\": \"0\",\n                \"dialCode\":\"852\",\n                \"tel\":\"12345678\",\n                \"recordState\":\"I\"\n            },\n            {\n                \"rowID\": \"10000000890102\",\n                \"dialCode\":\"852\",\n                \"tel\":\"96054053\",\n                \"recordState\":\"D\"\n            }\n        ],\n        \"agentPermission\": [\n            {\"permissions\": \"AccountHistory\"},\n            {\"permissions\": \"AccountStory\"}\n        ]\n    }]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for UPDATE_AGENT_AUTH",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"UPDATE_AGENT_AUTH\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"96054052\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n\t\"requestId\":\"99000000011314\",\n\t\"oneTimePassword\" :\"23423423423423\",\n\t\"ivrPassword\" :\"234234234\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\",\n    \"agentCodeIn\" : \"1000234234\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for IVR_PARTIAL",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"IVR_PARTIAL\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"agentCodeIn\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for IVR_PARTIAL",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\":\"IVR_PARTIAL\",\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"requestId\":\"99000000010984\",\n    \"ivrPassword\":\"123456\",\n    \"oneTimePassword\":\"123456\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\",\n    \"agentCodeIn\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for IVR_RESET",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"IVR_RESET\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"agentCodeIn\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for IVR_RESET",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\":\"IVR_RESET\",\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"requestId\":\"99000000010981\",\n    \"newIvrPassword\":\"1234567\",\n    \"oneTimePassword\":\"123456\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\",\n    \"agentCodeIn\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for IVR_CHANGE",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"IVR_CHANGE\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"agentCodeIn\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for IVR_CHANGE",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\":\"IVR_CHANGE\",\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"requestId\":\"99000000011368\",\n    \"ivrPassword\":\"234567\",\n    \"newIvrPassword\":\"123456\",\n    \"oneTimePassword\":\"123456\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\",\n    \"agentCodeIn\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for OTP_LOGIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"OTP_LOGIN\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"agentCodeIn\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for OTP_LOGIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\":\"OTP_LOGIN\",\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"requestId\":\"99000000011074\",\n    \"appsPassword\": \"123456\",\n    \"oneTimePassword\":\"123456\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"96054052\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ResetOneTimePassword",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"requestId\": \"99000000010009\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/ResetOneTimePassword",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"ResetOneTimePassword"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetUserInfoByActionCode",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"actionCd\" : \"ny23\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetUserInfoByActionCode",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetUserInfoByActionCode"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetCaptcha",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"imageWidth\" : \"135\",\n    \"imageHeight\" : \"50\",\n    \"imageFrColor\" : \"#FFFF0000\",\n    \"imageBkColor\" : \"#FFFFFF00\",\n    \"fontSize\" : \"30\",\n    \"fontX\" : \"1\",\n    \"fontY\" : \"5\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetCaptcha",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetCaptcha"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentBySearchStr",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCode\" : \"001組 091015\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentBySearchStr",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentBySearchStr"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AgentTelLogin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"86\",\n    \"tel\":\"77777777\",\n    \"agentCodeIn\":\"1000031235\",\n    \"appsPassword\":\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/AgentTelLogin",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"AgentTelLogin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetCompanyList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"location\" : \"\",\n    \"language\" : \"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetCompanyList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetCompanyList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetCageDetails",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"cageUserId\" : \"02020038\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetCageDetails",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetCageDetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CageLogin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"loginId\" : \"ACS\",\n    \"loginPW\" : \"acs853\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/CageLogin",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"CageLogin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetAgentConfigPermission",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"10000000010144\",\n    \"dialCode\" : \"852\",\n    \"tel\" : \"12345678\",\n    \"agentPermission\": [\n        {\"permissions\": \"AccountStory\"},\n        {\"permissions\": \"AccountSummary\"}\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetAgentConfigPermission",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetAgentConfigPermission"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentInfoByAgentCodeIn",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\":\"10000000010837\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentInfoByAgentCodeIn",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentInfoByAgentCodeIn"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetAcceptAppAgreement",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\":\"852\",\n    \"tel\":\"99998888\",\n    \"agentCodeIn\":\"1000010856\",\n    \"isAgree\": \"Y\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setAcceptAppAgreement",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setAcceptAppAgreement"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetLatestLoginInfo",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\":\"853\",\n    \"tel\":\"66663300\",\n    \"agentCodeIn\":\"1000010016\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetLatestLoginInfo",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetLatestLoginInfo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "QRCodeOneTimeLogin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"qrCodeStr\" : \"Af98nJgVAWJOcm3Kv4NKw5fINAiqw8DvuZf4QDBphDytAFYEh37GTX/RbPFEYjzTCQQqx6xZ0wjAqHTBK9w0flfzf9p7Xgc237A9wOtM7/JGZpxBWDJE/gNHxXak09tWesYI4g7In5yxBXtuT65qP1FIthOKghz3p7OD7qQ5Oto=\",\n   \"appsId\" : \"12313\",\n   \"dialCode\" : \"853\",\n   \"tel\" : \"62352001\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/QRCodeOneTimeLogin",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"QRCodeOneTimeLogin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AgentActiveAccountByQRCode",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"qrCodeStr\" : \"Af98nJgVAWJOcm3Kv4NKw5fINAiqw8DvuZf4QDBphDytAFYEh37GTX/RbPFEYjzTCQQqx6xZ0wjAqHTBK9w0flfzf9p7Xgc237A9wOtM7/JGZpxBWDJE/gNHxXak09tWesYI4g7In5yxBXtuT65qP1FIthOKghz3p7OD7qQ5Oto=\",\n    \"appsId\" : \"12313\",\n    \"deviceName\" : \"12313\",\n    \"deviceType\" : \"IOS\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"62352001\",\n    \"agentCodeIn\" : \"1000031235\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/AgentActiveAccountByQRCode",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"AgentActiveAccountByQRCode"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentSummaryInHKD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n\t\"yearMth\":\"202007\",\n\t\"type\": \"All\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentSummaryInHKD",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentSummaryInHKD"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentMarkerInHKD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n\t\"yearMth\":\"202008\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentMarkerInHKD",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentMarkerInHKD"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentSummaryList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n    \"type\":\"ROLLING\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentSummaryList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentSummaryList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentSummaryTotalInHKD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentSummaryTotalInHKD",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentSummaryTotalInHKD"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentSummaryDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n \t\"showType\":\"ROLLING\",\n    \"mthType\":\"LASTMTH\",\n    \"playType\":\"A\",\n    \"currCode\":\"HKD\",\n    \"includeDown\":\"S\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentSummaryDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentSummaryDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentQRCode",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentQRCode",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentQRCode"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentExpenseDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n    \"currCode\":\"\",\n    \"yearMth\":\"201510\",\n    \"expType\":\"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentExpenseDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentExpenseDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentPoint",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n    \"yearMth\":\"201609\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentPoint",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentPoint"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentPointDtlByMth",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\":\"1000010180\", \n    \"currCode\":\"HKD\",\n    \"pointsType\":0,\n    \"yearMth\":\"202008\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentPointDtlByMth",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentPointDtlByMth"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentBFPointSummary",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\":\"1000010180\", \n    \"currCode\":\"HKD\",\n    \"pointsType\":0, \n    \"expiryType\":\"C\" ,\n    \"yearMth\":\"201609\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentBFPointSummary",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentBFPointSummary"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentBFExpenseSummary",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\":\"1000010180\", \n    \"currCode\":\"HKD\",\n    \"pointsType\":0,\n    \"yearMth\":\"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentBFExpenseSummary",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentBFExpenseSummary"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentMarkerSummary",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"10000000015857\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentMarkerSummary",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentMarkerSummary"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentMarkerDetailByType",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n\t\"currCode\":\"HKD\",\n    \"showType\":\"MARKER\",\n    \"includeDown\":\"S\"\t\t\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentMarkerDetailByType",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentMarkerDetailByType"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetFreezeMarkerDtl",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"10000000015857\",\n\t\"includeDown\":\"S\",\n\t\"currCode\":\"HKD\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetFreezeMarkerDtl",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetFreezeMarkerDtl"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetPenaltyDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n\t\"showType\":\"A\",\n\t\"currCode\":\"HKD\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetPenaltyDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetPenaltyDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentMarkerDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n\t\"currCode\":\"HKD\",\n\t\"includeDown\":\"S\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentMarkerDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentMarkerDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentRollingDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"10000000015857\",\n\t\"currCode\":\"\",\n\t\"includeDown\":\"S\",\n\t\"type\":\"A\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentRollingDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentRollingDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentCommission",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n\t\"dnAgentCodeIn\":\"1000010180\",\n\t\"yearMth\":\"202008\",\n\t\"compNo\":0,\n\t\"selectType\":\"A\",\n\t\"currCode\":\"\",\n\t\"locationGrp\":\"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentCommission",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentCommission"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentLatestList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n\t\"currCode\":\"\",\n\t\"showType\":\"I\",\n\t\"type\":\"All\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentLatestList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentLatestList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentInfo",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentInfo",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentInfo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentCredit",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n\t\"currCode\":\"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentCredit",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentCredit"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentRollingByMonths",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n\t\"showMth\":\"10\",\n\t\"currCode\":\"\",\n\t\"type\":\"All\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentRollingByMonths",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentRollingByMonths"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentLevelInfo",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentLevelInfo",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentLevelInfo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentCommDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\",\n    \"currCode\":\"HKD\",\n    \"includeDown\":\"S\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentCommDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentCommDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentCreditTotal",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentCreditTotal",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentCreditTotal"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentLatestRecords",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentLatestRecords",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentLatestRecords"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentInfoDtlByType",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\",\n    \"showType\":\"MARKER\",\n    \"currCode\":\"HKD\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentInfoDtlByType",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentInfoDtlByType"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentInfoByType",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\",\n    \"showType\":\"MARKER\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentInfoByType",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentInfoByType"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSubAgentSummary",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSubAgentSummary",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSubAgentSummary"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentCapital",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentCapital",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentCapital"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReportMarker",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\" : \"1000031235\",\n    \"date\":\"2020-04-16\",\n    \"returnType\":\"O\",\n    \"markerType\":\"Y\",\n    \"showOverdueOnly\":\"M\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReportMarker",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReportMarker"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReportMarkerTran",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\" : \"\",\n    \"fromDate\":\"2018-04-16\",\n    \"toDate\":\"2020-04-16\",\n    \"markerType\":\"\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"language\":\"en-GB\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReportMarkerTran",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReportMarkerTran"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReportStore",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000031235\",\n    \"fromDate\":\"2018-04-12\",\n    \"toDate\":\"2020-04-12\",\n    \"returnType\":\"B\",\n    \"compNo\":33,\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReportStore",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReportStore"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReportRollingSummary",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"\",\n    \"period\":\"201912\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"currCode\":\"HKD\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReportRollingSummary",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReportRollingSummary"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReportRollingDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000031235\",\n    \"period\":\"201912\",\n    \"compNo\":33,\n    \"currCode\":\"HKD\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReportRollingDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReportRollingDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReportExpense",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\":\"1000010180\",\n    \"compNo\":\"10\",\n    \"fromDate\":\"2015-08-01\",\n    \"toDate\":\"2015-08-30\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReportExpense",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReportExpense"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReportCommission",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000026478\",\n    \"period\":\"201911\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReportCommission",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReportCommission"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReportMarkerForeign",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\":\"\",\n    \"returnType\":\"O\",\n    \"includeDown\":\"Y\",\n    \"showOverdueOnly\":\"N\",\n    \"compNo\":\"\",\n    \"refNo\":\"\",\n    \"date\":\"5/5/2014\",\n    \"includeOthLineGrp\":\"Y\",\n    \"overDueDays\":\"\",\n    \"fromDate\":\"\",\n    \"toDate\":\"\",\n    \"showNonSettle\":\"N\",\n    \"foreignTourNo\":\"\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReportMarkerForeign",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReportMarkerForeign"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReportMarkerOperate",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\":\"\",\n    \"returnType\":\"O\",\n    \"includeDown\":\"Y\",\n    \"showOverdueOnly\":\"N\",\n    \"compNo\":\"\",\n    \"refNo\":\"\",\n    \"date\":\"5/5/2014\",\n    \"includeOthLineGrp\":\"Y\",\n    \"overDueDays\":\"\",\n    \"fromDate\":\"\",\n    \"toDate\":\"\",\n    \"showNonSettle\":\"N\",\n    \"operateRefNo\":\"\",\n    \"language\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReportMarkerOperate",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReportMarkerOperate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentBal",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"10000000015857\",\n    \"location\" : \"macau\",\n    \"currCode\" : \"HKD\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentBal",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentBal"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentChipTranDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"agentCodeIn\":\"1000010180\",\n\t\"currCode\":\"AUD\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentChipTranDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentChipTranDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentStoreCashChip",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"10000000015857\",\n    \"location\" : \"macau\",\n    \"currCode\" : \"HKD\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentStoreCashChip",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentStoreCashChip"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentFriendLst",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentFriendLst",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentFriendLst"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetAgentFriendLst",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\",\n    \"agentCodeInFriend\" : \"10000000010146\",\n    \"agentCNameFriend\" : \"陳陸\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetAgentFriendLst",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetAgentFriendLst"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "RemoveAgentFriendLst",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\",\n    \"agentCodeInFriend\" : \"10000000010146\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/RemoveAgentFriendLst",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"RemoveAgentFriendLst"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetTransferCentreAccHistory",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000024370\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetTransferCentreAccHistory",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetTransferCentreAccHistory"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentAccWithFrdRelList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000031235\",\n    \"agentCode\" : \"003組 1\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentAccWithFrdRelList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentAccWithFrdRelList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetCancelTransferCentreAccHistory",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000049328\",\n    \"agentCodeInFriend\" : \"1000048718\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetCancelTransferCentreAccHistory",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetCancelTransferCentreAccHistory"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentStoreCashChipByLocation",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\",\n    \"location\" : \"\",\n    \"currCode\" : \"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentStoreCashChipByLocation",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentStoreCashChipByLocation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentInHouseSummary",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\":\"1000010180\", \n    \"date\":\"2014-07-30\", \n    \"compNo\":\"10\",\n    \"cageCodeIn\":\"\",\n    \"type\":\"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentInHouseSummary",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentInHouseSummary"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentInHouseSummaryByCage",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\":\"1000010180\",\n    \"yearMth\":\"202008\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentInHouseSummaryByCage",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentInHouseSummaryByCage"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSMSGroupOptionsList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSMSGroupOptionsList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSMSGroupOptionsList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentSMSByTelWithFilter",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010016\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"fromDate\" : \"2019-01-01\",\n    \"toDate\" : \"2019-12-01\",\n    \"top\" : \"100\",\n    \"msgKeywords\" : \"\",\n    \"smsGrpFilterList\" : [{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_IOU\"\n\t}]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentSMSByTelWithFilter",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentSMSByTelWithFilter"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentSMSByCompNoWithFilter",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010016\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"62290222\",\n    \"compNo\" : \"90\",\n    \"pageNum\": 1,\n    \"pageSize\": 50,\n    \"fromDate\" : \"2019-01-01\",\n    \"toDate\" : \"2019-12-01\",\n    \"msgKeywords\" : [\"AA1 9999\", \"澳門廳\"],\n    \"smsGrpFilterList\" : [{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_IOU\"\n\t}]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentSMSByCompNoWithFilter",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentSMSByCompNoWithFilter"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetSMSReadByMessageId",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010016\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"compNo\" : \"10\",\n    \"messageIdList\" : [\n        {\n            \"messageId\":\"123\"\n        },\n        {\n            \"messageId\":\"223\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetSMSReadByMessageId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetSMSReadByMessageId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetSMSTotUnreadByTel",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetSMSTotUnreadByTel",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetSMSTotUnreadByTel"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentSMSByMessageId",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"messageId\" : \"10000000019199\",\n    \"smsType\" : \"SMS_CREDIT_PRESET\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"63007733\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentSMSByMessageId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentSMSByMessageId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAllSMSByCompNo",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\" : \"853\",\n    \"tel\" : \"62290222\",\n    \"compNo\" : \"90\",\n    \"top\": 50\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAllSMSByCompNo",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAllSMSByCompNo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetLatestAndUnreadSMS",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"compNo\" : 0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetLatestAndUnreadSMS",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetLatestAndUnreadSMS"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetSMSReadByCompNo",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"compNo\" : 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetSMSReadByCompNo",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetSMSReadByCompNo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAccountActionHistWithFilter",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"actionStatus\": \"ALL\",\n    \"fromDate\" : \"\",\n    \"toDate\" : \"\",\n    \"msgKeywords\" : [\"密碼\", \"失\"],\n    \"top\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAccountActionHistWithFilter",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAccountActionHistWithFilter"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentAuthList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010180\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentAuthList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentAuthList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentAuthTelStatusList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"10000000015819\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentAuthTelStatusList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentAuthTelStatusList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentAuthConfigPermission",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"10000000015819\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAgentAuthConfigPermission",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAgentAuthConfigPermission"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetAcceptAppAuthPermAgreement",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"10000000015857\",\n    \"dialCode\": \"86\",\n    \"tel\": \"88660001234\",\n    \"isAgree\": \"Y\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetAcceptAppAuthPermAgreement",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetAcceptAppAuthPermAgreement"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAppAuthPermAgreementSetting",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"10000000015857\",\n    \"dialCode\": \"86\",\n    \"tel\": \"88660001234\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAppAuthPermAgreementSetting",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAppAuthPermAgreementSetting"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetLivePitRequest",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"createAgentCodeIn\" : \"10000000101\",\n    \"createAgentDialCode\" : \"1234536\",\n    \"createAgentTel\" : \"875888\",\n    \"title\" : \"TEST AA\",\n    \"captchaID\": \"7ed56877-4a6c-482c-8fe6-07d7aca7d5a4\",\n    \"captchaText\" : \"#9394#\",\n    \"livePitRequestList\" : [{\n        \"rowID\": 0,\n        \"agentCodeIn\": \"1000031235\",\n        \"authAgentCodeIn\" : \"1000031235\",\n        \"agentCName\" : \"陳姓口\",\n        \"compNo\" : 10,\n        \"cageCodeIn\" : \"1600000001\",\n        \"custAgentCodeIn\" : 1000049257,\n        \"custCName\" : \"陳姓口\",\n        \"custTel\" : \"26118000\",\n        \"tranType\" : \"PAYCOMM\",\n        \"seqNo\" : 1,\n        \"remarks\" : \"LIVEPIT1\",\n        \"currCode\" : \"CNY\",\n        \"amt\" : \"12\",\n        \"updBy\" : 1000000000,\n        \"loginAgentCodeIn\" : \"1000031235\"\n    },{\n        \"rowID\": 0,\n        \"agentCodeIn\" : \"1000031235\",\n        \"authAgentCodeIn\" : \"1000031235\",\n        \"agentCName\" : \"戶口姓名eee AB\",\n        \"compNo\" : 10,\n        \"cageCodeIn\" : \"1600000001\",\n        \"custAgentCodeIn\" : 1000049257,\n        \"custCName\" : \"戶口姓名eee A\",\n        \"custTel\" : \"26118000\",\n        \"tranType\" : \"PAYCOMM\",\n        \"seqNo\" : 2,\n        \"remarks\" : \"LIVEPIT2\",\n        \"currCode\" : \"CNY\",\n        \"amt\" : \"12\",\n        \"updBy\" : 1000000000,\n        \"loginAgentCodeIn\" : \"1000031235\"\n    },{\n        \"rowID\": 0,\n        \"agentCodeIn\": \"1000031235\",\n        \"authAgentCodeIn\" : \"1000031235\",\n        \"agentCName\" : \"陳姓口\",\n        \"compNo\" : 10,\n        \"cageCodeIn\" : \"1600000001\",\n        \"custAgentCodeIn\" : 1000049257,\n        \"custCName\" : \"陳姓口\",\n        \"custTel\" : \"26118000\",\n        \"tranType\" : \"PAYCOMM\",\n        \"seqNo\" : 3,\n        \"remarks\" : \"LIVEPIT3\",\n        \"currCode\" : \"CNY\",\n        \"amt\" : \"12\",\n        \"updBy\" : 1000000000,\n        \"loginAgentCodeIn\" : \"1000031235\"\n    },{\n        \"rowID\": 0,\n        \"agentCodeIn\" : \"1000031235\",\n        \"authAgentCodeIn\" : \"1000031235\",\n        \"agentCName\" : \"戶口姓名eee AB\",\n        \"compNo\" : 10,\n        \"cageCodeIn\" : \"1600000001\",\n        \"custAgentCodeIn\" : 1000049257,\n        \"custCName\" : \"戶口姓名eee A\",\n        \"custTel\" : \"26118000\",\n        \"tranType\" : \"PAYCOMM\",\n        \"seqNo\" : 4,\n        \"remarks\" : \"LIVEPIT4\",\n        \"currCode\" : \"CNY\",\n        \"amt\" : \"12\",\n        \"updBy\" : 1000000000,\n        \"loginAgentCodeIn\" : \"1000031235\"\n    },{\n        \"rowID\": 0,\n        \"agentCodeIn\": \"1000031235\",\n        \"authAgentCodeIn\" : \"1000031235\",\n        \"agentCName\" : \"陳姓口\",\n        \"compNo\" : 10,\n        \"cageCodeIn\" : \"1600000001\",\n        \"custAgentCodeIn\" : 1000049257,\n        \"custCName\" : \"陳姓口\",\n        \"custTel\" : \"26118000\",\n        \"tranType\" : \"PAYCOMM\",\n        \"seqNo\" : 5,\n        \"remarks\" : \"LIVEPIT5\",\n        \"currCode\" : \"CNY\",\n        \"amt\" : \"12\",\n        \"updBy\" : 1000000000,\n        \"loginAgentCodeIn\" : \"1000031235\"\n    }]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetLivePitRequest",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetLivePitRequest"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CancelLivePitRequest",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"uuid\" : \"20200924102929250_9700_PIT\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/CancelLivePitRequest",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"CancelLivePitRequest"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetLivePitRequestList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"createAgentCodeIn\" : 10000000101,\n    \"createAgentDialCode\" : 12345,\n    \"createAgentTel\" : 8888,\n    \"top\" : \"20\",\n    \"startDate\" : \"\",\n    \"endDate\" : \"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetLivePitRequestList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetLivePitRequestList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetLivePitRequestDtl",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"uuid\" : \"20200930144724407_9700_PIT\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetLivePitRequestDtl",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetLivePitRequestDtl"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAppointmentPitRequestList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"createAgentCodeIn\" : \"1000031235\",\n    \"createAgentDialCode\" : \"853\",\n    \"createAgentTel\" : \"123456789\",\n    \"top\" : \"20\",\n    \"startDate\" : \"\",\n    \"endDate\" : \"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAppointmentPitRequestList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAppointmentPitRequestList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAppointmentPitRequestDtl",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"uuid\" : \"20200930145338153_9700_PIT\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetAppointmentPitRequestDtl",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetAppointmentPitRequestDtl"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetCancelAppointmentPitRequest",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"sfAppsCancelAppointmentPitList\":  [\n        {\n            \"uuid\" : \"20200908084026087_9700_PIT\",\n            \"cancelReason\" : \"123\"\n        },\n         {\n            \"uuid\" : \"20200514143511660_8000_PIT\",\n            \"cancelReason\" : \"456\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetCancelAppointmentPitRequest",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetCancelAppointmentPitRequest"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetActiveAppointmentPitRequestList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"createAgentCodeIn\" : \"1000031235\",\n    \"createAgentDialCode\" : \"853\",\n    \"createAgentTel\" : \"123456789\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetActiveAppointmentPitRequestList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetActiveAppointmentPitRequestList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetTableTranList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"compNo\" : 10,\n   \"sizeType\": \"O\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetTableTranList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetTableTranList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetTableSummary",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"compNo\" : 0,\n   \"location\" : \"\",\n   \"language\" : \"zh-TW\",\n    \"sizeType\": \"O\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetTableSummary",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetTableSummary"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetAgentTel",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dataList\": [\n        {\n            \"agentCodeIn\": \"1000010180\",\n            \"seq\": 2,\n            \"countryCode\": \"MAC\",\n            \"dialCode\": \"853\",\n            \"tel\":\"33334444\",\n            \"sunBinding\":\"N\"\n        },\n        {\n            \"agentCodeIn\": \"1000010180\",\n            \"seq\": 3,\n            \"countryCode\": \"MAC\",\n            \"dialCode\": \"853\",\n            \"tel\":\"44445555\",\n            \"sunBinding\":\"Y\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setAgentTel",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setAgentTel"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetLoginNeedSpecialOTP",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\": \"86\",\n    \"tel\": \"12345678910\",\n    \"needSpecialOTP\": \"N\",\n    \"inactiveLogout\": \"Y\",\n    \"needAuth\": \"Y\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setLoginNeedSpecialOTP",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setLoginNeedSpecialOTP"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "BoSetLoginNeedSpecialOTP",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"actionCd\": \"ny23\",\n    \"dialCode\": \"86\",\n    \"tel\": \"12345678910\",\n    \"needSpecialOTP\": \"Y\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/boSetLoginNeedSpecialOTP",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"boSetLoginNeedSpecialOTP"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetLoginNeedSpecialOTPSettings",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"dialCode\" : \"86\",\n    \"tel\" : \"77777777\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetLoginNeedSpecialOTPSettings",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetLoginNeedSpecialOTPSettings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetPrivateAccConfigPermission",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010856\",\n    \"dialCode\": \"853\",\n    \"tel\": \"66660000\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetPrivateAccConfigPermission",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetPrivateAccConfigPermission"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetGiftTranList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"agentCodeIn\": \"1000050343\",\n   \"langCd\":\"zh-TW\",\n   \"giftStatus\": \"NOTUSE\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getGiftTranList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getGiftTranList"
+					]
+				},
+				"description": "18.1 禮遇-獲取禮遇清單"
+			},
+			"response": []
+		},
+		{
+			"name": "GetGiftDisplayItemList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"agentCodeIn\": \"1000050343\",\n   \"langCd\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getGiftDisplayItemList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getGiftDisplayItemList"
+					]
+				},
+				"description": "18.2 禮遇-獲取會藉禮遇"
+			},
+			"response": []
+		},
+		{
+			"name": "GetGiftTranDtl",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"giftTicketRID\": 1,\n   \"langCd\":\"zh-TW\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getGiftTranDtl",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getGiftTranDtl"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRedeemGift",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"agentCodeIn\": 1000010180,\n   \"giftTicketRID\": 1000000001\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setRedeemGift",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setRedeemGift"
+					]
+				},
+				"description": "18.4 禮遇-設置換領禮遇"
+			},
+			"response": []
+		},
+		{
+			"name": "GetPost",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"langCd\":\"zh-TW\",\n   \"token\":\"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJTdW5GaW5hbmNlIiwianRpIjoiNWI4NDgzNWUtNTc2MS00M2QxLTllZDgtODhkMDUzYjUxMTU0fDE2MDQwMjc3MDIiLCJleHAiOiIxNjA0MDI3NzAyIn0.UAUbnrNmYmhvBNOD1KDP_Y7jIq3JvvPqhxxbb49qjdiTeMixvT5tFfCBGomlKEnUPeSj8Ky9XMgcxC7XgJGQwynD_3jXaScEFFKAGWVriIH7E_ttu_T_b7Kd8pkPJ4TyYWp-0E3-gD0kSnTWfKIFSxYqCuEUddvfLI5LwqyKOWAUt0b3i6QaJP4i4_Ta01ufcVcanCQzqsm4BhSWUphECrfmRS1ekiA0-vPFVFYrGR3HU-GqYzYqMx0GMD2jNKYO2qxGXDfcdbippw4hkMFQox0NFmj3NO0McSuPaDAj7yJi6K3NP1kyUrrAxFx0mkvejV1A2g12BzS-_pdlmiSTcQ\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getPost",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getPost"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentSearch",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"agentCode\" : \"62\",\n    \"top\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getAgentSearch",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getAgentSearch"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAgentTelList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"type\" : \"\",\n   \"status\": \"\",\n   \"searchOption\": \"UE\",\n   \"pageNo\": 1,\n   \"pageSize\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getAgentTelList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getAgentTelList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetDialCodeList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getDialCodeList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getDialCodeList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.9 GetAgentTelLoginDeviceList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"1000010016\",\r\n    \"dialCode\": \"853\",\r\n    \"tel\": \"66663300\"\r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getAgentTelLoginDeviceList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getAgentTelLoginDeviceList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.10 GetAgentTelDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"10000000015860\",\r\n    \"dialCode\": \"86\",\r\n    \"tel\": \"12312312312\"\r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getAgentTelDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getAgentTelDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for BO_RESET_AGENT_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"BO_RESET_AGENT_PW\",\n    \"dialCode\" : \"1\",\n    \"tel\" : \"23123123\",\n    \"agentCodeIn\": \"10000000015527\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for BO_RESET_AGENT_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"BO_RESET_AGENT_PW\",\n    \"dialCode\" : \"1\",\n    \"tel\" : \"23123123\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n\t\"requestId\":\"99000000012144\",\n\t\"oneTimePassword\" :\"0000000\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetRequestId for BO_TEMP_AGENT_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\" : \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\" : \"SFAPPS\",\n    \"sysFunction\" : \"BO_TEMP_AGENT_PW\",\n    \"dialCode\" : \"1\",\n    \"tel\" : \"23123123\",\n    \"agentCodeIn\": \"10000000015527\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for BO_TEMP_AGENT_PW",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"BO_TEMP_AGENT_PW\",\n    \"dialCode\" : \"1\",\n    \"tel\" : \"23123123\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n\t\"requestId\":\"99000000012144\",\n\t\"oneTimePassword\" :\"0000000\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.14 UnlockIVR",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"50000000010082\",\r\n    \"dialCode\": \"1\",\r\n    \"tel\": \"12312312\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/unlockIVR",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"unlockIVR"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.12 GetAccountInfoSetting",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"1000010856\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getAccountInfoSetting",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getAccountInfoSetting"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.13 SetAccountInfoSetting",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"1000010856\",\r\n    \"actionTypes\": [\"RESET_TRAN_PW\", \"APPS_LOGIN\", \"APPS_TRANSFER\", \"RESET_LOGIN_PW\"],\r\n    \"actionCd\": \"ny23\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/setAccountInfoSetting",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"setAccountInfoSetting"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "18.1 GetGiftTranList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"1000010016\",\r\n    \"langCd\": \"zh-TW\",\r\n    \"giftStatus\": \"ISSUED\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetGiftTranList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetGiftTranList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "18.2 GetGiftDisplayItemList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"1000010054\",\r\n    \"langCd\": \"zh-TW\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetGiftDisplayItemList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetGiftDisplayItemList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "18.3 GetGiftTranDtl",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"1000010016\",\r\n    \"giftSummaryRID\": 10000001668236,\r\n    \"giftTicketRID\": 10000000010000,\r\n    \"langCd\": \"zh-TW\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetGiftTranDtl",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetGiftTranDtl"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "18.4 SetRedeemGift",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"1000010017\",\r\n    \"giftSummaryRID\": 10000001668236,\r\n    \"giftTicketRID\": 10000000010000\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRedeemGift",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRedeemGift"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "18.5 GetGiftIcon",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"giftTicketRID\": 10000000010000\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetGiftIcon",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetGiftIcon"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{api_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "46ee8852-a473-4e69-97b5-baac6f6e17e3",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "0eb5a21c-6e60-4e9f-9af0-3ecabf6528e8",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"protocolProfileBehavior": {}
+}

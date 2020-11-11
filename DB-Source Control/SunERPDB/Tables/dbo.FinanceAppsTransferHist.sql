@@ -1,0 +1,12 @@
+CREATE TABLE [dbo].[FinanceAppsTransferHist]
+(
+[RowID] [bigint] NOT NULL IDENTITY(1, 1),
+[TransferDt] [datetime2] NOT NULL,
+[AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[CurrCode] [char] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[Amount] [numeric] (18, 4) NOT NULL,
+[UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
+)
+GO
+ALTER TABLE [dbo].[FinanceAppsTransferHist] ADD PRIMARY KEY CLUSTERED  ([RowID])
+GO

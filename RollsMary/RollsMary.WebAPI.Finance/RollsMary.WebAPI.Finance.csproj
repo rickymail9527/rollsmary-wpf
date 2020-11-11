@@ -1,0 +1,371 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{C62F8BBA-F97A-4AAA-9975-19B823B8B029}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.WebAPI.Finance</RootNamespace>
+    <AssemblyName>RollsMary.WebAPI.Finance</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>false</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>
+    </IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>
+    </IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>
+    </IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>
+    </IISExpressUseClassicPipelineMode>
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.6.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.6.1\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="jose-jwt, Version=2.4.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\jose-jwt.2.5.0\lib\net461\jose-jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=6.7.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.JsonWebTokens.6.7.1\lib\net461\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=6.7.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.6.7.1\lib\net461\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=6.7.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.6.7.1\lib\net461\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="QRCoder, Version=1.3.0.0, Culture=neutral, PublicKeyToken=null" />
+    <Reference Include="StackExchange.Redis.Extensions.Core">
+      <HintPath>..\packages\StackExchange.Redis.Extensions.Core.3.5.0\lib\net46\StackExchange.Redis.Extensions.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis.StrongName, Version=1.2.6.0, Culture=neutral, PublicKeyToken=c219ff1ca8c2ce46, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\StackExchange.Redis.StrongName.1.2.6\lib\net46\StackExchange.Redis.StrongName.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=6.7.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.6.7.1\lib\net461\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.4\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.4\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.4\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Global.asax" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\V1\FinanceController.cs" />
+    <Compile Include="DataContext\Finance.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Finance.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\Finance_SUNERP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Finance_SUNERP.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Info\DataAccessObject.cs" />
+    <Compile Include="Models\Attributes\ExceptionHandlingAttribute.cs" />
+    <Compile Include="Models\Filter\JwtAuthActionFilter.cs" />
+    <Compile Include="Models\V1\AgentActiveAccountByQRCode.cs" />
+    <Compile Include="Models\V1\AgentTelLogin.cs" />
+    <Compile Include="Models\V1\BaseJsonModel.cs" />
+    <Compile Include="Models\V1\CageLogin.cs" />
+    <Compile Include="Models\V1\CancelLivePitRequest.cs" />
+    <Compile Include="Models\V1\CheckTelBindingStatus.cs" />
+    <Compile Include="Models\V1\TelForgotPassword.cs" />
+    <Compile Include="Models\V1\UnlockIVR.cs" />
+    <Compile Include="Models\V1\GetAgentTelDetail.cs" />
+    <Compile Include="Models\V1\GetAgentTelLoginDeviceList.cs" />
+    <Compile Include="Models\V1\GetAccountInfoSetting.cs" />
+    <Compile Include="Models\V1\SetAccountInfoSetting.cs" />
+    <Compile Include="Models\V1\SetAgentTelSysStatus.cs" />
+    <Compile Include="Models\V1\GetActiveAppointmentPitRequestList.cs" />
+    <Compile Include="Models\V1\GetAgentStoreCashChipByLocation.cs" />
+    <Compile Include="Models\V1\GetAppAuthPermAgreementSetting.cs" />
+    <Compile Include="Models\V1\GetDialCodeList.cs" />
+    <Compile Include="Models\V1\GetGiftIcon.cs" />
+    <Compile Include="Models\V1\GetAllSMSByCompNo.cs" />
+    <Compile Include="Models\V1\GetLatestAndUnreadSMS.cs" />
+    <Compile Include="Models\V1\GetLatestLoginInfo.cs" />
+    <Compile Include="Models\V1\GetLoginNeedSpecialOTPSettings.cs" />
+    <Compile Include="Models\V1\GetPost.cs" />
+    <Compile Include="Models\V1\GetPrivateAccConfigPermission.cs" />
+    <Compile Include="Models\V1\GetAgentSearch.cs" />
+    <Compile Include="Models\V1\LogoutAgentTel.cs" />
+    <Compile Include="Models\V1\QRCodeOneTimeLogin.cs" />
+    <Compile Include="Models\V1\SetAcceptAppAuthPermAgreement.cs" />
+    <Compile Include="Models\V1\SetLoginNeedSpecialOTP.cs" />
+    <Compile Include="Models\V1\SetRedeemGift.cs" />
+    <Compile Include="Models\V1\GetAgentTelList.cs" />
+    <Compile Include="Models\V1\GetAgentAuthConfigPermission.cs" />
+    <Compile Include="Models\V1\GetGiftTranDtl.cs" />
+    <Compile Include="Models\V1\FinanceAppsToken.cs" />
+    <Compile Include="Models\V1\GetAccountActionHistWithFilter.cs" />
+    <Compile Include="Models\V1\GetAgentBFExpenseSummary.cs" />
+    <Compile Include="Models\V1\GetAgentBFPointSummary.cs" />
+    <Compile Include="Models\V1\GetAgentBySearchStr.cs" />
+    <Compile Include="Models\V1\GetAgentAccList.cs" />
+    <Compile Include="Models\V1\GetAgentAuthList.cs" />
+    <Compile Include="Models\V1\GetAgentAuthTelStatusList.cs" />
+    <Compile Include="Models\V1\GetAgentExpenseDetail.cs" />
+    <Compile Include="Models\V1\GetAgentInfoByAgentCodeIn.cs" />
+    <Compile Include="Models\V1\GetAgentInHouseSummary.cs" />
+    <Compile Include="Models\V1\CheckApiAccessToken.cs" />
+    <Compile Include="Models\V1\GetAgentAccAndFrdRelList.cs" />
+    <Compile Include="Models\V1\GetAgentBal.cs" />
+    <Compile Include="Models\V1\GetAgentChipTranDetail.cs" />
+    <Compile Include="Models\V1\GetAgentFriendLst.cs" />
+    <Compile Include="Models\V1\GetAgentInHouseSummaryByCage.cs" />
+    <Compile Include="Models\V1\GetAgentPoint.cs" />
+    <Compile Include="Models\V1\GetAgentPointDtlByMth.cs" />
+    <Compile Include="Models\V1\GetAgentQRCode.cs" />
+    <Compile Include="Models\V1\GetAgentSMSByCompNoWithFilter.cs" />
+    <Compile Include="Models\V1\GetAgentSMSByMessageId.cs" />
+    <Compile Include="Models\V1\GetAgentSMSByTelWithFilter.cs" />
+    <Compile Include="Models\V1\GetAgentStoreCashChip.cs" />
+    <Compile Include="Models\V1\GetAgentSummaryDetail.cs" />
+    <Compile Include="Models\V1\GetAgentCapital.cs" />
+    <Compile Include="Models\V1\GetAgentSummaryList.cs" />
+    <Compile Include="Models\V1\GetAgentSummaryTotalInHKD.cs" />
+    <Compile Include="Models\V1\GetAppointmentPitRequestDtl.cs" />
+    <Compile Include="Models\V1\GetAppointmentPitRequestList.cs" />
+    <Compile Include="Models\V1\GetAppsPermission.cs" />
+    <Compile Include="Models\V1\GetCageDetails.cs" />
+    <Compile Include="Models\V1\GetCaptcha.cs" />
+    <Compile Include="Models\V1\GetCompanyList.cs" />
+    <Compile Include="Models\V1\GetGiftDisplayItemList.cs" />
+    <Compile Include="Models\V1\GetGiftTranList.cs" />
+    <Compile Include="Models\V1\GetLivePitRequestDtl.cs" />
+    <Compile Include="Models\V1\GetLivePitRequestList.cs" />
+    <Compile Include="Models\V1\GetLoginTelAgentList.cs" />
+    <Compile Include="Models\V1\GetLoginTelStatus.cs" />
+    <Compile Include="Models\V1\GetReport.cs" />
+    <Compile Include="Models\V1\GetReportCommission.cs" />
+    <Compile Include="Models\V1\GetReportExpense.cs" />
+    <Compile Include="Models\V1\GetReportMarker.cs" />
+    <Compile Include="Models\V1\GetReportMarkerSpecial.cs" />
+    <Compile Include="Models\V1\GetReportMarkerTran.cs" />
+    <Compile Include="Models\V1\GetReportRollingDetail.cs" />
+    <Compile Include="Models\V1\GetReportRollingSummary.cs" />
+    <Compile Include="Models\V1\GetReportStore.cs" />
+    <Compile Include="Models\V1\GetSMSGroupOptionsList.cs" />
+    <Compile Include="Models\V1\GetSMSTotUnreadByTel.cs" />
+    <Compile Include="Models\V1\GetSubAgentCommDetail.cs" />
+    <Compile Include="Models\V1\GetSubAgentCreditTotal.cs" />
+    <Compile Include="Models\V1\GetSubAgentInfoByType.cs" />
+    <Compile Include="Models\V1\GetSubAgentInfoDtlByType.cs" />
+    <Compile Include="Models\V1\GetSubAgentLatestRecords.cs" />
+    <Compile Include="Models\V1\GetSubAgentLevelInfo.cs" />
+    <Compile Include="Models\V1\GetSubAgentCredit.cs" />
+    <Compile Include="Models\V1\GetSubAgentRollingByMonths.cs" />
+    <Compile Include="Models\V1\GetSubAgentInfo.cs" />
+    <Compile Include="Models\V1\GetSubAgentLatestList.cs" />
+    <Compile Include="Models\V1\GetSubAgentCommission.cs" />
+    <Compile Include="Models\V1\GetSubAgentRollingDetail.cs" />
+    <Compile Include="Models\V1\GetSubAgentMarkerDetail.cs" />
+    <Compile Include="Models\V1\GetPenaltyDetail.cs" />
+    <Compile Include="Models\V1\GetFreezeMarkerDtl.cs" />
+    <Compile Include="Models\V1\GetAgentMarkerInHKD.cs" />
+    <Compile Include="Models\V1\GetAgentMarkerSummary.cs" />
+    <Compile Include="Models\V1\GetAgentMarkerDetailByType.cs" />
+    <Compile Include="Models\V1\GetAgentSummaryInHKD.cs" />
+    <Compile Include="Models\V1\GetSubAgentSummary.cs" />
+    <Compile Include="Models\V1\GetTableSummary.cs" />
+    <Compile Include="Models\V1\GetTableTranList.cs" />
+    <Compile Include="Models\V1\GetTransferCentreAccHistory.cs" />
+    <Compile Include="Models\V1\GetUserInfoByActionCode.cs" />
+    <Compile Include="Models\V1\JWTClaimsModel.cs" />
+    <Compile Include="Models\V1\RemoveAgentFriendLst.cs" />
+    <Compile Include="Models\V1\ResetOneTimePassword.cs" />
+    <Compile Include="Models\V1\SetAcceptAppAgreement.cs" />
+    <Compile Include="Models\V1\SetAgentConfigPermission.cs" />
+    <Compile Include="Models\V1\SetAgentFriendLst.cs" />
+    <Compile Include="Models\V1\SetAgentLoginPassword.cs" />
+    <Compile Include="Models\V1\SetAgentPrivatePermission.cs" />
+    <Compile Include="Models\V1\SetAgentTel.cs" />
+    <Compile Include="Models\V1\SetApiAccessToken.cs" />
+    <Compile Include="Models\V1\SetAppsPermission.cs" />
+    <Compile Include="Models\V1\SetCancelAppointmentPitRequest.cs" />
+    <Compile Include="Models\V1\SetCancelTransferCentreAccHistory.cs" />
+    <Compile Include="Models\V1\SetDocument.cs" />
+    <Compile Include="Models\V1\SetIVR.cs" />
+    <Compile Include="Models\V1\SetLivePitRequest.cs" />
+    <Compile Include="Models\V1\SetProcessAppsLoginInfoDtl.cs" />
+    <Compile Include="Models\V1\SetRequestId.cs" />
+    <Compile Include="Models\V1\SetSMSReadByCompNo.cs" />
+    <Compile Include="Models\V1\SetSMSReadByMessageId.cs" />
+    <Compile Include="Models\V1\SetTransferModel.cs" />
+    <Compile Include="Models\V1\SetVerifyAllPass.cs" />
+    <Compile Include="Models\V1\TelLogin.cs" />
+    <Compile Include="Models\V1\GetPopupPost.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SystemClass\Crypt.cs" />
+    <Compile Include="SystemClass\CryptContentNegotiator.cs" />
+    <Compile Include="SystemClass\CryptMediaTypeFormatter.cs" />
+    <Compile Include="SystemClass\Utils.cs" />
+    <Compile Include="SystemClass\WebApiLogHandler.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="DataContext\Finance.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>Finance.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="DataContext\Finance.dbml.layout">
+      <DependentUpon>Finance.dbml</DependentUpon>
+    </None>
+    <Content Include="DataContext\Finance_SUNERP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>Finance_SUNERP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="DataContext\Finance_SUNERP.dbml.layout">
+      <DependentUpon>Finance_SUNERP.dbml</DependentUpon>
+    </None>
+    <Content Include="DBConfigForApiFinance.config" />
+    <Content Include="Key\privateKey.pem" />
+    <Content Include="Key\publicKey.pem" />
+    <None Include="packages.config" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
+      <Project>{6f647b59-df08-4cef-bee0-eb9dae39259d}</Project>
+      <Name>AcsFabric.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
+      <Name>RollsMary.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share.WebAPI\RollsMary.Share.WebAPI.csproj">
+      <Project>{8e18055f-4020-433c-897a-b6cadb8d7702}</Project>
+      <Name>RollsMary.Share.WebAPI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>51594</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost/RollsMary.WebAPI.Finance</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

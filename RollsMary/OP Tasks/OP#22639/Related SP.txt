@@ -1,0 +1,2 @@
+[spq].[GetSettleTranSummary_Report]
+[spq].[GetSettleTranDtl_Report]

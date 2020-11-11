@@ -1,0 +1,78 @@
+﻿<local:BaseCore x:Class="RollsMary.TeleBet.View.Popup.PopupSCMv3TelebetGameHistView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        mc:Ignorable="d" 
+        Height="500">
+    <local:BaseCore.Resources>
+
+        <uc:UcBusyCtrl x:Key="UcBusy"/>
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource UcBusy}">
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" DockPanel.Dock="Top">
+                <TextBlock Text="{x:Static lang:Lang.txtRecordCount}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                <TextBlock Text="{Binding RecordCount}" Style="{StaticResource TextStyle_Data}" Margin="5,0,20,0"/>
+            </StackPanel>
+
+            <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right" ></uc:UcPagerView>
+            <b:ListViewEx ItemsSource="{Binding TeleBetGameHistLst}"
+                          ScrollViewer.HorizontalScrollBarVisibility="Visible"                          
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <b:ListViewEx.ContextMenu>
+                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                        <MenuItem 
+                              Header="{x:Static lang:Lang.global_btnExport}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:InvokeCommandAction Command="{Binding ExportCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </MenuItem>
+                        <MenuItem 
+                          Header="{x:Static lang:Lang.global_btnExportAll}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:InvokeCommandAction Command="{Binding ExportAllCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </MenuItem>
+                    </ContextMenu>
+                </b:ListViewEx.ContextMenu>
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtAgent}"
+                                                    CellTemplate="{StaticResource Template_SUNERP_AgentCode}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCName}"
+                                                    DisplayMemberBinding="{Binding AgentCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingTelAgentCnt}"
+                                                    DisplayMemberBinding="{Binding TelbCustomerID}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCustTelCName}"
+                                                    DisplayMemberBinding="{Binding CustomerCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCurDateTime}"
+                                                    DisplayMemberBinding="{Binding TranDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCompNo}"
+                                                    DisplayMemberBinding="{Binding CageCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wType}"
+                                                    DisplayMemberBinding="{Binding TranTypeCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TeleBetGameHistTranTypeCdOptLst.Options}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtBetType}"
+                                                    DisplayMemberBinding="{Binding BetResult, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TeleBetGameHistBetResultOptLst.Options}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wAmountPoint}"
+                                                    DisplayMemberBinding="{Binding TranAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCashChip_ToNew_Tenk}"
+                                                    DisplayMemberBinding="{Binding BalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+    </AdornerDecorator>
+</local:BaseCore>

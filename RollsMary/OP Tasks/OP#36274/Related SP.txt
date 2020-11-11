@@ -1,0 +1,5 @@
+[SUNERP].[apiSet].[SUN_SetCreditApplication]
+[RollsMary].[spq].[SUNMD_GetAssistantMonitorSummaryV2]
+[SUNERP].[apiGet].[SUN_GetCreditApplicationListByStatus]
+[SUNERP].[apiGet].[SUN_GetCreditApplicationTotalByStatus]
+[SUNERP].[apiGet].[SUN_GetCreditApplication]

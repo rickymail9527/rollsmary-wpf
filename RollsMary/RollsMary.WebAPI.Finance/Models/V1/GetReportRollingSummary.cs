@@ -1,0 +1,27 @@
+﻿using Newtonsoft.Json;
+
+namespace RollsMary.WebAPI.Finance.Models.V1 {
+    public class GetReportRollingSummaryRt {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "period")]
+        public string pPeriod { get; set; }
+
+        [JsonProperty(PropertyName = "includeDown")]
+        public string pIncludeDown { get; set; }
+
+        [JsonProperty(PropertyName = "compNoStr")]
+        public string pCompNoStr { get; set; }
+
+        [JsonProperty(PropertyName = "currCode")]
+        public string pCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "language")]
+        public string pLanguage { get; set; }
+
+        public GetReportRollingSummaryRt() {
+            this.pCompNoStr = "0";
+        }
+    }
+}
