@@ -13,9 +13,12 @@ namespace RollsMary.UnitTest.Models {
         public string wFunctionName { get; set; }
         public int wTestCaseSeqNo { get; set; }
         public string wInputJson { get; set; }
+        public string wUrlPath { get; set; }
         public string wResultJson { get; set; }
+        public int wResultLen { get; set; }
         public string wTestResult { get; set; }
         public string wTestResultMessage { get; set; }
+        public int wRtnCode { get; set; }
 
     }
 }

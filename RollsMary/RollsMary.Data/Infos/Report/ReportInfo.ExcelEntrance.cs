@@ -881,6 +881,16 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptMDMemberKpi(__valCollect);
                     break;
                 #endregion
+                #region 每期客人總轉碼
+                case "RROLLINGGIFTRATINGBYPERIOD":
+                    _rpt = new ExRptRollingGiftRatingByPeriod(__valCollect);
+                    break;
+                #endregion
+                #region 每場轉碼明細
+                case "RROLLINGGIFTRATINGDTLBYPERIOD":
+                    _rpt = new ExRptRollingGiftRatingDtlByPeriod(__valCollect);
+                    break;
+                #endregion
 
                 #region MD戶口接觸報表
 

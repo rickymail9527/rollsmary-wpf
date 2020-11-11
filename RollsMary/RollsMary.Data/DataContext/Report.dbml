@@ -15585,6 +15585,36 @@
       <Column Name="wCommRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptRollingGiftRatingDtlByPeriod" Method="GetRptRollingGiftRatingDtlByPeriod">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="GetRptRollingGiftRatingDtlByPeriodResult">
+      <Column Name="wPeroidNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRollingKeyHKD" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wRollingHKD" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(22,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptRollingGiftRatingByPeriod" Method="GetRptRollingGiftRatingByPeriod">
+    <Parameter Name="pDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="GetRptRollingGiftRatingByPeriodResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wPeroidNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentGroup" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRollingHKD" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wGiftRank" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGiftAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetRptMDAgentDetailInfo" Method="GetRptMDAgentDetailInfo">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pIncludeInactiveAccount" Type="System.String" DbType="VarChar(1)" />

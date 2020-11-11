@@ -27372,6 +27372,15 @@ namespace RollsMary.Agent.AgentService {
         private string wPlaceOfIssueDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProfessionCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProfessionPositionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProfessionRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wProvinceCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27382,6 +27391,12 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wSmallAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSourceOfFundCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSourceOfFundRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSpecialCreateContentField;
@@ -28404,6 +28419,45 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProfessionCode {
+            get {
+                return this.wProfessionCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProfessionCodeField, value) != true)) {
+                    this.wProfessionCodeField = value;
+                    this.RaisePropertyChanged("wProfessionCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProfessionPosition {
+            get {
+                return this.wProfessionPositionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProfessionPositionField, value) != true)) {
+                    this.wProfessionPositionField = value;
+                    this.RaisePropertyChanged("wProfessionPosition");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProfessionRemark {
+            get {
+                return this.wProfessionRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProfessionRemarkField, value) != true)) {
+                    this.wProfessionRemarkField = value;
+                    this.RaisePropertyChanged("wProfessionRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wProvinceCode {
             get {
                 return this.wProvinceCodeField;
@@ -28451,6 +28505,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wSmallAmountField.Equals(value) != true)) {
                     this.wSmallAmountField = value;
                     this.RaisePropertyChanged("wSmallAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSourceOfFundCode {
+            get {
+                return this.wSourceOfFundCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSourceOfFundCodeField, value) != true)) {
+                    this.wSourceOfFundCodeField = value;
+                    this.RaisePropertyChanged("wSourceOfFundCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSourceOfFundRemark {
+            get {
+                return this.wSourceOfFundRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSourceOfFundRemarkField, value) != true)) {
+                    this.wSourceOfFundRemarkField = value;
+                    this.RaisePropertyChanged("wSourceOfFundRemark");
                 }
             }
         }
@@ -85307,22 +85387,46 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<decimal> wBChip_S_CashChipField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_CashChipHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_CashHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBChip_S_ChequeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_ChequeHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBChip_StoreField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_StoreHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBChip_W_CommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_CommHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBChip_W_RemittanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_RemittanceHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBChip_W_WinField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_WinHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBChip_WinField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_WinHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
@@ -85343,7 +85447,16 @@ namespace RollsMary.Agent.AgentService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsHideCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wSCC_Bal_afterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wSCC_Bal_after_CashField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -85434,6 +85547,32 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_CashChipHKD {
+            get {
+                return this.wBChip_S_CashChipHKDField;
+            }
+            set {
+                if ((this.wBChip_S_CashChipHKDField.Equals(value) != true)) {
+                    this.wBChip_S_CashChipHKDField = value;
+                    this.RaisePropertyChanged("wBChip_S_CashChipHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_CashHKD {
+            get {
+                return this.wBChip_S_CashHKDField;
+            }
+            set {
+                if ((this.wBChip_S_CashHKDField.Equals(value) != true)) {
+                    this.wBChip_S_CashHKDField = value;
+                    this.RaisePropertyChanged("wBChip_S_CashHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wBChip_S_Cheque {
             get {
                 return this.wBChip_S_ChequeField;
@@ -85442,6 +85581,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wBChip_S_ChequeField.Equals(value) != true)) {
                     this.wBChip_S_ChequeField = value;
                     this.RaisePropertyChanged("wBChip_S_Cheque");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_ChequeHKD {
+            get {
+                return this.wBChip_S_ChequeHKDField;
+            }
+            set {
+                if ((this.wBChip_S_ChequeHKDField.Equals(value) != true)) {
+                    this.wBChip_S_ChequeHKDField = value;
+                    this.RaisePropertyChanged("wBChip_S_ChequeHKD");
                 }
             }
         }
@@ -85460,6 +85612,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_StoreHKD {
+            get {
+                return this.wBChip_StoreHKDField;
+            }
+            set {
+                if ((this.wBChip_StoreHKDField.Equals(value) != true)) {
+                    this.wBChip_StoreHKDField = value;
+                    this.RaisePropertyChanged("wBChip_StoreHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wBChip_W_Comm {
             get {
                 return this.wBChip_W_CommField;
@@ -85468,6 +85633,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wBChip_W_CommField.Equals(value) != true)) {
                     this.wBChip_W_CommField = value;
                     this.RaisePropertyChanged("wBChip_W_Comm");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_CommHKD {
+            get {
+                return this.wBChip_W_CommHKDField;
+            }
+            set {
+                if ((this.wBChip_W_CommHKDField.Equals(value) != true)) {
+                    this.wBChip_W_CommHKDField = value;
+                    this.RaisePropertyChanged("wBChip_W_CommHKD");
                 }
             }
         }
@@ -85486,6 +85664,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_RemittanceHKD {
+            get {
+                return this.wBChip_W_RemittanceHKDField;
+            }
+            set {
+                if ((this.wBChip_W_RemittanceHKDField.Equals(value) != true)) {
+                    this.wBChip_W_RemittanceHKDField = value;
+                    this.RaisePropertyChanged("wBChip_W_RemittanceHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wBChip_W_Win {
             get {
                 return this.wBChip_W_WinField;
@@ -85499,6 +85690,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_WinHKD {
+            get {
+                return this.wBChip_W_WinHKDField;
+            }
+            set {
+                if ((this.wBChip_W_WinHKDField.Equals(value) != true)) {
+                    this.wBChip_W_WinHKDField = value;
+                    this.RaisePropertyChanged("wBChip_W_WinHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wBChip_Win {
             get {
                 return this.wBChip_WinField;
@@ -85507,6 +85711,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wBChip_WinField.Equals(value) != true)) {
                     this.wBChip_WinField = value;
                     this.RaisePropertyChanged("wBChip_Win");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_WinHKD {
+            get {
+                return this.wBChip_WinHKDField;
+            }
+            set {
+                if ((this.wBChip_WinHKDField.Equals(value) != true)) {
+                    this.wBChip_WinHKDField = value;
+                    this.RaisePropertyChanged("wBChip_WinHKD");
                 }
             }
         }
@@ -85590,6 +85807,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsHideCurrCode {
+            get {
+                return this.wIsHideCurrCodeField;
+            }
+            set {
+                if ((this.wIsHideCurrCodeField.Equals(value) != true)) {
+                    this.wIsHideCurrCodeField = value;
+                    this.RaisePropertyChanged("wIsHideCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLocation {
             get {
                 return this.wLocationField;
@@ -85598,6 +85828,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wLocationField, value) != true)) {
                     this.wLocationField = value;
                     this.RaisePropertyChanged("wLocation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wSCC_Bal_after {
+            get {
+                return this.wSCC_Bal_afterField;
+            }
+            set {
+                if ((this.wSCC_Bal_afterField.Equals(value) != true)) {
+                    this.wSCC_Bal_afterField = value;
+                    this.RaisePropertyChanged("wSCC_Bal_after");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wSCC_Bal_after_Cash {
+            get {
+                return this.wSCC_Bal_after_CashField;
+            }
+            set {
+                if ((this.wSCC_Bal_after_CashField.Equals(value) != true)) {
+                    this.wSCC_Bal_after_CashField = value;
+                    this.RaisePropertyChanged("wSCC_Bal_after_Cash");
                 }
             }
         }

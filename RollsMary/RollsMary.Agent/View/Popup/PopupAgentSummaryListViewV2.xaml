@@ -349,6 +349,24 @@
                                 Foreground="red"
                                 Style="{StaticResource TextStyle_Header_Sub}"
                                 Text="{Binding wChip_S_Cash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <!--<TextBlock
+                                Margin="5,0,0,0"
+                                Foreground="Blue"
+                                Style="{StaticResource TextStyle_Header_Sub}"
+                                Text="("
+                                Visibility="{Binding ViswChip_S_Cash_After}" />
+                            <TextBlock
+                                Margin="5,0,0,0"
+                                Foreground="Blue"
+                                Style="{StaticResource TextStyle_Header_Sub}"
+                                Text="{Binding wChip_S_Cash_After, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                Visibility="{Binding ViswChip_S_Cash_After}" />
+                            <TextBlock
+                                Margin="5,0,0,0"
+                                Foreground="Blue"
+                                Style="{StaticResource TextStyle_Header_Sub}"
+                                Text=")"
+                                Visibility="{Binding ViswChip_S_Cash_After}" />-->
                             <TextBlock
                                 Margin="5,0,0,0"
                                 Foreground="red"
@@ -408,7 +426,8 @@
                         <StackPanel>
                             <AdornerDecorator>
                                 <b:ListViewEx
-                                    Height="500"
+                                    MinHeight="500"
+                                    MaxHeight="600"
                                     b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                                     ItemsSource="{Binding DataSet_Detail}"

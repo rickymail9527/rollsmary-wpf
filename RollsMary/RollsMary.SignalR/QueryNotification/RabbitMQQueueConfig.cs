@@ -6,13 +6,13 @@ using RollsMary.SignalR.Helper;
 
 namespace RollsMary.SignalR.QueryNotification {
     public sealed class RabbitMQQueueConfig {
-        private const string RM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.RollsMaryConnectionString";
+        private const string SUNERP_CONNECTION_STR = "RollsMary.Data.Properties.Settings.SUNERPConnectionString";
         private readonly List<RabbitMQQueue> __rabbitMQQueues;
 
         // ******************************************************************************** //
 
         public RabbitMQQueueConfig() {
-            var _dbConnectionStr = ConfigurationManager.ConnectionStrings[RM_CONNECTION_STR].ConnectionString;
+            var _dbConnectionStr = ConfigurationManager.ConnectionStrings[SUNERP_CONNECTION_STR].ConnectionString;
             __rabbitMQQueues = LoadRabbitMQQueues(_dbConnectionStr);
         }
 
@@ -23,7 +23,7 @@ namespace RollsMary.SignalR.QueryNotification {
         private static List<RabbitMQQueue> LoadRabbitMQQueues(string dbConnectionStr) {
             // Load RabbitMQ queues from DB.
             const string sql = @"SELECT [QueueName], [Durable], [Exclusive], [AutoDelete], [Exchange], [BindingKey], [PrefetchCount], [AutoAck], [RequeueOnFailure]
-                                   FROM [MQQueue]
+                                   FROM [MQQueueV3]
                                   WHERE [ServiceType] = 'rollsmary-signalr'";
 
             using (SqlConnection _sqlConn = new SqlConnection(dbConnectionStr)) {

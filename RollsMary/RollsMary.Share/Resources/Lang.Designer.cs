@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -28308,7 +28308,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 股息 / 月息 / 現金回贈.
+        ///   Looks up a localized string similar to 月息 / 現金回贈.
         /// </summary>
         public static string txtContribution_CashRebate {
             get {
@@ -52697,7 +52697,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 5年.
+        ///   Looks up a localized string similar to 5年前.
         /// </summary>
         public static string txtPreYearMth_FiveYears {
             get {
@@ -52706,7 +52706,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 1個月.
+        ///   Looks up a localized string similar to 1個月前.
         /// </summary>
         public static string txtPreYearMth_OneMonths {
             get {
@@ -52715,7 +52715,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 1年.
+        ///   Looks up a localized string similar to 1年前.
         /// </summary>
         public static string txtPreYearMth_OneYear {
             get {
@@ -52724,7 +52724,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 6個月.
+        ///   Looks up a localized string similar to 6個月前.
         /// </summary>
         public static string txtPreYearMth_SixMonths {
             get {
@@ -52733,7 +52733,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 3個月.
+        ///   Looks up a localized string similar to 3個月前.
         /// </summary>
         public static string txtPreYearMth_ThreeMonths {
             get {
@@ -52742,7 +52742,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 3年.
+        ///   Looks up a localized string similar to 3年前.
         /// </summary>
         public static string txtPreYearMth_ThreeYears {
             get {
@@ -82259,6 +82259,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 每期客人總轉碼.
+        /// </summary>
+        public static string typeRROLLINGGIFTRATINGBYPERIOD_Core {
+            get {
+                return ResourceManager.GetString("typeRROLLINGGIFTRATINGBYPERIOD_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 每期客人總轉碼.
+        /// </summary>
+        public static string typeRROLLINGGIFTRATINGBYPERIOD_Report {
+            get {
+                return ResourceManager.GetString("typeRROLLINGGIFTRATINGBYPERIOD_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 每場轉碼明細.
+        /// </summary>
+        public static string typeRROLLINGGIFTRATINGDTLBYPERIOD_Core {
+            get {
+                return ResourceManager.GetString("typeRROLLINGGIFTRATINGDTLBYPERIOD_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 每場轉碼明細.
+        /// </summary>
+        public static string typeRROLLINGGIFTRATINGDTLBYPERIOD_Report {
+            get {
+                return ResourceManager.GetString("typeRROLLINGGIFTRATINGDTLBYPERIOD_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 轉碼細數列表.
         /// </summary>
         public static string typeRROLLINGLISTDTLRPT_Report {
@@ -84158,6 +84194,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 推薦人設定.
+        /// </summary>
+        public static string typeSUNERP_REFERRER_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REFERRER_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 推薦人佣金交易.
+        /// </summary>
+        public static string typeSUNERP_REFERREREXCHANGE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REFERREREXCHANGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款交易-取消.
         /// </summary>
         public static string typeSUNERP_REMITTANCE_CANCEL_Core {
@@ -84577,6 +84631,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNPPL_PERFORMANCE_Core {
             get {
                 return ResourceManager.GetString("typeSUNPPL_PERFORMANCE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 實時在場數.
+        /// </summary>
+        public static string typeSUNPPL_PITCOUNT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_PITCOUNT_Core", resourceCulture);
             }
         }
         
@@ -100221,6 +100284,15 @@ namespace RollsMary.Share.Resources {
         public static string wSourceOfFund {
             get {
                 return ResourceManager.GetString("wSourceOfFund", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 主要資金來源.
+        /// </summary>
+        public static string wSourceOfFund_Roli {
+            get {
+                return ResourceManager.GetString("wSourceOfFund_Roli", resourceCulture);
             }
         }
         

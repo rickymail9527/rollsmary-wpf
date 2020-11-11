@@ -6867,6 +6867,7 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition MinWidth="130" />
                             <ColumnDefinition MinWidth="130" />
+                            <ColumnDefinition MinWidth="130" />
                         </Grid.ColumnDefinitions>
                         <Border
                             Grid.Row="0"
@@ -6877,11 +6878,22 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Foreground="White"
-                                Text="HKD" />
+                                Text="USD" />
                         </Border>
                         <Border
                             Grid.Row="0"
                             Grid.Column="1"
+                            Grid.ColumnSpan="1"
+                            Style="{StaticResource Boder_Header}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Foreground="White"
+                                Text="HKD" />
+                        </Border>
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="2"
                             Grid.ColumnSpan="1"
                             Style="{StaticResource Boder_Header}">
                             <TextBlock
@@ -6894,7 +6906,7 @@
                             Grid.Row="1"
                             Grid.RowSpan="2"
                             Grid.Column="0"
-                            Grid.ColumnSpan="2"
+                            Grid.ColumnSpan="3"
                             Style="{StaticResource Boder_Header}">
                             <TextBlock
                                 HorizontalAlignment="Center"
@@ -6903,10 +6915,19 @@
                                 Foreground="White"
                                 Text="{x:Static lang:Lang.txtVietnam}" />
                         </Border>
-
                         <Border
                             Grid.Row="3"
                             Grid.Column="0"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock Text="{Binding FDBS_V2_BONUS_POINT_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="3"
+                            Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -6916,7 +6937,7 @@
                         </Border>
                         <Border
                             Grid.Row="3"
-                            Grid.Column="1"
+                            Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -6928,6 +6949,33 @@
                         <Border
                             Grid.Row="4"
                             Grid.Column="0"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_TELB_POINT_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="TELEBET_DRINK_0_USD_viet01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="4"
+                            Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -6953,7 +7001,7 @@
                         </Border>
                         <Border
                             Grid.Row="4"
-                            Grid.Column="1"
+                            Grid.Column="2"
                             Height="32"
                             VerticalAlignment="Top"
                             BorderThickness="1,0,1,1"
@@ -6988,6 +7036,31 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_POINT_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="NORMAL_DRINK__0_USD_viet01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="5"
+                            Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_BF_POINT_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
@@ -7006,7 +7079,7 @@
                         </Border>
                         <Border
                             Grid.Row="5"
-                            Grid.Column="1"
+                            Grid.Column="2"
                             Height="32"
                             VerticalAlignment="Bottom"
                             BorderThickness="1,0,1,1"
@@ -7041,6 +7114,31 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_MTHINT_POINT_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="MTHINT_DRINK__0_USD_viet01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="6"
+                            Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_MTHINT_POINT_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
@@ -7059,7 +7157,7 @@
                         </Border>
                         <Border
                             Grid.Row="6"
-                            Grid.Column="1"
+                            Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -7092,6 +7190,31 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_TELB_POINT_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="Y_0_USD_viet01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="7"
+                            Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_CUR_TELB_POINT_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
@@ -7110,7 +7233,7 @@
                         </Border>
                         <Border
                             Grid.Row="7"
-                            Grid.Column="1"
+                            Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -7143,7 +7266,7 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
-                                    Text="{Binding FDBS_V2_CURRENT_POINT_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Text="{Binding FDBS_V2_CURRENT_POINT_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
                                         <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
@@ -7162,6 +7285,31 @@
                         <Border
                             Grid.Row="8"
                             Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CURRENT_POINT_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopCurrMTHDrink" />
+                                                    <Binding Source="Y_0_HKD_viet01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="8"
+                            Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -7194,6 +7342,31 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_EXP_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="_BFEXP__0_USD_viet01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_BF_EXP_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
@@ -7212,7 +7385,7 @@
                         </Border>
                         <Border
                             Grid.Row="9"
-                            Grid.Column="1"
+                            Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -7245,6 +7418,31 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_BF_EXP_CARD_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopBFDrink" />
+                                                    <Binding Source="__UO_0_USD_viet01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="10"
+                            Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_BF_EXP_CARD_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
@@ -7263,7 +7461,7 @@
                         </Border>
                         <Border
                             Grid.Row="10"
-                            Grid.Column="1"
+                            Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -7296,6 +7494,31 @@
 
                                 <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="_0_USD_viet01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="11"
+                            Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_CUR_EXP_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
                                     <TextBlock.InputBindings>
@@ -7314,7 +7537,7 @@
                         </Border>
                         <Border
                             Grid.Row="11"
-                            Grid.Column="1"
+                            Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -7345,12 +7568,22 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
 
-                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
                             </DockPanel>
                         </Border>
                         <Border
                             Grid.Row="12"
                             Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Center" />
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -7362,6 +7595,31 @@
                         <Border
                             Grid.Row="13"
                             Grid.Column="0"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Style="{StaticResource TextStyle_Path}"
+                                    Text="{Binding FDBS_V2_CUR_EXP_CARD_wVietnam_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding PopPageCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="PopEXPDrink" />
+                                                    <Binding Source="UO_0_USD_viet01" />
+                                                    <Binding />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -7386,7 +7644,7 @@
                         </Border>
                         <Border
                             Grid.Row="13"
-                            Grid.Column="1"
+                            Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">

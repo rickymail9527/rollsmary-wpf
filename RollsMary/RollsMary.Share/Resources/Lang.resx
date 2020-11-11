@@ -34210,10 +34210,10 @@
 	<data name="txtCompExpend" xml:space="preserve">
     <value>公司支出</value>
   </data>
-	<data name="txtContribution_CashRebate" xml:space="preserve">
-    <value>股息 / 月息 / 現金回贈</value>
+  <data name="txtContribution_CashRebate" xml:space="preserve">
+    <value>月息 / 現金回贈</value>
   </data>
-	<data name="txtContribution_ShareholderDividends" xml:space="preserve">
+  <data name="txtContribution_ShareholderDividends" xml:space="preserve">
     <value>股東分紅</value>
   </data>
 	<data name="txtContribution_Commission" xml:space="preserve">
@@ -34429,25 +34429,25 @@
 	<data name="typeSUNPPL_ROOMREQUEST_Core" xml:space="preserve">
     <value>派房管理</value>
   </data>
-	<data name="txtPreYearMth_FiveYears" xml:space="preserve">
-    <value>5年</value>
+  <data name="txtPreYearMth_FiveYears" xml:space="preserve">
+    <value>5年前</value>
   </data>
-	<data name="txtPreYearMth_ThreeYears" xml:space="preserve">
-    <value>3年</value>
+  <data name="txtPreYearMth_ThreeYears" xml:space="preserve">
+    <value>3年前</value>
   </data>
-	<data name="txtPreYearMth_OneYear" xml:space="preserve">
-    <value>1年</value>
+  <data name="txtPreYearMth_OneYear" xml:space="preserve">
+    <value>1年前</value>
   </data>
-	<data name="txtPreYearMth_SixMonths" xml:space="preserve">
-    <value>6個月</value>
+  <data name="txtPreYearMth_SixMonths" xml:space="preserve">
+    <value>6個月前</value>
   </data>
-	<data name="txtPreYearMth_ThreeMonths" xml:space="preserve">
-    <value>3個月</value>
+  <data name="txtPreYearMth_ThreeMonths" xml:space="preserve">
+    <value>3個月前</value>
   </data>
-	<data name="txtPreYearMth_OneMonths" xml:space="preserve">
-    <value>1個月</value>
+  <data name="txtPreYearMth_OneMonths" xml:space="preserve">
+    <value>1個月前</value>
   </data>
-	<data name="txtPreYearMth_EndLastYear" xml:space="preserve">
+  <data name="txtPreYearMth_EndLastYear" xml:space="preserve">
     <value>年初至今</value>
   </data>
 	<data name="txtCumulativePerformance" xml:space="preserve">
@@ -34657,6 +34657,18 @@
 	<data name="action_UNLOCK_type" xml:space="preserve">
     <value>解鎖</value>
   </data>
+	<data name="typeRROLLINGGIFTRATINGBYPERIOD_Core" xml:space="preserve">
+    <value>每期客人總轉碼</value>
+  </data>
+	<data name="typeRROLLINGGIFTRATINGDTLBYPERIOD_Core" xml:space="preserve">
+    <value>每場轉碼明細</value>
+  </data>
+	<data name="typeRROLLINGGIFTRATINGBYPERIOD_Report" xml:space="preserve">
+    <value>每期客人總轉碼</value>
+  </data>
+	<data name="typeRROLLINGGIFTRATINGDTLBYPERIOD_Report" xml:space="preserve">
+    <value>每場轉碼明細</value>
+  </data>
 	<data name="txtVIPRoomInfo" xml:space="preserve">
     <value>貴賓廳資料</value>
   </data>
@@ -34669,11 +34681,22 @@
 	<data name="txtErrorVIPRoomLang" xml:space="preserve">
     <value>貴賓廳語言不能為空！</value>
   </data>
-	<data name="typePERSONALPERFORMRPT_Report" xml:space="preserve">
+  <data name="typeSUNERP_REFERRER_Core" xml:space="preserve">
+    <value>推薦人設定</value>
+  </data>
+  <data name="typeSUNERP_REFERREREXCHANGE_Core" xml:space="preserve">
+    <value>推薦人佣金交易</value>
+  </data>
+  <data name="typePERSONALPERFORMRPT_Report" xml:space="preserve">
     <value>個人表現獎報表</value>
       </data>
 	<data name="txtDealDt" xml:space="preserve">
     <value>已處理跟進時間</value>
   </data>
-
+  <data name="wSourceOfFund_Roli" xml:space="preserve">
+    <value>主要資金來源</value>
+  </data>
+  <data name="typeSUNPPL_PITCOUNT_Core" xml:space="preserve">
+    <value>實時在場數</value>
+  </data>
 </root>
