@@ -935,24 +935,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<Finance_GetLoginTelStatusResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.Finance_SetVerifyAllPass", IsComposable=true)]
-		public object Finance_SetVerifyAllPass([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pMainCompNo, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
-			pErrMsg = ((string)(result.GetParameterValue(4)));
-			return ((object)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.Finance_TempOneTimePassword", IsComposable=true)]
-		public object Finance_TempOneTimePassword([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestId, pUpdBy, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
-			pErrMsg = ((string)(result.GetParameterValue(3)));
-			return ((object)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.Finance_UnlockAgentTel")]
 		public ISingleResult<Finance_UnlockAgentTelResult> Finance_UnlockAgentTel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLockType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -984,6 +966,24 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pStatus, pSearchOption, pPageNo, pPageSize, pTotalCount);
 			pTotalCount = ((System.Nullable<int>)(result.GetParameterValue(5)));
 			return ((ISingleResult<Finance_GetAgentTelListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.Finance_SetVerifyAllPass")]
+		public ISingleResult<Finance_SetVerifyAllPassResult> Finance_SetVerifyAllPass([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pMainCompNo, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<Finance_SetVerifyAllPassResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.Finance_TempOneTimePassword")]
+		public ISingleResult<Finance_TempOneTimePasswordResult> Finance_TempOneTimePassword([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestId, pUpdBy, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<Finance_TempOneTimePasswordResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -26662,6 +26662,58 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._LastOTPProcessType != value))
 				{
 					this._LastOTPProcessType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_SetVerifyAllPassResult
+	{
+		
+		private System.Nullable<int> _ErrCode;
+		
+		public Finance_SetVerifyAllPassResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ErrCode", DbType="Int")]
+		public System.Nullable<int> ErrCode
+		{
+			get
+			{
+				return this._ErrCode;
+			}
+			set
+			{
+				if ((this._ErrCode != value))
+				{
+					this._ErrCode = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_TempOneTimePasswordResult
+	{
+		
+		private System.Nullable<int> _ErrCode;
+		
+		public Finance_TempOneTimePasswordResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ErrCode", DbType="Int")]
+		public System.Nullable<int> ErrCode
+		{
+			get
+			{
+				return this._ErrCode;
+			}
+			set
+			{
+				if ((this._ErrCode != value))
+				{
+					this._ErrCode = value;
 				}
 			}
 		}

@@ -25,25 +25,9 @@ CREATE PROCEDURE [apiSet].[Finance_SetVerifyAllPass]
 		DECLARE @pErrCode INT = 0 ,
 				@pErrMsg NVARCHAR(200);
 		EXEC [apiSet].[Finance_SetVerifyAllPass]
-		N'{
-					"TestMode": "0",
-					"NonceToken": "",
-					"LastUpdDT": "2019-06-21 11:33:23.46"
-		}',
-		N'{
-			"LicenseKey": "cc944270-fa49-404b-b602-1473f6e117dd",
-			"RecType": "SFAPPS",
-			"ProcessType": "TEL_ONETIME_LOGIN",
-			"AppsId":"d1886858f3f94b44885476e84924d11509382f14",
-			"DialCode":"853",
-			"Tel":"62880000",
-			"AgentCodeIn":null,
-			"AgentCodeIn_Auth":null,
-			"RequestID":99000000010005,
-			"OneTimePassword":388080,
-			"IVRPassword":null,
-			"QueryStr": "{\"licenseKey\":\"cc944270-fa49-404b-b602-1473f6e117dd\",\"sysSource\":\"SFAPPS\",\"sysFunction\":\"TEL_ONETIME_LOGIN\",\"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\"dialCode\":\"853\",\"tel\":\"62880000\",\"agentCodeIn\":null,\"agentCodeInAuth\":null}"}'
-			, 0, @pErrCode OUTPUT, @pErrMsg OUTPUT
+		N'{"TestMode":0,"NonceToken":"","LastUpdDT":"2020-11-12T03:48:42.3277201Z"}',
+		N'{"LicenseKey":"2AF5A105-84B9-4669-BD5E-8961DD623586","RecType":"SFAPPS","ProcessType":"APPS_TEL_FIRST_LOGIN","AppsId":"30DAEE0D-9176-4FFD-8054-1ABD3EE50046","DialCode":"853","Tel":"62352001","AgentCodeIn":null,"AgentCodeIn_Auth":null,"RequestID":99000000011088,"OneTimePassword":"123456","IVRPassword":"","QueryStr":"{\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\"sysSource\":\"SFAPPS\",\"sysFunction\":\"APPS_TEL_FIRST_LOGIN\",\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\"dialCode\":\"853\",\"tel\":\"62352001\",\"agentCodeIn\":null,\"agentCodeInAuth\":null,\"requestId\":99000000011088,\"appsPassword\":\"12321\",\"oneTimePassword\":\"123456\",\"ivrPassword\":null,\"newIvrPassword\":null,\"appsPrivatePassword\":null,\"newAppsPrivatePassword\":null,\"deviceName\":null,\"deviceType\":null,\"actionType\":null,\"oldAppsPassword\":null,\"newAppsPassword\":null}',
+		99, @pErrCode OUTPUT, @pErrMsg OUTPUT
 		SELECT @pErrCode AS pErrCode, @pErrMsg AS ErrMsg 
 
 	*/
@@ -56,7 +40,7 @@ CREATE PROCEDURE [apiSet].[Finance_SetVerifyAllPass]
 AS
 
 BEGIN
-    SET NOCOUNT ON;
+	SET NOCOUNT ON;
     SET XACT_ABORT ON;
     SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 	
@@ -94,6 +78,11 @@ BEGIN
     SET @sBeginTranCount = @@trancount;
     SET @pErrCode = 0;
     SET @pErrMsg = '';
+
+	--DBML
+	IF 1 = 0 BEGIN
+		SELECT @pErrCode AS ErrCode
+	END
 
 	BEGIN TRY
 		--sp log
@@ -306,7 +295,7 @@ BEGIN
 			INTO #sOTPLocks
 			FROM [dbo].[FinanceAppsApiAuthTran] aat
 			INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID --AND aat.RecStatus <> 'C'
-			LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND unlockinfo.ProcessID = 'FREE'+aatd.ProcessID
+			LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND unlockinfo.ProcessID = 'FREE_'+aatd.ProcessID
 			WHERE (
 				        -- 戶口，授權人，中其中一個記錄算一次， 電話特別處理(AgentCodeIn為空的時候才需要判斷)(注意：@sAgentCodeIn_Auth 如果為空的話事會用AgentCodeIn的，前面已經處理)
 				      	(aat.AgentCodeIn = @sAgentCodeIn_Auth AND aat.AgentCodeIn_Auth = '' AND ISNULL(@sAgentCodeIn_Auth,'') <> '') OR 

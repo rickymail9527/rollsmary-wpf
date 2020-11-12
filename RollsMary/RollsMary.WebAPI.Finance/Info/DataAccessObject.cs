@@ -1,4 +1,18 @@
-﻿using System;
+﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using Org.BouncyCastle.Crypto;
+using Org.BouncyCastle.Crypto.Parameters;
+using Org.BouncyCastle.OpenSsl;
+using Org.BouncyCastle.Security;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using RollsMary.Share.WebAPI.Helper;
+using RollsMary.Share.WebAPI.Models;
+using RollsMary.Share.WebAPI.Models.Constants;
+using RollsMary.WebAPI.Finance.DataContext;
+using RollsMary.WebAPI.Finance.Models.V1;
+using StackExchange.Redis;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Configuration;
@@ -13,21 +27,6 @@ using System.Security.Cryptography;
 using System.Web;
 using System.Web.UI.WebControls;
 using System.Xml.Linq;
-using AcsFabric.Data.Helper;
-using Microsoft.SqlServer.Server;
-using Newtonsoft.Json;
-using Org.BouncyCastle.Crypto;
-using Org.BouncyCastle.Crypto.Parameters;
-using Org.BouncyCastle.OpenSsl;
-using Org.BouncyCastle.Security;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
-using RollsMary.Share.WebAPI.Helper;
-using RollsMary.Share.WebAPI.Models;
-using RollsMary.Share.WebAPI.Models.Constants;
-using RollsMary.WebAPI.Finance.DataContext;
-using RollsMary.WebAPI.Finance.Models.V1;
-using StackExchange.Redis;
 
 namespace RollsMary.WebAPI.Finance.Info {
     public class DataAccessObject {
@@ -97,10 +96,10 @@ namespace RollsMary.WebAPI.Finance.Info {
 
             string _privateKey = File.ReadAllText(@_filePath);
 
-            int _expireTime = !string.IsNullOrEmpty(pIsInactiveLogout) && pIsInactiveLogout == "Y"? 14 : 999; //x日Expire
+            int _expireTime = !string.IsNullOrEmpty(pIsInactiveLogout) && pIsInactiveLogout == "Y" ? 14 : 999; //x日Expire
 
 
-            int _DateTimeNow = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds + (_expireTime * 86400); 
+            int _DateTimeNow = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds + (_expireTime * 86400);
             var _claims = new List<Claim>();
 
             Guid _guid = Guid.NewGuid();
@@ -866,8 +865,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                             _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_INACTIVE;
                                             _errMsg = FinanceErrorCode.ERR_AGENT_IS_INACTIVE.ToString();
                                         } else {
-                                            _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_TERMINATE;
-                                            _errMsg = FinanceErrorCode.ERR_AGENT_IS_TERMINATE.ToString();
+                                            _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                            _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
                                         }
                                     } else {
                                         _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
@@ -1018,8 +1017,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     _errMsg = FinanceErrorCode.ERR_INCORRECT_OLD_PASSWORD.ToString();
                                 }
                             } else {
-                                _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_TERMINATE;
-                                _errMsg = FinanceErrorCode.ERR_AGENT_IS_TERMINATE.ToString();
+                                _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
                             }
                         } else {
                             _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
@@ -1495,7 +1494,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     List<Finance_GetAppointmentPitRequestDtlResult> _appointmentDtl = new List<Finance_GetAppointmentPitRequestDtlResult>();
 
                                     foreach (var item in pRt.pSFAppsSetPitRequestData) {
-                                        if (string.IsNullOrEmpty(item.Title) || string.IsNullOrEmpty(item.TranType)  || string.IsNullOrEmpty(item.AgentCodeIn) || string.IsNullOrEmpty(item.AgentName)) {
+                                        if (string.IsNullOrEmpty(item.Title) || string.IsNullOrEmpty(item.TranType) || string.IsNullOrEmpty(item.AgentCodeIn) || string.IsNullOrEmpty(item.AgentName)) {
                                             _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                                             _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
                                         } else if (item.TranType != "PAYCOMM" && !(new string[] { "HKD", "CNY", "PHP", "KRW", "AUD", "TWD", "USD", "VND" }.Contains(item.CurrCode))) {
@@ -1711,7 +1710,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                             int? _rmErrCode = 0; string _rmErrMsg = string.Empty;
                                             _dc.Finance_SetAgentInsertPreview(ref _rmErrCode, ref _rmErrMsg, pXML).ToList();
-                                            if (_rmErrCode != (int)FinanceErrorCode.NoError || (!string.IsNullOrEmpty(_rmErrMsg) && _rmErrMsg != "OK" )) {
+                                            if (_rmErrCode != (int)FinanceErrorCode.NoError || (!string.IsNullOrEmpty(_rmErrMsg) && _rmErrMsg != "OK")) {
                                                 _errCode = (int)FinanceErrorCode.ERR_SET_AGENT_OR_AUTH_FAIL;
                                                 _errMsg = FinanceErrorCode.ERR_SET_AGENT_OR_AUTH_FAIL.ToString() + " (" + _rmErrMsg + ")";
                                             }
@@ -1786,7 +1785,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 _errCode = (int)FinanceErrorCode.ERR_AUTH_NOT_FOUND;
                                                 _errMsg = FinanceErrorCode.ERR_AUTH_NOT_FOUND.ToString();
                                             }
-                                          
+
                                         }
                                     } else {
                                         _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
@@ -1964,7 +1963,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _isValid = false;
             } else if (pRt.pRequestId <= 0) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS;
-                _errMsg = FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS.ToString() + " (RequestID: " + pRt.pRequestId  + ")";
+                _errMsg = FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS.ToString() + " (RequestID: " + pRt.pRequestId + ")";
                 _isValid = false;
             } else if (!(pRt.pSysSource == "SFAPPS" && _FinacneAPPS_SysFunction_Lst.Contains(pRt.pSysFunction))
                      && !(pRt.pSysSource == "PBX_API" && _PBXApiFunctionLst.Contains(pRt.pSysFunction))) {
@@ -3300,8 +3299,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD.ToString();
                                                         }
                                                     } else {
-                                                        _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_TERMINATE;
-                                                        _errMsg = FinanceErrorCode.ERR_AGENT_IS_TERMINATE.ToString();
+                                                        _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                                        _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
                                                     }
                                                 } else {
                                                     _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
@@ -3360,8 +3359,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD.ToString();
                                                         }
                                                     } else {
-                                                        _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_TERMINATE;
-                                                        _errMsg = FinanceErrorCode.ERR_AGENT_IS_TERMINATE.ToString();
+                                                        _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                                        _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
                                                     }
                                                 } else {
                                                     _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
@@ -3450,8 +3449,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                                 _errMsg = FinanceErrorCode.ERR_INCORRECT_OLD_PASSWORD.ToString();
                                                             }
                                                         } else {
-                                                            _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_TERMINATE;
-                                                            _errMsg = FinanceErrorCode.ERR_AGENT_IS_TERMINATE.ToString();
+                                                            _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                                            _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
                                                         }
                                                     } else {
                                                         _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
@@ -4706,7 +4705,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     }
 
                                     //Get Inactive Logout
-                                    string _isInactiveLogout = _checkAgent?.InactiveLogout?? "N";
+                                    string _isInactiveLogout = _checkAgent?.InactiveLogout ?? "N";
 
                                     //Call API Get Permission
                                     string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
@@ -4730,8 +4729,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_INACTIVE;
                                 _errMsg = FinanceErrorCode.ERR_AGENT_IS_INACTIVE.ToString();
                             } else {
-                                _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_TERMINATE;
-                                _errMsg = FinanceErrorCode.ERR_AGENT_IS_TERMINATE.ToString();
+                                _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
                             }
                         } else {
                             _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
@@ -5012,7 +5011,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             }
                         }
 
-                        if ( !string.IsNullOrEmpty(qrCodeInfo.pExpireTimeStr)) {
+                        if (!string.IsNullOrEmpty(qrCodeInfo.pExpireTimeStr)) {
                             DateTime _expireDT = DateTime.ParseExact(qrCodeInfo.pExpireTimeStr, "yyyyMMddHHmmss", System.Globalization.CultureInfo.InvariantCulture);
 
                             if (DateTime.Now > _expireDT) {
@@ -5665,7 +5664,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             }
                         }
                     }
-                    
+
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
@@ -8015,7 +8014,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         string _pXML_dataList = JsonConvert.SerializeObject(_dataList);
 
                         List<Finance_GetAgentSMSByTelWithFilterResult> _lst = _dc.Finance_GetAgentSMSByTelWithFilter("", pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, pRt.pMsgKeywords, _pXML_dataList).ToList();
-                       
+
                         if (_lst != null && _lst.Any()) {
                             List<AgentSMSByTelWithFilterModel> _rpDataList = new List<AgentSMSByTelWithFilterModel>();
                             _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<AgentSMSByTelWithFilterModel>()));
@@ -9913,8 +9912,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public GetAgentTelLockStatusRp GetAgentTelLockStatus(GetAgentTelLockStatusRt pRt)
-        {
+        public GetAgentTelLockStatusRp GetAgentTelLockStatus(GetAgentTelLockStatusRt pRt) {
             GetAgentTelLockStatusRp _rp = new GetAgentTelLockStatusRp();
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
@@ -9925,24 +9923,17 @@ namespace RollsMary.WebAPI.Finance.Info {
             {
                 _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            }
-            else
-            {
-                try
-                {
-                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs))
-                    {
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
                         List<Finance_GetAgentTelLockResult> _Lst = _dc.Finance_GetAgentTelLock(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
-                        if (_Lst.Any())
-                        {
+                        if (_Lst.Any()) {
                             _Lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<LockStatusModel>()));
                         }
                     }
-                }
-                catch (Exception _ex)
-                {
+                } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
                 }
@@ -10042,25 +10033,19 @@ namespace RollsMary.WebAPI.Finance.Info {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public UnlockAgentTelRp UnlockAgentTel(UnlockAgentTelRt pRt)
-        {
+        public UnlockAgentTelRp UnlockAgentTel(UnlockAgentTelRt pRt) {
             UnlockAgentTelRp _rp = new UnlockAgentTelRp();
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
             long? _updBy = 0;
 
-            if (string.IsNullOrEmpty(pRt.pActionCode) || string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))
-            {
+            if (string.IsNullOrEmpty(pRt.pActionCode) || string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
                 _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            }
-            else
-            {
-                try
-                {
-                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs))
-                    {
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
                         SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
@@ -10068,15 +10053,12 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         List<GetUserInfoByActionCodeResult> _lst = new List<GetUserInfoByActionCodeResult>();
                         _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
-                        if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError && _lst.FirstOrDefault().IsSCGunner.ToString() == "N")
-                        {
+                        if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError && _lst.FirstOrDefault().IsSCGunner.ToString() == "N") {
                             _updBy = _lst.FirstOrDefault().UserRID;
                             _dc.Finance_UnlockAgentTel(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pProcessID, _updBy, ref _errCode, ref _errMsg);
                         }
                     }
-                }
-                catch (Exception _ex)
-                {
+                } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
                 }
@@ -10094,25 +10076,19 @@ namespace RollsMary.WebAPI.Finance.Info {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public TempOneTimePasswordRp TempOneTimePassword(TempOneTimePasswordRt pRt)
-        {
+        public TempOneTimePasswordRp TempOneTimePassword(TempOneTimePasswordRt pRt) {
             TempOneTimePasswordRp _rp = new TempOneTimePasswordRp();
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
             long? _updBy = 0;
 
-            if (string.IsNullOrEmpty(pRt.pActionCode) || pRt.pRequestId <= 0)
-            {
+            if (string.IsNullOrEmpty(pRt.pActionCode) || pRt.pRequestId <= 0) {
                 _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            }
-            else
-            {
-                try
-                {
-                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs))
-                    {
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
                         SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
@@ -10120,15 +10096,12 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         List<GetUserInfoByActionCodeResult> _lst = new List<GetUserInfoByActionCodeResult>();
                         _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
-                        if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError && _lst.FirstOrDefault().IsSCGunner.ToString() == "N")
-                        {
+                        if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError && _lst.FirstOrDefault().IsSCGunner.ToString() == "N") {
                             _updBy = _lst.FirstOrDefault().UserRID;
                             _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, ref _errCode, ref _errMsg);
                         }
                     }
-                }
-                catch (Exception _ex)
-                {
+                } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
                 }
@@ -10470,8 +10443,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         #endregion
 
         #region 19.2 廣告-獲取啟動廣告
-        public GetPopupPostRp GetPopupPost(GetPopupPostRt pRt)
-        {
+        public GetPopupPostRp GetPopupPost(GetPopupPostRt pRt) {
             GetPopupPostRp _rp = new GetPopupPostRp();
             DateTime _now = DateTime.UtcNow;
             string _agentCodeIn = "";
@@ -10480,23 +10452,16 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (pRt.pLangCd == string.Empty)
-            {
+            if (pRt.pLangCd == string.Empty) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            }
-            else
-            {
-                try
-                {
-                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs))
-                    {
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                         _dc.CommandTimeout = 45;
 
-                        if (!string.IsNullOrEmpty(pRt.pToken))
-                        {
-                            try
-                            {
+                        if (!string.IsNullOrEmpty(pRt.pToken)) {
+                            try {
                                 string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
                                 string _filePath = _basePath + "Key\\publicKey.pem";
 
@@ -10506,52 +10471,39 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 JWTClaimsModel _jwtClaimsModel = new JWTClaimsModel();
                                 _jwtClaimsModel = JsonConvert.DeserializeObject<JWTClaimsModel>(_jwtObject);
 
-                                if (int.Parse(_jwtClaimsModel.exp) > _curDateTimeSecond)
-                                {
+                                if (int.Parse(_jwtClaimsModel.exp) > _curDateTimeSecond) {
                                     _tokenUID = _jwtClaimsModel.jti;
                                     Finance_GetAgentInfoByJwtTokenResult _result = _dc.Finance_GetAgentInfoByJwtToken(_tokenUID).ToList().FirstOrDefault();
-                                    if (_result != null)
-                                    {
+                                    if (_result != null) {
                                         _agentCodeIn = _result.AgentCodeIn;
-                                    }
-                                    else
-                                    {
+                                    } else {
                                         _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
                                         _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
                                     }
-                                }
-                                else
-                                {
+                                } else {
                                     _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
                                     _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
                                 }
-                            }
-                            catch (Exception ex)
-                            {
+                            } catch (Exception ex) {
                                 _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
                                 _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
                             }
                         }
 
-                        if (_errCode == (int)FinanceErrorCode.NoError)
-                        {
+                        if (_errCode == (int)FinanceErrorCode.NoError) {
                             //Call API Get Agent Post
                             string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
 
-                            var _rt = new GetAgentPopupPostRt()
-                            {
+                            var _rt = new GetAgentPopupPostRt() {
                                 AgentExternalId = _agentCodeIn,
                                 LanguageCd = pRt.pLangCd
                             };
                             var __rp = new GetAgentPopupPostRp();
                             __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPopupPostRp>(_SFBOEndPoint, "/api/mary/agent/post/popup", _rt, 5000, 0);
-                            if (__rp != null && !string.IsNullOrEmpty(__rp.message))
-                            {
+                            if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
                                 _errCode = __rp.code;
                                 _errMsg = __rp.message;
-                            }
-                            else if (__rp != null && __rp.PostId > 0)
-                            {
+                            } else if (__rp != null && __rp.PostId > 0) {
                                 _rp.PostId = __rp.PostId;
                                 _rp.CreateTime = __rp.CreateTime;
                                 _rp.Title = __rp.Title;
@@ -10561,9 +10513,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             }
                         }
                     }
-                }
-                catch (Exception _ex)
-                {
+                } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
                 }

@@ -80,6 +80,11 @@ BEGIN
     SET @pErrCode = 0;
     SET @pErrMsg = '';
 
+	--DBML
+	IF 1 = 0 BEGIN
+		SELECT CONVERT(bigint, 0) AS RequestId	
+	END
+
 	BEGIN TRY
 		--sp log
 		DECLARE @sSpName VARCHAR(100) = OBJECT_NAME(@@PROCID)
@@ -313,154 +318,150 @@ BEGIN
 		END
 		
 		--Insert Data
-		BEGIN
+		DECLARE @sApiAuthTran_Json NVARCHAR(MAX)
 
-			DECLARE @sApiAuthTran_Json NVARCHAR(MAX)
+		--Disable previous request by update recStatus to 'F'
+		SET @sApiAuthTran_Json = (
+			SELECT         RowID,
+					        RecType,
+					        ProcessType,
+					        AgentCodeIn,
+					        DialCode,
+					        Tel,
+					        AgentCodeIn_Auth,
+					        CrtTimestamp,
+					        ReferGuid,
+					        UUID,
+					        OneTimePassword,
+					        PasswordType,
+					        'F' AS RecStatus,
+					        FailCnt,
+					        SysFailCnt,
+					        ResetOTPCnt,
+					        IVRFailCnt,
+					        'U' AS RecordState
+			FROM dbo.FinanceAppsApiAuthTran aat
+			WHERE aat.AgentCodeIn = ISNULL(@sAgentCodeIn,'') AND
+					aat.DialCode = ISNULL(@sDialCode,'') AND
+					aat.Tel = ISNULL(@sTel,'') AND 
+					aat.AgentCodeIn_Auth = ISNULL(@sAgentCodeIn_Auth,'') AND
+				    aat.RecStatus = 'O'
+			FOR JSON PATH
+		);
 
-			--Disable previous request by update recStatus to 'F'
-			SET @sApiAuthTran_Json = (
-				SELECT         RowID,
-					           RecType,
-					           ProcessType,
-					           AgentCodeIn,
-					           DialCode,
-					           Tel,
-					           AgentCodeIn_Auth,
-					           CrtTimestamp,
-					           ReferGuid,
-					           UUID,
-					           OneTimePassword,
-					           PasswordType,
-					           'F' AS RecStatus,
-					           FailCnt,
-					           SysFailCnt,
-					           ResetOTPCnt,
-					           IVRFailCnt,
-					           'U' AS RecordState
-				FROM dbo.FinanceAppsApiAuthTran aat
-				WHERE aat.AgentCodeIn = ISNULL(@sAgentCodeIn,'') AND
-					  aat.DialCode = ISNULL(@sDialCode,'') AND
-					  aat.Tel = ISNULL(@sTel,'') AND 
-					  aat.AgentCodeIn_Auth = ISNULL(@sAgentCodeIn_Auth,'') AND
-				      aat.RecStatus = 'O'
-				FOR JSON PATH
-			);
+		--Insert Data Into ApiAuthTran
+		CREATE TABLE #sApiAuthTran_ReturnRowID(
+			RowID  BIGINT
+		)
 
-			--Insert Data Into ApiAuthTran
-			CREATE TABLE #sApiAuthTran_ReturnRowID(
-				RowID  BIGINT
-			)
+		SET @sApiAuthTran_Json = (
+			SELECT 0 AS RowID,
+					@sRecType AS RecType,
+					@sProcessType AS ProcessType,
+					@sAgentCodeIn AS AgentCodeIn,
+					@sDialCode AS DialCode,
+					@sTel AS Tel,
+					@sAgentCodeIn_Auth AS AgentCodeIn_Auth,
+					@sNow AS CrtTimestamp,
+					@sReferGuid AS ReferGuid,
+					'' AS UUID,
+					@sPwd AS OneTimePassword,
+					@sPasswordType AS PasswordType,
+					'O' AS RecStatus,
+					0 AS FailCnt,
+					0 AS SysFailCnt,
+					0 AS ResetOTPCnt,
+					0 AS IVRFailCnt,
+					'I' AS RecordState
+			FOR JSON PATH
+		);
 
-			SET @sApiAuthTran_Json = (
-				SELECT 0 AS RowID,
-					   @sRecType AS RecType,
-					   @sProcessType AS ProcessType,
-					   @sAgentCodeIn AS AgentCodeIn,
-					   @sDialCode AS DialCode,
-					   @sTel AS Tel,
-					   @sAgentCodeIn_Auth AS AgentCodeIn_Auth,
-					   @sNow AS CrtTimestamp,
-					   @sReferGuid AS ReferGuid,
-					   '' AS UUID,
-					   @sPwd AS OneTimePassword,
-					   @sPasswordType AS PasswordType,
-					   'O' AS RecStatus,
-					   0 AS FailCnt,
-					   0 AS SysFailCnt,
-					   0 AS ResetOTPCnt,
-					   0 AS IVRFailCnt,
-					   'I' AS RecordState
-				FOR JSON PATH
-			);
+		INSERT INTO #sApiAuthTran_ReturnRowID
+		(
+			RowID
+		)
+		EXEC spa.SetFinanceAppsApiAuthTran @pBaseJson = @pBaseJson,      -- nvarchar(max)
+			                                @pJson = @sApiAuthTran_Json,  -- nvarchar(max)
+			                                @pMainCompNo = @pMainCompNo,  -- int
+			                                @pReturnResultSet = 'Y',      -- char(1)
+			                                @pErrCode = @pErrCode OUTPUT, -- int
+			                                @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+		IF (@pErrCode <> 0) BEGIN
+			RAISERROR (@pErrMsg, 16, 1);     
+		END	
+		
+		--Insert Data Into ApiAuthTranDtl
+		DECLARE @sApiAuthTranRowID    BIGINT,
+				@sApiAuthTranDtl_Json NVARCHAR(MAX)
+		
+		SELECT TOP(1) @sApiAuthTranRowID = RowID FROM #sApiAuthTran_ReturnRowID
 
-			INSERT INTO #sApiAuthTran_ReturnRowID
-			(
-			    RowID
-			)
-			EXEC spa.SetFinanceAppsApiAuthTran @pBaseJson = @pBaseJson,      -- nvarchar(max)
-			                                   @pJson = @sApiAuthTran_Json,  -- nvarchar(max)
-			                                   @pMainCompNo = @pMainCompNo,  -- int
-			                                   @pReturnResultSet = 'Y',      -- char(1)
-			                                   @pErrCode = @pErrCode OUTPUT, -- int
-			                                   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-			IF (@pErrCode <> 0) BEGIN
-				RAISERROR (@pErrMsg, 16, 1);     
-			END		
+		IF ISNULL(@sApiAuthTranRowID, 0) = 0 BEGIN
+			SET @pErrCode = 8006
+			SET @pErrMsg = N'ERR_FAIL_TO_GEN_REQUESTID'
+			RAISERROR (@pErrMsg, 16, 1);
+		END
 			
-			--Insert Data Into ApiAuthTranDtl
-			DECLARE @sApiAuthTranRowID    BIGINT,
-					@sApiAuthTranDtl_Json NVARCHAR(MAX)
+		SET @sApiAuthTranDtl_Json =	(
+			SELECT 0 AS RowID,
+					@sApiAuthTranRowID AS RefRowID,
+					'REQUEST' AS ProcessID,
+					@sNow AS StartDateTime,
+					@sQueryStr AS QueryStr,
+					'I' AS RecordState
+			FOR JSON PATH
+		);	
+			
+		CREATE TABLE #sApiAuthTranDtl_ReturnRowID(
+			RowID  BIGINT
+		)
 
-			CREATE TABLE #sApiAuthTranDtl_ReturnRowID(
-				RowID  BIGINT
-			)
+		INSERT INTO #sApiAuthTranDtl_ReturnRowID
+		(
+			RowID
+		)
+		EXEC spa.SetFinanceAppsApiAuthTranDtl @pBaseJson = @pBaseJson,             -- nvarchar(max)
+			                        @pJson = @sApiAuthTranDtl_Json,      -- nvarchar(max)
+			                        @pMainCompNo = @pMainCompNo,         -- int
+			                        @pReturnResultSet = 'Y',             -- char(1)
+			                        @pErrCode = @pErrCode OUTPUT,        -- int
+			                        @pErrMsg = @pErrMsg OUTPUT           -- nvarchar(200)
+			
+		IF (@pErrCode <> 0)	BEGIN
+			RAISERROR (@pErrMsg, 16, 1);     
+		END
 
-			SELECT @sApiAuthTranRowID = RowID
-			FROM #sApiAuthTran_ReturnRowID
+		--發一次性密碼SMS
+		IF ISNULL(@sDialCode,'') <> '' AND ISNULL(@sTel,'') <> '' BEGIN
+			DECLARE @sSMSXML XML
 
-			IF ISNULL(@sApiAuthTranRowID, 0) = 0 BEGIN
-				SET @pErrCode = 8006
-				SET @pErrMsg = N'ERR_FAIL_TO_GEN_REQUESTID'
+			SELECT @sSMSXML= (SELECT RowID = 0,
+										CompNo = 97,
+										SMSType = 'SFV2_ONETIME_PASSWORD',
+										ReferRID = 0,
+										UUID = '',
+										JsonRequest = CONCAT(N'{"pSMSType":"SFV2_ONETIME_PASSWORD","pRequestId":"', @sApiAuthTranRowID, '","pAgentCodeIn":"', @sAgentCodeIn, '"}'),
+										JsonContent = '',
+										RecStatus= 'O',
+										CrtDT = @sNow,
+										CrtBy = 1000000000,
+										UpdBy = 1000000000,
+										UpdDt = @sNow,
+										Response = '',
+										Priority = 1, --因為有時間限制，所以優先發
+										ActionDT = @sNow
+						FOR XML RAW('Record'), ROOT('DataSet'))
+
+			--SELECT @vXML 
+			EXEC [spa].[SetSMSQueProcs] @sSMSXML,'I',0,0,'N','', @pErrCode OUTPUT, @pErrMsg OUTPUT
+
+			IF @pErrCode <> 0 BEGIN
 				RAISERROR (@pErrMsg, 16, 1);
 			END
+		END
 
-			SET @sApiAuthTranDtl_Json =	(
-				SELECT 0 AS RowID,
-					   @sApiAuthTranRowID AS RefRowID,
-					   'REQUEST' AS ProcessID,
-					   @sNow AS StartDateTime,
-					   @sQueryStr AS QueryStr,
-					   'I' AS RecordState
-				FOR JSON PATH
-			);			  
-
-			INSERT INTO #sApiAuthTranDtl_ReturnRowID
-			(
-			    RowID
-			)
-			EXEC spa.SetFinanceAppsApiAuthTranDtl @pBaseJson = @pBaseJson,             -- nvarchar(max)
-			                           @pJson = @sApiAuthTranDtl_Json,      -- nvarchar(max)
-			                           @pMainCompNo = @pMainCompNo,         -- int
-			                           @pReturnResultSet = 'Y',             -- char(1)
-			                           @pErrCode = @pErrCode OUTPUT,        -- int
-			                           @pErrMsg = @pErrMsg OUTPUT           -- nvarchar(200)
-			
-			IF (@pErrCode <> 0)	BEGIN
-				RAISERROR (@pErrMsg, 16, 1);     
-			END
-			
-			--發一次性密碼SMS
-			IF ISNULL(@sDialCode,'') <> '' AND ISNULL(@sTel,'') <> '' BEGIN
-				DECLARE @sSMSXML XML
-
-				SELECT @sSMSXML= (SELECT RowID = 0,
-										 CompNo = 97,
-										 SMSType = 'SFV2_ONETIME_PASSWORD',
-										 ReferRID = 0,
-										 UUID = '',
-										 JsonRequest = CONCAT(N'{"pSMSType":"SFV2_ONETIME_PASSWORD","pRequestId":"', @sApiAuthTranRowID, '","pAgentCodeIn":"', @sAgentCodeIn, '"}'),
-										 JsonContent = '',
-										 RecStatus= 'O',
-										 CrtDT = @sNow,
-										 CrtBy = 1000000000,
-										 UpdBy = 1000000000,
-										 UpdDt = @sNow,
-										 Response = '',
-										 Priority = 1, --因為有時間限制，所以優先發
-										 ActionDT = @sNow
-						   FOR XML RAW('Record'), ROOT('DataSet'))
-
-				--SELECT @vXML 
-				EXEC [spa].[SetSMSQueProcs] @sSMSXML,'I',0,0,'N','', @pErrCode OUTPUT, @pErrMsg OUTPUT
-
-				IF @pErrCode <> 0 BEGIN
-					RAISERROR (@pErrMsg, 16, 1);
-				END
-			END
-			
-			IF @pReturnResultSet = 'Y' BEGIN
-				SELECT @sApiAuthTranRowID AS RequestId	
-			END
+		IF @pReturnResultSet = 'Y' BEGIN
+			SELECT @sApiAuthTranRowID AS RequestId	
 		END
 
 		IF @sBeginTranCount = 0 AND @@trancount > 0	BEGIN

@@ -53,6 +53,11 @@ BEGIN
 	SET @sBeginTranCount = @@trancount;
 	SET @pErrCode = 0;
 	SET @pErrMsg = '';
+	
+	--DBML
+	IF 1 = 0 BEGIN
+		SELECT @pErrCode AS ErrCode
+	END
 
 	BEGIN TRY
 
