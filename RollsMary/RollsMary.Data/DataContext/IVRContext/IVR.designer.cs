@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.IVRContext
     #endregion
 		
 		public IVRDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString1, mappingSource)
 		{
 			OnCreated();
 		}
@@ -200,13 +200,6 @@ namespace RollsMary.Data.DataContext.IVRContext
 			return ((ISingleResult<GetIVRActionVerifyRequestDtlResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTelRequest")]
-		public ISingleResult<GetTelRequestResult> GetTelRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pKey)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pKey);
-			return ((ISingleResult<GetTelRequestResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetTelRequest")]
 		public ISingleResult<SetTelRequestResult> SetTelRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pReturnRID)
 		{
@@ -215,6 +208,13 @@ namespace RollsMary.Data.DataContext.IVRContext
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			pReturnRID = ((System.Nullable<long>)(result.GetParameterValue(6)));
 			return ((ISingleResult<SetTelRequestResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTelRequest")]
+		public ISingleResult<GetTelRequestResult> GetTelRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pKey)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pKey);
+			return ((ISingleResult<GetTelRequestResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2534,12 +2534,40 @@ namespace RollsMary.Data.DataContext.IVRContext
 		}
 	}
 	
+	public partial class SetTelRequestResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetTelRequestResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetTelRequestResult
 	{
 		
 		private long _RowID;
 		
 		private string _wAgentCodeIn;
+		
+		private long _wReferrerProfileRid;
 		
 		private string _wKey;
 		
@@ -2595,6 +2623,22 @@ namespace RollsMary.Data.DataContext.IVRContext
 				if ((this._wAgentCodeIn != value))
 				{
 					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReferrerProfileRid", DbType="BigInt NOT NULL")]
+		public long wReferrerProfileRid
+		{
+			get
+			{
+				return this._wReferrerProfileRid;
+			}
+			set
+			{
+				if ((this._wReferrerProfileRid != value))
+				{
+					this._wReferrerProfileRid = value;
 				}
 			}
 		}
@@ -2771,32 +2815,6 @@ namespace RollsMary.Data.DataContext.IVRContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SetTelRequestResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SetTelRequestResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
 				}
 			}
 		}

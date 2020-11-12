@@ -73,6 +73,7 @@ namespace RollsMary.Data.Infos.IVR {
                     RowID = 0,
                     wKey = _guid,
                     wAgentCodeIn = pRt.pAgentCodeIn,
+                    wReferrerProfileRid = pRt.pReferrerProfileRid,
                     wTelExt_In = pRt.pTelExt_In ?? "",
                     wTelExt_Out = pRt.pTelExt_Out ?? "",
                     wTelNo = pRt.pTel,
@@ -194,6 +195,7 @@ namespace RollsMary.Data.Infos.IVR {
                     RowID = 0,
                     wKey = _guid,
                     wAgentCodeIn = pRt.pAgentCodeIn,
+                    wReferrerProfileRid = pRt.pReferrerProfileRid,
                     wTelExt_In = pRt.pTelExt_In ?? "",
                     wTelExt_Out = pRt.pTelExt_Out ?? "",
                     wTelNo = pRt.pTel,
@@ -349,6 +351,7 @@ namespace RollsMary.Data.Infos.IVR {
                         RowID = 0,
                         wKey = _guid.ToString(),
                         wAgentCodeIn = pRt.pAgentCodeIn,
+                        wReferrerProfileRid = pRt.pReferrerProfileRid,
                         wTelExt_In = pRt.pTelExt_In ?? "",
                         wTelExt_Out = pRt.pTelExt_Out ?? "",
                         wTelNo = "+" + pRt.pCountryCode + "-" + pRt.pTel,
@@ -379,6 +382,7 @@ namespace RollsMary.Data.Infos.IVR {
                     using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
                         GetTelRequestResult _tr = _dc.GetTelRequest(_guid).FirstOrDefault();
                         _tr.wAgentCodeIn = pRt.pAgentCodeIn;
+                        _tr.wReferrerProfileRid = pRt.pReferrerProfileRid;
                         _tr.wHasIVR = 'Y';
 
                         XElement pXML = null;
@@ -497,6 +501,7 @@ namespace RollsMary.Data.Infos.IVR {
                         RowID = 0,
                         wKey = _guid.ToString(),
                         wAgentCodeIn = pRt.pAgentCodeIn,
+                        wReferrerProfileRid = pRt.pReferrerProfileRid,
                         wTelExt_In = pRt.pTelExt_In ?? "",
                         wTelExt_Out = pRt.pTelExt_Out ?? "",
                         wTelNo = "+" + pRt.pCountryCode + "-" + pRt.pTel,
@@ -527,6 +532,7 @@ namespace RollsMary.Data.Infos.IVR {
                     using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
                         GetTelRequestResult _tr = _dc.GetTelRequest(_guid).FirstOrDefault();
                         _tr.wAgentCodeIn = pRt.pAgentCodeIn;
+                        _tr.wReferrerProfileRid = pRt.pReferrerProfileRid;
 
                         XElement pXML = null;
 

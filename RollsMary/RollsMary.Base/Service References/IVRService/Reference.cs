@@ -32,6 +32,9 @@ namespace RollsMary.Base.IVRService {
         private string pCountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pReferrerProfileRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -88,6 +91,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pCountryCodeField, value) != true)) {
                     this.pCountryCodeField = value;
                     this.RaisePropertyChanged("pCountryCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pReferrerProfileRid {
+            get {
+                return this.pReferrerProfileRidField;
+            }
+            set {
+                if ((this.pReferrerProfileRidField.Equals(value) != true)) {
+                    this.pReferrerProfileRidField = value;
+                    this.RaisePropertyChanged("pReferrerProfileRid");
                 }
             }
         }
@@ -176,6 +192,9 @@ namespace RollsMary.Base.IVRService {
         private string pOldGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pReferrerProfileRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -245,6 +264,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pOldGuidField, value) != true)) {
                     this.pOldGuidField = value;
                     this.RaisePropertyChanged("pOldGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pReferrerProfileRid {
+            get {
+                return this.pReferrerProfileRidField;
+            }
+            set {
+                if ((this.pReferrerProfileRidField.Equals(value) != true)) {
+                    this.pReferrerProfileRidField = value;
+                    this.RaisePropertyChanged("pReferrerProfileRid");
                 }
             }
         }
@@ -336,6 +368,9 @@ namespace RollsMary.Base.IVRService {
         private string pLangField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pReferrerProfileRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -420,6 +455,19 @@ namespace RollsMary.Base.IVRService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pReferrerProfileRid {
+            get {
+                return this.pReferrerProfileRidField;
+            }
+            set {
+                if ((this.pReferrerProfileRidField.Equals(value) != true)) {
+                    this.pReferrerProfileRidField = value;
+                    this.RaisePropertyChanged("pReferrerProfileRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string pTel {
             get {
                 return this.pTelField;
@@ -491,6 +539,9 @@ namespace RollsMary.Base.IVRService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLangField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pReferrerProfileRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelField;
@@ -575,6 +626,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pLangField, value) != true)) {
                     this.pLangField = value;
                     this.RaisePropertyChanged("pLang");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pReferrerProfileRid {
+            get {
+                return this.pReferrerProfileRidField;
+            }
+            set {
+                if ((this.pReferrerProfileRidField.Equals(value) != true)) {
+                    this.pReferrerProfileRidField = value;
+                    this.RaisePropertyChanged("pReferrerProfileRid");
                 }
             }
         }
