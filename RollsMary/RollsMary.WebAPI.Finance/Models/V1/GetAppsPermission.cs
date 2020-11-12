@@ -18,6 +18,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "agentAuthIdentity")]
         public string AgentAuthIdentity { get; set; }
 
+        [JsonProperty(PropertyName = "agentCharacter")]
+        public string AgentCharacter { get; set; }
+
         [JsonProperty(PropertyName = "countryDialingCd")]
         public string DialCode { get; set; }
 

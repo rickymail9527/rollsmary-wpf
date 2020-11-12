@@ -4716,6 +4716,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         AgentCName = _checkAgent.AgentCName,
                                         AgentTypeCd = _checkAgent.Type,
                                         AgentAuthIdentity = _checkAgent.AuthIdentity,
+                                        AgentCharacter = _checkAgent.ParentAgentType,
                                         DialCode = pRt.pDialCode,
                                         Tel = pRt.pTel,
                                         isPrivatePermission = _isPrivate
@@ -4723,7 +4724,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     _rp.isPrivate = _isPrivate;
                                     _rp.token = RefreshTokenJWTToken(pRt.pAppsId, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, _oldTokenUID, _isInactiveLogout, ref _errCode, ref _errMsg);
                                     _rp.agentPermission = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPermission>(_SFBOEndPoint, "/api/mary/agent/permission/self", _rt, 5000, 0);
-
+                                    _rp.loginType = _checkAgent.ParentAgentType;
                                 }
                             } else if (_checkAgent.AppsStatus == "I") {
                                 _errCode = (int)FinanceErrorCode.ERR_AGENT_IS_INACTIVE;

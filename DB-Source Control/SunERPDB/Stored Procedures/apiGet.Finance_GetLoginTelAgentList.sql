@@ -30,6 +30,7 @@ BEGIN
 		ParentAgentCode_Display NVARCHAR(30),
 
 		ParentAgentCName	NVARCHAR(50),
+		ParentAgentType     VARCHAR(15),
 
 		AgentCodeIn			VARCHAR(14),
 		AgentCode_Old		NVARCHAR(20),
@@ -47,7 +48,9 @@ BEGIN
 		AppsPrivatePassword	VARCHAR(100),
 		IsPrivatePwdSet		VARCHAR(1),
 		IsAcceptAgreement   NVARCHAR(1),
-		NeedSpecialOTP		NVARCHAR(1)
+		NeedSpecialOTP		NVARCHAR(1),
+		InactiveLogout		VARCHAR(1),
+		NeedAuth			VARCHAR(1)
 	)
 
 	IF EXISTS(SELECT 1
@@ -67,6 +70,7 @@ BEGIN
 		ParentAgentCode,
 		ParentAgentCode_Display,
 		ParentAgentCName,
+		ParentAgentType,
 	    AgentCodeIn,
 	    AgentCode_Old,
 	    AgentCode,
@@ -82,13 +86,16 @@ BEGIN
 		AppsPrivatePassword,
 		IsPrivatePwdSet,
 		IsAcceptAgreement,
-		NeedSpecialOTP
+		NeedSpecialOTP,
+		InactiveLogout,
+		NeedAuth
 	)
 	SELECT CASE WHEN (ma.wType = 'AGENT') THEN ma.wAgentCodeIn WHEN (ma.wType = 'AUTH') THEN pma.wAgentCodeIn END,
 		   CASE WHEN (ma.wType = 'AGENT') THEN ma.wAgentCode_Old WHEN (ma.wType = 'AUTH') THEN pma.wAgentCode_Old END,
 		   CASE WHEN (ma.wType = 'AGENT') THEN ma.wAgentCode WHEN (ma.wType = 'AUTH') THEN pma.wAgentCode END,
 		   CASE WHEN (ma.wType = 'AGENT') THEN ma.wAgentCode_Display WHEN (ma.wType = 'AUTH') THEN pma.wAgentCode_Display END,
 		   CASE WHEN (ma.wType = 'AGENT') THEN ma.wCName WHEN (ma.wType = 'AUTH') THEN pma.wCName END,
+		   CASE WHEN (ma.wType = 'AGENT') THEN ma.wAgentType WHEN (ma.wType = 'AUTH') THEN pma.wAgentType END,
 		   ma.wAgentCodeIn,
 		   ma.wAgentCode_Old,
 		   ma.wAgentCode,
@@ -98,21 +105,21 @@ BEGIN
 		   mlu.wTitle AS wAccountTypeCName,
 		   ma.wType,
 		   ma.wAuthIdentity,
-		   (CASE WHEN ali.AgentCodeIn IS NULL THEN 'I'
-			    WHEN ali.IsActive = 'Y' THEN 'A'
-				ELSE 'T' END) AS AppsStatus,
+		   CASE WHEN ali.SysStatus = 'T' THEN 'T' WHEN ali.AgentCodeIn IS NULL THEN 'I' ELSE 'A' END AS AppsStatus,
 		   ali.AppsPassword,
 		   @sIsFirstLogin,
 		   ali.AppsPrivatePassword,
 		   (CASE WHEN (ISNULL(ali.AppsPrivatePassword,'') <> '') THEN 'Y'
 				ELSE 'N' END) AS IsPrivatePwdSet,
 		   ISNULL(ali.AcceptAgreement,'N') AS IsAcceptAgreement,
-		   ISNULL(ali.NeedSpecialOTP ,'N')
+		   ISNULL(ali.NeedSpecialOTP ,'N') AS NeedSpecialOTP,
+		   ISNULL(ali.InactiveLogout ,'N') AS InactiveLogout,
+		   ISNULL(ali.NeedAuth ,'N') AS NeedAuth
 	FROM Rollsmary.dbo.eUsrSMSTel eust
 	INNER JOIN Rollsmary.dbo.mAgent ma ON ma.wAgentCodeIn = eust.wAgentCodeIn
 	INNER JOIN Rollsmary.dbo.mAgent pma ON pma.wAgentCodeIn = ma.wUpLvlAgentCodeIn
 	LEFT JOIN RollsMary.dbo.mLookUp mlu ON mlu.wType = 'AGENT_ACCT_TYPE' AND mlu.wCode = ma.wAccountType
-	LEFT JOIN SUNERP.dbo.FinanceAppsLoginInfo ali ON ali.AgentCodeIn = eust.wAgentCodeIn AND ali.DialCode = eust.wDialCode AND ali.Tel = eust.wTel
+	LEFT JOIN SUNERP.dbo.FinanceAppsLoginInfo ali ON ali.AgentCodeIn = eust.wAgentCodeIn AND ali.DialCode = eust.wDialCode AND ali.Tel = eust.wTel AND ali.IsActive = 'Y'
 	WHERE eust.wSMSGrp = 'TEL_GRP_APP' AND
 		  eust.wDialCode = @pDialCode AND
 		  eust.wTel = @pTel AND

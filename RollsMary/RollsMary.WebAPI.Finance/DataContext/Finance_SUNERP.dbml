@@ -2123,37 +2123,6 @@
       <Column Name="" Member="Column1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetLoginTelAgentList" Method="Finance_GetLoginTelAgentList">
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAppsId" Type="System.String" DbType="VarChar(80)" />
-    <ElementType Name="Finance_GetLoginTelAgentListResult">
-      <Column Name="ParentAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="ParentAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="ParentAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="ParentAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="ParentAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="AccountTypeCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="Type" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="AuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="AppsStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="AppsPassword" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="IsFirstLogin" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="AppsPrivatePassword" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="IsPrivatePwdSet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsAcceptAgreement" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
-      <Column Name="NeedSpecialOTP" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
-      <Column Name="InactiveLogout" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="NeedAuth" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetProcessFinanceAppsLoginInfo" Method="SetProcessFinanceAppsLoginInfo">
     <Parameter Name="pActionType" Type="System.String" DbType="Char(30)" />
     <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
@@ -2303,6 +2272,38 @@
       <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
       <Column Name="wCompMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wUnreadMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetLoginTelAgentList" Method="Finance_GetLoginTelAgentList">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppsId" Type="System.String" DbType="VarChar(80)" />
+    <ElementType Name="Finance_GetLoginTelAgentListResult">
+      <Column Name="ParentAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="ParentAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ParentAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ParentAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ParentAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ParentAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AccountTypeCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Type" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AppsStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="AppsPassword" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="IsFirstLogin" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="AppsPrivatePassword" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="IsPrivatePwdSet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsAcceptAgreement" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
+      <Column Name="NeedSpecialOTP" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
+      <Column Name="InactiveLogout" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="NeedAuth" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

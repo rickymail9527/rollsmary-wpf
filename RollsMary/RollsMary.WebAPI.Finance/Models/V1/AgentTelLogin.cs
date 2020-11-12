@@ -40,6 +40,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "agentPermission")]
         public GetAgentPermission agentPermission { get; set; }
 
-
+        [JsonProperty(PropertyName = "loginType")]
+        public string loginType { get; set; }
     }
 }
