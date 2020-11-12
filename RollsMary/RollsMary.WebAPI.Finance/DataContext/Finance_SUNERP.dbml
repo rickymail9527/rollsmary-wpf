@@ -2223,21 +2223,6 @@
       <Column Name="SysStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="apiSet.Finance_SetVerifyAllPass" Method="Finance_SetVerifyAllPass" IsComposable="true">
-    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="object" />
-  </Function>
-  <Function Name="apiSet.Finance_TempOneTimePassword" Method="Finance_TempOneTimePassword" IsComposable="true">
-    <Parameter Name="pRequestId" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="object" />
-  </Function>
   <Function Name="apiSet.Finance_UnlockAgentTel" Method="Finance_UnlockAgentTel">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
@@ -2297,6 +2282,25 @@
       <Column Name="IsResetPW" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="RequestId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="LastOTPProcessType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.Finance_SetVerifyAllPass" Method="Finance_SetVerifyAllPass">
+    <Parameter Name="pBaseJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="Finance_SetVerifyAllPassResult">
+      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.Finance_TempOneTimePassword" Method="Finance_TempOneTimePassword">
+    <Parameter Name="pRequestId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="Finance_TempOneTimePasswordResult">
+      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
