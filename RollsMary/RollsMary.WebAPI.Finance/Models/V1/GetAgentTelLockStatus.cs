@@ -20,13 +20,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
     public class GetAgentTelLockStatusRp
     {
         private List<LockStatusModel> _DataLst = new List<LockStatusModel>();
-        
-        [JsonProperty(PropertyName = "agentCodeIn")]
-        public string AgentCodeIn { get; set; }
-
+       
         [JsonProperty(PropertyName = "dataList")]
         public List<LockStatusModel> Lst { get { return _DataLst; } set { _DataLst = value; } }
-
     }
 
 
