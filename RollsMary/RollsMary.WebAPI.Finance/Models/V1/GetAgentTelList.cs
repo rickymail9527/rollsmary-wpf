@@ -94,5 +94,8 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "requestId")]
         public long? RequestId { get; set; }
+
+        [JsonProperty(PropertyName = "lastOTPProcessType")]
+        public string LastOTPProcessType { get; set; }
     }
 }

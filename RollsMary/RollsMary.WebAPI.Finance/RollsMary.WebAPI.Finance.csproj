@@ -143,7 +143,9 @@
     <Compile Include="Models\V1\CancelLivePitRequest.cs" />
     <Compile Include="Models\V1\CheckTelBindingStatus.cs" />
     <Compile Include="Models\V1\TelForgotPassword.cs" />
-    <Compile Include="Models\V1\UnlockIVR.cs" />
+    <Compile Include="Models\V1\GetAgentTelLockStatus.cs" />
+    <Compile Include="Models\V1\TempOneTimePassword.cs" />
+    <Compile Include="Models\V1\UnlockAgentTel.cs" />
     <Compile Include="Models\V1\GetAgentTelDetail.cs" />
     <Compile Include="Models\V1\GetAgentTelLoginDeviceList.cs" />
     <Compile Include="Models\V1\GetAccountInfoSetting.cs" />

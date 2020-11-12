@@ -1836,8 +1836,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                             }
                         }
 
-
-
                         if (_errCode == (int)FinanceErrorCode.NoError) {
                             BaseJsonModel _baseJsonModel = new BaseJsonModel() {
                                 TestMode = 0,
@@ -9909,36 +9907,48 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
         #endregion
 
-        #region 15.14 [BO] 解除轉賬/密碼認證限制 (IVR)
+        #region 15.14 [BO] 獲取戶口電話鎖定狀態
         /// <summary>
-        /// 15.14 Unlock IVR [BO] 解除轉賬/密碼認證限制 (IVR)
+        /// 15.14 Get Agent Tel Lock Status [BO] 獲取戶口電話鎖定狀態
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public UnlockIVRRp UnlockIVR(UnlockIVRRt pRt) {
-            UnlockIVRRp _rp = new UnlockIVRRp();
+        public GetAgentTelLockStatusRp GetAgentTelLockStatus(GetAgentTelLockStatusRt pRt)
+        {
+            GetAgentTelLockStatusRp _rp = new GetAgentTelLockStatusRp();
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
             long? _updBy = 0;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))  // TOCONFIRM: need pass all??
+            {
                 _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else {
-                try {
-                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+            }
+            else
+            {
+                try
+                {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs))
+                    {
                         _dc.CommandTimeout = 45;
 
-                        _dc.Finance_UnlockIVR(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, ref _errCode, ref _errMsg);
+                        List<Finance_GetAgentTelLockResult> _Lst = _dc.Finance_GetAgentTelLock(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
+                        if (_Lst.Any())
+                        {
+                            _Lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<LockStatusModel>()));
+                        }
                     }
-                } catch (Exception _ex) {
+                }
+                catch (Exception _ex)
+                {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
                 }
             }
 
-            Logging("UnlockIVR", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("GetAgentTelLockStatus", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -10021,6 +10031,110 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             Logging("cageLogin", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 15.17 [BO] 電話操作 - 解鎖
+        /// <summary>
+        /// 15.17 Unlock Agent Tel [BO] 電話操作 - 解鎖
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public UnlockAgentTelRp UnlockAgentTel(UnlockAgentTelRt pRt)
+        {
+            UnlockAgentTelRp _rp = new UnlockAgentTelRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            long? _updBy = 0;
+
+            if (string.IsNullOrEmpty(pRt.pActionCode) || string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))
+            {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            }
+            else
+            {
+                try
+                {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs))
+                    {
+                        _dc.CommandTimeout = 45;
+
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Lang.wSalt;
+
+                        List<GetUserInfoByActionCodeResult> _lst = new List<GetUserInfoByActionCodeResult>();
+                        _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
+                        if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError && _lst.FirstOrDefault().IsSCGunner.ToString() == "N")
+                        {
+                            _updBy = _lst.FirstOrDefault().UserRID;
+                            _dc.Finance_UnlockAgentTel(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pProcessID, _updBy, ref _errCode, ref _errMsg);
+                        }
+                    }
+                }
+                catch (Exception _ex)
+                {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("UnlockAgentTel", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 15.18 [BO] 電話操作 - 臨時驗證碼
+        /// <summary>
+        /// 15.18 Temp One Time Password [BO] 電話操作 - 臨時驗證碼
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public TempOneTimePasswordRp TempOneTimePassword(TempOneTimePasswordRt pRt)
+        {
+            TempOneTimePasswordRp _rp = new TempOneTimePasswordRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            long? _updBy = 0;
+
+            if (string.IsNullOrEmpty(pRt.pActionCode) || pRt.pRequestId <= 0)
+            {
+                _errCode = (int)SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = SCMv3ErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            }
+            else
+            {
+                try
+                {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs))
+                    {
+                        _dc.CommandTimeout = 45;
+
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Lang.wSalt;
+
+                        List<GetUserInfoByActionCodeResult> _lst = new List<GetUserInfoByActionCodeResult>();
+                        _lst = _dc.GetUserInfoByActionCode(_symCrpt.Encrypt(pRt.pActionCode), ref _errCode, ref _errMsg).ToList();
+                        if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError && _lst.FirstOrDefault().IsSCGunner.ToString() == "N")
+                        {
+                            _updBy = _lst.FirstOrDefault().UserRID;
+                            _dc.Finance_TempOneTimePassword(pRt.pRequestId, _updBy, ref _errCode, ref _errMsg);
+                        }
+                    }
+                }
+                catch (Exception _ex)
+                {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("TempOneTimePassword", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }

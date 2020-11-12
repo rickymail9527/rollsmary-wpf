@@ -1311,14 +1311,14 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         }
         #endregion
 
-        #region 15.14 [BO] 解除轉賬/密碼認證限制 (IVR)
-        //15.14 Unlock IVR [BO] 解除轉賬/密碼認證限制 (IVR)
-        [ActionName("unlockIVR")]
+        #region 15.14 [BO]  獲取戶口電話鎖定狀態
+        //15.14 Get Agent Tel Lock Status [BO]  獲取戶口電話鎖定狀態
+        [ActionName("getAgentTelLockStatus")]
         [HttpPost]
-        public IHttpActionResult UnlockIVR([FromBody] UnlockIVRRt pRt)
+        public IHttpActionResult GetAgentTelLockStatus([FromBody] GetAgentTelLockStatusRt pRt)
         {
             DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.UnlockIVR(pRt);
+            var _rp = _dao.GetAgentTelLockStatus(pRt);
             return Ok(_rp);
         }
         #endregion
@@ -1341,6 +1341,30 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         public IHttpActionResult CageLogin([FromBody] CageLoginRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.CageLogin(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 15.17 [BO] 電話操作 - 解鎖
+        //15.17 Unlock Agent Tel [BO] 電話操作 - 解鎖
+        [ActionName("unlockAgentTel")]
+        [HttpPost]
+        public IHttpActionResult UnlockAgentTel([FromBody] UnlockAgentTelRt pRt)
+        {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.UnlockAgentTel(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 15.18 [BO] 電話操作 - 臨時驗證碼
+        //15.18 Temp One Time Password [BO] 電話操作 - 臨時驗證碼
+        [ActionName("tempOneTimePassword")]
+        [HttpPost]
+        public IHttpActionResult TempOneTimePassword([FromBody] TempOneTimePasswordRt pRt)
+        {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.TempOneTimePassword(pRt);
             return Ok(_rp);
         }
         #endregion
