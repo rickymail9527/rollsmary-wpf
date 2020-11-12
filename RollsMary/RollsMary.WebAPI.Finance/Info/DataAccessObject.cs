@@ -688,6 +688,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _rp.NeedAuth = _result.NeedAuth;
                                 _rp.IsResetPW = _result.IsResetPW;
                                 _rp.IsTempPW = _result.IsTempPW;
+                                _rp.IsAppForgetPw = _result.IsAppForgetPw;
                                 _rp.TargetAgentCodeIn = _result.TargetAgentCodeIn;
                                 _rp.RequestId = _result.RequestId;
                             } else {
@@ -698,6 +699,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _rp.NeedAuth = "N";
                                 _rp.IsResetPW = "N";
                                 _rp.IsTempPW = "N";
+                                _rp.IsAppForgetPw = "N";
                                 _rp.TargetAgentCodeIn = "";
                                 _rp.RequestId = 0;
                             }

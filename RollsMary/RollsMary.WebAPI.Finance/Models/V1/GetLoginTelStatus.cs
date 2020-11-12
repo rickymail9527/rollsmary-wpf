@@ -40,6 +40,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "isTempPW")]
         public string IsTempPW { get; set; }
 
+        [JsonProperty(PropertyName = "isAppForgetPw")]
+        public string IsAppForgetPw { get; set; }
+
         [JsonProperty(PropertyName = "targetAgentCodeIn")]
         public string TargetAgentCodeIn { get; set; }
 
