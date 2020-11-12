@@ -8,7 +8,7 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentTelLock]
 /*
 	版面: 15.14 [BO] Get Agent Tel Lock Status 獲取戶口電話鎖定狀態
 
-	EXEC [apiGet].[Finance_OTPLockStatus] @pAgentCodeIn = '1000010053', @pDialCode = '86', @pTel = '99999999'
+	EXEC [apiGet].[Finance_GetAgentTelLock] @pAgentCodeIn = '1000010856', @pDialCode = '853', @pTel = '66663300'
 */
 	@pAgentCodeIn		VARCHAR(14),
 	@pDialCode			VARCHAR(5),
@@ -27,7 +27,10 @@ BEGIN
 
 	--DBML
 	IF 1 = 0 BEGIN
-		SELECT 0 AS ErrCode
+		SELECT 
+			CONVERT(VARCHAR(50), '') AS ProcessType,
+			CONVERT(VARCHAR(50), '') AS ProcessID,
+			@sNow AS StartDateTime
 	END
 
 	SELECT @sFailLockTime = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'ONE_TIME_PWD_CONTINUE_FAIL_LOCK_TIME'
@@ -49,7 +52,7 @@ BEGIN
 			) AS rn
 		FROM [dbo].[FinanceAppsApiAuthTran] aat
 		INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID AND aat.RecStatus <> 'C'
-		LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND unlockinfo.ProcessID = 'FREE_'+aatd.ProcessID
+		LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND 'FREE_'+aatd.ProcessID LIKE unlockinfo.ProcessID+'%'
 		WHERE aat.AgentCodeIn = ISNULL(@pAgentCodeIn, '') AND
 		      aat.DialCode = ISNULL(@pDialCode, '') AND
 		      aat.Tel = ISNULL(@pTel, '') AND
@@ -70,7 +73,7 @@ BEGIN
 	FROM [dbo].[FinanceAppsLoginStatus] als
 	WHERE als.DialCode = ISNULL(@pDialCode, '') AND
 		  als.Tel = ISNULL(@pTel, '') AND
-		  als.AgentCodeIn = '' AND
+		  --als.AgentCodeIn = '' AND
 	      (als.AppsLastLock >= als.AppsLastFreeLock OR als.AppsLastFreeLock IS NULL) AND (
 		      (als.AppsLastLock >= DATEADD(MINUTE, -15, @sNow) AND als.AppsLastLockContinueFailCnt = 5) OR  --鎖15分鐘，
 		      (als.AppsLastLock >= DATEADD(MINUTE, -30, @sNow) AND als.AppsLastLockContinueFailCnt = 8) OR  --鎖30分鐘，

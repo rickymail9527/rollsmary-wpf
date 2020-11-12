@@ -205,13 +205,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<Finance_GetSubAgentLatestRecordsResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetAgentSMSByTelWithFilter")]
-		public ISingleResult<Finance_GetAgentSMSByTelWithFilterResult> Finance_GetAgentSMSByTelWithFilter([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTop, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pMsgKeywords, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pFilterJson)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDialCode, pTel, pFromDate, pToDate, pTop, pMsgKeywords, pFilterJson);
-			return ((ISingleResult<Finance_GetAgentSMSByTelWithFilterResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetSubAgentMarkerDetail")]
 		public ISingleResult<Finance_GetSubAgentMarkerDetailResult> Finance_GetSubAgentMarkerDetail([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeDown)
 		{
@@ -984,6 +977,13 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDialCode, pTel);
 			return ((ISingleResult<Finance_GetAgentTelLockResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetAgentSMSByTelWithFilter")]
+		public ISingleResult<Finance_GetAgentSMSByTelWithFilterResult> Finance_GetAgentSMSByTelWithFilter([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTop, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pMsgKeywords, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pFilterJson)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDialCode, pTel, pFromDate, pToDate, pTop, pMsgKeywords, pFilterJson);
+			return ((ISingleResult<Finance_GetAgentSMSByTelWithFilterResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -3368,266 +3368,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._DrinkWynn != value))
 				{
 					this._DrinkWynn = value;
-				}
-			}
-		}
-	}
-	
-	public partial class Finance_GetAgentSMSByTelWithFilterResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private System.Nullable<System.DateTime> _wSendDateTime;
-		
-		private string _wSMSType_TT;
-		
-		private string _wSMSType;
-		
-		private string _wSMSTypeName;
-		
-		private string _wSMSGrp_TT;
-		
-		private string _wSMSGrp;
-		
-		private string _wCompNo_TT;
-		
-		private System.Nullable<int> _wCompNo;
-		
-		private System.Nullable<long> _wMessageId;
-		
-		private string _wCompCName;
-		
-		private string _wMessage;
-		
-		private System.Nullable<int> _wCompMsgCount;
-		
-		private System.Nullable<int> _wUnreadMsgCount;
-		
-		public Finance_GetAgentSMSByTelWithFilterResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSendDateTime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wSendDateTime
-		{
-			get
-			{
-				return this._wSendDateTime;
-			}
-			set
-			{
-				if ((this._wSendDateTime != value))
-				{
-					this._wSendDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSType_TT", DbType="VarChar(11)")]
-		public string wSMSType_TT
-		{
-			get
-			{
-				return this._wSMSType_TT;
-			}
-			set
-			{
-				if ((this._wSMSType_TT != value))
-				{
-					this._wSMSType_TT = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSType", DbType="VarChar(50)")]
-		public string wSMSType
-		{
-			get
-			{
-				return this._wSMSType;
-			}
-			set
-			{
-				if ((this._wSMSType != value))
-				{
-					this._wSMSType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSTypeName", DbType="VarChar(1)")]
-		public string wSMSTypeName
-		{
-			get
-			{
-				return this._wSMSTypeName;
-			}
-			set
-			{
-				if ((this._wSMSTypeName != value))
-				{
-					this._wSMSTypeName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSGrp_TT", DbType="VarChar(10)")]
-		public string wSMSGrp_TT
-		{
-			get
-			{
-				return this._wSMSGrp_TT;
-			}
-			set
-			{
-				if ((this._wSMSGrp_TT != value))
-				{
-					this._wSMSGrp_TT = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSGrp", DbType="VarChar(50)")]
-		public string wSMSGrp
-		{
-			get
-			{
-				return this._wSMSGrp;
-			}
-			set
-			{
-				if ((this._wSMSGrp != value))
-				{
-					this._wSMSGrp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo_TT", DbType="VarChar(10)")]
-		public string wCompNo_TT
-		{
-			get
-			{
-				return this._wCompNo_TT;
-			}
-			set
-			{
-				if ((this._wCompNo_TT != value))
-				{
-					this._wCompNo_TT = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
-		public System.Nullable<int> wCompNo
-		{
-			get
-			{
-				return this._wCompNo;
-			}
-			set
-			{
-				if ((this._wCompNo != value))
-				{
-					this._wCompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMessageId", DbType="BigInt")]
-		public System.Nullable<long> wMessageId
-		{
-			get
-			{
-				return this._wMessageId;
-			}
-			set
-			{
-				if ((this._wMessageId != value))
-				{
-					this._wMessageId = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
-		public string wCompCName
-		{
-			get
-			{
-				return this._wCompCName;
-			}
-			set
-			{
-				if ((this._wCompCName != value))
-				{
-					this._wCompCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMessage", DbType="NVarChar(4000)")]
-		public string wMessage
-		{
-			get
-			{
-				return this._wMessage;
-			}
-			set
-			{
-				if ((this._wMessage != value))
-				{
-					this._wMessage = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompMsgCount", DbType="Int")]
-		public System.Nullable<int> wCompMsgCount
-		{
-			get
-			{
-				return this._wCompMsgCount;
-			}
-			set
-			{
-				if ((this._wCompMsgCount != value))
-				{
-					this._wCompMsgCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnreadMsgCount", DbType="Int")]
-		public System.Nullable<int> wUnreadMsgCount
-		{
-			get
-			{
-				return this._wUnreadMsgCount;
-			}
-			set
-			{
-				if ((this._wUnreadMsgCount != value))
-				{
-					this._wUnreadMsgCount = value;
 				}
 			}
 		}
@@ -26750,6 +26490,266 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._StartDateTime != value))
 				{
 					this._StartDateTime = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetAgentSMSByTelWithFilterResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private System.Nullable<System.DateTime> _wSendDateTime;
+		
+		private string _wSMSType_TT;
+		
+		private string _wSMSType;
+		
+		private string _wSMSTypeName;
+		
+		private string _wSMSGrp_TT;
+		
+		private string _wSMSGrp;
+		
+		private string _wCompNo_TT;
+		
+		private System.Nullable<int> _wCompNo;
+		
+		private System.Nullable<long> _wMessageId;
+		
+		private string _wCompCName;
+		
+		private string _wMessage;
+		
+		private System.Nullable<int> _wCompMsgCount;
+		
+		private System.Nullable<int> _wUnreadMsgCount;
+		
+		public Finance_GetAgentSMSByTelWithFilterResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSendDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wSendDateTime
+		{
+			get
+			{
+				return this._wSendDateTime;
+			}
+			set
+			{
+				if ((this._wSendDateTime != value))
+				{
+					this._wSendDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSType_TT", DbType="VarChar(11)")]
+		public string wSMSType_TT
+		{
+			get
+			{
+				return this._wSMSType_TT;
+			}
+			set
+			{
+				if ((this._wSMSType_TT != value))
+				{
+					this._wSMSType_TT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSType", DbType="VarChar(50)")]
+		public string wSMSType
+		{
+			get
+			{
+				return this._wSMSType;
+			}
+			set
+			{
+				if ((this._wSMSType != value))
+				{
+					this._wSMSType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSTypeName", DbType="VarChar(1)")]
+		public string wSMSTypeName
+		{
+			get
+			{
+				return this._wSMSTypeName;
+			}
+			set
+			{
+				if ((this._wSMSTypeName != value))
+				{
+					this._wSMSTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSGrp_TT", DbType="VarChar(10)")]
+		public string wSMSGrp_TT
+		{
+			get
+			{
+				return this._wSMSGrp_TT;
+			}
+			set
+			{
+				if ((this._wSMSGrp_TT != value))
+				{
+					this._wSMSGrp_TT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSGrp", DbType="VarChar(50)")]
+		public string wSMSGrp
+		{
+			get
+			{
+				return this._wSMSGrp;
+			}
+			set
+			{
+				if ((this._wSMSGrp != value))
+				{
+					this._wSMSGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo_TT", DbType="VarChar(10)")]
+		public string wCompNo_TT
+		{
+			get
+			{
+				return this._wCompNo_TT;
+			}
+			set
+			{
+				if ((this._wCompNo_TT != value))
+				{
+					this._wCompNo_TT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMessageId", DbType="BigInt")]
+		public System.Nullable<long> wMessageId
+		{
+			get
+			{
+				return this._wMessageId;
+			}
+			set
+			{
+				if ((this._wMessageId != value))
+				{
+					this._wMessageId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
+		public string wCompCName
+		{
+			get
+			{
+				return this._wCompCName;
+			}
+			set
+			{
+				if ((this._wCompCName != value))
+				{
+					this._wCompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMessage", DbType="NVarChar(4000)")]
+		public string wMessage
+		{
+			get
+			{
+				return this._wMessage;
+			}
+			set
+			{
+				if ((this._wMessage != value))
+				{
+					this._wMessage = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompMsgCount", DbType="Int")]
+		public System.Nullable<int> wCompMsgCount
+		{
+			get
+			{
+				return this._wCompMsgCount;
+			}
+			set
+			{
+				if ((this._wCompMsgCount != value))
+				{
+					this._wCompMsgCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnreadMsgCount", DbType="Int")]
+		public System.Nullable<int> wUnreadMsgCount
+		{
+			get
+			{
+				return this._wUnreadMsgCount;
+			}
+			set
+			{
+				if ((this._wUnreadMsgCount != value))
+				{
+					this._wUnreadMsgCount = value;
 				}
 			}
 		}

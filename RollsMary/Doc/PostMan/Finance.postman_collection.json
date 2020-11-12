@@ -1,7 +1,7 @@
 {
 	"info": {
-		"_postman_id": "5e4b5dba-e148-44f3-bab0-786a52af0382",
 		"name": "Finance",
+		"_postman_id": "3515699b-a41c-40c3-a890-80e6e9624c3d",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
@@ -3256,11 +3256,21 @@
 		{
 			"name": "GetAgentSMSByTelWithFilter",
 			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJTdW5GaW5hbmNlIiwianRpIjoiZjEyNzAxM2MtMjllYy00OTY0LWJhZmMtODgzZmI2ZDc2ZjY0fDE2OTE0ODQ3NjAiLCJleHAiOiIxNjkxNDg0NzYwIn0.icNV54HbCqjbdFP2ENISJL3oRNpBCOkfFQNIY0HSK96pEix8xc7R_iipS5VO0unikOVc4qOduBDDPhQdoVRSgzSQ3bcDjSgx-yzYy3Idf9eQK0lDNPri2Tr9rmdXz_KaRzhAvC-gtbdTsVf3YE0bbGaJWLgoVt6msJADv5C_jgb8VwJwR2F_lJ1Xb4BRrBomLcH7fV0yVitTbcDlJHXyeEiS83vHK9umQK0EJ-If9YbqOhsPA26mWopV7DmA18cddtSTy7X4uMm_vSayPJVbIQC5Jvm0JlEBARGC98sDNI46TaBIL-JEW28BXcaws_b9ljTYepeovhENHlDsme7qLw",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"agentCodeIn\" : \"1000010016\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"fromDate\" : \"2019-01-01\",\n    \"toDate\" : \"2019-12-01\",\n    \"top\" : \"100\",\n    \"msgKeywords\" : \"\",\n    \"smsGrpFilterList\" : [{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_IOU\"\n\t}]\n}",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010016\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"fromDate\" : \"2019-01-01\",\n    \"toDate\" : \"2019-12-01\",\n    \"top\" : \"100\",\n    \"msgKeywords\" : [\"皇冠\", \"墨爾本\"],\n    \"smsGrpFilterList\" : [{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_ROLLING_CASH\"\n\t},\n\t{\n\t\t\"smsGrp\":\"SMS_IOU\"\n\t}]\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -4350,6 +4360,150 @@
 			"response": []
 		},
 		{
+			"name": "15.8 Logout Agent Tel",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"rowID\" : 6,\r\n    \"actionCd\": \"ny23\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{sf_mary_domain}}/api/Finance/logoutAgentTel",
+					"host": [
+						"{{sf_mary_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"logoutAgentTel"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.1 GetAgentTelList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"type\" : \"\",\n   \"status\": \"\",\n   \"searchOption\": \"UE\",\n   \"pageNo\": 1,\n   \"pageSize\": 10\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getAgentTelList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getAgentTelList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.17 UnlockAgentTel",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"agentCodeIn\": \"50000000010082\",\r\n    \"dialCode\": \"1\",\r\n    \"tel\": \"12312312\",\r\n    \"processID\": \"ACCOUNT_LOCK\",\r\n    \"actionCd\": \"ny23\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/unlockAgentTel",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"unlockAgentTel"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.18 TempOneTimePassword",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"requestId\": \"99000000012710\",\n    \"actionCd\": \"ny23\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/TempOneTimePassword",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"TempOneTimePassword"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.4 Get Agent Tel Lock Status",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"dialCode\" : \"853\",\r\n    \"tel\" : \"66663300\",\r\n    \"agentCodeIn\" : \"1000010856\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getAgentTelLockStatus",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getAgentTelLockStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "15.10 GetAgentTelDetail",
 			"request": {
 				"method": "POST",
@@ -4489,35 +4643,6 @@
 						"api",
 						"Finance",
 						"SetVerifyAllPass"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "15.14 UnlockIVR",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"agentCodeIn\": \"50000000010082\",\r\n    \"dialCode\": \"1\",\r\n    \"tel\": \"12312312\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://{{api_domain}}/api/Finance/unlockIVR",
-					"protocol": "http",
-					"host": [
-						"{{api_domain}}"
-					],
-					"path": [
-						"api",
-						"Finance",
-						"unlockIVR"
 					]
 				}
 			},
@@ -4741,7 +4866,7 @@
 		{
 			"listen": "prerequest",
 			"script": {
-				"id": "46ee8852-a473-4e69-97b5-baac6f6e17e3",
+				"id": "1616ea8d-8e7d-4e5f-8e23-e867b8dc9be5",
 				"type": "text/javascript",
 				"exec": [
 					""
@@ -4751,7 +4876,7 @@
 		{
 			"listen": "test",
 			"script": {
-				"id": "0eb5a21c-6e60-4e9f-9af0-3ecabf6528e8",
+				"id": "7bbc8ae3-7634-4c34-b532-828fd95ca9f5",
 				"type": "text/javascript",
 				"exec": [
 					""

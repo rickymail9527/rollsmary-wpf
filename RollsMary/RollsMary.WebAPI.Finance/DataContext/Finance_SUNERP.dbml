@@ -253,32 +253,6 @@
       <Column Name="DrinkWynn" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetAgentSMSByTelWithFilter" Method="Finance_GetAgentSMSByTelWithFilter">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pMsgKeywords" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
-    <ElementType Name="Finance_GetAgentSMSByTelWithFilterResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wSMSType_TT" Type="System.String" DbType="VarChar(11)" CanBeNull="true" />
-      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wSMSTypeName" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wSMSGrp_TT" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCompNo_TT" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
-      <Column Name="wCompMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wUnreadMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.Finance_GetSubAgentMarkerDetail" Method="Finance_GetSubAgentMarkerDetail">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
@@ -2303,6 +2277,32 @@
       <Column Name="ProcessType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="ProcessID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="StartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentSMSByTelWithFilter" Method="Finance_GetAgentSMSByTelWithFilter">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pTop" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMsgKeywords" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <ElementType Name="Finance_GetAgentSMSByTelWithFilterResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSendDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wSMSType_TT" Type="System.String" DbType="VarChar(11)" CanBeNull="true" />
+      <Column Name="wSMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSMSTypeName" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wSMSGrp_TT" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo_TT" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMessageId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wCompMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUnreadMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

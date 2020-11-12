@@ -8012,8 +8012,13 @@ namespace RollsMary.WebAPI.Finance.Info {
                         }
 
                         string _pXML_dataList = JsonConvert.SerializeObject(_dataList);
+                        string _pKeywords = "[]";
+                        if (pRt.pMsgKeywords != null)
+                        {
+                            _pKeywords = JsonConvert.SerializeObject(pRt.pMsgKeywords);
+                        }
 
-                        List<Finance_GetAgentSMSByTelWithFilterResult> _lst = _dc.Finance_GetAgentSMSByTelWithFilter("", pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, pRt.pMsgKeywords, _pXML_dataList).ToList();
+                        List<Finance_GetAgentSMSByTelWithFilterResult> _lst = _dc.Finance_GetAgentSMSByTelWithFilter("", pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList).ToList();
 
                         if (_lst != null && _lst.Any()) {
                             List<AgentSMSByTelWithFilterModel> _rpDataList = new List<AgentSMSByTelWithFilterModel>();

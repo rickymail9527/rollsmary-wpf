@@ -92,7 +92,7 @@ BEGIN
 				FROM [dbo].[FinanceAppsLoginStatus] als
 				WHERE DialCode = @pDialCode
 				AND Tel = @pTel
-				AND als.AgentCodeIn = '' 
+				--AND als.AgentCodeIn = '' 
 				AND (als.AppsLastLock >= als.AppsLastFreeLock OR als.AppsLastFreeLock IS NULL) 
 				AND (als.AppsLastLock >= DATEADD(MINUTE, -15, @sNow) AND als.AppsLastLockContinueFailCnt = 5) OR  --鎖15分鐘，
 					(als.AppsLastLock >= DATEADD(MINUTE, -30, @sNow) AND als.AppsLastLockContinueFailCnt = 8) OR  --鎖30分鐘，
@@ -150,12 +150,11 @@ BEGIN
 				SELECT @sIVRFailSecondLockTime = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'IVR_PWD_CONTINUE_FAIL_SECOND_LOCK_TIME'
 				SELECT @sIVRFailOtherLockTime = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'IVR_PWD_CONTINUE_FAIL_OTHER_LOCK_TIME'
 
-
 				SELECT TOP (1) 
 					@sRefRowID = aat.RowID
 				FROM [dbo].[FinanceAppsApiAuthTran] aat
 				INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID AND aat.RecStatus <> 'C'
-				LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND unlockinfo.ProcessID = 'FREE_'+aatd.ProcessID
+				LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND 'FREE_'+aatd.ProcessID LIKE unlockinfo.ProcessID+'%'
 				WHERE aat.AgentCodeIn = ISNULL(@pAgentCodeIn, '') AND
 					  aat.DialCode = ISNULL(@pDialCode, '') AND
 					  aat.Tel = ISNULL(@pTel, '') AND
@@ -168,6 +167,11 @@ BEGIN
 						  (aatd.StartDateTime >= DATEADD(MINUTE, @sIVRFailOtherLockTime * -1, @sNow) AND aatd.ProcessID LIKE 'IVR_LOCK_%' AND aatd.ProcessID NOT IN ('IVR_LOCK_3', 'IVR_LOCK_6'))
 					  )
 				ORDER BY aatd.StartDateTime DESC
+				IF ISNULL(@sRefRowID, 0) = 0 BEGIN 
+					SET @pErrCode = 8020
+					SET @pErrMsg = 'ERR_RECORDS_NOT_EXISTS'
+					RAISERROR (@pErrMsg, 16, 1);  
+				END
 
 				SET @sUnlockType = 'FREE_' + @pLockType
 

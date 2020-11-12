@@ -295,7 +295,7 @@ BEGIN
 			INTO #sOTPLocks
 			FROM [dbo].[FinanceAppsApiAuthTran] aat
 			INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID --AND aat.RecStatus <> 'C'
-			LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND unlockinfo.ProcessID = 'FREE_'+aatd.ProcessID
+			LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND 'FREE_'+aatd.ProcessID LIKE unlockinfo.ProcessID+'%'
 			WHERE (
 				        -- 戶口，授權人，中其中一個記錄算一次， 電話特別處理(AgentCodeIn為空的時候才需要判斷)(注意：@sAgentCodeIn_Auth 如果為空的話事會用AgentCodeIn的，前面已經處理)
 				      	(aat.AgentCodeIn = @sAgentCodeIn_Auth AND aat.AgentCodeIn_Auth = '' AND ISNULL(@sAgentCodeIn_Auth,'') <> '') OR 
@@ -324,12 +324,12 @@ BEGIN
 			        @sIVRLockType VARCHAR(50),
 					@sIVRLockTime INT
 			SELECT TOP (1) @sLastIVRLockTime = StartDateTime, @sIVRLockType = ProcessID FROM #sOTPLocks otpl WHERE ProcessID LIKE 'IVR_LOCK%' ORDER BY StartDateTime DESC
-			IF @sLastOTPLockTime IS NOT NULL BEGIN
+			IF @sLastIVRLockTime IS NOT NULL BEGIN
 				SET @sIVRLockTime = CASE WHEN @sIVRLockType = 'IVR_LOCK_3' THEN @sIVRFailFirstLockTime
 				                         WHEN @sIVRLockType = 'IVR_LOCK_6' THEN @sIVRFailSecondLockTime
 						                 ELSE @sIVRFailOtherLockTime END
 				SET @pErrCode = 9044;
-				SET @pErrMsg = CONVERT(VARCHAR(5), DATEDIFF(SECOND, @sNow, DATEADD(SECOND, @sIVRLockTime, @sLastIVRLockTime)));
+				SET @pErrMsg = CONVERT(VARCHAR(5), DATEDIFF(SECOND, @sNow, DATEADD(MINUTE, @sIVRLockTime, @sLastIVRLockTime)));
 				RAISERROR (@pErrMsg, 16, 1);
 			END 
 

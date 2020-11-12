@@ -33,10 +33,9 @@ BEGIN
 			 @sAgentCodeIn      VARCHAR(14),
 			 @sOneTimePassword  VARCHAR(10)
 
-	DECLARE  @sTimeOut_LimitKey    VARCHAR(50),
-			 @sTimeOut_Limit       INT = 0,
-			 @sFailLockTime          INT = 10, --一次性密碼在設定的時間(分鐘)範圍內由於多次輸錯密碼，會暫時停止交易/密碼核實
-			 @sResetLockTime         INT = 1440
+	DECLARE  @sLockCount           INT = 0,
+			 @sFailLockTime        INT = 10, --一次性密碼在設定的時間(分鐘)範圍內由於多次輸錯密碼，會暫時停止交易/密碼核實
+			 @sResetLockTime       INT = 1440
 
 	DECLARE  @sNonceToken          VARCHAR(64) = '',			
 			 @sLastUpdDT           DATETIME2(7) = @sNow, -- For Checking Update is valid
@@ -85,7 +84,7 @@ BEGIN
 		SELECT @sFailLockTime = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'ONE_TIME_PWD_CONTINUE_FAIL_LOCK_TIME'
 		SELECT @sResetLockTime = ISNULL(CAST(ItemValue AS INT),0) FROM dbo.SysTable WHERE ItemCode = 'ONE_TIME_PWD_CONTINUE_RESET_LOCK_TIME'
 
-		IF EXISTS (SELECT COUNT (1)
+		SELECT @sLockCount = COUNT (1)
 		FROM #sApiAuthTran aat
 		INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID AND aat.RecStatus <> 'C'
 		LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND unlockinfo.ProcessID = 'FREE_' + aatd.ProcessID
@@ -94,7 +93,7 @@ BEGIN
 				  (aatd.StartDateTime >= DATEADD(MINUTE, @sFailLockTime * -1, @sNow) AND aatd.ProcessID = 'OTP_LOCK') OR
 				  (aatd.StartDateTime >= DATEADD(MINUTE, @sResetLockTime * -1, @sNow) AND aatd.ProcessID = 'OTP_RESET_LOCK')
 			  )
-		) BEGIN
+		IF @sLockCount > 0 BEGIN
 			SET @pErrCode = 9045;
 			SET @pErrMsg = N'賬戶已被鎖定, 請先解鎖';
 			RAISERROR (@pErrMsg, 16, 1);    
@@ -114,21 +113,8 @@ BEGIN
 
 		SELECT
 			@sOneTimePassword = OneTimePassword,
-			@sAgentCodeIn = AgentCodeIn,
-			@sTimeOut_LimitKey = CASE WHEN PasswordType IN ('BO_TEMP_AGENT_PW', 'BO_RESET_AGENT_PW') THEN 'TEMP_PWD_TIMEOUT' --臨時密碼的有效時間為24h
-									  WHEN RecType = 'SFAPPS' AND ProcessType IN ('TEL_ONETIME_LOGIN','SET_AGENT_LOGIN_PW','APPS_TEL_FIRST_LOGIN','TEL_FORGOT_PASSWORD','AGENT_FORGOT_PASSWORD') THEN 'LOGIN_ONE_TIME_PWD_TIMEOUT' --登錄相關的有效時間為120s
-									  ELSE 'ONE_TIME_PWD_TIMEOUT' END --正常一次性密碼的有效時間是300s
+			@sAgentCodeIn = AgentCodeIn
 		FROM #sApiAuthTran
-
-		SET @sTimeOut_LimitKey = ISNULL(@sTimeOut_LimitKey, 'ONE_TIME_PWD_TIMEOUT');
-		SELECT @sTimeOut_Limit = ISNULL(CAST(st.ItemValue AS INT), 0) FROM dbo.SysTable st WHERE st.ItemCode = @sTimeOut_LimitKey
-
-		-- check request timeout 
-		IF (SELECT TOP (1) DATEDIFF(SECOND, StartDateTime, @sNow) FROM dbo.FinanceAppsApiAuthTranDtl WHERE RefRowID = @pRequestId AND ProcessID = 'REQUEST') > @sTimeOut_Limit BEGIN
-			SET @pErrCode = 9006;
-			SET @pErrMsg = N'序號過期'
-			RAISERROR (@pErrMsg, 16, 1);
-		END
 
 		DECLARE @sQueryStr NVARCHAR(MAX),
 				@sApiAuthTran_Json NVARCHAR(MAX),
