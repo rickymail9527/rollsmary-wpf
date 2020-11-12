@@ -71,6 +71,7 @@ BEGIN
 			AND DialCode = @pDialCode 
 			AND Tel = @pTel
 			AND SysStatus IN ('A', 'I')
+			AND IsActive = 'Y'
 			IF @@ROWCOUNT = 0 BEGIN
 				SET @pErrCode = 8014
 				SET @pErrMsg = 'ERR_AGENT_IS_TERMINATE'

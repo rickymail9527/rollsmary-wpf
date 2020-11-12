@@ -32,12 +32,13 @@ CREATE PROCEDURE [apiSet].[Finance_SetRequestId]
 			,0,'Y',@pErrCode OUTPUT, @pErrMsg OUTPUT
 		SELECT @pErrCode AS pErrCode, @pErrMsg AS ErrMsg 
 	*/
-	  @pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
-      @pJson NVARCHAR(MAX) ,    
-	  @pMainCompNo INT,  	  
+	  @pBaseJson        NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
+      @pJson            NVARCHAR(MAX) ,    
+	  @pMainCompNo      INT,  	  
 	  @pReturnResultSet CHAR(1) = 'N',
-      @pErrCode INT = 0 OUTPUT ,
-      @pErrMsg NVARCHAR(200) OUTPUT
+
+      @pErrCode         INT = 0 OUTPUT ,
+      @pErrMsg          NVARCHAR(200) OUTPUT
 )
 AS
 
@@ -60,214 +61,135 @@ BEGIN
 			@sNonceToken		VARCHAR(64) = '',			 
 			@sLastUpdDT			DATETIME2(7) = dbo.fnUTC8Now(),  -- For Checking Update is valid
 
-			@sLicenseKey VARCHAR(100), 
-			@sRecType VARCHAR(10), 
-			@sProcessType VARCHAR(50), 
-			@sAppsId VARCHAR(80), 
-			@sDialCode VARCHAR(5), 
-			@sTel VARCHAR(20), 
-			@sAgentCodeIn VARCHAR(14),
-			@sAgentCodeIn_Auth VARCHAR(14),
-			@sReferGuid VARCHAR(50),
-			@sQueryStr NVARCHAR(MAX),
-			@sPasswordType VARCHAR(10),
+			@sLicenseKey        VARCHAR(100), 
+			@sRecType           VARCHAR(10), 
+			@sProcessType       VARCHAR(50), 
+			@sAppsId            VARCHAR(80), 
+			@sDialCode          VARCHAR(5), 
+			@sTel               VARCHAR(20), 
+			@sAgentCodeIn       VARCHAR(14),
+			@sAgentCodeIn_Auth  VARCHAR(14),
+			@sReferGuid         VARCHAR(50),
+			@sQueryStr          NVARCHAR(MAX),
+			@sPasswordType      VARCHAR(10),
 
 			@sRecTypeLicenseKey VARCHAR(100),
-			@sFailLockTime INT --一次性密碼在設定的時間(分鐘)範圍內由於多次輸錯密碼，會暫時停止交易/密碼核實
+			@sFailLockTime      INT --一次性密碼在設定的時間(分鐘)範圍內由於多次輸錯密碼，會暫時停止交易/密碼核實
 
     SET @sBeginTranCount = @@trancount;
     SET @pErrCode = 0;
     SET @pErrMsg = '';
 
-	CREATE TABLE #sBaseDataSet_FinanceApps_SetRequestId(
-		TestMode INT, 
-		NonceToken VARCHAR(64),			
-		LastUpdDT datetime2(7)
-	)
-
-	CREATE TABLE #sDataSet_FinanceApps_SetRequestId(
-		RowNum BIGINT,
-		LicenseKey VARCHAR(100), 
-		RecType VARCHAR(10), 
-		ProcessType VARCHAR(50), 
-		AppsId VARCHAR(80), 
-		DialCode VARCHAR(5), 
-		Tel VARCHAR(20), 
-		AgentCodeIn VARCHAR(14), 
-		AgentCodeIn_Auth VARCHAR(14),
-		ReferGuid VARCHAR(50),
-		PasswordType VARCHAR(10),
-		QueryStr NVARCHAR(MAX)
-	); 
-
-	INSERT INTO #sBaseDataSet_FinanceApps_SetRequestId
-	(
-	    TestMode,
-	    NonceToken,
-	    LastUpdDT
-	)
-	SELECT TestMode, 
-		   NonceToken, 
-		   LastUpdDT 
-	FROM 
-		OPENJSON(@pBaseJson) 
-	WITH (			 	  
-		TestMode INT, 
-		NonceToken VARCHAR(64),			
-		LastUpdDT datetime2(7)
-	);
-
-	IF EXISTS(SELECT 1 FROM #sBaseDataSet_FinanceApps_SetRequestId ds)
-	BEGIN
-		SELECT TOP 1 
-			@sTestMode = ISNULL(ds.TestMode, 0),
-			@sNonceToken = ISNULL(ds.NonceToken, ''),
-			@sLastUpdDT = ISNULL(ds.LastUpdDT, dbo.fnUTC8Now())
-		FROM #sBaseDataSet_FinanceApps_SetRequestId ds
-	END
-
-	INSERT INTO #sDataSet_FinanceApps_SetRequestId
-	(
-	    LicenseKey,
-	    RecType,
-	    ProcessType,
-	    AppsId,
-	    DialCode,
-	    Tel,
-	    AgentCodeIn,
-		AgentCodeIn_Auth,
-		ReferGuid,
-		PasswordType,
-		QueryStr
-	)
-	SELECT LicenseKey,
-		   RecType,
-		   ProcessType,
-		   AppsId,
-		   DialCode,
-		   Tel,
-		   AgentCodeIn,
-		   AgentCodeIn_Auth,
-		   ReferGuid,
-		   PasswordType,
-		   QueryStr  
-	FROM OPENJSON(@pJson) 		
-	WITH (
-		LicenseKey VARCHAR(100), 
-		RecType VARCHAR(10), 
-		ProcessType VARCHAR(50), 
-		AppsId VARCHAR(80), 
-		DialCode VARCHAR(5), 
-		Tel VARCHAR(20), 
-		AgentCodeIn VARCHAR(14),
-		AgentCodeIn_Auth VARCHAR(14),
-		ReferGuid VARCHAR(50),
-		PasswordType VARCHAR(10),
-		QueryStr NVARCHAR(MAX)
-	);
-
-	IF EXISTS(SELECT 1 FROM #sDataSet_FinanceApps_SetRequestId ds)
-	BEGIN
-		SELECT TOP 1 @sLicenseKey = ISNULL(ds.LicenseKey,''),
-					 @sRecType = ISNULL(ds.RecType,''),
-					 @sProcessType = ISNULL(ds.ProcessType,''),
-					 @sAppsId = ISNULL(ds.AppsId,''),
-					 @sDialCode = ISNULL(ds.DialCode,''),
-					 @sTel = ISNULL(ds.Tel,''),
-					 @sAgentCodeIn = ISNULL(ds.AgentCodeIn,''),
-					 @sAgentCodeIn_Auth = ISNULL(ds.AgentCodeIn_Auth,''),
-					 @sReferGuid = ISNULL(ds.ReferGuid,''),
-					 @sPasswordType = ISNULL(ds.PasswordType,''),
-					 @sQueryStr = ISNULL(ds.QueryStr,'')
-		FROM #sDataSet_FinanceApps_SetRequestId ds
-	END
-	   
-    BEGIN TRY
+	BEGIN TRY
 		--sp log
 		DECLARE @sSpName VARCHAR(100) = OBJECT_NAME(@@PROCID)
 		EXEC spa.WriteJsonSpLog @sSpName, @pBaseJson, @pJson, @pErrCode, @pErrMsg  -- ErrMsg Only Log,不會 OUTPUT	
 
-		IF @sBeginTranCount = 0
-		BEGIN
+		IF @sBeginTranCount = 0 BEGIN
 			BEGIN TRAN;
 		END;	
 
-		--Check Error
-		BEGIN
-			IF NOT EXISTS(SELECT 1 FROM #sDataSet_FinanceApps_SetRequestId ds) OR ISNULL(@sLicenseKey,'') = '' OR ISNULL(@sRecType,'') = '' OR ISNULL(@sProcessType,'') = ''
-			BEGIN
-				SET @pErrCode = 1000;
-				SET @pErrMsg = N'ERR_REQUIRED_ATTR_MISSING';
-				RAISERROR(@pErrMsg,16,1);
-			END
+		SELECT TOP (1)
+			@sTestMode = ISNULL(baseJson.TestMode, 0),
+			@sNonceToken = ISNULL(baseJson.NonceToken, ''),
+			@sLastUpdDT = ISNULL(baseJson.LastUpdDT, dbo.fnUTC8Now())
+		FROM OPENJSON(@pBaseJson) 
+		WITH (			 	  
+			TestMode INT, 
+			NonceToken VARCHAR(64),			
+			LastUpdDT datetime2(7)
+		) baseJson
 
-			SET @sRecTypeLicenseKey = CASE
-                              WHEN @sRecType = 'SFAPPS' THEN
-                                  'FINANCEAPPS_API_LICENSE_KEY'
-							  WHEN @sRecType = 'PBX_API' THEN
-                                  'PBX_API_LICENSE_KEY'
-                              ELSE
-                                  'ERR_NOT_SUPPORT_TYPE'
-                          END;
+		SELECT TOP (1)
+			@sLicenseKey = ISNULL(ds.LicenseKey,''),
+			@sRecType = ISNULL(ds.RecType,''),
+			@sProcessType = ISNULL(ds.ProcessType,''),
+			@sAppsId = ISNULL(ds.AppsId,''),
+			@sDialCode = ISNULL(ds.DialCode,''),
+			@sTel = ISNULL(ds.Tel,''),
+			@sAgentCodeIn = ISNULL(ds.AgentCodeIn,''),
+			@sAgentCodeIn_Auth = ISNULL(ds.AgentCodeIn_Auth,''),
+			@sReferGuid = ISNULL(ds.ReferGuid,''),
+			@sPasswordType = ISNULL(ds.PasswordType,''),
+			@sQueryStr = ISNULL(ds.QueryStr,'')
+		FROM OPENJSON(@pJson) 	
+		WITH (
+			LicenseKey       VARCHAR(100), 
+			RecType          VARCHAR(10), 
+			ProcessType      VARCHAR(50), 
+			AppsId           VARCHAR(80), 
+			DialCode         VARCHAR(5), 
+			Tel              VARCHAR(20), 
+			AgentCodeIn      VARCHAR(14),
+			AgentCodeIn_Auth VARCHAR(14),
+			ReferGuid        VARCHAR(50),
+			PasswordType     VARCHAR(10),
+			QueryStr         NVARCHAR(MAX)
+		) ds
+		IF @@ROWCOUNT = 0 OR ISNULL(@sLicenseKey,'') = '' OR ISNULL(@sRecType,'') = '' OR ISNULL(@sProcessType,'') = '' BEGIN
+			SET @pErrCode = 1000;
+			SET @pErrMsg = N'ERR_REQUIRED_ATTR_MISSING';
+			RAISERROR(@pErrMsg, 16, 1);
+		END
+	
+		BEGIN
+
+			SET @sRecTypeLicenseKey = CASE WHEN @sRecType = 'SFAPPS' THEN 'FINANCEAPPS_API_LICENSE_KEY'
+			                               WHEN @sRecType = 'PBX_API' THEN 'PBX_API_LICENSE_KEY'
+										   ELSE 'ERR_NOT_SUPPORT'
+									  END;
 			
-			IF NOT EXISTS(SELECT 1 FROM dbo.SysTable WHERE ItemCode = @sRecTypeLicenseKey AND ItemValue = @sLicenseKey)
-			BEGIN
+			IF NOT EXISTS(SELECT 1 FROM dbo.SysTable WHERE ItemCode = @sRecTypeLicenseKey AND ItemValue = @sLicenseKey) BEGIN
 				SET @pErrCode = 8001;
 				SET @pErrMsg = 'ERR_LICENSE_KEY_NOT_FOUND';
-				RAISERROR(@pErrMsg,16,1);				
+				RAISERROR(@pErrMsg, 16, 1);				
 			END
 
-			IF ISNULL(@sPasswordType,'') NOT IN ('','TEMP')
-			BEGIN
+			IF ISNULL(@sPasswordType, '') NOT IN ('', 'TEMP') BEGIN
 				SET @pErrCode = 8022;
 				SET @pErrMsg = N'ERR_PARAM_VALUE';
-				RAISERROR(@pErrMsg,16,1);
+				RAISERROR(@pErrMsg, 16, 1);
 			END
 
-			IF @sPasswordType = 'TEMP' AND NOT(@sRecType = 'SFAPPS' AND @sProcessType IN ('TEL_ONETIME_LOGIN','TEL_FORGOT_PASSWORD')) 
-			BEGIN
+			IF @sPasswordType = 'TEMP' AND NOT(@sRecType = 'SFAPPS' AND @sProcessType IN ('TEL_ONETIME_LOGIN','TEL_FORGOT_PASSWORD')) BEGIN
 				SET @pErrCode = 8026;
 				SET @pErrMsg = N'ERR_CURR_ACTION_NOT_SUPPORT_TEMP_PASSWORD';
-				RAISERROR(@pErrMsg,16,1);
+				RAISERROR(@pErrMsg, 16, 1);
 			END
 
-			IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn AND ma.wStatus = 'A' AND ma.wType = 'AGENT') AND ISNULL(@sAgentCodeIn,'') <> ''
-			BEGIN
+			IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn AND ma.wStatus = 'A' AND ma.wType = 'AGENT') AND ISNULL(@sAgentCodeIn,'') <> '' BEGIN
 				SET @pErrCode = 4004;
 				SET @pErrMsg = 'ERR_AGENT_NOT_FOUND';
-				RAISERROR(@pErrMsg,16,1);		
+				RAISERROR(@pErrMsg, 16, 1);		
 			END
 
-			IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn_Auth AND ma.wStatus = 'A' AND ma.wType = 'AUTH') AND ISNULL(@sAgentCodeIn_Auth,'') <> ''
-			BEGIN
+			IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn_Auth AND ma.wStatus = 'A' AND ma.wType = 'AUTH') AND ISNULL(@sAgentCodeIn_Auth,'') <> '' BEGIN
 				SET @pErrCode = 8002;
 				SET @pErrMsg = 'ERR_AUTH_NOT_FOUND';
-				RAISERROR(@pErrMsg,16,1);		
+				RAISERROR(@pErrMsg, 16, 1);		
 			END
 
 			IF NOT EXISTS(SELECT 1
-						  FROM Rollsmary.dbo.mAgent ag
-						  INNER JOIN Rollsmary.dbo.mAgent auth ON auth.wUpLvlAgentCodeIn = ag.wAgentCodeIn
-						  WHERE ag.wAgentCodeIn = @sAgentCodeIn AND
-							    ag.wType = 'AGENT' AND 
-								ag.wStatus = 'A' AND
-								auth.wAgentCodeIn = @sAgentCodeIn_Auth AND
-								auth.wType = 'AUTH' AND
-								auth.wStatus = 'A') AND
-				ISNULL(@sAgentCodeIn_Auth,'') <> ''
+				FROM Rollsmary.dbo.mAgent ag
+				INNER JOIN Rollsmary.dbo.mAgent auth ON auth.wUpLvlAgentCodeIn = ag.wAgentCodeIn
+				WHERE ag.wAgentCodeIn = @sAgentCodeIn AND
+					ag.wType = 'AGENT' AND 
+					ag.wStatus = 'A' AND
+					auth.wAgentCodeIn = @sAgentCodeIn_Auth AND
+					auth.wType = 'AUTH' AND
+					auth.wStatus = 'A') AND
+			        ISNULL(@sAgentCodeIn_Auth,'') <> ''
 			BEGIN
 				SET @pErrCode = 8003;
 				SET @pErrMsg = 'ERR_NO_RELATION_BETWEEN_AGENT_AND_AUTH';
-				RAISERROR(@pErrMsg,16,1);	
+				RAISERROR(@pErrMsg, 16, 1);	
 			END
 
-			IF @sRecType = 'SFAPPS' AND @sProcessType IN ('TEL_ONETIME_LOGIN','SET_AGENT_LOGIN_PW','APPS_TEL_FIRST_LOGIN','TEL_FORGOT_PASSWORD','AGENT_FORGOT_PASSWORD','SET_TELEBETTRAN_FUND_CONFIRM')
-			BEGIN
-				IF ISNULL(@sAppsId,'') = '' OR ISNULL(@sDialCode,'') = '' OR ISNULL(@sTel,'') = ''
-				BEGIN
+			IF @sRecType = 'SFAPPS' AND @sProcessType IN ('TEL_ONETIME_LOGIN','SET_AGENT_LOGIN_PW','APPS_TEL_FIRST_LOGIN','TEL_FORGOT_PASSWORD','AGENT_FORGOT_PASSWORD','SET_TELEBETTRAN_FUND_CONFIRM') BEGIN
+				IF ISNULL(@sAppsId,'') = '' OR ISNULL(@sDialCode,'') = '' OR ISNULL(@sTel,'') = '' BEGIN
 					SET @pErrCode = 1000;
 					SET @pErrMsg = N'ERR_REQUIRED_ATTR_MISSING';
-					RAISERROR(@pErrMsg,16,1);
+					RAISERROR(@pErrMsg, 16, 1);
 				END
 
 				IF NOT EXISTS(SELECT 1 
@@ -280,16 +202,14 @@ BEGIN
 									ma.wStatus = 'A' AND
 									ma.wType IN ('AGENT','AUTH') AND
 									eust.wStatus <>'T'
-									)
-								
+							  )
 				BEGIN
 					SET @pErrCode = 8004;
 					SET @pErrMsg = N'ERR_TEL_NOT_EXISTS';
-					RAISERROR(@pErrMsg,16,1);
+					RAISERROR(@pErrMsg, 16, 1);
 				END
 
-				IF @sProcessType = 'TEL_ONETIME_LOGIN'
-				BEGIN
+				IF @sProcessType = 'TEL_ONETIME_LOGIN' BEGIN
 					--只要有戶口密碼設置成功後，就不可以再用一次性密碼登錄
 					IF EXISTS(SELECT 1 
 							  FROM dbo.FinanceAppsLoginInfo ali
@@ -299,17 +219,15 @@ BEGIN
 					BEGIN
 						SET @pErrCode = 8010;
 						SET @pErrMsg = N'ERR_TEL_EXISTS_PASSWORD_CANNOT_ONETIME_LOGIN';
-						RAISERROR(@pErrMsg,16,1);
+						RAISERROR(@pErrMsg, 16, 1);
 					END
 				END
 
-				IF @sProcessType IN ('SET_AGENT_LOGIN_PW','AGENT_FORGOT_PASSWORD')
-				BEGIN
-					IF ISNULL(@sAgentCodeIn,'') = '' 
-					BEGIN
+				IF @sProcessType IN ('SET_AGENT_LOGIN_PW','AGENT_FORGOT_PASSWORD') BEGIN
+					IF ISNULL(@sAgentCodeIn,'') = '' BEGIN
 						SET @pErrCode = 1000;
 						SET @pErrMsg = N'ERR_REQUIRED_ATTR_MISSING';
-						RAISERROR(@pErrMsg,16,1);
+						RAISERROR(@pErrMsg, 16, 1);
 					END
 
 					IF NOT EXISTS(SELECT 1 
@@ -323,11 +241,11 @@ BEGIN
 										ma.wStatus = 'A' AND
 										ma.wType IN ('AGENT','AUTH') AND
 										eust.wStatus <>'T'
-										)
+								)
 					BEGIN
 						SET @pErrCode = 8007;
 						SET @pErrMsg = N'ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT';
-						RAISERROR(@pErrMsg,16,1);
+						RAISERROR(@pErrMsg, 16, 1);
 					END
 
 					IF EXISTS(SELECT 1 
@@ -339,7 +257,7 @@ BEGIN
 					BEGIN
 						SET @pErrCode = 8014;
 						SET @pErrMsg = N'ERR_AGENT_IS_TERMINATE';
-						RAISERROR(@pErrMsg,16,1);
+						RAISERROR(@pErrMsg, 16, 1);
 					END
 				END
 			END
@@ -349,19 +267,33 @@ BEGIN
 			FROM dbo.SysTable st
 			WHERE st.ItemCode = 'ONE_TIME_PWD_CONTINUE_FAIL_LOCK_TIME'
 
+			DECLARE @sFreeLockTime DATETIME2(7)
+			SELECT TOP (1) @sFreeLockTime = aatd.StartDateTime
+			FROM dbo.FinanceAppsApiAuthTran aat
+			INNER JOIN dbo.FinanceAppsApiAuthTranDtl aatd ON aat.RowID = aatd.RefRowID 
+			WHERE aat.AgentCodeIn = ISNULL(@sAgentCodeIn,'') AND
+			      aat.DialCode = ISNULL(@sDialCode,'') AND
+			      aat.Tel = ISNULL(@sTel,'') AND 
+			      aat.AgentCodeIn_Auth = ISNULL(@sAgentCodeIn_Auth,'') AND
+				  aatd.ProcessID = 'FREE_OTP_LOCK'
+			ORDER BY aatd.StartDateTime DESC
+
+			SET @sFreeLockTime = ISNULL(@sFreeLockTime, '')
+
 			IF EXISTS (SELECT 1
 					   FROM dbo.FinanceAppsApiAuthTran aat 
 					   INNER JOIN dbo.FinanceAppsApiAuthTranDtl aatd ON aatd.RefRowID = aat.RowID AND aat.RecStatus <> 'C'
-					   WHERE aatd.StartDateTime >= DATEADD(MINUTE,@sFailLockTime * (-1), @sNow) AND
-						     aatd.ProcessID = 'ACCOUNT_LOCK' AND
+					   WHERE aatd.StartDateTime >= DATEADD(MINUTE, @sFailLockTime * (-1), @sNow) AND
+							 aatd.StartDateTime >= @sFreeLockTime AND
+						     aatd.ProcessID = 'OTP_LOCK' AND
 							 aat.AgentCodeIn = ISNULL(@sAgentCodeIn,'') AND
 							 aat.DialCode = ISNULL(@sDialCode,'') AND
 							 aat.Tel = ISNULL(@sTel,'') AND 
 							 aat.AgentCodeIn_Auth = ISNULL(@sAgentCodeIn_Auth,''))
 			BEGIN
 				SET @pErrCode = 9009;
-				SET @pErrMsg = N'戶口因失敗次數過多,已鎖定';--因為這個比較有可能要顯示到界面的，跟[apiSet].[Finance_SetVerifyAllPass],用中文先
-				RAISERROR(@pErrMsg,16,1);
+				SET @pErrMsg = N'一次性動態密碼失敗並超出重試限制 (5次), 請於10分鐘後重試'; --因為這個比較有可能要顯示到界面的，跟[apiSet].[Finance_SetVerifyAllPass],用中文先
+				RAISERROR(@pErrMsg, 16, 1);
 			END
 
 		END
@@ -383,9 +315,38 @@ BEGIN
 		--Insert Data
 		BEGIN
 
-			--Insert Data Into ApiAuthTran
 			DECLARE @sApiAuthTran_Json NVARCHAR(MAX)
 
+			--Disable previous request by update recStatus to 'F'
+			SET @sApiAuthTran_Json = (
+				SELECT         RowID,
+					           RecType,
+					           ProcessType,
+					           AgentCodeIn,
+					           DialCode,
+					           Tel,
+					           AgentCodeIn_Auth,
+					           CrtTimestamp,
+					           ReferGuid,
+					           UUID,
+					           OneTimePassword,
+					           PasswordType,
+					           'F' AS RecStatus,
+					           FailCnt,
+					           SysFailCnt,
+					           ResetOTPCnt,
+					           IVRFailCnt,
+					           'U' AS RecordState
+				FROM dbo.FinanceAppsApiAuthTran aat
+				WHERE aat.AgentCodeIn = ISNULL(@sAgentCodeIn,'') AND
+					  aat.DialCode = ISNULL(@sDialCode,'') AND
+					  aat.Tel = ISNULL(@sTel,'') AND 
+					  aat.AgentCodeIn_Auth = ISNULL(@sAgentCodeIn_Auth,'') AND
+				      aat.RecStatus = 'O'
+				FOR JSON PATH
+			);
+
+			--Insert Data Into ApiAuthTran
 			CREATE TABLE #sApiAuthTran_ReturnRowID(
 				RowID  BIGINT
 			)
@@ -416,20 +377,18 @@ BEGIN
 			(
 			    RowID
 			)
-			EXEC spa.SetFinanceAppsApiAuthTran @pBaseJson = @pBaseJson,             -- nvarchar(max)
-			                        @pJson = @sApiAuthTran_Json,                 -- nvarchar(max)
-			                        @pMainCompNo = @pMainCompNo,             -- int
-			                        @pReturnResultSet = 'Y',       -- char(1)
-			                        @pErrCode = @pErrCode OUTPUT, -- int
-			                        @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-			
-			IF (@pErrCode <> 0)
-			BEGIN
+			EXEC spa.SetFinanceAppsApiAuthTran @pBaseJson = @pBaseJson,      -- nvarchar(max)
+			                                   @pJson = @sApiAuthTran_Json,  -- nvarchar(max)
+			                                   @pMainCompNo = @pMainCompNo,  -- int
+			                                   @pReturnResultSet = 'Y',      -- char(1)
+			                                   @pErrCode = @pErrCode OUTPUT, -- int
+			                                   @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+			IF (@pErrCode <> 0) BEGIN
 				RAISERROR (@pErrMsg, 16, 1);     
 			END		
 			
 			--Insert Data Into ApiAuthTranDtl
-			DECLARE @sApiAuthTranRowID BIGINT,
+			DECLARE @sApiAuthTranRowID    BIGINT,
 					@sApiAuthTranDtl_Json NVARCHAR(MAX)
 
 			CREATE TABLE #sApiAuthTranDtl_ReturnRowID(
@@ -439,8 +398,7 @@ BEGIN
 			SELECT @sApiAuthTranRowID = RowID
 			FROM #sApiAuthTran_ReturnRowID
 
-			IF ISNULL(@sApiAuthTranRowID,0) = 0
-			BEGIN
+			IF ISNULL(@sApiAuthTranRowID, 0) = 0 BEGIN
 				SET @pErrCode = 8006
 				SET @pErrMsg = N'ERR_FAIL_TO_GEN_REQUESTID'
 				RAISERROR (@pErrMsg, 16, 1);
@@ -467,14 +425,12 @@ BEGIN
 			                           @pErrCode = @pErrCode OUTPUT,        -- int
 			                           @pErrMsg = @pErrMsg OUTPUT           -- nvarchar(200)
 			
-			IF (@pErrCode <> 0)
-			BEGIN
+			IF (@pErrCode <> 0)	BEGIN
 				RAISERROR (@pErrMsg, 16, 1);     
 			END
 			
 			--發一次性密碼SMS
-			IF ISNULL(@sDialCode,'') <> '' AND ISNULL(@sTel,'') <> ''
-			BEGIN
+			IF ISNULL(@sDialCode,'') <> '' AND ISNULL(@sTel,'') <> '' BEGIN
 				DECLARE @sSMSXML XML
 
 				SELECT @sSMSXML= (SELECT RowID = 0,
@@ -497,20 +453,17 @@ BEGIN
 				--SELECT @vXML 
 				EXEC [spa].[SetSMSQueProcs] @sSMSXML,'I',0,0,'N','', @pErrCode OUTPUT, @pErrMsg OUTPUT
 
-				IF @pErrCode <> 0 
-				BEGIN
+				IF @pErrCode <> 0 BEGIN
 					RAISERROR (@pErrMsg, 16, 1);
 				END
 			END
 			
-			IF @pReturnResultSet = 'Y'
-			BEGIN
+			IF @pReturnResultSet = 'Y' BEGIN
 				SELECT @sApiAuthTranRowID AS RequestId	
 			END
 		END
 
-		IF @sBeginTranCount = 0 AND @@trancount > 0
-		BEGIN
+		IF @sBeginTranCount = 0 AND @@trancount > 0	BEGIN
 			IF @sTestMode = 1
 				ROLLBACK;
 			ELSE
@@ -555,10 +508,6 @@ BEGIN
                               
     END CATCH;
 
-    IF OBJECT_ID('tempdb..#sBaseDataSet_FinanceApps_SetRequestId') IS NOT NULL
-        DROP TABLE #sBaseDataSet_FinanceApps_SetRequestId;
-	IF OBJECT_ID('tempdb..#sDataSet_FinanceApps_SetRequestId') IS NOT NULL
-		DROP TABLE #sDataSet_FinanceApps_SetRequestId;
 	IF OBJECT_ID('tempdb..#sApiAuthTran_ReturnRowID') IS NOT NULL
 		DROP TABLE #sApiAuthTran_ReturnRowID;
 	IF OBJECT_ID('tempdb..#sApiAuthTranDtl_ReturnRowID') IS NOT NULL

@@ -8,11 +8,9 @@ CREATE PROCEDURE [apiSet].[Finance_LogoutAgentTel]
 /*
 	版面: 15.8 Logout Agent Tel [BO] 停用戶口電話號碼
 
-	EXEC [apiSet].[Finance_LogoutAgentTel] @pAgentCodeIn = '10000000015857', @pDialCode = '86', @pTel = '88660001234', @pUpdBy = 3300010001, @pErrCode = 0, @pErrMsg = ''
+	EXEC [apiSet].[Finance_LogoutAgentTel] @pRowID = 1, @pUpdBy = 3300010001, @pErrCode = 0, @pErrMsg = ''
 */
-	@pAgentCodeIn		VARCHAR(14),
-	@pDialCode			VARCHAR(5),
-	@pTel				VARCHAR(20),
+	@pRowID             BIGINT,
 	@pUpdBy				BIGINT,
 
 	@pErrCode			INT				OUTPUT,
@@ -36,26 +34,31 @@ BEGIN
 	END
 
 	BEGIN TRY
-		IF ISNULL(@pAgentCodeIn,'') = '' OR ISNULL(@pDialCode,'') = '' OR ISNULL(@pTel,'') = '' BEGIN
-			SET @pErrCode = 1000;
-			SET @pErrMsg = 'ERR_REQUIRED_ATTR_MISSING';
-			RAISERROR(@pErrMsg,16,1);
-		END
-
-		-- Agent checking AgentCodeIn exist
-		IF (SELECT COUNT(ma.RowID) FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @pAgentCodeIn) < 1
-		BEGIN
-			SET @pErrCode = 4004;
-			SET @pErrMsg = 'ERR_AGENT_NOT_FOUND';
-			RAISERROR(@pErrMsg,16,1);
-		END	
-
 		IF (SELECT COUNT(mu.RowID) FROM Rollsmary.dbo.mUsr mu WHERE mu.RowID = @pUpdBy) < 1
 		BEGIN
 			SET @pErrCode = 1001;
 			SET @pErrMsg = 'ERR_INVALID_ACTION_CODE';
 			RAISERROR(@pErrMsg,16,1);
 		END	
+		
+		DECLARE @sAgentCodeIn       VARCHAR(14),
+	            @sDialCode			VARCHAR(5),
+	            @sTel				VARCHAR(20),
+				@sReturnRID         BIGINT,
+				@sJson              NVARCHAR(max)
+
+		SELECT @sAgentCodeIn = AgentCodeIn,
+		       @sDialCode = DialCode,
+			   @sTel = Tel
+		FROM [dbo].[FinanceAppsAccountInfo]
+		WHERE RowID = @pRowID
+		AND ActionType = 'APPS_LOGIN'
+		AND ActionStatus = 'S'
+		IF  @@ROWCOUNT = 0 BEGIN
+			SET @pErrCode = 1011
+			SET @pErrMsg = 'ERR_INVALID_TEL'
+			RAISERROR(@pErrMsg, 16, 1);
+		END
 
 		IF @sBeginTranCount = 0
 		BEGIN
@@ -63,18 +66,48 @@ BEGIN
 		END;
 
 		BEGIN
+
+			SET @sJson = (
+				SELECT 
+					RowID,
+					CrtTimestamp,
+					AppsId,
+					AgentCodeIn,
+					DialCode,
+					Tel,
+					TokenUID,
+					'T' AS RecStatus,   --Terminate
+					@sNow AS UpdDt, 
+					'U' AS RecordState  --Update		
+				FROM [dbo].[FinanceAppsRefreshToken]
+				WHERE AgentCodeIn = @sAgentCodeIn
+					AND DialCode = @sDialCode 
+					AND Tel = @sTel
+					AND RecStatus = 'A'
+				FOR JSON PATH)
 			-- terminate current login session
-			UPDATE SUNERP.dbo.FinanceAppsRefreshToken SET 
-				RecStatus  = 'T',
-				UpdDT = @sNow
-			WHERE AgentCodeIn = @pAgentCodeIn
-			AND DialCode = @pDialCode 
-			AND Tel = @pTel
-			AND RecStatus = 'A'
-			IF @@ROWCOUNT = 0 BEGIN
-				SET @pErrCode = 1011
-				SET @pErrMsg = 'ERR_INVALID_TEL'
-				RAISERROR(@pErrMsg,16,1);
+			EXEC [spa].[SetFinanceAppsRefreshToken] @pBaseJson = '', 
+			                                        @pJson = @sJson, 
+			                                        @pIsReturnRID = 'N',
+			                                        @pErrCode = @pErrCode OUTPUT, 
+			                                        @pErrMsg = @pErrMsg OUTPUT
+			IF @pErrCode > 0 BEGIN
+				RAISERROR(@pErrMsg, 16, 1);
+			END
+
+			-- update account info logoutTimestamp
+			DECLARE @sJsonData NVARCHAR(max) = (
+				SELECT @pRowID AS wRowID,
+				       @sNow AS wLogoutTimestamp
+				FOR JSON PATH
+			)
+			EXEC [spa].[SetFinanceAppsAccountInfo] 	@pActionType = 'U',              
+		                                            @pJsonData = @sJsonData,         
+		                                            @pErrCode = @pErrCode OUTPUT,    
+		                                            @pErrMsg = @pErrMsg OUTPUT,      
+		                                            @pReturnRID = @sReturnRID OUTPUT
+			IF @pErrCode > 0 BEGIN
+				RAISERROR(@pErrMsg, 16, 1);
 			END
 		END
 
@@ -113,5 +146,4 @@ BEGIN
             ELSE THROW;;
 	 END CATCH
 END
-
 GO

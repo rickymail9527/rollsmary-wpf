@@ -47,9 +47,10 @@ BEGIN
 		    @sNow DATETIME2 = dbo.fnUTC8Now(),
 			@sUpdBy BIGINT = 100000001 --Apps交易 经手人
 
-	DECLARE @sTestMode	INT = 0,
+	DECLARE @sTestMode	INT = 0,     -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
 	        @sNonceToken VARCHAR(64) = '',			
-			@sLastUpdDT datetime2(7) = @sNow  -- For Checking Update is valid
+			@sLastUpdDT datetime2(7) = @sNow,  -- For Checking Update is valid
+			@sBaseJson NVARCHAR(1000);
 
 	SET @sBeginTranCount = @@trancount;
 	SET @pErrCode = 0;
@@ -59,12 +60,6 @@ BEGIN
 	IF 1 = 0 BEGIN
 		SELECT @pErrCode AS ErrCode
 	END
-
-	CREATE TABLE #sBaseDataSet_UEApps_SetAgentTel(
-		TestMode INT, 
-		NonceToken VARCHAR(64),			
-		LastUpdDT datetime2(7)
-	)
 
 	CREATE TABLE #sDataSet_UEApps_SetAgentTel(
 		AgentCodeIn VARCHAR(14), 
@@ -94,32 +89,12 @@ BEGIN
 		RecordState VARCHAR(1)
 	)
 
-
-	INSERT INTO #sBaseDataSet_UEApps_SetAgentTel
-	(
-	    TestMode,
-	    NonceToken,
-	    LastUpdDT
-	)
-	SELECT TestMode, 
-		   NonceToken, 
-		   LastUpdDT 
-	FROM 
-		OPENJSON(@pBaseJson) 
-	WITH (			 	  
-		TestMode INT, 
-		NonceToken VARCHAR(64),			
-		LastUpdDT datetime2(7)
+	SET @sBaseJson = (
+	SELECT @sTestMode AS TestMode,
+		   @sNonceToken AS NonceToken,
+		   @sLastUpdDT AS LastUpdDT
+	FOR JSON PATH
 	);
-
-	IF EXISTS(SELECT 1 FROM #sBaseDataSet_UEApps_SetAgentTel ds)
-	BEGIN
-		SELECT TOP 1 
-			@sTestMode = ISNULL(ds.TestMode, 0),
-			@sNonceToken = ISNULL(ds.NonceToken, ''),
-			@sLastUpdDT = ISNULL(ds.LastUpdDT, dbo.fnUTC8Now())
-		FROM #sBaseDataSet_UEApps_SetAgentTel ds
-	END
 
 	INSERT INTO #sDataSet_UEApps_SetAgentTel
 	(
@@ -217,25 +192,73 @@ BEGIN
 		END;
 
 		BEGIN
-
-			--If SunBinding changing from 'Y' to 'N', then need update SUNERP.dbo.FinanceAppsLoginInfo.IsActive as 'N' for clean record
-			UPDATE fali 
-			SET 
-				IsActive = 'N',
-				UpdBy = @sUpdBy,
-				UpdDT = @sLastUpdDT
-			FROM #sDataSet_UEApps_SetAgentTel ds
-			INNER JOIN Rollsmary.dbo.eUsrSMSTel eust ON eust.wSMSGrp = 'TEL_GRP_APP' AND eust.wAgentCodeIn = ds.AgentCodeIn AND eust.wCountryCode = ds.CountryCode AND eust.wDialCode = ds.DialCode AND eust.wTel = ds.Tel AND eust.wStatus <> 'T'
-			INNER JOIN SUNERP.dbo.FinanceAppsLoginInfo fali ON ds.AgentCodeIn = fali.AgentCodeIn AND ds.DialCode = fali.DialCode AND ds.Tel = fali.Tel AND IsActive = 'Y'
-			WHERE ds.SunBinding = 'N' --if eust record exist means current SunBinding = 'Y'
-
-			-- terminate current login
-			UPDATE fart SET 
-				RecStatus  = 'T',
-				UpdDT = @sNow
-			FROM #sDataSet_UEApps_SetAgentTel ds
-			INNER JOIN SUNERP.dbo.FinanceAppsRefreshToken fart ON ds.AgentCodeIn = fart.AgentCodeIn AND ds.DialCode = fart.DialCode AND ds.Tel = fart.Tel AND fart.RecStatus = 'A'
 			
+			--If SunBinding changing from 'Y' to 'N', then need update SUNERP.dbo.FinanceAppsLoginInfo.IsActive as 'N' for clean record
+			DECLARE @sFinanceAppsLoginInfo_Json NVARCHAR(MAX);
+			SET @sFinanceAppsLoginInfo_Json = (
+				SELECT  fali.DialCode,
+						fali.Tel,
+						fali.AgentCodeIn,
+						IsActive = 'N',
+						fali.AppsPassword,
+						fali.AppsPrivatePassword,
+						fali.CrtTimestamp,
+						UpdBy = @sUpdBy,
+						UpdDT = @sNow,
+					    'U' AS  RecordState
+			FROM SUNERP.dbo.FinanceAppsLoginInfo fali 
+			INNER JOIN #sDataSet_UEApps_SetAgentTel ds ON ds.AgentCodeIn = fali.AgentCodeIn AND ds.DialCode = fali.DialCode AND ds.Tel = fali.Tel AND IsActive = 'Y'
+			INNER JOIN Rollsmary.dbo.eUsrSMSTel eust ON eust.wSMSGrp = 'TEL_GRP_APP' AND eust.wAgentCodeIn = ds.AgentCodeIn AND eust.wCountryCode = ds.CountryCode AND eust.wDialCode = ds.DialCode AND eust.wTel = ds.Tel AND eust.wStatus <> 'T'
+			WHERE ds.SunBinding = 'N' --if fali inner join ds with ds.IsActive = 'Y' exits, means current SunBinding = 'Y'
+			FOR JSON PATH
+			)
+
+			-- If has data of SunBinding = 'N'
+			IF @sFinanceAppsLoginInfo_Json IS NOT NULL BEGIN
+				EXEC spa.SetFinanceAppsLoginInfo @pBaseJson   = @sBaseJson,						-- nvarchar(max)
+												 @pJson		  = @sFinanceAppsLoginInfo_Json,	-- nvarchar(max)
+												 @pMainCompNo = @sMainCompNo,					-- int
+												 @pErrCode    = @pErrCode OUTPUT,				-- int
+												 @pErrMsg     = @pErrMsg OUTPUT					-- nvarchar(200) 
+				IF (@pErrCode != 0)
+				BEGIN
+					RAISERROR (@pErrMsg, 16, 1);     
+				END
+				
+                --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+				-- terminate current login
+				DECLARE @sFinanceAppsRefreshToken_Json NVARCHAR(MAX);
+				SET @sFinanceAppsRefreshToken_Json = (
+					SELECT  
+						   fart.RowID,
+						   fart.CrtTimestamp,
+						   fart.AppsId,
+						   ds.AgentCodeIn,
+						   fart.DialCode,
+						   fart.Tel,
+						   fart.TokenUID,
+						   UpdDT = @sLastUpdDT,
+						   RecStatus = 'T',
+						   RecordState = 'U'
+					FROM #sDataSet_UEApps_SetAgentTel ds
+					INNER JOIN dbo.FinanceAppsRefreshToken fart ON ds.AgentCodeIn = fart.AgentCodeIn AND ds.DialCode = fart.DialCode AND ds.Tel = fart.Tel AND fart.RecStatus = 'A'
+					FOR JSON PATH
+				)
+
+				EXEC spa.SetFinanceAppsRefreshToken @pBaseJson    = @sBaseJson,					    -- nvarchar(max)
+													@pJson		  = @sFinanceAppsRefreshToken_Json, -- nvarchar(max)
+													@pIsReturnRID = 'N',                            -- char(1)
+													@pErrCode     = @pErrCode OUTPUT,               -- int
+													@pErrMsg      = @pErrMsg OUTPUT                 -- nvarchar(200)
+
+				IF (@pErrCode != 0)
+				BEGIN
+					RAISERROR (@pErrMsg, 16, 1);     
+				END
+			END
+
+           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 			--注意：Rollsmary.dbo.eUsrSMSTel的wSunBinding已經是沒用的了,如果一開始wStatus=T的，修改後也是新增一條wStatus=A的，原因是為了Keep Log
 
