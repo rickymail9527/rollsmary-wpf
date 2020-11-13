@@ -1384,7 +1384,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #region 18.1 禮遇-獲取禮遇清單
         [ActionName("getGiftTranList")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetGiftTranList([FromBody] GetGiftTranListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetGiftTranList(pRt);
@@ -1395,7 +1394,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #region 18.2 禮遇-獲取會藉禮遇
         [ActionName("getGiftDisplayItemList")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetGiftDisplayItemList([FromBody] GetGiftDisplayItemListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetGiftDisplayItemList(pRt);
@@ -1406,7 +1404,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #region 18.3 禮遇-獲取禮遇明細
         [ActionName("getGiftTranDtl")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetGiftTranDtl([FromBody] GetGiftTranDtlRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetGiftTranDtl(pRt);
@@ -1417,7 +1414,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #region 18.4 禮遇-設置換領禮遇
         [ActionName("setRedeemGift")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult SetRedeemGift([FromBody] SetRedeemGiftRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.SetRedeemGift(pRt);
@@ -1428,7 +1424,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #region 18.5 禮遇-獲取禮遇列表圖標籤
         [ActionName("getGiftIcon")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetGiftIcon([FromBody] GetGiftIconRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetGiftIcon(pRt);
@@ -1439,7 +1434,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #region 19.1 廣告-獲取首頁廣告
         [ActionName("getPost")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetPost([FromBody] GetPostRt pRt)
         {
             DataAccessObject _dao = new DataAccessObject();
@@ -1451,7 +1445,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #region 19.2 廣告-獲取啟動廣告
         [ActionName("getPopupPost")]
         [HttpPost]
-        [JwtAuthActionFilter]
         public IHttpActionResult GetPopupPost([FromBody] GetPopupPostRt pRt)
         {
             DataAccessObject _dao = new DataAccessObject();
