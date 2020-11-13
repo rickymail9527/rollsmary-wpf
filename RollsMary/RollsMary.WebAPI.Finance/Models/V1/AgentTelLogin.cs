@@ -42,5 +42,8 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "loginType")]
         public string loginType { get; set; }
+
+        [JsonProperty(PropertyName = "rocketChat")]
+        public AgentLoginChatRoomRp rocketChat { get; set; }
     }
 }
