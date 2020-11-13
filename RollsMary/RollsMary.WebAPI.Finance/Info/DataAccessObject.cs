@@ -212,14 +212,14 @@ namespace RollsMary.WebAPI.Finance.Info {
                         if (redisDB.KeyExists(pCaptchaID)) {
                             string _resultStr = redisDB.StringGet(pCaptchaID);
                             if (_resultStr != pCaptchaText) {
-                                _errCode = (int)FinanceErrorCode.ERR_CAPTCHA_FAILED;
-                                _errMsg = FinanceErrorCode.ERR_CAPTCHA_FAILED.ToString();
+                                _errCode = (int)FinanceErrorCode.ERR_CAPTCHA_NOT_EXISTS;
+                                _errMsg = FinanceErrorCode.ERR_CAPTCHA_NOT_EXISTS.ToString();
                             } else {
                                 _isCapPass = true;
                             }
                         } else {
-                            _errCode = (int)FinanceErrorCode.ERR_CAPTCHA_NOT_EXISTS;
-                            _errMsg = FinanceErrorCode.ERR_CAPTCHA_NOT_EXISTS.ToString();
+                            _errCode = (int)FinanceErrorCode.ERR_CAPTCHA_FAILED;
+                            _errMsg = FinanceErrorCode.ERR_CAPTCHA_FAILED.ToString();
                         }
 
                         redisDB.KeyDelete(pCaptchaID);
@@ -8014,8 +8014,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         string _pXML_dataList = JsonConvert.SerializeObject(_dataList);
                         string _pKeywords = "[]";
-                        if (pRt.pMsgKeywords != null)
-                        {
+                        if (pRt.pMsgKeywords != null) {
                             _pKeywords = JsonConvert.SerializeObject(pRt.pMsgKeywords);
                         }
 
