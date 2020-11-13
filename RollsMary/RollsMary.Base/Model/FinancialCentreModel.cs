@@ -81,5 +81,10 @@ namespace RollsMary.Base.Model {
         private bool _wIsShowDollar = false;
         public bool wIsShowDollar { get { return _wIsShowDollar; } set { _wIsShowDollar = value; } }
 
+
+        public string wCustName { get; set; }
+
+        public string wIDNo { get; set; }
+
     }
 }

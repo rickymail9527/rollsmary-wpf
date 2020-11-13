@@ -20,8 +20,9 @@ CREATE PROCEDURE [spq].[GetRollingCenterLst]
     @pPageNum INT = 1,
     @pCurrCode VARCHAR(3),
     @pRefTranNo AS VARCHAR(15), 
+	@pCustomerRID AS BIGINT,
+    @pDepositor AS NVARCHAR(50),
 	@pSort VARCHAR(200) = NULL
-
 AS
 --DECLARE
 --@pAgentCodeIn AS VARCHAR(14) = NULL,
@@ -39,29 +40,31 @@ AS
 BEGIN
 
     SET NOCOUNT ON;
-
-	--DECLARE @result TABLE (
-	--	wAgentCode_Display NVARCHAR,
- --       wCName NVARCHAR,
- --       wRefNo VARCHAR,
- --       wCurrCode VARCHAR,
- --       wRollingKey NUMERIC,
- --       wType VARCHAR,
- --       wRolling NUMERIC,
- --       wSettleCurrCode VARCHAR,
- --       wStatus VARCHAR,
- --       wInTime VARCHAR,
- --       wOutTime VARCHAR,
- --       wAgentCodeIn VARCHAR,
- --       wBatchGuid VARCHAR,
-	--	wCompNo INT,
-	--	wUpdDt DATETIME2,
-	--	wUsrId VARCHAR,
-	--	wRecordCount INT
-	--)
-	--select * FROM @result
-	--return
-
+		/*
+		DECLARE @result TABLE (
+			wAgentCode_Display NVARCHAR,
+			wCName NVARCHAR,
+			wRefNo VARCHAR,
+			wCurrCode VARCHAR,
+			wRollingKey NUMERIC,
+			wType VARCHAR,
+			wRolling NUMERIC,
+			wSettleCurrCode VARCHAR,
+			wStatus VARCHAR,
+			wInTime VARCHAR,
+			wOutTime VARCHAR,
+			wAgentCodeIn VARCHAR,
+			wBatchGuid VARCHAR,
+			wCompNo INT,
+			wUpdDt DATETIME2,
+			wUsrId VARCHAR,
+			wCustomerRid bigint,
+			wDepositor nvarchar(50),
+			wRecordCount INT
+		)
+		select * FROM @result
+		return
+		--*/
 	DECLARE
 	@sAgentCodeIn AS VARCHAR(14),
 	@sLocation AS VARCHAR(50),
@@ -124,7 +127,9 @@ BEGIN
 		rc.wUpdDt,
 		MIN(CASE WHEN dtl.wType = 'ROLLING' THEN NULL ELSE dtl.wCurDateTime END) AS wStartTime,
 		MIN(CASE WHEN dtl.wType = 'ROLLING' THEN dtl.wCurDateTime ELSE NULL END) AS wInTime,
-		MAX(CASE WHEN dtl.wType = 'ROLLING' THEN dtl.wCurDateTime ELSE NULL END) AS wOutTime
+		MAX(CASE WHEN dtl.wType = 'ROLLING' THEN dtl.wCurDateTime ELSE NULL END) AS wOutTime,
+		rc.wCustomerRid,
+		rc.wDepositor
 		FROM cteRollingCenter_DateFilter df
 		INNER JOIN eRollingCentre rc 
 		ON df.wBatchGuid = rc.wBatchGuid
@@ -159,6 +164,12 @@ BEGIN
 			(
 				@sRefTranNo = ''
 				OR dtl.wRefNo LIKE @sRefTranNo + '%'
+			) AND
+			( ISNULL(@pCustomerRID,0)=0
+		   	  OR rc.wCustomerRid=@pCustomerRID
+			) AND
+			( ISNULL(@pDepositor,'')=''
+		   	  OR rc.wDepositor=@pDepositor
 			)
 		GROUP BY rc.wBatchGuid,
 		rc.wAgentCodeIn,
@@ -167,7 +178,9 @@ BEGIN
 		rc.wSettleCurrCode,
 		rc.wCompNo,
 		rc.wUpdBy,
-		rc.wUpdDt
+		rc.wUpdDt,
+		rc.wCustomerRid,
+		rc.wDepositor
 	)
 	
 
@@ -180,7 +193,9 @@ BEGIN
 		crcr.wUpdBy,
 		crcr.wUpdDt,
 		wInTime,
-		wOutTime
+		wOutTime,
+		wCustomerRid,
+		wDepositor
 	INTO #sRollingCenterFilter
 		FROM cteRollingCenter crcr
 		WHERE
@@ -293,7 +308,9 @@ BEGIN
 			   rc.wCompNo,
 			   comp.wCName AS wCompName,
 			   rc.wUpdDt,
-			   mUsr.wUsrId
+			   mUsr.wUsrId,
+			   rc.wCustomerRid,
+			   rc.wDepositor
         FROM #sRollingCenterFilter rc
             LEFT JOIN cteRCRolling crcr
                 ON crcr.wBatchGuid = rc.wBatchGuid
@@ -334,6 +351,8 @@ BEGIN
 		wCompNo,
 		wUpdDt,
 		wUsrId,
+		wCustomerRid,
+		wDepositor,
 		wRecordCount
     FROM cteData cd,
          cteCnt cc
