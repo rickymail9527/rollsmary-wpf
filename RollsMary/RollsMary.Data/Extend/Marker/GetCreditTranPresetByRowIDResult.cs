@@ -5,10 +5,16 @@ namespace RollsMary.Data.DataContext.MarkerContext {
         private long _wCreditAppRid = 0;
 
         [DataMember]
-        public long wCreditAppRid
-        {
+        public long wCreditAppRid {
             get { return _wCreditAppRid; }
             set { _wCreditAppRid = value; }
+        }
+
+        private string _wCreditAppDeptRemark;
+        [DataMember]
+        public string wCreditAppDeptRemark {
+            get { return _wCreditAppDeptRemark; }
+            set { _wCreditAppDeptRemark = value; }
         }
     }
 }

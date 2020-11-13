@@ -23,7 +23,7 @@ namespace RollsMary.SignalR_PitPad.QueryNotification {
         private static List<RabbitMQQueue> LoadRabbitMQQueues(string dbConnectionStr) {
             // Load RabbitMQ queues from DB.
             const string sql = @"SELECT [QueueName], [Durable], [Exclusive], [AutoDelete], [Exchange], [BindingKey], [PrefetchCount], [AutoAck], [RequeueOnFailure]
-                                   FROM [MQQueue]
+                                   FROM [MQQueueV3]
                                   WHERE [ServiceType] = 'rollsmary-signalr-pitpad'";
 
             using (SqlConnection _sqlConn = new SqlConnection(dbConnectionStr)) {

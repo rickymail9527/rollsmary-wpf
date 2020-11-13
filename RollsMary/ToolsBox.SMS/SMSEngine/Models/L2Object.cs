@@ -81,18 +81,15 @@ namespace SMSEngine.Models {
                 var unTemplateName = UnTemplateName(t);
                 if (unTemplateName.StartsWith("wtxt", StringComparison.InvariantCultureIgnoreCase)) {
                     result = TType.wL2Finished;
-                }
-                else if (unTemplateName.StartsWith("w2", StringComparison.InvariantCultureIgnoreCase) ||
-                    unTemplateName.StartsWith("wNowDate", StringComparison.InvariantCultureIgnoreCase) ||
-                    unTemplateName.StartsWith("wNowDateTime", StringComparison.InvariantCultureIgnoreCase)) {
+                } else if (unTemplateName.StartsWith("w2", StringComparison.InvariantCultureIgnoreCase) ||
+                      unTemplateName.StartsWith("wNowDate", StringComparison.InvariantCultureIgnoreCase) ||
+                      unTemplateName.StartsWith("wNowDateTime", StringComparison.InvariantCultureIgnoreCase)) {
                     result = TType.w2PlaceHolderType;
-                }
-                else {
+                } else {
                     result = TType.wDataType;
                     //throw new ArgumentException("Not Expected Type: " + t);
                 }
-            }
-            else {
+            } else {
                 result = TType.wL2Finished;
             }
             return result;
@@ -124,15 +121,13 @@ namespace SMSEngine.Models {
                 SMSStage2Model a = ptl2List.Where(r => r.wTemplateName == UnTemplateName(this.TemplateSection)).FirstOrDefault();
                 if (a == null) {
                     Value = "!MissingTemplate: " + this.TemplateSection + "!";
-                }
-                else {
+                } else {
                     //ifConditionResult = SmsEngine.EvaluateBoolean(Data, IfCondition);
 
                     if (!string.IsNullOrWhiteSpace(a.wL2FunctionCall)) {
                         try {
                             Value = SMSEngineCore.EvaluateDynamic(Data, a.wL2FunctionCall, SMSEngineCore.GetFuncDict());
-                        }
-                        catch (Exception) {
+                        } catch (Exception) {
                             Value = "!MissingValue: " + a.wL2FunctionCall + "!";
                         }
                     }
@@ -148,7 +143,7 @@ namespace SMSEngine.Models {
 
             if (this.L2ObjectType == TType.wL2Finished || this.L2ObjectType == TType.wL2CalcFinished) {
                 if (unTemplateName.StartsWith("wtxt")) {
-                    List<SMSStage3Model> aList = ptl3List.Where(r => (this.TemplateType.ToString() == (r.wTemplateType) || this.TemplateType == TemplateType.GLOBAL) && (r.wTemplateName == unTemplateName || ("w" + r.wTemplateName).Equals(unTemplateName)) && r.wLang == Lang).ToList();
+                    List<SMSStage3Model> aList = ptl3List.Where(r => (this.TemplateType.ToString() == (r.wTemplateType) || this.TemplateType == TemplateType.GLOBAL || r.wTemplateType == TemplateType.GLOBAL.ToString()) && (r.wTemplateName == unTemplateName || ("w" + r.wTemplateName).Equals(unTemplateName)) && r.wLang == Lang).ToList();
 
                     //Find template with specific template type
                     aTemplate = aList.Where(r => r.TemplateTypeEnum != TemplateType.GLOBAL).FirstOrDefault();
@@ -156,7 +151,7 @@ namespace SMSEngine.Models {
                         aTemplate = aList.Where(r => r.TemplateTypeEnum == TemplateType.GLOBAL).FirstOrDefault();
                     }
 
-                    var b = ptl3List.Where(r => this.TemplateType.ToString() == (r.wTemplateType) || this.TemplateType == TemplateType.GLOBAL);
+                    var b = ptl3List.Where(r => this.TemplateType.ToString() == (r.wTemplateType) || this.TemplateType == TemplateType.GLOBAL || r.wTemplateType == TemplateType.GLOBAL.ToString());
                     var c = b.Where(r => unTemplateName.EndsWith(r.wTemplateName));
 
                     if (aTemplate == null) {
@@ -169,7 +164,7 @@ namespace SMSEngine.Models {
                         if (result == null) {
                             //Fallback language started
                             //Fallback language to zh-TW Specific Template Type
-                            List<SMSStage3Model> altList = ptl3List.Where(r => (this.TemplateType.ToString() == (r.wTemplateType) || this.TemplateType == TemplateType.GLOBAL) && (r.wTemplateName == unTemplateName || ("w" + r.wTemplateName).Equals(unTemplateName)) && r.wLang == "zh-TW").ToList();
+                            List<SMSStage3Model> altList = ptl3List.Where(r => (this.TemplateType.ToString() == (r.wTemplateType) || this.TemplateType == TemplateType.GLOBAL || r.wTemplateType == TemplateType.GLOBAL.ToString()) && (r.wTemplateName == unTemplateName || ("w" + r.wTemplateName).Equals(unTemplateName)) && r.wLang == "zh-TW").ToList();
                             //Find Fallback language with specific template type
                             altTemplate = altList.Where(r => r.TemplateTypeEnum != TemplateType.GLOBAL).FirstOrDefault();
 
@@ -181,12 +176,10 @@ namespace SMSEngine.Models {
                             if ((altTemplate != null) && (altTemplate.wValue != null)) {
                                 result = altTemplate.wValue;
                                 this.SetL2ObjectType(TType.wL3Finished);
-                            }
-                            else if (altTemplate == null) {
+                            } else if (altTemplate == null) {
                                 result = "!Alt-NullL3Template: " + Lang + ":" + this.TemplateSection + "!";
                                 this.SetL2ObjectType(TType.wL3Finished);
-                            }
-                            else if (altTemplate.wValue == null) {
+                            } else if (altTemplate.wValue == null) {
                                 result = "!Alt-Spec-NullL3Template: " + Lang + ":" + this.TemplateSection + "!";
                                 this.SetL2ObjectType(TType.wL3Finished);
                             }
@@ -196,59 +189,49 @@ namespace SMSEngine.Models {
                             result = "!MissingL3Template: " + Lang + ":" + this.TemplateSection + "!";
                         }
                         this.SetL2ObjectType(TType.wL3Finished);
-                    }
-                    else if (aTemplate.wValue == null) {
+                    } else if (aTemplate.wValue == null) {
                         result = "!NullL3Template: " + Lang + ":" + this.TemplateSection + "!";
                         this.SetL2ObjectType(TType.wL3Finished);
-                    }
-                    else {
+                    } else {
                         result = aTemplate.wValue;
                         this.SetL2ObjectType(TType.wL3Finished);
                     }
-                }
-                else {
+                } else {
                     if (this.TemplateSection.StartsWith("<")) {
                         SMSStage2Model a = ptl2List.Where(r => (this.TemplateType.ToString().StartsWith(r.wTemplateType) || r.TemplateTypeEnum == TemplateType.GLOBAL) && r.wTemplateName == unTemplateName && (r.wLang == Lang || r.wLang == "GLOBAL")).FirstOrDefault();
                         if (a == null) {
                             result = "!MissingTemplate: " + this.TemplateSection + "!";
                             this.SetL2ObjectType(TType.wL3Finished);
-                        }
-                        else {
+                        } else {
                             if (string.IsNullOrWhiteSpace(a.wL3FormatCode)) {
                                 if (Value == null) {
                                     result = (a.wPostPrependText ?? "") + "" + (a.wPostAppendText ?? "");
                                     //or throw error;
-                                }
-                                else {
+                                } else {
                                     result = (a.wPostPrependText ?? "") + Value.ToString() + (a.wPostAppendText ?? "");
                                 }
                                 this.SetL2ObjectType(TType.wL3Finished);
-                            }
-                            else {
+                            } else {
                                 if (Value == null) {
                                     result = (a.wPostPrependText ?? "") + "" + (a.wPostAppendText ?? "");
                                     //or throw error;
-                                }
-                                else {
+                                } else {
                                     try {
                                         result = (a.wPostPrependText ?? "") + Value.ToString(a.wL3FormatCode ?? "") + (a.wPostAppendText ?? "");
-                                    }
-                                    catch (Exception) {
+                                    } catch (Exception) {
                                         result = "!InvalidTemplate: " + (Value == null ? Value.ToString() : "") + " with Format: " + (a.wL3FormatCode ?? "") + "!";
                                     }
                                 }
                                 this.SetL2ObjectType(TType.wL3Finished);
                             }
                         }
-                    }
-                    else {
+                    } else {
                         //Plain Text
                         result = this.TemplateSection;
                         this.SetL2ObjectType(TType.wL3Finished);
                     }
                 }
-            }
-            else {
+            } else {
                 result = "!UnfinishTemplate: " + this.TemplateSection + "!";
             }
             return result;

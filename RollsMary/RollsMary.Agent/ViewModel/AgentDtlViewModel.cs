@@ -114,6 +114,7 @@ namespace RollsMary.Agent.ViewModel {
         private bool _sendSMS = true;
         private string _adminActionCode = "123";
         private bool __isCategoryInActiveWhiteList = false;//OP#33146-->2.加入"不活躍戶口" whitelist功能 (不會變不活躍的list),即是WhiteList不需要check
+        private char _wIsEnableUcTelTab = 'T';
 
         private ObservableCollection<SMSTelModel> __TelData = new ObservableCollection<SMSTelModel>();
         private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
@@ -144,6 +145,9 @@ namespace RollsMary.Agent.ViewModel {
         public override void Preload() {
             base.Preload();
             var param = ((EditAgentMessage)ParamIn);
+
+            IsEnabledCageUpdate = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "AGENTDTL" && q.wActionType == "CAGEUPDATE").Select(s => s.wStatus).FirstOrDefault() == 'A';
+
             PageActionType = ParamIn.bActionType;
             RaisePropertyChanged("VisRemarkHis");
 
@@ -851,9 +855,20 @@ namespace RollsMary.Agent.ViewModel {
 
         private bool _IsEnabledOtherPanel = true;
         public bool IsEnabledOtherPanel {
-            get { return _IsEnabledOtherPanel; }
+            get { return _IsEnabledOtherPanel && IsEnabledCageUpdate; }
             set { Set(() => IsEnabledOtherPanel, ref _IsEnabledOtherPanel, value); }
         }
+
+        private bool _IsEnabledCageUpdate = false;
+        public bool IsEnabledCageUpdate {
+            get { return _IsEnabledCageUpdate; }
+            set {
+                Set(() => IsEnabledCageUpdate, ref _IsEnabledCageUpdate, value);
+                UcTelVM.IsEnabledCageUpdate = IsEnabledCageUpdate;
+                RaisePropertyChanged("IsEnabledOtherPanel");
+            }
+        }
+
         #endregion
 
         //spShowAgentCode
@@ -5511,50 +5526,51 @@ namespace RollsMary.Agent.ViewModel {
                             SendSMSAgentType(_oldAgent, _newAgent);
 
                             // 戶口跟進人變動
-                            if (__orgStatus != AgentDtlResult.wStatus) {
-                                string _agentFollow = "";
-                                string _type = "";
-                                Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
-                                //List<SMSAgentFollowUpdModel> _smsfollowUpdLst = new List<SMSAgentFollowUpdModel>();
+                            //if (__orgStatus != AgentDtlResult.wStatus) {
+                            //    string _agentFollow = "";
+                            //    string _type = "";
+                            //    Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+                            //    //List<SMSAgentFollowUpdModel> _smsfollowUpdLst = new List<SMSAgentFollowUpdModel>();
 
-                                GetSMSAgentFollowRp rp = await _repository.GetSMSAgentFollowAsync(new GetSMSAgentFollowRt() {
-                                    pSmsType = "SMS_AGENT_FOLLOW_UPD",
-                                    pReferRid = 0,
-                                    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                                    pDepartment = "DEVELOP",
-                                    pIsMainInCharge = "N"
-                                });
+                            //    GetSMSAgentFollowRp rp = await _repository.GetSMSAgentFollowAsync(new GetSMSAgentFollowRt() {
+                            //        pSmsType = "SMS_AGENT_FOLLOW_UPD",
+                            //        pReferRid = 0,
+                            //        pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                            //        pDepartment = "DEVELOP",
+                            //        pIsMainInCharge = "N"
+                            //    });
 
-                                if (rp.msg == "OK") {
-                                    foreach (var s in rp.wLst) {
-                                        if (!_ADAccounts.ContainsKey(s.wUsrRid)) {
-                                            _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
-                                            _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
-                                        }
+                            //    if (rp.msg == "OK") {
+                            //        foreach (var s in rp.wLst) {
+                            //            if (!_ADAccounts.ContainsKey(s.wUsrRid)) {
+                            //                _agentFollow += "<wtxtMDFollow>：" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                            //                _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
+                            //            }
 
-                                    }
+                            //        }
 
-                                    if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
-                                        _type = Lang.txtSMSAGENTFOLLOWUPD_ACT;
-                                        SendIntroduceFollowStaffSMS(AgentDtlResult.wAgentCodeIn);//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
-                                    } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
-                                        _type = Lang.txtSMSAGENTFOLLOWUPD_DEL;
-                                    }
+                            //        // 2020-11-02 OP#39785 戶口歸屬變動SMS
+                            //        if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
+                            //            _type = Lang.txtSMSAGENTFOLLOWUPD_ACT;
+                            //            SendIntroduceFollowStaffSMS(AgentDtlResult.wAgentCodeIn);//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+                            //        } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
+                            //            _type = Lang.txtSMSAGENTFOLLOWUPD_DEL;
+                            //        }
 
-                                    var _smsfollowUpd = new SMSAgentFollowUpdModel() {
-                                        wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                                        wType = _type,
-                                        wContent = string.Empty,
-                                        wAgentFollow = _agentFollow,
-                                        wADAccounts = _ADAccounts
-                                    };
+                            //        var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                            //            wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                            //            wType = _type,
+                            //            wContent = string.Empty,
+                            //            wAgentFollow = _agentFollow,
+                            //            wADAccounts = _ADAccounts
+                            //        };
 
-                                    //_smsfollowUpdLst.Add(_smsfollowUpd);
-                                    if (_ADAccounts.Count > 0) {
-                                        SendAgentFollowUpdSMS(_smsfollowUpd);
-                                    }
-                                }
-                            }
+                            //        //_smsfollowUpdLst.Add(_smsfollowUpd);
+                            //        if (_ADAccounts.Count > 0) {
+                            //            SendAgentFollowUpdSMS(_smsfollowUpd);
+                            //        }
+                            //    }
+                            //}
 
 
                             //2018-08-30 OP#21575  SMS 3. 如(1) / (2) 儲存時經手人和二次授權人都會收到SunPeople 發出訊息 (使用audit.sunpeople發送)
@@ -5966,6 +5982,7 @@ namespace RollsMary.Agent.ViewModel {
                 string _newProvince = string.Empty;
                 string _newCity = string.Empty;
                 string _newCounty = string.Empty;
+                List<string> _ignoreProp = new List<string> { "wIsEnable" };
 
                 string _selectedAreas = string.Join(",", selectedAreas.Select(s => s.wCode));
                 _selectedAreas += (!string.IsNullOrEmpty(OverseasTimesOthers)) ? ((!string.IsNullOrEmpty(_selectedAreas) ? "," : "") + "OTHERS|" + OverseasTimesOthers + "|") : "";
@@ -6001,7 +6018,7 @@ namespace RollsMary.Agent.ViewModel {
                 Cal_UsrSMSTel_ByAgentCodeIn();
                 Fill_SMSTel();
                 List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangedList = UsrSMSTel_ByUser.GetChange().ToList();
-                List<GetUsrSMSGroupSetResult> _usrSMSGroupChangedList = UsrSMSGroupSet.GetChange().ToList();
+                List<GetUsrSMSGroupSetResult> _usrSMSGroupChangedList = UsrSMSGroupSet.GetChangeOnIgnore(_ignoreProp).ToList();
 
                 if (UcTelInputVM != null && UcTelInputVM.InputDataList != null) {
                     //_usrSMSTelChangedList.AddRange(UsrSMSTel_ByAgentCodeIn.GetChange().Where(w => w.RecordState != "N").Select(s => s.CastWithPropertyNames<GetUsrSMSTel_ByUserResult>()).ToList());
@@ -6465,6 +6482,22 @@ namespace RollsMary.Agent.ViewModel {
             RaisePropertyChanged("AdminAction");
             if (AdminAction == "#" + _adminActionCode + "#") {
                 IsSendSMS = !IsSendSMS;
+                _wIsEnableUcTelTab = 'A';
+                foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSCRMData) {
+                    _rec.wIsEnable = 'A';
+                }
+
+                foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSEXPData) {
+                    _rec.wIsEnable = 'A';
+                }
+
+                foreach (GetUsrSMSGroupSetResult _rec in UcTelVM.SMSData) {
+                    _rec.wIsEnable = 'A';
+                }
+
+                foreach (GetUsrSMSGroupSetResult _rec in UcTelVM.AppData) {
+                    _rec.wIsEnable = 'A';
+                }
             }
         }
 

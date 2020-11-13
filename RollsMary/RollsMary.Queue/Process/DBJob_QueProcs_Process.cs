@@ -933,7 +933,7 @@ namespace RollsMary.Queue {
                 _rtn = __info.GetSMSAccountStructure(pAgentCodeIn);
 
                 foreach (var s in _lst) {
-                    _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                    _agentFollow += "<wtxtMDFollow>：" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
                     _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
                 }
 
@@ -1107,7 +1107,7 @@ namespace RollsMary.Queue {
                             wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
                             wDateTime = DateTime.UtcNow.AddHours(8),
                             wCompNo = 95,
-                            wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + model.wTeamName + "-" + model.wUsrName),
+                            wAgentFollow = string.Format("{0}", "<wtxtMDFollow>：" + model.wTeamName + "-" + model.wUsrName),
                             wADAccounts = _ADAccounts
                         };
 
@@ -1118,7 +1118,7 @@ namespace RollsMary.Queue {
                             wAgentCodeIn = model.wAgentCodeIn,
                             wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
                             wContent = string.Empty,
-                            wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + model.wTeamName_org + "-" + model.wUsrName_org),
+                            wAgentFollow = string.Format("{0}", "<wtxtMDFollow>：" + model.wTeamName_org + "-" + model.wUsrName_org),
                             wADAccounts = _ADAccounts
                         };
 

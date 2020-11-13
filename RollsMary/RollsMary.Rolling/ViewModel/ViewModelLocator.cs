@@ -48,6 +48,8 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupRollingCentreFundProcessingDtlViewModel>();
                 SimpleIoc.Default.Register<ProgramManagementCefViewModel>();
                 SimpleIoc.Default.Register<ProgramSettingCefViewModel>();
+                SimpleIoc.Default.Register<ReferrerCefViewModel>();
+                SimpleIoc.Default.Register<ReferrerExChangeCefViewModel>();
             } else {
                 SimpleIoc.Default.Register<Rolling.Service.IRollingRepository, Rolling.Service.RollingRepository>();
                 SimpleIoc.Default.Register<BuyChipCurrMthViewModel>();
@@ -86,6 +88,8 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupRollingCentreFundProcessingDtlViewModel>();
                 SimpleIoc.Default.Register<ProgramManagementCefViewModel>();
                 SimpleIoc.Default.Register<ProgramSettingCefViewModel>();
+                SimpleIoc.Default.Register<ReferrerCefViewModel>();
+                SimpleIoc.Default.Register<ReferrerExChangeCefViewModel>();
             }
 
 
@@ -331,6 +335,20 @@ namespace RollsMary.Rolling.ViewModel {
             return _vm;
         }
 
+        public static ReferrerCefViewModel ReferrerCef(string pKey) {
+            string _key = Func.Get_RealKey<ReferrerCefViewModel>(pKey);
+            ReferrerCefViewModel _vm = ServiceLocator.Current.GetInstance<ReferrerCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static ReferrerExChangeCefViewModel ReferrerExChangeCef(string pKey) {
+            string _key = Func.Get_RealKey<ReferrerExChangeCefViewModel>(pKey);
+            ReferrerExChangeCefViewModel _vm = ServiceLocator.Current.GetInstance<ReferrerExChangeCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Rolling.Service.IRollingRepository>();
             SimpleIoc.Default.Unregister<BuyChipCurrMthViewModel>();
@@ -369,6 +387,8 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupRollingCentreFundProcessingDtlViewModel>();
             SimpleIoc.Default.Unregister<ProgramManagementCefViewModel>();
             SimpleIoc.Default.Unregister<ProgramSettingCefViewModel>();
+            SimpleIoc.Default.Unregister<ReferrerCefViewModel>();
+            SimpleIoc.Default.Unregister<ReferrerExChangeCefViewModel>();
         }
     }
 }

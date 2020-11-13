@@ -1,4 +1,18 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
+using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -15,20 +29,6 @@ using RollsMary.Share.Helpers.CardReader;
 using RollsMary.Share.Models;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Threading;
 
 namespace RollsMary.Rolling.ViewModel {
     public class CounterRollingViewModel : ViewModelBase {
@@ -2722,7 +2722,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
                                 wDateTime = DateTime.UtcNow.AddHours(8),
                                 wCompNo = LoginInfo.wCompNo,
-                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + _afrp.wLst.Select(s => s.wTeamName).FirstOrDefault() ?? "" + "-" + _afrp.wLst.Select(s => s.wUsrCName).FirstOrDefault() ?? ""),
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>：" + _afrp.wLst.Select(s => s.wTeamName).FirstOrDefault() ?? "" + "-" + _afrp.wLst.Select(s => s.wUsrCName).FirstOrDefault() ?? ""),
                                 wADAccounts = _ADAccount
                             });
 
@@ -3294,7 +3294,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
                                 wDateTime = DateTime.UtcNow.AddHours(8),
                                 wCompNo = LoginInfo.wCompNo,
-                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + _afrp.wLst.Select(s => s.wTeamName).FirstOrDefault() ?? "" + "-" + _afrp.wLst.Select(s => s.wUsrCName).FirstOrDefault() ?? ""),
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>：" + _afrp.wLst.Select(s => s.wTeamName).FirstOrDefault() ?? "" + "-" + _afrp.wLst.Select(s => s.wUsrCName).FirstOrDefault() ?? ""),
                                 wADAccounts = _ADAccount
                             });
 

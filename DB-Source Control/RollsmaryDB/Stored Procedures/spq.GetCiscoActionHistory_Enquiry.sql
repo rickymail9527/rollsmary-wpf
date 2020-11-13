@@ -124,7 +124,7 @@ AS
 		AND (   @pGuid = ''
 			   OR tr.wKey = @pGuid
 		    )
-		AND tr.wType != 'IVR_PARTIAL'
+		--AND tr.wType != 'IVR_PARTIAL'
 
     -- 1200 - 已接通客戶
     ;

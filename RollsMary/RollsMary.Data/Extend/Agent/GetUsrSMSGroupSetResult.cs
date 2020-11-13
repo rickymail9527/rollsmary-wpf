@@ -18,5 +18,13 @@ namespace RollsMary.Data.DataContext.AgentContext {
             get { return (wSMSGrp == "SMS_GRP_AGENTUPD" && wStatus == 'A' && (wOutputType == "SMS_UO" || wOutputType == "APP_UO")) ? 'T' : 'A'; }
             set { _wIsEnableAgentUpd = value; }
         }
+
+
+        private char _wIsEnable = 'T';
+        [DataMember]
+        public char wIsEnable {
+            get { return _wIsEnable; }
+            set { _wIsEnable = value; }
+        }
     }
 }

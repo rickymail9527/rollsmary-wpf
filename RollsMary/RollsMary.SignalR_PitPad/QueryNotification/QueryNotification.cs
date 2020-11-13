@@ -14,7 +14,7 @@ namespace RollsMary.QueryNotification {
         private const string RM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.RollsMaryConnectionString";
         private const string SUNERP_CONNECTION_STR = "RollsMary.Data.Properties.Settings.SUNERPConnectionString";
 
-        private List<GetQueryNotification_PitPadResult> __observeQueryLst = new List<GetQueryNotification_PitPadResult>();
+        private List<GetQueryNotificationV3Result> __observeQueryLst;
         private Dictionary<string, QueryListenerModel> __nameToQueryListener = new Dictionary<string, QueryListenerModel>();
         private string __connectionStr = ConfigurationManager.ConnectionStrings[RM_CONNECTION_STR].ConnectionString;
         private string __sunerpConnectionStr = ConfigurationManager.ConnectionStrings[SUNERP_CONNECTION_STR].ConnectionString;
@@ -61,7 +61,7 @@ namespace RollsMary.QueryNotification {
             }
             __observeQueryLst = GetQueryNotification();
 
-            foreach (GetQueryNotification_PitPadResult _qn in __observeQueryLst) {
+            foreach (GetQueryNotificationV3Result _qn in __observeQueryLst) {
                 string _dbStrName = ConfigurationManager.AppSettings[_qn.DBName + "_CONNECTION_STR"];
 
                 if (!string.IsNullOrEmpty(_dbStrName)) {
@@ -103,12 +103,12 @@ namespace RollsMary.QueryNotification {
             }
         }
 
-        public List<GetQueryNotification_PitPadResult> GetQueryNotification() {
-            List<GetQueryNotification_PitPadResult> _rtnList = new List<GetQueryNotification_PitPadResult>();
+        private List<GetQueryNotificationV3Result> GetQueryNotification() {
+            var _rtnList = new List<GetQueryNotificationV3Result>();
             try {
-                using (QueryNotificationDataContext _db = new QueryNotificationDataContext(__sunerpConnectionStr)) {
+                using (var _db = new QueryNotificationDataContext(__sunerpConnectionStr)) {
                     string _errMsg = "";
-                    _rtnList = _db.GetQueryNotification_PitPad().ToList();
+                    _rtnList = _db.GetQueryNotificationV3().ToList();
 
                     if (_errMsg != "")
                         throw new Exception(_errMsg);

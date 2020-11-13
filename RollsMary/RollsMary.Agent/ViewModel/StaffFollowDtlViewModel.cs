@@ -1,4 +1,11 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel;
@@ -7,13 +14,6 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows.Input;
 
 namespace RollsMary.Agent.ViewModel {
     public class StaffFollowDtlViewModel : ViewModelBase {
@@ -578,7 +578,7 @@ namespace RollsMary.Agent.ViewModel {
                                 wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
                                 wDateTime = DateTime.UtcNow.AddHours(8),
                                 wCompNo = LoginInfo.wCompNo,
-                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>：" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
                                 wADAccounts = _ADAccounts
                             };
                             if (UcDepartmentVM.SelectedDepartment.Key == "DEVELOP") {
@@ -589,7 +589,7 @@ namespace RollsMary.Agent.ViewModel {
                                 wAgentCodeIn = item.wAgentCodeIn,
                                 wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
                                 wContent = string.Empty,
-                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
+                                wAgentFollow = string.Format("{0}", "<wtxtMDFollow>：" + UcDepartmentVM.SelectedTeam.wName + "-" + _MD.wCName),
                                 wADAccounts = _ADAccounts
                             };
                             if (UcDepartmentVM.SelectedDepartment.Key == "DEVELOP") {

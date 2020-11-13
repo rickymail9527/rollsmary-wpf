@@ -3,8 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace RollsMary.SignalR_PitPad.Infos {
 	public class SignalRInfo {
@@ -14,12 +12,12 @@ namespace RollsMary.SignalR_PitPad.Infos {
         private string __connectionStr = ConfigurationManager.ConnectionStrings[SUNERP_CONNECTION_STR].ConnectionString;
         private string __maryconnectionStr = ConfigurationManager.ConnectionStrings[MARY_CONNECTION_STR].ConnectionString;
 
-		public List<GetQueryNotification_PitPadResult> GetQueryNotification() {
-			List<GetQueryNotification_PitPadResult> _rtnList = new List<GetQueryNotification_PitPadResult>();
+		public List<GetQueryNotificationV3Result> GetQueryNotification() {
+			var _rtnList = new List<GetQueryNotificationV3Result>();
 			try {
-				using (QueryNotificationDataContext _db = new QueryNotificationDataContext(__connectionStr)) {
+				using (var _db = new QueryNotificationDataContext(__connectionStr)) {
 					string _errMsg = "";
-                    _rtnList = _db.GetQueryNotification_PitPad().ToList();
+                    _rtnList = _db.GetQueryNotificationV3().ToList();
 
 					if (_errMsg != "")
 						throw new Exception(_errMsg);

@@ -149,6 +149,8 @@
     <Compile Include="ViewModel\CounterRollOutSideViewModel.cs" />
     <Compile Include="ViewModel\CustChipTranTBShiftViewModel.cs" />
     <Compile Include="ViewModel\ForeignItemViewModel.cs" />
+    <Compile Include="ViewModel\ReferrerExChangeCefViewModel.cs" />
+    <Compile Include="ViewModel\ReferrerCefViewModel.cs" />
     <Compile Include="ViewModel\ProgramSettingCefViewModel.cs" />
     <Compile Include="ViewModel\ProgramManagementCefViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupRollingCenterPokerViewModel.cs" />
@@ -207,6 +209,12 @@
     </Compile>
     <Compile Include="View\ForeignItemView.xaml.cs">
       <DependentUpon>ForeignItemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ReferrerExChangeCefView.xaml.cs">
+      <DependentUpon>ReferrerExChangeCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ReferrerCefView.xaml.cs">
+      <DependentUpon>ReferrerCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ProgramSettingCefView.xaml.cs">
       <DependentUpon>ProgramSettingCefView.xaml</DependentUpon>
@@ -338,6 +346,14 @@
     <Page Include="View\ForeignItemView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ReferrerExChangeCefView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ReferrerCefView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\ProgramSettingCefView.xaml">
       <SubType>Designer</SubType>

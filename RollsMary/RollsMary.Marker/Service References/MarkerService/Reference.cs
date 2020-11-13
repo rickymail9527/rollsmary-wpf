@@ -2328,13 +2328,16 @@ namespace RollsMary.Marker.MarkerService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pCreditTypeField;
+        private string pCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool pIsCompletedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Global.Constants.CreditApplicationStatus[] pRecStatusKeysField;
+        private RollsMary.Share.Global.Constants.AgentApplicationStatus[] pRecStatusKeysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSubRecTypeField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
@@ -2350,14 +2353,14 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pCreditType {
+        public string pCurrCode {
             get {
-                return this.pCreditTypeField;
+                return this.pCurrCodeField;
             }
             set {
-                if ((object.ReferenceEquals(this.pCreditTypeField, value) != true)) {
-                    this.pCreditTypeField = value;
-                    this.RaisePropertyChanged("pCreditType");
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
                 }
             }
         }
@@ -2376,7 +2379,7 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Global.Constants.CreditApplicationStatus[] pRecStatusKeys {
+        public RollsMary.Share.Global.Constants.AgentApplicationStatus[] pRecStatusKeys {
             get {
                 return this.pRecStatusKeysField;
             }
@@ -2384,6 +2387,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.pRecStatusKeysField, value) != true)) {
                     this.pRecStatusKeysField = value;
                     this.RaisePropertyChanged("pRecStatusKeys");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSubRecType {
+            get {
+                return this.pSubRecTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSubRecTypeField, value) != true)) {
+                    this.pSubRecTypeField = value;
+                    this.RaisePropertyChanged("pSubRecType");
                 }
             }
         }
@@ -3598,6 +3614,9 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wCreditAmtYellowOrgField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCreditAppDeptRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCreditAppRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4122,6 +4141,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wCreditAmtYellowOrgField.Equals(value) != true)) {
                     this.wCreditAmtYellowOrgField = value;
                     this.RaisePropertyChanged("wCreditAmtYellowOrg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCreditAppDeptRemark {
+            get {
+                return this.wCreditAppDeptRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCreditAppDeptRemarkField, value) != true)) {
+                    this.wCreditAppDeptRemarkField = value;
+                    this.RaisePropertyChanged("wCreditAppDeptRemark");
                 }
             }
         }
@@ -11009,6 +11041,9 @@ namespace RollsMary.Marker.MarkerService {
         private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCreditAppDeptRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCreditAppRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11102,6 +11137,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wCompNoField.Equals(value) != true)) {
                     this.wCompNoField = value;
                     this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCreditAppDeptRemark {
+            get {
+                return this.wCreditAppDeptRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCreditAppDeptRemarkField, value) != true)) {
+                    this.wCreditAppDeptRemarkField = value;
+                    this.RaisePropertyChanged("wCreditAppDeptRemark");
                 }
             }
         }
@@ -28555,10 +28603,52 @@ namespace RollsMary.Marker.MarkerService {
         private System.Nullable<decimal> wBAmountHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_CashField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_CashChipField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_CashChipHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_CashHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_ChequeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_S_ChequeHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBChip_StoreField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_StoreHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_CommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_CommHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_RemittanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_RemittanceHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_WinField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_W_WinHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBChip_WinField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBChip_WinHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
@@ -28579,7 +28669,16 @@ namespace RollsMary.Marker.MarkerService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsHideCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wSCC_Bal_afterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wSCC_Bal_after_CashField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -28644,6 +28743,84 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_Cash {
+            get {
+                return this.wBChip_S_CashField;
+            }
+            set {
+                if ((this.wBChip_S_CashField.Equals(value) != true)) {
+                    this.wBChip_S_CashField = value;
+                    this.RaisePropertyChanged("wBChip_S_Cash");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_CashChip {
+            get {
+                return this.wBChip_S_CashChipField;
+            }
+            set {
+                if ((this.wBChip_S_CashChipField.Equals(value) != true)) {
+                    this.wBChip_S_CashChipField = value;
+                    this.RaisePropertyChanged("wBChip_S_CashChip");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_CashChipHKD {
+            get {
+                return this.wBChip_S_CashChipHKDField;
+            }
+            set {
+                if ((this.wBChip_S_CashChipHKDField.Equals(value) != true)) {
+                    this.wBChip_S_CashChipHKDField = value;
+                    this.RaisePropertyChanged("wBChip_S_CashChipHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_CashHKD {
+            get {
+                return this.wBChip_S_CashHKDField;
+            }
+            set {
+                if ((this.wBChip_S_CashHKDField.Equals(value) != true)) {
+                    this.wBChip_S_CashHKDField = value;
+                    this.RaisePropertyChanged("wBChip_S_CashHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_Cheque {
+            get {
+                return this.wBChip_S_ChequeField;
+            }
+            set {
+                if ((this.wBChip_S_ChequeField.Equals(value) != true)) {
+                    this.wBChip_S_ChequeField = value;
+                    this.RaisePropertyChanged("wBChip_S_Cheque");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_S_ChequeHKD {
+            get {
+                return this.wBChip_S_ChequeHKDField;
+            }
+            set {
+                if ((this.wBChip_S_ChequeHKDField.Equals(value) != true)) {
+                    this.wBChip_S_ChequeHKDField = value;
+                    this.RaisePropertyChanged("wBChip_S_ChequeHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wBChip_Store {
             get {
                 return this.wBChip_StoreField;
@@ -28657,6 +28834,97 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_StoreHKD {
+            get {
+                return this.wBChip_StoreHKDField;
+            }
+            set {
+                if ((this.wBChip_StoreHKDField.Equals(value) != true)) {
+                    this.wBChip_StoreHKDField = value;
+                    this.RaisePropertyChanged("wBChip_StoreHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_Comm {
+            get {
+                return this.wBChip_W_CommField;
+            }
+            set {
+                if ((this.wBChip_W_CommField.Equals(value) != true)) {
+                    this.wBChip_W_CommField = value;
+                    this.RaisePropertyChanged("wBChip_W_Comm");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_CommHKD {
+            get {
+                return this.wBChip_W_CommHKDField;
+            }
+            set {
+                if ((this.wBChip_W_CommHKDField.Equals(value) != true)) {
+                    this.wBChip_W_CommHKDField = value;
+                    this.RaisePropertyChanged("wBChip_W_CommHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_Remittance {
+            get {
+                return this.wBChip_W_RemittanceField;
+            }
+            set {
+                if ((this.wBChip_W_RemittanceField.Equals(value) != true)) {
+                    this.wBChip_W_RemittanceField = value;
+                    this.RaisePropertyChanged("wBChip_W_Remittance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_RemittanceHKD {
+            get {
+                return this.wBChip_W_RemittanceHKDField;
+            }
+            set {
+                if ((this.wBChip_W_RemittanceHKDField.Equals(value) != true)) {
+                    this.wBChip_W_RemittanceHKDField = value;
+                    this.RaisePropertyChanged("wBChip_W_RemittanceHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_Win {
+            get {
+                return this.wBChip_W_WinField;
+            }
+            set {
+                if ((this.wBChip_W_WinField.Equals(value) != true)) {
+                    this.wBChip_W_WinField = value;
+                    this.RaisePropertyChanged("wBChip_W_Win");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_W_WinHKD {
+            get {
+                return this.wBChip_W_WinHKDField;
+            }
+            set {
+                if ((this.wBChip_W_WinHKDField.Equals(value) != true)) {
+                    this.wBChip_W_WinHKDField = value;
+                    this.RaisePropertyChanged("wBChip_W_WinHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wBChip_Win {
             get {
                 return this.wBChip_WinField;
@@ -28665,6 +28933,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wBChip_WinField.Equals(value) != true)) {
                     this.wBChip_WinField = value;
                     this.RaisePropertyChanged("wBChip_Win");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBChip_WinHKD {
+            get {
+                return this.wBChip_WinHKDField;
+            }
+            set {
+                if ((this.wBChip_WinHKDField.Equals(value) != true)) {
+                    this.wBChip_WinHKDField = value;
+                    this.RaisePropertyChanged("wBChip_WinHKD");
                 }
             }
         }
@@ -28748,6 +29029,19 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsHideCurrCode {
+            get {
+                return this.wIsHideCurrCodeField;
+            }
+            set {
+                if ((this.wIsHideCurrCodeField.Equals(value) != true)) {
+                    this.wIsHideCurrCodeField = value;
+                    this.RaisePropertyChanged("wIsHideCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wLocation {
             get {
                 return this.wLocationField;
@@ -28756,6 +29050,32 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.wLocationField, value) != true)) {
                     this.wLocationField = value;
                     this.RaisePropertyChanged("wLocation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wSCC_Bal_after {
+            get {
+                return this.wSCC_Bal_afterField;
+            }
+            set {
+                if ((this.wSCC_Bal_afterField.Equals(value) != true)) {
+                    this.wSCC_Bal_afterField = value;
+                    this.RaisePropertyChanged("wSCC_Bal_after");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wSCC_Bal_after_Cash {
+            get {
+                return this.wSCC_Bal_after_CashField;
+            }
+            set {
+                if ((this.wSCC_Bal_after_CashField.Equals(value) != true)) {
+                    this.wSCC_Bal_after_CashField = value;
+                    this.RaisePropertyChanged("wSCC_Bal_after_Cash");
                 }
             }
         }
@@ -41230,13 +41550,19 @@ namespace RollsMary.Marker.MarkerService {
         private System.Nullable<System.DateTime> CreditExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> EffectiveDateField;
+        private string MainTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MainTypeStringField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SubTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -41275,14 +41601,27 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> EffectiveDate {
+        public string MainType {
             get {
-                return this.EffectiveDateField;
+                return this.MainTypeField;
             }
             set {
-                if ((this.EffectiveDateField.Equals(value) != true)) {
-                    this.EffectiveDateField = value;
-                    this.RaisePropertyChanged("EffectiveDate");
+                if ((object.ReferenceEquals(this.MainTypeField, value) != true)) {
+                    this.MainTypeField = value;
+                    this.RaisePropertyChanged("MainType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MainTypeString {
+            get {
+                return this.MainTypeStringField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MainTypeStringField, value) != true)) {
+                    this.MainTypeStringField = value;
+                    this.RaisePropertyChanged("MainTypeString");
                 }
             }
         }
@@ -41309,6 +41648,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SubType {
+            get {
+                return this.SubTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SubTypeField, value) != true)) {
+                    this.SubTypeField = value;
+                    this.RaisePropertyChanged("SubType");
                 }
             }
         }

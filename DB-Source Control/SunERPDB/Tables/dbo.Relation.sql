@@ -8,7 +8,8 @@ CREATE TABLE [dbo].[Relation]
 [UpdBy] [bigint] NOT NULL CONSTRAINT [DF_Relation_UpdBy] DEFAULT ((0)),
 [UpdDT] [datetime2] NOT NULL CONSTRAINT [DF_Relation_UpdDT] DEFAULT ([dbo].[fnUTC8Now]()),
 [CrtBy] [bigint] NOT NULL CONSTRAINT [DF_Relation_CrtBy] DEFAULT ((0)),
-[CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_Relation_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]())
+[CrtTimestamp] [datetime2] NOT NULL CONSTRAINT [DF_Relation_CrtTimestamp] DEFAULT ([dbo].[fnUTC8Now]()),
+[PersonProfileRID] [bigint] NOT NULL CONSTRAINT [D_Relation_PersonProfileRID] DEFAULT ((0))
 )
 GO
 ALTER TABLE [dbo].[Relation] ADD CONSTRAINT [PK_Relation] PRIMARY KEY CLUSTERED  ([RowID])

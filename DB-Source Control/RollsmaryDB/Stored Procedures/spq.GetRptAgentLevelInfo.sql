@@ -155,7 +155,9 @@ BEGIN
 	LEFT JOIN [dbo].[mCountryDtl] cd_Street 
 		ON e.wStreetCode = cd_Street.wCountryDtlCode
 	WHERE 
-	     (m.wStatus ='A' or @pIncludeAll = 'Y' OR @pIncludeInactiveAccount='Y') and m.wStatus != 'H' and m.wType='AGENT' And m.wAgentLevel >1   And m.wIsShareGrp!='Y' 
+		 ( m.wStatus<>'I' OR @pIncludeInactiveAccount='Y') and
+	     ( m.wStatus<>'T' OR @pIncludeAll = 'Y')		 
+		 AND m.wStatus != 'H' and m.wType='AGENT' And m.wAgentLevel >1   And m.wIsShareGrp!='Y' 
 		 And m.wCreateDate >= @pFCreateDate and m.wCreateDate <= @pTCreateDate 
 		 And (s.wLvlAgentCodeIn = @pAgentCodeIn or @pAgentCodeIn = '')
 		 AND (@pLineGrp = '' OR m.wLineGrp = @pLineGrp OR m.wViewGrp = @pLineGrp)	--20170516 R#30577 加上wLineGrp處理

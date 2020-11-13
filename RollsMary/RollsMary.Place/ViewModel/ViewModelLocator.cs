@@ -44,6 +44,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<TableTranLstViewModel>();
                 SimpleIoc.Default.Register<PlaceFloorPlanViewModel>();
                 SimpleIoc.Default.Register<TableTranViewModel>();
+                SimpleIoc.Default.Register<FinanceAppsCageViewModel>();
                 SimpleIoc.Default.Register<OperatingApprovalViewModel>();
                 SimpleIoc.Default.Register<PlaceNotifyApprovalViewModel>();
                 SimpleIoc.Default.Register<FollowStaffViewModel>();
@@ -82,6 +83,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<TableTranLstViewModel>();
                 SimpleIoc.Default.Register<PlaceFloorPlanViewModel>();
                 SimpleIoc.Default.Register<TableTranViewModel>();
+                SimpleIoc.Default.Register<FinanceAppsCageViewModel>();
                 SimpleIoc.Default.Register<OperatingApprovalViewModel>();
                 SimpleIoc.Default.Register<PlaceNotifyApprovalViewModel>();
                 SimpleIoc.Default.Register<FollowStaffViewModel>();
@@ -180,6 +182,13 @@ namespace RollsMary.Place.ViewModel {
         public static TableTranViewModel TableTran(string pKey) {
             string _key = Func.Get_RealKey<TableTranViewModel>(pKey);
             TableTranViewModel _vm = ServiceLocator.Current.GetInstance<TableTranViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static FinanceAppsCageViewModel FinanceAppsCage(string pKey) {
+            string _key = Func.Get_RealKey<FinanceAppsCageViewModel>(pKey);
+            FinanceAppsCageViewModel _vm = ServiceLocator.Current.GetInstance<FinanceAppsCageViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -370,6 +379,7 @@ namespace RollsMary.Place.ViewModel {
             SimpleIoc.Default.Unregister<TableTranDtlViewModel>();
             SimpleIoc.Default.Unregister<TableTranLstViewModel>();
             SimpleIoc.Default.Unregister<TableTranViewModel>();
+            SimpleIoc.Default.Unregister<FinanceAppsCageViewModel>();
             SimpleIoc.Default.Unregister<OperatingApprovalViewModel>();
             SimpleIoc.Default.Unregister<PlaceNotifyApprovalViewModel>();
             SimpleIoc.Default.Unregister<FollowStaffViewModel>();

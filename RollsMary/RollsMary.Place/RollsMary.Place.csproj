@@ -162,6 +162,7 @@
     <Compile Include="Service\PlaceRepository.cs" />
     <Compile Include="Service\IPlaceRepository.cs" />
     <Compile Include="ViewModel\CefTableFollowManagementViewModel.cs" />
+    <Compile Include="ViewModel\FinanceAppsCageViewModel.cs" />
     <Compile Include="ViewModel\FoodCategorySettingCefViewModel.cs" />
     <Compile Include="ViewModel\PitInfoManagementCefViewModel.cs" />
     <Compile Include="ViewModel\PitSupportCefViewModel.cs" />
@@ -313,6 +314,9 @@
     <Compile Include="View\PitCefView.xaml.cs">
       <DependentUpon>PitCefView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\FinanceAppsCageView.xaml.cs">
+      <DependentUpon>FinanceAppsCageView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\TableTranView.xaml.cs">
       <DependentUpon>TableTranView.xaml</DependentUpon>
     </Compile>
@@ -327,6 +331,7 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="packages.config" />
+    <None Include="Properties\DataSources\RollsMary.Base.BaseService.GetLookUpItemListByTypesRp.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -465,6 +470,24 @@
     <None Include="Service References\PlaceService\PlaceService212.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\PlaceService\PlaceService213.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService214.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService215.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService22.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService221.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService222.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PlaceService\PlaceService3.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -591,6 +614,15 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetFinanceAppsCageInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetFinanceAppsCageInfoRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetFinanceAppsCage_ByRowIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetFloorPlanRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -711,9 +743,6 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetWinLossAmtResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.OnlyMsgRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetAgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -727,6 +756,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetCustWinLossTableStaffRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetFinanceAppsCageInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetFinanceAppsCageInfoRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetFloorPlanRp.datasource">
@@ -766,6 +801,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetSMSTableRollRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetTableRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>
@@ -908,6 +946,10 @@
     <Page Include="View\PitCefView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\FinanceAppsCageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\TableTranView.xaml">
       <SubType>Designer</SubType>

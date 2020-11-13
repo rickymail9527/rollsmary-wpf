@@ -1,7 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using RollsMary.Share.Global;
+﻿using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -30,7 +31,11 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCodeIn { get; set; }
 
-        public string wCurrCode { get; set; }
+        public string wCurrCodeDisplay { get; private set; }
+
+        public string _wCurrCode { get; set; }
+        public string wCurrCode { get { return _wCurrCode; } set { _wCurrCode = value; wCurrCodeDisplay = _wCurrCode?.ToSMSLvl3Tag(); } }
+
 
         public System.Nullable<decimal> wC_Roll { get; set; }
 
@@ -124,27 +129,9 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCode { get; set; }
 
+        public string wAgentCName { get; set; }
 
-        private string __wAgentCName;
-        public string wAgentCName {
-            get {
-                return Utils.GetSMSMaskClientName(__wAgentCName);
-            }
-            set {
-                __wAgentCName = value;
-            }
-        }
-
-        private string __wAgentEName;
-        public string wAgentEName {
-            get {
-                return Utils.GetSMSMaskClientName(__wAgentEName);
-            }
-            set {
-                __wAgentEName = value;
-            }
-        }
-
+        public string wAgentEName { get; set; }
 
         public string wLineGrp { get; set; }
 
@@ -154,16 +141,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAgentCode_Display { get; set; }
 
-
-        private string __wRecByCName;
-        public string wRecByCName {
-            get {
-                return Utils.GetSMSMaskClientName(__wRecByCName);
-            }
-            set {
-                __wRecByCName = value;
-            }
-        }
+        public string wRecByCName { get; set; }
 
         public string wRemark { get; set; }
 
@@ -236,11 +214,11 @@ namespace RollsMary.Share.Models.SMS {
                             _multiStoreAmountLst.Add(_multiStoretotalAmount);
                         }
                     }
-                    if (_multiStoreAmountLst.Count > 0) {
+                    if (_multiStoreAmountLst.Any()) {
                         //_t.wMessage = _t.wMessage.Replace("<tagGrpCommTtlDtl>",getMessageByItemCode("tagGrpCommTtlDtl", _t.wWrittenLang));
                         _wGrpCommTtlDtl = "";
                         foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
-                            _wGrpCommTtlDtl += Environment.NewLine + "<wtxt" + _multiStoretotalAmt.wCurrCode + ">" + " " + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                            _wGrpCommTtlDtl += Environment.NewLine + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " <wtxt" + _multiStoretotalAmt.wCurrCodeDisplay + ">";
                         }
                     }
                 }

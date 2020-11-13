@@ -1,12 +1,12 @@
-﻿using RollsMary.Data.DataContext.ReportContext;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
+using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.ReportTemplate.ActiveReport;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -34,6 +34,8 @@ namespace RollsMary.Data.Infos.Report {
             bool pShowUsrId = true;
             string pIsShowInterCompanyInfo = "";
             string txtInterCompany = "";
+            string pIncludeProgramRolling = "";
+            string pIncludeInactiveAccount = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pCompanies"] is string) pSelectedCompany = __valCollect["pCompanies"].ToString();
@@ -60,7 +62,8 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
             if (__valCollect["pIsShowInterCompanyInfo"] is string) pIsShowInterCompanyInfo = __valCollect["pIsShowInterCompanyInfo"].ToString();
-
+            if (__valCollect["pIncludeProgramRolling"] is string) pIncludeProgramRolling = __valCollect["pIncludeProgramRolling"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
 
             //2019-08-23 OP#32994,抬頭加入博彩中介人公司名稱及編號
             if (pIsShowInterCompanyInfo == "Y" && pSelectedCompany != "" && pSelectedCompany != "0") {
@@ -127,7 +130,7 @@ namespace RollsMary.Data.Infos.Report {
 
             } catch (Exception) {
             }
-            List<GetRptRollRatioEnqResult> _rollRatioEnqList = _info.GetRptRollRatioEnq(pAgentCodeIn, pSelectedCompany, pCageCodeIn, pFDate, pTDate, pYearMth, "Y", pLineGrp, _groupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmtCanNull, pAgentCodeIn_CompRelate).ToList();//2015-05-05 暂时没看到界面上用到，所以pIncludeOthLineGrp直接传"Y"
+            List<GetRptRollRatioEnqResult> _rollRatioEnqList = _info.GetRptRollRatioEnq(pAgentCodeIn, pSelectedCompany, pCageCodeIn, pFDate, pTDate, pYearMth, "Y", pLineGrp, _groupByCardCode, pShowTour, pChipType, pChipCode, pCurrCode, pPlayType, pCustType, pAmtCanNull, pAgentCodeIn_CompRelate, pIncludeInactiveAccount, pIncludeProgramRolling).ToList();//2015-05-05 暂时没看到界面上用到，所以pIncludeOthLineGrp直接传"Y"
 
             foreach (GetRptRollRatioEnqResult _r in _rollRatioEnqList) {
                 _r.wSetType = (_r.wSetType == "KEY") ? Lang.txtAddCapital : "";

@@ -119,7 +119,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             else
                 VisSubHeader = Visibility.Collapsed;
             InitDetailCol();
-            LoadDetail();
+            //LoadDetail();
             base.Preload();
         }
 
@@ -340,7 +340,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
-
         private object __selectedDataSet;
         public object selectedDataSet {
             get { return __selectedDataSet; }
@@ -372,6 +371,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                 wCurrCode = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wCurrCode;
                                 wCageCodeIn = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wCageCodeIn;
 
+                                wChip_S_Cash_After = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wSCC_Bal_after_Cash ?? 0;
                                 wChip_S_Cash = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_S_Cash ?? 0;
                                 wChip_S_CashChip = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_S_CashChip ?? 0;
                                 wChip_S_Cheque = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_S_Cheque ?? 0;
@@ -388,6 +388,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                 wCurrCode = _result.wCurrCode;
                                 wCageCodeIn = _result.wCageCodeIn;
 
+                                wChip_S_Cash_After = _result.wSCC_Bal_after_Cash ?? 0;
                                 wChip_S_Cash = _result.wBChip_S_Cash ?? 0;
                                 wChip_S_CashChip = _result.wBChip_S_CashChip ?? 0;
                                 wChip_S_Cheque = _result.wBChip_S_Cheque ?? 0;
@@ -527,13 +528,14 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     if (__PopChipTranRp.msg == "OK") {
                         if (__PopChipTranRp.wRecordCount > 0) {
                             DataSet_Detail = new List<object>(__PopChipTranRp.wLst);
-                            selectedDataSet = DataSet_Detail.FirstOrDefault();
+                            
                             __UcPagerVM.RecordCount = __PopChipTranRp.wLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                             VisIsSysTran = Visibility.Visible;
                             DetailRecordCount = __UcPagerVM.RecordCount;
                         } else {
                             DetailRecordCount = 0;
                             DataSet_Detail = new List<object>();
+                            wChip_S_Cash_After = 0;
                             wChip_S_Cash = 0;
                             wChip_S_CashChip = 0;
                             wChip_S_Cheque = 0;
@@ -850,7 +852,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
         private int __wCompNo;
         public int wCompNo {
             get { return __wCompNo; }
-            set { Set(() => wCompNo, ref __wCompNo, value); }
+            set {
+                Set(() => wCompNo, ref __wCompNo, value);
+                RaisePropertyChanged("ViswChip_S_Cash_After");
+            }
         }
 
         private string __wCageCodeIn;
@@ -890,6 +895,15 @@ namespace RollsMary.Agent.ViewModel.Popup {
             set { Set(() => VisDepositType, ref __VisDepositType, value); }
         }
 
+        public Visibility ViswChip_S_Cash_After {
+            get { return wCompNo == 0 ? Visibility.Visible : Visibility.Collapsed; }           
+        }
+
+        private decimal __wChip_S_Cash_After;
+        public decimal wChip_S_Cash_After {
+            get { return __wChip_S_Cash_After; }
+            set { Set(() => wChip_S_Cash_After, ref __wChip_S_Cash_After, value); }
+        }
         private decimal __wChip_S_Cash;
         public decimal wChip_S_Cash {
             get { return __wChip_S_Cash; }

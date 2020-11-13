@@ -587,8 +587,9 @@ namespace RollsMary.Settlement.ViewModel {
                 IsEnableMthSettle = cRp.wLst.Where(c => c.wType == "MTH_INSTANT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
                 IsMonSettle = IsEnableMthSettle;
                 _isAgentHavePoint = cRp.wLst.Where(c => c.wType == "HAVE_POINT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
-                //IsEnableHavePoint = _isAgentHavePoint;
-                IsEnableHavePoint = false;
+                IsEnableHavePoint = _isAgentHavePoint;
+                IsHavePoint = _isAgentHavePoint;
+                //IsEnableHavePoint = false;
                 __HaveProgram = cRp.wLst.Where(c => c.wType == "HAVE_PROGRAM").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
 
                 if (cRp.wLst.Where(c => c.wType == "INST_CARD" && c.wLevel > 0).Count() > 0)

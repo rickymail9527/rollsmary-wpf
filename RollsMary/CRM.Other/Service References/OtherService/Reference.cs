@@ -4422,6 +4422,9 @@ namespace CRM.Other.OtherService {
         private string wAimField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wClosedDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wContentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4432,6 +4435,9 @@ namespace CRM.Other.OtherService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wDealDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsHighPriorityField;
@@ -4557,6 +4563,19 @@ namespace CRM.Other.OtherService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wClosedDt {
+            get {
+                return this.wClosedDtField;
+            }
+            set {
+                if ((this.wClosedDtField.Equals(value) != true)) {
+                    this.wClosedDtField = value;
+                    this.RaisePropertyChanged("wClosedDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wContent {
             get {
                 return this.wContentField;
@@ -4604,6 +4623,19 @@ namespace CRM.Other.OtherService {
                 if ((this.wDateField.Equals(value) != true)) {
                     this.wDateField = value;
                     this.RaisePropertyChanged("wDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wDealDt {
+            get {
+                return this.wDealDtField;
+            }
+            set {
+                if ((this.wDealDtField.Equals(value) != true)) {
+                    this.wDealDtField = value;
+                    this.RaisePropertyChanged("wDealDt");
                 }
             }
         }

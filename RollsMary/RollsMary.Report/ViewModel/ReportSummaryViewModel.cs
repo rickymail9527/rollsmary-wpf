@@ -1,4 +1,14 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Data;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Helpers;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -13,16 +23,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Reflection;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using System.Windows.Controls;
-using System.Windows.Data;
 
 namespace RollsMary.Report.ViewModel {
 
@@ -1582,7 +1582,7 @@ namespace RollsMary.Report.ViewModel {
                             if (_listBox != null) {
                                 pShowSettleValue = _listBox.wSelectOption.Key;
                             }
-                        
+
                         }
                         if (_item.wParamName == "pPenaltyType={0}") {
                             if (SysInfo.IsTelB) {
@@ -1593,8 +1593,8 @@ namespace RollsMary.Report.ViewModel {
                                     pPenaltyType = _listBox.wSelectOption.Key;
                                 }
                             }
-                           
-                     
+
+
                         }
                     }
                     if (pShowSettleValue == "P") {
@@ -1604,7 +1604,7 @@ namespace RollsMary.Report.ViewModel {
                         } else {
                             __crtFunCd = pPenaltyType == "IOU" ? "rIOUPenaltyPreview" : "rSpecialIOUPenaltyPreview";
                         }
-        
+
                     } else {
                         __crtFunCd = "RIOUPENALTYSTARPT";
                     }
@@ -2005,7 +2005,7 @@ namespace RollsMary.Report.ViewModel {
                     if (_rp.msg == ConstantString.STR_OK) {
                         this.IsBusy = true;
                         SetTaskInProgress(true, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, null, "", "", null);
-                        
+
                         _grp = await _repository.GetExcelExport(_rp.bToken, pFunctionCd);
 
                         if (_grp.msg == "OK") {
@@ -2058,7 +2058,15 @@ namespace RollsMary.Report.ViewModel {
                             Open_Files(_grp.pData, pFunctionCd, ExportFileType.PDF, 0);
                         } else {
                             _isNoData = true;
-                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                            if (pFunctionCd.Equals("RMDWINLOSSRPTV5")) {
+                                if (!string.IsNullOrEmpty(_grp.msgInfo)) {
+                                    ShowMessage(DialogType.Error, _grp.msgInfo);
+                                } else {
+                                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                                }
+                            } else {
+                                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                            }
                         }
                     } else {
                         //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });

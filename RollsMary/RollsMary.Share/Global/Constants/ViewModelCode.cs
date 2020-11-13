@@ -1376,6 +1376,8 @@
         //SUNERP Program
         public const string SUNERP_PROGRAMMANAGEMENT = "SUNERP_PROGRAMMANAGEMENT";
         public const string SUNERP_PROGRAMSETTING = "SUNERP_PROGRAMSETTING";
+        public const string SUNERP_REFERRER = "SUNERP_REFERRER";
+        public const string SUNERP_REFERREREXCHANGE = "SUNERP_REFERREREXCHANGE";
 
         public const string SUNERP_FOODCATEGORYSETTING = "SUNERP_FOODCATEGORYSETTING";
 

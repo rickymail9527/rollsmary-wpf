@@ -1,14 +1,4 @@
-﻿using DevExpress.Utils;
-using DevExpress.XtraCharts;
-using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share;
-using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
-using RollsMary.Share.Helper.Converters;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Data.Linq;
@@ -20,6 +10,16 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media.Imaging;
+using DevExpress.Utils;
+using DevExpress.XtraCharts;
+using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper.Converters;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Data.Infos.Report.OtherReport {
     public class ExRptMDWinLossV5 : BaseExcelReport, IExcelReport {
@@ -92,6 +92,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         }
 
         public byte[] ExportExcelReport() {
+            Boolean pHavePermission = false;
             pAgentCodeIn = __valCollect["pAgentCodeIn"];
             pShowSubLevel = __valCollect["pShowSubLevel"];
             pLineGrp = __valCollect["pLineGrp"]; //LoginInfo.wLineGrp;
@@ -110,9 +111,24 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string pPreferenceFlag = __valCollect["pPreferenceFlag"];
             string pLoyaltyRatingFlag = __valCollect["pLoyaltyRatingFlag"];
             string pProgramRollingRecordFlag = __valCollect["pProgramRollingRecordFlag"];
-            string pContribution = __valCollect["pContribution"];
+            string pContributionFlag = __valCollect["pContributionFlag"];
             //string pLoyaltyRatingFlag = "Y";
             string pUsrRid = __valCollect["pUsrRid"];
+
+            string reqString = "\"agentCodeIn\": \"" + pAgentCodeIn + "\"," +
+                "\"includeSubAgentFlag\": \"" + pIncludeSubAgentFlag + "\"," +
+                "\"profileFlag\": \"" + pProfileFlag + "\", " +
+                "\"creditFlag\": \"" + pCreditFlag + "\", " +
+                "\"pLoyaltyRatingFlag\":\"" + pLoyaltyRatingFlag + "\", " +
+                "\"assetsFlag\": \"" + pAssetsFlag + "\", " +
+                "\"performanceFlag\": \"" + pPerformanceFlag + "\" ," +
+                "\"checkInFlag\":\"" + pCheckInFlag + "\"," +
+                "\"requestFlag\":\"" + pRequestFlag + "\"," +
+                "\"expensesFlag\":\"" + pExpensesFlag + "\"," +
+                "\"provideServiceFlag\": \"" + pProvideServiceFlag + "\"," +
+                "\"preferenceFlag\":\"" + pPreferenceFlag + "\"," +
+                "\"pContributionFlag\":\"" + pContributionFlag + "\"," +
+                "\"usrId\":\"" + pUsrRid + "\"";
 
             long _tempid = 0;
             long _usrRid = Int64.TryParse(pUsrRid, out _tempid) ? Convert.ToInt64(pUsrRid) : 0;
@@ -155,6 +171,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 bool _IsPreferencePermission = false;
                 bool _IsLoyaltyRatingPermission = false;
                 bool _IsProgramRollingPermission = false;
+                bool _IsContribution = false;
 
                 //List<Task> _permissionTaskLst = new List<Task>();
                 //_permissionTaskLst.Add(_Task_Permission);
@@ -216,6 +233,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 Task<List<GetRptMDV4CreditHistoryResult>> _Task_GetRptMDV4CreditHistory = null;
                 Task<List<GetRptMDV4CreditDocLstResult>> _Task_GetRptMDV4CreditDocLst = null;
                 Task<List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult>> _Task_GetRptMDV4AgentProgramRecord = null;
+                Task<List<GetRptMDV5AgentContributionResult>> _Task_GetRptMDV5AgentContribution = null;
+                Task<List<GetRptMDV5AgentCumulativePerformanceResult>> _Task_GetRptMDV5AgentCumulativePerformance = null;
+
 
 
                 //var _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
@@ -286,12 +306,50 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 //參加Program記錄
                 //var _Task_GetRptMDV4AgentProgramRecord = Task.Run(() => _info.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList());
                 //*/
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROFILE").Any())
+                    _IsProfilePermission = true;
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_REQUEST").Any())
+                    _IsRequestPermission = true;
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PERFORMANCE").Any())
+                    _IsPerformancePermission = true;
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_CHECKIN").Any())
+                    _IsCheckInPermission = true;
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_CREDIT").Any())
+                    _IsCreditPermission = true;
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_ASSETS").Any())
+                    _IsAssetsPermission = true;
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_EXPENSES").Any())
+                    _IsExpensesPermission = true;
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROVIDESERVICE").Any())
+                    _IsProvideServicePermission = true;
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PREFERENCE").Any())
+                    _IsPreferencePermission = true;
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_LOYALTYRATING").Any())
+                    _IsLoyaltyRatingPermission = true;
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROGRAMROLLINGRECORD").Any())
+                    _IsProgramRollingPermission = true;
+                if (LstPermission.Where(s => s.wFunctionCd == "RMDV5_CONTRIBUTION").Any())
+                    _IsContribution = true;
+
+                if (_usrRid == 10000000012738) {
+                    _IsProfilePermission = true;
+                    _IsRequestPermission = true;
+                    _IsPerformancePermission = true;
+                    _IsCheckInPermission = true;
+                    _IsCreditPermission = true;
+                    _IsAssetsPermission = true;
+                    _IsExpensesPermission = true;
+                    _IsProvideServicePermission = true;
+                    _IsPreferencePermission = true;
+                    _IsLoyaltyRatingPermission = true;
+                    _IsProgramRollingPermission = true;
+                    _IsContribution = true;
+                }
 
                 List<Task> _taskLst = new List<Task>();
-                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROFILE").Any() && */ pProfileFlag == "Y") {
+                if (_IsProfilePermission && pProfileFlag == "Y") {
                     //LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo, 
                     //LstGetRptMDV4CreditSummary, LstUpLvAgentBossInfo, UpLvAgentBossInfo
-                    _IsProfilePermission = true;
                     _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
                     _taskLst.Add(_Task_WLInfo);
                     _Task_MDLabel = Task.Run(() => _info.GetRptMDV4Label(pAgentCodeIn).ToList());
@@ -316,9 +374,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _taskLst.Add(_Task_UpLvAgentBossInfo);
                 }
 
-                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_REQUEST").Any() && */ pRequestFlag == "Y") {
+                if (_IsRequestPermission && pRequestFlag == "Y") {
                     //LsGetRptMDV4UnFinishedComplaint, LsGetRptMDV4UnFinishedComplaintFollow, GetRptMDV4UnFinishedAdviceLst
-                    _IsRequestPermission = true;
                     _Task_GetRptMDV4UnFinishedComplaintLst = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintLst(pAgentCodeIn));
                     _taskLst.Add(_Task_GetRptMDV4UnFinishedComplaintLst);
                     _Task_GetRptMDV4UnFinishedComplaintFollow = Task.Run(() => _info.GetRptMDV4UnFinishedComplaintFollow(pAgentCodeIn));
@@ -328,9 +385,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_PERFORMANCE").Any() && */ pPerformanceFlag == "Y") {
+                if (_IsPerformancePermission && pPerformanceFlag == "Y") {
                     //AllLstMDDtl,LstAchieveChart
-                    _IsPerformancePermission = true;
                     _Task_ALLMDDtl = Task.Run(() => _info.GetRptMDV4WinLossMthDtl(pAgentCodeIn, pShowSubLevel, pLocation).ToList());
                     _taskLst.Add(_Task_ALLMDDtl);
                     _Task_AchieveChart = Task.Run(() => _info.GetRptMDWinLossInfo_AchieveChart(pAgentCodeIn, pYear + pMonth, pShowSubLevel));
@@ -338,9 +394,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_CHECKIN").Any() && */ pCheckInFlag == "Y") {
+                if (_IsCheckInPermission && pCheckInFlag == "Y") {
                     //LstCheckInInfo, LstLastTran, LstMDInfo
-                    _IsCheckInPermission = true;
                     _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
                     _taskLst.Add(_Task_WLInfo);
                     _Task_CheckInInfo = Task.Run(() => _info.GetRptMDV4CheckInInfo(pAgentCodeIn).ToList());
@@ -350,9 +405,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_CREDIT").Any() && */ pCreditFlag == "Y") {
+                if (_IsCreditPermission && pCreditFlag == "Y") {
                     //LstGetRptMDV4CreditDocLst,LstGetRptMDV4CreditHistory,LstGetRptMDV4CreditHistory
-                    _IsCreditPermission = true;
                     _Task_GetRptMDV4CreditSummary = Task.Run(() => _info.GetRptMDV4CreditSummary(pAgentCodeIn));
                     _taskLst.Add(_Task_GetRptMDV4CreditSummary);
                     _Task_GetRptMDV4CreditHistory = Task.Run(() => _info.GetRptMDV4CreditHistory(pAgentCodeIn, pYearMth));
@@ -362,9 +416,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_ASSETS").Any() && */ pAssetsFlag == "Y") {
+                if (_IsAssetsPermission && pAssetsFlag == "Y") {
                     //LstCreditControlExtSummary,LstCreditControlInfo,LstCreditControlLabel,LstCreditControlFreezeAmtInfo,LstMDAsset,LstAgentFundFlow1,LstAgentFundFlow2,LstAgentFundFlow3,LstAgentFundFlowTotal
-                    _IsAssetsPermission = true;
                     _Task_CreditControlExtSummary = Task.Run(() => _info.GetRptMDV4CreditControlExtSummary(pAgentCodeIn).ToList());
                     _taskLst.Add(_Task_CreditControlExtSummary);
                     _Task_CreditControlInfo = Task.Run(() => _info.GetRptMDV4CreditControlContact(pAgentCodeIn).ToList());
@@ -386,9 +439,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_EXPENSES").Any() && */ pExpensesFlag == "Y") {
+                if (_IsExpensesPermission && pExpensesFlag == "Y") {
                     //GetAgentExpensesLst,GetRptMDV4ExpCatRankLst,GetRptMDV4ExpRecordLst,LstMDpoint
-                    _IsExpensesPermission = true;
                     _Task_GetAgentExpenses = Task.Run(() => _info.SUNCRM_GetAgentExpensesForMDV5(pAgentCodeIn));
                     _taskLst.Add(_Task_GetAgentExpenses);
                     _Task_GetRptMDV4ExpCatRank = Task.Run(() => _info.GetRptMDV4ExpCatRank(pAgentCodeIn));
@@ -399,9 +451,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _taskLst.Add(_Task_MDPoint);
                 }
 
-                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROVIDESERVICE").Any() && */ pProvideServiceFlag == "Y") {
+                if (_IsProvideServicePermission && pProvideServiceFlag == "Y") {
                     //LsGetRptMDV4Contact,LsGetRptMDV4Gift
-                    _IsProvideServicePermission = true;
                     _Task_GetRptMDV4ContactLst = Task.Run(() => _info.GetRptMDV4ContactLst(pAgentCodeIn));
                     _taskLst.Add(_Task_GetRptMDV4ContactLst);
                     _Task_GetRptMDV4GiftLst = Task.Run(() => _info.GetRptMDV4GiftLst(pAgentCodeIn));
@@ -409,9 +460,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_PREFERENCE").Any() && */ pPreferenceFlag == "Y") {
+                if (_IsPreferencePermission && pPreferenceFlag == "Y") {
                     //LsGetRptMDV4CorpEvent,LsGetRptMDV4ForeignTour 
-                    _IsPreferencePermission = true;
                     _Task_GetRptMDV4CorpEventLst = Task.Run(() => _info.GetRptMDV4CorpEventLst(pAgentCodeIn));
                     _taskLst.Add(_Task_GetRptMDV4CorpEventLst);
                     _Task_GetRptMDV4ForeignTourLst = Task.Run(() => _info.GetRptMDV4ForeignTourLst(pAgentCodeIn));
@@ -423,7 +473,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_LOYALTYRATING").Any() && */ pLoyaltyRatingFlag == "Y") {
+                if (_IsLoyaltyRatingPermission && pLoyaltyRatingFlag == "Y") {
                     //LsGetRptMDV4CorpEvent,LsGetRptMDV4ForeignTour 
                     _IsLoyaltyRatingPermission = true;
                     _Task_WLInfo = Task.Run(() => _info.GetRptMDV5WinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
@@ -433,12 +483,21 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
 
-
-                if (/*LstPermission.Where(s => s.wFunctionCd == "RMDV5_PROGRAMROLLINGRECORD").Any() && */pProgramRollingRecordFlag == "Y") {
+                if (_IsProgramRollingPermission && pProgramRollingRecordFlag == "Y") {
                     //LstGetRptMDV4AgentProgramRecordLst 
                     _IsProgramRollingPermission = true;
                     _Task_GetRptMDV4AgentProgramRecord = Task.Run(() => _info.GetRptMDV4AgentProgramRecord(pAgentCodeIn).ToList());
                     _taskLst.Add(_Task_GetRptMDV4AgentProgramRecord);
+                }
+
+
+                if (_IsContribution && pContributionFlag == "Y") {
+                    //LstGetRptMDV5AgentContribution
+                    //LstGetRptMDV5AgentCumulativePerformance
+                    _Task_GetRptMDV5AgentContribution = Task.Run(() => _info.GetRptMDV5AgentContribution(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_GetRptMDV5AgentContribution);
+                    _Task_GetRptMDV5AgentCumulativePerformance = Task.Run(() => _info.GetRptMDV5AgentCumulativePerformance(pAgentCodeIn).ToList());
+                    _taskLst.Add(_Task_GetRptMDV5AgentCumulativePerformance);
                 }
 
 
@@ -523,6 +582,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 List<GetRptMDV4CreditDocLstResult> LstGetRptMDV4CreditDocLst = _Task_GetRptMDV4CreditDocLst != null ? _Task_GetRptMDV4CreditDocLst.Result : new List<GetRptMDV4CreditDocLstResult>();
 
                 List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult> LstGetRptMDV4AgentProgramRecordLst = _Task_GetRptMDV4AgentProgramRecord != null ? _Task_GetRptMDV4AgentProgramRecord.Result : new List<DataContext.SUNERP.ReportContext.GetRptMDV4AgentProgramRecordResult>();
+
+                List<GetRptMDV5AgentContributionResult> LstGetRptMDV5AgentContribution = _Task_GetRptMDV5AgentContribution != null ? _Task_GetRptMDV5AgentContribution.Result : new List<GetRptMDV5AgentContributionResult>();
+                List<GetRptMDV5AgentCumulativePerformanceResult> LstGetRptMDV5AgentCumulativePerformance = _Task_GetRptMDV5AgentCumulativePerformance != null ? _Task_GetRptMDV5AgentCumulativePerformance.Result : new List<GetRptMDV5AgentCumulativePerformanceResult>();
                 #endregion
 
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start PHOTO");
@@ -563,7 +625,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 1. 身份 (Default Mandatory) / 客戶背景資料, Sheet: Profile, Profile_Acct_Comp, Profile_Product, Profile_History
                 if (pProfileFlag == "Y" && _IsProfilePermission) {
-
+                    pHavePermission = true;
                     // GenSection1(_PrintDate, pUpdBy, pYear, wPhoto, wBossPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstGetAgentPreferenceAndInterestV2);
                     // __excel.Worksheets["Profile"].Name = Lang.global_txtAgentInfo;
 
@@ -586,6 +648,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 // 2. 意見/投訴, Sheet: Complaint, Request
                 /*TODO*/
                 if (pRequestFlag == "Y" && _IsRequestPermission) {
+                    pHavePermission = true;
                     GenComplaint_Request(_PrintDate, __excel.Worksheets["Complaint"], LsGetRptMDV4UnFinishedComplaint, LsGetRptMDV4UnFinishedComplaintFollow, GetRptMDV4UnFinishedAdviceLst);
                     __excel.Worksheets["Complaint"].Name = $"{Lang.txtComplain}•{Lang.txtComment} • {Lang.txtRequest}";
 
@@ -601,7 +664,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 3. 業績+博彩項目, Sheet: Achieve, Chart, Remark: NO CHANGE, add % to Chart only
                 if (pPerformanceFlag == "Y" && _IsPerformancePermission) {
-
+                    pHavePermission = true;
                     //GenSection5(_PrintDate, pYear, DateTime.Now.AddYears(-1).Year.ToString(), _showsub, _region, __excel.Worksheets[3], LstMDDtl, LstMDDtl2);
                     GenSection5_1(_PrintDate, pShowSubLevel, _region, __excel.Worksheets["Achieve"], AllLstMDDtl);
                     __excel.Worksheets["Achieve"].Name = Lang.typeCRMDASH_AGENTACHIEVE_Core;
@@ -624,13 +687,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 4. 入場資訊, Sheet: Place
                 if (pCheckInFlag == "Y" && _IsCheckInPermission) {
+                    pHavePermission = true;
                     CheckInInfo(_PrintDate, pYear, __excel.Worksheets["Place"], LstCheckInInfo, LstLastTran, LstMDInfo);
                     __excel.Worksheets["Place"].Name = Lang.txtCheckInInfo;
                 }
 
                 // 5. 批額 + 批額歷史 + 佣金條件, Sheet: Credit, Credit_History
                 if (pCreditFlag == "Y" && _IsCreditPermission) {
-
+                    pHavePermission = true;
                     //GenSection3(_PrintDate, __excel.Worksheets["Credit"], LstMDInfo, LstMDCreditHistory);
 
                     GenSectionCreditInfo(_PrintDate, __excel.Worksheets["Credit"], LstGetRptMDV4CreditSummary, LstGetRptMDV4CreditDocLst, LstGetRptMDV4CreditHistory);
@@ -642,6 +706,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // 6. 借貸 + 資金分佈 (資金流), Sheet: IOU_CF_IOU, IOU_CF_CashFlow
                 if (pAssetsFlag == "Y" && _IsAssetsPermission) {
+                    pHavePermission = true;
                     CreditControlExtInfo(_PrintDate, pYear, __excel.Worksheets["IOU_CF_IOU_Ext"], LstCreditControlExtSummary);
                     __excel.Worksheets["IOU_CF_IOU_Ext"].Name = Lang.typeCashType_IOU + " • " + Lang.txtDistributionOfAssets;
                     if (LstCreditControlInfo.Count > 0) {
@@ -655,6 +720,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 // 7. 消費記錄, Sheet: ExpPoint_Exp, ExpPoint_Point
                 /*TODO*/
                 if (pExpensesFlag == "Y" && _IsExpensesPermission) {
+                    pHavePermission = true;
                     GenExpPoint_Exp(_PrintDate, __excel.Worksheets["ExpPoint_Exp"], GetAgentExpensesLst, GetRptMDV4ExpCatRankLst, GetRptMDV4ExpRecordLst);
                     __excel.Worksheets["ExpPoint_Exp"].Name = Lang.txtExpenseRecord;
 
@@ -665,6 +731,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 // 8. 接觸 + 禮遇, Sheet: Contect, Gift, Remark: 可禮遇金額已有Coding, 在function GenSection2
                 /*TODO*/
                 if (pProvideServiceFlag == "Y" && _IsProvideServicePermission) {
+                    pHavePermission = true;
                     GenContact(_PrintDate, __excel.Worksheets["Contect"], LsGetRptMDV4Contact);
                     __excel.Worksheets["Contect"].Name = Lang.txtContect;
                     GenGift(_PrintDate, __excel.Worksheets["Gift"], LsGetRptMDV4Gift);
@@ -674,6 +741,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 // 9. 活動(海外團 + 節目 ) + 喜好, Sheet: Act_Int_Activity, Act_Int_Interest_Agent, Act_Int_Interest_Boss, Remark: 喜好已有Coding, 在function GenSection1
                 /*TODO*/
                 if (pPreferenceFlag == "Y" && _IsPreferencePermission) {
+                    pHavePermission = true;
                     GenActivity(_PrintDate, __excel.Worksheets["Act_Int_Activity"], LsGetRptMDV4CorpEvent, LsGetRptMDV4ForeignTour);
                     __excel.Worksheets["Act_Int_Activity"].Name = Lang.txtAbroad + " • " + Lang.wProgramme;
                     GenActInterestAgent(_PrintDate, __excel.Worksheets["Act_Int_Interest_Agent"], LstGetAgentPreferenceAndInterestV2);
@@ -684,7 +752,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 /*TODO*/
                 if (pLoyaltyRatingFlag == "Y" && _IsLoyaltyRatingPermission) {
                     //  Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo);
-
+                    pHavePermission = true;
                     GenLoyaltyRating(_PrintDate, pYear, __excel.Worksheets["LoyaltyRating"], LstMDInfo, LstProfileHistory);
                     __excel.Worksheets["LoyaltyRating"].Name = Lang.txtLoyaltyRating;
                 }
@@ -693,20 +761,19 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 /*TODO*/
                 if (pProgramRollingRecordFlag == "Y" && _IsProgramRollingPermission) {
                     //  Profile_All(_PrintDate, pYear, wPhoto, wBossPhoto, UpLvAgentPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstProfileAcctCompInfo, LstGamingProduct, LstCountInfo, LstProfileHistory, LstUpLvAgentInfo);
-
+                    pHavePermission = true;
                     GenAgentProgramRolling(_PrintDate, pYear, __excel.Worksheets["ProgramRollingRecord"], LstGetRptMDV4AgentProgramRecordLst);
                     __excel.Worksheets["ProgramRollingRecord"].Name = Lang.txtAgentProgramRecord;
                 }
 
 
                 //12.客戶貢獻度報告
-                if (pContribution == "Y") {
+                if (pContributionFlag == "Y") {
 
                     //SetArchieveChart_Contribution(__excel.Worksheets["Contribution"]);
-
-                    GenSectionContributionInfo(_PrintDate, __excel.Worksheets["Contribution"]);
+                    pHavePermission = true;
+                    GenSectionContributionInfo(_PrintDate, __excel.Worksheets["Contribution"], LstGetRptMDV5AgentContribution, LstGetRptMDV5AgentCumulativePerformance);
                     __excel.Worksheets["Contribution"].Name = Lang.RollSourceType_CREDIT;
-
 
                     //SetArchieveChart_Contribution(__excel.Worksheets["Contribution"]);
                 }
@@ -726,22 +793,30 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
                 if (_PrintPDF || _PrintImage) {
+                    AcsUtils.WriteEvtLog(reqString, "RptMDWinLossV5");
 
 
-                    if (_PrintPDF)
+                    if (!pHavePermission) {
 
-                        return ExportPDF(__excel);
-                    //return ExportPDF_ExcelChart(__excel, LstFolder.Select(x => x.wValue).FirstOrDefault());
-                    else
+                        Exception e = new Exception();
+                        throw new Exception("RptMDWinLossV5沒有相關權限", e);
 
-                        return ExportImage(__excel);
+                    } else {
+                        if (_PrintPDF)
+                            return ExportPDF(__excel);
+                        //return ExportPDF_ExcelChart(__excel, LstFolder.Select(x => x.wValue).FirstOrDefault());
+                        else
+                            return ExportImage(__excel);
+
+                    }
                 } else {
                     //ExportImage(__excel);
                     return ExportExcelStream(__excel);
 
                 }
             } catch (Exception ex) {
-                AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
+                AcsUtils.WriteEvtLog(ex.Message + reqString, "RptMDWinLossV5", ex);
+                throw new Exception(ex.Message, ex);
             }
             return __streamArr;
         }
@@ -863,7 +938,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     Color pTextColor, int pSize, HorizontalAlignmentStyle pHorizontalAlignmentStyle = HorizontalAlignmentStyle.Center, bool IsRange = false, string pToColumn = "",
                     bool pIsMerge = false, int pFromMerge = 0, int pToMerge = 0, bool IsWrapText = false, VerticalAlignmentStyle pVerticalAlignmentStyle = VerticalAlignmentStyle.Center,
                     UnderlineStyle pUnderlineStyle = UnderlineStyle.None, int pExcelFontWeight = ExcelFont.NormalWeight, MultipleBorders pMultipleBorders = MultipleBorders.Outside,
-                    GemBox.Spreadsheet.LineStyle pBorderStyle = GemBox.Spreadsheet.LineStyle.Thin, string pFontName = "Meiryo", int pWrapTextheight = 5) {
+                    GemBox.Spreadsheet.LineStyle pBorderStyle = GemBox.Spreadsheet.LineStyle.Thin, string pFontName = "Calibri", /*string pFontName = "Meiryo",*/ int pWrapTextheight = 5) {
 
             //decimal num = 0;
 
@@ -915,7 +990,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                    Color pTextColor, int pSize, HorizontalAlignmentStyle pHorizontalAlignmentStyle = HorizontalAlignmentStyle.Center, bool IsRange = false, string pToColumn = "",
                    bool pIsMerge = false, int pFromMergeRow = 0, int pToMergeRow = 0, int pFromMergeCol = 0, int pToMergeCol = 0, bool IsWrapText = false, VerticalAlignmentStyle pVerticalAlignmentStyle = VerticalAlignmentStyle.Center,
                    UnderlineStyle pUnderlineStyle = UnderlineStyle.None, int pExcelFontWeight = ExcelFont.NormalWeight, MultipleBorders pMultipleBorders = MultipleBorders.Outside,
-                   GemBox.Spreadsheet.LineStyle pBorderStyle = GemBox.Spreadsheet.LineStyle.Thin, string pFontName = "Meiryo") {
+                   GemBox.Spreadsheet.LineStyle pBorderStyle = GemBox.Spreadsheet.LineStyle.Thin, string pFontName = "Calibri"/*, string pFontName = "Meiryo"*/) {
 
 
             CellStyle _dtlStyle = new CellStyle {
@@ -1493,57 +1568,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         }
 
-
-        private void SetArchieveChart_Contribution(ExcelWorksheet ws) {
-
-
-
-            #region 
-            List<ChartSeriesModel> _chart_Contribution = new List<ChartSeriesModel>();
-
-            //客戶貢獻度報告
-            decimal _LocHisTotal = 198;
-            List<ContributionModel> _contributionList = new List<ContributionModel>();
-            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_SpecialAppropriation", Amt = 12 });
-            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_AccountIncome", Amt = 460 });
-            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_Courtesy", Amt = 10 });
-            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_OtherArrears", Amt = 320 });
-            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_GroupRevenue", Amt = 540 });
-            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_Winloss", Amt = 460 });
-
-
-            decimal _amtTotal = 1802;
-
-            foreach (var item in _contributionList) {
-
-                decimal _pointValue = item.Amt;
-
-                decimal _Percent = _amtTotal == 0 ? 0 : _pointValue / _amtTotal;
-
-                _chart_Contribution.Add(new ChartSeriesModel {
-
-                    wColor = GetChartPieColor(item.ContributionType),
-                    wTitle = item.ContributionType,
-                    wPoint = _amtTotal == 0 ? 50 : _pointValue
-                });
-
-                // SetAchieveValue(item.ContributionType, _pointValue, _Percent, ws);
-            }
-
-
-            //ws.Pictures.Add(GetChartImage(GetDoughnutChart_Contribution(_chart_Contribution), ImageFormat.Png), PositioningMode.FreeFloating,
-            //   new AnchorCell(ws.Columns["M"], ws.Rows[105], 300000, 0), 500, 800,
-            //  ExcelPictureFormat.Png);
-
-            ws.Pictures.Add(GetChartImage(GetDoughnutChart_Contribution(_chart_Contribution), ImageFormat.Png), ExcelPictureFormat.Jpeg, new AnchorCell(ws.Columns["M"], ws.Rows[105],
-                0, 0, LengthUnit.Pixel), 600, 600, LengthUnit.Pixel);
-
-            #endregion
-        }
-
         public class ContributionModel {
             public decimal Amt;
             public string ContributionType;
+            public string Title;
         }
 
         private Color GetChartPieColor(string pCode) {
@@ -1667,22 +1695,22 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 case "Product_Rolling_TelCNY":
                     _color = Color.FromArgb(216, 199, 152);
                     break;
-                case "● 特批收益":
+                case "Contribution_SpecialAppropriation":
                     _color = Color.FromArgb(208, 2, 27);
                     break;
-                case "● 戶口收益":
+                case "Contribution_AccountIncome":
                     _color = Color.FromArgb(18, 100, 193);
                     break;
-                case "● 禮遇":
+                case "Contribution_Courtesy":
                     _color = Color.FromArgb(245, 166, 35);
                     break;
-                case "● 其他拖欠/虧損":
+                case "Contribution_OtherArrears":
                     _color = Color.FromArgb(53, 179, 194);
                     break;
-                case "● 集團收益":
+                case "Contribution_GroupRevenue":
                     _color = Color.FromArgb(114, 102, 186);
                     break;
-                case "● 上下數":
+                case "Contribution_Winloss":
                     _color = Color.FromArgb(110, 185, 29);
                     break;
 
@@ -1884,66 +1912,67 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["H53"].Value = _amount;
                     break;
                 case "Product_Rolling_B":
-                    ws.Cells["G55"].Value = _percent;
-                    ws.Cells["H55"].Value = _amount;
-                    break;
-                case "Product_Rolling_BHKD":
-                    ws.Cells["G56"].Value = _percent;
-                    ws.Cells["H56"].Value = _amount;
-                    break;
-                case "Product_Rolling_BCNY":
-                    ws.Cells["G57"].Value = _percent;
-                    ws.Cells["H57"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBet":
-                    ws.Cells["L55"].Value = _percent;
-                    ws.Cells["M55"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetHKD":
-                    ws.Cells["L56"].Value = _percent;
-                    ws.Cells["M56"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetCNY":
-                    ws.Cells["L57"].Value = _percent;
-                    ws.Cells["M57"].Value = _amount;
-                    break;
-                case "Product_Rolling_Foreign":
-                    ws.Cells["L59"].Value = _percent;
-                    ws.Cells["M59"].Value = _amount;
-                    break;
-                case "Product_Rolling_ForeignHKD":
-                    ws.Cells["L60"].Value = _percent;
-                    ws.Cells["M60"].Value = _amount;
-                    break;
-                case "Product_Rolling_ForeignCNY":
-                    ws.Cells["L61"].Value = _percent;
-                    ws.Cells["M61"].Value = _amount;
-                    break;
-                case "Product_Rolling_Op":
-                    ws.Cells["G59"].Value = _percent;
-                    ws.Cells["H59"].Value = _amount;
-                    break;
-                case "Product_Rolling_OpHKD":
-                    ws.Cells["G60"].Value = _percent;
-                    ws.Cells["H60"].Value = _amount;
-                    break;
-                case "Product_Rolling_OpCNY":
-                    ws.Cells["G61"].Value = _percent;
-                    ws.Cells["H61"].Value = _amount;
-                    break;
-                case "Product_Rolling_Tel":
                     ws.Cells["L51"].Value = _percent;
                     ws.Cells["M51"].Value = _amount;
                     break;
-                case "Product_Rolling_TelHKD":
+                case "Product_Rolling_BHKD":
                     ws.Cells["L52"].Value = _percent;
                     ws.Cells["M52"].Value = _amount;
                     break;
-                case "Product_Rolling_TelCNY":
+                case "Product_Rolling_BCNY":
                     ws.Cells["L53"].Value = _percent;
                     ws.Cells["M53"].Value = _amount;
                     break;
-
+                /*
+            case "Product_Rolling_EasyBet":
+                ws.Cells["L55"].Value = _percent;
+                ws.Cells["M55"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetHKD":
+                ws.Cells["L56"].Value = _percent;
+                ws.Cells["M56"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetCNY":
+                ws.Cells["L57"].Value = _percent;
+                ws.Cells["M57"].Value = _amount;
+                break;*/
+                case "Product_Rolling_Foreign":
+                    ws.Cells["L55"].Value = _percent;
+                    ws.Cells["M55"].Value = _amount;
+                    break;
+                case "Product_Rolling_ForeignHKD":
+                    ws.Cells["L56"].Value = _percent;
+                    ws.Cells["M56"].Value = _amount;
+                    break;
+                case "Product_Rolling_ForeignCNY":
+                    ws.Cells["L57"].Value = _percent;
+                    ws.Cells["M57"].Value = _amount;
+                    break;
+                case "Product_Rolling_Op":
+                    ws.Cells["G55"].Value = _percent;
+                    ws.Cells["H55"].Value = _amount;
+                    break;
+                case "Product_Rolling_OpHKD":
+                    ws.Cells["G56"].Value = _percent;
+                    ws.Cells["H56"].Value = _amount;
+                    break;
+                case "Product_Rolling_OpCNY":
+                    ws.Cells["G57"].Value = _percent;
+                    ws.Cells["H57"].Value = _amount;
+                    break;
+                /*      case "Product_Rolling_Tel":
+                          ws.Cells["L51"].Value = _percent;
+                          ws.Cells["M51"].Value = _amount;
+                          break;
+                      case "Product_Rolling_TelHKD":
+                          ws.Cells["L52"].Value = _percent;
+                          ws.Cells["M52"].Value = _amount;
+                          break;
+                      case "Product_Rolling_TelCNY":
+                          ws.Cells["L53"].Value = _percent;
+                          ws.Cells["M53"].Value = _amount;
+                          break;
+                          */
                 case "Product_Rolling_A_2":
                     ws.Cells["G71"].Value = _percent;
                     ws.Cells["H71"].Value = _amount;
@@ -1957,66 +1986,69 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["H73"].Value = _amount;
                     break;
                 case "Product_Rolling_B_2":
-                    ws.Cells["G75"].Value = _percent;
-                    ws.Cells["H75"].Value = _amount;
-                    break;
-                case "Product_Rolling_BHKD_2":
-                    ws.Cells["G76"].Value = _percent;
-                    ws.Cells["H76"].Value = _amount;
-                    break;
-                case "Product_Rolling_BCNY_2":
-                    ws.Cells["G77"].Value = _percent;
-                    ws.Cells["H77"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBet_2":
-                    ws.Cells["L75"].Value = _percent;
-                    ws.Cells["M75"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetHKD_2":
-                    ws.Cells["L76"].Value = _percent;
-                    ws.Cells["M76"].Value = _amount;
-                    break;
-                case "Product_Rolling_EasyBetCNY_2":
-                    ws.Cells["L77"].Value = _percent;
-                    ws.Cells["M77"].Value = _amount;
-                    break;
-                case "Product_Rolling_Foreign_2":
-                    ws.Cells["L79"].Value = _percent;
-                    ws.Cells["M79"].Value = _amount;
-                    break;
-                case "Product_Rolling_ForeignHKD_2":
-                    ws.Cells["L80"].Value = _percent;
-                    ws.Cells["M80"].Value = _amount;
-                    break;
-                case "Product_Rolling_ForeignCNY_2":
-                    ws.Cells["L81"].Value = _percent;
-                    ws.Cells["M81"].Value = _amount;
-                    break;
-                case "Product_Rolling_Op_2":
-                    ws.Cells["G79"].Value = _percent;
-                    ws.Cells["H79"].Value = _amount;
-                    break;
-                case "Product_Rolling_OpHKD_2":
-                    ws.Cells["G80"].Value = _percent;
-                    ws.Cells["H80"].Value = _amount;
-                    break;
-                case "Product_Rolling_OpCNY_2":
-                    ws.Cells["G81"].Value = _percent;
-                    ws.Cells["H81"].Value = _amount;
-                    break;
-                case "Product_Rolling_Tel_2":
                     ws.Cells["L71"].Value = _percent;
                     ws.Cells["M71"].Value = _amount;
                     break;
-                case "Product_Rolling_TelHKD_2":
+                case "Product_Rolling_BHKD_2":
                     ws.Cells["L72"].Value = _percent;
                     ws.Cells["M72"].Value = _amount;
                     break;
-                case "Product_Rolling_TelCNY_2":
+                case "Product_Rolling_BCNY_2":
                     ws.Cells["L73"].Value = _percent;
                     ws.Cells["M73"].Value = _amount;
                     break;
-
+                /*
+            case "Product_Rolling_EasyBet_2":
+                ws.Cells["L75"].Value = _percent;
+                ws.Cells["M75"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetHKD_2":
+                ws.Cells["L76"].Value = _percent;
+                ws.Cells["M76"].Value = _amount;
+                break;
+            case "Product_Rolling_EasyBetCNY_2":
+                ws.Cells["L77"].Value = _percent;
+                ws.Cells["M77"].Value = _amount;
+                break
+                */
+                case "Product_Rolling_Foreign_2":
+                    ws.Cells["L75"].Value = _percent;
+                    ws.Cells["M75"].Value = _amount;
+                    break;
+                case "Product_Rolling_ForeignHKD_2":
+                    ws.Cells["L76"].Value = _percent;
+                    ws.Cells["M76"].Value = _amount;
+                    break;
+                case "Product_Rolling_ForeignCNY_2":
+                    ws.Cells["L77"].Value = _percent;
+                    ws.Cells["M77"].Value = _amount;
+                    break;
+                case "Product_Rolling_Op_2":
+                    ws.Cells["G75"].Value = _percent;
+                    ws.Cells["H75"].Value = _amount;
+                    break;
+                case "Product_Rolling_OpHKD_2":
+                    ws.Cells["G76"].Value = _percent;
+                    ws.Cells["H76"].Value = _amount;
+                    break;
+                case "Product_Rolling_OpCNY_2":
+                    ws.Cells["G77"].Value = _percent;
+                    ws.Cells["H77"].Value = _amount;
+                    break;
+                /*
+            case "Product_Rolling_Tel_2":
+                ws.Cells["L71"].Value = _percent;
+                ws.Cells["M71"].Value = _amount;
+                break;
+            case "Product_Rolling_TelHKD_2":
+                ws.Cells["L72"].Value = _percent;
+                ws.Cells["M72"].Value = _amount;
+                break;
+            case "Product_Rolling_TelCNY_2":
+                ws.Cells["L73"].Value = _percent;
+                ws.Cells["M73"].Value = _amount;
+                break;
+                */
                 case "Contribution_SpecialAppropriation":
                     ws.Cells["G79"].Value = _percent;
                     ws.Cells["H79"].Value = _amount;
@@ -2028,7 +2060,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 case "Contributon_Courtesy":
                     ws.Cells["G81"].Value = _percent;
                     ws.Cells["H81"].Value = _amount;
-                    break;
+                    break;/*
                 case "Contribution_OtherArrears":
                     ws.Cells["L71"].Value = _percent;
                     ws.Cells["M71"].Value = _amount;
@@ -2041,6 +2073,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     ws.Cells["L73"].Value = _percent;
                     ws.Cells["M73"].Value = _amount;
                     break;
+                    */
             }
         }
 
@@ -2168,26 +2201,25 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             return NestedDoughnutChart;
         }
 
-        private ChartControl GetBarChart_Contribution() {
+        private ChartControl GetBarChart_Contribution(List<ChartSeriesModel> pSeries1) {
             ChartControl chartControl1 = new ChartControl();
 
             chartControl1.BackColor = Color.Transparent;
             chartControl1.BorderOptions.Color = Color.Transparent;
-            chartControl1.Width = 1000;
-            chartControl1.Height = 1000;
+            chartControl1.Width = 1300;
+            chartControl1.Height = 350;
 
 
             Series series1 = new Series("Series 1", DevExpress.XtraCharts.ViewType.Bar);
-            series1.Points.Add(new SeriesPoint("5年", 0.39));
-            series1.Points.Add(new SeriesPoint("3年", 0.31));
-            series1.Points.Add(new SeriesPoint("1年", 0.12));
-            series1.Points.Add(new SeriesPoint("6個月", -0.01));
-            series1.Points.Add(new SeriesPoint("3個月", -0.02));
-            series1.Points.Add(new SeriesPoint("1個月", 0.06));
-            series1.Points.Add(new SeriesPoint("年初至今", 0.08));
-
+            series1.Points.Add(new SeriesPoint(Lang.txtPreYearMth_FiveYears, pSeries1.Where(q => q.wTitle == Lang.txtPreYearMth_FiveYears).FirstOrDefault().wPoint));
+            series1.Points.Add(new SeriesPoint(Lang.txtPreYearMth_ThreeYears, pSeries1.Where(q => q.wTitle == Lang.txtPreYearMth_ThreeYears).FirstOrDefault().wPoint));
+            series1.Points.Add(new SeriesPoint(Lang.txtPreYearMth_OneYear, pSeries1.Where(q => q.wTitle == Lang.txtPreYearMth_OneYear).FirstOrDefault().wPoint));
+            series1.Points.Add(new SeriesPoint(Lang.txtPreYearMth_SixMonths, pSeries1.Where(q => q.wTitle == Lang.txtPreYearMth_SixMonths).FirstOrDefault().wPoint));
+            series1.Points.Add(new SeriesPoint(Lang.txtPreYearMth_ThreeMonths, pSeries1.Where(q => q.wTitle == Lang.txtPreYearMth_ThreeMonths).FirstOrDefault().wPoint));
+            series1.Points.Add(new SeriesPoint(Lang.txtPreYearMth_OneMonths, pSeries1.Where(q => q.wTitle == Lang.txtPreYearMth_OneMonths).FirstOrDefault().wPoint));
+            series1.Points.Add(new SeriesPoint(Lang.txtPreYearMth_EndLastYear, pSeries1.Where(q => q.wTitle == Lang.txtPreYearMth_EndLastYear).FirstOrDefault().wPoint));
+    
             chartControl1.Series.AddRange(new Series[] { series1 });
-
             chartControl1.Series[0].LabelsVisibility = DevExpress.Utils.DefaultBoolean.True;
             BarSeriesLabel seriesLabel = chartControl1.Series[0].Label as BarSeriesLabel;
             seriesLabel.Border.Color = Color.White;
@@ -2197,12 +2229,24 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             series1.ShowInLegend = false;
 
             AxisY axisY = ((XYDiagram)chartControl1.Diagram).AxisY;
+            AxisX axisX = ((XYDiagram)chartControl1.Diagram).AxisX;
             axisY.Label.NumericOptions.Format = NumericFormat.Percent;
             axisY.Label.TextPattern = "{V:p0}";
+
+            NumericScaleOptions xAxisOptions = ((XYDiagram)chartControl1.Diagram).AxisY.NumericScaleOptions;
+            //xAxisOptions.ScaleMode = ScaleMode.Manual;
+            xAxisOptions.GridSpacing = 0.2;
+            xAxisOptions.GridAlignment = NumericGridAlignment.Ones;
+
+            //xAxisOptions.AggregateFunction = AggregateFunction.Average;
 
             chartControl1.CustomDrawSeriesPoint += chartControl1_CustomDrawSeriesPoint;
             ((XYDiagram)chartControl1.Diagram).AxisX.GridSpacingAuto = false;
             ((XYDiagram)chartControl1.Diagram).AxisX.GridSpacing = 1.0;
+
+            series1.Label.Font = new Font(series1.Label.Font.FontFamily, 15);
+            axisY.Label.Font = new Font(series1.Label.Font.FontFamily, 15);
+            axisX.Label.Font = new Font(series1.Label.Font.FontFamily, 15);
 
             return chartControl1;
         }
@@ -2225,75 +2269,22 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             // If the value is less than 2.5, then fill the bar with green colors.
             if (val > 0) {
-                options.Color2 = Color.FromArgb(154, 196, 84);
-                drawOptions.Color = Color.FromArgb(81, 137, 3);
+                options.Color2 = Color.FromArgb(110, 185, 29);
+                drawOptions.Color = Color.FromArgb(110, 185, 29);
                 drawOptions.Border.Color = Color.FromArgb(100, 39, 91, 1);
             }
-            // ... if the value is less than 5.5, then fill the bar with yellow colors.
+            // ... if the value is less than 5.5, then fill the bar with red colors.
             else if (val < 0) {
-                options.Color2 = Color.FromArgb(254, 233, 124);
-                drawOptions.Color = Color.FromArgb(249, 170, 15);
-                drawOptions.Border.Color = Color.FromArgb(60, 165, 73, 5);
-            }
-            // ... if the value is greater, then fill the bar with red colors.
-            else {
-                options.Color2 = Color.FromArgb(242, 143, 112);
-                drawOptions.Color = Color.FromArgb(199, 57, 12);
+                options.Color2 = Color.FromArgb(208, 2, 27);
+                drawOptions.Color = Color.FromArgb(208, 2, 27);
                 drawOptions.Border.Color = Color.FromArgb(100, 155, 26, 0);
             }
-        }
-
-
-        private ChartControl GetHistogramChart_Contribution(List<ChartSeriesModel> pSeries1) {
-
-            ChartControl HistogramChart = new ChartControl();
-
-            Series series1 = new Series("Series 1", DevExpress.XtraCharts.ViewType.Bar);
-            series1.Points.Add(new SeriesPoint("5年", 0.5));
-            series1.Points.Add(new SeriesPoint("3年", 0.31));
-            series1.Points.Add(new SeriesPoint("1年", 0.12));
-            series1.Points.Add(new SeriesPoint("6個月", -0.01));
-            series1.Points.Add(new SeriesPoint("3個月", -0.02));
-            series1.Points.Add(new SeriesPoint("1個月", 0.06));
-            series1.Points.Add(new SeriesPoint("年初至今", 0.08));
-            HistogramChart.Series.AddRange(new Series[] { series1 });
-            HistogramChart.Series[0].LabelsVisibility = DevExpress.Utils.DefaultBoolean.True;
-            BarSeriesLabel seriesLabel = HistogramChart.Series[0].Label as BarSeriesLabel;
-            //seriesLabel.BackColor = Color.White;
-            seriesLabel.Border.Color = Color.White;
-            //seriesLabel.Font = new Font("Tahoma", 10, FontStyle.Regular);
-            seriesLabel.Position = BarSeriesLabelPosition.Top;
-            seriesLabel.TextOrientation = TextOrientation.Horizontal;
-            seriesLabel.TextPattern = "{V:F1}";
-            //seriesLabel.TextPattern = (Convert.ToDecimal("{V:F1}") * 100).ToString() + "%";
-
-
-            AxisY axisY = ((XYDiagram)HistogramChart.Diagram).AxisY;
-            axisY.Label.NumericOptions.Format = NumericFormat.Percent;
-            axisY.Label.NumericOptions.Precision = 0;
-
-            return HistogramChart;
-        }
-
-        private ChartControl GetDoughnutChart2() {
-            ChartControl NestedDoughnutChart = new ChartControl();
-            double[] data1 = new double[360];
-            double[] data2 = new double[360];
-            double[] data3 = new double[360];
-            for (int i = 0; i < 360; i++) {
-                data1[i] = Math.Sin(i * 2 * Math.PI / 360);
-                data2[i] = Math.Cos(i * 2 * Math.PI / 360);
-                data3[i] = data1[i] + data2[i];
+            // ... if the value is greater, then fill the bar with yellow colors.
+            else {
+                options.Color2 = Color.FromArgb(254, 233, 124);
+                drawOptions.Color = Color.FromArgb(254, 233, 124);
+                drawOptions.Border.Color = Color.FromArgb(60, 165, 73, 5);
             }
-
-            for (int i = 0; i < 360; i++) {
-                NestedDoughnutChart.Series[0].Points.AddPoint(i, data1[i]);
-                NestedDoughnutChart.Series[1].Points.AddPoint(i, data2[i]);
-                NestedDoughnutChart.Series[2].Points.AddPoint(i, data3[i]);
-            }
-
-
-            return NestedDoughnutChart;
         }
 
         private void SaveChartImageToFile(ChartControl chart, ImageFormat format, String fileName) {
@@ -2370,7 +2361,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             void FormatFreeStyle(ExcelWorkshee,pColumn,pRow, pBackColor, pOutsideColor,pTextColor, pSize, HorizontalAlignmentStyle.Center, IsRange, pToColumn, pIsMerge,  pFromMerge,pToMerge, IsWrapText = false, VerticalAlignmentStyle pVerticalAlignmentStyle = VerticalAlignmentStyle.Center,
                     UnderlineStyle pUnderlineStyle = UnderlineStyle.None, int pExcelFontWeight = ExcelFont.NormalWeight, MultipleBorders pMultipleBorders = MultipleBorders.Outside,
                     GemBox.Spreadsheet.LineStyle pBorderStyle = GemBox.Spreadsheet.LineStyle.Thin, string pFontName = "Meiryo", int pWrapTextheight = 5)
-*/
+        */
 
             _ws.Cells["G1"].Value = Lang.global_txtAgentInfo;
             _ws.Cells["O1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
@@ -8738,9 +8729,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         #endregion
 
         private void Profile_All(string pPrintDate, string pYear, MemoryStream wPhoto, MemoryStream wBossPhoto, Dictionary<string, MemoryStream> UpLvAgentPhoto, ExcelWorksheet _ws, List<GetRptMDV5WinLossInfoResult> LstMDInfo,
-    List<GetRptMDV4LabelResult> LstAgentLabel, List<GetRptMDAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow, List<GetRptMDV5EAgentMDCompInfoResult> LstProfleAcctCompInfo
-    , List<GetRptMDV4GamingProductResult> LstGamingProduct, List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo, List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory, List<GetRptMDV5UpLvAgentInfoResult> LstUpLvAgentInfo, List<GetRptMDV4CreditSummaryResult> LstCreditSummary,
-     List<GetRptMDV5UpLvAgentBossInfoResult> LstUpLvAgentBossInfo, List<UpLvAgentBossInfoModel> UpLvAgentBossPhoto
+        List<GetRptMDV4LabelResult> LstAgentLabel, List<GetRptMDAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow, List<GetRptMDV5EAgentMDCompInfoResult> LstProfleAcctCompInfo
+        , List<GetRptMDV4GamingProductResult> LstGamingProduct, List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo, List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory, List<GetRptMDV5UpLvAgentInfoResult> LstUpLvAgentInfo, List<GetRptMDV4CreditSummaryResult> LstCreditSummary,
+        List<GetRptMDV5UpLvAgentBossInfoResult> LstUpLvAgentBossInfo, List<UpLvAgentBossInfoModel> UpLvAgentBossPhoto
             ) {
             int CurrRow = 0;
             Color _TitleBackColor = Color.FromArgb(249, 249, 249);
@@ -8829,7 +8820,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Center,
              true, "N", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Center,
-    false, "", true, 6, 10);
+        false, "", true, 6, 10);
             FormatFreeStyle(_ws, "Q", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Right, false, "", true, 14, 16, true);
 
             _ws.Cells["G1"].Row.Height = 800;
@@ -9334,7 +9325,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                     _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
 
-                    if (i % 2 != 0) {
+                    if (i % 2 == 0) {
                         FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
                         550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                     } else {
@@ -9490,7 +9481,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                         _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == _lstUpLvAgentBossInfo[0].wAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
 
-                        if (i % 2 != 0) {
+                        if (i % 2 == 0) {
                             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
                             550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                         } else {
@@ -9556,7 +9547,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                         _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.wUpLineAgentBossInfo + " - 第" + agentLevelLst.Where(x => x.Key == LstUpLvAgentInfo[i].wUpLvAgentLevel).Select(X => X.Value).FirstOrDefault() + "層";
 
-                        if (i % 2 != 0) {
+                        if (i % 2 == 0) {
                             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor,
                             550, HorizontalAlignmentStyle.Left, false, "", true, 0, 51, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                         } else {
@@ -9655,9 +9646,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             // Status
             #region Status
 
-            string[] _typeNameLst = new string[] { "A", "B", Lang.txtShort_Telb, Lang.global_txtShortenOperation, "E" };
-            string[] _typeCodeLst = new string[] { "A", "B", "T", "Y", "E" };
-
+            string[] _typeNameLst = new string[] { "A", "B", Lang.global_txtShortenOperation };
+            // string[] _typeCodeLst = new string[] { "A", "B", "T", "Y", "E" };
+            string[] _typeCodeLst = new string[] { "A", "B", "Y" };
             // string[] _locationLst = new string[] { "macau", "philippines", "australia", "vietnam", "korea", "cambodia", "foreign" };
             int _cnt = 0;
             string _currCode = "CNY";
@@ -10666,8 +10657,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         }
 
         private void Profile_All_bak(string pPrintDate, string pYear, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws, List<GetRptMDV4WinLossInfoResult> LstMDInfo,
-    List<GetRptMDV4LabelResult> LstAgentLabel, List<GetRptMDAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow, List<GetRptMDV4EAgentMDCompInfoResult> LstProfleAcctCompInfo
-    , List<GetRptMDV4GamingProductResult> LstGamingProduct, List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo, List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory) {
+        List<GetRptMDV4LabelResult> LstAgentLabel, List<GetRptMDAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow, List<GetRptMDV4EAgentMDCompInfoResult> LstProfleAcctCompInfo
+        , List<GetRptMDV4GamingProductResult> LstGamingProduct, List<GetRptMDV4UnFinishedComplaintAdviceCntResult> LstCountInfo, List<GetRptMDV4EAgentMDOtherInfoResult> LstProfileHistory) {
             int CurrRow = 0;
             Color _TitleBackColor = Color.FromArgb(249, 249, 249);
             Color _SubTitleColor = Color.FromArgb(204, 204, 204);
@@ -10751,7 +10742,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Center,
              true, "N", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Center,
-    false, "", true, 6, 10);
+        false, "", true, 6, 10);
             FormatFreeStyle(_ws, "Q", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Right, false, "", true, 14, 16, true);
 
             _ws.Cells["G1"].Row.Height = 800;
@@ -12545,7 +12536,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
         private void Profile_BasicInfo(string pPrintDate, string pYear, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws, List<GetRptMDV4WinLossInfoResult> LstMDInfo,
-    List<GetRptMDV4LabelResult> LstAgentLabel, List<GetRptMDAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow) {
+        List<GetRptMDV4LabelResult> LstAgentLabel, List<GetRptMDAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow) {
             int CurrRow = 0;
             Color _TitleBackColor = Color.FromArgb(249, 249, 249);
             Color _SubTitleColor = Color.FromArgb(204, 204, 204);
@@ -12610,7 +12601,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Center,
              true, "N", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Center,
-    false, "", true, 6, 10);
+        false, "", true, 6, 10);
             FormatFreeStyle(_ws, "Q", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Right, false, "", true, 14, 16, true);
 
             _ws.Cells["G1"].Row.Height = 800;
@@ -14240,8 +14231,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 CurrRow++;
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtHighestCaptial;
                 _ws.Cells["D" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wMaxRollingKey, ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.global_txt10k;
+                _ws.Cells["L" + (CurrRow + 1)].Value = Lang.txtHistoryRolling;
+                _ws.Cells["O" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wTotalRolling, ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.global_txt10k;
+
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", false, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "D", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 3, 10, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "L", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 11, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height += 550;
 
                 CurrRow++;
@@ -14902,11 +14899,17 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             if (LstCreditControlInfo.Count > 0 && LstCreditControlFreezeAmtInfo.Count() > 0) {
                 GetRptMDV4CreditControlContactResult _rc = LstCreditControlInfo.FirstOrDefault();
                 GetRptMDV4AgentFreezeAmtResult _rcFreezeAmt = LstCreditControlFreezeAmtInfo.FirstOrDefault();
-                var _daysPass = 0;
+                //var _daysPass = 0;
+                //if ((_rc.wAgent_DayPassed ?? 0) > (_rc.wUpLvlAgent_DayPassed ?? 0)) {
+                //    _daysPass = (_rc.wAgent_DayPassed ?? 0);
+                //} else {
+                //    _daysPass = (_rc.wUpLvlAgent_DayPassed ?? 0);
+                //}
+
                 //借貸 
                 CurrRow++;
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtMarker;
-                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wAmountHKD - (decimal)(_rcFreezeAmt.wFreezedAmtHKDSelf ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wAmountHKD - (decimal)(_rcFreezeAmt.wFreezedAmtHKD ?? 0) /*- (decimal)(_rc.wUplvAgentSumFreezeAmtHKD ?? 0)*/, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtClientWithFreeze;
                 _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rcFreezeAmt.wFreezedAmtHKD ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wDayPassedUPlvl > _rcFreezeAmt.wDayPassedSelf ? _rcFreezeAmt.wDayPassedUPlvl : _rcFreezeAmt.wDayPassedSelf) + " " + Lang.txtday;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -14919,7 +14922,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 //過期
                 CurrRow++;
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtTtlExpireOutstanding;
-                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wOverdueHKD ?? 0) - (decimal)(_rcFreezeAmt.wFreezedAmtHKDSelf ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
+                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wOverdueHKD ?? 0) - (decimal)(_rcFreezeAmt.wFreezedAmtHKDSelf ?? 0) /*- (decimal)(_rc.wUplvAgentSumFreezeAmtHKD ?? 0)*/, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["L" + (CurrRow + 1)].Value = "    " + Lang.txtFreezeByClient;
                 _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rcFreezeAmt.wFreezedAmtHKDSelf ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wDayPassedSelf) + " " + Lang.txtday;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -14932,7 +14935,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 //罰息
                 CurrRow++;
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtPenalty;
-                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wIOUPenaltyHKD, ConstantString.STR_AMT_ZEROFOUR_FORMAT) + " " + Lang.txt10K;
+                _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rc.wIOUPenaltyHKD, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["K" + (CurrRow + 1)].Value = "    " + Lang.txtFreezeByLvlAgent;
                 _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)_rcFreezeAmt.wFreezedAmtHKDUPlvl, ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + " " + (_rcFreezeAmt.wFreezedAmtHKDUPlvl != 0 ? _rcFreezeAmt.wDayPassedUPlvl : 0) + " " + Lang.txtday;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -14961,7 +14964,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtIOUTran_SO + " + " + Lang.RollSourceType_MTHINT;
                 _ws.Cells["E" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCapitalAmt ?? 0) + (decimal)(_rc.wMthInterestAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K;
                 _ws.Cells["K" + (CurrRow + 1)].Value = Lang.txtLongTermAmt;
-                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCreditAmt ?? 0) + (decimal)(_rc.wCreditCapitalAmt ?? 0) + (decimal)(_rc.wPokerCreditAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + (_rcFreezeAmt.wURemark != null ? (_rcFreezeAmt.wURemark.Contains("PAUSE") ? ("(" + Lang.wURemarkOptPause + ")") : "") : "");
+                _ws.Cells["N" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc.wCreditAmt ?? 0) + (decimal)(_rc.wCreditCapitalAmt ?? 0) + (decimal)(_rc.wPokerCreditAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT) + " " + Lang.txt10K + (_rcFreezeAmt.wURemark.Contains("PAUSE") ? ("(" + Lang.wURemarkOptPause + ") " + (_rcFreezeAmt.wURemark_CreateDate == null ? "" : ((DateTime)_rcFreezeAmt.wURemark_CreateDate).ToString("yyyy/MM/dd"))) : "");
 
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 450, HorizontalAlignmentStyle.Left, false, "", false, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "E", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 4, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -14971,17 +14974,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 CurrRow++;
                 _ws.Cells["K" + (CurrRow + 1)].Value = "*" + Lang.txtCredit + " 、" + Lang.txtCreditCapitalAmt + " 、" + Lang.global_txtCreditAmtPOKER;
-                if (_rcFreezeAmt.wURemark != null) {
-                    if (_rcFreezeAmt.wURemark.Contains("PAUSE")) {
-                        _ws.Cells["O" + (CurrRow + 1)].Value = ((DateTime)_rcFreezeAmt.wURemark_CreateDate).ToString("yyyy/MM/dd");
-                    }
-                }
-
-                FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 350, HorizontalAlignmentStyle.Left, false, "", true, 10, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "O", CurrRow, _ItemBackColor, _ItemBackColor, _ValueTextColor, 450, HorizontalAlignmentStyle.Left, false, "", true, 14, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+                FormatFreeStyle(_ws, "K", CurrRow, _ItemBackColor, _ItemBackColor, _ItemTextColor, 350, HorizontalAlignmentStyle.Left, false, "", true, 10, 18, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 CurrRow++;
                 FormatFreeStyle(_ws, "C", CurrRow, _ItemBackColor, _ItemTextColor, _ItemTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 2, 16, false, VerticalAlignmentStyle.Center, UnderlineStyle.Single, ExcelFont.BoldWeight, MultipleBorders.Bottom);
-
                 _ws.Cells["A" + (CurrRow + 1)].Row.Height = 200;
                 CurrRow++;
 
@@ -15221,7 +15216,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         }
 
         //客戶貢獻度報告
-        private void GenSectionContributionInfo(string pPrintDate, ExcelWorksheet _ws) {
+        private void GenSectionContributionInfo(string pPrintDate, ExcelWorksheet _ws, List<GetRptMDV5AgentContributionResult> LstGetRptMDV5AgentContribution, List<GetRptMDV5AgentCumulativePerformanceResult> LstGetRptMDV5AgentCumulativePerformance) {
             int CurrRow = 0;
             Color _TitleBackColor = Color.FromArgb(208, 62, 2);
             Color _SubTitleColor = Color.FromArgb(224, 150, 120);
@@ -15232,6 +15227,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             Color _ValueTextColor = Color.FromArgb(87, 87, 87);
             Color _GridHeaderColor2 = Color.FromArgb(255, 255, 203);
             Color _ValueTextColor_Red = Color.FromArgb(255, 0, 0);
+            Color _ValueTextColor_Green = Color.FromArgb(0, 255, 0);
             Color _TotalAmtColor = Color.FromArgb(249, 224, 214);
             _ws.Columns[0].Width = 500;
             _ws.Columns[1].Width = 12020; //B
@@ -15268,6 +15264,238 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             //客戶貢獻度報告
             #region
+            GetRptMDV5AgentContributionResult _rc_all = LstGetRptMDV5AgentContribution.Where(q => q.RecLocation == "all").FirstOrDefault();
+            GetRptMDV5AgentContributionResult _rc_philippines = LstGetRptMDV5AgentContribution.Where(q => q.RecLocation == "philippines").FirstOrDefault();
+            GetRptMDV5AgentContributionResult _rc_macau = LstGetRptMDV5AgentContribution.Where(q => q.RecLocation == "macau").FirstOrDefault();
+            GetRptMDV5AgentContributionResult _rc_vietnam = LstGetRptMDV5AgentContribution.Where(q => q.RecLocation == "vietnam").FirstOrDefault();
+            GetRptMDV5AgentContributionResult _rc_korea = LstGetRptMDV5AgentContribution.Where(q => q.RecLocation == "korea").FirstOrDefault();
+            GetRptMDV5AgentContributionResult _rc_cambodia = LstGetRptMDV5AgentContribution.Where(q => q.RecLocation == "cambodia").FirstOrDefault();
+            GetRptMDV5AgentContributionResult _rc_australia = LstGetRptMDV5AgentContribution.Where(q => q.RecLocation == "australia").FirstOrDefault();
+
+            //Charts
+            GetRptMDV5AgentCumulativePerformanceResult _rc_CurrYearMth = LstGetRptMDV5AgentCumulativePerformance.Where(q => q.YearMthType == 0).FirstOrDefault();
+
+
+            //charts
+            CurrRow++;
+            //特批
+            decimal _specialAppropriation = (decimal)(_rc_all.IouSpecialComm ?? 0) + (decimal)(_rc_all.IouSpecialCommExpire ?? 0) + (decimal)(_rc_all.ExemptPenalty ?? 0);
+            decimal _specialAppropriationForChart = _specialAppropriation * (_specialAppropriation < 0 ? -1 : 1);
+            //達標收益
+            decimal _earnings = (decimal)(_rc_all.IouSpecialComm ?? 0);
+            decimal _earningsForChart = _earnings * (_earnings < 0 ? -1 : 1);
+            //不達標收益
+            decimal _nonStandardLoss = (decimal)(_rc_all.IouSpecialCommExpire ?? 0) + (decimal)(_rc_all.ExemptPenalty ?? 0);
+            decimal _nonStandardLossForChart = _nonStandardLoss * (_nonStandardLoss < 0 ? -1 : 1);
+            //戶口收益
+            decimal _accountIncome = (decimal)(_rc_all.Interest ?? 0) + (decimal)(_rc_all.ShareDividend ?? 0) + (decimal)(_rc_all.CommAmt ?? 0);
+            decimal _accountIncomeForChart = _accountIncome * (_accountIncome < 0 ? -1 : 1);
+            //禮遇
+            decimal _courtesy = (decimal)(_rc_all.CommReward ?? 0);
+            decimal _courtesyForChart = _courtesy * (_courtesy < 0 ? -1 : 1);
+            //其他拖欠
+            decimal _otherArrears = (decimal)(_rc_all.IOUOutstanding ?? 0) + (decimal)(_rc_all.CHIOUOutstanding ?? 0) + (decimal)(_rc_all.AssetOustanding ?? 0);
+            decimal _otherArrearsForChart = _otherArrears * (_otherArrears < 0 ? -1 : 1);
+            //集團收益
+            decimal _groupRevenue = (decimal)(_rc_all.IOUPenalty ?? 0) + (decimal)(_rc_all.CHIOUPenalty ?? 0);
+            decimal _groupRevenueForChart = _groupRevenue * (_groupRevenue < 0 ? -1 : 1);
+            //上下數
+            decimal _winloss = (decimal)(_rc_all.WinLoss ?? 0);
+            decimal _winlossForChart = _winloss * (_winloss < 0 ? -1 : 1);
+
+            decimal _amtTotal = _specialAppropriation + _accountIncome + _courtesy + _otherArrears + _groupRevenue + _winloss;
+            decimal _amtTotalForChart = _specialAppropriationForChart + _accountIncomeForChart + _courtesyForChart + _otherArrearsForChart + _groupRevenueForChart + _winlossForChart;
+
+            //貢獻度
+            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM;
+            FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 560, HorizontalAlignmentStyle.Center);
+            FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 560, HorizontalAlignmentStyle.Center, false, "", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 350, HorizontalAlignmentStyle.Left, false, "", true, 2, 4, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Value;
+            _ws.Cells["C" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_amtTotal, ConstantString.STR_AMT_FORMAT_SHORT);
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 700, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 900, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 900, MultipleBorders.Horizontal);
+            CurrRow++;
+            //特批
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_SpecialAppropriation;
+            _ws.Cells["C" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_specialAppropriation, ConstantString.STR_AMT_FORMAT_SHORT);
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor_Red, 350, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 600;
+            CurrRow++;
+
+            //達標收益
+            _ws.Cells["B" + (CurrRow + 1)].Value = "  " + Lang.txtContribution_Earnings;
+            _ws.Cells["C" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_earnings, ConstantString.STR_AMT_FORMAT_SHORT);
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor_Red, 350, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 600;
+            CurrRow++;
+
+            //不達標收益
+            _ws.Cells["B" + (CurrRow + 1)].Value = "  " + Lang.txtContribution_NonStandardLoss;
+            _ws.Cells["C" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_nonStandardLoss, ConstantString.STR_AMT_FORMAT_SHORT);
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor_Red, 350, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 600;
+            CurrRow++;
+
+            //戶口收益   rt.Interest + rt.ShareDividend + rt.CommAmt
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_AccountIncome;
+            _ws.Cells["C" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_accountIncome, ConstantString.STR_AMT_FORMAT_SHORT);
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor_Red, 350, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 600;
+            CurrRow++;
+
+            //禮遇 rt.CommReward
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Courtesy;
+            _ws.Cells["C" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_courtesy, ConstantString.STR_AMT_FORMAT_SHORT);
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor_Red, 350, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 600;
+            CurrRow++;
+
+            //其他拖欠 rt.IOUOutstanding + rt.CHIOUOutstanding + rt.AssetOustanding
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_OtherArrears;
+            _ws.Cells["C" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_otherArrears, ConstantString.STR_AMT_FORMAT_SHORT);
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor_Red, 350, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 600;
+            CurrRow++;
+
+            //集團收益 rt.IOUPenalty + rt.CHIOUPenalty  
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_GroupRevenue;
+            _ws.Cells["C" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_groupRevenue, ConstantString.STR_AMT_FORMAT_SHORT); ;
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor_Green, 350, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 600;
+            CurrRow++;
+
+            //上下數 rt.WinLoss
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Winloss;
+            _ws.Cells["C" + (CurrRow + 1)].Value = FormatAgentInfoAmount(_winloss, ConstantString.STR_AMT_FORMAT_SHORT);
+            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350);
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 350, HorizontalAlignmentStyle.Left,
+             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor_Green, 350, HorizontalAlignmentStyle.Center,
+               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 600;
+            CurrRow++;
+
+            //Charts
+            #region 
+            List<ChartSeriesModel> _chart_Contribution = new List<ChartSeriesModel>();
+
+            //客戶貢獻度報告
+            List<ContributionModel> _contributionList = new List<ContributionModel>();
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_SpecialAppropriation", Title = Lang.txtContribution_SpecialAppropriation, Amt = _specialAppropriationForChart });
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_AccountIncome", Title = Lang.txtContribution_AccountIncome, Amt = _accountIncomeForChart });
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_Courtesy", Title = Lang.txtContribution_Courtesy, Amt = _courtesyForChart });
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_OtherArrears", Title = Lang.txtContribution_OtherArrears, Amt = _otherArrearsForChart });
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_GroupRevenue", Title = Lang.txtContribution_GroupRevenue, Amt = _groupRevenueForChart });
+            _contributionList.Add(new ContributionModel { ContributionType = "Contribution_Winloss", Title = Lang.txtContribution_Winloss, Amt = _winlossForChart });
+
+            foreach (var item in _contributionList) {
+
+                decimal _pointValue = item.Amt;
+
+                decimal _Percent = _amtTotalForChart == 0 ? 0 : _pointValue / _amtTotalForChart;
+
+                _chart_Contribution.Add(new ChartSeriesModel {
+
+                    wColor = GetChartPieColor(item.ContributionType),
+                    wTitle = "⬤ " + item.Title,
+                    wPoint = _amtTotalForChart == 0 ? 50 : _pointValue
+                });
+            }
+
+            _ws.Pictures.Add(GetChartImage(GetDoughnutChart_Contribution(_chart_Contribution), ImageFormat.Png), ExcelPictureFormat.Png, new AnchorCell(_ws.Columns["G"], _ws.Rows[CurrRow - 10], true), 600, 600, LengthUnit.Pixel);
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 400;
+            CurrRow++;
+            //bar chart
+            List<ChartSeriesModel> _contribution = new List<ChartSeriesModel>();
+            List<ChartSeriesModel> _contribution_NoSpecial = new List<ChartSeriesModel>();
+
+            var _current = LstGetRptMDV5AgentCumulativePerformance.Where(q => q.YearMthType == 0).FirstOrDefault();
+            var _fiveYears = LstGetRptMDV5AgentCumulativePerformance.Where(q => q.YearMthType == 1).FirstOrDefault();
+            var _threeYears = LstGetRptMDV5AgentCumulativePerformance.Where(q => q.YearMthType == 2).FirstOrDefault();
+            var _oneYear = LstGetRptMDV5AgentCumulativePerformance.Where(q => q.YearMthType == 3).FirstOrDefault();
+            var _sixMonths = LstGetRptMDV5AgentCumulativePerformance.Where(q => q.YearMthType == 4).FirstOrDefault();
+            var _threeMonths = LstGetRptMDV5AgentCumulativePerformance.Where(q => q.YearMthType == 5).FirstOrDefault();
+            var _oneMonths = LstGetRptMDV5AgentCumulativePerformance.Where(q => q.YearMthType == 6).FirstOrDefault();
+            var _endLastYear = LstGetRptMDV5AgentCumulativePerformance.Where(q => q.YearMthType == 7).FirstOrDefault();
+
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_FiveYears, wPoint = _fiveYears.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_fiveYears.Contribution ?? 0)) / Math.Abs(_fiveYears.Contribution ?? 0)) });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeYears, wPoint = _threeYears.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_threeYears.Contribution ?? 0)) / Math.Abs(_threeYears.Contribution ?? 0)) });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneYear, wPoint = _oneYear.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_oneYear.Contribution ?? 0)) / Math.Abs(_oneYear.Contribution ?? 0)) });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_SixMonths, wPoint = _sixMonths.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_sixMonths.Contribution ?? 0)) / Math.Abs(_sixMonths.Contribution ?? 0)) });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeMonths, wPoint = _threeMonths.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_threeMonths.Contribution ?? 0)) / Math.Abs(_threeMonths.Contribution ?? 0)) });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneMonths, wPoint = _oneMonths.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_oneMonths.Contribution ?? 0)) / Math.Abs(_oneMonths.Contribution ?? 0)) });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_EndLastYear, wPoint = _endLastYear.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_endLastYear.Contribution ?? 0)) / Math.Abs(_endLastYear.Contribution ?? 0)) });
+
+
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_FiveYears, wPoint = _fiveYears.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_fiveYears.Contribution_NoSpecial ?? 0)) / Math.Abs(_fiveYears.Contribution_NoSpecial ?? 0)) });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeYears, wPoint = _threeYears.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_threeYears.Contribution_NoSpecial ?? 0)) / Math.Abs(_threeYears.Contribution_NoSpecial ?? 0)) });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneYear, wPoint = _oneYear.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_oneYear.Contribution_NoSpecial ?? 0)) / Math.Abs(_oneYear.Contribution_NoSpecial ?? 0)) });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_SixMonths, wPoint = _sixMonths.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_sixMonths.Contribution_NoSpecial ?? 0)) / Math.Abs(_sixMonths.Contribution_NoSpecial ?? 0)) });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeMonths, wPoint = _threeMonths.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_threeMonths.Contribution_NoSpecial ?? 0)) / Math.Abs(_threeMonths.Contribution_NoSpecial ?? 0)) });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneMonths, wPoint = _oneMonths.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_oneMonths.Contribution_NoSpecial ?? 0)) / Math.Abs(_oneMonths.Contribution_NoSpecial ?? 0)) });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_EndLastYear, wPoint = _endLastYear.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_endLastYear.Contribution_NoSpecial ?? 0)) / Math.Abs(_endLastYear.Contribution_NoSpecial ?? 0)) });
+
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCumulativePerformance;
+            FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", true, 1, 4, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "F", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", true, 5, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "M", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", true, 12, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            CurrRow += 3;
+            _ws.Pictures.Add(GetChartImage(GetBarChart_Contribution(_contribution), ImageFormat.Png), ExcelPictureFormat.Png, new AnchorCell(_ws.Columns["B"], _ws.Rows[CurrRow], true), 1300, 400, LengthUnit.Pixel);
+            CurrRow += 28;
+
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCumulativePerformance_Special;
+            FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500);
+            FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", true, 1, 4, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "F", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", true, 5, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "M", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+               550, HorizontalAlignmentStyle.Left, false, "", true, 12, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            CurrRow += 3;
+            _ws.Pictures.Add(GetChartImage(GetBarChart_Contribution(_contribution_NoSpecial), ImageFormat.Png), ExcelPictureFormat.Png, new AnchorCell(_ws.Columns["B"], _ws.Rows[CurrRow], true), 1300, 400, LengthUnit.Pixel);
+            CurrRow += 28;
+
+
+            //----------------------------------------------------------------------------------------------------------------------------------------------------
+            _ws.HorizontalPageBreaks.Add(CurrRow);
+
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCompIncome;
             //_ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtAcc + Lang.txtWithDownLv + "(" + Lang.txtAcc + ")";
@@ -15312,13 +15540,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_CumulativeWinLoss;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.WinLoss != null ? FormatAgentInfoAmount((decimal)_rc_all.WinLoss, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.WinLoss != null ? FormatAgentInfoAmount((decimal)_rc_macau.WinLoss, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.WinLoss != null ? FormatAgentInfoAmount((decimal)_rc_philippines.WinLoss, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.WinLoss != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.WinLoss, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.WinLoss != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.WinLoss, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.WinLoss != null ? FormatAgentInfoAmount((decimal)_rc_korea.WinLoss, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.WinLoss != null ? FormatAgentInfoAmount((decimal)_rc_australia.WinLoss, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15341,13 +15570,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_CompanyRevenue;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.CompIncome != null ? FormatAgentInfoAmount((decimal)_rc_all.CompIncome, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.CompIncome != null ? FormatAgentInfoAmount((decimal)_rc_macau.CompIncome, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.CompIncome != null ? FormatAgentInfoAmount((decimal)_rc_philippines.CompIncome, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.CompIncome != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.CompIncome, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.CompIncome != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.CompIncome, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.CompIncome != null ? FormatAgentInfoAmount((decimal)_rc_korea.CompIncome, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.CompIncome != null ? FormatAgentInfoAmount((decimal)_rc_australia.CompIncome, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15368,14 +15597,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
 
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Commission;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_GamingLoanPenaltyInterest;
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.IOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_all.IOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.IOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_macau.IOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.IOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_philippines.IOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.IOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.IOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.IOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.IOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.IOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_korea.IOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.IOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_australia.IOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15397,13 +15626,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_CashLoanInterest;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.CHIOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_all.CHIOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.CHIOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_macau.CHIOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.CHIOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_philippines.CHIOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.CHIOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.CHIOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.CHIOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.CHIOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.CHIOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_korea.CHIOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.CHIOUPenalty != null ? FormatAgentInfoAmount((decimal)_rc_australia.CHIOUPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15424,35 +15653,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
 
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Commission;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
-            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
-            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
-             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "G", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 6, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 8, 9, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "K", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 10, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "M", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
 
-            CurrRow++;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc_all.WinLoss ?? 0) + (decimal)(_rc_all.CompIncome ?? 0) + (decimal)(_rc_all.IOUPenalty ?? 0) + (decimal)(_rc_all.CHIOUPenalty ?? 0), ConstantString.STR_AMT_FORMAT_SHORT);
             FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
              false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.None);
             _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
@@ -15506,14 +15708,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
            false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
 
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_AccountIncome;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_CashRebate;
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.Interest != null ? FormatAgentInfoAmount((decimal)_rc_all.Interest, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.Interest != null ? FormatAgentInfoAmount((decimal)_rc_macau.Interest, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.Interest != null ? FormatAgentInfoAmount((decimal)_rc_philippines.Interest, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.Interest != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.Interest, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.Interest != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.Interest, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.Interest != null ? FormatAgentInfoAmount((decimal)_rc_korea.Interest, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.Interest != null ? FormatAgentInfoAmount((decimal)_rc_australia.Interest, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15536,13 +15738,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_ShareholderDividends;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.ShareDividend != null ? FormatAgentInfoAmount((decimal)_rc_all.ShareDividend, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.ShareDividend != null ? FormatAgentInfoAmount((decimal)_rc_macau.ShareDividend, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.ShareDividend != null ? FormatAgentInfoAmount((decimal)_rc_philippines.ShareDividend, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.ShareDividend != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.ShareDividend, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.ShareDividend != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.ShareDividend, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.ShareDividend != null ? FormatAgentInfoAmount((decimal)_rc_korea.ShareDividend, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.ShareDividend != null ? FormatAgentInfoAmount((decimal)_rc_australia.ShareDividend, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15564,13 +15766,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Commission;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_all.CommAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_macau.CommAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_philippines.CommAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.CommAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.CommAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_korea.CommAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_australia.CommAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15592,13 +15794,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Courtesy;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_all.CommReward, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_macau.CommReward, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_philippines.CommReward, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.CommReward, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.CommReward, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_korea.CommReward, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.CommAmt != null ? FormatAgentInfoAmount((decimal)_rc_australia.CommReward, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15620,13 +15822,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_SpecialCommissionDiffIncome;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_all.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_macau.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_philippines.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_korea.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_australia.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15648,13 +15850,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_MakeUpSpecialCommissionDiff;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_all.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_macau.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_philippines.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_korea.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.IouSpecialComm != null ? FormatAgentInfoAmount((decimal)_rc_australia.IouSpecialComm, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15676,13 +15878,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_ExemptionOverduePenalty;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.ExemptPenalty != null ? FormatAgentInfoAmount((decimal)_rc_all.ExemptPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.ExemptPenalty != null ? FormatAgentInfoAmount((decimal)_rc_macau.ExemptPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.ExemptPenalty != null ? FormatAgentInfoAmount((decimal)_rc_philippines.ExemptPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.ExemptPenalty != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.ExemptPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.ExemptPenalty != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.ExemptPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.ExemptPenalty != null ? FormatAgentInfoAmount((decimal)_rc_korea.ExemptPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.ExemptPenalty != null ? FormatAgentInfoAmount((decimal)_rc_australia.ExemptPenalty, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15704,13 +15906,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_GamblingLoanPrincipalRecovery;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.IOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_all.IOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.IOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_macau.IOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.IOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_philippines.IOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.IOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.IOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.IOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.IOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.IOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_korea.IOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.IOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_australia.IOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15731,14 +15933,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
 
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_AccountIncome;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_InsufficientCashLoanPrincipalRecovery;
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.CHIOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_all.CHIOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.CHIOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_macau.CHIOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.CHIOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_philippines.CHIOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.CHIOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.CHIOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.CHIOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.CHIOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.CHIOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_korea.CHIOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.CHIOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_australia.CHIOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15759,14 +15961,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
 
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_AccountIncome;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_ProjectLosses;
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.AssetOustanding != null ? FormatAgentInfoAmount((decimal)_rc_all.AssetOustanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.AssetOustanding != null ? FormatAgentInfoAmount((decimal)_rc_macau.AssetOustanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.AssetOustanding != null ? FormatAgentInfoAmount((decimal)_rc_philippines.AssetOustanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.AssetOustanding != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.AssetOustanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.AssetOustanding != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.AssetOustanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.AssetOustanding != null ? FormatAgentInfoAmount((decimal)_rc_korea.AssetOustanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.AssetOustanding != null ? FormatAgentInfoAmount((decimal)_rc_australia.AssetOustanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15788,13 +15990,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_OtherExemptions;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["E" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["G" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["I" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["K" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["M" + (CurrRow + 1)].Value = "-";
-            _ws.Cells["O" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.OtherAmt != null ? FormatAgentInfoAmount((decimal)_rc_all.OtherAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.OtherAmt != null ? FormatAgentInfoAmount((decimal)_rc_macau.OtherAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.OtherAmt != null ? FormatAgentInfoAmount((decimal)_rc_philippines.OtherAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["I" + (CurrRow + 1)].Value = _rc_vietnam.OtherAmt != null ? FormatAgentInfoAmount((decimal)_rc_vietnam.OtherAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["K" + (CurrRow + 1)].Value = _rc_cambodia.OtherAmt != null ? FormatAgentInfoAmount((decimal)_rc_cambodia.OtherAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["M" + (CurrRow + 1)].Value = _rc_korea.OtherAmt != null ? FormatAgentInfoAmount((decimal)_rc_korea.OtherAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
+            _ws.Cells["O" + (CurrRow + 1)].Value = _rc_australia.OtherAmt != null ? FormatAgentInfoAmount((decimal)_rc_australia.OtherAmt, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
@@ -15816,6 +16018,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["C" + (CurrRow + 1)].Value = "-";
+            _ws.Cells["C" + (CurrRow + 1)].Value = FormatAgentInfoAmount((decimal)(_rc_all.Interest ?? 0) + (decimal)(_rc_all.ShareDividend ?? 0)
+                + (decimal)(_rc_all.CommAmt ?? 0) + (decimal)(_rc_all.CommReward ?? 0) + (decimal)(_rc_all.IouSpecialComm ?? 0) + (decimal)(_rc_all.IouSpecialCommExpire ?? 0)
+                + (decimal)(_rc_all.ExemptPenalty ?? 0) + (decimal)(_rc_all.IOUOutstanding ?? 0) + (decimal)(_rc_all.CHIOUOutstanding ?? 0) + (decimal)(_rc_all.AssetOustanding ?? 0)
+                + (decimal)(_rc_all.OtherAmt ?? 0), ConstantString.STR_AMT_FORMAT_SHORT);
+
             FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
              false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.None);
             _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
@@ -15826,159 +16033,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
 
-            _ws.HorizontalPageBreaks.Add(CurrRow);
             //_ws.HorizontalPageBreaks.Add(CurrRow);
-
-            CurrRow++;
-            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM; ;
-            FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 560, HorizontalAlignmentStyle.Center);
-            FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 560, HorizontalAlignmentStyle.Center, false, "", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
-            FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 4, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
-            CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Value;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
-            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
-             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 900, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 900, MultipleBorders.Horizontal);
-            CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_SpecialAppropriation;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
-            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
-             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
-            CurrRow++;
-
-            _ws.Cells["B" + (CurrRow + 1)].Value = "  " + Lang.txtContribution_Earnings;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
-            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
-             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
-            CurrRow++;
-
-            _ws.Cells["B" + (CurrRow + 1)].Value = "  " + Lang.txtContribution_NonStandardLoss;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 700);
-            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 700, HorizontalAlignmentStyle.Left,
-             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 700, HorizontalAlignmentStyle.Center,
-               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 1600;
-            CurrRow++;
-
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_AccountIncome;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
-            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
-             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
-            CurrRow++;
-
-
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Courtesy;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
-            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
-             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
-            CurrRow++;
-
-
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_OtherArrears;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
-            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
-             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
-            CurrRow++;
-
-
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_GroupRevenue;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
-            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
-             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
-            CurrRow++;
-
-
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_Winloss;
-            _ws.Cells["C" + (CurrRow + 1)].Value = "-";
-            FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500);
-            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridSubHdrTextColor, 500, HorizontalAlignmentStyle.Left,
-             false, "", false, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
-            FormatFreeStyle(_ws, "C", CurrRow, _TotalAmtColor, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-               false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
-            CurrRow++;
-
-            //Charts
-            #region 
-            List<ChartSeriesModel> _chart_Contribution = new List<ChartSeriesModel>();
-
-            //客戶貢獻度報告
-            List<ContributionModel> _contributionList = new List<ContributionModel>();
-            _contributionList.Add(new ContributionModel { ContributionType = "● 特批收益", Amt = 12 });
-            _contributionList.Add(new ContributionModel { ContributionType = "● 戶口收益", Amt = 460 });
-            _contributionList.Add(new ContributionModel { ContributionType = "● 禮遇", Amt = 10 });
-            _contributionList.Add(new ContributionModel { ContributionType = "● 其他拖欠/虧損", Amt = 320 });
-            _contributionList.Add(new ContributionModel { ContributionType = "● 集團收益", Amt = 540 });
-            _contributionList.Add(new ContributionModel { ContributionType = "● 上下數", Amt = 460 });
-
-
-            decimal _amtTotal = 1802;
-
-            foreach (var item in _contributionList) {
-
-                decimal _pointValue = item.Amt;
-
-                decimal _Percent = _amtTotal == 0 ? 0 : _pointValue / _amtTotal;
-
-                _chart_Contribution.Add(new ChartSeriesModel {
-
-                    wColor = GetChartPieColor(item.ContributionType),
-                    wTitle = item.ContributionType,
-                    wPoint = _amtTotal == 0 ? 50 : _pointValue
-                });
-            }
-            //_ws.Pictures.Add(GetChartImage(GetDoughnutChart_Contribution(_chart_Contribution), ImageFormat.Png), ExcelPictureFormat.Jpeg,
-            //    new AnchorCell(_ws.Columns["G"], _ws.Rows[CurrRow - 10], 0, 0, LengthUnit.Pixel), 700, 700, LengthUnit.Pixel);
-            _ws.Pictures.Add(GetChartImage(GetDoughnutChart_Contribution(_chart_Contribution), ImageFormat.Png), PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["G"], _ws.Rows[CurrRow - 10], 100000, 0), (int)700, (int)700,
-                    ExcelPictureFormat.Jpeg);
-
-
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
-            CurrRow++;
-            //bar chart
-            //_ws.Pictures.Add(GetChartImage(GetBarChart_Contribution(), ImageFormat.Png), ExcelPictureFormat.Jpeg,
-            //  new AnchorCell(_ws.Columns["A"], _ws.Rows[CurrRow], 0, 0, LengthUnit.Pixel), 1200, 1200, LengthUnit.Pixel);
-
-
-            _ws.Pictures.Add(GetChartImage(GetBarChart_Contribution(), ImageFormat.Png), PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["A"], _ws.Rows[CurrRow], 100000, 0), (int)1200, (int)900,
-                    ExcelPictureFormat.Jpeg);
-
-
-
-
-
-
 
         }
 

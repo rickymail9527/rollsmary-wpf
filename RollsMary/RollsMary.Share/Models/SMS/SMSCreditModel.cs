@@ -1,5 +1,5 @@
-﻿using System;
-using RollsMary.Share.Global;
+﻿using RollsMary.Share.Global;
+using System;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -50,7 +50,7 @@ namespace RollsMary.Share.Models.SMS {
             get {
                 string _rtn = "";
                 if ((decimal)(wPrevCreditAmt ?? 0) != (decimal)(wCreditAmt ?? 0))
-                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCreditAmt ?? 0), (decimal)(wCreditAmt ?? 0), "wCreditAmt", "", "", wWrittenLang) + " " + wCurrCode;
+                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCreditAmt ?? 0), (decimal)(wCreditAmt ?? 0), "wCreditAmt", "", "", wWrittenLang);
                 return _rtn;
             }
             set { __wCreditAmtStr = value; }
@@ -64,7 +64,7 @@ namespace RollsMary.Share.Models.SMS {
             get {
                 string _rtn = "";
                 if ((decimal)(wPrevCreditAmtYellow ?? 0) != (decimal)(wCreditAmtYellow ?? 0))
-                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCreditAmtYellow ?? 0), (decimal)(wCreditAmtYellow ?? 0), "wCreditAmtYellow", wPrevCreditYellow_Type, wCreditYellow_Type, wWrittenLang) + " " + wCurrCode;
+                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCreditAmtYellow ?? 0), (decimal)(wCreditAmtYellow ?? 0), "wCreditAmtYellow", wPrevCreditYellow_Type, wCreditYellow_Type, wWrittenLang);
                 return _rtn;
             }
             set { __wCreditAmtYellowStr = value; }
@@ -78,7 +78,7 @@ namespace RollsMary.Share.Models.SMS {
             get {
                 string _rtn = "";
                 if ((decimal)(wPrevCreditAmtForeign ?? 0) != (decimal)(wCreditAmtForeign ?? 0))
-                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCreditAmtForeign ?? 0), (decimal)(wCreditAmtForeign ?? 0), "wCreditAmtForeign", wPrevCreditForeign_Type, wCreditForeign_Type, wWrittenLang) + " " + wCurrCode;
+                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCreditAmtForeign ?? 0), (decimal)(wCreditAmtForeign ?? 0), "wCreditAmtForeign", wPrevCreditForeign_Type, wCreditForeign_Type, wWrittenLang);
                 return _rtn;
             }
             set { __wCreditAmtForeignStr = value; }
@@ -92,7 +92,7 @@ namespace RollsMary.Share.Models.SMS {
             get {
                 string _rtn = "";
                 if ((decimal)(wPrevCashLoanAmt ?? 0) != (decimal)(wCashLoanAmt ?? 0))
-                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCashLoanAmt ?? 0), (decimal)(wCashLoanAmt ?? 0), "wCashLoanAmt", "", "", wWrittenLang) + " " + wCurrCode;
+                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCashLoanAmt ?? 0), (decimal)(wCashLoanAmt ?? 0), "wCashLoanAmt", "", "", wWrittenLang);
                 return _rtn;
             }
             set { __wCashLoanAmtStr = value; }
@@ -106,7 +106,7 @@ namespace RollsMary.Share.Models.SMS {
             get {
                 string _rtn = "";
                 if ((decimal)(wPrevCreditCapitalAmt ?? 0) != (decimal)(wCreditCapitalAmt ?? 0))
-                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCreditCapitalAmt ?? 0), (decimal)(wCreditCapitalAmt ?? 0), "wCreditCapitalAmt", "", "", wWrittenLang) + " " + wCurrCode;
+                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCreditCapitalAmt ?? 0), (decimal)(wCreditCapitalAmt ?? 0), "wCreditCapitalAmt", "", "", wWrittenLang);
                 return _rtn;
             }
             set { __wCreditCapitalAmtStr = value; }
@@ -120,7 +120,7 @@ namespace RollsMary.Share.Models.SMS {
             get {
                 string _rtn = "";
                 if ((decimal)(wPrevCapitalAmt ?? 0) != (decimal)(wCapitalAmt ?? 0))
-                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCapitalAmt ?? 0), (decimal)(wCapitalAmt ?? 0), "wCapitalAmt", "", "", wWrittenLang) + " " + wCurrCode;
+                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevCapitalAmt ?? 0), (decimal)(wCapitalAmt ?? 0), "wCapitalAmt", "", "", wWrittenLang);
                 return _rtn;
             }
             set { __wCapitalAmtStr = value; }
@@ -134,7 +134,7 @@ namespace RollsMary.Share.Models.SMS {
             get {
                 string _rtn = "";
                 if ((decimal)(wPrevMthInterestAmt ?? 0) != (decimal)(wMthInterestAmt ?? 0))
-                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevMthInterestAmt ?? 0), (decimal)(wMthInterestAmt ?? 0), "wMthInterestAmt", "", "", wWrittenLang) + " " + wCurrCode;
+                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevMthInterestAmt ?? 0), (decimal)(wMthInterestAmt ?? 0), "wMthInterestAmt", "", "", wWrittenLang);
                 return _rtn;
             }
             set { __wMthInterestAmtStr = value; }
@@ -148,7 +148,7 @@ namespace RollsMary.Share.Models.SMS {
             get {
                 string _rtn = "";
                 if ((decimal)(wPrevMasterCasinoCreditAmt ?? 0) != (decimal)(wMasterCasinoCreditAmt ?? 0))
-                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevMasterCasinoCreditAmt ?? 0), (decimal)(wMasterCasinoCreditAmt ?? 0), "wMasterCasinoCreditAmt", "", "", wWrittenLang) + " " + wCurrCode;
+                    _rtn = Func.ConvertSMSDataAmt((decimal)(wPrevMasterCasinoCreditAmt ?? 0), (decimal)(wMasterCasinoCreditAmt ?? 0), "wMasterCasinoCreditAmt", "", "", wWrittenLang);
                 return _rtn;
             }
             set { __wMasterCasinoCreditAmtStr = value; }
@@ -196,7 +196,11 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wCurrCodeCName { get; set; }
 
-        public string wCurrCode { get; set; }
+        public string wCurrCodeDisplay { get; private set; }
+
+        public string _wCurrCode { get; set; }
+        public string wCurrCode { get { return _wCurrCode; } set { _wCurrCode = value; wCurrCodeDisplay = _wCurrCode?.ToSMSLvl3Tag(); } }
+
         public string wWrittenLang { get; set; }
         public string wAgentLine { get; set; }
         public string wAuthByUsrId { get; set; }
