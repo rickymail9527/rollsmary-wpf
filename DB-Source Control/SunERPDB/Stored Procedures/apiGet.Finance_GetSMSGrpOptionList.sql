@@ -28,6 +28,15 @@ BEGIN
 		wDesc		NVARCHAR(50)
 	);
 
+	;With cteUsrSMSGroup AS 
+	(
+		SELECT distinct wSMSType, wSMSGrp, wDesc
+		FROM RollsMary.dbo.mUsrSMSGroup
+		WHERE wDesc NOT LIKE '%?%'
+		GROUP BY wSMSType,
+                 wDesc,
+				 wSMSGrp
+	)
 	INSERT INTO @sRtnLst
 	(
 	    wCode,
@@ -42,8 +51,7 @@ BEGIN
 			musg.wSMSType,
 			musg.wDesc 
 	FROM RollsMary.dbo.mLookUp mlu 
-	LEFT JOIN RollsMary.dbo.mUsrSMSGroup musg 
-				ON mlu.wCode = musg.wSMSGrp
+	LEFT JOIN cteUsrSMSGroup musg ON mlu.wCode = musg.wSMSGrp
 	WHERE mlu.wType = 'ACCT_SMSTELTYPE' AND
 			(mlu.wCode = @pSMSCode OR @pSMSCode IS NULL OR @pSMSCode = '') AND
 			(musg.wSMSType = @pSMSType OR @pSMSType IS NULL OR @pSMSType = '') 

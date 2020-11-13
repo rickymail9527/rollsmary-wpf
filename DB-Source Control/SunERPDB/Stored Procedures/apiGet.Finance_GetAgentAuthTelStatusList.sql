@@ -38,9 +38,9 @@ BEGIN
 			eust.wUpdDt,
 			eust.wStatus,
 			ma.wNickName, 
-			ISNULL(faali.IsActive, 'N' ) AS IsActive
+			ISNULL(faali.IsActive, 'N') AS IsActive
 	FROM RollsMary.dbo.eUsrSMSTel eust 
-		LEFT JOIN SUNERP.dbo.FinanceAppsLoginInfo faali ON eust.wTel = faali.Tel AND eust.wDialCode = faali.DialCode
+		LEFT JOIN SUNERP.dbo.FinanceAppsLoginInfo faali ON eust.wTel = faali.Tel AND eust.wDialCode = faali.DialCode AND faali.IsActive = 'Y'
 		INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = eust.wAgentCodeIn
 	WHERE eust.wAgentCodeIn = @pAgentCodeIn  AND eust.wSMSGrp = 'TEL_GRP_APP' AND eust.wStatus = 'A'
 END

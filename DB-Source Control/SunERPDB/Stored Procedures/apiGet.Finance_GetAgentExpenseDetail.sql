@@ -9,6 +9,7 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentExpenseDetail] (
 
 		-- exec apiGet.Finance_GetAgentExpenseDetail '1000010180', '', '201510','Exp'
 		-- exec apiGet.Finance_GetAgentExpenseDetail '1000010180', '', '201510'
+
 	*/
 	@pAgentCodeIn VARCHAR(14),
 	@pCurrCode VARCHAR(3)='',
@@ -63,7 +64,9 @@ BEGIN
 		SET @sYearMth = CONVERT(VARCHAR(6), GETDATE(),112)
 	
 	--SET @sExpType = IIF(@pExpType = 'CardExp','UO','');
-	
+	--hardCode
+	Set @sYearMth = '202008'
+
 	--匯率
 	CREATE TABLE #tmpCurrRate
 	(
@@ -160,6 +163,7 @@ BEGIN
 	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
 		DROP TABLE #tmpCurrRate
 END
+
 
 
 

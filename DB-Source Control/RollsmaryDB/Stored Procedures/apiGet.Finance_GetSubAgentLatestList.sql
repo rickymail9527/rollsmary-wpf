@@ -9,9 +9,11 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentLatestList]
 		 4.4 Get Sub Agent Latest List 下線管理-下線管理列表 [依類型]
 	*/
 	/*
-		exec apiGet.Finance_GetSubAgentInfoByType '1000010180', '', 'WL', '', ''
-		exec apiGet.Finance_GetSubAgentInfoByType '1000010180', 'HKD', 'I',
-		exec apiGet.Finance_GetSubAgentInfoByType '1000010180', '', 'WL',@pType = ''
+		exec apiGet.Finance_GetSubAgentLatestList '10000000015857', '', 'PN', '', 'All'
+
+		exec apiGet.Finance_GetSubAgentLatestList '1000010180', '', 'WL', '', ''
+		exec apiGet.Finance_GetSubAgentLatestList '1000010180', 'HKD', 'I', ''
+		exec apiGet.Finance_GetSubAgentLatestList '1000010180', '', 'WL',@pType = ''
 		
 		-- Date: 2016-04-07 
 		--  IF (I: 借貸,	O: 營運,	 F: 海外, 	R: 轉碼) 
@@ -38,28 +40,31 @@ BEGIN
     -- FOR DBML
 	
 	
-    SELECT
-		wAgentCode_up	= CAST('' AS NVARCHAR(20)), 
-        wAgentCodeIn_up	= CAST('' AS VARCHAR(14)), 
-        wAgentCName_up	= CAST('' AS NVARCHAR(50)),
-		wAgentLevel_up	= CAST(0 AS INT),	
+	--SELECT
+	--	wAgentCode_up	= CAST('' AS NVARCHAR(20)), 
+	--	wAgentCodeDisplay_up = CAST('' AS NVARCHAR(40)), 
+	--	wAgentCodeIn_up	= CAST('' AS VARCHAR(14)), 
+	--	wAgentCName_up	= CAST('' AS NVARCHAR(50)),
+	--	wAgentLevel_up	= CAST(0 AS INT),	
 		
-		-- 直屬上線
-		wUpLvlAgentCode   =CAST('' AS NVARCHAR(20)), 
-		wUpLvlAgentCodeIn =CAST('' AS VARCHAR(14)), 
-		wUpLvlAgentCName  =CAST('' AS NVARCHAR(50)),
-		wUpLvlAgentLevel  =CAST(0 AS INT),
+	--	-- 直屬上線
+	--	wUpLvlAgentCode   = CAST('' AS NVARCHAR(20)), 
+	--	wUpLvlAgentCodeDisplay  = CAST('' AS NVARCHAR(40)), 
+	--	wUpLvlAgentCodeIn = CAST('' AS VARCHAR(14)), 
+	--	wUpLvlAgentCName  = CAST('' AS NVARCHAR(50)),
+	--	wUpLvlAgentLevel  = CAST(0 AS INT),
 
-		wAgentCodeIn	= CAST('' AS VARCHAR(14)), 
-    	wAgentCode		= CAST('' AS NVARCHAR(20)),
-		wAgentLevel		= CAST(0 AS INT),
-        wAgentCName		= CAST('' AS NVARCHAR(50)),
-		wCurrCode_TT	= CAST('TT_CURRENCY' AS VARCHAR(50)),
-		wCurrCode		= CAST('' AS VARCHAR(3)),
-		wAmount			= CAST(0 AS NUMERIC(22, 4)),
-		wLatest_Tran_DateTime = CAST(GETDATE() AS DATETIME2),
-		wType			= CAST('' AS VARCHAR(3))				--20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
-	RETURN;
+	--	wAgentCodeIn	= CAST('' AS VARCHAR(14)), 
+	--	wAgentCode		= CAST('' AS NVARCHAR(20)),
+	--	wAgentCode_Display = CAST('' AS NVARCHAR(40)),
+	--	wAgentLevel		= CAST(0 AS INT),
+	--	wAgentCName		= CAST('' AS NVARCHAR(50)),
+	--	wCurrCode_TT	= CAST('TT_CURRENCY' AS VARCHAR(50)),
+	--	wCurrCode		= CAST('' AS VARCHAR(3)),
+	--	wAmount			= CAST(0 AS NUMERIC(22, 4)),
+	--	wLatest_Tran_DateTime = CAST(GETDATE() AS DATETIME2),
+	--	wType			= CAST('' AS VARCHAR(3))				--20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+	--RETURN;
 	
 
 	CREATE TABLE #sRtnLst
@@ -83,12 +88,13 @@ BEGIN
 		wCurDateTime	DATETIME2
 	)
 
-	DECLARE @sAgentCode NVARCHAR(20),
-			@sType		VARCHAR(10),
-			@sAgentCodeIn VARCHAR(14),
-			@sMType		VARCHAR(5),
-			@sAgentLevel INT,				
-			@sAgentCName_up	NVARCHAR(50)
+	DECLARE @sAgentCode			NVARCHAR(20),
+			@sAgentCodeDisplay  NVARCHAR(40),
+			@sType				VARCHAR(10),
+			@sAgentCodeIn		VARCHAR(14),
+			@sMType				VARCHAR(5),
+			@sAgentLevel		INT,				
+			@sAgentCName_up		NVARCHAR(50)
 		
 
 	IF @pShowType='P'		-- 罰息(IOU)
@@ -102,7 +108,7 @@ BEGIN
 
 	SET @sAgentCodeIn = @pAgentCodeIn
 	 SELECT 
-		@sAgentCode =  ma.wAgentCode, @sType = ma.wType, @sAgentLevel=ma.wAgentLevel, @sAgentCName_up=ma.wCName
+		@sAgentCode =  ma.wAgentCode, @sType = ma.wType, @sAgentLevel=ma.wAgentLevel, @sAgentCName_up=ma.wCName, @sAgentCodeDisplay = ma.wAgentCode_Display
 	 FROM 
 		dbo.mAgent ma  WITH (NOLOCK) WHERE ma.wAgentCodeIn = @pAgentCodeIn
 
@@ -688,15 +694,18 @@ BEGIN
 	SELECT 	
 		@sAgentCode		AS	wAgentCode_up, 
 		@pAgentCodeIn	AS	wAgentCodeIn_up, 
+		@sAgentCodeDisplay AS	wAgentCodeDisplay_up, 
 		@sAgentCName_up	AS	wAgentCName_up,
 		@sAgentLevel	AS	wAgentLevel_up,
 		up.wAgentCode	AS	wUpLvlAgentCode, 
+		up.wAgentCode_Display	AS	wUpLvlAgentCodeDisplay, 
 		up.wAgentCodeIn AS	wUpLvlAgentCodeIn, 
 		up.wCName		AS	wUpLvlAgentCName,
 		up.wAgentLevel	AS	wUpLvlAgentLevel,
 		a.wAgentLevel, 
 		r.wAgentCodeIn, 
     	a.wAgentCode, 
+		a.wAgentCode_Display,
         a.wCName AS wAgentCName,
 		'TT_CURRENCY' AS wCurrCode_TT,
 		r.wCurrCode,

@@ -8,5 +8,5 @@ CREATE TABLE [dbo].[FinanceAppsAgentFriendLst]
 [SysStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
 )
 GO
-ALTER TABLE [dbo].[FinanceAppsAgentFriendLst] ADD PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[FinanceAppsAgentFriendLst] ADD CONSTRAINT [PK__AppsAgen__FFEE745121A39E61] PRIMARY KEY CLUSTERED  ([RowID])
 GO

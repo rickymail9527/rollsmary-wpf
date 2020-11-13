@@ -22,6 +22,7 @@ BEGIN
 		wAgentCode	nvarchar(40),
 		wAgentCodeIn	varchar(14),
 		wAgentCName	nvarchar(60),
+		wAgentCode_Display nvarchar(30),
 		wCredit	numeric(18,4),
 		wCapital	numeric(18,4),
 		wMthInterest	numeric(18,4),
@@ -114,7 +115,7 @@ BEGIN
 	--)
 	SELECT
     	--DISTINCT
-    	a.wAgentCode, a.wAgentCodeIn, a.wCName AS wAgentCName,
+    	a.wAgentCode, a.wAgentCodeIn, a.wCName AS wAgentCName, a.wAgentCode_Display,
         wCredit = ISNULL(ct.wCreditAmt, 0) + ISNULL(ct.wCreditCapitalAmt, 0),
 		wCapital = ISNULL(ct.wCapitalAmt, 0) + ISNULL(ct.wForeignCapitalAmt, 0),
 		wMthInterest = ISNULL(ct.wMthInterestAmt, 0),

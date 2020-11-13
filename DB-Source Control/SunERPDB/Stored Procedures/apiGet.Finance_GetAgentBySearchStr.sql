@@ -19,7 +19,8 @@ BEGIN
 
 	SELECT  ma.wAgentCode,
 			ma.wAgentCodeIn, 
-			ma.wCName
+			ma.wCName,
+			ma.wAgentCode_Display
 	FROM  Rollsmary.dbo.mAgent ma 
 	WHERE (ma.wAgentCode = @sAgentSearchStr
 		OR ma.wAgentCode_Old = @sAgentSearchStr
@@ -31,6 +32,4 @@ BEGIN
 
 END
 
-
-SELECT ma.wAgentCode_Src, * FROM Rollsmary.dbo.mAgent ma  WHERE ma.wAgentCode =  N'001組 091015'
 GO

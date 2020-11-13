@@ -18,28 +18,44 @@ BEGIN
 
 	SELECT falpr.RowID,
            falpr.QRCodeID,
+           falpr.RequestType,
+           falpr.CreateAgentCodeIn,
+           falpr.CreateDialCode,
+           falpr.CreateTel,
+           falpr.Title,
            falpr.CompNo,
            falpr.CageCodeIn,
+           falpr.CrtTimestamp,
            falpr.AgentCodeIn,
+		   ma.wAgentCode AS AgentCode,
+		   ma.wAgentCode_Display AS AgentCode_Display,
+           falpr.AgentName,
+           falpr.CustType,
            falpr.CustReferRID,
            falpr.CustName,
            falpr.CustTel,
+           falpr.LoginAppAgentCodeIn,
            falpr.TranType,
-           falpr.ResponseRemark,
-           falpr.AppointmentCode,
-           falpr.Title,
+           falpr.SeqNo,
+           falpr.TableTranRID,
+           falpr.ShowType,
            falpr.CurrCode,
            falpr.Amt,
-           falpr.UpdBy,
-           falpr.UpdDT,
-           falpr.RecStatus,
+           falpr.ResponseRemark,
+           falpr.AppointmentCode,
+           falpr.AppointmentDT,
+           falpr.RequestID,
+           falpr.AuthAgentCodeIn,
+           falpr.IVRType,
+           falpr.IVRPwd,
            falpr.UUID,
-           ma.wAgentCode,
-           ma.wCName,
-		   falpr.LoginAgentCodeIn
-	FROM dbo.FinanceAppLivePitRequest falpr 
+           falpr.TicketNumber,
+           falpr.RecStatus,
+           falpr.UpdBy,
+           falpr.UpdDT
+	FROM dbo.FinanceAppsPitRequest falpr 
 	LEFT JOIN RollsMary.dbo.mAgent ma ON falpr.AgentCodeIn = ma.wAgentCodeIn
-	WHERE falpr.UUID = @pUUID AND falpr.RecStatus = 'A'
+	WHERE falpr.UUID = @pUUID AND falpr.RecStatus = 'A' AND  falpr.RequestType = 'LIVE'
 	
 END
 

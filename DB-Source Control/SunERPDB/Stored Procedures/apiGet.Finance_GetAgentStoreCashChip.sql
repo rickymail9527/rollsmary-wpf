@@ -4,13 +4,18 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiGet].[Finance_GetAgentStoreCashChip]
 (
-    @pAgentCodeIn VARCHAR(14)
+
 	/*
 		Finance App
-       8.1 Get Agent StoreCashChip 轉賬-戶口結餘
+		8.1 Get Agent StoreCashChip 轉賬-戶口存卡結餘
 
-	   EXEC [apiGet].[Finance_GetAgentStoreCashChip]  '1000023465'
+		EXEC [apiGet].[Finance_GetAgentStoreCashChip]  '10000000015857' , '', ''
+		EXEC [apiGet].[Finance_GetAgentStoreCashChip]  '10000000015857' , 'macau','CNY'
 	*/
+
+	@pAgentCodeIn	VARCHAR(14),
+	@pLocation		VARCHAR(50) = '',
+	@pCurrCode		VARCHAR(3) = ''
 )
 AS
 BEGIN
@@ -51,7 +56,7 @@ BEGIN
 	)
 
 	INSERT INTO #tmpCurrRate        
-	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('', 'HKD', NULL, '')
+	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('HKD', '', NULL, '')
 	----------CREATE TABLE END --------------
     DECLARE @sAgentCode NVARCHAR(20) ,
 			@sType VARCHAR(10);
@@ -68,10 +73,13 @@ BEGIN
 	 END
 		
 	;WITH cteAgentStoreCashChip AS (
-		SELECT SUM(ISNULL(mb.wStoreCashChip,0)* ISNULL(curr.wFxRate,0)) AS wAmount	
+		SELECT SUM(ISNULL(mb.wStoreCashChip,0) * (1 / ISNULL(curr.wFxRate,1))) AS wAmount	
 		FROM Rollsmary.dbo.mAgentBal mb
-		LEFT JOIN #tmpCurrRate curr ON mb.wCurrCode = curr.wCurrCode 
+		LEFT JOIN (SELECT mc.wLocation, mc.wCompNo FROM RollsMary.dbo.mCompany mc) AS mcomp ON mcomp.wCompNo = mb.wCompNo
+		LEFT JOIN #tmpCurrRate curr ON mb.wCurrCode = curr.wToCurrCode 
 		WHERE mb.wAgentCodeIn = @sAgentCodeIn 
+				AND (mcomp.wLocation = @pLocation  OR ISNULL(@pLocation, '') = '')
+				AND (mb.wCurrCode = @pCurrCode OR ISNULL(@pCurrCode, '') = '')
 		GROUP by mb.wAgentCodeIn 
 	)
 	INSERT INTO #RtnDataUEApps_GetAgentStoreCashChip(StoreCashChipHKD)
@@ -79,7 +87,7 @@ BEGIN
 	FROM cteAgentStoreCashChip cascc
 	
     
-	SELECT * FROM  #RtnDataUEApps_GetAgentStoreCashChip
+	SELECT ISNULL(StoreCashChipHKD,0) AS StoreCashChipHKD FROM  #RtnDataUEApps_GetAgentStoreCashChip
 
 	IF OBJECT_ID('tempdb..#RtnDataUEApps_GetAgentStoreCashChip') IS NOT NULL
 		DROP TABLE #RtnDataUEApps_GetAgentStoreCashChip

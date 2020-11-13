@@ -8,11 +8,13 @@ CREATE PROCEDURE [apiGet].[Finance_GetFreezeMarkerDtl]
 	/*
 		Finance App 
 		3.3 Get Freeze Marker Detail  戶口貸款-凍結貸款明細
-	-- exec apiGet.Finance_GetFreezeMarkerDtl '10000000015857', 'CNY', 'S'
-	-- exec apiGet.Finance_GetFreezeMarkerDtl '10000000015857', 'HKD', 'D'
-	-- exec apiGet.Finance_GetFreezeMarkerDtl '10000000015857', 'CNY', 'A'
-	-- exec apiGet.Finance_GetFreezeMarkerDtl '1000010180', '', 'A'
-	-- exec apiGet.Finance_GetFreezeMarkerDtl '1000010180', 'HKD', 'A'
+
+		exec apiGet.Finance_GetFreezeMarkerDtl '10000000015857', 'HKD', 'S'
+		exec apiGet.Finance_GetFreezeMarkerDtl '10000000015857', 'CNY', 'S'
+		exec apiGet.Finance_GetFreezeMarkerDtl '10000000015857', 'HKD', 'D'
+		exec apiGet.Finance_GetFreezeMarkerDtl '10000000015857', 'CNY', 'A'
+		exec apiGet.Finance_GetFreezeMarkerDtl '1000010180', '', 'A'
+		exec apiGet.Finance_GetFreezeMarkerDtl '1000010180', 'HKD', 'A'
 	*/
 
 	@pAgentCodeIn VARCHAR(14),
@@ -162,7 +164,7 @@ BEGIN
 		   cd.wCompNo,
 		   mc.wCName,
 		   cd.wIOURefNo,
-		   cd.wTranType,
+		   ci.wTranType,
 		   cd.wAmount,
 		   cd.wRemark
 	FROM cteData cd
@@ -171,11 +173,11 @@ BEGIN
 	LEFT JOIN Rollsmary.dbo.mAgent ma ON ma.wAgentCodeIn = cd.wAgentCodeIn
 
 	;WITH cteMarkerTypeTotalFreezeAmt AS(
-		SELECT srl.MarkerType, SUM(srl.FreezeAmount) AS MarkerTypeTotalFreezeAmt
+		SELECT srl.MarkerType, SUM(IIF(srl.TranType = 'CR' OR　srl.IouType = 'CR'　,srl.FreezeAmount* -1, srl.FreezeAmount)) AS MarkerTypeTotalFreezeAmt
 		FROM @sRtnList srl
 		GROUP BY srl.MarkerType
 	),cteTotalFreezeAmount AS(
-		SELECT SUM(IIF(srl.IouType = 'CR', srl.FreezeAmount * -1, srl.FreezeAmount)) AS TotalIouAmount
+		SELECT SUM(IIF(srl.TranType = 'CR' OR　srl.IouType = 'CR'　, srl.FreezeAmount * -1, srl.FreezeAmount)) AS TotalIouAmount
 		FROM @sRtnList srl
 	)
 	UPDATE srl

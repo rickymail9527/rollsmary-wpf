@@ -10,7 +10,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentChipTranDetail]
        Finance App
 		7.2 Get Agent Chip Tran Detail 戶口存款-存款結餘
 
-	   EXEC [apiGet].[Finance_GetAgentChipTranDetail]  '1000023465','HKD'
+		EXEC [apiGet].[Finance_GetAgentChipTranDetail]  '10000000015857',''
+	    EXEC [apiGet].[Finance_GetAgentChipTranDetail]  '1000023465','HKD'
 	*/
 )
 AS

@@ -104,6 +104,7 @@ BEGIN
 						     ali.Tel = @pTel AND
 							 ali.AgentCodeIn = @pAgentCodeIn)
 			BEGIN
+				-- 密碼跟電話號碼 不跟電話+AGENT
 				SET @sFinanceAppsLoginInfo_Json =	(
 					SELECT ali.DialCode,
 						   ali.Tel,
@@ -116,9 +117,9 @@ BEGIN
 						   UpdDT = @sNow,
 					       'U' AS  RecordState
 				FROM dbo.FinanceAppsLoginInfo ali 
-				WHERE ali.DialCode = @pDialCode AND
-					  ali.Tel = @pTel AND
-					  ali.AgentCodeIn = @pAgentCodeIn          
+				WHERE ali.DialCode = @pDialCode 
+					  AND ali.Tel = @pTel 
+					  --AND ali.AgentCodeIn = @pAgentCodeIn          
 				FOR JSON PATH
 				)
 			END
@@ -189,4 +190,5 @@ BEGIN
                 THROW;
 	 END CATCH
 END
+
 GO

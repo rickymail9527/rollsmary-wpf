@@ -13,5 +13,5 @@ CREATE TABLE [dbo].[FinanceAppsSMS]
 [AcknowledgeDT] [datetime2] NULL
 )
 GO
-ALTER TABLE [dbo].[FinanceAppsSMS] ADD PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[FinanceAppsSMS] ADD CONSTRAINT [PK__FinanceA__FFEE745132691E01] PRIMARY KEY CLUSTERED  ([RowID])
 GO

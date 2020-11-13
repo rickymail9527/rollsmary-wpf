@@ -8,5 +8,5 @@ CREATE TABLE [dbo].[FinanceAppsTransferHist]
 [UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL
 )
 GO
-ALTER TABLE [dbo].[FinanceAppsTransferHist] ADD PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[FinanceAppsTransferHist] ADD CONSTRAINT [PK__AppsTran__FFEE74517CD2C9DC] PRIMARY KEY CLUSTERED  ([RowID])
 GO

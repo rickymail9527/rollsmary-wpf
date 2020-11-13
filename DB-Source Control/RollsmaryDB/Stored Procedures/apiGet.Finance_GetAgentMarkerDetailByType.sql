@@ -8,10 +8,12 @@ CREATE PROCEDURE  [apiGet].[Finance_GetAgentMarkerDetailByType]
 	/*
 		Finance App
 		3.2 Get Agent Marker Detail by Type  戶口貸款-貸款/過期貸款明細
+
+
+		 EXEC [apiGet].[Finance_GetAgentMarkerDetailByType] '1000010180','HKD','MARKER','A'
+		 EXEC [apiGet].[Finance_GetAgentMarkerDetailByType] '10000000015857','HKD','OVERDUE','S'
+		 EXEC [apiGet].[Finance_GetAgentMarkerDetailByType] '10000000015857','HKD','MARKER','S'
 	*/
-
-	-- EXEC [apiGet].[Finance_GetAgentMarkerDetailByType] '1000010180','HKD','MARKER','S'
-
 
     @pAgentCodeIn VARCHAR(14),
 	@pCurrCode VARCHAR(3),
@@ -230,6 +232,7 @@ BEGIN
 	FROM cteIOU ci
 	INNER JOIN Rollsmary.dbo.mCompany mc ON mc.wCompNo = ci.CompNo
 	LEFT JOIN Rollsmary.dbo.mUsr mu ON mu.RowID = ci.UpdBy
+	WHERE ci.IsExpired = (CASE WHEN @pShowType = 'MARKER' THEN 'N' WHEN @pShowType = 'OVERDUE' THEN 'Y' ELSE '' END)
 
 	;WITH cteMarkerTypeTotalIouAmt AS(
 		SELECT srl.MarkerType, SUM(srl.Outstanding) AS MarkerTypeTotalIouAmt

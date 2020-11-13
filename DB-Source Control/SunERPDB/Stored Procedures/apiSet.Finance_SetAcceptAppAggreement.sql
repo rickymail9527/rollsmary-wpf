@@ -40,7 +40,7 @@ BEGIN
 		RAISERROR(@pErrMsg,16,1);
 	END
 	ELSE IF(SELECT COUNT(*) FROM SUNERP.dbo.FinanceAppsLoginInfo falid 
-		WHERE falid.DialCode = @pDialCode AND falid.Tel = @pTel AND falid.AgentCodeIn = @pAgentCodeIn) <= 0
+		WHERE falid.DialCode = @pDialCode AND falid.Tel = @pTel AND falid.AgentCodeIn = @pAgentCodeIn AND falid.IsActive = 'Y') <= 0
 	BEGIN
 		SET @pErrCode = 8004;
 		SET @pErrMsg = 'ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT';
@@ -52,19 +52,13 @@ BEGIN
 		SET @pErrMsg = 'ERR_INVALID_INPUT';
 		RAISERROR(@pErrMsg,16,1);
 	END
-
-
-
+	
 	UPDATE SUNERP.dbo.FinanceAppsLoginInfo 
 	SET AcceptAgreement = @pIsAgree
-	WHERE DialCode = @pDialCode AND Tel = @pTel AND AgentCodeIn = @pAgentCodeIn
-
-
+	WHERE DialCode = @pDialCode AND Tel = @pTel AND AgentCodeIn = @pAgentCodeIn AND IsActive = 'Y'
 
 	SELECT * FROM SUNERP.dbo.FinanceAppsLoginInfo 
-	WHERE DialCode = @pDialCode AND Tel = @pTel AND AgentCodeIn = @pAgentCodeIn
-
-
+	WHERE DialCode = @pDialCode AND Tel = @pTel AND AgentCodeIn = @pAgentCodeIn AND IsActive = 'Y'
 
 END
 

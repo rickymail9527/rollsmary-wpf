@@ -104,7 +104,6 @@ BEGIN
 				 SUNERP.dbo.FinanceAppsSMSCntBal 
 			SET DialCode = sdsfas.wDialCode,
 			    Tel = sdsfas.wTel,
-			    AgentCodeIn = sdsfas.wAgentCodeIn,
 			    CompNo = sdsfas.wCompNo,
 			    TotUnreadCnt = sdsfas.wTotUnreadCnt
 			FROM #sDataSet_FinanceAppsSMSCntBal sdsfas
@@ -141,14 +140,6 @@ BEGIN
 				WHERE RowID = @sRowID; 
 			END
 
-			IF ISNULL(@sAgentCodeIn,'') <> ''
-			BEGIN
-				UPDATE SUNERP.dbo.FinanceAppsSMSCntBal 
-				SET AgentCodeIn = @sAgentCodeIn
-				WHERE RowID = @sRowID; 
-			END
-
-
 			IF ISNULL(@sCompNo,'') <> ''
 			BEGIN
 				UPDATE SUNERP.dbo.FinanceAppsSMSCntBal 
@@ -156,7 +147,7 @@ BEGIN
 				WHERE RowID = @sRowID;    
 			END
 
-			IF ISNULL(@sTotUnreadCnt,'') <> ''
+			IF ISNULL(@sTotUnreadCnt,'') <> '' OR @sTotUnreadCnt = 0
 			BEGIN
 				UPDATE SUNERP.dbo.FinanceAppsSMSCntBal 
 				SET TotUnreadCnt = @sTotUnreadCnt

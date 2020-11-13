@@ -70,6 +70,7 @@ BEGIN
 				@sTestMode = ISNULL(b.TestMode, 0)
 			FROM @BaseJsonDataTable b
 		END
+
 	END
 
 	INSERT INTO @vDataSet_SetFinanceAppsRefreshToken
@@ -97,20 +98,21 @@ BEGIN
 	    UpdDt,
 	    RecordState		
 	FROM OPENJSON(@pJson) WITH (
-		RowID			BIGINT '$.RowID',
-		CrtTimestamp	DATETIME2(7) '$.CrtTimestamp',
-		AppsId			VARCHAR(80) '$.AppsId',
-		AgentCodeIn		VARCHAR(14) '$.AgentCodeIn',
-		DialCode		VARCHAR(5) '$.DialCode',
-		Tel				VARCHAR(20) '$.Tel',
+		RowID			BIGINT        '$.RowID',
+		CrtTimestamp	DATETIME2(7)  '$.CrtTimestamp',
+		AppsId			VARCHAR(80)   '$.AppsId',
+		AgentCodeIn		VARCHAR(14)   '$.AgentCodeIn',
+		DialCode		VARCHAR(5)    '$.DialCode',
+		Tel				VARCHAR(20)   '$.Tel',
 		TokenUID		NVARCHAR(256) '$.TokenUID',
-		RecStatus		VARCHAR(1) '$.RecStatus',
-		UpdDt			DATETIME2(7) '$.UpdDt',
-		RecordState		VARCHAR(1) '$.RecordState'
+		RecStatus		VARCHAR(1)    '$.RecStatus',
+		UpdDt			DATETIME2(7)  '$.UpdDt',
+		RecordState		VARCHAR(1)    '$.RecordState'
 	)
 
 	SET @sBeginTranCount = @@trancount;
-    SELECT @pErrCode = 0, @pErrMsg = '';
+    SET @pErrCode = 0;
+	SET @pErrMsg = '';
 
 	BEGIN TRY
 	    -- Try to make the transaction scope as small as possible to reduce locking
@@ -163,7 +165,6 @@ BEGIN
 					
 				END
 				ELSE IF (SELECT RecordState FROM @vDataSet_SetFinanceAppsRefreshToken where wRowNum = @sLoopStart) = 'U' BEGIN						
-
 					
 					UPDATE 
 						fart
@@ -180,7 +181,6 @@ BEGIN
 						ON tmp.wRowNum = @sLoopStart 
 						AND tmp.RowID = fart.RowID
 
-
 				END
 				ELSE IF (SELECT RecordState FROM @vDataSet_SetFinanceAppsRefreshToken where wRowNum = @sLoopStart) = 'D' BEGIN
 
@@ -192,7 +192,7 @@ BEGIN
 
 				END
 
-				Set @sLoopStart = @sLoopStart + 1
+				SET @sLoopStart += 1
 
 			END
 
@@ -240,10 +240,8 @@ BEGIN
   		EXEC SUNERP.spa.WriteErrorLog 10, 10, 'DB', 'ERROR', @sProcedureName, @sErrorMessage, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 		END
 		ELSE
-				THROW
+			THROW
     END CATCH
-
-
 
 END
 

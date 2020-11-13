@@ -21,10 +21,11 @@ BEGIN
 	
     --FOR DBML
     
- --   SELECT
- --   	wUpLvlAgentCodeIn	= CAST('' AS VARCHAR(14)), 
+	--SELECT
+	--	wUpLvlAgentCodeIn	= CAST('' AS VARCHAR(14)), 
 	--	wAgentCodeIn		= CAST('' AS VARCHAR(14)),
 	--	wAgentCode			= CAST('' AS NVARCHAR(20)), 
+	--	wAgentCode_Display = CAST('' AS NVARCHAR(30)), 
 	--	wCName				= CAST('' AS NVARCHAR(50)), 
 	--	wNationalityCode_TT = CAST('TT_COUNTRY' AS VARCHAR(50)),		-- wNationalityCode Translate Type
 	--	wNationalityCode	= CAST('' AS CHAR(3)),
@@ -42,7 +43,11 @@ BEGIN
     
 	
 	SELECT 
-		a.wUpLvlAgentCodeIn, a.wAgentCodeIn, a.wAgentCode, a.wCName, 
+		a.wUpLvlAgentCodeIn, 
+		a.wAgentCodeIn,
+		a.wAgentCode, 
+		a.wAgentCode_Display,
+		a.wCName, 
 		'TT_COUNTRY' as wNationalityCode_TT,
 		c.wCountryCode as wNationalityCode,
 		c.wCName as wNationality, 
@@ -51,13 +56,18 @@ BEGIN
 		'1' as wAccountTypeCode,
 		a.wAccountType AS wAgentTiers,
 		p.wTitle as wAccountType, 
-		a.wCreateDate, a.wTel, a.wTelSMS, a.wTelSMS_Roll, wIDNo
+		a.wCreateDate, 
+		a.wTel, 
+		a.wTelSMS, 
+		a.wTelSMS_Roll, 
+		wIDNo
 	FROM
 		mAgent a 
 		left Join mcountry c on c.wCountryCode=a.wNationality
-		Left Join mlookup p on p.wType = 'AGENT_ACCT_CADE' And p.wCode = LEFT(a.wAccountType,1)
+		Left Join mlookup p on p.wType = 'AGENT_ACCT_TYPE' And p.wCode = a.wAccountType
 	WHERE a.wAgentCodeIn = @pAgentCodeIn;
 END
+
 
 
 

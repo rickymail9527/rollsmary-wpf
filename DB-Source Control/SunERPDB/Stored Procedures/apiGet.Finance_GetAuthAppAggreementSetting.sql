@@ -29,10 +29,7 @@ BEGIN
             UpdBy,
             UpdDT 
 	FROM SUNERP.dbo.FinanceAppsLoginInfo 
-	WHERE DialCode = @pDialCode AND Tel = @pTel AND AgentCodeIn = @pAgentCodeIn
-
-
+	WHERE DialCode = @pDialCode AND Tel = @pTel AND AgentCodeIn = @pAgentCodeIn AND IsActive = 'Y'
 
 END
-
 GO

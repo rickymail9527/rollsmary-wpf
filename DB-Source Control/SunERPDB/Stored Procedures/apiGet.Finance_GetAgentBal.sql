@@ -4,13 +4,16 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiGet].[Finance_GetAgentBal]
 (
-    @pAgentCodeIn VARCHAR(14)
 	/*
 	   Finance App
 	   7.1 Get Agent Bal 戶口存款
 
-	   EXEC [apiGet].[Finance_GetAgentBal]  '1000010180'
+	   EXEC [apiGet].[Finance_GetAgentBal]  '1000010180', 'macau', 'CNY'
 	*/
+
+	@pAgentCodeIn	VARCHAR(14),
+	@pLocation		VARCHAR(50) = '',
+	@pCurrCode		VARCHAR(3) = ''
 )
 AS
 BEGIN
@@ -34,8 +37,8 @@ BEGIN
 
 	----FOR DBML 
 	 
-	--  Select * from @sRtnLst
-	--  RETURN
+	  --Select * from @sRtnLst
+	  --RETURN
 	
     DECLARE @sAgentCodeIn varchar(14);
 	SET @sAgentCodeIn = @pAgentCodeIn;
@@ -111,7 +114,7 @@ BEGIN
 					@pUseArch = @sUseArchAgentCommDrinkDtl OUTPUT;	--varchar(1)
 
 	INSERT INTO #tmpCurrRate        
-	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('', 'HKD', NULL, '')
+	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('HKD', '', NULL, '')
 
 	INSERT INTO #sCurrLst(CurrCode) 
 	SELECT mc.wCurrCode
@@ -128,7 +131,10 @@ BEGIN
 			  wMthInterestAmt = SUM(ISNULL(mab.wMthInterestAmt,0)),
 			  wCapitalAmt = SUM(ISNULL(mab.wCapitalAmt,0) + ISNULL(mab.wForeignCapitalAmt,0))
 	   FROM Rollsmary.dbo.mAgentBal mab
-	   WHERE mab.wAgentCodeIn = @sAgentCodeIn
+	   LEFT JOIN (SELECT mc.wLocation, mc.wCompNo FROM RollsMary.dbo.mCompany mc) AS mcomp ON mcomp.wCompNo = mab.wCompNo
+	   WHERE mab.wAgentCodeIn = @sAgentCodeIn 
+			AND (mcomp.wLocation = @pLocation  OR ISNULL(@pLocation, '') = '')
+			AND (mab.wCurrCode = @pCurrCode OR ISNULL(@pCurrCode, '') = '')
 	   GROUP BY mab.wCurrCode
 	),cteAllAgentCommDrinkDtl AS(
 	   SELECT eacdd.wAgentCodeIn, eacdd.wSettleCurrCode, eacdd.wCommOrg FROM Rollsmary.dbo.eAgentCommDrinkDtl AS eacdd
@@ -169,9 +175,9 @@ BEGIN
 			abl.CommissionAmt
 	FROM #sAgentBalCurrLst abl 
 
-	SELECT @sTotalAmountHKD = SUM(ISNULL(abl.Amount,0)* ISNULL(curr.wFxRate,0)) 
+	SELECT @sTotalAmountHKD = SUM(ISNULL(abl.Amount,0)* (1/ISNULL(curr.wFxRate,1))) 
 	FROM #sAgentBalCurrLst abl
-	LEFT JOIN #tmpCurrRate curr ON abl.CurrCode = curr.wCurrCode
+	LEFT JOIN #tmpCurrRate curr ON abl.CurrCode = curr.wToCurrCode
 	GROUP BY abl.AgentCodeIn
 
 	--insert total

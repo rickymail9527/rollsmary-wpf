@@ -8,7 +8,7 @@ CREATE PROC [apiGet].[Finance_GetAgentAuthByAgentCodeIn]
     @pErrMsg    NVARCHAR(200) OUTPUT
 	
 	--EXEC [apiGet].[Finance_GetAgentAuthByAgentCodeIn] '30000000010020' , '2' , 'a'
-	--EXEC [apiGet].[Finance_GetAgentAuthByAgentCodeIn] '30000000010022' , '2' , 'a'	
+	--EXEC [apiGet].[Finance_GetAgentAuthByAgentCodeIn] '97000000010096' , '2' , 'a'	
 
 AS
     BEGIN

@@ -26,8 +26,39 @@ AS
 BEGIN
 	SET NOCOUNT ON;
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+	
+	DECLARE @sTotalRolling NUMERIC(22,4)
 
-	DECLARE  @sRtnLst AS TABLE
+	--FOR DBML 
+	/*
+	DECLARE @sRtnLst AS TABLE
+	 ( 
+		CustCName  NVARCHAR(20),
+		TotalRolling NUMERIC(18,4) NOT NULL, -- 下線轉碼
+		Type VARCHAR(3),                 -- 轉碼類型(A(A數)/B(B數)
+		AgentCodeIn VARCHAR(14),         -- 代理
+		AgentCode_Display NVARCHAR(20),  -- 戶口
+	    AgentCName  NVARCHAR(20) ,       -- 戶口名稱
+		CheckInDateTime  DATETIME2(7),   -- 入場時間
+		CheckOutDateTime DATETIME2(7),   -- 離場時間
+		CurrCode VARCHAR(3),             -- 貨幣
+		Rolling  NUMERIC(18,4) NOT NULL, -- 轉碼數
+		WinLoss  NUMERIC(18,4) NOT NULL  -- 輸贏數
+	);
+	Select * from @sRtnLst
+	RETURN
+	*/
+
+    DECLARE @sAgentCodeIn varchar(14);
+	SET @sAgentCodeIn = @pAgentCodeIn;
+
+	----------CREATE TABLE  --------------
+	CREATE TABLE #TelebetTranAPlayBEX
+	(
+		AdmissionID BIGINT
+	)
+
+	CREATE TABLE #sRtnLst 
 	 ( 
 		CustCName  NVARCHAR(20),
 		TotalRolling NUMERIC(18,4) NOT NULL, -- 下線轉碼
@@ -42,19 +73,6 @@ BEGIN
 		WinLoss  NUMERIC(18,4) NOT NULL  -- 輸贏數
 	);
 
-	--FOR DBML 
-
-	  --Select * from @sRtnLst
-	  --RETURN
-
-    DECLARE @sAgentCodeIn varchar(14);
-	SET @sAgentCodeIn = @pAgentCodeIn;
-
-	----------CREATE TABLE  --------------
-	CREATE TABLE #TelebetTranAPlayBEX
-	(
-		AdmissionID BIGINT
-	)
 	----------CREATE TABLE END --------------
     DECLARE @sAgentCode NVARCHAR(20) ,
 			@sType VARCHAR(10),
@@ -70,6 +88,7 @@ BEGIN
 	BEGIN
 		SET @sYearMth = CONVERT(VARCHAR(4), YEAR(@sCutOffDate)) + RIGHT('0' + CAST(MONTH(@sCutOffDate) AS VARCHAR(2)), 2);
 	END
+
 	-----------------------------------------------------------------------------------------------
 
 	SELECT  @sAgentCode =  ma.wAgentCode, 
@@ -167,6 +186,8 @@ BEGIN
     INTO #sAllRoll
 	FROM cteAllRollTranDtl rd WITH (NOLOCK)
     INNER JOIN cteAllRollTran rt WITH (NOLOCK) ON rt.wTranNo = rd.wTranNo
+	INNER JOIN #sSubAgentCodeIn al ON rt.wAgentCodeIn = al.wAgentCodeIn
+
     WHERE ISNULL(rt.wShowType, '') IN ('', 'BX', 'BEX', 'E', 'B', 'BG', 'BE')
 	   AND rd.wCurrCode = @pCurrCode 
 
@@ -292,7 +313,7 @@ BEGIN
 		FROM cte
 		WHERE ISNULL(@pType,'') = 'All' OR ISNULL(@pType,'') = ''
 	)
-	INSERT INTO @sRtnLst (
+	INSERT INTO #sRtnLst (
 		CustCName,
 		TotalRolling,       -- 下線轉碼
 		Type ,            -- 轉碼類型(A(A數)/B(B數) 
@@ -318,18 +339,21 @@ BEGIN
 		ISNULL(cr.wWinLoss,0) 
 	FROM cteResult cr
 
+	SELECT @sTotalRolling = SUM(ISNULL(srl.Rolling,0)) 
+	FROM #sRtnLst srl 
 
-	;WITH cteSum AS(
-		SELECT SUM(ISNULL(srl.Rolling,0)) AS TotalRolling
-		FROM @sRtnLst srl
-	)
-	UPDATE srl
-	SET TotalRolling = ISNULL(cs.TotalRolling,0)
-	FROM @sRtnLst srl
-	INNER JOIN cteSum cs ON 1=1
-
-	SELECT * 
-	FROM @sRtnLst srl
+	SELECT srl.CustCName,
+           @sTotalRolling AS TotalRolling,
+           srl.Type,
+           srl.AgentCodeIn,
+           srl.AgentCode_Display,
+           srl.AgentCName,
+           srl.CheckInDateTime,
+           srl.CheckOutDateTime,
+           srl.CurrCode,
+           srl.Rolling,
+           srl.WinLoss 
+	FROM #sRtnLst srl
 	ORDER BY srl.CheckOutDateTime DESC
 
 	IF OBJECT_ID('tempdb..#sSubAgentCodeIn') IS NOT NULL
@@ -340,6 +364,7 @@ BEGIN
 		DROP TABLE #sAllRoll
 		
 END
+
 
 
 

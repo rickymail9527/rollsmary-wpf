@@ -10,7 +10,7 @@ CREATE PROC [apiGet].[Finance_GetAgentSummaryTotInHKD]
 		2.4 Get Agent Summary Total in HKD 戶口概況(概覽)
 
 
-		EXEC [apiGet].[Finance_GetAgentSummaryTotInHKD] '1000010180'
+		EXEC [apiGet].[Finance_GetAgentSummaryTotInHKD] '10000000015857'
 	*/
 )
 AS
@@ -302,6 +302,7 @@ BEGIN
 		SET @sYearMth = CONVERT(VARCHAR(4), YEAR(@sCutOffDate)) + RIGHT('0' + CAST(MONTH(@sCutOffDate) AS VARCHAR(2)), 2);
 	END
 
+
 	DECLARE @sAgentCode NVARCHAR(20) ,
 			@sType VARCHAR(10);
 
@@ -318,7 +319,7 @@ BEGIN
 
 	--匯率
 	INSERT INTO #tmpCurrRate        
-	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('', 'HKD', NULL, '')
+	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('HKD', '', NULL, '')
 
 	---------------------------------------------------------------------------------------------------------------------
 
@@ -431,10 +432,12 @@ BEGIN
 
 	-------------------------------------------------------------------------------
 			
-	SELECT @sTotalCapitalHKD = SUM((ISNULL(ab.wCapitalAmt, 0) + ISNULL(ab.wForeignCapitalAmt, 0)) * ISNULL(curr.wFxRate,0)), --股本
-		   @sTotalStoreCashChipHKD = ISNULL(SUM((ISNULL(ab.wStoreCashChip, 0) + ISNULL(ab.wMthInterestAmt, 0) + ISNULL(ab.wStoreChip, 0) + ISNULL(ab.wCapitalAmt, 0) + ISNULL(ab.wForeignCapitalAmt, 0)) * ISNULL(curr.wFxRate,0)),0) + ISNULL(@sCommHKD,0) --總存款 = 卡錢 + 股本 + 月息 + 存單 + 個人佣金
+	SELECT @sTotalCapitalHKD = SUM((ISNULL(ab.wCapitalAmt, 0) + ISNULL(ab.wForeignCapitalAmt, 0)) * (1/ISNULL(curr.wFxRate,1))), --股本
+		   @sTotalStoreCashChipHKD = ISNULL(SUM((ISNULL(ab.wStoreCashChip, 0) + ISNULL(ab.wMthInterestAmt, 0) + ISNULL(ab.wStoreChip, 0)
+									+ ISNULL(ab.wCapitalAmt, 0) + ISNULL(ab.wForeignCapitalAmt, 0)) * (1/ISNULL(curr.wFxRate,1))),0) 
+									+ ISNULL(@sCommHKD,0) --總存款 = 卡錢 + 股本 + 月息 + 存單 + 個人佣金
 	FROM Rollsmary.dbo.mAgentBal ab
-	LEFT JOIN #tmpCurrRate curr ON ab.wCurrCode = curr.wCurrCode
+	Inner JOIN #tmpCurrRate curr ON ab.wCurrCode = curr.wToCurrCode
 	WHERE ab.wAgentCodeIn = @sAgentCodeIn
 
 	-------------------------------------------------------------------------------
@@ -458,8 +461,11 @@ BEGIN
 	      AND v.wEffectYearMth <= @sYearMth 
 	      AND (v.wExpireYearMth = '' OR v.wExpireYearMth >= @sYearMth)
 
-	SELECT @sTotalRollingHKDCurMth = SUM(IIF(syl.wMthCount = 0,ISNULL(mabrm.wRollingAPlayHKD_WithoutInstant,0) + ISNULL(mabrm.wRollingBPlayHKD_WithoutInstant,0),0)) ,--本月轉碼(不包括即出)
-		   @sTotalRollingHKDLastMth = SUM(IIF(syl.wMthCount = 1,ISNULL(mabrm.wRollingAPlayHKD_WithoutInstant,0) + ISNULL(mabrm.wRollingBPlayHKD_WithoutInstant,0),0)),--上月轉碼(不包括即出)
+	--SELECT @sTotalRollingHKDCurMth = SUM(IIF(syl.wMthCount = 0,ISNULL(mabrm.wRollingAPlayHKD_WithoutInstant,0) + ISNULL(mabrm.wRollingBPlayHKD_WithoutInstant,0),0)) ,--本月轉碼(不包括即出)
+	--	   @sTotalRollingHKDLastMth = SUM(IIF(syl.wMthCount = 1,ISNULL(mabrm.wRollingAPlayHKD_WithoutInstant,0) + ISNULL(mabrm.wRollingBPlayHKD_WithoutInstant,0),0)),--上月轉碼(不包括即出)
+
+	SELECT @sTotalRollingHKDCurMth = SUM(IIF(syl.wMthCount = 0,ISNULL(mabrm.wRollingAPlayHKD,0) + ISNULL(mabrm.wRollingBPlayHKD,0),0)) ,--本月轉碼(不包括即出)
+		   @sTotalRollingHKDLastMth = SUM(IIF(syl.wMthCount = 1,ISNULL(mabrm.wRollingAPlayHKD,0) + ISNULL(mabrm.wRollingBPlayHKD,0),0)),--上月轉碼(不包括即出)
 		   @sTotalWinLossHKDCurMth = SUM(IIF(syl.wMthCount = 0,ISNULL(mabrm.wWinLossAPlayHKD,0) + ISNULL(mabrm.wWinLossBPlayHKD,0),0)),--本月上下數(不包括即出)
 		   @sTotalWinLossHKDLastMth = SUM(IIF(syl.wMthCount = 1,ISNULL(mabrm.wWinLossAPlayHKD,0) + ISNULL(mabrm.wWinLossBPlayHKD,0),0))--上月月上下數(不包括即出)
 	FROM Rollsmary.dbo.mAgentBalRollingMonth mabrm	 	
@@ -470,13 +476,13 @@ BEGIN
 	--消費
 	
 		SET @sTotalExpenseHKDCurMth = (SELECT 
-			SUM(ISNULL(e.wAmount, 0) * curr.wFxRate)				 		
+			SUM(ISNULL(e.wAmount, 0) * (1/curr.wFxRate))				 		
 		FROM 
 			RollsMary.dbo.eExpTran e with (nolock) 
 		INNER JOIN 
 			RollsMary.dbo.mSettlePeriod m with (nolock) on m.wPeriodCodeIn=e.wPeriodCodeIn
 		INNER JOIN
-			#tmpCurrRate curr with (nolock) on e.wCurCode = curr.wCurrCode
+			#tmpCurrRate curr with (nolock) on e.wCurCode = curr.wToCurrCode
 		WHERE 
 			wAgentCodeIn = @sAgentCodeIn
 			and m.wYear+m.wMonth=@sYearMth)

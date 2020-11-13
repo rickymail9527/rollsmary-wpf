@@ -4,9 +4,15 @@ CREATE TABLE [dbo].[FinanceAppsLoginInfo]
 [Tel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [IsActive] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[AcceptAgreement] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsLoginInfo_IsAgree] DEFAULT ('N'),
+[AcceptAuthAgreement] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsLoginInfo_AcceptAuthAgreement] DEFAULT ('N'),
+[NeedSpecialOTP] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsLoginInfo_NeedSpecialOTP] DEFAULT ('N'),
+[NeedAuth] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsLoginInfo_NeedAuth] DEFAULT ('N'),
+[InactiveLogout] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsLoginInfo_InactiveLogout] DEFAULT ('N'),
 [AppsPassword] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 [AppsPrivatePassword] [varchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsLoginInfo_AppsPrivatePassword] DEFAULT (''),
 [CrtTimestamp] [datetime2] NOT NULL,
+[SysStatus] [varchar] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsLoginInfo_SysStatus] DEFAULT ('A'),
 [UpdBy] [bigint] NOT NULL,
 [UpdDT] [datetime2] NOT NULL
 )

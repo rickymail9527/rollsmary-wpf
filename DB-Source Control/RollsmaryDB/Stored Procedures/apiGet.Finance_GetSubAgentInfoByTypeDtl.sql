@@ -36,6 +36,8 @@ AS
         SET @pCurrCode = ISNULL(@pCurrCode, '');
         SET @pLocationGrp = ISNULL(@pLocationGrp, '');
 
+
+
 		-- FOR DBML
 		
      --   DECLARE @sRtnList AS  TABLE
@@ -44,6 +46,7 @@ AS
      --         wCompNo INT ,
      --         wCompCName NVARCHAR(60) ,
      --         wAgentCode NVARCHAR(20) ,
+	    --      wAgentCode_Display NVARCHAR(30) ,
      --         wAgentCodeIn VARCHAR(14) ,
      --         wAgentCName NVARCHAR(50) ,
      --         wCurrCode VARCHAR(3) ,
@@ -65,6 +68,7 @@ AS
               wCompNo INT ,
               wCompCName NVARCHAR(60) ,
               wAgentCode NVARCHAR(20) ,
+			  wAgentCode_Display NVARCHAR(30) ,
               wAgentCodeIn VARCHAR(14) ,
               wAgentCName NVARCHAR(50) ,
               wCurrCode VARCHAR(3) ,
@@ -132,6 +136,7 @@ AS
                   wCompNo ,
                   wCompCName ,
                   wAgentCode ,
+				  wAgentCode_Display ,
                   wAgentCodeIn ,
                   wAgentCName ,
                   wCurrCode ,
@@ -144,6 +149,7 @@ AS
                         slcrl.wCompNo ,
                         slcrl.wCompCName ,
                         slcrl.wAgentCode ,
+						ma.wAgentCode_Display,
                         slcrl.wAgentCodeIn ,
                         slcrl.wAgentCName ,
                         slcrl.wCurrCode ,
@@ -153,6 +159,7 @@ AS
                         ISNULL(slcrl.wDrinkNonShare, 0)
                 FROM    #sLocalCommRtnList slcrl
                         INNER JOIN dbo.mCompany mc WITH ( NOLOCK ) ON mc.wCompNo = slcrl.wCompNo
+						LEFT JOIN (SELECT wAgentCode_Display, wAgentCodeIn FROM RollsMary.dbo.mAgent) AS ma ON ma.wAgentCodeIn = slcrl.wAgentCodeIn
                 WHERE   ( @pCompNo = 0
                           OR slcrl.wCompNo = @pCompNo
                         )
@@ -164,10 +171,10 @@ AS
                             )
                         AND ( @pSelectType = 'A'
                               OR ( @pSelectType = 'P'
-                                   AND wAgentCodeIn = @pAgentCodeIn
+                                   AND slcrl.wAgentCodeIn = @pAgentCodeIn
                                  )
                               OR ( @pSelectType = 'S'
-                                   AND wAgentCodeIn != @pAgentCodeIn
+                                   AND slcrl.wAgentCodeIn != @pAgentCodeIn
                                  )
                             );
 
@@ -175,6 +182,7 @@ AS
                 wCompNo ,
                 wCompCName ,
                 wAgentCode ,
+				wAgentCode_Display,
                 wAgentCodeIn ,
                 wAgentCName ,
                 wCurrCode ,

@@ -8,10 +8,12 @@ CREATE PROCEDURE [apiGet].[Finance_GetRequest] (
 AS
 BEGIN
 	/*
-		版面: APPS API, 1.9 出碼要求-電投 IVR密碼 
+		SunFinance API 
+		1.9.* Set Verify All Pass - Get Request By RequestID 
+
+		EXEC apiGet.Finance_GetRequest @pRequestID = 99000000010003 -- bigint 
 	*/
 	SET NOCOUNT ON;
-
 	
 	SELECT aatd.QueryStr,
 		ma.wIVRPwd

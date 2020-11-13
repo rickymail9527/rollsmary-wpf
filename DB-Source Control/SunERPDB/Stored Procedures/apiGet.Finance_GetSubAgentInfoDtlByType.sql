@@ -9,7 +9,7 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentInfoDtlByType]
 	   4.12 Get Sub Agent Info Dtl By Type 下線管理-下線貸款/下線轉碼/下線收益(詳情)
 
 
-	   EXEC [apiGet].[Finance_GetSubAgentInfoDtlByType] '10000000015857','ROLLING','HKD'
+	   EXEC [apiGet].[Finance_GetSubAgentInfoDtlByType] '10000000015857','COMM','HKD'
 
 	   EXEC [apiGet].[Finance_GetSubAgentInfoDtlByType] '1000031235','MARKER','CNY'
 	   EXEC [apiGet].[Finance_GetSubAgentInfoDtlByType] '1000031235','ROLLING','CNY'
@@ -60,7 +60,6 @@ BEGIN
 		SET @sYearMth = CONVERT(VARCHAR(4), YEAR(@sCutOffDate)) + RIGHT('0' + CAST(MONTH(@sCutOffDate) AS VARCHAR(2)), 2);
 	END
 
-	SET @sYearMth = '202008'
 	--------------------------------------------------------------------------------------------------------------------
 
 	DECLARE @sAgentCode NVARCHAR(20),
@@ -428,6 +427,7 @@ BEGIN
 		DROP TABLE #sSettleCurrList
 
 END
+
 
 
 

@@ -4,24 +4,69 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiGet].[Finance_GetTableSummary] ( 
 	/*
-		
-		EXEC [apiGet].[Finance_GetTableSummary]  0 , 'korea' 
+		SunFinance Apps API
+		14.2 Get Table Summary 實時包房-獲取貴賓廳列表
+		 
+		 EXEC [apiGet].[Finance_GetTableSummary]  0 , '' , 'zh-TW', 'M'
 
-		EXEC [apiGet].[Finance_GetTableSummary]  0 , '' 
+
+		EXEC [apiGet].[Finance_GetTableSummary]  35 , '' 
+		EXEC [apiGet].[Finance_GetTableSummary]  10 , '' ,'zh-TW', 'O'
+		EXEC [apiGet].[Finance_GetTableSummary]  10 , '' ,'zh-TW', 'S'
+		EXEC [apiGet].[Finance_GetTableSummary]  10 , '' ,'zh-TW', 'M'
 	*/
 	@pCompNo	INT = 0,
 	@pLocation	VARCHAR(50) = '',
-	@pLang		VARCHAR(50) = 'zh-TW'
+	@pLang		VARCHAR(50) = 'zh-TW',
+	@pSizeType  NVARCHAR(1) = 'M'
 )
 AS
 BEGIN
-	WITH cteView
+	CREATE TABLE #sTableImageLst
+	(
+		wRefRID					BIGINT,
+		wFileData			VARBINARY(max),
+		wDocExt			VARCHAR(5)
+	)
+	
+	INSERT INTO #sTableImageLst
+	(
+	    wRefRID,
+	    wFileData,
+	    wDocExt
+	)
+	SELECT ed.wRefRID, 
+			ed.wFileData,
+			ed.wDocExt
+	FROM RollsMary_Doc.dbo.eDocument ed 
+	WHERE ed.wRefTable = 'FinanceAppsCageInfo' 
+		AND ed.wSizeType= ISNULL(@pSizeType,'M') 
+		AND ed.wStatus = 'A'
+
+
+	;WITH cteView
 	AS
 	(
-		SELECT 	t.RowID, t.wCompNo, t.wCageCodeIn, t.wTableCodeIn, t.wRoomCName, t.wRoomEName, t.wTableCName, t.wTableEName, t.wRemark, t.wStatus, t.wUpdBy, t.wUpdDt, 
-				ISNULL(tt.wBookingCount, 0) AS wBookingCount, ISNULL(cwt.wCustomerCount, 0) AS wCustomerCount,
-				c.wCName AS wCompCName, c.wEName AS wCompEName, mc.wCName AS wCageCName, c.wSortSeq AS wCompSeq,
-				p.wCName AS wUpdCName, p.wName AS wUpdEName,	  
+		SELECT 	t.RowID, 
+				t.wCompNo, 
+				t.wCageCodeIn, 
+				t.wTableCodeIn,
+				t.wRoomCName, 
+				t.wRoomEName, 
+				t.wTableCName, 
+				t.wTableEName, 
+				t.wRemark, 
+				t.wStatus, 
+				t.wUpdBy, 
+				t.wUpdDt, 
+				ISNULL(tt.wBookingCount, 0) AS wBookingCount, 
+				ISNULL(cwt.wCustomerCount, 0) AS wCustomerCount,
+				c.wCName AS wCompCName, 
+				c.wEName AS wCompEName, 
+				mc.wCName AS wCageCName, 
+				c.wSortSeq AS wCompSeq,
+				p.wCName AS wUpdCName, 
+				p.wName AS wUpdEName,	  
 				CASE WHEN ISNULL(cwt.wCustomerCount, 0)<>0 THEN 'OCCUPIED'
 						WHEN ISNULL(tt.wBookingCount, 0)<>0 THEN 'BOOKED'
 						ELSE 'EMPTY' END wUsagedStatus
@@ -59,19 +104,10 @@ BEGIN
 	),cteFinanceAppsCageInfo AS(
 		SELECT * 
 		FROM [SUNERP].[dbo].[FinanceAppsCageInfo] faci
-		WHERE (faci.Lang = @pLang)
-	),cteFinanceAppCageImage AS(
-		--SELECT doc.RefRID, doc.FileData
-		--FROM SUNERP_Doc.dbo.Document doc
-		--WHERE doc.Category = 'AGENT' AND
-		--doc.DocType = 'ID'
-
-
-		SELECT TOP 1 '3500000001' AS RefRID, doc.FileData 
-		FROM SUNERP_Doc.dbo.Document doc
-		WHERE doc.Category = 'AGENT' AND doc.DocType = 'ID'
-		GROUP BY doc.FileData, doc.RefRID
-		
+		WHERE faci.Lang = (CASE 
+				WHEN ISNULL(@pLang, '') = '' THEN 'zh-TW'
+				ELSE @pLang
+				END) AND faci.SysStatus = 'A'
 	)
 	SELECT 
 		cv.wCompNo,
@@ -84,16 +120,24 @@ BEGIN
 		ISNULL(cfaci.CageAddress, '') AS CageAddress,
 		ISNULL(cfaci.CageDesc, '') AS CageDesc,
 		ISNULL(cfaci.UpdDt, '') AS CageUpdDt,
-		doc.FileData
+		doc.wFileData AS FileData,
+		doc.wDocExt AS FileType,
+		mc.wCurrCodeAvailable
 	FROM cteView cv
-	INNER JOIN [RollsMary].[dbo].[mCompany] mc ON  cv.wCompNo = mc.wCompNo
-	Left JOIN cteFinanceAppsCageInfo cfaci ON cv.wCageCodeIn = cfaci.CageCodeIn AND cv.wCompNo = cfaci.CompNo
-	LEFT JOIN cteFinanceAppCageImage doc ON cv.wCageCodeIn	 = doc.RefRID
+	LEFT JOIN [RollsMary].[dbo].[mCompany] mc ON  cv.wCompNo = mc.wCompNo
+	LEFT JOIN cteFinanceAppsCageInfo cfaci ON cv.wCageCodeIn = cfaci.CageCodeIn AND cv.wCompNo = cfaci.CompNo
+	LEFT JOIN #sTableImageLst AS doc ON cv.wCageCodeIn = doc.wRefRID
 	WHERE cv.wStatus = 'O'
-		AND (cv.wCompNo = @pCompNo OR @pCompNo = 0)
+		AND (cv.wCompNo = @pCompNo OR ISNULL(@pCompNo, 0)  = 0)
 		AND (mc.wLocation = @pLocation OR ISNULL(@pLocation,'') = '')
-	GROUP BY cv.wCompNo, cv.wCageCodeIn, cv.wCompCName, cv.wCageCName, cv.wCompSeq, cfaci.CageAddress, cfaci.CageDesc,cfaci.UpdDt, doc.FileData
+	GROUP BY cv.wCompNo, cv.wCageCodeIn, cv.wCompCName, cv.wCageCName, cv.wCompSeq, cfaci.CageAddress, cfaci.CageDesc,cfaci.UpdDt, doc.wFileData, doc.wDocExt, mc.wCurrCodeAvailable
 	ORDER BY cv.wCompSeq
+
+
+		IF OBJECT_ID('tempdb..#sTableImageLst') IS NOT NULL
+	   DROP TABLE #sTableImageLst;
+
+
 END
 
 GO

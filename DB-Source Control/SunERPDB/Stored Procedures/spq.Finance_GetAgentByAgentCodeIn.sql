@@ -7,7 +7,7 @@ CREATE PROCEDURE [spq].[Finance_GetAgentByAgentCodeIn]
 	/*
 		exec [spq].[Finance_GetAgentByAgentCodeIn] '30000000010018' , 0, ''
 	*/
-    @pAgentCode AS		NVARCHAR(20),
+    @pAgentCode		NVARCHAR(20),
 	@pErrCode		INT = 0 OUTPUT,
     @pErrMsg		NVARCHAR(200) OUTPUT
 )

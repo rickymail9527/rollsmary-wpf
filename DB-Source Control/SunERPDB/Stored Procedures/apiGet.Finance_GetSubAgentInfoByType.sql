@@ -8,6 +8,7 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentInfoByType]
 		Finance App
 		4.13 Get Sub Agent Info By Type 下線管理-下線貸款/下線轉碼/下線收益(總數)
 
+		EXEC [apiGet].[Finance_GetSubAgentInfoByType] '10000000015857','MARKER'
 		EXEC [apiGet].[Finance_GetSubAgentInfoByType] '1000010180','MARKER'
 		EXEC [apiGet].[Finance_GetSubAgentInfoByType] '1000010180','ROLLING'
 		EXEC [apiGet].[Finance_GetSubAgentInfoByType] '1000010180','COMM'
@@ -58,6 +59,7 @@ BEGIN
 	BEGIN
 		SET @sYearMth = CONVERT(VARCHAR(4), YEAR(@sCutOffDate)) + RIGHT('0' + CAST(MONTH(@sCutOffDate) AS VARCHAR(2)), 2);
 	END
+
 
 	--------------------------------------------------------------------------------------------------------------------
 
@@ -545,6 +547,7 @@ BEGIN
 	END
 	ELSE IF @pShowType = 'COMM'
 	BEGIN
+
 		-- 參考sp:[spq].[GetAgentPointExp_V2]，積分,佣金,消費的匯率要跟查數易那邊積分概況的平均匯率
 		-- New Temp Table For #sCurrList
 		CREATE TABLE #sTmpCurrList

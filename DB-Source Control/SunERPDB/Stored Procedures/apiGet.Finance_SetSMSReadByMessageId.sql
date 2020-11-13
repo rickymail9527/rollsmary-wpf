@@ -9,13 +9,15 @@ CREATE PROCEDURE [apiGet].[Finance_SetSMSReadByMessageId]
 	@pDialCode 			VARCHAR(5),
 	@pTel	  			VARCHAR(20),		
 	@pCompNo			INT,					--公司編號
-	@pMessageId			VARCHAR(14)	
-	
+	@pMessageId			VARCHAR(14)	,
+
+	@pErrCode			INT				OUTPUT,
+    @pErrMsg			NVARCHAR(200)	OUTPUT
 	/*
 	   Finance App
 	   10.4 Set SMS Read By MessageId 訊息功能-設置已讀訊息
 
-	   EXEC [apiGet].[Finance_SetSMSReadByMessageId] '1000010016', '90' , '62290222', 1234567892, '123'
+	   EXEC [apiGet].[Finance_SetSMSReadByMessageId] '1000010016', '90' , '62290222', 1234567892, '123' , 0, ''
 	*/
 )
 AS
@@ -27,12 +29,32 @@ BEGIN
 			@pTotalUnread			BIGINT,
 			@pUnreadRowID			BIGINT;
 
-	DECLARE @pErrCode INT,
-	        @pErrMsg NVARCHAR(200),
-	        @pReturnRID BIGINT;
+	DECLARE @pReturnRID BIGINT;
 
 	/* DBML*/
 	--SELECT * FROM dbo.FinanceAppsSMS 
+
+		------------------
+	/* Checking Parm */
+	IF ISNULL(@pAgentCodeIn,'') = '' OR ISNULL(@pDialCode,'') = '' OR ISNULL(@pTel,'') = '' OR ISNULL(@pCompNo,'') = ''
+	BEGIN
+		SET @pErrCode = 1000;
+		SET @pErrMsg = 'ERR_REQUIRED_ATTR_MISSING';
+		RAISERROR(@pErrMsg,16,1);
+	END	
+	ELSE IF (SELECT COUNT(ma.wAgentCodeIn) FROM RollsMary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @pAgentCodeIn) < 1
+	BEGIN
+		SET @pErrCode = 4004;
+		SET @pErrMsg = 'ERR_AGENT_NOT_FOUND';
+		RAISERROR(@pErrMsg,16,1);
+	END	
+	ELSE IF (SELECT COUNT(mc.wCompNo) FROM RollsMary.dbo.mCompany mc WHERE mc.wCompNo = @pCompNo) < 1
+	BEGIN
+		SET @pErrCode = 9042;
+		SET @pErrMsg = 'ERR_COMPNO_NOT_EXISTS';
+		RAISERROR(@pErrMsg,16,1);
+	END	
+	------------------
 
 	SET @pJsonData =  (
 		SELECT
@@ -55,7 +77,7 @@ BEGIN
 
 	
 	--------Undate Total Unread----------
-	SET @pTotalUnread = (SELECT COUNT(fasms.RowID) FROM FinanceAppsSMS fasms WHERE fasms.DialCode = @pDialCode AND fasms.Tel = @pTel AND fasms.CompNo = @pCompNo AND fasms.AgentCodeIn = @pAgentCodeIn);
+	SET @pTotalUnread = (SELECT COUNT(fasms.RowID) FROM FinanceAppsSMS fasms WHERE fasms.DialCode = @pDialCode AND fasms.Tel = @pTel AND fasms.CompNo = @pCompNo AND fasms.AgentCodeIn = @pAgentCodeIn AND fasms.IsReaded ='N');
 
 	IF ((SELECT COUNT(fasmscb.RowID) FROM FinanceAppsSMSCntBal fasmscb WHERE fasmscb.DialCode = @pDialCode AND fasmscb.Tel = @pTel AND fasmscb.CompNo = @pCompNo AND fasmscb.AgentCodeIn = @pAgentCodeIn)> 0)
 	BEGIN
@@ -66,7 +88,7 @@ BEGIN
 		SET @pJsonData =  (
 		SELECT
 			wRowID = @pUnreadRowID,
-			wTotUnreadCnt = @pUnreadRowID
+			wTotUnreadCnt = @pTotalUnread
 			FOR JSON PATH
 		);
 
@@ -89,7 +111,7 @@ BEGIN
 				wTel = @pTel,
 				wAgentCodeIn = @pAgentCodeIn,
 				wCompNo = @pCompNo,
-				wTotUnreadCnt = @pUnreadRowID
+				wTotUnreadCnt = @pTotalUnread
 				FOR JSON PATH
 		);
 

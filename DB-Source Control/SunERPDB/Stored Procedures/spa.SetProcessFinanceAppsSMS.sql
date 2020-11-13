@@ -115,13 +115,13 @@ BEGIN
 		BEGIN
 
 			/* Checking Parm */
-			IF ISNULL(@sDialCode,'') = '' OR ISNULL(@sTel,'') = '' OR ISNULL(@sAgentCodeIn,'') = '' OR ISNULL(@sCompNo,'') = '' 
+			IF ISNULL(@sDialCode,'') = '' OR ISNULL(@sTel,'') = '' OR ISNULL(@sCompNo,'') = '' 
 			BEGIN
 				SET @pErrCode = 1000;
 				SET @pErrMsg = 'ERR_REQUIRED_ATTR_MISSING';
 				RAISERROR(@pErrMsg,16,1);
 			END	
-			ELSE IF (SELECT COUNT(fasms.RowID) FROM SUNERP.dbo.FinanceAppsSMS fasms WHERE fasms.DialCode = @sDialCode AND fasms.Tel = @sTel AND fasms.AgentCodeIn = @sAgentCodeIn AND fasms.CompNo = @sCompNo) > 0
+			ELSE IF (SELECT COUNT(fasms.RowID) FROM SUNERP.dbo.FinanceAppsSMS fasms WHERE fasms.DialCode = @sDialCode AND fasms.Tel = @sTel AND fasms.CompNo = @sCompNo) > 0
 			BEGIN
 				SET @pErrCode = 8023;
 				SET @pErrMsg = 'ERR_RECORDS_ALREADY_EXISTS';
@@ -159,6 +159,28 @@ BEGIN
 				RAISERROR(@pErrMsg,16,1);
 			END	
 			
+			EXEC SUNERP.spa.SetFinanceAppsSMS @pActionType = 'R',               -- char(1)
+			                                  @pJsonData = @pJsonData,                -- nvarchar(max)
+			                                  @pErrCode = @pErrCode OUTPUT,    -- int
+			                                  @pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
+			                                  @pReturnRID = @pReturnRID OUTPUT -- bigint
+		END
+		---------------------------------------
+		ELSE IF  @pActionType = 'UPDATE_SMS_AS_READ_BY_COMPNO' 
+		BEGIN
+			IF ISNULL(@sDialCode,'') = '' OR ISNULL(@sTel,'') = '' OR ISNULL(@sCompNo,'') = '' 
+			BEGIN
+				SET @pErrCode = 1000;
+				SET @pErrMsg = 'ERR_REQUIRED_ATTR_MISSING';
+				RAISERROR(@pErrMsg,16,1);
+			END	
+			ELSE IF (SELECT COUNT(fasms.RowID) FROM SUNERP.dbo.FinanceAppsSMS fasms WHERE fasms.DialCode = @sDialCode AND fasms.Tel = @sTel AND fasms.CompNo = @sCompNo AND fasms.IsReaded = 'N') <= 0
+			BEGIN
+				SET @pErrCode = 1006;
+				SET @pErrMsg = 'ERR_RECORD_NOT_EXIST';
+				RAISERROR(@pErrMsg,16,1);
+			END	
+
 			EXEC SUNERP.spa.SetFinanceAppsSMS @pActionType = 'R',               -- char(1)
 			                                  @pJsonData = @pJsonData,                -- nvarchar(max)
 			                                  @pErrCode = @pErrCode OUTPUT,    -- int

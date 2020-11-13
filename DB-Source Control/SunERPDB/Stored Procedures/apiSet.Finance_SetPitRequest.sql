@@ -4,599 +4,222 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiSet].[Finance_SetPitRequest]
 (
-		@pBaseJson		NVARCHAR(MAX),
-		@pJson			NVARCHAR(MAX),
-		@pMainCompNo	INT,
-		@pIsReturnRID	CHAR(1) = 'Y',
-		@pErrCode		INT = 0 OUTPUT,
-		@pErrMsg		NVARCHAR(200) OUTPUT
+		@pJson					NVARCHAR(MAX),
+		@pErrCode				INT = 0 OUTPUT ,
+		@pErrMsg				NVARCHAR(200) OUTPUT
 	
 	/*
-	   Finance App
-	   13.1 Set Live Pit Request  戶口交易-新增戶口交易服務
+		Finance App
+		
 
-	   EXEC [apiSet].[Finance_SetPitRequest]  N'{"TestMode":0,"NonceToken":""}' ,
-											  N'[{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"DEPOSIT","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"","SeqNo":"1","ImportRID":100,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":1000020029,"AppointmentCode":"R2Y7H7","Title":"存款標題","AppointmentContent":"存款","CurrCode":"HKD","Amt":40000,"LoginAppAgentCodeIn":"36000000010000","UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"},
-												{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"PAYCOMM","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"11111","SeqNo":"2","ImportRID":101,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":1000020030,"AppointmentCode":"R2Y7H7","Title":"出佣標題","AppointmentContent":"出佣","CurrCode":"HKD","Amt":5000,"LoginAppAgentCodeIn":"36000000010000","UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"},
-												{"RowID":0,"CompNo":80,"CageCodeIn":"8000000001","AgentCodeIn":"1000031235","CustReferRID":1000049257,"CustName":"戶口姓名 B","CustTel":"26118000","TranType":"PAYCOMM","RecStatus":"A","ResponseRemark":"Testing","IVRPwd":"11111","SeqNo":"2","ImportRID":102,"AppointmentDT":"2020-02-29T02:30:00Z","RequestID":0,"TableTranRID":0,"AppointmentCode":"R2Y7H7","Title":"出佣標題","AppointmentContent":"出佣","CurrCode":"HKD","Amt":5000,"CancelReason":"","LoginAppAgentCodeIn":"36000000010000","UpdBy":36000000010000,"UpdDT":"2019-04-10T10:58:00Z"}
-											  ]',
-											  10, 'Y', 0, 'err'
+		EXEC [apiSet].[Finance_SetPitRequest] N'[{"wRowID":0,"wQRCodeID":"K9O6U19860","wRequestType":"LIVE","wCreateAgentCodeIn":"10000000101","wCreateDialCode":"123456","wCreateTel":"8888","wAgentCodeIn":"1000031235","wAgentName":"戶口姓名eee A","wCompNo":10,"wCageCodeIn":"10000000101","wCustReferRID":1000049257,"wCustName":"戶口姓名eee A","wCustTel":"26118000","wTranType":"PAYCOMM","wSeqNo":0,"wTableTranRID":0,"wShowType":"A","wResponseRemark":"TEST 3","wAppointmentCode":"J2Y9Y2","wAppointmentDT":"0001-01-01T00:00:00","wRequestID":0,"wAuthAgentCodeIn":"1000031235","wIVRType":"MARY","wIVRPwd":"","wUUID":"","wTicketNumber":"","wTitle":"TEST AA","wCurrCode":"CNY","wAmt":12.0,"wUpdBy":1000000000,"wLoginAppAgentCodeIn":1000031235}]
+		', 0, 'err'
 
-	EXEC [apiSet].[Finance_SetPitRequest]  N'{"TestMode":0,"NonceToken":""}' ,
-											N'[{"rowID":0,"compNo":80,"cageCodeIn":"8000000001","agentCodeIn":"1000031235","custAgentCodeIn":1000049257,"custCName":"戶口姓名 B","custTel":"26118000","tranType":"DEPOSIT","recStatus":"A","remarks":"Testing","ivrPwd":"","seqNo":1,"importRid":0,"appointmentDt":"2020-02-29T02:30:00Z","requestID":99000000010041,"tableTranRID":0,"appointmentCode":"R2Y7H7","title":"存款標題","appointmentContent":"存款","loginAppAgentCodeIn":"1000031235","currCode":"HKD","amt":40000.0,"updBy":36000000010000,"updDT":"2020-09-07T18:03:19.5346681+08:00","agentCName":"姓名"}]',
-											10, 'Y', 0, 'err'
+		EXEC [apiSet].[Finance_SetPitRequest] N'[{
+														"wRowID" : 12,
+														"wCompNo" : 10,
+														"wCageCodeIn" : "1000000001",
+														"wAgentCodeIn" : "1000031235",
+														"wCustReferRID" : 1000049257,
+														"wCustName" : "戶口姓名 A1",
+														"wCustTel" : "26118000",
+														"wTranType" : "PAYCOMM",
+														"wResponseRemark" : "TEST 3",
+														"wAppointmentCode" : "R2Y7H7",
+														"wTitle" : "TEST AA",
+														"wCurrCode" : "CNY",
+														"wAmt" : "12",
+														"wUpdBy" : 1000000000,
+														"wLoginAgentCodeIn" :"1000000002"
+													},{
+														"wRowID" : 13,
+														"wCompNo" : 10,
+														"wCageCodeIn" : "1000000001",
+														"wAgentCodeIn" : "1000031235",
+														"wCustReferRID" : 1000049257,
+														"wCustName" : "戶口姓名 A2",
+														"wCustTel" : "26118000",
+														"wTranType" : "PAYCOMM",
+														"wResponseRemark" : "TEST 3",
+														"wAppointmentCode" : "R2Y7H7",
+														"wTitle" : "TEST AA",
+														"wCurrCode" : "CNY",
+														"wAmt" : "12",
+														"wUpdBy" : 1000000000,
+														"wLoginAgentCodeIn" :"1000000002"
+													}]', 0, 'err'
 
-
-
-											
+			EXEC [apiSet].[Finance_SetLivePitRequest] N'[{"wRowID":0,"wAgentCodeIn":"1000031235","wCompNo":10,"wCageCodeIn":"1000000001","wCustReferRID":1000049257,"wCustName":"戶口姓名 A","wCustTel":"26118000","wTranType":"PAYCOMM","wResponseRemark":"TEST 3","wTitle":"TEST AA","wCurrCode":"CNY","wAmt":12.0,"wUpdBy":1000000000}]', 0, 'err'
+			
 	*/
 )
 AS
 BEGIN
 	SET NOCOUNT ON;
-	DECLARE
-    	@sBeginTranCount		INT = 0,
-		@sRowID					BIGINT = 0,
-        @sLoopStart				INT = 1,
-		@sUpdDt					DATETIME2(7) = dbo.fnUTC8Now(),
-		@sUUID					VARCHAR(30),
-		@sTicketNo				VARCHAR(10),
-		@sCompNo				INT,
-		@sCageCodeIn			VARCHAR(14),
-		@sTickType				VARCHAR(10),
-		@sAgentCodeIn			VARCHAR(14),
-		@sTestMode				INT = 0,	-- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
-		@sNonceToken			VARCHAR(64),
-		@sXML_TableTran			XML,
-		@sRtnTableTranRID		BIGINT
-	
-	
-	DECLARE @sResult TABLE
-	(
-		RowID  BIGINT,
-		UUID   VARCHAR(30)
-	)
-	--SELECT * FROM @sResult sr
-	
+	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+	DECLARE @pRowID					BIGINT = 0,
+			@pTotalUnread			BIGINT,
+			@pUnreadRowID			BIGINT;
+
+	DECLARE @pReturnRID				BIGINT,
+			@pReturnUUID			VARCHAR(34);
+
+	DECLARE @sActionType  NVARCHAR(50);
+
+	/* DBML*/
+		--SELECT	falpr.RowID,
+		--falpr.QRCodeID,
+		--falpr.RequestType,
+		--falpr.CreateAgentCodeIn,
+		--falpr.CreateDialCode,
+		--falpr.CreateTel,
+		--falpr.Title,
+		--falpr.CompNo,
+		--falpr.CageCodeIn,
+		--falpr.CrtTimestamp,
+		--falpr.AgentCodeIn,
+		--falpr.AgentName,
+		--'' AS AgentCode,
+		--'' AS AgentCode_Display,
+		--falpr.CustType,
+		--falpr.CustReferRID,
+		--falpr.CustName,
+		--falpr.CustTel,
+		--falpr.LoginAppAgentCodeIn,
+		--falpr.TranType,
+		--falpr.SeqNo,
+		--falpr.TableTranRID,
+		--falpr.ShowType,
+		--falpr.CurrCode,
+		--falpr.Amt,
+		--falpr.ResponseRemark,
+		--falpr.AppointmentCode,
+		--falpr.AppointmentDT,
+		--falpr.RequestID,
+		--falpr.AuthAgentCodeIn,
+		--falpr.IVRType,
+		--falpr.IVRPwd,
+		--falpr.UUID,
+		--falpr.TicketNumber,
+		--falpr.RecStatus,
+		--falpr.UpdBy,
+		--falpr.UpdDT,
+		--ptra.RowID AS PitTranApiRid 
+		--FROM dbo.FinanceAppsPitRequest falpr 
+		--LEFT JOIN SUNERP.dbo.PitTranRequest_Api ptra ON falpr.RowID = ptra.ImportRID
+		--RETURN
+	/* DBML*/
 
 
-	DECLARE @BaseJsonDataTable TABLE(
-		TestMode INT, 
-		NonceToken VARCHAR(64)
-	);
-
-	CREATE TABLE #sDataSet_SetPitRequest_Api(
-        RowID				BIGINT, 
-		CompNo				INT, 
-		CageCodeIn			VARCHAR(14), 
-		--TicketNumber		VARCHAR(10), -- added on 14/11/2019
-		AgentCodeIn			VARCHAR(14),
-		--CustType			VARCHAR(10), 自己判
-		CustReferRID		BIGINT, 
-		CustName			NVARCHAR(50), 
-		CustTel				VARCHAR(20), 
-		TranType			VARCHAR(20), 
-		RecStatus			CHAR(1), 
-		ResponseRemark		NVARCHAR(2000), 
-		IVRPwd				VARCHAR(64),
-		SeqNo				INT,
-		--AuthAgentCodeIn		varchar(14), 自己判
-		ImportRID			BIGINT,
-		IVRType				VARCHAR(10), -- added on 20/02/2020
-		AppointmentDT		datetime2(7),
-		RequestID			BIGINT,
-		TableTranRID		BIGINT, 
-		AppointmentCode		varchar(14), 
-		Title				NVARCHAR(50),
-		AppointmentContent	NVARCHAR(500), 
-		CurrCode			VARCHAR(3), 
-		Amt					NUMERIC(18,4),	
-		LoginAppAgentCodeIn VARCHAR(14),
-		UpdBy				BIGINT, 
-		UpdDT				DATETIME2(7),
-		AgentName			NVARCHAR(100)
-    );
-
-	CREATE TABLE #sPitRequestList (
-		wRowNum             BIGINT IDENTITY(1, 1) PRIMARY KEY,
-        RowID				BIGINT, 
-		CompNo				INT, 
-		CageCodeIn			VARCHAR(14), 
-		TicketNumber		VARCHAR(10), 
-		AgentCodeIn			VARCHAR(14),
-		CustType			VARCHAR(10), 
-		CustReferRID		BIGINT, 
-		CustName			NVARCHAR(50), 
-		CustTel				VARCHAR(20), 
-		TranType			VARCHAR(20), 
-		RecStatus			CHAR(1), 
-		ResponseRemark		NVARCHAR(2000), 
-		UUID				VARCHAR(30), 			
-		IVRPwd				varchar(500),
-		SeqNo				INT,		
-		AuthAgentCodeIn		varchar(14),
-		ImportRID			BIGINT,
-		IVRType				VARCHAR(10), -- added on 20/02/2020
-		AppointmentDT		datetime2(7),
-		RequestID			BIGINT,
-		TableTranRID		BIGINT,
-		AppointmentCode		varchar(14),
-		Title				NVARCHAR(50),
-		AppointmentContent	NVARCHAR(500), 
-		ShowType			varchar(5),
-		CurrCode			VARCHAR(3), 
-		Amt					NUMERIC(18,4),	
-		CancelReason		NVARCHAR(2000), -- added on 08/04/2020
-		LoginAppAgentCodeIn VARCHAR(14),
-		UpdBy				BIGINT, 
-		UpdDT				DATETIME2(7),
-		RecordState			VARCHAR(1)
-	)
-
-	CREATE TABLE #sRtnTableTranRID (
-		RowID		BIGINT
+	SELECT DISTINCT wRowID
+	INTO
+	    #sDataSet_FinanceAppLivePitRequest
+	FROM OPENJSON(@pJson) 
+	WITH (
+				wRowID				BIGINT,
+				wQRCodeID			NVARCHAR(20),
+				wRequestType		NVARCHAR(20),
+				wCreateAgentCodeIn	VARCHAR(14),
+				wCreateDialCode		VARCHAR(5),
+				wCreateTel			VARCHAR(20),
+				wTitle				NVARCHAR(50),
+				wCompNo				INT,
+				wCageCodeIn			VARCHAR(14),
+				--wCrtTimestamp		DATETIME2(7),
+				wAgentCodeIn		VARCHAR(14),
+				wAgentName			NVARCHAR(100),
+				--wCustType			VARCHAR(10),
+				wCustReferRID		BIGINT,
+				wCustName			NVARCHAR(50),
+				wCustTel			VARCHAR(20),
+				wLoginAppAgentCodeIn VARCHAR(14),
+				wTranType			VARCHAR(20),
+				wSeqNo				INT,
+				wTableTranRID		BIGINT,
+				wShowType			VARCHAR(5),
+				wCurrCode			VARCHAR(3),
+				wAmt				NUMERIC(18, 4),
+				wResponseRemark		NVARCHAR(2000),
+				wAppointmentCode	VARCHAR(14),
+				wAppointmentDT		DATETIME2(7),
+				wRequestID			BIGINT,
+				wAuthAgentCodeIn	VARCHAR(14),
+				wIVRType			VARCHAR(10),
+				wIVRPwd				VARCHAR(64),
+				wUUID				VARCHAR(30),
+				wImportUUID			VARCHAR(30),
+				wTicketNumber		VARCHAR(10),
+				wRecStatus			CHAR(1),
+				wUpdBy				BIGINT
 	)
 
-
-	CREATE TABLE #sPitTranRequestRID (
-		RowID			BIGINT,
-		UUID			VARCHAR(30)
-	)
-
-	-- insert baseJson and Json into temp tables 
-	INSERT INTO @BaseJsonDataTable
-	(
-	    TestMode,
-	    NonceToken
-	)
-	SELECT
-		TestMode,
-		NonceToken
-	FROM OPENJSON(@pBaseJson) 
-	WITH (			 	  
-		TestMode INT '$.testMode', 
-		NonceToken VARCHAR(64) '$.nonceToken'			
-	);
-
-	IF EXISTS(SELECT 1 FROM @BaseJsonDataTable b)
-	BEGIN
-		SELECT TOP 1 
-			@sTestMode = ISNULL(b.TestMode, 0),
-			@sNonceToken = ISNULL(b.NonceToken, '')
-		FROM @BaseJsonDataTable b
-	END
+	SET @pRowID = (SELECT TOP 1 ISNULL(sdsfalpr.wRowID,0) FROM #sDataSet_FinanceAppLivePitRequest sdsfalpr)
 
 
-	INSERT INTO #sDataSet_SetPitRequest_Api
-	(
-	    RowID,
-	    CompNo,
-	    CageCodeIn,
-	    AgentCodeIn,
-	    CustReferRID,
-	    CustName,
-	    CustTel,
-	    TranType,
-	    RecStatus,
-	    ResponseRemark,
-	    IVRPwd,
-	    SeqNo,
-	    ImportRID,
-	    IVRType,
-	    AppointmentDT,
-	    RequestID,
-	    TableTranRID,
-	    AppointmentCode,
-	    Title,
-	    AppointmentContent,
-	    CurrCode,
-	    Amt,
-	    LoginAppAgentCodeIn,
-	    UpdBy,
-	    UpdDT,
-	    AgentName
-	)
-	SELECT  
-		RowID ,
-		CompNo ,
-		CageCodeIn ,
-		AgentCodeIn ,
-		CustReferRID ,
-		CustName ,
-		CustTel ,
-		TranType ,
-		RecStatus ,
-		ResponseRemark ,
-		IVRPwd ,
-		SeqNo ,
-		ImportRID ,
-		IVRType, -- added on 20/02/2020
-		AppointmentDT ,
-		RequestID ,
-		TableTranRID ,
-		AppointmentCode ,
-		Title ,
-		AppointmentContent ,
-		CurrCode ,
-		Amt ,
-		LoginAppAgentCodeIn,
-		UpdBy ,
-		UpdDT,
-		AgentName
-	FROM
-	OPENJSON(@pJson)
-	WITH ( 
-		RowID				BIGINT			'$.rowID' ,
-		CompNo				INT				'$.compNo' ,
-		CageCodeIn			VARCHAR(14)		'$.cageCodeIn' ,
-		AgentCodeIn			VARCHAR(14)		'$.agentCodeIn' ,
-		CustReferRID		BIGINT			'$.custAgentCodeIn' ,
-		CustName			NVARCHAR(50)	'$.custCName' ,
-		CustTel				VARCHAR(20)		'$.custTel' ,
-		TranType			VARCHAR(20)		'$.tranType' ,
-		RecStatus			CHAR(1)			'$.recStatus' ,
-		ResponseRemark		NVARCHAR(2000)	'$.remarks' ,
-		IVRPwd				VARCHAR(64)		'$.ivrPwd' ,	
-		SeqNo				INT				'$.seqNo' ,					
-		ImportRID			BIGINT			'$.importRid' ,
-		IVRType				VARCHAR(10)		'$.ivrType' , -- added on 20/02/2020
-		AppointmentDT		DATETIME2(7)	'$.appointmentDt' ,
-		RequestID			BIGINT			'$.requestID' ,
-		TableTranRID		BIGINT			'$.tableTranRID' ,
-		AppointmentCode		VARCHAR(14)		'$.appointmentCode' ,
-		Title				NVARCHAR(50)	'$.title' ,
-		AppointmentContent	NVARCHAR(500)	'$.appointmentContent' ,				  
-		CurrCode			VARCHAR(3)		'$.currCode' ,
-		Amt					NUMERIC(18, 4)	'$.amt' ,
-		LoginAppAgentCodeIn	VARCHAR(14)		'$.loginAgentCodeIn' ,
-		UpdBy				BIGINT			'$.updBy' ,
-		UpdDT				DATETIME2(7)	'$.updDT',
-		AgentName			NVARCHAR(100)	'$.agentCName' 
-	)
+	SET @sActionType = (CASE WHEN @pRowID = 0 THEN 'SET_PIT_RECORD' ELSE 'UPDATE_PIT_RECORD'  END)
 
-			
-	SELECT TOP 1 @sAgentCodeIn = AgentCodeIn FROM #sDataSet_SetPitRequest_Api
-    
+	--SELECT @sActionType
 
+
+	EXEC SUNERP.spa.SetProcessFinanceAppsPitRequest @pActionType = @sActionType,                 -- char(30)
+	                                                @pJsonData =  @pJson,                  -- nvarchar(max)
+	                                                @pErrCode = @pErrCode OUTPUT,      -- int
+	                                                @pErrMsg = @pErrMsg OUTPUT,        -- nvarchar(200)
+	                                                @pReturnRID = @pReturnRID OUTPUT,  -- bigint
+	                                                @pReturnUUID = @pReturnUUID OUTPUT -- varchar(30)
 	
-
-
-	SET @sUUID = RollsMary.dbo.fnGetGuid(@pMainCompNo,'PIT')
-	INSERT INTO #sPitRequestList
-	(
-	    RowID,
-	    CompNo,
-	    CageCodeIn,
-	    TicketNumber,
-	    AgentCodeIn,
-	    CustType,
-	    CustReferRID,
-	    CustName,
-	    CustTel,
-	    TranType,
-	    RecStatus,
-	    ResponseRemark,
-	    UUID,
-	    IVRPwd,
-	    SeqNo,
-	    AuthAgentCodeIn,
-	    ImportRID,
-	    IVRType,
-	    AppointmentDT,
-	    RequestID,
-	    TableTranRID,
-	    AppointmentCode,
-	    Title,
-	    AppointmentContent,
-	    ShowType,
-	    CurrCode,
-	    Amt,
-	    CancelReason,
-	    LoginAppAgentCodeIn,
-	    UpdBy,
-	    UpdDT,
-	    RecordState
-	)
-	SELECT 
-		vdsspr.RowID,
-		vdsspr.CompNo,
-		vdsspr.CageCodeIn,
-		'',
-		CASE WHEN ISNULL(a.wCName, '') = vdsspr.AgentName THEN vdsspr.AgentCodeIn ELSE '' END,
-		CASE WHEN ma.RowID IS NULL THEN 'OTHER' ELSE CASE WHEN ISNULL(ma.wAuthIdentity, '') IN ('OWNER', 'BOSS', '') THEN ISNULL(ma.wAuthIdentity, '') ELSE 'AUTH' END END,
-		vdsspr.CustReferRID,
-		vdsspr.CustName,
-		vdsspr.CustTel,
-		vdsspr.TranType,
-		vdsspr.RecStatus,
-		vdsspr.ResponseRemark,
-		@sUUID,
-		'',
-		vdsspr.SeqNo,
-		'',
-		vdsspr.ImportRID,
-		'',
-		vdsspr.AppointmentDT,
-		0,
-		vdsspr.TableTranRID,
-		vdsspr.AppointmentCode,
-		vdsspr.Title,
-		vdsspr.AppointmentContent,
-		'A',
-		vdsspr.CurrCode,
-		vdsspr.Amt,
-		N'', -- added on 08/04/2020
-		vdsspr.LoginAppAgentCodeIn,
-		vdsspr.UpdBy,
-		@sUpdDT,
-		'I' 
-	FROM #sDataSet_SetPitRequest_Api vdsspr
-	LEFT JOIN RollsMary.dbo.mAgent a
-		ON vdsspr.AgentCodeIn = a.wAgentCodeIn
-	LEFT JOIN RollsMary.dbo.mAgent ma
-		ON vdsspr.CustReferRID = ma.RowID
-	WHERE vdsspr.RowID = 0
-
-	UNION ALL
-
-	SELECT 
-		ptrapi.RowID,
-		ptrapi.CompNo,
-		ptrapi.CageCodeIn,
-		ptrapi.TicketNumber,
-		ptrapi.AgentCodeIn,
-		ptrapi.CustType,
-		ptrapi.CustReferRID,
-		ptrapi.CustName,
-		ptrapi.CustTel,
-		vdsspr.TranType,
-		vdsspr.RecStatus,
-		vdsspr.ResponseRemark,
-		ptrapi.UUID,
-		ptrapi.IVRPwd,
-		vdsspr.SeqNo,
-		ptrapi.AuthAgentCodeIn,
-		vdsspr.ImportRID,
-		ptrapi.IVRType, -- added on 20/02/2020
-		vdsspr.AppointmentDT,
-		ptrapi.RequestID,
-		vdsspr.TableTranRID,
-		vdsspr.AppointmentCode,
-		vdsspr.Title,
-		vdsspr.AppointmentContent,
-		ptrapi.ShowType,
-		vdsspr.CurrCode,
-		vdsspr.Amt,
-		ptrapi.CancelReason, -- added on 08/04/2020
-		vdsspr.LoginAppAgentCodeIn,
-		vdsspr.UpdBy,
-		@sUpdDT,
-		'U' 
-	FROM #sDataSet_SetPitRequest_Api vdsspr
-	INNER JOIN dbo.PitTranRequest_Api ptrapi 
-		ON vdsspr.RowID = ptrapi.RowID
-	WHERE vdsspr.RowID != 0
-
-	-- Update 戶主 一熊無戶主data問題
-	UPDATE sprl 
-	SET 
-		sprl.CustReferRID = ma.RowID,
-		sprl.CustType = 'OWNER'
-	FROM #sPitRequestList sprl
-	INNER JOIN RollsMary.dbo.mAgent ma
-		ON ma.wUpLvlAgentCodeIn = sprl.AgentCodeIn
-		AND ma.wType = 'AUTH'
-		AND ma.wAuthIdentity = 'OWNER'
-		AND ma.wStatus = 'A'
-		AND ma.wCName = sprl.CustName
-	WHERE 
-		sprl.RowID = 0
-		AND sprl.AgentCodeIn = CAST(sprl.CustReferRID AS VARCHAR(14))
+													
+	--return
+	SELECT	falpr.RowID,
+            falpr.QRCodeID,
+            falpr.RequestType,
+            falpr.CreateAgentCodeIn,
+            falpr.CreateDialCode,
+            falpr.CreateTel,
+            falpr.Title,
+            falpr.CompNo,
+            falpr.CageCodeIn,
+            falpr.CrtTimestamp,
+            falpr.AgentCodeIn,
+			ma.wAgentCode AS AgentCode,
+			ma.wAgentCode_Display AS AgentCode_Display,
+            falpr.AgentName,
+            falpr.CustType,
+            falpr.CustReferRID,
+            falpr.CustName,
+            falpr.CustTel,
+            falpr.LoginAppAgentCodeIn,
+            falpr.TranType,
+            falpr.SeqNo,
+            falpr.TableTranRID,
+            falpr.ShowType,
+            falpr.CurrCode,
+            falpr.Amt,
+            falpr.ResponseRemark,
+            falpr.AppointmentCode,
+            falpr.AppointmentDT,
+            falpr.RequestID,
+            falpr.AuthAgentCodeIn,
+            falpr.IVRType,
+            falpr.IVRPwd,
+            falpr.UUID,
+            falpr.TicketNumber,
+            falpr.RecStatus,
+            falpr.UpdBy,
+            falpr.UpdDT,
+			ISNULL (ptra.RowID,0) AS 'PitTranApiRid' 
+	FROM dbo.FinanceAppsPitRequest falpr 
+	LEFT JOIN SUNERP.dbo.PitTranRequest_Api ptra ON falpr.RowID = ptra.ImportRID
+	LEFT JOIN RollsMary.dbo.mAgent ma ON falpr.AgentCodeIn = ma.wAgentCodeIn
 	
-	SET @sBeginTranCount = @@trancount;
-    SELECT @pErrCode = 0,
-		   @pErrMsg = '';	
+	WHERE (falpr.RowID = @pReturnRID OR ISNULL(@pReturnRID,0) = 0)
+	  AND (falpr.UUID = @pReturnUUID  OR ISNULL(@pReturnUUID,'') = '')
+	 AND (ISNULL(@pReturnRID,0) <> 0  OR ISNULL(@pReturnUUID,'') <> '')
 
-	BEGIN TRY
-		--Checking limit
-		IF ( SELECT COUNT(sdsspra.RowID) 
-			FROM #sDataSet_SetPitRequest_Api sdsspra
-				INNER JOIN RollsMary.dbo.mTable mt ON sdsspra.TableTranRID = mt.wTableCodeIn
-			WHERE sdsspra.Amt < ISNULL(mt.wMinAmt,0) OR ISNULL(mt.wMinAmt,0) = 0) > 0
-		BEGIN
-			SET @pErrCode = 9040;
-			SET @pErrMsg = N'ERR_UNDER_TABLE_MIN_AMT';
-			RAISERROR(@pErrMsg,16,1);
-		END
-
-
-	    -- Try to make the transaction scope as small as possible to reduce locking
-
-        IF @sBeginTranCount = 0 BEGIN
-	        BEGIN TRAN
-	    END
-		
-			SELECT TOP 1 @sCompNo = sprl.CompNo, @sCageCodeIn = sprl.CageCodeIn, @sTickType = 'PTRAPI' FROM #sPitRequestList sprl
-		
-			SET @sUUID = RollsMary.dbo.fnGetGuid(@pMainCompNo,'PIT')
-			SET @sTicketNo = ''
-			exec [spa].[GetAutoGenRefNo] @sCompNo, @sCageCodeIn, '', @sTickType, @sTicketNo output;
-			
-
-			SET @sLoopStart = 1
-			WHILE (@sLoopStart <= (SELECT COUNT(*) FROM #sPitRequestList))
-			BEGIN
-
-				-- call [spa].[SetTableTran] 進行BK台
-				SET @sXML_TableTran = '';
-
-				SELECT @sXML_TableTran = (
-					SELECT
-						0 AS RowID,
-						CompNo AS wCompNo,
-						CAST(TableTranRID AS VARCHAR(14)) AS wTableCodeIn,
-						@sUpdDt AS wCurDateTime,
-						@sAgentCodeIn AS wAgentCodeIn,
-						CustName AS wCustName,
-						AppointmentDT AS wBookDateTime,
-						NULL AS wBookDateTimeTo,
-						AppointmentDT AS wInDateTime,
-						NULL AS wOutDateTime,
-						NULL AS wCapital,
-						NULL AS wRemark,
-						'O' AS wStatus,
-						UpdBy AS wUpdBy,
-						@sUpdDt AS wUpdDt,
-						NULL AS wCurrCode,
-						NULL AS wFxRate			
-					FROM #sPitRequestList 
-					WHERE wRowNum = @sLoopStart AND TableTranRID != 0
-					FOR XML RAW('Record'), ROOT('DataSet')
-				);
-
-				IF @sXML_TableTran IS NOT NULL BEGIN
-				INSERT INTO #sRtnTableTranRID
-				(
-					RowID
-				)
-				EXEC RollsMary.spa.SetTableTran @pXML = @sXML_TableTran,                 -- xml
-												@pActionType = 'I',           -- char(1)
-												@pMainCompNo = @pMainCompNo , -- int
-												@pNonceToken = '',            -- varchar(64)
-												@pErrCode = @pErrCode OUTPUT, -- int
-												@pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
-			
-				IF @pErrCode > 0
-				BEGIN
-					RAISERROR(@pErrMsg, 16, 1);
-				END;
-			
-				SET @sRtnTableTranRID = ''
-				SELECT @sRtnTableTranRID = RowID
-				FROM #sRtnTableTranRID
-
-				UPDATE sprl 		
-				SET TableTranRID = @sRtnTableTranRID
-				FROM #sPitRequestList sprl
-				WHERE sprl.wRowNum = @sLoopStart
-
-			END
-
-			DECLARE @sRequestJSONdata NVARCHAR(MAX) = 
-			(
-				SELECT 						
-					sprl.RowID,
-					sprl.CompNo,
-					sprl.CageCodeIn,
-					CASE WHEN sprl.RecordState = 'I' THEN @sTicketNo ELSE sprl.TicketNumber END AS TicketNumber,
-					sprl.AgentCodeIn,
-					sprl.CustType,
-					sprl.CustReferRID,
-					sprl.CustName,
-					sprl.CustTel,
-					sprl.TranType,
-					sprl.RecStatus,
-					sprl.ResponseRemark,
-					ISNULL(sprl.UUID, @sUUID) AS UUID,
-					sprl.IVRPwd,
-					sprl.SeqNo,
-					sprl.AuthAgentCodeIn,
-					sprl.ImportRID,	
-					sprl.IVRType, -- added on 20/02/2020
-					sprl.AppointmentDT,
-					sprl.RequestID,
-					sprl.TableTranRID,
-					sprl.AppointmentCode,
-					sprl.Title,
-					sprl.AppointmentContent,
-					sprl.ShowType,
-					sprl.CurrCode,
-					sprl.Amt,
-					sprl.CancelReason, -- added on 08/04/2020
-					sprl.LoginAppAgentCodeIn,
-					sprl.UpdBy,
-					sprl.UpdDT,
-					sprl.RecordState 
-				FROM #sPitRequestList sprl 
-				WHERE wRowNum = @sLoopStart
-			FOR JSON AUTO, INCLUDE_NULL_VALUES,  WITHOUT_ARRAY_WRAPPER 
-			);
-
-			INSERT INTO #sPitTranRequestRID	(RowID, UUID)
-			EXEC spa.SetPitTranRequest_Api @pBaseJson = @pBaseJson ,             -- nvarchar(max)
-				                            @pJson = @sRequestJSONdata ,                 -- nvarchar(max)
-				                            @pMainCompNo = @pMainCompNo ,             -- int
-				                            @pIsReturnRID = @pIsReturnRID ,           -- char(1)
-				                            @pErrCode = @pErrCode OUTPUT , -- int
-				                            @pErrMsg = @pErrMsg OUTPUT     -- nvarchar(200)
-				
-			
-			IF @pErrCode > 0 BEGIN
-				RAISERROR (@pErrMsg, 16, 1);
-			END
-			SELECT @sRowID = sptrr.RowID FROM #sPitTranRequestRID sptrr
-								
-			Set @sLoopStart = @sLoopStart + 1
-	
-		END
-			
-	   IF @pIsReturnRID = 'Y' BEGIN
-	   SELECT RowID, UUID  FROM #sPitTranRequestRID
-	   END
-
-	   IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
-            IF @sTestMode = 1
-                ROLLBACK;
-            ELSE
-                COMMIT;
-        END
-		
-    END TRY
-    BEGIN CATCH
-		DECLARE 
-        	@sErrorNum INT, 
-            @sCatchErrorMessage NVARCHAR(4000), 
-            @xstate INT,
-            @sProcedureName VARCHAR(100),
-            @sRtnCodeLog INT,
-            @sErrMessageLog NVARCHAR(4000),
-			@sErrorMessage		NVARCHAR(4000);
-        
-		    SET @sErrorNum = ERROR_NUMBER(); 
-            SET @sCatchErrorMessage = ERROR_MESSAGE(); 
-            SET @xstate = XACT_STATE(); 
-            SET @sProcedureName = OBJECT_NAME(@@PROCID);
-		
-        IF ISNULL(@pErrCode, 0) = 0 BEGIN
-        	SET @pErrCode = 999;
-        END
-        SET @sErrorMessage = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
-        IF (@pErrMsg = '')
-		SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
-		PRINT @pErrMsg
-        IF @sBeginTranCount = 0 BEGIN
-			IF @xstate <> 0
-            ROLLBACK;
-			        
-        -- Write Log
-  		EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @sErrorMessage, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
-		END
-		ELSE
-			THROW
-    END CATCH
-		   
-	IF OBJECT_ID('tempdb..#sPitRequestList') IS NOT NULL 
-		DROP TABLE #sPitRequestList
-
-	IF OBJECT_ID('tempdb..#sPitTranRequestRID') IS NOT NULL 
-		DROP TABLE #sPitTranRequestRID
-	
-	IF OBJECT_ID('tempdb..#sDataSet_SetPitRequest_Api') IS NOT NULL 
-		DROP TABLE #sDataSet_SetPitRequest_Api
-	
-	IF OBJECT_ID('tempdb..#sRtnTableTranRID') IS NOT NULL 
-		DROP TABLE #sRtnTableTranRID
-
+	IF object_id('tempdb..#sDataSet_FinanceAppLivePitRequest') IS NOT NULL
+		DROP TABLE #sDataSet_FinanceAppLivePitRequest
 
 END
+
 GO

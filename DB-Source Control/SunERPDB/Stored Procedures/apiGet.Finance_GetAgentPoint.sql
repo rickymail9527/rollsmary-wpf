@@ -6,13 +6,22 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentPoint] (
 	/*
 		Finance App
 		2.8 Get Agent Point 戶口概況-戶口積分/消費概況
+
+
+		exec  [apiGet].[Finance_GetAgentPoint] '4000029818', '201612'
+		exec  [apiGet].[Finance_GetAgentPoint] '1000010180', '201609'
+		exec  [apiGet].[Finance_GetAgentPoint] '10000000015857', '202008'
+
+		exec  [apiGet].[Finance_GetAgentPoint] '10000000015857', '202008',
+		N'[{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"ACT_SHARE_REMAIN","wLocationGrp":"mac01","wCurrCode":"HKD","wAmount_Share":11696.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"BF_POINT","wLocationGrp":"aust01","wCurrCode":"AUD","wAmount_Share":2200.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"BF_POINT","wLocationGrp":"philip02","wCurrCode":"HKD","wAmount_Share":2388.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"BF_POINT","wLocationGrp":"philip02","wCurrCode":"PHP","wAmount_Share":51234.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"BONUS_POINT","wLocationGrp":"mac01","wCurrCode":"HKD","wAmount_Share":0.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"CUR_EXP","wLocationGrp":"aust01","wCurrCode":"AUD","wAmount_Share":1500.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"CUR_EXP","wLocationGrp":"mac01","wCurrCode":"HKD","wAmount_Share":15230.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"CUR_EXP","wLocationGrp":"philip02","wCurrCode":"PHP","wAmount_Share":5850.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"CUR_EXP_CARD","wLocationGrp":"mac01","wCurrCode":"HKD","wAmount_Share":0.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"CUR_SHARE_REMAIN","wLocationGrp":"aust01","wCurrCode":"AUD","wAmount_Share":2200.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"CUR_SHARE_REMAIN","wLocationGrp":"philip02","wCurrCode":"HKD","wAmount_Share":2388.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"CUR_SHARE_REMAIN","wLocationGrp":"philip02","wCurrCode":"PHP","wAmount_Share":51234.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"CURRENT_POINT","wLocationGrp":"mac01","wCurrCode":"HKD","wAmount_Share":11696.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"SHARE_POINT_REMAIN","wLocationGrp":"aust01","wCurrCode":"AUD","wAmount_Share":2200.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"SHARE_POINT_REMAIN","wLocationGrp":"mac01","wCurrCode":"HKD","wAmount_Share":11696.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"SHARE_POINT_REMAIN","wLocationGrp":"philip02","wCurrCode":"HKD","wAmount_Share":2388.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000},{"wAgentCodeIn":"10000000015857","wAgentCode_Display":"(AB) 062組 771","wCName":"陳大明","wType":"SHARE_POINT_REMAIN","wLocationGrp":"philip02","wCurrCode":"PHP","wAmount_Share":51234.0000,"wAmount_WynnShare":0.0000,"wAmount_NonShare":0.0000}]'
+
+
 	*/
 
-	-- exec  [apiGet].[Finance_GetAgentPoint] '4000029818', '201612'
-	-- exec  [apiGet].[Finance_GetAgentPoint] '1000010180', '201609'
-
+	
 	@pAgentCodeIn		VARCHAR(14),
-	@pYearMth			VARCHAR(6)
+	@pYearMth			VARCHAR(6),
+	@pJson				NVARCHAR(MAX) 
 )
 AS
 BEGIN
@@ -21,8 +30,6 @@ BEGIN
 	DECLARE @sTotalExp				NUMERIC(18,4) = 0,
 			@sTotalSharePoint		NUMERIC(18,4) = 0,
 			@sTotalNonSharePoint	NUMERIC(18,4) = 0;
-
-	
 	declare  @sRtnLst as TABLE
 	(   	
 		wTotalExpenseinHKD		 NUMERIC(18,4) default(0),
@@ -44,14 +51,15 @@ BEGIN
 	--select * from @sRtnLst; return
 
 	CREATE TABLE #sPointTable (
-		wAgentCodeIn	  VARCHAR(14),
-		wAgentCode_Display NVARCHAR(30),
-		wCName			  NVARCHAR(50),
-		wType			  VARCHAR(20),
-		wLocationGrp	  VARCHAR(15),
-		wCurrCode		  VARCHAR(3),
-		wAmount_Share	  DECIMAL(18, 4),
-		wAmount_NonShare	  DECIMAL(18, 4)
+		wAgentCodeIn			VARCHAR(14),
+		wAgentCode_Display		NVARCHAR(30),
+		wCName					NVARCHAR(50),
+		wType					VARCHAR(20),
+		wLocationGrp			VARCHAR(15),
+		wCurrCode				VARCHAR(3),
+		wAmount_Share			DECIMAL(18, 4),
+		wAmount_WynnShare		DECIMAL(18,4),
+		wAmount_NonShare		DECIMAL(18, 4)
 	);
 
 	CREATE TABLE #sTranList (
@@ -84,7 +92,17 @@ BEGIN
 		wToCurrCode VARCHAR(3),
 		wCurrCodeAvailable CHAR(1)
 	)	
-
+	
+	---------------------------------------------------------------------------------------------------------------------
+	DECLARE @sCurDateTime DATETIME2(7) = dbo.fnUTC8Now()
+	IF(@pYearMth IS NULL)
+	BEGIN
+		SELECT TOP 1 @pYearMth = CONCAT(msp.wYear,msp.wMonth)
+		FROM RollsMary.dbo.mSettlePeriod msp
+		WHERE msp.wCompNo = 95 AND
+				@sCurDateTime BETWEEN msp.wStartDateTime AND msp.wEndDateTime
+	END 
+	
 	---------------------------------------------------------------------------------------------------------------------
 
 	--匯率
@@ -93,18 +111,57 @@ BEGIN
 
 	---------------------------------------------------------------------------------------------------------------------
 
-	INSERT INTO #sPointTable
-		   ( wAgentCodeIn,
-			wAgentCode_Display,
-			wCName,
-			wType,
-			wLocationGrp,
-			wCurrCode,
-			wAmount_Share,
-			wAmount_NonShare )
-	EXEC RollsMary.[spq].[GetAgentPointExp] @pAgentCodeIn, @pYearMth, ''
+	--V1
+	--INSERT INTO #sPointTable
+	--	   ( wAgentCodeIn,
+	--		wAgentCode_Display,
+	--		wCName,
+	--		wType,
+	--		wLocationGrp,
+	--		wCurrCode,
+	--		wAmount_Share,
+	--		wAmount_NonShare )
+	--EXEC RollsMary.[spq].[GetAgentPointExp] @pAgentCodeIn, @pYearMth, ''
 
-	UPDATE p SET p.wAmount_Share = p.wAmount_Share * -1, p.wAmount_NonShare = p.wAmount_NonShare * -1
+	-- V2 @20201021
+
+	INSERT INTO #sPointTable 
+	(  
+		wAgentCodeIn,
+		wAgentCode_Display,
+		wCName,
+		wType,
+		wLocationGrp,
+		wCurrCode,
+		wAmount_Share,
+		wAmount_WynnShare,
+		wAmount_NonShare
+     )
+	SELECT wAgentCodeIn,
+           wAgentCode_Display,
+           wCName,
+           wType,
+           wLocationGrp,
+           wCurrCode,
+           wAmount_Share,
+           wAmount_WynnShare,
+           wAmount_NonShare
+	FROM OPENJSON(@pJson) 		
+	WITH (
+		wAgentCodeIn varchar(14),
+		wAgentCode_Display Nvarchar(30),
+		wCName Nvarchar(50),
+		wType varchar(20),
+		wLocationGrp varchar(10),
+		wCurrCode varchar(3),
+		wAmount_Share decimal(18,4),
+		wAmount_WynnShare decimal(18,4),
+		wAmount_NonShare decimal(18,4)
+	);
+
+	--SELECT * FROM	  #sPointTable WHERE wType IN ('BF_EXP', 'BF_EXP_CARD' )
+
+	UPDATE p SET p.wAmount_Share = p.wAmount_Share * -1, p.wAmount_NonShare = p.wAmount_NonShare * -1, p.wAmount_WynnShare = p.wAmount_WynnShare * -1
 	FROM #sPointTable p
 	WHERE p.wType = 'FREE_POINT'
 
@@ -123,23 +180,23 @@ BEGIN
 			(wAgentCodeIn, wCurrCode, wSharePoint, wNonSharePoint, wShareBFExp, wNonShareBFExp, wShareCurrentExp, wNonShareCurrentExp, wNonShareNetPoint, wShareNetPoint,wShareTotalExp_NoCard,wShareTotalExp_Card,wNonShareTotalExp_NoCard,wNonShareTotalExp_Card)		
 		SELECT @pAgentCodeIn AS wAgentCodeIn, spt.wCurrCode,
 		--共用積分(共用) wSharePoint
-		SUM((CASE WHEN  spt.wType IN ('BONUS_POINT', 'BF_TELB_POINT', 'MTHINT_POINT','BF_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT') THEN spt.wAmount_Share ELSE 0 END)) AS wShare,		
+		SUM((CASE WHEN  spt.wType IN ('BONUS_POINT', 'BF_TELB_POINT', 'MTHINT_POINT','BF_POINT', 'CURRENT_POINT', 'CUR_TELB_POINT') THEN spt.wAmount_Share + spt.wAmount_WynnShare ELSE 0 END)) AS wShare,		
 		--永利積分 wNonSharePoint
 		SUM((CASE WHEN spt.wType IN ('BONUS_POINT', 'BF_TELB_POINT', 'MTHINT_POINT','BF_POINT','CURRENT_POINT', 'CUR_TELB_POINT') THEN spt.wAmount_NonShare ELSE 0 END) ) AS wNonShare,				
 		--欠前消費(共用)	 wShareBFExp
-		SUM((CASE WHEN spt.wType IN ('BF_EXP', 'BF_EXP_CARD' ) THEN spt.wAmount_Share ELSE 0 END)) AS wBFExp_Share,
+		SUM((CASE WHEN spt.wType IN ('BF_EXP', 'BF_EXP_CARD' ) THEN spt.wAmount_Share + spt.wAmount_WynnShare ELSE 0 END)) AS wBFExp_Share,
 		--欠前消費(永利) wNonShareBFExp
 		SUM((CASE WHEN spt.wType IN ('BF_EXP', 'BF_EXP_CARD' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wBFExp_NonShare,
 		--本月消費(共用) wShareCurrentExp
-		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'CUR_EXP_CARD', 'NEGPOINT_EXP', 'FREE_POINT' ) THEN spt.wAmount_Share ELSE 0 END) ) AS wCurExp_Share,
+		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'CUR_EXP_CARD', 'NEGPOINT_EXP', 'FREE_POINT' ) THEN spt.wAmount_Share + spt.wAmount_WynnShare ELSE 0 END) ) AS wCurExp_Share,
 		--本月消費(永利) wNonShareCurrentExp
 		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'CUR_EXP_CARD', 'NEGPOINT_EXP', 'FREE_POINT' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wCurExp_NonShare,
 		0 AS wNonShareNetPoint, 
 		0 AS wShareNetPoint,
 		--本月消費(共用)，不包卡消费
-		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'NEGPOINT_EXP', 'FREE_POINT', 'BF_EXP') THEN spt.wAmount_Share ELSE 0 END)) AS wTotalExp_NoCard_Share,
+		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'NEGPOINT_EXP', 'FREE_POINT', 'BF_EXP') THEN spt.wAmount_Share + spt.wAmount_WynnShare ELSE 0 END)) AS wTotalExp_NoCard_Share,
 		--本月卡消費(共用)，只包卡消费
-		SUM((CASE WHEN spt.wType IN ('CUR_EXP_CARD','BF_EXP_CARD') THEN spt.wAmount_Share ELSE 0 END)) AS wTotalExp_Card_Share,		
+		SUM((CASE WHEN spt.wType IN ('CUR_EXP_CARD','BF_EXP_CARD') THEN spt.wAmount_Share + spt.wAmount_WynnShare ELSE 0 END)) AS wTotalExp_Card_Share,		
 		--本月消費(永利) 不包卡消费
 		SUM((CASE WHEN spt.wType IN ('CUR_EXP', 'NEGPOINT_EXP', 'FREE_POINT', 'BF_EXP' ) THEN spt.wAmount_NonShare ELSE 0 END) ) AS wTotalExp_NoCard_NonShare,	
 		--本月消費(永利) 只包卡消费
@@ -208,4 +265,6 @@ BEGIN
 		DROP TABLE #tmpCurrRate
 
 END
+
+
 GO

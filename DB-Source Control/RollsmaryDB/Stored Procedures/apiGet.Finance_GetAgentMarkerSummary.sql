@@ -180,12 +180,25 @@ BEGIN
     (   SELECT
 		  e.wAgentCodeIn AS wAgentCodeIn,
 		  e.wCurrCode AS wCurrCode,
-		  ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0) AS wIOU,
+		  --ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0) AS wIOU,
+		  --(CASE
+			 --  WHEN DATEADD(d, e.wCreditDay - 1, CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0)
+			 --  ELSE 0
+		  -- END
+		  --) AS wIOUOverdue
 		  (CASE
-			   WHEN DATEADD(d, e.wCreditDay - 1, CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0)
+			   WHEN (DATEDIFF(DAY, e.wCheckOutDateTime, @sCutOffDate) + 1 >= ISNULL(e.wCreditDay, 0))
+			   THEN 0 
+			   ELSE ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0)
+		   END
+		  ) AS wIOU,
+		  (CASE
+			   WHEN (DATEDIFF(DAY, e.wCheckOutDateTime, @sCutOffDate) + 1 >= ISNULL(e.wCreditDay, 0))
+			   THEN ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0)
 			   ELSE 0
 		   END
 		  ) AS wIOUOverdue
+
 	   FROM dbo.eIOUTran e WITH (NOLOCK)
 	   INNER JOIN #subAgentCodeIn al ON e.wAgentCodeIn = al.wAgentCodeIn
 	   WHERE e.wTranType IN ('SO', 'IO', 'CIO','PO')
@@ -202,9 +215,21 @@ BEGIN
 	   SELECT
 		  e.wAgentCodeIn AS wAgentCodeIn,
 		  e.wCurrCode AS wCurrCode,
-		  ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0) AS wIOU,
+		  --ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0) AS wIOU,
+		  --(CASE
+			 --  WHEN DATEADD(d, e.wCreditDay - 1, CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0)
+			 --  ELSE 0
+		  -- END
+		  --) AS wIOUOverdue
 		  (CASE
-			   WHEN DATEADD(d, e.wCreditDay - 1, CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0)
+			   WHEN (DATEDIFF(DAY, e.wCheckOutDateTime, @sCutOffDate) + 1 >= ISNULL(e.wCreditDay, 0))
+			   THEN 0 
+			   ELSE ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0)
+		   END
+		  ) AS wIOU,
+		  (CASE
+			   WHEN (DATEDIFF(DAY, e.wCheckOutDateTime, @sCutOffDate) + 1 >= ISNULL(e.wCreditDay, 0))
+			   THEN ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0)
 			   ELSE 0
 		   END
 		  ) AS wIOUOverdue
@@ -448,7 +473,8 @@ BEGIN
 	   DROP TABLE #sIOU;
     IF OBJECT_ID('tempdb..#sIOUPenalty') IS NOT NULL
 	   DROP TABLE #sIOUPenalty;
-
+	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
+	   DROP TABLE #tmpCurrRate;
 END;
 
 

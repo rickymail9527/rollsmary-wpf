@@ -8,5 +8,5 @@ CREATE TABLE [dbo].[FinanceAppsSMSCntBal]
 [TotUnreadCnt] [int] NULL
 )
 GO
-ALTER TABLE [dbo].[FinanceAppsSMSCntBal] ADD PRIMARY KEY CLUSTERED  ([RowID])
+ALTER TABLE [dbo].[FinanceAppsSMSCntBal] ADD CONSTRAINT [PK__FinanceA__FFEE745169020186] PRIMARY KEY CLUSTERED  ([RowID])
 GO

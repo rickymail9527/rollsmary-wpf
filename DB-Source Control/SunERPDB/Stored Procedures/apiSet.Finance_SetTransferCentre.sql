@@ -44,7 +44,7 @@ BEGIN
 			"wCName":"張XX",
 			"wCurrCode":"HKD",
 			"wAmount":"1.0",
-			"wLocation":"cambodia"
+			"wLocation":"macau"
 		},{
 			"wAgentCodeIn":"1000048718",
 			"wCName":"張XX",
@@ -52,14 +52,20 @@ BEGIN
 			"wAmount":"1.0",
 			"wLocation":"cambodia"
 		}]',
-		N'{
+		N'[{
 			"wAgentCodeIn":"1000048719",
 			"wCName":"張XX",
 			"wCurrCode":"HKD",
 			"wAmount":"1.0",
 			"wLocation":"cambodia"
-		}',
-		22, '86', '88888888' ,'IOS', 'ACSiPhone' , 0, 'a'
+		},{
+			"wAgentCodeIn":"1000048718",
+			"wCName":"張XX",
+			"wCurrCode":"HKD",
+			"wAmount":"1.0",
+			"wLocation":"macau"
+		}]',
+		27, '86', '88888888' ,'IOS', 'ACSiPhone' , 0, 'a'
 
 	*/
 	SET NOCOUNT ON;
@@ -1007,7 +1013,7 @@ BEGIN
 									 @sTmpCompAmt = wAmount,
 									 @sTmpLoctionGrp = wlocationGrp,
 									 @sTmpChipStoreType = wChipStoreType
-						FROM ctw_data	
+						FROM ctw_data;	
 
 						-- Update ExcludeComp List
 						IF (@sTmpChipStoreType = 'STORE_C')
@@ -1209,7 +1215,7 @@ BEGIN
 				RAISERROR (@pErrMsg, 16, 1);   
 			END 
 
-
+						
 			--------------------------------------------------------------------------------------------------
 			--Gen Remark--------------------------------------------------------------------------------------------------
 			--1萬 人民幣轉帳至[(BB) 003組 1施閩]
@@ -1332,11 +1338,21 @@ BEGIN
 							FOR xml raw('ChipTranDtl'), type 
 						)
 					FOR XML PATH('DataSet'))
-				
-					INSERT INTO #RtnResult
-					EXEC [Rollsmary].[spa].[SetTransferCentre] @sXMLStr, 'N', '', 'Y', @sGuid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 
-					
+
+					DECLARE @pSTCErrCode INT = 0, @pSTCErrMsg NVARCHAR(200);
+	
+					INSERT INTO #RtnResult
+					EXEC [Rollsmary].[spa].[SetTransferCentre] @sXMLStr, 'N', '', 'Y', @sGuid OUTPUT, @pSTCErrCode OUTPUT, @pSTCErrMsg OUTPUT;
+
+					IF (@pSTCErrCode <> 0)
+					BEGIN
+						SET @pErrCode = 9024;
+						SET @pErrMsg = 'ERR_TRANSFER_FAIL (' + @pSTCErrMsg + ')';
+					END;
+
+
+
 					------ Set TransferCentre History For Apps Transfer History
 					UPDATE [SUNERP].[dbo].[FinanceAppsTransferHist]
 					SET UUID = @sGuid
@@ -1487,5 +1503,5 @@ BEGIN
 		DROP TABLE #CurrentResult
 END
 
---SELECT @pErrMsg
+--SELECT @pErrCode AS ErrCode , @pErrMsg AS pErrMsg
 GO

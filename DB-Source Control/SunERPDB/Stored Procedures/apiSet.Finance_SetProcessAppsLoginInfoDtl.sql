@@ -6,28 +6,7 @@ GO
 CREATE PROCEDURE [apiSet].[Finance_SetProcessAppsLoginInfoDtl]
 (
 	/*
-		版面: OP#36912, UE APPS API, Log住不同形式登入的內容
-
-		DECLARE @pErrCode INT = 0 ,
-				@pErrMsg NVARCHAR(200);
-		EXEC [apiSet].[UEApps_SetProcessAppsLoginInfoDtl] 
-		N'{
-			"TestMode": "0",
-			"NonceToken": "",
-			"LastUpdDT": "2019-06-21 11:33:23.46"
-		}',
-		N'{
-			"AppsId":"d1886858f3f94b44885476e84924d11509382f14",
-			"DialCode":"853",
-			"Tel":"62880000",
-			"AgentCodeIn":"1000031235",
-			"LoginStatus":"SUCCESS",
-			"ApiName":"telLogin",
-			"ApiRequestStr": "[{\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\"dialCode\":\"853\",\"tel\":\"62880000\",\"agentCodeIn\":\"1000031235\",\"appPassword\":\"JnQRHMbqNJ6Ipfofq5V4\\\/nvQpYjMkCM8RAqCUVoi9PSpp0WerzzAsTNp34xrHHYViqrDSbQVtUJEAe6aX9q5IFzwUNzj3mUrYndBzdFidceOCV8y0NrW26e4nzYvdQOWNZhTSNERsb9JbBOwJx0XpVWFI2uRbhPFP7V3f7\\\/3YMphwa6ISLSuqTy4dL2v\\\/KGznC40RGr01EWZG9dbvo\\\/NNqrdPziafnIIGSpP\\\/hpL87+MloYwT3\\\/idcQdKXGbMW1EGuDQHHZ+6xTb5uNplWQZTM95Ar1qsPJQg+9LCKoslgMDuUlAzEpDahh5rvEhKIbrE9EPK6B7SwRd1MbcFSPw8A==\"}]",
-			"ErrCode":0,
-			"ErrMsg":""}'
-			,0,@pErrCode OUTPUT, @pErrMsg OUTPUT
-		SELECT @pErrCode AS pErrCode, @pErrMsg AS ErrMsg 
+		版面: SFAPPS API, Log住不同形式登入的內容
 	*/	
 	@pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
     @pJson NVARCHAR(MAX) ,    
@@ -265,12 +244,34 @@ BEGIN
 				  WHERE tals.AppsLoginContinueFailCnt >= 5 AND
 					    tals.AppsLastLockContinueFailCnt >= 5 AND
 					    (tals.AppsLastLock >= tals.AppsLastFreeLock OR tals.AppsLastFreeLock IS NULL) AND
-					    (
-						   (tals.AppsLastLock >= DATEADD(MINUTE,-15,@sNow) AND tals.AppsLastLockContinueFailCnt = 5) OR
-						   (tals.AppsLastLock >= DATEADD(MINUTE,-30,@sNow) AND tals.AppsLastLockContinueFailCnt = 8) OR
-						   (tals.AppsLastLock >= DATEADD(MINUTE,-45,@sNow) AND tals.AppsLastLockContinueFailCnt = 10) OR
-						   (tals.AppsLastLock >= DATEADD(MINUTE,((AppsLoginContinueFailCnt - 10) * 15 + 45) * (-1),@sNow) AND tals.AppsLastLockContinueFailCnt > 10) 
-					    ))
+					    (	
+							/* UE - OLD VERSION */
+							--如果存在密碼錯誤的情況下，需要判斷是否需要LOCK，LOCK的情況如下：
+							--1.入錯密碼5次，  鎖15分鐘
+							--2.再入錯密碼3次，鎖30分鐘
+							--3.再入錯密碼2次，鎖45分鐘
+							--4.再入錯密碼1次，鎖60分鐘
+							--5.再入錯密碼1次，鎖75分鐘
+							--6.再入錯密碼1次，鎖90分鐘
+							--7.其後再入錯密發1次，上次之時間再加15分鐘
+							-- (tals.AppsLastLock >= DATEADD(MINUTE,-15,@sNow) AND tals.AppsLastLockContinueFailCnt = 5) OR
+							--  (tals.AppsLastLock >= DATEADD(MINUTE,-30,@sNow) AND tals.AppsLastLockContinueFailCnt = 8) OR
+							--  (tals.AppsLastLock >= DATEADD(MINUTE,-45,@sNow) AND tals.AppsLastLockContinueFailCnt = 10) OR
+							--  (tals.AppsLastLock >= DATEADD(MINUTE,((AppsLoginContinueFailCnt - 10) * 15 + 45) * (-1),@sNow) AND tals.AppsLastLockContinueFailCnt > 10) 
+						 
+							/* SunFinanceApps @08-OCTOBER-2020 */ 
+							--輸入登陸密碼錯誤5次 (Total 5次)，鎖15分鐘，
+							--再入錯密碼3次 (Total 8次)，鎖30分鐘
+							--再入錯密碼2次 (Total 10次)，鎖45分鐘
+							--再入錯密碼1次 (Total 11次)，鎖60分鐘
+							--再入錯密碼1次 就鎖了賬號，需要客人致電賬房進行IVR認證才能修改
+							(tals.AppsLastLock >= DATEADD(MINUTE,-15,@sNow) AND tals.AppsLastLockContinueFailCnt = 5) OR  --鎖15分鐘，
+							(tals.AppsLastLock >= DATEADD(MINUTE,-30,@sNow) AND tals.AppsLastLockContinueFailCnt = 8) OR  --鎖30分鐘，
+							(tals.AppsLastLock >= DATEADD(MINUTE,-45,@sNow) AND tals.AppsLastLockContinueFailCnt = 10) OR --鎖45分鐘，
+							(tals.AppsLastLock >= DATEADD(MINUTE,-60,@sNow) AND tals.AppsLastLockContinueFailCnt = 11) OR 
+							(tals.AppsLastLock >= DATEADD(YEAR,-999,@sNow) AND tals.AppsLastLockContinueFailCnt = 12)
+					    )
+				  )
 		BEGIN
 			SET @pErrCode = 8012;
 			SET @pErrMsg = N'ERR_LOGIN_ACCOUNT_LOCK';
@@ -329,15 +330,24 @@ BEGIN
 					@sSetAppsLoginStatusJson NVARCHAR(MAX),
 					@sExecErrcode INT = 0,
 					@sExecErrMsg NVARCHAR(20) = ''
-
+			
+			/* UE - OLD VERSION */
 			--如果存在密碼錯誤的情況下，需要判斷是否需要LOCK，LOCK的情況如下：
-			--1.入錯密碼5次，鎖15分鐘
+			--1.入錯密碼5次，  鎖15分鐘
 			--2.再入錯密碼3次，鎖30分鐘
 			--3.再入錯密碼2次，鎖45分鐘
 			--4.再入錯密碼1次，鎖60分鐘
 			--5.再入錯密碼1次，鎖75分鐘
 			--6.再入錯密碼1次，鎖90分鐘
 			--7.其後再入錯密發1次，上次之時間再加15分鐘
+
+			/* SunFinanceApps @08-OCTOBER-2020 */ 
+			--輸入登陸密碼錯誤5次，鎖15分鐘，
+			--再入錯密碼3次 (Total 8次)，鎖30分鐘
+			--再入錯密碼2次 (Total 10次)，鎖45分鐘
+			--再入錯密碼1次 (Total 11次)，鎖60分鐘
+			--再入錯密碼1次 就鎖了賬號，需要客人致電賬房進行IVR認證才能修改
+
 			IF EXISTS(SELECT 1 
 					  FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl
 					  WHERE LoginStatus = 'FAIL' AND
@@ -505,6 +515,7 @@ BEGIN
         DROP TABLE #sTmpAppsLoginStatus;
 		
 END
+
 
 
 

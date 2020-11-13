@@ -53,7 +53,10 @@ BEGIN
 		UpdBy BIGINT,
 		UpdDT DATETIME2(7),
 		RecordState VARCHAR(1),
-		NeedSpecialOTP  NVARCHAR(1)
+		NeedSpecialOTP  NVARCHAR(1),
+		SysStatus VARCHAR(1),
+		InactiveLogout	VARCHAR(1),
+		NeedAuth		VARCHAR(1)
 	); 
 	        
 	SET @sBeginTranCount = @@trancount;
@@ -97,7 +100,10 @@ BEGIN
 		UpdBy,
 		UpdDT,
 		RecordState,
-		NeedSpecialOTP
+		NeedSpecialOTP,
+		SysStatus,
+		InactiveLogout,
+		NeedAuth
 	)
 	SELECT  DialCode,
 			Tel,
@@ -109,7 +115,10 @@ BEGIN
 			UpdBy,
 			UpdDT,
 			RecordState,
-			NeedSpecialOTP
+			NeedSpecialOTP,
+			SysStatus,
+			InactiveLogout,
+			NeedAuth
 	FROM OPENJSON(@pJson) 		
 	WITH (
 		DialCode VARCHAR(5),
@@ -122,7 +131,10 @@ BEGIN
 		UpdBy BIGINT,
 		UpdDT DATETIME2(7),
 		RecordState VARCHAR(1),
-		NeedSpecialOTP NVARCHAR(1)
+		NeedSpecialOTP NVARCHAR(1),
+		SysStatus VARCHAR(1),
+		InactiveLogout	VARCHAR(1),
+		NeedAuth		VARCHAR(1)
 	);
 	    
 	BEGIN TRY
@@ -171,10 +183,14 @@ BEGIN
 				 ali.CrtTimestamp = ISNULL(ds.CrtTimestamp, ali.CrtTimestamp),
 				 ali.UpdBy = ISNULL(ds.UpdBy, ali.UpdBy),
 				 ali.UpdDT = @sNow,
-				 ali.NeedSpecialOTP = ISNULL(ds.NeedSpecialOTP, ali.NeedSpecialOTP)
+				 ali.NeedSpecialOTP = ISNULL(ds.NeedSpecialOTP, ali.NeedSpecialOTP),
+				 ali.SysStatus = ISNULL(ds.SysStatus, ali.SysStatus),
+				 ali.InactiveLogout = ISNULL(ds.InactiveLogout, ali.InactiveLogout),
+				 ali.NeedAuth = ISNULL(ds.NeedAuth, ali.NeedAuth)
             FROM dbo.FinanceAppsLoginInfo ali
 			INNER JOIN #sDataSet_SetFinanceAppsLoginInfo ds ON ds.DialCode = ali.DialCode AND ds.Tel = ali.Tel
 			WHERE ds.RecordState = 'U'
+			AND   ali.IsActive = 'Y'
 		END
 
 		IF EXISTS(SELECT 1

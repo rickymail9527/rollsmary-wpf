@@ -10,9 +10,9 @@ CREATE PROCEDURE [apiGet].[Finance_GetCompanyList]
 		1.15 Get Company List 獲取場館列表
 	*/
 
-	-- exec [apiGet].[Finance_GetCompanyList] '',''
+	-- exec [apiGet].[Finance_GetCompanyList] '','zh-TW'
 
-	@pLocation	NVARCHAR(14),
+	@pLocation	NVARCHAR(14) = '',
 	@pLang		VARCHAR(10) = ''
 )
 AS
@@ -60,7 +60,7 @@ BEGIN
 				WHEN (faci.CageName IS NULL AND @pLang NOT IN ('zh-TW', 'zh-CN')) THEN sdfaci.CageEName
 				ELSE faci.CageName
 		   END, '') AS CageName,
-		   
+		   faci.CageCodeIn AS wCageCodeIn,
 		   ISNULL(CASE WHEN (ISNULL(faci.CageAddress, '') = '' AND @pLang IN ('zh-TW', 'zh-CN')) THEN sdfaci.CageCAddress
 				WHEN (faci.CageAddress IS NULL AND @pLang NOT IN ('zh-TW', 'zh-CN')) THEN sdfaci.CageEAddress
 				ELSE faci.CageAddress
@@ -69,7 +69,8 @@ BEGIN
 		   ISNULL(CASE WHEN (ISNULL(faci.CageDesc, '') = '' AND @pLang IN ('zh-TW', 'zh-CN')) THEN sdfaci.CageCDesc
 				WHEN (faci.CageDesc IS NULL AND @pLang NOT IN ('zh-TW', 'zh-CN')) THEN sdfaci.CageEDesc
 				ELSE faci.CageDesc
-		   END, '') AS CageDesc
+		   END, '') AS CageDesc,
+		   mc.wCurrCodeAvailable
 	FROM RollsMary.dbo.mCompany mc
 	LEFT JOIN SUNERP.dbo.FinanceAppsCageInfo faci
 		ON mc.wCompNo = faci.CompNo
@@ -80,6 +81,7 @@ BEGIN
 	WHERE (mc.wLocation = @pLocation OR ISNULL(@pLocation,'') = '')
 
 END
+
 
 
 

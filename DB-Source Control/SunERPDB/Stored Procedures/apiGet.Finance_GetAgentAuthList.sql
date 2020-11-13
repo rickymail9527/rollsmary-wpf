@@ -18,7 +18,7 @@ BEGIN
 	SET NOCOUNT ON;
 	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 
-	SELECT ma.wAgentCode, ma.wAgentCodeIn, ma.wCName, ma.wNickName, ma.wTel
+	SELECT ma.wAgentCode, ma.wAgentCode_Display, ma.wAgentCodeIn, ma.wCName, ma.wNickName, ma.wTel
 	FROM RollsMary.dbo.mAgent ma
 	WHERE ma.wType = 'AUTH'
 	AND ma.wStatus = 'A'

@@ -8,7 +8,7 @@ CREATE PROCEDURE [apiGet].[Finance_GetPenaltySummary]
 	/*	
 		Finance App
 		3.4 Get Agent Penalty Detail  戶口貸款-罰息明細
-		exec apiGet.Finance_GetPenaltySummary '1000010180', 'HKD', 'A'
+		exec apiGet.Finance_GetPenaltySummary '10000000015857', 'HKD', 'P'
 	*/
 	@pAgentCodeIn	varchar(14),
 	@pCurrCode		varchar(3)='',
@@ -33,7 +33,8 @@ BEGIN
 		wCurrCode_TT	VARCHAR(50),
 		wCurrCode		varchar(3),
 		wAmount			numeric(18,4),
-		wPenaltyAmt		numeric(18,4)
+		wPenaltyAmt		numeric(18,4),
+		wPenaltyStartDate datetime2(7)
 	 );
 	--select * from  @sRtnLst
 	--return
@@ -75,7 +76,7 @@ BEGIN
 
 	--匯率
 	INSERT INTO #tmpCurrRate        
-	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('', 'HKD', NULL, '')
+	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('HKD', '', NULL, '')
 
 	---------------------------------------------------------------------------------------------------------------------
 
@@ -608,12 +609,12 @@ BEGIN
 
 	SET @sTotalAmount = (
 		SELECT SUM(tl.wAmount * (1/tcr.wFxRate)) FROM #sTranLst tl
-		LEFT JOIN #tmpCurrRate tcr ON tl.wCurrCode = tcr.wToCurrCode 
+		Inner JOIN #tmpCurrRate tcr ON tl.wCurrCode = tcr.wToCurrCode 
 	)
 
 	SET @sTotalPenaltyAmt = (
 		SELECT SUM(tl.wPenaltyAmt * (1/tcr.wFxRate))  FROM #sTranLst tl
-		LEFT JOIN #tmpCurrRate tcr ON tl.wCurrCode = tcr.wToCurrCode 
+		Inner JOIN #tmpCurrRate tcr ON tl.wCurrCode = tcr.wToCurrCode 
 	)
 
 
@@ -621,8 +622,10 @@ BEGIN
 		@sTotalAmount		AS wTotalAmount,
 		@sTotalPenaltyAmt	AS wTotalPenaltyAmt,
 		'TT_MARKER_TYPE'	AS wType_TT,
-		'TT_CURRENCY'		AS wCurrCode_TT
+		'TT_CURRENCY'		AS wCurrCode_TT,
+		eIOUP.wPenaltyStartDate
 	FROM #sTranLst
+	LEFT JOIN (SELECT wRefNo,wPenaltyStartDate  FROM RollsMary.dbo.eIOUPenalty eip) AS eIOUP ON eIOUP.wRefNo = #sTranLst.wRefNo
 	ORDER BY wCurDateTime DESC,
 		wType,
 		wAgentCodeIn

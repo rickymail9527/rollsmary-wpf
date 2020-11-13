@@ -324,6 +324,8 @@ BEGIN
 	BEGIN
 		SET @sYearMth = CONVERT(VARCHAR(4), YEAR(@sCutOffDate)) + RIGHT('0' + CAST(MONTH(@sCutOffDate) AS VARCHAR(2)), 2);
 	END
+
+
 	-------------------------------------------------------------------------
 	INSERT INTO #tmpCurrRate        
 	SELECT * 

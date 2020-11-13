@@ -273,6 +273,7 @@ BEGIN
 	FROM cteIOU ci
 	INNER JOIN Rollsmary.dbo.mCompany mc ON mc.wCompNo = ci.CompNo
 	LEFT JOIN Rollsmary.dbo.mUsr mu ON mu.RowID = ci.UpdBy
+	WHERE (@pCurrCode = '' OR @pCurrCode = ci.wCurrCode)
 
 	;WITH cteMarkerTypeTotalIouAmt AS(
 		SELECT srl.MarkerType, 
@@ -302,5 +303,6 @@ BEGIN
 	IF OBJECT_ID('tempdb..#sRtnIOUList') IS NOT NULL
 		DROP TABLE #sRtnIOUList
 END
+
 
 GO

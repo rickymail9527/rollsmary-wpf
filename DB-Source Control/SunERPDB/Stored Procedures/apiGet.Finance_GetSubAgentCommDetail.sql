@@ -11,7 +11,7 @@ CREATE PROCEDURE [apiGet].[Finance_GetSubAgentCommDetail]
       Finance App
 		4.9 Get Sub Agent Comm Detail 下線管理-下線收益(詳情)
 
-	   EXEC [apiGet].[Finance_GetSubAgentCommDetail]  '1000031235','HKD','D'
+	   EXEC [apiGet].[Finance_GetSubAgentCommDetail]  '10000000015857','','S'
 	*/
 )
 AS
@@ -88,6 +88,7 @@ BEGIN
 	BEGIN
 		SET @sYearMth = CONVERT(VARCHAR(4), YEAR(@sCutOffDate)) + RIGHT('0' + CAST(MONTH(@sCutOffDate) AS VARCHAR(2)), 2);
 	END
+
 	-------------------------------------------------------------------------------------
 	SELECT @sAgentCode =  ma.wAgentCode, 
 	      @sType = ma.wType 

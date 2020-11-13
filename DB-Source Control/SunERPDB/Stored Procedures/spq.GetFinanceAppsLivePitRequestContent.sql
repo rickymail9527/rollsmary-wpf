@@ -5,9 +5,10 @@ GO
 CREATE PROCEDURE [spq].[GetFinanceAppsLivePitRequestContent]
 (
 	/*
-		exec [spq].[GetFinanceAppsLivePitRequestContent] 'Q7W5W536895' 
+		exec [spq].[GetFinanceAppsLivePitRequestContent] N'CK634364' 
+		exec [spq].[GetFinanceAppsLivePitRequestContent] N'' 
 	*/
-	@pQRCodeID  NVARCHAR(20)
+	@pQRCodeID  NVARCHAR(20) = ''
 )
 AS
 BEGIN
@@ -61,12 +62,11 @@ BEGIN
 			   END
 		   )AS serviceType,
 		   '' AS openType
-	FROM dbo.FinanceAppLivePitRequest falpr
-	INNER JOIN RollsMary.dbo.mCompany mc ON falpr.CompNo = mc.wCompNo
-	INNER JOIN RollsMary.dbo.mAgent ma  ON falpr.AgentCodeIn  = ma.wAgentCodeIn
-	INNER JOIN RollsMary.dbo.mAgent custma  ON falpr.CustReferRID  =custma.wAgentCodeIn
-	WHERE falpr.QRCodeID = @pQRCodeID
-
+	FROM dbo.FinanceAppsPitRequest falpr
+	LEFT JOIN RollsMary.dbo.mCompany mc ON falpr.CompNo = mc.wCompNo
+	LEFT JOIN RollsMary.dbo.mAgent ma  ON falpr.AgentCodeIn  = ma.wAgentCodeIn
+	LEFT JOIN RollsMary.dbo.mAgent custma  ON falpr.CustReferRID  =custma.wAgentCodeIn
+	WHERE falpr.QRCodeID = @pQRCodeID  AND ISNULL(@pQRCodeID, '') <> '' AND falpr.RecStatus = 'A'
 
 
 						

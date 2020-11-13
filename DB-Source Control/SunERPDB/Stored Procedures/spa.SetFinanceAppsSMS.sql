@@ -157,11 +157,10 @@ BEGIN
 			BEGIN
 				UPDATE SUNERP.dbo.FinanceAppsSMS 
 				SET IsReaded = @sIsReaded
-				WHERE MessageId = @sMessageId 
+				WHERE (MessageId = @sMessageId OR ISNULL(@sMessageId,'') = '')  
 					AND (DialCode = @sDialCode OR ISNULL(@sDialCode,'') = '')  
 					AND (Tel = @sTel OR ISNULL(@sTel,'') = '')  
-					AND (AgentCodeIn = @sAgentCodeIn OR ISNULL(@sAgentCodeIn,'') = '')  
-					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = '')  
+					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = ''OR ISNULL(@sCompNo,0) = 0)  
 			END
 
 			
@@ -169,22 +168,21 @@ BEGIN
 			BEGIN
 				UPDATE SUNERP.dbo.FinanceAppsSMS 
 				SET Acknowledge = @sAcknowledge
-				WHERE MessageId = @sMessageId 
+				WHERE (MessageId = @sMessageId OR ISNULL(@sMessageId,'') = '')  
 					AND (DialCode = @sDialCode OR ISNULL(@sDialCode,'') = '')  
 					AND (Tel = @sTel OR ISNULL(@sTel,'') = '')  
-					AND (AgentCodeIn = @sAgentCodeIn OR ISNULL(@sAgentCodeIn,'') = '')  
-					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = '')  			
+					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = '' OR ISNULL(@sCompNo,0) = 0)  			
 			END
 
 			IF ISNULL(@sReadDT,'') <> ''
 			BEGIN
 				UPDATE SUNERP.dbo.FinanceAppsSMS 
 				SET ReadDT = @sReadDT
-				WHERE MessageId = @sMessageId 
+				WHERE (MessageId = @sMessageId OR ISNULL(@sMessageId,'') = '')
 					AND (DialCode = @sDialCode OR ISNULL(@sDialCode,'') = '')  
 					AND (Tel = @sTel OR ISNULL(@sTel,'') = '')  
-					AND (AgentCodeIn = @sAgentCodeIn OR ISNULL(@sAgentCodeIn,'') = '')  
-					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = '')  
+					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = '' OR ISNULL(@sCompNo,0) = 0)  
+					AND IsReaded <> 'Y'
 			END
 
 
@@ -192,11 +190,10 @@ BEGIN
 			BEGIN
 				UPDATE SUNERP.dbo.FinanceAppsSMS 
 				SET AcknowledgeDT = @sAcknowledgeDT
-				WHERE MessageId = @sMessageId 
+				WHERE (MessageId = @sMessageId OR ISNULL(@sMessageId,'') = '')
 					AND (DialCode = @sDialCode OR ISNULL(@sDialCode,'') = '')  
 					AND (Tel = @sTel OR ISNULL(@sTel,'') = '')  
-					AND (AgentCodeIn = @sAgentCodeIn OR ISNULL(@sAgentCodeIn,'') = '')  
-					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = '')    
+					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = '' OR ISNULL(@sCompNo,0) = 0)    
 			END
 
 

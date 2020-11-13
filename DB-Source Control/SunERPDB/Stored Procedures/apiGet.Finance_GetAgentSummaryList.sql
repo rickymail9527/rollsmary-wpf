@@ -40,6 +40,26 @@ BEGIN
 		SubAmountBPlayLastMth  NUMERIC(18,4) NOT NULL    -- B數下線上月金額                        
 	);
 
+	--匯率
+	CREATE TABLE #tmpCurrRate
+	(
+		wCurrCode VARCHAR(3),
+		wCName NVARCHAR(30),
+		wEName VARCHAR(30),
+		wFxRate DECIMAL(18,6),
+		wFxRateDivide DECIMAL(18,6),
+		wFxRate_Mth DECIMAL(18,6),
+		wFxRateDivide_Mth DECIMAL(18,6),
+		wToCurrCode VARCHAR(3),
+		wCurrCodeAvailable CHAR(1)
+	)	
+
+	
+	--匯率
+	INSERT INTO #tmpCurrRate        
+	SELECT * FROM Rollsmary.[dbo].[fnGetCurrList_All]('HKD', '', NULL, '')
+
+
 	--FOR DBML 
 	 
 	  --Select * from @sRtnLst
@@ -67,6 +87,7 @@ BEGIN
 	SELECT @sYearMth = MAX(msp.wYear + msp.wMonth)
 	FROM Rollsmary.dbo.mSettlePeriod msp
 	WHERE GETDATE() BETWEEN msp.wStartDateTime AND msp.wEndDateTime
+
 
 	IF @sYearMth IS NULL
 	BEGIN
@@ -154,21 +175,35 @@ BEGIN
 			FROM cteAllRoll car
 			GROUP BY car.wCurrCode
 		),cteCurrCodeRoll AS(
+			--SELECT car.wCurrCode AS CurrCode,
+			--	   SUM(IIF(car.wMthCount = 0,car.wRolling_WithoutInstant,0)) AS AmountCurMth,
+			--	   SUM(IIF(car.wMthCount = 1,car.wRolling_WithoutInstant,0)) AS AmountLastMth,
+			--	   SUM(IIF(car.wMthCount = 0,car.wRollingAPlay_WithoutInstant,0)) AS AmountAPlayCurMth,
+			--	   SUM(IIF(car.wMthCount = 1,car.wRollingAPlay_WithoutInstant,0)) AS AmountAPlayLastMth,
+			--	   SUM(IIF(car.wMthCount = 0,car.wRollingBPlay_WithoutInstant,0)) AS AmountBPlayCurMth,
+			--	   SUM(IIF(car.wMthCount = 1,car.wRollingBPlay_WithoutInstant,0)) AS AmountBPlayLastMth
+			--FROM cteAllRoll car 
+			--GROUP BY car.wCurrCode
+
 			SELECT car.wCurrCode AS CurrCode,
-				   SUM(IIF(car.wMthCount = 0,car.wRolling_WithoutInstant,0)) AS AmountCurMth,
-				   SUM(IIF(car.wMthCount = 1,car.wRolling_WithoutInstant,0)) AS AmountLastMth,
-				   SUM(IIF(car.wMthCount = 0,car.wRollingAPlay_WithoutInstant,0)) AS AmountAPlayCurMth,
-				   SUM(IIF(car.wMthCount = 1,car.wRollingAPlay_WithoutInstant,0)) AS AmountAPlayLastMth,
-				   SUM(IIF(car.wMthCount = 0,car.wRollingBPlay_WithoutInstant,0)) AS AmountBPlayCurMth,
-				   SUM(IIF(car.wMthCount = 1,car.wRollingBPlay_WithoutInstant,0)) AS AmountBPlayLastMth
+				   SUM(IIF(car.wMthCount = 0,car.wRolling,0)) AS AmountCurMth,
+				   SUM(IIF(car.wMthCount = 1,car.wRolling,0)) AS AmountLastMth,
+				   SUM(IIF(car.wMthCount = 0,car.wRollingAPlay,0)) AS AmountAPlayCurMth,
+				   SUM(IIF(car.wMthCount = 1,car.wRollingAPlay,0)) AS AmountAPlayLastMth,
+				   SUM(IIF(car.wMthCount = 0,car.wRollingBPlay,0)) AS AmountBPlayCurMth,
+				   SUM(IIF(car.wMthCount = 1,car.wRollingBPlay,0)) AS AmountBPlayLastMth
 			FROM cteAllRoll car 
 			GROUP BY car.wCurrCode
 		),cteTotalRoll AS(
-			SELECT SUM(IIF(car.wMthCount = 0,car.wRollingHKD_WithoutInstant,0)) AS TotalAmountHKDCurMth,
-				   SUM(IIF(car.wMthCount = 1,car.wRollingHKD_WithoutInstant,0)) AS TotalAmountHKDLastMth
+			--SELECT SUM(IIF(car.wMthCount = 0,car.wRollingHKD_WithoutInstant,0)) AS TotalAmountHKDCurMth,
+			--	   SUM(IIF(car.wMthCount = 1,car.wRollingHKD_WithoutInstant,0)) AS TotalAmountHKDLastMth
+			--FROM cteAllRoll car
+			SELECT (SUM(IIF(car.wMthCount = 0,car.wRolling,0))*(1/cr.wFxRate)) AS TotalAmountHKDCurMth,
+				   (SUM(IIF(car.wMthCount = 1,car.wRolling,0))*(1/cr.wFxRate)) AS TotalAmountHKDLastMth
 			FROM cteAllRoll car
+			inner JOIN #tmpCurrRate cr ON cr.wToCurrCode = car.wCurrCode
+			GROUP BY cr.wFxRate
 		)
-
 		INSERT INTO @sRtnLst (
 			TotalAmountHKDCurMth,    -- 本月總金額
 			TotalAmountHKDLastMth,   -- 上月總金額
@@ -306,6 +341,8 @@ BEGIN
 		DROP TABLE #sYearMthList
 	IF OBJECT_ID('tempdb..#sSubAgentCodeIn') IS NOT NULL
 		DROP TABLE #sSubAgentCodeIn
+	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
+		DROP TABLE #tmpCurrRate
 END
 
 GO
