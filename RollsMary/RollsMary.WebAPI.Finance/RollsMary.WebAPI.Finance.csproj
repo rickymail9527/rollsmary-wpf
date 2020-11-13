@@ -139,6 +139,7 @@
     <Compile Include="Models\V1\CancelLivePitRequest.cs" />
     <Compile Include="Models\V1\CheckTelBindingStatus.cs" />
     <Compile Include="Models\V1\GetAppIVR.cs" />
+    <Compile Include="Models\V1\RocketChat.cs" />
     <Compile Include="Models\V1\TelForgotPassword.cs" />
     <Compile Include="Models\V1\GetAgentTelLockStatus.cs" />
     <Compile Include="Models\V1\TempOneTimePassword.cs" />

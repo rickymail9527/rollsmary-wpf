@@ -1439,6 +1439,18 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         }
         #endregion
 
+        #region 20.1 客服-獲取客服專員列表
+        //20.1 Get Rocket Chat Agent List 客服-獲取客服專員列表
+        [ActionName("getRocketChatAgentList")]
+        [HttpPost]
+        public IHttpActionResult GetRocketChatAgentList([FromBody] GetRocketChatAgentListRt pRt)
+        {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetRocketChatAgentList(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
         #region 
         [ActionName("getAppIVR")]
         [HttpPost]

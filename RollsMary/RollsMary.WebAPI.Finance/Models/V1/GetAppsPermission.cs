@@ -36,9 +36,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "appPermissions")]
         public List<string> appPermissions { get { return _appPermissionsLst; } set { _appPermissionsLst = value; } }
 
-        private List<string> _selfActivePermissionsLst = new List<string>();
+        private List<string> _shortcutPermissionsLst = new List<string>();
         [JsonProperty(PropertyName = "shortcutPermissions")]
-        public List<string> shortcutPermissions { get { return _selfActivePermissionsLst; } set { _selfActivePermissionsLst = value; } }
+        public List<string> shortcutPermissions { get { return _shortcutPermissionsLst; } set { _shortcutPermissionsLst = value; } }
     }
 
     public class GetAgentAuthPermission : BaseReponseModel {
