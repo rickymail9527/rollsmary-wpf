@@ -372,7 +372,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _model.tel_ext = _tr.TelExt_In;
                         _model.datetime = DateTime.Now;
 
-                        if (pActionName == "IVR_PARTIAL") { //0000
+                        if (pActionName == "IVR_PARTIAL" || pActionName == "IVR_APP") { //0000
                             GetAgent_ByKeyResult _agentResult = _dcMary.GetAgent_ByKey(_tr.AgentCodeIn).FirstOrDefault();
                             _model.pwd = pIVRVerify;
 
@@ -1926,7 +1926,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            string[] _FinacneAPPS_SysFunction_Lst = { "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW", "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "OTP_LOGIN", "UPDATE_AGENT_AUTH" };
+            string[] _FinacneAPPS_SysFunction_Lst = { "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW", "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "OTP_LOGIN", "UPDATE_AGENT_AUTH", "IVR_APP" };
             string[] _PBXApiFunctionLst = { "APPS_FORGOT_PASSWORD" };
             if (string.IsNullOrEmpty(pRt.pLicenseKey)
                 || string.IsNullOrEmpty(pRt.pSysSource)
@@ -1956,7 +1956,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "UPDATE_AGENT_AUTH" && (string.IsNullOrEmpty(pRt.pAppsId))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "BO_RESET_AGENT_PW" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "BO_TEMP_AGENT_PW" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) ||
-                (pRt.pSysSource == "PBX_API" && pRt.pSysFunction == "APPS_FORGOT_PASSWORD" && (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)))
+                (pRt.pSysSource == "PBX_API" && pRt.pSysFunction == "APPS_FORGOT_PASSWORD" && (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) ||
+                (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "IVR_APP" && (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)))
             ) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
@@ -1979,6 +1980,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
                         SetRequestIdRt _requestQueryData = null;
+                        Data.RequestModels.IVR.SetAPIPinVerifyRt _requestData = null;
 
                         if (_request != null) {
                             _requestQueryData = JsonConvert.DeserializeObject<SetRequestIdRt>(_request.QueryStr);
@@ -1989,12 +1991,18 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _isValid = false;
                         }
 
+                        if (pRt.pSysFunction == "IVR_APP") {
+                            _requestData = JsonConvert.DeserializeObject<Data.RequestModels.IVR.SetAPIPinVerifyRt>(_request.QueryStr);
+                            _guid = _requestData.pGuid;
+                        }
+
+
                         if (_isValid) {
                             //IVR密碼認證
                             if (_request != null
                                 && !string.IsNullOrEmpty(_request.wIVRPwd)
                                 && pRt.pSysSource == "SFAPPS"
-                                && new string[] { "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "SET_TRANSFER_CENTRE", "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "RESET_PRIVATE_PASSWORD", "SET_AGENT_PRIVATE_PERM", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH" }.Contains(pRt.pSysFunction)) {
+                                && new string[] { "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "SET_TRANSFER_CENTRE", "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "RESET_PRIVATE_PASSWORD", "SET_AGENT_PRIVATE_PERM", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH", "IVR_APP" }.Contains(pRt.pSysFunction)) {
                                 Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                                 _symCrpt.Salt = Lang.wSalt;
 
@@ -3785,6 +3793,13 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                 //一次性密碼認證之後就不可以再用了
                                                 SetApiAuthDone(pRt.pRequestId, "", 'Y', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                #endregion
+                                                break;
+                                            case "IVR_APP":
+                                                #region IVR_RESET
+                                                if (pRt != null) {
+                                                    FinanceAppsSetIVRStatus(pRt.pSysFunction, _guid, _request.wIVRPwd, _IVRPasswordNew, _partialDigitStr, JsonConvert.SerializeObject(pRt), pRt.pRequestId, pRt.pLicenseKey, ref _errCode, ref _errMsg);
+                                                }
                                                 #endregion
                                                 break;
                                         }
@@ -10527,6 +10542,49 @@ namespace RollsMary.WebAPI.Finance.Info {
             Logging("getPopupPost", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
+        }
+        #endregion
+
+        #region
+        public GetAppIVRRp GetAppIVR(GetAppIVRRt pRt) {
+            GetAppIVRRp _rp = new GetAppIVRRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            string _guid = string.Empty;
+            long? _requestId = 0;
+
+            if (pRt == null || string.IsNullOrEmpty(pRt.pLicenseKey) || string.IsNullOrEmpty(pRt.pSysSource) || string.IsNullOrEmpty(pRt.pSysFunction) || string.IsNullOrEmpty(pRt.pAppsId) || pRt.pSysSource != "SFAPPS" || pRt.pSysFunction != "IVR_APP") {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            }
+
+            using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                _dc.CommandTimeout = 45;
+
+                Finance_GetRequestIDResult _requestID = _dc.Finance_GetRequestID(pRt.pTel, pRt.pDialCode, pRt.pSysSource, pRt.pSysFunction).First();
+                if (_requestID != null) {
+                    Finance_GetRequestResult _request = _dc.Finance_GetRequest(_requestID.RequestId).First();
+                    Data.RequestModels.IVR.SetAPIPinVerifyRt _requestQueryData = null;
+                    if (_request != null) {
+                        _requestQueryData = JsonConvert.DeserializeObject<Data.RequestModels.IVR.SetAPIPinVerifyRt>(_request.QueryStr);
+                        _guid = _requestQueryData.pGuid;
+                        _rp.RequestId = _requestID.RequestId;
+                        Finance_GetTelRequestResult _telRequest = _dc.Finance_GetTelRequest(_guid).First();
+                    } else {
+                        _errCode = (int)FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS;
+                        _errMsg = FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS.ToString();
+                    }
+                } else {
+                    _errCode = (int)FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS;
+                    _errMsg = FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS.ToString();
+                }
+
+            }
+            Logging("getGiftIcon", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
+            InspectError(_errCode, _errMsg);
+            return _rp;
+
         }
         #endregion
     }

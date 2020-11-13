@@ -8,9 +8,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Net;
 using System.Text;
 using System.Xml.Linq;
 
@@ -580,6 +578,54 @@ namespace RollsMary.Data.Infos.IVR {
 
                 if (_response != null && _response.Contains("[Err]")) {
                     pErrMsg = _response;
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                pErrMsg = _ex.Message;
+            }
+
+            try {
+                int? _errCode = 0;
+                string _errMsg = string.Empty;
+                string _otp = "";
+
+                using (IVR_SunERPDataContext _dc = new IVR_SunERPDataContext(_sunERPConnectionString)) {
+                    _dc.CommandTimeout = 15;
+
+                    DateTime _now = DateTime.UtcNow;
+
+
+                    _dc.CommandTimeout = 45;
+
+                    RequestModels.IVR.BaseJsonModel _baseJsonModel = new RequestModels.IVR.BaseJsonModel() {
+                        TestMode = 0,
+                        NonceToken = "",
+                        LastUpdDT = DateTime.UtcNow
+                    };
+
+                    SetRequestIdModel _setRequestIdModel = new SetRequestIdModel() {
+                        LicenseKey = "2AF5A105-84B9-4669-BD5E-8961DD623586", // license key for called started from PBX Api
+                        RecType = "SFAPPS",
+                        ProcessType = "IVR_APP",
+                        AppsId = "",
+                        DialCode = pRt.pCountryCode,
+                        Tel = pRt.pTel,
+                        AgentCodeIn = pRt.pAgentCodeIn,
+                        AgentCodeIn_Auth = "",
+                        ReferGuid = _guid,
+                        PasswordType = "",
+                        QueryStr = JsonConvert.SerializeObject(pRt),
+                    };
+
+                    List<Finance_SetRequestIdResult> _lst = _dc.Finance_SetRequestId(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, 'Y', ref _errCode, ref _errMsg).ToList();
+
+                    if (_lst != null && _lst.Any() && _errCode == 0) {
+                        long _requestId = _lst.Select(s => s.RequestId ?? 0).FirstOrDefault();
+
+                        if (_requestId > 0) {
+                            _otp = _dc.CISCO_GetOTP(_requestId).Select(s => s.OneTimePassword)?.FirstOrDefault() ?? "";
+                        }
+                    }
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);

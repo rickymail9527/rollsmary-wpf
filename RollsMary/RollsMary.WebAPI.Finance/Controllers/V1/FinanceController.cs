@@ -1207,8 +1207,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         /// 15.5 Get Agent Search [BO] 獲取戶口搜索結果
         [ActionName("getAgentSearch")]
         [HttpPost]
-        public IHttpActionResult GetAgentSearch([FromBody] GetAgentSearchRt pRt)
-        {
+        public IHttpActionResult GetAgentSearch([FromBody] GetAgentSearchRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetAgentSearch(pRt);
             return Ok(_rp);
@@ -1219,8 +1218,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         /// 15.6 Get DialCode List [BO] 獲取電話區號列表
         [ActionName("getDialCodeList")]
         [HttpPost]
-        public IHttpActionResult GetDialCodeList([FromBody] GetDialCodeListRt pRt)
-        {
+        public IHttpActionResult GetDialCodeList([FromBody] GetDialCodeListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetDialCodeList(pRt);
             return Ok(_rp);
@@ -1231,8 +1229,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         ///15.7 Set Agent Tel SysStatus [BO] 停用/啟用戶口電話號碼
         [ActionName("setAgentTelSysStatus")]
         [HttpPost]
-        public IHttpActionResult SetAgentTelSysStatus([FromBody] SetAgentTelSysStatusRt pRt)
-        {
+        public IHttpActionResult SetAgentTelSysStatus([FromBody] SetAgentTelSysStatusRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.SetAgentTelSysStatus(pRt);
             return Ok(_rp);
@@ -1243,8 +1240,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         /// 15.8 Logout Agent Tel [BO] 登出戶口電話號碼
         [ActionName("logoutAgentTel")]
         [HttpPost]
-        public IHttpActionResult LogoutAgentTel([FromBody] LogoutAgentTelRt pRt)
-        {
+        public IHttpActionResult LogoutAgentTel([FromBody] LogoutAgentTelRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.LogoutAgentTel(pRt);
             return Ok(_rp);
@@ -1255,8 +1251,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         /// 15.9 Get Agent Tel Login Device List [BO] 獲取戶口的電話登入設備列表
         [ActionName("getAgentTelLoginDeviceList")]
         [HttpPost]
-        public IHttpActionResult GetAgentTelLoginDeviceList([FromBody] GetAgentTelLoginDeviceListRt pRt)
-        {
+        public IHttpActionResult GetAgentTelLoginDeviceList([FromBody] GetAgentTelLoginDeviceListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetAgentTelLoginDeviceList(pRt);
             return Ok(_rp);
@@ -1267,8 +1262,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         /// 15.10 Get Agent Tel Detail [BO] 獲取戶口的電話詳情
         [ActionName("getAgentTelDetail")]
         [HttpPost]
-        public IHttpActionResult GetAgentTelDetail([FromBody] GetAgentTelDetailRt pRt)
-        {
+        public IHttpActionResult GetAgentTelDetail([FromBody] GetAgentTelDetailRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetAgentTelDetail(pRt);
             return Ok(_rp);
@@ -1279,8 +1273,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //15.11 Set Login Need Special OTP [BO] 設置戶口登錄需要兩步驗證
         [ActionName("boSetLoginNeedSpecialOTP")]
         [HttpPost]
-        public IHttpActionResult BoSetLoginNeedSpecialOTP([FromBody] SetLoginNeedSpecialOTPRt pRt)
-        {
+        public IHttpActionResult BoSetLoginNeedSpecialOTP([FromBody] SetLoginNeedSpecialOTPRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.BoSetLoginNeedSpecialOTP(pRt);
             return Ok(_rp);
@@ -1291,8 +1284,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //15.12 Get Account Info Setting [BO] 獲取戶口查數易賬戶記錄
         [ActionName("getAccountInfoSetting")]
         [HttpPost]
-        public IHttpActionResult GetAccountInfoSetting([FromBody] GetAccountInfoSettingRt pRt)
-        {
+        public IHttpActionResult GetAccountInfoSetting([FromBody] GetAccountInfoSettingRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetAccountInfoSetting(pRt);
             return Ok(_rp);
@@ -1303,8 +1295,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //15.13 Set Account Info Setting [BO] 設置戶口查數易賬戶記錄
         [ActionName("setAccountInfoSetting")]
         [HttpPost]
-        public IHttpActionResult SetAccountInfoSetting([FromBody] SetAccountInfoSettingRt pRt)
-        {
+        public IHttpActionResult SetAccountInfoSetting([FromBody] SetAccountInfoSettingRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.SetAccountInfoSetting(pRt);
             return Ok(_rp);
@@ -1315,8 +1306,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //15.14 Get Agent Tel Lock Status [BO]  獲取戶口電話鎖定狀態
         [ActionName("getAgentTelLockStatus")]
         [HttpPost]
-        public IHttpActionResult GetAgentTelLockStatus([FromBody] GetAgentTelLockStatusRt pRt)
-        {
+        public IHttpActionResult GetAgentTelLockStatus([FromBody] GetAgentTelLockStatusRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetAgentTelLockStatus(pRt);
             return Ok(_rp);
@@ -1349,8 +1339,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //15.17 Unlock Agent Tel [BO] 電話操作 - 解鎖
         [ActionName("unlockAgentTel")]
         [HttpPost]
-        public IHttpActionResult UnlockAgentTel([FromBody] UnlockAgentTelRt pRt)
-        {
+        public IHttpActionResult UnlockAgentTel([FromBody] UnlockAgentTelRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.UnlockAgentTel(pRt);
             return Ok(_rp);
@@ -1361,8 +1350,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //15.18 Temp One Time Password [BO] 電話操作 - 臨時驗證碼
         [ActionName("tempOneTimePassword")]
         [HttpPost]
-        public IHttpActionResult TempOneTimePassword([FromBody] TempOneTimePasswordRt pRt)
-        {
+        public IHttpActionResult TempOneTimePassword([FromBody] TempOneTimePasswordRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.TempOneTimePassword(pRt);
             return Ok(_rp);
@@ -1434,8 +1422,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #region 19.1 廣告-獲取首頁廣告
         [ActionName("getPost")]
         [HttpPost]
-        public IHttpActionResult GetPost([FromBody] GetPostRt pRt)
-        {
+        public IHttpActionResult GetPost([FromBody] GetPostRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetPost(pRt);
             return Ok(_rp);
@@ -1445,12 +1432,22 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #region 19.2 廣告-獲取啟動廣告
         [ActionName("getPopupPost")]
         [HttpPost]
-        public IHttpActionResult GetPopupPost([FromBody] GetPopupPostRt pRt)
-        {
+        public IHttpActionResult GetPopupPost([FromBody] GetPopupPostRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetPopupPost(pRt);
             return Ok(_rp);
         }
         #endregion
+
+        #region 
+        [ActionName("getAppIVR")]
+        [HttpPost]
+        public IHttpActionResult GetAppIVR([FromBody] GetAppIVRRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetAppIVR(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
     }
 }
