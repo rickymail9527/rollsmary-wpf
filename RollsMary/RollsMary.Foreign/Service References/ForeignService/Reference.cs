@@ -15,455 +15,9 @@ namespace RollsMary.Foreign.ForeignService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
-    [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Foreign.ForeignService.SetForeignTourDtlRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Foreign.ForeignService.GetForeignGameSiteLstRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Foreign.ForeignService.SetForeignGameSiteRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Foreign.ForeignService.SetForeignGameSiteDtlRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Foreign.ForeignService.GetForeignTranDtlRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Foreign.ForeignService.GetForeignTranDtlRollRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Foreign.ForeignService.GetForeignTourLstRt))]
-    public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string bLangCdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int bPageNumField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int bPageSizeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string bSortField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string bLangCd {
-            get {
-                return this.bLangCdField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.bLangCdField, value) != true)) {
-                    this.bLangCdField = value;
-                    this.RaisePropertyChanged("bLangCd");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int bPageNum {
-            get {
-                return this.bPageNumField;
-            }
-            set {
-                if ((this.bPageNumField.Equals(value) != true)) {
-                    this.bPageNumField = value;
-                    this.RaisePropertyChanged("bPageNum");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int bPageSize {
-            get {
-                return this.bPageSizeField;
-            }
-            set {
-                if ((this.bPageSizeField.Equals(value) != true)) {
-                    this.bPageSizeField = value;
-                    this.RaisePropertyChanged("bPageSize");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string bSort {
-            get {
-                return this.bSortField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.bSortField, value) != true)) {
-                    this.bSortField = value;
-                    this.RaisePropertyChanged("bSort");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetForeignTourDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
-    [System.SerializableAttribute()]
-    public partial class SetForeignTourDtlRt : RollsMary.Foreign.ForeignService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDResult[] pDataField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDResult[] pData {
-            get {
-                return this.pDataField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pDataField, value) != true)) {
-                    this.pDataField = value;
-                    this.RaisePropertyChanged("pData");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetForeignGameSiteLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
-    [System.SerializableAttribute()]
-    public partial class GetForeignGameSiteLstRt : RollsMary.Foreign.ForeignService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pCurrCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pGameSiteCodeField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pCurrCode {
-            get {
-                return this.pCurrCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
-                    this.pCurrCodeField = value;
-                    this.RaisePropertyChanged("pCurrCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pGameSiteCode {
-            get {
-                return this.pGameSiteCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pGameSiteCodeField, value) != true)) {
-                    this.pGameSiteCodeField = value;
-                    this.RaisePropertyChanged("pGameSiteCode");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetForeignGameSiteRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
-    [System.SerializableAttribute()]
-    public partial class SetForeignGameSiteRt : RollsMary.Foreign.ForeignService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Foreign.ForeignService.GetForeignGameSiteResult[] pDataField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Foreign.ForeignService.GetForeignGameSiteResult[] pData {
-            get {
-                return this.pDataField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pDataField, value) != true)) {
-                    this.pDataField = value;
-                    this.RaisePropertyChanged("pData");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetForeignGameSiteDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
-    [System.SerializableAttribute()]
-    public partial class SetForeignGameSiteDtlRt : RollsMary.Foreign.ForeignService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDResult[] pDataField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDResult[] pData {
-            get {
-                return this.pDataField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pDataField, value) != true)) {
-                    this.pDataField = value;
-                    this.RaisePropertyChanged("pData");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetForeignTranDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
-    [System.SerializableAttribute()]
-    public partial class GetForeignTranDtlRt : RollsMary.Foreign.ForeignService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pEndDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pForeignTourNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pGameSiteField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char pIsShowAllField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pIsTourFinishField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pLineGrpField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRefNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pRowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pSettleDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> pStartDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pStatusField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pEndDate {
-            get {
-                return this.pEndDateField;
-            }
-            set {
-                if ((this.pEndDateField.Equals(value) != true)) {
-                    this.pEndDateField = value;
-                    this.RaisePropertyChanged("pEndDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pForeignTourNo {
-            get {
-                return this.pForeignTourNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pForeignTourNoField, value) != true)) {
-                    this.pForeignTourNoField = value;
-                    this.RaisePropertyChanged("pForeignTourNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pGameSite {
-            get {
-                return this.pGameSiteField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pGameSiteField, value) != true)) {
-                    this.pGameSiteField = value;
-                    this.RaisePropertyChanged("pGameSite");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char pIsShowAll {
-            get {
-                return this.pIsShowAllField;
-            }
-            set {
-                if ((this.pIsShowAllField.Equals(value) != true)) {
-                    this.pIsShowAllField = value;
-                    this.RaisePropertyChanged("pIsShowAll");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pIsTourFinish {
-            get {
-                return this.pIsTourFinishField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pIsTourFinishField, value) != true)) {
-                    this.pIsTourFinishField = value;
-                    this.RaisePropertyChanged("pIsTourFinish");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pLineGrp {
-            get {
-                return this.pLineGrpField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
-                    this.pLineGrpField = value;
-                    this.RaisePropertyChanged("pLineGrp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRefNo {
-            get {
-                return this.pRefNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pRefNoField, value) != true)) {
-                    this.pRefNoField = value;
-                    this.RaisePropertyChanged("pRefNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pRowID {
-            get {
-                return this.pRowIDField;
-            }
-            set {
-                if ((this.pRowIDField.Equals(value) != true)) {
-                    this.pRowIDField = value;
-                    this.RaisePropertyChanged("pRowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pSettleDate {
-            get {
-                return this.pSettleDateField;
-            }
-            set {
-                if ((this.pSettleDateField.Equals(value) != true)) {
-                    this.pSettleDateField = value;
-                    this.RaisePropertyChanged("pSettleDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> pStartDate {
-            get {
-                return this.pStartDateField;
-            }
-            set {
-                if ((this.pStartDateField.Equals(value) != true)) {
-                    this.pStartDateField = value;
-                    this.RaisePropertyChanged("pStartDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pStatus {
-            get {
-                return this.pStatusField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
-                    this.pStatusField = value;
-                    this.RaisePropertyChanged("pStatus");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetForeignTranDtlRollRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
-    [System.SerializableAttribute()]
-    public partial class GetForeignTranDtlRollRt : RollsMary.Foreign.ForeignService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pForeignTourNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pForeignTranDtlRIDField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pForeignTourNo {
-            get {
-                return this.pForeignTourNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pForeignTourNoField, value) != true)) {
-                    this.pForeignTourNoField = value;
-                    this.RaisePropertyChanged("pForeignTourNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pForeignTranDtlRID {
-            get {
-                return this.pForeignTranDtlRIDField;
-            }
-            set {
-                if ((this.pForeignTranDtlRIDField.Equals(value) != true)) {
-                    this.pForeignTranDtlRIDField = value;
-                    this.RaisePropertyChanged("pForeignTranDtlRID");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetForeignTourLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
     [System.SerializableAttribute()]
-    public partial class GetForeignTourLstRt : RollsMary.Foreign.ForeignService.BaseListRt {
+    public partial class GetForeignTourLstRt : RollsMary.Place.PlaceService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -492,10 +46,7 @@ namespace RollsMary.Foreign.ForeignService {
                 return this.pAgentCodeInField;
             }
             set {
-                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
-                    this.pAgentCodeInField = value;
-                    this.RaisePropertyChanged("pAgentCodeIn");
-                }
+                this.pAgentCodeInField = value;
             }
         }
         
@@ -505,10 +56,7 @@ namespace RollsMary.Foreign.ForeignService {
                 return this.pBeginForeignStartDateField;
             }
             set {
-                if ((this.pBeginForeignStartDateField.Equals(value) != true)) {
-                    this.pBeginForeignStartDateField = value;
-                    this.RaisePropertyChanged("pBeginForeignStartDate");
-                }
+                this.pBeginForeignStartDateField = value;
             }
         }
         
@@ -518,10 +66,7 @@ namespace RollsMary.Foreign.ForeignService {
                 return this.pEndForeignStartDateField;
             }
             set {
-                if ((this.pEndForeignStartDateField.Equals(value) != true)) {
-                    this.pEndForeignStartDateField = value;
-                    this.RaisePropertyChanged("pEndForeignStartDate");
-                }
+                this.pEndForeignStartDateField = value;
             }
         }
         
@@ -531,10 +76,7 @@ namespace RollsMary.Foreign.ForeignService {
                 return this.pForeignTourNoField;
             }
             set {
-                if ((object.ReferenceEquals(this.pForeignTourNoField, value) != true)) {
-                    this.pForeignTourNoField = value;
-                    this.RaisePropertyChanged("pForeignTourNo");
-                }
+                this.pForeignTourNoField = value;
             }
         }
         
@@ -544,10 +86,7 @@ namespace RollsMary.Foreign.ForeignService {
                 return this.pGameSiteField;
             }
             set {
-                if ((object.ReferenceEquals(this.pGameSiteField, value) != true)) {
-                    this.pGameSiteField = value;
-                    this.RaisePropertyChanged("pGameSite");
-                }
+                this.pGameSiteField = value;
             }
         }
         
@@ -557,10 +96,7 @@ namespace RollsMary.Foreign.ForeignService {
                 return this.pLineGrpField;
             }
             set {
-                if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
-                    this.pLineGrpField = value;
-                    this.RaisePropertyChanged("pLineGrp");
-                }
+                this.pLineGrpField = value;
             }
         }
         
@@ -570,10 +106,7 @@ namespace RollsMary.Foreign.ForeignService {
                 return this.pTourTypeField;
             }
             set {
-                if ((object.ReferenceEquals(this.pTourTypeField, value) != true)) {
-                    this.pTourTypeField = value;
-                    this.RaisePropertyChanged("pTourType");
-                }
+                this.pTourTypeField = value;
             }
         }
     }
@@ -1963,6 +1496,9 @@ namespace RollsMary.Foreign.ForeignService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSmsEnabledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RecordStateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2365,6 +1901,19 @@ namespace RollsMary.Foreign.ForeignService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSmsEnabled {
+            get {
+                return this.IsSmsEnabledField;
+            }
+            set {
+                if ((this.IsSmsEnabledField.Equals(value) != true)) {
+                    this.IsSmsEnabledField = value;
+                    this.RaisePropertyChanged("IsSmsEnabled");
+                }
             }
         }
         
@@ -6275,77 +5824,20 @@ namespace RollsMary.Foreign.ForeignService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetByRowIdRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetForeignTourDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
     [System.SerializableAttribute()]
-    public partial class GetByRowIdRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class SetForeignTourDtlRt : RollsMary.Place.PlaceService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int bPageNumField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int bPageSizeField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
+        private RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDResult[] pDataField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
+        public RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDResult[] pData {
             get {
-                return this.RowIDField;
+                return this.pDataField;
             }
             set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int bPageNum {
-            get {
-                return this.bPageNumField;
-            }
-            set {
-                if ((this.bPageNumField.Equals(value) != true)) {
-                    this.bPageNumField = value;
-                    this.RaisePropertyChanged("bPageNum");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int bPageSize {
-            get {
-                return this.bPageSizeField;
-            }
-            set {
-                if ((this.bPageSizeField.Equals(value) != true)) {
-                    this.bPageSizeField = value;
-                    this.RaisePropertyChanged("bPageSize");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+                this.pDataField = value;
             }
         }
     }
@@ -6734,6 +6226,59 @@ namespace RollsMary.Foreign.ForeignService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetForeignGameSiteLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
+    [System.SerializableAttribute()]
+    public partial class GetForeignGameSiteLstRt : RollsMary.Place.PlaceService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGameSiteCodeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                this.pCurrCodeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGameSiteCode {
+            get {
+                return this.pGameSiteCodeField;
+            }
+            set {
+                this.pGameSiteCodeField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetForeignGameSiteRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
+    [System.SerializableAttribute()]
+    public partial class SetForeignGameSiteRt : RollsMary.Place.PlaceService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Foreign.ForeignService.GetForeignGameSiteResult[] pDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Foreign.ForeignService.GetForeignGameSiteResult[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                this.pDataField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetForeignGameSiteResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.ForeignDataCon" +
         "text")]
     [System.SerializableAttribute()]
@@ -7030,6 +6575,26 @@ namespace RollsMary.Foreign.ForeignService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetForeignGameSiteDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
+    [System.SerializableAttribute()]
+    public partial class SetForeignGameSiteDtlRt : RollsMary.Place.PlaceService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDResult[] pDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDResult[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                this.pDataField = value;
             }
         }
     }
@@ -7530,6 +7095,202 @@ namespace RollsMary.Foreign.ForeignService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetForeignTranDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
+    [System.SerializableAttribute()]
+    public partial class GetForeignTranDtlRt : RollsMary.Place.PlaceService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pForeignTourNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGameSiteField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pIsShowAllField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsTourFinishField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLineGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pSettleDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pStatusField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pEndDate {
+            get {
+                return this.pEndDateField;
+            }
+            set {
+                this.pEndDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pForeignTourNo {
+            get {
+                return this.pForeignTourNoField;
+            }
+            set {
+                this.pForeignTourNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGameSite {
+            get {
+                return this.pGameSiteField;
+            }
+            set {
+                this.pGameSiteField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pIsShowAll {
+            get {
+                return this.pIsShowAllField;
+            }
+            set {
+                this.pIsShowAllField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsTourFinish {
+            get {
+                return this.pIsTourFinishField;
+            }
+            set {
+                this.pIsTourFinishField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLineGrp {
+            get {
+                return this.pLineGrpField;
+            }
+            set {
+                this.pLineGrpField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRefNo {
+            get {
+                return this.pRefNoField;
+            }
+            set {
+                this.pRefNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                this.pRowIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pSettleDate {
+            get {
+                return this.pSettleDateField;
+            }
+            set {
+                this.pSettleDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pStartDate {
+            get {
+                return this.pStartDateField;
+            }
+            set {
+                this.pStartDateField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                this.pStatusField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetForeignTranDtlRollRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Foreign")]
+    [System.SerializableAttribute()]
+    public partial class GetForeignTranDtlRollRt : RollsMary.Place.PlaceService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pForeignTourNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pForeignTranDtlRIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pForeignTourNo {
+            get {
+                return this.pForeignTourNoField;
+            }
+            set {
+                this.pForeignTourNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pForeignTranDtlRID {
+            get {
+                return this.pForeignTranDtlRIDField;
+            }
+            set {
+                this.pForeignTranDtlRIDField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetForeignTourLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Foreign")]
     [System.SerializableAttribute()]
     public partial class GetForeignTourLstRp : RollsMary.Base.BaseService.BaseListRp {
@@ -7926,39 +7687,6 @@ namespace RollsMary.Foreign.ForeignService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetBaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
-    [System.SerializableAttribute()]
-    public partial class SetBaseRp : RollsMary.Base.BaseService.BaseRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long ReturnRowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long[] ReturnRowIDListField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long ReturnRowID {
-            get {
-                return this.ReturnRowIDField;
-            }
-            set {
-                this.ReturnRowIDField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long[] ReturnRowIDList {
-            get {
-                return this.ReturnRowIDListField;
-            }
-            set {
-                this.ReturnRowIDListField = value;
             }
         }
     }
@@ -13638,22 +13366,22 @@ namespace RollsMary.Foreign.ForeignService {
         System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourLstRp> GetForeignTourLstAsync(RollsMary.Foreign.ForeignService.GetForeignTourLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignTourByRowId", ReplyAction="http://tempuri.org/IForeignService/GetForeignTourByRowIdResponse")]
-        RollsMary.Foreign.ForeignService.GetForeignTourByRowIdRp GetForeignTourByRowId(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        RollsMary.Foreign.ForeignService.GetForeignTourByRowIdRp GetForeignTourByRowId(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignTourByRowId", ReplyAction="http://tempuri.org/IForeignService/GetForeignTourByRowIdResponse")]
-        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourByRowIdRp> GetForeignTourByRowIdAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourByRowIdRp> GetForeignTourByRowIdAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignTourDtlByRID", ReplyAction="http://tempuri.org/IForeignService/GetForeignTourDtlByRIDResponse")]
-        RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDRp GetForeignTourDtlByRID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDRp GetForeignTourDtlByRID(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignTourDtlByRID", ReplyAction="http://tempuri.org/IForeignService/GetForeignTourDtlByRIDResponse")]
-        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDRp> GetForeignTourDtlByRIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDRp> GetForeignTourDtlByRIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignTourDtlByTourRID", ReplyAction="http://tempuri.org/IForeignService/GetForeignTourDtlByTourRIDResponse")]
-        RollsMary.Foreign.ForeignService.GetForeignTourDtlByTourRIDRp GetForeignTourDtlByTourRID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        RollsMary.Foreign.ForeignService.GetForeignTourDtlByTourRIDRp GetForeignTourDtlByTourRID(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignTourDtlByTourRID", ReplyAction="http://tempuri.org/IForeignService/GetForeignTourDtlByTourRIDResponse")]
-        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourDtlByTourRIDRp> GetForeignTourDtlByTourRIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourDtlByTourRIDRp> GetForeignTourDtlByTourRIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignGameSiteList", ReplyAction="http://tempuri.org/IForeignService/GetForeignGameSiteListResponse")]
         RollsMary.Foreign.ForeignService.GetForeignGameSiteListRp GetForeignGameSiteList();
@@ -13668,10 +13396,10 @@ namespace RollsMary.Foreign.ForeignService {
         System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourByRowIdRp> SetForeignTourAsync(RollsMary.Foreign.ForeignService.SetForeignTourRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/SetForeignTourDtl", ReplyAction="http://tempuri.org/IForeignService/SetForeignTourDtlResponse")]
-        RollsMary.Foreign.ForeignService.SetBaseRp SetForeignTourDtl(RollsMary.Foreign.ForeignService.SetForeignTourDtlRt pRt);
+        RollsMary.Place.PlaceService.SetBaseRp SetForeignTourDtl(RollsMary.Foreign.ForeignService.SetForeignTourDtlRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/SetForeignTourDtl", ReplyAction="http://tempuri.org/IForeignService/SetForeignTourDtlResponse")]
-        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.SetBaseRp> SetForeignTourDtlAsync(RollsMary.Foreign.ForeignService.SetForeignTourDtlRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetBaseRp> SetForeignTourDtlAsync(RollsMary.Foreign.ForeignService.SetForeignTourDtlRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignGameSiteLst", ReplyAction="http://tempuri.org/IForeignService/GetForeignGameSiteLstResponse")]
         RollsMary.Foreign.ForeignService.GetForeignGameSiteLstRp GetForeignGameSiteLst(RollsMary.Foreign.ForeignService.GetForeignGameSiteLstRt pRt);
@@ -13680,34 +13408,34 @@ namespace RollsMary.Foreign.ForeignService {
         System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSiteLstRp> GetForeignGameSiteLstAsync(RollsMary.Foreign.ForeignService.GetForeignGameSiteLstRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignGameSite_ByRowID", ReplyAction="http://tempuri.org/IForeignService/GetForeignGameSite_ByRowIDResponse")]
-        RollsMary.Foreign.ForeignService.GetForeignGameSite_ByRowIDRp GetForeignGameSite_ByRowID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        RollsMary.Foreign.ForeignService.GetForeignGameSite_ByRowIDRp GetForeignGameSite_ByRowID(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignGameSite_ByRowID", ReplyAction="http://tempuri.org/IForeignService/GetForeignGameSite_ByRowIDResponse")]
-        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSite_ByRowIDRp> GetForeignGameSite_ByRowIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSite_ByRowIDRp> GetForeignGameSite_ByRowIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignGameSiteDtl_ByGameSiteRowID", ReplyAction="http://tempuri.org/IForeignService/GetForeignGameSiteDtl_ByGameSiteRowIDResponse")]
-        RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByGameSiteRowIDRp GetForeignGameSiteDtl_ByGameSiteRowID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByGameSiteRowIDRp GetForeignGameSiteDtl_ByGameSiteRowID(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignGameSiteDtl_ByGameSiteRowID", ReplyAction="http://tempuri.org/IForeignService/GetForeignGameSiteDtl_ByGameSiteRowIDResponse")]
-        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByGameSiteRowIDRp> GetForeignGameSiteDtl_ByGameSiteRowIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByGameSiteRowIDRp> GetForeignGameSiteDtl_ByGameSiteRowIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignGameSiteDtl_ByRowID", ReplyAction="http://tempuri.org/IForeignService/GetForeignGameSiteDtl_ByRowIDResponse")]
-        RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDRp GetForeignGameSiteDtl_ByRowID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDRp GetForeignGameSiteDtl_ByRowID(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignGameSiteDtl_ByRowID", ReplyAction="http://tempuri.org/IForeignService/GetForeignGameSiteDtl_ByRowIDResponse")]
-        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDRp> GetForeignGameSiteDtl_ByRowIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDRp> GetForeignGameSiteDtl_ByRowIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/SetForeignGameSite", ReplyAction="http://tempuri.org/IForeignService/SetForeignGameSiteResponse")]
-        RollsMary.Foreign.ForeignService.SetBaseRp SetForeignGameSite(RollsMary.Foreign.ForeignService.SetForeignGameSiteRt pRt);
+        RollsMary.Place.PlaceService.SetBaseRp SetForeignGameSite(RollsMary.Foreign.ForeignService.SetForeignGameSiteRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/SetForeignGameSite", ReplyAction="http://tempuri.org/IForeignService/SetForeignGameSiteResponse")]
-        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.SetBaseRp> SetForeignGameSiteAsync(RollsMary.Foreign.ForeignService.SetForeignGameSiteRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetBaseRp> SetForeignGameSiteAsync(RollsMary.Foreign.ForeignService.SetForeignGameSiteRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/SetForeignGameSiteDtl", ReplyAction="http://tempuri.org/IForeignService/SetForeignGameSiteDtlResponse")]
-        RollsMary.Foreign.ForeignService.SetBaseRp SetForeignGameSiteDtl(RollsMary.Foreign.ForeignService.SetForeignGameSiteDtlRt pRt);
+        RollsMary.Place.PlaceService.SetBaseRp SetForeignGameSiteDtl(RollsMary.Foreign.ForeignService.SetForeignGameSiteDtlRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/SetForeignGameSiteDtl", ReplyAction="http://tempuri.org/IForeignService/SetForeignGameSiteDtlResponse")]
-        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.SetBaseRp> SetForeignGameSiteDtlAsync(RollsMary.Foreign.ForeignService.SetForeignGameSiteDtlRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetBaseRp> SetForeignGameSiteDtlAsync(RollsMary.Foreign.ForeignService.SetForeignGameSiteDtlRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignTranDtl", ReplyAction="http://tempuri.org/IForeignService/GetForeignTranDtlResponse")]
         RollsMary.Foreign.ForeignService.GetForeignTranDtlRp GetForeignTranDtl(RollsMary.Foreign.ForeignService.GetForeignTranDtlRt pRt);
@@ -13770,10 +13498,10 @@ namespace RollsMary.Foreign.ForeignService {
         System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.SetForeignV2Rp> SetForeignV2Async(RollsMary.Foreign.ForeignService.SetForeignV2Rt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignTranDtl_ByRowID", ReplyAction="http://tempuri.org/IForeignService/GetForeignTranDtl_ByRowIDResponse")]
-        RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRowIDRp GetForeignTranDtl_ByRowID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRowIDRp GetForeignTranDtl_ByRowID(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/GetForeignTranDtl_ByRowID", ReplyAction="http://tempuri.org/IForeignService/GetForeignTranDtl_ByRowIDResponse")]
-        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRowIDRp> GetForeignTranDtl_ByRowIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt);
+        System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRowIDRp> GetForeignTranDtl_ByRowIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IForeignService/SetForeignSettleV2", ReplyAction="http://tempuri.org/IForeignService/SetForeignSettleV2Response")]
         RollsMary.Foreign.ForeignService.SetForeignSettleV2Rp SetForeignSettleV2(RollsMary.Foreign.ForeignService.SetForeignSettleV2Rt pRt);
@@ -13835,27 +13563,27 @@ namespace RollsMary.Foreign.ForeignService {
             return base.Channel.GetForeignTourLstAsync(pRt);
         }
         
-        public RollsMary.Foreign.ForeignService.GetForeignTourByRowIdRp GetForeignTourByRowId(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public RollsMary.Foreign.ForeignService.GetForeignTourByRowIdRp GetForeignTourByRowId(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignTourByRowId(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourByRowIdRp> GetForeignTourByRowIdAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourByRowIdRp> GetForeignTourByRowIdAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignTourByRowIdAsync(pRt);
         }
         
-        public RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDRp GetForeignTourDtlByRID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDRp GetForeignTourDtlByRID(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignTourDtlByRID(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDRp> GetForeignTourDtlByRIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDRp> GetForeignTourDtlByRIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignTourDtlByRIDAsync(pRt);
         }
         
-        public RollsMary.Foreign.ForeignService.GetForeignTourDtlByTourRIDRp GetForeignTourDtlByTourRID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public RollsMary.Foreign.ForeignService.GetForeignTourDtlByTourRIDRp GetForeignTourDtlByTourRID(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignTourDtlByTourRID(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourDtlByTourRIDRp> GetForeignTourDtlByTourRIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTourDtlByTourRIDRp> GetForeignTourDtlByTourRIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignTourDtlByTourRIDAsync(pRt);
         }
         
@@ -13875,11 +13603,11 @@ namespace RollsMary.Foreign.ForeignService {
             return base.Channel.SetForeignTourAsync(pRt);
         }
         
-        public RollsMary.Foreign.ForeignService.SetBaseRp SetForeignTourDtl(RollsMary.Foreign.ForeignService.SetForeignTourDtlRt pRt) {
+        public RollsMary.Place.PlaceService.SetBaseRp SetForeignTourDtl(RollsMary.Foreign.ForeignService.SetForeignTourDtlRt pRt) {
             return base.Channel.SetForeignTourDtl(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.SetBaseRp> SetForeignTourDtlAsync(RollsMary.Foreign.ForeignService.SetForeignTourDtlRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetBaseRp> SetForeignTourDtlAsync(RollsMary.Foreign.ForeignService.SetForeignTourDtlRt pRt) {
             return base.Channel.SetForeignTourDtlAsync(pRt);
         }
         
@@ -13891,43 +13619,43 @@ namespace RollsMary.Foreign.ForeignService {
             return base.Channel.GetForeignGameSiteLstAsync(pRt);
         }
         
-        public RollsMary.Foreign.ForeignService.GetForeignGameSite_ByRowIDRp GetForeignGameSite_ByRowID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public RollsMary.Foreign.ForeignService.GetForeignGameSite_ByRowIDRp GetForeignGameSite_ByRowID(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignGameSite_ByRowID(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSite_ByRowIDRp> GetForeignGameSite_ByRowIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSite_ByRowIDRp> GetForeignGameSite_ByRowIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignGameSite_ByRowIDAsync(pRt);
         }
         
-        public RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByGameSiteRowIDRp GetForeignGameSiteDtl_ByGameSiteRowID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByGameSiteRowIDRp GetForeignGameSiteDtl_ByGameSiteRowID(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignGameSiteDtl_ByGameSiteRowID(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByGameSiteRowIDRp> GetForeignGameSiteDtl_ByGameSiteRowIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByGameSiteRowIDRp> GetForeignGameSiteDtl_ByGameSiteRowIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignGameSiteDtl_ByGameSiteRowIDAsync(pRt);
         }
         
-        public RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDRp GetForeignGameSiteDtl_ByRowID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDRp GetForeignGameSiteDtl_ByRowID(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignGameSiteDtl_ByRowID(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDRp> GetForeignGameSiteDtl_ByRowIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDRp> GetForeignGameSiteDtl_ByRowIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignGameSiteDtl_ByRowIDAsync(pRt);
         }
         
-        public RollsMary.Foreign.ForeignService.SetBaseRp SetForeignGameSite(RollsMary.Foreign.ForeignService.SetForeignGameSiteRt pRt) {
+        public RollsMary.Place.PlaceService.SetBaseRp SetForeignGameSite(RollsMary.Foreign.ForeignService.SetForeignGameSiteRt pRt) {
             return base.Channel.SetForeignGameSite(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.SetBaseRp> SetForeignGameSiteAsync(RollsMary.Foreign.ForeignService.SetForeignGameSiteRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetBaseRp> SetForeignGameSiteAsync(RollsMary.Foreign.ForeignService.SetForeignGameSiteRt pRt) {
             return base.Channel.SetForeignGameSiteAsync(pRt);
         }
         
-        public RollsMary.Foreign.ForeignService.SetBaseRp SetForeignGameSiteDtl(RollsMary.Foreign.ForeignService.SetForeignGameSiteDtlRt pRt) {
+        public RollsMary.Place.PlaceService.SetBaseRp SetForeignGameSiteDtl(RollsMary.Foreign.ForeignService.SetForeignGameSiteDtlRt pRt) {
             return base.Channel.SetForeignGameSiteDtl(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.SetBaseRp> SetForeignGameSiteDtlAsync(RollsMary.Foreign.ForeignService.SetForeignGameSiteDtlRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetBaseRp> SetForeignGameSiteDtlAsync(RollsMary.Foreign.ForeignService.SetForeignGameSiteDtlRt pRt) {
             return base.Channel.SetForeignGameSiteDtlAsync(pRt);
         }
         
@@ -14011,11 +13739,11 @@ namespace RollsMary.Foreign.ForeignService {
             return base.Channel.SetForeignV2Async(pRt);
         }
         
-        public RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRowIDRp GetForeignTranDtl_ByRowID(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRowIDRp GetForeignTranDtl_ByRowID(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignTranDtl_ByRowID(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRowIDRp> GetForeignTranDtl_ByRowIDAsync(RollsMary.Foreign.ForeignService.GetByRowIdRt pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRowIDRp> GetForeignTranDtl_ByRowIDAsync(RollsMary.Place.PlaceService.GetByRowIdRt pRt) {
             return base.Channel.GetForeignTranDtl_ByRowIDAsync(pRt);
         }
         

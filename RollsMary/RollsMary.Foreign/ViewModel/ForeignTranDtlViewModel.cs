@@ -2,6 +2,8 @@
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Foreign.ForeignService;
 using RollsMary.Foreign.Service;
+using RollsMary.Place.PlaceService;
+using RollsMary.Foreign.View;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -69,6 +71,64 @@ namespace RollsMary.Foreign.ViewModel {
             Load_InOut_Data();
 
             base.Preload();
+        }
+
+
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            string _smsType = "";
+
+            if (pActionType == "SMS") {
+
+                switch (StatusForeign) {
+                    case "2":
+                        if (StatusForeign != prevStatusForeign) {
+                            if (PageActionType == ActionType.CONTINUE) {
+                                _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONT;
+                            } else {
+                                _smsType = SMSTemplateType.SMS_FOREIGN_OPEN;
+                            }
+                        } else {
+                            return;
+                        }
+                        break;
+
+                    case "5":
+                        _smsType = SMSTemplateType.SMS_FOREIGN_ADDCAPITAL;
+                        break;
+
+                    case "6":
+                        if (PageActionType == ActionType.CONTINUE) {
+                            _smsType = SMSTemplateType.SMS_FOREIGN_CLOSECONT;
+                        } else {
+                            _smsType = SMSTemplateType.SMS_FOREIGN_CLOSE;
+                        }
+                        break;
+
+                    case "12":
+                        _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL;
+                        break;
+                }
+
+
+                if (pParam.bData is GetForeignTranDtlResult) {
+                    GetForeignTranDtlResult _data = pParam.bData as GetForeignTranDtlResult;
+                    //Send winloss sms
+                    pParam.bRt = new GetIOURt() {
+                        pCompNo = _data.wCompNo,
+                        pStartDateTime = _data.wInDateTime,
+                        pRollTranNo = _data.RowID.ToString(),
+                        pCurrCode = LoginInfo.wCurrCode,
+                        pCurrCodeAvailable = LoginInfo.wCurrCodeAvailable,
+                        pAgentCodeIn = _data.wAgentCodeIn,
+                        pRefNoBPlay = ""
+                    };
+                    pParam.bType = _smsType;
+
+                    CreatePopup(typeof(ForeignIOUView), "", pParam, true, pParam.bActionType, true);
+                }
+                //}
+            }
         }
 
         //public override void Run_ListViewExportCommand(object pListView) {
@@ -258,6 +318,18 @@ namespace RollsMary.Foreign.ViewModel {
                 return _adminActionCommand;
             }
         }
+
+        private RelayCommand<object> __SMSWinLossCommand;
+
+        public RelayCommand<object> SMSWinLossCommand {
+            get {
+                if (__SMSWinLossCommand == null) {
+                    __SMSWinLossCommand = new RelayCommand<object>((pRecord) => OnSMSWinLossCommand(pRecord));
+                }
+                return __SMSWinLossCommand;
+            }
+        }
+
         #endregion
 
         #region Data Binding
@@ -291,7 +363,7 @@ namespace RollsMary.Foreign.ViewModel {
                     }
 
                     switch (value.wStatusForeign) {
-                        case "1":                        
+                        case "1":
                             StatusForeignSource = Share.Global.OptionLst.Foreign.ForeignStatusLst.Options_Notconfirm;
 
                             if (PageActionType == ActionType.CONTINUE) {
@@ -368,6 +440,12 @@ namespace RollsMary.Foreign.ViewModel {
         private Visibility _tourSelectVis = Visibility.Collapsed;
 
         public Visibility TourSelectVis { get { return _tourSelectVis; } set { Set(() => TourSelectVis, ref _tourSelectVis, value); } }
+
+
+        //private bool __isSmsEnabled = false;
+        //public bool IsSmsEnabled { get { return __isSmsEnabled; } set { Set(() => IsSmsEnabled, ref __isSmsEnabled, value); } }
+
+
         #region Summary
 
         private DataList<GetForeignTranDtlResult> __ForeignTranDtlDataLst;
@@ -729,18 +807,23 @@ namespace RollsMary.Foreign.ViewModel {
                             UcCustomerVM.wCustomerRID = ForeignTranDtlData.wCustomerRID;
 
                             //enable sms button if resend sms 
-                            switch (ForeignTranDtlData.wStatusForeign) {
-                                case "2":
-                                case "5":
-                                case "10":
-                                    base.Set_CommandEnable(CommandLst.SMSCommand, true);
-                                    break;
+                            if (!base.Check_RoleFunction("SMS", FunctionCd)) {
+                                // Share.Models.RoleFunctionModel _rf  = base.Get_RoleFunction("SMS", FunctionCd);
+                                base.Set_CommandEnable(CommandLst.SMSCommand, false);
+                            } else {
+                                switch (ForeignTranDtlData.wStatusForeign) {
+                                    case "2":
+                                    case "5":
+                                    case "10":
+                                        base.Set_CommandEnable(CommandLst.SMSCommand, true);
+                                        ForeignTranDtlData.IsSmsEnabled = true;
+                                        break;
 
-                                default:
-                                    base.Set_CommandEnable(CommandLst.SMSCommand, false);
-                                    break;
+                                    default:
+                                        base.Set_CommandEnable(CommandLst.SMSCommand, false);
+                                        break;
+                                }
                             }
-
                             if (ForeignTranDtlData.wCapitalCurrCode != ForeignTranDtlData.wCustCurrCode || ForeignTranDtlData.wCapitalFxRate != 1 || ForeignTranDtlData.wCapitalFxRateDiv != 1 || ForeignTranDtlData.wCapitalToCompFxRate != 1 || ForeignTranDtlData.wCapitalToCompFxRateDiv != 1) {
                                 VisSecondCurr = true;
                             }
@@ -753,7 +836,8 @@ namespace RollsMary.Foreign.ViewModel {
                         New_Data();
                         break;
                 }
-
+                VisSecondCurr = true;
+                // Show_SecondCurr();
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -934,7 +1018,8 @@ namespace RollsMary.Foreign.ViewModel {
         }
 
         private void Show_SecondCurr() {
-            VisSecondCurr = !VisSecondCurr;
+            VisSecondCurr = true;
+            //VisSecondCurr = !VisSecondCurr;
         }
 
         private void Add_Ratio() {
@@ -1243,6 +1328,16 @@ namespace RollsMary.Foreign.ViewModel {
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
+
+
+        private void OnSMSWinLossCommand(object pRecord) {
+            // ActionType _at = ActionType.SMS;
+            //PlaceActionType _pat = PlaceActionType.SMS;
+            Check_ActionCodeProcess("SMS", new ModelBase() { bData = pRecord });
+            //Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at, bPageActionType = _pat });
+        }
+
+
 
         private async void ForeignTranDtl_SelectionChanged(GetForeignTranDtlResult obj) {
             if (obj != null) {

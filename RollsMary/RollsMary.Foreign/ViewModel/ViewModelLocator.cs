@@ -32,11 +32,12 @@ namespace RollsMary.Foreign.ViewModel {
                 SimpleIoc.Default.Register<IDataService, Design.DesignDataService>();
                 SimpleIoc.Default.Register<IForeignRepository, ForeignRepository>();
                 SimpleIoc.Default.Register<ForeignTourLstViewModel>();
-                SimpleIoc.Default.Register<ForeignTourDtlViewModel>(); 
+                SimpleIoc.Default.Register<ForeignTourDtlViewModel>();
                 SimpleIoc.Default.Register<ForeignTourViewModel>();
                 SimpleIoc.Default.Register<ForeignGameSiteLstViewModel>();
                 SimpleIoc.Default.Register<ForeignGameSiteViewModel>();
                 SimpleIoc.Default.Register<ForeignGameSiteDtlViewModel>();
+                SimpleIoc.Default.Register<ForeignIOUViewModel>();
                 SimpleIoc.Default.Register<ForeignTranLstViewModel>();
                 SimpleIoc.Default.Register<ForeignTranDtlViewModel>();
                 SimpleIoc.Default.Register<ForeignTranDtlV2ViewModel>();
@@ -44,8 +45,7 @@ namespace RollsMary.Foreign.ViewModel {
                 SimpleIoc.Default.Register<Popup.ForeignSettleViewModel>();
                 SimpleIoc.Default.Register<Popup.ForeignSettleV2ViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupForeignTranDtlViewModel>();
-            }
-            else {
+            } else {
                 SimpleIoc.Default.Register<IDataService, DataService>();
                 SimpleIoc.Default.Register<IForeignRepository, ForeignRepository>();
                 SimpleIoc.Default.Register<ForeignTourLstViewModel>();
@@ -54,6 +54,7 @@ namespace RollsMary.Foreign.ViewModel {
                 SimpleIoc.Default.Register<ForeignGameSiteLstViewModel>();
                 SimpleIoc.Default.Register<ForeignGameSiteViewModel>();
                 SimpleIoc.Default.Register<ForeignGameSiteDtlViewModel>();
+                SimpleIoc.Default.Register<ForeignIOUViewModel>();
                 SimpleIoc.Default.Register<ForeignTranLstViewModel>();
                 SimpleIoc.Default.Register<ForeignTranDtlViewModel>();
                 SimpleIoc.Default.Register<ForeignTranDtlV2ViewModel>();
@@ -116,6 +117,13 @@ namespace RollsMary.Foreign.ViewModel {
         public static ForeignGameSiteDtlViewModel ForeignGameSiteDtl(string pKey) {
             string _key = Func.Get_RealKey<ForeignGameSiteDtlViewModel>(pKey);
             ForeignGameSiteDtlViewModel _vm = ServiceLocator.Current.GetInstance<ForeignGameSiteDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static ForeignIOUViewModel ForeignIOU(string pKey) {
+            string _key = Func.Get_RealKey<ForeignIOUViewModel>(pKey);
+            ForeignIOUViewModel _vm = ServiceLocator.Current.GetInstance<ForeignIOUViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
