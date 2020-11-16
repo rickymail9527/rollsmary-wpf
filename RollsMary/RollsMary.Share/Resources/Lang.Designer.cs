@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -80567,6 +80567,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 推薦人.
+        /// </summary>
+        public static string typeREFERRER_ROOT_Core {
+            get {
+                return ResourceManager.GetString("typeREFERRER_ROOT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 關係分析.
         /// </summary>
         public static string typeRELATIONSHIPDTL_Core {
@@ -84226,6 +84235,24 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNERP_REFERREREXCHANGE_Core {
             get {
                 return ResourceManager.GetString("typeSUNERP_REFERREREXCHANGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 推薦人管理.
+        /// </summary>
+        public static string typeSUNERP_REFERRERPROFILE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REFERRERPROFILE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 推薦人 提取/轉賬.
+        /// </summary>
+        public static string typeSUNERP_REFERRERPROFILE_EXCHANGE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REFERRERPROFILE_EXCHANGE_Core", resourceCulture);
             }
         }
         
