@@ -4636,7 +4636,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
         #endregion
 
-        #region 1.15 Login flow get JWT token and user permission
+        #region 1.15 登入拿取Token及權限
         /// <summary>
         /// 1.15 Login flow get JWT token and user permission
         /// and login rocket chat 
@@ -4779,6 +4779,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     }
                                     else if (_rp.agentPermission != null)  //have result
                                     {
+                                        List<Finance_GetAgentFollowListResult> _getAgentFollowlst = _dc.Finance_GetAgentFollowList(pRt.pAgentCodeIn, 'Y').ToList();
+                                        _loginRt.AgentFollow = JsonConvert.SerializeObject(_getAgentFollowlst);
                                         _rp.rocketChat = RollsMary.Share.Utils.CallApi_JsonStr<AgentLoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 5000, 0);
                                     }
                                     else

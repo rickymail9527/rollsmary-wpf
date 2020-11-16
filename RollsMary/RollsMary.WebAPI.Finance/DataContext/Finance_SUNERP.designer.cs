@@ -985,6 +985,13 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDialCode, pTel, pAgentCodeIn, pAppsId);
 			return ((ISingleResult<Finance_GetLoginTelAgentListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetAgentFollowList")]
+		public ISingleResult<Finance_GetAgentFollowListResult> Finance_GetAgentFollowList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsMainInCharge)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pIsMainInCharge);
+			return ((ISingleResult<Finance_GetAgentFollowListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class Finance_GetSubAgentRollingResult
@@ -26768,6 +26775,50 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._NeedAuth != value))
 				{
 					this._NeedAuth = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetAgentFollowListResult
+	{
+		
+		private string _wCageCodeIn;
+		
+		private string _wCName;
+		
+		public Finance_GetAgentFollowListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wCageCodeIn
+		{
+			get
+			{
+				return this._wCageCodeIn;
+			}
+			set
+			{
+				if ((this._wCageCodeIn != value))
+				{
+					this._wCageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
 				}
 			}
 		}

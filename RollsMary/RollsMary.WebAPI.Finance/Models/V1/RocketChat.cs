@@ -19,6 +19,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "languageCd")]
         public string LanguageCd { get; set; }
+
+        [JsonProperty(PropertyName = "agentFollow")]
+        public string AgentFollow { get; set; }
     }
 
     public class AgentLoginChatRoomRp : BaseReponseModel
