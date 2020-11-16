@@ -1,5 +1,4 @@
-﻿using GalaSoft.MvvmLight;
-using GalaSoft.MvvmLight.Ioc;
+﻿using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
 
@@ -9,90 +8,45 @@ namespace RollsMary.Rolling.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //will change to design service
-                SimpleIoc.Default.Register<Rolling.Service.IRollingRepository, Rolling.Service.RollingRepository>();
-                SimpleIoc.Default.Register<BuyChipCurrMthViewModel>();
-                SimpleIoc.Default.Register<BuyChipDtlViewModel>();
-                SimpleIoc.Default.Register<ChipTranBShiftViewModel>();
-                SimpleIoc.Default.Register<CounterBalAuditDtlViewModel>();
-                SimpleIoc.Default.Register<CounterBalSettleViewModel>();
-                SimpleIoc.Default.Register<CounterBalViewModel>();
-                SimpleIoc.Default.Register<CounterRollingViewModel>();
-                SimpleIoc.Default.Register<CounterRollOutSideViewModel>();
-                SimpleIoc.Default.Register<CustChipTranTBShiftViewModel>();
-                SimpleIoc.Default.Register<ForeignItemViewModel>();
-                SimpleIoc.Default.Register<OperationCounterBalViewModel>();
-                SimpleIoc.Default.Register<RemoteOperationLstViewModel>();
-                SimpleIoc.Default.Register<RollingCapitalLstViewModel>();
-                SimpleIoc.Default.Register<RollingEditRefNoViewModel>();
-                SimpleIoc.Default.Register<RollingViewModel>();
-                SimpleIoc.Default.Register<RollTranMgmLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingConfirmViewMode>();
-                SimpleIoc.Default.Register<RollTranTBLstViewModel>();
-                SimpleIoc.Default.Register<CounterBalRollingAmtViewModel>();
-                SimpleIoc.Default.Register<RollingCenterListViewModel>();
-                SimpleIoc.Default.Register<RollingCenterDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCenterChipIViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCenterRtnRollingViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCenterICRViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingTransferCentreViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRequestRemarkViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeCurrViewModel>();
-                SimpleIoc.Default.Register<PitRequestLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreTipsViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCenterPokerViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreFundProcessingViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreFundProcessingDtlViewModel>();
-                SimpleIoc.Default.Register<ProgramManagementCefViewModel>();
-                SimpleIoc.Default.Register<ProgramSettingCefViewModel>();
-                SimpleIoc.Default.Register<ReferrerCefViewModel>();
-                SimpleIoc.Default.Register<ReferrerExChangeCefViewModel>();
-            } else {
-                SimpleIoc.Default.Register<Rolling.Service.IRollingRepository, Rolling.Service.RollingRepository>();
-                SimpleIoc.Default.Register<BuyChipCurrMthViewModel>();
-                SimpleIoc.Default.Register<BuyChipDtlViewModel>();
-                SimpleIoc.Default.Register<ChipTranBShiftViewModel>();
-                SimpleIoc.Default.Register<CounterBalAuditDtlViewModel>();
-                SimpleIoc.Default.Register<CounterBalSettleViewModel>();
-                SimpleIoc.Default.Register<CounterBalViewModel>();
-                SimpleIoc.Default.Register<CounterRollingViewModel>();
-                SimpleIoc.Default.Register<CounterRollOutSideViewModel>();
-                SimpleIoc.Default.Register<CustChipTranTBShiftViewModel>();
-                SimpleIoc.Default.Register<ForeignItemViewModel>();
-                SimpleIoc.Default.Register<OperationCounterBalViewModel>();
-                SimpleIoc.Default.Register<RemoteOperationLstViewModel>();
-                SimpleIoc.Default.Register<RollingCapitalLstViewModel>();
-                SimpleIoc.Default.Register<RollingEditRefNoViewModel>();
-                SimpleIoc.Default.Register<RollingViewModel>();
-                SimpleIoc.Default.Register<RollTranMgmLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingConfirmViewMode>();
-                SimpleIoc.Default.Register<RollTranTBLstViewModel>();
-                SimpleIoc.Default.Register<CounterBalRollingAmtViewModel>();
-                SimpleIoc.Default.Register<RollingCenterListViewModel>();
-                SimpleIoc.Default.Register<RollingCenterDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCenterChipIViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCenterRtnRollingViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCenterICRViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingTransferCentreViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRequestRemarkViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeCurrViewModel>();
-                SimpleIoc.Default.Register<PitRequestLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreTipsViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCenterPokerViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreFundProcessingViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRollingCentreFundProcessingDtlViewModel>();
-                SimpleIoc.Default.Register<ProgramManagementCefViewModel>();
-                SimpleIoc.Default.Register<ProgramSettingCefViewModel>();
-                SimpleIoc.Default.Register<ReferrerCefViewModel>();
-                SimpleIoc.Default.Register<ReferrerExChangeCefViewModel>();
-            }
-
-
+            SimpleIoc.Default.Register<Rolling.Service.IRollingRepository, Rolling.Service.RollingRepository>();
+            SimpleIoc.Default.Register<BuyChipCurrMthViewModel>();
+            SimpleIoc.Default.Register<BuyChipDtlViewModel>();
+            SimpleIoc.Default.Register<ChipTranBShiftViewModel>();
+            SimpleIoc.Default.Register<CounterBalAuditDtlViewModel>();
+            SimpleIoc.Default.Register<CounterBalSettleViewModel>();
+            SimpleIoc.Default.Register<CounterBalViewModel>();
+            SimpleIoc.Default.Register<CounterRollingViewModel>();
+            SimpleIoc.Default.Register<CounterRollOutSideViewModel>();
+            SimpleIoc.Default.Register<CustChipTranTBShiftViewModel>();
+            SimpleIoc.Default.Register<ForeignItemViewModel>();
+            SimpleIoc.Default.Register<OperationCounterBalViewModel>();
+            SimpleIoc.Default.Register<RemoteOperationLstViewModel>();
+            SimpleIoc.Default.Register<RollingCapitalLstViewModel>();
+            SimpleIoc.Default.Register<RollingEditRefNoViewModel>();
+            SimpleIoc.Default.Register<RollingViewModel>();
+            SimpleIoc.Default.Register<RollTranMgmLstViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingConfirmViewMode>();
+            SimpleIoc.Default.Register<RollTranTBLstViewModel>();
+            SimpleIoc.Default.Register<CounterBalRollingAmtViewModel>();
+            SimpleIoc.Default.Register<RollingCenterListViewModel>();
+            SimpleIoc.Default.Register<RollingCenterDtlViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingCenterChipIViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingCenterRtnRollingViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingCenterICRViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeDtlViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingTransferCentreViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRequestRemarkViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeCurrViewModel>();
+            SimpleIoc.Default.Register<PitRequestLstViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingCentreTipsViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingCenterPokerViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingCentreFundProcessingViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingCentreFundProcessingDtlViewModel>();
+            SimpleIoc.Default.Register<ProgramManagementCefViewModel>();
+            SimpleIoc.Default.Register<ProgramSettingCefViewModel>();
+            SimpleIoc.Default.Register<ReferrerCefViewModel>();
+            SimpleIoc.Default.Register<ReferrerExChangeCefViewModel>();
         }
 
         public static BuyChipCurrMthViewModel BuyChipCurrMth(string pKey) {

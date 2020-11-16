@@ -1,5 +1,4 @@
-﻿using GalaSoft.MvvmLight;
-using GalaSoft.MvvmLight.Ioc;
+﻿using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
 
@@ -8,50 +7,25 @@ namespace RollsMary.Expense.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //will change to design service
-                SimpleIoc.Default.Register<Service.IExpenseRepository, Service.ExpenseRepository>();
+            SimpleIoc.Default.Register<Service.IExpenseRepository, Service.ExpenseRepository>();
 
-                SimpleIoc.Default.Register<Popup.HotelRoomPrintoutPreviewViewModel>();
-                SimpleIoc.Default.Register<ExpTranCardDtlViewModel>();
-                SimpleIoc.Default.Register<ExpTranCardLstViewModel>();
-                SimpleIoc.Default.Register<ExpTranLstViewModel>();
-                SimpleIoc.Default.Register<ExpTranOtherLstViewModel>();
-                SimpleIoc.Default.Register<ExpTranOtherDtlViewModel>();
-                SimpleIoc.Default.Register<AgentCardLstViewModel>();
-                SimpleIoc.Default.Register<AgentCardDtlViewModel>();
-                SimpleIoc.Default.Register<AgentCardCashTranViewModel>();
-                SimpleIoc.Default.Register<AgentCardCreditTranViewModel>();
-                SimpleIoc.Default.Register<SetCreditViewModel>();
-                SimpleIoc.Default.Register<BTMVisaCardLstViewModel>();
-                SimpleIoc.Default.Register<BTMVisaCardDtlViewModel>();
-                SimpleIoc.Default.Register<BTMVisaCardApplyLstViewModel>();
-                SimpleIoc.Default.Register<BTMVisaCardCreditViewModel>();
-                SimpleIoc.Default.Register<ExpTranSunPosLstViewModel>();
-                SimpleIoc.Default.Register<ExpTranSunPosDtlViewModel>();
-            } else {
-                SimpleIoc.Default.Register<Service.IExpenseRepository, Service.ExpenseRepository>();
-
-                SimpleIoc.Default.Register<Popup.HotelRoomPrintoutPreviewViewModel>();
-                SimpleIoc.Default.Register<ExpTranCardDtlViewModel>();
-                SimpleIoc.Default.Register<ExpTranCardLstViewModel>();
-                SimpleIoc.Default.Register<ExpTranLstViewModel>();
-                SimpleIoc.Default.Register<ExpTranOtherLstViewModel>();
-                SimpleIoc.Default.Register<ExpTranOtherDtlViewModel>();
-                SimpleIoc.Default.Register<AgentCardLstViewModel>();
-                SimpleIoc.Default.Register<AgentCardDtlViewModel>();
-                SimpleIoc.Default.Register<AgentCardCashTranViewModel>();
-                SimpleIoc.Default.Register<AgentCardCreditTranViewModel>();
-                SimpleIoc.Default.Register<SetCreditViewModel>();
-                SimpleIoc.Default.Register<BTMVisaCardLstViewModel>();
-                SimpleIoc.Default.Register<BTMVisaCardDtlViewModel>();
-                SimpleIoc.Default.Register<BTMVisaCardApplyLstViewModel>();
-                SimpleIoc.Default.Register<BTMVisaCardCreditViewModel>();
-                SimpleIoc.Default.Register<ExpTranSunPosLstViewModel>();
-                SimpleIoc.Default.Register<ExpTranSunPosDtlViewModel>();
-            }
-
-
+            SimpleIoc.Default.Register<Popup.HotelRoomPrintoutPreviewViewModel>();
+            SimpleIoc.Default.Register<ExpTranCardDtlViewModel>();
+            SimpleIoc.Default.Register<ExpTranCardLstViewModel>();
+            SimpleIoc.Default.Register<ExpTranLstViewModel>();
+            SimpleIoc.Default.Register<ExpTranOtherLstViewModel>();
+            SimpleIoc.Default.Register<ExpTranOtherDtlViewModel>();
+            SimpleIoc.Default.Register<AgentCardLstViewModel>();
+            SimpleIoc.Default.Register<AgentCardDtlViewModel>();
+            SimpleIoc.Default.Register<AgentCardCashTranViewModel>();
+            SimpleIoc.Default.Register<AgentCardCreditTranViewModel>();
+            SimpleIoc.Default.Register<SetCreditViewModel>();
+            SimpleIoc.Default.Register<BTMVisaCardLstViewModel>();
+            SimpleIoc.Default.Register<BTMVisaCardDtlViewModel>();
+            SimpleIoc.Default.Register<BTMVisaCardApplyLstViewModel>();
+            SimpleIoc.Default.Register<BTMVisaCardCreditViewModel>();
+            SimpleIoc.Default.Register<ExpTranSunPosLstViewModel>();
+            SimpleIoc.Default.Register<ExpTranSunPosDtlViewModel>();
         }
 
 
