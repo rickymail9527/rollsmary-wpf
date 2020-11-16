@@ -2304,6 +2304,7 @@
       <Column Name="NeedSpecialOTP" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
       <Column Name="InactiveLogout" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="NeedAuth" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="WrittenLang" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

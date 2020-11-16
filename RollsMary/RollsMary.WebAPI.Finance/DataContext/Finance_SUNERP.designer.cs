@@ -26384,6 +26384,8 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		
 		private string _NeedAuth;
 		
+		private string _WrittenLang;
+		
 		public Finance_GetLoginTelAgentListResult()
 		{
 		}
@@ -26768,6 +26770,22 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._NeedAuth != value))
 				{
 					this._NeedAuth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WrittenLang", DbType="VarChar(10)")]
+		public string WrittenLang
+		{
+			get
+			{
+				return this._WrittenLang;
+			}
+			set
+			{
+				if ((this._WrittenLang != value))
+				{
+					this._WrittenLang = value;
 				}
 			}
 		}

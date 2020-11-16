@@ -4779,7 +4779,15 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     }
                                     else if (_rp.agentPermission != null)  //have result
                                     {
-                                        _rp.rocketChat = RollsMary.Share.Utils.CallApi_JsonStr<AgentLoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 5000, 0);
+                                        _loginRt = new AgentLoginChatRoomRt()
+                                        {
+                                            agentExternalId = _checkAgent.AgentCodeIn,
+                                            agentLogin = _checkAgent.AgentCode_Old,
+                                            agentName = _checkAgent.AgentCName,
+                                            appsId = pRt.pAppsId,
+                                            languageCd = _checkAgent.WrittenLang,
+                                        };
+                                        _rp.rocketChat = RollsMary.Share.Utils.CallApi<AgentLoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 5000, Share.Utils.CallApiMethod.POST);
                                     }
                                     else
                                     {

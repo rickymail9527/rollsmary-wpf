@@ -6,19 +6,19 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
     public class AgentLoginChatRoomRt
     {
         [JsonProperty(PropertyName = "agentLogin")]
-        public string AgentCode { get; set; }
+        public string agentLogin { get; set; }
 
         [JsonProperty(PropertyName = "agentExternalId")]
-        public string AgentCodeIn { get; set; }
+        public string agentExternalId { get; set; }
 
         [JsonProperty(PropertyName = "agentName")]
-        public string AgentCName { get; set; }
+        public string agentName { get; set; }
 
         [JsonProperty(PropertyName = "appsId")]
-        public string AppsId { get; set; }
+        public string appsId { get; set; }
 
         [JsonProperty(PropertyName = "languageCd")]
-        public string LanguageCd { get; set; }
+        public string languageCd { get; set; }
     }
 
     public class AgentLoginChatRoomRp : BaseReponseModel
