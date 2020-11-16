@@ -98,7 +98,7 @@ BEGIN
             [Order] VARCHAR(10)
         )
     END
-
+ 
     ;WITH cteLineGrp AS (
         SELECT mclg.wLineGrp 
         FROM RollsMary.dbo.mCompanyLineGrp mclg
@@ -115,6 +115,7 @@ BEGIN
         AgentMthAcctTypeDesc = CAST('' AS NVARCHAR(30)),
         AgentCName = a.CName,
         AgentEName = a.EName,
+        AgentNickName = ISNULL(a.NickName, ''),
 
         -- Deatil
         GiftState = giftState.Title,
@@ -197,22 +198,6 @@ BEGIN
             AND (freezeLog.CurrentFreezeType = 'HOLD' OR freezeLog.CurrentFreezeType = 'FREEZE') 
             GROUP BY gs.AgentCodeIn
         ) extCancel2 ON extCancel2.AgentCodeIn = base.AgentCodeIn
-        ORDER BY 
-            CASE WHEN @pSortUnusedASC = 1 THEN base.RemainingQty END,
-            CASE WHEN @pSortUnusedASC = 0 THEN base.RemainingQty END DESC,
-            CASE WHEN @pSortIssuedASC = 1 THEN base.OnHoldQty END,
-            CASE WHEN @pSortIssuedASC = 0 THEN base.OnHoldQty END DESC,
-            CASE WHEN @pSortRedeemedASC = 1 THEN base.UsedQty END,
-            CASE WHEN @pSortRedeemedASC = 0 THEN base.UsedQty END DESC,
-            CASE WHEN @pSortInactivedASC = 1 THEN base.InactiveQty END,
-            CASE WHEN @pSortInactivedASC = 0 THEN base.InactiveQty END DESC,
-            CASE WHEN @pSortPendingActiveASC = 1 THEN base.PendingActiveQty END,
-            CASE WHEN @pSortPendingActiveASC = 0 THEN base.PendingActiveQty END DESC,
-            CASE WHEN @pSortCancelledASC = 1 THEN base.CancelledQty + ISNULL(extCancel.Cnt, 0) + ISNULL(extCancel2.Cnt, 0) END,
-            CASE WHEN @pSortCancelledASC = 0 THEN base.CancelledQty + ISNULL(extCancel.Cnt, 0) + ISNULL(extCancel2.Cnt, 0) END DESC,
-            CASE WHEN @pSortDeletedASC = 1 THEN base.DeletedQty END,
-            CASE WHEN @pSortDeletedASC = 0 THEN base.DeletedQty END DESC
-        OFFSET ((@pPageNum - 1) * @pPageSize) ROWS FETCH NEXT @pPageSize ROWS ONLY
     ) rs
     OUTER APPLY(
         SELECT TOP 1
@@ -296,7 +281,23 @@ BEGIN
     LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  aType.wMthEndAccountType AND acctType.RecStatus = 'A'
 
     SELECT *
-    FROM #tmp_Dataset
+    FROM #tmp_Dataset tmp
+	ORDER BY 
+        CASE WHEN @pSortUnusedASC = 1 THEN tmp.RemainingQty END,
+        CASE WHEN @pSortUnusedASC = 0 THEN tmp.RemainingQty END DESC,
+        CASE WHEN @pSortIssuedASC = 1 THEN tmp.OnHoldQty END,
+        CASE WHEN @pSortIssuedASC = 0 THEN tmp.OnHoldQty END DESC,
+        CASE WHEN @pSortRedeemedASC = 1 THEN tmp.UsedQty END,
+        CASE WHEN @pSortRedeemedASC = 0 THEN tmp.UsedQty END DESC,
+        CASE WHEN @pSortInactivedASC = 1 THEN tmp.InactiveQty END,
+        CASE WHEN @pSortInactivedASC = 0 THEN tmp.InactiveQty END DESC,
+        CASE WHEN @pSortPendingActiveASC = 1 THEN tmp.PendingActiveQty END,
+        CASE WHEN @pSortPendingActiveASC = 0 THEN tmp.PendingActiveQty END DESC,
+        CASE WHEN @pSortCancelledASC = 1 THEN tmp.CancelledQty END,
+        CASE WHEN @pSortCancelledASC = 0 THEN tmp.CancelledQty END DESC,
+        CASE WHEN @pSortDeletedASC = 1 THEN tmp.DeletedQty END,
+        CASE WHEN @pSortDeletedASC = 0 THEN tmp.DeletedQty END DESC
+    OFFSET ((@pPageNum - 1) * @pPageSize) ROWS FETCH NEXT @pPageSize ROWS ONLY
 
     DROP TABLE IF EXISTS #sTmp_static_AgentAccountType
     DROP TABLE IF EXISTS #tmp_Dataset
