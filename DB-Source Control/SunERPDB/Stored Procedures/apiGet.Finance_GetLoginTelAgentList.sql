@@ -50,7 +50,8 @@ BEGIN
 		IsAcceptAgreement   NVARCHAR(1),
 		NeedSpecialOTP		NVARCHAR(1),
 		InactiveLogout		VARCHAR(1),
-		NeedAuth			VARCHAR(1)
+		NeedAuth			VARCHAR(1),
+		WrittenLang         VARCHAR(10)
 	)
 
 	IF EXISTS(SELECT 1
@@ -88,7 +89,8 @@ BEGIN
 		IsAcceptAgreement,
 		NeedSpecialOTP,
 		InactiveLogout,
-		NeedAuth
+		NeedAuth,
+		WrittenLang
 	)
 	SELECT CASE WHEN (ma.wType = 'AGENT') THEN ma.wAgentCodeIn WHEN (ma.wType = 'AUTH') THEN pma.wAgentCodeIn END,
 		   CASE WHEN (ma.wType = 'AGENT') THEN ma.wAgentCode_Old WHEN (ma.wType = 'AUTH') THEN pma.wAgentCode_Old END,
@@ -114,7 +116,8 @@ BEGIN
 		   ISNULL(ali.AcceptAgreement,'N') AS IsAcceptAgreement,
 		   ISNULL(ali.NeedSpecialOTP ,'N') AS NeedSpecialOTP,
 		   ISNULL(ali.InactiveLogout ,'N') AS InactiveLogout,
-		   ISNULL(ali.NeedAuth ,'N') AS NeedAuth
+		   ISNULL(ali.NeedAuth ,'N') AS NeedAuth,
+		   ma.wWrittenLang
 	FROM Rollsmary.dbo.eUsrSMSTel eust
 	INNER JOIN Rollsmary.dbo.mAgent ma ON ma.wAgentCodeIn = eust.wAgentCodeIn
 	INNER JOIN Rollsmary.dbo.mAgent pma ON pma.wAgentCodeIn = ma.wUpLvlAgentCodeIn
