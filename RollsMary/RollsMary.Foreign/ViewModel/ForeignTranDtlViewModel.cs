@@ -816,7 +816,10 @@ namespace RollsMary.Foreign.ViewModel {
                                     case "5":
                                     case "10":
                                         base.Set_CommandEnable(CommandLst.SMSCommand, true);
-                                        ForeignTranDtlData.IsSmsEnabled = true;
+                                        foreach (var item in ForeignTranDtlDataLst) {
+                                            item.IsSmsEnabled = true;
+                                        }
+
                                         break;
 
                                     default:
