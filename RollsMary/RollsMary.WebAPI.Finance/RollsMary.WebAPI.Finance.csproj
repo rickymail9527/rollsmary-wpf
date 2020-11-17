@@ -14,12 +14,16 @@
     <RootNamespace>RollsMary.WebAPI.Finance</RootNamespace>
     <AssemblyName>RollsMary.WebAPI.Finance</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <Use64BitIISExpress />
-    <IISExpressSSLPort>44328</IISExpressSSLPort>
-    <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
-    <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
-    <IISExpressUseClassicPipelineMode>false</IISExpressUseClassicPipelineMode>
+    <IISExpressSSLPort>
+    </IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>
+    </IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>
+    </IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>
+    </IISExpressUseClassicPipelineMode>
     <UseGlobalApplicationHostFile />
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
@@ -140,6 +144,11 @@
     <Compile Include="Models\V1\CheckTelBindingStatus.cs" />
     <Compile Include="Models\V1\GetAppIVR.cs" />
     <Compile Include="Models\V1\RocketChat.cs" />
+    <Compile Include="Models\V1\GetReferrerBal.cs" />
+    <Compile Include="Models\V1\GetReferrerChipTranDetail.cs" />
+    <Compile Include="Models\V1\GetReferrerInterestDetail.cs" />
+    <Compile Include="Models\V1\GetReferrerPoint.cs" />
+    <Compile Include="Models\V1\GetReferrerSummaryTotInHKD.cs" />
     <Compile Include="Models\V1\TelForgotPassword.cs" />
     <Compile Include="Models\V1\GetAgentTelLockStatus.cs" />
     <Compile Include="Models\V1\TempOneTimePassword.cs" />

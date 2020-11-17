@@ -45,7 +45,8 @@ BEGIN
 	DECLARE @lWrittenLang varchar(50) = '', @lRefRowID bigint, @lRoomId smallint, @lRtn bigint, @lSendYear int, @lSnedMth int, @lSeqNoMessage nvarchar(4000) = '',
 			@lMessage	  nvarchar(4000), @lGunterInfo varchar(1000) = '', @lAppsCnt int = 0, @lPushType varchar(100) = 'PUSH_', @lJson nvarchar(max) = '',
 			@lTel		  nvarchar(500),  @lOutputFlag varchar(1), 
-			@smsProvider  varchar(100), @smsProviderUrl varchar(500),@smsSunPeopleUrl varchar(500),@smsSunSMSUrl varchar(500),@smsSCSMSUrl varchar(500), @smsid nvarchar(100), @smspw nvarchar(500), @smsFrom nvarchar(500),
+			@smsProvider  varchar(100), @smsProviderUrl varchar(500),@smsSunPeopleUrl varchar(500),@smsSunSMSUrl varchar(500),@smsSCSMSUrl varchar(500), @smsSFAppsUrl VARCHAR(500),
+			@smsid nvarchar(100), @smspw nvarchar(500), @smsFrom nvarchar(500),
 			@dRowId		  bigint, @dSendDateTime datetime2, @dType varchar(50), @dRoomId smallint, @dMessage nvarchar(4000), @dReferRid bigint, 
 			@dCompNo int,  @dCompCName nvarchar(30), @dActionDt datetime2,
 			@cRegId		  varchar(500), @cAgentCodeIn varchar(14);
@@ -80,6 +81,7 @@ BEGIN
 			SELECT TOP 1 @smsSunPeopleUrl = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SUNPEOPLE_URL';
 			SELECT TOP 1 @smsSunSMSUrl = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SUNSMS_URL';
 			SELECT TOP 1 @smsSCSMSUrl = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SCSMS_URL'; 
+			SELECT TOP 1 @smsSFAppsUrl = ItemValue FROM SUNERP.dbo.SysTable WHERE ItemType IN ('SYS','COMP_CTRL') AND ItemCode = 'SFBO_API_URL';
 
 			SELECT TOP 1 @smsid = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_ID';
 			SELECT TOP 1 @smspw = wValue FROM dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_PW';
@@ -420,6 +422,94 @@ BEGIN
 									@pRtnCode = @pErrCode OUTPUT,
 									@pErrMsg = @pErrMsg OUTPUT;
 								--)
+
+								DECLARE @sRunIndex INT = 1, @sRunCnt INT = 0
+								IF	(SELECT COUNT(*) 
+									 FROM SUNERP.dbo.FinanceAppsRefreshToken fart 
+									 WHERE (RIGHT(fart.AppsId, 4) = '|ios' OR RIGHT(fart.AppsId, 8) = '|android')
+										AND fart.RecStatus = 'A'
+										AND fart.DialCode = @sDial
+										AND fart.Tel = @sPhoneNo
+									) > 0 
+								BEGIN
+									SELECT ROW_NUMBER() OVER (ORDER BY fart.AppsId) AS RunID,
+										fart.AppsId
+									INTO #sTokenList
+									FROM SUNERP.dbo.FinanceAppsRefreshToken fart 
+									WHERE (RIGHT(fart.AppsId, 4) = '|ios' OR RIGHT(fart.AppsId, 8) = '|android')
+										AND fart.RecStatus = 'A'
+										AND fart.DialCode = @sDial
+										AND fart.Tel = @sPhoneNo
+
+									SELECT 
+										@sRunIndex = 1 , 
+										@sRunCnt = COUNT(*) 
+									FROM #sTokenList
+
+									WHILE @sRunIndex <= @sRunCnt
+									BEGIN
+										DECLARE @sAppsID VARCHAR(80) = ''
+
+										SELECT @sAppsID = AppsId
+										FROM #sTokenList
+										WHERE RunID = @sRunIndex
+										
+										-- SunFinance V2 Push notification
+										SELECT @lJson = (
+											SELECT @sAppsID AS appsId,
+													CAST(@pRefRowID AS VARCHAR(30)) AS messageId,
+													ISNULL(@pLang, 'HKG') AS languageCd,
+													@pAgentCodeIn AS agentExternalId,
+													ISNULL(@sDial, '') AS countryDialingCd,
+													ISNULL(@sPhoneNo, '') AS phoneNo,
+													'SMS' AS actionType,
+													'' AS extra,
+													ISNULL(@dType,'') AS typeCd
+											FOR JSON PATH, WITHOUT_ARRAY_WRAPPER 
+										);
+
+										EXEC spa.WriteApiLog
+										--(
+											@pCompNo = @pMainCompNo,
+											@pApiName = 'SFAPPS_API_AgentMessage',
+											@pQueryStr = @smsSFAppsUrl,
+											@pPostData = @lJson,
+											@pTranType = 'O',
+											@pSrc = 'MARY',
+											@pResponse = '',
+											@pFailCnt = 0,
+											@pReferRID = @sRowID,
+											@pStatus = 'O',
+											@pActionDt = @dActionDt,
+											@pType = '',
+											@pRtnCode = @pErrCode OUTPUT,
+											@pErrMsg = @pErrMsg OUTPUT;
+										--)
+
+										-----------------------------------
+										-- SunFinance V2 Unread Settings
+										DECLARE @SMSJson nvarchar(max) = '';
+
+										SELECT @SMSJson = (
+											SELECT
+													ISNULL(@sDial, '') AS wDialCode,
+													ISNULL(@sPhoneNo, '') AS wTel,
+													'' AS wAgentCodeIn, 
+													@pMainCompNo AS wCompNo,
+													CAST(@pRefRowID AS VARCHAR(30)) AS wMessageId
+	
+											FOR JSON PATH, WITHOUT_ARRAY_WRAPPER 
+										);
+
+										EXEC [SUNERP].[spa].[SetProcessFinanceAppsSMS] 'SET_SMS_RECORD', @SMSJson, @pErrCode, @pErrMsg, 0
+										-----------------------------------
+
+
+										SET @sRunIndex = @sRunIndex + 1
+									END
+								END
+								
+								
 							END
 						END
 						ELSE IF @pSMSProvider = 'SMS_SC'
@@ -582,6 +672,9 @@ BEGIN
 	    -- Write Log
 	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
 	END CATCH
+
+	IF OBJECT_ID('tempdb..#sTokenList') IS NOT NULL
+	DROP TABLE #sTokenList
 END
 
 

@@ -77,12 +77,12 @@ BEGIN
 
 	
 	--------Undate Total Unread----------
-	SET @pTotalUnread = (SELECT COUNT(fasms.RowID) FROM FinanceAppsSMS fasms WHERE fasms.DialCode = @pDialCode AND fasms.Tel = @pTel AND fasms.CompNo = @pCompNo AND fasms.AgentCodeIn = @pAgentCodeIn AND fasms.IsReaded ='N');
+	SET @pTotalUnread = (SELECT COUNT(fasms.RowID) FROM FinanceAppsSMS fasms WHERE fasms.DialCode = @pDialCode AND fasms.Tel = @pTel AND fasms.CompNo = @pCompNo AND fasms.IsReaded ='N');
 
-	IF ((SELECT COUNT(fasmscb.RowID) FROM FinanceAppsSMSCntBal fasmscb WHERE fasmscb.DialCode = @pDialCode AND fasmscb.Tel = @pTel AND fasmscb.CompNo = @pCompNo AND fasmscb.AgentCodeIn = @pAgentCodeIn)> 0)
+	IF ((SELECT COUNT(fasmscb.RowID) FROM FinanceAppsSMSCntBal fasmscb WHERE fasmscb.DialCode = @pDialCode AND fasmscb.Tel = @pTel AND fasmscb.CompNo = @pCompNo) > 0)
 	BEGIN
 
-		SET @pUnreadRowID = (SELECT TOP 1 fasmscb.RowID FROM FinanceAppsSMSCntBal fasmscb WHERE fasmscb.DialCode = @pDialCode AND fasmscb.Tel = @pTel AND fasmscb.CompNo = @pCompNo AND fasmscb.AgentCodeIn = @pAgentCodeIn)
+		SET @pUnreadRowID = (SELECT TOP 1 fasmscb.RowID FROM FinanceAppsSMSCntBal fasmscb WHERE fasmscb.DialCode = @pDialCode AND fasmscb.Tel = @pTel AND fasmscb.CompNo = @pCompNo )
 		--Update
 
 		SET @pJsonData =  (
@@ -109,7 +109,6 @@ BEGIN
 			SELECT
 				wDialCode = @pDialCode,
 				wTel = @pTel,
-				wAgentCodeIn = @pAgentCodeIn,
 				wCompNo = @pCompNo,
 				wTotUnreadCnt = @pTotalUnread
 				FOR JSON PATH

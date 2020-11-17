@@ -15,7 +15,7 @@ CREATE PROCEDURE [apiSet].[Finance_SetSMSReadByCompNo]
 	   Finance App
 	   10.9 Set SMS As Read By CompNo 訊息功能-設置已讀訊息 (按場館)
 
-	   EXEC [apiSet].[Finance_SetSMSReadByCompNo]  '853' , '66663300', 30, 0,''
+	   EXEC [apiSet].[Finance_SetSMSReadByCompNo]  '853' , '66663300', 10, 0,''
 	*/
 )
 AS

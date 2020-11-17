@@ -1461,5 +1461,66 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         }
         #endregion
 
+
+        #region 30.1 推薦人戶口概況(概覽) [折算成HKD]
+        //30.1 Get Referrer Summary Total in HKD 推薦人戶口概況(概覽) [折算成HKD]
+        [ActionName("getReferrerSummaryTotInHKD")]
+        [HttpPost]
+        [JwtAuthActionFilter]
+        public IHttpActionResult GetReferrerSummaryTotInHKD([FromBody] GetReferrerSummaryTotInHKDRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetReferrerSummaryTotInHKD(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 30.2 推薦人戶口概況-戶口回贈 (本月/上月)
+        //30.2 Get Referrer Interest Detail 推薦人戶口概況-戶口回贈 (本月/上月)
+        [ActionName("getReferrerInterestDetail")]
+        [HttpPost]
+        [JwtAuthActionFilter]
+        public IHttpActionResult GetReferrerInterestDetail([FromBody] GetReferrerInterestDetailRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetReferrerInterestDetail(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+
+        #region 30.3 推薦人戶口概況-存款/回贈結餘
+        //30.3 Get Referrer Bal 推薦人戶口概況-存款/回贈結餘
+        [ActionName("getReferrerBal")]
+        [HttpPost]
+        [JwtAuthActionFilter]
+        public IHttpActionResult GetReferrerBal([FromBody] GetReferrerBalRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetReferrerBal(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 30.4 推薦人戶口概況-存款回贈結餘明細
+        //30.4 Get Referrer Chip Tran Detail 推薦人戶口概況-存款回贈結餘明細
+        [ActionName("getReferrerChipTranDetail")]
+        [HttpPost]
+        [JwtAuthActionFilter]
+        public IHttpActionResult GetReferrerChipTranDetail([FromBody] GetReferrerChipTranDetailRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetReferrerChipTranDetail(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 30.5 推薦人戶口概況-戶口積分/消費概況
+        //30.5 Get Referrer Point 推薦人戶口概況-戶口積分/消費概況
+        [ActionName("getReferrerPoint")]
+        [HttpPost]
+        [JwtAuthActionFilter]
+        public IHttpActionResult GetReferrerPoint([FromBody] GetReferrerPointRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetReferrerPoint(pRt);
+            return Ok(_rp);
+        }
+        #endregion
     }
 }

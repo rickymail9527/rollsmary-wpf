@@ -77,7 +77,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     ResponseTimeUTC = DateTime.UtcNow,
                     RequestBody = pRequestBody,
                     ResponseStatus = pResponseStatus,
-                    ResponseBody = pResponseBody,
+                    ResponseBody = (pResponseBody.Length < 1000000) ? pResponseBody : pResponseBody.Substring(0, 999000),
                     UserRID = pUserRid,
                     AdditionalKey = pAdditionalKey,
                     ErrCode = (int)pErrCode,
@@ -1271,9 +1271,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _rp.wAgentCode_Display = _item.wAgentCode_Display;
                             }
                         }
-
                     }
-
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
@@ -5091,10 +5089,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _errCode = (int)FinanceErrorCode.ERR_QRCODE_EXPIRED;
                                 _errMsg = FinanceErrorCode.ERR_QRCODE_EXPIRED.ToString();
                             }
-                        } else {
-                            _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
-                            _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
-                        }
+                        } 
 
                         if (qrCodeInfo != null) {
                             if (!string.IsNullOrEmpty(qrCodeInfo.pDialCode) && !string.IsNullOrEmpty(qrCodeInfo.pTel)) {
@@ -5240,9 +5235,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _errCode = (int)FinanceErrorCode.ERR_QRCODE_EXPIRED;
                                 _errMsg = FinanceErrorCode.ERR_QRCODE_EXPIRED.ToString();
                             }
-                        } else {
-                            _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
-                            _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
                         }
 
                         if (qrCodeInfo != null) {
@@ -5343,7 +5335,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _dc.CommandTimeout = 180;
 
                             if (string.IsNullOrEmpty(pRt.pYearMth)) {
-                                GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
+                                GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1)?.OrderByDescending(q => q.wYear)?.ThenByDescending(q => q.wMonth)?.FirstOrDefault();
                                 pRt.pYearMth = _compShift.wYear + _compShift.wMonth;
                             }
 
@@ -5393,7 +5385,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _dc.CommandTimeout = 180;
 
                         if (string.IsNullOrEmpty(pRt.pYearMth)) {
-                            GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
+                            GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1)?.OrderByDescending(q => q.wYear)?.ThenByDescending(q => q.wMonth)?.FirstOrDefault();
                             pRt.pYearMth = _compShift.wYear + _compShift.wMonth;
                         }
 
@@ -5673,7 +5665,13 @@ namespace RollsMary.WebAPI.Finance.Info {
                         using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                             _dc.CommandTimeout = 45;
 
-                            List<GetAgentPointExp_V2Result> _agentPointLst = _dcMary.GetAgentPointExp_V2(pRt.pYearMth, pRt.pAgentCodeIn, "", ref _errCode, ref _errMsg).ToList();
+                            int? _rmErrCode = 0;
+                            string _rmErrMsg = string.Empty;
+                            List<GetAgentPointExp_V2Result> _agentPointLst = _dcMary.GetAgentPointExp_V2(pRt.pYearMth, pRt.pAgentCodeIn, "", ref _rmErrCode, ref _rmErrMsg).ToList();
+                            if (_errCode != (int)FinanceErrorCode.NoError) {
+                                _errCode = _rmErrCode;
+                                _errMsg = _rmErrMsg;
+                            }
 
                             if (_agentPointLst != null && _agentPointLst.Any() && _agentPointLst.FirstOrDefault() != null) {
                                 List<Finance_GetAgentPointResult> _lst = _dc.Finance_GetAgentPoint(pRt.pAgentCodeIn, pRt.pYearMth, JsonConvert.SerializeObject(_agentPointLst)).ToList();
@@ -5718,7 +5716,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     if (string.IsNullOrEmpty(pRt.pYearMth)) {
                         using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
                             _dcMary.CommandTimeout = 180;
-                            GetCompShiftResult _compShift = _dcMary.GetCompShift(10, "", "", 20, 1).OrderByDescending(q => q.wYear).ThenByDescending(q => q.wMonth).FirstOrDefault();
+                            GetCompShiftResult _compShift = _dcMary.GetCompShift(10, "", "", 20, 1)?.OrderByDescending(q => q.wYear)?.ThenByDescending(q => q.wMonth)?.FirstOrDefault();
                             pRt.pYearMth = _compShift?.wYear + _compShift?.wMonth;
                         }
                     }
@@ -5728,7 +5726,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                     MthEndInfoGenerate(pRt.pYearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
 
-                    if (_errCode == (int)FinanceErrorCode.NoError) {
+                    if (_mthErrCode == (int)FinanceErrorCode.NoError) {
                         using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                             _dc.CommandTimeout = 45;
                             List<Finance_GetAgentPointDtlByMthResult> _lst = _dc.Finance_GetAgentPointDtlByMth(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrCode, pRt.pPointsType).ToList();
@@ -5736,6 +5734,9 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentPointDtlByMthModel>()));
                             }
                         }
+                    } else {
+                        _errCode = _mthErrCode;
+                        _errMsg = _mthErrMsg;
                     }
 
                 } catch (Exception _ex) {
@@ -6859,7 +6860,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("getReportMarker", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("getReportMarker", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -6921,7 +6922,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("getReportMarkerTran", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("getReportMarkerTran", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -6983,7 +6984,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("getReportStore", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("getReportStore", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -7063,7 +7064,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("getReportRollingSummary", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("getReportRollingSummary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -7119,7 +7120,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("getReportRollingDetail", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("getReportRollingDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -7170,7 +7171,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("GetReportExpense", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("GetReportExpense", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -7285,7 +7286,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("getReportCommission", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("getReportCommission", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -7339,7 +7340,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
 
-            Logging("GetReportMarkerForeign", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("GetReportMarkerForeign", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -7393,7 +7394,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("GetReportMarkerOperate", _now, JsonConvert.SerializeObject(pRt), string.Empty, _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("GetReportMarkerOperate", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -7925,7 +7926,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     wCustCName = _m.wCustCName ?? string.Empty,
                                     wCurrCode = _m.wCurrCode ?? string.Empty,
                                     wCurrCName = _m.wCurrCName ?? string.Empty,
-                                    wWinLoss = _m.wWinLoss ?? 0,
+                                    wWinLoss = (_m.wOutDateTime != null)? (_m.wWinLoss ?? 0) : 0, //未離場的不顯示輸贏數
                                     wRoll = _m.wRoll ?? 0,
                                     wRollA = _m.wRollA ?? 0,
                                     wRollB = _m.wRollB ?? 0,
@@ -10732,5 +10733,257 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         }
         #endregion
+
+        #region 30.1 推薦人戶口概況(概覽) [折算成HKD]
+        /// <summary>
+        /// 30.1 Get Referrer Summary Total in HKD 推薦人戶口概況(概覽) [折算成HKD]
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetReferrerSummaryTotInHKDRp GetReferrerSummaryTotInHKD(GetReferrerSummaryTotInHKDRt pRt) {
+            GetReferrerSummaryTotInHKDRp _rp = new GetReferrerSummaryTotInHKDRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pReferrerID)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        List<Finance_GetReferrerSummaryTotInHKDResult> _lst = new List<Finance_GetReferrerSummaryTotInHKDResult>();
+                        _lst = _dc.Finance_GetReferrerSummaryTotInHKD(pRt.pReferrerID).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            _rp = _lst.FirstOrDefault()?.CastWithPropertyNames<GetReferrerSummaryTotInHKDRp>();
+                        }
+                    }
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetReferrerSummaryTotInHKD", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 30.2 推薦人戶口概況-戶口回贈 (本月/上月)
+        /// <summary>
+        /// 30.2 Get Referrer Interest Detail 推薦人戶口概況-戶口回贈 (本月/上月)
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetReferrerInterestDetailRp GetReferrerInterestDetail(GetReferrerInterestDetailRt pRt) {
+            GetReferrerInterestDetailRp _rp = new GetReferrerInterestDetailRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pReferrerID)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        List<Finance_GetReferrerInterestDetailResult> _lst = new List<Finance_GetReferrerInterestDetailResult>();
+                        _lst = _dc.Finance_GetReferrerInterestDetail(pRt.pReferrerID).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            _rp.TotalInterestHKDCurMth = _lst.Select(s => s.TotalInterestHKDCurMth).FirstOrDefault();
+                            _rp.TotalInterestHKDLastMth = _lst.Select(s => s.TotalInterestHKDLastMth).FirstOrDefault();
+
+                            List<string> _currCodeLst = _lst.Select(s => s.CurrCode).Distinct().ToList();
+
+
+                            foreach (string _currCode in _currCodeLst) {
+                                ReferrerInterestDetailDataLstModel _data = new ReferrerInterestDetailDataLstModel();
+                                _data.CurrCode = _currCode;
+
+                                _data.TotInterestCurMth = _lst.Where(s => s.CurrCode == _currCode).Sum(item => item.InterestCurMth);
+                                _data.TotInterestLastMth = _lst.Where(s => s.CurrCode == _currCode).Sum(item => item.InterestLastMth);
+
+                                _lst.Where(s => s.CurrCode == _currCode).ToList().ForEach(s => _data.DetailLst.Add(s.CastWithPropertyNames<ReferrerInterestDetailSubLstModel>()));
+                                _rp.DataLst.Add(_data);
+                            }
+                        }
+                    }
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetReferrerSummaryTotInHKD", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 30.3 推薦人戶口概況-存款/回贈結餘
+        /// <summary>
+        /// 30.3 Get Referrer Bal 推薦人戶口概況-存款/回贈結餘
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetReferrerBalRp GetReferrerBal(GetReferrerBalRt pRt) {
+            GetReferrerBalRp _rp = new GetReferrerBalRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pReferrerID)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetReferrerBalResult> _lst = _dc.Finance_GetReferrerBal(pRt.pReferrerID, pRt.pLocation, pRt.pCurrCode).ToList();
+
+                        if (_lst.Any()) {
+
+                            Finance_GetReferrerBalResult _getAgentInfo = _lst.Where(s => s.JsonType == "TOTAL").FirstOrDefault();
+
+                            if (_getAgentInfo != null) {
+                                List<ReferrerBalModel> _dataList = new List<ReferrerBalModel>();
+
+                                _lst.Where(s => s.JsonType == "CURRLST").ToList().ForEach(
+                                    s => _dataList.Add(new ReferrerBalModel() {
+                                        CurrCode = s.CurrCode ?? string.Empty,
+                                        Amount = s.Amount
+                                    })
+                                );
+
+                                _rp.ReferrerID = _getAgentInfo.ReferrerID ?? string.Empty;
+                                _rp.TotalAmountHKD = _getAgentInfo.TotalAmountHKD;
+                                _rp.Lst = _dataList;
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetReferrerBal", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 30.4 推薦人戶口概況-存款回贈結餘明細
+        /// <summary>
+        /// 30.4 Get Referrer Chip Tran Detail 推薦人戶口概況-存款回贈結餘明細
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetReferrerChipTranDetailRp GetReferrerChipTranDetail(GetReferrerChipTranDetailRt pRt) {
+            GetReferrerChipTranDetailRp _rp = new GetReferrerChipTranDetailRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pReferrerID)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetReferrerChipTranDetailResult> _lst = _dc.Finance_GetReferrerChipTranDetail(pRt.pReferrerID, pRt.pCurrCode).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+
+                            Finance_GetReferrerChipTranDetailResult _getAgentInfo = _lst.Where(s => s.JsonType == "TOTAL").FirstOrDefault();
+
+                            if (_getAgentInfo != null) {
+                                List<ReferrerChipTranDetailModel> _dataList = new List<ReferrerChipTranDetailModel>();
+
+                                _lst.Where(s => s.JsonType == "DATALIST").ToList().ForEach(
+                                    s => _dataList.Add(new ReferrerChipTranDetailModel() {
+                                        CurDateTime = s.CurDateTime,
+                                        TranType = s.TranType ?? string.Empty,
+                                        CustCName = s.CustCName ?? string.Empty,
+                                        StoreType = s.StoreType ?? string.Empty,
+                                        CashChipAmt = s.CashChipAmt,
+                                        Balance = s.Balance,
+                                        CompCName = s.CompCName ?? string.Empty,
+                                        UpdByCName = s.UpdByCName ?? string.Empty,
+                                        Remark = s.Remark ?? string.Empty
+                                    })
+                                 );
+
+                                _rp.ReferrerCName = _getAgentInfo.ReferrerCName ?? string.Empty;
+                                _rp.TotalBalance = _getAgentInfo.TotalBalance;
+                                _rp.Lst = _dataList;
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetReferrerChipTranDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 30.5 推薦人戶口概況-戶口積分/消費概況
+        /// <summary>
+        /// 30.5 Get Referrer Point 推薦人戶口概況-戶口積分/消費概況
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetReferrerPointRp GetReferrerPoint(GetReferrerPointRt pRt) {
+            GetReferrerPointRp _rp = new GetReferrerPointRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pReferrerID)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetReferrerPointResult> _lst = _dc.Finance_GetReferrerPoint(pRt.pReferrerID, pRt.pYearMth).ToList();
+                        if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
+                            _rp.wTotalExpenseinHKD = _lst.FirstOrDefault()?.wTotalExpenseinHKD ?? 0;
+                            _rp.wTotalSharePointinHKD = _lst.FirstOrDefault()?.wTotalSharePointinHKD ?? 0;
+                            _rp.wTotalNonSharePointinHKD = _lst.FirstOrDefault()?.wTotalNonSharePointinHKD ?? 0;
+                            _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<GetReferrerPointModel>()));
+                        }
+                           
+                    }
+                    
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetReferrerPoint", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
     }
+
 }

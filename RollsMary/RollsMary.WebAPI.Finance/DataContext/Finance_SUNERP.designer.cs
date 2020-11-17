@@ -985,6 +985,41 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDialCode, pTel, pAgentCodeIn, pAppsId);
 			return ((ISingleResult<Finance_GetLoginTelAgentListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetReferrerSummaryTotInHKD")]
+		public ISingleResult<Finance_GetReferrerSummaryTotInHKDResult> Finance_GetReferrerSummaryTotInHKD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pReferrerID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pReferrerID);
+			return ((ISingleResult<Finance_GetReferrerSummaryTotInHKDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetReferrerInterestDetail")]
+		public ISingleResult<Finance_GetReferrerInterestDetailResult> Finance_GetReferrerInterestDetail([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pReferrerID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pReferrerID);
+			return ((ISingleResult<Finance_GetReferrerInterestDetailResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetReferrerChipTranDetail")]
+		public ISingleResult<Finance_GetReferrerChipTranDetailResult> Finance_GetReferrerChipTranDetail([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pReferrerID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pReferrerID, pCurrCode);
+			return ((ISingleResult<Finance_GetReferrerChipTranDetailResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetReferrerBal")]
+		public ISingleResult<Finance_GetReferrerBalResult> Finance_GetReferrerBal([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pReferrerID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pReferrerID, pLocation, pCurrCode);
+			return ((ISingleResult<Finance_GetReferrerBalResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetReferrerPoint")]
+		public ISingleResult<Finance_GetReferrerPointResult> Finance_GetReferrerPoint([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pReferrerID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pReferrerID, pYearMth);
+			return ((ISingleResult<Finance_GetReferrerPointResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class Finance_GetSubAgentRollingResult
@@ -26786,6 +26821,1000 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._WrittenLang != value))
 				{
 					this._WrittenLang = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetReferrerSummaryTotInHKDResult
+	{
+		
+		private decimal _TotalStoreCashChipHKD;
+		
+		private decimal _TotalInterestHKDCurMth;
+		
+		private decimal _TotalInterestHKDLastMth;
+		
+		private decimal _TotalPointsHKD;
+		
+		private decimal _TotalExpenseHKD;
+		
+		public Finance_GetReferrerSummaryTotInHKDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalStoreCashChipHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotalStoreCashChipHKD
+		{
+			get
+			{
+				return this._TotalStoreCashChipHKD;
+			}
+			set
+			{
+				if ((this._TotalStoreCashChipHKD != value))
+				{
+					this._TotalStoreCashChipHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalInterestHKDCurMth", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotalInterestHKDCurMth
+		{
+			get
+			{
+				return this._TotalInterestHKDCurMth;
+			}
+			set
+			{
+				if ((this._TotalInterestHKDCurMth != value))
+				{
+					this._TotalInterestHKDCurMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalInterestHKDLastMth", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotalInterestHKDLastMth
+		{
+			get
+			{
+				return this._TotalInterestHKDLastMth;
+			}
+			set
+			{
+				if ((this._TotalInterestHKDLastMth != value))
+				{
+					this._TotalInterestHKDLastMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalPointsHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotalPointsHKD
+		{
+			get
+			{
+				return this._TotalPointsHKD;
+			}
+			set
+			{
+				if ((this._TotalPointsHKD != value))
+				{
+					this._TotalPointsHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalExpenseHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotalExpenseHKD
+		{
+			get
+			{
+				return this._TotalExpenseHKD;
+			}
+			set
+			{
+				if ((this._TotalExpenseHKD != value))
+				{
+					this._TotalExpenseHKD = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetReferrerInterestDetailResult
+	{
+		
+		private System.Nullable<decimal> _TotalInterestHKDCurMth;
+		
+		private System.Nullable<decimal> _TotalInterestHKDLastMth;
+		
+		private string _AgentCode_Display;
+		
+		private string _AgentCodeIn;
+		
+		private string _CName;
+		
+		private string _CurrCode;
+		
+		private System.Nullable<decimal> _InterestCurMth;
+		
+		private System.Nullable<decimal> _InterestLastMth;
+		
+		public Finance_GetReferrerInterestDetailResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalInterestHKDCurMth", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> TotalInterestHKDCurMth
+		{
+			get
+			{
+				return this._TotalInterestHKDCurMth;
+			}
+			set
+			{
+				if ((this._TotalInterestHKDCurMth != value))
+				{
+					this._TotalInterestHKDCurMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalInterestHKDLastMth", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> TotalInterestHKDLastMth
+		{
+			get
+			{
+				return this._TotalInterestHKDLastMth;
+			}
+			set
+			{
+				if ((this._TotalInterestHKDLastMth != value))
+				{
+					this._TotalInterestHKDLastMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
+		public string AgentCode_Display
+		{
+			get
+			{
+				return this._AgentCode_Display;
+			}
+			set
+			{
+				if ((this._AgentCode_Display != value))
+				{
+					this._AgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CName", DbType="NVarChar(50)")]
+		public string CName
+		{
+			get
+			{
+				return this._CName;
+			}
+			set
+			{
+				if ((this._CName != value))
+				{
+					this._CName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_InterestCurMth", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> InterestCurMth
+		{
+			get
+			{
+				return this._InterestCurMth;
+			}
+			set
+			{
+				if ((this._InterestCurMth != value))
+				{
+					this._InterestCurMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_InterestLastMth", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> InterestLastMth
+		{
+			get
+			{
+				return this._InterestLastMth;
+			}
+			set
+			{
+				if ((this._InterestLastMth != value))
+				{
+					this._InterestLastMth = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetReferrerChipTranDetailResult
+	{
+		
+		private int _RowNum;
+		
+		private string _JsonType;
+		
+		private string _ReferrerID;
+		
+		private string _ReferrerCName;
+		
+		private decimal _TotalBalance;
+		
+		private System.Nullable<System.DateTime> _CurDateTime;
+		
+		private string _TranType;
+		
+		private string _CustCName;
+		
+		private string _StoreType;
+		
+		private decimal _CashChipAmt;
+		
+		private decimal _Balance;
+		
+		private string _CompCName;
+		
+		private string _UpdByCName;
+		
+		private string _Remark;
+		
+		public Finance_GetReferrerChipTranDetailResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowNum", DbType="Int NOT NULL")]
+		public int RowNum
+		{
+			get
+			{
+				return this._RowNum;
+			}
+			set
+			{
+				if ((this._RowNum != value))
+				{
+					this._RowNum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JsonType", DbType="VarChar(10)")]
+		public string JsonType
+		{
+			get
+			{
+				return this._JsonType;
+			}
+			set
+			{
+				if ((this._JsonType != value))
+				{
+					this._JsonType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferrerID", DbType="VarChar(14)")]
+		public string ReferrerID
+		{
+			get
+			{
+				return this._ReferrerID;
+			}
+			set
+			{
+				if ((this._ReferrerID != value))
+				{
+					this._ReferrerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferrerCName", DbType="NVarChar(20)")]
+		public string ReferrerCName
+		{
+			get
+			{
+				return this._ReferrerCName;
+			}
+			set
+			{
+				if ((this._ReferrerCName != value))
+				{
+					this._ReferrerCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalBalance", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotalBalance
+		{
+			get
+			{
+				return this._TotalBalance;
+			}
+			set
+			{
+				if ((this._TotalBalance != value))
+				{
+					this._TotalBalance = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> CurDateTime
+		{
+			get
+			{
+				return this._CurDateTime;
+			}
+			set
+			{
+				if ((this._CurDateTime != value))
+				{
+					this._CurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TranType", DbType="VarChar(2)")]
+		public string TranType
+		{
+			get
+			{
+				return this._TranType;
+			}
+			set
+			{
+				if ((this._TranType != value))
+				{
+					this._TranType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustCName", DbType="NVarChar(20)")]
+		public string CustCName
+		{
+			get
+			{
+				return this._CustCName;
+			}
+			set
+			{
+				if ((this._CustCName != value))
+				{
+					this._CustCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StoreType", DbType="VarChar(10)")]
+		public string StoreType
+		{
+			get
+			{
+				return this._StoreType;
+			}
+			set
+			{
+				if ((this._StoreType != value))
+				{
+					this._StoreType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CashChipAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal CashChipAmt
+		{
+			get
+			{
+				return this._CashChipAmt;
+			}
+			set
+			{
+				if ((this._CashChipAmt != value))
+				{
+					this._CashChipAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Balance", DbType="Decimal(18,4) NOT NULL")]
+		public decimal Balance
+		{
+			get
+			{
+				return this._Balance;
+			}
+			set
+			{
+				if ((this._Balance != value))
+				{
+					this._Balance = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompCName", DbType="NVarChar(20)")]
+		public string CompCName
+		{
+			get
+			{
+				return this._CompCName;
+			}
+			set
+			{
+				if ((this._CompCName != value))
+				{
+					this._CompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdByCName", DbType="NVarChar(20)")]
+		public string UpdByCName
+		{
+			get
+			{
+				return this._UpdByCName;
+			}
+			set
+			{
+				if ((this._UpdByCName != value))
+				{
+					this._UpdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Remark", DbType="NVarChar(500)")]
+		public string Remark
+		{
+			get
+			{
+				return this._Remark;
+			}
+			set
+			{
+				if ((this._Remark != value))
+				{
+					this._Remark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetReferrerBalResult
+	{
+		
+		private int _RowNum;
+		
+		private string _JsonType;
+		
+		private string _ReferrerID;
+		
+		private decimal _TotalAmountHKD;
+		
+		private string _CurrCode;
+		
+		private decimal _Amount;
+		
+		private decimal _ChipBAmt;
+		
+		private decimal _ChipIAmt;
+		
+		private decimal _MthInterestAmt;
+		
+		private decimal _CapitalAmt;
+		
+		private decimal _CommissionAmt;
+		
+		public Finance_GetReferrerBalResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowNum", DbType="Int NOT NULL")]
+		public int RowNum
+		{
+			get
+			{
+				return this._RowNum;
+			}
+			set
+			{
+				if ((this._RowNum != value))
+				{
+					this._RowNum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JsonType", DbType="VarChar(10)")]
+		public string JsonType
+		{
+			get
+			{
+				return this._JsonType;
+			}
+			set
+			{
+				if ((this._JsonType != value))
+				{
+					this._JsonType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferrerID", DbType="VarChar(14)")]
+		public string ReferrerID
+		{
+			get
+			{
+				return this._ReferrerID;
+			}
+			set
+			{
+				if ((this._ReferrerID != value))
+				{
+					this._ReferrerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalAmountHKD", DbType="Decimal(18,4) NOT NULL")]
+		public decimal TotalAmountHKD
+		{
+			get
+			{
+				return this._TotalAmountHKD;
+			}
+			set
+			{
+				if ((this._TotalAmountHKD != value))
+				{
+					this._TotalAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Amount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal Amount
+		{
+			get
+			{
+				return this._Amount;
+			}
+			set
+			{
+				if ((this._Amount != value))
+				{
+					this._Amount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipBAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal ChipBAmt
+		{
+			get
+			{
+				return this._ChipBAmt;
+			}
+			set
+			{
+				if ((this._ChipBAmt != value))
+				{
+					this._ChipBAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChipIAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal ChipIAmt
+		{
+			get
+			{
+				return this._ChipIAmt;
+			}
+			set
+			{
+				if ((this._ChipIAmt != value))
+				{
+					this._ChipIAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MthInterestAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal MthInterestAmt
+		{
+			get
+			{
+				return this._MthInterestAmt;
+			}
+			set
+			{
+				if ((this._MthInterestAmt != value))
+				{
+					this._MthInterestAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal CapitalAmt
+		{
+			get
+			{
+				return this._CapitalAmt;
+			}
+			set
+			{
+				if ((this._CapitalAmt != value))
+				{
+					this._CapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommissionAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal CommissionAmt
+		{
+			get
+			{
+				return this._CommissionAmt;
+			}
+			set
+			{
+				if ((this._CommissionAmt != value))
+				{
+					this._CommissionAmt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetReferrerPointResult
+	{
+		
+		private System.Nullable<decimal> _wTotalExpenseinHKD;
+		
+		private System.Nullable<decimal> _wTotalSharePointinHKD;
+		
+		private System.Nullable<decimal> _wTotalNonSharePointinHKD;
+		
+		private string _wCurrCode_TT;
+		
+		private string _wCurrCode;
+		
+		private System.Nullable<decimal> _wShareNetPoint;
+		
+		private System.Nullable<decimal> _wSharePoint;
+		
+		private System.Nullable<decimal> _wSubTotShareExp;
+		
+		private System.Nullable<decimal> _wShareCurrentExp;
+		
+		private System.Nullable<decimal> _wShareBFExp;
+		
+		private System.Nullable<decimal> _wNonShareNetPoint;
+		
+		private System.Nullable<decimal> _wNonSharePoint;
+		
+		private System.Nullable<decimal> _wSubTotNonShareExp;
+		
+		private System.Nullable<decimal> _wNonShareCurrentExp;
+		
+		private System.Nullable<decimal> _wNonShareBFExp;
+		
+		public Finance_GetReferrerPointResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalExpenseinHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalExpenseinHKD
+		{
+			get
+			{
+				return this._wTotalExpenseinHKD;
+			}
+			set
+			{
+				if ((this._wTotalExpenseinHKD != value))
+				{
+					this._wTotalExpenseinHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalSharePointinHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalSharePointinHKD
+		{
+			get
+			{
+				return this._wTotalSharePointinHKD;
+			}
+			set
+			{
+				if ((this._wTotalSharePointinHKD != value))
+				{
+					this._wTotalSharePointinHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalNonSharePointinHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotalNonSharePointinHKD
+		{
+			get
+			{
+				return this._wTotalNonSharePointinHKD;
+			}
+			set
+			{
+				if ((this._wTotalNonSharePointinHKD != value))
+				{
+					this._wTotalNonSharePointinHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode_TT", DbType="VarChar(50)")]
+		public string wCurrCode_TT
+		{
+			get
+			{
+				return this._wCurrCode_TT;
+			}
+			set
+			{
+				if ((this._wCurrCode_TT != value))
+				{
+					this._wCurrCode_TT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareNetPoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wShareNetPoint
+		{
+			get
+			{
+				return this._wShareNetPoint;
+			}
+			set
+			{
+				if ((this._wShareNetPoint != value))
+				{
+					this._wShareNetPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSharePoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wSharePoint
+		{
+			get
+			{
+				return this._wSharePoint;
+			}
+			set
+			{
+				if ((this._wSharePoint != value))
+				{
+					this._wSharePoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSubTotShareExp", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wSubTotShareExp
+		{
+			get
+			{
+				return this._wSubTotShareExp;
+			}
+			set
+			{
+				if ((this._wSubTotShareExp != value))
+				{
+					this._wSubTotShareExp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareCurrentExp", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wShareCurrentExp
+		{
+			get
+			{
+				return this._wShareCurrentExp;
+			}
+			set
+			{
+				if ((this._wShareCurrentExp != value))
+				{
+					this._wShareCurrentExp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareBFExp", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wShareBFExp
+		{
+			get
+			{
+				return this._wShareBFExp;
+			}
+			set
+			{
+				if ((this._wShareBFExp != value))
+				{
+					this._wShareBFExp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNonShareNetPoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wNonShareNetPoint
+		{
+			get
+			{
+				return this._wNonShareNetPoint;
+			}
+			set
+			{
+				if ((this._wNonShareNetPoint != value))
+				{
+					this._wNonShareNetPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNonSharePoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wNonSharePoint
+		{
+			get
+			{
+				return this._wNonSharePoint;
+			}
+			set
+			{
+				if ((this._wNonSharePoint != value))
+				{
+					this._wNonSharePoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSubTotNonShareExp", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wSubTotNonShareExp
+		{
+			get
+			{
+				return this._wSubTotNonShareExp;
+			}
+			set
+			{
+				if ((this._wSubTotNonShareExp != value))
+				{
+					this._wSubTotNonShareExp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNonShareCurrentExp", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wNonShareCurrentExp
+		{
+			get
+			{
+				return this._wNonShareCurrentExp;
+			}
+			set
+			{
+				if ((this._wNonShareCurrentExp != value))
+				{
+					this._wNonShareCurrentExp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNonShareBFExp", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wNonShareBFExp
+		{
+			get
+			{
+				return this._wNonShareBFExp;
+			}
+			set
+			{
+				if ((this._wNonShareBFExp != value))
+				{
+					this._wNonShareBFExp = value;
 				}
 			}
 		}
