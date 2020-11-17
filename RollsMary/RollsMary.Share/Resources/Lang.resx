@@ -34822,4 +34822,25 @@
 	<data name="txtDealDt" xml:space="preserve">
     <value>已處理跟進時間</value>
   </data>
+  <data name="wSourceOfFund_Roli" xml:space="preserve">
+    <value>主要資金來源</value>
+  </data>
+  <data name="typeSUNPPL_PITCOUNT_Core" xml:space="preserve">
+    <value>實時在場數</value>
+  </data>
+	<data name="txtRollBy" xml:space="preserve">
+    <value>出碼人</value>
+  </data>
+	<data name="txtIncludeShareS2" xml:space="preserve">
+    <value>包括二線股東股本</value>
+  </data>
+  <data name="typeSUNERP_REFERRERPROFILE_Core" xml:space="preserve">
+    <value>推薦人管理</value>
+  </data>
+  <data name="typeSUNERP_REFERRERPROFILE_EXCHANGE_Core" xml:space="preserve">
+    <value>推薦人 提取/轉賬</value>
+  </data>
+  <data name="typeREFERRER_ROOT_Core" xml:space="preserve">
+    <value>推薦人</value>
+  </data>
 </root>

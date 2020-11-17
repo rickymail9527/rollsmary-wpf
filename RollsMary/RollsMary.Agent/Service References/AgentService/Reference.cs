@@ -27372,6 +27372,15 @@ namespace RollsMary.Agent.AgentService {
         private string wPlaceOfIssueDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProfessionCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProfessionPositionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wProfessionRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wProvinceCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27382,6 +27391,12 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wSmallAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSourceOfFundCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSourceOfFundRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSpecialCreateContentField;
@@ -28404,6 +28419,45 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProfessionCode {
+            get {
+                return this.wProfessionCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProfessionCodeField, value) != true)) {
+                    this.wProfessionCodeField = value;
+                    this.RaisePropertyChanged("wProfessionCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProfessionPosition {
+            get {
+                return this.wProfessionPositionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProfessionPositionField, value) != true)) {
+                    this.wProfessionPositionField = value;
+                    this.RaisePropertyChanged("wProfessionPosition");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wProfessionRemark {
+            get {
+                return this.wProfessionRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wProfessionRemarkField, value) != true)) {
+                    this.wProfessionRemarkField = value;
+                    this.RaisePropertyChanged("wProfessionRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wProvinceCode {
             get {
                 return this.wProvinceCodeField;
@@ -28451,6 +28505,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wSmallAmountField.Equals(value) != true)) {
                     this.wSmallAmountField = value;
                     this.RaisePropertyChanged("wSmallAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSourceOfFundCode {
+            get {
+                return this.wSourceOfFundCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSourceOfFundCodeField, value) != true)) {
+                    this.wSourceOfFundCodeField = value;
+                    this.RaisePropertyChanged("wSourceOfFundCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSourceOfFundRemark {
+            get {
+                return this.wSourceOfFundRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSourceOfFundRemarkField, value) != true)) {
+                    this.wSourceOfFundRemarkField = value;
+                    this.RaisePropertyChanged("wSourceOfFundRemark");
                 }
             }
         }

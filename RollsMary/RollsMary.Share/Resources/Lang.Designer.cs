@@ -38517,6 +38517,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包括二線股東股本.
+        /// </summary>
+        public static string txtIncludeShareS2 {
+            get {
+                return ResourceManager.GetString("txtIncludeShareS2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 包括已終止戶口.
         /// </summary>
         public static string txtIncludeTerminalAgent {
@@ -57618,6 +57627,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRoll {
             get {
                 return ResourceManager.GetString("txtRoll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 出碼人.
+        /// </summary>
+        public static string txtRollBy {
+            get {
+                return ResourceManager.GetString("txtRollBy", resourceCulture);
             }
         }
         
@@ -80864,6 +80882,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 推薦人.
+        /// </summary>
+        public static string typeREFERRER_ROOT_Core {
+            get {
+                return ResourceManager.GetString("typeREFERRER_ROOT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 關係分析.
         /// </summary>
         public static string typeRELATIONSHIPDTL_Core {
@@ -84527,6 +84554,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 推薦人管理.
+        /// </summary>
+        public static string typeSUNERP_REFERRERPROFILE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REFERRERPROFILE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 推薦人 提取/轉賬.
+        /// </summary>
+        public static string typeSUNERP_REFERRERPROFILE_EXCHANGE_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REFERRERPROFILE_EXCHANGE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款交易-取消.
         /// </summary>
         public static string typeSUNERP_REMITTANCE_CANCEL_Core {
@@ -84946,6 +84991,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNPPL_PERFORMANCE_Core {
             get {
                 return ResourceManager.GetString("typeSUNPPL_PERFORMANCE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 實時在場數.
+        /// </summary>
+        public static string typeSUNPPL_PITCOUNT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_PITCOUNT_Core", resourceCulture);
             }
         }
         
@@ -100662,6 +100716,15 @@ namespace RollsMary.Share.Resources {
         public static string wSourceOfFund {
             get {
                 return ResourceManager.GetString("wSourceOfFund", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 主要資金來源.
+        /// </summary>
+        public static string wSourceOfFund_Roli {
+            get {
+                return ResourceManager.GetString("wSourceOfFund_Roli", resourceCulture);
             }
         }
         

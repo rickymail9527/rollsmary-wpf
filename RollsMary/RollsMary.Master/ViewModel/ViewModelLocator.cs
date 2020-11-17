@@ -1,5 +1,4 @@
-﻿using GalaSoft.MvvmLight;
-using GalaSoft.MvvmLight.Ioc;
+﻿using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
 
@@ -8,134 +7,68 @@ namespace RollsMary.Master.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //will change to design service
-                SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
-                SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
-                SimpleIoc.Default.Register<AgentCategoryLstViewModel>();
-                SimpleIoc.Default.Register<CompanyDtlViewModel>();
-                SimpleIoc.Default.Register<CompanyLstViewModel>();
-                SimpleIoc.Default.Register<CurrencyRateDtlViewModel>();
-                SimpleIoc.Default.Register<CurrencyRateLstViewModel>();
-                SimpleIoc.Default.Register<DeviceDtlViewModel>();
-                SimpleIoc.Default.Register<DeviceLstViewModel>();
-                SimpleIoc.Default.Register<InterestRateDtlViewModel>();
-                SimpleIoc.Default.Register<InterestRateLstViewModel>();
-                SimpleIoc.Default.Register<RoleDtlViewModel>();
-                SimpleIoc.Default.Register<RoleLstViewModel>();
-                SimpleIoc.Default.Register<ShiftAuthDtlViewModel>();
-                SimpleIoc.Default.Register<ShiftAuthLstViewModel>();
-                SimpleIoc.Default.Register<UsrDtlViewModel>();
-                SimpleIoc.Default.Register<UsrLstViewModel>();
-                SimpleIoc.Default.Register<RoleFunctionItemViewModel>();
-                SimpleIoc.Default.Register<RoleActionItemViewModel>();
-                SimpleIoc.Default.Register<AuthorSourceViewModel>();
-                SimpleIoc.Default.Register<MonitorPhotoLstViewModel>();
-                SimpleIoc.Default.Register<MonitorPhotoDtlViewModel>();
-                SimpleIoc.Default.Register<SysTableLstViewModel>();
-                SimpleIoc.Default.Register<SysSMSLstViewModel>();
-                SimpleIoc.Default.Register<SysSMSEditViewModel>();
-                SimpleIoc.Default.Register<DepartmentDtlViewModel>();
-                SimpleIoc.Default.Register<DepartmentLstViewModel>();
-                SimpleIoc.Default.Register<ShiftUserDtlViewModel>();
-                SimpleIoc.Default.Register<ShiftUserLstViewModel>();
-                SimpleIoc.Default.Register<CompWinLossCompDtlViewModel>();
-                SimpleIoc.Default.Register<CompWinLossCompLstViewModel>();
-                SimpleIoc.Default.Register<TeamMemberDtlViewModel>();
-                SimpleIoc.Default.Register<TeamMemberLstViewModel>();
-                SimpleIoc.Default.Register<GiftLstViewModel>();
-                SimpleIoc.Default.Register<TeamTargetSettingViewModel>();
-                SimpleIoc.Default.Register<SpecialSMSLstViewModel>();
-                SimpleIoc.Default.Register<SpecialSMSEditViewModel>();
-                SimpleIoc.Default.Register<SpecialSMSWorkLstViewModel>();
-                SimpleIoc.Default.Register<CompanyPublicIPViewModel>();
-                SimpleIoc.Default.Register<TeamMemberByUsrDtlViewModel>();
-                SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
-                SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
-                SimpleIoc.Default.Register<SpecialAgentCategoryDtlViewModel>();
-                SimpleIoc.Default.Register<SpecialDiscountAgentCategoryLstViewModel>();
-                SimpleIoc.Default.Register<SpecialDiscountAgentCategoryDtlViewModel>();
+            SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
+            SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
+            SimpleIoc.Default.Register<AgentCategoryLstViewModel>();
+            SimpleIoc.Default.Register<CompanyDtlViewModel>();
+            SimpleIoc.Default.Register<CompanyLstViewModel>();
+            SimpleIoc.Default.Register<CurrencyRateDtlViewModel>();
+            SimpleIoc.Default.Register<CurrencyRateLstViewModel>();
+            SimpleIoc.Default.Register<DeviceDtlViewModel>();
+            SimpleIoc.Default.Register<DeviceLstViewModel>();
+            SimpleIoc.Default.Register<InterestRateDtlViewModel>();
+            SimpleIoc.Default.Register<InterestRateLstViewModel>();
+            SimpleIoc.Default.Register<RoleDtlViewModel>();
+            SimpleIoc.Default.Register<RoleLstViewModel>();
+            SimpleIoc.Default.Register<ShiftAuthDtlViewModel>();
+            SimpleIoc.Default.Register<ShiftAuthLstViewModel>();
+            SimpleIoc.Default.Register<UsrDtlViewModel>();
+            SimpleIoc.Default.Register<UsrLstViewModel>();
+            SimpleIoc.Default.Register<RoleFunctionItemViewModel>();
+            SimpleIoc.Default.Register<RoleActionItemViewModel>();
+            SimpleIoc.Default.Register<AuthorSourceViewModel>();
+            SimpleIoc.Default.Register<MonitorPhotoLstViewModel>();
+            SimpleIoc.Default.Register<MonitorPhotoDtlViewModel>();
+            SimpleIoc.Default.Register<SysTableLstViewModel>();
+            SimpleIoc.Default.Register<SysSMSLstViewModel>();
+            SimpleIoc.Default.Register<SysSMSEditViewModel>();
+            SimpleIoc.Default.Register<DepartmentDtlViewModel>();
+            SimpleIoc.Default.Register<DepartmentLstViewModel>();
+            SimpleIoc.Default.Register<ShiftUserDtlViewModel>();
+            SimpleIoc.Default.Register<ShiftUserLstViewModel>();
+            SimpleIoc.Default.Register<CompWinLossCompDtlViewModel>();
+            SimpleIoc.Default.Register<CompWinLossCompLstViewModel>();
+            SimpleIoc.Default.Register<TeamMemberDtlViewModel>();
+            SimpleIoc.Default.Register<TeamMemberLstViewModel>();
+            SimpleIoc.Default.Register<GiftLstViewModel>();
+            SimpleIoc.Default.Register<TeamTargetSettingViewModel>();
+            SimpleIoc.Default.Register<SpecialSMSLstViewModel>();
+            SimpleIoc.Default.Register<SpecialSMSEditViewModel>();
+            SimpleIoc.Default.Register<SpecialSMSWorkLstViewModel>();
+            SimpleIoc.Default.Register<CompanyPublicIPViewModel>();
+            SimpleIoc.Default.Register<TeamMemberByUsrDtlViewModel>();
+            SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
+            SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
+            SimpleIoc.Default.Register<SpecialAgentCategoryDtlViewModel>();
+            SimpleIoc.Default.Register<SpecialDiscountAgentCategoryLstViewModel>();
+            SimpleIoc.Default.Register<SpecialDiscountAgentCategoryDtlViewModel>();
 
-                SimpleIoc.Default.Register<CompanyDtlCompanyCoverageViewModel>();
+            SimpleIoc.Default.Register<CompanyDtlCompanyCoverageViewModel>();
 
-                SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
-                SimpleIoc.Default.Register<CompanyGPSViewModel>();
+            SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
+            SimpleIoc.Default.Register<CompanyGPSViewModel>();
 
-                SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
-                SimpleIoc.Default.Register<RollingCentreSpecialSetLstViewModel>();
-                SimpleIoc.Default.Register<SysSupportToolsViewModel>();
-                SimpleIoc.Default.Register<InActiveAgentWhiteListDtlViewModel>();
-                SimpleIoc.Default.Register<InActiveAgentWhiteListLstViewModel>();
+            SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
+            SimpleIoc.Default.Register<RollingCentreSpecialSetLstViewModel>();
+            SimpleIoc.Default.Register<SysSupportToolsViewModel>();
+            SimpleIoc.Default.Register<InActiveAgentWhiteListDtlViewModel>();
+            SimpleIoc.Default.Register<InActiveAgentWhiteListLstViewModel>();
 
-                SimpleIoc.Default.Register<EditableLookUpItemLstViewModel>();
-                SimpleIoc.Default.Register<EditableLookUpItemDtlViewModel>();
-                SimpleIoc.Default.Register<PreferenceSettingViewModel>();
-				SimpleIoc.Default.Register<EditableLookUpItemLstCefViewModel>();
-            } else {
-                SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
-                SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
-                SimpleIoc.Default.Register<AgentCategoryLstViewModel>();
-                SimpleIoc.Default.Register<CompanyDtlViewModel>();
-                SimpleIoc.Default.Register<CompanyLstViewModel>();
-                SimpleIoc.Default.Register<CurrencyRateDtlViewModel>();
-                SimpleIoc.Default.Register<CurrencyRateLstViewModel>();
-                SimpleIoc.Default.Register<DeviceDtlViewModel>();
-                SimpleIoc.Default.Register<DeviceLstViewModel>();
-                SimpleIoc.Default.Register<InterestRateDtlViewModel>();
-                SimpleIoc.Default.Register<InterestRateLstViewModel>();
-                SimpleIoc.Default.Register<RoleDtlViewModel>();
-                SimpleIoc.Default.Register<RoleLstViewModel>();
-                SimpleIoc.Default.Register<ShiftAuthDtlViewModel>();
-                SimpleIoc.Default.Register<ShiftAuthLstViewModel>();
-                SimpleIoc.Default.Register<UsrDtlViewModel>();
-                SimpleIoc.Default.Register<UsrLstViewModel>();
-                SimpleIoc.Default.Register<RoleFunctionItemViewModel>();
-                SimpleIoc.Default.Register<RoleActionItemViewModel>();
-                SimpleIoc.Default.Register<AuthorSourceViewModel>();
-                SimpleIoc.Default.Register<MonitorPhotoLstViewModel>();
-                SimpleIoc.Default.Register<MonitorPhotoDtlViewModel>();
-                SimpleIoc.Default.Register<SysTableLstViewModel>();
-                SimpleIoc.Default.Register<SysSMSLstViewModel>();
-                SimpleIoc.Default.Register<SysSMSEditViewModel>();
-                SimpleIoc.Default.Register<DepartmentDtlViewModel>();
-                SimpleIoc.Default.Register<DepartmentLstViewModel>();
-                SimpleIoc.Default.Register<ShiftUserDtlViewModel>();
-                SimpleIoc.Default.Register<ShiftUserLstViewModel>();
-                SimpleIoc.Default.Register<CompWinLossCompDtlViewModel>();
-                SimpleIoc.Default.Register<CompWinLossCompLstViewModel>();
-                SimpleIoc.Default.Register<TeamMemberDtlViewModel>();
-                SimpleIoc.Default.Register<TeamMemberLstViewModel>();
-                SimpleIoc.Default.Register<GiftLstViewModel>();
-                SimpleIoc.Default.Register<TeamTargetSettingViewModel>();
-                SimpleIoc.Default.Register<SpecialSMSLstViewModel>();
-                SimpleIoc.Default.Register<SpecialSMSEditViewModel>();
-                SimpleIoc.Default.Register<SpecialSMSWorkLstViewModel>();
-                SimpleIoc.Default.Register<CompanyPublicIPViewModel>();
-                SimpleIoc.Default.Register<TeamMemberByUsrDtlViewModel>();
-                SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
-                SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
-                SimpleIoc.Default.Register<SpecialAgentCategoryDtlViewModel>();
-                SimpleIoc.Default.Register<SpecialDiscountAgentCategoryLstViewModel>();
-                SimpleIoc.Default.Register<SpecialDiscountAgentCategoryDtlViewModel>();
+            SimpleIoc.Default.Register<EditableLookUpItemLstViewModel>();
+            SimpleIoc.Default.Register<EditableLookUpItemDtlViewModel>();
 
-                SimpleIoc.Default.Register<CompanyDtlCompanyCoverageViewModel>();
-
-                SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
-                SimpleIoc.Default.Register<CompanyGPSViewModel>();
-
-                SimpleIoc.Default.Register<SMSRecoveryLstViewModel>();
-                SimpleIoc.Default.Register<RollingCentreSpecialSetLstViewModel>();
-                SimpleIoc.Default.Register<SysSupportToolsViewModel>();
-                SimpleIoc.Default.Register<InActiveAgentWhiteListDtlViewModel>();
-                SimpleIoc.Default.Register<InActiveAgentWhiteListLstViewModel>();
-
-                SimpleIoc.Default.Register<EditableLookUpItemLstViewModel>();
-                SimpleIoc.Default.Register<EditableLookUpItemDtlViewModel>();
-
-                SimpleIoc.Default.Register<PreferenceSettingViewModel>();
-                SimpleIoc.Default.Register<EditableLookUpItemLstCefViewModel>();
-            }
-
+            SimpleIoc.Default.Register<PreferenceSettingViewModel>();
+            SimpleIoc.Default.Register<EditableLookUpItemLstCefViewModel>();
         }
 
         public static CompanyDtlViewModel CompanyDtl(string pKey) {
@@ -519,8 +452,7 @@ namespace RollsMary.Master.ViewModel {
             return _vm;
         }
 
-        public static PreferenceSettingViewModel PreferenceSetting(string pKey)
-        {
+        public static PreferenceSettingViewModel PreferenceSetting(string pKey) {
             string _key = Func.Get_RealKey<PreferenceSettingViewModel>(pKey);
             PreferenceSettingViewModel _vm = ServiceLocator.Current.GetInstance<PreferenceSettingViewModel>(_key);
             _vm.TypeKey = _key;

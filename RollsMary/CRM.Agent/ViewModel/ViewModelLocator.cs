@@ -1,5 +1,4 @@
 ﻿using CRM.Agent.Service;
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
@@ -15,22 +14,13 @@ namespace CRM.Agent.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<IAgentRepository, AgentRepository>();               
-                SimpleIoc.Default.Register<AccountRelationshipsAnalysisLstViewModel>();
-                SimpleIoc.Default.Register<AccountRelationshipsAnalysisDtlViewModel>();                
-                SimpleIoc.Default.Register<AlterationOfShareLstViewModel>();
-                SimpleIoc.Default.Register<AlterationOfShareDtlViewModel>();
-            } else {
-                SimpleIoc.Default.Register<IAgentRepository, AgentRepository>();               
-                SimpleIoc.Default.Register<AccountRelationshipsAnalysisLstViewModel>();
-                SimpleIoc.Default.Register<AccountRelationshipsAnalysisDtlViewModel>();               
-                SimpleIoc.Default.Register<AlterationOfShareLstViewModel>();
-                SimpleIoc.Default.Register<AlterationOfShareDtlViewModel>();
-            }
-
+            SimpleIoc.Default.Register<IAgentRepository, AgentRepository>();
+            SimpleIoc.Default.Register<AccountRelationshipsAnalysisLstViewModel>();
+            SimpleIoc.Default.Register<AccountRelationshipsAnalysisDtlViewModel>();
+            SimpleIoc.Default.Register<AlterationOfShareLstViewModel>();
+            SimpleIoc.Default.Register<AlterationOfShareDtlViewModel>();
         }
-       
+
         #region Account Relationshipsnalysis
 
         internal static AccountRelationshipsAnalysisLstViewModel AccountRelationshipsAnalysisLstViewMain(string pKey) {
@@ -48,7 +38,7 @@ namespace CRM.Agent.ViewModel {
         }
 
         #endregion
-      
+
         #region Alteration Of Share
         internal static AlterationOfShareLstViewModel AlterationOfShareLstViewMain(string pKey) {
             string _key = Func.Get_RealKey<AlterationOfShareLstViewModel>(pKey);
@@ -70,9 +60,9 @@ namespace CRM.Agent.ViewModel {
         /// Cleans up all the resources.
         /// </summary>
         public static void Cleanup() {
-            SimpleIoc.Default.Unregister<IAgentRepository>();           
+            SimpleIoc.Default.Unregister<IAgentRepository>();
             SimpleIoc.Default.Unregister<AccountRelationshipsAnalysisLstViewModel>();
-            SimpleIoc.Default.Unregister<AccountRelationshipsAnalysisDtlViewModel>();           
+            SimpleIoc.Default.Unregister<AccountRelationshipsAnalysisDtlViewModel>();
             SimpleIoc.Default.Unregister<AlterationOfShareLstViewModel>();
             SimpleIoc.Default.Unregister<AlterationOfShareDtlViewModel>();
         }
