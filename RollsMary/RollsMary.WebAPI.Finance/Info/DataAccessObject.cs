@@ -4482,7 +4482,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             return _rp;
         }
         #endregion
-
+        
         #region 1.12 核對槍手行動碼
         /// <summary>
         /// 1.12 Get User Info By Action Code 核對槍手行動碼
@@ -8075,7 +8075,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _data.wSMSGrpTitle = _m.wTitle;
                                 _data.wSMSGrpSeq = _m.wSeqNo;
 
-                                List<SMSTypeListModel> _subList = new List<SMSTypeListModel>();
+                                /*List<SMSTypeListModel> _subList = new List<SMSTypeListModel>();
 
                                 _lst.Where(s => s.wCode == _m.wCode).ToList().ForEach(
                                     s => _subList.Add(new SMSTypeListModel() {
@@ -8085,6 +8085,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 ));
 
                                 _data.SubList = _subList;
+                                */
                                 _rp.Lst.Add(_data);
                             }
                         }
@@ -8095,7 +8096,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errMsg = _ex.Message;
             }
 
-            Logging("GetTransferCentreAccHistory", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("GetSMSGroupOptionsList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }

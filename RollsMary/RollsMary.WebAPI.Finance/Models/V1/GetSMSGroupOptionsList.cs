@@ -16,7 +16,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
     }
 
     public class SMSGroupListModel {
-        private List<SMSTypeListModel> _SubList = new List<SMSTypeListModel>();
         [JsonProperty(PropertyName = "smsGrp")]
         public string wSMSGrp { get; set; }
 
@@ -25,13 +24,10 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "smsGrpSeq")]
         public short? wSMSGrpSeq { get; set; }
-
-        [JsonProperty(PropertyName = "subList")]
-        public List<SMSTypeListModel> SubList { get { return _SubList; } set { _SubList = value; } }
     }
 
 
-
+    /*
     public class SMSTypeListModel {
 
         [JsonProperty(PropertyName = "smsType")]
@@ -40,5 +36,5 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "smsTypeTitle")]
         public string wDesc { get; set; }
     }
-
+    */
 }
