@@ -198,11 +198,10 @@ BEGIN
 			--SELECT SUM(IIF(car.wMthCount = 0,car.wRollingHKD_WithoutInstant,0)) AS TotalAmountHKDCurMth,
 			--	   SUM(IIF(car.wMthCount = 1,car.wRollingHKD_WithoutInstant,0)) AS TotalAmountHKDLastMth
 			--FROM cteAllRoll car
-			SELECT (SUM(IIF(car.wMthCount = 0,car.wRolling,0))*(1/cr.wFxRate)) AS TotalAmountHKDCurMth,
-				   (SUM(IIF(car.wMthCount = 1,car.wRolling,0))*(1/cr.wFxRate)) AS TotalAmountHKDLastMth
+			SELECT (SUM(IIF(car.wMthCount = 0,car.wRolling,0)*(1/cr.wFxRate))) AS TotalAmountHKDCurMth,
+				   (SUM(IIF(car.wMthCount = 1,car.wRolling,0)*(1/cr.wFxRate))) AS TotalAmountHKDLastMth
 			FROM cteAllRoll car
 			inner JOIN #tmpCurrRate cr ON cr.wToCurrCode = car.wCurrCode
-			GROUP BY cr.wFxRate
 		)
 		INSERT INTO @sRtnLst (
 			TotalAmountHKDCurMth,    -- 本月總金額

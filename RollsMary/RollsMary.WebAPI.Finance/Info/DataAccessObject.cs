@@ -166,6 +166,55 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
         }
 
+        private string SMSMessageDecode(string _msg) {
+            //Ref: RollsMary.WebAPI.SMS.Controllers.V1 
+            int sIndexStartM;
+            int sIndexEndM;
+            int sIndexStartUM;
+            int sIndexEndUM;
+            string sMaskMessage;
+            string sUnMaskMessage;
+            string sMaskNameTag;
+            string sMaskName;
+            string sUnMaskNameTag;
+            string sUnMaskName;
+
+            sUnMaskMessage = _msg;
+            sMaskMessage = _msg;
+            while (sUnMaskMessage.Contains("&#&") || sUnMaskMessage.Contains("&*&")) {
+                sMaskNameTag = "";
+                sMaskName = "";
+                sUnMaskNameTag = "";
+                sUnMaskName = "";
+
+                if (sUnMaskMessage.Contains("&*&")) {
+                    sIndexStartM = sMaskMessage.IndexOf("&*&");
+                    sIndexEndM = sMaskMessage.IndexOf("&*&", sIndexStartM + 3);
+                    sMaskNameTag = sMaskMessage.Substring(sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
+                    sMaskName = sMaskMessage.Substring(sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+                }
+
+                if (sUnMaskMessage.Contains("&#&")) {
+                    sIndexStartUM = sUnMaskMessage.IndexOf("&#&");
+                    sIndexEndUM = sUnMaskMessage.IndexOf("&#&", sIndexStartUM + 3);
+                    sUnMaskNameTag = sUnMaskMessage.Substring(sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
+                    sUnMaskName = sUnMaskMessage.Substring(sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+
+                }
+
+                if (!string.IsNullOrEmpty(sMaskNameTag)) {
+                    sMaskMessage = sMaskMessage.Replace(sMaskNameTag, sMaskName);
+                    sUnMaskMessage = sUnMaskMessage.Replace(sMaskNameTag, "");
+                }
+                if (!string.IsNullOrEmpty(sUnMaskNameTag)) {
+                    sUnMaskMessage = sUnMaskMessage.Replace(sUnMaskNameTag, sUnMaskName);
+                    sMaskMessage = sMaskMessage.Replace(sUnMaskNameTag, "");
+                }
+            }
+
+            return sUnMaskMessage;
+        }
+
         private bool CheckActiveYearMth(string pYearMth, ref string pOutYearMth, ref string pMsg) {
             bool IsActive = true;
             //if (string.IsNullOrEmpty(pYearMth) || pYearMth == ((DateTime.UtcNow.AddHours(8)).ToString("yyyyMM"))
@@ -8094,6 +8143,13 @@ namespace RollsMary.WebAPI.Finance.Info {
                         List<Finance_GetAgentSMSByTelWithFilterResult> _lst = _dc.Finance_GetAgentSMSByTelWithFilter("", pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList).ToList();
 
                         if (_lst != null && _lst.Any()) {
+                            foreach (var item in _lst) {
+                                if (!string.IsNullOrEmpty(item.wMessage)) {
+                                    string _msg = SMSMessageDecode(item?.wMessage);
+                                    item.wMessage = _msg;
+                                }
+                            }
+
                             List<AgentSMSByTelWithFilterModel> _rpDataList = new List<AgentSMSByTelWithFilterModel>();
                             _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<AgentSMSByTelWithFilterModel>()));
                             _rp.Lst = _rpDataList;
@@ -8152,6 +8208,13 @@ namespace RollsMary.WebAPI.Finance.Info {
                         List<Finance_GetAgentSMSByCompNoWithFilterResult> _lst = _dc.Finance_GetAgentSMSByCompNoWithFilter("", _telNo, pRt.pCompNo, pRt.pFromDate, pRt.pToDate, JsonConvert.SerializeObject(pRt.pMsgKeywords), _pXML_dataList, pRt.pPageNum, pRt.pPageSize).ToList();
 
                         if (_lst != null && _lst.Any()) {
+                            foreach (var item in _lst) {
+                                if (!string.IsNullOrEmpty(item.wMessage)) {
+                                    string _msg = SMSMessageDecode(item?.wMessage);
+                                    item.wMessage = _msg;
+                                }
+                            }
+
                             List<AgentSMSByCompNoModel> _rpDataList = new List<AgentSMSByCompNoModel>();
                             _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<AgentSMSByCompNoModel>()));
                             _rp.Lst = _rpDataList;
@@ -8285,8 +8348,10 @@ namespace RollsMary.WebAPI.Finance.Info {
                         List<Finance_GetAgentSMSByMessageIdResult> _lst = _dc.Finance_GetAgentSMSByMessageId(pRt.pMessageID, _telNo, pRt.pSMSType).ToList();
 
                         if (_lst != null && _lst.Any()) {
+                            string _msg = SMSMessageDecode(_lst.FirstOrDefault()?.wMessage);
+
                             _rp.wMessageID = _lst.FirstOrDefault()?.wMessageId;
-                            _rp.wMessage = _lst.FirstOrDefault()?.wMessage;
+                            _rp.wMessage = _msg;
                             _rp.wSendDateTime = _lst.FirstOrDefault()?.wSendDateTime;
                             _rp.wAgentCodeIn = _lst.FirstOrDefault()?.wAgentCodeIn;
                             _rp.wTel = _lst.FirstOrDefault()?.wTel;
@@ -8347,7 +8412,16 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         List<Finance_GetAllSMSByCompNoResult> _lst = _dc.Finance_GetAllSMSByCompNo(_telNo, pRt.pCompNo, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
 
+
                         if (_lst != null && _lst.Any()) {
+
+                            foreach (var item in _lst) {
+                                if (!string.IsNullOrEmpty(item.wMessage)) {
+                                    string _msg = SMSMessageDecode(item?.wMessage);
+                                    item.wMessage = _msg;
+                                }
+                            }
+
                             List<AllSMSByCompNoModel> _rpDataList = new List<AllSMSByCompNoModel>();
                             _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<AllSMSByCompNoModel>()));
                             _rp.Lst = _rpDataList;
@@ -8389,6 +8463,13 @@ namespace RollsMary.WebAPI.Finance.Info {
                         List<Finance_GetLatestAndUnreadSMSResult> _lst = _dc.Finance_GetLatestAndUnreadSMS(pRt.pDialCode, pRt.pTel, pRt.pCompNo).ToList();
 
                         if (_lst != null && _lst.Any()) {
+                            foreach (var item in _lst) {
+                                if (!string.IsNullOrEmpty(item.wMessage)) {
+                                    string _msg = SMSMessageDecode(item?.wMessage);
+                                    item.wMessage = _msg;
+                                }
+                            }
+
                             _lst.Where(s => s.type == "UNREAD").ToList().ForEach(s => _rp.UnreadLst.Add(s.CastWithPropertyNames<LatestAndUnreadSMSModel>()));
                             _lst.Where(s => s.type == "LATEST").ToList().ForEach(s => _rp.LatestLst.Add(s.CastWithPropertyNames<LatestAndUnreadSMSModel>()));
                         }
