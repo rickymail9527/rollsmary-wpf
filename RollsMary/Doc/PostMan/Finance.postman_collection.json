@@ -1,7 +1,7 @@
 {
 	"info": {
+		"_postman_id": "fc30aaac-86da-49c6-b753-8fe8a0b26bdf",
 		"name": "Finance",
-		"_postman_id": "3515699b-a41c-40c3-a890-80e6e9624c3d",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
@@ -87,6 +87,35 @@
 						"api",
 						"Finance",
 						"SetAgentLoginPassword"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TelForgotPassword",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"86\",\n    \"tel\":\"77777777\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/TelForgotPassword",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"TelForgotPassword"
 					]
 				}
 			},
@@ -3256,16 +3285,6 @@
 		{
 			"name": "GetAgentSMSByTelWithFilter",
 			"request": {
-				"auth": {
-					"type": "bearer",
-					"bearer": [
-						{
-							"key": "token",
-							"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJTdW5GaW5hbmNlIiwianRpIjoiZjEyNzAxM2MtMjllYy00OTY0LWJhZmMtODgzZmI2ZDc2ZjY0fDE2OTE0ODQ3NjAiLCJleHAiOiIxNjkxNDg0NzYwIn0.icNV54HbCqjbdFP2ENISJL3oRNpBCOkfFQNIY0HSK96pEix8xc7R_iipS5VO0unikOVc4qOduBDDPhQdoVRSgzSQ3bcDjSgx-yzYy3Idf9eQK0lDNPri2Tr9rmdXz_KaRzhAvC-gtbdTsVf3YE0bbGaJWLgoVt6msJADv5C_jgb8VwJwR2F_lJ1Xb4BRrBomLcH7fV0yVitTbcDlJHXyeEiS83vHK9umQK0EJ-If9YbqOhsPA26mWopV7DmA18cddtSTy7X4uMm_vSayPJVbIQC5Jvm0JlEBARGC98sDNI46TaBIL-JEW28BXcaws_b9ljTYepeovhENHlDsme7qLw",
-							"type": "string"
-						}
-					]
-				},
 				"method": "POST",
 				"header": [],
 				"body": {
@@ -4850,6 +4869,151 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "GetReferrerSummaryTotInHKD",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"referrerID\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReferrerSummaryTotInHKD",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReferrerSummaryTotInHKD"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReferrerInterestDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"referrerID\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReferrerInterestDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReferrerInterestDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReferrerBal",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"referrerID\" : \"1000010856\",\n    \"location\" : \"macau\",\n    \"currCode\" : \"CNY\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReferrerBal",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReferrerBal"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReferrerChipTranDetail",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"referrerID\" : \"1000010856\",\n    \"currCode\" : \"CNY\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReferrerChipTranDetail",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReferrerChipTranDetail"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReferrerPoint",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"referrerID\" : \"1000010856\",\n    \"yearMth\" : \"202011\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetReferrerPoint",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetReferrerPoint"
+					]
+				}
+			},
+			"response": []
 		}
 	],
 	"auth": {
@@ -4866,7 +5030,7 @@
 		{
 			"listen": "prerequest",
 			"script": {
-				"id": "1616ea8d-8e7d-4e5f-8e23-e867b8dc9be5",
+				"id": "dce6b4f1-05fc-4b3c-b25e-8b886fa0a789",
 				"type": "text/javascript",
 				"exec": [
 					""
@@ -4876,7 +5040,7 @@
 		{
 			"listen": "test",
 			"script": {
-				"id": "7bbc8ae3-7634-4c34-b532-828fd95ca9f5",
+				"id": "8759a53e-5f3a-445c-b9c6-0a494d0f2812",
 				"type": "text/javascript",
 				"exec": [
 					""
