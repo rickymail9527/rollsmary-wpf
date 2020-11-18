@@ -381,10 +381,12 @@ BEGIN
 					AND (
 						tmp.GiftTicketAcctType = @CurrAcctType
 						-- terminal periodical gift from another group
-						OR SUBSTRING(tmp.GiftTicketAcctType,1,1) <> @ToAcctTypeGroup AND 
+						OR (
+							SUBSTRING(tmp.GiftTicketAcctType,1,1) <> @ToAcctTypeGroup AND 
 							tmp.GiftTicketAcctType <> 'N01' 
 							AND @OriginalRank -1 = @LatestRank
 						)
+					)
 					AND (
 						(gtatr.IssueType = 'ONE_OFF' AND gtatr.ReserveRule <> 'THIS')
 						OR (gtatr.IssueType = 'PERIODICAL' AND gtatr.AccountType <> @ToAcctType)
