@@ -8516,6 +8516,10 @@
                                     ItemsSource="{x:Static opt:PlayTypeLst.Options_PlayMethod_All}"
                                     SelectedValue="{Binding PlayMethod, Mode=TwoWay}"
                                     SelectedValuePath="Key" />
+                                <TextBlock Text="{x:Static lang:Lang.txtProgramRolling}" Style="{StaticResource LabelStyle}"/>
+                                <b:ListBoxEx ItemsSource="{x:Static opt:RollingIncludeProgramOptLst.Options}" 
+                                    SelectedValue="{Binding ProgramRolling, Mode=TwoWay}"
+                                    SelectedValuePath="Key" DisplayMemberPath="Title"/>
                             </StackPanel>
                             <b:ListViewEx
                                 x:Name="lvAgentSummaryRollingAmt"
