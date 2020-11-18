@@ -32,6 +32,12 @@ BEGIN
 		RecStatus			CHAR(1)				'$.RecStatus'
 	)
 
+	 ;WITH cteLineGrp AS (
+        SELECT mclg.wLineGrp 
+        FROM RollsMary.dbo.mCompanyLineGrp mclg
+        WHERE mclg.wLineGrp <> ''
+        AND mclg.wExpireYearMth = ''
+    )
 	SELECT
 		  gt.RowID
 		, gt.CategoryCode
@@ -72,6 +78,28 @@ BEGIN
 			AND reserve_rule.RecCode = gtatr.ReserveRule
 			WHERE gt.RowID = gtatr.GiftTicketRID
 			AND gtatr.RecStatus = 'A'
+			AND (@sAgentCodeIn = '' 
+				OR (@sAgentCodeIn IS NOT NULL AND @sAgentCodeIn <> ''
+					AND gtatr.AccountType = (
+						SELECT TOP 1 a.wAccountType 
+						FROM RollsMary.dbo.mAgent a
+						LEFT JOIN dbo.LookUpItem lookup ON lookup.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' 
+						AND lookup.RecCode = a.wAccountType AND lookup.RecStatus = 'A'
+						LEFT JOIN cteLineGrp c
+							ON c.wLineGrp = a.wLineGrp
+						LEFT JOIN cteLineGrp cc
+							ON cc.wLineGrp = a.wShareGrp
+						WHERE a.wType = 'AGENT'
+						AND a.wStatus IN ('A', 'I')
+						AND c.wLineGrp IS NULL
+						AND cc.wLineGrp IS NULL
+						AND a.wAgentLevel >= 3
+                
+						AND a.wAgentCodeIn = @sAgentCodeIn
+					)
+				)
+			
+			)
 			FOR JSON PATH
 		), '[]')
 		, gt.RecStatus
@@ -100,41 +128,12 @@ BEGIN
 	)
 	--AND gt.RecStatus = 'A'
 
-
-    IF @sAgentCodeIn IS NOT NULL AND @sAgentCodeIn <> ''
-    BEGIN
-        ;WITH cteLineGrp AS (
-            SELECT mclg.wLineGrp 
-            FROM RollsMary.dbo.mCompanyLineGrp mclg
-            WHERE mclg.wLineGrp <> ''
-            AND mclg.wExpireYearMth = ''
-        )
-        SELECT *
-        FROM #sTmpResult gt 
-        WHERE gt.RowID IN (
-            SELECT TOP 1 gtatr.GiftTicketRID
-            FROM dbo.GiftTicketAcctTypeRule gtatr
-            WHERE gtatr.AccountType = (
-                SELECT TOP 1 a.wAccountType FROM RollsMary.dbo.mAgent a
-                LEFT JOIN dbo.LookUpItem lookup ON lookup.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND lookup.RecCode = a.wAccountType AND lookup.RecStatus = 'A'
-                LEFT JOIN cteLineGrp c
-                    ON c.wLineGrp = a.wLineGrp
-                LEFT JOIN cteLineGrp cc
-                    ON cc.wLineGrp = a.wShareGrp
-                WHERE a.wType = 'AGENT'
-                AND a.wStatus IN ('A', 'I')
-                AND c.wLineGrp IS NULL
-                AND cc.wLineGrp IS NULL
-                AND a.wAgentLevel >= 3
-                
-                AND a.wAgentCodeIn = @sAgentCodeIn
-            )
-            AND gtatr.RecStatus = 'A'
-        )
-    END
-    ELSE
-        SELECT *
-        FROM #sTmpResult gt
+	SELECT * FROM #sTmpResult tmp
+	WHERE (@sAgentCodeIn = ''
+	OR (@sAgentCodeIn IS NOT NULL AND @sAgentCodeIn <> ''
+		AND ISJSON(NULLIF(tmp.AgentRules, '[]')) = 1
+	   )
+	);
 
     DROP TABLE IF EXISTS  #sTmpResult
 END
