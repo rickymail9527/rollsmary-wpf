@@ -34708,10 +34708,13 @@
   <data name="typeSUNERP_REFERRERPROFILE_Core" xml:space="preserve">
     <value>推薦人管理</value>
   </data>
-  <data name="typeSUNERP_REFERRERPROFILE_EXCHANGE_Core" xml:space="preserve">
-    <value>推薦人 提取/轉賬</value>
+  <data name="typeSUNERP_REFERRERPROFILE_DEPOSIT_Core" xml:space="preserve">
+    <value>推薦人提取</value>
   </data>
   <data name="typeREFERRER_ROOT_Core" xml:space="preserve">
     <value>推薦人</value>
+  </data>
+  <data name="typeSUNERP_REFERRERPROFILE_TRANSFER_Core" xml:space="preserve">
+    <value>推薦人轉賬</value>
   </data>
 </root>

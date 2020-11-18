@@ -65,6 +65,7 @@ namespace RollsMary.Others.ViewModel {
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.SearchCommand, false);
             RegisterMessage();
             base.Preload();
         }

@@ -84248,11 +84248,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 推薦人 提取/轉賬.
+        ///   Looks up a localized string similar to 推薦人提取.
         /// </summary>
-        public static string typeSUNERP_REFERRERPROFILE_EXCHANGE_Core {
+        public static string typeSUNERP_REFERRERPROFILE_DEPOSIT_Core {
             get {
-                return ResourceManager.GetString("typeSUNERP_REFERRERPROFILE_EXCHANGE_Core", resourceCulture);
+                return ResourceManager.GetString("typeSUNERP_REFERRERPROFILE_DEPOSIT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 推薦人轉賬.
+        /// </summary>
+        public static string typeSUNERP_REFERRERPROFILE_TRANSFER_Core {
+            get {
+                return ResourceManager.GetString("typeSUNERP_REFERRERPROFILE_TRANSFER_Core", resourceCulture);
             }
         }
         
