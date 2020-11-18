@@ -2,6 +2,9 @@
 
 namespace RollsMary.WebAPI.Finance.Models.V1 {
     public class GetReportRollingSummaryRt {
+        [JsonProperty(PropertyName = "ivrPassword")]
+        public string pIVRPassword { get; set; }
+
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string pAgentCodeIn { get; set; }
 

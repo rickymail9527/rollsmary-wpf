@@ -699,27 +699,27 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #endregion
 
         #region 6.8 報表-借貸現況表(海外)
-        //6.8 Get Marker Report (Foreign)  報表-借貸現況表(海外)
-        [ActionName("getReportMarkerForeign")]
-        [HttpPost]
-        [JwtAuthActionFilter]
-        public IHttpActionResult GetReportMarkerForeign([FromBody] GetReportMarkerSpecialRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetReportMarkerForeign(pRt);
-            return Ok(_rp);
-        }
+        ////6.8 Get Marker Report (Foreign)  報表-借貸現況表(海外)
+        //[ActionName("getReportMarkerForeign")]
+        //[HttpPost]
+        //[JwtAuthActionFilter]
+        //public IHttpActionResult GetReportMarkerForeign([FromBody] GetReportMarkerSpecialRt pRt) {
+        //    DataAccessObject _dao = new DataAccessObject();
+        //    var _rp = _dao.GetReportMarkerForeign(pRt);
+        //    return Ok(_rp);
+        //}
         #endregion
 
         #region 6.9 報表-借貸現況表(營運)
-        //6.9 Get Marker Report (Operate)  報表-借貸現況表(營運)
-        [ActionName("getReportMarkerOperate")]
-        [HttpPost]
-        [JwtAuthActionFilter]
-        public IHttpActionResult GetReportMarkerOperate([FromBody] GetReportMarkerSpecialRt pRt) {
-            DataAccessObject _dao = new DataAccessObject();
-            var _rp = _dao.GetReportMarkerOperate(pRt);
-            return Ok(_rp);
-        }
+        ////6.9 Get Marker Report (Operate)  報表-借貸現況表(營運)
+        //[ActionName("getReportMarkerOperate")]
+        //[HttpPost]
+        //[JwtAuthActionFilter]
+        //public IHttpActionResult GetReportMarkerOperate([FromBody] GetReportMarkerSpecialRt pRt) {
+        //    DataAccessObject _dao = new DataAccessObject();
+        //    var _rp = _dao.GetReportMarkerOperate(pRt);
+        //    return Ok(_rp);
+        //}
         #endregion
 
         #region 7.1 戶口存款

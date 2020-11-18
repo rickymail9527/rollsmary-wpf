@@ -20,32 +20,33 @@ AS
 BEGIN
 	SET NOCOUNT ON
 
+
+	DECLARE @sRtnLst AS TABLE (
+		wTotalAmt		NUMERIC(18, 4),
+		wTotalCardExpAmt NUMERIC(18, 4),
+		wTotalExpAmt	NUMERIC(18, 4),
+		wCurDateTime    DATETIME2(7),   --	日期時間		
+		wCustName       NVARCHAR(30),   --	消費者
+		wCompNo_TT      VARCHAR(50),    --  wCompNo translate type
+		wCompNo         INT,            --	公司No.
+		wCompCName      NVARCHAR(30),   --	公司
+		wCageCodeIn_TT  VARCHAR(50),    --  wCageCodeIn translate type
+		wCageCodeIn     VARCHAR(14),    --	CageCodeIn
+		wCageCName      NVARCHAR(30),   --  Cage
+		wVoucherNo      NVARCHAR(400),  --	單號 (Voucher No)
+		wCurrCode_TT    VARCHAR(50),    --	wCurrCode translate type
+		wCurrCode       VARCHAR(3),     --  交易貨幣	
+		wAmount         NUMERIC(18, 4), --	金額
+		wExpTypeCode_TT VARCHAR(50),    --	wExpTypeCode translate type
+		wExpTypeCode    VARCHAR(30),    --	消費類型Code
+		wExpTypeDesc    NVARCHAR(30),   --	消費類型
+		wShopName       NVARCHAR(30),   --	商店名稱
+		wBonusPtType_TT VARCHAR(50),    --	wBonusPtType translate type
+		wBonusPtType    INT,             --  0 for 扣減共通積分, 1 for 扣減永利積分
+		wExpType		VARCHAR(2)
+	);
+
 	--FOR DBML
-	
-	--DECLARE @sRtnLst AS TABLE (
-	--	wTotalAmt		NUMERIC(18, 4),
-	--	wTotalCardExpAmt NUMERIC(18, 4),
-	--	wTotalExpAmt	NUMERIC(18, 4),
-	--	wCurDateTime    DATETIME2(7),   --	日期時間		
-	--	wCustName       NVARCHAR(30),   --	消費者
-	--	wCompNo_TT      VARCHAR(50),    --  wCompNo translate type
-	--	wCompNo         INT,            --	公司No.
-	--	wCompCName      NVARCHAR(30),   --	公司
-	--	wCageCodeIn_TT  VARCHAR(50),    --  wCageCodeIn translate type
-	--	wCageCodeIn     VARCHAR(14),    --	CageCodeIn
-	--	wCageCName      NVARCHAR(30),   --  Cage
-	--	wVoucherNo      NVARCHAR(400),  --	單號 (Voucher No)
-	--	wCurrCode_TT    VARCHAR(50),    --	wCurrCode translate type
-	--	wCurrCode       VARCHAR(3),     --  交易貨幣	
-	--	wAmount         NUMERIC(18, 4), --	金額
-	--	wExpTypeCode_TT VARCHAR(50),    --	wExpTypeCode translate type
-	--	wExpTypeCode    VARCHAR(30),    --	消費類型Code
-	--	wExpTypeDesc    NVARCHAR(30),   --	消費類型
-	--	wShopName       NVARCHAR(30),   --	商店名稱
-	--	wBonusPtType_TT VARCHAR(50),    --	wBonusPtType translate type
-	--	wBonusPtType    INT,             --  0 for 扣減共通積分, 1 for 扣減永利積分
-	--	wExpType		VARCHAR(2)
-	--);
 	--SELECT *
 	--FROM @sRtnLst;
 	--RETURN;
@@ -65,7 +66,7 @@ BEGIN
 	
 	--SET @sExpType = IIF(@pExpType = 'CardExp','UO','');
 	--hardCode
-	Set @sYearMth = '202008'
+	--Set @sYearMth = '202008'
 
 	--匯率
 	CREATE TABLE #tmpCurrRate
@@ -120,12 +121,32 @@ BEGIN
 				  OR (@pExpType = 'Exp' AND (ISNULL(e.wExpGroup,'') <> 'UO' OR (e.wExpGroup = 'UO' AND e.wExpType = 'I')))
 				  OR (ISNULL(@pExpType,'') = ''))			-- @pExpType 可選填或全部 20180312  API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示
 	)
+	
 	SELECT 
-		ISNULL((SELECT SUM(c.wAmount * curr.wFxRate)FROM cteTran c LEFT JOIN #tmpCurrRate curr ON c.wCurrCode = curr.wCurrCode),0) AS wTotalAmt,
-		ISNULL((SELECT SUM(c.wAmount * curr.wFxRate)FROM cteTran c LEFT JOIN #tmpCurrRate curr ON c.wCurrCode = curr.wCurrCode WHERE wExpType = 'CardExp'),0) AS wTotalCardExpAmt,
-		ISNULL((SELECT SUM(c.wAmount * curr.wFxRate)FROM cteTran c LEFT JOIN #tmpCurrRate curr ON c.wCurrCode = curr.wCurrCode WHERE wExpType ='EXP'),0) AS wTotalExpAmt,
+		(CASE WHEN ISNULL(@pCurrCode,'') = ''
+			THEN
+				ISNULL((SELECT SUM(c.wAmount * curr.wFxRate) FROM cteTran c LEFT JOIN #tmpCurrRate curr ON c.wCurrCode = curr.wCurrCode),0)
+			ELSE
+				ISNULL((SELECT SUM(c.wAmount) FROM cteTran c ),0)
+			END) AS wTotalAmt,
+
+		 (CASE WHEN ISNULL(@pCurrCode,'') = ''
+			THEN
+				ISNULL((SELECT SUM(c.wAmount * curr.wFxRate) FROM cteTran c LEFT JOIN #tmpCurrRate curr ON c.wCurrCode = curr.wCurrCode WHERE wExpType = 'CardExp'),0)
+			ELSE
+				ISNULL((SELECT SUM(c.wAmount) FROM cteTran c WHERE wExpType = 'CardExp'),0)
+			END) AS wTotalCardExpAmt,
+
+		 (CASE WHEN ISNULL(@pCurrCode,'') = ''
+			THEN
+				ISNULL((SELECT SUM(c.wAmount * curr.wFxRate) FROM cteTran c LEFT JOIN #tmpCurrRate curr ON c.wCurrCode = curr.wCurrCode WHERE wExpType ='EXP'),0)
+			ELSE
+				ISNULL((SELECT SUM(c.wAmount) FROM cteTran c WHERE wExpType ='EXP'),0)
+			END) AS wTotalExpAmt,
+
+
+
 		c.wCurDateTime,								-- 日期時間	
-		c.wExpType,									-- 返回wExpType 20180313
 		(CASE WHEN ISNULL(c.wCustName,'')<>'' THEN 
 					c.wCustName 
 				ELSE 
@@ -145,7 +166,8 @@ BEGIN
 		ISNULL(ex.wCName,N'消費卡') AS wExpTypeDesc,
 		c.wShopName,
 		'TT_BONUS_PT_TYPE' AS wBonusPtType_TT,
-		comp.wDrinkGrp AS wBonusPtType
+		comp.wDrinkGrp AS wBonusPtType,
+		c.wExpType									-- 返回wExpType 20180313
 	FROM 
 		cteTran c
 	INNER JOIN 
@@ -158,6 +180,7 @@ BEGIN
 		RollsMary.dbo.mCage AS mc WITH (NOLOCK) ON mc.wCageCodeIn = c.wCageCodeIn
 	ORDER BY 
 		c.wExpType,c.wCurrCode, c.wCurDateTime DESC
+
 
 
 	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL

@@ -75,7 +75,12 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "sfAppsUpdateAgentAuthData")]
         public List<SFAppsUpdateAgentAuthData> pSFAppsUpdateAgentAuthData { get; set; }
 
+        [JsonProperty(PropertyName = "sfAppsReportData")]
+        public List<SFAppsReportData> pSFAppsReportData { get; set; }
+
     }
+
+  
 
     public class SetRequestIdRp {
         [JsonProperty(PropertyName = "requestId")]
@@ -446,5 +451,66 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "recordState")]
         public string RecordState { get; set; }
+    }
+
+    public class SFAppsReportData {
+        [JsonProperty(PropertyName = "reportName")]
+        public string ReportName { get; set; }
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "date")]
+        public DateTime? pDate { get; set; }
+
+        [JsonProperty(PropertyName = "returnType")]
+        public string pReturnType { get; set; }
+
+        [JsonProperty(PropertyName = "markerType")]
+        public string pMarkerType { get; set; }
+
+        [JsonProperty(PropertyName = "showOverdueOnly")]
+        public string pShowOverdueOnly { get; set; }
+
+        [JsonProperty(PropertyName = "includeDown")]
+        public string pIncludeDown { get; set; }
+
+        [JsonProperty(PropertyName = "compNoStr")]
+        public string pCompNoStr { get; set; }
+
+        [JsonProperty(PropertyName = "language")]
+        public string pLanguage { get; set; }
+
+        [JsonProperty(PropertyName = "fromDate")]
+        public DateTime? pDateFrom { get; set; }
+
+        [JsonProperty(PropertyName = "toDate")]
+        public DateTime? pDateTo { get; set; }
+
+        [JsonProperty(PropertyName = "compNo")]
+        public int pCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "period")]
+        public string pPeriod { get; set; }
+
+        [JsonProperty(PropertyName = "currCode")]
+        public string pCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "fromDate")]
+        public DateTime? pFDate { get; set; }
+
+        [JsonProperty(PropertyName = "toDate")]
+        public DateTime? pTDate { get; set; }
+
+        public SFAppsReportData() {
+            this.pDate = DateTime.MinValue;
+            this.pCompNoStr = "0";
+            this.pCompNo = 0;
+            this.pDateFrom = DateTime.MinValue;
+            this.pDateTo = DateTime.MinValue;
+            this.pFDate = DateTime.MinValue;
+            this.pTDate = DateTime.MaxValue;
+
+        }
     }
 }

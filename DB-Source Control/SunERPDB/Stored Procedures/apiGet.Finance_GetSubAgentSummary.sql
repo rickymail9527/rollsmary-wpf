@@ -436,7 +436,7 @@ BEGIN
 			  0
 		FROM Rollsmary.dbo.mAgent m WITH  (nolock)
 		INNER JOIN #sSubAgentCodeIn sba ON  sba.wAgentCodeIn = m.wAgentCodeIn
-		WHERE(m.wAgentLevel != 1 OR m.wAgentCodeIn = @sAgentCodeIn)
+		WHERE(m.wAgentLevel >= 3 AND m.wStatus IN ('A','I'))
 		ORDER BY m.wAgentLevel
 
 	;WITH cteTotalDirectLine AS 

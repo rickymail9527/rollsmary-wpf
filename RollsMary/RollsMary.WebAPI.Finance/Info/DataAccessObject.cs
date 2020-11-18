@@ -168,47 +168,41 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         private string SMSMessageDecode(string _msg) {
             //Ref: RollsMary.WebAPI.SMS.Controllers.V1 
-            int sIndexStartM;
-            int sIndexEndM;
-            int sIndexStartUM;
-            int sIndexEndUM;
-            string sMaskMessage;
-            string sUnMaskMessage;
-            string sMaskNameTag;
-            string sMaskName;
-            string sUnMaskNameTag;
-            string sUnMaskName;
+            int sIndexStartM, sIndexEndM, sIndexStartUM, sIndexEndUM;
+            string sMaskMessage, sUnMaskMessage, sMaskNameTag, sMaskName, sUnMaskNameTag, sUnMaskName;
 
             sUnMaskMessage = _msg;
             sMaskMessage = _msg;
-            while (sUnMaskMessage.Contains("&#&") || sUnMaskMessage.Contains("&*&")) {
-                sMaskNameTag = "";
-                sMaskName = "";
-                sUnMaskNameTag = "";
-                sUnMaskName = "";
 
-                if (sUnMaskMessage.Contains("&*&")) {
-                    sIndexStartM = sMaskMessage.IndexOf("&*&");
-                    sIndexEndM = sMaskMessage.IndexOf("&*&", sIndexStartM + 3);
-                    sMaskNameTag = sMaskMessage.Substring(sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
-                    sMaskName = sMaskMessage.Substring(sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
-                }
+            if (!string.IsNullOrEmpty(sUnMaskMessage)) {
+                while (sUnMaskMessage.Contains("&#&") || sUnMaskMessage.Contains("&*&")) {
+                    sMaskNameTag = "";
+                    sMaskName = "";
+                    sUnMaskNameTag = "";
+                    sUnMaskName = "";
 
-                if (sUnMaskMessage.Contains("&#&")) {
-                    sIndexStartUM = sUnMaskMessage.IndexOf("&#&");
-                    sIndexEndUM = sUnMaskMessage.IndexOf("&#&", sIndexStartUM + 3);
-                    sUnMaskNameTag = sUnMaskMessage.Substring(sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
-                    sUnMaskName = sUnMaskMessage.Substring(sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+                    if (sUnMaskMessage.Contains("&*&")) {
+                        sIndexStartM = sMaskMessage.IndexOf("&*&");
+                        sIndexEndM = sMaskMessage.IndexOf("&*&", sIndexStartM + 3);
+                        sMaskNameTag = sMaskMessage.Substring(sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
+                        sMaskName = sMaskMessage.Substring(sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+                    }
 
-                }
+                    if (sUnMaskMessage.Contains("&#&")) {
+                        sIndexStartUM = sUnMaskMessage.IndexOf("&#&");
+                        sIndexEndUM = sUnMaskMessage.IndexOf("&#&", sIndexStartUM + 3);
+                        sUnMaskNameTag = sUnMaskMessage.Substring(sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
+                        sUnMaskName = sUnMaskMessage.Substring(sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+                    }
 
-                if (!string.IsNullOrEmpty(sMaskNameTag)) {
-                    sMaskMessage = sMaskMessage.Replace(sMaskNameTag, sMaskName);
-                    sUnMaskMessage = sUnMaskMessage.Replace(sMaskNameTag, "");
-                }
-                if (!string.IsNullOrEmpty(sUnMaskNameTag)) {
-                    sUnMaskMessage = sUnMaskMessage.Replace(sUnMaskNameTag, sUnMaskName);
-                    sMaskMessage = sMaskMessage.Replace(sUnMaskNameTag, "");
+                    if (!string.IsNullOrEmpty(sMaskNameTag)) {
+                        sMaskMessage = sMaskMessage.Replace(sMaskNameTag, sMaskName);
+                        sUnMaskMessage = sUnMaskMessage.Replace(sMaskNameTag, "");
+                    }
+                    if (!string.IsNullOrEmpty(sUnMaskNameTag)) {
+                        sUnMaskMessage = sUnMaskMessage.Replace(sUnMaskNameTag, sUnMaskName);
+                        sMaskMessage = sMaskMessage.Replace(sUnMaskNameTag, "");
+                    }
                 }
             }
 
@@ -373,6 +367,34 @@ namespace RollsMary.WebAPI.Finance.Info {
                 // This will throw if the signature is invalid
                 return Jose.JWT.Decode(token, rsa, Jose.JwsAlgorithm.RS256);
             }
+        }
+
+        private bool AgentIVRChecking (string _IVRPwd = "", string agentCodeIn = "") {
+            bool _status = false;
+
+            if (!string.IsNullOrEmpty(_IVRPwd) && !string.IsNullOrEmpty(agentCodeIn)) {
+                using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
+                    _dcMary.CommandTimeout = 45;
+
+                    GetAgent_ByKeyResult _agentResult = _dcMary.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
+
+                    if (_agentResult != null) {
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Lang.wSalt;
+
+                        string _agentIVR = _symCrpt.Decrypt(_agentResult.wIVRPwd);
+
+                        if (_agentIVR == _IVRPwd) {
+                            _status = true;
+                        }
+                    }
+
+
+                }
+            }
+
+
+            return _status;
         }
 
         private void FinanceAppsSetIVRStatus(string pActionName, string pGuid, string pIVRVerify, string pIVRNew, string pPartialDigitStr, string pOriData, long pRequestID, string pLicenseKey, ref int? pRtnCode, ref string pRtnMessage) {
@@ -1345,13 +1367,14 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            string[] _FinanceApps_SysFunction_Lst = { "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW", "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "RESET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "OTP_LOGIN", "UPDATE_AGENT_AUTH" };
+            string[] _FinanceApps_SysFunction_Lst = { "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW", "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "RESET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "OTP_LOGIN", "UPDATE_AGENT_AUTH" , "EXPORT_REPORT"};
 
             if (pRt == null || string.IsNullOrEmpty(pRt.pLicenseKey) || string.IsNullOrEmpty(pRt.pSysSource) || string.IsNullOrEmpty(pRt.pSysFunction) ||
                 (pRt.pSysSource == "SFAPPS" && (new string[] { "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "RESET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)))) ||
                 (pRt.pSysSource == "SFAPPS" && (new string[] { "SET_AGENT_LOGIN_PW", "RESET_AGENT_LOGIN_PW", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "AGENT_FORGOT_PASSWORD", "OTP_LOGIN" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId)))) ||
                 (pRt.pSysSource == "SFAPPS" && (new string[] { "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAgentCodeIn)))) ||
-                (pRt.pSysSource == "SFAPPS" && (new string[] { "AGENT_FORGOT_PASSWORD" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAgentCodeIn))))) {
+                (pRt.pSysSource == "SFAPPS" && (new string[] { "AGENT_FORGOT_PASSWORD" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAgentCodeIn))))
+            ) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
             } else if (!(pRt.pSysSource == "SFAPPS" && _FinanceApps_SysFunction_Lst.Contains(pRt.pSysFunction))) {
@@ -1973,7 +1996,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            string[] _FinacneAPPS_SysFunction_Lst = { "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW", "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "OTP_LOGIN", "UPDATE_AGENT_AUTH", "IVR_APP" };
+            string[] _FinacneAPPS_SysFunction_Lst = { "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW", "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "OTP_LOGIN", "UPDATE_AGENT_AUTH", "IVR_APP", "EXPORT_REPORT" };
             string[] _PBXApiFunctionLst = { "APPS_FORGOT_PASSWORD" };
             if (string.IsNullOrEmpty(pRt.pLicenseKey)
                 || string.IsNullOrEmpty(pRt.pSysSource)
@@ -3849,6 +3872,41 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 }
                                                 #endregion
                                                 break;
+                                            case "EXPORT_REPORT":
+                                                #region EXPORT_REPORT
+                                                if (pRt != null) {
+                                                    if (_requestQueryData.pSFAppsReportData != null && _requestQueryData.pSFAppsReportData.Any() && _requestQueryData.pSFAppsReportData.Count > 0) {
+
+                                                        var _reqData = _requestQueryData.pSFAppsReportData.FirstOrDefault();
+
+                                                        switch (_reqData.ReportName) {
+                                                            case "getReportMarker":
+                                                                GetReportMarkerRt _rptInfo = new GetReportMarkerRt();
+                                                                _rptInfo.pAgentCodeIn = _reqData.pAgentCodeIn;
+                                                                _rptInfo.pDate = _reqData.pDate;
+                                                                _rptInfo.pReturnType = _reqData.pReturnType;
+                                                                _rptInfo.pMarkerType = _reqData.pMarkerType;
+                                                                _rptInfo.pShowOverdueOnly = _reqData.pShowOverdueOnly;
+                                                                _rptInfo.pIncludeDown = _reqData.pIncludeDown;
+                                                                _rptInfo.pCompNoStr = _reqData.pCompNoStr;
+                                                                _rptInfo.pLanguage = _reqData.pLanguage;
+
+                                                                var _retrunData = GetReportMarker(_rptInfo);
+
+                                                                _rp.Data = JsonConvert.SerializeObject(_retrunData);
+                                                                break;
+                                                         
+                                                            default:
+                                                                //Console.WriteLine("Default case");
+                                                                break;
+                                                        }
+
+                                                    }
+                                                   
+                                                }
+                                                #endregion
+                                                break;
+       
                                         }
 
                                         break;
@@ -6873,6 +6931,9 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pReturnType) || string.IsNullOrEmpty(pRt.pIncludeDown) || string.IsNullOrEmpty(pRt.pShowOverdueOnly)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else if  (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
+                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
+                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
             } else {
                 try {
                     string _lang = String.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage;
@@ -6938,6 +6999,9 @@ namespace RollsMary.WebAPI.Finance.Info {
             } else if (pRt.pDateTo >= DateTime.Now) {
                 _errCode = (int)FinanceErrorCode.ERR_INVALID_DATETIME;
                 _errMsg = FinanceErrorCode.ERR_INVALID_DATETIME.ToString();
+            } else if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
+                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
+                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
             } else {
                 try {
                     pRt.pCompNoStr = _webApiInfo.GetCompLst(pRt.pCompNoStr);
@@ -7000,6 +7064,9 @@ namespace RollsMary.WebAPI.Finance.Info {
             } else if (pRt.pDateTo >= DateTime.Now) {
                 _errCode = (int)FinanceErrorCode.ERR_INVALID_DATETIME;
                 _errMsg = FinanceErrorCode.ERR_INVALID_DATETIME.ToString();
+            } else if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
+                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
+                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
             } else {
                 try {
                     string _startDate = (pRt.pDateFrom == null) ? "" : ((DateTime)pRt.pDateFrom).ToString("yyyy-MM-dd hh:mm:ss");
@@ -7059,6 +7126,9 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pPeriod) || string.IsNullOrEmpty(pRt.pIncludeDown)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
+                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
+                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
             } else {
                 try {
                     string _lang = string.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage;
@@ -7139,6 +7209,9 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pPeriod)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
+                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
+                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
             } else {
                 try {
                     string _lang = string.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage;
@@ -7192,34 +7265,38 @@ namespace RollsMary.WebAPI.Finance.Info {
 
             _rp.RtnArr = new byte[0];
 
-            try {
-                string _startDate = (pRt.pFDate == null) ? (DateTime.MinValue).ToString("yyyy-MM-dd hh:mm:ss") : ((DateTime)pRt.pFDate).ToString("yyyy-MM-dd hh:mm:ss");
-                string _endDate = (pRt.pTDate == null) ? (DateTime.MaxValue).ToString("yyyy-MM-dd hh:mm:ss") : ((DateTime)pRt.pTDate).ToString("yyyy-MM-dd hh:mm:ss");
-                string _lang = string.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage;
+            if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
+                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
+                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
+            } else {
+                try {
+                    string _startDate = (pRt.pFDate == null) ? (DateTime.MinValue).ToString("yyyy-MM-dd hh:mm:ss") : ((DateTime)pRt.pFDate).ToString("yyyy-MM-dd hh:mm:ss");
+                    string _endDate = (pRt.pTDate == null) ? (DateTime.MaxValue).ToString("yyyy-MM-dd hh:mm:ss") : ((DateTime)pRt.pTDate).ToString("yyyy-MM-dd hh:mm:ss");
+                    string _lang = string.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage;
 
-                string _strExtend = string.Format("pReport={0}&pCompNo={1}&pCageCodeIn={2}&pExpCode={3}&pPrtGrp={4}" +
-                                            "&pFDate={5}&pTDate={6}&pLineGrp={7}&pAgentCode={8}&pYearMth={9}&pVoucherNo={10}" +
-                                            "&pRoomNo={11}&pExpSite={12}&&pKioskType={13}&pLangCode={14}"
-                                            , "rExpenseTranKioskReport", pRt.pCompNo, "", "", ""
-                                            , _startDate, _endDate
-                                            , "", pRt.pAgentCodeIn, "", "", "", "", "Y",
-                                            String.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage);
+                    string _strExtend = string.Format("pReport={0}&pCompNo={1}&pCageCodeIn={2}&pExpCode={3}&pPrtGrp={4}" +
+                                                "&pFDate={5}&pTDate={6}&pLineGrp={7}&pAgentCode={8}&pYearMth={9}&pVoucherNo={10}" +
+                                                "&pRoomNo={11}&pExpSite={12}&&pKioskType={13}&pLangCode={14}"
+                                                , "rExpenseTranKioskReport", pRt.pCompNo, "", "", ""
+                                                , _startDate, _endDate
+                                                , "", pRt.pAgentCodeIn, "", "", "", "", "Y",
+                                                String.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage);
 
-                if (_strExtend != "") {
-                    __valCollect = HttpUtility.ParseQueryString(_strExtend);
+                    if (_strExtend != "") {
+                        __valCollect = HttpUtility.ParseQueryString(_strExtend);
+                    }
+
+                    string _token = _webApiInfo.GenToken(_strExtend);
+
+                    _rp.RtnArr = _reportInfo.GetActiveReport(_token);
+
+                    //System.IO.File.WriteAllBytes(@"D:\temp\GetReportExpense.pdf", _rp.RtnArr); //For Testing
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
                 }
-
-                string _token = _webApiInfo.GenToken(_strExtend);
-
-                _rp.RtnArr = _reportInfo.GetActiveReport(_token);
-
-                //System.IO.File.WriteAllBytes(@"D:\temp\GetReportExpense.pdf", _rp.RtnArr); //For Testing
-
-            } catch (Exception _ex) {
-                _errCode = (int)FinanceErrorCode.SystemFailed;
-                _errMsg = _ex.Message;
             }
-
             Logging("GetReportExpense", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
@@ -7246,6 +7323,9 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pPeriod)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
+                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
+                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
             } else {
                 try {
                     Data.DataContext.ReportContext.GetSalaryPDF_ByAgentCodeInResult _salaryRtn = null;
@@ -7347,52 +7427,52 @@ namespace RollsMary.WebAPI.Finance.Info {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public GetReportRp GetReportMarkerForeign(GetReportMarkerSpecialRt pRt) {
-            GetReportRp _rp = new GetReportRp();
-            RollsMary.Data.Infos.ReportInfo _reportInfo = new RollsMary.Data.Infos.ReportInfo();
-            RollsMary.Data.Infos.WebApi.WebApiInfo _webApiInfo = new RollsMary.Data.Infos.WebApi.WebApiInfo();
+        //public GetReportRp GetReportMarkerForeign(GetReportMarkerSpecialRt pRt) {
+        //    GetReportRp _rp = new GetReportRp();
+        //    RollsMary.Data.Infos.ReportInfo _reportInfo = new RollsMary.Data.Infos.ReportInfo();
+        //    RollsMary.Data.Infos.WebApi.WebApiInfo _webApiInfo = new RollsMary.Data.Infos.WebApi.WebApiInfo();
 
-            DateTime _now = DateTime.UtcNow;
-            int? _errCode = 0;
-            string _errMsg = string.Empty;
-            _rp.RtnArr = new byte[0];
+        //    DateTime _now = DateTime.UtcNow;
+        //    int? _errCode = 0;
+        //    string _errMsg = string.Empty;
+        //    _rp.RtnArr = new byte[0];
 
-            try {
-                string _date = (pRt.pDate ?? new DateTime(1900, 1, 1)).ToString(ConstantString.STR_DATE);
-                pRt.pCompNo = _webApiInfo.GetCompLst(pRt.pCompNo);
+        //    try {
+        //        string _date = (pRt.pDate ?? new DateTime(1900, 1, 1)).ToString(ConstantString.STR_DATE);
+        //        pRt.pCompNo = _webApiInfo.GetCompLst(pRt.pCompNo);
 
-                string _startDate = (pRt.pFDate ?? new DateTime(1900, 1, 1)).ToString(ConstantString.STR_DATETIME);
-                string _endDate = (pRt.pTDate == null) ? (DateTime.MaxValue).ToString("yyyy-MM-dd hh:mm:ss") : ((DateTime)pRt.pTDate).ToString("yyyy-MM-dd hh:mm:ss");
+        //        string _startDate = (pRt.pFDate ?? new DateTime(1900, 1, 1)).ToString(ConstantString.STR_DATETIME);
+        //        string _endDate = (pRt.pTDate == null) ? (DateTime.MaxValue).ToString("yyyy-MM-dd hh:mm:ss") : ((DateTime)pRt.pTDate).ToString("yyyy-MM-dd hh:mm:ss");
 
-                string _strExtend =
-                string.Format(string.Concat("pReport={0}&pAgentCodeIn={1}&pSearchType={2}&pShowSubLevel={3}&pShowOverDueOnly={4}&pCompanies={5}&pRefNo={6}",
-                    "&pSettleDate={7}&pShift={8}&pShowLevel={9}&pShowLineGrp={10}&pIncludeOthLineGrp={11}&pOverDueDays={12}&pLineGrp={13}",
-                    "&pShowNonSettle={14}&pOperateRefNo={15}&pForeignTourNo={16}&pLangCode={17}&pFDate={18}&pTDate={19}"),
-                    "RFORSPECIALMARKERRPT", pRt.pAgentCodeIn, pRt.pReturnType, pRt.pIncludeDown, pRt.pShowOverdueOnly, pRt.pCompNo, pRt.pRefNo,
-                    _date, "3", 0, "", "Y", pRt.pOverdueDays, "",
-                    pRt.pShowNonSettle, "", pRt.pForeignTourNo, String.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage, _startDate, _endDate
-                );
+        //        string _strExtend =
+        //        string.Format(string.Concat("pReport={0}&pAgentCodeIn={1}&pSearchType={2}&pShowSubLevel={3}&pShowOverDueOnly={4}&pCompanies={5}&pRefNo={6}",
+        //            "&pSettleDate={7}&pShift={8}&pShowLevel={9}&pShowLineGrp={10}&pIncludeOthLineGrp={11}&pOverDueDays={12}&pLineGrp={13}",
+        //            "&pShowNonSettle={14}&pOperateRefNo={15}&pForeignTourNo={16}&pLangCode={17}&pFDate={18}&pTDate={19}"),
+        //            "RFORSPECIALMARKERRPT", pRt.pAgentCodeIn, pRt.pReturnType, pRt.pIncludeDown, pRt.pShowOverdueOnly, pRt.pCompNo, pRt.pRefNo,
+        //            _date, "3", 0, "", "Y", pRt.pOverdueDays, "",
+        //            pRt.pShowNonSettle, "", pRt.pForeignTourNo, String.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage, _startDate, _endDate
+        //        );
 
-                if (_strExtend != "") {
-                    __valCollect = HttpUtility.ParseQueryString(_strExtend);
-                }
+        //        if (_strExtend != "") {
+        //            __valCollect = HttpUtility.ParseQueryString(_strExtend);
+        //        }
 
-                string _token = _webApiInfo.GenToken(_strExtend);
+        //        string _token = _webApiInfo.GenToken(_strExtend);
 
-                _rp.RtnArr = _reportInfo.GetActiveReport(_token);
+        //        _rp.RtnArr = _reportInfo.GetActiveReport(_token);
 
-                //System.IO.File.WriteAllBytes(@"D:\temp\GetReportMarkerForeign.pdf", _rp.RtnArr); //For Testing
+        //        //System.IO.File.WriteAllBytes(@"D:\temp\GetReportMarkerForeign.pdf", _rp.RtnArr); //For Testing
 
-            } catch (Exception _ex) {
-                _errCode = (int)FinanceErrorCode.SystemFailed;
-                _errMsg = _ex.Message;
-            }
+        //    } catch (Exception _ex) {
+        //        _errCode = (int)FinanceErrorCode.SystemFailed;
+        //        _errMsg = _ex.Message;
+        //    }
 
 
-            Logging("GetReportMarkerForeign", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
-            InspectError(_errCode, _errMsg);
-            return _rp;
-        }
+        //    Logging("GetReportMarkerForeign", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+        //    InspectError(_errCode, _errMsg);
+        //    return _rp;
+        //}
         #endregion
 
         #region  6.9 報表-借貸現況表(營運)
@@ -7401,52 +7481,52 @@ namespace RollsMary.WebAPI.Finance.Info {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public GetReportRp GetReportMarkerOperate(GetReportMarkerSpecialRt pRt) {
-            GetReportRp _rp = new GetReportRp();
-            RollsMary.Data.Infos.ReportInfo _reportInfo = new RollsMary.Data.Infos.ReportInfo();
-            RollsMary.Data.Infos.WebApi.WebApiInfo _webApiInfo = new RollsMary.Data.Infos.WebApi.WebApiInfo();
+        //public GetReportRp GetReportMarkerOperate(GetReportMarkerSpecialRt pRt) {
+        //    GetReportRp _rp = new GetReportRp();
+        //    RollsMary.Data.Infos.ReportInfo _reportInfo = new RollsMary.Data.Infos.ReportInfo();
+        //    RollsMary.Data.Infos.WebApi.WebApiInfo _webApiInfo = new RollsMary.Data.Infos.WebApi.WebApiInfo();
 
-            DateTime _now = DateTime.UtcNow;
-            int? _errCode = 0;
-            string _errMsg = string.Empty;
-            _rp.RtnArr = new byte[0];
+        //    DateTime _now = DateTime.UtcNow;
+        //    int? _errCode = 0;
+        //    string _errMsg = string.Empty;
+        //    _rp.RtnArr = new byte[0];
 
-            try {
-                string _date = (pRt.pDate ?? new DateTime(1900, 1, 1)).ToString(ConstantString.STR_DATE);
-                pRt.pCompNo = _webApiInfo.GetCompLst(pRt.pCompNo);
+        //    try {
+        //        string _date = (pRt.pDate ?? new DateTime(1900, 1, 1)).ToString(ConstantString.STR_DATE);
+        //        pRt.pCompNo = _webApiInfo.GetCompLst(pRt.pCompNo);
 
-                string _startDate = (pRt.pFDate ?? new DateTime(1900, 1, 1)).ToString(ConstantString.STR_DATETIME);
-                string _endDate = (pRt.pTDate == null) ? (DateTime.MaxValue).ToString("yyyy-MM-dd hh:mm:ss") : ((DateTime)pRt.pTDate).ToString("yyyy-MM-dd hh:mm:ss");
+        //        string _startDate = (pRt.pFDate ?? new DateTime(1900, 1, 1)).ToString(ConstantString.STR_DATETIME);
+        //        string _endDate = (pRt.pTDate == null) ? (DateTime.MaxValue).ToString("yyyy-MM-dd hh:mm:ss") : ((DateTime)pRt.pTDate).ToString("yyyy-MM-dd hh:mm:ss");
 
 
-                string _strExtend =
-                string.Format(string.Concat("pReport={0}&pAgentCodeIn={1}&pSearchType={2}&pShowSubLevel={3}&pShowOverDueOnly={4}&pCompanies={5}&pRefNo={6}",
-                    "&pSettleDate={7}&pShift={8}&pShowLevel={9}&pShowLineGrp={10}&pIncludeOthLineGrp={11}&pOverDueDays={12}&pLineGrp={13}",
-                    "&pShowNonSettle={14}&pOperateRefNo={15}&pForeignTourNo={16}&pLangCode={17}&pFDate={18}&pTDate={19}"),
-                    "RSPECIALMARKERRPT", pRt.pAgentCodeIn, pRt.pReturnType, pRt.pIncludeDown, pRt.pShowOverdueOnly, pRt.pCompNo, pRt.pRefNo,
-                    _date, "3", 0, "", "Y", pRt.pOverdueDays, "",
-                    pRt.pShowNonSettle, pRt.pOperateRefNo, "", String.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage, _startDate, _endDate
-                );
+        //        string _strExtend =
+        //        string.Format(string.Concat("pReport={0}&pAgentCodeIn={1}&pSearchType={2}&pShowSubLevel={3}&pShowOverDueOnly={4}&pCompanies={5}&pRefNo={6}",
+        //            "&pSettleDate={7}&pShift={8}&pShowLevel={9}&pShowLineGrp={10}&pIncludeOthLineGrp={11}&pOverDueDays={12}&pLineGrp={13}",
+        //            "&pShowNonSettle={14}&pOperateRefNo={15}&pForeignTourNo={16}&pLangCode={17}&pFDate={18}&pTDate={19}"),
+        //            "RSPECIALMARKERRPT", pRt.pAgentCodeIn, pRt.pReturnType, pRt.pIncludeDown, pRt.pShowOverdueOnly, pRt.pCompNo, pRt.pRefNo,
+        //            _date, "3", 0, "", "Y", pRt.pOverdueDays, "",
+        //            pRt.pShowNonSettle, pRt.pOperateRefNo, "", String.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage, _startDate, _endDate
+        //        );
 
-                if (_strExtend != "") {
-                    __valCollect = HttpUtility.ParseQueryString(_strExtend);
-                }
+        //        if (_strExtend != "") {
+        //            __valCollect = HttpUtility.ParseQueryString(_strExtend);
+        //        }
 
-                string _token = _webApiInfo.GenToken(_strExtend);
+        //        string _token = _webApiInfo.GenToken(_strExtend);
 
-                _rp.RtnArr = _reportInfo.GetActiveReport(_token);
+        //        _rp.RtnArr = _reportInfo.GetActiveReport(_token);
 
-                //System.IO.File.WriteAllBytes(@"D:\temp\GetReportMarkerOperate.pdf", _rp.RtnArr); //For Testing
+        //        //System.IO.File.WriteAllBytes(@"D:\temp\GetReportMarkerOperate.pdf", _rp.RtnArr); //For Testing
 
-            } catch (Exception _ex) {
-                _errCode = (int)FinanceErrorCode.SystemFailed;
-                _errMsg = _ex.Message;
-            }
+        //    } catch (Exception _ex) {
+        //        _errCode = (int)FinanceErrorCode.SystemFailed;
+        //        _errMsg = _ex.Message;
+        //    }
 
-            Logging("GetReportMarkerOperate", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
-            InspectError(_errCode, _errMsg);
-            return _rp;
-        }
+        //    Logging("GetReportMarkerOperate", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+        //    InspectError(_errCode, _errMsg);
+        //    return _rp;
+        //}
         #endregion
 
         #region 7.1 戶口存款

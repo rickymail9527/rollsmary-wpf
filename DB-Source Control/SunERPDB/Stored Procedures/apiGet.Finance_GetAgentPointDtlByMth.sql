@@ -45,7 +45,7 @@ BEGIN
 	--return
 
 	--hardCode
-	SET @pYearMth = '202008'
+	--SET @pYearMth = '202008'
 	
 	  ;with cteSettleLst as (
 	     SELECT e.wSettleCompNo as wCompNo, 
