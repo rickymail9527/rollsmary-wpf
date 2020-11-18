@@ -136,7 +136,7 @@ BEGIN
 		WHERE mclg.wLineGrp <> ''
 		AND mclg.wExpireYearMth = ''
 	), cteAgent AS (
-		SELECT ma.wAgentCodeIn, ma.wAgentCode, ma.wAccountType FROM RollsMary.dbo.mAgent ma
+		SELECT ma.wAgentCodeIn, ma.wAgentCode, ma.wAccountType, ma.wStatus FROM RollsMary.dbo.mAgent ma
 		LEFT JOIN cteLineGrp c
 			ON c.wLineGrp = ma.wLineGrp
 		LEFT JOIN cteLineGrp cc
@@ -148,6 +148,7 @@ BEGIN
 	)
 	SELECT ma.wAgentCodeIn AgentCodeIn, 
 		ma.wAgentCode AgentCode, 
+		IIF(ma.wStatus = 'A', 'Active', 'Inactive') [Status],
 		--freezeGift.Title GiftStatus, 
 		--freezeSev.Title ServiceStatus, 
 		ma.wAccountType CurrentAccountType, 

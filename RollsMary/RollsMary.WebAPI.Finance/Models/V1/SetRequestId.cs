@@ -496,10 +496,10 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "currCode")]
         public string pCurrCode { get; set; }
 
-        [JsonProperty(PropertyName = "fromDate")]
+        //[JsonProperty(PropertyName = "fromDate")]
         public DateTime? pFDate { get; set; }
 
-        [JsonProperty(PropertyName = "toDate")]
+        //[JsonProperty(PropertyName = "toDate")]
         public DateTime? pTDate { get; set; }
 
         public SFAppsReportData() {
@@ -509,8 +509,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
             this.pDateFrom = DateTime.MinValue;
             this.pDateTo = DateTime.MinValue;
             this.pFDate = DateTime.MinValue;
-            this.pTDate = DateTime.MaxValue;
-
+            this.pTDate = DateTime.MinValue;
         }
     }
 }
