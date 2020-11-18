@@ -463,89 +463,6 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptMembership" Method="GetRptMembership">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pMembershipCard" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pInlucdeAgentType_Company" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pInlucdeAgentType_Oversea" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pInlucdeAgentType_Sleep_A" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pInlucdeAgentType_Sleep_G" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pInlucdeAgentType_Notype" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pInlucdeAgentType_Expense" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pHighDeposit" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pCreateDateFm" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pCreateDateTo" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(20)" />
-    <ElementType Name="GetRptMembershipResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AgentTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="MemberDate" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="IsShare" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="AccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="LevelDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="UpLvlAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="IsAccounTypeHigherThanUpLvl" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="IsDontContact" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="DoNotDistrubList" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="DoNotDistrubReason" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="LangCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="NationalityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="ProviceCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="CityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="BirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="PassptExpiry" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="IsActivated" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="HasAgentCard" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="AuthCnt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="SubAgentCardCnt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="CrtCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="CreateUserID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="MainCageCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="ExpAutoTransfer" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="HasCardExpWithin180Days" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="HasCCRMExpWithin180Days" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="ExpCredit" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="HasMthInterest" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="HighDepositAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="IsHighDeposit_5000" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsHighDeposit_3000" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsHighDeposit_1000" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsNearlyDown" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="ReceiveSMSDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="RollingAmtWithDownlineHKD_10K_ThisMonth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollingAmtWithDownlineHKD_10K_Pre1Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollingAmtWithDownlineHKD_10K_Pre2Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollingDay_ThisMonth" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="RollingDay_Pre1Month" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="RollingDay_Pre2Month" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="IOUOverDayWithDownline" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="RollingAmtOnGameMaxHKD_10K_ThisMonth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollingAmtOnGameMaxHKD_10K_Pre1Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollingAmtOnGameMaxHKD_10K_Pre2Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollingAmtOnGameMaxHKD_10K_Pre3Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollingAmtHKD_10K_ThisMonth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollingAmtHKD_10K_Pre1Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollingAmtHKD_10K_Pre2Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RollingAmtHKD_10K_Pre3Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="IsSpecialAccountTypeCond1_ThisMonth" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="IsSpecialAccountTypeCond1_Pre1Month" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="SpecialAccountTypeCond1LastDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="SpecialAccountTypeCond1Count" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="WinLossHKD_10K_ThisMonth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="WinLossHKD_10K_Pre1Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="WinLossHKD_10K_Pre2Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="SpecialAccountTypeCond2LastDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="SpecialAccountTypeCond2Count" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="WinLossHKD_10K_PreYear" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="RelateAgentStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="OtherAgentStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="AgentTypeStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptCustWinLoss" Method="GetRptCustWinLoss">
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(15)" />
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
@@ -702,6 +619,95 @@
       <Column Name="CustType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="CustTypeDisplay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMembership" Method="GetRptMembership">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pMembershipCard" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Company" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Oversea" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Sleep_A" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Sleep_G" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Notype" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pInlucdeAgentType_Expense" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pHighDeposit" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pCreateDateFm" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pCreateDateTo" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="GetRptMembershipResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AccountTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="MemberDate" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="IsShare" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="AccountSubTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LevelDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="UpLvlAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="IsAccounTypeHigherThanUpLvl" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="IsDontContact" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="DoNotDistrubList" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="DoNotDistrubReason" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="LangCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="NationalityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ProviceCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="PassptExpiry" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="IsActivated" Type="System.String" DbType="NVarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="HasAgentCard" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="AuthCnt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SubAgentCardCnt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CrtCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="CreateUserID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="MainCageCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="ExpAutoTransfer" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="HasCardExpWithin180Days" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="HasCCRMExpWithin180Days" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="ExpCredit" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="HasMthInterest" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="HighDepositAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="IsHighDeposit_5000" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsHighDeposit_3000" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsHighDeposit_1000" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsNearlyDown" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="ReceiveSMSDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="RollingAmtWithDownlineHKD_10K_ThisMonth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingAmtWithDownlineHKD_10K_Pre1Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingAmtWithDownlineHKD_10K_Pre2Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingDay_ThisMonth" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RollingDay_Pre1Month" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RollingDay_Pre2Month" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IOUOverDayWithDownline" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RollingAmtOnGameMaxHKD_10K_ThisMonth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingAmtOnGameMaxHKD_10K_Pre1Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingAmtOnGameMaxHKD_10K_Pre2Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingAmtOnGameMaxHKD_10K_Pre3Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingAmtHKD_10K_ThisMonth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingAmtHKD_10K_Pre1Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingAmtHKD_10K_Pre2Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RollingAmtHKD_10K_Pre3Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="IsSpecialAccountTypeCond1_ThisMonth" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="IsSpecialAccountTypeCond1_Pre1Month" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="SpecialAccountTypeCond1LastDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="SpecialAccountTypeCond1Count" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="WinLossHKD_10K_ThisMonth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="WinLossHKD_10K_Pre1Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="WinLossHKD_10K_Pre2Month" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="SpecialAccountTypeCond2LastDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="SpecialAccountTypeCond2Count" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="WinLossHKD_10K_PreYear" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="RelateAgentStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="OtherAgentStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AgentTypeStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AgentStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="AgentSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="AgentGiftStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgentFollowMD" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AgentFollowVIP" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AgentFollowMEM" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
