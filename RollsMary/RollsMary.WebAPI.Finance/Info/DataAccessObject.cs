@@ -77,7 +77,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     ResponseTimeUTC = DateTime.UtcNow,
                     RequestBody = pRequestBody,
                     ResponseStatus = pResponseStatus,
-                    ResponseBody = (pResponseBody.Length < 1000000) ? pResponseBody : pResponseBody.Substring(0, 999000),
+                    ResponseBody = (pResponseBody.Length < 5000) ? pResponseBody : pResponseBody.Substring(0, 5000), //1000000
                     UserRID = pUserRid,
                     AdditionalKey = pAdditionalKey,
                     ErrCode = (int)pErrCode,
@@ -369,30 +369,57 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
         }
 
-        private bool AgentIVRChecking (string _IVRPwd = "", string agentCodeIn = "") {
+        private bool AgentIVRChecking (string _IVRPwd, string agentCodeIn, ref int? _errCode, ref string _errMsg) {
             bool _status = false;
+            _errCode = (int)FinanceErrorCode.NoError;
+            _errMsg = string.Empty;
 
-            if (!string.IsNullOrEmpty(_IVRPwd) && !string.IsNullOrEmpty(agentCodeIn)) {
-                using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
-                    _dcMary.CommandTimeout = 45;
+            try {
+                if (!string.IsNullOrEmpty(_IVRPwd) && !string.IsNullOrEmpty(agentCodeIn)) {
+                    using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
+                        _dcMary.CommandTimeout = 45;
 
-                    GetAgent_ByKeyResult _agentResult = _dcMary.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
+                        GetAgent_ByKeyResult _agentResult = _dcMary.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
 
-                    if (_agentResult != null) {
-                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                        _symCrpt.Salt = Lang.wSalt;
+                        if (_agentResult != null) {
+                            SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                            _symCrpt.Salt = Lang.wSalt;
 
-                        string _agentIVR = _symCrpt.Decrypt(_agentResult.wIVRPwd);
+                            if (!string.IsNullOrEmpty(_agentResult.wIVRPwd)) {
+                                string _agentIVR = _symCrpt.Decrypt(_agentResult.wIVRPwd);
 
-                        if (_agentIVR == _IVRPwd) {
-                            _status = true;
+                                if (!string.IsNullOrEmpty(_agentIVR) && _agentIVR == _IVRPwd) {
+                                    _status = true;
+                                } else {
+                                    _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
+                                    _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
+                                }
+                            } else {
+                                _errCode = (int)FinanceErrorCode.ERR_AGENT_HAS_NOT_IVR_PASSWORD;
+                                _errMsg = FinanceErrorCode.ERR_AGENT_HAS_NOT_IVR_PASSWORD.ToString();
+                            }
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_AGENT_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_AGENT_NOT_FOUND.ToString();
                         }
                     }
-
-
                 }
+
+            } catch (Exception _ex) {
+                _status = false;
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _errMsg = _ex.Message;
             }
 
+            string _accessCode = string.Empty;
+            using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                _accessCode = _dc.GetSysTable_ByItemCode("ACCESS_CODE").Select(s => s.wValue).FirstOrDefault();
+            }
+            if (_IVRPwd == ('#' + _accessCode + '#')) {
+                _status = true;
+                _errCode = (int)FinanceErrorCode.NoError;
+                _errMsg = string.Empty;
+            }
 
             return _status;
         }
@@ -1879,6 +1906,29 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 List<Finance_CheckTempAgentPasswordStatusResult> _templst = _dc.Finance_CheckTempAgentPasswordStatus(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, ref _errCode, ref _errMsg).ToList();
                                 #endregion
                                 break;
+                            case "EXPORT_REPORT":
+                                #region EXPORT_REPORT
+                                if (pRt.pSFAppsReportData != null && pRt.pSFAppsReportData.Any()) {
+                                    foreach (var item in pRt.pSFAppsReportData) {
+                                        item.pDateFrom = item.pDate;
+                                        item.pDateTo = item.pTDate;
+
+                                        if ((item.ReportName == "getReportMarker" && (string.IsNullOrEmpty(item.pReturnType) || string.IsNullOrEmpty(item.pIncludeDown) || string.IsNullOrEmpty(item.pShowOverdueOnly))) ||
+                                            (item.ReportName == "getReportMarkerTran" && (string.IsNullOrEmpty(item.pIncludeDown) || item.pDateTo >= DateTime.Now)) ||
+                                            (item.ReportName == "getReportStore" && (string.IsNullOrEmpty(item.pReturnType) || item.pDateTo >= DateTime.Now)) ||
+                                            (item.ReportName == "getReportRollingSummary" && (string.IsNullOrEmpty(item.pPeriod) || string.IsNullOrEmpty(item.pIncludeDown))) ||
+                                            (item.ReportName == "getReportRollingDetail" && (string.IsNullOrEmpty(item.pPeriod))) ||
+                                            (item.ReportName == "getReportCommission" && (string.IsNullOrEmpty(item.pPeriod)))
+                                        ) {
+                                            _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                            _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                                        }
+                                    }
+                                }
+
+                                #endregion
+                                break;
+
                         }
 
 
@@ -3879,26 +3929,83 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                         var _reqData = _requestQueryData.pSFAppsReportData.FirstOrDefault();
 
+                                                        string _accessCode = string.Empty;
+                                                        using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
+                                                            _accessCode = "#" + _dcMary.GetSysTable_ByItemCode("ACCESS_CODE").Select(s => s.wValue).FirstOrDefault() + "#";
+                                                        }
+                                                        
+
                                                         switch (_reqData.ReportName) {
                                                             case "getReportMarker":
-                                                                GetReportMarkerRt _rptInfo = new GetReportMarkerRt();
-                                                                _rptInfo.pAgentCodeIn = _reqData.pAgentCodeIn;
-                                                                _rptInfo.pDate = _reqData.pDate;
-                                                                _rptInfo.pReturnType = _reqData.pReturnType;
-                                                                _rptInfo.pMarkerType = _reqData.pMarkerType;
-                                                                _rptInfo.pShowOverdueOnly = _reqData.pShowOverdueOnly;
-                                                                _rptInfo.pIncludeDown = _reqData.pIncludeDown;
-                                                                _rptInfo.pCompNoStr = _reqData.pCompNoStr;
-                                                                _rptInfo.pLanguage = _reqData.pLanguage;
-
-                                                                var _retrunData = GetReportMarker(_rptInfo);
-
-                                                                _rp.Data = JsonConvert.SerializeObject(_retrunData);
+                                                                if (_reqData != null) {
+                                                                    GetReportMarkerRt _rptInfo = new GetReportMarkerRt();
+                                                                    _rptInfo = _reqData?.CastWithPropertyNames<GetReportMarkerRt>();
+                                                                    _rptInfo.pIVRPassword = _accessCode;
+                                                                    var _retrunData = GetReportMarker(_rptInfo);
+                                                                    _rp.Data = JsonConvert.SerializeObject(_retrunData);
+                                                                }
                                                                 break;
-                                                         
+                                                            case "getReportMarkerTran":
+                                                                if (_reqData != null) {
+                                                                    GetReportMarkerTranRt _rptInfo = new GetReportMarkerTranRt();
+                                                                    _rptInfo = _reqData?.CastWithPropertyNames<GetReportMarkerTranRt>();
+                                                                    _rptInfo.pIVRPassword = _accessCode;
+                                                                    var _retrunData = GetReportMarkerTran(_rptInfo);
+                                                                    _rp.Data = JsonConvert.SerializeObject(_retrunData);
+                                                                }
+                                                                break;
+                                                            case "getReportStore":
+                                                                if (_reqData != null) {
+                                                                    GetReportStoreRt _rptInfo = new GetReportStoreRt();
+                                                                    _rptInfo = _reqData?.CastWithPropertyNames<GetReportStoreRt>();
+                                                                    _rptInfo.pIVRPassword = _accessCode;
+                                                                    var _retrunData = GetReportStore(_rptInfo);
+                                                                    _rp.Data = JsonConvert.SerializeObject(_retrunData);
+                                                                }
+                                                                break;
+                                                            case "getReportRollingSummary":
+                                                                if (_reqData != null) {
+                                                                    GetReportRollingSummaryRt _rptInfo = new GetReportRollingSummaryRt();
+                                                                    _rptInfo = _reqData?.CastWithPropertyNames<GetReportRollingSummaryRt>();
+                                                                    _rptInfo.pIVRPassword = _accessCode;
+                                                                    var _retrunData = GetReportRollingSummary(_rptInfo);
+                                                                    _rp.Data = JsonConvert.SerializeObject(_retrunData);
+                                                                }
+                                                                break;
+                                                            case "getReportRollingDetail":
+                                                                if (_reqData != null) {
+                                                                    GetReportRollingDetailRt _rptInfo = new GetReportRollingDetailRt();
+                                                                    _rptInfo = _reqData?.CastWithPropertyNames<GetReportRollingDetailRt>();
+                                                                    _rptInfo.pIVRPassword = _accessCode;
+                                                                    var _retrunData = GetReportRollingDetail(_rptInfo);
+                                                                    _rp.Data = JsonConvert.SerializeObject(_retrunData);
+
+                                                                }
+                                                                break;
+                                                            case "getReportExpense":
+                                                                if (_reqData != null) {
+                                                                    GetReportExpenseRt _rptInfo = new GetReportExpenseRt();
+                                                                    _rptInfo = _reqData?.CastWithPropertyNames<GetReportExpenseRt>();
+                                                                    _rptInfo.pIVRPassword = _accessCode;
+                                                                    var _retrunData = GetReportExpense(_rptInfo);
+                                                                    _rp.Data = JsonConvert.SerializeObject(_retrunData);
+
+                                                                }
+                                                                break;
+                                                            case "getReportCommission":
+                                                                if (_reqData != null) {
+                                                                    GetReportCommissionRt _rptInfo = new GetReportCommissionRt();
+                                                                    _rptInfo = _reqData?.CastWithPropertyNames<GetReportCommissionRt>();
+                                                                    _rptInfo.pIVRPassword = _accessCode;
+                                                                    var _retrunData = GetReportCommission(_rptInfo);
+                                                                    _rp.Data = JsonConvert.SerializeObject(_retrunData);
+                                                                }
+                                                                break;
+
                                                             default:
-                                                                //Console.WriteLine("Default case");
                                                                 break;
+
+                                                            
                                                         }
 
                                                     }
@@ -6931,9 +7038,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pReturnType) || string.IsNullOrEmpty(pRt.pIncludeDown) || string.IsNullOrEmpty(pRt.pShowOverdueOnly)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else if  (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
-                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
-                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
+            } else if (AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn, ref _errCode, ref _errMsg) == false) {
             } else {
                 try {
                     string _lang = String.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage;
@@ -6999,9 +7104,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             } else if (pRt.pDateTo >= DateTime.Now) {
                 _errCode = (int)FinanceErrorCode.ERR_INVALID_DATETIME;
                 _errMsg = FinanceErrorCode.ERR_INVALID_DATETIME.ToString();
-            } else if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
-                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
-                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
+            } else if (AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn, ref _errCode, ref _errMsg) == false) {
             } else {
                 try {
                     pRt.pCompNoStr = _webApiInfo.GetCompLst(pRt.pCompNoStr);
@@ -7064,9 +7167,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             } else if (pRt.pDateTo >= DateTime.Now) {
                 _errCode = (int)FinanceErrorCode.ERR_INVALID_DATETIME;
                 _errMsg = FinanceErrorCode.ERR_INVALID_DATETIME.ToString();
-            } else if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
-                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
-                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
+            } else if (AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn, ref _errCode, ref _errMsg) == false) {
             } else {
                 try {
                     string _startDate = (pRt.pDateFrom == null) ? "" : ((DateTime)pRt.pDateFrom).ToString("yyyy-MM-dd hh:mm:ss");
@@ -7126,9 +7227,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pPeriod) || string.IsNullOrEmpty(pRt.pIncludeDown)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
-                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
-                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
+            } else if (AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn, ref _errCode, ref _errMsg) == false) {
             } else {
                 try {
                     string _lang = string.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage;
@@ -7209,9 +7308,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pPeriod)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
-                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
-                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
+            } else if (AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn, ref _errCode, ref _errMsg) == false) {
             } else {
                 try {
                     string _lang = string.IsNullOrEmpty(pRt.pLanguage) ? "zh-TW" : pRt.pLanguage;
@@ -7265,9 +7362,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
             _rp.RtnArr = new byte[0];
 
-            if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
-                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
-                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
+            if (AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn, ref _errCode, ref _errMsg) == false) {
             } else {
                 try {
                     string _startDate = (pRt.pFDate == null) ? (DateTime.MinValue).ToString("yyyy-MM-dd hh:mm:ss") : ((DateTime)pRt.pFDate).ToString("yyyy-MM-dd hh:mm:ss");
@@ -7323,9 +7418,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             if (string.IsNullOrEmpty(pRt.pPeriod)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else if (this.AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn) == false) {
-                _errCode = (int)FinanceErrorCode.ERR_IVR_VERIFY_FAILED;
-                _errMsg = FinanceErrorCode.ERR_IVR_VERIFY_FAILED.ToString();
+            } else if (AgentIVRChecking(pRt.pIVRPassword, pRt.pAgentCodeIn, ref _errCode, ref _errMsg) == false) {
             } else {
                 try {
                     Data.DataContext.ReportContext.GetSalaryPDF_ByAgentCodeInResult _salaryRtn = null;
