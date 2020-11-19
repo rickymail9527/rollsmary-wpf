@@ -143,6 +143,7 @@
     <Compile Include="Models\V1\CancelLivePitRequest.cs" />
     <Compile Include="Models\V1\CheckTelBindingStatus.cs" />
     <Compile Include="Models\V1\GetAppIVR.cs" />
+    <Compile Include="Models\V1\GetImageByKey.cs" />
     <Compile Include="Models\V1\RocketChat.cs" />
     <Compile Include="Models\V1\GetReferrerBal.cs" />
     <Compile Include="Models\V1\GetReferrerChipTranDetail.cs" />

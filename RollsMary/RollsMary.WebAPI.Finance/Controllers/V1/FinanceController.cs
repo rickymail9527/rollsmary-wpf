@@ -1157,6 +1157,17 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         }
         #endregion
 
+        #region 14.3 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
+        //14.2 Get Table Summary 實時包房-獲取貴賓廳列表
+        [ActionName("GetImageByKey")]
+        [HttpPost]
+        public IHttpActionResult GetImageByKey([FromBody] GetImageByKeyRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.GetImageByKey(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
         #region 15.1 [BO] 獲取戶口的電話列表
         //15.1 Get Agent Tel List [BO] 獲取戶口的電話列表
         [ActionName("getAgentTelList")]
@@ -1443,8 +1454,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         //20.1 Get Rocket Chat Agent List 客服-獲取客服專員列表
         [ActionName("getRocketChatAgentList")]
         [HttpPost]
-        public IHttpActionResult GetRocketChatAgentList([FromBody] GetRocketChatAgentListRt pRt)
-        {
+        public IHttpActionResult GetRocketChatAgentList([FromBody] GetRocketChatAgentListRt pRt) {
             DataAccessObject _dao = new DataAccessObject();
             var _rp = _dao.GetRocketChatAgentList(pRt);
             return Ok(_rp);
