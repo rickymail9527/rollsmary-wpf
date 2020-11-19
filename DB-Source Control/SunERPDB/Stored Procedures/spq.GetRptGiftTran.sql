@@ -1,6 +1,6 @@
-SET ANSI_NULLS ON
-GO
 SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetRptGiftTran]
 (
@@ -198,7 +198,7 @@ BEGIN
     AND (@pGiftTicketRID IS NULL OR gtran.GiftTicketRID = @pGiftTicketRID)
     AND (@pGiftTranNo IS NULL OR gtran.GiftTranNo = @pGiftTranNo)
     AND (@pFollowedBy IS NULL OR gtran.FollowedBy = @pFollowedBy)
-    ORDER BY gtran.CrtTimestamp DESC
+    
     -- OFFSET ((@pPageNum - 1) * @pPageSize) ROWS FETCH NEXT @pPageSize ROWS ONLY
 
     CREATE TABLE #sTmp_Rpt_AgentAccountType(
@@ -223,6 +223,7 @@ BEGIN
     LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  aType.wMthEndAccountType AND acctType.RecStatus = 'A'
     
     SELECT * FROM #tmp_Dataset
+    ORDER BY CrtTimestamp DESC
 
     DROP TABLE IF EXISTS #sTmp_Rpt_AgentAccountType
     DROP TABLE IF EXISTS #tmp_Dataset
