@@ -33,31 +33,35 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         public string AuthToken { get; set; }
     }
 
-    public class GetRocketChatAgentListRt
+    public class GetRocketChatUserListRt
     {
         [JsonProperty(PropertyName = "token")]
         public string pToken { get; set; }
     }
 
-    public class GetChatAgentListRt
+    public class GetChatUserListRt
     {
-        private List<string> _followLst = new List<string>();
-        [JsonProperty(PropertyName = "agentFollows")]
-        public List<string> AgentFollows { get { return _followLst; } set { _followLst = value; } }
+        private List<string> _mdFollowLst = new List<string>();
+        [JsonProperty(PropertyName = "agentMDFollows")]
+        public List<string> AgentMDFollows { get { return _mdFollowLst; } set { _mdFollowLst = value; } }
+
+        private List<string> _vipFollowLst = new List<string>();
+        [JsonProperty(PropertyName = "agentVIPFollows")]
+        public List<string> AgentVIPFollows { get { return _vipFollowLst; } set { _vipFollowLst = value; } }
 
         private List<string> _authLst = new List<string>();
         [JsonProperty(PropertyName = "agentAuths")]
         public List<string> AgentAuths { get { return _authLst; } set { _authLst = value; } }
     }
 
-    public class GetRocketChatAgentListRp : BaseReponseModel
+    public class GetRocketChatUserListRp : BaseReponseModel
     {
-        private List<RocketChatAgentInfo> _userLst = new List<RocketChatAgentInfo>();
+        private List<RocketChatUserInfo> _userLst = new List<RocketChatUserInfo>();
         [JsonProperty(PropertyName = "users")]
-        public List<RocketChatAgentInfo> Users { get { return _userLst; } set { _userLst = value; } }
+        public List<RocketChatUserInfo> Users { get { return _userLst; } set { _userLst = value; } }
     }
 
-    public class RocketChatAgentInfo
+    public class RocketChatUserInfo
     {
         [JsonProperty(PropertyName = "_id")]
         public string AgentId { get; set; }

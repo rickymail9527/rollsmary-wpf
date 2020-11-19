@@ -10597,11 +10597,11 @@ namespace RollsMary.WebAPI.Finance.Info {
         #endregion
 
 
-        #region 20.1 客服-獲取客服專員列表
-        //20.1 Get Rocket Chat Agent List 客服-獲取客服專員列表
-        public GetRocketChatAgentListRp GetRocketChatAgentList(GetRocketChatAgentListRt pRt)
+        #region 20.1 客服-獲取用戶助理列表
+        //20.1 Get Rocket Chat User List 客服-獲取用戶助理列表
+        public GetRocketChatUserListRp GetRocketChatUserList(GetRocketChatUserListRt pRt)
         {
-            GetRocketChatAgentListRp _rp = new GetRocketChatAgentListRp();
+            GetRocketChatUserListRp _rp = new GetRocketChatUserListRp();
             DateTime _now = DateTime.UtcNow;
             string _tokenUID = "";
             int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
@@ -10662,26 +10662,27 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         if (_errCode == (int)FinanceErrorCode.NoError)
                         {
-                            //Call SF API Get RocketChat Agent List
+                            //Call SF API Get RocketChat User List
                             string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
 
-                            var _rt = new GetChatAgentListRt();
-                            var __rp = new GetRocketChatAgentListRp();
+                            var _rt = new GetChatUserListRt();
+                            var __rp = new GetRocketChatUserListRp();
                             List<Finance_GetAgentDefaultChatUserListResult> _Lst = _dc.Finance_GetAgentDefaultChatUserList(_agentCodeIn).ToList();
                             if (_Lst.Any())
                             {
                                 _Lst.ForEach(s =>
                                     {
-                                        if (s.wType == string.Empty) {
-                                            _rt.AgentFollows.Add(s.wUserCodeIn);
-                                        } else
-                                        {
+                                        if (s.wType == "MD") {
+                                            _rt.AgentMDFollows.Add(s.wUserCodeIn);
+                                        } else if (s.wType == "VIP") {
+                                            _rt.AgentVIPFollows.Add(s.wUserCodeIn);
+                                        } else {
                                             _rt.AgentAuths.Add(s.wUserCodeIn);
                                         }
                                     }
                                 );
                             }
-                            __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatAgentListRp>(_SFBOEndPoint, "/api/mary/agent/chat/agentList", _rt, 5000, 0);
+                            __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, 0);
                             if (__rp != null && !string.IsNullOrEmpty(__rp.message))
                             {
                                 _errCode = __rp.code;
