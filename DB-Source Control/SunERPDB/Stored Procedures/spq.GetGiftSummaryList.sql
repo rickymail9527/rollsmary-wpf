@@ -47,11 +47,19 @@ BEGIN
     SET @pTotalCnt = (
         SELECT COUNT(*)
         FROM dbo.GiftSummary gs
+        OUTER APPLY(
+            SELECT TOP 1 *
+            FROM dbo.GiftFreezeLog
+            WHERE AgentCodeIn = gs.AgentCodeIn
+            AND Category = 'GIFT'
+            ORDER BY CrtTimeStamp DESC
+        ) freezeDetal
         WHERE gs.RecStatus = 'A'
         AND (@pAgentCodeIn = '' OR @pAgentCodeIn IS NULL OR gs.AgentCodeIn = @pAgentCodeIn)
         AND (@pGiftTicketRID IS NULL OR @pGiftTicketRID = 0 OR gs.GiftTicketRID = @pGiftTicketRID)
         AND (gs.RemainingQty > 0 OR gs.IsUnlimited = 1)
         AND gs.SummaryStatus = 'ACTIVE'
+        AND (freezeDetal.CurrentFreezeType IS NULL OR (freezeDetal.CurrentFreezeType <> 'HOLD' AND freezeDetal.CurrentFreezeType <> 'FREEZE'))
     )
 
     ;WITH cteLineGrp AS (
@@ -152,7 +160,8 @@ BEGIN
     AND (gs.RemainingQty > 0 OR gs.IsUnlimited = 1)
     AND gs.SummaryStatus = 'ACTIVE'
     AND (freezeDetal.CurrentFreezeType IS NULL OR (freezeDetal.CurrentFreezeType <> 'HOLD' AND freezeDetal.CurrentFreezeType <> 'FREEZE'))
-    ORDER BY CASE WHEN @pSortRemainingQtyASC = 1 THEN IIF(gs.IsUnlimited = 1, 0, gs.RemainingQty) END,
+    ORDER BY CASE WHEN @pSortRemainingQtyASC IS NULL THEN gs.UpdDT END DESC, 
+            CASE WHEN @pSortRemainingQtyASC = 1 THEN IIF(gs.IsUnlimited = 1, 0, gs.RemainingQty) END,
             CASE WHEN @pSortRemainingQtyASC = 0 THEN IIF(gs.IsUnlimited = 1, 0, gs.RemainingQty) END DESC
     OFFSET ((@pPageNum - 1) * @pPageSize) ROWS FETCH NEXT @pPageSize ROWS ONLY
     OPTION (RECOMPILE)
