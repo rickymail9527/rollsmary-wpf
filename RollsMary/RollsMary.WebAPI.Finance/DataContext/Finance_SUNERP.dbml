@@ -1213,22 +1213,6 @@
       <Column Name="DeviceType" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetTableTranList" Method="Finance_GetTableTranList">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pSizeType" Type="System.String" DbType="NVarChar(1)" />
-    <ElementType Name="Finance_GetTableTranListResult">
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wTableCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wRoomCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wTableCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wMinAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wUsagedStatus" Type="System.String" DbType="VarChar(9) NOT NULL" CanBeNull="false" />
-      <Column Name="FileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="FileType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.Finance_GetGiftTranList" Method="Finance_GetGiftTranList">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(16)" />
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(5)" />
@@ -1263,27 +1247,6 @@
       <Column Name="Content" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
       <Column Name="TermAndCondition" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
       <Column Name="FileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.Finance_GetTableSummary" Method="Finance_GetTableSummary">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pLang" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pSizeType" Type="System.String" DbType="NVarChar(1)" />
-    <ElementType Name="Finance_GetTableSummaryResult">
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wOccupied" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wBooked" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wAvailable" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CageAddress" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
-      <Column Name="CageDesc" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
-      <Column Name="CageUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="FileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
-      <Column Name="FileType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wCurrCodeAvailable" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.Finance_GetAgentBySearchStr" Method="Finance_GetAgentBySearchStr">
@@ -2388,6 +2351,49 @@
       <Column Name="wMessage" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
       <Column Name="wCompMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wUnreadMsgCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetTableSummary" Method="Finance_GetTableSummary">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pLang" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pSizeType" Type="System.String" DbType="NVarChar(1)" />
+    <ElementType Name="Finance_GetTableSummaryResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wOccupied" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wBooked" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAvailable" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CageAddress" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="CageDesc" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="CageUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wImageKey" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCodeAvailable" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetTableTranList" Method="Finance_GetTableTranList">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pSizeType" Type="System.String" DbType="NVarChar(1)" />
+    <ElementType Name="Finance_GetTableTranListResult">
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wTableCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wRoomCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTableCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wMinAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wUsagedStatus" Type="System.String" DbType="VarChar(9) NOT NULL" CanBeNull="false" />
+      <Column Name="wImageKey" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetImageByKey" Method="Finance_GetImageByKey">
+    <Parameter Name="pImageKey" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="Finance_GetImageByKeyResult">
+      <Column Name="wRefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFileData" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+      <Column Name="wDocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

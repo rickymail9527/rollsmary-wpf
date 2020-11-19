@@ -1,5 +1,4 @@
 ﻿using Newtonsoft.Json;
-using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V1 {
@@ -45,11 +44,14 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "minAmt")]
         public decimal wMinAmt { get; set; }
 
-        [JsonProperty(PropertyName = "image")]
-        public System.Data.Linq.Binary FileData { get; set; }
+        [JsonProperty(PropertyName = "imageKey")]
+        public long wImageKey { get; set; }
 
-        [JsonProperty(PropertyName = "imageType")]
-        public string FileType { get; set; }
+        //[JsonProperty(PropertyName = "image")]
+        //public System.Data.Linq.Binary FileData { get; set; }
+
+        //[JsonProperty(PropertyName = "imageType")]
+        //public string FileType { get; set; }
 
     }
 }

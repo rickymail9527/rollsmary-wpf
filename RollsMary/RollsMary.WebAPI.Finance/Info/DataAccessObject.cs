@@ -369,7 +369,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
         }
 
-        private bool AgentIVRChecking (string _IVRPwd, string agentCodeIn, ref int? _errCode, ref string _errMsg) {
+        private bool AgentIVRChecking(string _IVRPwd, string agentCodeIn, ref int? _errCode, ref string _errMsg) {
             bool _status = false;
             _errCode = (int)FinanceErrorCode.NoError;
             _errMsg = string.Empty;
@@ -3933,7 +3933,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
                                                             _accessCode = "#" + _dcMary.GetSysTable_ByItemCode("ACCESS_CODE").Select(s => s.wValue).FirstOrDefault() + "#";
                                                         }
-                                                        
+
 
                                                         switch (_reqData.ReportName) {
                                                             case "getReportMarker":
@@ -4005,7 +4005,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             default:
                                                                 break;
 
-                                                            
+
                                                         }
 
                                                     }
@@ -8272,12 +8272,9 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                         List<CompanyFilterListModel> _compList = new List<CompanyFilterListModel>();
 
-                        if (pRt != null && pRt.pCompanyFilterList != null && pRt.pCompanyFilterList.Any())
-                        {
-                            foreach (var item in pRt.pCompanyFilterList)
-                            {
-                                if (item != null && item.compNo > 0)
-                                {
+                        if (pRt != null && pRt.pCompanyFilterList != null && pRt.pCompanyFilterList.Any()) {
+                            foreach (var item in pRt.pCompanyFilterList) {
+                                if (item != null && item.compNo > 0) {
                                     _compList.Add(new CompanyFilterListModel() { compNo = item.compNo });
                                 }
                             }
@@ -9588,8 +9585,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         if (_lst != null && _lst.Any()) {
                             foreach (Finance_GetTableSummaryResult item in _lst) {
                                 _list.Add(new TableSummaryModel() {
-                                    FileData = item.FileData,
-                                    FileType = item.FileType,
+                                    wImageKey = item.wImageKey,
                                     wCageCodeIn = item.wCageCodeIn ?? string.Empty,
                                     wCompNo = item.wCompNo,
                                     wCurrCodeAvailable = item.wCurrCodeAvailable ?? string.Empty,
@@ -9619,6 +9615,49 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             Logging("GetTableSummary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 14.3 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
+        /// <summary>
+        /// 14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetImageByKeyRp GetImageByKey(GetImageByKeyRt pRt) {
+            GetImageByKeyRp _rp = new GetImageByKeyRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt.pImageKey <= 0) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 60;
+
+                        List<Finance_GetImageByKeyResult> _lst = _dc.Finance_GetImageByKey(pRt.pImageKey).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            foreach (var item in _lst) {
+                                _rp.FileData = item.wFileData;
+                            }
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetImageByKey", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }

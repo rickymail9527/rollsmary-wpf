@@ -568,13 +568,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((ISingleResult<Finance_GetLatestLoginInfoResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetTableTranList")]
-		public ISingleResult<Finance_GetTableTranListResult> Finance_GetTableTranList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1)")] string pSizeType)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pSizeType);
-			return ((ISingleResult<Finance_GetTableTranListResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetGiftTranList")]
 		public ISingleResult<Finance_GetGiftTranListResult> Finance_GetGiftTranList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(16)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pGiftStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
 		{
@@ -587,13 +580,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pGiftSummaryRID, pGiftTicketRID, pLangCd);
 			return ((ISingleResult<Finance_GetGiftTranDtlResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetTableSummary")]
-		public ISingleResult<Finance_GetTableSummaryResult> Finance_GetTableSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLang, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1)")] string pSizeType)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pLocation, pLang, pSizeType);
-			return ((ISingleResult<Finance_GetTableSummaryResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetAgentBySearchStr")]
@@ -1019,6 +1005,27 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDialCode, pTel, pFromDate, pToDate, pTop, pMsgKeywords, pFilterJson, pCompanyFilterJson);
 			return ((ISingleResult<Finance_GetAgentSMSByTelWithFilterResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetTableSummary")]
+		public ISingleResult<Finance_GetTableSummaryResult> Finance_GetTableSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLang, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1)")] string pSizeType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pLocation, pLang, pSizeType);
+			return ((ISingleResult<Finance_GetTableSummaryResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetTableTranList")]
+		public ISingleResult<Finance_GetTableTranListResult> Finance_GetTableTranList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1)")] string pSizeType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pSizeType);
+			return ((ISingleResult<Finance_GetTableTranListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetImageByKey")]
+		public ISingleResult<Finance_GetImageByKeyResult> Finance_GetImageByKey([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pImageKey)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pImageKey);
+			return ((ISingleResult<Finance_GetImageByKeyResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -14368,194 +14375,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
-	public partial class Finance_GetTableTranListResult
-	{
-		
-		private string _wCName;
-		
-		private int _wCompNo;
-		
-		private string _wCageCodeIn;
-		
-		private string _wTableCodeIn;
-		
-		private string _wRoomCName;
-		
-		private string _wTableCName;
-		
-		private decimal _wMinAmt;
-		
-		private string _wUsagedStatus;
-		
-		private System.Data.Linq.Binary _FileData;
-		
-		private string _FileType;
-		
-		public Finance_GetTableTranListResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
-		public int wCompNo
-		{
-			get
-			{
-				return this._wCompNo;
-			}
-			set
-			{
-				if ((this._wCompNo != value))
-				{
-					this._wCompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wCageCodeIn
-		{
-			get
-			{
-				return this._wCageCodeIn;
-			}
-			set
-			{
-				if ((this._wCageCodeIn != value))
-				{
-					this._wCageCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wTableCodeIn
-		{
-			get
-			{
-				return this._wTableCodeIn;
-			}
-			set
-			{
-				if ((this._wTableCodeIn != value))
-				{
-					this._wTableCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRoomCName", DbType="NVarChar(50)")]
-		public string wRoomCName
-		{
-			get
-			{
-				return this._wRoomCName;
-			}
-			set
-			{
-				if ((this._wRoomCName != value))
-				{
-					this._wRoomCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string wTableCName
-		{
-			get
-			{
-				return this._wTableCName;
-			}
-			set
-			{
-				if ((this._wTableCName != value))
-				{
-					this._wTableCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMinAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wMinAmt
-		{
-			get
-			{
-				return this._wMinAmt;
-			}
-			set
-			{
-				if ((this._wMinAmt != value))
-				{
-					this._wMinAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsagedStatus", DbType="VarChar(9) NOT NULL", CanBeNull=false)]
-		public string wUsagedStatus
-		{
-			get
-			{
-				return this._wUsagedStatus;
-			}
-			set
-			{
-				if ((this._wUsagedStatus != value))
-				{
-					this._wUsagedStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FileData", DbType="VarBinary(MAX)")]
-		public System.Data.Linq.Binary FileData
-		{
-			get
-			{
-				return this._FileData;
-			}
-			set
-			{
-				if ((this._FileData != value))
-				{
-					this._FileData = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FileType", DbType="VarChar(5)")]
-		public string FileType
-		{
-			get
-			{
-				return this._FileType;
-			}
-			set
-			{
-				if ((this._FileType != value))
-				{
-					this._FileType = value;
-				}
-			}
-		}
-	}
-	
 	public partial class Finance_GetGiftTranListResult
 	{
 		
@@ -14909,248 +14728,6 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._FileData != value))
 				{
 					this._FileData = value;
-				}
-			}
-		}
-	}
-	
-	public partial class Finance_GetTableSummaryResult
-	{
-		
-		private int _wCompNo;
-		
-		private string _wCageCodeIn;
-		
-		private string _wCompCName;
-		
-		private string _wCageCName;
-		
-		private System.Nullable<int> _wOccupied;
-		
-		private System.Nullable<int> _wBooked;
-		
-		private System.Nullable<int> _wAvailable;
-		
-		private string _CageAddress;
-		
-		private string _CageDesc;
-		
-		private System.DateTime _CageUpdDt;
-		
-		private System.Data.Linq.Binary _FileData;
-		
-		private string _FileType;
-		
-		private string _wCurrCodeAvailable;
-		
-		public Finance_GetTableSummaryResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
-		public int wCompNo
-		{
-			get
-			{
-				return this._wCompNo;
-			}
-			set
-			{
-				if ((this._wCompNo != value))
-				{
-					this._wCompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wCageCodeIn
-		{
-			get
-			{
-				return this._wCageCodeIn;
-			}
-			set
-			{
-				if ((this._wCageCodeIn != value))
-				{
-					this._wCageCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
-		public string wCompCName
-		{
-			get
-			{
-				return this._wCompCName;
-			}
-			set
-			{
-				if ((this._wCompCName != value))
-				{
-					this._wCompCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCName", DbType="NVarChar(30)")]
-		public string wCageCName
-		{
-			get
-			{
-				return this._wCageCName;
-			}
-			set
-			{
-				if ((this._wCageCName != value))
-				{
-					this._wCageCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOccupied", DbType="Int")]
-		public System.Nullable<int> wOccupied
-		{
-			get
-			{
-				return this._wOccupied;
-			}
-			set
-			{
-				if ((this._wOccupied != value))
-				{
-					this._wOccupied = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBooked", DbType="Int")]
-		public System.Nullable<int> wBooked
-		{
-			get
-			{
-				return this._wBooked;
-			}
-			set
-			{
-				if ((this._wBooked != value))
-				{
-					this._wBooked = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAvailable", DbType="Int")]
-		public System.Nullable<int> wAvailable
-		{
-			get
-			{
-				return this._wAvailable;
-			}
-			set
-			{
-				if ((this._wAvailable != value))
-				{
-					this._wAvailable = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageAddress", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
-		public string CageAddress
-		{
-			get
-			{
-				return this._CageAddress;
-			}
-			set
-			{
-				if ((this._CageAddress != value))
-				{
-					this._CageAddress = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageDesc", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
-		public string CageDesc
-		{
-			get
-			{
-				return this._CageDesc;
-			}
-			set
-			{
-				if ((this._CageDesc != value))
-				{
-					this._CageDesc = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime CageUpdDt
-		{
-			get
-			{
-				return this._CageUpdDt;
-			}
-			set
-			{
-				if ((this._CageUpdDt != value))
-				{
-					this._CageUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FileData", DbType="VarBinary(MAX)")]
-		public System.Data.Linq.Binary FileData
-		{
-			get
-			{
-				return this._FileData;
-			}
-			set
-			{
-				if ((this._FileData != value))
-				{
-					this._FileData = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FileType", DbType="VarChar(5)")]
-		public string FileType
-		{
-			get
-			{
-				return this._FileType;
-			}
-			set
-			{
-				if ((this._FileType != value))
-				{
-					this._FileType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCodeAvailable", DbType="VarChar(50)")]
-		public string wCurrCodeAvailable
-		{
-			get
-			{
-				return this._wCurrCodeAvailable;
-			}
-			set
-			{
-				if ((this._wCurrCodeAvailable != value))
-				{
-					this._wCurrCodeAvailable = value;
 				}
 			}
 		}
@@ -27815,6 +27392,462 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._wUnreadMsgCount != value))
 				{
 					this._wUnreadMsgCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetTableSummaryResult
+	{
+		
+		private int _wCompNo;
+		
+		private string _wCageCodeIn;
+		
+		private string _wCompCName;
+		
+		private string _wCageCName;
+		
+		private System.Nullable<int> _wOccupied;
+		
+		private System.Nullable<int> _wBooked;
+		
+		private System.Nullable<int> _wAvailable;
+		
+		private string _CageAddress;
+		
+		private string _CageDesc;
+		
+		private System.DateTime _CageUpdDt;
+		
+		private long _wImageKey;
+		
+		private string _wCurrCodeAvailable;
+		
+		public Finance_GetTableSummaryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wCageCodeIn
+		{
+			get
+			{
+				return this._wCageCodeIn;
+			}
+			set
+			{
+				if ((this._wCageCodeIn != value))
+				{
+					this._wCageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
+		public string wCompCName
+		{
+			get
+			{
+				return this._wCompCName;
+			}
+			set
+			{
+				if ((this._wCompCName != value))
+				{
+					this._wCompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCName", DbType="NVarChar(30)")]
+		public string wCageCName
+		{
+			get
+			{
+				return this._wCageCName;
+			}
+			set
+			{
+				if ((this._wCageCName != value))
+				{
+					this._wCageCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOccupied", DbType="Int")]
+		public System.Nullable<int> wOccupied
+		{
+			get
+			{
+				return this._wOccupied;
+			}
+			set
+			{
+				if ((this._wOccupied != value))
+				{
+					this._wOccupied = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBooked", DbType="Int")]
+		public System.Nullable<int> wBooked
+		{
+			get
+			{
+				return this._wBooked;
+			}
+			set
+			{
+				if ((this._wBooked != value))
+				{
+					this._wBooked = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAvailable", DbType="Int")]
+		public System.Nullable<int> wAvailable
+		{
+			get
+			{
+				return this._wAvailable;
+			}
+			set
+			{
+				if ((this._wAvailable != value))
+				{
+					this._wAvailable = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageAddress", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
+		public string CageAddress
+		{
+			get
+			{
+				return this._CageAddress;
+			}
+			set
+			{
+				if ((this._CageAddress != value))
+				{
+					this._CageAddress = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageDesc", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
+		public string CageDesc
+		{
+			get
+			{
+				return this._CageDesc;
+			}
+			set
+			{
+				if ((this._CageDesc != value))
+				{
+					this._CageDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CageUpdDt
+		{
+			get
+			{
+				return this._CageUpdDt;
+			}
+			set
+			{
+				if ((this._CageUpdDt != value))
+				{
+					this._CageUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wImageKey", DbType="BigInt NOT NULL")]
+		public long wImageKey
+		{
+			get
+			{
+				return this._wImageKey;
+			}
+			set
+			{
+				if ((this._wImageKey != value))
+				{
+					this._wImageKey = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCodeAvailable", DbType="VarChar(50)")]
+		public string wCurrCodeAvailable
+		{
+			get
+			{
+				return this._wCurrCodeAvailable;
+			}
+			set
+			{
+				if ((this._wCurrCodeAvailable != value))
+				{
+					this._wCurrCodeAvailable = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetTableTranListResult
+	{
+		
+		private string _wCName;
+		
+		private int _wCompNo;
+		
+		private string _wCageCodeIn;
+		
+		private string _wTableCodeIn;
+		
+		private string _wRoomCName;
+		
+		private string _wTableCName;
+		
+		private decimal _wMinAmt;
+		
+		private string _wUsagedStatus;
+		
+		private long _wImageKey;
+		
+		public Finance_GetTableTranListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wCageCodeIn
+		{
+			get
+			{
+				return this._wCageCodeIn;
+			}
+			set
+			{
+				if ((this._wCageCodeIn != value))
+				{
+					this._wCageCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wTableCodeIn
+		{
+			get
+			{
+				return this._wTableCodeIn;
+			}
+			set
+			{
+				if ((this._wTableCodeIn != value))
+				{
+					this._wTableCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRoomCName", DbType="NVarChar(50)")]
+		public string wRoomCName
+		{
+			get
+			{
+				return this._wRoomCName;
+			}
+			set
+			{
+				if ((this._wRoomCName != value))
+				{
+					this._wRoomCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wTableCName
+		{
+			get
+			{
+				return this._wTableCName;
+			}
+			set
+			{
+				if ((this._wTableCName != value))
+				{
+					this._wTableCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMinAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wMinAmt
+		{
+			get
+			{
+				return this._wMinAmt;
+			}
+			set
+			{
+				if ((this._wMinAmt != value))
+				{
+					this._wMinAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsagedStatus", DbType="VarChar(9) NOT NULL", CanBeNull=false)]
+		public string wUsagedStatus
+		{
+			get
+			{
+				return this._wUsagedStatus;
+			}
+			set
+			{
+				if ((this._wUsagedStatus != value))
+				{
+					this._wUsagedStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wImageKey", DbType="BigInt NOT NULL")]
+		public long wImageKey
+		{
+			get
+			{
+				return this._wImageKey;
+			}
+			set
+			{
+				if ((this._wImageKey != value))
+				{
+					this._wImageKey = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetImageByKeyResult
+	{
+		
+		private long _wRefRID;
+		
+		private System.Data.Linq.Binary _wFileData;
+		
+		private string _wDocExt;
+		
+		public Finance_GetImageByKeyResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRID", DbType="BigInt NOT NULL")]
+		public long wRefRID
+		{
+			get
+			{
+				return this._wRefRID;
+			}
+			set
+			{
+				if ((this._wRefRID != value))
+				{
+					this._wRefRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		public System.Data.Linq.Binary wFileData
+		{
+			get
+			{
+				return this._wFileData;
+			}
+			set
+			{
+				if ((this._wFileData != value))
+				{
+					this._wFileData = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDocExt", DbType="VarChar(5)")]
+		public string wDocExt
+		{
+			get
+			{
+				return this._wDocExt;
+			}
+			set
+			{
+				if ((this._wDocExt != value))
+				{
+					this._wDocExt = value;
 				}
 			}
 		}
