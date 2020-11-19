@@ -20,14 +20,15 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentSMSByTelWithFilter]
 	exec apiGet.Finance_GetAgentSMSByTelWithFilter '', '853', '66663300', '', '', 100, N'["晨麗", "麗2"]', N'[]'
 
 	*/
-	@pAgentCodeIn	VARCHAR(14),
-	@pDialCode 		VARCHAR(5),								-- Dial Code
-	@pTel	  		VARCHAR(20),						    -- Telephone No.
-	@pFromDate		DATETIME2(7) = '1900-01-01',			-- 發送時間 由
-	@pToDate		DATETIME2(7) = '9999-12-31',			-- 發送時間 至
-	@pTop			INT = 50,
-	@pMsgKeywords   NVARCHAR(MAX) = N'[]',
-	@pFilterJson	NVARCHAR(MAX) = N'[]'
+	@pAgentCodeIn	    VARCHAR(14),
+	@pDialCode 		    VARCHAR(5),								-- Dial Code
+	@pTel	  		    VARCHAR(20),						    -- Telephone No.
+	@pFromDate		    DATETIME2(7) = '1900-01-01',			-- 發送時間 由
+	@pToDate		    DATETIME2(7) = '9999-12-31',			-- 發送時間 至
+	@pTop			    INT = 50,
+	@pMsgKeywords       NVARCHAR(MAX) = N'[]',
+	@pFilterJson	    NVARCHAR(MAX) = N'[]',
+	@pCompanyFilterJson NVARCHAR(MAX) = N'[]'
 )
 AS
 
@@ -68,7 +69,7 @@ BEGIN
 	
 	SELECT DISTINCT
 		mUSG.wSMSType, mUSG.wSMSGrp
-		INTO #sDataSet_FilterSMSType
+	INTO #sDataSet_FilterSMSType
 	FROM RollsMary.dbo.mUsrSMSGroup mUSG WITH (NOLOCK) 
 	WHERE mUSG.wDesc NOT LIKE '%?%'
 	AND mUSG.wSMSGrp IN (
@@ -84,11 +85,32 @@ BEGIN
 	)
 	IF @@ROWCOUNT > 0 BEGIN
 		DELETE FROM #sDataSet_FilterSMSType 
-		WHERE wSMSType NOT IN (
+		WHERE wSMSGrp NOT IN (
 			SELECT DISTINCT smsGrp FROM #sDataSet_FilterSMSGrp
 		)
 	END
 	
+	--------------------------------------------------------------------------------------------------------------------------------
+
+	SELECT DISTINCT
+		wCompNo
+	INTO #sDataSet_FilterCompNo
+	FROM RollsMary.dbo.mCompany mC WITH (NOLOCK)
+	
+	SELECT DISTINCT 
+		compNo
+	INTO #sDataSet_FilterCompNoList
+	FROM OPENJSON(@pFilterJson) 
+	WITH (
+		compNo	varchar(50)
+	) 
+	IF @@ROWCOUNT > 0 BEGIN
+		DELETE FROM #sDataSet_FilterCompNo 
+		WHERE wCompNo NOT IN (
+			SELECT DISTINCT compNo FROM #sDataSet_FilterCompNoList
+		)
+	END
+
 	--------------------------------------------------------------------------------------------------------------------------------
 	
 	CREATE TABLE #sDataSet_FilterKeywords (
@@ -145,7 +167,7 @@ BEGIN
 		FROM RollsMary.dbo.eSMSDtl eSD WITH (NOLOCK)
 		INNER JOIN RollsMary.dbo.eSMS eS WITH (NOLOCK) ON eSD.wRefRowID = eS.RowID
 		INNER JOIN RollsMary.dbo.eSMSMessage eSM WITH (NOLOCK) ON eSM.wRefRowID = eS.RowID AND eSD.wLang = eSM.wLang
-		INNER JOIN RollsMary.dbo.mCompany mC WITH (NOLOCK) ON mC.wCompNo = (CASE WHEN ISNULL(eS.wCompNo,0) = 0 THEN 95 ELSE eS.wCompNo END)
+		INNER JOIN #sDataSet_FilterCompNo mC WITH (NOLOCK) ON mC.wCompNo = (CASE WHEN ISNULL(eS.wCompNo, 0) = 0 THEN 95 ELSE eS.wCompNo END)
 		INNER JOIN #sDataSet_FilterSMSType sFST WITH (NOLOCK) ON eS.wType = sFST.wSMSType
 		WHERE eSD.wTel = @sSMSTel 
 		AND (ISNULL(eSD.wSMSProvider, '') <> 'INT') 
@@ -173,7 +195,7 @@ BEGIN
 		FROM SUNERP.dbo.SMSDtl SD WITH (NOLOCK)
 		INNER JOIN SUNERP.dbo.SMS S WITH (NOLOCK) ON SD.RefRowID = S.RowID
 		INNER JOIN SUNERP.dbo.SMSMessage SM WITH (NOLOCK) ON SM.RefRowID = S.RowID AND SD.Lang = SM.Lang
-		INNER JOIN RollsMary.dbo.mCompany mC WITH (NOLOCK) ON mC.wCompNo = (CASE WHEN ISNULL(S.CompNo,0) = 0 THEN 95 ELSE S.CompNo END)
+		INNER JOIN #sDataSet_FilterCompNo mC WITH (NOLOCK) ON mC.wCompNo = (CASE WHEN ISNULL(S.CompNo,0) = 0 THEN 95 ELSE S.CompNo END)
 		INNER JOIN #sDataSet_FilterSMSType sFST WITH (NOLOCK) ON S.[Type] = sFST.wSMSType
 		WHERE SD.Tel = @sSMSTel 
 		AND (ISNULL(SD.SMSProvider, '') <> 'INT') 
@@ -290,6 +312,8 @@ BEGIN
 	DROP TABLE IF EXISTS #sDataSet_FilterKeywords
 	DROP TABLE IF EXISTS #sDataSet_FilterSMSType
 	DROP TABLE IF EXISTS #sDataSet_FilteredMsg
+	DROP TABLE IF EXISTS #sDataSet_FilterCompNo
+	DROP TABLE IF EXISTS #sDataSet_FilterCompNoList
 
 END
 GO
