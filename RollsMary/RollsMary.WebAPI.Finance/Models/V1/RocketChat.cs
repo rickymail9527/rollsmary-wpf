@@ -20,8 +20,8 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "languageCd")]
         public string LanguageCd { get; set; }
 
-        [JsonProperty(PropertyName = "agentFollow")]
-        public string AgentFollow { get; set; }
+        [JsonProperty(PropertyName = "agentDefaultChatUsers")]
+        public string AgentDefaultChatUsers { get; set; }
     }
 
     public class AgentLoginChatRoomRp : BaseReponseModel
@@ -41,7 +41,13 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
     public class GetChatAgentListRt
     {
+        private List<string> _followLst = new List<string>();
+        [JsonProperty(PropertyName = "agentFollows")]
+        public List<string> AgentFollows { get { return _followLst; } set { _followLst = value; } }
 
+        private List<string> _authLst = new List<string>();
+        [JsonProperty(PropertyName = "agentAuths")]
+        public List<string> AgentAuths { get { return _authLst; } set { _authLst = value; } }
     }
 
     public class GetRocketChatAgentListRp : BaseReponseModel
