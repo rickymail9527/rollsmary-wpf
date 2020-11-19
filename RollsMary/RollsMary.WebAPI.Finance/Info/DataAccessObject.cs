@@ -8250,9 +8250,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
-
             string _temp = string.Empty;
-
 
             if (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
@@ -8272,13 +8270,27 @@ namespace RollsMary.WebAPI.Finance.Info {
                             }
                         }
 
+                        List<CompanyFilterListModel> _compList = new List<CompanyFilterListModel>();
+
+                        if (pRt != null && pRt.pCompanyFilterList != null && pRt.pCompanyFilterList.Any())
+                        {
+                            foreach (var item in pRt.pCompanyFilterList)
+                            {
+                                if (item != null && item.compNo > 0)
+                                {
+                                    _compList.Add(new CompanyFilterListModel() { compNo = item.compNo });
+                                }
+                            }
+                        }
+
                         string _pXML_dataList = JsonConvert.SerializeObject(_dataList);
+                        string _pXML_compList = JsonConvert.SerializeObject(_compList);
                         string _pKeywords = "[]";
                         if (pRt.pMsgKeywords != null) {
                             _pKeywords = JsonConvert.SerializeObject(pRt.pMsgKeywords);
                         }
 
-                        List<Finance_GetAgentSMSByTelWithFilterResult> _lst = _dc.Finance_GetAgentSMSByTelWithFilter("", pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList).ToList();
+                        List<Finance_GetAgentSMSByTelWithFilterResult> _lst = _dc.Finance_GetAgentSMSByTelWithFilter("", pRt.pDialCode, pRt.pTel, pRt.pFromDate, pRt.pToDate, pRt.pTop, _pKeywords, _pXML_dataList, _pXML_compList).ToList();
 
                         if (_lst != null && _lst.Any()) {
                             foreach (var item in _lst) {

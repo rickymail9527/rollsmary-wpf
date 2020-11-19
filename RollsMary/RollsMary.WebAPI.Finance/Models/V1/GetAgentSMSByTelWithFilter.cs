@@ -28,6 +28,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "smsGrpFilterList")]
         public List<SMSGrpFilterListModel> pSMSGrpFilterList { get; set; }
 
+        [JsonProperty(PropertyName = "compFilterList")]
+        public List<CompanyFilterListModel> pCompanyFilterList { get; set; }
+
         public GetAgentSMSByTelWithFilterRt() {
             this.pFromDate = DateTime.MinValue;
             this.pToDate = DateTime.MaxValue;
@@ -39,6 +42,12 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
     public class SMSGrpFilterListModel {
         [JsonProperty(PropertyName = "smsGrp")]
         public string smsGrp { get; set; }
+    }
+
+    public class CompanyFilterListModel
+    {
+        [JsonProperty(PropertyName = "compNo")]
+        public int compNo { get; set; }
     }
 
     public class GetAgentSMSByTelWithFilterRp {
