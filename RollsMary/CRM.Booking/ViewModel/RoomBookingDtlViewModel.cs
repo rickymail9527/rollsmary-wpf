@@ -1,4 +1,11 @@
-﻿using CRM.Booking.BookingService;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
@@ -17,13 +24,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
     public class RoomBookingDtlViewModel : BookingBase {
@@ -822,6 +822,9 @@ namespace CRM.Booking.ViewModel {
                 BookingRoomResult.wCounterRid = LoginInfo.wServiceCounterRid;
 
                 UcDebitDateVM.IsEnable = true;
+                UcDebitDateVM.wExpenseDateTime = DateTime.Now;
+                UcDebitDateVM.wDebitDate = DateTime.Now.Date;
+
                 UcStrCounterAndAccountVM.IsEditMode = true;
 
                 // 酒店查詢，默認選中第一間酒店

@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -27025,6 +27025,24 @@ namespace RollsMary.Share.Resources {
         public static string txtCHSCard {
             get {
                 return ResourceManager.GetString("txtCHSCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客戶(中).
+        /// </summary>
+        public static string txtCientCName {
+            get {
+                return ResourceManager.GetString("txtCientCName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客戶(英).
+        /// </summary>
+        public static string txtCientEName {
+            get {
+                return ResourceManager.GetString("txtCientEName", resourceCulture);
             }
         }
         
@@ -75365,6 +75383,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 太陽旅遊.
+        /// </summary>
+        public static string typeDEPTREQUESTROOM_SUN_TRAVEL_Core {
+            get {
+                return ResourceManager.GetString("typeDEPTREQUESTROOM_SUN_TRAVEL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 滿足度報表.
         /// </summary>
         public static string typeDEPTREQUESTROOMPROGRESSRPT_Core {
@@ -95370,6 +95397,15 @@ namespace RollsMary.Share.Resources {
         public static string wLikeRemark {
             get {
                 return ResourceManager.GetString("wLikeRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 車務事項.
+        /// </summary>
+        public static string wLimoIssues {
+            get {
+                return ResourceManager.GetString("wLimoIssues", resourceCulture);
             }
         }
         
