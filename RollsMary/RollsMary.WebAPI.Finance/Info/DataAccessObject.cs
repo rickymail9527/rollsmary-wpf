@@ -4964,9 +4964,17 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         _errMsg = _rp.agentPermission.message;
                                     } else if (_rp.agentPermission != null)  //have result
                                       {
+                                        _loginRt = new AgentLoginChatRoomRt()
+                                        {
+                                            agentExternalId = _checkAgent.AgentCodeIn,
+                                            agentLogin = _checkAgent.AgentCode_Old,
+                                            agentName = _checkAgent.AgentCName,
+                                            appsId = pRt.pAppsId,
+                                            languageCd = _checkAgent.WrittenLang,
+                                        };
                                         List<Finance_GetAgentDefaultChatUserListResult> _Lst = _dc.Finance_GetAgentDefaultChatUserList(pRt.pAgentCodeIn).ToList();
                                         _loginRt.AgentDefaultChatUsers = JsonConvert.SerializeObject(_Lst);
-                                        _rp.rocketChat = RollsMary.Share.Utils.CallApi<AgentLoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 5000, Share.Utils.CallApiMethod.POST);
+                                        _rp.rocketChat = RollsMary.Share.Utils.CallApi<AgentLoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 15000, Share.Utils.CallApiMethod.POST);
                                     } else {
                                         _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
                                         _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
