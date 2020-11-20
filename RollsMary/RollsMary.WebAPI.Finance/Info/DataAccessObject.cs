@@ -4848,7 +4848,7 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
         #endregion
 
-        #region 1.15 Login flow get JWT token and user permission
+        #region 1.15 登入拿取Token及權限
         /// <summary>
         /// 1.15 Login flow get JWT token and user permission
         /// and login rocket chat 
@@ -4964,13 +4964,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         _errMsg = _rp.agentPermission.message;
                                     } else if (_rp.agentPermission != null)  //have result
                                       {
-                                        _loginRt = new AgentLoginChatRoomRt() {
-                                            agentExternalId = _checkAgent.AgentCodeIn,
-                                            agentLogin = _checkAgent.AgentCode_Old,
-                                            agentName = _checkAgent.AgentCName,
-                                            appsId = pRt.pAppsId,
-                                            languageCd = _checkAgent.WrittenLang,
-                                        };
+                                        List<Finance_GetAgentDefaultChatUserListResult> _Lst = _dc.Finance_GetAgentDefaultChatUserList(pRt.pAgentCodeIn).ToList();
+                                        _loginRt.AgentDefaultChatUsers = JsonConvert.SerializeObject(_Lst);
                                         _rp.rocketChat = RollsMary.Share.Utils.CallApi<AgentLoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 5000, Share.Utils.CallApiMethod.POST);
                                     } else {
                                         _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
@@ -10868,6 +10863,101 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             Logging("getPopupPost", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 20.1 客服-獲取用戶助理列表
+        //20.1 Get Rocket Chat User List 客服-獲取用戶助理列表
+        public GetRocketChatUserListRp GetRocketChatUserList(GetRocketChatUserListRt pRt) {
+            GetRocketChatUserListRp _rp = new GetRocketChatUserListRp();
+            DateTime _now = DateTime.UtcNow;
+            string _tokenUID = "";
+            int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            string _agentCodeIn = string.Empty;
+
+
+            if (pRt.pToken == string.Empty) {
+                _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
+                _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
+            } else {
+                try {
+                    // verify JWT
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+
+                        try {
+                            string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
+                            string _filePath = _basePath + "Key\\publicKey.pem";
+
+                            string _publicKey = File.ReadAllText(@_filePath);
+
+                            string _jwtObject = DecodeToken(pRt.pToken, _publicKey);
+                            JWTClaimsModel _jwtClaimsModel = new JWTClaimsModel();
+                            _jwtClaimsModel = JsonConvert.DeserializeObject<JWTClaimsModel>(_jwtObject);
+
+                            if (int.Parse(_jwtClaimsModel.exp) > _curDateTimeSecond) {
+                                _tokenUID = _jwtClaimsModel.jti;
+                                Finance_GetAgentInfoByJwtTokenResult _result = _dc.Finance_GetAgentInfoByJwtToken(_tokenUID).ToList().FirstOrDefault();
+                                if (_result == null) {
+                                    _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
+                                    _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
+                                } else {
+                                    _agentCodeIn = _result.AgentCodeIn;
+                                }
+                            } else {
+                                _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
+                                _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
+                            }
+                        } catch (Exception ex) {
+                            _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
+                            _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
+                        }
+
+                        if (_errCode == (int)FinanceErrorCode.NoError) {
+                            //Call SF API Get RocketChat User List
+                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                            var _rt = new GetChatUserListRt();
+                            var __rp = new GetRocketChatUserListRp();
+                            List<Finance_GetAgentDefaultChatUserListResult> _Lst = _dc.Finance_GetAgentDefaultChatUserList(_agentCodeIn).ToList();
+
+                            var _agentMDFollows = new List<string>();
+                            var _agentVIPFollows = new List<string>();
+                            var _agentAuths = new List<string>();
+                            if (_Lst.Any()) {
+                                _Lst.ForEach(s => {
+                                    if (s.wType == "MD") {
+                                        _agentMDFollows.Add(s.wUserCodeIn);
+                                    } else if (s.wType == "VIP") {
+                                        _agentVIPFollows.Add(s.wUserCodeIn);
+                                    } else {
+                                        _agentAuths.Add(s.wUserCodeIn);
+                                    }
+                                });
+                            }
+                            _rt.AgentMDFollows = JsonConvert.SerializeObject(_agentMDFollows);
+                            _rt.AgentVIPFollows = JsonConvert.SerializeObject(_agentVIPFollows);
+                            _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
+
+                            __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, 0);
+                            if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
+                                _errCode = __rp.code;
+                                _errMsg = __rp.message;
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("getRocketChatAgentList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }

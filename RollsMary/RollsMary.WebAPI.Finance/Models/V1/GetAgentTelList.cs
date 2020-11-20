@@ -8,7 +8,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "status")]
         public string pStatus { get; set; }
-
+        
         [JsonProperty(PropertyName = "searchOption")]
         public string pSearchOption { get; set; }
 
@@ -29,8 +29,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         public List<GetAgentTelListAgentModel> Lst { get { return _Lst; } set { _Lst = value; } }
     }
 
-    public class GetAgentTelListAgentModel
-    {
+    public class GetAgentTelListAgentModel {
         private List<GetAgentTelListModel> _Lst = new List<GetAgentTelListModel>();
 
         [JsonProperty(PropertyName = "agentCodeIn")]
@@ -59,7 +58,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "accountType")]
         public string wAccountType { get; set; }
-        
+
         [JsonProperty(PropertyName = "detailList")]
         public List<GetAgentTelListModel> Lst { get { return _Lst; } set { _Lst = value; } }
     }
@@ -82,7 +81,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "sunBinding")]
         public string SunBinding { get; set; }
-        
+
         [JsonProperty(PropertyName = "appStatus")]
         public string AppsStatus { get; set; }
 
