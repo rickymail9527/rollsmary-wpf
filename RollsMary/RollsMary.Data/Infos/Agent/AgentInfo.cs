@@ -277,7 +277,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
 
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPconnectionString)) {
-                    _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, pSort, pPageSize, pPageNum, ref pMsg).ToList();
+                    _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, "", pSort, pPageSize, pPageNum, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
