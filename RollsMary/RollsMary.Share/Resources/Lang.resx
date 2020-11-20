@@ -34705,5 +34705,11 @@
 	<data name="txtServiceStaffAndTel" xml:space="preserve">
     <value>服務員工和電話</value>
   </data>
+	<data name="typePROGRAMCENTRESETTLERPT_Report" xml:space="preserve">
+    <value>單場單次明細報表</value>
+      </data>
+	<data name="txtWorkingStartDate" xml:space="preserve">
+    <value>開工日期</value>
+  </data>
 
 </root>
