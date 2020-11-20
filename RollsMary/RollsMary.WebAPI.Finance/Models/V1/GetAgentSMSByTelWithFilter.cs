@@ -49,7 +49,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
     }
 
     public class AgentSMSByTelWithFilterModel {
-       
+
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string wAgentCodeIn { get; set; }
 

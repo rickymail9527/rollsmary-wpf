@@ -1,5 +1,4 @@
 ﻿using Newtonsoft.Json;
-using System.Collections.Generic;
 using System;
 
 namespace RollsMary.WebAPI.Finance.Models.V1 {
