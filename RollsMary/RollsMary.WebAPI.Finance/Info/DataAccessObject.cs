@@ -10957,78 +10957,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("getRocketChatAgentList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
-            InspectError(_errCode, _errMsg);
-            return _rp;
-        }
-        #endregion
-
-
-        #region 20.1 客服-獲取客服專員列表
-        //20.1 Get Rocket Chat Agent List 客服-獲取客服專員列表
-        public GetRocketChatAgentListRp GetRocketChatAgentList(GetRocketChatAgentListRt pRt) {
-            GetRocketChatAgentListRp _rp = new GetRocketChatAgentListRp();
-            DateTime _now = DateTime.UtcNow;
-            string _tokenUID = "";
-            int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
-            int? _errCode = 0;
-            string _errMsg = string.Empty;
-
-            if (pRt.pToken == string.Empty) {
-                _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
-                _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
-            } else {
-                try {
-                    // verify JWT
-                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
-                        _dc.CommandTimeout = 45;
-
-                        try {
-                            string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
-                            string _filePath = _basePath + "Key\\publicKey.pem";
-
-                            string _publicKey = File.ReadAllText(@_filePath);
-
-                            string _jwtObject = DecodeToken(pRt.pToken, _publicKey);
-                            JWTClaimsModel _jwtClaimsModel = new JWTClaimsModel();
-                            _jwtClaimsModel = JsonConvert.DeserializeObject<JWTClaimsModel>(_jwtObject);
-
-                            if (int.Parse(_jwtClaimsModel.exp) > _curDateTimeSecond) {
-                                _tokenUID = _jwtClaimsModel.jti;
-                                Finance_GetAgentInfoByJwtTokenResult _result = _dc.Finance_GetAgentInfoByJwtToken(_tokenUID).ToList().FirstOrDefault();
-                                if (_result == null) {
-                                    _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
-                                    _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
-                                }
-                            } else {
-                                _errCode = (int)FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE;
-                                _errMsg = FinanceErrorCode.ERR_JWT_TOKEN_EXPIRE.ToString();
-                            }
-                        } catch (Exception ex) {
-                            _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
-                            _errMsg = FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString();
-                        }
-
-                        if (_errCode == (int)FinanceErrorCode.NoError) {
-                            //Call SF API Get RocketChat Agent List
-                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
-
-                            var _rt = new GetChatAgentListRt();
-                            var __rp = new GetRocketChatAgentListRp();
-                            __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatAgentListRp>(_SFBOEndPoint, "/api/mary/agent/chat/agentList", _rt, 5000, 0);
-                            if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
-                                _errCode = __rp.code;
-                                _errMsg = __rp.message;
-                            }
-                        }
-                    }
-                } catch (Exception _ex) {
-                    _errCode = (int)FinanceErrorCode.SystemFailed;
-                    _errMsg = _ex.Message;
-                }
-            }
-
-            Logging("getRocketChatAgentList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
+            Logging("getRocketChatUserList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "");
             InspectError(_errCode, _errMsg);
             return _rp;
         }
