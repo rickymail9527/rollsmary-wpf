@@ -254,6 +254,17 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         }
         #endregion
 
+        #region 1.23 登出電話戶口及取消JWT Token
+        //1.23 Logout and expire current JWT Token 登出電話戶口及取消JWT Token
+        [ActionName("logoutAndExpireCurrentJWTToken")]
+        [HttpPost]
+        public IHttpActionResult LogoutAndExpireCurrentJWTToken([FromBody] LogoutAndExpireCurrentJWTTokenRt pRt) {
+            DataAccessObject _dao = new DataAccessObject();
+            var _rp = _dao.LogoutAndExpireCurrentJWTToken(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
         #region 2.1 戶口概況 [折算成HKD]
         //2.1 Get Agent Summary In HKD 戶口概況 [折算成HKD]
         [ActionName("getAgentSummaryInHKD")]

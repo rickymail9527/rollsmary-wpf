@@ -17,6 +17,8 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "compNo")]
         public int pCompNo { get; set; }
 
+
+
         [JsonProperty(PropertyName = "messageIdList")]
         public List<SMSReadByMessageIdModel> pSMSReadByMessageIdList { get; set; }
     }
@@ -24,6 +26,10 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
     public class SMSReadByMessageIdModel {
         [JsonProperty(PropertyName = "messageId")]
         public string messageId { get; set; }
+
+        [JsonProperty(PropertyName = "smsType")]
+        public string smsType { get; set; }
+
     }
 
 

@@ -17,7 +17,8 @@ CREATE PROCEDURE [spa].[SetFinanceAppsSMS]
 		"wTel": "62290222",
 		"wAgentCodeIn": "1000010016",
 		"wCompNo": "1234567892",
-		"wMessageId": "123"
+		"wMessageId": "123",
+		"wSMSType" : "123"
 	}',
 	0, "error",0
 
@@ -27,6 +28,7 @@ CREATE PROCEDURE [spa].[SetFinanceAppsSMS]
 	N'{
 		
 		"wMessageId": "123",
+		"wSMSType" : "123",
 		"wIsReaded": "Y",
 		"wAcknowledge": "N",
 		"wReadDT": "",
@@ -55,6 +57,7 @@ BEGIN
 			@sIsReaded				CHAR(1),
 			@sAcknowledge			CHAR(1),
 			@sMessageId				VARCHAR(14),
+			@sSMSType				VARCHAR(50),
 			@sReadDT				DATETIME2(7),
 			@sAcknowledgeDT			DATETIME2(7)
 
@@ -80,6 +83,7 @@ BEGIN
 			wCompNo			INT,
 			wCrtTimestamp	DATETIME2(7),
 			wMessageId		VARCHAR(14),
+			wSMSType		VARCHAR(50),
 			wIsReaded		CHAR(1),
 			wAcknowledge	CHAR(1),
 			wReadDT			DATETIME2(7),
@@ -97,6 +101,7 @@ BEGIN
 			    CompNo,
 			    CrtTimestamp,
 			    MessageId,
+				SMSType,
 			    IsReaded,
 			    Acknowledge,
 			    ReadDT,
@@ -109,6 +114,7 @@ BEGIN
 				sdsfas.wCompNo,
 				dbo.fnUTC8Now(),
 				sdsfas.wMessageId,
+				sdsfas.wSMSType,
 				'N',
 				'N',
 				'',
@@ -130,7 +136,7 @@ BEGIN
 			    ReadDT = sdsfas.wReadDT,
 			    AcknowledgeDT = sdsfas.wAcknowledgeDT
 			FROM #sDataSet_FinanceAppsSMS sdsfas
-			WHERE MessageId = sdsfas.wMessageId;
+			WHERE MessageId = sdsfas.wMessageId AND SMSType = sdsfas.wSMSType;
 
 			SET @pReturnRID = (SELECT TOP 1 sdsfas.wRowID FROM #sDataSet_FinanceAppsSMS sdsfas) 
 
@@ -143,6 +149,7 @@ BEGIN
 				@sIsReaded = fasms.wIsReaded,
 				@sAcknowledge = fasms.wAcknowledge,
 				@sMessageId = fasms.wMessageId,
+				@sSMSType = fasms.wSMSType,
 				@sReadDT = fasms.wReadDT,
 			    @sAcknowledgeDT = fasms.wAcknowledgeDT,
 				@sDialCode = fasms.wDialCode,
@@ -158,6 +165,7 @@ BEGIN
 				UPDATE SUNERP.dbo.FinanceAppsSMS 
 				SET IsReaded = @sIsReaded
 				WHERE (MessageId = @sMessageId OR ISNULL(@sMessageId,'') = '')  
+					AND (SMSType = @sSMSType OR ISNULL(@sSMSType,'') = '')  
 					AND (DialCode = @sDialCode OR ISNULL(@sDialCode,'') = '')  
 					AND (Tel = @sTel OR ISNULL(@sTel,'') = '')  
 					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = ''OR ISNULL(@sCompNo,0) = 0)  
@@ -170,6 +178,7 @@ BEGIN
 				SET Acknowledge = @sAcknowledge
 				WHERE (MessageId = @sMessageId OR ISNULL(@sMessageId,'') = '')  
 					AND (DialCode = @sDialCode OR ISNULL(@sDialCode,'') = '')  
+					AND (SMSType = @sSMSType OR ISNULL(@sSMSType,'') = '')  
 					AND (Tel = @sTel OR ISNULL(@sTel,'') = '')  
 					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = '' OR ISNULL(@sCompNo,0) = 0)  			
 			END
@@ -180,6 +189,7 @@ BEGIN
 				SET ReadDT = @sReadDT
 				WHERE (MessageId = @sMessageId OR ISNULL(@sMessageId,'') = '')
 					AND (DialCode = @sDialCode OR ISNULL(@sDialCode,'') = '')  
+					AND (SMSType = @sSMSType OR ISNULL(@sSMSType,'') = '')  
 					AND (Tel = @sTel OR ISNULL(@sTel,'') = '')  
 					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = '' OR ISNULL(@sCompNo,0) = 0)  
 					AND IsReaded <> 'Y'
@@ -191,6 +201,7 @@ BEGIN
 				UPDATE SUNERP.dbo.FinanceAppsSMS 
 				SET AcknowledgeDT = @sAcknowledgeDT
 				WHERE (MessageId = @sMessageId OR ISNULL(@sMessageId,'') = '')
+					AND (SMSType = @sSMSType OR ISNULL(@sSMSType,'') = '')  
 					AND (DialCode = @sDialCode OR ISNULL(@sDialCode,'') = '')  
 					AND (Tel = @sTel OR ISNULL(@sTel,'') = '')  
 					AND (CompNo = @sCompNo OR ISNULL(@sCompNo,'') = '' OR ISNULL(@sCompNo,0) = 0)    

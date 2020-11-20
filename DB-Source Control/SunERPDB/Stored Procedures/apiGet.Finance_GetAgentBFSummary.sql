@@ -245,17 +245,27 @@ BEGIN
 			@sTotalBFCardExp NUMERIC(18, 4);
 
 
-	SET @sTotalExp = (SELECT SUM(rl.wBal * (1/curr.wFxRate) )
+	SET @sTotalExp = (SELECT (CASE WHEN ISNULL(@pCurrCode,'') = ''
+									THEN SUM(rl.wBal * (1/curr.wFxRate))
+									ELSE SUM(rl.wBal)
+								 END)
 						FROM #sRtnLst rl
 						LEFT JOIN #tmpCurrRate curr ON rl.wCurrCode = curr.wToCurrCode
 					  )
 
-	SET @sTotalBFExp = (SELECT SUM(rl.wBal * (1/curr.wFxRate) )
+	SET @sTotalBFExp = (SELECT (CASE WHEN ISNULL(@pCurrCode,'') = ''
+									THEN SUM(rl.wBal * (1/curr.wFxRate))
+									ELSE SUM(rl.wBal)
+								 END)
 						FROM #sRtnLst  rl
 						LEFT JOIN #tmpCurrRate curr ON rl.wCurrCode = curr.wToCurrCode 
 						WHERE wExpType = 'BFExp')
 
-	SET @sTotalBFCardExp= (SELECT SUM(rl.wBal * (1/curr.wFxRate) )
+	SET @sTotalBFCardExp= (SELECT 
+								(CASE WHEN ISNULL(@pCurrCode,'') = ''
+									THEN SUM(rl.wBal * (1/curr.wFxRate))
+									ELSE SUM(rl.wBal)
+								 END)
 							FROM #sRtnLst rl
 							LEFT JOIN #tmpCurrRate curr ON rl.wCurrCode = curr.wToCurrCode 
 							WHERE wExpType = 'BFCardExp')

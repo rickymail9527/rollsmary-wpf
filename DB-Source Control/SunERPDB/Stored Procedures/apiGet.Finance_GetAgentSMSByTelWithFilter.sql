@@ -243,7 +243,7 @@ BEGIN
 		END) AS IsReaded
 	INTO #sDataSet_FilteredMsg
 	FROM cteFilteredMsgResult cFMR
-	LEFT JOIN dbo.FinanceAppsSMS FAS ON cFMR.wMessageId = FAS.MessageId AND fas.DialCode = @pDialCode AND fas.Tel = @pTel
+	LEFT JOIN dbo.FinanceAppsSMS FAS ON cFMR.wMessageId = FAS.MessageId AND cFMR.wSMSType = FAS.SMSType AND fas.DialCode = @pDialCode AND fas.Tel = @pTel
 	WHERE KeywordId = @sMaxKeywordId
 
 

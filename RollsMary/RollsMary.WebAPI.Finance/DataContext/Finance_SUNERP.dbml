@@ -1134,28 +1134,6 @@
       <Column Name="wCurrCodeAvailable" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_SetSMSReadByMessageId" Method="Finance_SetSMSReadByMessageId">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pMessageId" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="Finance_SetSMSReadByMessageIdResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="DialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="Tel" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="MessageId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="IsReaded" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="Acknowledge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="ReadDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="AcknowledgeDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetProcessFinanceAppsAccountInfo" Method="SetProcessFinanceAppsAccountInfo" IsComposable="true">
     <Parameter Name="pActionType" Type="System.String" DbType="Char(30)" />
     <Parameter Name="pJsonData" Type="System.String" DbType="NVarChar(MAX)" />
@@ -2405,6 +2383,41 @@
       <Column Name="wIsMainInCharge" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.Finance_LogoutAndExpireCurrentJWTToken" Method="Finance_LogoutAndExpireCurrentJWTToken">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAppsId" Type="System.String" DbType="VarChar(80)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="Finance_LogoutAndExpireCurrentJWTTokenResult">
+      <Column Name="ErrCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_SetSMSReadByMessageId" Method="Finance_SetSMSReadByMessageId">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pMessageId" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pSMSType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="Finance_SetSMSReadByMessageIdResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="DialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="Tel" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="MessageId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SMSType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IsReaded" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="Acknowledge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="ReadDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AcknowledgeDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -10,7 +10,7 @@ CREATE PROCEDURE [apiGet].[Finance_GetLatestAndUnreadSMS]
 
 		exec apiGet.Finance_GetLatestAndUnreadSMS '853', '62290222', 90
 		exec apiGet.Finance_GetLatestAndUnreadSMS '853', '66663300', 0
-		exec apiGet.Finance_GetLatestAndUnreadSMS '852', '91118888'
+		exec apiGet.Finance_GetLatestAndUnreadSMS '852', '91118888',0
 
 	*/
 	@pDialCode 		VARCHAR(5),								-- Dial Code
@@ -137,7 +137,7 @@ BEGIN
 			END) AS IsReaded
 
 		FROM cteAllSMSMessages es
-		LEFT JOIN dbo.FinanceAppsSMS fas ON es.wMessageId = fas.MessageId AND fas.DialCode = @pDialCode AND fas.Tel = @pTel
+		LEFT JOIN dbo.FinanceAppsSMS fas ON es.wMessageId = fas.MessageId AND es.wSMSType = fas.SMSType AND fas.DialCode = @pDialCode AND fas.Tel = @pTel
 		LEFT JOIN cteUsrSMSGroup cusg ON cusg.wSMSType = es.wSMSType
 		WHERE (es.wCompNo = @pCompNo OR ISNULL(@pCompNo, 0) = 0)
 	

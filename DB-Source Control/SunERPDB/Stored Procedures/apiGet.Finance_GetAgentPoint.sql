@@ -211,9 +211,16 @@ BEGIN
 	
 	-- Update Net. Balance
 	--2018-08-16  FORMULA 是... 如果（積分-消費）< 0,直接 積分-消費-卡消費，否則用(積分減消費) * 0.8 - 卡消費
+
+	--UPDATE s SET
+	--	s.wShareNetPoint =IIF(s.wSharePoint - s.wShareTotalExp_NoCard < 0,s.wSharePoint - s.wShareTotalExp_NoCard - s.wShareTotalExp_Card,(s.wSharePoint - s.wShareTotalExp_NoCard) * 0.8 -s.wShareTotalExp_Card),
+	--	s.wNonShareNetPoint =IIF(s.wNonSharePoint - s.wNonShareTotalExp_NoCard < 0,s.wNonSharePoint - s.wNonShareTotalExp_NoCard - s.wNonShareTotalExp_Card,(s.wNonSharePoint - s.wNonShareTotalExp_NoCard) * 0.8 -s.wNonShareTotalExp_Card)	
+	--FROM #sTranList s
+
+	--2020-11-18  積分-消費-(卡消費 /0.8)
 	UPDATE s SET
-		s.wShareNetPoint =IIF(s.wSharePoint - s.wShareTotalExp_NoCard < 0,s.wSharePoint - s.wShareTotalExp_NoCard - s.wShareTotalExp_Card,(s.wSharePoint - s.wShareTotalExp_NoCard) * 0.8 -s.wShareTotalExp_Card),
-		s.wNonShareNetPoint =IIF(s.wNonSharePoint - s.wNonShareTotalExp_NoCard < 0,s.wNonSharePoint - s.wNonShareTotalExp_NoCard - s.wNonShareTotalExp_Card,(s.wNonSharePoint - s.wNonShareTotalExp_NoCard) * 0.8 -s.wNonShareTotalExp_Card)	
+		s.wShareNetPoint = (s.wSharePoint - s.wShareTotalExp_NoCard - (s.wShareTotalExp_Card / 0.8)),
+		s.wNonShareNetPoint = (s.wNonSharePoint - s.wNonShareTotalExp_NoCard - (s.wNonShareTotalExp_Card/0.8))
 	FROM #sTranList s
 
 	-- Total Expense
@@ -221,9 +228,8 @@ BEGIN
 						FROM #sTranList tl
 						LEFT JOIN #tmpCurrRate curr ON tl.wCurrCode = curr.wCurrCode)
 
-	-- Total SharePoint
-
-	SET @sTotalSharePoint = (SELECT SUM(tl.wSharePoint * curr.wFxRate)  
+	-- Total SharePoint (總積分 = 共用積分-欠前消費)
+	SET @sTotalSharePoint = (SELECT SUM((tl.wSharePoint-tl.wShareBFExp) * curr.wFxRate)  
 	FROM #sTranList tl 
 	LEFT JOIN #tmpCurrRate curr ON tl.wCurrCode = curr.wCurrCode)
 

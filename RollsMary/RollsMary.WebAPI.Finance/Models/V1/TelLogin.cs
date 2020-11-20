@@ -88,8 +88,8 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "isAgree")]
         public string IsAcceptAgreement { get; set; }
 
-        //[JsonProperty(PropertyName = "needSpecialOTP")]
-        //public string NeedSpecialOTP { get; set; }
+        [JsonProperty(PropertyName = "needSpecialOTP")]
+        public string NeedSpecialOTP { get; set; }
 
 
     }

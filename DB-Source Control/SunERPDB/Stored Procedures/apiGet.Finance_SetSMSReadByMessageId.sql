@@ -10,6 +10,7 @@ CREATE PROCEDURE [apiGet].[Finance_SetSMSReadByMessageId]
 	@pTel	  			VARCHAR(20),		
 	@pCompNo			INT,					--公司編號
 	@pMessageId			VARCHAR(14)	,
+	@pSMSType			VARCHAR(50),
 
 	@pErrCode			INT				OUTPUT,
     @pErrMsg			NVARCHAR(200)	OUTPUT
@@ -17,7 +18,7 @@ CREATE PROCEDURE [apiGet].[Finance_SetSMSReadByMessageId]
 	   Finance App
 	   10.4 Set SMS Read By MessageId 訊息功能-設置已讀訊息
 
-	   EXEC [apiGet].[Finance_SetSMSReadByMessageId] '1000010016', '90' , '62290222', 1234567892, '123' , 0, ''
+	   EXEC [apiGet].[Finance_SetSMSReadByMessageId] '1000010016', '90' , '62290222', 1234567892, '123' ,'', 0, ''
 	*/
 )
 AS
@@ -63,6 +64,7 @@ BEGIN
 			wAgentCodeIn = @pAgentCodeIn,
 			wCompNo = @pCompNo,
 			wMessageId = @pMessageId,
+			wSMSType = @pSMSType,
 			wIsReaded = 'Y',
 			wReadDT = dbo.fnUTC8Now()	
 		FOR JSON PATH

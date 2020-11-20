@@ -211,7 +211,7 @@ BEGIN
 		END) AS IsReaded
 	FROM cteFilteredSMSMessages es
 	LEFT JOIN cteUsrSMSGroup mUSG ON es.wSMSType = mUSG.wSMSType
-	LEFT JOIN dbo.FinanceAppsSMS fas ON es.wMessageId = fas.MessageId AND (('+' + fas.DialCode + '-' + fas.Tel) = @pTel OR fas.Tel = @pTel)
+	LEFT JOIN dbo.FinanceAppsSMS fas ON es.wMessageId = fas.MessageId AND es.wSMSType = fas.SMSType AND (('+' + fas.DialCode + '-' + fas.Tel) = @pTel OR fas.Tel = @pTel)
 	WHERE (es.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
 			AND (es.wTel = @pTel OR @pTel IS NULL)
 			AND (es.wCompNo = @pCompNo OR @pCompNo IS NULL)

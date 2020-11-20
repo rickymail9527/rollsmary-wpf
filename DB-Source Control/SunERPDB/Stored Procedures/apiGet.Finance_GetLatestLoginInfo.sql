@@ -34,7 +34,7 @@ BEGIN
 		AND faai.ActionStatus = 'S' 
 		AND faai.DialCode = @pDialCode
 		AND faai.Tel = @pTel
-		AND faai.AgentCodeIn = @pAgentCodeIn
+		AND (faai.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
 	ORDER BY faai.CrtTimestamp desc
 
 END

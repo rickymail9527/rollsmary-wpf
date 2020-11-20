@@ -168,7 +168,7 @@ BEGIN
 			END) AS IsReaded
 	FROM cteAllSMSMessages casm
 	LEFT JOIN cteUsrSMSGroup cusg ON cusg.wSMSType = casm.wSMSType
-	LEFT JOIN dbo.FinanceAppsSMS fas ON casm.wMessageId = fas.MessageId  AND (('+' + fas.DialCode + '-' + fas.Tel) = @pTel OR fas.Tel = @pTel)
+	LEFT JOIN dbo.FinanceAppsSMS fas ON casm.wMessageId = fas.MessageId AND casm.wSMSType = fas.SMSType AND (('+' + fas.DialCode + '-' + fas.Tel) = @pTel OR fas.Tel = @pTel)
 	LEFT JOIN (SELECT esm.RowID,esm.wRefRowID,esm.wMessage, 'ROLLSMARY' AS wDB FROM RollsMary.dbo.eSMSMessage esm
 				UNION ALL
 				SELECT sm.RowID,sm.RefRowID AS wRefRowID,sm.[Message] AS wMessage, 'SUNERP' AS wDB FROM SUNERP.dbo.SMSMessage sm
