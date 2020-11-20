@@ -23,7 +23,7 @@ namespace TestEntrustCardPrinterWPF {
         }
 
         private void Button_Click(object sender, RoutedEventArgs e) {
-            using (var _ecpProcess = new EntructCardPrinterProcess()) {
+            using (var _ecpProcess = new EntrustCardPrinterProcess()) {
                 try {
                     _ecpProcess.ActionEmboss(new CardPrinterOptions() {
                         PrinterName = "XPS Card Printer",

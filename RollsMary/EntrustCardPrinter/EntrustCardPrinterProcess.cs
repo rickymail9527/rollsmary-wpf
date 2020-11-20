@@ -163,7 +163,7 @@ internal class EmbossIndentDocument : PrintDocument, IDisposable {
     }
 }
 
-public class EntructCardPrinterProcess: IDisposable {
+public class EntrustCardPrinterProcess: IDisposable {
     EmbossIndentDocument _printDocument;
 
     public void Dispose() {
