@@ -496,7 +496,8 @@ BEGIN
 													ISNULL(@sPhoneNo, '') AS wTel,
 													'' AS wAgentCodeIn, 
 													@pMainCompNo AS wCompNo,
-													CAST(@pRefRowID AS VARCHAR(30)) AS wMessageId
+													CAST(@pRefRowID AS VARCHAR(30)) AS wMessageId,
+													ISNULL(@dType,'') AS wSMSType
 	
 											FOR JSON PATH, WITHOUT_ARRAY_WRAPPER 
 										);

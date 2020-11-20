@@ -1369,6 +1369,64 @@
 			"response": []
 		},
 		{
+			"name": "SetRequestId for EXPORT_REPORT",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"EXPORT_REPORT\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n     \"sfAppsReportData\":  [{\n        \"reportName\": \"0\",\n        \"fromDate\": \"2020-11-11\"\n    }]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for EXPORT_REPORT",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\":\"EXPORT_REPORT\",\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"requestId\":\"99000000011074\",\n    \"appsPassword\": \"123456\",\n    \"oneTimePassword\":\"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "ResetOneTimePassword",
 			"request": {
 				"method": "POST",
@@ -1769,6 +1827,35 @@
 						"api",
 						"Finance",
 						"AgentActiveAccountByQRCode"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "LogoutAndExpireCurrentJWTToken",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"appsId\" : \"12313\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"62352001\",\n    \"agentCodeIn\" : \"1000031235\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/LogoutAndExpireCurrentJWTToken",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"LogoutAndExpireCurrentJWTToken"
 					]
 				}
 			},
@@ -2651,7 +2738,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"agentCodeIn\" : \"1000031235\",\n    \"date\":\"2020-04-16\",\n    \"returnType\":\"O\",\n    \"markerType\":\"Y\",\n    \"showOverdueOnly\":\"M\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"language\":\"zh-TW\"\n}",
+					"raw": "{\n    \"ivrPassword\" : \"123456\",\n\t\"agentCodeIn\" : \"1000031235\",\n    \"date\":\"2020-04-16\",\n    \"returnType\":\"O\",\n    \"markerType\":\"Y\",\n    \"showOverdueOnly\":\"M\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"language\":\"zh-TW\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -2680,7 +2767,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n\t\"agentCodeIn\" : \"\",\n    \"fromDate\":\"2018-04-16\",\n    \"toDate\":\"2020-04-16\",\n    \"markerType\":\"\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"language\":\"en-GB\"\n}",
+					"raw": "{\n    \"ivrPassword\" : \"123456\",\n\t\"agentCodeIn\" : \"1000031235\",\n    \"fromDate\":\"2018-04-16\",\n    \"toDate\":\"2020-04-16\",\n    \"markerType\":\"\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"language\":\"en-GB\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -2709,7 +2796,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"agentCodeIn\" : \"1000031235\",\n    \"fromDate\":\"2018-04-12\",\n    \"toDate\":\"2020-04-12\",\n    \"returnType\":\"B\",\n    \"compNo\":33,\n    \"language\":\"zh-TW\"\n}",
+					"raw": "{\n      \"ivrPassword\" : \"123456\",\n    \"agentCodeIn\" : \"1000031235\",\n    \"fromDate\":\"2018-04-12\",\n    \"toDate\":\"2020-04-12\",\n    \"returnType\":\"B\",\n    \"compNo\":33,\n    \"language\":\"zh-TW\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -2738,7 +2825,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"agentCodeIn\" : \"\",\n    \"period\":\"201912\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"currCode\":\"HKD\",\n    \"language\":\"zh-TW\"\n}",
+					"raw": "{\n    \"ivrPassword\" : \"123456\",\n    \"agentCodeIn\" : \"\",\n    \"period\":\"201912\",\n    \"includeDown\":\"N\",\n    \"compNoStr\":\"33\",\n    \"currCode\":\"HKD\",\n    \"language\":\"zh-TW\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -2767,7 +2854,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"agentCodeIn\" : \"1000031235\",\n    \"period\":\"201912\",\n    \"compNo\":33,\n    \"currCode\":\"HKD\",\n    \"language\":\"zh-TW\"\n}",
+					"raw": "{\n    \"ivrPassword\" : \"123456\",\n    \"agentCodeIn\" : \"1000031235\",\n    \"period\":\"201912\",\n    \"compNo\":33,\n    \"currCode\":\"HKD\",\n    \"language\":\"zh-TW\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -2796,7 +2883,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"agentCodeIn\":\"1000010180\",\n    \"compNo\":\"10\",\n    \"fromDate\":\"2015-08-01\",\n    \"toDate\":\"2015-08-30\",\n    \"language\":\"zh-TW\"\n}",
+					"raw": "{\n    \"ivrPassword\" : \"123456\",\n    \"agentCodeIn\":\"1000010180\",\n    \"compNo\":\"10\",\n    \"fromDate\":\"2015-08-01\",\n    \"toDate\":\"2015-08-30\",\n    \"language\":\"zh-TW\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -2825,7 +2912,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"agentCodeIn\" : \"1000026478\",\n    \"period\":\"201911\",\n    \"language\":\"zh-TW\"\n}",
+					"raw": "{\n    \"ivrPassword\" : \"123456\",\n    \"agentCodeIn\" : \"1000026478\",\n    \"period\":\"201911\",\n    \"language\":\"zh-TW\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -3347,7 +3434,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"agentCodeIn\" : \"1000010016\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"compNo\" : \"10\",\n    \"messageIdList\" : [\n        {\n            \"messageId\":\"123\"\n        },\n        {\n            \"messageId\":\"223\"\n        }\n    ]\n}",
+					"raw": "{\n    \"agentCodeIn\" : \"1000010016\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66663300\",\n    \"compNo\" : \"10\",\n    \"messageIdList\" : [\n        {\n            \"messageId\":\"123\",\n            \"smsType\" : \"SMS_WELCOME\"\n        },\n        {\n            \"messageId\":\"223\",\n            \"smsType\" : \"SMS_WELCOME\"\n        }\n    ]\n}",
 					"options": {
 						"raw": {
 							"language": "json"

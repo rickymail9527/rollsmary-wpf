@@ -64,8 +64,8 @@ BEGIN
 			@sCompNo				INT,
 			@sIsReaded				CHAR(1),
 			@sAcknowledge			CHAR(1),
-			@sMessageId				VARCHAR(14)
-
+			@sMessageId				VARCHAR(14),
+			@sSMSType				VARCHAR(50);
 
 
 	SET @sBeginTranCount = @@trancount;
@@ -87,6 +87,7 @@ BEGIN
 			wCompNo			INT,
 			wCrtTimestamp	DATETIME2(7),
 			wMessageId		VARCHAR(14),
+			wSMSType		VARCHAR(50),
 			wIsReaded		CHAR(1),
 			wAcknowledge	CHAR(1),
 			wReadDT			DATETIME2(7),
@@ -101,7 +102,8 @@ BEGIN
 			@sCompNo = fasms.wCompNo,
 			@sIsReaded = fasms.wIsReaded,
 			@sAcknowledge = fasms.wAcknowledge,
-			@sMessageId = fasms.wMessageId
+			@sMessageId = fasms.wMessageId,
+			@sSMSType = fasms.wSMSType
 		FROM 
 			#sDataSet_FinanceAppsSMS fasms;
 
@@ -121,7 +123,7 @@ BEGIN
 				SET @pErrMsg = 'ERR_REQUIRED_ATTR_MISSING';
 				RAISERROR(@pErrMsg,16,1);
 			END	
-			ELSE IF (SELECT COUNT(fasms.RowID) FROM SUNERP.dbo.FinanceAppsSMS fasms WHERE fasms.DialCode = @sDialCode AND fasms.Tel = @sTel AND fasms.CompNo = @sCompNo AND fasms.MessageId = @sMessageId) > 0
+			ELSE IF (SELECT COUNT(fasms.RowID) FROM SUNERP.dbo.FinanceAppsSMS fasms WHERE fasms.DialCode = @sDialCode AND fasms.Tel = @sTel AND fasms.CompNo = @sCompNo AND fasms.MessageId = @sMessageId AND fasms.SMSType = @sSMSType) > 0
 			BEGIN
 				SET @pErrCode = 8023;
 				SET @pErrMsg = 'ERR_RECORDS_ALREADY_EXISTS';
@@ -152,7 +154,7 @@ BEGIN
 		ELSE IF  @pActionType = 'UPDATE_SMS_AS_READ' 
 		BEGIN
 
-			IF (SELECT COUNT(fasms.RowID) FROM SUNERP.dbo.FinanceAppsSMS fasms WHERE fasms.MessageId = @sMessageId ) <= 0
+			IF (SELECT COUNT(fasms.RowID) FROM SUNERP.dbo.FinanceAppsSMS fasms WHERE fasms.MessageId = @sMessageId AND fasms.SMSType = @sSMSType) <= 0
 			BEGIN
 				SET @pErrCode = 7017;
 				SET @pErrMsg = 'ERR_REFRID_IS_NOT_EXIST';

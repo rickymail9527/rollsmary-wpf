@@ -7,6 +7,7 @@ CREATE TABLE [dbo].[FinanceAppsSMS]
 [CompNo] [int] NULL,
 [CrtTimestamp] [datetime2] NULL,
 [MessageId] [bigint] NULL,
+[SMSType] [varchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [IsReaded] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [Acknowledge] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
 [ReadDT] [datetime2] NULL,
