@@ -20,7 +20,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         public string languageCd { get; set; }
 
         [JsonProperty(PropertyName = "agentDefaultChatUsers")]
-        public string AgentDefaultChatUsers { get; set; }
+        public string agentDefaultChatUsers { get; set; }
     }
 
     public class AgentLoginChatRoomRp : BaseReponseModel {
