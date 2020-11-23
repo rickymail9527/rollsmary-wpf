@@ -3,8 +3,7 @@ using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V1 {
 
-    public class AgentLoginChatRoomRt
-    {
+    public class AgentLoginChatRoomRt {
         [JsonProperty(PropertyName = "agentLogin")]
         public string agentLogin { get; set; }
 
@@ -56,7 +55,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
     public class RocketChatUserInfo {
         [JsonProperty(PropertyName = "_id")]
-        public string UserId { get; set; }
+        public string _Id { get; set; }
 
         [JsonProperty(PropertyName = "username")]
         public string Username { get; set; }

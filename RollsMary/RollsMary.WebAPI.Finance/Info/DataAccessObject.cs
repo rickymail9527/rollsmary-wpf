@@ -10965,7 +10965,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                             string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
 
                             var _rt = new GetChatUserListRt();
-                            var __rp = new GetRocketChatUserListRp();
                             List<Finance_GetAgentDefaultChatUserListResult> _Lst = _dc.Finance_GetAgentDefaultChatUserList(_agentCodeIn).ToList();
 
                             var _agentMDFollows = new List<string>();
@@ -10986,10 +10985,10 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _rt.AgentVIPFollows = JsonConvert.SerializeObject(_agentVIPFollows);
                             _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
 
-                            __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, 0);
-                            if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
-                                _errCode = __rp.code;
-                                _errMsg = __rp.message;
+                            _rp = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, 0);
+                            if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
+                                _errCode = _rp.code;
+                                _errMsg = _rp.message;
                             }
                         }
                     }

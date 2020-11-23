@@ -60,7 +60,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "agentCodeDisplay")]
         public string AgentCode_Display { get; set; }
 
-
         [JsonProperty(PropertyName = "agentCName")]
         public string AgentCName { get; set; }
 
