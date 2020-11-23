@@ -17,7 +17,7 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentSMSByTelWithFilter]
 	exec apiGet.Finance_GetAgentSMSByTelWithFilter '1000010016', '853', '66663300', '', '',100, N'[]',N'[]'
 	exec apiGet.Finance_GetAgentSMSByTelWithFilter '10000000015857', '852', '91118888', '', '',100, N'[]',N'[]'
 
-	exec apiGet.Finance_GetAgentSMSByTelWithFilter '', '853', '66663300', '', '', 100, N'["晨麗", "麗2"]', N'[]'
+	exec apiGet.Finance_GetAgentSMSByTelWithFilter '', '853', '66663300', '', '', 100, N'["晨麗", "麗2"]', N'[]', N'[{"compNo":34}]'
 
 	*/
 	@pAgentCodeIn	    VARCHAR(14),
@@ -93,16 +93,17 @@ BEGIN
 	--------------------------------------------------------------------------------------------------------------------------------
 
 	SELECT DISTINCT
-		wCompNo
+		wCompNo,
+		wCName
 	INTO #sDataSet_FilterCompNo
 	FROM RollsMary.dbo.mCompany mC WITH (NOLOCK)
 	
 	SELECT DISTINCT 
 		compNo
 	INTO #sDataSet_FilterCompNoList
-	FROM OPENJSON(@pFilterJson) 
+	FROM OPENJSON(@pCompanyFilterJson) 
 	WITH (
-		compNo	varchar(50)
+		compNo	INT
 	) 
 	IF @@ROWCOUNT > 0 BEGIN
 		DELETE FROM #sDataSet_FilterCompNo 
