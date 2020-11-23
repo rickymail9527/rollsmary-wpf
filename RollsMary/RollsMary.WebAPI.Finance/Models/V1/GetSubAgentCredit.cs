@@ -33,9 +33,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "agentCName")]
         public string wAgentCName { get; set; }
 
-        [JsonProperty(PropertyName = "currCodeTT")]
-        public string currency_code_TT { get; set; }
-
         [JsonProperty(PropertyName = "currCode")]
         public string currency_code { get; set; }
 

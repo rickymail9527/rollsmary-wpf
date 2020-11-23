@@ -22,27 +22,6 @@ CREATE PROCEDURE [apiGet].[Finance_GetTableSummary] (
 )
 AS
 BEGIN
-	CREATE TABLE #sTableImageLst
-	(
-		wRefRID					BIGINT,
-		wFileData			VARBINARY(max),
-		wDocExt			VARCHAR(5)
-	)
-	
-	INSERT INTO #sTableImageLst
-	(
-	    wRefRID,
-	    wFileData,
-	    wDocExt
-	)
-	SELECT ed.wRefRID, 
-			ed.wFileData,
-			ed.wDocExt
-	FROM RollsMary_Doc.dbo.eDocument ed 
-	WHERE ed.wRefTable = 'FinanceAppsCageInfo' 
-		AND ed.wSizeType= ISNULL(@pSizeType,'M') 
-		AND ed.wStatus = 'A'
-
 
 	;WITH cteView
 	AS
@@ -120,22 +99,21 @@ BEGIN
 		ISNULL(cfaci.CageAddress, '') AS CageAddress,
 		ISNULL(cfaci.CageDesc, '') AS CageDesc,
 		ISNULL(cfaci.UpdDt, '') AS CageUpdDt,
-		doc.wFileData AS FileData,
-		doc.wDocExt AS FileType,
+		ISNULL(ed.RowID, 0) AS wImageKey,
 		mc.wCurrCodeAvailable
 	FROM cteView cv
 	LEFT JOIN [RollsMary].[dbo].[mCompany] mc ON  cv.wCompNo = mc.wCompNo
 	LEFT JOIN cteFinanceAppsCageInfo cfaci ON cv.wCageCodeIn = cfaci.CageCodeIn AND cv.wCompNo = cfaci.CompNo
-	LEFT JOIN #sTableImageLst AS doc ON cv.wCageCodeIn = doc.wRefRID
+	LEFT JOIN RollsMary_Doc.dbo.eDocument ed 
+		ON ed.wRefTable = 'FinanceAppsCageInfo' 
+			AND ed.wSizeType= ISNULL(@pSizeType,'M') 
+			AND ed.wStatus = 'A'
+			AND cv.wCageCodeIn = ed.wRefRID
 	WHERE cv.wStatus = 'O'
 		AND (cv.wCompNo = @pCompNo OR ISNULL(@pCompNo, 0)  = 0)
 		AND (mc.wLocation = @pLocation OR ISNULL(@pLocation,'') = '')
-	GROUP BY cv.wCompNo, cv.wCageCodeIn, cv.wCompCName, cv.wCageCName, cv.wCompSeq, cfaci.CageAddress, cfaci.CageDesc,cfaci.UpdDt, doc.wFileData, doc.wDocExt, mc.wCurrCodeAvailable
+	GROUP BY cv.wCompNo, cv.wCageCodeIn, cv.wCompCName, cv.wCageCName, cv.wCompSeq, cfaci.CageAddress, cfaci.CageDesc,cfaci.UpdDt, ed.RowID, mc.wCurrCodeAvailable
 	ORDER BY cv.wCompSeq
-
-
-		IF OBJECT_ID('tempdb..#sTableImageLst') IS NOT NULL
-	   DROP TABLE #sTableImageLst;
 
 
 END

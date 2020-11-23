@@ -32,7 +32,7 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
                 setErrorResponse(actionContext, (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN, FinanceErrorCode.ERR_JWT_INVALID_TOKEN.ToString());
             } else if (!string.IsNullOrEmpty(_accessCode) && actionContext.Request.Headers.Authorization.Parameter == ("#" + _accessCode + "#")) { 
                  //OK
-            } else {
+            } else { 
                 try {
                     string _basePath = System.Web.Hosting.HostingEnvironment.ApplicationPhysicalPath;
                     string _filePath = _basePath + "Key\\publicKey.pem";
@@ -64,17 +64,20 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
             }
 
             base.OnActionExecuting(actionContext);
+
         }
 
         private static void setErrorResponse(HttpActionContext actionContext, int? errorCode, string errorMessage) {
-            if (errorCode <= 0)
-            {
+            if (errorCode <= 0){
                 errorCode = (int)FinanceErrorCode.SystemFailed;
             }
             var error = new HttpError();
             error.Add("errCd", errorCode);
             error.Add("errMsg", errorMessage);
             actionContext.Response = actionContext.Request.CreateErrorResponse(HttpStatusCode.Unauthorized, error);
+
+            string _apiName = actionContext?.Request?.RequestUri?.Segments?[actionContext.Request.RequestUri.Segments.Length - 1].ToString()?? "JwtAuthActionFilter" ;
+            Logging(_apiName, DateTime.Now, string.Empty, string.Empty, errorCode == 0 ? 200 : 400, 0, "", errorCode, errorMessage);
         }
 
         private static string DecodeToken(string token, string publicRsaKey) {
@@ -92,6 +95,31 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
                 rsa.ImportParameters(rsaParams);
                 // This will throw if the signature is invalid
                 return Jose.JWT.Decode(token, rsa, Jose.JwsAlgorithm.RS256);
+            }
+        }
+
+        private static void Logging(string pApiName, DateTime pRequestTimeUTC, string pRequestBody, string pResponseBody, decimal pResponseStatus, long pUserRid, string pAdditionalKey, int? pErrCode = 0, string pErrMsg = "") {
+            if (ConfigurationManager.AppSettings["ElasticSearchEndPoint"] != null) {
+                string _elasticEndpoint = ConfigurationManager.AppSettings["ElasticSearchEndPoint"].ToString();
+                string _indexName = "rollsmary-webapi-finance-" + Share.WebAPI.Helper.Utils.Now.ToString("yyyyMMdd");
+                APICallLoggingModel _log = new APICallLoggingModel() {
+                    RequestTimeUTC = pRequestTimeUTC,
+                    ClientIP =  "",
+                    App = "SUNFinance",
+                    Direction = LoggingDirection.IN,
+                    ApiName = pApiName,
+                    ClientRequestTime = new DateTime(1990, 1, 1),
+                    ResponseTimeUTC = DateTime.UtcNow,
+                    RequestBody = pRequestBody,
+                    ResponseStatus = pResponseStatus,
+                    ResponseBody = (pResponseBody.Length < 5000) ? pResponseBody : pResponseBody.Substring(0, 5000), //1000000
+                    UserRID = pUserRid,
+                    AdditionalKey = pAdditionalKey,
+                    ErrCode = (int)pErrCode,
+                    ErrMsg = pErrMsg
+                };
+
+                Share.WebAPI.Helper.Utils.ElasticLoggingApiCall(_elasticEndpoint, _indexName, _log);
             }
         }
     }

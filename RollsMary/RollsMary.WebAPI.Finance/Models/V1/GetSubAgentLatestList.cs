@@ -76,9 +76,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "agentCName")]
         public string wAgentCName { get; set; }
 
-        [JsonProperty(PropertyName = "currCodeTT")]
-        public string wCurrCode_TT { get; set; }
-
         [JsonProperty(PropertyName = "currCode")]
         public string wCurrCode { get; set; }
 

@@ -4066,6 +4066,35 @@
 			"response": []
 		},
 		{
+			"name": "GetImageByKey",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"imageKey\" : 100000021696\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/GetImageByKey",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"GetImageByKey"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "SetAgentTel",
 			"request": {
 				"method": "POST",

@@ -16,27 +16,6 @@ CREATE PROCEDURE [apiGet].[Finance_GetTableTranList] (
 AS
 BEGIN
     SET NOCOUNT ON;
-	
-	CREATE TABLE #sTableImageLst
-	(
-		wRefRID					BIGINT,
-		wFileData			VARBINARY(max),
-		wDocExt			VARCHAR(5)
-	)
-	
-	INSERT INTO #sTableImageLst
-	(
-	    wRefRID,
-	    wFileData,
-	    wDocExt
-	)
-	SELECT wRefRID, ed.wFileData , ed.wDocExt
-	FROM RollsMary_Doc.dbo.eDocument ed
-	WHERE ed.wRefTable = 'mTable'
-		AND ed.wSizeType = ISNULL(@pSizeType,'M') 
-		AND ed.wStatus = 'A'
-
-
 
 	SELECT 
 		mc.wCName, 
@@ -51,11 +30,14 @@ BEGIN
 			WHEN ISNULL(cwt.wCustomerCount, 0)<>0 THEN 'OCCUPIED'
 			WHEN ISNULL(tt.wBookingCount, 0)<>0 THEN 'BOOKED'
 			ELSE 'EMPTY' END) AS wUsagedStatus,
-		ed.wFileData AS FileData,
-		ed.wDocExt AS FileType
+		ISNULL(ed.RowID,0) AS wImageKey
 	FROM RollsMary.dbo.mTable mt
 	INNER JOIN RollsMary.dbo.mCompany mc ON mc.wCompNo = mt.wCompNo
-	LEFT JOIN #sTableImageLst  AS ed  ON mt.wTableCodeIn = ed.wRefRID
+	LEFT JOIN RollsMary_Doc.dbo.eDocument ed
+		ON ed.wRefTable = 'mTable'
+			AND ed.wSizeType = ISNULL(@pSizeType,'M') 
+			AND ed.wStatus = 'A'
+			AND mt.wTableCodeIn = ed.wRefRID
 	LEFT JOIN
 			(
 				SELECT wTableCodeIn, 
@@ -83,10 +65,7 @@ BEGIN
 				WHEN ISNULL(tt.wBookingCount, 0) <> 0 THEN 3
 				ELSE 0 END
 			  )
-
-	IF OBJECT_ID('tempdb..#sTableImageLst') IS NOT NULL
-	DROP TABLE #sTableImageLst;
-
 END
+
 
 GO

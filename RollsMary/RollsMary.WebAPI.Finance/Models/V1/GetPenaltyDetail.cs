@@ -29,9 +29,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
     public class PenaltySummaryModel {
 
-        //[JsonProperty(PropertyName = "trantypeTT")]
-        //public string wType_TT { get; set; }
-
         [JsonProperty(PropertyName = "tranType")]
         public string wType { get; set; }
 
@@ -43,9 +40,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "refNo")]
         public string wRefNo { get; set; }
-
-        //[JsonProperty(PropertyName = "currCodeTT")]
-        //public string wCurrCode_TT { get; set; }
 
         [JsonProperty(PropertyName = "currCode")]
         public string wCurrCode { get; set; }

@@ -21,9 +21,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "agentCName")]
         public string wCName { get; set; }
 
-        [JsonProperty(PropertyName = "nationalityCodeTT")]
-        public string wNationalityCodeTT { get; set; }
-
         [JsonProperty(PropertyName = "nationalityCode")]
         public string wNationalityCode { get; set; }
 
@@ -32,9 +29,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "sex")]
         public string wSex { get; set; }
-
-        [JsonProperty(PropertyName = "accountTypeCodeTT")]
-        public string wAccountTypeCodeTT { get; set; }
 
         [JsonProperty(PropertyName = "accountTypeCode")]
         public string wAccountTypeCode { get; set; }

@@ -94,7 +94,7 @@ BEGIN
 		inner join 
 			cteAgentLevel lv on lv.wAgentCodeIn=m.wAgentCodeIn
 		WHERE
-			(m.wAgentLevel != 1 OR m.wAgentCodeIn = @pAgentCodeIn)
+			(m.wAgentLevel >= 3 AND m.wStatus IN ('A','I'))
 		order by
 			m.wAgentLevel
 

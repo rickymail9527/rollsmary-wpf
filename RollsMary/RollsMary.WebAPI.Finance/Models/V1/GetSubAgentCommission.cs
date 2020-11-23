@@ -55,17 +55,11 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string agent_codein { get; set; }
 
-        [JsonProperty(PropertyName = "compNoTT")]
-        public string company_no_TT { get; set; }
-
         [JsonProperty(PropertyName = "compNo")]
         public int company_no { get; set; }
 
         [JsonProperty(PropertyName = "compCName")]
         public string company_name { get; set; }
-
-        [JsonProperty(PropertyName = "currCodeTT")]
-        public string currency_code_TT { get; set; }
 
         [JsonProperty(PropertyName = "currCode")]
         public string currency_code { get; set; }

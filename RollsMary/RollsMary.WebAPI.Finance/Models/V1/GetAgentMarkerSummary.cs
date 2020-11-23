@@ -21,9 +21,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
     public class AgentSummaryIOUModel {
 
-        [JsonProperty(PropertyName = "currCodeTT")]
-        public string currency_code_TT { get; set; }
-
         [JsonProperty(PropertyName = "currCode")]
         public string currency_code { get; set; }
 

@@ -34,8 +34,6 @@ BEGIN
 	 
 	  --Select * from @sRtnLst
 	  --RETURN
-	
-
 
 	DECLARE @sTotalIOUHKD            NUMERIC(18, 4) = 0,--總貸款
 		    @sTotalCapitalHKD        NUMERIC(18, 4) = 0,--總股本
@@ -47,197 +45,7 @@ BEGIN
 			@sTotalExpenseHKDCurMth NUMERIC(18, 4) = 0, --總消費(本月)
 
 		    @sCommHKD NUMERIC(18,4) = 0 --個人佣金(折算HKD)
-
-
-	--總貸款
-	CREATE table #sIOU (	
-			wAgentCodeIn VARCHAR(14)
-		,wAgentCode NVARCHAR(40)
-		,wAgentCode_Display NVARCHAR(60)
-		,wCName NVARCHAR(60)
-		,wAgentLevel INT
-		,wIsDirectCreditAcc CHAR(1)
-		
-		,wUpLvlAgentCodeIn VARCHAR(14)
-		,wUpLvlAgentCode_Display NVARCHAR(60)
-		,wUpLvlCName NVARCHAR(60)
-
-		,wURemark VARCHAR(20)
-
-		,wCreditAmt NUMERIC(18,4)
-		,wCapitalAmt NUMERIC(18,4)
-		,wMthInterestAmt NUMERIC(18,4)	
-		,wCreditCapitalAmt NUMERIC(18,4)
-		,wCashLoanAmt NUMERIC(18,4)
-		,wMasterCasinoCreditAmt NUMERIC(18,4)
-		,wEXPCreditAmt NUMERIC(18,4)
-		,wTTLEXPCreditAmt NUMERIC(18,4)
-		,wCreditAmtYellow NUMERIC(18,4)
-		,wCreditAmtForeign NUMERIC(18,4)
-		,wPokerCreditAmt NUMERIC(18,4)
-
-		,wFreezeAmt NUMERIC(18,4)
-		,wTTLFreezeAmt NUMERIC(18,4)
-
-		--凍M(自己)
-		,wIOUFreezeAmt NUMERIC(18,4)
-		,wIOUFreezeAmt_OD NUMERIC(18,4)
-		
-		--凍M(下線)
-		,wTTLIOUFreezeAmt NUMERIC(18,4)
-		,wTTLIOUFreezeAmt_OD NUMERIC(18,4)
-
-		--個人 未扣凍M 借貸
-		,wOutstanding_CAP NUMERIC(18,4)
-		,wOutstanding_MTH NUMERIC(18,4)
-		,wOutstanding_MASTER NUMERIC(18,4)
-		,wOutstanding_CREDIT NUMERIC(18,4)
-		,wOutstanding_IOU NUMERIC(18,4)
-		,wOutstanding_CIO NUMERIC(18,4)
-		,wOutstanding_CH NUMERIC(18,4)
-		,wOutstanding_Y NUMERIC(18,4)
-		,wOutstanding_Y_loan NUMERIC(18,4)
-		,wOutstanding_Y_Store NUMERIC(18,4)
-		,wOutstanding_Y_NSettle NUMERIC(18,4)
-		,wOutstanding_F NUMERIC(18,4)
-		,wOutstanding_F_loan NUMERIC(18,4)
-		,wOutstanding_F_Store NUMERIC(18,4)
-		,wOutstanding_F_NSettle NUMERIC(18,4)
-		,wOutstanding_POKER NUMERIC(18,4)
-
-		--個人 未扣凍M 借貸 -- 未過期
-		,wOutstanding_CAP_N NUMERIC(18,4)
-		,wOutstanding_MTH_N NUMERIC(18,4)
-		,wOutstanding_MASTER_N NUMERIC(18,4)
-		,wOutstanding_CREDIT_N NUMERIC(18,4)
-		,wOutstanding_IOU_N NUMERIC(18,4)
-		,wOutstanding_CIO_N NUMERIC(18,4)
-		,wOutstanding_CH_N NUMERIC(18,4)
-		,wOutstanding_Y_N NUMERIC(18,4)
-		,wOutstanding_Y_N_loan NUMERIC(18,4)
-		,wOutstanding_F_N NUMERIC(18,4)
-		,wOutstanding_F_N_loan NUMERIC(18,4)
-		,wOutstanding_POKER_N NUMERIC(18,4)
-
-		--個人 未扣凍M 借貸 -- 已過期
-		,wOutstanding_CAP_OD NUMERIC(18,4)
-		,wOutstanding_MTH_OD NUMERIC(18,4)
-		,wOutstanding_MASTER_OD NUMERIC(18,4)
-		,wOutstanding_CREDIT_OD NUMERIC(18,4)
-		,wOutstanding_IOU_OD NUMERIC(18,4)
-		,wOutstanding_CIO_OD NUMERIC(18,4)
-		,wOutstanding_CH_OD NUMERIC(18,4)
-		,wOutstanding_Y_OD NUMERIC(18,4)
-		,wOutstanding_Y_OD_loan NUMERIC(18,4)
-		,wOutstanding_F_OD NUMERIC(18,4)
-		,wOutstanding_F_OD_loan NUMERIC(18,4)
-		,wOutstanding_POKER_OD NUMERIC(18,4)
-
-	----------------------------------------------------------------------
-
-		--連下線 總 借貸
-		,wTTLOutstanding_CAP NUMERIC(18,4)
-		,wTTLOutstanding_MTH NUMERIC(18,4)
-		,wTTLOutstanding_MASTER NUMERIC(18,4)
-		,wTTLOutstanding_CREDIT NUMERIC(18,4)
-		,wTTLOutstanding_IOU NUMERIC(18,4)
-		,wTTLOutstanding_CIO NUMERIC(18,4)
-		,wTTLOutstanding_CH NUMERIC(18,4)
-		,wTTLOutstanding_Y NUMERIC(18,4)
-		,wTTLOutstanding_Y_loan NUMERIC(18,4)
-		,wTTLOutstanding_Y_Store NUMERIC(18,4)
-		,wTTLOutstanding_Y_NSettle NUMERIC(18,4)
-		,wTTLOutstanding_F NUMERIC(18,4)
-		,wTTLOutstanding_F_loan NUMERIC(18,4)
-		,wTTLOutstanding_F_Store NUMERIC(18,4)
-		,wTTLOutstanding_F_NSettle NUMERIC(18,4)
-		,wTTLOutstanding_POKER NUMERIC(18,4)
-	
-		--連下線 總 借貸 -- 未過期
-		,wTTLOutstanding_CAP_N NUMERIC(18,4)
-		,wTTLOutstanding_MTH_N NUMERIC(18,4)
-		,wTTLOutstanding_MASTER_N NUMERIC(18,4)
-		,wTTLOutstanding_CREDIT_N NUMERIC(18,4)
-		,wTTLOutstanding_IOU_N NUMERIC(18,4)
-		,wTTLOutstanding_CIO_N NUMERIC(18,4)
-		,wTTLOutstanding_CH_N NUMERIC(18,4)
-		,wTTLOutstanding_Y_N NUMERIC(18,4)
-		,wTTLOutstanding_Y_N_loan NUMERIC(18,4)
-		,wTTLOutstanding_F_N NUMERIC(18,4)
-		,wTTLOutstanding_F_N_loan NUMERIC(18,4)
-		,wTTLOutstanding_POKER_N NUMERIC(18,4)
-
-		--連下線 總 借貸 -- 已過期
-		,wTTLOutstanding_CAP_OD NUMERIC(18,4)
-		,wTTLOutstanding_MTH_OD NUMERIC(18,4)
-		,wTTLOutstanding_MASTER_OD NUMERIC(18,4)
-		,wTTLOutstanding_CREDIT_OD NUMERIC(18,4)
-		,wTTLOutstanding_IOU_OD NUMERIC(18,4)
-		,wTTLOutstanding_CIO_OD NUMERIC(18,4)
-		,wTTLOutstanding_CH_OD NUMERIC(18,4)
-		,wTTLOutstanding_Y_OD NUMERIC(18,4)
-		,wTTLOutstanding_Y_OD_loan NUMERIC(18,4)
-		,wTTLOutstanding_F_OD NUMERIC(18,4)
-		,wTTLOutstanding_F_OD_loan NUMERIC(18,4)
-		,wTTLOutstanding_POKER_OD NUMERIC(18,4)
-	----------------------------------------------------------------------
-
-		--連下線 已扣凍M 借貸
-		,wRealOutstanding_CAP NUMERIC(18,4)
-		,wRealOutstanding_MTH NUMERIC(18,4)
-		,wRealOutstanding_MASTER NUMERIC(18,4)
-		,wRealOutstanding_CREDIT NUMERIC(18,4)
-		,wRealOutstanding_IOU NUMERIC(18,4)
-		,wRealOutstanding_CIO NUMERIC(18,4)
-		,wRealOutstanding_CH NUMERIC(18,4)
-		,wRealOutstanding_Y NUMERIC(18,4)
-		,wRealOutstanding_F NUMERIC(18,4)
-		,wRealOutstanding_POKER NUMERIC(18,4)
-
-		--連下線 已扣凍M 借貸 -- 未過期
-		,wRealOutstanding_CAP_N NUMERIC(18,4)
-		,wRealOutstanding_MTH_N NUMERIC(18,4)
-		,wRealOutstanding_MASTER_N NUMERIC(18,4)
-		,wRealOutstanding_CREDIT_N NUMERIC(18,4)
-		,wRealOutstanding_IOU_N NUMERIC(18,4)
-		,wRealOutstanding_CIO_N NUMERIC(18,4)
-		,wRealOutstanding_CH_N NUMERIC(18,4)
-		,wRealOutstanding_Y_N NUMERIC(18,4)
-		,wRealOutstanding_F_N NUMERIC(18,4)
-		,wRealOutstanding_POKER_N NUMERIC(18,4)
-
-		--連下線 已扣凍M 借貸 -- 已過期
-		,wRealOutstanding_CAP_OD NUMERIC(18,4)
-		,wRealOutstanding_MTH_OD NUMERIC(18,4)
-		,wRealOutstanding_MASTER_OD NUMERIC(18,4)
-		,wRealOutstanding_CREDIT_OD NUMERIC(18,4)
-		,wRealOutstanding_IOU_OD NUMERIC(18,4)
-		,wRealOutstanding_CIO_OD NUMERIC(18,4)
-		,wRealOutstanding_CH_OD NUMERIC(18,4)
-		,wRealOutstanding_Y_OD NUMERIC(18,4)
-		,wRealOutstanding_F_OD NUMERIC(18,4)
-		,wRealOutstanding_POKER_OD NUMERIC(18,4)
-
-		----------------------------------------------------------------------
-
-		--罰息
-		,wIOUPenalty NUMERIC(18,4)
-		,wIOUPenalty_Y NUMERIC(18,4)
-		,wIOUPenalty_F NUMERIC(18,4)
-
-		,wTTLIOUPenalty NUMERIC(18,4)
-		,wTTLIOUPenalty_Y NUMERIC(18,4)
-		,wTTLIOUPenalty_F NUMERIC(18,4)
-
-	　　,wIOUPenalty_CH NUMERIC(18,4)				
-	　　,wTTLIOUPenalty_CH NUMERIC(18,4)			
-	　　,wIOUPenalty_CH_ExpiryDate DATE    
-		,wDnLvlAgentCodeIn VARCHAR(14)
-
-
-		,UNIQUE (wAgentCodeIn ASC,wAgentLevel ASC)
-	)
-
+				
 	--佣金 匯率
 	CREATE TABLE #sTmpCurrList
 	(
@@ -301,7 +109,6 @@ BEGIN
 	BEGIN
 		SET @sYearMth = CONVERT(VARCHAR(4), YEAR(@sCutOffDate)) + RIGHT('0' + CAST(MONTH(@sCutOffDate) AS VARCHAR(2)), 2);
 	END
-
 
 	DECLARE @sAgentCode NVARCHAR(20) ,
 			@sType VARCHAR(10);
@@ -423,13 +230,119 @@ BEGIN
 	-------------------------------------------------------------------------------
 			    
 	--總貸款	
-	INSERT INTO #sIOU
-	EXEC Rollsmary.[spq].[GetAgentSummaryCredit_UpLvl_V3] @sAgentCodeIn,'N','A','HKD' 
+	/* 不用唱M, 拎全線 */
+	--INSERT INTO #sIOU
+	--EXEC Rollsmary.[spq].[GetAgentSummaryCredit_UpLvl_V3] @sAgentCodeIn,'N','A','HKD' 
 
-	SELECT @sTotalIOUHKD = ISNULL((i.wRealOutstanding_CAP + i.wRealOutstanding_MTH + i.wRealOutstanding_MASTER + i.wRealOutstanding_CREDIT + 
-								   i.wRealOutstanding_IOU + i.wRealOutstanding_CIO + i.wRealOutstanding_CH + i.wRealOutstanding_F + i.wRealOutstanding_Y +i.wRealOutstanding_POKER),0) 
-	FROM #sIOU i
+	--SELECT @sTotalIOUHKD = ISNULL((i.wRealOutstanding_CAP + i.wRealOutstanding_MTH + i.wRealOutstanding_MASTER + i.wRealOutstanding_CREDIT + 
+	--							   i.wRealOutstanding_IOU + i.wRealOutstanding_CIO + i.wRealOutstanding_CH + i.wRealOutstanding_F + i.wRealOutstanding_Y +i.wRealOutstanding_POKER),0) 
+	--FROM #sIOU i
 
+	SELECT *
+    INTO #subAgentCodeIn
+    FROM Rollsmary.dbo.mAgentLevel
+    WHERE wLvlAgentCodeIn = @sAgentCodeIn
+		AND ((   wExpireYearMth >= @sYearMth
+			    AND wEffectYearMth <= @sYearMth
+			)
+			OR ISNULL(wExpireYearMth, '') = ''
+		    );
+
+	SELECT
+	   IOU.wAgentCodeIn,
+	   IOU.wCurrCode,
+	   IOU.wIOU,
+	   IOU.wIOUOverdue
+    INTO #sIOU
+    FROM
+    (   SELECT
+		  e.wAgentCodeIn AS wAgentCodeIn,
+		  e.wCurrCode AS wCurrCode,
+		  ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0) AS wIOU,
+		  (CASE
+			   WHEN DATEADD(d, e.wCreditDay - 1, CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0)
+			   ELSE 0
+		   END
+		  ) AS wIOUOverdue
+	   FROM Rollsmary.dbo.eIOUTran e WITH (NOLOCK)
+	   INNER JOIN #subAgentCodeIn al ON e.wAgentCodeIn = al.wAgentCodeIn
+	   WHERE e.wTranType IN ('SO', 'IO', 'CIO', 'PO')
+		    --AND
+		    --	e.wStatus = 'O'
+		    AND CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) <= @sCutOffDate
+		    AND ((   e.wStatus = 'O'
+				   OR CONVERT(DATE, e.wLastSettleDate) > @sCutOffDate
+			    )
+			   )
+	   --and isnull(e.wBadDebt, 'N') = 'N'
+	   -- Special IOU
+	   UNION ALL
+	   SELECT
+		  e.wAgentCodeIn AS wAgentCodeIn,
+		  e.wCurrCode AS wCurrCode,
+		  ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0) AS wIOU,
+		  (CASE
+			   WHEN DATEADD(d, e.wCreditDay - 1, CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime))) < @sCutOffDate THEN ISNULL(e.wAmount, 0) - ISNULL(e.wTotSetAmt, 0)
+			   ELSE 0
+		   END
+		  ) AS wIOUOverdue
+	   FROM Rollsmary.dbo.eSpecialIOUTran e WITH (NOLOCK)
+	   INNER JOIN #subAgentCodeIn al ON e.wAgentCodeIn = al.wAgentCodeIn
+	   WHERE e.wTranType IN ('SO', 'IO', 'CIO', 'PO')
+		    --e.wTranType in ('SO', 'IO', 'CIO','TSO','CWO')
+		    AND e.wType IN ('Y', 'F')
+		    --AND
+		    --	wCheckOutDateTime IS NOT NULL
+		    --AND
+		    --	e.wStatus = 'O'
+		    AND CONVERT(DATE, ISNULL(e.wCheckOutDateTime, e.wCurDateTime)) <= @sCutOffDate
+		    AND ((   e.wStatus = 'O'
+				   OR CONVERT(DATE, e.wLastSettleDate) > @sCutOffDate
+			    )
+			   )
+    ) AS IOU
+
+
+	;WITH cteIOU AS
+    (
+	    -- Get IOU (Expire eg. 8月7日, 15天, 到期日是8月21日, 如到22日就是過期)
+	   SELECT
+		  rn.wAgentCodeIn,
+		  rn.wCurrCode,
+		  SUM(rn.wIOU) AS wIOU,
+		  SUM(rn.wIOUOverdue) AS wIOUOverdue
+	   FROM
+	   #sIOU AS rn
+	   WHERE rn.wAgentCodeIn = @sAgentCodeIn
+	   GROUP BY rn.wAgentCodeIn,
+			  rn.wCurrCode
+    ), cteIOUDnLvl AS
+    (
+	    -- Get IOU Under (Expire eg. 8月7日, 15天, 到期日是8月21日, 如到22日就是過期)
+	   SELECT
+		  rn.wAgentCodeIn,
+		  rn.wCurrCode,
+		  SUM(rn.wIOU) AS wIOU,
+		  SUM(rn.wIOUOverdue) AS wIOUOverdue
+	   FROM #sIOU AS rn
+	   WHERE rn.wAgentCodeIn <> @sAgentCodeIn
+	   GROUP BY rn.wAgentCodeIn,
+			  rn.wCurrCode
+    ), -- Header
+	    cteIOUDnLvlHdr AS
+    (
+	   SELECT
+		  @sAgentCodeIn AS wAgentCodeIn,
+		  cteIOUDnLvl.wCurrCode,
+		  SUM(cteIOUDnLvl.wIOU) AS wIOU,
+		  SUM(cteIOUDnLvl.wIOUOverdue) AS wIOUOverdue
+	   FROM cteIOUDnLvl
+	   GROUP BY cteIOUDnLvl.wCurrCode
+    )
+	SELECT @sTotalIOUHKD = SUM((cl.wIOU * (1 / curr.wFxRate)) + (id.wIOU * (1 / curr.wFxRate)))
+	FROM cteIOU cl
+		LEFT JOIN cteIOUDnLvlHdr AS id ON cl.wAgentCodeIn = id.wAgentCodeIn AND cl.wCurrCode = id.wCurrCode
+		Left JOIN #tmpCurrRate curr ON curr.wToCurrCode = cl.wCurrCode
 	-------------------------------------------------------------------------------
 			
 	SELECT @sTotalCapitalHKD = SUM((ISNULL(ab.wCapitalAmt, 0) + ISNULL(ab.wForeignCapitalAmt, 0)) * (1/ISNULL(curr.wFxRate,1))), --股本
@@ -513,6 +426,9 @@ BEGIN
 
 	SELECT * FROM @sRtnLst
 
+	
+	IF OBJECT_ID('tempdb..#subAgentCodeIn') IS NOT NULL
+		DROP TABLE #subAgentCodeIn
 	IF OBJECT_ID('tempdb..#sIOU') IS NOT NULL
 		DROP TABLE #sIOU
 	IF OBJECT_ID('tempdb..#sSettleCurrList') IS NOT NULL
@@ -528,6 +444,7 @@ BEGIN
 
 
 END
+
 
 
 

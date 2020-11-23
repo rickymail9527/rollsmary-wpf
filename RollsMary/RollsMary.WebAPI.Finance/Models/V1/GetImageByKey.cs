@@ -11,5 +11,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "image")]
         public System.Data.Linq.Binary FileData { get; set; }
+
     }
 }

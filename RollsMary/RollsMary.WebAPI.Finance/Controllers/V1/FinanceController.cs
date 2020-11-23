@@ -1169,7 +1169,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V1 {
         #endregion
 
         #region 14.3 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
-        //14.2 Get Table Summary 實時包房-獲取貴賓廳列表
+        //14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
         [ActionName("GetImageByKey")]
         [HttpPost]
         public IHttpActionResult GetImageByKey([FromBody] GetImageByKeyRt pRt) {

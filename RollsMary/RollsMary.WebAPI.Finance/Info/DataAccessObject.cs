@@ -249,7 +249,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _errMsg = FinanceErrorCode.SystemFailed.ToString();
                     }
 
-
                     if (_redis.IsConnected) {
                         IDatabase redisDB = _redis.GetDatabase(5);
                         if (redisDB.KeyExists(pCaptchaID)) {
@@ -465,7 +464,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _tr = _dc.Finance_GetTelRequest(pGuid).FirstOrDefault();
                         }
                         /* SF Apps Phase 1 */
-
 
                         _model.tel_ext = _tr.TelExt_In;
                         _model.datetime = DateTime.Now;
@@ -1933,7 +1931,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                         //獲取IVR密碼,並生成動態的部分密碼的位,例如：1-2-3-6,表示需要輸入IVR密碼的第1、2、3、6位
-                        if (_errCode == (int)FinanceErrorCode.NoError && pRt.pSysSource == "SFAPPS" && new string[] { "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH" }.Contains(pRt.pSysFunction)) {
+                        if (_errCode == (int)FinanceErrorCode.NoError && pRt.pSysSource == "SFAPPS" && new string[] { "IVR_PARTIAL", "IVR_CHANGE", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH" }.Contains(pRt.pSysFunction)) {
                             Finance_GetAgentIVRResult _ivr = _dc.Finance_GetAgentIVR(string.IsNullOrEmpty(pRt.pAgentCodeIn_Auth) ? pRt.pAgentCodeIn : pRt.pAgentCodeIn_Auth).FirstOrDefault();
                             if (_ivr != null) {
                                 if (!string.IsNullOrEmpty(_ivr.wIVRPwd)) {
@@ -2122,7 +2120,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             if (_request != null
                                 && !string.IsNullOrEmpty(_request.wIVRPwd)
                                 && pRt.pSysSource == "SFAPPS"
-                                && new string[] { "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "SET_TRANSFER_CENTRE", "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "RESET_PRIVATE_PASSWORD", "SET_AGENT_PRIVATE_PERM", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH", "IVR_APP" }.Contains(pRt.pSysFunction)) {
+                                && new string[] { "IVR_PARTIAL", "IVR_CHANGE", "SET_TRANSFER_CENTRE", "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "RESET_PRIVATE_PASSWORD", "SET_AGENT_PRIVATE_PERM", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH", "IVR_APP" }.Contains(pRt.pSysFunction)) {
                                 Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                                 _symCrpt.Salt = Lang.wSalt;
 
@@ -4730,15 +4728,15 @@ namespace RollsMary.WebAPI.Finance.Info {
                     objGraphics.DrawLine(Pens.Black, objRandom.Next(0, 50), objRandom.Next(10, 30), objRandom.Next(0, 200), objRandom.Next(0, 50));
                     objGraphics.DrawRectangle(Pens.Blue, objRandom.Next(0, 20), objRandom.Next(0, 20), objRandom.Next(50, 80), objRandom.Next(0, 20));
                     objGraphics.DrawLine(Pens.Blue, objRandom.Next(0, 20), objRandom.Next(10, 50), objRandom.Next(100, 200), objRandom.Next(0, 80));
-                    Brush objBrush =
-                        default(Brush);
+                    Brush objBrush = default(Brush);
+
                     //create background style
-                    HatchStyle[] aHatchStyles = new HatchStyle[]
-                    {
+                    HatchStyle[] aHatchStyles = new HatchStyle[] {
                         HatchStyle.BackwardDiagonal, HatchStyle.Cross, HatchStyle.DashedDownwardDiagonal, HatchStyle.DashedHorizontal, HatchStyle.DashedUpwardDiagonal, HatchStyle.DashedVertical,
                         HatchStyle.DiagonalBrick, HatchStyle.DiagonalCross, HatchStyle.Divot, HatchStyle.DottedDiamond, HatchStyle.DottedGrid, HatchStyle.ForwardDiagonal, HatchStyle.Horizontal,
                         HatchStyle.HorizontalBrick, HatchStyle.LargeCheckerBoard, HatchStyle.LargeConfetti, HatchStyle.LargeGrid, HatchStyle.LightDownwardDiagonal, HatchStyle.LightHorizontal
                     };
+
                     //create rectangular area
                     RectangleF oRectangleF = new RectangleF(0, 0, 300, 300);
                     //objBrush = new HatchBrush(aHatchStyles[objRandom.Next(aHatchStyles.Length - 3)],
@@ -4750,16 +4748,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                                             Color.FromArgb((objRandom.Next(100, 255)), (objRandom.Next(100, 255)), (objRandom.Next(100, 255)))
                                             : Color.FromArgb(_foreColorARGB);
 
-
                     string _ImgBackColorCode = pRt.pImgBackColorCode ?? pRt.pImgBackColorCode;
                     int _backColorARGB = Int32.Parse(_ImgBackColorCode.Replace("#", ""), NumberStyles.HexNumber);
                     Color _backColor = string.IsNullOrEmpty(_ImgForeColorCode) ? Color.White : Color.FromArgb(_backColorARGB);
 
-
-                    objBrush = new HatchBrush(aHatchStyles[objRandom.Next(aHatchStyles.Length - 3)],
-                                         _foreColor, _backColor);
-
-
+                    objBrush = new HatchBrush(aHatchStyles[objRandom.Next(aHatchStyles.Length - 3)], _foreColor, _backColor);
                     objGraphics.FillRectangle(objBrush, oRectangleF);
 
                     //Generate the image for captcha
@@ -4786,6 +4779,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                     Guid _guid = Guid.NewGuid();
                     returnID = _guid.ToString();
+
                     _redisDB.StringSet(returnID, _captchaVerify, new TimeSpan(0, 3, 0));
                 } else {
                     _errCode = (int)FinanceErrorCode.ERR_CAPTCHA_FAILED;
@@ -5031,7 +5025,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                 _errCode = (int)FinanceErrorCode.SystemFailed;
                 _errMsg = _ex.Message;
             }
-
 
             Logging("GetCompanyList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
@@ -5556,8 +5549,6 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                             List<Finance_GetAgentSummaryInHKDResult> _resultLst = _dc.Finance_GetAgentSummaryInHKD(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pType).ToList();
 
-                            List<AgentSummaryInHKDModel> _list = new List<AgentSummaryInHKDModel>();
-
                             if (_resultLst != null && _resultLst.Any()) {
                                 _resultLst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentSummaryInHKDModel>()));
                             }
@@ -5739,10 +5730,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                         List<Finance_GetAgentSummaryDetailResult> _lst = _dc.Finance_GetAgentSummaryDetail(pRt.pAgentCodeIn, pRt.pShowType, pRt.pMthType, pRt.pPlayType, pRt.pCurrCode, pRt.pIncludeDown).ToList();
 
                         if (_lst != null && _lst.Any()) {
-
                             _rp.TotalAmount = _lst.Select(s => s.TotalAmount).FirstOrDefault();
                             _lst.ForEach(s => _rp.DataLst.Add(s.CastWithPropertyNames<AgentSummaryDetailDataLstModel>()));
-
                         }
                     }
                 } catch (Exception _ex) {
@@ -5987,7 +5976,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _dc.CommandTimeout = 45;
 
                         List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "DRINK", pRt.pCurrCode, pRt.pPointsType, pRt.pExpiryType, pRt.pYearMth, "").ToList();
-
+                        
                         if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
                             _rp.wTotalExp = _lst.FirstOrDefault()?.wTotalExp;
                             _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentBFPointSummaryModel>()));
@@ -6077,7 +6066,6 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                             foreach (Finance_GetAgentMarkerSummaryResult _m in _resultLst) {
                                 _list.Add(new AgentSummaryIOUModel() {
-                                    currency_code_TT = _m.wCurrCode_TT,
                                     currency_code = _m.wCurrCode,
                                     credit_total = (_m.wCreditTotal ?? 0),
                                     credit = _m.wCredit ?? 0,
@@ -6105,11 +6093,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 });
                             }
                         }
-
                         _rp.Lst = _list;
-
                     }
-
 
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -6159,7 +6144,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                             }
                         }
                     }
-
 
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -6394,17 +6378,14 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _rp.wTotDrinkShare = _resultLst.FirstOrDefault().wTotDrinkShare;
                             _rp.wTotDrinkNonShare = _resultLst.FirstOrDefault().wTotDrinkNonShare;
 
-
                             foreach (Finance_GetSubAgentInfoByTypeDtlResult _m in _resultLst.ToList()) {
                                 _list.Add(new SubAgentCommissionDtlModel() {
                                     agent_name = _m.wAgentCName,
                                     agent_code = _m.wAgentCode,
                                     agent_code_display = _m.wAgentCode_Display,
                                     agent_codein = _m.wAgentCodeIn,
-                                    company_no_TT = "TT_COMPANY",
                                     company_no = _m.wCompNo ?? 0,
                                     company_name = _m.wCompCName,
-                                    currency_code_TT = "TT_CURRENCY",
                                     currency_code = _m.wCurrCode,
                                     rolling_amount = (_m.wRolling) ?? 0,
                                     commission_amount = _m.wComm ?? 0,
@@ -6510,11 +6491,9 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _rp.wAgentCode_Display = _result?.wAgentCode_Display ?? string.Empty;
                             _rp.wAgentCodeIn = _result?.wAgentCodeIn ?? string.Empty;
                             _rp.wCName = _result.wCName ?? string.Empty;
-                            _rp.wNationalityCodeTT = _result.wNationalityCode_TT ?? string.Empty;
                             _rp.wNationalityCode = _result.wNationalityCode ?? string.Empty;
                             _rp.wNationality = _result.wNationality ?? string.Empty;
                             _rp.wSex = _result.wSex != null ? _result.wSex.ToString() : "";
-                            _rp.wAccountTypeCodeTT = _result.wAccountTypeCode_TT ?? string.Empty;
                             _rp.wAccountTypeCode = _result.wAccountTypeCode ?? string.Empty;
                             _rp.wAccountType = _result.wAccountType ?? string.Empty;
                             _rp.wCreateDate = _result.wCreateDate;
@@ -6522,7 +6501,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _rp.wTelSMS = _result.wTelSMS ?? string.Empty;
                             _rp.wTelSMSRoll = _result.wTelSMS_Roll ?? string.Empty;
                             _rp.wIDNo = _result.wIDNo ?? string.Empty;
-
                         }
 
                     }
@@ -6568,7 +6546,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     wAgentCode_Display = _m.wAgentCode_Display ?? string.Empty,
                                     wAgentCodeIn = _m.wAgentCodeIn ?? string.Empty,
                                     wAgentCName = _m.wAgentCName ?? string.Empty,
-                                    currency_code_TT = _m.wCurrCode_TT ?? string.Empty,
                                     currency_code = _m.wCurrCode,
                                     credit = _m.wCredit ?? 0,
                                     credit_operate = _m.wCredit_Y.GetValueOrDefault(),
@@ -6689,7 +6666,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                         wDirectDownLine = _m.wDirectDownLine ?? 0,
                                         wTotalDownLine = _m.wTotalDownLine ?? 0,
                                         wCreateDate = _m.wCreateDate
-
                                     });
                                 }
 
@@ -6827,7 +6803,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("getSubAgentLatestRecords", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("GetSubAgentLatestRecords", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -6877,7 +6853,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("getSubAgentInfoDtlByType", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("GetSubAgentInfoDtlByType", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -6925,7 +6901,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("getSubAgentInfoByType", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("GetSubAgentInfoByType", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -6961,7 +6937,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("getSubAgentSummary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("GetSubAgentSummary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -8971,7 +8947,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _rp = _lst.FirstOrDefault()?.CastWithPropertyNames<GetAppAuthPermAgreementSettingRp>();
                         }
                     }
-
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
@@ -9659,7 +9634,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         #region 14.3 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
         /// <summary>
-        /// 14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
+        /// 14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>

@@ -29,9 +29,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "mth")]
         public int wMonth { get; set; }
 
-        [JsonProperty(PropertyName = "currCodeTT")]
-        public string wCurrCode_TT { get; set; }
-
         [JsonProperty(PropertyName = "currCode")]
         public string wCurrCode { get; set; }
 
