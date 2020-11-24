@@ -34681,4 +34681,7 @@
   <data name="msgCardNameEnglishOnly" xml:space="preserve">
     <value>卡片名稱只能輸入英文字</value>
   </data>
+  <data name="msgBPlayCommStr" xml:space="preserve">
+    <value>代理佣金只能數字組成</value>
+  </data>
 </root>
