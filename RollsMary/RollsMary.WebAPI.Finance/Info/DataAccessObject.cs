@@ -76,6 +76,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     ClientRequestTime = new DateTime(1990, 1, 1),
                     ResponseTimeUTC = DateTime.UtcNow,
                     RequestBody = pRequestBody,
+                    RequestHeader = HttpContext.Current != null ? HttpContext.Current?.Request?.Headers?.ToString() : "",
                     ResponseStatus = pResponseStatus,
                     ResponseBody = (pResponseBody.Length < 5000) ? pResponseBody : pResponseBody.Substring(0, 5000), //1000000
                     UserRID = pUserRid,
@@ -1392,7 +1393,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            string[] _FinanceApps_SysFunction_Lst = { "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW", "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "RESET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "OTP_LOGIN", "UPDATE_AGENT_AUTH", "EXPORT_REPORT" };
+            string[] _FinanceApps_SysFunction_Lst = { "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW", "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "RESET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "IVR_PARTIAL", "IVR_VERIFY", "IVR_RESET", "IVR_CHANGE", "OTP_LOGIN", "UPDATE_AGENT_AUTH", "EXPORT_REPORT" };
 
             if (pRt == null || string.IsNullOrEmpty(pRt.pLicenseKey) || string.IsNullOrEmpty(pRt.pSysSource) || string.IsNullOrEmpty(pRt.pSysFunction) ||
                 (pRt.pSysSource == "SFAPPS" && (new string[] { "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "RESET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)))) ||
@@ -1931,7 +1932,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
 
                         //獲取IVR密碼,並生成動態的部分密碼的位,例如：1-2-3-6,表示需要輸入IVR密碼的第1、2、3、6位
-                        if (_errCode == (int)FinanceErrorCode.NoError && pRt.pSysSource == "SFAPPS" && new string[] { "IVR_PARTIAL", "IVR_CHANGE", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH" }.Contains(pRt.pSysFunction)) {
+                        if (_errCode == (int)FinanceErrorCode.NoError && pRt.pSysSource == "SFAPPS" && new string[] { "IVR_PARTIAL", "IVR_CHANGE", "IVR_VERIFY", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH" }.Contains(pRt.pSysFunction)) {
                             Finance_GetAgentIVRResult _ivr = _dc.Finance_GetAgentIVR(string.IsNullOrEmpty(pRt.pAgentCodeIn_Auth) ? pRt.pAgentCodeIn : pRt.pAgentCodeIn_Auth).FirstOrDefault();
                             if (_ivr != null) {
                                 if (!string.IsNullOrEmpty(_ivr.wIVRPwd)) {
@@ -2044,7 +2045,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            string[] _FinacneAPPS_SysFunction_Lst = { "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW", "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "IVR_PARTIAL", "IVR_RESET", "IVR_CHANGE", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "OTP_LOGIN", "UPDATE_AGENT_AUTH", "IVR_APP", "EXPORT_REPORT" };
+            string[] _FinacneAPPS_SysFunction_Lst = { "BO_TEMP_AGENT_PW", "BO_RESET_AGENT_PW", "TEL_ONETIME_LOGIN", "SET_AGENT_LOGIN_PW", "APPS_TEL_FIRST_LOGIN", "AGENT_ACTIVE_ACC", "TEL_FORGOT_PASSWORD", "AGENT_FORGOT_PASSWORD", "IVR_PARTIAL", "IVR_VERIFY", "IVR_RESET", "IVR_CHANGE", "SET_AGENT_AUTH", "SET_AUTH_ACCESS", "SET_TRANSFER_CENTRE", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "SET_AGENT_PRIVATE_PERM", "RESET_PRIVATE_PASSWORD", "SET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "OTP_LOGIN", "UPDATE_AGENT_AUTH", "IVR_APP", "EXPORT_REPORT" };
             string[] _PBXApiFunctionLst = { "APPS_FORGOT_PASSWORD" };
             if (string.IsNullOrEmpty(pRt.pLicenseKey)
                 || string.IsNullOrEmpty(pRt.pSysSource)
@@ -2058,6 +2059,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "TEL_FORGOT_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "AGENT_FORGOT_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAppsPassword))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "IVR_PARTIAL" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pIVRPassword))) ||
+                (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "IVR_VERIFY" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pIVRPassword))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "IVR_RESET" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pIVRPasswordNew))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "IVR_CHANGE" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pIVRPassword) || string.IsNullOrEmpty(pRt.pIVRPasswordNew))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_TRANSFER_CENTRE" && (string.IsNullOrEmpty(pRt.pAppsId))) ||
@@ -2120,7 +2122,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             if (_request != null
                                 && !string.IsNullOrEmpty(_request.wIVRPwd)
                                 && pRt.pSysSource == "SFAPPS"
-                                && new string[] { "IVR_PARTIAL", "IVR_CHANGE", "SET_TRANSFER_CENTRE", "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "RESET_PRIVATE_PASSWORD", "SET_AGENT_PRIVATE_PERM", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH", "IVR_APP" }.Contains(pRt.pSysFunction)) {
+                                && new string[] { "IVR_PARTIAL", "IVR_VERIFY", "IVR_CHANGE", "SET_TRANSFER_CENTRE", "SET_AGENT_AUTH", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "RESET_PRIVATE_PASSWORD", "SET_AGENT_PRIVATE_PERM", "SET_PRIVATE_PASSWORD", "UPDATE_AGENT_AUTH", "IVR_APP" }.Contains(pRt.pSysFunction)) {
                                 Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                                 _symCrpt.Salt = Lang.wSalt;
 
@@ -4011,6 +4013,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 }
                                                 #endregion
                                                 break;
+                                            case "IVR_VERIFY":
+                                                #region IVR_VERIFY
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                #endregion
+                                                break;
 
                                         }
 
@@ -5011,7 +5018,6 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-
             try {
                 using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
                     _dc.CommandTimeout = 45;
@@ -5912,9 +5918,12 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pPointsType > 1) {
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode)) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else if (pRt.pPointsType != 1 && pRt.pPointsType != 0) {
+                _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
             } else {
                 try {
                     if (string.IsNullOrEmpty(pRt.pYearMth)) {

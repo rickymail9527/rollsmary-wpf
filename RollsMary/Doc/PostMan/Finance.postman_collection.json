@@ -1427,6 +1427,64 @@
 			"response": []
 		},
 		{
+			"name": "SetRequestId for IVR_VERIFY",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n\t\"sysSource\":\"SFAPPS\",\n\t\"sysFunction\":\"IVR_VERIFY\",\n\t\"appsId\":\"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"agentCodeIn\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetRequestId",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetRequestId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SetVerifyAllPass for IVR_VERIFY",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"licenseKey\":\"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\":\"SFAPPS\",\n    \"sysFunction\":\"IVR_VERIFY\",\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"requestId\":\"99000000010984\",\n    \"ivrPassword\":\"123456\",\n    \"oneTimePassword\":\"123456\",\n    \"dialCode\" : \"853\",\n    \"tel\" : \"66660000\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\",\n    \"agentCodeIn\" : \"1000010856\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/SetVerifyAllPass",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"SetVerifyAllPass"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "ResetOneTimePassword",
 			"request": {
 				"method": "POST",

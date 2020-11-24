@@ -162,9 +162,16 @@ BEGIN
 				RAISERROR(@pErrMsg, 16, 1);
 			END
 
-			IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn AND ma.wStatus = 'A' AND ma.wType = 'AGENT') AND ISNULL(@sAgentCodeIn,'') <> '' BEGIN
-				SET @pErrCode = 4004;
-				SET @pErrMsg = 'ERR_AGENT_NOT_FOUND';
+			--IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn AND ma.wStatus = 'A' AND ma.wType = 'AGENT') AND ISNULL(@sAgentCodeIn,'') <> '' BEGIN
+			--	SET @pErrCode = 4004;
+			--	SET @pErrMsg = 'ERR_AGENT_NOT_FOUND';
+			--	RAISERROR(@pErrMsg, 16, 1);		
+			--END
+
+			IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn AND ma.wStatus = 'A') AND ISNULL(@sAgentCodeIn,'') <> ''
+			BEGIN
+				SET @pErrCode = 6000;
+				SET @pErrMsg = 'ERR_ACCOUNT_NOT_FOUND';
 				RAISERROR(@pErrMsg, 16, 1);		
 			END
 
@@ -174,6 +181,7 @@ BEGIN
 				RAISERROR(@pErrMsg, 16, 1);		
 			END
 
+			
 			IF NOT EXISTS(SELECT 1
 				FROM Rollsmary.dbo.mAgent ag
 				INNER JOIN Rollsmary.dbo.mAgent auth ON auth.wUpLvlAgentCodeIn = ag.wAgentCodeIn

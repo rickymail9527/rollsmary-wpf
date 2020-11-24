@@ -82,8 +82,12 @@ BEGIN
 
 			SET @pRowID = (SELECT TOP 1 faai.RowID 
 							FROM dbo.FinanceAppsAccountInfo faai 
-							WHERE faai.AgentCodeIn = @pAgentCodeIn AND faai.DialCode = @pDialCode 
-								AND faai.Tel = @pTel AND faai.ActionType = 'APPS_LOGIN' AND faai.ActionStatus = 'S')
+							WHERE faai.AgentCodeIn = @pAgentCodeIn 
+								AND faai.DialCode = @pDialCode 
+								AND faai.Tel = @pTel 
+								AND faai.ActionType = 'APPS_LOGIN' 
+								AND faai.ActionStatus = 'S'
+							ORDER BY faai.RowID DESC)
 
 			DECLARE @sJsonData NVARCHAR(max) = (
 				SELECT @pRowID AS wRowID,

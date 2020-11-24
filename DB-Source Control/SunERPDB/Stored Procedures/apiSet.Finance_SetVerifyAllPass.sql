@@ -73,7 +73,7 @@ BEGIN
 		ProcessType varchar(50)
 	)
 	INSERT @sIVRProcessType (ProcessType) 
-	SELECT                   [value] FROM string_split('SET_TELEBETTRAN_FUND_CONFIRM,IVR_PARTIAL,IVR_CHANGE,SET_TRANSFER_CENTRE,SET_AGENT_AUTH,SET_PIT_REQUEST,SET_PIT_REQUEST_NON_CHECKIN,RESET_PRIVATE_PASSWORD,SET_AGENT_PRIVATE_PERM,SET_PRIVATE_PASSWORD,UPDATE_AGENT_AUTH', ',')
+	SELECT                   [value] FROM string_split('SET_TELEBETTRAN_FUND_CONFIRM,IVR_PARTIAL,IVR_VERIFY,IVR_CHANGE,SET_TRANSFER_CENTRE,SET_AGENT_AUTH,SET_PIT_REQUEST,SET_PIT_REQUEST_NON_CHECKIN,RESET_PRIVATE_PASSWORD,SET_AGENT_PRIVATE_PERM,SET_PRIVATE_PASSWORD,UPDATE_AGENT_AUTH', ',')
 
     SET @sBeginTranCount = @@trancount;
     SET @pErrCode = 0;
@@ -184,11 +184,20 @@ BEGIN
 			RAISERROR (@pErrMsg, 16, 1);				
 		END
 
-		IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn AND ma.wStatus = 'A' AND ma.wType = 'AGENT') AND ISNULL(@sAgentCodeIn,'') <> '' BEGIN
-			SET @pErrCode = 4004;
-			SET @pErrMsg = 'ERR_AGENT_NOT_FOUND';
-			RAISERROR (@pErrMsg, 16, 1);		
+		--IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn AND ma.wStatus = 'A' AND ma.wType = 'AGENT') AND ISNULL(@sAgentCodeIn,'') <> '' BEGIN
+		--	SET @pErrCode = 4004;
+		--	SET @pErrMsg = 'ERR_AGENT_NOT_FOUND';
+		--	RAISERROR (@pErrMsg, 16, 1);		
+		--END
+
+
+		IF NOT EXISTS(SELECT 1 FROM Rollsmary.dbo.mAgent ma WHERE ma.wAgentCodeIn = @sAgentCodeIn AND ma.wStatus = 'A')  AND ISNULL(@sAgentCodeIn,'') <> '' 
+		BEGIN
+			SET @pErrCode = 6000;
+			SET @pErrMsg = 'ERR_ACCOUNT_NOT_FOUND';
+			RAISERROR(@pErrMsg, 16, 1);		
 		END
+
 
 		-- select related records into temp table 
 		SELECT * INTO #sApiAuthTran FROM dbo.FinanceAppsApiAuthTran WHERE RowID = @sRequestID
