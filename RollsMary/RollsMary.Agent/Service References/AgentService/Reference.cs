@@ -29867,6 +29867,9 @@ namespace RollsMary.Agent.AgentService {
         private string wProvinceDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wReferrerProfileRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wRollSMSUnderAgentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -30959,6 +30962,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wProvinceDescField, value) != true)) {
                     this.wProvinceDescField = value;
                     this.RaisePropertyChanged("wProvinceDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wReferrerProfileRID {
+            get {
+                return this.wReferrerProfileRIDField;
+            }
+            set {
+                if ((this.wReferrerProfileRIDField.Equals(value) != true)) {
+                    this.wReferrerProfileRIDField = value;
+                    this.RaisePropertyChanged("wReferrerProfileRID");
                 }
             }
         }

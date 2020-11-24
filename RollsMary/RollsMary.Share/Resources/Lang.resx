@@ -34711,5 +34711,7 @@
 	<data name="txtWorkingStartDate" xml:space="preserve">
     <value>開工日期</value>
   </data>
-
+	<data name="wReferrer" xml:space="preserve">
+    <value> 推薦人</value>
+  </data>
 </root>
