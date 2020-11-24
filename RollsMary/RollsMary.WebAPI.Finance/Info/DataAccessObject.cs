@@ -4967,7 +4967,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                             languageCd = _checkAgent.WrittenLang,
                                         };
                                         List<Finance_GetAgentDefaultChatUserListResult> _Lst = _dc.Finance_GetAgentDefaultChatUserList(pRt.pAgentCodeIn).ToList();
-                                        _loginRt.AgentDefaultChatUsers = JsonConvert.SerializeObject(_Lst);
+                                        _loginRt.agentDefaultChatUsers = JsonConvert.SerializeObject(_Lst);
                                         _rp.rocketChat = RollsMary.Share.Utils.CallApi<AgentLoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 15000, Share.Utils.CallApiMethod.POST);
                                     } else {
                                         _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
