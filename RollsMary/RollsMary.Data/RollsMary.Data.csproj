@@ -493,6 +493,7 @@
     <Compile Include="Extend\Agent\GetAgentCardInfoResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentListResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode.cs" />
     <Compile Include="Extend\Base\GetAgentCardResult.cs" />
     <Compile Include="Extend\Base\GetDocumentByCategoryDocTypeResult.cs" />
     <Compile Include="Extend\Base\GetSettleTranDtlSumDeduct_BaseResult.cs" />
@@ -877,6 +878,7 @@
     <Compile Include="Infos\Report\PokerReport\ExRptRptPokerTotalRolling.cs" />
     <Compile Include="Infos\Report\PokerReport\ExRptPokerMthWinLoss.cs" />
     <Compile Include="Infos\Report\RollingReport\ExRptRollingCenterListReport.cs" />
+    <Compile Include="Infos\Report\RollingReport\RptProgramCentreSettle.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetRollingSumSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetSCMv3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTipsSCMv3.cs" />
@@ -1985,6 +1987,7 @@
     <Compile Include="RequestModels\Agent\SetProcessManualAgentAccountTypeV4Rt.cs" />
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentReferrerByReferrerNoUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentBenefitsLstRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt.cs" />

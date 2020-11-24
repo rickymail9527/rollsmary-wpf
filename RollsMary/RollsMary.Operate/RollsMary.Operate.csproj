@@ -600,6 +600,9 @@
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranStaffRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranTripLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetRollTranDtlByOperateTranDtlRIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

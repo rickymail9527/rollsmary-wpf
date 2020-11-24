@@ -2077,7 +2077,7 @@ namespace RollsMary.Data.Infos.Agent {
 
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentSummary_RollingAmt(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCompNo, pRt.pLocationGrp, pRt.pPlayMethod, pRt.pShowSubLevel).ToList();
+                    _rtnList = _dc.GetAgentSummary_RollingAmt(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCompNo, pRt.pLocationGrp, pRt.pPlayMethod, pRt.pShowSubLevel, pRt.pIncludeProgramRolling).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -5537,7 +5537,7 @@ namespace RollsMary.Data.Infos.Agent {
 
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetSunPosExpTranSummaryByAgentCage(pRt.pAgentCodeIn, pRt.pAgentCodeIn_Auth, pRt.pExpType,pRt.pYearMth, pRt.pLineGrp).ToList();
+                    _rtnList = _dc.GetSunPosExpTranSummaryByAgentCage(pRt.pAgentCodeIn, pRt.pAgentCodeIn_Auth, pRt.pExpType, pRt.pYearMth, pRt.pLineGrp).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -5554,7 +5554,7 @@ namespace RollsMary.Data.Infos.Agent {
 
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetSunPosExpTranDtl(pRt.pAgentCodeIn, pRt.pAgentCodeIn_Auth, pRt.pExpType, pRt.pYearMth, pRt.pLineGrp,pRt.pCompNo,pRt.pCurrCode,pRt.bPageNum,pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetSunPosExpTranDtl(pRt.pAgentCodeIn, pRt.pAgentCodeIn_Auth, pRt.pExpType, pRt.pYearMth, pRt.pLineGrp, pRt.pCompNo, pRt.pCurrCode, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {

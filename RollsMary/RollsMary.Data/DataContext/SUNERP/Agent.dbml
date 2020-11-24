@@ -444,4 +444,14 @@
       <Column Name="wTtlWinLossHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentReferrer_UserControl" Method="GetAgentReferrer_UserControl">
+    <Parameter Name="pReferrerNo" Type="System.String" DbType="VarChar(8)" />
+    <ElementType Name="GetAgentReferrer_UserControlResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="ReferrerNo" Type="System.String" DbType="VarChar(8) NOT NULL" CanBeNull="false" />
+      <Column Name="ReferrerName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="NickName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>
