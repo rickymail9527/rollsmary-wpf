@@ -13273,6 +13273,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口號碼只能由英文和數字組成.
+        /// </summary>
+        public static string msgAgentCodeEngAndNumOnly {
+            get {
+                return ResourceManager.GetString("msgAgentCodeEngAndNumOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已有報告使用同一個証件號碼.
         /// </summary>
         public static string msgAgentMDHasReportWithSameIDNo {
@@ -13566,6 +13575,15 @@ namespace RollsMary.Share.Resources {
         public static string msgCardDateInvalid {
             get {
                 return ResourceManager.GetString("msgCardDateInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 卡片名稱只能輸入英文字.
+        /// </summary>
+        public static string msgCardNameEnglishOnly {
+            get {
+                return ResourceManager.GetString("msgCardNameEnglishOnly", resourceCulture);
             }
         }
         

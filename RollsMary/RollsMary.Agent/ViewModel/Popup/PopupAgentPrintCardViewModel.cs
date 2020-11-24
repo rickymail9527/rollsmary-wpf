@@ -69,13 +69,17 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         public override bool Before_SaveCommand() {
             Regex _noNumber = new Regex("[a-zA-Z]+");
-            Regex _codeIn = new Regex("^[A-Z]{1,}[0-9]");
-            if (string.IsNullOrEmpty(_CardName) || !_noNumber.IsMatch(_CardName)) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail);
+            Regex _codeIn = new Regex("[a-zA-Z0-9]+");
+            if (string.IsNullOrEmpty(_CardName) || string.IsNullOrEmpty(_AgentCodeIn)) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissData + ": " + Lang.global_txtCardName + ", " + Lang.global_txtCardAgentCodeIn);
                 return false;
             }
-            if (string.IsNullOrEmpty(_AgentCodeIn) || !_codeIn.IsMatch(_AgentCodeIn)) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail);
+            if (!_noNumber.IsMatch(_CardName)) {
+                ShowMessage(DialogType.Error, Lang.global_msgErrFormatInvalid + ": " + Lang.msgCardNameEnglishOnly);
+                return false;
+            }
+            if (!_codeIn.IsMatch(_AgentCodeIn)) {
+                ShowMessage(DialogType.Error, Lang.global_msgErrFormatInvalid + ": " + Lang.msgAgentCodeEngAndNumOnly);
                 return false;
             }
             return base.Before_SaveCommand();

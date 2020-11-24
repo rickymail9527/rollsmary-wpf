@@ -34675,4 +34675,10 @@
   <data name="global_txtCardIdentity" xml:space="preserve">
     <value>綁定身份</value>
   </data>
+  <data name="msgAgentCodeEngAndNumOnly" xml:space="preserve">
+    <value>戶口號碼只能由英文和數字組成</value>
+  </data>
+  <data name="msgCardNameEnglishOnly" xml:space="preserve">
+    <value>卡片名稱只能輸入英文字</value>
+  </data>
 </root>
