@@ -22516,6 +22516,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 助理員工和電話.
+        /// </summary>
+        public static string txtAssistantStaffAndTel {
+            get {
+                return ResourceManager.GetString("txtAssistantStaffAndTel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ATA編號.
         /// </summary>
         public static string txtATARefNo {
@@ -60061,6 +60070,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 服務員工和電話.
+        /// </summary>
+        public static string txtServiceStaffAndTel {
+            get {
+                return ResourceManager.GetString("txtServiceStaffAndTel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 服務類型.
         /// </summary>
         public static string txtServiceType {
@@ -69880,6 +69898,15 @@ namespace RollsMary.Share.Resources {
         public static string txtWorkingLocationDistribution {
             get {
                 return ResourceManager.GetString("txtWorkingLocationDistribution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開工日期.
+        /// </summary>
+        public static string txtWorkingStartDate {
+            get {
+                return ResourceManager.GetString("txtWorkingStartDate", resourceCulture);
             }
         }
         
@@ -79942,6 +79969,15 @@ namespace RollsMary.Share.Resources {
         public static string typePROGRAM_ROOT_Core {
             get {
                 return ResourceManager.GetString("typePROGRAM_ROOT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 單場單次明細報表.
+        /// </summary>
+        public static string typePROGRAMCENTRESETTLERPT_Report {
+            get {
+                return ResourceManager.GetString("typePROGRAMCENTRESETTLERPT_Report", resourceCulture);
             }
         }
         
@@ -98205,6 +98241,15 @@ namespace RollsMary.Share.Resources {
         public static string wRecollectTheKey {
             get {
                 return ResourceManager.GetString("wRecollectTheKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to  推薦人.
+        /// </summary>
+        public static string wReferrer {
+            get {
+                return ResourceManager.GetString("wReferrer", resourceCulture);
             }
         }
         

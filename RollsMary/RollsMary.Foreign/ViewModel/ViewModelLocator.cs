@@ -35,6 +35,7 @@ namespace RollsMary.Foreign.ViewModel {
             SimpleIoc.Default.Register<ForeignGameSiteLstViewModel>();
             SimpleIoc.Default.Register<ForeignGameSiteViewModel>();
             SimpleIoc.Default.Register<ForeignGameSiteDtlViewModel>();
+                SimpleIoc.Default.Register<ForeignIOUViewModel>();
             SimpleIoc.Default.Register<ForeignTranLstViewModel>();
             SimpleIoc.Default.Register<ForeignTranDtlViewModel>();
             SimpleIoc.Default.Register<ForeignTranDtlV2ViewModel>();
@@ -95,6 +96,13 @@ namespace RollsMary.Foreign.ViewModel {
         public static ForeignGameSiteDtlViewModel ForeignGameSiteDtl(string pKey) {
             string _key = Func.Get_RealKey<ForeignGameSiteDtlViewModel>(pKey);
             ForeignGameSiteDtlViewModel _vm = ServiceLocator.Current.GetInstance<ForeignGameSiteDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static ForeignIOUViewModel ForeignIOU(string pKey) {
+            string _key = Func.Get_RealKey<ForeignIOUViewModel>(pKey);
+            ForeignIOUViewModel _vm = ServiceLocator.Current.GetInstance<ForeignIOUViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
