@@ -8494,6 +8494,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口號碼.
+        /// </summary>
+        public static string global_txtCardAgentCodeIn {
+            get {
+                return ResourceManager.GetString("global_txtCardAgentCodeIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 操作.
+        /// </summary>
+        public static string global_txtCardControl {
+            get {
+                return ResourceManager.GetString("global_txtCardControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 卡消費(外).
         /// </summary>
         public static string global_txtCardExp_Ext {
@@ -8508,6 +8526,42 @@ namespace RollsMary.Share.Resources {
         public static string global_txtCardExp_Int {
             get {
                 return ResourceManager.GetString("global_txtCardExp_Int", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 綁定身份.
+        /// </summary>
+        public static string global_txtCardIdentity {
+            get {
+                return ResourceManager.GetString("global_txtCardIdentity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 卡片名稱.
+        /// </summary>
+        public static string global_txtCardName {
+            get {
+                return ResourceManager.GetString("global_txtCardName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 卡號碼.
+        /// </summary>
+        public static string global_txtCardNumber {
+            get {
+                return ResourceManager.GetString("global_txtCardNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 印卡.
+        /// </summary>
+        public static string global_txtCardPrint {
+            get {
+                return ResourceManager.GetString("global_txtCardPrint", resourceCulture);
             }
         }
         
@@ -13219,6 +13273,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口號碼只能由英文和數字組成.
+        /// </summary>
+        public static string msgAgentCodeEngAndNumOnly {
+            get {
+                return ResourceManager.GetString("msgAgentCodeEngAndNumOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已有報告使用同一個証件號碼.
         /// </summary>
         public static string msgAgentMDHasReportWithSameIDNo {
@@ -13426,6 +13489,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 代理佣金只能數字組成.
+        /// </summary>
+        public static string msgBPlayCommStr {
+            get {
+                return ResourceManager.GetString("msgBPlayCommStr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 好易投B數單不能偷食.
         /// </summary>
         public static string msgBPlayEasyBetCannotSecretPlay {
@@ -13512,6 +13584,15 @@ namespace RollsMary.Share.Resources {
         public static string msgCardDateInvalid {
             get {
                 return ResourceManager.GetString("msgCardDateInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 卡片名稱只能輸入英文字.
+        /// </summary>
+        public static string msgCardNameEnglishOnly {
+            get {
+                return ResourceManager.GetString("msgCardNameEnglishOnly", resourceCulture);
             }
         }
         

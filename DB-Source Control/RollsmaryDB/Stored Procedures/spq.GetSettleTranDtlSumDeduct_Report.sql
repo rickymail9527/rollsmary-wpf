@@ -5,7 +5,7 @@ GO
 
 CREATE PROCEDURE [spq].[GetSettleTranDtlSumDeduct_Report] (
 	/*	
-		exec [spq].[GetSettleTranDtlSumDeduct_Report] '201510', '1000010180'
+		exec [spq].[GetSettleTranDtlSumDeduct_Report] '201902', ''
 		exec [spq].[GetSettleTranDtlSumDeduct_Report] '201601', '3000013387','Y','','N'
 
 		2019-05-04  糧單修改第六部分-> 調配積分的記錄(wDataType == "POINT") 如果那一行的所有金額<1 不SHOW
@@ -57,6 +57,7 @@ BEGIN
 		cast(0 AS NUMERIC(22, 4)) AS wKorea_CNY,
 		cast(0 AS NUMERIC(22, 4)) AS wVietnam_HKD,
 		cast(0 AS NUMERIC(22, 4)) AS wVietnam_CNY,
+		cast(0 AS NUMERIC(22, 4)) AS wVietnam_USD,
 		cast(0 AS NUMERIC(22, 4)) AS wCambodia_HKD,
 		cast(0 AS NUMERIC(22, 4)) AS wCambodia_CNY,
 		cast(0 AS NUMERIC(22, 4)) AS wCambodia_USD
@@ -90,6 +91,7 @@ BEGIN
 		wKorea_CNY NUMERIC(22, 4) DEFAULT(0),
 		wVietnam_HKD NUMERIC(22, 4) DEFAULT(0),
 		wVietnam_CNY NUMERIC(22, 4) DEFAULT(0),
+		wVietnam_USD NUMERIC(22, 4) DEFAULT(0),
 		wCambodia_HKD NUMERIC(22, 4) DEFAULT(0),
 		wCambodia_CNY NUMERIC(22, 4) DEFAULT(0),
 		wCambodia_USD NUMERIC(22, 4) DEFAULT(0)
@@ -145,6 +147,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -172,6 +175,7 @@ BEGIN
 					  NULL , -- wKorea_CNY - numeric
 					  NULL , -- wVietnam_HKD - numeric
 					  NULL , -- wVietnam_CNY - numeric
+					  NULL , -- wVietnam_USD - numeric
 					  NULL , -- wCambodia_HKD - numeric
 					  NULL , -- wCambodia_CNY - numeric
 					  NULL  -- wCambodia_USD - numeric
@@ -215,6 +219,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -271,6 +276,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+					+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -357,6 +365,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD ,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -413,6 +422,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+					+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -483,6 +495,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY  ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -510,6 +523,7 @@ BEGIN
 					  NULL , -- wKorea_CNY - numeric
 					  NULL , -- wVietnam_HKD - numeric
 					  NULL , -- wVietnam_CNY - numeric
+					  NULL , -- wVietnam_USD - numeric
 					  NULL , -- wCambodia_HKD - numeric
 					  NULL , -- wCambodia_CNY - numeric
 					  NULL  -- wCambodia_USD - numeric
@@ -554,6 +568,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -610,6 +625,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+				+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -689,6 +707,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -716,6 +735,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -767,6 +787,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -794,6 +815,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -844,6 +866,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -871,6 +894,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -921,6 +945,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -948,6 +973,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -997,6 +1023,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD ,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -1023,6 +1050,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) AS wCambodia_USD
@@ -1064,6 +1092,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -1091,6 +1120,7 @@ BEGIN
 					  NULL , -- wKorea_CNY - numeric
 					  NULL , -- wVietnam_HKD - numeric
 					  NULL , -- wVietnam_CNY - numeric
+					  NULL , -- wVietnam_USD - numeric
 					  NULL , -- wCambodia_HKD - numeric
 					  NULL , -- wCambodia_CNY - numeric
 					  NULL  -- wCambodia_USD - numeric
@@ -1134,6 +1164,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -1190,6 +1221,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+					+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -1276,6 +1310,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -1332,6 +1367,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+					+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -1402,6 +1440,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -1429,6 +1468,7 @@ BEGIN
 					  NULL , -- wKorea_CNY - numeric
 					  NULL , -- wVietnam_HKD - numeric
 					  NULL , -- wVietnam_CNY - numeric
+					  NULL , -- wVietnam_USD - numeric
 					  NULL , -- wCambodia_HKD - numeric
 					  NULL , -- wCambodia_CNY - numeric
 					  NULL  -- wCambodia_USD - numeric
@@ -1473,6 +1513,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -1529,6 +1570,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+					+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -1608,6 +1652,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -1635,6 +1680,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -1686,6 +1732,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -1713,6 +1760,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -1763,6 +1811,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -1790,6 +1839,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -1840,6 +1890,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -1867,6 +1918,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -1915,6 +1967,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -1941,6 +1994,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) AS wCambodia_USD
@@ -1988,6 +2042,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -2015,6 +2070,7 @@ BEGIN
 					  NULL , -- wKorea_CNY - numeric
 					  NULL , -- wVietnam_HKD - numeric
 					  NULL , -- wVietnam_CNY - numeric
+					  NULL , -- wVietnam_USD - numeric
 					  NULL , -- wCambodia_HKD - numeric
 					  NULL , -- wCambodia_CNY - numeric
 					  NULL  -- wCambodia_USD - numeric
@@ -2058,6 +2114,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -2114,6 +2171,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+					+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -2200,6 +2260,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -2256,6 +2317,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+					+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -2326,6 +2390,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY  ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -2353,6 +2418,7 @@ BEGIN
 					  NULL , -- wKorea_CNY - numeric
 					  NULL , -- wVietnam_HKD - numeric
 					  NULL , -- wVietnam_CNY - numeric
+					  NULL , -- wVietnam_USD - numeric
 					  NULL , -- wCambodia_HKD - numeric
 					  NULL , -- wCambodia_CNY - numeric
 					  NULL  -- wCambodia_USD - numeric
@@ -2399,6 +2465,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -2461,6 +2528,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+					+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -2540,6 +2610,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -2567,6 +2638,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -2618,6 +2690,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -2645,6 +2718,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -2695,6 +2769,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -2722,6 +2797,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -2772,6 +2848,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -2799,6 +2876,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -2850,6 +2928,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -2878,6 +2957,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) AS wCambodia_USD
@@ -2919,6 +2999,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -2946,6 +3027,7 @@ BEGIN
 					  NULL , -- wKorea_CNY - numeric
 					  NULL , -- wVietnam_HKD - numeric
 					  NULL , -- wVietnam_CNY - numeric
+					  NULL , -- wVietnam_USD - numeric
 					  NULL , -- wCambodia_HKD - numeric
 					  NULL , -- wCambodia_CNY - numeric
 					  NULL  -- wCambodia_USD - numeric
@@ -2989,6 +3071,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -3045,6 +3128,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+					+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -3131,6 +3217,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -3187,6 +3274,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+					+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -3257,6 +3347,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -3284,6 +3375,7 @@ BEGIN
 					  NULL , -- wKorea_CNY - numeric
 					  NULL , -- wVietnam_HKD - numeric
 					  NULL , -- wVietnam_CNY - numeric
+					  NULL , -- wVietnam_USD - numeric
 					  NULL , -- wCambodia_HKD - numeric
 					  NULL , -- wCambodia_CNY - numeric
 					  NULL  -- wCambodia_USD - numeric
@@ -3330,6 +3422,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -3392,6 +3485,9 @@ BEGIN
 				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'CNY' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN est2.wLocationGrp = 'viet01' AND estds2.wCurrCode = 'USD' THEN estds2.wExpense * -1 ELSE 0 END)
+					+
+					(CASE WHEN est.wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN est2.wLocationGrp = 'camb01' AND estds2.wCurrCode = 'HKD' THEN estds2.wExpense * -1 ELSE 0 END)
 					+
 					(CASE WHEN est.wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
@@ -3471,6 +3567,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -3498,6 +3595,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -3549,6 +3647,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -3576,6 +3675,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -3626,6 +3726,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -3653,6 +3754,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -3703,6 +3805,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -3730,6 +3833,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wPoint ELSE 0 END)) * -1 AS wCambodia_USD
@@ -3780,6 +3884,7 @@ BEGIN
 					  wKorea_CNY ,
 					  wVietnam_HKD ,
 					  wVietnam_CNY ,
+					  wVietnam_USD,
 					  wCambodia_HKD ,
 					  wCambodia_CNY ,
 					  wCambodia_USD
@@ -3808,6 +3913,7 @@ BEGIN
 				sum((CASE WHEN wLocationGrp = 'kor01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wKorea_CNY,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) AS wVietnam_HKD,
 				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wVietnam_CNY,
+				sum((CASE WHEN wLocationGrp = 'viet01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) AS wVietnam_USD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'HKD' THEN estds.wComm ELSE 0 END)) AS wCambodia_HKD,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'CNY' THEN estds.wComm ELSE 0 END)) AS wCambodia_CNY,
 				sum((CASE WHEN wLocationGrp = 'camb01' AND estds.wCurrCode = 'USD' THEN estds.wComm ELSE 0 END)) AS wCambodia_USD
@@ -3844,7 +3950,8 @@ BEGIN
 	    wKorea_KRW < 1 AND 
 	    wKorea_CNY < 1 AND 
 		wVietnam_HKD < 1 AND 
-		wVietnam_CNY < 1 AND 			 
+		wVietnam_CNY < 1 AND 	
+		wVietnam_USD < 1 AND 	
 		wCambodia_HKD  < 1 AND 
 		wCambodia_CNY < 1 AND 
 		wCambodia_USD < 1 ;
@@ -3875,7 +3982,8 @@ BEGIN
 	    wKorea_KRW,
 	    wKorea_CNY,
 		wVietnam_HKD,
-		wVietnam_CNY,				 
+		wVietnam_CNY,				
+		wVietnam_USD,
 		wCambodia_HKD ,
 		wCambodia_CNY ,
 		wCambodia_USD

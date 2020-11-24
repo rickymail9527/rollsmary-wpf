@@ -108,7 +108,15 @@ BEGIN
 	   wPhilip_TeleExpired_PHP				NUMERIC(18, 4) DEFAULT (0),--OP#16443 殺分 馬尼拉 PHP
 	   wPhilip_TeleExpired_TWD				NUMERIC(18, 4) DEFAULT (0),--OP#16443 殺分 馬尼拉 NTD
 	   wAust_Expired_CNY					NUMERIC(18, 4) DEFAULT (0), --OP#16443 刪除 wAust_Expired_CNY
-	   wAust_Expired_AUD					NUMERIC(18, 4) DEFAULT (0)  --OP#16443 刪除  wAust_Expired_AUD
+	   wAust_Expired_HKD					NUMERIC(18, 4) DEFAULT (0),
+	   wAust_Expired_AUD					NUMERIC(18, 4) DEFAULT (0),  --OP#16443 刪除  wAust_Expired_AUD
+	   wKorea_Expired_KRW					NUMERIC(18, 4) DEFAULT (0),
+	   wKorea_Expired_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wViet_Expired_HKD					NUMERIC(18, 4) DEFAULT (0),
+	   wViet_Expired_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_Expired_HKD					NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_Expired_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_Expired_USD					NUMERIC(18, 4) DEFAULT (0)
 	)		
 	select * from @sRtnLst;return;
 	--*/
@@ -205,7 +213,15 @@ BEGIN
 	   wPhilip_TeleExpired_PHP				NUMERIC(18, 4) DEFAULT (0),--OP#16443 殺分 馬尼拉 PHP
 	   wPhilip_TeleExpired_TWD				NUMERIC(18, 4) DEFAULT (0),--OP#16443 殺分 馬尼拉 NTD
 	   wAust_Expired_CNY					NUMERIC(18, 4) DEFAULT (0), --OP#16443 刪除 wAust_Expired_CNY
-	   wAust_Expired_AUD					NUMERIC(18, 4) DEFAULT (0)  --OP#16443 刪除  wAust_Expired_AUD
+	   wAust_Expired_HKD					NUMERIC(18, 4) DEFAULT (0),
+	   wAust_Expired_AUD					NUMERIC(18, 4) DEFAULT (0),  --OP#16443 刪除  wAust_Expired_AUD
+	   wKorea_Expired_KRW					NUMERIC(18, 4) DEFAULT (0),
+	   wKorea_Expired_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wViet_Expired_HKD					NUMERIC(18, 4) DEFAULT (0),
+	   wViet_Expired_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_Expired_HKD					NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_Expired_CNY					NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_Expired_USD					NUMERIC(18, 4) DEFAULT (0)
     );
 
     CREATE TABLE #sBFTranLst (
@@ -262,8 +278,15 @@ BEGIN
 	   wPhilip_TeleExpired_PHP    NUMERIC(18, 4) DEFAULT (0),--OP#16443 
 	   wPhilip_TeleExpired_TWD    NUMERIC(18, 4) DEFAULT (0),--OP#16443
 	   wAust_Expired_CNY	   NUMERIC(18, 4) DEFAULT (0),
+	   wAust_Expired_HKD	   NUMERIC(18, 4) DEFAULT (0),
 	   wAust_Expired_AUD	   NUMERIC(18, 4) DEFAULT (0),
-	   wKorea_Expired_KRW	   NUMERIC(18, 4) DEFAULT (0)
+	   wKorea_Expired_KRW	   NUMERIC(18, 4) DEFAULT (0),
+	   wKorea_Expired_CNY	   NUMERIC(18, 4) DEFAULT (0),
+	   wViet_Expired_HKD	   NUMERIC(18, 4) DEFAULT (0),
+	   wViet_Expired_CNY	   NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_Expired_HKD	   NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_Expired_CNY	   NUMERIC(18, 4) DEFAULT (0),
+	   wCamb_Expired_USD	   NUMERIC(18, 4) DEFAULT (0)
     );
     CREATE TABLE #sAgentTypeLst (
 	   wAgentCodeIn	VARCHAR(14),
@@ -753,7 +776,15 @@ BEGIN
 						 wPhilip_TeleExpired_PHP,--OP#16443
 						 wPhilip_TeleExpired_TWD,--OP#16443
 						 wAust_Expired_CNY,
-						 wAust_Expired_AUD
+						 wAust_Expired_HKD,
+						 wAust_Expired_AUD,
+						 wKorea_Expired_KRW,
+						 wKorea_Expired_CNY,
+						 wViet_Expired_HKD,
+						 wViet_Expired_CNY,
+						 wCamb_Expired_HKD,
+						 wCamb_Expired_CNY,
+						 wCamb_Expired_USD
 					  )
     SELECT
 	   ma.wAgentCodeIn,
@@ -874,8 +905,24 @@ BEGIN
 	   0 AS	 wPhilip_TeleExpired_TWD,
 	   --澳洲殺分(CNY)
 	   0 AS wAust_Expired_CNY,
+	   --澳洲殺分(HKD)
+	   0 AS wAust_Epired_HKD,
 	   --澳洲殺分(AUD)
-	   0 AS wAust_Expired_AUD
+	   0 AS wAust_Expired_AUD,
+	   --韓國殺分(KRW)
+	   0 AS	wKorea_Expired_KRW,
+	   --韓國殺分(CNY)
+	   0 AS wKorea_Expired_CNY,
+	   --越南殺分(HKD)
+	   0 AS	wViet_Expired_HKD,
+	   --越南殺分(CNY)
+	   0 AS	wViet_Expired_CNY,
+	   --柬埔寨殺分(HKD)
+	   0 AS	wCamb_Expired_HKD,
+	   --柬埔寨殺分(CNY)
+	   0 AS	wCamb_Expired_CNY,
+	   --柬埔寨殺分(USD)
+	   0 AS	wCamb_Expired_USD
     FROM dbo.mAgent AS ma
     LEFT JOIN cteData AS cd ON cd.wAgentCodeIn = ma.wAgentCodeIn
     WHERE ma.wType = 'AGENT' AND ma.wStatus = 'A' AND (ma.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
@@ -1199,8 +1246,15 @@ BEGIN
 							wPhilip_TeleExpired_PHP,--OP#16443
 							wPhilip_TeleExpired_TWD,--OP#16443
 							wAust_Expired_CNY,
+							wAust_Expired_HKD,
 							wAust_Expired_AUD,
-							wKorea_Expired_KRW
+							wKorea_Expired_KRW,
+						    wKorea_Expired_CNY,
+						    wViet_Expired_HKD,
+						    wViet_Expired_CNY,
+						    wCamb_Expired_HKD,
+						    wCamb_Expired_CNY,
+						    wCamb_Expired_USD
 						 )
     SELECT
 	   estds.wAgentCodeIn,
@@ -1211,8 +1265,15 @@ BEGIN
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('philip01','philip02') AND estds.wCurrCode = 'PHP' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wPhilip_TeleExpired_PHP,--OP#16443
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('philip01','philip02') AND estds.wCurrCode = 'TWD' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wPhilip_TeleExpired_TWD, --OP#16443
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('aust01') AND estds.wCurrCode = 'CNY' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wAust_Expired_CNY,
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('aust01') AND estds.wCurrCode = 'HKD' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wAust_Expired_HKD,
 	   SUM((CASE WHEN esttr.wLocationGrp IN ('aust01') AND estds.wCurrCode = 'AUD' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wAust_Expired_AUD,
-	   SUM((CASE WHEN esttr.wLocationGrp IN ('kor01') AND estds.wCurrCode = 'KRW' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wKorea_Expired_KRW
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('kor01') AND estds.wCurrCode = 'KRW' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wKorea_Expired_KRW,
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('kor01') AND estds.wCurrCode = 'CNY' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wKorea_Expired_CNY,
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('viet01') AND estds.wCurrCode = 'HKD' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wViet_Expired_HKD,
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('viet01') AND estds.wCurrCode = 'CNY' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wViet_Expired_CNY,
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('camb01') AND estds.wCurrCode = 'HKD' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wCamb_Expired_HKD,
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('camb01') AND estds.wCurrCode = 'CNY' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wCamb_Expired_CNY,
+	   SUM((CASE WHEN esttr.wLocationGrp IN ('camb01') AND estds.wCurrCode = 'USD' AND (estds.wProcessType = 'BF_TELB_POINT' OR estds.wProcessType = 'CUR_TELB_POINT') THEN estds.wPoint ELSE 0 END)) * -1  AS wCamb_Expired_USD
 	   
     FROM cteAllSettleTran esttr
     INNER JOIN cteAllSettleTranDtlSum estds WITH (NOLOCK) ON esttr.wGuid = estds.wGuid AND estds.wAgentCodeIn = esttr.wAgentCodeIn AND estds.wSettleTranNo = esttr.wSettleTranNo
@@ -1230,8 +1291,15 @@ BEGIN
 	   t.wPhilip_TeleExpired_PHP = e.wPhilip_TeleExpired_PHP,--OP#16443
 	   t.wPhilip_TeleExpired_TWD = e.wPhilip_TeleExpired_TWD,--OP#16443
 	   t.wAust_Expired_CNY = e.wAust_Expired_CNY,
+	   t.wAust_Expired_HKD = e.wAust_Expired_HKD,
 	   t.wAust_Expired_AUD = e.wAust_Expired_AUD,
-	   t.wKorea_CurExpired_KRW = e.wKorea_Expired_KRW
+	   t.wKorea_Expired_KRW = e.wKorea_Expired_KRW,
+	   t.wKorea_Expired_CNY = e.wKorea_Expired_CNY,
+	   t.wViet_Expired_HKD = e.wViet_Expired_HKD,
+	   t.wViet_Expired_CNY = e.wViet_Expired_CNY,
+	   t.wCamb_Expired_HKD = e.wCamb_Expired_HKD,
+	   t.wCamb_Expired_CNY = e.wCamb_Expired_CNY,
+	   t.wCamb_Expired_USD = e.wCamb_Expired_USD
     FROM #sTranList t
     INNER JOIN #sPointExpired e ON e.wAgentCodeIn = t.wAgentCodeIn
 
@@ -1352,7 +1420,15 @@ BEGIN
 	   t.wPhilip_TeleExpired_PHP,--OP#16443 
 	   t.wPhilip_TeleExpired_TWD,--OP#16443 
 	   t.wAust_Expired_CNY,--OP#16443 刪除 wAust_Expired_CNY,暫時保留SP
-	   t.wAust_Expired_AUD --OP#16443 刪除 wAust_Expired_CNY 暫時保留SP
+	   t.wAust_Expired_HKD,
+	   t.wAust_Expired_AUD, --OP#16443 刪除 wAust_Expired_CNY 暫時保留SP
+	   t.wKorea_Expired_KRW,
+	   t.wKorea_Expired_CNY,
+	   t.wViet_Expired_HKD,
+	   t.wViet_Expired_CNY,
+	   t.wCamb_Expired_HKD,
+	   t.wCamb_Expired_CNY,
+	   t.wCamb_Expired_USD
     FROM #sTranList t
     INNER JOIN dbo.mAgent m WITH (NOLOCK) ON m.wAgentCodeIn = t.wAgentCodeIn
     LEFT JOIN dbo.mLookUp l WITH (NOLOCK) ON l.wCode = m.wAccountType AND l.wType = 'AGENT_ACCT_TYPE'
