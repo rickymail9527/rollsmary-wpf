@@ -244,6 +244,7 @@
     <Compile Include="ViewModel\CustomerManagementCefViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentPrintCardViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentAccountTypeConfirmPreviewViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpAgentAccTypeImportPreviewViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentDtlLogChangeViewModel.cs" />
@@ -338,6 +339,9 @@
     </Compile>
     <Compile Include="View\CustomerManagementCefView.xaml.cs">
       <DependentUpon>CustomerManagementCefView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentPrintCardView.xaml.cs">
+      <DependentUpon>PopupAgentPrintCardView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupAgentAccountTypeConfirmPreviewView.xaml.cs">
       <DependentUpon>PopupAgentAccountTypeConfirmPreviewView.xaml</DependentUpon>
@@ -579,6 +583,10 @@
     <Page Include="View\CustomerManagementCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupAgentPrintCardView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupAgentAccountTypeConfirmPreviewView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -1654,6 +1662,10 @@
     <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
       <Project>{6F647B59-DF08-4CEF-BEE0-EB9DAE39259D}</Project>
       <Name>AcsFabric.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EntrustCardPrinter\EntrustCardPrinter.csproj">
+      <Project>{8c609bfb-9a2b-461d-b0db-ff468568705c}</Project>
+      <Name>EntrustCardPrinter</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>

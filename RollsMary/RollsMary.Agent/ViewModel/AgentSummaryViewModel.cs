@@ -1,16 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using DevExpress.Xpf.Grid;
+﻿using DevExpress.Xpf.Grid;
 using GalaSoft.MvvmLight.CommandWpf;
 using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
@@ -31,6 +19,18 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 //using RollsMary.Base.View.Popup;
 
@@ -4919,7 +4919,6 @@ namespace RollsMary.Agent.ViewModel {
                 RelateAgent_OtherData = null;
             }
         }
-
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 case ViewModelCode.AGENTLST:
@@ -8725,7 +8724,19 @@ namespace RollsMary.Agent.ViewModel {
                 case "PopRemittance":
                     CreatePopup("RollsMary.Others.dll", "RollsMary.Others.View.RemittanceTranDtlView", ViewModelCode.REMITTANCETRANDTL, new ModelBase { bRowID = ((GetRemittanceTranListResult)_pRecord).RowID }, true, ActionType.NONE);
                     break;
-
+                case "PopPrintCard":
+                    CreatePopup(typeof(View.Popup.PopupAgentPrintCardView), "",
+                    new PopupAgentPrintCardModel() {
+                        pDataSet = new List<object>(pValue as object[]),
+                        pView = _GridView,
+                        pTitle = Lang.global_txtCardPrint,
+                        pCardNo = ((GetAgentCardInfoResult)_pRecord).wCardNo,
+                        pCardName = "",
+                        pAgentCodeIn = "",
+                        pPage = _pPage
+                    },
+                    true, ActionType.NONE);
+                    break;
             }
             #endregion Call Popup
 
@@ -10593,4 +10604,6 @@ namespace RollsMary.Agent.ViewModel {
         public long? pUpdBy { get; set; }
         public DateTime pUpdDT { get; set; }
     }
+
+
 }

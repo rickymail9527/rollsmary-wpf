@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -8494,6 +8494,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口號碼.
+        /// </summary>
+        public static string global_txtCardAgentCodeIn {
+            get {
+                return ResourceManager.GetString("global_txtCardAgentCodeIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 操作.
+        /// </summary>
+        public static string global_txtCardControl {
+            get {
+                return ResourceManager.GetString("global_txtCardControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 卡消費(外).
         /// </summary>
         public static string global_txtCardExp_Ext {
@@ -8508,6 +8526,42 @@ namespace RollsMary.Share.Resources {
         public static string global_txtCardExp_Int {
             get {
                 return ResourceManager.GetString("global_txtCardExp_Int", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 綁定身份.
+        /// </summary>
+        public static string global_txtCardIdentity {
+            get {
+                return ResourceManager.GetString("global_txtCardIdentity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 卡片名稱.
+        /// </summary>
+        public static string global_txtCardName {
+            get {
+                return ResourceManager.GetString("global_txtCardName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 卡號碼.
+        /// </summary>
+        public static string global_txtCardNumber {
+            get {
+                return ResourceManager.GetString("global_txtCardNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 印卡.
+        /// </summary>
+        public static string global_txtCardPrint {
+            get {
+                return ResourceManager.GetString("global_txtCardPrint", resourceCulture);
             }
         }
         
