@@ -493,6 +493,7 @@
     <Compile Include="Extend\Agent\GetAgentCardInfoResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentListResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvl_Dtl_ByCurrCode.cs" />
     <Compile Include="Extend\Base\GetAgentCardResult.cs" />
     <Compile Include="Extend\Base\GetDocumentByCategoryDocTypeResult.cs" />
     <Compile Include="Extend\Base\GetSettleTranDtlSumDeduct_BaseResult.cs" />
