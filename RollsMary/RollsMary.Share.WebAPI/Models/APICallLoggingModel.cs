@@ -33,6 +33,11 @@ namespace RollsMary.Share.WebAPI.Models {
 
         // 視乎情況要用既 key field, SCM => AdmissionID
         public string AdditionalKey { get; set; }
+
+        public int ErrCode { get; set; }
+
+        public string ErrMsg { get; set; }
+
     }
 
     public enum LoggingDirection {

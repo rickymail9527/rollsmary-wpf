@@ -270,6 +270,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>IVR.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\IVRContext\IVR_SunERP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IVR_SunERP.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Marker.cs">
       <DependentUpon>Marker.dbml</DependentUpon>
     </Compile>
@@ -844,6 +849,8 @@
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListReport.cs" />
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListTranLog.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReportV2_Cage.cs" />
+    <Compile Include="Infos\Report\MemberShipReport\ExRptGiftApprovalRecord.cs" />
+    <Compile Include="Infos\Report\ReportInfo.Part3.cs" />
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptComMarkerCutPenaltyLstReport.cs" />
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptMarkerCutPenaltyLstReport.cs" />
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptSpecialMarkerCutPenaltyLstReport.cs" />
@@ -857,6 +864,8 @@
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentDetailInfo.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptRollingGiftRatingByPeriod.cs" />
     <Compile Include="Infos\Report\MarketingReport\RptPersonalPerformance.cs" />
+    <Compile Include="Infos\Report\MemberShipReport\ExRptGiftTran.cs" />
+    <Compile Include="Infos\Report\MemberShipReport\ExRptGiftSummary.cs" />
     <Compile Include="Infos\Report\MonthEndReport\ExRptSettleItemSetV2.cs" />
     <Compile Include="Infos\Report\OperateReport\ExRptOperateReport.cs" />
     <Compile Include="Infos\Report\OtherReport\ChartSeriesModel.cs" />
@@ -2017,6 +2026,7 @@
     <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetProcessTelebetTranPlayTypeInfoRt.cs" />
+    <Compile Include="RequestModels\Core\GetFinanceAppsLivePitRequestContentRt.cs" />
     <Compile Include="RequestModels\Core\SetQRCodeRt.cs" />
     <Compile Include="RequestModels\Core\SetQRCodeInfo.cs" />
     <Compile Include="RequestModels\Core\GetAgentCNameRt.cs" />
@@ -2040,6 +2050,8 @@
     <Compile Include="RequestModels\CRMBar\GetSuggestCompAmountRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
     <Compile Include="RequestModels\IVR\BaseIVRListRt.cs" />
+    <Compile Include="RequestModels\IVR\BaseJsonModel.cs" />
+    <Compile Include="RequestModels\IVR\GetAgentOtpModel.cs" />
     <Compile Include="RequestModels\IVR\GetApiLookUpRt.cs" />
     <Compile Include="RequestModels\IVR\GetByRowIdRt_IVR_Base.cs" />
     <Compile Include="RequestModels\IVR\GetIVRActionVerifyRequestDtlRt.cs" />
@@ -4161,6 +4173,14 @@
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>IVR.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+    </None>
+    <None Include="DataContext\IVRContext\IVR_SunERP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>IVR_SunERP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataContext\IVRContext\IVR_SunERP.dbml.layout">
+      <DependentUpon>IVR_SunERP.dbml</DependentUpon>
     </None>
     <None Include="DataContext\Marker.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>

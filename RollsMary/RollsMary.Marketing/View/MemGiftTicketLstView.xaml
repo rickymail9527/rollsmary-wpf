@@ -1,0 +1,15 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Marketing.View.MemGiftTicketLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:bv="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base">
+    <DockPanel x:Name="Container"
+               LastChildFill="True">
+        <DockPanel.Resources>
+            <bv:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <ContentControl Content="{Binding MyWindowsFormsHost}" />
+    </DockPanel>
+
+</local:BaseCore>

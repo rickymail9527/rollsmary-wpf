@@ -34618,7 +34618,136 @@
   <data name="action_UNLOCK_type" xml:space="preserve">
     <value>解鎖</value>
   </data>
-  <data name="typeRROLLINGGIFTRATINGBYPERIOD_Core" xml:space="preserve">
+  <data name="typeMEMGIFTDEPTRANLST_Core" xml:space="preserve">
+    <value>部門兌換管理</value>
+  </data>
+  <data name="typeMEMGIFTFREEZETRANLST_Core" xml:space="preserve">
+    <value>禮遇特批管理</value>
+  </data>
+  <data name="typeMEMGIFTTICKETLST_Core" xml:space="preserve">
+    <value>戶口禮遇券明細</value>
+  </data>
+  <data name="typeMEMGIFTTICKETSET_Core" xml:space="preserve">
+    <value>禮遇券種類管理</value>
+  </data>
+  <data name="typeMEMGIFTTICKETUSERROLELST_Core" xml:space="preserve">
+    <value>禮遇待遇管理</value>
+  </data>
+  <data name="typeMEMGIFTTRANLST_Core" xml:space="preserve">
+    <value>禮遇券兌換</value>
+  </data>
+  <data name="typeMEMGIFT_Core" xml:space="preserve">
+    <value>戶口禮遇</value>
+  </data>
+  <data name="action_DOWNLOAD_type" xml:space="preserve">
+    <value>下載</value>
+  </data>
+  <data name="action_EDITFOLLOW_type" xml:space="preserve">
+    <value>編輯跟進記錄</value>
+  </data>
+  <data name="action_FOLLOW_type" xml:space="preserve">
+    <value>跟進</value>
+  </data>
+  <data name="action_REDEEM_type" xml:space="preserve">
+    <value>兌換</value>
+  </data>
+  <data name="action_RESUME_type" xml:space="preserve">
+    <value>恢復</value>
+  </data>
+  <data name="action_USE_type" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="CANCELLED" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="CANCEL_REDEEMED" xml:space="preserve">
+    <value>已換領取消</value>
+  </data>
+  <data name="DELETED" xml:space="preserve">
+    <value>已刪除</value>
+  </data>
+  <data name="EXPIRED" xml:space="preserve">
+    <value>已過期</value>
+  </data>
+  <data name="ISSUED" xml:space="preserve">
+    <value>兌換待處理</value>
+  </data>
+  <data name="REDEEMED" xml:space="preserve">
+    <value>已換領</value>
+  </data>
+  <data name="wGiftStatus" xml:space="preserve">
+    <value>禮遇狀態</value>
+  </data>
+  <data name="wGiftTicketRID" xml:space="preserve">
+    <value>禮遇券種類</value>
+  </data>
+  <data name="wGiftTranNo" xml:space="preserve">
+    <value>兌換編號</value>
+  </data>
+  <data name="wIssueDate" xml:space="preserve">
+    <value>時間段</value>
+  </data>
+  <data name="wRedeemDate" xml:space="preserve">
+    <value>兌換日期</value>
+  </data>
+  <data name="typeGIFTSUMMARYRPT_Core" xml:space="preserve">
+    <value>戶口禮遇報表</value>
+  </data>
+  <data name="typeGIFTSUMMARYRPT_Report" xml:space="preserve">
+    <value>戶口禮遇報表</value>
+  </data>
+  <data name="typeGIFTTRANRPT_Core" xml:space="preserve">
+    <value>禮遇兌換報表</value>
+  </data>
+  <data name="typeGIFTTRANRPT_Report" xml:space="preserve">
+    <value>禮遇兌換報表</value>
+  </data>
+  <data name="typeMEMBERSHIPRPT_Core" xml:space="preserve">
+    <value>會藉報表</value>
+  </data>
+  <data name="typeMEMBERSHIPRPT_ReportGrp" xml:space="preserve">
+    <value>會藉報表</value>
+  </data>
+  <data name="GiftAgentIdentity_CANCEL" xml:space="preserve">
+    <value>取消特批</value>
+  </data>
+  <data name="GiftAgentIdentity_DEFREEZE" xml:space="preserve">
+    <value>特批解凍</value>
+  </data>
+  <data name="GiftAgentIdentity_FREEZE" xml:space="preserve">
+    <value>特批凍結</value>
+  </data>
+  <data name="GiftAgentIdentity_HOLD" xml:space="preserve">
+    <value>系統凍結</value>
+  </data>
+  <data name="GiftAgentIdentity_NORMAL" xml:space="preserve">
+    <value>正常使用</value>
+  </data>
+  <data name="GiftCategory_GIFT" xml:space="preserve">
+    <value>禮遇</value>
+  </data>
+  <data name="GiftCategory_SERVICE" xml:space="preserve">
+    <value>服務</value>
+  </data>
+  <data name="typeGIFTAPPROVALRPT_Core" xml:space="preserve">
+    <value>禮遇特批記錄</value>
+  </data>
+  <data name="typeGIFTAPPROVALRPT_Report" xml:space="preserve">
+    <value>禮遇特批記錄</value>
+  </data>
+  <data name="wAgentIdentityType" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="wCategoryCode" xml:space="preserve">
+    <value>類型</value>
+  </data>
+  <data name="txtStartSFPwdResetProcess" xml:space="preserve">
+    <value>開始重設SF密碼</value>
+  </data>
+  <data name="wSaltAppPassword" xml:space="preserve">
+    <value>RollexAppPassword</value>
+  </data>
+	<data name="typeRROLLINGGIFTRATINGBYPERIOD_Core" xml:space="preserve">
     <value>每期客人總轉碼</value>
   </data>
   <data name="typeRROLLINGGIFTRATINGDTLBYPERIOD_Core" xml:space="preserve">

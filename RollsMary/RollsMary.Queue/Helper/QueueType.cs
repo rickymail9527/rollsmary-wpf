@@ -167,5 +167,10 @@
         public static string SUNFACE = "SUNFACE";
 
         public static string NOTIFYURL = "NOTIFYURL";
+
+        /// <summary>
+        /// SunFinance V2
+        /// </summary>
+        public const string SMS_SFAPPS = "SMS_SFAPPS";
     }
 }
