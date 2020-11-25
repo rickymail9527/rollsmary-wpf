@@ -32,7 +32,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         //Sepecial Setting for load agent use async
         public bool IsUseAsync = false;
 
-        private bool __ChangeCardCodeOnly = true;
+        //private bool __ChangeCardCodeOnly = true;
 
         //private string __ParentFunctionCd;
 
@@ -80,11 +80,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
         //    }
         //}
 
-        public string AgentCodeResult {
-            get {
-                return string.Empty;
-            }
-        }
+        //public string AgentCodeResult {
+        //    get {
+        //        return string.Empty;
+        //    }
+        //}
 
         private ICommand _GetReferrerCommand;
         public ICommand GetReferrerCommand {
@@ -97,7 +97,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         public void OnGetReferrerCommand(string pInputReferrerNo) {
-            __ChangeCardCodeOnly = false;
+            //__ChangeCardCodeOnly = false;
 
             /*
 			 pInputAgentCode = null          mean LostFocus
@@ -106,6 +106,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             pInputReferrerNo = pInputReferrerNo ?? wReferrerNo;
             bool cardCodeRead = false;
             if (!string.IsNullOrEmpty(pInputReferrerNo)) {
+                GetAgentInfo();
                 //if (!string.IsNullOrEmpty(wAgentCode_DisPlay)) {
                 //    if (pInputReferrerNo.StartsWith(wAgentCode_DisPlay) && isUseCardCode && pInputReferrerNo.Length > 1) {
                 //        cardCodeRead = GetCardCodeWithSameAgent(pInputReferrerNo);
@@ -117,19 +118,19 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //}
 
                 //Check if no change but lostfocus again.
-                if (!cardCodeRead) {
-                    if (pInputReferrerNo != wAgentCode_DisPlay) {
+                //if (!cardCodeRead) {
+                //    if (pInputReferrerNo != wAgentCode_DisPlay) {
 
-                        //_isVisCNameV2 = Visibility.Visible;
-                        //_isVisNickNameV2 = Visibility.Visible;
+                //        //_isVisCNameV2 = Visibility.Visible;
+                //        //_isVisNickNameV2 = Visibility.Visible;
 
-                        wReferrerNo = pInputReferrerNo.ToUpper();
-                        GetCardCode();
-                        wReferrerProfileRID = 0;
-                        //GetAgentInfo();
-                        MoveNext();
-                    }
-                }
+                //        wReferrerNo = pInputReferrerNo.ToUpper();
+                //        GetCardCode();
+                //        wReferrerProfileRID = 0;
+                //        //GetAgentInfo();
+                //        MoveNext();
+                //    }
+                //}
             } else {
                 ReferrerData = null;
             }
@@ -157,52 +158,52 @@ namespace RollsMary.Base.ViewModel.UserControls {
         //}
 
         #region Function
-        public void GetCardCode() {
-            __ChangeCardCodeOnly = false;
-            wCardCode = "";
-            if (isUseCardCode) {
-                char[] _agentCodeAry = wReferrerNo.ToCharArray();
-                if (wReferrerNo.Length > 1) {
-                    int digitPlace = _agentCodeAry.Length - 1;
-                    for (int i = _agentCodeAry.Length - 1; i >= 0; i--) {
-                        if (char.IsDigit(_agentCodeAry[i])) {
-                            digitPlace = i;
-                            break;
-                        }
-                    }
-                    if (digitPlace != _agentCodeAry.Length - 1 && digitPlace >= _agentCodeAry.Length - 4) {
+        //public void GetCardCode() {
+        //    __ChangeCardCodeOnly = false;
+        //    wCardCode = "";
+        //    if (isUseCardCode) {
+        //        char[] _agentCodeAry = wReferrerNo.ToCharArray();
+        //        if (wReferrerNo.Length > 1) {
+        //            int digitPlace = _agentCodeAry.Length - 1;
+        //            for (int i = _agentCodeAry.Length - 1; i >= 0; i--) {
+        //                if (char.IsDigit(_agentCodeAry[i])) {
+        //                    digitPlace = i;
+        //                    break;
+        //                }
+        //            }
+        //            if (digitPlace != _agentCodeAry.Length - 1 && digitPlace >= _agentCodeAry.Length - 4) {
 
-                        wCardCode = wReferrerNo.Substring(digitPlace + 1);
-                        wReferrerNo = wReferrerNo.Substring(0, digitPlace + 1);
+        //                wCardCode = wReferrerNo.Substring(digitPlace + 1);
+        //                wReferrerNo = wReferrerNo.Substring(0, digitPlace + 1);
 
-                    }
-                }
-            }
-        }
+        //            }
+        //        }
+        //    }
+        //}
 
-        public bool GetCardCodeWithSameAgent(string pInputAgentCode) {
-            __ChangeCardCodeOnly = false;
-            char[] _agentCodeAry = pInputAgentCode.ToCharArray();
-            int digitPlace = _agentCodeAry.Length - 1;
-            for (int i = _agentCodeAry.Length - 1; i >= 0; i--) {
-                if (char.IsDigit(_agentCodeAry[i])) {
-                    digitPlace = i;
-                    break;
-                }
-            }
-            string tmpAgentCode = pInputAgentCode.Substring(0, digitPlace + 1);
-            if (wAgentCode_DisPlay == tmpAgentCode) {
-                if (digitPlace != _agentCodeAry.Length - 1 && digitPlace >= _agentCodeAry.Length - 4) {
-                    wCardCode = pInputAgentCode.Substring(digitPlace + 1);
-                    wReferrerNo = tmpAgentCode;
-                    return true;
-                } else {
-                    //isVisCardCode = Visibility.Collapsed;
-                    //wCardCode = "";
-                }
-            }
-            return false;
-        }
+        //public bool GetCardCodeWithSameAgent(string pInputAgentCode) {
+        //    __ChangeCardCodeOnly = false;
+        //    char[] _agentCodeAry = pInputAgentCode.ToCharArray();
+        //    int digitPlace = _agentCodeAry.Length - 1;
+        //    for (int i = _agentCodeAry.Length - 1; i >= 0; i--) {
+        //        if (char.IsDigit(_agentCodeAry[i])) {
+        //            digitPlace = i;
+        //            break;
+        //        }
+        //    }
+        //    string tmpAgentCode = pInputAgentCode.Substring(0, digitPlace + 1);
+        //    if (wAgentCode_DisPlay == tmpAgentCode) {
+        //        if (digitPlace != _agentCodeAry.Length - 1 && digitPlace >= _agentCodeAry.Length - 4) {
+        //            wCardCode = pInputAgentCode.Substring(digitPlace + 1);
+        //            wReferrerNo = tmpAgentCode;
+        //            return true;
+        //        } else {
+        //            //isVisCardCode = Visibility.Collapsed;
+        //            //wCardCode = "";
+        //        }
+        //    }
+        //    return false;
+        //}
 
         public void GetAgentInfo() {
             if (wReferrerProfileRID == 0 && string.IsNullOrEmpty(wReferrerNo)) {
@@ -247,30 +248,27 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         private void SetReferrer() {
-            __ChangeCardCodeOnly = false;
-            _isCallGetAgentInfo = false;
+            //__ChangeCardCodeOnly = false;
+            _isCallGetReferrerInfo = false;
 
             if (ReferrerData == null) {
                 wReferrerProfileRID = 0;
-                wAgentCode_DisPlay =
                 wReferrerNo =
                 ReferrerName =
                 NickName =
                 null;
 
             } else {
+                wReferrerProfileRID = ReferrerData.RowID;
                 wReferrerNo = ReferrerData.ReferrerNo;
                 ReferrerName = ReferrerData.ReferrerName;
                 NickName = ReferrerData.NickName;
-
-                wReferrerProfileRID = ReferrerData.RowID;
-
             }
 
-            RaisePropertyChanged("wRealCardCode");
+            //RaisePropertyChanged("wRealCardCode");
             RaisePropertyChanged(typeof(UcAgentReferrerViewModel).Name);
 
-            __ChangeCardCodeOnly = true;
+            //__ChangeCardCodeOnly = true;
         }
 
 
@@ -425,38 +423,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        //private GetAgentFurtherInfoByAgentCode_UserControlResult __agentFurtherData;
-        //public GetAgentFurtherInfoByAgentCode_UserControlResult AgentFurtherData {
-        //    get { return __agentFurtherData; }
-        //    set {
-        //        Set(() => AgentFurtherData, ref __agentFurtherData, value);
-        //    }
-        //}
-
-        private List<GetAgentLabelResult> __agentLabelList;
-        public List<GetAgentLabelResult> AgentLabelList {
-            get { return __agentLabelList; }
-            set {
-                Set(() => AgentLabelList, ref __agentLabelList, value);
-            }
-        }
-
-        private int _wAgentCodeMinWidth = 100;
-        public int wAgentCodeMinWidth { get { return _wAgentCodeMinWidth; } set { Set(() => wAgentCodeMinWidth, ref _wAgentCodeMinWidth, value); } }
+        private int _wReferrerNoMinWidth = 100;
+        public int wReferrerNoMinWidth { get { return _wReferrerNoMinWidth; } set { Set(() => wReferrerNoMinWidth, ref _wReferrerNoMinWidth, value); } }
 
         private string _ReferrerNoText = Lang.wAgentCode;
         public string ReferrerNoText { get { return _ReferrerNoText; } set { Set(() => ReferrerNoText, ref _ReferrerNoText, value); } }
 
-        private string _wAccountTypeColorCode;
-        private string _wAgentAccountType;
-        private string _wAccountType;
-        private string _wLevelType;
-        private string _wAgentType;
-        private string _wMarketLevelType;
-        private string _wCardCode;
-        private bool _isCallGetAgentInfo = true;
-        private bool _isUseCardCode = false;
-        private string __IncludeTerminate = "";
+        private bool _isCallGetReferrerInfo = true;
+        //private bool _isUseCardCode = false;
 
         private bool __isLoadingAgentInfo;
         public bool IsLoadingReferrerInfo {
@@ -464,35 +438,37 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => IsLoadingReferrerInfo, ref __isLoadingAgentInfo, value); }
         }
 
-        private List<GetAgentIdentityLstResult> AgentIdentityLstData = new List<GetAgentIdentityLstResult>();
+        //private List<GetAgentIdentityLstResult> AgentIdentityLstData = new List<GetAgentIdentityLstResult>();
 
         /// <summary>
         /// T = Select All
         /// I = With Inactive
         /// </summary>
-        public string IncludeTerminate {
-            get { return __IncludeTerminate; }
-            set {
-                Set(() => IncludeTerminate, ref __IncludeTerminate, value);
-            }
-        }
+
+        //private string __IncludeTerminate = "";
+        //public string IncludeTerminate {
+        //    get { return __IncludeTerminate; }
+        //    set {
+        //        Set(() => IncludeTerminate, ref __IncludeTerminate, value);
+        //    }
+        //}
 
 
-        private string _wAgentCode_DisPlay;
+        //private string _wAgentCode_DisPlay;
 
-        public string wAgentCode_DisPlay {
-            get { return _wAgentCode_DisPlay; }
-            set {
-                Set(() => wAgentCode_DisPlay, ref _wAgentCode_DisPlay, value);
-            }
-        }
+        //public string wAgentCode_DisPlay {
+        //    get { return _wAgentCode_DisPlay; }
+        //    set {
+        //        Set(() => wAgentCode_DisPlay, ref _wAgentCode_DisPlay, value);
+        //    }
+        //}
 
         private long _wReferrerProfileRID;
         public long wReferrerProfileRID {
             get { return _wReferrerProfileRID; }
             set {
                 Set(() => wReferrerProfileRID, ref _wReferrerProfileRID, value);
-                if (_isCallGetAgentInfo) {
+                if (_isCallGetReferrerInfo) {
                     if (IsUseAsync) {
                         GetAgentInfoAsync();
 
@@ -500,15 +476,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         GetAgentInfo();
                     }
                 }
-                _isCallGetAgentInfo = true;
+                _isCallGetReferrerInfo = true;
             }
         }
 
-        private string _wReferrerNo;
+        private string _ReferrerNo;
         public string wReferrerNo {
-            get { return _wReferrerNo; }
+            get { return _ReferrerNo; }
             set {
-                Set(() => wReferrerNo, ref _wReferrerNo, value);
+                Set(() => wReferrerNo, ref _ReferrerNo, value);
             }
         }
 
@@ -528,75 +504,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
-        public string wAccountType {
-            get { return _wAccountType; }
-            set {
-                Set(() => wAccountType, ref _wAccountType, value);
-            }
-        }
-
-        public string wAccountTypeColorCode {
-            get { return _wAccountTypeColorCode; }
-            set {
-                Set(() => wAccountTypeColorCode, ref _wAccountTypeColorCode, value);
-            }
-        }
-
-        public string wAgentAccountType {
-            get { return _wAgentAccountType; }
-            set {
-                Set(() => wAgentAccountType, ref _wAgentAccountType, value);
-            }
-        }
-        public string wLevelType {
-            get { return _wLevelType; }
-            set {
-                Set(() => wLevelType, ref _wLevelType, value);
-            }
-        }
-
-        public string wAgentType {
-            get { return _wAgentType; }
-            set {
-                Set(() => wAgentType, ref _wAgentType, value);
-            }
-        }
-
-        public string wMarketLevelType {
-            get { return _wMarketLevelType; }
-            set {
-                Set(() => wMarketLevelType, ref _wMarketLevelType, value);
-            }
-        }
-
-        public string wCardCode {
-            get { return _wCardCode; }
-            set {
-                if (value == null) {
-                    value = string.Empty;
-                }
-
-                Set(() => wCardCode, ref _wCardCode, value.ToUpper());
-
-                if (__ChangeCardCodeOnly) {
-                    RaisePropertyChanged("wRealCardCode");
-                }
-            }
-        }
-
-        /// <summary>
-        /// Special for Counter Rolling for every thing ready
-        /// </summary>
-        public string wRealCardCode {
-            get { return wCardCode; }
-        }
-
-        public bool isUseCardCode {
-            get { return _isUseCardCode; }
-            set {
-                Set(() => isUseCardCode, ref _isUseCardCode, value);
-            }
-        }
 
         private bool _isEnabled = true;
         public bool wIsEnabled {
@@ -604,11 +511,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => wIsEnabled, ref _isEnabled, value); }
         }
 
-        private bool _wIsCompRelate = false;
-        public bool wIsCompRelate {
-            get { return _wIsCompRelate; }
-            set { Set(() => wIsCompRelate, ref _wIsCompRelate, value); }
-        }
 
         private bool _isNickNameEnabled = false;
         public bool isNickNameEnabled {
@@ -621,6 +523,15 @@ namespace RollsMary.Base.ViewModel.UserControls {
         //    get { return _isReadOnly; }
         //    set { _isReadOnly = value; }
         //}
+        #endregion
+
+        #region Visibility
+        private Visibility _isVisNickName = Visibility.Visible;
+        public Visibility isVisNickName {
+            get { return _isVisNickName; }
+            set { Set(() => isVisNickName, ref _isVisNickName, value); }
+        }
+
         #endregion
 
 
@@ -663,64 +574,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
         //    return _item;
         //}
 
-
-
-        private void OnRemoteMachineInputCommand() {
-            string _compPort = "COM2";
-            using (SerialWrapper _sw = new SerialWrapper(_compPort, 9600, SerialWrapper.StopBits.One, SerialWrapper.Parity.None, 8)) {
-                try {
-                    _sw.Open();
-                    Byte[] tx_buffer = new Byte[1];
-                    tx_buffer[0] = 0xF1;
-                    string rx_buffer = "";
-                    bool bContinue = true;
-
-                    DateTime _startTime = DateTime.Now;
-
-                    _sw.Write(tx_buffer);
-
-                    int _currSecDiff = 0;
-
-                    do {
-                        Byte[] _buffer = new Byte[64];
-                        _sw.Read(_buffer);
-                        if (_buffer[0] == 0x3D) {
-                            ShowMessage(DialogType.Caution, Lang.txtAlready + Lang.txtCancel + Lang.global_txtInput);
-                            break;
-                        }
-
-                        rx_buffer += System.Text.UTF8Encoding.UTF8.GetString(_buffer, 0, _buffer.Length).Trim('\0');
-
-                        if (rx_buffer.Length > 0) {
-                            if (rx_buffer.Substring(rx_buffer.Length - 1, 1) == "=") {
-                                bContinue = false;
-                                Byte[] _buffer2 = Convert.FromBase64String(rx_buffer);
-                                string _input = System.Text.UTF8Encoding.UTF8.GetString(_buffer2, 0, _buffer2.Length);
-
-                                OnGetReferrerCommand(_input.Replace("~", ""));
-                                break;
-                            }
-                        }
-
-                        int _secDiff = (int)(DateTime.Now - _startTime).TotalSeconds;
-
-                        if (DateTime.Now >= _startTime.AddSeconds(60)) {
-                            bContinue = false;
-                            ShowMessage(DialogType.Caution, Lang.txtTimeExceedWaitPeriod + "," + Lang.txtPlease + Lang.txtRetry);
-                        }
-
-                        System.Threading.Thread.Sleep(200);
-
-                        if (_secDiff > _currSecDiff) {
-                            _sw.Write(tx_buffer);
-                            _currSecDiff = _secDiff;
-                        }
-                    } while (bContinue);
-                } catch (Exception ex) {
-                    ShowMessage(DialogType.Error, ex.Message + "(" + _compPort + ")");
-                }
-            }
-        }
 
         public ShortSearchPanelItemModel ToShortItem() {
             return new ShortSearchPanelItemModel() { ItemTitle = "", ItemValue = ReferrerName };

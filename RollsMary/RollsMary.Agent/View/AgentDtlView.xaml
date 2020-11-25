@@ -1304,9 +1304,9 @@
                                     <StackPanel Margin="10,0,0,5" Orientation="Horizontal">
                                         <uc:UcAgentView x:Name="ucIntroducer2" DataContext="{Binding UcAgentCdVM3}" />
                                     </StackPanel>
-                                    <StackPanel Margin="10,0,0,5" Orientation="Horizontal">
+                                    <!--<StackPanel Margin="10,0,0,5" Orientation="Horizontal">
                                         <uc:UcAgentReferrerView x:Name="ucReferrer" DataContext="{Binding UcAgentReferrerCdVM}" />
-                                    </StackPanel>
+                                    </StackPanel>-->
                                 </StackPanel>
 
                                 <StackPanel

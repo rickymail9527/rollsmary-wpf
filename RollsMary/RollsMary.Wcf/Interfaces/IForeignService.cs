@@ -150,5 +150,16 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetForeignTranSettleV2")]
         GetForeignTranSettleV2Rp GetForeignTranSettleV2(GetForeignRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollTranSMSStatusForeign")]
+        SetRollTranSMSStatusForeignRp SetRollTranSMSStatusForeign(SetRollTranSMSStatusForeignRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOU_Foreign")]
+        GetIOU_ForeignRp GetIOU_Foreign(GetIOU_ForeignRt pRt);
+
     }
 }

@@ -114,7 +114,7 @@ namespace RollsMary.Foreign.ViewModel {
                 if (pParam.bData is GetForeignTranDtlResult) {
                     GetForeignTranDtlResult _data = pParam.bData as GetForeignTranDtlResult;
                     //Send winloss sms
-                    pParam.bRt = new GetIOURt() {
+                    pParam.bRt = new GetIOU_ForeignRt() {
                         pCompNo = _data.wCompNo,
                         pStartDateTime = _data.wInDateTime,
                         pRollTranNo = _data.RowID.ToString(),
