@@ -8094,6 +8094,9 @@
                                 <b:ListViewEx.View>
                                     <GridView>
                                         <GridViewColumn
+                                            DisplayMemberBinding="{Binding wCardIdentity}"
+                                            Header="{x:Static lang:Lang.global_txtCardIdentity}" />
+                                        <GridViewColumn
                                             DisplayMemberBinding="{Binding wCardNo}"
                                             Header="{x:Static lang:Lang.global_txtMemberCardNo}" />
                                         <GridViewColumn

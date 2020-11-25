@@ -17,6 +17,52 @@ CREATE PROCEDURE [spq].[GetAgentCardInfo]
 AS
     BEGIN
         SET NOCOUNT ON
+
+		/*
+		DECLARE @temp TABLE(
+			RowID BIGINT,
+			wAgentCodeIn VARCHAR(14),
+			wMainCardCodeIn VARCHAR(14),
+			wCardCodeIn VARCHAR(14),
+			wCardNo VARCHAR(14),
+			wFullCName VARCHAR(14),
+			wCName_First VARCHAR(14),
+			wCName_Last VARCHAR(14),
+			wFullEName VARCHAR(20),
+			wEName_First VARCHAR(20),
+			wEName_Last VARCHAR(20),
+			wBirthDay DATE,
+			wIdNo VARCHAR(14),
+			wTelCountryCode VARCHAR(10),
+			wTelNo VARCHAR(20),
+			wCreditAmt NUMERIC(18,4),
+			wShowIOU CHAR(1),
+			wShowDeposit CHAR(1),
+			wShowDepositCard CHAR(1),
+			wShowRoll CHAR(1),
+			wShowExp CHAR(1),
+			wShowComm CHAR(1),
+			wShowDrink CHAR(1),
+			wType VARCHAR(14),
+			wExpireDate DATE,
+			wUpdBy BIGINT,
+			wUpdDt DATE,
+			wRemark VARCHAR(14),
+			wMainCard INT,
+			wUpdCName VARCHAR(20),
+			wUpdEName VARCHAR(20),
+			wCardExpAmt NUMERIC(18,4),
+			wCardExpAmt_Int NUMERIC(18,4),
+			wCardExpAmt_Ext NUMERIC(18,4),
+			wTempCreditAmt NUMERIC(18,4),
+			wCardGroup VARCHAR(14),
+			wRecordCount INT,
+			wStatus CHAR(1),
+			wCardIdentity NVARCHAR(20)
+		)
+		SELECT * FROM @temp
+	*/
+
 		--Get Currency Rate------------------------------------------------------
 		CREATE TABLE #tmpCurrRate
 		(
@@ -116,7 +162,7 @@ AS
                                 cd.wShowComm ,
                                 cd.wShowDrink ,
                                 cd.wType ,
-                                cd.wStatus ,
+                                cd.wStatus,
                                 cd.wExpireDate ,
                                 cd.wUpdBy ,
                                 cd.wUpdDt ,
@@ -130,7 +176,8 @@ AS
                                 ISNULL(ce.wCardExpAmt_Int, 0) AS wCardExpAmt_Int ,
                                 ISNULL(ce.wCardExpAmt_Ext, 0) AS wCardExpAmt_Ext ,
                                 acct.wCreditAmt AS wTempCreditAmt,
-								cd.wCardGroup
+								cd.wCardGroup,
+								mlu.wTitle AS wCardIdentity
                        FROM     mAgentCard cd
                                 LEFT JOIN mAgent m ON m.wAgentCodeIn = cd.wAgentCodeIn
                                 LEFT JOIN mUsr p ON p.RowID = cd.wUpdBy
@@ -138,6 +185,7 @@ AS
                                                               AND acct.wYear = @pYear
                                                               AND acct.wMonth = @pMonth
                                 LEFT JOIN cteThisMonthExp ce ON ce.wCardCodeIn = cd.wCardCodeIn
+								LEFT JOIN mLookUp mlu ON mlu.wType = 'AUTH_CARDIDENT' AND (CASE WHEN cd.wCardIdentity = '' THEN 'NONAUTH' ELSE cd.wCardIdentity END) = mlu.wCode
                        WHERE    cd.wAgentCodeIn = @pAgentCodeIn
                                 AND ( @pCardCodeIn = ''
                                       OR cd.wCardCodeIn = @pCardCodeIn
