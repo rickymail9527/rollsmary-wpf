@@ -5765,6 +5765,9 @@ namespace RollsMary.Operate.OperateDbService {
         private System.Nullable<long> wAuthByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBPlayCommStrField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6248,6 +6251,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((this.wAuthByField.Equals(value) != true)) {
                     this.wAuthByField = value;
                     this.RaisePropertyChanged("wAuthBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBPlayCommStr {
+            get {
+                return this.wBPlayCommStrField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBPlayCommStrField, value) != true)) {
+                    this.wBPlayCommStrField = value;
+                    this.RaisePropertyChanged("wBPlayCommStr");
                 }
             }
         }

@@ -128,6 +128,7 @@ namespace RollsMary.SMS.SMSService {
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetDataTableRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateRp))]
@@ -246,6 +247,29 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.wDataField, value) != true)) {
                     this.wDataField = value;
                     this.RaisePropertyChanged("wData");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SendBaseSunERPSMSResultRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.SMS")]
+    [System.SerializableAttribute()]
+    public partial class SendBaseSunERPSMSResultRp : RollsMary.SMS.SMSService.BaseSMSRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wResultField, value) != true)) {
+                    this.wResultField = value;
+                    this.RaisePropertyChanged("wResult");
                 }
             }
         }
@@ -1265,7 +1289,6 @@ namespace RollsMary.SMS.SMSService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetTransferSMSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.BaseRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Global.Constants.SMSDb))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseListRt))]
@@ -2973,7 +2996,6 @@ namespace RollsMary.SMS.SMSService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetTransferSMSCRMRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.BaseRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Global.Constants.SMSDb))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseListRt))]
@@ -3839,84 +3861,6 @@ namespace RollsMary.SMS.SMSService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
-    [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRp))]
-    public partial class BaseRp : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> ErrCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string msgField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string msgInfoField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> ErrCode {
-            get {
-                return this.ErrCodeField;
-            }
-            set {
-                if ((this.ErrCodeField.Equals(value) != true)) {
-                    this.ErrCodeField = value;
-                    this.RaisePropertyChanged("ErrCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string msg {
-            get {
-                return this.msgField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.msgField, value) != true)) {
-                    this.msgField = value;
-                    this.RaisePropertyChanged("msg");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string msgInfo {
-            get {
-                return this.msgInfoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.msgInfoField, value) != true)) {
-                    this.msgInfoField = value;
-                    this.RaisePropertyChanged("msgInfo");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetSMSRecoveryRt))]
@@ -4005,29 +3949,6 @@ namespace RollsMary.SMS.SMSService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SendBaseSunERPSMSResultRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.SMS")]
-    [System.SerializableAttribute()]
-    public partial class SendBaseSunERPSMSResultRp : RollsMary.SMS.SMSService.BaseRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wResultField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wResult {
-            get {
-                return this.wResultField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wResultField, value) != true)) {
-                    this.wResultField = value;
-                    this.RaisePropertyChanged("wResult");
-                }
             }
         }
     }

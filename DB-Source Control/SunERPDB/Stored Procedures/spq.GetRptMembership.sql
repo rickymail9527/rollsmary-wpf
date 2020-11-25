@@ -102,7 +102,13 @@ BEGIN
 		WinLossHKD_10K_PreYear NUMERIC(18,4),--上年度累計下水(萬)
 		RelateAgentStr NVARCHAR(MAX), --相關戶口
 		OtherAgentStr NVARCHAR(MAX), --其他戶口
-		AgentTypeStr NVARCHAR(MAX) --基本會籍類別
+		AgentTypeStr NVARCHAR(MAX), --基本會籍類別
+		AgentStatus CHAR(1),
+		AgentSex CHAR(1),
+		AgentGiftStatus VARCHAR(20),
+		AgentFollowMD NVARCHAR(MAX),
+		AgentFollowVIP NVARCHAR(MAX),
+		AgentFollowMEM NVARCHAR(MAX)
 	)
 
 	/*
@@ -177,7 +183,13 @@ BEGIN
 		WinLossHKD_10K_PreYear NUMERIC(18,4),--上年度累計下水（萬）
 		RelateAgentStr NVARCHAR(MAX), --相關戶口
 		OtherAgentStr NVARCHAR(MAX), --其他戶口
-		AgentTypeStr NVARCHAR(MAX) --基本會籍類別
+		AgentTypeStr NVARCHAR(MAX), --基本會籍類別
+		AgentStatus CHAR(1),
+		AgentSex CHAR(1),
+		AgentGiftStatus VARCHAR(20),
+		AgentFollowMD NVARCHAR(MAX),
+		AgentFollowVIP NVARCHAR(MAX),
+		AgentFollowMEM NVARCHAR(MAX)
 	)
 
 	DECLARE @sNow DATETIME2(7) = dbo.fnUTC8Now(),
@@ -659,8 +671,8 @@ BEGIN
 	SET stal.wIsAgentType_Oversea = 'Y'
 	FROM #sTmpAgentList stal
 	INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = stal.wAgentCodeIn
-	WHERE ma.wLineGrp IN ('RR','F','Q','V','OJ','U','ZCD',N'外OW','P') OR
-			ma.wViewGrp IN ('RR','F','Q','V','OJ','U','ZCD',N'外OW','P')
+	WHERE ma.wLineGrp IN ('Q','V','U','ZCD','P') OR
+			ma.wViewGrp IN ('Q','V','U','ZCD','P')
 
 	PRINT(CONCAT('222',CONVERT(VARCHAR(100),dbo.fnUTC8Now())))
 
@@ -1543,7 +1555,151 @@ BEGIN
 	SET stal.wWinLossHKD_PreYear =saws.wWinLossHKD 
 		FROM #sTmpAgentList AS stal
 		INNER JOIN #sAgentWinLossLastYear AS saws ON saws.wAgentCodeIn = stal.wAgentCodeIn AND saws.wYear = DateName(YEAR,GETDATE())-1;
+		
+	----2020/11/17 BADDEBT Handle
+	DECLARE @sAgentLabelData TABLE(
+		wAgentCodeIn VARCHAR(14),
+		wLabel NVARCHAR(20)
+	);
+ 
+	DECLARE @sNonBadDebtLst TABLE(
+		wAgentCodeIn		VARCHAR(14)
+	)
+ 
+ 
+	INSERT INTO @sAgentLabelData ( wAgentCodeIn, wLabel)
+	SELECT DISTINCT mae.wAgentCodeIn, 'BADDEBT'
+	FROM RollsMary.dbo.mAgentExt AS mae
+	INNER JOIN #sTmpAgentList stal ON stal.wAgentCodeIn = mae.wAgentCodeIn
+	WHERE 
+		ISNULL(mae.wCreditBlackList, 'N') = 'Y'
+ 
+	INSERT INTO @sNonBadDebtLst	( wAgentCodeIn )		
+	SELECT stal.wAgentCodeIn
+	FROM #sTmpAgentList stal
+	LEFT JOIN @sAgentLabelData ald
+		ON ald.wAgentCodeIn = stal.wAgentCodeIn
+		AND ald.wLabel = 'BADDEBT'
+	WHERE 
+		ald.wAgentCodeIn IS NULL
+ 
+	----Handle IOU 100 Over
+	DECLARE @sDayPassed TABLE(
+		wAgentCodeIn		VARCHAR(14),
+		wDayPassed			int
+	)
 
+	DECLARE @tmpDownLineAgent TABLE(
+		wAgentCodeIn		VARCHAR(14),
+		wLvlAgentCodeIn		VARCHAR(14)
+	);
+
+	DECLARE @sAgentOverdueLst TABLE(
+		wAgentCodeIn		VARCHAR(14)
+	)
+
+	INSERT INTO @tmpDownLineAgent ( wAgentCodeIn, wLvlAgentCodeIn)		
+	SELECT dcl.wAgentCodeIn,dcl.wLvlAgentCodeIn 
+	FROM RollsMary.dbo.fnGetDirectCreditAccAgentList(IIF(@pAgentCodeIn = 'ALL','',@pAgentCodeIn), IIF(@pAgentCodeIn = 'ALL','Y','N'))  dcl
+	INNER JOIN @sNonBadDebtLst snbdl ON dcl.wLvlAgentCodeIn = snbdl.wAgentCodeIn
+
+	INSERT INTO @sAgentOverdueLst ( wAgentCodeIn )		
+	SELECT DISTINCT dla.wLvlAgentCodeIn
+	FROM RollsMary.dbo.mAgentIOU iou
+	INNER JOIN @tmpDownLineAgent dla
+		ON iou.wAgentCodeIn = dla.wAgentCodeIn
+	WHERE (iou.wOutstanding - iou.wFreezeAmt > 0) --扣除凍結數後仲有餘數的話
+	AND iou.wOverdue = 'Y'
+	AND ISNULL(iou.wMType,'') <> 'CH' --扣除個人借貸, 2019-10-28_11:03:43 OP#34768 欠M 及天數 都要把戶口全線"凍結數"及"個人借貸"扣除後, 原本已經扣除(凍結數)
+
+	INSERT INTO @sDayPassed	( wAgentCodeIn, wDayPassed )
+	SELECT 
+		dla.wLvlAgentCodeIn,
+		MAX(DATEDIFF(DAY, ISNULL(iou.wCheckOutDateTime, iou.wCurDateTime), @sNow) - ISNULL(iou.wCreditDay, 0) + 1) AS wDayPassed
+	FROM RollsMary.dbo.mAgentIOU iou	
+	INNER JOIN @tmpDownLineAgent dla
+		ON iou.wAgentCodeIn = dla.wAgentCodeIn
+	INNER JOIN @sAgentOverdueLst saol
+		ON saol.wAgentCodeIn = dla.wLvlAgentCodeIn
+	WHERE (iou.wOutstanding - iou.wFreezeAmt > 0)
+		AND ISNULL(iou.wMType,'') <> 'CH' --扣除個人借貸, 2019-10-28_11:03:43 OP#34768 欠M 及天數 都要把戶口全線"凍結數"及"個人借貸"扣除後, 原本已經扣除(凍結數)
+	GROUP BY 
+		dla.wLvlAgentCodeIn
+
+	INSERT INTO @sAgentLabelData ( wAgentCodeIn, wLabel)		
+	SELECT wAgentCodeIn,
+		'IOU_OVER100DAYS'
+	FROM @sDayPassed
+	WHERE wDayPassed >= 100	
+	--Handle AgentStatus
+	DECLARE @sAgentStatus TABLE(
+		wAgentCodeIn VARCHAR(14),
+		wType VARCHAR(30)
+	)
+	----Get IOU 100 Over and Baddept
+	;WITH cteAgent100DayLst AS (
+	  SELECT wAgentCodeIn 
+	        FROM  @sAgentLabelData 
+			WHERE wLabel IN ( 'IOU_OVER100DAYS' ,'BADDEBT')
+	  UNION ALL
+	  SELECT  ma.wAgentCodeIn 
+			FROM  RollsMary.dbo.mAgent ma 
+			INNER JOIN RollsMary.dbo.mAgentExt mae ON mae.wAgentCodeIn = ma.wAgentCodeIn 
+				  AND  ISNULL(mae.wStopM,'') = 'Y'   
+			WHERE (ma.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = 'ALL')	
+	)
+	 INSERT INTO @sAgentStatus(wAgentCodeIn, wType)
+	 SELECT DISTINCT wAgentCodeIn, 'sys_FREEZE' AS wType FROM cteAgent100DayLst
+	--Gift, Service DE/Freeze
+	;WITH cteAgentStatus AS (
+		SELECT mai.wAgentCodeIn, mai.wType 
+		FROM RollsMary.dbo.mAgentIdentity mai
+		INNER JOIN #sTmpAgentList stal ON stal.wAgentCodeIn = mai.wAgentCodeIn
+		WHERE mai.wValue = 'Y'
+	)
+	INSERT INTO @sAgentStatus(wAgentCodeIn, wType)
+	SELECT wAgentCodeIn, wType FROM cteAgentStatus
+	-- MD, VIP, MEM助理(主)
+	DECLARE @sAgentFollow TABLE(
+		wAgentCodeIn VARCHAR(14),
+		wNameLst NVARCHAR(MAX),
+		wCode VARCHAR(20)
+	)
+
+	DECLARE @sAgentFollowLst TABLE(
+		wAgentCodeIn VARCHAR(14),
+		wMdLst NVARCHAR(MAX),
+		wVipLst NVARCHAR(MAX),
+		wMemLst NVARCHAR(MAX)
+	)
+	
+	INSERT INTO @sAgentFollow(wAgentCodeIn, wNameLst, wCode)
+	SELECT maf.wAgentCodeIn, STRING_AGG(mu.wCName, ', ') AS wNameLst, mdept.wCode
+	FROM RollsMary.dbo.mAgentFollow maf
+	INNER JOIN RollsMary.dbo.mAgentFollowDtl mafd ON mafd.wAgentFollowRid = maf.RowID
+	INNER JOIN RollsMary.dbo.mDepartment mdept ON maf.wDeptRid = mdept.RowID
+	INNER JOIN RollsMary.dbo.mUsr mu ON mafd.wUsrRid = mu.RowID
+	INNER JOIN #sTmpAgentList stal ON stal.wAgentCodeIn = maf.wAgentCodeIn
+	WHERE maf.wStatus = 'A'
+	AND mafd.wStatus = 'A'
+	AND mafd.wIsMainInCharge = 'Y'
+	AND maf.wYearMth = ''
+	AND mafd.wYearMth = ''
+	AND mdept.wCode IN ('MEMBER', 'DEVELOP', 'HOUSEKEEPER')
+	GROUP BY maf.wAgentCodeIn, mdept.wCode
+
+	--Process Agent Follow Lst
+	;WITH cteAgentFollowLst AS (
+		SELECT wAgentCodeIn, 
+		MAX(CASE WHEN (wCode = 'DEVELOP') THEN wNameLst ELSE '' END) AS wMdLst, 
+		MAX(CASE WHEN (wCode = 'HOUSEKEEPER') THEN wNameLst ELSE '' END) AS wVipLst,
+		MAX(CASE WHEN (wCode = 'MEMBER') THEN wNameLst ELSE '' END) AS wMemLst
+		FROM @sAgentFollow
+		GROUP BY wAgentCodeIn
+	)
+	INSERT INTO @sAgentFollowLst(wAgentCodeIn, wMdLst, wVipLst, wMemLst)
+	SELECT wAgentCodeIn, wMdLst, wVipLst, wMemLst FROM cteAgentFollowLst
+	-----------
 
 	INSERT INTO #sTmpRtn
 	(
@@ -1615,7 +1771,14 @@ BEGIN
 
 	    RelateAgentStr,
 	    OtherAgentStr,
-	    AgentTypeStr
+	    AgentTypeStr,
+
+		AgentStatus,
+		AgentSex,
+		AgentGiftStatus,
+		AgentFollowMD,
+		AgentFollowVIP,
+		AgentFollowMEM
 	)
 	SELECT stal.wAgentCodeIn AS AgentCodeIn,
 		   ma.wAgentCode_Display AS AgentCode_Display, --戶口
@@ -1683,7 +1846,14 @@ BEGIN
 		   stal.wWinLossHKD_PreYear/10000.0 AS WinLossHKD_10K_PreYear, --上年度累計下水（萬）
 		   stal.wRelateAgentStr AS RelateAgentStr, --相關戶口
 		   stal.wOtherAgentStr AS OtherAgentStr, --其他戶口
-		   stal.wAgentTypeStr AS AgentTypeStr --基本會籍類別
+		   stal.wAgentTypeStr AS AgentTypeStr, --基本會籍類別
+
+		   ma.wStatus AS AgentStatus,
+		   ma.wSex AS AgentSex,
+		   ags.wType AS AgentGiftStatus,
+		   afl.wMdLst AS AgentFollowMD,
+		   afl.wVipLst AS AgentFollowVIP,
+		   afl.wMemLst AS AgentFollowMEM
 	FROM #sTmpAgentList stal
 	INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = stal.wAgentCodeIn
 	LEFT JOIN RollsMary.dbo.mAgentExt mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
@@ -1706,6 +1876,8 @@ BEGIN
 	LEFT JOIN #sTmpLookUp mlu_2 ON mlu_2.wType = 'AGENT_ACCT_CADE' AND mlu_2.wCode = LEFT(ma.wAccountType,1)
 	LEFT JOIN #sTmpLookUp mlu_3 ON mlu_3.wType  = 'AGENT_ACCT_TYPE' AND mlu_3.wCode = ma.wAccountType
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = ma.wCrtby 
+	LEFT JOIN @sAgentStatus ags ON ags.wAgentCodeIn = stal.wAgentCodeIn
+	LEFT JOIN @sAgentFollowLst afl ON afl.wAgentCodeIn = stal.wAgentCodeIn
 
 	PRINT(CONCAT('iii',CONVERT(VARCHAR(100),dbo.fnUTC8Now())))
 

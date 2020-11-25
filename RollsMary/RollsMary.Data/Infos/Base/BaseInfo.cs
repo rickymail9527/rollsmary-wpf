@@ -426,6 +426,21 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public DataContext.SUNERP.BaseContext.GetAgentReferrerByReferrerNo_UserControlResult GetAgentReferrerByReferrerNoUC(GetAgentReferrerByReferrerNoUCRt pRt, ref string pMsg) {
+            DataContext.SUNERP.BaseContext.GetAgentReferrerByReferrerNo_UserControlResult _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _rtnList = _dc.GetAgentReferrerByReferrerNo_UserControl(pRt.pReferrerNo).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         public List<GetUser_UserControlResult> GetUser_UserControl(ref string pMsg) {
             List<GetUser_UserControlResult> _rtnList = null;
             try {
@@ -1088,7 +1103,7 @@ namespace RollsMary.Data.Infos.Base {
         }
 
         public bool Check_Contains(string source, string toCheck) {
-            return (source == null ? "":source).IndexOf(toCheck, StringComparison.OrdinalIgnoreCase) >= 0;
+            return (source == null ? "" : source).IndexOf(toCheck, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         public List<GetAgentCreditLabelResult> GetAgentCreditLabel(GetAgentCreditLabelRt pRt, ref string pMsg) {

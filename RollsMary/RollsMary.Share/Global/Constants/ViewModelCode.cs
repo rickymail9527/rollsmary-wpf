@@ -60,6 +60,7 @@
         public const string POPUPMODIFYBENEFITS = "POPUPMODIFYBENEFITS";
         public const string AGENTLOGCHANGEDTL = "AGENTLOGCHANGEDTL";
         public const string POPUPAGENTACCTYPEIMPORTPREVIEW = "POPUPAGENTACCTYPEIMPORTPREVIEW";
+        public const string POPUPAGENTPRINTCARD = "POPUPMEMBERCARD_PRINT";
 
         //Place
         public const string PLACE = "PLACE";

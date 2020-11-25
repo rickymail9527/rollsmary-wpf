@@ -1,4 +1,15 @@
-﻿using CRM.Booking.BookingService;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media.Imaging;
+using CRM.Booking.BookingService;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using CRM.Booking.View;
@@ -15,17 +26,6 @@ using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media.Imaging;
 
 namespace CRM.Booking.ViewModel.UserControls {
     public class UcPassengerInfoViewModel : BookingBase {
@@ -1939,6 +1939,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 LoadPersonTravelDocData();
 
                 SelectedPerson = PersonOptionLst.FirstOrDefault(item => item.KeyID == pPersonRid);
+
             }
         }
 

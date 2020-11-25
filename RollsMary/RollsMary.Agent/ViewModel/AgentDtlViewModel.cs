@@ -72,6 +72,9 @@ namespace RollsMary.Agent.ViewModel {
             if (UcAgentCdVM3 != null) {
                 UcAgentCdVM3.Cleanup();
             }
+            if (UcAgentReferrerCdVM != null) {
+                UcAgentReferrerCdVM.Cleanup();
+            }
 
             if (UcTelVM != null) {
                 UcTelVM.PropertyChanged -= UcTelVM_PropertyChanged;
@@ -1060,6 +1063,18 @@ namespace RollsMary.Agent.ViewModel {
         }
 
 
+        private UcAgentReferrerViewModel __UcAgentReferrerCdVM;
+
+        public UcAgentReferrerViewModel UcAgentReferrerCdVM {
+            get {
+                //Load when using control
+                if (__UcAgentReferrerCdVM == null) {
+                    __UcAgentReferrerCdVM = new RollsMary.Base.ViewModel.UserControls.UcAgentReferrerViewModel();
+                    __UcAgentReferrerCdVM.ReferrerNoText = Lang.wReferrer;
+                }
+                return __UcAgentReferrerCdVM;
+            }
+        }
 
 
         private UcPhotoViewModel _ucPhotoVM1;
@@ -2160,6 +2175,23 @@ namespace RollsMary.Agent.ViewModel {
                 Set(() => wIntroducerCodeDisplay2_ORG, ref _wIntroducerCodeDisplay2_ORG, value);
             }
         }
+
+        private string _wReferrerNameDisplay;
+        public string wReferrerNameDisplay {
+            get { return _wReferrerNameDisplay; }
+            set {
+                Set(() => wReferrerNameDisplay, ref _wReferrerNameDisplay, value);
+            }
+        }
+
+        private string _wReferrerNameDisplay_ORG;
+        public string wReferrerNameDisplay_ORG {
+            get { return _wReferrerNameDisplay_ORG; }
+            set {
+                Set(() => wReferrerNameDisplay_ORG, ref _wReferrerNameDisplay_ORG, value);
+            }
+        }
+
 
         #region ICommand
 
@@ -3428,7 +3460,8 @@ namespace RollsMary.Agent.ViewModel {
                     wIsSunAppTransfer = "Y",
                     wAuRemark = 'N',
                     wIsSpecialCreateAcct = "N",
-                    wIsSpecialCreateQualified = "I"
+                    wIsSpecialCreateQualified = "I",
+                    wReferrerProfileRID = 0
                 };
 
 
@@ -4256,10 +4289,10 @@ namespace RollsMary.Agent.ViewModel {
                 wIntroducerCodeDisplay_ORG = UcAgentCdVM2.wAgentCode_DisPlay;
                 UcAgentCdVM2.GetAgentCommand.Execute(null);
             }
-            if (UcAgentCdVM3 != null) {
-                UcAgentCdVM3.wAgentCodeIn = AgentDtlResult.wIntroducerCodeIn2;
-                wIntroducerCodeDisplay2_ORG = UcAgentCdVM3.wAgentCode_DisPlay;
-                UcAgentCdVM3.GetAgentCommand.Execute(null);
+            if (UcAgentReferrerCdVM != null) {
+                UcAgentReferrerCdVM.wReferrerProfileRID = AgentExtResult.wReferrerProfileRID;
+                wReferrerNameDisplay_ORG = UcAgentReferrerCdVM.ReferrerName;
+                UcAgentReferrerCdVM.GetReferrerCommand.Execute(null);
             }
 
             FormNumberVisibility = (AgentDtlResult.wFormNumber == null) ? Visibility.Collapsed : Visibility.Visible;
@@ -4586,6 +4619,7 @@ namespace RollsMary.Agent.ViewModel {
                 AgentDtlResult.wRelateAgentCodeIn = UcAgentCdVM1.wAgentCodeIn;
                 AgentDtlResult.wIntroducerCodeIn = UcAgentCdVM2.wAgentCodeIn;
                 AgentDtlResult.wIntroducerCodeIn2 = UcAgentCdVM3.wAgentCodeIn;
+                AgentExtResult.wReferrerProfileRID = UcAgentReferrerCdVM.wReferrerProfileRID;
                 AgentDtlResult.wOverseasArea = _selectedAreas;
                 AgentDtlResult.wUpdBy = base.UpdateUserRid ?? 0;
                 AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
@@ -5990,6 +6024,7 @@ namespace RollsMary.Agent.ViewModel {
                 AgentDtlResult.wRelateAgentCodeIn = UcAgentCdVM1.wAgentCodeIn;
                 AgentDtlResult.wIntroducerCodeIn = UcAgentCdVM2.wAgentCodeIn;
                 AgentDtlResult.wIntroducerCodeIn2 = UcAgentCdVM3.wAgentCodeIn;
+                AgentExtResult.wReferrerProfileRID = UcAgentReferrerCdVM.wReferrerProfileRID;
                 wRelateAgentCodeDisplay = UcAgentCdVM1.wAgentCode_DisPlay;
                 wIntroducerCodeDisplay = UcAgentCdVM2.wAgentCode_DisPlay;
                 wIntroducerCodeDisplay2 = UcAgentCdVM3.wAgentCode_DisPlay;

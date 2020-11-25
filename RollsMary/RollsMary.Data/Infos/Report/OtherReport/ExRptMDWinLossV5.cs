@@ -180,6 +180,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 //Task.WaitAll(_permissionTask);
 
+
+
+
+
                 List<GetActionAuthority_ReportPermissionResult> LstPermission = _info.GetActionAuthority_ReportPermission("RMDWINLOSSRPTV5", _usrRid).ToList();
 
                 ///*
@@ -344,6 +348,73 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _IsLoyaltyRatingPermission = true;
                     _IsProgramRollingPermission = true;
                     _IsContribution = true;
+                }
+
+
+
+                if (_IsContribution && pContributionFlag == "Y") {
+                    Task<List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_AgentDividendResult>> _Task_AgentDividend = null;
+                    Task<List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_CHIOU_OutStandingResult>> _Task_CHIOU_OutStanding = null;
+                    Task<List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_CommRewardResult>> _Task_CommReward = null;
+                    Task<List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_GiftResult>> _Task_Gift = null;
+                    Task<List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_InterestResult>> _Task_Interest = null;
+                    Task<List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_IOU_OutStandingResult>> _Task_IOU_OutStanding = null;
+                    Task<List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_MonthlyInterestResult>> _Task_MonthlyInterest = null;
+                    Task<List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_PenaltyResult>> _Task_Penalty = null;
+                    Task<List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_SettleTranResult>> _Task_SettleTran = null;
+                    Task<List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_SettleTranInstantResult>> _Task_SettleTranInstant = null;
+                    Task<List<RollsMary.Data.DataContext.SUNERP.ReportContext.SetProcessAgentContributionCurrMth_WinLossResult>> _Task_WinLoss = null;
+                    List<Task> _SetProcessAgentContributionCurrMthTaskLst = new List<Task>();
+
+
+
+                    _Task_AgentDividend = Task.Run(() => _info.SetProcessAgentContributionCurrMth_AgentDividend(pAgentCodeIn).ToList());
+                    _SetProcessAgentContributionCurrMthTaskLst.Add(_Task_AgentDividend);
+
+                    _Task_CHIOU_OutStanding = Task.Run(() => _info.SetProcessAgentContributionCurrMth_CHIOU_OutStanding(pAgentCodeIn).ToList());
+                    _SetProcessAgentContributionCurrMthTaskLst.Add(_Task_CHIOU_OutStanding);
+
+                    _Task_CommReward = Task.Run(() => _info.SetProcessAgentContributionCurrMth_CommReward(pAgentCodeIn).ToList());
+                    _SetProcessAgentContributionCurrMthTaskLst.Add(_Task_CommReward);
+
+                    _Task_Gift = Task.Run(() => _info.SetProcessAgentContributionCurrMth_Gift(pAgentCodeIn).ToList());
+                    _SetProcessAgentContributionCurrMthTaskLst.Add(_Task_Gift);
+
+                    _Task_Interest = Task.Run(() => _info.SetProcessAgentContributionCurrMth_Interest(pAgentCodeIn).ToList());
+                    _SetProcessAgentContributionCurrMthTaskLst.Add(_Task_Interest);
+
+
+                    _Task_IOU_OutStanding = Task.Run(() => _info.SetProcessAgentContributionCurrMth_IOU_OutStanding(pAgentCodeIn).ToList());
+                    _SetProcessAgentContributionCurrMthTaskLst.Add(_Task_IOU_OutStanding);
+
+                    _Task_MonthlyInterest = Task.Run(() => _info.SetProcessAgentContributionCurrMth_MonthlyInterest(pAgentCodeIn).ToList());
+                    _SetProcessAgentContributionCurrMthTaskLst.Add(_Task_MonthlyInterest);
+
+
+                    _Task_Penalty = Task.Run(() => _info.SetProcessAgentContributionCurrMth_Penalty(pAgentCodeIn).ToList());
+                    _SetProcessAgentContributionCurrMthTaskLst.Add(_Task_Penalty);
+
+
+                    _Task_SettleTran = Task.Run(() => _info.SetProcessAgentContributionCurrMth_SettleTran(pAgentCodeIn).ToList());
+                    _SetProcessAgentContributionCurrMthTaskLst.Add(_Task_SettleTran);
+
+
+                    _Task_SettleTranInstant = Task.Run(() => _info.SetProcessAgentContributionCurrMth_SettleTranInstant(pAgentCodeIn).ToList());
+                    _SetProcessAgentContributionCurrMthTaskLst.Add(_Task_SettleTranInstant);
+
+
+                    _Task_WinLoss = Task.Run(() => _info.SetProcessAgentContributionCurrMth_WinLoss(pAgentCodeIn).ToList());
+                    _SetProcessAgentContributionCurrMthTaskLst.Add(_Task_WinLoss);
+
+
+
+
+                    Task[] _SetProcessAgentContributionTask = _SetProcessAgentContributionCurrMthTaskLst.ToArray();
+                    if (_SetProcessAgentContributionTask.Count() > 0) {
+                        Task.WaitAll(_SetProcessAgentContributionTask);
+                    }
+
+
                 }
 
                 List<Task> _taskLst = new List<Task>();
