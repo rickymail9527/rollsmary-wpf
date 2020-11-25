@@ -641,6 +641,8 @@
     <Compile Include="ResponseModels\CRMBar\GetAgentSuggestCompAmountRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
     <Compile Include="ResponseModels\Expense\SetExpTranCardRp.cs" />
+    <Compile Include="ResponseModels\Foreign\GetIOU_ForeignRp.cs" />
+    <Compile Include="ResponseModels\Foreign\SetRollTranSMSStatusForeignRp.cs" />
     <Compile Include="ResponseModels\IVR\GetApiLookUpRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />
