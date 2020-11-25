@@ -1043,6 +1043,22 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			pErrMsg = ((string)(result.GetParameterValue(7)));
 			return ((ISingleResult<Finance_SetSMSReadByMessageIdResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.Finance_AgentFollowLogin")]
+		public ISingleResult<Finance_AgentFollowLoginResult> Finance_AgentFollowLogin([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pErrMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<Finance_AgentFollowLoginResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.Finance_GetAgentFollowAgentList")]
+		public ISingleResult<Finance_GetAgentFollowAgentListResult> Finance_GetAgentFollowAgentList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<Finance_GetAgentFollowAgentListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class Finance_GetSubAgentRollingResult
@@ -28024,6 +28040,148 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				if ((this._AcknowledgeDT != value))
 				{
 					this._AcknowledgeDT = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_AgentFollowLoginResult
+	{
+		
+		private string _wUserCodeIn;
+		
+		private string _wCName;
+		
+		public Finance_AgentFollowLoginResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserCodeIn", DbType="VarChar(50)")]
+		public string wUserCodeIn
+		{
+			get
+			{
+				return this._wUserCodeIn;
+			}
+			set
+			{
+				if ((this._wUserCodeIn != value))
+				{
+					this._wUserCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class Finance_GetAgentFollowAgentListResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wCName;
+		
+		private string _wType;
+		
+		private string _wAuthIdentity;
+		
+		public Finance_GetAgentFollowAgentListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthIdentity", DbType="VarChar(10)")]
+		public string wAuthIdentity
+		{
+			get
+			{
+				return this._wAuthIdentity;
+			}
+			set
+			{
+				if ((this._wAuthIdentity != value))
+				{
+					this._wAuthIdentity = value;
 				}
 			}
 		}

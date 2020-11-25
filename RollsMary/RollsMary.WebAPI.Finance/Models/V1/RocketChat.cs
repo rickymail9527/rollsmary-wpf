@@ -23,7 +23,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         public string agentDefaultChatUsers { get; set; }
     }
 
-    public class AgentLoginChatRoomRp : BaseReponseModel {
+    public class LoginChatRoomRp : BaseReponseModel {
         [JsonProperty(PropertyName = "userId")]
         public string UserId { get; set; }
 
@@ -31,10 +31,31 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         public string AuthToken { get; set; }
     }
 
+    public class AgentFollowLoginChatRoomRt {
+
+        [JsonProperty(PropertyName = "agentFollowLogin")]
+        public string agentFollowLogin { get; set; }
+
+        [JsonProperty(PropertyName = "agentFollowExternalId")]
+        public string agentFollowExternalId { get; set; }
+
+        [JsonProperty(PropertyName = "agentFollowName")]
+        public string agentFollowName { get; set; }
+
+        [JsonProperty(PropertyName = "agentUsers")]
+        public string agentUsers { get; set; }
+    }
+
     public class GetRocketChatUserListRt {
         [JsonProperty(PropertyName = "token")]
         public string pToken { get; set; }
     }
+
+    public class GetRocketChatAgentListRt {
+        [JsonProperty(PropertyName = "rowID")]
+        public long pRowID { get; set; }
+    }
+
 
     public class GetChatUserListRt {
         [JsonProperty(PropertyName = "agentMDFollows")]
@@ -66,5 +87,15 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "name")]
         public string Name { get; set; }
 
+    }
+
+    public class AgentFollowChatLoginRt {
+        [JsonProperty(PropertyName = "rowID")]
+        public long pRowID { get; set; }
+    }
+
+    public class AgentFollowChatLoginRp {
+        [JsonProperty(PropertyName = "rocketChat")]
+        public LoginChatRoomRp rocketChat { get; set; }
     }
 }
