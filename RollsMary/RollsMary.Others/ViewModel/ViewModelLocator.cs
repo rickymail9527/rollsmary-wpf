@@ -1,5 +1,4 @@
-﻿using GalaSoft.MvvmLight;
-using GalaSoft.MvvmLight.Ioc;
+﻿using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
 
@@ -8,56 +7,29 @@ namespace RollsMary.Others.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //will change to design service
-                SimpleIoc.Default.Register<Service.IOthersRepository, Service.OthersRepository>();
-                SimpleIoc.Default.Register<CustExternalRollApprovalViewModel>();
-                SimpleIoc.Default.Register<IOUWarnLstViewModel>();
-                SimpleIoc.Default.Register<RemittanceTranDtlViewModel>();
-                SimpleIoc.Default.Register<RemittanceTranLstViewModel>();
-                SimpleIoc.Default.Register<RollingDailyViewModel>();
-                SimpleIoc.Default.Register<ShiftUserLstViewModel>();
-                SimpleIoc.Default.Register<OtherJunketLstViewModel>();
-                SimpleIoc.Default.Register<OtherJunketDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.RemittanceExchangeViewModel>();
-                SimpleIoc.Default.Register<EventLstViewModel>();
-                SimpleIoc.Default.Register<EventDtlViewModel>();
-                SimpleIoc.Default.Register<LIMOBookingViewModel>();
-                SimpleIoc.Default.Register<GiftTranLstViewModel>();
-                SimpleIoc.Default.Register<GiftTranRedemViewModel>();
-                SimpleIoc.Default.Register<MDDashboardViewModel>();
-                SimpleIoc.Default.Register<TargetRollingLstViewModel>();
-                SimpleIoc.Default.Register<TargetRollingDtlViewModel>();
-                SimpleIoc.Default.Register<RemittanceCefViewModel>();
-                SimpleIoc.Default.Register<ApprovalCefViewModel>();
-                SimpleIoc.Default.Register<RemittanceTranExchangeViewModel>();
-                SimpleIoc.Default.Register<Popup.RemittanceExchangeCancelViewModel>();
-
-            } else {
-                SimpleIoc.Default.Register<Others.Service.IOthersRepository, Others.Service.OthersRepository>();
-                SimpleIoc.Default.Register<CustExternalRollApprovalViewModel>();
-                SimpleIoc.Default.Register<IOUWarnLstViewModel>();
-                SimpleIoc.Default.Register<RemittanceTranDtlViewModel>();
-                SimpleIoc.Default.Register<RemittanceTranLstViewModel>();
-                SimpleIoc.Default.Register<RollingDailyViewModel>();
-                SimpleIoc.Default.Register<ShiftUserLstViewModel>();
-                SimpleIoc.Default.Register<OtherJunketLstViewModel>();
-                SimpleIoc.Default.Register<OtherJunketDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.RemittanceExchangeViewModel>();
-                SimpleIoc.Default.Register<EventLstViewModel>();
-                SimpleIoc.Default.Register<EventDtlViewModel>();
-                SimpleIoc.Default.Register<LIMOBookingViewModel>();
-                SimpleIoc.Default.Register<GiftTranLstViewModel>();
-                SimpleIoc.Default.Register<GiftTranRedemViewModel>();
-                SimpleIoc.Default.Register<MDDashboardViewModel>();
-                SimpleIoc.Default.Register<TargetRollingLstViewModel>();
-                SimpleIoc.Default.Register<TargetRollingDtlViewModel>();
-                SimpleIoc.Default.Register<RemittanceCefViewModel>();
-                SimpleIoc.Default.Register<ApprovalCefViewModel>();
-                SimpleIoc.Default.Register<RemittanceTranExchangeViewModel>();
-                SimpleIoc.Default.Register<Popup.RemittanceExchangeCancelViewModel>();
-            }
-
+            SimpleIoc.Default.Register<Others.Service.IOthersRepository, Others.Service.OthersRepository>();
+            SimpleIoc.Default.Register<CustExternalRollApprovalViewModel>();
+            SimpleIoc.Default.Register<IOUWarnLstViewModel>();
+            SimpleIoc.Default.Register<RemittanceTranDtlViewModel>();
+            SimpleIoc.Default.Register<RemittanceTranLstViewModel>();
+            SimpleIoc.Default.Register<RollingDailyViewModel>();
+            SimpleIoc.Default.Register<ShiftUserLstViewModel>();
+            SimpleIoc.Default.Register<OtherJunketLstViewModel>();
+            SimpleIoc.Default.Register<OtherJunketDtlViewModel>();
+            SimpleIoc.Default.Register<Popup.RemittanceExchangeViewModel>();
+            SimpleIoc.Default.Register<EventLstViewModel>();
+            SimpleIoc.Default.Register<EventDtlViewModel>();
+            SimpleIoc.Default.Register<LIMOBookingViewModel>();
+            SimpleIoc.Default.Register<GiftTranLstViewModel>();
+            SimpleIoc.Default.Register<GiftTranRedemViewModel>();
+            SimpleIoc.Default.Register<MDDashboardViewModel>();
+            SimpleIoc.Default.Register<TargetRollingLstViewModel>();
+            SimpleIoc.Default.Register<TargetRollingDtlViewModel>();
+            SimpleIoc.Default.Register<RemittanceCefViewModel>();
+            SimpleIoc.Default.Register<ApprovalCefViewModel>();
+            SimpleIoc.Default.Register<RemittanceTranExchangeViewModel>();
+            SimpleIoc.Default.Register<Popup.RemittanceExchangeCancelViewModel>();
+            SimpleIoc.Default.Register<ReferrerProfileCefViewModel>();
         }
 
         public static CustExternalRollApprovalViewModel CustExternalRollApproval(string pKey) {
@@ -204,6 +176,13 @@ namespace RollsMary.Others.ViewModel {
             return _vm;
         }
 
+        public static ReferrerProfileCefViewModel ReferrerProfileCef(string pKey) {
+            string _key = Func.Get_RealKey<ReferrerProfileCefViewModel>(pKey);
+            ReferrerProfileCefViewModel _vm = ServiceLocator.Current.GetInstance<ReferrerProfileCefViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Others.Service.IOthersRepository>();
@@ -227,7 +206,7 @@ namespace RollsMary.Others.ViewModel {
             //SimpleIoc.Default.Unregister<ApprovalCefViewModel>();
             SimpleIoc.Default.Unregister<RemittanceTranExchangeViewModel>();
             SimpleIoc.Default.Unregister<Popup.RemittanceExchangeCancelViewModel>();
-
+            SimpleIoc.Default.Unregister<ReferrerProfileCefViewModel>();
 
 
 

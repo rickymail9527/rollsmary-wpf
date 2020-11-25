@@ -1771,6 +1771,23 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetAgentReferrerByReferrerNoUCRp GetAgentReferrerByReferrerNoUC(GetAgentReferrerByReferrerNoUCRt pRt) {
+            GetAgentReferrerByReferrerNoUCRp _rp = new GetAgentReferrerByReferrerNoUCRp();
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wResult = _info.GetAgentReferrerByReferrerNoUC(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+
+            return _rp;
+        }
+
         public GetTeamList_BaseRp GetTeamList_Base(GetTeamList_BaseRt pRt) {
             GetTeamList_BaseRp _rp = new GetTeamList_BaseRp();
 

@@ -334,6 +334,8 @@ namespace RollsMary.Base.Service {
 
         Task<GetBPlayTranDtl_BaseRp> GetBPlayTranDtl_BaseAsync(GetBPlayTranDtl_BaseRt pRt);
 
+        GetAgentReferrerByReferrerNoUCRp GetAgentReferrerByReferrerNoUC(GetAgentReferrerByReferrerNoUCRt pRt);
+        Task<GetAgentReferrerByReferrerNoUCRp> GetAgentReferrerByReferrerNoUCAsync(GetAgentReferrerByReferrerNoUCRt pRt);
 
         #region "SUNERP"
         Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);

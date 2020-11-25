@@ -23,7 +23,13 @@ AS
 
 --DECLARE 
 
---@pXML			XML =convert(xml,N'<DataSet><ChipTranDtl wStoreType="" wTtlAmt="0" DtlID="1"/><TransferModelDtl RunData="Y" TranID="1" DtlID="1" wTranSeq="1" RowID="0" wAgentCodeIn="1000048718" wTransferTranType="FROM" wTransferType="CHIP" wType="B" wCompNo="0" wCageCodeIn="" wCounter="" wAmount="100000" wPenalty="0" wCurrCode="HKD" wFxRate="1.000000" wFxRateToHKD="1.000000" wRefNo="" wRemark="" wSysRemark="[提取 (AA) 001組 9811 jacky1 金額(萬) 10 港幣]&#x0D;&#x0A;[新增凍結借貸卡 金額(萬) 10 港幣]&#x0D;&#x0A;[貸款單號 公司U#V000008 金額(萬) 10 港幣]"/><CapitalTranDtl wDayIssueInterest="0" wRate="0" wIOURefNo="V000008" wIOURid="85000000010000" wIOUType="IOU" wMType="IOU" wTtlAmt="0" wIsInterest="N" DtlID="2"/><TransferModelDtl RunData="Y" TranID="1" DtlID="2" wTranSeq="2" RowID="0" wAgentCodeIn="1000048718" wTransferTranType="TO" wTransferType="CAPITAL" wType="F" wCompNo="10" wCageCodeIn="1000000001" wCounter="1" wAmount="100000" wPenalty="0" wCurrCode="HKD" wFxRate="1.000000" wFxRateToHKD="1.000000" wRefNo="" wRemark="" wSysRemark="[提取 (AA) 001組 9811 jacky1 金額(萬) 10 港幣]&#x0D;&#x0A;[新增凍結借貸卡 金額(萬) 10 港幣]&#x0D;&#x0A;[貸款單號 公司U#V000008 金額(萬) 10 港幣]"/><TransferModel wMainCompNo="10" wMainCageCodeIn="1000000001" wMainCounter="1" wCompNo="10" wCageCodeIn="1000000001" wCounter="1" wUpdBy="1000002503" wDepositor="1111" wCustomerRid="10000000010984" wIDNo="" wFuncCd="FINANCIAL_CENTRE" wAgentCodeIn="1000048718" wSearchOverSea="N" wRemark="" wSMSRemark="[提取 (AA) 001組 9811 jacky1 金額(萬) 10 港幣]&#x0D;&#x0A;[新增凍結借貸卡 金額(萬) 10 港幣]&#x0D;&#x0A;[貸款單號 公司U#V000008 金額(萬) 10 港幣]" wCheckGuid="Y" wCanVoid="Y" wRateBase="D" wType="" pSendSMS="True" wWithStore="N" wWinFirst="N" wSelfTransfer="N" wDiffCurrRtnMRate="N" wHardCodeFlow1="N" wSkipSpecialIOU="N" wCRMSkipIVR="N" wCRMSkipAuth="N" wRequestRID="0" wRequestSkipIVR="N" wIsBlackListTran="False" wIsRecalStoreType="N"/></DataSet>')
+--@pXML			XML =convert(xml,N'<DataSet><CapitalTranDtl wDayIssueInterest="0" wRate="0" wIOURid="0" wTtlAmt="1000000.000000" wIsInterest="N" DtlID="1"/>
+--<TransferModelDtl RunData="Y" TranID="1" DtlID="1" wTranSeq="1" RowID="0" wAgentCodeIn="1000048718" wTransferTranType="FROM" wTransferType="CAPITAL" wType="H" wCompNo="95" wCageCodeIn="9500000001" wCounter="1" wAmount="10000" wPenalty="0" 
+--wCurrCode="HKD" wFxRate="1.000000" wFxRateToHKD="1.000000" wRefNo="HI003625-FZ" wRemark="" wSysRemark="[解除凍結存款單 #HI003625-FZ 金額(萬) 1 港幣]&#x0D;&#x0A;"/>
+
+--<TransferModel wMainCompNo="95" wMainCageCodeIn="9500000001" wMainCounter="1" wCompNo="95" wCageCodeIn="9500000001" wCounter="1" wUpdBy="1000002503" wDepositor="劉XX" wCustomerRid="52000000010091" wIDNo="12" wFuncCd="FINANCIAL_CENTRE" 
+--wAgentCodeIn="1000048718" wSearchOverSea="N" wRemark="" wSMSRemark="[解除凍結存款單 #HI003625-FZ 金額(萬) 1 港幣]&#x0D;&#x0A;" wCheckGuid="Y" wCanVoid="Y" wRateBase="D" wType="" pSendSMS="True" wWithStore="N" wWinFirst="N" wSelfTransfer="N"
+-- wDiffCurrRtnMRate="N" wHardCodeFlow1="N" wSkipSpecialIOU="N" wCRMSkipIVR="N" wCRMSkipAuth="N" wRequestRID="0" wRequestSkipIVR="N" wIsBlackListTran="False" wIsRecalStoreType="N" wIsFreeHandlingFee="N"/></DataSet>')
 
 --,
 --@pTryRun		CHAR(1) = 'Y',
@@ -76,7 +82,7 @@ BEGIN
 		,wPrtPage				INT					-- 1 = Print & SMS | 0 = No action
 
 	)
-	--SELECT * FROM  @Result	RETURN
+--	SELECT * FROM  @Result	RETURN
 
 
 											/***************************************************************************/
@@ -1345,6 +1351,7 @@ BEGIN
 		,CapDtl.wTelbSessionID = eCap.wTelbSessionID
 		,CapDtl.wTelebetRid = eCap.wTelebetRid
 		,CapDtl.wTelebetSessionID = eCap.wTelebetSessionID
+		,CapDtl.wMIType = eCap.wMIType
 		,CapDtl.wIsInterest = eCap.wIsInterest
 		FROM #sCapitalTranDtl CapDtl
 				INNER JOIN #sTransferModelDtl tdd ON CapDtl.DtlID = tdd.DtlId
@@ -1505,7 +1512,6 @@ BEGIN
 				AND	tdd.wTransferType = 'CAPITAL'
 				AND tdd.wType IN ('H','M')--,'F','S','C','Y','O','G'
 				AND tdd.wAmount != CapDtl.wTtlAmt;
-
 
 		INSERT INTO #sTransferModelDtl
 			SELECT wRowNum = (SELECT COUNT(1) FROM #sTransferModelDtl WHERE TranID = tdd.TranID) + tdd.DtlID
@@ -9507,6 +9513,9 @@ BEGIN
 					@pPlayType = @sRollingCentrePlayType,
 					@pFxRate = @sRollingMthRate,
 					@pRemark = @sRollingRemark,
+					@pCustomerRid=@sAgentCustRid,
+					@pDepositor=@sCustomer,
+					@pIDNo=@sCustIDNo,
 					@pErrCode = @pErrCode output,
 					@pErrMsg = @pErrMsg OUTPUT
 			
@@ -9727,7 +9736,7 @@ BEGIN
 								ON 1=1
 
 
-								UPDATE st SET st.wTotSettleAmt = @sCapitalSourceAmount_settle FROM #sCapitalSourceTo st WHERE RunID = @sCapitalSourceIdx2
+								UPDATE st SET st.wTotSettleAmt = st.wTotSettleAmt + @sCapitalSourceAmount_settle FROM #sCapitalSourceTo st WHERE RunID = @sCapitalSourceIdx2
 								SET @sCapitalSourceAmount = @sCapitalSourceAmount - @sCapitalSourceAmount_settle
 							END
 
@@ -10099,8 +10108,71 @@ BEGIN
 					UPDATE eid SET eid.wGuid = @pGUID FROM dbo.eIOUDial eid WHERE eid.RowID = @sIOUDialRID
 				 END
 
+				 /****************************************************************************/ 
+				 --Recal magentbalDtl
+
+				 DECLARE @sAgentCodeInStr VARCHAR(1000) = ''
+
+				 ;WITH cteAgent AS (
+					 SELECT DISTINCT tt.wTranAgentCodeIn
+				 	 FROM @TranTable tt
+					 inner JOIN dbo.mAgent ma
+					 ON tt.wTranAgentCodeIn = ma.wAgentCodeIn
+					 WHERE ma.wType= 'AGENT'
+				 )
+				 SELECT @sAgentCodeInStr = @sAgentCodeInStr + tt.wTranAgentCodeIn + ',' 
+				 FROM cteAgent tt
+
+				 
+				 SET @sAgentCodeInStr = SUBSTRING(@sAgentCodeInStr, 0, LEN(@sAgentCodeInStr))
+				 
+				 IF	ISNULL(@sAgentCodeInStr, '') <> ''
+				 BEGIN
+
+					 --即時-----------
+					-- EXEC Rollsmary_Archive.dbo.RecalmAgentBalDtlTran @pAgentCodeInStr = @sAgentCodeInStr,                      -- varchar(14)
+		--                           @pCutOffDate = @sUpdDt ,    -- datetime2(7)
+		--                           @pCutOffDateEnd = NULL, -- datetime2(7)
+		--                           @pRunUpdate = 'Y',                        -- char(1)
+		--                           @pErrCode = @pErrCode OUTPUT,            -- int
+		--                           @pErrMsg = @pErrMsg OUTPUT               -- nvarchar(200)
+
+					--IF @pErrCode > 0 BEGIN
+					--	RAISERROR ('UPDATE mAgentBalDtlTran ERROR', 16, 1);
+					--END
+
+					--Queue-----------
+					DECLARE  @vXML XML,
+						@vSpName VARCHAR(50) = 'Rollsmary_Archive.dbo.RecalmAgentBalDtlTran',
+						@vSpParam NVARCHAR(MAX)
+
+					SET @vSpParam = '@pAgentCodeInStr=' + 'N''' + @sAgentCodeInStr + '''' +  
+									', @pCutOffDate=''' + FORMAT(@sUpdDt,'yyyy-MM-dd HH:mm:ss.fffffff') + '''' + 
+									', @pCutOffDateEnd= NULL' + 
+									', @pRunUpdate=''Y''' +
+									',@pErrCode=@pErrCode OUTPUT,@pErrMsg=@pErrMsg OUTPUT '
 
 
+					SELECT @vXML = (
+						SELECT @pCompNo AS wCompNo,
+							'RECALMAGENTBALDTLTRAN' AS wProcsType,
+							@vSpName AS wSpName,
+							@vSpParam AS wSpParam,
+							@sUpdBy AS wUpdBy
+						FOR XML RAW('Record'),
+							ROOT('DataSet')
+						)
+
+
+					EXEC [spa].[SetQueProcs] 'RECALMAGENTBALDTLTRAN',
+						@vXML,
+						@pErrCode OUTPUT,
+						@pErrMsg OUTPUT
+				
+					IF @pErrCode > 0 BEGIN
+						RAISERROR ('UPDATE mAgentBalDtlTran ERROR', 16, 1);
+					END
+				END 
 
 				/*******************************************Cal Rove*********************************************/
 				--IF (SELECT COUNT(1) FROM @TranTable WHERE wTransferType IN ('CHIP','IOU','SPIOU') AND wTransferTranType != 'UPDATE' AND wIsInternalTran = 'N') > 0

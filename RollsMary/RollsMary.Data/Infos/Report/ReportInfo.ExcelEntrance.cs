@@ -917,6 +917,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 單場單次明細報表 (PROGRAMCENTRESETTLERPT)
+                case "PROGRAMCENTRESETTLERPT":
+                    _rpt = new RptProgramCentreSettle(__valCollect);
+                    break;
+                #endregion
+
 
                 #region EMI
                 case "EMIDEPOSITWITHDRAWRPT":

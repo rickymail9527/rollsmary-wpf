@@ -9,7 +9,6 @@
   DataContext="{Binding Source={StaticResource Locator}, Path=ViewModelName}"
 */
 
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Accounting.ViewModel.Popup;
@@ -27,79 +26,41 @@ namespace RollsMary.Accounting.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //will change to design service
-                SimpleIoc.Default.Register<Accounting.Service.IAccountingRepository, Accounting.Service.AccountingRepository>();
-                SimpleIoc.Default.Register<ChartOfAccViewModel>();
-                SimpleIoc.Default.Register<ChartOfAccDtlViewModel>();
-                SimpleIoc.Default.Register<DepartmentLstViewModel>();
-                SimpleIoc.Default.Register<DepartmentDtlViewModel>();
-                SimpleIoc.Default.Register<VouDtlLstEnquiryViewModel>();
-                SimpleIoc.Default.Register<ActionVouImageViewModel>();
-                SimpleIoc.Default.Register<VouLstViewModel>();
-                SimpleIoc.Default.Register<VouDtlViewModel>();
-                SimpleIoc.Default.Register<FxRateLstViewModel>();
-                SimpleIoc.Default.Register<FxRateDtlViewModel>();
-                SimpleIoc.Default.Register<CompExpShareLstViewModel>();
-                SimpleIoc.Default.Register<CompExpShareDtlViewModel>();
-                SimpleIoc.Default.Register<BalanceSheetViewModel>();
-                SimpleIoc.Default.Register<ProfitAndLossViewModel>();
-                SimpleIoc.Default.Register<ProfitAndLossStandardViewModel>();
-                SimpleIoc.Default.Register<ActionVouDtlViewModel>();
-                SimpleIoc.Default.Register<MiscLstViewModel>();
-                SimpleIoc.Default.Register<MiscDtlViewModel>();
-                SimpleIoc.Default.Register<CompSalaryLstViewModel>();
-                SimpleIoc.Default.Register<CompSalaryDtlViewModel>();
-                SimpleIoc.Default.Register<IncomeLstViewModel>();
-                SimpleIoc.Default.Register<IncomeDtlViewModel>();
-                SimpleIoc.Default.Register<IncomeDividendLstViewModel>();
-                SimpleIoc.Default.Register<IncomeDividendDtlViewModel>();
-                SimpleIoc.Default.Register<SupportCompLstViewModel>();
-                SimpleIoc.Default.Register<SupportCompDtlViewModel>();
-                SimpleIoc.Default.Register<BonusRateSetLstViewModel>();
-                SimpleIoc.Default.Register<BonusRateSetDtlViewModel>();
-                SimpleIoc.Default.Register<ExpLstViewModel>();
-                SimpleIoc.Default.Register<ExpDtlViewModel>();
-                SimpleIoc.Default.Register<BonusAchievementRateSetLstViewModel>();
-                SimpleIoc.Default.Register<BonusAchievementRateSetDtlViewModel>();
-                SimpleIoc.Default.Register<SUNERPCefAgentDividendViewModel>();
-            } else {
-                SimpleIoc.Default.Register<Accounting.Service.IAccountingRepository, Accounting.Service.AccountingRepository>();
-                SimpleIoc.Default.Register<ChartOfAccViewModel>();
-                SimpleIoc.Default.Register<ChartOfAccDtlViewModel>();
-                SimpleIoc.Default.Register<Service.IAccountingRepository, Service.AccountingRepository>();
-                SimpleIoc.Default.Register<DepartmentLstViewModel>();
-                SimpleIoc.Default.Register<DepartmentDtlViewModel>();
-                SimpleIoc.Default.Register<VouDtlLstEnquiryViewModel>();
-                SimpleIoc.Default.Register<ActionVouImageViewModel>();
-                SimpleIoc.Default.Register<VouLstViewModel>();
-                SimpleIoc.Default.Register<VouDtlViewModel>();
-                SimpleIoc.Default.Register<FxRateLstViewModel>();
-                SimpleIoc.Default.Register<FxRateDtlViewModel>();
-                SimpleIoc.Default.Register<CompExpShareLstViewModel>();
-                SimpleIoc.Default.Register<CompExpShareDtlViewModel>();
-                SimpleIoc.Default.Register<BalanceSheetViewModel>();
-                SimpleIoc.Default.Register<ProfitAndLossViewModel>();
-                SimpleIoc.Default.Register<ProfitAndLossStandardViewModel>();
-                SimpleIoc.Default.Register<ActionVouDtlViewModel>();
-                SimpleIoc.Default.Register<MiscLstViewModel>();
-                SimpleIoc.Default.Register<MiscDtlViewModel>();
-                SimpleIoc.Default.Register<CompSalaryLstViewModel>();
-                SimpleIoc.Default.Register<CompSalaryDtlViewModel>();
-                SimpleIoc.Default.Register<IncomeLstViewModel>();
-                SimpleIoc.Default.Register<IncomeDtlViewModel>();
-                SimpleIoc.Default.Register<IncomeDividendLstViewModel>();
-                SimpleIoc.Default.Register<IncomeDividendDtlViewModel>();
-                SimpleIoc.Default.Register<SupportCompLstViewModel>();
-                SimpleIoc.Default.Register<SupportCompDtlViewModel>();
-                SimpleIoc.Default.Register<BonusRateSetLstViewModel>();
-                SimpleIoc.Default.Register<BonusRateSetDtlViewModel>();
-                SimpleIoc.Default.Register<ExpLstViewModel>();
-                SimpleIoc.Default.Register<ExpDtlViewModel>();
-                SimpleIoc.Default.Register<BonusAchievementRateSetLstViewModel>();
-                SimpleIoc.Default.Register<BonusAchievementRateSetDtlViewModel>();
-                SimpleIoc.Default.Register<SUNERPCefAgentDividendViewModel>();
-            }
+            SimpleIoc.Default.Register<Accounting.Service.IAccountingRepository, Accounting.Service.AccountingRepository>();
+            SimpleIoc.Default.Register<ChartOfAccViewModel>();
+            SimpleIoc.Default.Register<ChartOfAccDtlViewModel>();
+            SimpleIoc.Default.Register<Service.IAccountingRepository, Service.AccountingRepository>();
+            SimpleIoc.Default.Register<DepartmentLstViewModel>();
+            SimpleIoc.Default.Register<DepartmentDtlViewModel>();
+            SimpleIoc.Default.Register<VouDtlLstEnquiryViewModel>();
+            SimpleIoc.Default.Register<ActionVouImageViewModel>();
+            SimpleIoc.Default.Register<VouLstViewModel>();
+            SimpleIoc.Default.Register<VouDtlViewModel>();
+            SimpleIoc.Default.Register<FxRateLstViewModel>();
+            SimpleIoc.Default.Register<FxRateDtlViewModel>();
+            SimpleIoc.Default.Register<CompExpShareLstViewModel>();
+            SimpleIoc.Default.Register<CompExpShareDtlViewModel>();
+            SimpleIoc.Default.Register<BalanceSheetViewModel>();
+            SimpleIoc.Default.Register<ProfitAndLossViewModel>();
+            SimpleIoc.Default.Register<ProfitAndLossStandardViewModel>();
+            SimpleIoc.Default.Register<ActionVouDtlViewModel>();
+            SimpleIoc.Default.Register<MiscLstViewModel>();
+            SimpleIoc.Default.Register<MiscDtlViewModel>();
+            SimpleIoc.Default.Register<CompSalaryLstViewModel>();
+            SimpleIoc.Default.Register<CompSalaryDtlViewModel>();
+            SimpleIoc.Default.Register<IncomeLstViewModel>();
+            SimpleIoc.Default.Register<IncomeDtlViewModel>();
+            SimpleIoc.Default.Register<IncomeDividendLstViewModel>();
+            SimpleIoc.Default.Register<IncomeDividendDtlViewModel>();
+            SimpleIoc.Default.Register<SupportCompLstViewModel>();
+            SimpleIoc.Default.Register<SupportCompDtlViewModel>();
+            SimpleIoc.Default.Register<BonusRateSetLstViewModel>();
+            SimpleIoc.Default.Register<BonusRateSetDtlViewModel>();
+            SimpleIoc.Default.Register<ExpLstViewModel>();
+            SimpleIoc.Default.Register<ExpDtlViewModel>();
+            SimpleIoc.Default.Register<BonusAchievementRateSetLstViewModel>();
+            SimpleIoc.Default.Register<BonusAchievementRateSetDtlViewModel>();
+            SimpleIoc.Default.Register<SUNERPCefAgentDividendViewModel>();
         }
 
         public static ChartOfAccViewModel ChartOfAcc(string pKey) {
@@ -322,8 +283,7 @@ namespace RollsMary.Accounting.ViewModel {
             return _vm;
         }
 
-        public static SUNERPCefAgentDividendViewModel SUNERPCefAgentDividend(string pKey)
-        {
+        public static SUNERPCefAgentDividendViewModel SUNERPCefAgentDividend(string pKey) {
             string _key = Func.Get_RealKey<SUNERPCefAgentDividendViewModel>(pKey);
             SUNERPCefAgentDividendViewModel _vm = ServiceLocator.Current.GetInstance<SUNERPCefAgentDividendViewModel>(_key);
             _vm.TypeKey = _key;
