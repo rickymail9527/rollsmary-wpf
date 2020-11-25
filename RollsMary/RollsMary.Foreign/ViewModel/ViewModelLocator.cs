@@ -9,7 +9,6 @@
   DataContext="{Binding Source={StaticResource Locator}, Path=ViewModelName}"
 */
 
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Foreign.Model;
@@ -28,42 +27,22 @@ namespace RollsMary.Foreign.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<IDataService, Design.DesignDataService>();
-                SimpleIoc.Default.Register<IForeignRepository, ForeignRepository>();
-                SimpleIoc.Default.Register<ForeignTourLstViewModel>();
-                SimpleIoc.Default.Register<ForeignTourDtlViewModel>();
-                SimpleIoc.Default.Register<ForeignTourViewModel>();
-                SimpleIoc.Default.Register<ForeignGameSiteLstViewModel>();
-                SimpleIoc.Default.Register<ForeignGameSiteViewModel>();
-                SimpleIoc.Default.Register<ForeignGameSiteDtlViewModel>();
+            SimpleIoc.Default.Register<IDataService, DataService>();
+            SimpleIoc.Default.Register<IForeignRepository, ForeignRepository>();
+            SimpleIoc.Default.Register<ForeignTourLstViewModel>();
+            SimpleIoc.Default.Register<ForeignTourDtlViewModel>();
+            SimpleIoc.Default.Register<ForeignTourViewModel>();
+            SimpleIoc.Default.Register<ForeignGameSiteLstViewModel>();
+            SimpleIoc.Default.Register<ForeignGameSiteViewModel>();
+            SimpleIoc.Default.Register<ForeignGameSiteDtlViewModel>();
                 SimpleIoc.Default.Register<ForeignIOUViewModel>();
-                SimpleIoc.Default.Register<ForeignTranLstViewModel>();
-                SimpleIoc.Default.Register<ForeignTranDtlViewModel>();
-                SimpleIoc.Default.Register<ForeignTranDtlV2ViewModel>();
-                SimpleIoc.Default.Register<Popup.ForeignRatioViewModel>();
-                SimpleIoc.Default.Register<Popup.ForeignSettleViewModel>();
-                SimpleIoc.Default.Register<Popup.ForeignSettleV2ViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupForeignTranDtlViewModel>();
-            } else {
-                SimpleIoc.Default.Register<IDataService, DataService>();
-                SimpleIoc.Default.Register<IForeignRepository, ForeignRepository>();
-                SimpleIoc.Default.Register<ForeignTourLstViewModel>();
-                SimpleIoc.Default.Register<ForeignTourDtlViewModel>();
-                SimpleIoc.Default.Register<ForeignTourViewModel>();
-                SimpleIoc.Default.Register<ForeignGameSiteLstViewModel>();
-                SimpleIoc.Default.Register<ForeignGameSiteViewModel>();
-                SimpleIoc.Default.Register<ForeignGameSiteDtlViewModel>();
-                SimpleIoc.Default.Register<ForeignIOUViewModel>();
-                SimpleIoc.Default.Register<ForeignTranLstViewModel>();
-                SimpleIoc.Default.Register<ForeignTranDtlViewModel>();
-                SimpleIoc.Default.Register<ForeignTranDtlV2ViewModel>();
-                SimpleIoc.Default.Register<Popup.ForeignRatioViewModel>();
-                SimpleIoc.Default.Register<Popup.ForeignSettleViewModel>();
-                SimpleIoc.Default.Register<Popup.ForeignSettleV2ViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupForeignTranDtlViewModel>();
-            }
-
+            SimpleIoc.Default.Register<ForeignTranLstViewModel>();
+            SimpleIoc.Default.Register<ForeignTranDtlViewModel>();
+            SimpleIoc.Default.Register<ForeignTranDtlV2ViewModel>();
+            SimpleIoc.Default.Register<Popup.ForeignRatioViewModel>();
+            SimpleIoc.Default.Register<Popup.ForeignSettleViewModel>();
+            SimpleIoc.Default.Register<Popup.ForeignSettleV2ViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupForeignTranDtlViewModel>();
             SimpleIoc.Default.Register<MainViewModel>();
         }
 

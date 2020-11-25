@@ -61,7 +61,10 @@ GO
 			wUpdBy BIGINT,
 			wUpdDt DATETIME2(7),
 			wFxRate NUMERIC(12,6),
-			wRemark NVARCHAR(200)
+			wRemark NVARCHAR(200),
+			wCustomerRid BIGINT,
+			wDepositor nvarchar(50),
+			wIDNo varchar(50)
 	    )
 
 	    -- better don't put everything within try, for example
@@ -116,7 +119,11 @@ GO
 						wUpdBy,
 						wUpdDt,
 						wFxRate,
-						wRemark)
+						wRemark,
+						wCustomerRid,
+						wDepositor,
+						wIDNo
+						)
 				SELECT
 	            		RowID,
 						wBatchGuid,
@@ -134,7 +141,10 @@ GO
 						wUpdBy,
 						wUpdDt,
 						wFxRate,
-						wRemark
+						wRemark,
+						ISNULL(wCustomerRid,0),
+						ISNULL(wDepositor,''),
+						ISNULL(wIDNo,'') 
 				FROM
 					#sDataSet_SetRollingCentre rc
 	        END
@@ -156,7 +166,10 @@ GO
 						wUpdDt = tmp.wUpdDt,
 						wFxRate = tmp.wFxRate,
 						wRemark = ISNULL(tmp.wRemark,rc.wRemark),
-						rc.wPlayType = tmp.wPlayType
+						rc.wPlayType = tmp.wPlayType,
+						rc.wCustomerRid=ISNULL(tmp.wCustomerRid,0),
+						rc.wDepositor=ISNULL(tmp.wDepositor,''), 
+						rc.wIDNo=ISNULL(tmp.wIDNo,'')
 	            FROM
 	            	[dbo].[eRollingCentre] rc
 	            INNER JOIN

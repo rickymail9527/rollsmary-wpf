@@ -9,7 +9,6 @@
   DataContext="{Binding Source={StaticResource Locator}, Path=ViewModelName}"
 */
 
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Agent.ViewModel.CRMDashboard;
@@ -27,175 +26,85 @@ namespace RollsMary.Agent.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //will change to design service
-                SimpleIoc.Default.Register<Service.IAgentRepository, Service.AgentRepository>();
-                SimpleIoc.Default.Register<AgentDtlViewModel>();
-                SimpleIoc.Default.Register<AgentExtViewModel>();
-                SimpleIoc.Default.Register<AgentLstViewModel>();
-                SimpleIoc.Default.Register<AgentManagerViewModel>();
-                SimpleIoc.Default.Register<AgentRemarkHisDtlViewModel>();
-                SimpleIoc.Default.Register<AgentRemarkHisLstViewModel>();
-                SimpleIoc.Default.Register<AgentSummarySearchViewModel>();
-                SimpleIoc.Default.Register<AgentSummaryViewModel>();
-                SimpleIoc.Default.Register<AgentSummaryMainViewModel>();
-                SimpleIoc.Default.Register<CRMDashboardViewModel>();
-                SimpleIoc.Default.Register<AgentExtMembershipViewModel>();
-                SimpleIoc.Default.Register<BlackListLstViewModel>();
-                SimpleIoc.Default.Register<BlackListDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentSummaryListV2ViewModel>();
-                SimpleIoc.Default.Register<CustomerMergerDtlViewModel>();
-                SimpleIoc.Default.Register<NewAgentCodeLstViewModel>();
-                SimpleIoc.Default.Register<CustBlackListLstViewModel>();
-                SimpleIoc.Default.Register<CustBlackListDtlViewModel>();
-                SimpleIoc.Default.Register<BlackListImportLstViewModel>();
-                SimpleIoc.Default.Register<BlackListImportDtlViewModel>();
+            SimpleIoc.Default.Register<Service.IAgentRepository, Service.AgentRepository>();
+            SimpleIoc.Default.Register<AgentDtlViewModel>();
+            SimpleIoc.Default.Register<AgentExtViewModel>();
+            SimpleIoc.Default.Register<AgentLstViewModel>();
+            SimpleIoc.Default.Register<AgentManagerViewModel>();
+            SimpleIoc.Default.Register<AgentRemarkHisDtlViewModel>();
+            SimpleIoc.Default.Register<AgentRemarkHisLstViewModel>();
+            SimpleIoc.Default.Register<AgentSummarySearchViewModel>();
+            SimpleIoc.Default.Register<AgentSummaryViewModel>();
+            SimpleIoc.Default.Register<AgentSummaryMainViewModel>();
+            SimpleIoc.Default.Register<CRMDashboardViewModel>();
+            SimpleIoc.Default.Register<AgentExtMembershipViewModel>();
+            SimpleIoc.Default.Register<BlackListLstViewModel>();
+            SimpleIoc.Default.Register<BlackListDtlViewModel>();
 
-                SimpleIoc.Default.Register<Popup.PreviewEnlargedImageViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupByCageItemViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupStoreCTransferToViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupDLAgentExpCreditListViewModel>();
+            SimpleIoc.Default.Register<CustomerMergerDtlViewModel>();
+            SimpleIoc.Default.Register<NewAgentCodeLstViewModel>();
+            SimpleIoc.Default.Register<CustBlackListLstViewModel>();
+            SimpleIoc.Default.Register<CustBlackListDtlViewModel>();
+            SimpleIoc.Default.Register<BlackListImportLstViewModel>();
+            SimpleIoc.Default.Register<BlackListImportDtlViewModel>();
 
-                SimpleIoc.Default.Register<AgentJunketDtlViewModel>();
-                SimpleIoc.Default.Register<AgentJunketSalesDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupStoreCTransferToViewModel>();
+            SimpleIoc.Default.Register<Popup.PreviewEnlargedImageViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupByCageItemViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAgentListViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupStoreCTransferToViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupDLAgentExpCreditListViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAgentSummaryListV2ViewModel>();
+            SimpleIoc.Default.Register<AgentJunketDtlViewModel>();
+            SimpleIoc.Default.Register<AgentJunketSalesDtlViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupStoreCTransferToViewModel>();
 
-                SimpleIoc.Default.Register<AgentExpCreditLstViewModel>();
-                SimpleIoc.Default.Register<NewMemberCardLstViewModel>();
+            SimpleIoc.Default.Register<AgentExpCreditLstViewModel>();
 
-                SimpleIoc.Default.Register<RoveLstViewModel>();
-                SimpleIoc.Default.Register<RoveDtlViewModel>();
-                SimpleIoc.Default.Register<RoveTranMergerViewModel>();
-                SimpleIoc.Default.Register<AgentFollowViewModel>();
-                SimpleIoc.Default.Register<AgentFollowDtlViewModel>();
+            SimpleIoc.Default.Register<NewMemberCardLstViewModel>();
 
-                SimpleIoc.Default.Register<CustomerDtlViewModel>();
-                SimpleIoc.Default.Register<CustomerLstViewModel>();
+            SimpleIoc.Default.Register<RoveLstViewModel>();
+            SimpleIoc.Default.Register<RoveDtlViewModel>();
+            SimpleIoc.Default.Register<RoveTranMergerViewModel>();
+            SimpleIoc.Default.Register<AgentFollowViewModel>();
+            SimpleIoc.Default.Register<AgentFollowDtlViewModel>();
 
-                SimpleIoc.Default.Register<AgentContactLstViewModel>();
-                SimpleIoc.Default.Register<AgentContactDtlViewModel>();
+            SimpleIoc.Default.Register<CustomerDtlViewModel>();
+            SimpleIoc.Default.Register<CustomerLstViewModel>();
 
-                SimpleIoc.Default.Register<AgentRecentRemarkHisViewModel>();
-                SimpleIoc.Default.Register<StaffFollowLstViewModel>();
-                SimpleIoc.Default.Register<StaffFollowDtlViewModel>();
-                SimpleIoc.Default.Register<GroupMarkerSetLstViewModel>();
+            SimpleIoc.Default.Register<AgentContactLstViewModel>();
+            SimpleIoc.Default.Register<AgentContactDtlViewModel>();
 
-                SimpleIoc.Default.Register<AgentIdentityLstViewModel>();
+            SimpleIoc.Default.Register<AgentRecentRemarkHisViewModel>();
+            SimpleIoc.Default.Register<StaffFollowLstViewModel>();
+            SimpleIoc.Default.Register<StaffFollowDtlViewModel>();
+            SimpleIoc.Default.Register<GroupMarkerSetLstViewModel>();
 
-                SimpleIoc.Default.Register<AgentSysIdentifyLstViewModel>();
-                SimpleIoc.Default.Register<AgentSysIdentifyDtlViewModel>();
+            SimpleIoc.Default.Register<AgentIdentityLstViewModel>();
 
+            SimpleIoc.Default.Register<MDAccountDataTrackingViewModel>();
 
+            SimpleIoc.Default.Register<AgentSysIdentifyLstViewModel>();
 
+            SimpleIoc.Default.Register<AgentSysIdentifyDtlViewModel>();
 
+            SimpleIoc.Default.Register<Popup.PopupAgentContactListViewModel>();
+            SimpleIoc.Default.Register<Popup.PopUpAgent_eCommunicationViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupMarkerCalculatorViewModel>();
+            SimpleIoc.Default.Register<Popup.PopUpAgent_AgentFollowHistoryViewModel>();
 
-                SimpleIoc.Default.Register<MDAccountDataTrackingViewModel>();
+            SimpleIoc.Default.Register<AgentSummary_DICJViewModel>();
+            SimpleIoc.Default.Register<Popup.PopUpIOURejectLogViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupIOURejectSMSPreviewViewModel>();
+            SimpleIoc.Default.Register<AgentProfileViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAgentAccountTypeDtlViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAgentAccountTypeConfirmPreviewViewModel>();
+            SimpleIoc.Default.Register<Popup.PopUpAgentAccTypeImportPreviewViewModel>();
 
-                SimpleIoc.Default.Register<Popup.PopupAgentContactListViewModel>();
-
-                SimpleIoc.Default.Register<Popup.PopUpAgent_eCommunicationViewModel>();
-
-                SimpleIoc.Default.Register<Popup.PopupMarkerCalculatorViewModel>();
-                SimpleIoc.Default.Register<Popup.PopUpAgent_AgentFollowHistoryViewModel>();
-                SimpleIoc.Default.Register<Popup.PopUpIOURejectLogViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupIOURejectSMSPreviewViewModel>();
-
-                SimpleIoc.Default.Register<AgentSummary_DICJViewModel>();
-                SimpleIoc.Default.Register<AgentProfileViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentAccountTypeDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentAccountTypeConfirmPreviewViewModel>();
-                SimpleIoc.Default.Register<Popup.PopUpAgentAccTypeImportPreviewViewModel>();
-
-                SimpleIoc.Default.Register<AgentSMSMessageViewModel>();
-                SimpleIoc.Default.Register<AgentSMSMessageWithTelViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentDtlLogChangeViewModel>();
-                SimpleIoc.Default.Register<CustomerManagementCefViewModel>();
-
-            } else {
-                SimpleIoc.Default.Register<Service.IAgentRepository, Service.AgentRepository>();
-                SimpleIoc.Default.Register<AgentDtlViewModel>();
-                SimpleIoc.Default.Register<AgentExtViewModel>();
-                SimpleIoc.Default.Register<AgentLstViewModel>();
-                SimpleIoc.Default.Register<AgentManagerViewModel>();
-                SimpleIoc.Default.Register<AgentRemarkHisDtlViewModel>();
-                SimpleIoc.Default.Register<AgentRemarkHisLstViewModel>();
-                SimpleIoc.Default.Register<AgentSummarySearchViewModel>();
-                SimpleIoc.Default.Register<AgentSummaryViewModel>();
-                SimpleIoc.Default.Register<AgentSummaryMainViewModel>();
-                SimpleIoc.Default.Register<CRMDashboardViewModel>();
-                SimpleIoc.Default.Register<AgentExtMembershipViewModel>();
-                SimpleIoc.Default.Register<BlackListLstViewModel>();
-                SimpleIoc.Default.Register<BlackListDtlViewModel>();
-
-                SimpleIoc.Default.Register<CustomerMergerDtlViewModel>();
-                SimpleIoc.Default.Register<NewAgentCodeLstViewModel>();
-                SimpleIoc.Default.Register<CustBlackListLstViewModel>();
-                SimpleIoc.Default.Register<CustBlackListDtlViewModel>();
-                SimpleIoc.Default.Register<BlackListImportLstViewModel>();
-                SimpleIoc.Default.Register<BlackListImportDtlViewModel>();
-
-                SimpleIoc.Default.Register<Popup.PreviewEnlargedImageViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupByCageItemViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupStoreCTransferToViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupDLAgentExpCreditListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentSummaryListV2ViewModel>();
-                SimpleIoc.Default.Register<AgentJunketDtlViewModel>();
-                SimpleIoc.Default.Register<AgentJunketSalesDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupStoreCTransferToViewModel>();
-
-                SimpleIoc.Default.Register<AgentExpCreditLstViewModel>();
-
-                SimpleIoc.Default.Register<NewMemberCardLstViewModel>();
-
-                SimpleIoc.Default.Register<RoveLstViewModel>();
-                SimpleIoc.Default.Register<RoveDtlViewModel>();
-                SimpleIoc.Default.Register<RoveTranMergerViewModel>();
-                SimpleIoc.Default.Register<AgentFollowViewModel>();
-                SimpleIoc.Default.Register<AgentFollowDtlViewModel>();
-
-                SimpleIoc.Default.Register<CustomerDtlViewModel>();
-                SimpleIoc.Default.Register<CustomerLstViewModel>();
-
-                SimpleIoc.Default.Register<AgentContactLstViewModel>();
-                SimpleIoc.Default.Register<AgentContactDtlViewModel>();
-
-                SimpleIoc.Default.Register<AgentRecentRemarkHisViewModel>();
-                SimpleIoc.Default.Register<StaffFollowLstViewModel>();
-                SimpleIoc.Default.Register<StaffFollowDtlViewModel>();
-                SimpleIoc.Default.Register<GroupMarkerSetLstViewModel>();
-
-                SimpleIoc.Default.Register<AgentIdentityLstViewModel>();
-
-                SimpleIoc.Default.Register<MDAccountDataTrackingViewModel>();
-
-                SimpleIoc.Default.Register<AgentSysIdentifyLstViewModel>();
-
-                SimpleIoc.Default.Register<AgentSysIdentifyDtlViewModel>();
-
-                SimpleIoc.Default.Register<Popup.PopupAgentContactListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopUpAgent_eCommunicationViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupMarkerCalculatorViewModel>();
-                SimpleIoc.Default.Register<Popup.PopUpAgent_AgentFollowHistoryViewModel>();
-
-                SimpleIoc.Default.Register<AgentSummary_DICJViewModel>();
-                SimpleIoc.Default.Register<Popup.PopUpIOURejectLogViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupIOURejectSMSPreviewViewModel>();
-                SimpleIoc.Default.Register<AgentProfileViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentAccountTypeDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentAccountTypeConfirmPreviewViewModel>();
-                SimpleIoc.Default.Register<Popup.PopUpAgentAccTypeImportPreviewViewModel>();
-
-                SimpleIoc.Default.Register<AgentSMSMessageViewModel>();
-                SimpleIoc.Default.Register<AgentSMSMessageWithTelViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentDtlLogChangeViewModel>();
-                SimpleIoc.Default.Register<CustomerManagementCefViewModel>();
-            }
-
-
+            SimpleIoc.Default.Register<AgentSMSMessageViewModel>();
+            SimpleIoc.Default.Register<AgentSMSMessageWithTelViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAgentDtlLogChangeViewModel>();
+            SimpleIoc.Default.Register<CustomerManagementCefViewModel>();
         }
 
         public static AgentDtlViewModel AgentDtl(string pKey) {

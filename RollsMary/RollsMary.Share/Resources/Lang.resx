@@ -23663,6 +23663,9 @@
 	<data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
+  <data name="typeSUNERP_PERSONPROFILE_CORE" xml:space="preserve">
+    <value>個人資料</value>
+  </data>
 	<data name="txtTravel" xml:space="preserve">
     <value>旅遊</value>
   </data>
@@ -34698,6 +34701,39 @@
   </data>
 	<data name="typeSUNPPL_PITCOUNT_Core" xml:space="preserve">
     <value>實時在場數</value>
+  </data>
+	<data name="txtRollBy" xml:space="preserve">
+    <value>出碼人</value>
+  </data>
+	<data name="txtIncludeShareS2" xml:space="preserve">
+    <value>包括二線股東股本</value>
+  </data>
+  <data name="typeSUNERP_REFERRERPROFILE_Core" xml:space="preserve">
+    <value>推薦人管理</value>
+  </data>
+  <data name="typeSUNERP_REFERRERPROFILE_DEPOSIT_Core" xml:space="preserve">
+    <value>推薦人提取</value>
+  </data>
+  <data name="typeREFERRER_ROOT_Core" xml:space="preserve">
+    <value>推薦人</value>
+  </data>
+  <data name="typeSUNERP_REFERRERPROFILE_TRANSFER_Core" xml:space="preserve">
+    <value>推薦人轉賬</value>
+  </data>
+	<data name="txtCientCName" xml:space="preserve">
+    <value>客戶(中)</value>
+  </data>
+	<data name="txtCientEName" xml:space="preserve">
+    <value>客戶(英)</value>
+  </data>
+    <data name="typeDEPTREQUESTROOM_SUN_TRAVEL_Core" xml:space="preserve">
+    <value>太陽旅遊</value>
+  </data>
+	<data name="wLimoIssues" xml:space="preserve">
+    <value>車務事項</value>
+  </data>
+  <data name="txtIsBTMRestaurant" xml:space="preserve">
+    <value>餐廳是可BTM，請檢查</value>
   </data>
 	<data name="txtAssistantStaffAndTel" xml:space="preserve">
     <value>助理員工和電話</value>
