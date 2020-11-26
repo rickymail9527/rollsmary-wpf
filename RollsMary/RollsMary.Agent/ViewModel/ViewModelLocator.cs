@@ -105,6 +105,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Register<AgentSMSMessageWithTelViewModel>();
             SimpleIoc.Default.Register<Popup.PopupAgentDtlLogChangeViewModel>();
             SimpleIoc.Default.Register<CustomerManagementCefViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAgentPrintCardViewModel>();
         }
 
         public static AgentDtlViewModel AgentDtl(string pKey) {
