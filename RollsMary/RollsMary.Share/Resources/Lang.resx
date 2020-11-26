@@ -34753,4 +34753,7 @@
   <data name="wAgentCardIdentTypeNonAuth" xml:space="preserve">
     <value>非戶口身份</value>
   </data>
+  <data name="typePOPUPMEMBERCARD_PRINT_Core" xml:space="preserve">
+    <value>會員卡打印</value>
+  </data>
 </root>

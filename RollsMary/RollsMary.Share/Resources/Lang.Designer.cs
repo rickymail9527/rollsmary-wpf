@@ -79721,6 +79721,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 會員卡打印.
+        /// </summary>
+        public static string typePOPUPMEMBERCARD_PRINT_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPMEMBERCARD_PRINT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 修改禮遇.
         /// </summary>
         public static string typePOPUPMODIFYBENEFITS_Core {
