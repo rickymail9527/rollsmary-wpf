@@ -7,6 +7,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
     public class AgentFollowChatLoginRt {
         [JsonProperty(PropertyName = "rowID")]
         public long pRowID { get; set; }
+
+        [JsonProperty(PropertyName = "appsId")]
+        public string pAppsId { get; set; }
     }
 
     public class AgentFollowChatLoginRp {
@@ -54,8 +57,8 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
     }
 
     public class GetChatUserListRt {
-        [JsonProperty(PropertyName = "needIncludeCSManager")]
-        public bool NeedIncludeCSManager { get; set; }
+        [JsonProperty(PropertyName = "isIncludeCSManager")]
+        public bool IsIncludeCSManager { get; set; }
 
         [JsonProperty(PropertyName = "agentMDFollows")]
         public string AgentMDFollows { get; set; }

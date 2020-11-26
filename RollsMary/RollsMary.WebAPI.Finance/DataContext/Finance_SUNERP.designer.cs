@@ -28052,6 +28052,8 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		
 		private string _wCName;
 		
+		private string _wType;
+		
 		public Finance_AgentFollowLoginResult()
 		{
 		}
@@ -28087,12 +28089,28 @@ namespace RollsMary.WebAPI.Finance.DataContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
 	}
 	
 	public partial class Finance_GetAgentFollowAgentListResult
 	{
 		
-		private string _wAgentCodeIn;
+		private string _wUserCodeIn;
 		
 		private string _wAgentCode_Old;
 		
@@ -28106,18 +28124,18 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wUserCodeIn
 		{
 			get
 			{
-				return this._wAgentCodeIn;
+				return this._wUserCodeIn;
 			}
 			set
 			{
-				if ((this._wAgentCodeIn != value))
+				if ((this._wUserCodeIn != value))
 				{
-					this._wAgentCodeIn = value;
+					this._wUserCodeIn = value;
 				}
 			}
 		}

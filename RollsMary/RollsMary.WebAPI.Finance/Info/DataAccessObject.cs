@@ -10967,7 +10967,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _rt.AgentMDFollows = JsonConvert.SerializeObject(_agentMDFollows);
                             _rt.AgentVIPFollows = JsonConvert.SerializeObject(_agentVIPFollows);
                             _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
-                            _rt.NeedIncludeCSManager = true;
+                            _rt.IsIncludeCSManager = true;
 
                             _rp = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, 0);
                             if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
@@ -10993,7 +10993,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         public GetRocketChatUserListRp GetRocketChatAgentList(GetRocketChatAgentListRt pRt) {
             GetRocketChatUserListRp _rp = new GetRocketChatUserListRp();
             DateTime _now = DateTime.UtcNow;
-            string _tokenUID = "";
             int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -11014,11 +11013,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                         List<Finance_GetAgentFollowAgentListResult> _Lst = _dc.Finance_GetAgentFollowAgentList(pRt.pRowID).ToList();
                         if (_Lst.Any()) {
                             _Lst.ForEach(s => {
-                                _agentAuths.Add(s.wAgentCodeIn);
+                                _agentAuths.Add(s.wUserCodeIn);
                             });
                         }
                         _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
-                        _rt.NeedIncludeCSManager = false;
+                        _rt.IsIncludeCSManager = false;
                         _rp = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, 0);
                         if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
                             _errCode = _rp.code;
@@ -11042,7 +11041,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         public AgentFollowChatLoginRp AgentFollowChatLogin(AgentFollowChatLoginRt pRt) {
             AgentFollowChatLoginRp _rp = new AgentFollowChatLoginRp();
             DateTime _now = DateTime.UtcNow;
-            string _tokenUID = "";
             int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -11062,8 +11060,10 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _agentFollow = _dc.Finance_AgentFollowLogin(pRt.pRowID, ref _errCode, ref _errMsg).FirstOrDefault();
 
                         var _loginRt = new LoginChatRoomRt() {
+                            userLogin = _agentFollow.wType,
                             userExternalId = _agentFollow.wUserCodeIn,
                             userName = _agentFollow.wCName,
+                            appsId = pRt.pAppsId,
                         };
 
                         List<Finance_GetAgentFollowAgentListResult> _Lst = _dc.Finance_GetAgentFollowAgentList(pRt.pRowID).ToList();
