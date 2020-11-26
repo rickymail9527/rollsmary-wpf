@@ -79,41 +79,97 @@ namespace RollsMary.Foreign.ViewModel {
             string _smsType = "";
 
             if (pActionType == "SMS") {
-
-                switch (StatusForeign) {
-                    case "2":
-                        if (StatusForeign != prevStatusForeign) {
-                            if (PageActionType == ActionType.CONTINUE) {
-                                _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONT;
-                            } else {
-                                _smsType = SMSTemplateType.SMS_FOREIGN_OPEN;
-                            }
-                        } else {
-                            return;
-                        }
-                        break;
-
-                    case "5":
-                        _smsType = SMSTemplateType.SMS_FOREIGN_ADDCAPITAL;
-                        break;
-
-                    case "6":
-                        if (PageActionType == ActionType.CONTINUE) {
-                            _smsType = SMSTemplateType.SMS_FOREIGN_CLOSECONT;
-                        } else {
-                            _smsType = SMSTemplateType.SMS_FOREIGN_CLOSE;
-                        }
-                        break;
-
-                    case "12":
-                        _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL;
-                        break;
-                }
-
-
                 if (pParam.bData is GetForeignTranDtlResult) {
                     GetForeignTranDtlResult _data = pParam.bData as GetForeignTranDtlResult;
-                    //Send winloss sms
+
+                    // Foreign Status 
+                    // 1 設定中, 2 要求開場, 12 加彩續場
+                    // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+                    // 9 已取消, 10 已離場, 11 己結算
+
+
+                    if (_data.wGameStatus == "1" && _data.wSeqNo == _data.wLastSeqNo) {
+
+                        switch (StatusForeign) {
+                            case "2":
+                                if (StatusForeign != prevStatusForeign) {
+                                    if (PageActionType == ActionType.CONTINUE) {
+                                        _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONT;
+                                    } else {
+                                        _smsType = SMSTemplateType.SMS_FOREIGN_OPEN;
+                                    }
+                                } else {
+                                    return;
+                                }
+                                break;
+
+                            case "5":
+                                _smsType = SMSTemplateType.SMS_FOREIGN_ADDCAPITAL;
+                                break;
+
+                            case "6":
+                                if (PageActionType == ActionType.CONTINUE) {
+                                    _smsType = SMSTemplateType.SMS_FOREIGN_CLOSECONT;
+                                } else {
+                                    _smsType = SMSTemplateType.SMS_FOREIGN_CLOSE;
+                                }
+                                break;
+
+                            case "12":
+                                _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL;
+                                break;
+                        }
+
+                    } else {
+
+                        switch (_data.wStatusForeign) {
+                            case "2":
+                                if (_data.wStatusForeign != prevStatusForeign) {
+                                    if (_data.wSeqNo == 1) {
+                                        _smsType = SMSTemplateType.SMS_FOREIGN_OPEN;
+                                    } else {
+                                        _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONT;
+                                    }
+                                } else {
+                                    return;
+                                }
+                                break;
+
+                            case "5":
+                                _smsType = SMSTemplateType.SMS_FOREIGN_ADDCAPITAL;
+                                break;
+
+                            case "6":
+                                if (_data.wSeqNo == 1) {
+                                    _smsType = SMSTemplateType.SMS_FOREIGN_CLOSE;
+                                } else {
+                                    _smsType = SMSTemplateType.SMS_FOREIGN_CLOSECONT;
+                                }
+                                break;
+
+                            case "10":
+                                if (_data.wSeqNo == 1) {
+                                    _smsType = SMSTemplateType.SMS_FOREIGN_CLOSE;
+                                } else {
+                                    _smsType = SMSTemplateType.SMS_FOREIGN_CLOSECONT;
+                                }
+                                break;
+
+                            case "12":
+                                _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL;
+                                break;
+
+                            default:
+                                return;
+                        }
+
+                    }
+
+                    if (_smsType == "") {
+                        return;
+                    }
+
+                    //Send Foreign sms
                     pParam.bRt = new GetIOU_ForeignRt() {
                         pCompNo = _data.wCompNo,
                         pStartDateTime = _data.wInDateTime,
