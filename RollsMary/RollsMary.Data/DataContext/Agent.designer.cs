@@ -1718,15 +1718,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 			return ((ISingleResult<GetChipTranResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetAgentExt")]
-		public ISingleResult<SetAgentExtResult> SetAgentExt([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pRtnTable, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pActionType, pMainCompNo, pRtnTable, pNonceToken, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
-			pErrMsg = ((string)(result.GetParameterValue(6)));
-			return ((ISingleResult<SetAgentExtResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRemittanceLabel")]
 		public ISingleResult<GetRemittanceLabelResult> GetRemittanceLabel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -2028,6 +2019,15 @@ namespace RollsMary.Data.DataContext.AgentContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetAgentExtByAgentCodeInResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetAgentExt")]
+		public ISingleResult<SetAgentExtResult> SetAgentExt([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pRtnTable, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pActionType, pMainCompNo, pRtnTable, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((ISingleResult<SetAgentExtResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -78973,32 +78973,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 		}
 	}
 	
-	public partial class SetAgentExtResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		public SetAgentExtResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetRemittanceLabelResult
 	{
 		
@@ -92080,6 +92054,8 @@ namespace RollsMary.Data.DataContext.AgentContext
 		
 		private long _wReferrerProfileRID;
 		
+		private char _wExcludeSMSNotice;
+		
 		public GetAgentExtByAgentCodeInResult()
 		{
 		}
@@ -93680,6 +93656,48 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wReferrerProfileRID != value))
 				{
 					this._wReferrerProfileRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExcludeSMSNotice", DbType="Char(1) NOT NULL")]
+		public char wExcludeSMSNotice
+		{
+			get
+			{
+				return this._wExcludeSMSNotice;
+			}
+			set
+			{
+				if ((this._wExcludeSMSNotice != value))
+				{
+					this._wExcludeSMSNotice = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetAgentExtResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		public SetAgentExtResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
 				}
 			}
 		}

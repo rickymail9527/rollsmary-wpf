@@ -426,11 +426,11 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
-        public DataContext.SUNERP.BaseContext.GetAgentReferrerByReferrerNo_UserControlResult GetAgentReferrerByReferrerNoUC(GetAgentReferrerByReferrerNoUCRt pRt, ref string pMsg) {
-            DataContext.SUNERP.BaseContext.GetAgentReferrerByReferrerNo_UserControlResult _rtnList = null;
+        public DataContext.SUNERP.BaseContext.GetAgentReferrer_UserControlResult GetAgentReferrerUC(GetAgentReferrerUCRt pRt, ref string pMsg) {
+            DataContext.SUNERP.BaseContext.GetAgentReferrer_UserControlResult _rtnList = null;
             try {
                 using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
-                    _rtnList = _dc.GetAgentReferrerByReferrerNo_UserControl(pRt.pReferrerNo).FirstOrDefault();
+                    _rtnList = _dc.GetAgentReferrer_UserControl(pRt.pRowID, pRt.pReferrerNo).FirstOrDefault();
                 }
                 pMsg = "OK";
                 return _rtnList;

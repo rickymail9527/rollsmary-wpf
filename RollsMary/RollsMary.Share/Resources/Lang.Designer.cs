@@ -34339,6 +34339,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to  免撥號提示.
+        /// </summary>
+        public static string txtExcludeSMSNotice {
+            get {
+                return ResourceManager.GetString("txtExcludeSMSNotice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不包括下線.
         /// </summary>
         public static string txtEXCLUSE_LINE {

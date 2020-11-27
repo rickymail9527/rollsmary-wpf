@@ -1304,9 +1304,9 @@
                                     <StackPanel Margin="10,0,0,5" Orientation="Horizontal">
                                         <uc:UcAgentView x:Name="ucIntroducer2" DataContext="{Binding UcAgentCdVM3}" />
                                     </StackPanel>
-                                    <!--<StackPanel Margin="10,0,0,5" Orientation="Horizontal">
+                                    <StackPanel Margin="10,0,0,5" Orientation="Horizontal">
                                         <uc:UcAgentReferrerView x:Name="ucReferrer" DataContext="{Binding UcAgentReferrerCdVM}" />
-                                    </StackPanel>-->
+                                    </StackPanel>
                                 </StackPanel>
 
                                 <StackPanel
@@ -2773,6 +2773,18 @@
                                                 Converter="{StaticResource CheckBoxValConverter}"
                                                 Mode="TwoWay"
                                                 Path="AgentExtResult.wFreeHandlingFee" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
+                                    <CheckBox
+                                        Margin="20,0,0,0"
+                                        VerticalAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Content="{x:Static lang:Lang.txtExcludeSMSNotice}">
+                                        <CheckBox.IsChecked>
+                                            <Binding
+                                                Converter="{StaticResource CheckBoxValConverter}"
+                                                Mode="TwoWay"
+                                                Path="AgentExtResult.wExcludeSMSNotice" />
                                         </CheckBox.IsChecked>
                                     </CheckBox>
                                     <!--<CheckBox

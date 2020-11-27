@@ -4,8 +4,8 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.Base {
     [DataContract]
-    public class GetAgentReferrerByReferrerNoUCRp : BaseListRp {
+    public class GetAgentReferrerUCRp : BaseListRp {
         [DataMember]
-        public GetAgentReferrerByReferrerNo_UserControlResult wResult { get; set; }
+        public GetAgentReferrer_UserControlResult wResult { get; set; }
     }
 }

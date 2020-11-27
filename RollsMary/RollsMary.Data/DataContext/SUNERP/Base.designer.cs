@@ -187,11 +187,11 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 			return ((ISingleResult<GetBlackListInfoByMatchKeyV2Result>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentReferrerByReferrerNo_UserControl")]
-		public ISingleResult<GetAgentReferrerByReferrerNo_UserControlResult> GetAgentReferrerByReferrerNo_UserControl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(8)")] string pReferrerNo)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentReferrer_UserControl")]
+		public ISingleResult<GetAgentReferrer_UserControlResult> GetAgentReferrer_UserControl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(8)")] string pReferrerNo)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pReferrerNo);
-			return ((ISingleResult<GetAgentReferrerByReferrerNo_UserControlResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pReferrerNo);
+			return ((ISingleResult<GetAgentReferrer_UserControlResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2453,7 +2453,7 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		}
 	}
 	
-	public partial class GetAgentReferrerByReferrerNo_UserControlResult
+	public partial class GetAgentReferrer_UserControlResult
 	{
 		
 		private long _RowID;
@@ -2466,7 +2466,7 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 		
 		private char _RecStatus;
 		
-		public GetAgentReferrerByReferrerNo_UserControlResult()
+		public GetAgentReferrer_UserControlResult()
 		{
 		}
 		

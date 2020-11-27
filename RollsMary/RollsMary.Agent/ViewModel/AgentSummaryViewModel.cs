@@ -673,7 +673,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
 
-        private string __ProgramRolling = "Y";
+        private string __ProgramRolling = "N";
 
         public string ProgramRolling {
             get {

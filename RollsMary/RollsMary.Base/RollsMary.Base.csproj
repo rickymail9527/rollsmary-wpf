@@ -2213,7 +2213,7 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRp.datasource">
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentReferrerUCRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRelationRp.datasource">

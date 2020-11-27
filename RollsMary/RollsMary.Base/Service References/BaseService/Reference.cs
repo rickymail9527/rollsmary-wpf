@@ -2221,12 +2221,15 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentReferrerByReferrerNoUCRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentReferrerUCRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
     [System.SerializableAttribute()]
-    public partial class GetAgentReferrerByReferrerNoUCRt : RollsMary.SMS.SMSService.BaseListRt {
+    public partial class GetAgentReferrerUCRt : RollsMary.SMS.SMSService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pReferrerNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pReferrerNo {
@@ -2235,6 +2238,16 @@ namespace RollsMary.Base.BaseService {
             }
             set {
                 this.pReferrerNoField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                this.pRowIDField = value;
             }
         }
     }
@@ -16167,7 +16180,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentByAgentCodeUCRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentFurtherInfoByAgentCodeUCRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentReferrerUCRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetTransferCentreRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCustomerUCRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByRowIDRp))]
@@ -17079,7 +17092,7 @@ namespace RollsMary.Base.BaseService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetSettlePeriodListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentByAgentCodeUCRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentFurtherInfoByAgentCodeUCRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetAgentReferrerUCRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.SetTransferCentreRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetCustomerUCRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.GetDocumentByRowIDRp))]
@@ -18437,15 +18450,15 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentReferrerByReferrerNoUCRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentReferrerUCRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Base")]
     [System.SerializableAttribute()]
-    public partial class GetAgentReferrerByReferrerNoUCRp : RollsMary.Base.BaseService.BaseListRp {
+    public partial class GetAgentReferrerUCRp : RollsMary.Base.BaseService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Base.BaseService.GetAgentReferrerByReferrerNo_UserControlResult wResultField;
+        private RollsMary.Base.BaseService.GetAgentReferrer_UserControlResult wResultField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Base.BaseService.GetAgentReferrerByReferrerNo_UserControlResult wResult {
+        public RollsMary.Base.BaseService.GetAgentReferrer_UserControlResult wResult {
             get {
                 return this.wResultField;
             }
@@ -48951,10 +48964,10 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentReferrerByReferrerNo_UserControlResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.BaseCon" +
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentReferrer_UserControlResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.BaseCon" +
         "text")]
     [System.SerializableAttribute()]
-    public partial class GetAgentReferrerByReferrerNo_UserControlResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetAgentReferrer_UserControlResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -75506,11 +75519,11 @@ namespace RollsMary.Base.BaseService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentFurtherInfoByAgentCodeUC", ReplyAction="http://tempuri.org/IBaseService/GetAgentFurtherInfoByAgentCodeUCResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentFurtherInfoByAgentCodeUCRp> GetAgentFurtherInfoByAgentCodeUCAsync(RollsMary.Base.BaseService.GetAgentFurtherInfoByAgentCodeUCRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentReferrerByReferrerNoUC", ReplyAction="http://tempuri.org/IBaseService/GetAgentReferrerByReferrerNoUCResponse")]
-        RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRp GetAgentReferrerByReferrerNoUC(RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentReferrerUC", ReplyAction="http://tempuri.org/IBaseService/GetAgentReferrerUCResponse")]
+        RollsMary.Base.BaseService.GetAgentReferrerUCRp GetAgentReferrerUC(RollsMary.Base.BaseService.GetAgentReferrerUCRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentReferrerByReferrerNoUC", ReplyAction="http://tempuri.org/IBaseService/GetAgentReferrerByReferrerNoUCResponse")]
-        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRp> GetAgentReferrerByReferrerNoUCAsync(RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentReferrerUC", ReplyAction="http://tempuri.org/IBaseService/GetAgentReferrerUCResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentReferrerUCRp> GetAgentReferrerUCAsync(RollsMary.Base.BaseService.GetAgentReferrerUCRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/SetTransferCentre", ReplyAction="http://tempuri.org/IBaseService/SetTransferCentreResponse")]
         RollsMary.Base.BaseService.SetTransferCentreRp SetTransferCentre(RollsMary.Base.BaseService.SetTransferCentreRt pRt);
@@ -76736,12 +76749,12 @@ namespace RollsMary.Base.BaseService {
             return base.Channel.GetAgentFurtherInfoByAgentCodeUCAsync(pRt);
         }
         
-        public RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRp GetAgentReferrerByReferrerNoUC(RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRt pRt) {
-            return base.Channel.GetAgentReferrerByReferrerNoUC(pRt);
+        public RollsMary.Base.BaseService.GetAgentReferrerUCRp GetAgentReferrerUC(RollsMary.Base.BaseService.GetAgentReferrerUCRt pRt) {
+            return base.Channel.GetAgentReferrerUC(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRp> GetAgentReferrerByReferrerNoUCAsync(RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRt pRt) {
-            return base.Channel.GetAgentReferrerByReferrerNoUCAsync(pRt);
+        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentReferrerUCRp> GetAgentReferrerUCAsync(RollsMary.Base.BaseService.GetAgentReferrerUCRt pRt) {
+            return base.Channel.GetAgentReferrerUCAsync(pRt);
         }
         
         public RollsMary.Base.BaseService.SetTransferCentreRp SetTransferCentre(RollsMary.Base.BaseService.SetTransferCentreRt pRt) {
