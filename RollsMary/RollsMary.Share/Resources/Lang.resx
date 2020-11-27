@@ -34663,4 +34663,7 @@
     <data name="typeDEPTREQUESTROOM_SUN_TRAVEL_Core" xml:space="preserve">
     <value>太陽旅遊</value>
   </data>
+	<data name="wLimoIssues" xml:space="preserve">
+    <value>車務事項</value>
+  </data>
 </root>
