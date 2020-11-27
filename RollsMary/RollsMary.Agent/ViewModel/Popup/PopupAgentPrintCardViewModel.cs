@@ -89,9 +89,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 try {
                     _ecpProcess.ActionEmboss(new CardPrinterOptions() {
                         PrinterName = "XPS Card Printer",
-                        AgentCode = _AgentCodeIn,
-                        AgentName = _CardName,
-                        CardNumber = _CardNo,
+                        AgentCode = AgentCodeIn,
+                        AgentName = CardName,
+                        CardNumber = string.Format("{0:#### #### #### ####}", Int64.Parse(CardNo)),
                     });
                 } catch (Exception) {
                     ShowMessage(DialogType.Error, Lang.global_msgFail);
