@@ -34735,4 +34735,7 @@
   <data name="msgBPlayCommStr" xml:space="preserve">
     <value>代理佣金只能數字組成</value>
   </data>
+	<data name="global_msgSMSNotice" xml:space="preserve">
+    <value>請聯絡{0}戶主</value>
+  </data>
 </root>
