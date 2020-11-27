@@ -138,6 +138,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 wReferrerNo = ReferrerData.ReferrerNo;
                 ReferrerName = ReferrerData.ReferrerName;
                 NickName = ReferrerData.NickName;
+                wReferrerNo_DisPlay = ReferrerData.ReferrerNo;
             }
 
             RaisePropertyChanged(typeof(UcAgentReferrerViewModel).Name);
