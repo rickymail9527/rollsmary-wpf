@@ -1372,7 +1372,7 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
-
+   
             return _rp;
         }
 

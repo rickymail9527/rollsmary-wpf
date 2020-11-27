@@ -463,6 +463,85 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptGiftTran" Method="GetRptGiftTran">
+    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetRptGiftTranResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="AgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeOld" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentAcctType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AgentAcctTypeDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AgentMthAcctType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="AgentMthAcctTypeDesc" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="GiftTicketRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="GiftTicketName" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="CategoryCode" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="CategoryCodeDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="GiftTicketCode" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="GiftTranNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="IssuedAccountType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="IssuedAccountTypeDesc" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="AcquiredSource" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="AcquiredSourceDesc" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="RedeemedDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="RedeemedRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CancelledDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CancelledRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="GiftStatus" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="CompletedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CompletedByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="FollowedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FollowedByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="FollowedRemark" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="FollowedDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DeletedRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="IsSfAppUser" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptGiftSummary" Method="GetRptGiftSummary">
+    <Parameter Name="pGiftTicketLstJSON" Type="System.String" DbType="NVarChar(MAX)" Direction="InOut" />
+    <ElementType Name="GetRptGiftSummaryResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="GiftStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ServiceStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CurrentAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="CurrentAccountTypeUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="LastAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="LastAccountTypeUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="AgentFollowLst" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="GiftTicketRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="GiftTicketName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="IssueType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Qty" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="UsedQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RemainingQty" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptGiftApprovalRecords" Method="GetRptGiftApprovalRecords">
+    <Parameter Name="pFilterJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <ElementType Name="GetRptGiftApprovalRecordsResult">
+      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="IssueDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="CategoryType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ApprovalAction" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ApprovedBy" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptGiftTicketLst" Method="GetRptGiftTicketLst">
+    <ElementType Name="GetRptGiftTicketLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetRptCustWinLoss" Method="GetRptCustWinLoss">
     <Parameter Name="pLocation" Type="System.String" DbType="VarChar(15)" />
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />

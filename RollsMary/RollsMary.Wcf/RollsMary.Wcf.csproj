@@ -121,6 +121,9 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="ExcelTemplate\ExRptGiftApprovalRecord.xlsx" />
+    <Content Include="ExcelTemplate\ExRptGiftSummary.xlsx" />
+    <Content Include="ExcelTemplate\ExRptGiftTran.xlsx" />
     <Content Include="ExcelTemplate\RptAgentRemarkHisLst.xlsx" />
     <Content Include="ExcelTemplate\RptGamblingIOU.xlsx" />
     <Content Include="Global.asax" />
@@ -618,6 +621,7 @@
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryLstRp.cs" />
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\BPlay\SetBPlayTranCommRateHistoryRp.cs" />
+    <Compile Include="ResponseModels\Core\GetFinanceAppsLivePitRequestContentRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeInfoRp.cs" />
     <Compile Include="ResponseModels\Core\GetAgentCNameRp.cs" />

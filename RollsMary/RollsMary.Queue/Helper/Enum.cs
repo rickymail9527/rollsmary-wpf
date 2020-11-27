@@ -60,7 +60,8 @@
         OpTeleBetMonitoringSMSToOpsMan,
         SUNERP_API_FundInBPlayInfo,
         SUNERP_API_SCMv3_ResetPassword,
-        OperateCustWinDoubleSMSToOpsMan
+        OperateCustWinDoubleSMSToOpsMan,
+        SFAPPS_API_AgentMessage
     }
 
     public enum LogSourceType {

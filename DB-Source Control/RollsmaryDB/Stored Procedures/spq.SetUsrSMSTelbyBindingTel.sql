@@ -61,6 +61,7 @@ BEGIN
 				wUpdBy BIGINT,
 				wUpdDt DATETIME2(7),
 				wStatus CHAR(1)
+				, wReferrerRid BIGINT
 		);	
 
 
@@ -81,6 +82,7 @@ BEGIN
 								 ust.wDialCode,
 								 ust.wTel,
 								 '+'+ ust.wDialCode + ust.wTel AS wDialCodeAndTel 
+								 , ust.wReferrerRid
 						 FROM RollsMary.dbo.eUsrSMSTel ust  WHERE ust.wSMSGrp='TEL_GRP_APP' AND ust.wStatus <> 'T'
 					),
 					cteEqualTel AS (
@@ -89,6 +91,7 @@ BEGIN
 									ctat.RowID, 
 									ctat.wDialCodeAndTel,
 									CASE WHEN ctae.wBindingSunAppTel=ctat.wDialCodeAndTel THEN 'Y' ELSE'N'END AS wSameTel
+									, ctat.wReferrerRid
 							FROM #sBindingTel ctae 
 							left JOIN cteAgenTel ctat ON ctat.wAgentCodeIn = ctae.wAgentCodeIn AND ctat.wDialCodeAndTel=ctae.wBindingSunAppTel
 					),
@@ -114,6 +117,7 @@ BEGIN
 								1000000000 AS wUpdBy,
 								@sNow AS wUpdDt,
 								'A' AS wStatus
+								, missingUST.wReferrerRid
 							 FROM cteMissingOnUsrSMSTel	missingUST
 							 INNER JOIN cteDiaCode cteDC ON missingUST.wBindingSunAppTel LIKE cteDC.wDialCode+'%'
 					
@@ -147,8 +151,9 @@ BEGIN
 					 wUpdBy,
 					 wUpdDt,
 					 wStatus
+					 , wReferrerRid
 					  )
-				SELECT RowID,wAgentCodeIn,wCustomerRid,wType,wUserLineGrp,wDialCode,wTel,wSMSGrp,wManageLvlAgentCodeIn,wSeq,wCountryCode,wSunBinding,wUpdBy,wUpdDt,wStatus 
+				SELECT RowID,wAgentCodeIn,wCustomerRid,wType,wUserLineGrp,wDialCode,wTel,wSMSGrp,wManageLvlAgentCodeIn,wSeq,wCountryCode,wSunBinding,wUpdBy,wUpdDt,wStatus,wReferrerRid 
 				FROM #temp_eUsrSMSTel;
 
 		END
@@ -244,5 +249,6 @@ END
 
 
 
+GO
 GO
 GO

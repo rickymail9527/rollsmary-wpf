@@ -988,4 +988,25 @@ namespace RollsMary.Share.WebAPI.Helper {
         }
     }
     #endregion
+
+
+    #region BCrypt
+    public class BCryptography {
+        public static string HashPassword(string password) {
+            return BCrypt.Net.BCrypt.HashPassword(password);
+        }
+
+        public static bool Verify(string password, string hash) {
+            bool _isSuccess = false;
+            //這裡加try catch的原因是BCrypt.Net.BCrypt.Verify的參數hash不是正常值的話,會拋異常
+            try {
+
+                _isSuccess = BCrypt.Net.BCrypt.Verify(password, hash);
+            } catch {
+
+            }
+            return _isSuccess;
+        }
+    }
+    #endregion
 }

@@ -232,6 +232,7 @@
     <Compile Include="Model\ApiSunSMSResult.cs" />
     <Compile Include="Model\ApiSunPeopleResult.cs" />
     <Compile Include="Model\ApiInternalResult.cs" />
+    <Compile Include="Model\Api\RequestModels\AgentMessageRt.cs" />
     <Compile Include="Model\Api\RequestModels\FundInBPlayInfoRt.cs" />
     <Compile Include="Model\Api\RequestModels\PokerSyncEventIDRt.cs" />
     <Compile Include="Model\Api\RequestModels\ResetPasswordRt.cs" />
@@ -247,6 +248,7 @@
     <Compile Include="Model\MDAgentFollowUpdModel.cs" />
     <Compile Include="Process\API_MaryOther_Process.cs" />
     <Compile Include="Process\API_SCSMS_Process.cs" />
+    <Compile Include="Process\API_SFAPPS_Process.cs" />
     <Compile Include="Process\API_SUNERP_SCMv3_Process.cs" />
     <Compile Include="Process\API_SunFace_Process.cs" />
     <Compile Include="Process\API_NotifyUrl_Process.cs" />

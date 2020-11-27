@@ -1360,5 +1360,25 @@ namespace RollsMary.Data.Infos.Core {
         }
 
         #endregion Private Function
+
+
+        #region financeapps
+        public List<DataContext.SUNERP.CoreContext.GetFinanceAppsLivePitRequestContentResult> GetFinanceAppsLivePitRequestContent(GetFinanceAppsLivePitRequestContentRt pRt, ref string pMsg) {
+
+            List<DataContext.SUNERP.CoreContext.GetFinanceAppsLivePitRequestContentResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetFinanceAppsLivePitRequestContent(pRt.pQRCodeID).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetFinanceAppsLivePitRequestContent", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+        #endregion
     }
 }

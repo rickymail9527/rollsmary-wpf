@@ -50,4 +50,32 @@
       <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetUnCompletedApprovedCreditApplicationCount" Method="GetUnCompletedApprovedCreditApplicationCount">
+    <ElementType Name="GetUnCompletedApprovedCreditApplicationCountResult">
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetFinanceAppsLivePitRequestContent" Method="GetFinanceAppsLivePitRequestContent">
+    <Parameter Name="pQRCodeID" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="GetFinanceAppsLivePitRequestContentResult">
+      <Column Name="companyNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="companyName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="createAreaCode" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="authorName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="agentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="agentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="createPhoneNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="remarks" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="expiredAt" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="content" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="serviceNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="serviceTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="currencyCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="amount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="createPhoneNo1" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="reservationType" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="serviceType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="openType" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>
