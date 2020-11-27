@@ -3974,6 +3974,13 @@ namespace RollsMary.Agent.ViewModel {
                         LoadFollowByUsrName(AgentExtResult.wFollowByUsrID);
 
                         UcNationVM.LoadNationData(AgentNation, AgentExtResult.wProvinceCode, AgentExtResult.wCityCode, AgentExtResult.wCountyCode);
+
+                        if (UcAgentReferrerCdVM != null) {
+                            UcAgentReferrerCdVM.wReferrerProfileRID = AgentExtResult.wReferrerProfileRID;
+                            wReferrerNameDisplay_ORG = UcAgentReferrerCdVM.ReferrerName;
+                            UcAgentReferrerCdVM.GetReferrerCommand.Execute(null);
+                        }
+
                         _actionType = 'U';
 
                     } else {
@@ -3988,7 +3995,8 @@ namespace RollsMary.Agent.ViewModel {
                             wIsSunAppTransfer = "Y",
                             wAuRemark = 'N',
                             wIsSpecialCreateAcct = "N",
-                            wIsSpecialCreateQualified = "I"
+                            wIsSpecialCreateQualified = "I",
+                            wReferrerProfileRID = 0
                         };
 
                         UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
@@ -4288,11 +4296,6 @@ namespace RollsMary.Agent.ViewModel {
                 UcAgentCdVM2.wAgentCodeIn = AgentDtlResult.wIntroducerCodeIn;
                 wIntroducerCodeDisplay_ORG = UcAgentCdVM2.wAgentCode_DisPlay;
                 UcAgentCdVM2.GetAgentCommand.Execute(null);
-            }
-            if (UcAgentReferrerCdVM != null) {
-                UcAgentReferrerCdVM.wReferrerProfileRID = AgentExtResult.wReferrerProfileRID;
-                wReferrerNameDisplay_ORG = UcAgentReferrerCdVM.ReferrerName;
-                UcAgentReferrerCdVM.GetReferrerCommand.Execute(null);
             }
 
             FormNumberVisibility = (AgentDtlResult.wFormNumber == null) ? Visibility.Collapsed : Visibility.Visible;
@@ -4859,6 +4862,7 @@ namespace RollsMary.Agent.ViewModel {
                             s.pData = groupMarkerList.ToArray();
                             var _rp = _repository.SetGroupMarkerSet(s);
 
+                            // #Save.Ext
                             SetAgentExtRt _rt = new SetAgentExtRt() { pData = _tempResult.ToArray(), bActionType = _actionType, bMainCompNo = LoginInfo.wCompMainNo };
                             string _msg = await _repository.SetAgentExt(_rt);
                             if (_msg == "OK") {

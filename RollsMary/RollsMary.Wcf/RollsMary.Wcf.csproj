@@ -599,7 +599,7 @@
     <Compile Include="ResponseModels\Agent\SetProcessManualAgentAccountTypeV4Rp.cs" />
     <Compile Include="ResponseModels\Base\CallModifyBenefitsRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
-    <Compile Include="ResponseModels\Base\GetAgentReferrerByReferrerNoUCRp.cs" />
+    <Compile Include="ResponseModels\Base\GetAgentReferrerUCRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentBenefitsLstRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentCardRp.cs" />
     <Compile Include="ResponseModels\Agent\SetPokerAgentLevelRp.cs" />
@@ -649,6 +649,8 @@
     <Compile Include="ResponseModels\CRMBar\GetAgentSuggestCompAmountRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
     <Compile Include="ResponseModels\Expense\SetExpTranCardRp.cs" />
+    <Compile Include="ResponseModels\Foreign\GetIOU_ForeignRp.cs" />
+    <Compile Include="ResponseModels\Foreign\SetRollTranSMSStatusForeignRp.cs" />
     <Compile Include="ResponseModels\IVR\GetApiLookUpRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />

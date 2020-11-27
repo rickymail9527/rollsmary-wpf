@@ -21,6 +21,8 @@ namespace RollsMary.Base.ViewModel {
                 await Task.Delay(1);
                 string _taskKey = Variable.Get_IncrementTaskKey("SMS");
                 string _smsTypeStr = "";
+                List<object> _smsResultList = new List<object>();
+
                 if (_SMSModelList.Select(s => s.SMSType).Distinct().Count() == 1) {
                     List<string> _smsStrList = SMSTypeLst.Options.Where(w => w.Key == _SMSModelList.Select(s => s.SMSType).Distinct().FirstOrDefault().ToString()).Select(s => s.Title).ToList();
 
@@ -31,41 +33,42 @@ namespace RollsMary.Base.ViewModel {
                         }
                     }
                 }
-                if (!_SMSModelList.FirstOrDefault().pNotSendSMS) {
-                    SetTaskInProgress(true, "SMS", _taskKey, "SMS" + _smsTypeStr + Lang.global_txtPreparing, true, null, "", "", null, false, (_SMSModelList.FirstOrDefault().SMSType == SMSTemplateType.SMS_OUTSTORE_LIMIT ? false : true));
-                }
+                if (_SMSModelList.Count > 0) {
+                    if (!_SMSModelList.FirstOrDefault().pNotSendSMS) {
+                        SetTaskInProgress(true, "SMS", _taskKey, "SMS" + _smsTypeStr + Lang.global_txtPreparing, true, null, "", "", null, false, (_SMSModelList.FirstOrDefault().SMSType == SMSTemplateType.SMS_OUTSTORE_LIMIT ? false : true));
+                    }
 
-                SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
-                List<object> _smsResultList = new List<object>();
-                _smsResultList = _sms.SetTransferSMS(_SMSModelList);
+                    SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
+                    _smsResultList = _sms.SetTransferSMS(_SMSModelList);
 
-                List<FieldModel> _fieldModelList = new List<FieldModel>() {
+                    List<FieldModel> _fieldModelList = new List<FieldModel>() {
                 new FieldModel() { ID = "wAgentCode", Name = Lang.global_txtAgent },
                 new FieldModel() { ID = "wTelNo", Name = Lang.global_txtTelNo },
                 new FieldModel() { ID = "wMessage", Name = Lang.global_txtSMS, DataTemplate_Name = "Template_wMessage" }
                 };
 
-                if (!_SMSModelList.FirstOrDefault().pNotSendSMS) {
-                    string _smsStatus = (_SMSModelList.FirstOrDefault().pPreviewMode) ? Lang.global_txtCanPreview : Lang.global_txtAlreadySent;
-                    SetTaskInProgress(false, "SMS", _taskKey, _smsStatus + "SMS" + _smsTypeStr, true,
-                      new ModelBase() {
-                          bData = new SMSResultModel() {
-                              FieldModelList = _fieldModelList,
-                              SMSDataList = _smsResultList
-                          }
-                      }, "RollsMary.Base.dll", "RollsMary.Base.View.Popup.PopupSMSOperationView", null, false, (_SMSModelList.FirstOrDefault().SMSType == SMSTemplateType.SMS_OUTSTORE_LIMIT ? false : true)
-                    );
-                }
-                if (_IsShowPopUp) {
-                    var gridview = new GridView();
-                    gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtAgent, DisplayMemberBinding = new Binding("wAgentCode") });
-                    gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtTelNo, DisplayMemberBinding = new Binding("wTelNo") });
-                    gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtSMS, CellTemplate = Application.Current.FindResource("Template_wMessage") as DataTemplate });
-                    CreatePopup_List(new PopupListModel() {
-                        pView = gridview,
-                        pDataSet = _smsResultList,
-                        pTitle = Lang.action_SMS_type
-                    });
+                    if (!_SMSModelList.FirstOrDefault().pNotSendSMS) {
+                        string _smsStatus = (_SMSModelList.FirstOrDefault().pPreviewMode) ? Lang.global_txtCanPreview : Lang.global_txtAlreadySent;
+                        SetTaskInProgress(false, "SMS", _taskKey, _smsStatus + "SMS" + _smsTypeStr, true,
+                          new ModelBase() {
+                              bData = new SMSResultModel() {
+                                  FieldModelList = _fieldModelList,
+                                  SMSDataList = _smsResultList
+                              }
+                          }, "RollsMary.Base.dll", "RollsMary.Base.View.Popup.PopupSMSOperationView", null, false, (_SMSModelList.FirstOrDefault().SMSType == SMSTemplateType.SMS_OUTSTORE_LIMIT ? false : true)
+                        );
+                    }
+                    if (_IsShowPopUp) {
+                        var gridview = new GridView();
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtAgent, DisplayMemberBinding = new Binding("wAgentCode") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtTelNo, DisplayMemberBinding = new Binding("wTelNo") });
+                        gridview.Columns.Add(new GridViewColumn { Header = Lang.global_txtSMS, CellTemplate = Application.Current.FindResource("Template_wMessage") as DataTemplate });
+                        CreatePopup_List(new PopupListModel() {
+                            pView = gridview,
+                            pDataSet = _smsResultList,
+                            pTitle = Lang.action_SMS_type
+                        });
+                    }
                 }
             });
         }

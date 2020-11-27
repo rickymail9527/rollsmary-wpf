@@ -1,6 +1,6 @@
 ﻿using GalaSoft.MvvmLight.CommandWpf;
-using RollsMary.Place.PlaceService;
-using RollsMary.Place.Service;
+using RollsMary.Foreign.ForeignService;
+using RollsMary.Foreign.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -22,8 +22,8 @@ namespace RollsMary.Foreign.ViewModel {
         }
 
         #region private properties
-        private PlaceRepository __repository = new PlaceRepository();
-        GetIOURt __rt = null;
+        private ForeignRepository __repository = new ForeignRepository();
+        GetIOU_ForeignRt __rt = null;
         private string _smsType;
 
         #endregion private properties
@@ -67,8 +67,8 @@ namespace RollsMary.Foreign.ViewModel {
             }
         }
 
-        private ObservableCollection<GetIOU_PLACEResult> __IOUDataList;
-        public ObservableCollection<GetIOU_PLACEResult> IOUDataList { get { return __IOUDataList; } set { Set(() => IOUDataList, ref __IOUDataList, value); } }
+        private ObservableCollection<GetIOU_ForeignResult> __IOUDataList;
+        public ObservableCollection<GetIOU_ForeignResult> IOUDataList { get { return __IOUDataList; } set { Set(() => IOUDataList, ref __IOUDataList, value); } }
 
         private List<Share.Models.SMS.SMSResultModel> __SMSResultList;
         public List<Share.Models.SMS.SMSResultModel> SMSResultList { get { return __SMSResultList; } set { Set(() => SMSResultList, ref __SMSResultList, value); } }
@@ -95,7 +95,7 @@ namespace RollsMary.Foreign.ViewModel {
         #region public functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.PLACE_IOU;
+            FunctionCd = "FOREIGN_IOU";
             ModuleTitle = Lang.global_txtIOU;
 
             TitleName = Lang.global_txtIOU;
@@ -104,8 +104,8 @@ namespace RollsMary.Foreign.ViewModel {
 
         public override void Preload() {
 
-            if (ParamIn.bRt is GetIOURt) {
-                __rt = ParamIn.bRt as GetIOURt;
+            if (ParamIn.bRt is GetIOU_ForeignRt) {
+                __rt = ParamIn.bRt as GetIOU_ForeignRt;
                 _smsType = ParamIn.bType;
                 LoadData(__rt.pCompNo, __rt.pAgentCodeIn, __rt.pRollTranNo, __rt.pStartDateTime, __rt.pCurrCode, __rt.pCurrCodeAvailable);
             }
@@ -124,7 +124,7 @@ namespace RollsMary.Foreign.ViewModel {
         }
 
         //public override void Run_ListViewExportCommand(object pListView) {
-        //	base.Base_ListViewExport<GetIOU_PLACEResult>(pListView);
+        //	base.Base_ListViewExport<GetIOU_ForeignResult>(pListView);
         //}
 
         #endregion public functions
@@ -188,7 +188,7 @@ namespace RollsMary.Foreign.ViewModel {
                             VisPreviewSMS = Visibility.Collapsed;
                         }
                         if (!_smsModel.pPreviewMode) {
-                            SetRollTranSMSStatusRp _u = await __repository.SetRollTranSMSStatus(_tranRID);
+                            SetRollTranSMSStatusForeignRp _u = await __repository.SetRollTranSMSStatusForeign(_tranRID);
                         }
                     } else {
                         ShowMessage(DialogType.Caution, Lang.global_txtAlready + Lang.global_txtSend + Lang.global_txtSMS + "\r\n" + Lang.global_txtRefNo + Lang.global_txtInvalid);
@@ -204,16 +204,16 @@ namespace RollsMary.Foreign.ViewModel {
         private async void LoadData(int? pCompNo, string pAgentCodeIn, string pRollTranNo, DateTime? pStartDateTime, string pCurrCode, string pCurrCodeAvailable) {
             IsBusy = true;
             try {
-                GetIOURp _u = await __repository.GetIOU(
+                GetIOU_ForeignRp _u = await __repository.GetIOU_Foreign(
                    pCompNo, pAgentCodeIn, pRollTranNo, pStartDateTime, pCurrCode, pCurrCodeAvailable
                 );
 
                 if (_u.wRecordCount > 0 && _u.msg == "OK") {
                     isVisListView = Visibility.Visible;
-                    IOUDataList = new ObservableCollection<GetIOU_PLACEResult>(_u.wLst);
+                    IOUDataList = new ObservableCollection<GetIOU_ForeignResult>(_u.wLst);
                     wIsSendUpAgent = true;
                 } else {
-                    IOUDataList = new ObservableCollection<GetIOU_PLACEResult>(new List<GetIOU_PLACEResult>());
+                    IOUDataList = new ObservableCollection<GetIOU_ForeignResult>(new List<GetIOU_ForeignResult>());
                     //ProcessSMS();
                     wIsSendUpAgent = false;
                 }

@@ -15,34 +15,33 @@
         </DockPanel.Resources>
         <TextBlock
             x:Name="tbLabel"
-            MinWidth="{Binding wAgentCodeMinWidth}"
+            MinWidth="{Binding wReferrerNoMinWidth}"
             DockPanel.Dock="Left"
             Style="{StaticResource LabelStyle}"
-            Text="{Binding wAgentCodeText}"
-            Visibility="{Binding VisAgentCodeText}" />
+            Text="{Binding ReferrerNoText}" />
         <WrapPanel>
             <TextBox
-                x:Name="tbAgentCode"
+                x:Name="tbReferrerNo"
                 MaxWidth="180"
                 IsEnabled="{Binding wIsEnabled}"
                 Style="{StaticResource TextBoxStyle}"
-                Text="{Binding wAgentCode}">
+                Text="{Binding wReferrerNo}">
                 <i:Interaction.Behaviors>
                     <basebehav:ClickSelectAllBehavior />
                 </i:Interaction.Behaviors>
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="LostFocus">
-                        <i:InvokeCommandAction Command="{Binding GetAgentCommand}" />
+                        <i:InvokeCommandAction Command="{Binding GetReferrerCommand}" />
                     </i:EventTrigger>
                 </i:Interaction.Triggers>
                 <TextBox.InputBindings>
                     <KeyBinding
                         Key="Enter"
-                        Command="{Binding GetAgentCommand}"
-                        CommandParameter="{Binding ElementName=tbAgentCode, Path=Text}" />
+                        Command="{Binding GetReferrerCommand}"
+                        CommandParameter="{Binding ElementName=tbReferrerNo, Path=Text}" />
                 </TextBox.InputBindings>
             </TextBox>
-            <TextBox
+            <!--<TextBox
                 MaxWidth="40"
                 Margin="5,0,0,0"
                 HorizontalAlignment="Center"
@@ -51,7 +50,7 @@
                 Foreground="Red"
                 IsEnabled="{Binding wIsEnabled}"
                 Text="{Binding wCardCode}"
-                Visibility="{Binding isVisCardCode}" />
+                Visibility="{Binding isVisCardCode}" />-->
             <Button
                 x:Name="btnSearch"
                 MinWidth="24"
@@ -59,16 +58,15 @@
                 Padding="2"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Command="{Binding SearchAgentSummaryCommand}"
-                IsEnabled="{Binding wIsEnabled}">
+                Command="{Binding GetReferrerCommand}"
+                >
                 <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
             </Button>
             <TextBox
                 Margin="5,0,0,0"
                 IsReadOnly="True"
                 Style="{StaticResource TextBoxStyle}"
-                Text="{Binding wAgentCName}"
-                Visibility="{Binding isVisCName}">
+                Text="{Binding ReferrerName}">
                 <i:Interaction.Behaviors>
                     <basebehav:ClickSelectAllBehavior />
                 </i:Interaction.Behaviors>
@@ -77,7 +75,7 @@
                 Margin="5,0,0,0"
                 IsEnabled="{Binding isNickNameEnabled}"
                 Style="{StaticResource TextBoxStyle}"
-                Text="{Binding wAgentNickName}"
+                Text="{Binding NickName}"
                 Visibility="{Binding isVisNickName}">
                 <i:Interaction.Behaviors>
                     <basebehav:ClickSelectAllBehavior />
@@ -99,174 +97,6 @@
                 <StackPanel.Resources>
                     <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border" />
                 </StackPanel.Resources>
-                <!--<Button
-                    MinWidth="24"
-                    Margin="5,0,0,0"
-                    Padding="2"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Background="Transparent"
-                    Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource AncestorType=DockPanel}}"
-                    Cursor="Hand"
-                    Visibility="{Binding AgentData, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}">
-                    <Button.CommandParameter>
-                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                            <Binding Source="AgentData" />
-                            <Binding Path="wAgentCodeIn" />
-                        </MultiBinding>
-                    </Button.CommandParameter>
-                    <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoUser.png" />
-                </Button>
-                <Button
-                    MinWidth="24"
-                    Margin="5,0,0,0"
-                    Padding="2"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Background="Transparent"
-                    Command="{Binding SearchAgentSummary}"
-                    Cursor="Hand"
-                    Visibility="{Binding AgentData, Converter={converter:ComparisonConverter CompareType=Equals, IsInverse=True}, ConverterParameter={x:Null}}">
-                    <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoAllowanceCoupon.png" />
-                </Button>
-                <Border Cursor="Hand" Visibility="{Binding Vis_AgentRemark, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#FE3607" />
-                            <GradientStop Offset="0.5" Color="#EE3207" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <Border.InputBindings>
-                        <MouseBinding Command="{Binding ShowAgentRemarkCommand}" MouseAction="LeftClick" />
-                    </Border.InputBindings>
-                    <TextBlock
-                        x:Name="txtAgentRemarkCnt"
-                        Foreground="White"
-                        Text="{Binding AgentRemarkCnt, Mode=OneWay}" />
-                </Border>-->
-                <!--<Border Visibility="{Binding isVisbrdAccountType}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0.5" Color="{Binding wAccountTypeColorCode}" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Foreground="{Binding wAgentAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_Color}}" Text="{Binding wAccountType}" />-->
-                <!--</Border>-->
-                <!--<Border x:Name="brdShareInt" Visibility="{Binding isVisbrdShareInt}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#002DD1" />
-                            <GradientStop Offset="0.5" Color="#002AC4" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeShareInt}" />
-                </Border>
-                <Border x:Name="brdShare" Visibility="{Binding isVisbrdShare}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#009615" />
-                            <GradientStop Offset="0.5" Color="#008C14" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeShare}" />
-                </Border>
-                <Border x:Name="brdNew" Visibility="{Binding isVisbrdNew}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#FF6CD7" />
-                            <GradientStop Offset="0.5" Color="#EE65C9" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeNew}" />
-                </Border>
-                <Border x:Name="brdHighDeposit" Visibility="{Binding isVisbrdHighDeposit}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#F09F00" />
-                            <GradientStop Offset="0.5" Color="#E19400" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{Binding wAgentHighDepositLvl, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:HighDepositLvlOptLst.Options}}" />
-                </Border>
-                <Border x:Name="brdStoreLock" Visibility="{Binding isVisbrdStoreLock}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#6E0000" />
-                            <GradientStop Offset="0.5" Color="#670000" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{x:Static lang:Lang.global_wStoreLock}" />
-                </Border>
-                <Border x:Name="brdLevelType" Visibility="{Binding isVisbrdLevelType}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#0095DB" />
-                            <GradientStop Offset="0.5" Color="#008BCC" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{Binding wLevelType}" />
-                </Border>
-                <Border x:Name="brdAgentType" Visibility="{Binding isVisbrdAgentType}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#2F058B" />
-                            <GradientStop Offset="0.5" Color="#2C0583" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{Binding wAgentType}" />
-                </Border>
-                <Border x:Name="brdMarketLevelType" Visibility="{Binding isVisbrdMarketLevelType}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0.5" Color="#6839f4" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{Binding wMarketLevelType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MarketLevelTypeOptLst.Options}}" />
-                </Border>
-                <Border x:Name="brdMissingIVRPwd" Visibility="{Binding isVisbrdMissingIVRPwd}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#FE3607" />
-                            <GradientStop Offset="0.5" Color="#EE3207" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{x:Static lang:Lang.global_txtMissingIVRPwd}" />
-                </Border>
-                <Border Visibility="{Binding VisCelebrity}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#ff0066" />
-                            <GradientStop Offset="0.5" Color="#ff0066" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{x:Static lang:Lang.wIsFamous}" />
-                </Border>
-                <Border Visibility="{Binding VisSpecialAcct}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#A901DB" />
-                            <GradientStop Offset="0.5" Color="#EE65C9" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{x:Static lang:Lang.wIsSpecApprovedCredit}" />
-                </Border>
-                <Border Visibility="{Binding VisInActive}">
-                    <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Offset="0" Color="#E51400" />
-                            <GradientStop Offset="0.5" Color="#D61300" />
-                        </LinearGradientBrush>
-                    </Border.Background>
-                    <TextBlock Text="{x:Static lang:Lang.typeStatus_I}" />
-                </Border>-->
-                <!--<CheckBox
-                    x:Name="chkCompRelate"
-                    Margin="20,0,0,0"
-                    VerticalAlignment="Center"
-                    VerticalContentAlignment="Center"
-                    Content="{x:Static lang:Lang.txtCompRelate}"
-                    IsChecked="{Binding wIsCompRelate}"
-                    Visibility="{Binding VisCompRelate}" />-->
 
 
             </StackPanel>

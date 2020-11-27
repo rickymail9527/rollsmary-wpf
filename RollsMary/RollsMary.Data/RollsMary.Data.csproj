@@ -1996,7 +1996,7 @@
     <Compile Include="RequestModels\Agent\SetProcessManualAgentAccountTypeV4Rt.cs" />
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
-    <Compile Include="RequestModels\Base\GetAgentReferrerByReferrerNoUCRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentReferrerUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentBenefitsLstRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt.cs" />
@@ -2049,6 +2049,8 @@
     <Compile Include="RequestModels\CreditControl\GetTeamMemberList_CreditControlRt.cs" />
     <Compile Include="RequestModels\CRMBar\GetSuggestCompAmountRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
+    <Compile Include="RequestModels\Foreign\GetIOU_ForeignRt.cs" />
+    <Compile Include="RequestModels\Foreign\SetRollTranSMSStatusForeignRt.cs" />
     <Compile Include="RequestModels\IVR\BaseIVRListRt.cs" />
     <Compile Include="RequestModels\IVR\BaseJsonModel.cs" />
     <Compile Include="RequestModels\IVR\GetAgentOtpModel.cs" />

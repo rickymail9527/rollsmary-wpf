@@ -2,7 +2,10 @@
 
 namespace RollsMary.Data.RequestModels.Base {
     [DataContract]
-    public class GetAgentReferrerByReferrerNoUCRt : BaseListRt {
+    public class GetAgentReferrerUCRt : BaseListRt {
+
+        [DataMember]
+        public long pRowID { get; set; }
 
         [DataMember]
         public string pReferrerNo { get; set; }
