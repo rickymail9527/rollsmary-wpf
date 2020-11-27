@@ -8,6 +8,6 @@ namespace RollsMary.Share.Models {
         public string pPage { get; set; }
         public string pCardNo { get; set; }
         public string pCardName { get; set; }
-        public string pAgentCodeIn { get; set; }
+        public string pAgentCode { get; set; }
     }
 }
