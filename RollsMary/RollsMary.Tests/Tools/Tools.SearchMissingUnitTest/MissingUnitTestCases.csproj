@@ -8,7 +8,7 @@
     <OutputType>Exe</OutputType>
     <RootNamespace>MissingUnitTestCases</RootNamespace>
     <AssemblyName>MissingUnitTestCases</AssemblyName>
-    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
@@ -45,6 +45,12 @@
     </Reference>
     <Reference Include="nunit.framework">
       <HintPath>..\..\..\packages\NUnit.3.7.1\lib\net45\nunit.framework.dll</HintPath>
+    </Reference>
+    <Reference Include="RollsMary.WebAPI.SMS">
+      <HintPath>..\..\..\RollsMary.WebAPI.SMS\bin\RollsMary.WebAPI.SMS.dll</HintPath>
+    </Reference>
+    <Reference Include="RollsMary.WebAPI.SMS.Tests">
+      <HintPath>..\..\RollsMary.WebAPI.SMS.Tests\bin\Debug\RollsMary.WebAPI.SMS.Tests.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />

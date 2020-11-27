@@ -127,5 +127,17 @@ namespace RollsMary.SMS.Service {
             }
             return _rtn;
         }
+
+        public async Task<SendBaseSunERPSMSResultRp> SendBaseSunERPSMSResultAsync(SendBaseSunERPSMSResultRt pRt) {
+            SendBaseSunERPSMSResultRp _rtn = new SendBaseSunERPSMSResultRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SendBaseSunERPSMSResultAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

@@ -68,7 +68,10 @@ namespace RollsMary.Share.Models.SMS {
 
         public DateTime wCurDateTime { get; set; }
 
-        public string wCurrCode { get; set; }
+        public string wCurrCodeDisplay { get; private set; }
+
+        public string _wCurrCode { get; set; }
+        public string wCurrCode { get { return _wCurrCode; } set { _wCurrCode = value; wCurrCodeDisplay = _wCurrCode?.ToSMSLvl3Tag(); } }
 
         public DateTime wDate { get; set; }
 
@@ -167,7 +170,10 @@ namespace RollsMary.Share.Models.SMS {
         //}
         public decimal wCapital { get; set; }
 
-        public string wBPlayCurrCode { get; set; }
+        public string wBPlayCurrCodeDisplay { get; private set; }
+
+        public string _wBPlayCurrCode { get; set; }
+        public string wBPlayCurrCode { get { return _wBPlayCurrCode; } set { _wBPlayCurrCode = value; wBPlayCurrCodeDisplay = _wBPlayCurrCode?.ToSMSLvl3Tag(); } }
 
         public decimal wWinLoss { get; set; }
 
@@ -188,7 +194,11 @@ namespace RollsMary.Share.Models.SMS {
 
         public decimal wSettleRealWinLoss { get; set; }
 
-        public string wSettleCurrCode { get; set; }
+        public string wSettleCurrCodeDisplay { get; private set; }
+
+        public string _wSettleCurrCode { get; set; }
+        public string wSettleCurrCode { get { return _wSettleCurrCode; } set { _wSettleCurrCode = value; wSettleCurrCodeDisplay = _wSettleCurrCode?.ToSMSLvl3Tag(); } }
+
 
         public decimal wRolling { get; set; }
 
@@ -243,11 +253,11 @@ namespace RollsMary.Share.Models.SMS {
                             }
                             //<wtxtRtnPanaltyAmt>
                             if (result.wAmount > 0) {
-                                _rtnIOU += (_rtnIOUCount > 0 ? "\r\n" : "") + result.wCurrCode + ": " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y'));
+                                _rtnIOU += (_rtnIOUCount > 0 ? "\r\n" : "") + result.wCurrCodeDisplay + ":" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y'));
                                 _rtnIOUCount++;
                             }
                             if (result.wPenaltyRtnAmount > 0) {
-                                _rtnPenalty += (_rtnPenaltyCount > 0 ? "\r\n" : "") + (result.wCurrCode + ": " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wPenaltyRtnAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')));
+                                _rtnPenalty += (_rtnPenaltyCount > 0 ? "\r\n" : "") + (result.wCurrCodeDisplay + ":" + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(result.wPenaltyRtnAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')));
                                 _rtnPenaltyCount++;
                             }
                         }

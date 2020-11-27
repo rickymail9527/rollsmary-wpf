@@ -77,6 +77,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["Y" + _rowNumStr].Value = item.wFollowByTeamName;
                         _tempWS.Cells["Z" + _rowNumStr].Value = item.wFollowByCName;
                         _tempWS.Cells["AA" + _rowNumStr].Value = item.wIsValidGPS;
+                        _tempWS.Cells["AB" + _rowNumStr].Value = item.wAbsentRemark;
 
                         //Set Font Color
                         _tempWS.Cells["A" + _rowNumStr].Style.Font.Color = _normalColor;
@@ -117,6 +118,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["Y" + _rowNumStr].Style.Font.Color = _normalColor;
                         _tempWS.Cells["Z" + _rowNumStr].Style.Font.Color = _normalColor;
                         _tempWS.Cells["AA" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["AB" + _rowNumStr].Style.Font.Color = _normalColor;
 
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();

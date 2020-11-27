@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.RollingContext" ContextNamespace="RollsMary.Data.DataContext.RollingContext" Class="RollingDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=192.168.1.22;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString3" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetCounterBal" Method="GetCounterBal">
     <Parameter Name="pType" Type="System.String" DbType="NVarChar(3)" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -3271,6 +3271,9 @@
       <Column Name="wAgentStaffName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wFxRate" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDepositor" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetRollingCenterLst" Method="GetRollingCenterLst">
@@ -3286,6 +3289,8 @@
     <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
     <Parameter Name="pRefTranNo" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pCustomerRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDepositor" Type="System.String" DbType="NVarChar(50)" />
     <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
     <ElementType Name="GetRollingCenterLstResult">
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
@@ -3304,6 +3309,8 @@
       <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wUsrId" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wDepositor" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>

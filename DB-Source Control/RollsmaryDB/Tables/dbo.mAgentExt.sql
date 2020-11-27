@@ -70,6 +70,30 @@ CREATE TABLE [dbo].[mAgentExt]
 [wIsAgentNameChanged] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_mAgentExt_wIsAgentNameChanged] DEFAULT ('N')
 )
 GO
+GRANT SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [ITUser]
+GO
+GRANT SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [ITUser]
+GO
+GRANT SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [ITUser]
+GO
+GRANT SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
+GO
+GRANT SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
+GO
+GRANT SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
+GO
+DENY SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
+GO
+DENY SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
+GO
+DENY SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
+GO
+DENY SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
+GO
+DENY SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
+GO
+DENY SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
+GO
 SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
@@ -242,28 +266,4 @@ GO
 CREATE NONCLUSTERED INDEX [mAgentExt_idx] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wLastOverdueSettleDt], [wLastSettleDt])
 GO
 CREATE NONCLUSTERED INDEX [mAgentExt_idx02] ON [dbo].[mAgentExt] ([wAgentCodeIn]) INCLUDE ([wCreditBlackList], [wLabelCashSecretPlay], [wLabelCreditSecretPlay], [wLabelIsFreeMargin], [wSmallAmount], [wStopM], [wStopSettleTran])
-GO
-GRANT SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [ITUser]
-GO
-GRANT SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [ITUser]
-GO
-GRANT SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [ITUser]
-GO
-GRANT SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
-GO
-GRANT SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
-GO
-GRANT SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [ITUserSU]
-GO
-DENY SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
-GO
-DENY SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
-GO
-DENY SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [MDReportViewer]
-GO
-DENY SELECT ([wCityCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
-GO
-DENY SELECT ([wCountyCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
-GO
-DENY SELECT ([wStreetCode]) ON [dbo].[mAgentExt] TO [VIPReportViewer]
 GO

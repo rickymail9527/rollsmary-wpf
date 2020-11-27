@@ -1,16 +1,17 @@
-﻿using Newtonsoft.Json;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.ServiceModel;
+using Newtonsoft.Json;
 using RollsMary.Data.DataContext.PlaceContext;
 using RollsMary.Data.Infos.Place;
+using RollsMary.Data.Infos.Base;
 using RollsMary.Data.RequestModels.Place;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Place;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
@@ -99,6 +100,76 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetFinanceAppsCageInfoRp GetFinanceAppsCageInfo(GetFinanceAppsCageInfoRt pRt) {
+            GetFinanceAppsCageInfoRp _rp = new GetFinanceAppsCageInfoRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetFinanceAppsCageInfo(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public RollsMary.Wcf.ResponseModels.Base.GetLookUpItemListByTypesRp GetLookUpItemListByTypes(RollsMary.Data.RequestModels.Base.GetLookUpItemListByTypesRt pRt) {
+            RollsMary.Wcf.ResponseModels.Base.GetLookUpItemListByTypesRp _rp = new RollsMary.Wcf.ResponseModels.Base.GetLookUpItemListByTypesRp();
+            string _msg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wResult = _info.GetLookUpItemListByTypes(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wResult.Sum(r => r.Value.Count);
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+            return _rp;
+        }
+
+
+        public GetFinanceAppsCage_ByRowIdRp GetFinanceAppsCage_ByRowId(Data.RequestModels.GetByRowIdRt pRt) {
+            GetFinanceAppsCage_ByRowIdRp _rp = new GetFinanceAppsCage_ByRowIdRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetFinanceAppsCage_ByRowId(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetFinanceAppsCageInfoRp SetFinanceAppsCageInfo(SetFinanceAppsCageInfoRt pRt) {
+            SetFinanceAppsCageInfoRp _rp = new SetFinanceAppsCageInfoRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.SetFinanceAppsCageInfo(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+
 
         public GetTableRp GetTable(GetTableRt pRt) {
             GetTableRp _rp = new GetTableRp();
@@ -524,13 +595,15 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public ResponseModels.OnlyMsgRp SetTable(SetTableRt pRt) {
-            ResponseModels.OnlyMsgRp _rp = new ResponseModels.OnlyMsgRp();
+        public SetTableRp SetTable(SetTableRt pRt) {
+            SetTableRp _rp = new SetTableRp();
             int? _errCode = 0;
             string _msg = string.Empty;
+
             try {
                 PlaceInfo _info = new PlaceInfo();
-                _rp.msg = _info.SetTable(pRt, ref _errCode, ref _msg);
+                _rp.wLst = _info.SetTable(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
@@ -1776,5 +1849,6 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
     }
 }

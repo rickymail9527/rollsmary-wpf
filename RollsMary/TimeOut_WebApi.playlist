@@ -1,0 +1,1 @@
+<Playlist Version="1.0"><Add Test="RollsMary.WebAPI.SUN.Info.Tests.SUNMDv1Tests.GetRptRollingSumTest" /><Add Test="RollsMary.WebAPI.UO.Info.Tests.UOv1Tests.GetAgentSummaryTest" /><Add Test="RollsMary.WebAPI.UO.Info.Tests.UOv1Tests.GetPenaltyDetailTest" /><Add Test="RollsMary.WebAPI.UO.Info.Tests.UOv1Tests.GetSubAgentInfoSummaryTest" /></Playlist>

@@ -1,4 +1,14 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Data;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Helpers;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -13,16 +23,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Reflection;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using System.Windows.Controls;
-using System.Windows.Data;
 
 namespace RollsMary.Report.ViewModel {
 
@@ -46,6 +46,8 @@ namespace RollsMary.Report.ViewModel {
                 __ucLevelSetVM.Cleanup();
             if (__ucDateTimePeriodVM != null)
                 __ucDateTimePeriodVM.Cleanup();
+            if (__ucDateIssueTimePeriodVM != null)
+                __ucDateIssueTimePeriodVM.Cleanup();
             if (__ucRbtDateVM != null)
                 __ucRbtDateVM.Cleanup();
             if (__ucRbtDateShiftVM != null)
@@ -83,6 +85,7 @@ namespace RollsMary.Report.ViewModel {
         private bool __isShowUC_AGENT_I;
         private bool __isShowUC_LEVELSET;
         private bool __isShowUC_DATE_P;
+        private bool __isShowUC_DATE_IS;
         private bool __isShowUC_DATE_DR;
         private bool __isShowUC_DATE;
         private bool __isShowUC_DEPSEARCH;
@@ -394,6 +397,12 @@ namespace RollsMary.Report.ViewModel {
             set { Set(() => UcDateTimePeriodVM, ref __ucDateTimePeriodVM, value); }
         }
 
+        private UcDateTimePeriodViewModel __ucDateIssueTimePeriodVM;
+        public UcDateTimePeriodViewModel UcDateIssueTimePeriodVM {
+            get { return __ucDateIssueTimePeriodVM; }
+            set { Set(() => UcDateIssueTimePeriodVM, ref __ucDateIssueTimePeriodVM, value); }
+        }
+
         private UcDateViewModel __ucRbtDateVM;
         public UcDateViewModel UcRbtDateVM {
             get { return __ucRbtDateVM; }
@@ -576,6 +585,13 @@ namespace RollsMary.Report.ViewModel {
                 Set(() => IsShowUC_DATE_P, ref __isShowUC_DATE_P, value);
             }
         }
+        public bool IsShowUC_DATE_IS {
+            get { return __isShowUC_DATE_IS; }
+            set {
+                Set(() => IsShowUC_DATE_IS, ref __isShowUC_DATE_IS, value);
+            }
+        }
+
         public bool IsShowUC_DATE_DR {
             get { return __isShowUC_DATE_DR; }
             set {
@@ -768,6 +784,7 @@ namespace RollsMary.Report.ViewModel {
             IsShowUC_AGENT_I = false;
             IsShowUC_LEVELSET = false;
             IsShowUC_DATE_P = false;
+            IsShowUC_DATE_IS = false;
             IsShowUC_DATE_DR = false;
             InsertUcDateTimePeriodList.Clear();
             InsertUcIntRangeList.Clear();
@@ -1359,6 +1376,20 @@ namespace RollsMary.Report.ViewModel {
                                         }
                                         IsShowUC_DATE_P = true;
                                         break;
+                                    case ParamType.UC_DATE_IS:
+                                        if (UcDateIssueTimePeriodVM == null)
+                                            UcDateIssueTimePeriodVM = new UcDateTimePeriodViewModel() {
+                                                IsShowDateShift = false,
+                                                IsShowTime = false,
+                                                HasAllCompShift = _item.wHasAllOption.ToString().Equals(ConstantString.CHECKBOXVALUE_Y),
+                                                wIsEnabled = true,
+                                                ShowToDate = false,
+                                            };
+                                        if (_item.wInputValidation != "NoShowTDate")
+                                            UcDateIssueTimePeriodVM.ShowToDate = _item.wParamName.Contains("TDate");
+                                        UcDateIssueTimePeriodVM.txtDate = Utils.GetLangByKey(_item.wLabelName);
+                                        IsShowUC_DATE_IS = true;
+                                        break;
                                     case ParamType.UC_DATE:
                                         InsertDates.Add(new InsertDate() {
                                             wDesc = string.IsNullOrWhiteSpace(_item.wDesc) ? String.Empty : string.Format("({0})", _item.wDesc),
@@ -1582,7 +1613,7 @@ namespace RollsMary.Report.ViewModel {
                             if (_listBox != null) {
                                 pShowSettleValue = _listBox.wSelectOption.Key;
                             }
-                        
+
                         }
                         if (_item.wParamName == "pPenaltyType={0}") {
                             if (SysInfo.IsTelB) {
@@ -1593,8 +1624,8 @@ namespace RollsMary.Report.ViewModel {
                                     pPenaltyType = _listBox.wSelectOption.Key;
                                 }
                             }
-                           
-                     
+
+
                         }
                     }
                     if (pShowSettleValue == "P") {
@@ -1604,7 +1635,7 @@ namespace RollsMary.Report.ViewModel {
                         } else {
                             __crtFunCd = pPenaltyType == "IOU" ? "rIOUPenaltyPreview" : "rSpecialIOUPenaltyPreview";
                         }
-        
+
                     } else {
                         __crtFunCd = "RIOUPENALTYSTARPT";
                     }
@@ -1835,6 +1866,10 @@ namespace RollsMary.Report.ViewModel {
                                 _value = string.Format(_item.wParamName, Utils.DateTimeToString(UcDateTimePeriodVM.wFmDateTime, ConstantString.STR_DATE), Utils.DateTimeToString(_toTime));
                             }
                             break;
+                        case ParamType.UC_DATE_IS:
+                            if (UcDateIssueTimePeriodVM != null)
+                                _value = string.Format(_item.wParamName, Utils.DateTimeToString(UcDateIssueTimePeriodVM.wFmDateTime), Utils.DateTimeToString(UcDateIssueTimePeriodVM.wToDateTime));
+                            break;
                         case ParamType.UC_DATE:
                             InsertDate _date = InsertDates.FirstOrDefault(p => p.wParamName == _item.wParamName);
                             if (_date != null && _date.UcDateVM != null) _value = string.Format(_item.wParamName, _date.UcDateVM.wYearMth);
@@ -2005,7 +2040,7 @@ namespace RollsMary.Report.ViewModel {
                     if (_rp.msg == ConstantString.STR_OK) {
                         this.IsBusy = true;
                         SetTaskInProgress(true, "Excel", _taskKey, Utils.GetLangByKey("type" + pFunctionCd + "_Report"), true, null, "", "", null);
-                        
+
                         _grp = await _repository.GetExcelExport(_rp.bToken, pFunctionCd);
 
                         if (_grp.msg == "OK") {
@@ -2058,7 +2093,15 @@ namespace RollsMary.Report.ViewModel {
                             Open_Files(_grp.pData, pFunctionCd, ExportFileType.PDF, 0);
                         } else {
                             _isNoData = true;
-                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                            if (pFunctionCd.Equals("RMDWINLOSSRPTV5")) {
+                                if (!string.IsNullOrEmpty(_grp.msgInfo)) {
+                                    ShowMessage(DialogType.Error, _grp.msgInfo);
+                                } else {
+                                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                                }
+                            } else {
+                                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                            }
                         }
                     } else {
                         //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });

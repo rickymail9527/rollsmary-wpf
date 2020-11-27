@@ -79,6 +79,12 @@ namespace IM.WebAPI.IMService {
         /// <param name="userid">建议用Mary的UserID</param>
         /// <param name="password">密码</param>
         public static Task<bool> CreateUser(string userid, string password) {
+            //========================================= 
+            //workaround, no idea why create user is needed as there is another singleton
+            if (__xmppClient != null)
+                return Task.FromResult(true);
+            //=========================================
+
             registerResult = new TaskCompletionSource<bool>();
             __xmppClient = new XmppClientConnection();
             __xmppClient.OnRegisterInformation += __xmppClient_OnRegisterInformation;
@@ -187,11 +193,16 @@ namespace IM.WebAPI.IMService {
         //    }
         //}
 
-        private static void ReleaseResource() {
+        public static void ReleaseResource() {
+            if (__xmppClient == null)
+                return;
+
             __xmppClient.OnRegisterInformation -= __xmppClient_OnRegisterInformation;
             __xmppClient.OnRegistered -= __xmppClient_OnRegistered;
             __xmppClient.OnRegisterError -= __xmppClient_OnRegisterError;
+            __xmppClient.OnError -= __xmppClient_OnError;
             __xmppClient.Close();
+            __xmppClient = null;
         }
     }
 }

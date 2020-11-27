@@ -1,5 +1,10 @@
 ﻿
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Controls;
+using System.Windows.Input;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -12,11 +17,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Windows.Controls;
-using System.Windows.Input;
 
 namespace RollsMary.Rolling.ViewModel {
     public class RollingCenterListViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -59,6 +59,7 @@ namespace RollsMary.Rolling.ViewModel {
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel
                     });
+                    _spvm.UcAgentCodeVM.PropertyChanged += UcAgentCodeVM_PropertyChanged;
 
                     //日期
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
@@ -84,11 +85,17 @@ namespace RollsMary.Rolling.ViewModel {
                     //相關編號
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pText_Text = Lang.txtRefTranNo, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
+                    //出碼人
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcCustomer, pText_Text = Lang.txtRollBy, pSeq = 6, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl., pText_Text = Lang.txtRollBy, pSeq = 6, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+
+
                     //狀態
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList1,
                         pVisibility = true,
-                        pSeq = 6,
+                        pSeq = 7,
                         pUcList_ItemList = Share.Global.OptionLst.RollStatusOptLst.Options_Roll_ATA_Hdr_All,
                         pUcList_ItemListName = Lang.wStatus,
                         pUcList_ShowType = UcListShowType.ListBox,
@@ -256,6 +263,19 @@ namespace RollsMary.Rolling.ViewModel {
 
 
         #region Private function
+
+        private void UcAgentCodeVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+
+            switch (e.PropertyName) {
+                case "wAgentCodeIn":
+                    _spvm.UcCustomerVM.wAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
+                    break;
+                default:
+                    break;
+            }
+
+        }
+
         private void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
@@ -283,7 +303,9 @@ namespace RollsMary.Rolling.ViewModel {
                     pCurrCode = _spvm.UcCompanyVM.wCurrCode,
                     pPageNum = UcPagerVM.PageNum,
                     pPageSize = UcPagerVM.PageSize,
-                    bSort = __lastSorting.SortingParam
+                    bSort = __lastSorting.SortingParam,
+                    pCustomerRID = _spvm.UcCustomerVM.wCustomerRID ?? 0,
+                    pDepositor = _spvm.UcCustomerVM.wCustCName
                 };
 
 
@@ -312,7 +334,7 @@ namespace RollsMary.Rolling.ViewModel {
                 List<GetRollingCenterPitLstResult> pitListRst = new List<GetRollingCenterPitLstResult>();
                 GetRollingCenterPitLstRt _rt = new GetRollingCenterPitLstRt() {
                     pJson = jsonString,
-                    
+
                 };
                 GetRollingCenterPitLstRp _tmp = await _repository.GetRollingCenterPitLstAsync(_rt);
                 pitListRst = _tmp.wLst.ToList();

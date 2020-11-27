@@ -61,8 +61,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _ws.Cells["M" + currentRowStr].Value = rec.wWeChat == "Y" ? Lang.global_txtYes : Lang.global_txtNo;
                     _ws.Cells["N" + currentRowStr].Value = rec.wWhatsapp == "Y" ? Lang.global_txtYes : Lang.global_txtNo;
                     _ws.Cells["O" + currentRowStr].Value = rec.wLine == "Y" ? Lang.global_txtYes : Lang.global_txtNo;
-                    _ws.Cells["P" + currentRowStr].Value = rec.wAgentTeamName;
-                    _ws.Cells["Q" + currentRowStr].Value = rec.wAgentFollowCName;
+                    _ws.Cells["P" + currentRowStr].Value = rec.wDetailRemark;
+                    _ws.Cells["Q" + currentRowStr].Value = rec.wAgentTeamName;
+                    _ws.Cells["R" + currentRowStr].Value = rec.wAgentFollowCName;
 
                     currentRow++;
                     currentRowStr = currentRow.ToString();

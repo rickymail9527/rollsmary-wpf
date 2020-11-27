@@ -23663,7 +23663,10 @@
   <data name="typeCRMBAR_SUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
-  <data name="txtTravel" xml:space="preserve">
+  <data name="typeSUNERP_PERSONPROFILE_CORE" xml:space="preserve">
+    <value>個人資料</value>
+  </data>
+	<data name="txtTravel" xml:space="preserve">
     <value>旅遊</value>
   </data>
   <data name="txtMDFilter_ForeignTourCnt_1" xml:space="preserve">
@@ -34210,10 +34213,10 @@
   <data name="txtCompExpend" xml:space="preserve">
     <value>公司支出</value>
   </data>
-  <data name="txtContribution_CashRebate" xml:space="preserve">
-    <value>股息 / 月息 / 現金回贈</value>
+	<data name="txtContribution_CashRebate" xml:space="preserve">
+    <value>月息 / 現金回贈</value>
   </data>
-  <data name="txtContribution_ShareholderDividends" xml:space="preserve">
+	<data name="txtContribution_ShareholderDividends" xml:space="preserve">
     <value>股東分紅</value>
   </data>
   <data name="txtContribution_Commission" xml:space="preserve">
@@ -34392,7 +34395,7 @@
   </data>
   <data name="typeSUNPPL_COMPCONTACT_Core" xml:space="preserve">
     <value>集團接觸</value>
-  </data>  
+  </data>
   <data name="typeSUNPPL_OTHERCONTACT_Core" xml:space="preserve">
     <value>其他部門接觸</value>
   </data>
@@ -34400,13 +34403,13 @@
     <value>通報審批</value>
   </data>
   <data name="typeSUNPPL_APPLICATION_Core" xml:space="preserve">
-    <value>批核申請</value>
+    <value>客戶業務申請</value>
   </data>
   <data name="typeSUNPPL_COMPLAINT_Core" xml:space="preserve">
     <value>跟進記錄</value>
   </data>
   <data name="typeSUNPPL_MDKPI_Core" xml:space="preserve">
-    <value>市場部 KPI</value>
+    <value>市場部KPI</value>
   </data>
   <data name="typeSUNPPL_MDCONTACT_Core" xml:space="preserve">
     <value>駐場接觸</value>
@@ -34429,25 +34432,25 @@
   <data name="typeSUNPPL_ROOMREQUEST_Core" xml:space="preserve">
     <value>派房管理</value>
   </data>
-  <data name="txtPreYearMth_FiveYears" xml:space="preserve">
-    <value>5年</value>
+	<data name="txtPreYearMth_FiveYears" xml:space="preserve">
+    <value>5年前</value>
   </data>
-  <data name="txtPreYearMth_ThreeYears" xml:space="preserve">
-    <value>3年</value>
+	<data name="txtPreYearMth_ThreeYears" xml:space="preserve">
+    <value>3年前</value>
   </data>
-  <data name="txtPreYearMth_OneYear" xml:space="preserve">
-    <value>1年</value>
+	<data name="txtPreYearMth_OneYear" xml:space="preserve">
+    <value>1年前</value>
   </data>
-  <data name="txtPreYearMth_SixMonths" xml:space="preserve">
-    <value>6個月</value>
+	<data name="txtPreYearMth_SixMonths" xml:space="preserve">
+    <value>6個月前</value>
   </data>
-  <data name="txtPreYearMth_ThreeMonths" xml:space="preserve">
-    <value>3個月</value>
+	<data name="txtPreYearMth_ThreeMonths" xml:space="preserve">
+    <value>3個月前</value>
   </data>
-  <data name="txtPreYearMth_OneMonths" xml:space="preserve">
-    <value>1個月</value>
+	<data name="txtPreYearMth_OneMonths" xml:space="preserve">
+    <value>1個月前</value>
   </data>
-  <data name="txtPreYearMth_EndLastYear" xml:space="preserve">
+	<data name="txtPreYearMth_EndLastYear" xml:space="preserve">
     <value>年初至今</value>
   </data>
   <data name="txtCumulativePerformance" xml:space="preserve">
@@ -34497,48 +34500,6 @@
   </data>
   <data name="txtAgentApplicationDeptRemark" xml:space="preserve">
     <value>部門備註</value>
-  </data>
-  <data name="typeSUNPPL_CRMBAR_Core" xml:space="preserve">
-    <value>CRM</value>
-  </data>
-  <data name="typeSUNPPL_COMPCONTACT_Core" xml:space="preserve">
-    <value>集團接觸</value>
-  </data>
-  <data name="typeSUNPPL_OTHERCONTACT_Core" xml:space="preserve">
-    <value>其他部門接觸</value>
-  </data>
-  <data name="typeSUNPPL_NOTICE_Core" xml:space="preserve">
-    <value>通報審批</value>
-  </data>
-  <data name="typeSUNPPL_APPLICATION_Core" xml:space="preserve">
-    <value>客戶業務申請</value>
-  </data>
-  <data name="typeSUNPPL_COMPLAINT_Core" xml:space="preserve">
-    <value>跟進記錄</value>
-  </data>
-  <data name="typeSUNPPL_MDKPI_Core" xml:space="preserve">
-    <value>市場部KPI</value>
-  </data>
-  <data name="typeSUNPPL_MDCONTACT_Core" xml:space="preserve">
-    <value>駐場接觸</value>
-  </data>
-  <data name="typeSUNPPL_VIPINTOUCH_Core" xml:space="preserve">
-    <value>見客系統</value>
-  </data>
-  <data name="typeSUNPPL_VIPSERVICE_Core" xml:space="preserve">
-    <value>記錄系統</value>
-  </data>
-  <data name="typeSUNPPL_TIPS_Core" xml:space="preserve">
-    <value>水錢記錄</value>
-  </data>
-  <data name="typeSUNPPL_LIMO_Core" xml:space="preserve">
-    <value>車輛預定</value>
-  </data>
-  <data name="typeSUNPPL_REQUEST_Core" xml:space="preserve">
-    <value>訂務需求</value>
-  </data>
-  <data name="typeSUNPPL_ROOMREQUEST_Core" xml:space="preserve">
-    <value>派房管理</value>
   </data>
   <data name="typeSUNPPL_ACTIVITY_Core" xml:space="preserve">
     <value>行程</value>
@@ -34630,6 +34591,9 @@
   <data name="typeSUNPPL_GIFTLIST_Core" xml:space="preserve">
     <value>禮遇清單</value>
   </data>
+  <data name="typeSUNPPL_CONTRIBUTION_Core" xml:space="preserve">
+    <value>貢獻</value>
+  </data>
   <data name="typeSUNPPL_MDVIEW_Core" xml:space="preserve">
     <value>MD查詢通行權限</value>
   </data>
@@ -34654,6 +34618,195 @@
   <data name="action_UNLOCK_type" xml:space="preserve">
     <value>解鎖</value>
   </data>
+  <data name="typeMEMGIFTDEPTRANLST_Core" xml:space="preserve">
+    <value>部門兌換管理</value>
+  </data>
+  <data name="typeMEMGIFTFREEZETRANLST_Core" xml:space="preserve">
+    <value>禮遇特批管理</value>
+  </data>
+  <data name="typeMEMGIFTTICKETLST_Core" xml:space="preserve">
+    <value>戶口禮遇券明細</value>
+  </data>
+  <data name="typeMEMGIFTTICKETSET_Core" xml:space="preserve">
+    <value>禮遇券種類管理</value>
+  </data>
+  <data name="typeMEMGIFTTICKETUSERROLELST_Core" xml:space="preserve">
+    <value>禮遇待遇管理</value>
+  </data>
+  <data name="typeMEMGIFTTRANLST_Core" xml:space="preserve">
+    <value>禮遇券兌換</value>
+  </data>
+  <data name="typeMEMGIFT_Core" xml:space="preserve">
+    <value>戶口禮遇</value>
+  </data>
+  <data name="action_DOWNLOAD_type" xml:space="preserve">
+    <value>下載</value>
+  </data>
+  <data name="action_EDITFOLLOW_type" xml:space="preserve">
+    <value>編輯跟進記錄</value>
+  </data>
+  <data name="action_FOLLOW_type" xml:space="preserve">
+    <value>跟進</value>
+  </data>
+  <data name="action_REDEEM_type" xml:space="preserve">
+    <value>兌換</value>
+  </data>
+  <data name="action_RESUME_type" xml:space="preserve">
+    <value>恢復</value>
+  </data>
+  <data name="action_USE_type" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="CANCELLED" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="CANCEL_REDEEMED" xml:space="preserve">
+    <value>已換領取消</value>
+  </data>
+  <data name="DELETED" xml:space="preserve">
+    <value>已刪除</value>
+  </data>
+  <data name="EXPIRED" xml:space="preserve">
+    <value>已過期</value>
+  </data>
+  <data name="ISSUED" xml:space="preserve">
+    <value>兌換待處理</value>
+  </data>
+  <data name="REDEEMED" xml:space="preserve">
+    <value>已換領</value>
+  </data>
+  <data name="wGiftStatus" xml:space="preserve">
+    <value>禮遇狀態</value>
+  </data>
+  <data name="wGiftTicketRID" xml:space="preserve">
+    <value>禮遇券種類</value>
+  </data>
+  <data name="wGiftTranNo" xml:space="preserve">
+    <value>兌換編號</value>
+  </data>
+  <data name="wIssueDate" xml:space="preserve">
+    <value>時間段</value>
+  </data>
+  <data name="wRedeemDate" xml:space="preserve">
+    <value>兌換日期</value>
+  </data>
+  <data name="typeGIFTSUMMARYRPT_Core" xml:space="preserve">
+    <value>戶口禮遇報表</value>
+  </data>
+  <data name="typeGIFTSUMMARYRPT_Report" xml:space="preserve">
+    <value>戶口禮遇報表</value>
+  </data>
+  <data name="typeGIFTTRANRPT_Core" xml:space="preserve">
+    <value>禮遇兌換報表</value>
+  </data>
+  <data name="typeGIFTTRANRPT_Report" xml:space="preserve">
+    <value>禮遇兌換報表</value>
+  </data>
+  <data name="typeMEMBERSHIPRPT_Core" xml:space="preserve">
+    <value>會藉報表</value>
+  </data>
+  <data name="typeMEMBERSHIPRPT_ReportGrp" xml:space="preserve">
+    <value>會藉報表</value>
+  </data>
+  <data name="GiftAgentIdentity_CANCEL" xml:space="preserve">
+    <value>取消特批</value>
+  </data>
+  <data name="GiftAgentIdentity_DEFREEZE" xml:space="preserve">
+    <value>特批解凍</value>
+  </data>
+  <data name="GiftAgentIdentity_FREEZE" xml:space="preserve">
+    <value>特批凍結</value>
+  </data>
+  <data name="GiftAgentIdentity_HOLD" xml:space="preserve">
+    <value>系統凍結</value>
+  </data>
+  <data name="GiftAgentIdentity_NORMAL" xml:space="preserve">
+    <value>正常使用</value>
+  </data>
+  <data name="GiftCategory_GIFT" xml:space="preserve">
+    <value>禮遇</value>
+  </data>
+  <data name="GiftCategory_SERVICE" xml:space="preserve">
+    <value>服務</value>
+  </data>
+  <data name="typeGIFTAPPROVALRPT_Core" xml:space="preserve">
+    <value>禮遇特批記錄</value>
+  </data>
+  <data name="typeGIFTAPPROVALRPT_Report" xml:space="preserve">
+    <value>禮遇特批記錄</value>
+  </data>
+  <data name="wAgentIdentityType" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="wCategoryCode" xml:space="preserve">
+    <value>類型</value>
+  </data>
+  <data name="txtStartSFPwdResetProcess" xml:space="preserve">
+    <value>開始重設SF密碼</value>
+  </data>
+  <data name="wSaltAppPassword" xml:space="preserve">
+    <value>RollexAppPassword</value>
+  </data>
+	<data name="typeRROLLINGGIFTRATINGBYPERIOD_Core" xml:space="preserve">
+    <value>每期客人總轉碼</value>
+  </data>
+  <data name="typeRROLLINGGIFTRATINGDTLBYPERIOD_Core" xml:space="preserve">
+    <value>每場轉碼明細</value>
+  </data>
+  <data name="typeRROLLINGGIFTRATINGBYPERIOD_Report" xml:space="preserve">
+    <value>每期客人總轉碼</value>
+  </data>
+  <data name="typeRROLLINGGIFTRATINGDTLBYPERIOD_Report" xml:space="preserve">
+    <value>每場轉碼明細</value>
+  </data>
+  <data name="txtVIPRoomInfo" xml:space="preserve">
+    <value>貴賓廳資料</value>
+  </data>
+  <data name="txtVIPRoomName" xml:space="preserve">
+    <value>貴賓廳名稱</value>
+  </data>
+  <data name="txtErrorVIPRoomCName" xml:space="preserve">
+    <value>貴賓廳名稱不能為空！</value>
+  </data>
+  <data name="txtErrorVIPRoomLang" xml:space="preserve">
+    <value>貴賓廳語言不能為空！</value>
+  </data>
+	<data name="typeSUNERP_REFERRER_Core" xml:space="preserve">
+    <value>推薦人設定</value>
+  </data>
+	<data name="typeSUNERP_REFERREREXCHANGE_Core" xml:space="preserve">
+    <value>推薦人佣金交易</value>
+  </data>
+	<data name="typePERSONALPERFORMRPT_Report" xml:space="preserve">
+    <value>個人表現獎報表</value>
+      </data>
+	<data name="txtDealDt" xml:space="preserve">
+    <value>已處理跟進時間</value>
+  </data>
+	<data name="wSourceOfFund_Roli" xml:space="preserve">
+    <value>主要資金來源</value>
+  </data>
+	<data name="typeSUNPPL_PITCOUNT_Core" xml:space="preserve">
+    <value>實時在場數</value>
+  </data>
+	<data name="txtRollBy" xml:space="preserve">
+    <value>出碼人</value>
+  </data>
+	<data name="txtIncludeShareS2" xml:space="preserve">
+    <value>包括二線股東股本</value>
+  </data>
+  <data name="typeSUNERP_REFERRERPROFILE_Core" xml:space="preserve">
+    <value>推薦人管理</value>
+  </data>
+  <data name="typeSUNERP_REFERRERPROFILE_DEPOSIT_Core" xml:space="preserve">
+    <value>推薦人提取</value>
+  </data>
+  <data name="typeREFERRER_ROOT_Core" xml:space="preserve">
+    <value>推薦人</value>
+  </data>
+  <data name="typeSUNERP_REFERRERPROFILE_TRANSFER_Core" xml:space="preserve">
+    <value>推薦人轉賬</value>
+  </data>
 	<data name="txtCientCName" xml:space="preserve">
     <value>客戶(中)</value>
   </data>
@@ -34665,5 +34818,50 @@
   </data>
 	<data name="wLimoIssues" xml:space="preserve">
     <value>車務事項</value>
+  </data>
+  <data name="txtIsBTMRestaurant" xml:space="preserve">
+    <value>餐廳是可BTM，請檢查</value>
+  </data>
+	<data name="txtAssistantStaffAndTel" xml:space="preserve">
+    <value>助理員工和電話</value>
+  </data>
+	<data name="txtServiceStaffAndTel" xml:space="preserve">
+    <value>服務員工和電話</value>
+  </data>
+	<data name="typePROGRAMCENTRESETTLERPT_Report" xml:space="preserve">
+    <value>單場單次明細報表</value>
+      </data>
+	<data name="txtWorkingStartDate" xml:space="preserve">
+    <value>開工日期</value>
+  </data>
+	<data name="wReferrer" xml:space="preserve">
+    <value> 推薦人</value>
+  </data>
+  <data name="global_txtCardControl" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="global_txtCardNumber" xml:space="preserve">
+    <value>卡號碼</value>
+  </data>
+  <data name="global_txtCardPrint" xml:space="preserve">
+    <value>印卡</value>
+  </data>
+  <data name="global_txtCardAgentCodeIn" xml:space="preserve">
+    <value>戶口號碼</value>
+  </data>
+  <data name="global_txtCardName" xml:space="preserve">
+    <value>卡片名稱</value>
+  </data>
+  <data name="global_txtCardIdentity" xml:space="preserve">
+    <value>綁定身份</value>
+  </data>
+  <data name="msgAgentCodeEngAndNumOnly" xml:space="preserve">
+    <value>戶口號碼只能由英文和數字組成</value>
+  </data>
+  <data name="msgCardNameEnglishOnly" xml:space="preserve">
+    <value>卡片名稱只能輸入英文字</value>
+  </data>
+  <data name="msgBPlayCommStr" xml:space="preserve">
+    <value>代理佣金只能數字組成</value>
   </data>
 </root>

@@ -128,6 +128,7 @@ namespace RollsMary.SMS.SMSService {
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetDataTableRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateRp))]
@@ -246,6 +247,29 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.wDataField, value) != true)) {
                     this.wDataField = value;
                     this.RaisePropertyChanged("wData");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SendBaseSunERPSMSResultRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.SMS")]
+    [System.SerializableAttribute()]
+    public partial class SendBaseSunERPSMSResultRp : RollsMary.SMS.SMSService.BaseSMSRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wResultField, value) != true)) {
+                    this.wResultField = value;
+                    this.RaisePropertyChanged("wResult");
                 }
             }
         }
@@ -1275,6 +1299,7 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetDataTableRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult[]))]
@@ -1296,6 +1321,7 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetSMSRecoveryRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetOneTimePWRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SetProcessSMSModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten))]
@@ -1378,6 +1404,9 @@ namespace RollsMary.SMS.SMSService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool pIsPreStatusAddCapField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsSendVIPFollowField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLineGrpField;
@@ -1788,6 +1817,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((this.pIsPreStatusAddCapField.Equals(value) != true)) {
                     this.pIsPreStatusAddCapField = value;
                     this.RaisePropertyChanged("pIsPreStatusAddCap");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsSendVIPFollow {
+            get {
+                return this.pIsSendVIPFollowField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pIsSendVIPFollowField, value) != true)) {
+                    this.pIsSendVIPFollowField = value;
+                    this.RaisePropertyChanged("pIsSendVIPFollow");
                 }
             }
         }
@@ -2964,6 +3006,7 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetDataTableRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult[]))]
@@ -2985,6 +3028,7 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetSMSRecoveryRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetOneTimePWRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSListRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SetProcessSMSModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten))]
@@ -4105,6 +4149,275 @@ namespace RollsMary.SMS.SMSService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SendBaseSunERPSMSResultRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
+    [System.SerializableAttribute()]
+    public partial class SendBaseSunERPSMSResultRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> ActionDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> CrtByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> CrtDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string JsonContentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string JsonRequestField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> PriorityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> ReferRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ResponseField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SMSTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UUIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> UpdDTField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> ActionDT {
+            get {
+                return this.ActionDTField;
+            }
+            set {
+                if ((this.ActionDTField.Equals(value) != true)) {
+                    this.ActionDTField = value;
+                    this.RaisePropertyChanged("ActionDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                if ((this.CompNoField.Equals(value) != true)) {
+                    this.CompNoField = value;
+                    this.RaisePropertyChanged("CompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> CrtBy {
+            get {
+                return this.CrtByField;
+            }
+            set {
+                if ((this.CrtByField.Equals(value) != true)) {
+                    this.CrtByField = value;
+                    this.RaisePropertyChanged("CrtBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> CrtDT {
+            get {
+                return this.CrtDTField;
+            }
+            set {
+                if ((this.CrtDTField.Equals(value) != true)) {
+                    this.CrtDTField = value;
+                    this.RaisePropertyChanged("CrtDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string JsonContent {
+            get {
+                return this.JsonContentField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.JsonContentField, value) != true)) {
+                    this.JsonContentField = value;
+                    this.RaisePropertyChanged("JsonContent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string JsonRequest {
+            get {
+                return this.JsonRequestField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.JsonRequestField, value) != true)) {
+                    this.JsonRequestField = value;
+                    this.RaisePropertyChanged("JsonRequest");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> Priority {
+            get {
+                return this.PriorityField;
+            }
+            set {
+                if ((this.PriorityField.Equals(value) != true)) {
+                    this.PriorityField = value;
+                    this.RaisePropertyChanged("Priority");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecStatus {
+            get {
+                return this.RecStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecStatusField, value) != true)) {
+                    this.RecStatusField = value;
+                    this.RaisePropertyChanged("RecStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> ReferRID {
+            get {
+                return this.ReferRIDField;
+            }
+            set {
+                if ((this.ReferRIDField.Equals(value) != true)) {
+                    this.ReferRIDField = value;
+                    this.RaisePropertyChanged("ReferRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Response {
+            get {
+                return this.ResponseField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ResponseField, value) != true)) {
+                    this.ResponseField = value;
+                    this.RaisePropertyChanged("Response");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SMSType {
+            get {
+                return this.SMSTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SMSTypeField, value) != true)) {
+                    this.SMSTypeField = value;
+                    this.RaisePropertyChanged("SMSType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UUID {
+            get {
+                return this.UUIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UUIDField, value) != true)) {
+                    this.UUIDField = value;
+                    this.RaisePropertyChanged("UUID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                if ((this.UpdByField.Equals(value) != true)) {
+                    this.UpdByField = value;
+                    this.RaisePropertyChanged("UpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> UpdDT {
+            get {
+                return this.UpdDTField;
+            }
+            set {
+                if ((this.UpdDTField.Equals(value) != true)) {
+                    this.UpdDTField = value;
+                    this.RaisePropertyChanged("UpdDT");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SMSService.ISMSService")]
     public interface ISMSService {
@@ -4180,6 +4493,12 @@ namespace RollsMary.SMS.SMSService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISMSService/SetOneTimePassword", ReplyAction="http://tempuri.org/ISMSService/SetOneTimePasswordResponse")]
         System.Threading.Tasks.Task<string> SetOneTimePasswordAsync(RollsMary.SMS.SMSService.SetOneTimePWRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISMSService/SendBaseSunERPSMSResult", ReplyAction="http://tempuri.org/ISMSService/SendBaseSunERPSMSResultResponse")]
+        RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRp SendBaseSunERPSMSResult(RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISMSService/SendBaseSunERPSMSResult", ReplyAction="http://tempuri.org/ISMSService/SendBaseSunERPSMSResultResponse")]
+        System.Threading.Tasks.Task<RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRp> SendBaseSunERPSMSResultAsync(RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -4303,6 +4622,14 @@ namespace RollsMary.SMS.SMSService {
         
         public System.Threading.Tasks.Task<string> SetOneTimePasswordAsync(RollsMary.SMS.SMSService.SetOneTimePWRt pRt) {
             return base.Channel.SetOneTimePasswordAsync(pRt);
+        }
+        
+        public RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRp SendBaseSunERPSMSResult(RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRt pRt) {
+            return base.Channel.SendBaseSunERPSMSResult(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRp> SendBaseSunERPSMSResultAsync(RollsMary.SMS.SMSService.SendBaseSunERPSMSResultRt pRt) {
+            return base.Channel.SendBaseSunERPSMSResultAsync(pRt);
         }
     }
 }

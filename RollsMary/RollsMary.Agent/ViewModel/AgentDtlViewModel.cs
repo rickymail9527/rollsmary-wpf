@@ -72,6 +72,9 @@ namespace RollsMary.Agent.ViewModel {
             if (UcAgentCdVM3 != null) {
                 UcAgentCdVM3.Cleanup();
             }
+            if (UcAgentReferrerCdVM != null) {
+                UcAgentReferrerCdVM.Cleanup();
+            }
 
             if (UcTelVM != null) {
                 UcTelVM.PropertyChanged -= UcTelVM_PropertyChanged;
@@ -1060,6 +1063,18 @@ namespace RollsMary.Agent.ViewModel {
         }
 
 
+        private UcAgentReferrerViewModel __UcAgentReferrerCdVM;
+
+        public UcAgentReferrerViewModel UcAgentReferrerCdVM {
+            get {
+                //Load when using control
+                if (__UcAgentReferrerCdVM == null) {
+                    __UcAgentReferrerCdVM = new RollsMary.Base.ViewModel.UserControls.UcAgentReferrerViewModel();
+                    __UcAgentReferrerCdVM.ReferrerNoText = Lang.wReferrer;
+                }
+                return __UcAgentReferrerCdVM;
+            }
+        }
 
 
         private UcPhotoViewModel _ucPhotoVM1;
@@ -2160,6 +2175,23 @@ namespace RollsMary.Agent.ViewModel {
                 Set(() => wIntroducerCodeDisplay2_ORG, ref _wIntroducerCodeDisplay2_ORG, value);
             }
         }
+
+        private string _wReferrerNameDisplay;
+        public string wReferrerNameDisplay {
+            get { return _wReferrerNameDisplay; }
+            set {
+                Set(() => wReferrerNameDisplay, ref _wReferrerNameDisplay, value);
+            }
+        }
+
+        private string _wReferrerNameDisplay_ORG;
+        public string wReferrerNameDisplay_ORG {
+            get { return _wReferrerNameDisplay_ORG; }
+            set {
+                Set(() => wReferrerNameDisplay_ORG, ref _wReferrerNameDisplay_ORG, value);
+            }
+        }
+
 
         #region ICommand
 
@@ -3428,7 +3460,8 @@ namespace RollsMary.Agent.ViewModel {
                     wIsSunAppTransfer = "Y",
                     wAuRemark = 'N',
                     wIsSpecialCreateAcct = "N",
-                    wIsSpecialCreateQualified = "I"
+                    wIsSpecialCreateQualified = "I",
+                    wReferrerProfileRID = 0
                 };
 
 
@@ -4256,10 +4289,10 @@ namespace RollsMary.Agent.ViewModel {
                 wIntroducerCodeDisplay_ORG = UcAgentCdVM2.wAgentCode_DisPlay;
                 UcAgentCdVM2.GetAgentCommand.Execute(null);
             }
-            if (UcAgentCdVM3 != null) {
-                UcAgentCdVM3.wAgentCodeIn = AgentDtlResult.wIntroducerCodeIn2;
-                wIntroducerCodeDisplay2_ORG = UcAgentCdVM3.wAgentCode_DisPlay;
-                UcAgentCdVM3.GetAgentCommand.Execute(null);
+            if (UcAgentReferrerCdVM != null) {
+                UcAgentReferrerCdVM.wReferrerProfileRID = AgentExtResult.wReferrerProfileRID;
+                wReferrerNameDisplay_ORG = UcAgentReferrerCdVM.ReferrerName;
+                UcAgentReferrerCdVM.GetReferrerCommand.Execute(null);
             }
 
             FormNumberVisibility = (AgentDtlResult.wFormNumber == null) ? Visibility.Collapsed : Visibility.Visible;
@@ -4586,6 +4619,7 @@ namespace RollsMary.Agent.ViewModel {
                 AgentDtlResult.wRelateAgentCodeIn = UcAgentCdVM1.wAgentCodeIn;
                 AgentDtlResult.wIntroducerCodeIn = UcAgentCdVM2.wAgentCodeIn;
                 AgentDtlResult.wIntroducerCodeIn2 = UcAgentCdVM3.wAgentCodeIn;
+                AgentExtResult.wReferrerProfileRID = UcAgentReferrerCdVM.wReferrerProfileRID;
                 AgentDtlResult.wOverseasArea = _selectedAreas;
                 AgentDtlResult.wUpdBy = base.UpdateUserRid ?? 0;
                 AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
@@ -5526,50 +5560,51 @@ namespace RollsMary.Agent.ViewModel {
                             SendSMSAgentType(_oldAgent, _newAgent);
 
                             // 戶口跟進人變動
-                            if (__orgStatus != AgentDtlResult.wStatus) {
-                                string _agentFollow = "";
-                                string _type = "";
-                                Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
-                                //List<SMSAgentFollowUpdModel> _smsfollowUpdLst = new List<SMSAgentFollowUpdModel>();
+                            //if (__orgStatus != AgentDtlResult.wStatus) {
+                            //    string _agentFollow = "";
+                            //    string _type = "";
+                            //    Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+                            //    //List<SMSAgentFollowUpdModel> _smsfollowUpdLst = new List<SMSAgentFollowUpdModel>();
 
-                                GetSMSAgentFollowRp rp = await _repository.GetSMSAgentFollowAsync(new GetSMSAgentFollowRt() {
-                                    pSmsType = "SMS_AGENT_FOLLOW_UPD",
-                                    pReferRid = 0,
-                                    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                                    pDepartment = "DEVELOP",
-                                    pIsMainInCharge = "N"
-                                });
+                            //    GetSMSAgentFollowRp rp = await _repository.GetSMSAgentFollowAsync(new GetSMSAgentFollowRt() {
+                            //        pSmsType = "SMS_AGENT_FOLLOW_UPD",
+                            //        pReferRid = 0,
+                            //        pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                            //        pDepartment = "DEVELOP",
+                            //        pIsMainInCharge = "N"
+                            //    });
 
-                                if (rp.msg == "OK") {
-                                    foreach (var s in rp.wLst) {
-                                        if (!_ADAccounts.ContainsKey(s.wUsrRid)) {
-                                            _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
-                                            _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
-                                        }
+                            //    if (rp.msg == "OK") {
+                            //        foreach (var s in rp.wLst) {
+                            //            if (!_ADAccounts.ContainsKey(s.wUsrRid)) {
+                            //                _agentFollow += "<wtxtMDFollow>：" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                            //                _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
+                            //            }
 
-                                    }
+                            //        }
 
-                                    if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
-                                        _type = Lang.txtSMSAGENTFOLLOWUPD_ACT;
-                                        SendIntroduceFollowStaffSMS(AgentDtlResult.wAgentCodeIn);//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
-                                    } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
-                                        _type = Lang.txtSMSAGENTFOLLOWUPD_DEL;
-                                    }
+                            //        // 2020-11-02 OP#39785 戶口歸屬變動SMS
+                            //        if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
+                            //            _type = Lang.txtSMSAGENTFOLLOWUPD_ACT;
+                            //            SendIntroduceFollowStaffSMS(AgentDtlResult.wAgentCodeIn);//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+                            //        } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
+                            //            _type = Lang.txtSMSAGENTFOLLOWUPD_DEL;
+                            //        }
 
-                                    var _smsfollowUpd = new SMSAgentFollowUpdModel() {
-                                        wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                                        wType = _type,
-                                        wContent = string.Empty,
-                                        wAgentFollow = _agentFollow,
-                                        wADAccounts = _ADAccounts
-                                    };
+                            //        var _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                            //            wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                            //            wType = _type,
+                            //            wContent = string.Empty,
+                            //            wAgentFollow = _agentFollow,
+                            //            wADAccounts = _ADAccounts
+                            //        };
 
-                                    //_smsfollowUpdLst.Add(_smsfollowUpd);
-                                    if (_ADAccounts.Count > 0) {
-                                        SendAgentFollowUpdSMS(_smsfollowUpd);
-                                    }
-                                }
-                            }
+                            //        //_smsfollowUpdLst.Add(_smsfollowUpd);
+                            //        if (_ADAccounts.Count > 0) {
+                            //            SendAgentFollowUpdSMS(_smsfollowUpd);
+                            //        }
+                            //    }
+                            //}
 
 
                             //2018-08-30 OP#21575  SMS 3. 如(1) / (2) 儲存時經手人和二次授權人都會收到SunPeople 發出訊息 (使用audit.sunpeople發送)
@@ -5989,6 +6024,7 @@ namespace RollsMary.Agent.ViewModel {
                 AgentDtlResult.wRelateAgentCodeIn = UcAgentCdVM1.wAgentCodeIn;
                 AgentDtlResult.wIntroducerCodeIn = UcAgentCdVM2.wAgentCodeIn;
                 AgentDtlResult.wIntroducerCodeIn2 = UcAgentCdVM3.wAgentCodeIn;
+                AgentExtResult.wReferrerProfileRID = UcAgentReferrerCdVM.wReferrerProfileRID;
                 wRelateAgentCodeDisplay = UcAgentCdVM1.wAgentCode_DisPlay;
                 wIntroducerCodeDisplay = UcAgentCdVM2.wAgentCode_DisPlay;
                 wIntroducerCodeDisplay2 = UcAgentCdVM3.wAgentCode_DisPlay;

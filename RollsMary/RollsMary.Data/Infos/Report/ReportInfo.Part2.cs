@@ -1,12 +1,11 @@
-﻿using AcsFabric.Data.Helper;
-using RollsMary.Data.DataContext.Report_SUNERPDataContext;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Data.RequestModels.Report;
-using RollsMary.Share;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
+using AcsFabric.Data.Helper;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.RequestModels.Report;
+using RollsMary.Share;
 
 namespace RollsMary.Data.Infos {
 
@@ -275,10 +274,10 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRptMembershipResult 會籍部報表        
-        public List<GetRptMembershipResult> GetRptMembership(string pAgentCodeIn, string pMembershipCard, string pInlucdeAgentType_Company, string pInlucdeAgentType_Oversea, string pInlucdeAgentType_Sleep_A, string pInlucdeAgentType_Sleep_G, string pInlucdeAgentType_Notype, string pInlucdeAgentType_Expense, string pHighDeposit, DateTime? pCreateDateFm, DateTime? pCreateDateTo, string pLineGrp) {
+        public List<DataContext.SUNERP.ReportContext.GetRptMembershipResult> GetRptMembership(string pAgentCodeIn, string pMembershipCard, string pInlucdeAgentType_Company, string pInlucdeAgentType_Oversea, string pInlucdeAgentType_Sleep_A, string pInlucdeAgentType_Sleep_G, string pInlucdeAgentType_Notype, string pInlucdeAgentType_Expense, string pHighDeposit, DateTime? pCreateDateFm, DateTime? pCreateDateTo, string pLineGrp) {
             try {
-                List<GetRptMembershipResult> _return = null;
-                using (Report_SUNERPDataContext _db = new Report_SUNERPDataContext(SUNERPconnectionString_rpt)) {
+                List<DataContext.SUNERP.ReportContext.GetRptMembershipResult> _return = null;
+                using (DataContext.SUNERP.ReportContext.ReportDataContext _db = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
                     _db.CommandTimeout = 10 * 60;
                     _return = _db.GetRptMembership(pAgentCodeIn, pMembershipCard, pInlucdeAgentType_Company, pInlucdeAgentType_Oversea, pInlucdeAgentType_Sleep_A, pInlucdeAgentType_Sleep_G, pInlucdeAgentType_Notype, pInlucdeAgentType_Expense, pHighDeposit, pCreateDateFm, pCreateDateTo, pLineGrp).ToList();
                 }
@@ -422,14 +421,14 @@ namespace RollsMary.Data.Infos {
 
         //GetMarkerListResult
         public List<GetRptMarkerListResult> GetMarkerList(string pAgentCodeIn, string pCompNo, string pCageCodeIn, string pRefNo, string pShowSubLevel, string pLineGrp, string pShowOverDueOnly,
-                                                           DateTime? pCutOffDate, string pShowLineGrp, string pIncludeOthLineGrp, string pType, string pIOUSource, string pLang, string pIncludeInactiveAccount = "Y") {
+                                                           DateTime? pCutOffDate, string pShowLineGrp, string pIncludeOthLineGrp, string pType, string pIOUSource, string pLang, string pIncludeInactiveAccount = "Y", string pIncludeShareS2 = "N") {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
 
                 List<GetRptMarkerListResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptMarkerList(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pRefNo, pShowOverDueOnly, pCutOffDate, pShowLineGrp, pIncludeOthLineGrp, pLineGrp, pType, pIOUSource, pLang, pIncludeInactiveAccount).ToList();
+                    _return = _db.GetRptMarkerList(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pRefNo, pShowOverDueOnly, pCutOffDate, pShowLineGrp, pIncludeOthLineGrp, pLineGrp, pType, pIOUSource, pLang, pIncludeInactiveAccount, pIncludeShareS2).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -2729,6 +2728,30 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
+        }
+
+        public List<GetRptRollingGiftRatingByPeriodResult> GetRptRollingGiftRatingByPeriod(DateTime pDateTime) {
+            try {
+                List<GetRptRollingGiftRatingByPeriodResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptRollingGiftRatingByPeriod(pDateTime).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptRollingGiftRatingDtlByPeriodResult> GetRptRollingGiftRatingDtlByPeriod(string pAgentCodeIn, DateTime pDateTime) {
+            try {
+                List<GetRptRollingGiftRatingDtlByPeriodResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptRollingGiftRatingDtlByPeriod(pAgentCodeIn, pDateTime).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

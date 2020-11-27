@@ -1,19 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using DevExpress.Xpf.Grid;
+﻿using DevExpress.Xpf.Grid;
 using GalaSoft.MvvmLight.CommandWpf;
 using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
+using Newtonsoft.Json;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Model;
 using RollsMary.Agent.View;
@@ -30,6 +19,18 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 //using RollsMary.Base.View.Popup;
 
@@ -236,7 +237,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public Visibility IsShowSCC_Bal_after {
             get {
-                if (UcCompAllStatusVM.wLocation == "" && UcCompAllStatusVM.wCompNo == 0) {
+                if (UcCompAllStatusVM.wLocation == "" && UcCompAllStatusVM.wCompNo == 0 && LoginInfo.wDept == "IT") {
                     return Visibility.Visible;
                 } else {
                     return Visibility.Collapsed;
@@ -671,6 +672,18 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => PlayMethod, ref __PlayMethod, value); }
         }
 
+
+        private string __ProgramRolling = "Y";
+
+        public string ProgramRolling {
+            get {
+                if (__ProgramRolling == null) {
+                    __ProgramRolling = string.Empty;
+                }
+                return __ProgramRolling;
+            }
+            set { Set(() => ProgramRolling, ref __ProgramRolling, value); }
+        }
 
         //2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額 
         public string __ExpCreditTotalAmt;
@@ -2574,6 +2587,37 @@ namespace RollsMary.Agent.ViewModel {
         public async void Load_AgentSummary(long? pUpdateUserRid) {
             try {
                 this.IsBusy = true;
+
+                #region agent search SMS
+                long _updateUserRid = pUpdateUserRid ?? 0;
+                if (_updateUserRid != 0) {
+                    AgentSearchRequest _jsonRequest = new AgentSearchRequest();
+                    _jsonRequest.pSMSType = "AGENTSUMMARY_SEARCH";
+                    _jsonRequest.pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                    _jsonRequest.pUpdBy = _updateUserRid;
+                    _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
+                    //_jsonRequest.pDailyCashInAmt = __dailyCashInAmt + ((FinancialServiceType != "WITHDRAWAL")? UcAmount_DepositTypeVM.wAmountHKD_Ttl)
+                    Share.Models.SMS.SetSunERPSMSModel sunERPSMSModel = new Share.Models.SMS.SetSunERPSMSModel();
+                    sunERPSMSModel.RowID = 0;
+                    sunERPSMSModel.CompNo = LoginInfo.wCompNo;
+                    sunERPSMSModel.SMSType = "AGENTSUMMARY_SEARCH";
+                    sunERPSMSModel.ReferRID = Int64.Parse(GetAgentSummaryRt.pAgentCodeIn);
+                    sunERPSMSModel.UUID = "";
+                    sunERPSMSModel.JsonRequest = JsonConvert.SerializeObject(_jsonRequest);
+                    sunERPSMSModel.JsonContent = "";
+                    sunERPSMSModel.RecStatus = "O";
+                    sunERPSMSModel.CrtDT = DateTime.UtcNow.AddHours(8);
+                    sunERPSMSModel.CrtBy = _updateUserRid;
+                    sunERPSMSModel.UpdDT = DateTime.UtcNow.AddHours(8);
+                    sunERPSMSModel.UpdBy = _updateUserRid;
+                    sunERPSMSModel.Response = "";
+                    sunERPSMSModel.Priority = 5;
+                    sunERPSMSModel.ActionDT = DateTime.UtcNow.AddHours(8);
+
+                    //StoreRepository _repository = new StoreRepository();
+                    SendBaseSunERPSMSResultAsync(sunERPSMSModel);
+                }
+                #endregion
                 //Get agent general info
                 GetAgentSummaryRt.bUsrId = pUpdateUserRid.ToString();
                 var _Task_agentSummaryRp = __repository.GetAgentSummary(GetAgentSummaryRt);
@@ -3217,7 +3261,7 @@ namespace RollsMary.Agent.ViewModel {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _sunPosExpTranListRp.msg);
                     }
                 }
-                
+
             } finally {
                 IsSunPosExpBusy = false;
             }
@@ -3289,7 +3333,8 @@ namespace RollsMary.Agent.ViewModel {
                     pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp,
                     pYearMth = __UcDateVM.wYearMth,
                     pPlayMethod = PlayMethod,
-                    pShowSubLevel = wRbStanda ? "N" : "Y"
+                    pShowSubLevel = wRbStanda ? "N" : "Y",
+                    pIncludeProgramRolling = ProgramRolling
 
                 });
 
@@ -4887,7 +4932,6 @@ namespace RollsMary.Agent.ViewModel {
                 RelateAgent_OtherData = null;
             }
         }
-
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 case ViewModelCode.AGENTLST:
@@ -8693,7 +8737,19 @@ namespace RollsMary.Agent.ViewModel {
                 case "PopRemittance":
                     CreatePopup("RollsMary.Others.dll", "RollsMary.Others.View.RemittanceTranDtlView", ViewModelCode.REMITTANCETRANDTL, new ModelBase { bRowID = ((GetRemittanceTranListResult)_pRecord).RowID }, true, ActionType.NONE);
                     break;
-
+                case "PopPrintCard":
+                    CreatePopup(typeof(View.Popup.PopupAgentPrintCardView), "",
+                    new PopupAgentPrintCardModel() {
+                        pDataSet = new List<object>(pValue as object[]),
+                        pView = _GridView,
+                        pTitle = Lang.global_txtCardPrint,
+                        pCardNo = ((GetAgentCardInfoResult)_pRecord).wCardNo,
+                        pCardName = "",
+                        pAgentCodeIn = "",
+                        pPage = _pPage
+                    },
+                    true, ActionType.NONE);
+                    break;
             }
             #endregion Call Popup
 
@@ -9094,7 +9150,8 @@ namespace RollsMary.Agent.ViewModel {
                 case "Dev_PopCS_wRealOutstanding_Sum":
                     CreatePopup_DevTreeList(new PopupDevGridModel() {
                         pCol = _DevGridCol,
-                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
+                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V3(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() {
+                            pCurrCode = __SelectedCurrency,
                             pAgentCodeIn = _pValue,
                             pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_Sum > 0)),
@@ -9107,7 +9164,8 @@ namespace RollsMary.Agent.ViewModel {
                 case "Dev_PopCS_wRealOutstanding_OD_Sum":
                     CreatePopup_DevTreeList(new PopupDevGridModel() {
                         pCol = _DevGridCol,
-                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
+                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V3(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() {
+                            pCurrCode = __SelectedCurrency,
                             pAgentCodeIn = _pValue,
                             pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_OD_Sum > 0)),
@@ -9120,7 +9178,8 @@ namespace RollsMary.Agent.ViewModel {
                 case "Dev_PopCS_wOutstanding_NSettle":
                     CreatePopup_DevTreeList(new PopupDevGridModel() {
                         pCol = _DevGridCol,
-                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
+                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V3(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() {
+                            pCurrCode = __SelectedCurrency,
                             pAgentCodeIn = _pValue,
                             pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_NSettle > 0)),
@@ -9133,7 +9192,8 @@ namespace RollsMary.Agent.ViewModel {
                 case "Dev_PopCS_wOutstanding_Store":
                     CreatePopup_DevTreeList(new PopupDevGridModel() {
                         pCol = _DevGridCol,
-                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V2(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() {
+                        pDataSet = new List<object>(GetAgentSummaryCredit_Dtl_V3(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() {
+                            pCurrCode = __SelectedCurrency,
                             pAgentCodeIn = _pValue,
                             pCreditType = CreditStatusItemV3.First()
                         }).wLst.Where(q => q.wOutstanding_Store > 0)),
@@ -10550,4 +10610,13 @@ namespace RollsMary.Agent.ViewModel {
     public class AgentFollowListItem {
         public UcAgentFollowViewModel UcAgentFollowVM { get; set; }
     }
+
+    public class AgentSearchRequest {
+        public string pSMSType { get; set; }
+        public string pAgentCodeIn { get; set; }
+        public long? pUpdBy { get; set; }
+        public DateTime pUpdDT { get; set; }
+    }
+
+
 }

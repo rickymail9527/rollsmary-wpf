@@ -298,7 +298,10 @@ AS
 				ctePitTranSummary AS (
 					SELECT  pt.RowID, 
 							--(ISNULL(ptc.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) AS WinLoss,--2019-06-25,OP#29496,OP#30647,查數易電投數沒有內容, 上下數改為從PitTranRoll裡面拿，因為好E投沒PitTranCapital
-							ISNULL(ptwl.WinLoss,0) AS WinLoss,
+							--ISNULL(ptwl.WinLoss,0) AS WinLoss, --OP#21676 修改輸贏數的顯示
+							CASE WHEN wlhel.haveEditLog='Y' 
+								THEN (ISNULL(ptc.LeaveAmt,0)- ISNULL(ptc.CapitalAmt,0)) 
+								ELSE ISNULL(ptwl.WinLoss,0) END AS WinLoss,
 							ptr.Rolling, 
 							ptc.CapitalAmt,
 							CASE WHEN wlhel.haveEditLog='Y' THEN  'Y' ELSE   'N' END AS whaveEditLog

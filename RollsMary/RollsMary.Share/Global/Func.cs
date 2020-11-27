@@ -382,9 +382,9 @@ namespace RollsMary.Share.Global {
                 _rtn = Convert10kToMil(amt, writtenLang).ToString(numFormat) + _amtUnit;
             } else
                 if (needAmtUnit == 'Y') {
-                _rtn = "(" + "<wtxtHKD>" + " $" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + ")" + _amtUnit;
+                _rtn = "($" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + ")" + _amtUnit + " <wtxtHKD>";
             } else {
-                _rtn = "<wtxtHKD>" + " $" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + _amtUnit;
+                _rtn = "$" + Convert10kToMil(amt, writtenLang).ToString(numFormat) + _amtUnit + " <wtxtHKD>";
             }
 
             return _rtn;
@@ -471,6 +471,7 @@ namespace RollsMary.Share.Global {
             string pNumFormat = ConstantString.STR_AMT_FORMAT;
             _prevtypeName = (prevType == "1" ? "<wtxtCommon>" : prevType == "2" ? "<wtxtSettleAlone>" : FormatAmtString((prev / _base), writtenLang, pNumFormat, 'N'));
             _currtypeName = (currType == "1" ? "<wtxtCommon>" : currType == "2" ? "<wtxtSettleAlone>" : FormatAmtString((curr / _base), writtenLang, pNumFormat, 'N'));
+            string langJP = WrittenLang.JPN.ToString(), langKO = WrittenLang.KOR.ToString();
             switch (fieldName) {
                 case "wCreditAmtForeign":
                 case "wCreditAmtYellow":
@@ -480,9 +481,13 @@ namespace RollsMary.Share.Global {
                         else _rtn = "--"; // logically should not be here...
                     } else if ((prev == -1 && curr != -1) || (prev == curr && currType == "0" && prevType == "0")) {
                         _rtn = FormatAmtString((curr / _base), writtenLang, ConstantString.STR_AMT_FORMAT, 'Y');
-                    } else
+                    } else if (writtenLang.Equals(langJP) || writtenLang.Equals(langKO)) {
+                        _rtn = (prev == 0 ? _prevtypeName : FormatAmtString((prev / _base), writtenLang, pNumFormat, 'N')) + " <wtxtFr> " +
+                                 (curr == 0 ? _currtypeName : FormatAmtString((curr / _base), writtenLang, pNumFormat, 'N')) + " <wtxtChangeTo>";
+                    } else {
                         _rtn = "<wtxtFr>" + " " + (prev == 0 ? _prevtypeName : FormatAmtString((prev / _base), writtenLang, pNumFormat, 'N')) + " " +
                                "<wtxtChangeTo>" + " " + (curr == 0 ? _currtypeName : FormatAmtString((curr / _base), writtenLang, pNumFormat, 'N'));
+                    }
                     break;
 
                 default: // all other cases
@@ -490,9 +495,13 @@ namespace RollsMary.Share.Global {
                         _rtn = "0";
                     } else if ((prev == -1 && curr != -1) || (prev == curr)) {
                         _rtn = (curr / _base).ToString(pNumFormat);
-                    } else
+                    } else if (writtenLang.Equals(langJP) || writtenLang.Equals(langKO)) {
+                        _rtn = (prev == 0 ? "0" : FormatAmtString((prev / _base), writtenLang, pNumFormat, 'N')) + " <wtxtFr> " +
+                                 (curr == 0 ? "0" : FormatAmtString((curr / _base), writtenLang, pNumFormat, 'N')) + " <wtxtChangeTo>";
+                    } else {
                         _rtn = "<wtxtFr>" + " " + (prev == 0 ? "0" : FormatAmtString((prev / _base), writtenLang, pNumFormat, 'N')) + " " +
                                "<wtxtChangeTo>" + " " + (curr == 0 ? "0" : FormatAmtString((curr / _base), writtenLang, pNumFormat, 'N'));
+                    }
                     break;
             }
             return _rtn;
@@ -1195,21 +1204,21 @@ namespace RollsMary.Share.Global {
             string _pwd = _symCrpt.Aes_Decrypt(pIVR_Pwd);
             List<int> _verifyDigitsLst = new List<int>();
 
-
-            Random rnd = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);
-            while (_verifyDigitsLst.Count < pDigitCnt) {
-                int flip = rnd.Next(1, _pwd.Count() + 1);
-
-                if (_verifyDigitsLst.Contains(flip))
-                    continue;
-
-                _verifyDigitsLst.Add(flip);
-            }
-
-
-            _verifyDigitsLst.Sort();
-
+            
             if (!string.IsNullOrEmpty(_pwd) && (pIVRType == IVRType.CHECKING_PWD || pIVRType == IVRType.RESET_PWD)) {
+
+                Random rnd = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);
+                while (_verifyDigitsLst.Count < pDigitCnt) {
+                    int flip = rnd.Next(1, _pwd.Count() + 1);
+
+                    if (_verifyDigitsLst.Contains(flip))
+                        continue;
+
+                    _verifyDigitsLst.Add(flip);
+                }
+
+                _verifyDigitsLst.Sort();
+
                 for (int i = 0; i < pDigitCnt; i++) {
                     _digits = _digits + _verifyDigitsLst[i];
                     if (i + 1 != pDigitCnt) {

@@ -1,5 +1,4 @@
 ﻿namespace SMSEngine.Models {
-
     public enum LangList {
         /// <summary>
         /// 簡體中文
@@ -412,5 +411,16 @@
         SMS_AGENTACCOUNTTYPE_G,
 
         SMS_AGENTUPD_MANAGE
+    }
+
+    public enum Currency {
+        HKD = 1,
+        CNY = 2,
+        PHP = 3,
+        USD = 4,
+        KRW = 5,
+        AUD = 6,
+        DONG = 7,
+        TWD = 99
     }
 }

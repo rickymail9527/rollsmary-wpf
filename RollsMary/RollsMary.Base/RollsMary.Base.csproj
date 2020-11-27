@@ -218,6 +218,11 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Model\SettleItemSetFilterModel.cs" />
+    <Compile Include="Service References\IVRService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="SystemClass\WindowsFormsHostEx.cs" />
     <Compile Include="Helpers\BindingEvaluator.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
@@ -365,11 +370,6 @@
     <Compile Include="Model\TelebetRollingRequestModel.cs" />
     <Compile Include="Model\UploadFileModel.cs" />
     <Compile Include="Provider\AutoCompleteProvider.cs" />
-    <Compile Include="Service References\IVRService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Service\CustomHttpBinding.cs" />
     <Compile Include="Service\IIVRRepository.cs" />
     <Compile Include="Service\IVRRepository.cs" />
@@ -519,6 +519,7 @@
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDNewAssignListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDTransferListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRM\UcDateRangeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentReferrerViewModel.cs" />
     <Compile Include="View\Popup\PopupCRMPreferenceProfileNewSettingView.xaml.cs">
       <DependentUpon>PopupCRMPreferenceProfileNewSettingView.xaml</DependentUpon>
     </Compile>
@@ -977,6 +978,9 @@
     <Compile Include="View\UserControls\CRM\UcDateRangeView.xaml.cs">
       <DependentUpon>UcDateRangeView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\UcAgentReferrerView.xaml.cs">
+      <DependentUpon>UcAgentReferrerView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\UcPhotoSUNERPView.xaml.cs">
       <DependentUpon>UcPhotoSUNERPView.xaml</DependentUpon>
     </Compile>
@@ -1232,6 +1236,10 @@
     <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
       <Project>{fe2515e9-941f-4a96-a592-b0d96a7a0dbe}</Project>
       <Name>RollsMary.SMS</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.WebAPI.Finance\RollsMary.WebAPI.Finance.csproj">
+      <Project>{c62f8bba-f97a-4aaa-9975-19b823b8b029}</Project>
+      <Name>RollsMary.WebAPI.Finance</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
@@ -1500,6 +1508,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\CRMDashboard\UCMDAgentTripListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcAgentReferrerView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -2040,12 +2052,6 @@
     <None Include="Service References\BaseService\BaseService23.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService234.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService235.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BaseService\BaseService24.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -2209,6 +2215,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRelationRp.datasource">
@@ -2668,21 +2677,6 @@
     <WCFMetadataStorage Include="Service References\IVRService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\IVRService\IVRService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Resources\group-10.png" />
   </ItemGroup>
   <ItemGroup>
@@ -2696,6 +2690,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\BaseService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\IVRService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

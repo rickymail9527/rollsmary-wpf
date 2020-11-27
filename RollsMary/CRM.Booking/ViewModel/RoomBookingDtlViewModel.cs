@@ -2894,7 +2894,7 @@ namespace CRM.Booking.ViewModel {
 
         private void UpdateAdditionalFee() {
             if (UcAdditionalExpensesLstVM.AdditionalExpensesList?.Count > 0) {
-                var _lst = UcAdditionalExpensesLstVM.AdditionalExpensesList.Where(x => x.wBookingStatus.ToUpper().Equals("C") || x.wBookingStatus.ToUpper().Equals("P"));
+                var _lst = UcAdditionalExpensesLstVM.AdditionalExpensesList.Where(x => x.wExpenseSubtype != 10000000010027 && (x.wBookingStatus.ToUpper().Equals("C")));
                 BookingRoomResult.wAdditionalFee = _lst.Sum(x => x.wTotalAmt);
             } else {
                 BookingRoomResult.wAdditionalFee = 0;

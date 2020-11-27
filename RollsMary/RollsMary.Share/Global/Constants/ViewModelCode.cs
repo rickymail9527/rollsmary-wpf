@@ -60,6 +60,7 @@
         public const string POPUPMODIFYBENEFITS = "POPUPMODIFYBENEFITS";
         public const string AGENTLOGCHANGEDTL = "AGENTLOGCHANGEDTL";
         public const string POPUPAGENTACCTYPEIMPORTPREVIEW = "POPUPAGENTACCTYPEIMPORTPREVIEW";
+        public const string POPUPAGENTPRINTCARD = "POPUPMEMBERCARD_PRINT";
 
         //Place
         public const string PLACE = "PLACE";
@@ -82,7 +83,7 @@
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
         public const string SUNERP_PIT = "SUNERP_PIT";
         public const string SUNERP_PITINFOMANAGEMENT = "SUNERP_PITINFOMANAGEMENT";
-        
+
         public const string CEFPITREGISTER = "CefPitRegister";
         public const string CEFTABLEFOLLOWMANAGEMENT = "CefTableFollowManagement";
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";
@@ -575,7 +576,7 @@
         public const string LIMOBOOKING = "LIMOBOOKING";
         public const string MDDASHBOARD = "MDDASHBOARD";
         public const string COMPLAINTREQUESTSUMMARY = "COMPLAINTREQUESTSUMMARY";
-        public const string SUNERP_CUSTOMERMANAGEMENT = "SUNERP_CUSTOMERMANAGEMENT"; 
+        public const string SUNERP_CUSTOMERMANAGEMENT = "SUNERP_CUSTOMERMANAGEMENT";
 
         //Enquiry
         public const string TRANLOGENQUIRY = "TRANLOGENQUIRY";
@@ -1159,6 +1160,12 @@
         public const string POPUPMDAGENTCOMPINFO = "POPUPMDAGENTCOMPINFO";
         public const string POPUPMDAGENTOTHERINFO = "POPUPMDAGENTOTHERINFO";
         public const string SUNERP_PREFERENCEPROFILE = "SUNERP_PREFERENCEPROFILE";
+        public const string MEMGIFTTRANLST = "MEMGIFTTRANLST";
+        public const string MEMGIFTTICKETLST = "MEMGIFTTICKETLST";
+        public const string MEMGIFTTICKETSET = "MEMGIFTTICKETSET";
+        public const string MEMGIFTTICKETUSERROLELST = "MEMGIFTTICKETUSERROLELST";
+        public const string MEMGIFTDEPTRANLST = "MEMGIFTDEPTRANLST";
+        public const string MEMGIFTFREEZETRANLST = "MEMGIFTFREEZETRANLST";
 
 
         //VIP
@@ -1376,6 +1383,8 @@
         //SUNERP Program
         public const string SUNERP_PROGRAMMANAGEMENT = "SUNERP_PROGRAMMANAGEMENT";
         public const string SUNERP_PROGRAMSETTING = "SUNERP_PROGRAMSETTING";
+        public const string SUNERP_REFERRER = "SUNERP_REFERRER";
+        public const string SUNERP_REFERREREXCHANGE = "SUNERP_REFERREREXCHANGE";
 
         public const string SUNERP_FOODCATEGORYSETTING = "SUNERP_FOODCATEGORYSETTING";
 
@@ -1384,5 +1393,8 @@
         public const string SUNERP_CEFCREDITTEAM = "SUNERP_CEFCREDITTEAM";
         public const string SUNERP_CREDITASSETSMANAGEMENT = "SUNERP_CREDITASSETSMANAGEMENT";
         public const string SUNERP_CASHLOANCONTROL = "SUNERP_CASHLOANCONTROL";
+
+        // ReferrerProfile
+        public const string SUNERP_REFERRERPROFILE = "SUNERP_REFERRERPROFILE";
     }
 }

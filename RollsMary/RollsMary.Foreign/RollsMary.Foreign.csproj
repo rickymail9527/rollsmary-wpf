@@ -103,6 +103,7 @@
     <Compile Include="ViewModel\ForeignTourLstViewModel.cs" />
     <Compile Include="ViewModel\ForeignTourViewModel.cs" />
     <Compile Include="ViewModel\MainViewModel.cs" />
+    <Compile Include="ViewModel\ForeignIOUViewModel.cs" />
     <Compile Include="ViewModel\Popup\ForeignRatioViewModel.cs" />
     <Compile Include="ViewModel\Popup\ForeignSettleV2ViewModel.cs" />
     <Compile Include="ViewModel\Popup\ForeignSettleViewModel.cs" />
@@ -134,6 +135,9 @@
     </Compile>
     <Compile Include="View\ForeignTourLstView.xaml.cs">
       <DependentUpon>ForeignTourLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ForeignIOUView.xaml.cs">
+      <DependentUpon>ForeignIOUView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\ForeignRatioView.xaml.cs">
       <DependentUpon>ForeignRatioView.xaml</DependentUpon>
@@ -186,6 +190,10 @@
     <Page Include="View\ForeignTourLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ForeignIOUView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\ForeignRatioView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -317,9 +325,6 @@
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranSettleV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetBaseRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -341,6 +346,10 @@
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Place\RollsMary.Place.csproj">
+      <Project>{DFFECDE0-5127-469B-8B58-F52A2E3C9021}</Project>
+      <Name>RollsMary.Place</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>

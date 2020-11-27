@@ -1743,5 +1743,25 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
         #endregion
+
+
+        #region financeapps
+        public GetFinanceAppsLivePitRequestContentRp GetFinanceAppsLivePitRequestContent(GetFinanceAppsLivePitRequestContentRt pRt) {
+            GetFinanceAppsLivePitRequestContentRp _rp = new GetFinanceAppsLivePitRequestContentRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetFinanceAppsLivePitRequestContent(pRt,  ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+        #endregion
+
     }
 }

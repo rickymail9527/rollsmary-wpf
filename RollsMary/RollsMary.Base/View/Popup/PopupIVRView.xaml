@@ -281,6 +281,12 @@
                             Content="{x:Static lang:Lang.txtStartIVRPINResetProcess}"
                             IsEnabled="{Binding AllowIVRAction}"
                             Visibility="{Binding AllowCiscoIVRPINReset, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                        <Button
+                            Margin="5,0,0,0"
+                            Command="{Binding SFPwdResetCommand}"
+                            Content="{x:Static lang:Lang.txtStartSFPwdResetProcess}"
+                            IsEnabled="{Binding AllowIVRAction}"
+                            Visibility="{Binding AllowCiscoIVRVerify, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
                         <!--<Button Content="{x:Static lang:Lang.global_btnChangeIVRPwd}" IsEnabled="{Binding AllowIVRAction}" Command="{Binding PinResetCommand}" Margin="5,0,0,0"
                         Visibility="{Binding AllowCiscoIVR, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />-->
                         <Button

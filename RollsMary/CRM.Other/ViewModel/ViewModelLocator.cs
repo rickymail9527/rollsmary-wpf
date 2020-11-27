@@ -1,5 +1,4 @@
 ﻿using CRM.Other.Service;
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
@@ -16,32 +15,17 @@ namespace CRM.Other.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<IOtherRepository, OtherRepository>();
-                SimpleIoc.Default.Register<ComplaintLstViewModel>();
-                SimpleIoc.Default.Register<ComplaintDtlViewModel>();
-                SimpleIoc.Default.Register<ComplaintFollowDtlViewModel>();
-                SimpleIoc.Default.Register<AdviceLstViewModel>();
-                SimpleIoc.Default.Register<AdviceDtlViewModel>();
-                SimpleIoc.Default.Register<PointsTradingLstViewModel>();
-                SimpleIoc.Default.Register<PointsTradingDtlViewModel>();
-                SimpleIoc.Default.Register<PointsTradingRemarksDtlViewModel>();
-                SimpleIoc.Default.Register<PointsTradingHistoryDtlViewModel>();
-                SimpleIoc.Default.Register<ComplaintDtlViewModel>();
-            } else {
-                SimpleIoc.Default.Register<IOtherRepository, OtherRepository>();
-                SimpleIoc.Default.Register<ComplaintLstViewModel>();
-                SimpleIoc.Default.Register<ComplaintDtlViewModel>();
-                SimpleIoc.Default.Register<ComplaintFollowDtlViewModel>();
-                SimpleIoc.Default.Register<AdviceLstViewModel>();
-                SimpleIoc.Default.Register<AdviceDtlViewModel>();
-                SimpleIoc.Default.Register<PointsTradingLstViewModel>();
-                SimpleIoc.Default.Register<PointsTradingDtlViewModel>();
-                SimpleIoc.Default.Register<PointsTradingRemarksDtlViewModel>();
-                SimpleIoc.Default.Register<PointsTradingHistoryDtlViewModel>();
-                SimpleIoc.Default.Register<ComplaintRequestSummaryViewModel>();
-            }
-
+            SimpleIoc.Default.Register<IOtherRepository, OtherRepository>();
+            SimpleIoc.Default.Register<ComplaintLstViewModel>();
+            SimpleIoc.Default.Register<ComplaintDtlViewModel>();
+            SimpleIoc.Default.Register<ComplaintFollowDtlViewModel>();
+            SimpleIoc.Default.Register<AdviceLstViewModel>();
+            SimpleIoc.Default.Register<AdviceDtlViewModel>();
+            SimpleIoc.Default.Register<PointsTradingLstViewModel>();
+            SimpleIoc.Default.Register<PointsTradingDtlViewModel>();
+            SimpleIoc.Default.Register<PointsTradingRemarksDtlViewModel>();
+            SimpleIoc.Default.Register<PointsTradingHistoryDtlViewModel>();
+            SimpleIoc.Default.Register<ComplaintRequestSummaryViewModel>();
         }
         #region 投訴管理
         internal static ComplaintLstViewModel ComplaintLstViewMain(string pKey) {

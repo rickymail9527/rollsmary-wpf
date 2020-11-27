@@ -9,7 +9,6 @@
   DataContext="{Binding Source={StaticResource Locator}, Path=ViewModelName}"
 */
 
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Place.ViewModel.PopUp;
@@ -30,84 +29,44 @@ namespace RollsMary.Place.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //Add design data later
-                SimpleIoc.Default.Register<Service.IPlaceRepository, Service.PlaceRepository>();
-                SimpleIoc.Default.Register<LookupCustomerViewModel>();
-                SimpleIoc.Default.Register<PlaceCheckoutViewModel>();
-                SimpleIoc.Default.Register<PlaceCustDtlViewModel>();
-                SimpleIoc.Default.Register<PlaceIOUViewModel>();
-                SimpleIoc.Default.Register<PlaceRemarkViewModel>();
-                SimpleIoc.Default.Register<PlaceShiftCutViewModel>();
-                SimpleIoc.Default.Register<PlaceViewModel>();
-                SimpleIoc.Default.Register<TableTranDtlViewModel>();
-                SimpleIoc.Default.Register<TableTranLstViewModel>();
-                SimpleIoc.Default.Register<PlaceFloorPlanViewModel>();
-                SimpleIoc.Default.Register<TableTranViewModel>();
-                SimpleIoc.Default.Register<OperatingApprovalViewModel>();
-                SimpleIoc.Default.Register<PlaceNotifyApprovalViewModel>();
-                SimpleIoc.Default.Register<FollowStaffViewModel>();
-                SimpleIoc.Default.Register<CompWinLossTranLstViewModel>();
-                SimpleIoc.Default.Register<CompWinLossTranDtlViewModel>();
-                SimpleIoc.Default.Register<ShiftUserLstViewModel>();
-                SimpleIoc.Default.Register<CompWinLossTranRatioLstViewModel>();
-                SimpleIoc.Default.Register<CompWinLossTranRatioDtlViewModel>();
-                SimpleIoc.Default.Register<MDContactNotesViewModel>();
-                SimpleIoc.Default.Register<CustWinLossTableStaffLstViewModel>();
-                SimpleIoc.Default.Register<PopUpCustomerTravelMeetUpViewModel>();
-                SimpleIoc.Default.Register<PlaceCustDtlViewModelV2>();
-                SimpleIoc.Default.Register<PopUpCustomerAddTravelModel>();
-                SimpleIoc.Default.Register<PlaceManagementViewModel>();
-                SimpleIoc.Default.Register<PlaceV2ViewModel>();
-                SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
-                SimpleIoc.Default.Register<PitCefViewModel>();
-                SimpleIoc.Default.Register<CefPitRegisterViewModel>();
-                SimpleIoc.Default.Register<PitSupportCefViewModel>();
-                SimpleIoc.Default.Register<EditRouteMachineBettingViewModel>();
-                SimpleIoc.Default.Register<EditRouteMachineBettingDtlViewModel>();
-                SimpleIoc.Default.Register<CefTableFollowManagementViewModel>();
-                SimpleIoc.Default.Register<PopUpGroupContactCefViewModel>();
-                SimpleIoc.Default.Register<FoodCategorySettingCefViewModel>();
-                SimpleIoc.Default.Register<PitInfoManagementCefViewModel>();
-            } else {
-                SimpleIoc.Default.Register<Service.IPlaceRepository, Service.PlaceRepository>();
-                SimpleIoc.Default.Register<LookupCustomerViewModel>();
-                SimpleIoc.Default.Register<PlaceCheckoutViewModel>();
-                SimpleIoc.Default.Register<PlaceCustDtlViewModel>();
-                SimpleIoc.Default.Register<PlaceIOUViewModel>();
-                SimpleIoc.Default.Register<PlaceRemarkViewModel>();
-                SimpleIoc.Default.Register<PlaceShiftCutViewModel>();
-                SimpleIoc.Default.Register<PlaceViewModel>();
-                SimpleIoc.Default.Register<TableTranDtlViewModel>();
-                SimpleIoc.Default.Register<TableTranLstViewModel>();
-                SimpleIoc.Default.Register<PlaceFloorPlanViewModel>();
-                SimpleIoc.Default.Register<TableTranViewModel>();
-                SimpleIoc.Default.Register<OperatingApprovalViewModel>();
-                SimpleIoc.Default.Register<PlaceNotifyApprovalViewModel>();
-                SimpleIoc.Default.Register<FollowStaffViewModel>();
-                SimpleIoc.Default.Register<CompWinLossTranLstViewModel>();
-                SimpleIoc.Default.Register<CompWinLossTranDtlViewModel>();
-                SimpleIoc.Default.Register<ShiftUserLstViewModel>();
-                SimpleIoc.Default.Register<CompWinLossTranRatioLstViewModel>();
-                SimpleIoc.Default.Register<CompWinLossTranRatioDtlViewModel>();
-                SimpleIoc.Default.Register<MDContactNotesViewModel>();
-                SimpleIoc.Default.Register<CustWinLossTableStaffLstViewModel>();
-                SimpleIoc.Default.Register<PopUpCustomerTravelMeetUpViewModel>();
-                SimpleIoc.Default.Register<PlaceCustDtlViewModelV2>();
-                SimpleIoc.Default.Register<PopUpCustomerAddTravelModel>();
-                SimpleIoc.Default.Register<PlaceManagementViewModel>();
-                SimpleIoc.Default.Register<PlaceV2ViewModel>();
-                SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
-                SimpleIoc.Default.Register<PitCefViewModel>();
-                SimpleIoc.Default.Register<CefPitRegisterViewModel>();
-                SimpleIoc.Default.Register<PitSupportCefViewModel>();
-                SimpleIoc.Default.Register<EditRouteMachineBettingViewModel>();
-                SimpleIoc.Default.Register<EditRouteMachineBettingDtlViewModel>();
-                SimpleIoc.Default.Register<CefTableFollowManagementViewModel>();
-                SimpleIoc.Default.Register<PopUpGroupContactCefViewModel>();
-                SimpleIoc.Default.Register<FoodCategorySettingCefViewModel>();
-                SimpleIoc.Default.Register<PitInfoManagementCefViewModel>();
-            }
+            SimpleIoc.Default.Register<Service.IPlaceRepository, Service.PlaceRepository>();
+            SimpleIoc.Default.Register<LookupCustomerViewModel>();
+            SimpleIoc.Default.Register<PlaceCheckoutViewModel>();
+            SimpleIoc.Default.Register<PlaceCustDtlViewModel>();
+            SimpleIoc.Default.Register<PlaceIOUViewModel>();
+            SimpleIoc.Default.Register<PlaceRemarkViewModel>();
+            SimpleIoc.Default.Register<PlaceShiftCutViewModel>();
+            SimpleIoc.Default.Register<PlaceViewModel>();
+            SimpleIoc.Default.Register<TableTranDtlViewModel>();
+            SimpleIoc.Default.Register<TableTranLstViewModel>();
+            SimpleIoc.Default.Register<PlaceFloorPlanViewModel>();
+            SimpleIoc.Default.Register<TableTranViewModel>();
+            SimpleIoc.Default.Register<FinanceAppsCageViewModel>();
+            SimpleIoc.Default.Register<OperatingApprovalViewModel>();
+            SimpleIoc.Default.Register<PlaceNotifyApprovalViewModel>();
+            SimpleIoc.Default.Register<FollowStaffViewModel>();
+            SimpleIoc.Default.Register<CompWinLossTranLstViewModel>();
+            SimpleIoc.Default.Register<CompWinLossTranDtlViewModel>();
+            SimpleIoc.Default.Register<ShiftUserLstViewModel>();
+            SimpleIoc.Default.Register<CompWinLossTranRatioLstViewModel>();
+            SimpleIoc.Default.Register<CompWinLossTranRatioDtlViewModel>();
+            SimpleIoc.Default.Register<MDContactNotesViewModel>();
+            SimpleIoc.Default.Register<CustWinLossTableStaffLstViewModel>();
+            SimpleIoc.Default.Register<PopUpCustomerTravelMeetUpViewModel>();
+            SimpleIoc.Default.Register<PlaceCustDtlViewModelV2>();
+            SimpleIoc.Default.Register<PopUpCustomerAddTravelModel>();
+            SimpleIoc.Default.Register<PlaceManagementViewModel>();
+            SimpleIoc.Default.Register<PlaceV2ViewModel>();
+            SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
+            SimpleIoc.Default.Register<PitCefViewModel>();
+            SimpleIoc.Default.Register<CefPitRegisterViewModel>();
+            SimpleIoc.Default.Register<PitSupportCefViewModel>();
+            SimpleIoc.Default.Register<EditRouteMachineBettingViewModel>();
+            SimpleIoc.Default.Register<EditRouteMachineBettingDtlViewModel>();
+            SimpleIoc.Default.Register<CefTableFollowManagementViewModel>();
+            SimpleIoc.Default.Register<PopUpGroupContactCefViewModel>();
+            SimpleIoc.Default.Register<FoodCategorySettingCefViewModel>();
+            SimpleIoc.Default.Register<PitInfoManagementCefViewModel>();
         }
 
         public static LookupCustomerViewModel LookupCustomer(string pKey) {
@@ -180,6 +139,13 @@ namespace RollsMary.Place.ViewModel {
         public static TableTranViewModel TableTran(string pKey) {
             string _key = Func.Get_RealKey<TableTranViewModel>(pKey);
             TableTranViewModel _vm = ServiceLocator.Current.GetInstance<TableTranViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static FinanceAppsCageViewModel FinanceAppsCage(string pKey) {
+            string _key = Func.Get_RealKey<FinanceAppsCageViewModel>(pKey);
+            FinanceAppsCageViewModel _vm = ServiceLocator.Current.GetInstance<FinanceAppsCageViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -350,7 +316,7 @@ namespace RollsMary.Place.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-        
+
         public static PitInfoManagementCefViewModel PitInfoManagementCef(string pKey) {
             string _key = Func.Get_OrgTypeKey(typeof(PitInfoManagementCefViewModel));
             PitInfoManagementCefViewModel _vm = ServiceLocator.Current.GetInstance<PitInfoManagementCefViewModel>(_key);
@@ -370,6 +336,7 @@ namespace RollsMary.Place.ViewModel {
             SimpleIoc.Default.Unregister<TableTranDtlViewModel>();
             SimpleIoc.Default.Unregister<TableTranLstViewModel>();
             SimpleIoc.Default.Unregister<TableTranViewModel>();
+            SimpleIoc.Default.Unregister<FinanceAppsCageViewModel>();
             SimpleIoc.Default.Unregister<OperatingApprovalViewModel>();
             SimpleIoc.Default.Unregister<PlaceNotifyApprovalViewModel>();
             SimpleIoc.Default.Unregister<FollowStaffViewModel>();
