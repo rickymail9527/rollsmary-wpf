@@ -177,7 +177,7 @@ AS
                                 ISNULL(ce.wCardExpAmt_Ext, 0) AS wCardExpAmt_Ext ,
                                 acct.wCreditAmt AS wTempCreditAmt,
 								cd.wCardGroup,
-								mlu.wTitle AS wCardIdentity
+								cd.wCardIdentity AS wCardIdentity
                        FROM     mAgentCard cd
                                 LEFT JOIN mAgent m ON m.wAgentCodeIn = cd.wAgentCodeIn
                                 LEFT JOIN mUsr p ON p.RowID = cd.wUpdBy
@@ -185,7 +185,6 @@ AS
                                                               AND acct.wYear = @pYear
                                                               AND acct.wMonth = @pMonth
                                 LEFT JOIN cteThisMonthExp ce ON ce.wCardCodeIn = cd.wCardCodeIn
-								LEFT JOIN mLookUp mlu ON mlu.wType = 'AUTH_CARDIDENT' AND (CASE WHEN cd.wCardIdentity = '' THEN 'NONAUTH' ELSE cd.wCardIdentity END) = mlu.wCode
                        WHERE    cd.wAgentCodeIn = @pAgentCodeIn
                                 AND ( @pCardCodeIn = ''
                                       OR cd.wCardCodeIn = @pCardCodeIn

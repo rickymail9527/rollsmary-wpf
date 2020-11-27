@@ -57,7 +57,7 @@ BEGIN
 			ac.wUpdBy,
 			u.wCName AS wUpdCName,
 			ac.wUpdDt,
-			mlu.wTitle AS wCardIdentity
+			ac.wCardIdentity AS wCardIdentity
 		FROM
 			mAgentCard ac
 		LEFT JOIN
@@ -66,8 +66,6 @@ BEGIN
 			mLookup lu WITH (NOLOCK) ON lu.wType = 'CardType' AND lu.wCode = ac.wType
 		LEFT JOIN
 			mUsr u WITH (NOLOCK) ON ac.wUpdBy = u.RowID
-		LEFT JOIN 
-			mLookup mlu ON mlu.wType = 'AUTH_CARDIDENT' AND ac.wCardIdentity = mlu.wCode
 		WHERE 
 			(ac.wAgentCodeIn = @pAgentCodeIn or @pAgentCodeIn = '')
 			AND ac.wStatus = @pStatus

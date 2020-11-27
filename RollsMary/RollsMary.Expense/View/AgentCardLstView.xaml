@@ -192,8 +192,8 @@
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" 
                                                     Header="{x:Static lang:Lang.global_txtTypeCode}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCardIdentity}" 
-                                                    Header="{x:Static lang:Lang.global_txtCardIdentity}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCardIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardCreditIdentLst.Options}}" 
+                            Header="{x:Static lang:Lang.global_txtCardIdentity}" />
                         <!-- OP#35914 [Mary] 介面欄位調整 -->
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wIdNo}" 
                                                     Header="{x:Static lang:Lang.wIDNo}" />-->
