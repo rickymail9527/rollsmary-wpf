@@ -114,6 +114,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class\CustomHttpBinding.cs" />
+    <Compile Include="Global\Constants\WrittenLang.cs" />
     <Compile Include="Global\Constants\AgentAchievement.cs" />
     <Compile Include="Global\Constants\CreditApplication.cs" />
     <Compile Include="Global\Constants\CreditApplicationCreditType.cs" />

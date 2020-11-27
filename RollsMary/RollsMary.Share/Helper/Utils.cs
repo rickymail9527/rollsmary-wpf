@@ -1879,5 +1879,81 @@ namespace RollsMary.Share {
             //}
         }
 
+        public static string ToSMSLvl3Tag(this string str, string format = "<wtxt{0}>") {
+            return string.Format(format, str);
+        }
+
+        public static string GetSMSMaskClientName(string pName, bool pIsCust = false) {
+            string rtn = "";
+            string replaceStr = "";
+            int _SpaceInt = 0;
+            if (string.IsNullOrEmpty(pName)) {
+                pName = "";
+                return pName;
+            }
+            if (pName.Contains("&#&")) {
+                return pName;
+            } else {
+                //if (Regex.IsMatch(pName, "^[a-zA-Z0-9]*$")) {
+                if (pName.Contains(" ")) {
+                    _SpaceInt = pName.IndexOf(" ");
+                } else if (pIsCust) {
+                    _SpaceInt = pName.Length - 1;
+                } else {
+                    _SpaceInt = 1;
+                }
+                if (_SpaceInt > 0) {
+                    rtn = pName.Substring(0, _SpaceInt);
+
+                    char[] replaceStrAr = pName.Substring(_SpaceInt).ToArray();
+                    foreach (char str in replaceStrAr) {
+                        replaceStr += str != ' ' ? "*" : " ";
+                    }
+                } else {
+                    rtn = pName;
+                }
+
+                rtn += replaceStr;
+                return "&#&" + pName + "&#&&*&" + rtn + "&*&";
+            }
+        }
+
+        public static string GetSMSMaskTransferRemark(string pRemark) {
+            string rtn = "";
+            int indexOfGroup = 0;
+            int indexOfNameStart = 0;
+            int NameLength = 0;
+            int startSearchIndex = 0;
+            int lastSearchIndex = 0;
+            string OrgName = "";
+            string maskName = "";
+
+            if (!string.IsNullOrEmpty(pRemark)) {
+                if (pRemark.Contains("轉帳至")) {
+                    pRemark = pRemark.Replace("]", "$]");
+                    pRemark = pRemark.Replace("[", "[$");
+                    while (pRemark.Contains("[$")) {
+                        startSearchIndex = pRemark.LastIndexOf("[$");
+                        lastSearchIndex = pRemark.LastIndexOf("$]");
+                        indexOfNameStart = pRemark.LastIndexOfAny("0123456789".ToCharArray(), lastSearchIndex) + 1;
+                        NameLength = lastSearchIndex - indexOfNameStart;
+                        OrgName = pRemark.Substring(indexOfNameStart, NameLength);
+                        maskName = GetSMSMaskClientName(OrgName);
+                        pRemark = pRemark.Remove(lastSearchIndex, 1);
+                        pRemark = pRemark.Remove(startSearchIndex + 1, 1);
+                        pRemark = pRemark.Replace(OrgName, maskName);
+                    }
+                    rtn = pRemark;
+                } else if (pRemark.Contains("轉入")) {
+                    indexOfNameStart = pRemark.LastIndexOfAny("0123456789".ToCharArray()) + 2;
+                    NameLength = pRemark.LastIndexOf("]") - indexOfNameStart;
+                    OrgName = pRemark.Substring(indexOfNameStart, NameLength);
+                    maskName = GetSMSMaskClientName(OrgName);
+                    rtn = pRemark.Replace(OrgName, maskName);
+                }
+            }
+            return rtn;
+        }
+
     }
 }

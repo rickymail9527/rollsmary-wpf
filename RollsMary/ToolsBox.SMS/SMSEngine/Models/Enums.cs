@@ -1,5 +1,4 @@
 ﻿namespace SMSEngine.Models {
-
     public enum LangList {
         /// <summary>
         /// 簡體中文
@@ -409,6 +408,19 @@
         SMS_AGENTPROFILECONDITIONSET_MARKERRETURNDAY,
 
         //R#63450,OP#31167,[新會籍] 尊悅客戶升級/降級時需發SMS
-        SMS_AGENTACCOUNTTYPE_G
+        SMS_AGENTACCOUNTTYPE_G,
+
+        SMS_AGENTUPD_MANAGE
+    }
+
+    public enum Currency {
+        HKD = 1,
+        CNY = 2,
+        PHP = 3,
+        USD = 4,
+        KRW = 5,
+        AUD = 6,
+        DONG = 7,
+        TWD = 99
     }
 }
