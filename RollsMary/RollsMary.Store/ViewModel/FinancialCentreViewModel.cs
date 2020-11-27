@@ -5288,9 +5288,10 @@ namespace RollsMary.Store.ViewModel {
                             foreach (GetUsrSMSTel_CountTelResult item in _rtn.wLst.Where(q => q.wTelCount == 0 && q.wExcludeSMSNotice == 'N')) {
                                 SMSNoticeMsg += string.Format(Lang.global_msgSMSNotice, item.wAgentCode_Old) + "\r\n";
                             }
+                            if (SMSNoticeMsg != "")
+                                ShowMessage(DialogType.PopupInfo, SMSNoticeMsg, 6, false, Lang.global_msgInformationHeader);
                         }
-
-                        ShowMessage(DialogType.Warning, SMSNoticeMsg);
+                        //ShowMessage(DialogType.Warning, SMSNoticeMsg);
                     }
 
                     //OP#38645 超出上限SMS
