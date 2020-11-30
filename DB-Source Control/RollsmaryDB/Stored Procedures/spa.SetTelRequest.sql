@@ -40,6 +40,7 @@ AS
 			RowID	BIGINT,
 			wKey	VARCHAR(200),
 			wAgentCodeIn VARCHAR(14),
+			wReferrerProfileRid BIGINT,
 			wType	VARCHAR(50),
 			wTelExt_In	VARCHAR(10),
 			wTelExt_Out	VARCHAR(10),
@@ -80,6 +81,7 @@ AS
                     INSERT  INTO dbo.eTelRequest
                             ( wKey,
 							  wAgentCodeIn,
+							  wReferrerProfileRid,
                               wType,
                               wTelExt_In,
 							  wTelExt_Out,
@@ -91,7 +93,8 @@ AS
 							  wUpdBy,
                               wUpdDt )
                     SELECT  ISNULL(wKey, ''),
-							wAgentCodeIn,
+							ISNULL(wAgentCodeIn, ''),
+							ISNULL(wReferrerProfileRid, 0),
                             wType,
                             wTelExt_In,
 							wTelExt_Out,
@@ -110,6 +113,7 @@ AS
                         UPDATE  tr
                         SET     wKey = ISNULL(tmp.wKey, tr.wKey),
 								wAgentCodeIn = ISNULL(tmp.wAgentCodeIn, tr.wAgentCodeIn),
+								wReferrerProfileRid = ISNULL(tmp.wReferrerProfileRid, tr.wReferrerProfileRid),
                                 wType = ISNULL(tmp.wType, tr.wType),
                                 wTelExt_In = ISNULL(tmp.wTelExt_In, tr.wTelExt_In),
 								wTelExt_Out = ISNULL(tmp.wTelExt_Out, tr.wTelExt_Out),

@@ -17,6 +17,9 @@ namespace RollsMary.Data.RequestModels.IVR {
         public string pAgentCodeIn { get; set; }
 
         [DataMember]
+        public long pReferrerProfileRid { get; set; }
+
+        [DataMember]
         public string pLang { get; set; }
 
         [DataMember]
