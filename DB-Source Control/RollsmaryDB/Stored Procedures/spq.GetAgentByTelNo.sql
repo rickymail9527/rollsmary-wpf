@@ -70,7 +70,7 @@ BEGIN
     -- Find All Agent & Auth which tel no is same as parameter
     ;
     WITH cteAllUsrSMSTel
-    AS (SELECT wReferrerRid AS wReferrerProfileRid,
+    AS (SELECT wReferrerProfileRID AS wReferrerProfileRid,
                wAgentCodeIn,
                wTel,
                wDialCode
