@@ -80054,6 +80054,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 會員卡打印.
+        /// </summary>
+        public static string typePOPUPMEMBERCARD_PRINT_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPMEMBERCARD_PRINT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 修改禮遇.
         /// </summary>
         public static string typePOPUPMODIFYBENEFITS_Core {
@@ -87063,6 +87072,60 @@ namespace RollsMary.Share.Resources {
         public static string wAgentCardCreditTypeSole {
             get {
                 return ResourceManager.GetString("wAgentCardCreditTypeSole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶主.
+        /// </summary>
+        public static string wAgentCardIdentTypeAgent {
+            get {
+                return ResourceManager.GetString("wAgentCardIdentTypeAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 授權人.
+        /// </summary>
+        public static string wAgentCardIdentTypeAuth {
+            get {
+                return ResourceManager.GetString("wAgentCardIdentTypeAuth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 幕後老闆.
+        /// </summary>
+        public static string wAgentCardIdentTypeBoss {
+            get {
+                return ResourceManager.GetString("wAgentCardIdentTypeBoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人.
+        /// </summary>
+        public static string wAgentCardIdentTypeClient {
+            get {
+                return ResourceManager.GetString("wAgentCardIdentTypeClient", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 幕佬-MD提供.
+        /// </summary>
+        public static string wAgentCardIdentTypeMDBoss {
+            get {
+                return ResourceManager.GetString("wAgentCardIdentTypeMDBoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 非戶口身份.
+        /// </summary>
+        public static string wAgentCardIdentTypeNonAuth {
+            get {
+                return ResourceManager.GetString("wAgentCardIdentTypeNonAuth", resourceCulture);
             }
         }
         

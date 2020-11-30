@@ -634,7 +634,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<AgentSMSMessageWithTelViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupAgentDtlLogChangeViewModel>();
             SimpleIoc.Default.Unregister<CustomerManagementCefViewModel>();
-            SimpleIoc.Default.Unregister<View.Popup.PopupAgentPrintCardView>();
+            SimpleIoc.Default.Unregister<Popup.PopupAgentPrintCardViewModel>();
         }
     }
 }

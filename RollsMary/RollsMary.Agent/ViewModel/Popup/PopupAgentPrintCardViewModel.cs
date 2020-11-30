@@ -40,10 +40,17 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 DataSet = ((PopupAgentPrintCardModel)ParamIn).pDataSet;
                 Title = ((PopupAgentPrintCardModel)ParamIn).pTitle;
                 CardNo = ((PopupAgentPrintCardModel)ParamIn).pCardNo;
+                AgentCode = ((PopupAgentPrintCardModel)ParamIn).pAgentCode;
                 CardName = ((PopupAgentPrintCardModel)ParamIn).pCardName;
-                AgentCodeIn = ((PopupAgentPrintCardModel)ParamIn).pAgentCodeIn;
             }
-
+            if (!string.IsNullOrEmpty(CardNo)) {
+                CardNo = string.Format("{0:#### #### #### ####}", Int64.Parse(((PopupAgentPrintCardModel)ParamIn).pCardNo));
+                CardNo = CardNo.PadLeft(19, '0');
+            }
+            if (!string.IsNullOrEmpty(AgentCode)) {
+                AgentCode = string.Format("{0:###-####}", Int32.Parse(((PopupAgentPrintCardModel)ParamIn).pAgentCode));
+                AgentCode = AgentCode.PadLeft(8, '0');
+            }
             Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
             base.Preload();
         }
@@ -63,23 +70,18 @@ namespace RollsMary.Agent.ViewModel.Popup {
         private string _CardName;
         public string CardName { get { return _CardName; } set { Set(() => CardName, ref _CardName, value); } }
 
-        private string _AgentCodeIn;
-        public string AgentCodeIn { get { return _AgentCodeIn; } set { Set(() => AgentCodeIn, ref _AgentCodeIn, value); } }
+        private string _AgentCode;
+        public string AgentCode { get { return _AgentCode; } set { Set(() => AgentCode, ref _AgentCode, value); } }
 
 
         public override bool Before_SaveCommand() {
             Regex _noNumber = new Regex("[a-zA-Z]+");
-            Regex _codeIn = new Regex("[a-zA-Z0-9]+");
-            if (string.IsNullOrEmpty(_CardName) || string.IsNullOrEmpty(_AgentCodeIn)) {
-                ShowMessage(DialogType.Error, Lang.global_msgMissData + ": " + Lang.global_txtCardName + ", " + Lang.global_txtCardAgentCodeIn);
+            if (string.IsNullOrEmpty(_CardName) || string.IsNullOrEmpty(_AgentCode)) {
+                ShowMessage(DialogType.Error, Lang.global_txtCardPrint + Lang.msgErrFail);
                 return false;
             }
             if (!_noNumber.IsMatch(_CardName)) {
-                ShowMessage(DialogType.Error, Lang.global_msgErrFormatInvalid + ": " + Lang.msgCardNameEnglishOnly);
-                return false;
-            }
-            if (!_codeIn.IsMatch(_AgentCodeIn)) {
-                ShowMessage(DialogType.Error, Lang.global_msgErrFormatInvalid + ": " + Lang.msgAgentCodeEngAndNumOnly);
+                ShowMessage(DialogType.Error, Lang.global_txtCardPrint + Lang.msgErrFail);
                 return false;
             }
             return base.Before_SaveCommand();
@@ -89,12 +91,12 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 try {
                     _ecpProcess.ActionEmboss(new CardPrinterOptions() {
                         PrinterName = "XPS Card Printer",
-                        AgentCode = _AgentCodeIn,
-                        AgentName = _CardName,
-                        CardNumber = _CardNo,
+                        AgentCode = AgentCode,
+                        AgentName = CardName,
+                        CardNumber = CardNo,
                     });
                 } catch (Exception) {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail);
+                    ShowMessage(DialogType.Error, Lang.global_txtCardPrint + Lang.msgErrFail);
                 }
             }
             base.Run_SaveCommand();

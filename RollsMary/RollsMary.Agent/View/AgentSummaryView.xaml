@@ -8094,6 +8094,9 @@
                                 <b:ListViewEx.View>
                                     <GridView>
                                         <GridViewColumn
+                                            DisplayMemberBinding="{Binding wCardIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardCreditIdentLst.Options}}"
+                                            Header="{x:Static lang:Lang.global_txtCardIdentity}" />
+                                        <GridViewColumn
                                             DisplayMemberBinding="{Binding wCardNo}"
                                             Header="{x:Static lang:Lang.global_txtMemberCardNo}" />
                                         <GridViewColumn
