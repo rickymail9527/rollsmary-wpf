@@ -214,8 +214,13 @@
     <Compile Include="Model\PreferenceProfileModel.cs" />
     <Compile Include="Model\PreferenceTranModel.cs" />
     <Compile Include="Model\CRMBarAgent.cs" />
-    <Compile Include="Model\SettleItemSetFilterModel.cs" />
     <Compile Include="Service References\BaseService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Model\SettleItemSetFilterModel.cs" />
+    <Compile Include="Service References\IVRService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -367,11 +372,6 @@
     <Compile Include="Model\TelebetRollingRequestModel.cs" />
     <Compile Include="Model\UploadFileModel.cs" />
     <Compile Include="Provider\AutoCompleteProvider.cs" />
-    <Compile Include="Service References\IVRService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Service\CustomHttpBinding.cs" />
     <Compile Include="Service\IIVRRepository.cs" />
     <Compile Include="Service\IVRRepository.cs" />
@@ -1254,6 +1254,10 @@
     <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
       <Project>{fe2515e9-941f-4a96-a592-b0d96a7a0dbe}</Project>
       <Name>RollsMary.SMS</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.WebAPI.Finance\RollsMary.WebAPI.Finance.csproj">
+      <Project>{c62f8bba-f97a-4aaa-9975-19b823b8b029}</Project>
+      <Name>RollsMary.WebAPI.Finance</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
@@ -2231,7 +2235,7 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRp.datasource">
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentReferrerUCRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRelatedOutstandingRp.datasource">
@@ -2700,21 +2704,6 @@
     <WCFMetadataStorage Include="Service References\IVRService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\IVRService\IVRService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="Resources\group-10.png" />
   </ItemGroup>
   <ItemGroup>
@@ -2728,6 +2717,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\BaseService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\IVRService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

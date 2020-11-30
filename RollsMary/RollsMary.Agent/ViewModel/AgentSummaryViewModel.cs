@@ -673,7 +673,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
 
-        private string __ProgramRolling = "Y";
+        private string __ProgramRolling = "N";
 
         public string ProgramRolling {
             get {
@@ -8745,7 +8745,7 @@ namespace RollsMary.Agent.ViewModel {
                         pTitle = Lang.global_txtCardPrint,
                         pCardNo = ((GetAgentCardInfoResult)_pRecord).wCardNo,
                         pCardName = "",
-                        pAgentCodeIn = "",
+                        pAgentCode = AgentSummaryData.wAgentCode_Src,
                         pPage = _pPage
                     },
                     true, ActionType.NONE);

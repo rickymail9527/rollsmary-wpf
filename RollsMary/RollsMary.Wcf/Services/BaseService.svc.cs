@@ -1372,7 +1372,7 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
-
+   
             return _rp;
         }
 
@@ -1772,13 +1772,13 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentReferrerByReferrerNoUCRp GetAgentReferrerByReferrerNoUC(GetAgentReferrerByReferrerNoUCRt pRt) {
-            GetAgentReferrerByReferrerNoUCRp _rp = new GetAgentReferrerByReferrerNoUCRp();
+        public GetAgentReferrerUCRp GetAgentReferrerUC(GetAgentReferrerUCRt pRt) {
+            GetAgentReferrerUCRp _rp = new GetAgentReferrerUCRp();
             string _msg = String.Empty;
 
             try {
                 BaseInfo _info = new BaseInfo();
-                _rp.wResult = _info.GetAgentReferrerByReferrerNoUC(pRt, ref _msg);
+                _rp.wResult = _info.GetAgentReferrerUC(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

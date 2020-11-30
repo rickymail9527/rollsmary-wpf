@@ -2775,6 +2775,18 @@
                                                 Path="AgentExtResult.wFreeHandlingFee" />
                                         </CheckBox.IsChecked>
                                     </CheckBox>
+                                    <CheckBox
+                                        Margin="20,0,0,0"
+                                        VerticalAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Content="{x:Static lang:Lang.txtExcludeSMSNotice}">
+                                        <CheckBox.IsChecked>
+                                            <Binding
+                                                Converter="{StaticResource CheckBoxValConverter}"
+                                                Mode="TwoWay"
+                                                Path="AgentExtResult.wExcludeSMSNotice" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
                                     <!--<CheckBox
                                         Margin="20,0,0,0"
                                         VerticalAlignment="Center"

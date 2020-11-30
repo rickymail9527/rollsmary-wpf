@@ -274,9 +274,10 @@
       <Column Name="Remark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentReferrerByReferrerNo_UserControl" Method="GetAgentReferrerByReferrerNo_UserControl">
+  <Function Name="spq.GetAgentReferrer_UserControl" Method="GetAgentReferrer_UserControl">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pReferrerNo" Type="System.String" DbType="VarChar(8)" />
-    <ElementType Name="GetAgentReferrerByReferrerNo_UserControlResult">
+    <ElementType Name="GetAgentReferrer_UserControlResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="ReferrerNo" Type="System.String" DbType="VarChar(8) NOT NULL" CanBeNull="false" />
       <Column Name="ReferrerName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />

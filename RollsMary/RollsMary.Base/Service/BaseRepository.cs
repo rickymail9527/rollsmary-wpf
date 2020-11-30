@@ -1884,11 +1884,11 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public GetAgentReferrerByReferrerNoUCRp GetAgentReferrerByReferrerNoUC(GetAgentReferrerByReferrerNoUCRt pRt) {
-            GetAgentReferrerByReferrerNoUCRp _rtn = new GetAgentReferrerByReferrerNoUCRp();
+        public GetAgentReferrerUCRp GetAgentReferrerUC(GetAgentReferrerUCRt pRt) {
+            GetAgentReferrerUCRp _rtn = new GetAgentReferrerUCRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetAgentReferrerByReferrerNoUC(pRt);
+                    _rtn = _client.GetAgentReferrerUC(pRt);
                 } catch (Exception ex) {
                     throw;
                 }
@@ -1896,11 +1896,11 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetAgentReferrerByReferrerNoUCRp> GetAgentReferrerByReferrerNoUCAsync(GetAgentReferrerByReferrerNoUCRt pRt) {
-            GetAgentReferrerByReferrerNoUCRp _rtn = new GetAgentReferrerByReferrerNoUCRp();
+        public async Task<GetAgentReferrerUCRp> GetAgentReferrerUCAsync(GetAgentReferrerUCRt pRt) {
+            GetAgentReferrerUCRp _rtn = new GetAgentReferrerUCRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetAgentReferrerByReferrerNoUCAsync(pRt);
+                    _rtn = await _client.GetAgentReferrerUCAsync(pRt);
                 } catch (Exception ex) {
                     throw;
                 }

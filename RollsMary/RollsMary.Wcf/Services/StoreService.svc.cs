@@ -993,6 +993,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetUsrSMSTel_CountTelRp GetUsrSMSTel_CountTel(GetUsrSMSTel_CountTelRt pRt) {
+            GetUsrSMSTel_CountTelRp _rp = new GetUsrSMSTel_CountTelRp();
+
+            string _msg = String.Empty;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetUsrSMSTel_CountTel(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
 
         #region "SUNERP"
 

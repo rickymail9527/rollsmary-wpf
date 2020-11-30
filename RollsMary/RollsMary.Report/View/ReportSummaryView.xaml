@@ -555,7 +555,12 @@
                             Visibility="{Binding IsShowUC_DATE_S, Converter={StaticResource BoolToVisibilityConverter}}">
                             <uc:UcDateShiftView DataContext="{Binding UcRbtDateShiftVM}" />
                         </StackPanel>
-
+                        <StackPanel
+                            Margin="0,5,0,5"
+                            Orientation="Horizontal"
+                            Visibility="{Binding IsShowUC_DATE_IS, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <uc:UcDateTimePeriodView DataContext="{Binding UcDateIssueTimePeriodVM}" />
+                        </StackPanel>
 
                     </StackPanel>
                 </AdornerDecorator>

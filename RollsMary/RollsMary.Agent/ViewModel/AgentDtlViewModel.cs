@@ -2176,19 +2176,19 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private string _wReferrerNameDisplay;
-        public string wReferrerNameDisplay {
-            get { return _wReferrerNameDisplay; }
+        private string _wReferrerNoDisplay;
+        public string wReferrerNoDisplay {
+            get { return _wReferrerNoDisplay; }
             set {
-                Set(() => wReferrerNameDisplay, ref _wReferrerNameDisplay, value);
+                Set(() => wReferrerNoDisplay, ref _wReferrerNoDisplay, value);
             }
         }
 
-        private string _wReferrerNameDisplay_ORG;
-        public string wReferrerNameDisplay_ORG {
-            get { return _wReferrerNameDisplay_ORG; }
+        private string _wReferrerNoDisplay_ORG;
+        public string wReferrerNoDisplay_ORG {
+            get { return _wReferrerNoDisplay_ORG; }
             set {
-                Set(() => wReferrerNameDisplay_ORG, ref _wReferrerNameDisplay_ORG, value);
+                Set(() => wReferrerNoDisplay_ORG, ref _wReferrerNoDisplay_ORG, value);
             }
         }
 
@@ -3974,6 +3974,13 @@ namespace RollsMary.Agent.ViewModel {
                         LoadFollowByUsrName(AgentExtResult.wFollowByUsrID);
 
                         UcNationVM.LoadNationData(AgentNation, AgentExtResult.wProvinceCode, AgentExtResult.wCityCode, AgentExtResult.wCountyCode);
+
+                        if (UcAgentReferrerCdVM != null) {
+                            UcAgentReferrerCdVM.wReferrerProfileRID = AgentExtResult.wReferrerProfileRID;
+                            wReferrerNoDisplay_ORG = UcAgentReferrerCdVM.wReferrerNo_DisPlay;
+                            UcAgentReferrerCdVM.GetReferrerCommand.Execute(null);
+                        }
+
                         _actionType = 'U';
 
                     } else {
@@ -3988,7 +3995,8 @@ namespace RollsMary.Agent.ViewModel {
                             wIsSunAppTransfer = "Y",
                             wAuRemark = 'N',
                             wIsSpecialCreateAcct = "N",
-                            wIsSpecialCreateQualified = "I"
+                            wIsSpecialCreateQualified = "I",
+                            wReferrerProfileRID = 0
                         };
 
                         UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
@@ -4288,11 +4296,6 @@ namespace RollsMary.Agent.ViewModel {
                 UcAgentCdVM2.wAgentCodeIn = AgentDtlResult.wIntroducerCodeIn;
                 wIntroducerCodeDisplay_ORG = UcAgentCdVM2.wAgentCode_DisPlay;
                 UcAgentCdVM2.GetAgentCommand.Execute(null);
-            }
-            if (UcAgentReferrerCdVM != null) {
-                UcAgentReferrerCdVM.wReferrerProfileRID = AgentExtResult.wReferrerProfileRID;
-                wReferrerNameDisplay_ORG = UcAgentReferrerCdVM.ReferrerName;
-                UcAgentReferrerCdVM.GetReferrerCommand.Execute(null);
             }
 
             FormNumberVisibility = (AgentDtlResult.wFormNumber == null) ? Visibility.Collapsed : Visibility.Visible;
@@ -4859,6 +4862,7 @@ namespace RollsMary.Agent.ViewModel {
                             s.pData = groupMarkerList.ToArray();
                             var _rp = _repository.SetGroupMarkerSet(s);
 
+                            // #Save.Ext
                             SetAgentExtRt _rt = new SetAgentExtRt() { pData = _tempResult.ToArray(), bActionType = _actionType, bMainCompNo = LoginInfo.wCompMainNo };
                             string _msg = await _repository.SetAgentExt(_rt);
                             if (_msg == "OK") {
@@ -6028,6 +6032,7 @@ namespace RollsMary.Agent.ViewModel {
                 wRelateAgentCodeDisplay = UcAgentCdVM1.wAgentCode_DisPlay;
                 wIntroducerCodeDisplay = UcAgentCdVM2.wAgentCode_DisPlay;
                 wIntroducerCodeDisplay2 = UcAgentCdVM3.wAgentCode_DisPlay;
+                wReferrerNoDisplay = UcAgentReferrerCdVM.wReferrerNo_DisPlay;
                 AgentDtlResult.wOverseasArea = _selectedAreas;
                 AgentDtlResult.wIsShareGrp = AgentDtlResult.wIsShareGrp == 'N' ? ' ' : AgentDtlResult.wIsShareGrp;
                 if (UcNationVM.EnteredCountry != null) {
@@ -6809,7 +6814,8 @@ namespace RollsMary.Agent.ViewModel {
                                                               "wStoreLock","wStoreNoInt","wNoIVR","wStoreNegative","wInternalUse","wIsActivatePoker","wIsInsurePoker","wIsPokerMNotic","wExcludePokerComm","wIsSupremacy",
                                                               "wStoreOutPeriodLimit","wStoreOutOneTimeLimit","wAu_Comm","wAu_Store","wAu_Store","wAu_IOU","wAuOther","wAu_ALL_Exp_Auth","wAu_Room","wAu_Free_Car",
                                                               "wAu_Charged_Car","wAu_Place_Expense_Cate_F","wAu_Signthe_Bill","wAu_Boat","wAu_Show_Ticket","wAu_Ticket","wAu_Flight","Au_Private_Plane_Booking",
-                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark","wFreeHandlingFee","wIsSunAppTransfer"
+                                                              "wAu_Checkin_Booking","wAu_Visa","wAu_Shopping","wAu_Yacht","wAu_Sun_Trip","wAu_Wallet","wAu_Check_Point","wAuRemark","wFreeHandlingFee","wIsSunAppTransfer",
+                                                              "wExcludeSMSNotice"
             };
             List<string> _dateTypeList = new List<string>() { "wCreateDate", "wShareJoinDate", "wBirthDate", "wTerminateDate", "wPassptExpiry", "wExpireDatetime" };
             bool _isCheckBoxType = false;
@@ -6977,6 +6983,10 @@ namespace RollsMary.Agent.ViewModel {
                         if (item.Name == "wIntroducerCodeIn2") {
                             _agentDtlResultNew = _agentDtlResultNew == null ? "" : wIntroducerCodeDisplay2;
                             _agentDtlResultOld = _agentDtlResultOld == null ? "" : wIntroducerCodeDisplay2_ORG;
+                        }
+                        if (item.Name == "wReferrerProfileRID") {
+                            _agentDtlResultNew = _agentDtlResultNew == null ? "" : wReferrerNoDisplay;
+                            _agentDtlResultOld = _agentDtlResultOld == null ? "" : wReferrerNoDisplay_ORG;
                         }
 
                         if (_agentDtlResultNew != null && _agentDtlResultOld == null) {

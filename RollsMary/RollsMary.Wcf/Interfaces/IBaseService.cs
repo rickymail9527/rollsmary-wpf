@@ -45,8 +45,8 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentReferrerByReferrerNoUC")]
-        GetAgentReferrerByReferrerNoUCRp GetAgentReferrerByReferrerNoUC(GetAgentReferrerByReferrerNoUCRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentReferrerUC")]
+        GetAgentReferrerUCRp GetAgentReferrerUC(GetAgentReferrerUCRt pRt);
 
 
         [OperationInspectorBehavior]

@@ -1,11 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using RollsMary.Data.Infos.Report;
+﻿using RollsMary.Data.Infos.Report;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
 using RollsMary.Queue.Model;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
 
 namespace RollsMary.Queue {
     public partial class ApiProcess {
@@ -97,6 +97,8 @@ namespace RollsMary.Queue {
                 CallApi_NotifyUrl(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.MaryOther) {
                 CallApi_MaryOther(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.SMS_SFAPPS) {
+                CallApi_SMS_SFApps(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -2253,5 +2255,13 @@ namespace RollsMary.Queue {
                 ProcessSunFace(pData);
             }
         }
+
+        private void CallApi_SMS_SFApps(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wApiName.Contains(ENUM_API_NAME.SFAPPS_API_AgentMessage.ToString())) {
+                pIsFind = true;
+                ProcessApiSFAppsAgentMessage(pData);
+            }
+        }
+
     }
 }

@@ -1310,6 +1310,31 @@ namespace RollsMary.Data.Infos.Store {
             }
         }
 
+        public List<GetUsrSMSTel_CountTelResult> GetUsrSMSTel_CountTel(GetUsrSMSTel_CountTelRt pRt, ref string pMsg) {
+            List<GetUsrSMSTel_CountTelResult> _rtn = null;
+
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+
+                    XElement _pAgentListXML = null;
+                    if (pRt.pTranAgentList != null) {
+                        string _pXMLStr = Transform.ToXML<AgentListRt>(pRt.pTranAgentList).InnerXml;
+                        _pAgentListXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtn = _dc.GetUsrSMSTel_CountTel(_pAgentListXML, pRt.pUserLineGrp).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentDailyCashOut", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public string SendSunERPSMSResult(SendSunERPSMSResultRt pRt, ref string pMsg) {
 
 

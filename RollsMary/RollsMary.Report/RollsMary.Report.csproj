@@ -131,6 +131,10 @@
     <Compile Include="Helpers\RptOptionLst\AgentAccSpecialIdentityLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ChipTypeAllLst.cs" />
     <Compile Include="Helpers\RptOptionLst\AgentAccountTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\AgentIdentityTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\GiftTicketLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\GiftCategoryCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\GiftStatusLst.cs" />
     <Compile Include="Helpers\RptOptionLst\RptAgentStatusLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranCategoryLst.cs" />
     <Compile Include="Helpers\RptOptionLst\ContactTranDeptLst.cs" />
@@ -464,6 +468,10 @@
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{A3AD43AE-44FC-4FFD-949C-0DD2B51C7CF5}</Project>
+      <Name>RollsMary.Data</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>

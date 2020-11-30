@@ -83,6 +83,7 @@
     <Compile Include="Design\DesignDataService.cs" />
     <Compile Include="Model\DataItem.cs" />
     <Compile Include="Model\DataService.cs" />
+    <Compile Include="Model\Extend\GetIOU_ForeignResult.cs" />
     <Compile Include="Model\ForeignModel.cs" />
     <Compile Include="Model\ForeignSettleModel.cs" />
     <Compile Include="Model\IDataService.cs" />
@@ -325,6 +326,12 @@
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranSettleV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetIOU_ForeignRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -335,6 +342,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetRollTranSMSStatusForeignRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>

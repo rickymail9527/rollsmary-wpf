@@ -12,6 +12,7 @@ CREATE PROCEDURE [spa].[SetAgentIdentity] (
 
     @pXML		  XML,
     @pMainCompNo INT,
+	@pIsReturnRowID	CHAR(1) = 'Y',
     @pNonceToken VARCHAR(64),
     @pErrCode	  INT		 = 0 OUTPUT,
     @pErrMsg	  NVARCHAR(200) OUTPUT
@@ -78,6 +79,37 @@ BEGIN
 		  sdssai.RecordState = 'U'
 	   FROM #sDataSet_SetAgentIdentity AS sdssai
 	   INNER JOIN dbo.mAgentIdentity AS mai ON mai.wAgentCodeIn = sdssai.wAgentCodeIn AND mai.wDeptRid = sdssai.wDeptRid AND mai.wType = sdssai.wType AND sdssai.RecordState = 'I';
+
+	   DECLARE @sGiftFreezeLogJson NVARCHAR(MAX)
+	   IF EXISTS(SELECT 1 FROM #sDataSet_SetAgentIdentity WHERE wType IN ('FREEZE_GIFT', 'FREEZE_SERVICE', 'DE_FREEZE_GIFT', 'DE_FREEZE_SERVICE')) BEGIN
+	   SET @sGiftFreezeLogJson = (
+				SELECT
+					RowID = 0, 
+					AgentCodeIn = tmp.wAgentCodeIn, 
+					CrtTimeStamp = tmp.wUpdDt,
+					Category = IIF(tmp.wType LIKE '%GIFT', 'GIFT', 'SERVICE'),
+					FreezeType = IIF(tmp.wValue = 'N' OR tmp.RecordState = 'D', CONCAT(IIF(tmp.wType LIKE 'DE_FREEZE_%', 'DE_FREEZE', 'FREEZE'), '_CANCEL'), IIF(tmp.wType LIKE 'DE_FREEZE_%', 'DE_FREEZE', 'FREEZE')),
+					UpdBy = tmp.wUpdBy,
+					RecordState = 'I'
+				FROM
+					#sDataSet_SetAgentIdentity tmp
+				LEFT JOIN dbo.mAgentIdentity mai
+				ON mai.RowID = (
+					SELECT mai.RowID
+					FROM dbo.mAgentIdentity mai
+					WHERE tmp.RecordState = 'U'
+					AND mai.RowID = tmp.RowID
+					AND mai.wValue = tmp.wValue
+				)
+				WHERE 
+					tmp.wType IN ('FREEZE_GIFT', 'FREEZE_SERVICE', 'DE_FREEZE_GIFT', 'DE_FREEZE_SERVICE')
+				AND (
+						tmp.RecordState IN ('I', 'D')
+					OR	(tmp.RecordState = 'U' AND mai.RowID IS NULL)
+					)
+				FOR JSON AUTO
+			);
+		END
 
 	   SET @sLoopStart = 1;
 	   WHILE (@sLoopStart <= (SELECT COUNT(*)FROM #sDataSet_SetAgentIdentity))
@@ -272,9 +304,26 @@ BEGIN
 		    END
 	   END
 
+	   --add record to GiftFreezeLog
+	   IF EXISTS(SELECT 1 FROM #sDataSet_SetAgentIdentity WHERE wType IN ('FREEZE_GIFT', 'FREEZE_SERVICE', 'DE_FREEZE_GIFT', 'DE_FREEZE_SERVICE')) BEGIN
+			DECLARE @sBaseGiftFreezeLogJson NVARCHAR(MAX) = N'{
+										"TestMode": "0",
+										"NonceToken": "",
+										"LastUpdDT": "",
+										"UpdDataSource": "MARY_SETAGENTIDENTITY"
+										}';
+
+
+			EXEC SUNERP.[spa].[SetGiftFreezeLog] @sBaseGiftFreezeLogJson, @sGiftFreezeLogJson, 0, 'N',@pErrCode OUTPUT,@pErrMsg OUTPUT;
+			IF @pErrCode <> 0 BEGIN
+				RAISERROR(@pErrMsg,16,1);
+			END
+	   END
 
 	   -- Return RowID affected
-	   SELECT RowID = RowID FROM #sDataSet_SetAgentIdentity;
+	   IF (@pIsReturnRowID = 'Y') BEGIN
+			SELECT RowID = RowID FROM #sDataSet_SetAgentIdentity;
+	   END
 
 	   IF @sBeginTranCount = 0 AND @@trancount > 0
 	   BEGIN

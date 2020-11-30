@@ -16,7 +16,8 @@ BEGIN
 	/*		
 	DECLARE @RESULT TABLE(
 		wAgentCodeIn VARCHAR(14) NOT NULL, 
-		wCName NVARCHAR(50), 
+		wCName NVARCHAR(50),
+		wEName NVARCHAR(40),
 		wAgentCode NVARCHAR(20) NOT NULL, 
 		wAgentCode_Src NVARCHAR(20), 
 		wAgentCode_Old NVARCHAR(20),
@@ -29,7 +30,7 @@ BEGIN
 		wAccountType VARCHAR(10)
 	)
 	Select * from @RESULT
-	--*/
+	*/
 
 	CREATE TABLE  #SeqTableList(
 	wAccountType  VARCHAR(10),
@@ -84,6 +85,7 @@ BEGIN
                  )
         SELECT DISTINCT a.wAgentCodeIn, 
 						a.wCName, 
+						a.wEName,
 						a.wAgentCode, 
 						a.wAgentCode_Src, 
 						a.wAgentCode_Old, 
@@ -119,6 +121,7 @@ BEGIN
     INSERT INTO #sUsrSMSTelList
 			SELECT DISTINCT a.wAgentCodeIn, 
 							a.wCName, 
+							a.wEName,
 							a.wAgentCode, 
 							a.wAgentCode_Src, 
 							a.wAgentCode_Old, 
@@ -149,6 +152,7 @@ BEGIN
 	-- Return the Result
     SELECT wAgentCodeIn, 
 			wCName, 
+			wEName,
 			wAgentCode, 
 			wAgentCode_Src, 
 			wAgentCode_Old,
@@ -170,5 +174,4 @@ spExit:
 		
 END
  
-
 GO

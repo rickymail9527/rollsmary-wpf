@@ -102,9 +102,17 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Core.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\Core_SunERP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Core_SunERP.dbml</DependentUpon>
+    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\BaseJsonModel.cs" />
+    <Compile Include="Models\GetAgentOtpModel.cs" />
+    <Compile Include="Models\GetAgentByTelNoModel.cs" />
     <Compile Include="Models\GetCallerInfoResultModel.cs" />
     <Compile Include="Models\GetCallerInfoModel.cs" />
     <Compile Include="Models\GetCiscoActionHistoryModel.cs" />
@@ -129,6 +137,14 @@
     <Content Include="NLog.config" />
     <Content Include="DBConfigForAPICISCO.config" />
     <Content Include="DBConfigForAPICISCO_UAT.config" />
+    <Content Include="DataContext\Core_SunERP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>Core_SunERP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="DataContext\Core_SunERP.dbml.layout">
+      <DependentUpon>Core_SunERP.dbml</DependentUpon>
+    </None>
     <None Include="Properties\PublishProfiles\WebAPI.CISCO.pubxml" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
