@@ -22,6 +22,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private AgentRepository _repository = new AgentRepository();
+        private Base.Service.IBaseRepository _baserepository = new Base.Service.BaseRepository();
         private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
         private string __function_url = "customermanagement";
 
@@ -122,8 +123,20 @@ namespace RollsMary.Agent.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             // Core View            
             ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
+
+            if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING) {
+                CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bRefNo = pParam.bRefNo }, true);
+            }
         }
 
+        public void PopupAgentRelatedOutstanding(string pFunctionCd, string pAgentCodeIn, long pCustomerRid) {
+            string _isSkip = "N";
+            _isSkip = _baserepository.GetIsSkipAgentRelatedOutstandingAuthRight(LoginInfo.wUserRid ?? 0, pFunctionCd);
+            Set_FunctionEvent("SKIP_AUTH", _isSkip ?? "N", typeof(string));
 
+            Check_ActionCodeProcess(ActionType.SEARCH.ToString(), new ModelBase() { bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING, bRefNo = "", bAgentCodeIn = pAgentCodeIn, bRowID = pCustomerRid }, ViewModelCode.AGENTRELATEDOUTSTANDING);
+        }
+
+        
     }
 }
