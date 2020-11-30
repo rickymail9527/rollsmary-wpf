@@ -41280,6 +41280,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 最後更新日期.
+        /// </summary>
+        public static string txtLastUpdateDateTime {
+            get {
+                return ResourceManager.GetString("txtLastUpdateDateTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 最後修改人.
         /// </summary>
         public static string txtLastUpdateUsr {
@@ -49051,6 +49060,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 過期{0}天.
+        /// </summary>
+        public static string txtOSDayPassExpired {
+            get {
+                return ResourceManager.GetString("txtOSDayPassExpired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 還有{0}天到期.
+        /// </summary>
+        public static string txtOSDayPassExpiryDate {
+            get {
+                return ResourceManager.GetString("txtOSDayPassExpiryDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 過期{0}天, 已凍結{1}.
+        /// </summary>
+        public static string txtOSDayPassFreezeAmt {
+            get {
+                return ResourceManager.GetString("txtOSDayPassFreezeAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 今天到期.
+        /// </summary>
+        public static string txtOSTodayExpire {
+            get {
+                return ResourceManager.GetString("txtOSTodayExpire", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 其他.
         /// </summary>
         public static string txtOther {
@@ -49357,6 +49402,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 欠M額 : .
+        /// </summary>
+        public static string txtOutStandCustStr {
+            get {
+                return ResourceManager.GetString("txtOutStandCustStr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 欠款.
         /// </summary>
         public static string txtOutStanding {
@@ -49506,6 +49560,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOutstandShoping {
             get {
                 return ResourceManager.GetString("txtOutstandShoping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to M大數 : .
+        /// </summary>
+        public static string txtOutStandStr {
+            get {
+                return ResourceManager.GetString("txtOutStandStr", resourceCulture);
             }
         }
         
@@ -50461,6 +50524,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPickUpTitle {
             get {
                 return ResourceManager.GetString("txtPickUpTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 場面實名客 (客人).
+        /// </summary>
+        public static string txtPitCust {
+            get {
+                return ResourceManager.GetString("txtPitCust", resourceCulture);
             }
         }
         
@@ -56236,11 +56308,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 相關戶口客人.
+        /// </summary>
+        public static string txtRelateAgentCust {
+            get {
+                return ResourceManager.GetString("txtRelateAgentCust", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 相關客人.
         /// </summary>
         public static string txtRelateCustomer {
             get {
                 return ResourceManager.GetString("txtRelateCustomer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 關聯對象 : .
+        /// </summary>
+        public static string txtRelatedAgent {
+            get {
+                return ResourceManager.GetString("txtRelatedAgent", resourceCulture);
             }
         }
         
@@ -56322,6 +56412,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRelatedRemark {
             get {
                 return ResourceManager.GetString("txtRelatedRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 關聯條件 : .
+        /// </summary>
+        public static string txtRelatedRule {
+            get {
+                return ResourceManager.GetString("txtRelatedRule", resourceCulture);
             }
         }
         
@@ -68831,6 +68930,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 查看關聯欠M戶口.
+        /// </summary>
+        public static string txtViewRelatedAgent {
+            get {
+                return ResourceManager.GetString("txtViewRelatedAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to VIP.
         /// </summary>
         public static string txtVIP {
@@ -71563,6 +71671,15 @@ namespace RollsMary.Share.Resources {
         public static string typeAGENTRELATED_OTHERDATA_Core {
             get {
                 return ResourceManager.GetString("typeAGENTRELATED_OTHERDATA_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 關聯欠M戶口.
+        /// </summary>
+        public static string typeAGENTRELATEDOUTSTANDING_Core {
+            get {
+                return ResourceManager.GetString("typeAGENTRELATEDOUTSTANDING_Core", resourceCulture);
             }
         }
         

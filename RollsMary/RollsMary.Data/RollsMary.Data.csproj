@@ -1990,10 +1990,12 @@
     <Compile Include="RequestModels\Base\GetAgentReferrerByReferrerNoUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentBenefitsLstRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
+    <Compile Include="RequestModels\Base\GetAgentRelatedOutstandingRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentSummaryCredit_UpLvl_Dtl_V3_HoldCommRt.cs" />
     <Compile Include="RequestModels\Base\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Base\GetBPlayTranDtl_BaseRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
+    <Compile Include="RequestModels\Base\GetSMSAgentOutstandingRt.cs" />
     <Compile Include="RequestModels\Base\SetDocumentSUNERPModel.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityCountRt.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityListRt.cs" />

@@ -2749,6 +2749,80 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetAgentRelatedOutstandingRp> GetAgentRelatedOutstandingAsync(GetAgentRelatedOutstandingRt pRt) {
+            GetAgentRelatedOutstandingRp _rtn = new GetAgentRelatedOutstandingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentRelatedOutstandingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetSMSAgentOutstandingRp GetSMSAgentOutstanding(GetSMSAgentOutstandingRt pRt) {
+            GetSMSAgentOutstandingRp _rtn = new GetSMSAgentOutstandingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSAgentOutstanding(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetSMSAgentOutstandingRp> GetSMSAgentOutstandingAsync(GetSMSAgentOutstandingRt pRt) {
+            GetSMSAgentOutstandingRp _rtn = new GetSMSAgentOutstandingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSMSAgentOutstandingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetSMSAgentCreditLabelRp> GetSMSAgentCreditLabelAsync(GetByAgentCodeIn_Base pRt) {
+            GetSMSAgentCreditLabelRp _rtn = new GetSMSAgentCreditLabelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSMSAgentCreditLabelAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetSMSAgentCreditLabelRp GetSMSAgentCreditLabel(GetByAgentCodeIn_Base pRt) {
+            GetSMSAgentCreditLabelRp _rtn = new GetSMSAgentCreditLabelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSAgentCreditLabel(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public string GetIsSkipAgentRelatedOutstandingAuthRight(long pUserRid, string pViewModelCode) {
+            string _result = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _result = _client.GetIsSkipAgentRelatedOutstandingAuthRight(pUserRid, pViewModelCode);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _result;
+        }
         #endregion
 
         #region "SUNERP Warehouse"

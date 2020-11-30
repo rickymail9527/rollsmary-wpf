@@ -976,13 +976,30 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentBenefitsLst")]
         GetAgentBenefitsLstRp GetAgentBenefitsLst(GetAgentBenefitsLstRt pRt);
 
-
-
-
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBlackListInfoByMatchKeyV2")]
         GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentRelatedOutstanding")]
+        GetAgentRelatedOutstandingRp GetAgentRelatedOutstanding(GetAgentRelatedOutstandingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSAgentOutstanding")]
+        GetSMSAgentOutstandingRp GetSMSAgentOutstanding(GetSMSAgentOutstandingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSAgentCreditLabel")]
+        GetSMSAgentCreditLabelRp GetSMSAgentCreditLabel(GetByAgentCodeIn_Base pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIsSkipAgentRelatedOutstandingAuthRight")]
+        string GetIsSkipAgentRelatedOutstandingAuthRight(long pUserRid, string pViewModelCode);
         #endregion
     }
 }

@@ -3410,6 +3410,64 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetAgentRelatedOutstandingRp GetAgentRelatedOutstanding(GetAgentRelatedOutstandingRt pRt) {
+            GetAgentRelatedOutstandingRp _rp = new GetAgentRelatedOutstandingRp();
+            string _msg = String.Empty;
+            int? errCode = 0;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetAgentRelatedOutstanding(pRt, ref errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetSMSAgentOutstandingRp GetSMSAgentOutstanding(GetSMSAgentOutstandingRt pRt) {
+            GetSMSAgentOutstandingRp _rp = new GetSMSAgentOutstandingRp();
+            string _msg = String.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetSMSAgentOutstanding(pRt);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetSMSAgentCreditLabelRp GetSMSAgentCreditLabel(GetByAgentCodeIn_Base pRt) {
+            GetSMSAgentCreditLabelRp _rp = new GetSMSAgentCreditLabelRp();
+            string pMsg = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetSMSAgentCreditLabel(pRt, ref pMsg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public string GetIsSkipAgentRelatedOutstandingAuthRight(long pUserRid, string pViewModelCode) {
+            string _response = string.Empty;
+            try {
+                BaseInfo _info = new BaseInfo();
+                _response = _info.GetIsSkipAgentRelatedOutstandingAuthRight(pUserRid, pViewModelCode);
+            } catch (Exception ex) {
+                _response = ex.Message;
+            }
+            return _response;
+        }
         #endregion  "SUNERP"
 
         #region "SUNERP Warehouse"

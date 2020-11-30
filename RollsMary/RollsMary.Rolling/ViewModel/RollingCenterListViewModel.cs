@@ -28,6 +28,7 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private RollingRepository _repository = new RollingRepository();
+        private Base.Service.IBaseRepository _baserepository = new Base.Service.BaseRepository();
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -197,6 +198,17 @@ namespace RollsMary.Rolling.ViewModel {
                 return _DataGridSortingCommand;
             }
         }
+
+        private ICommand __ViewRelatedOutstandingCommand;
+        public ICommand ViewRelatedOutstandingCommand {
+            get {
+                if (__ViewRelatedOutstandingCommand == null) {
+                    __ViewRelatedOutstandingCommand = new RelayCommand<object>((param) => View_RelatedOutstanding((GetRollingCenterLstResult)param));
+                }
+                return __ViewRelatedOutstandingCommand;
+            }
+        }
+
         private void OnDataGridSortingCommand(DataGridSortingEventArgs e) {
             e.Handled = true;
 
@@ -258,6 +270,14 @@ namespace RollsMary.Rolling.ViewModel {
             _spvm.Reset();
             _UcPagerVM.PageNum = 1;
             base.Run_ResetCommand();
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            base.px_ProcessAction(pFunctionCd, pActionType, pParam);
+
+            if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING) {
+                CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bRefNo = pParam.bRefNo }, true);
+            }
         }
         #endregion
 
@@ -448,6 +468,14 @@ namespace RollsMary.Rolling.ViewModel {
             } finally {
                 IsBusy = false;
             }
+        }
+
+        private void View_RelatedOutstanding(GetRollingCenterLstResult pRecord) {
+            string _isSkip = "N";
+            _isSkip = _baserepository.GetIsSkipAgentRelatedOutstandingAuthRight(LoginInfo.wUserRid ?? 0, this.FunctionCd);
+            Set_FunctionEvent("SKIP_AUTH", _isSkip ?? "N", typeof(string));
+
+            Check_ActionCodeProcess(ActionType.SEARCH.ToString(), new ModelBase() { bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING, bRefNo = pRecord.wRefNo }, ViewModelCode.AGENTRELATEDOUTSTANDING);
         }
         #endregion
 

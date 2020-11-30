@@ -3752,6 +3752,69 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<DataContext.SUNERP.BaseContext.GetAgentRelatedOutstandingResult> GetAgentRelatedOutstanding(GetAgentRelatedOutstandingRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<DataContext.SUNERP.BaseContext.GetAgentRelatedOutstandingResult> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetAgentRelatedOutstanding(pRt.pRefNo, pRt.pAgentCodeIn, pRt.pCustomerRid, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentRelatedOutstanding", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetSMSAgentOutstandingResult> GetSMSAgentOutstanding(GetSMSAgentOutstandingRt pRt) {
+            List<DataContext.SUNERP.BaseContext.GetSMSAgentOutstandingResult> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetSMSAgentOutstanding(pRt.pAgentCodeIn).ToList();
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentRelatedOutstanding", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSMSAgentCreditLabelResult> GetSMSAgentCreditLabel(GetByAgentCodeIn_Base pRt, ref string pMsg) {
+            List<GetSMSAgentCreditLabelResult> _rtnList = new List<GetSMSAgentCreditLabelResult>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetSMSAgentCreditLabel(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSAgentCreditLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string GetIsSkipAgentRelatedOutstandingAuthRight(long pUserRid, string pViewModelCode) {
+            string _result = string.Empty;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {                    
+                    _result = _dc.GetIsSkipAgentRelatedOutstandingAuthRight(pUserRid, pViewModelCode).Select(s => s.wIsSkip).FirstOrDefault();                    
+                }
+            } catch (Exception ex) {
+                _result = ex.Message;
+            }
+            return _result;
+        }
     }
 
 }

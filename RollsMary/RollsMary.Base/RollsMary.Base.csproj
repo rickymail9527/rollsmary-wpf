@@ -208,6 +208,8 @@
     <Compile Include="BaseService\BaseSMSCentreService.cs" />
     <Compile Include="BaseService\BaseTransferService.cs" />
     <Compile Include="Helpers\SerializeStatic.cs" />
+    <Compile Include="Model\AgentRelatedOutstandingItemModel.cs" />
+    <Compile Include="Model\AgentRelatedOutstandingModel.cs" />
     <Compile Include="Model\Messages\UpdateCreditApplicationCountMessage.cs" />
     <Compile Include="Model\PreferenceProfileModel.cs" />
     <Compile Include="Model\PreferenceTranModel.cs" />
@@ -430,8 +432,10 @@
     <Compile Include="SystemClass\ZoomBox.cs" />
     <Compile Include="ViewModel\ElementViewModel.cs" />
     <Compile Include="ViewModel\MvvmObserver.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentRelatedOutstandingViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupCRMPreferenceProfileNewSettingViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupCRMPreferenceProfileSettingViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentRelatedOutstandingItemViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMessageQRCodeItemViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentBlackLstViewModel.cs" />
     <Compile Include="ViewModel\PopupIVRDirectCallViewModel.cs" />
@@ -520,11 +524,17 @@
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDTransferListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRM\UcDateRangeViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentReferrerViewModel.cs" />
+    <Compile Include="View\Popup\PopupAgentRelatedOutstandingView.xaml.cs">
+      <DependentUpon>PopupAgentRelatedOutstandingView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupCRMPreferenceProfileNewSettingView.xaml.cs">
       <DependentUpon>PopupCRMPreferenceProfileNewSettingView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupCRMPreferenceProfileSettingView.xaml.cs">
       <DependentUpon>PopupCRMPreferenceProfileSettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentRelatedOutstandingItemView.xaml.cs">
+      <DependentUpon>PopupAgentRelatedOutstandingItemView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupMessageQRCodeItemView.xaml.cs">
       <DependentUpon>PopupMessageQRCodeItemView.xaml</DependentUpon>
@@ -766,6 +776,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\Popup\PopupAgentRelatedOutstandingView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\Popup\PopupCRMPreferenceProfileNewSettingView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -773,6 +787,10 @@
     <Page Include="View\Popup\PopupCRMPreferenceProfileSettingView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupAgentRelatedOutstandingItemView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopupMessageQRCodeItemView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -2216,6 +2234,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentReferrerByReferrerNoUCRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRelatedOutstandingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRelationRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2487,6 +2508,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSettleTranDtlSumPointExpDtl_BaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSMSAgentCreditLabelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSMSAgentOutstandingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetSMSHistoryBySMSTypeRp.datasource">

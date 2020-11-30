@@ -30,6 +30,7 @@
         public const string UCCLIENTDETAILS = "UCCLIENTDETAILS";
         public const string CLIENTDETAILS = "CLIENTDETAILS";
         public const string DEVICESELECTOR = "DEVICESELECTOR";
+        public const string AGENTRELATEDOUTSTANDING = "AGENTRELATEDOUTSTANDING";
 
         public const string AGENTDTL = "AGENTDTL";
         public const string AGENTEXT = "AGENTEXT";
