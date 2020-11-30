@@ -3106,7 +3106,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                         }
                                                     }
 
-
                                                     if (_errCode == (int)FinanceErrorCode.NoError) {
                                                         _lst = _dc.Finance_SetPitRequest(_pXML_dataList, ref _errCode, ref _errMsg).ToList();
                                                     }
@@ -3121,7 +3120,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             TestMode = 0,
                                                             NonceToken = ""
                                                         });
-
 
                                                         List<SetPitRequestApiActionModel> _subData = new List<SetPitRequestApiActionModel>();
                                                         List<SetPitRequestApiActionReturnModel> _rt = new List<SetPitRequestApiActionReturnModel>();
@@ -11059,20 +11057,22 @@ namespace RollsMary.WebAPI.Finance.Info {
                         Finance_AgentFollowLoginResult _agentFollow = new Finance_AgentFollowLoginResult();
                         _agentFollow = _dc.Finance_AgentFollowLogin(pRt.pRowID, ref _errCode, ref _errMsg).FirstOrDefault();
 
-                        var _loginRt = new LoginChatRoomRt() {
-                            userLogin = _agentFollow.wType,
-                            userExternalId = _agentFollow.wUserCodeIn,
-                            userName = _agentFollow.wCName,
-                            appsId = pRt.pAppsId,
-                        };
+                        if (_errCode == (int)FinanceErrorCode.NoError) {
+                            var _loginRt = new LoginChatRoomRt() {
+                                userLogin = _agentFollow.wType,
+                                userExternalId = _agentFollow.wUserCodeIn,
+                                userName = _agentFollow.wCName,
+                                appsId = pRt.pAppsId,
+                            };
 
-                        List<Finance_GetAgentFollowAgentListResult> _Lst = _dc.Finance_GetAgentFollowAgentList(pRt.pRowID).ToList();
-                        _loginRt.chatUsers = JsonConvert.SerializeObject(_Lst);
+                            List<Finance_GetAgentFollowAgentListResult> _Lst = _dc.Finance_GetAgentFollowAgentList(pRt.pRowID).ToList();
+                            _loginRt.chatUsers = JsonConvert.SerializeObject(_Lst);
 
-                        _rp.RocketChat = RollsMary.Share.Utils.CallApi<LoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/follow/chat/login", _loginRt, 15000, Share.Utils.CallApiMethod.POST);
-                        if (_rp.RocketChat != null && !string.IsNullOrEmpty(_rp.RocketChat.message)) {
-                            _errCode = _rp.RocketChat.code;
-                            _errMsg = _rp.RocketChat.message;
+                            _rp.RocketChat = RollsMary.Share.Utils.CallApi<LoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/follow/chat/login", _loginRt, 15000, Share.Utils.CallApiMethod.POST);
+                            if (_rp.RocketChat != null && !string.IsNullOrEmpty(_rp.RocketChat.message)) {
+                                _errCode = _rp.RocketChat.code;
+                                _errMsg = _rp.RocketChat.message;
+                            }
                         }
                     }
                 } catch (Exception _ex) {
