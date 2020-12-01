@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.Base.ViewModel.Popup {
@@ -139,9 +140,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                 if (_u.wRecordCount > 0) {
                     AgentRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>(_u.wLst.Where(x => x.wRecCategory == "RELATED_AGENT"));
                     AgentCustRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>(_u.wLst.Where(x => x.wRecCategory == "RELATED_AGENT_CUST"));
-                    SetTopBarData(AgentRelatedOutstandingData);
-                    SetRelatedAgentData(AgentRelatedOutstandingData);
-                    SetRelatedAgentCustData(AgentCustRelatedOutstandingData);
+
+                    if (AgentRelatedOutstandingData.Count > 0) {
+                        await SetTopBarData(AgentRelatedOutstandingData);
+                        await SetRelatedAgentData(AgentRelatedOutstandingData);
+                        await SetRelatedAgentCustData(AgentCustRelatedOutstandingData);
+                    }                    
                 } else {
                     AgentRelatedOutstandingData = new DataList<GetAgentRelatedOutstandingResult>();
                 }
@@ -156,7 +160,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
 
-        public void SetTopBarData(DataList<GetAgentRelatedOutstandingResult> pList) {
+        public async Task SetTopBarData(DataList<GetAgentRelatedOutstandingResult> pList) {
             if (pList.Count > 0) {
                 var _RelatedQuery = from item in pList
                                     where (item.wRecCategory == "RELATED_AGENT")
@@ -183,20 +187,27 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        public void SetRelatedAgentData(DataList<GetAgentRelatedOutstandingResult> pList) {
+        public async Task SetRelatedAgentData(DataList<GetAgentRelatedOutstandingResult> pList) {
             if (pList.Count > 0) {    
                 Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
                 OutstandingAgentItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
+
+                List<Tuple<string, Task<GetSMSAgentOutstandingRp>>> _tasklist = new List<Tuple<string, Task<GetSMSAgentOutstandingRp>>>();
+                foreach (var _agent in pList) {
+                    _tasklist.Add(new Tuple<string, Task<GetSMSAgentOutstandingRp>>(
+                        _agent.wAgentCodeIn,
+                        __repository.GetSMSAgentOutstandingAsync(new GetSMSAgentOutstandingRt() { pAgentCodeIn = _agent.wAgentCodeIn })
+                        ));
+                }
+
+                await Task.WhenAll(_tasklist.Select(s => s.Item2));
 
                 foreach (var item in pList) {
                     string _rule = "";
                     string _label = "";
                     _osItemModel = new Model.AgentRelatedOutstandingItemModel();
 
-                    GetSMSAgentOutstandingRt _rt = new GetSMSAgentOutstandingRt();
-                    _rt.pAgentCodeIn = item.wAgentCodeIn;
-                    GetSMSAgentOutstandingRp _u = __repository.GetSMSAgentOutstanding(_rt);
-
+                    GetSMSAgentOutstandingRp _u = await _tasklist.Where(s => s.Item1 == item.wAgentCodeIn).Select(s => s.Item2).FirstOrDefault();
                     if (_u.wRecordCount > 0) {
                         GetSMSAgentOutstandingResult _result = _u.wLst.FirstOrDefault();
 
@@ -229,7 +240,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        public void SetRelatedAgentCustData(DataList<GetAgentRelatedOutstandingResult> pList) {
+        public async Task SetRelatedAgentCustData(DataList<GetAgentRelatedOutstandingResult> pList) {
             if (pList.Count > 0) {
                 Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
                 OutstandingAgentCustItemList = new ObservableCollection<Model.AgentRelatedOutstandingItemModel>();
