@@ -69,8 +69,8 @@ namespace RollsMary.Agent.Helper {
         //    return "The param type is:" + test.GetType();
         //}
 
-        public void popupAgentRelatedOutstanding(string pFunctionCd, string pAgentCodeIn, long pCustomerRid) {
-            _cmCefVM.PopupAgentRelatedOutstanding(pFunctionCd, pAgentCodeIn, pCustomerRid);
+        public void popupAgentRelatedOutstanding(string pFunctionCd, string pAgentCodeIn, string pCustomerRid) {
+            _cmCefVM.PopupAgentRelatedOutstanding(pFunctionCd, pAgentCodeIn, long.Parse(pCustomerRid));
         }
     }
 }
