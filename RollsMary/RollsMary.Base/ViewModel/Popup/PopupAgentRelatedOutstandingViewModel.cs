@@ -178,10 +178,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Model.AgentRelatedOutstandingItemModel _osItemModel = new Model.AgentRelatedOutstandingItemModel();
 
                 foreach (var item in _RelatedQuery) {
-                    RelatedName = (RelatedName == "" ? "" : ",") + item.wSourceCName;
+                    RelatedName += (RelatedName == "" ? "" : ",") + item.wSourceCName;
                     string _rule = "";
                     _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB);
-                    RelatedRule = (RelatedRule == "" ? "" : " | ") + (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wSourceIdentity).Select(q => q.Title).FirstOrDefault() ?? string.Empty) + "(" + _rule + ")";
+                    RelatedRule += (RelatedRule == "" ? "" : " | ") + (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wSourceIdentity).Select(q => q.Title).FirstOrDefault() ?? string.Empty) + "(" + _rule + ")";
                     RelatedAgent = item.wSourceAgentCode_Display + " " + item.wSourceAgentCName;
                 }
             }
