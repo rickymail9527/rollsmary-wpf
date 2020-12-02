@@ -2289,20 +2289,25 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             series1.Points.Add(new SeriesPoint(Lang.txtPreYearMth_ThreeMonths, pSeries1.Where(q => q.wTitle == Lang.txtPreYearMth_ThreeMonths).FirstOrDefault().wPoint));
             series1.Points.Add(new SeriesPoint(Lang.txtPreYearMth_OneMonths, pSeries1.Where(q => q.wTitle == Lang.txtPreYearMth_OneMonths).FirstOrDefault().wPoint));
             series1.Points.Add(new SeriesPoint(Lang.txtPreYearMth_EndLastYear, pSeries1.Where(q => q.wTitle == Lang.txtPreYearMth_EndLastYear).FirstOrDefault().wPoint));
-    
+
             chartControl1.Series.AddRange(new Series[] { series1 });
             chartControl1.Series[0].LabelsVisibility = DevExpress.Utils.DefaultBoolean.True;
             BarSeriesLabel seriesLabel = chartControl1.Series[0].Label as BarSeriesLabel;
             seriesLabel.Border.Color = Color.White;
             seriesLabel.Position = BarSeriesLabelPosition.Top;
             seriesLabel.TextOrientation = TextOrientation.Horizontal;
-            seriesLabel.TextPattern = "{V:p0}";
+            seriesLabel.TextPattern = "{V:N02}";
+            //seriesLabel.TextPattern = "{V:p0}";
             series1.ShowInLegend = false;
 
             AxisY axisY = ((XYDiagram)chartControl1.Diagram).AxisY;
             AxisX axisX = ((XYDiagram)chartControl1.Diagram).AxisX;
-            axisY.Label.NumericOptions.Format = NumericFormat.Percent;
-            axisY.Label.TextPattern = "{V:p0}";
+            axisY.Label.NumericOptions.Format = NumericFormat.Number;
+            axisY.Title.Visibility = DefaultBoolean.True;
+            axisY.Title.Text = Lang.txtHKD + " | " + Lang.txtUnitM + "  ";
+            axisY.Title.Font = new Font(series1.Label.Font.FontFamily, 15);
+            axisY.Label.Visible = false;
+            //axisY.Label.TextPattern = "{V:p0}";
 
             NumericScaleOptions xAxisOptions = ((XYDiagram)chartControl1.Diagram).AxisY.NumericScaleOptions;
             //xAxisOptions.ScaleMode = ScaleMode.Manual;
@@ -15509,7 +15514,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Pictures.Add(GetChartImage(GetDoughnutChart_Contribution(_chart_Contribution), ImageFormat.Png), ExcelPictureFormat.Png, new AnchorCell(_ws.Columns["G"], _ws.Rows[CurrRow - 10], true), 600, 600, LengthUnit.Pixel);
             _ws.Cells["B" + (CurrRow + 1)].Row.Height += 400;
             CurrRow++;
-            //bar chart
+
+
+            //Bar chart  #Bar.Accu
             List<ChartSeriesModel> _contribution = new List<ChartSeriesModel>();
             List<ChartSeriesModel> _contribution_NoSpecial = new List<ChartSeriesModel>();
 
@@ -15522,22 +15529,23 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             var _oneMonths = LstGetRptMDV5AgentCumulativePerformance.Where(q => q.YearMthType == 6).FirstOrDefault();
             var _endLastYear = LstGetRptMDV5AgentCumulativePerformance.Where(q => q.YearMthType == 7).FirstOrDefault();
 
-            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_FiveYears, wPoint = _fiveYears.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_fiveYears.Contribution ?? 0)) / Math.Abs(_fiveYears.Contribution ?? 0)) });
-            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeYears, wPoint = _threeYears.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_threeYears.Contribution ?? 0)) / Math.Abs(_threeYears.Contribution ?? 0)) });
-            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneYear, wPoint = _oneYear.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_oneYear.Contribution ?? 0)) / Math.Abs(_oneYear.Contribution ?? 0)) });
-            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_SixMonths, wPoint = _sixMonths.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_sixMonths.Contribution ?? 0)) / Math.Abs(_sixMonths.Contribution ?? 0)) });
-            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeMonths, wPoint = _threeMonths.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_threeMonths.Contribution ?? 0)) / Math.Abs(_threeMonths.Contribution ?? 0)) });
-            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneMonths, wPoint = _oneMonths.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_oneMonths.Contribution ?? 0)) / Math.Abs(_oneMonths.Contribution ?? 0)) });
-            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_EndLastYear, wPoint = _endLastYear.Contribution == 0 ? 0 : (((_current.Contribution ?? 0) - (_endLastYear.Contribution ?? 0)) / Math.Abs(_endLastYear.Contribution ?? 0)) });
+
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_FiveYears, wPoint = (_fiveYears.Contribution ?? 0) / 10000 });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeYears, wPoint = (_threeYears.Contribution ?? 0) / 10000 });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneYear, wPoint = (_oneYear.Contribution ?? 0) / 10000 });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_SixMonths, wPoint = (_sixMonths.Contribution ?? 0) / 10000 });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeMonths, wPoint = (_threeMonths.Contribution ?? 0) / 10000 });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneMonths, wPoint = (_oneMonths.Contribution ?? 0) / 10000 });
+            _contribution.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_EndLastYear, wPoint = (_endLastYear.Contribution ?? 0) / 10000 });
 
 
-            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_FiveYears, wPoint = _fiveYears.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_fiveYears.Contribution_NoSpecial ?? 0)) / Math.Abs(_fiveYears.Contribution_NoSpecial ?? 0)) });
-            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeYears, wPoint = _threeYears.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_threeYears.Contribution_NoSpecial ?? 0)) / Math.Abs(_threeYears.Contribution_NoSpecial ?? 0)) });
-            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneYear, wPoint = _oneYear.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_oneYear.Contribution_NoSpecial ?? 0)) / Math.Abs(_oneYear.Contribution_NoSpecial ?? 0)) });
-            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_SixMonths, wPoint = _sixMonths.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_sixMonths.Contribution_NoSpecial ?? 0)) / Math.Abs(_sixMonths.Contribution_NoSpecial ?? 0)) });
-            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeMonths, wPoint = _threeMonths.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_threeMonths.Contribution_NoSpecial ?? 0)) / Math.Abs(_threeMonths.Contribution_NoSpecial ?? 0)) });
-            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneMonths, wPoint = _oneMonths.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_oneMonths.Contribution_NoSpecial ?? 0)) / Math.Abs(_oneMonths.Contribution_NoSpecial ?? 0)) });
-            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_EndLastYear, wPoint = _endLastYear.Contribution_NoSpecial == 0 ? 0 : (((_current.Contribution_NoSpecial ?? 0) - (_endLastYear.Contribution_NoSpecial ?? 0)) / Math.Abs(_endLastYear.Contribution_NoSpecial ?? 0)) });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_FiveYears, wPoint = (_fiveYears.Contribution_NoSpecial ?? 0) / 10000 });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeYears, wPoint = (_threeYears.Contribution_NoSpecial ?? 0) / 10000 });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneYear, wPoint = (_oneYear.Contribution_NoSpecial ?? 0) / 10000 });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_SixMonths, wPoint = (_sixMonths.Contribution_NoSpecial ?? 0) / 10000 });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_ThreeMonths, wPoint = (_threeMonths.Contribution_NoSpecial ?? 0) / 10000 });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_OneMonths, wPoint = (_oneMonths.Contribution_NoSpecial ?? 0) / 10000 });
+            _contribution_NoSpecial.Add(new ChartSeriesModel { wTitle = Lang.txtPreYearMth_EndLastYear, wPoint = (_endLastYear.Contribution_NoSpecial ?? 0) / 10000 });
 
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCumulativePerformance;
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500);
@@ -16003,8 +16011,23 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
             _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
 
+
+            // 截至 #Cutoff
+            TimeSpan timeCutoff = new TimeSpan(8, 0, 0); //8 o'clock
+            TimeSpan timeNow = DateTime.Now.TimeOfDay;
+            DateTime dateCutoff;
+
+            if (timeNow < timeCutoff)
+                dateCutoff = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day - 1, 8, 0, 0);  // Yesteray 8:00 am
+            else
+                dateCutoff = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 8, 0, 0);    // Today 8:00 am
+
+            string sTextCutoff = "(" + Lang.txtCutoff + " " + dateCutoff.ToString(ConstantString.STR_DATEMINUTE) + ")";
+
+
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_InsufficientCashLoanPrincipalRecovery;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_InsufficientCashLoanPrincipalRecovery + "\n" + sTextCutoff;
+
             _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.CHIOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_all.CHIOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.CHIOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_macau.CHIOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.CHIOUOutstanding != null ? FormatAgentInfoAmount((decimal)_rc_philippines.CHIOUOutstanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
@@ -16029,10 +16052,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
             FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
                false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+            _ws.Cells["B" + (CurrRow + 1)].GetCharacters((Lang.txtContribution_InsufficientCashLoanPrincipalRecovery + "\n").Length, sTextCutoff.Length).Font.Size = 320;
+            _ws.Cells["B" + (CurrRow + 1)].Style.WrapText = true;
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 1600;
 
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_ProjectLosses;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_ProjectLosses + "\n" + sTextCutoff;
+
             _ws.Cells["C" + (CurrRow + 1)].Value = _rc_all.AssetOustanding != null ? FormatAgentInfoAmount((decimal)_rc_all.AssetOustanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             _ws.Cells["E" + (CurrRow + 1)].Value = _rc_macau.AssetOustanding != null ? FormatAgentInfoAmount((decimal)_rc_macau.AssetOustanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
             _ws.Cells["G" + (CurrRow + 1)].Value = _rc_philippines.AssetOustanding != null ? FormatAgentInfoAmount((decimal)_rc_philippines.AssetOustanding, ConstantString.STR_AMT_FORMAT_SHORT) : "-";
@@ -16057,7 +16083,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                false, "", true, 12, 13, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
             FormatFreeStyle(_ws, "O", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
                false, "", true, 14, 15, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
+            _ws.Cells["B" + (CurrRow + 1)].GetCharacters((Lang.txtContribution_ProjectLosses + "\n").Length, sTextCutoff.Length).Font.Size = 320;
+            _ws.Cells["B" + (CurrRow + 1)].Style.WrapText = true;
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 1600;
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContribution_OtherExemptions;
@@ -16101,6 +16129,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Row.Height += 800;
 
+            _ws.Cells["B" + (CurrRow + 1)].Column.Width = 14300;
+
+            for (int i = 2; i <= 5; i++)
+                _ws.Columns[i].SetWidth(90, LengthUnit.Pixel);
 
             CurrRow++;
 

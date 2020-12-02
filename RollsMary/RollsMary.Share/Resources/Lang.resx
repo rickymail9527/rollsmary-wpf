@@ -34451,7 +34451,7 @@
     <value>1個月前</value>
   </data>
 	<data name="txtPreYearMth_EndLastYear" xml:space="preserve">
-    <value>年初至今</value>
+    <value>現時</value>
   </data>
 	<data name="txtCumulativePerformance" xml:space="preserve">
     <value>累計表現(包含特批收益)</value>

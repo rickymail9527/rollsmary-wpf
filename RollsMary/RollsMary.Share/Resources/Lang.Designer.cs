@@ -52742,7 +52742,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 年初至今.
+        ///   Looks up a localized string similar to 現時.
         /// </summary>
         public static string txtPreYearMth_EndLastYear {
             get {
