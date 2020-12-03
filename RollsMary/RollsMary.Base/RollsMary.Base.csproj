@@ -436,6 +436,7 @@
     <Compile Include="ViewModel\Popup\PopupCRMPreferenceProfileNewSettingViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupCRMPreferenceProfileSettingViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentRelatedOutstandingItemViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupMessageConfirmViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMessageQRCodeItemViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentBlackLstViewModel.cs" />
     <Compile Include="ViewModel\PopupIVRDirectCallViewModel.cs" />
@@ -535,6 +536,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupAgentRelatedOutstandingItemView.xaml.cs">
       <DependentUpon>PopupAgentRelatedOutstandingItemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupMessageConfirmView.xaml.cs">
+      <DependentUpon>PopupMessageConfirmView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupMessageQRCodeItemView.xaml.cs">
       <DependentUpon>PopupMessageQRCodeItemView.xaml</DependentUpon>
@@ -789,6 +793,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupAgentRelatedOutstandingItemView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupMessageConfirmView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -2560,6 +2568,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_CountTelRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.OnlyMsgRp_Base.datasource">

@@ -615,6 +615,7 @@
     <Compile Include="ResponseModels\Base\GetSMSHistoryBySMSTypeRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSLang_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSTemplateByTemplatePrefixRp.cs" />
+    <Compile Include="ResponseModels\Base\GetUsrSMSTel_CountTelRp.cs" />
     <Compile Include="ResponseModels\Base\SUNCRM_GetAgentActivityCountRp.cs" />
     <Compile Include="ResponseModels\Base\SUNCRM_GetAgentActivityListRp.cs" />
     <Compile Include="ResponseModels\Base\SUNCRM_GetAgentCalendarRp.cs" />

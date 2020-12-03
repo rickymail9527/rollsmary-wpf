@@ -2005,6 +2005,7 @@
     <Compile Include="RequestModels\Base\GetBPlayTranDtl_BaseRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
     <Compile Include="RequestModels\Base\GetSMSAgentOutstandingRt.cs" />
+    <Compile Include="RequestModels\Base\GetUsrSMSTel_CountTelRt.cs" />
     <Compile Include="RequestModels\Base\SetDocumentSUNERPModel.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityCountRt.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityListRt.cs" />

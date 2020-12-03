@@ -5266,33 +5266,33 @@ namespace RollsMary.Store.ViewModel {
                 bool _RtnResult = Set_Transfer(ref pTCM, true, isPrint);
 
                 if (_RtnResult) {
-                    if (new string[] { "TRANSFER", "DEPOSIT" }.Contains(FinancialServiceType)) {
+                    //if (new string[] { "TRANSFER", "DEPOSIT" }.Contains(FinancialServiceType)) {
 
-                        StoreRepository _repository = new StoreRepository();
-                        List<AgentListRt> AgentList = new List<AgentListRt>() { };
+                    //    StoreRepository _repository = new StoreRepository();
+                    //    List<AgentListRt> AgentList = new List<AgentListRt>() { };
 
-                        if (FinancialServiceType == "TRANSFER") {
-                            foreach (TransferAgentModel item in TransferAgent_Data.Where(q => q.wAmount > 0)) {
-                                AgentList.Add(new AgentListRt() { wAgentCodeIn = item.wAgentCodeIn });
-                            }
-                        } else {
-                            AgentList.Add(new AgentListRt() { wAgentCodeIn = UcAgentVM.wAgentCodeIn });
-                        }
+                    //    if (FinancialServiceType == "TRANSFER") {
+                    //        foreach (TransferAgentModel item in TransferAgent_Data.Where(q => q.wAmount > 0)) {
+                    //            AgentList.Add(new AgentListRt() { wAgentCodeIn = item.wAgentCodeIn });
+                    //        }
+                    //    } else {
+                    //        AgentList.Add(new AgentListRt() { wAgentCodeIn = UcAgentVM.wAgentCodeIn });
+                    //    }
 
-                        GetUsrSMSTel_CountTelRp _rtn = await _repository.GetUsrSMSTel_CountTelAsync(new GetUsrSMSTel_CountTelRt() {
-                            pTranAgentList = AgentList.ToArray()
-                            , pUserLineGrp = LoginInfo.wLineGrp
-                        });
-                        string SMSNoticeMsg = "";
-                        if (_rtn.wLst != null) {
-                            foreach (GetUsrSMSTel_CountTelResult item in _rtn.wLst.Where(q => q.wTelCount == 0 && q.wExcludeSMSNotice == 'N')) {
-                                SMSNoticeMsg += string.Format(Lang.global_msgSMSNotice, item.wAgentCode_Old) + "\r\n";
-                            }
-                            if (SMSNoticeMsg != "")
-                                ShowMessage(DialogType.PopupInfo, SMSNoticeMsg, 6, false, Lang.global_msgInformationHeader);
-                        }
-                        //ShowMessage(DialogType.Warning, SMSNoticeMsg);
-                    }
+                    //    GetUsrSMSTel_CountTelRp _rtn = await _repository.GetUsrSMSTel_CountTelAsync(new GetUsrSMSTel_CountTelRt() {
+                    //        pTranAgentList = AgentList.ToArray()
+                    //        , pUserLineGrp = LoginInfo.wLineGrp
+                    //    });
+                    //    string SMSNoticeMsg = "";
+                    //    if (_rtn.wLst != null) {
+                    //        foreach (GetUsrSMSTel_CountTelResult item in _rtn.wLst.Where(q => q.wTelCount == 0 && q.wExcludeSMSNotice == 'N')) {
+                    //            SMSNoticeMsg += string.Format(Lang.global_msgSMSNotice, item.wAgentCode_Old) + "\r\n";
+                    //        }
+                    //        if (SMSNoticeMsg != "")
+                    //            ShowMessage(DialogType.PopupInfo, SMSNoticeMsg, 6, false, Lang.global_msgInformationHeader);
+                    //    }
+                    //    //ShowMessage(DialogType.Warning, SMSNoticeMsg);
+                    //}
 
                     //OP#38645 超出上限SMS
                     if (IsWithdraw) {

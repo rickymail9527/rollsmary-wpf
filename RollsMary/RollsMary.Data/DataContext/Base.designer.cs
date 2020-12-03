@@ -1275,6 +1275,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserRid, pViewModelCode);
 			return ((ISingleResult<GetIsSkipAgentRelatedOutstandingAuthRightResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsrSMSTel_CountTel")]
+		public ISingleResult<GetUsrSMSTel_CountTelResult> GetUsrSMSTel_CountTel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTranAgentList, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pUserLineGrp)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTranAgentList, pUserLineGrp);
+			return ((ISingleResult<GetUsrSMSTel_CountTelResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentByAgentCodeResult
@@ -62484,6 +62491,86 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wIsSkip != value))
 				{
 					this._wIsSkip = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetUsrSMSTel_CountTelResult
+	{
+		
+		private string _wUpAgentCodeIn;
+		
+		private System.Nullable<char> _wExcludeSMSNotice;
+		
+		private System.Nullable<int> _wTelCount;
+		
+		private string _wAgentCode_Old;
+		
+		public GetUsrSMSTel_CountTelResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wUpAgentCodeIn
+		{
+			get
+			{
+				return this._wUpAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wUpAgentCodeIn != value))
+				{
+					this._wUpAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExcludeSMSNotice", DbType="Char(1)")]
+		public System.Nullable<char> wExcludeSMSNotice
+		{
+			get
+			{
+				return this._wExcludeSMSNotice;
+			}
+			set
+			{
+				if ((this._wExcludeSMSNotice != value))
+				{
+					this._wExcludeSMSNotice = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelCount", DbType="Int")]
+		public System.Nullable<int> wTelCount
+		{
+			get
+			{
+				return this._wTelCount;
+			}
+			set
+			{
+				if ((this._wTelCount != value))
+				{
+					this._wTelCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
 				}
 			}
 		}
