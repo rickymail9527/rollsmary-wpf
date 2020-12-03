@@ -1,0 +1,81 @@
+﻿1.insert data into RollsMary.dbo.mFunction
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'EDITROUTEMACHINEBETTING')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction (wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard,
+							wChkAuthActionCode, wChkIVR, wIsKeepLog, wReqAgentLock, wDesc)
+	VALUES  ('EDITROUTEMACHINEBETTING', -- wFunctionCd - varchar(40)
+			 'PLACE_ROOT', -- wParentCd - varchar(40)
+			 'RollsMary.Place.View.EditRouteMachineBettingView', -- wNamespace - varchar(100)
+			 'MENU', -- wActionType - varchar(15)
+			 'A', -- wStatus - char(1)
+			 'RollsMary.Place.dll', -- wDllName - varchar(30)
+			 10, -- wSort - int
+			 'N', -- wChkStaffCard - char(1)
+			 'N', -- wChkActionCode - char(1)
+			 'N', -- wChkAuthStaffCard - char(1)
+			 'N', -- wChkAuthActionCode - char(1)
+			 'N', -- wChkIVR - char(1)
+			 'N', -- wIsKeepLog - char(1)
+			 'N', -- wReqAgentLock - char(1)
+			 N'修改投注記錄'  -- wDesc - nvarchar(50)
+			 ),
+			 ('EDITROUTEMACHINEBETTING', -- wFunctionCd - varchar(40)
+			 'PLACE_ROOT', -- wParentCd - varchar(40)
+			 'RollsMary.Place.View.EditRouteMachineBettingView', -- wNamespace - varchar(100)
+			 'SEARCH', -- wActionType - varchar(15)
+			 'A', -- wStatus - char(1)
+			 'RollsMary.Place.dll', -- wDllName - varchar(30)
+			 10, -- wSort - int
+			 'Y', -- wChkStaffCard - char(1)
+			 'N', -- wChkActionCode - char(1)
+			 'N', -- wChkAuthStaffCard - char(1)
+			 'N', -- wChkAuthActionCode - char(1)
+			 'N', -- wChkIVR - char(1)
+			 'N', -- wIsKeepLog - char(1)
+			 'N', -- wReqAgentLock - char(1)
+			 N'修改投注記錄'  -- wDesc - nvarchar(50)
+			 ),
+			 ('EDITROUTEMACHINEBETTING', -- wFunctionCd - varchar(40)
+			 'PLACE_ROOT', -- wParentCd - varchar(40)
+			 'RollsMary.Place.View.EditRouteMachineBettingView', -- wNamespace - varchar(100)
+			 'RESET', -- wActionType - varchar(15)
+			 'A', -- wStatus - char(1)
+			 'RollsMary.Place.dll', -- wDllName - varchar(30)
+			 10, -- wSort - int
+			 'N', -- wChkStaffCard - char(1)
+			 'N', -- wChkActionCode - char(1)
+			 'N', -- wChkAuthStaffCard - char(1)
+			 'N', -- wChkAuthActionCode - char(1)
+			 'N', -- wChkIVR - char(1)
+			 'N', -- wIsKeepLog - char(1)
+			 'N', -- wReqAgentLock - char(1)
+			 N'修改投注記錄'  -- wDesc - nvarchar(50)
+			 )
+END
+
+2.insert data into RollsMary.dbo.mSysTable
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'IS_NEWDB_EDIT_ROUTE_MACHINE_BETTING')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_NEWDB_EDIT_ROUTE_MACHINE_BETTING', -- wItemCode - varchar(50)
+	         N'場面修改路紙機投注記錄是否用新DB', -- wDesc - nvarchar(100)
+	         N'Y', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'EDIT_ROUTE_MACHINE_BETTING_URL')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('EDIT_ROUTE_MACHINE_BETTING_URL', -- wItemCode - varchar(50)
+	         N'場面修改路紙機投注記錄的url', -- wDesc - nvarchar(100)
+	         N'http://192.150.65.27/', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END

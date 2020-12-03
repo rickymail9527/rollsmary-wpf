@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 31.875" name="Rollsmary">
+  <DataContextMoniker Name="/RollsmaryDataContext" />
+  <nestedChildShapes>
+    <classShape Id="467b1b51-c63c-4737-84ee-f9af164eee60" absoluteBounds="1, 0.5, 2, 31.104362386067709">
+      <DataClassMoniker Name="/RollsmaryDataContext/mAgent" />
+      <nestedChildShapes>
+        <elementListCompartment Id="10b26a02-81eb-4bb8-bbc0-33af3854cad2" absoluteBounds="1.0149999999999997, 0.96, 1.9700000000000002, 30.544362386067707" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

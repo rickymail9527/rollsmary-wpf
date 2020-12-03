@@ -1,0 +1,15 @@
+CREATE SCHEMA [apiGet]
+AUTHORIZATION [dbo]
+GO
+GRANT DELETE ON SCHEMA:: [apiGet] TO [acsTest]
+GO
+GRANT EXECUTE ON SCHEMA:: [apiGet] TO [acsTest]
+GO
+GRANT INSERT ON SCHEMA:: [apiGet] TO [acsTest]
+GO
+GRANT SELECT ON SCHEMA:: [apiGet] TO [acsTest]
+GO
+GRANT UPDATE ON SCHEMA:: [apiGet] TO [acsTest]
+GO
+GRANT VIEW DEFINITION ON SCHEMA:: [apiGet] TO [acsTest]
+GO

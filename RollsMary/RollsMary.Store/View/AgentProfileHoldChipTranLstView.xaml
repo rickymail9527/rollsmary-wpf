@@ -1,0 +1,111 @@
+﻿<local:BaseCore  
+    x:Class="RollsMary.Store.View.AgentProfileHoldChipTranLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d">
+    <DockPanel>
+        <DockPanel.Resources>
+
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <Style x:Key="flatButton" TargetType="Button">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}">
+                                <ContentPresenter />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="Blue" />
+                <Setter Property="Cursor" Value="Hand" />
+            </Style>
+        </DockPanel.Resources>
+
+
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}" />
+            <StackPanel>
+                <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
+            </StackPanel>
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <uc:UcPagerView
+                    HorizontalAlignment="Right"
+                    DataContext="{Binding UcPagerVM}"
+                    DockPanel.Dock="Bottom" />
+                <b:ListViewEx
+                    x:Name="lvMarker"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    ItemsSource="{Binding AgentProfileHoldChipTranList}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectionMode="Single"
+                    Tag="AgentProfileHoldChipTranList">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvMarker}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Visibility="{Binding IsShowEditBtn, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <!--戶口-->
+                            <GridViewColumn DisplayMemberBinding="{Binding AgentCName}" Header="{x:Static lang:Lang.global_txtAgent}" />
+                            <!--凍結編號-->
+                            <GridViewColumn DisplayMemberBinding="{Binding RequestRefNo}" Header="{x:Static lang:Lang.txtFundInHoldRefNo }" />
+                            <!--類型-->
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding HoldType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:HoldTypeLst.Options}}" Header="{x:Static lang:Lang.global_txtTypeCode}"/>-->
+                            <!--期限-->
+                            <GridViewColumn DisplayMemberBinding="{Binding ExpiryType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ExpiryTypeLst.Options}}" Header="{x:Static lang:Lang.wCreditLimitDate}"/>
+                            <!--到期日期-->
+                            <GridViewColumn DisplayMemberBinding="{Binding ExpiryDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtExpiryDate}"/>
+                            <!--貨幣-->
+                            <GridViewColumn DisplayMemberBinding="{Binding CurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
+                            <!--凍結金額-->
+                            <GridViewColumn DisplayMemberBinding="{Binding HoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtFreezeAmount10k}"/>
+                            <!--確認的經手人-->
+                            <GridViewColumn DisplayMemberBinding="{Binding ConfirmUserCName}" Header="{x:Static lang:Lang.txtConfirmBy}"/>
+                            <!--確認的經手人的公司-->
+                            <GridViewColumn DisplayMemberBinding="{Binding ConfirmCompCName}" Header="{x:Static lang:Lang.txtConfirmCompany}"/>
+                            <!--狀態-->
+                            <GridViewColumn DisplayMemberBinding="{Binding HoldStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:HoldStatusLst.Options}}" Header="{x:Static lang:Lang.txtQueryStatus}"/>
+                            <!--創建日期-->
+                            <GridViewColumn DisplayMemberBinding="{Binding CrtTimestamp,Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtCrtdt}"/>
+                            <!--更新日期-->
+                            <GridViewColumn DisplayMemberBinding="{Binding UpdDT,Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtUpdt}"/>
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
