@@ -256,6 +256,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                     _rule = GetRelatedRule(item.wIsManual, item.wIsSameIDNo, item.wIsSameDOB);
 
+                    _osItemModel.wCustIdentityDisplay = (AgentRelatedOutstandingIdentityOptLst.Options.Where(q => q.Key == item.wSourceIdentity).Select(q => q.Title + ": ").FirstOrDefault() ?? string.Empty);                    
                     _osItemModel.wAgentCode_Display = item.wAgentCode_Display;
                     _osItemModel.wAgentCodeIn = item.wAgentCodeIn;
                     _osItemModel.wRelatedCName = item.wRelatedCName;
@@ -276,15 +277,14 @@ namespace RollsMary.Base.ViewModel.Popup {
         public string GetRelatedRule(string pIsManual, string pIsSameIDNo, string pIsSameDOB) {
             string _ruleString = "";
 
-            if (pIsManual == "Y") {
-                _ruleString = "手動";
-            } else {
-                if (pIsSameIDNo == "Y")
-                    _ruleString = "証件";
+            if (pIsSameIDNo == "Y")
+                _ruleString = "証件";
 
-                if (pIsSameDOB == "Y")
-                    _ruleString = (_ruleString == "" ? "" : ",") + "出生日期";
-            }
+            if (pIsSameDOB == "Y")
+                _ruleString += (_ruleString == "" ? "" : ",") + "出生日期";
+
+            if (pIsManual == "Y")
+                _ruleString += (_ruleString == "" ? "" : ",") + "手動";
 
             return _ruleString;
         }
