@@ -302,9 +302,9 @@ namespace RollsMary.Base.ViewModel.Popup {
             } else if (pDayPassed == 0) {
                 _dayPassString = "(" + Lang.txtOSTodayExpire + ")";
             } else if (pDayPassed < 0) {
-                _dayPassString = string.Format("(" + Lang.txtOSDayPassExpiryDate + ")", Math.Abs(pDayPassed.Value).ToString(ConstantString.STR_DAY_FORMAT));
+                _dayPassString = string.Format("(" + Lang.txtOSDayPassExpiryDate + ")", Math.Abs(pDayPassed.Value).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT));
             } else {
-                _dayPassString = string.Format("(" + Lang.txtOSDayPassFreezeAmt + ")", Math.Abs(pDayPassed.Value).ToString(ConstantString.STR_DAY_FORMAT), string.Format(_amtFmt, pOutstanding / _amtBase));
+                _dayPassString = string.Format("(" + Lang.txtOSDayPassFreezeAmt + ")", Math.Abs(pDayPassed.Value).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), string.Format(_amtFmt, pOutstanding / _amtBase));
             }
 
             return Lang.txtOutStandStr + _osString + _dayPassString;
@@ -323,9 +323,9 @@ namespace RollsMary.Base.ViewModel.Popup {
             } else if (pDayPassed == 0) {
                 _dayPassString = "(" + Lang.txtOSTodayExpire + ")";
             } else if (pDayPassed < 0) {
-                _dayPassString = string.Format("(" + Lang.txtOSDayPassExpiryDate + ")", Math.Abs(pDayPassed.Value).ToString(ConstantString.STR_DAY_FORMAT));
+                _dayPassString = string.Format("(" + Lang.txtOSDayPassExpiryDate + ")", Math.Abs(pDayPassed.Value).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT));
             } else {
-                _dayPassString = string.Format("(" + Lang.txtOSDayPassExpired + ")", Math.Abs(pDayPassed.Value).ToString(ConstantString.STR_DAY_FORMAT));
+                _dayPassString = string.Format("(" + Lang.txtOSDayPassExpired + ")", Math.Abs(pDayPassed.Value).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT));
             }
 
             return Lang.txtOutStandCustStr + _osString + _dayPassString;
