@@ -287,8 +287,8 @@ namespace RollsMary.Base.ViewModel {
                                         if (_tmpResult.wType == "B") {
                                             chipBAmt = chipBAmt + ((_tmpResult.wAmount ?? 0) * ((_tmpResult.wTranType == "CS") ? 1 : -1));
                                         }
-                                        if (_result.wTranType == "CS" && _result.wType == "B") {
-                                            _ChipBCSAgentLst.Add(new AgentListRt() { wAgentCodeIn = _result.wAgentCodeIn });
+                                        if (_tmpResult.wTranType == "CS" && _tmpResult.wType == "B") {
+                                            _ChipBCSAgentLst.Add(new AgentListRt() { wAgentCodeIn = _tmpResult.wAgentCodeIn });
                                         }
                                     }
                                 }
@@ -374,6 +374,34 @@ namespace RollsMary.Base.ViewModel {
                         }
                         //ShowMessage(DialogType.PopupInfo, SMSNoticeMsg, 6, false, Lang.global_msgInformationHeader);
                     }
+                }
+            }
+        }
+
+        public void CheckSMSNotice(List<string> agentList) {
+            List<AgentListRt> _ChipBCSAgentLst = new List<AgentListRt>();
+            foreach (string agentCodeIn in agentList) {
+                _ChipBCSAgentLst.Add(new AgentListRt() { wAgentCodeIn = agentCodeIn });
+            }
+            if (_ChipBCSAgentLst.Count > 0) {
+                BaseRepository _repository = new BaseRepository();
+
+                GetUsrSMSTel_CountTelRp _rtn = _repository.GetUsrSMSTel_CountTel(new GetUsrSMSTel_CountTelRt() {
+                    pTranAgentList = _ChipBCSAgentLst.ToArray()
+                    , pUserLineGrp = LoginInfo.wLineGrp
+                });
+                string SMSNoticeMsg = "";
+                if (_rtn.wLst != null) {
+                    foreach (GetUsrSMSTel_CountTelResult item in _rtn.wLst.Where(q => q.wTelCount == 0 && q.wExcludeSMSNotice == 'N')) {
+                        SMSNoticeMsg += string.Format(Lang.global_msgSMSNotice, item.wAgentCode_Old) + "\r\n";
+                    }
+                    if (SMSNoticeMsg != "") {
+                        CreatePopup(typeof(View.Popup.PopupMessageConfirmView), "", new MessageModel() {
+                            dialogType = DialogType.Warning
+                                    , pMessage = SMSNoticeMsg
+                        });
+                    }
+                    //ShowMessage(DialogType.PopupInfo, SMSNoticeMsg, 6, false, Lang.global_msgInformationHeader);
                 }
             }
         }
