@@ -14,6 +14,7 @@ namespace RollsMary.Base.Model
         public string wIsSameDOB { get; set; }
         public string wIsManual { get; set; }
         public string wRecRuleDisplay { get; set; }
+        public string wCustIdentityDisplay { get; set; }
 
         public decimal wOutstandingHKD { get; set; }
         public int wDayPassed { get; set; }
