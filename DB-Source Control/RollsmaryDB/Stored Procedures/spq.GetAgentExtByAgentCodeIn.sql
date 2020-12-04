@@ -58,6 +58,7 @@ BEGIN
 		mae.wLabelIsFreeMargin,
 		mae.wIsFamous,
 		mae.wSunAppTransferLimit,
+		mae.wIsSunAppTransfer,
 		mae.wIsSpecApprovedCredit,
 		ma.wAgentType,
 		ma2.wAgentCodeIn AS wMDBossAgentCodeIn,
@@ -110,7 +111,14 @@ BEGIN
 		mae.wOtherLineGrpStoreNegative,
 		mae.wOtherLineGrpStoreNegativeAmt,
 		mae.wFreeHandlingFee,
-		mae.wIsAgentNameChanged
+		mae.wIsAgentNameChanged,
+		mae.wProfessionCode, 
+		mae.wProfessionRemark, 
+		mae.wProfessionPosition, 
+		mae.wSourceOfFundCode, 
+		mae.wSourceOfFundRemark,
+		mae.wReferrerProfileRID,
+		mae.wExcludeSMSNotice
 	FROM dbo.mAgentExt mae
 	LEFT JOIN mAgentIdentity mi ON mae.wAgentCodeIn = mi.wAgentCodeIn AND mi.wType = 'STAR'
 	INNER JOIN dbo.mAgent ma ON ma.wAgentCodeIn = mae.wAgentCodeIn
@@ -127,6 +135,18 @@ BEGIN
 	LEFT JOIN dbo.mCountryDtl province ON province.wCountryDtlCode = mae.wProvinceCode
 	LEFT JOIN dbo.mCountryDtl city ON city.wCountryDtlCode = mae.wCityCode
 	LEFT JOIN dbo.mCountryDtl county ON county.wCountryDtlCode = mae.wCountyCode
+	LEFT JOIN dbo.mCountryDtl street ON street.wCountryDtlCode = mae.wStreetCode
+	LEFT JOIN SUNERP.dbo.PokerAgent pa ON pa.AgentCodeIn=mae.wAgentCodeIn
+	WHERE mae.wAgentCodeIn = @pAgentCodeIn
+
+END
+
+
+
+
+
+GO
+yCode
 	LEFT JOIN dbo.mCountryDtl street ON street.wCountryDtlCode = mae.wStreetCode
 	LEFT JOIN SUNERP.dbo.PokerAgent pa ON pa.AgentCodeIn=mae.wAgentCodeIn
 	WHERE mae.wAgentCodeIn = @pAgentCodeIn
