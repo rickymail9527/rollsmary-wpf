@@ -34930,4 +34930,7 @@
   <data name="txtRelateAgentCust" xml:space="preserve">
     <value>相關戶口客人</value>
   </data>
+	<data name="action_SMSNOTICE_Type" xml:space="preserve">
+    <value>電話訊息提示</value>
+  </data>
 </root>
