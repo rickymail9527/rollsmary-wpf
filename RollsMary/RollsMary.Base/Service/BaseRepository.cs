@@ -916,6 +916,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public GetTransferAllTranRp GetTransferAllTran(GetByGUIDRt pRt) {
+            GetTransferAllTranRp _rtn = new GetTransferAllTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTransferAllTran(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetTransferAllTran_PrintRp> GetTransferAllTran_PrintAsync(GetByGUIDRt pRt) {
             GetTransferAllTran_PrintRp _rtn = new GetTransferAllTran_PrintRp();
             using (var _client = CreateClient()) {

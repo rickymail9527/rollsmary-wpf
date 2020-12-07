@@ -2113,6 +2113,48 @@ BEGIN TRY
     SET @pRtnCode = 0
     SET @pErrMessage = 'OK'
 
+	------------------NEW AUTH SMS-------------------------------------------------------------------------------
+	IF @wType = 'AUTH'
+	BEGIN
+		DECLARE @sJsonSMSQueRequest NVARCHAR(4000), 
+				@sXML_RelatedAgentSMSQue XML;
+
+		SET @sJsonSMSQueRequest
+			= CONCAT('{"pSMSType":"AGENT_NEW_AUTH","pAgentCodeIn":"',@wAgentCodeIn,'","pUpdDT":"',GETDATE(),'","pAuthBy":',@wAuthBy,',"pUpdBy":', @wUpdBy,'}')
+		
+		SET @sXML_RelatedAgentSMSQue =
+		(
+			SELECT --TOP 1
+				0								AS RowID,
+				95								AS CompNo,
+				'AGENT_NEW_AUTH'				AS SMSType,
+				@wAgentCodeIn					AS ReferRID,
+				''								AS UUID,
+				@sJsonSMSQueRequest				AS JsonRequest,
+				''								AS JsonContent,
+				'O'								AS RecStatus,
+				GETDATE()						AS CrtDT,
+				0								AS CrtBy,
+				GETDATE()						AS UpdDT,
+				0								AS UpdBy,
+				''								AS Response,
+				5								AS Priority,
+				GETDATE()						AS ActionDT
+			FOR XML RAW('Record'), ROOT('DataSet')
+		);
+		
+		EXEC SUNERP.spa.SetSMSQueProcs
+			@pXML = @sXML_RelatedAgentSMSQue,
+			@pActionType = 'I',
+			@pMainCompNo = 99,
+			@pTestMode = 0,
+			@pIsReturnRID = 'N',
+			@pNonceToken = '',
+			@pErrCode = 0,
+			@pErrMsg = '';
+	END 
+	------------------NEW AUTH SMS-------------------------------------------------------------------------------
+
     /* RESULT */
 	select a.RowID, a.wCompNo, a.wCageCodeIn, a.wAgentCode, a.wGroupNo, a.wAgentNo, a.wAgentCode_Src, a.wAgentCode_Old, 
 		a.wShareGrp, a.wAgentCode_Display, a.wSubCode, a.wAgentCodeIn, a.wCName, a.wEName, a.wNickName, a.wSex, 

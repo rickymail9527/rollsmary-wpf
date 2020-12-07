@@ -14,7 +14,8 @@ GO
 	@pChipCode			VARCHAR(10),
 	@pCurrCode			VARCHAR(3),
 	@pShowType VARCHAR(3) = '',
-	@pShowSubLevel	VARCHAR(1)	= 'N'	-- 單一:N,  包下線: Y
+	@pShowSubLevel	VARCHAR(1)	= 'N',	-- 單一:N,  包下線: Y
+	@pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
 	/*
 	   2020-01-09_18:17:03 OP#36300 發現某個戶口包下線轉碼概況有Value, 但查不到, 所以更改為加上包下線 
 		EXEC [spq].[GetRollingByYearMth] '1000010180',0,'mac01','201510', 'HKD', 'CNY','A','N'  --不包下線
@@ -157,8 +158,10 @@ BEGIN
 	;With cteAllRollTran AS
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wShowType, wChipCode, wCurrCode, wCompNo, wDate, wSettleCurrCode from arch.vwRollTran WITH (nolock) WHERE @sUseArchRollTran = 'Y'
+		AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
 		UNION ALL
 		Select RowID, wAgentCodeIn, wTranNo, wShowType, wChipCode, wCurrCode, wCompNo, wDate, wSettleCurrCode from dbo.eRollTran WITH (nolock)
+		WHERE ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
 	), cteAllRollTranDtl AS
 	(
 		Select RowID, wAgentCodeIn, wTranNo, wCompNo, wRolling, wDailyBal, wYear, wMonth, wMthBal,  wCurrCode, wRollDateTime,
@@ -214,7 +217,7 @@ BEGIN
 			h.wChipCode,  d.wRollDateTime,mc.wCName as wCompCName,d.wRolling, d.wCageDailyBal, 
 			0 as wCageDailyBalByAll,
 			0 as wMthBalByAll,
-			d.wDailyBal as wDailyBalByCardCode, wMthBal as wMthBalByCardCode, wRemark, d.wSetType, 
+			d.wDailyBal as wDailyBalByCardCode, wMthBal as wMthBalByCardCode, d.wRemark, d.wSetType, 
 			cast((case when d.wSetType='KEY' then N'加彩' else '' end) as nvarchar(10))as wSetTypeDesc,
 			d.wUpdBy, d.wUpdDt, u.wCName as wUpdCName
 			,wCashRollS,wCashRollC,wIOURoll,wCIOURoll,wMIOURoll,h.wDate, h.wSettleCurrCode , d.wPlaceUpdBy,ur.wCName as wPlaceUpdCName                     

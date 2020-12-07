@@ -453,12 +453,14 @@ namespace RollsMary.Base.ViewModel {
             });
         }
 
-        public async void SendSMSCentre(string wGuid) {
+        //public async void SendSMSCentre(string wGuid) {
+        public void SendSMSCentre(string wGuid) {
             List<SetTransferCentreSMSModel> pTransferCentreLst = new List<SetTransferCentreSMSModel>();
 
             List<GetTransferAllTranResult> transferAllTranLst = new List<GetTransferAllTranResult>();
             GetByGUIDRt pRt = new GetByGUIDRt() { pGuid = wGuid };
-            GetTransferAllTranRp _u = await _repository.GetTransferAllTranAsync(pRt);
+            //GetTransferAllTranRp _u = await _repository.GetTransferAllTranAsync(pRt);
+            GetTransferAllTranRp _u = _repository.GetTransferAllTran(pRt);
 
             if (_u.wLst.Any()) {
                 transferAllTranLst = _u.wLst.ToList();
