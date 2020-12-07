@@ -21,6 +21,11 @@ namespace RollsMary.Marketing.Helpers {
             __callbackVM.ShowMessage(DialogType.Information, Lang.global_msgSuccess);
         }
 
+        public void showWarningMessage(string warningMsg)
+        {
+            __callbackVM.ShowMessage(DialogType.Caution, warningMsg);
+        }
+
         public void showSaveFailMessage() {
             __callbackVM.ShowMessage(DialogType.Error, Lang.global_msgFail);
         }

@@ -1386,5 +1386,8 @@
         public const string SUNERP_CEFCREDITTEAM = "SUNERP_CEFCREDITTEAM";
         public const string SUNERP_CREDITASSETSMANAGEMENT = "SUNERP_CREDITASSETSMANAGEMENT";
         public const string SUNERP_CASHLOANCONTROL = "SUNERP_CASHLOANCONTROL";
+
+        // ReferrerProfile
+        public const string SUNERP_REFERRERPROFILE = "SUNERP_REFERRERPROFILE";
     }
 }

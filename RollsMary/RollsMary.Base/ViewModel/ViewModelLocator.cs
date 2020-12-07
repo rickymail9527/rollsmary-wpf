@@ -8,108 +8,53 @@ namespace RollsMary.Base.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //will change to design service
-                SimpleIoc.Default.Register<Service.IBaseRepository, Service.BaseRepository>();
+            SimpleIoc.Default.Register<Service.IBaseRepository, Service.BaseRepository>();
 
-                SimpleIoc.Default.Register<Popup.PopupMDLeaveFollowReminderViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupActionByViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupBaseWindowViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupIVRStatusViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupIVRViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupIVRActionVerifyRequestViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupIVRDirectCallViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopUpMDCustomerTargetViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSMSPreviewViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupTransferCentreViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupUploadFileViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCRMUploadFileViewModel>();
-                SimpleIoc.Default.Register<SearchPanelConfigViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentRelateViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRemarkViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupFlowWindowViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupUserCardReaderViewModel>();
-                SimpleIoc.Default.Register<Popup.PrintLayoutViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSMSOperationViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupTransferAllTranViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupDevGridViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCentroidPersonCheckViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupMessageViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAddressViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupNameCardViewModel>();
-                SimpleIoc.Default.Register<Popup.PopCustomerRemarkViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupDeviceSelectorViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCRMPreferenceProfileSettingViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCRMPreferenceProfileNewSettingViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupMDLeaveFollowReminderViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupActionByViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupBaseWindowViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupIVRStatusViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupIVRViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupIVRActionVerifyRequestViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupListViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupIVRDirectCallViewModel>();
+            SimpleIoc.Default.Register<Popup.PopUpMDCustomerTargetViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupSMSPreviewViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupTransferCentreViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupUploadFileViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupCRMUploadFileViewModel>();
+            SimpleIoc.Default.Register<SearchPanelConfigViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAgentRelateViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRemarkViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupFlowWindowViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupUserCardReaderViewModel>();
+            SimpleIoc.Default.Register<Popup.PrintLayoutViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupSMSOperationViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupTransferAllTranViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupDevGridViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupCentroidPersonCheckViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupMessageViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAddressViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupNameCardViewModel>();
+            SimpleIoc.Default.Register<Popup.PrintLayoutViewModel>();
+            SimpleIoc.Default.Register<Popup.PopCustomerRemarkViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupDeviceSelectorViewModel>();
+            SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListViewModel>();
+            SimpleIoc.Default.Register<CRMDashboard.UCMDNewAssignListViewModel>();
+            SimpleIoc.Default.Register<CRMDashboard.UCMDTransferListViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupScheduleInfoViewModel>();
+            SimpleIoc.Default.Register<UserControls.CRMDashboard.UCMDAgentTripListViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupTeamMemberListViewModel>();
+            SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV2ViewModel>();
+            SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV3ViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupExpenseSMSPreviewViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupModifyBenefitsViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupCRMPreferenceProfileSettingViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupCRMPreferenceProfileNewSettingViewModel>();
+            //   SimpleIoc.Default.Register<UserControls.UcAgentViewV2Model>();
 
-
-                SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListViewModel>();
-                SimpleIoc.Default.Register<CRMDashboard.UCMDNewAssignListViewModel>();
-                SimpleIoc.Default.Register<CRMDashboard.UCMDTransferListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupScheduleInfoViewModel>();
-                SimpleIoc.Default.Register<UserControls.CRMDashboard.UCMDAgentTripListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupTeamMemberListViewModel>();
-                SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV2ViewModel>();
-                SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV3ViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupExpenseSMSPreviewViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupModifyBenefitsViewModel>();
-
-                //   SimpleIoc.Default.Register<UserControls.UcAgentViewV2Model>();
-
-                SimpleIoc.Default.Register<Popup.PopupMessageQRCodeViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupMessageQRCodeV2ViewModel>();
-
-            } else {
-                SimpleIoc.Default.Register<Service.IBaseRepository, Service.BaseRepository>();
-
-                SimpleIoc.Default.Register<Popup.PopupMDLeaveFollowReminderViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupActionByViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupBaseWindowViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupIVRStatusViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupIVRViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupIVRActionVerifyRequestViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupIVRDirectCallViewModel>();
-                SimpleIoc.Default.Register<Popup.PopUpMDCustomerTargetViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSMSPreviewViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupTransferCentreViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupUploadFileViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCRMUploadFileViewModel>();
-                SimpleIoc.Default.Register<SearchPanelConfigViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentRelateViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupRemarkViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupFlowWindowViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupUserCardReaderViewModel>();
-                SimpleIoc.Default.Register<Popup.PrintLayoutViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSMSOperationViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupTransferAllTranViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupDevGridViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCentroidPersonCheckViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupMessageViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAddressViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupNameCardViewModel>();
-                SimpleIoc.Default.Register<Popup.PrintLayoutViewModel>();
-                SimpleIoc.Default.Register<Popup.PopCustomerRemarkViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupDeviceSelectorViewModel>();
-                SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListViewModel>();
-                SimpleIoc.Default.Register<CRMDashboard.UCMDNewAssignListViewModel>();
-                SimpleIoc.Default.Register<CRMDashboard.UCMDTransferListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupScheduleInfoViewModel>();
-                SimpleIoc.Default.Register<UserControls.CRMDashboard.UCMDAgentTripListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupTeamMemberListViewModel>();
-                SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV2ViewModel>();
-                SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV3ViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupExpenseSMSPreviewViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupModifyBenefitsViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCRMPreferenceProfileSettingViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCRMPreferenceProfileNewSettingViewModel>();
-                //   SimpleIoc.Default.Register<UserControls.UcAgentViewV2Model>();
-
-                SimpleIoc.Default.Register<Popup.PopupMessageQRCodeViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupMessageQRCodeV2ViewModel>();
-
-            }
+            SimpleIoc.Default.Register<Popup.PopupMessageQRCodeViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupMessageQRCodeV2ViewModel>();
         }
 
 
@@ -390,15 +335,13 @@ namespace RollsMary.Base.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-        public static Popup.PopupCRMPreferenceProfileSettingViewModel PopupCRMPreferenceProfileSettingView(string pKey)
-        {
+        public static Popup.PopupCRMPreferenceProfileSettingViewModel PopupCRMPreferenceProfileSettingView(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupCRMPreferenceProfileSettingViewModel>(pKey);
             Popup.PopupCRMPreferenceProfileSettingViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupCRMPreferenceProfileSettingViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
-        public static Popup.PopupCRMPreferenceProfileNewSettingViewModel PopupCRMPreferenceProfileNewSettingView(string pKey)
-        {
+        public static Popup.PopupCRMPreferenceProfileNewSettingViewModel PopupCRMPreferenceProfileNewSettingView(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupCRMPreferenceProfileNewSettingViewModel>(pKey);
             Popup.PopupCRMPreferenceProfileNewSettingViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupCRMPreferenceProfileNewSettingViewModel>(_key);
             _vm.TypeKey = _key;

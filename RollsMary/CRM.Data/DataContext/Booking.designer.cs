@@ -1756,13 +1756,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<SetHotelDailyCheckInRecordResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomWeekCalendarSummary")]
-		public ISingleResult<GetDeptRoomWeekCalendarSummaryResult> GetDeptRoomWeekCalendarSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFilterXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLandCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFilterXML, pLandCd);
-			return ((ISingleResult<GetDeptRoomWeekCalendarSummaryResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetHotelChangeCheckInList")]
 		public ISingleResult<GetHotelChangeCheckInListResult> GetHotelChangeCheckInList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pOrderNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pDebitAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pStartDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pEndDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pHotelRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pPaymentMethod, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pAction, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
 		{
@@ -2055,6 +2048,13 @@ namespace CRM.Data.DataContext.BookingDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((ISingleResult<SetProcessCashTransferRefundResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetDeptRoomWeekCalendarSummary")]
+		public ISingleResult<GetDeptRoomWeekCalendarSummaryResult> GetDeptRoomWeekCalendarSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFilterXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLandCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFilterXML, pLandCd);
+			return ((ISingleResult<GetDeptRoomWeekCalendarSummaryResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -78526,212 +78526,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 		}
 	}
 	
-	public partial class GetDeptRoomWeekCalendarSummaryResult
-	{
-		
-		private string _wType;
-		
-		private System.DateTime _wDate;
-		
-		private long _RowID;
-		
-		private string _wCode;
-		
-		private string _wName;
-		
-		private int _wAllotmentQty;
-		
-		private int _wBookedQty;
-		
-		private int _wBalanceQty;
-		
-		private int _wPendingQty;
-		
-		private int _wUnCompletedQty;
-		
-		private int _wSeqNo;
-		
-		public GetDeptRoomWeekCalendarSummaryResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
-		public System.DateTime wDate
-		{
-			get
-			{
-				return this._wDate;
-			}
-			set
-			{
-				if ((this._wDate != value))
-				{
-					this._wDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wCode
-		{
-			get
-			{
-				return this._wCode;
-			}
-			set
-			{
-				if ((this._wCode != value))
-				{
-					this._wCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
-		public string wName
-		{
-			get
-			{
-				return this._wName;
-			}
-			set
-			{
-				if ((this._wName != value))
-				{
-					this._wName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAllotmentQty", DbType="Int NOT NULL")]
-		public int wAllotmentQty
-		{
-			get
-			{
-				return this._wAllotmentQty;
-			}
-			set
-			{
-				if ((this._wAllotmentQty != value))
-				{
-					this._wAllotmentQty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookedQty", DbType="Int NOT NULL")]
-		public int wBookedQty
-		{
-			get
-			{
-				return this._wBookedQty;
-			}
-			set
-			{
-				if ((this._wBookedQty != value))
-				{
-					this._wBookedQty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBalanceQty", DbType="Int NOT NULL")]
-		public int wBalanceQty
-		{
-			get
-			{
-				return this._wBalanceQty;
-			}
-			set
-			{
-				if ((this._wBalanceQty != value))
-				{
-					this._wBalanceQty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPendingQty", DbType="Int NOT NULL")]
-		public int wPendingQty
-		{
-			get
-			{
-				return this._wPendingQty;
-			}
-			set
-			{
-				if ((this._wPendingQty != value))
-				{
-					this._wPendingQty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnCompletedQty", DbType="Int NOT NULL")]
-		public int wUnCompletedQty
-		{
-			get
-			{
-				return this._wUnCompletedQty;
-			}
-			set
-			{
-				if ((this._wUnCompletedQty != value))
-				{
-					this._wUnCompletedQty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
-		public int wSeqNo
-		{
-			get
-			{
-				return this._wSeqNo;
-			}
-			set
-			{
-				if ((this._wSeqNo != value))
-				{
-					this._wSeqNo = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetHotelChangeCheckInListResult
 	{
 		
@@ -91759,6 +91553,212 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetDeptRoomWeekCalendarSummaryResult
+	{
+		
+		private string _wType;
+		
+		private System.DateTime _wDate;
+		
+		private long _RowID;
+		
+		private string _wCode;
+		
+		private string _wName;
+		
+		private int _wAllotmentQty;
+		
+		private int _wBookedQty;
+		
+		private int _wBalanceQty;
+		
+		private int _wPendingQty;
+		
+		private int _wUnCompletedQty;
+		
+		private int _wSeqNo;
+		
+		public GetDeptRoomWeekCalendarSummaryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
+		public System.DateTime wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wName
+		{
+			get
+			{
+				return this._wName;
+			}
+			set
+			{
+				if ((this._wName != value))
+				{
+					this._wName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAllotmentQty", DbType="Int NOT NULL")]
+		public int wAllotmentQty
+		{
+			get
+			{
+				return this._wAllotmentQty;
+			}
+			set
+			{
+				if ((this._wAllotmentQty != value))
+				{
+					this._wAllotmentQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookedQty", DbType="Int NOT NULL")]
+		public int wBookedQty
+		{
+			get
+			{
+				return this._wBookedQty;
+			}
+			set
+			{
+				if ((this._wBookedQty != value))
+				{
+					this._wBookedQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBalanceQty", DbType="Int NOT NULL")]
+		public int wBalanceQty
+		{
+			get
+			{
+				return this._wBalanceQty;
+			}
+			set
+			{
+				if ((this._wBalanceQty != value))
+				{
+					this._wBalanceQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPendingQty", DbType="Int NOT NULL")]
+		public int wPendingQty
+		{
+			get
+			{
+				return this._wPendingQty;
+			}
+			set
+			{
+				if ((this._wPendingQty != value))
+				{
+					this._wPendingQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnCompletedQty", DbType="Int NOT NULL")]
+		public int wUnCompletedQty
+		{
+			get
+			{
+				return this._wUnCompletedQty;
+			}
+			set
+			{
+				if ((this._wUnCompletedQty != value))
+				{
+					this._wUnCompletedQty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
+		public int wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
 				}
 			}
 		}

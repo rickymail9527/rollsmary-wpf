@@ -3039,6 +3039,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<RollsMary.Data.DataContext.SUNERP.ReportContext.GetRptProgramCentreSettleResult> GetRptProgramCentreSettle(string pRefNo, DateTime? pFDate, DateTime? pTDate, DateTime? pSettleFDate, DateTime? pSettleTDate, string pAgentCodeIn) {
+            try {
+                List<RollsMary.Data.DataContext.SUNERP.ReportContext.GetRptProgramCentreSettleResult> _return = null;
+                using (RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext _dc = new RollsMary.Data.DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString_rpt)) {
+                    _return = _dc.GetRptProgramCentreSettle(pRefNo, pFDate, pTDate, pSettleFDate, pSettleTDate, pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
     }
 
 }

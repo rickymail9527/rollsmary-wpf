@@ -1,4 +1,13 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Data;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
 using RollsMary.Base.Model;
@@ -13,15 +22,6 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.Store.Service;
 using RollsMary.Store.StoreService;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Collections.Specialized;
-using System.ComponentModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Data;
-using System.Windows.Input;
 
 namespace RollsMary.Store.ViewModel {
     public class FinancialCentreViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -161,13 +161,21 @@ namespace RollsMary.Store.ViewModel {
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
 
                     UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
+            //        UcCustomerVM.wAgentCodeIn= ((FinancialCentreModel)ParamIn).bAgentCodeIn;
                     if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
                         UcAgentVM.wIsEnabled = true;
                     } else {
                         UcAgentVM.wIsEnabled = false;
                     }
                 }
+                
+                if (((FinancialCentreModel)ParamIn).wCustomerRID!=0) {
 
+                    UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
+         
+                }
+                UcCustomerVM.wCustCName = ((FinancialCentreModel)ParamIn).wCustName;
+                wCustIDNo=((FinancialCentreModel)ParamIn).wIDNo;
 
                 wRollingBatchGuid = ((FinancialCentreModel)ParamIn).wRollingBatchGuid;
                 wRollingCentreRefNo = ((FinancialCentreModel)ParamIn).wRollingCentreRefNo;

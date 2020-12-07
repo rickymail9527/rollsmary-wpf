@@ -1,5 +1,4 @@
-﻿using GalaSoft.MvvmLight;
-using GalaSoft.MvvmLight.Ioc;
+﻿using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Marketing.ViewModel.Popup;
 using RollsMary.Share.Global;
@@ -16,92 +15,47 @@ namespace RollsMary.Marketing.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
+            //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
+            SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
 
-                //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
-                SimpleIoc.Default.Register<MonthlyReportViewModel>();
-                SimpleIoc.Default.Register<MDWinLossViewModel>();
-                SimpleIoc.Default.Register<AgentMDLstViewModel>();
-                SimpleIoc.Default.Register<TripLstViewModel>();
-                SimpleIoc.Default.Register<TripDtlViewModel>();
-                SimpleIoc.Default.Register<TripDtlRelateViewModel>();
-                SimpleIoc.Default.Register<AccountDataAnalysisViewModel>();
-                SimpleIoc.Default.Register<AccountDataAnalysisV2ViewModel>();
-                SimpleIoc.Default.Register<MDAgentFollowMovementViewModel>();
-                SimpleIoc.Default.Register<MDAgentFollowMovementDtlViewModel>();
-                SimpleIoc.Default.Register<MDAgentFollowPreviewViewModel>();
-                SimpleIoc.Default.Register<TeamAnalysisViewModel>();
-                SimpleIoc.Default.Register<RoleTargetLstViewModel>();
-                SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
-                SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
-                SimpleIoc.Default.Register<MDAgentInfoViewModel>();
-                SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
-                SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
-                SimpleIoc.Default.Register<KPIReturnMCommisionSettingViewModel>();
-                SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
-                SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
-                SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
-                SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
-                SimpleIoc.Default.Register<MemAgentFollowMovementViewModel>();
-                SimpleIoc.Default.Register<MemAgentFollowMovementDtlViewModel>();
-                SimpleIoc.Default.Register<KPICommSetLstViewModel>();
-                SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
-                SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
-                SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
-                SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
-                SimpleIoc.Default.Register<GiftLstViewModel>();
-                SimpleIoc.Default.Register<MDPeriodFollowViewModel>();
-                SimpleIoc.Default.Register<PopUpMDAgentCompInfoViewModel>();
-                SimpleIoc.Default.Register<PopUpMDAgentOtherInfoViewModel>();
-                SimpleIoc.Default.Register<PopUpMDAgentInfoDtlCefViewModel>();
-                SimpleIoc.Default.Register<MDAgentTypeApproveViewModel>();
-                SimpleIoc.Default.Register<PreferenceProfileViewModel>();
-                SimpleIoc.Default.Register<PreferenceChangeLogViewModel>();
-            } else {
-                //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
-                SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
-
-                SimpleIoc.Default.Register<MonthlyReportViewModel>();
-                SimpleIoc.Default.Register<MDWinLossViewModel>();
-                SimpleIoc.Default.Register<AgentMDLstViewModel>();
-                SimpleIoc.Default.Register<TripLstViewModel>();
-                SimpleIoc.Default.Register<TripDtlViewModel>();
-                SimpleIoc.Default.Register<TripDtlRelateViewModel>();
-                SimpleIoc.Default.Register<AccountDataAnalysisViewModel>();
-                SimpleIoc.Default.Register<AccountDataAnalysisV2ViewModel>();
-                SimpleIoc.Default.Register<MDAgentFollowMovementViewModel>();
-                SimpleIoc.Default.Register<MDAgentFollowMovementDtlViewModel>();
-                SimpleIoc.Default.Register<MDAgentFollowPreviewViewModel>();
-                SimpleIoc.Default.Register<TeamAnalysisViewModel>();
-                SimpleIoc.Default.Register<RoleTargetLstViewModel>();
-                SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
-                SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
-                SimpleIoc.Default.Register<MDAgentInfoViewModel>();
-                SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
-                SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
-                SimpleIoc.Default.Register<KPIReturnMCommisionSettingViewModel>();
-                SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
-                SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
-                SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
-                SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
-                SimpleIoc.Default.Register<MemAgentFollowMovementViewModel>();
-                SimpleIoc.Default.Register<MemAgentFollowMovementDtlViewModel>();
-                SimpleIoc.Default.Register<KPICommSetLstViewModel>();
-                SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
-                SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
-                SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
-                SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
-                SimpleIoc.Default.Register<GiftLstViewModel>();
-                SimpleIoc.Default.Register<MDPeriodFollowViewModel>();
-                SimpleIoc.Default.Register<PopUpMDAgentCompInfoViewModel>();
-                SimpleIoc.Default.Register<PopUpMDAgentOtherInfoViewModel>();
-                SimpleIoc.Default.Register<PopUpMDAgentInfoDtlCefViewModel>();
-                SimpleIoc.Default.Register<MDAgentTypeApproveViewModel>();
-                SimpleIoc.Default.Register<PreferenceProfileViewModel>();
-                SimpleIoc.Default.Register<PreferenceChangeLogViewModel>();
-            }
-
+            SimpleIoc.Default.Register<MonthlyReportViewModel>();
+            SimpleIoc.Default.Register<MDWinLossViewModel>();
+            SimpleIoc.Default.Register<AgentMDLstViewModel>();
+            SimpleIoc.Default.Register<TripLstViewModel>();
+            SimpleIoc.Default.Register<TripDtlViewModel>();
+            SimpleIoc.Default.Register<TripDtlRelateViewModel>();
+            SimpleIoc.Default.Register<AccountDataAnalysisViewModel>();
+            SimpleIoc.Default.Register<AccountDataAnalysisV2ViewModel>();
+            SimpleIoc.Default.Register<MDAgentFollowMovementViewModel>();
+            SimpleIoc.Default.Register<MDAgentFollowMovementDtlViewModel>();
+            SimpleIoc.Default.Register<MDAgentFollowPreviewViewModel>();
+            SimpleIoc.Default.Register<TeamAnalysisViewModel>();
+            SimpleIoc.Default.Register<RoleTargetLstViewModel>();
+            SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
+            SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
+            SimpleIoc.Default.Register<MDAgentInfoViewModel>();
+            SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
+            SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
+            SimpleIoc.Default.Register<KPIReturnMCommisionSettingViewModel>();
+            SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
+            SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
+            SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
+            SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
+            SimpleIoc.Default.Register<MemAgentFollowMovementViewModel>();
+            SimpleIoc.Default.Register<MemAgentFollowMovementDtlViewModel>();
+            SimpleIoc.Default.Register<KPICommSetLstViewModel>();
+            SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
+            SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
+            SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
+            SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
+            SimpleIoc.Default.Register<GiftLstViewModel>();
+            SimpleIoc.Default.Register<MDPeriodFollowViewModel>();
+            SimpleIoc.Default.Register<PopUpMDAgentCompInfoViewModel>();
+            SimpleIoc.Default.Register<PopUpMDAgentOtherInfoViewModel>();
+            SimpleIoc.Default.Register<PopUpMDAgentInfoDtlCefViewModel>();
+            SimpleIoc.Default.Register<MDAgentTypeApproveViewModel>();
+            SimpleIoc.Default.Register<PreferenceProfileViewModel>();
+            SimpleIoc.Default.Register<PreferenceChangeLogViewModel>();
         }
 
 
@@ -375,7 +329,7 @@ namespace RollsMary.Marketing.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-        
+
         public static PreferenceChangeLogViewModel PreferenceChangeLogView(string pKey) {
             string _key = Func.Get_RealKey<PreferenceChangeLogViewModel>(pKey);
             PreferenceChangeLogViewModel _vm = ServiceLocator.Current.GetInstance<PreferenceChangeLogViewModel>(_key);

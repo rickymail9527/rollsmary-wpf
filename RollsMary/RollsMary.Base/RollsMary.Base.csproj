@@ -212,12 +212,12 @@
     <Compile Include="Model\PreferenceProfileModel.cs" />
     <Compile Include="Model\PreferenceTranModel.cs" />
     <Compile Include="Model\CRMBarAgent.cs" />
+    <Compile Include="Model\SettleItemSetFilterModel.cs" />
     <Compile Include="Service References\BaseService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
-    <Compile Include="Model\SettleItemSetFilterModel.cs" />
     <Compile Include="SystemClass\WindowsFormsHostEx.cs" />
     <Compile Include="Helpers\BindingEvaluator.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
@@ -519,6 +519,7 @@
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDNewAssignListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDTransferListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRM\UcDateRangeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentReferrerViewModel.cs" />
     <Compile Include="View\Popup\PopupCRMPreferenceProfileNewSettingView.xaml.cs">
       <DependentUpon>PopupCRMPreferenceProfileNewSettingView.xaml</DependentUpon>
     </Compile>
@@ -976,6 +977,9 @@
     </Compile>
     <Compile Include="View\UserControls\CRM\UcDateRangeView.xaml.cs">
       <DependentUpon>UcDateRangeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentReferrerView.xaml.cs">
+      <DependentUpon>UcAgentReferrerView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcPhotoSUNERPView.xaml.cs">
       <DependentUpon>UcPhotoSUNERPView.xaml</DependentUpon>
@@ -1500,6 +1504,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\CRMDashboard\UCMDAgentTripListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcAgentReferrerView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -2040,12 +2048,6 @@
     <None Include="Service References\BaseService\BaseService23.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BaseService\BaseService234.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService235.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BaseService\BaseService24.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -2209,6 +2211,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentProfileRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentReferrerUCRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentRelationRp.datasource">

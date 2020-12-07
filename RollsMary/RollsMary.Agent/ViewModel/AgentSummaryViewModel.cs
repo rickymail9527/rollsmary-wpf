@@ -673,6 +673,18 @@ namespace RollsMary.Agent.ViewModel {
         }
 
 
+        private string __ProgramRolling = "N";
+
+        public string ProgramRolling {
+            get {
+                if (__ProgramRolling == null) {
+                    __ProgramRolling = string.Empty;
+                }
+                return __ProgramRolling;
+            }
+            set { Set(() => ProgramRolling, ref __ProgramRolling, value); }
+        }
+
         //2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額 
         public string __ExpCreditTotalAmt;
         public string ExpCreditTotalAmt {
@@ -3321,7 +3333,8 @@ namespace RollsMary.Agent.ViewModel {
                     pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp,
                     pYearMth = __UcDateVM.wYearMth,
                     pPlayMethod = PlayMethod,
-                    pShowSubLevel = wRbStanda ? "N" : "Y"
+                    pShowSubLevel = wRbStanda ? "N" : "Y",
+                    pIncludeProgramRolling = ProgramRolling
 
                 });
 

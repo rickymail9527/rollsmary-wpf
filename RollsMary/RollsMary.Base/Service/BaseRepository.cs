@@ -1884,6 +1884,31 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public GetAgentReferrerUCRp GetAgentReferrerUC(GetAgentReferrerUCRt pRt) {
+            GetAgentReferrerUCRp _rtn = new GetAgentReferrerUCRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentReferrerUC(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentReferrerUCRp> GetAgentReferrerUCAsync(GetAgentReferrerUCRt pRt) {
+            GetAgentReferrerUCRp _rtn = new GetAgentReferrerUCRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentReferrerUCAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+
         public async Task<OnlyMsgRp_Base> PostIpad3BoAsync(PostIpad3BORt pRt) {
             OnlyMsgRp_Base _rtn = new OnlyMsgRp_Base();
             using (var _client = CreateClient()) {

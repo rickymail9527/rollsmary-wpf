@@ -1,5 +1,4 @@
-﻿using GalaSoft.MvvmLight;
-using GalaSoft.MvvmLight.Ioc;
+﻿using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
 
@@ -8,87 +7,44 @@ namespace RollsMary.TeleBet.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //will change to design service
-                SimpleIoc.Default.Register<TeleBet.Service.ITelebetRepository, TeleBet.Service.TelebetRepository>();
-                SimpleIoc.Default.Register<Popup.PopupTelebetCustLogDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupEasybetGameHistViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupEasyBetGameRollingHistViewModel>();
-                SimpleIoc.Default.Register<CustChipTranDtlViewModel>();
-                SimpleIoc.Default.Register<CustomerTelbDtlViewModel>();
-                SimpleIoc.Default.Register<CustomerTelbLstViewModel>();
-                SimpleIoc.Default.Register<PropsChipTranDtlViewModel>();
-                SimpleIoc.Default.Register<PropsChipTranLstViewModel>();
-                SimpleIoc.Default.Register<TelebetRollingRequestLstViewModel>();
-                SimpleIoc.Default.Register<TelbOneTimeViewModel>();
-                SimpleIoc.Default.Register<CapitalDepositViewModel>();
-                SimpleIoc.Default.Register<TelbApprovalDtlViewModel>();
-                SimpleIoc.Default.Register<TelbEmptyPageViewModel>();
-                SimpleIoc.Default.Register<CustomerChipTranBLstViewModel>();
-                SimpleIoc.Default.Register<CustomerChipTranBDtlViewModel>();
-                SimpleIoc.Default.Register<TelbTranLstViewModel>();
-                SimpleIoc.Default.Register<TelbAgentWalletTranDtlViewModel>();
-                SimpleIoc.Default.Register<TelbAgentWalletTranLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupTelbWalletTranAmountInfoViewModel>();
-                SimpleIoc.Default.Register<TelebetWalletTranLstViewModel>();
-                SimpleIoc.Default.Register<TelebetWalletTranDtlViewModel>();
-                SimpleIoc.Default.Register<TelebetRequestAccountLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelbWalletTranViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelbTranLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupTelebetAccountImgViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelbApprovalDtlViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelbApprovalInfoViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelbCageBuyChipViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranPlayTypeInfoViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelebetAdjustRollingViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetAdjustRollingConfirmViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranDtlTransferAllTranViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetGameHistViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TeleBetGameRollingHistViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranCheckOutViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranLstViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranDtlViewModel>();
-            } else {
-                SimpleIoc.Default.Register<TeleBet.Service.ITelebetRepository, TeleBet.Service.TelebetRepository>();
-                SimpleIoc.Default.Register<Popup.PopupTelebetCustLogDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupEasybetGameHistViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupEasyBetGameRollingHistViewModel>();
-                SimpleIoc.Default.Register<CustChipTranDtlViewModel>();
-                SimpleIoc.Default.Register<CustomerTelbDtlViewModel>();
-                SimpleIoc.Default.Register<CustomerTelbLstViewModel>();
-                SimpleIoc.Default.Register<PropsChipTranDtlViewModel>();
-                SimpleIoc.Default.Register<PropsChipTranLstViewModel>();
-                SimpleIoc.Default.Register<TelebetRollingRequestLstViewModel>();
-                SimpleIoc.Default.Register<TelbOneTimeViewModel>();
-                SimpleIoc.Default.Register<CapitalDepositViewModel>();
-                SimpleIoc.Default.Register<TelbApprovalDtlViewModel>();
-                SimpleIoc.Default.Register<TelbEmptyPageViewModel>();
-                SimpleIoc.Default.Register<CustomerChipTranBLstViewModel>();
-                SimpleIoc.Default.Register<CustomerChipTranBDtlViewModel>();
-                SimpleIoc.Default.Register<TelbTranLstViewModel>();
-                SimpleIoc.Default.Register<TelbAgentWalletTranDtlViewModel>();
-                SimpleIoc.Default.Register<TelbAgentWalletTranLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupTelbWalletTranAmountInfoViewModel>();
-                SimpleIoc.Default.Register<TelebetWalletTranLstViewModel>();
-                SimpleIoc.Default.Register<TelebetWalletTranDtlViewModel>();
-                SimpleIoc.Default.Register<TelebetRequestAccountLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelbWalletTranViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelbTranLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupTelebetAccountImgViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelbApprovalDtlViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelbApprovalInfoViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelbCageBuyChipViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranPlayTypeInfoViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelebetAdjustRollingViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetAdjustRollingConfirmViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranDtlTransferAllTranViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetGameHistViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TeleBetGameRollingHistViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranCheckOutViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranLstViewModel>();
-                SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranDtlViewModel>();
-            }
-
+            SimpleIoc.Default.Register<TeleBet.Service.ITelebetRepository, TeleBet.Service.TelebetRepository>();
+            SimpleIoc.Default.Register<Popup.PopupTelebetCustLogDtlViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupEasybetGameHistViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupEasyBetGameRollingHistViewModel>();
+            SimpleIoc.Default.Register<CustChipTranDtlViewModel>();
+            SimpleIoc.Default.Register<CustomerTelbDtlViewModel>();
+            SimpleIoc.Default.Register<CustomerTelbLstViewModel>();
+            SimpleIoc.Default.Register<PropsChipTranDtlViewModel>();
+            SimpleIoc.Default.Register<PropsChipTranLstViewModel>();
+            SimpleIoc.Default.Register<TelebetRollingRequestLstViewModel>();
+            SimpleIoc.Default.Register<TelbOneTimeViewModel>();
+            SimpleIoc.Default.Register<CapitalDepositViewModel>();
+            SimpleIoc.Default.Register<TelbApprovalDtlViewModel>();
+            SimpleIoc.Default.Register<TelbEmptyPageViewModel>();
+            SimpleIoc.Default.Register<CustomerChipTranBLstViewModel>();
+            SimpleIoc.Default.Register<CustomerChipTranBDtlViewModel>();
+            SimpleIoc.Default.Register<TelbTranLstViewModel>();
+            SimpleIoc.Default.Register<TelbAgentWalletTranDtlViewModel>();
+            SimpleIoc.Default.Register<TelbAgentWalletTranLstViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupTelbWalletTranAmountInfoViewModel>();
+            SimpleIoc.Default.Register<TelebetWalletTranLstViewModel>();
+            SimpleIoc.Default.Register<TelebetWalletTranDtlViewModel>();
+            SimpleIoc.Default.Register<TelebetRequestAccountLstViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupSCMv3TelbWalletTranViewModel>();
+            SimpleIoc.Default.Register<SCMv3TelbTranLstViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupTelebetAccountImgViewModel>();
+            SimpleIoc.Default.Register<SCMv3TelbApprovalDtlViewModel>();
+            SimpleIoc.Default.Register<SCMv3TelbApprovalInfoViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupSCMv3TelbCageBuyChipViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranPlayTypeInfoViewModel>();
+            SimpleIoc.Default.Register<SCMv3TelebetAdjustRollingViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetAdjustRollingConfirmViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranDtlTransferAllTranViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetGameHistViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupSCMv3TeleBetGameRollingHistViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupSCMv3TelebetTranCheckOutViewModel>();
+            SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranLstViewModel>();
+            SimpleIoc.Default.Register<SCMv3TelebetPropsChipTranDtlViewModel>();
         }
 
         public static CustChipTranDtlViewModel CustChipTranDtl(string pKey) {
@@ -343,7 +299,7 @@ namespace RollsMary.TeleBet.ViewModel {
             return _vm;
         }
 
-         public static SCMv3TelebetPropsChipTranDtlViewModel SCMv3TelebetPropsChipTranDtl(string pKey) {
+        public static SCMv3TelebetPropsChipTranDtlViewModel SCMv3TelebetPropsChipTranDtl(string pKey) {
             string _key = Func.Get_RealKey<SCMv3TelebetPropsChipTranDtlViewModel>(pKey);
             SCMv3TelebetPropsChipTranDtlViewModel _vm = ServiceLocator.Current.GetInstance<SCMv3TelebetPropsChipTranDtlViewModel>(_key);
             _vm.TypeKey = _key;

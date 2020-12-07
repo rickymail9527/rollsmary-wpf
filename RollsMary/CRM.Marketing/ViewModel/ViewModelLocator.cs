@@ -1,5 +1,4 @@
 ﻿using CRM.Marketing.Service;
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
@@ -16,43 +15,23 @@ namespace CRM.Marketing.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<IMarketingRepository, MarketingRepository>();
-                SimpleIoc.Default.Register<ContactTranLstViewModel>();
-                SimpleIoc.Default.Register<ContactTranDtlViewModel>();
-                SimpleIoc.Default.Register<CorpEventLstViewModel>();
-                SimpleIoc.Default.Register<CorpEventDtlViewModel>();
-                SimpleIoc.Default.Register<CorpEventAgentDtlViewModel>();
-                SimpleIoc.Default.Register<CorpEventGuestDtlViewModel>();
-                SimpleIoc.Default.Register<ContactTranParticipantDtlViewModel>();
-                SimpleIoc.Default.Register<ContactTranUsrDtlViewModel>();
-                SimpleIoc.Default.Register<GiftLstViewModel>();
-                SimpleIoc.Default.Register<GiftDtlViewModel>();
-                SimpleIoc.Default.Register<PreferenceOptionsLstViewModel>();
-                SimpleIoc.Default.Register<PreferenceOptionsDtlViewModel>();
-                SimpleIoc.Default.Register<AgentPreferenceLstViewModel>();
-                SimpleIoc.Default.Register<PromotionSMSAgentLstViewModel>();
-                SimpleIoc.Default.Register<PromotionSMSAgentPreviewViewModel>();
-                SimpleIoc.Default.Register<OtherContactViewModel>();
-            } else {
-                SimpleIoc.Default.Register<IMarketingRepository, MarketingRepository>();
-                SimpleIoc.Default.Register<ContactTranLstViewModel>();
-                SimpleIoc.Default.Register<ContactTranDtlViewModel>();
-                SimpleIoc.Default.Register<CorpEventLstViewModel>();
-                SimpleIoc.Default.Register<CorpEventDtlViewModel>();
-                SimpleIoc.Default.Register<CorpEventAgentDtlViewModel>();
-                SimpleIoc.Default.Register<CorpEventGuestDtlViewModel>();
-                SimpleIoc.Default.Register<ContactTranParticipantDtlViewModel>();
-                SimpleIoc.Default.Register<ContactTranUsrDtlViewModel>();
-                SimpleIoc.Default.Register<GiftLstViewModel>();
-                SimpleIoc.Default.Register<GiftDtlViewModel>();
-                SimpleIoc.Default.Register<PreferenceOptionsLstViewModel>();
-                SimpleIoc.Default.Register<PreferenceOptionsDtlViewModel>();
-                SimpleIoc.Default.Register<AgentPreferenceLstViewModel>();
-                SimpleIoc.Default.Register<PromotionSMSAgentLstViewModel>();
-                SimpleIoc.Default.Register<PromotionSMSAgentPreviewViewModel>();
-                SimpleIoc.Default.Register<OtherContactViewModel>();
-            }
+            SimpleIoc.Default.Register<IMarketingRepository, MarketingRepository>();
+            SimpleIoc.Default.Register<ContactTranLstViewModel>();
+            SimpleIoc.Default.Register<ContactTranDtlViewModel>();
+            SimpleIoc.Default.Register<CorpEventLstViewModel>();
+            SimpleIoc.Default.Register<CorpEventDtlViewModel>();
+            SimpleIoc.Default.Register<CorpEventAgentDtlViewModel>();
+            SimpleIoc.Default.Register<CorpEventGuestDtlViewModel>();
+            SimpleIoc.Default.Register<ContactTranParticipantDtlViewModel>();
+            SimpleIoc.Default.Register<ContactTranUsrDtlViewModel>();
+            SimpleIoc.Default.Register<GiftLstViewModel>();
+            SimpleIoc.Default.Register<GiftDtlViewModel>();
+            SimpleIoc.Default.Register<PreferenceOptionsLstViewModel>();
+            SimpleIoc.Default.Register<PreferenceOptionsDtlViewModel>();
+            SimpleIoc.Default.Register<AgentPreferenceLstViewModel>();
+            SimpleIoc.Default.Register<PromotionSMSAgentLstViewModel>();
+            SimpleIoc.Default.Register<PromotionSMSAgentPreviewViewModel>();
+            SimpleIoc.Default.Register<OtherContactViewModel>();
         }
         #region Contact Tran
         internal static ContactTranLstViewModel ContactTranLstViewMain(string pKey) {

@@ -22,7 +22,7 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP_Warehouse")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP")]
 	public partial class ReportDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -31,12 +31,6 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
-		
-		public ReportDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.SUNERP_WarehouseConnectionString1, mappingSource)
-		{
-			OnCreated();
-		}
 		
 		public ReportDataContext(string connection) : 
 				base(connection, mappingSource)
@@ -334,6 +328,13 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SetProcessAgentContributionCurrMth_AgentDividendResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptProgramCentreSettle")]
+		public ISingleResult<GetRptProgramCentreSettleResult> GetRptProgramCentreSettle([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pTDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pSettleFDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pSettleTDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pFDate, pTDate, pSettleFDate, pSettleTDate, pAgentCodeIn);
+			return ((ISingleResult<GetRptProgramCentreSettleResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -9614,6 +9615,302 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptProgramCentreSettleResult
+	{
+		
+		private System.Nullable<int> _RowNum;
+		
+		private string _RefNo;
+		
+		private System.Nullable<System.DateTime> _StartDate;
+		
+		private System.Nullable<System.DateTime> _SettleDate;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode;
+		
+		private System.Nullable<decimal> _RollingAmt;
+		
+		private System.Nullable<decimal> _CommRate;
+		
+		private System.Nullable<decimal> _CommAmtHKD;
+		
+		private System.Nullable<decimal> _RewardsAmtHKD;
+		
+		private System.Nullable<decimal> _ExpAmtHKD;
+		
+		private System.Nullable<decimal> _ExpFreeAmtHKD;
+		
+		private System.Nullable<decimal> _NetRewardsAmtHKD;
+		
+		private string _ReferrerCode;
+		
+		private System.Nullable<decimal> _ReferrerCommRate;
+		
+		private System.Nullable<decimal> _ReferrerCommAmtHKD;
+		
+		public GetRptProgramCentreSettleResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowNum", DbType="Int")]
+		public System.Nullable<int> RowNum
+		{
+			get
+			{
+				return this._RowNum;
+			}
+			set
+			{
+				if ((this._RowNum != value))
+				{
+					this._RowNum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(30)")]
+		public string RefNo
+		{
+			get
+			{
+				return this._RefNo;
+			}
+			set
+			{
+				if ((this._RefNo != value))
+				{
+					this._RefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartDate", DbType="Date")]
+		public System.Nullable<System.DateTime> StartDate
+		{
+			get
+			{
+				return this._StartDate;
+			}
+			set
+			{
+				if ((this._StartDate != value))
+				{
+					this._StartDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SettleDate", DbType="Date")]
+		public System.Nullable<System.DateTime> SettleDate
+		{
+			get
+			{
+				return this._SettleDate;
+			}
+			set
+			{
+				if ((this._SettleDate != value))
+				{
+					this._SettleDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode", DbType="NVarChar(20)")]
+		public string AgentCode
+		{
+			get
+			{
+				return this._AgentCode;
+			}
+			set
+			{
+				if ((this._AgentCode != value))
+				{
+					this._AgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollingAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RollingAmt
+		{
+			get
+			{
+				return this._RollingAmt;
+			}
+			set
+			{
+				if ((this._RollingAmt != value))
+				{
+					this._RollingAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommRate", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> CommRate
+		{
+			get
+			{
+				return this._CommRate;
+			}
+			set
+			{
+				if ((this._CommRate != value))
+				{
+					this._CommRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CommAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> CommAmtHKD
+		{
+			get
+			{
+				return this._CommAmtHKD;
+			}
+			set
+			{
+				if ((this._CommAmtHKD != value))
+				{
+					this._CommAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RewardsAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> RewardsAmtHKD
+		{
+			get
+			{
+				return this._RewardsAmtHKD;
+			}
+			set
+			{
+				if ((this._RewardsAmtHKD != value))
+				{
+					this._RewardsAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExpAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> ExpAmtHKD
+		{
+			get
+			{
+				return this._ExpAmtHKD;
+			}
+			set
+			{
+				if ((this._ExpAmtHKD != value))
+				{
+					this._ExpAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExpFreeAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> ExpFreeAmtHKD
+		{
+			get
+			{
+				return this._ExpFreeAmtHKD;
+			}
+			set
+			{
+				if ((this._ExpFreeAmtHKD != value))
+				{
+					this._ExpFreeAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NetRewardsAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> NetRewardsAmtHKD
+		{
+			get
+			{
+				return this._NetRewardsAmtHKD;
+			}
+			set
+			{
+				if ((this._NetRewardsAmtHKD != value))
+				{
+					this._NetRewardsAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferrerCode", DbType="NVarChar(20)")]
+		public string ReferrerCode
+		{
+			get
+			{
+				return this._ReferrerCode;
+			}
+			set
+			{
+				if ((this._ReferrerCode != value))
+				{
+					this._ReferrerCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferrerCommRate", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> ReferrerCommRate
+		{
+			get
+			{
+				return this._ReferrerCommRate;
+			}
+			set
+			{
+				if ((this._ReferrerCommRate != value))
+				{
+					this._ReferrerCommRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferrerCommAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> ReferrerCommAmtHKD
+		{
+			get
+			{
+				return this._ReferrerCommAmtHKD;
+			}
+			set
+			{
+				if ((this._ReferrerCommAmtHKD != value))
+				{
+					this._ReferrerCommAmtHKD = value;
 				}
 			}
 		}
