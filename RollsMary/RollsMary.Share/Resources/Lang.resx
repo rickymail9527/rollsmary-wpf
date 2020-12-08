@@ -34930,4 +34930,7 @@
   <data name="txtRelateAgentCust" xml:space="preserve">
     <value>相關戶口客人</value>
   </data>
+  <data name="txtRepayMan" xml:space="preserve">
+    <value>歸還人</value>
+  </data>
 </root>

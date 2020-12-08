@@ -150327,6 +150327,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		private System.Nullable<int> _wNoOfOverDue;
 		
 		private string _wRealCustName;
+
+        private string _wRepayMan;
 		
 		public GetRptMarkerReturnTypeLstResult()
 		{
@@ -150952,6 +150954,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wRealCustName != value))
 				{
 					this._wRealCustName = value;
+				}
+			}
+		}
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRepayMan", DbType="NVarChar(100)")]
+		public string wRepayMan
+		{
+			get
+			{
+				return this._wRepayMan;
+			}
+			set
+			{
+				if ((this._wRepayMan != value))
+				{
+					this._wRepayMan = value;
 				}
 			}
 		}

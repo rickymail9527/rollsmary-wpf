@@ -57010,6 +57010,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 歸還人.
+        /// </summary>
+        public static string txtRepayMan {
+            get {
+                return ResourceManager.GetString("txtRepayMan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 回M佣金.
         /// </summary>
         public static string txtRepayMarkerCommissionRate {

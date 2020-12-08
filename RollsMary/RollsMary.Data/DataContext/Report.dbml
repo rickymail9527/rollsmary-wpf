@@ -11061,6 +11061,7 @@
       <Column Name="wRtnDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wNoOfOverDue" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wRealCustName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+	  <Column Name="wRepayMan" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetRptAgWLYearMth" Method="GetRptAgWLYearMth">
