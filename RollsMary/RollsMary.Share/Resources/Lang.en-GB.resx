@@ -6820,7 +6820,8 @@
     <value>Report type</value>
   </data>
   <data name="txtBirthdaySMSStatus" xml:space="preserve">
-    <value>Send message status</value>
+    <value>Send message
+ status</value>
   </data>
   <data name="txtBirthdaySource" xml:space="preserve">
     <value>Birthday info source</value>
@@ -28533,5 +28534,8 @@
   </data>
   <data name="typeREQBOOKING_Core" xml:space="preserve">
     <value>Request Booking Management</value>
+  </data>
+  <data name="txtStartSFPwdResetProcess" xml:space="preserve">
+    <value>Start SF pwd reset</value>
   </data>
 </root>

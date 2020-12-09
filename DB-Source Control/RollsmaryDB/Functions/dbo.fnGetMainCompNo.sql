@@ -48,6 +48,10 @@ END
 
 
 
+
+
+
+
 GO
 GRANT EXECUTE ON  [dbo].[fnGetMainCompNo] TO [acssupport]
 GO

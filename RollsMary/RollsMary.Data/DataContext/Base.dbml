@@ -4616,4 +4616,32 @@
       <Column Name="wAgentCodeIn_Auth" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSAgentCreditLabel" Method="GetSMSAgentCreditLabel">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetSMSAgentCreditLabelResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wLabel" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTextColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wBGColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetIsSkipAgentRelatedOutstandingAuthRight" Method="GetIsSkipAgentRelatedOutstandingAuthRight">
+    <Parameter Name="pUserRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pViewModelCode" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="GetIsSkipAgentRelatedOutstandingAuthRightResult">
+      <Column Name="wIsSkip" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetUsrSMSTel_CountTel" Method="GetUsrSMSTel_CountTel">
+    <Parameter Name="pTranAgentList" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pUserLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <ElementType Name="GetUsrSMSTel_CountTelResult">
+      <Column Name="wUpAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wExcludeSMSNotice" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTelCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

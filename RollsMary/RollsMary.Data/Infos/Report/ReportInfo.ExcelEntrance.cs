@@ -1,6 +1,4 @@
-﻿using System;
-using System.Web;
-using GemBox.Spreadsheet;
+﻿using GemBox.Spreadsheet;
 using RollsMary.Data.Infos.Report;
 using RollsMary.Data.Infos.Report.CounterReport;
 using RollsMary.Data.Infos.Report.MarketingReport;
@@ -9,6 +7,8 @@ using RollsMary.Data.Infos.Report.Rolling;
 using RollsMary.Data.Infos.Report.Store;
 using RollsMary.Data.Infos.Report.VIPReport;
 using RollsMary.Share.Global.Constants;
+using System;
+using System.Web;
 
 namespace RollsMary.Data.Infos {
 
@@ -917,6 +917,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 單場單次明細報表 (PROGRAMCENTRESETTLERPT)
+                case "PROGRAMCENTRESETTLERPT":
+                    _rpt = new RptProgramCentreSettle(__valCollect);
+                    break;
+                #endregion
+
 
                 #region EMI
                 case "EMIDEPOSITWITHDRAWRPT":
@@ -1748,6 +1754,30 @@ namespace RollsMary.Data.Infos {
                 #region MD戶口復甦報表
                 case "MDAGENTLOSSRECOVER":
                     _rpt = new ExRptMDAgentLossRecover(__valCollect);
+                    break;
+                #endregion
+
+                #region 禮遇兌換報表(RIOUPENASETTLERPT)
+                // 禮遇兌換報表
+                case "GIFTTRANRPT":
+                    _rpt = new ExRptGiftTran(__valCollect);
+                    //  _rtnArr = ExRptPitContact(pIsReturnStream);
+                    break;
+                #endregion
+
+                #region 戶口禮遇卷報表(RIOUPENASETTLERPT)
+                // 禮遇兌換報表
+                case "GIFTSUMMARYRPT":
+                    _rpt = new ExRptGiftSummary(__valCollect);
+                    //  _rtnArr = ExRptPitContact(pIsReturnStream);
+                    break;
+                #endregion
+
+                #region 禮遇特批記錄報表(RIOUPENASETTLERPT)
+                // 禮遇兌換報表
+                case "GIFTAPPROVALRPT":
+                    _rpt = new ExRptGiftApprovalRecord(__valCollect);
+                    //  _rtnArr = ExRptPitContact(pIsReturnStream);
                     break;
                 #endregion
 

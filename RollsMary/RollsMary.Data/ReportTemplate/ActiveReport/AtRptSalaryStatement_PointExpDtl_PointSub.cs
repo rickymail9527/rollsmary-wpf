@@ -85,6 +85,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(tbCNYDtl_K);
             CheckField(tbHKDDtl_V);
             CheckField(tbCNYDtl_V);
+            CheckField(tbUSDDtl_V);
             CheckField(tbHKDDtl_C);
             CheckField(tbCNYDtl_C);
             CheckField(tbUSDDtl_C);

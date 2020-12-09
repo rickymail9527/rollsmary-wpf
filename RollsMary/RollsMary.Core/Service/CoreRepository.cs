@@ -1015,5 +1015,26 @@ namespace RollsMary.Core.Service {
             return _rtn;
         }
         #endregion
+
+
+
+        #region financeapps
+      
+        public GetFinanceAppsLivePitRequestContentRp GetFinanceAppsLivePitRequestContent(GetFinanceAppsLivePitRequestContentRt pRt) {
+            GetFinanceAppsLivePitRequestContentRp _rtn = new GetFinanceAppsLivePitRequestContentRp();
+
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetFinanceAppsLivePitRequestContent(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+
+        #endregion
     }
 }

@@ -264,6 +264,12 @@
                             <DataGridTextColumn
                                 Width="Auto"
                                 MinWidth="130"
+                                Binding="{Binding wDepositor}"
+                                SortMemberPath="wDepositor"
+                                Header="{x:Static lang:Lang.txtRollBy}" />
+                            <DataGridTextColumn
+                                Width="Auto"
+                                MinWidth="130"
                                 Binding="{Binding wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                 Header="{x:Static lang:Lang.wCapital}" />
                             <DataGridTextColumn
@@ -278,7 +284,7 @@
                                 Header="{x:Static lang:Lang.wRolling_10K}" />
                             <DataGridTextColumn
                                 Width="Auto"
-                                MinWidth="130"
+                                MinWidth="90"
                                 SortMemberPath="wCurrName"
                                 Binding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                 Header="{x:Static lang:Lang.global_txtCurrCode}" />
@@ -288,7 +294,7 @@
                                 SortMemberPath="wSettleCurrName"
                                 Binding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                 Header="{x:Static lang:Lang.txtSettleCurrCode}" />
-                            <DataGridTemplateColumn MinWidth="130" Header="{x:Static lang:Lang.wStatus}" SortMemberPath="wStatus">
+                            <DataGridTemplateColumn MinWidth="100" Header="{x:Static lang:Lang.wStatus}" SortMemberPath="wStatus">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options}}" Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollStatusOptLst.Options_Roll_ATA_Hdr}}" />
@@ -305,9 +311,27 @@
                                 MinWidth="130"
                                 Binding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"
                                 Header="{x:Static lang:Lang.txtLastModifiedDateTime}" />
-
-
+                            <DataGridTemplateColumn Header="{x:Static lang:Lang.txtViewRelatedAgent}" Width="Auto">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button
+                                            x:Name="btnSearch"
+                                            MinWidth="24"
+                                            Margin="10,0,0,0"
+                                            Padding="2"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Command="{Binding DataContext.ViewRelatedOutstandingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
+                                            CommandParameter="{Binding}">
+                                            <Image
+                                        Width="18"
+                                        Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                         </DataGrid.Columns>
+                        
                         <DataGrid.RowDetailsTemplate>
                             <DataTemplate>
                                 <DockPanel Margin="35,0,0,10" Visibility="{Binding wIsSelected, Converter={StaticResource BoolToVisibilityConverter}}">

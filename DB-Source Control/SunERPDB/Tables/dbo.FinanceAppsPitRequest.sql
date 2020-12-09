@@ -1,0 +1,42 @@
+CREATE TABLE [dbo].[FinanceAppsPitRequest]
+(
+[RowID] [bigint] NOT NULL IDENTITY(1, 1),
+[QRCodeID] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[RequestType] [nvarchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CreateAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CreateDialCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CreateTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[Title] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CompNo] [int] NULL,
+[CageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CrtTimestamp] [datetime2] NULL,
+[AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[AgentName] [nvarchar] (100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CustType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CustReferRID] [bigint] NULL,
+[CustName] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CustTel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[LoginAppAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[TranType] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[SeqNo] [int] NULL,
+[TableTranRID] [bigint] NULL,
+[ShowType] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[CurrCode] [varchar] (3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[Amt] [numeric] (18, 4) NULL,
+[ResponseRemark] [nvarchar] (2000) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[AppointmentCode] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[AppointmentDT] [datetime2] NULL,
+[RequestID] [bigint] NULL,
+[AuthAgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[IVRType] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[IVRPwd] [varchar] (64) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[UUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[ImportUUID] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[TicketNumber] [varchar] (10) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[UpdBy] [bigint] NULL,
+[UpdDT] [datetime2] NULL
+)
+GO
+ALTER TABLE [dbo].[FinanceAppsPitRequest] ADD CONSTRAINT [PK__FinanceA__FFEE7451EE81D684] PRIMARY KEY CLUSTERED  ([RowID])
+GO

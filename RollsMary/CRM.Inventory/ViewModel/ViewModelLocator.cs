@@ -1,5 +1,4 @@
 ﻿using CRM.Inventory.Service;
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
@@ -16,70 +15,36 @@ namespace CRM.Inventory.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<IInventoryRepository, InventoryRepository>();
-                SimpleIoc.Default.Register<VendorLstViewModel>();
-                SimpleIoc.Default.Register<VendorDtlViewModel>();
-                SimpleIoc.Default.Register<WarehouseLstViewModel>();
-                SimpleIoc.Default.Register<WarehouseDtlViewModel>();
-                SimpleIoc.Default.Register<ItemLstViewModel>();
-                SimpleIoc.Default.Register<ItemDtlViewModel>();
-                SimpleIoc.Default.Register<ItemSerialDtlViewModel>();
-                SimpleIoc.Default.Register<ItemCategoryLstViewModel>();
-                SimpleIoc.Default.Register<ItemCategoryDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseLstViewModel>();
-                SimpleIoc.Default.Register<PurchaseDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseItemDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseConfirmQtyDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseItemSerialDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseItemSerialLstViewModel>();
-                SimpleIoc.Default.Register<StockAdjustmentLstViewModel>();
-                SimpleIoc.Default.Register<StockAdjustmentDtlViewModel>();
-                SimpleIoc.Default.Register<StockAdjustmentItemDtlViewModel>();
-                SimpleIoc.Default.Register<StockAdjustmentLotNoDtlViewModel>();
-                SimpleIoc.Default.Register<StockSalesLstViewModel>();
-                SimpleIoc.Default.Register<StockSalesDtlViewModel>();
-                //SimpleIoc.Default.Register<StockSalesItemDtlViewModel>();
-                //SimpleIoc.Default.Register<StockSalesLotNoDtlViewModel>();
-                SimpleIoc.Default.Register<StockMovementLstViewModel>();
-                SimpleIoc.Default.Register<StockMovementDtlViewModel>();
-                SimpleIoc.Default.Register<StockMovementItemDtlViewModel>();
-                SimpleIoc.Default.Register<StockMovementLotNoDtlViewModel>();
-                SimpleIoc.Default.Register<StockInventoryLstViewModel>();
-                SimpleIoc.Default.Register<StockInventoryDetailLstViewModel>();
-            } else {
-                SimpleIoc.Default.Register<IInventoryRepository, InventoryRepository>();
-                SimpleIoc.Default.Register<VendorLstViewModel>();
-                SimpleIoc.Default.Register<VendorDtlViewModel>();
-                SimpleIoc.Default.Register<WarehouseLstViewModel>();
-                SimpleIoc.Default.Register<WarehouseDtlViewModel>();
-                SimpleIoc.Default.Register<ItemLstViewModel>();
-                SimpleIoc.Default.Register<ItemDtlViewModel>();
-                SimpleIoc.Default.Register<ItemSerialDtlViewModel>();
-                SimpleIoc.Default.Register<ItemCategoryLstViewModel>();
-                SimpleIoc.Default.Register<ItemCategoryDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseLstViewModel>();
-                SimpleIoc.Default.Register<PurchaseDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseItemDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseConfirmQtyDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseItemSerialDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseItemSerialLstViewModel>();
-                SimpleIoc.Default.Register<StockAdjustmentLstViewModel>();
-                SimpleIoc.Default.Register<StockAdjustmentDtlViewModel>();
-                SimpleIoc.Default.Register<StockAdjustmentItemDtlViewModel>();
-                SimpleIoc.Default.Register<StockAdjustmentLotNoDtlViewModel>();
-                SimpleIoc.Default.Register<StockSalesLstViewModel>();
-                SimpleIoc.Default.Register<StockSalesDtlViewModel>();
-                //SimpleIoc.Default.Register<StockSalesItemDtlViewModel>();
-                //SimpleIoc.Default.Register<StockSalesLotNoDtlViewModel>();
-                SimpleIoc.Default.Register<StockMovementLstViewModel>();
-                SimpleIoc.Default.Register<StockMovementDtlViewModel>();
-                SimpleIoc.Default.Register<StockMovementItemDtlViewModel>();
-                SimpleIoc.Default.Register<StockMovementLotNoDtlViewModel>();
-                SimpleIoc.Default.Register<StockInventoryLstViewModel>();
-                SimpleIoc.Default.Register<StockInventoryDetailLstViewModel>();
-            }
-
+            SimpleIoc.Default.Register<IInventoryRepository, InventoryRepository>();
+            SimpleIoc.Default.Register<VendorLstViewModel>();
+            SimpleIoc.Default.Register<VendorDtlViewModel>();
+            SimpleIoc.Default.Register<WarehouseLstViewModel>();
+            SimpleIoc.Default.Register<WarehouseDtlViewModel>();
+            SimpleIoc.Default.Register<ItemLstViewModel>();
+            SimpleIoc.Default.Register<ItemDtlViewModel>();
+            SimpleIoc.Default.Register<ItemSerialDtlViewModel>();
+            SimpleIoc.Default.Register<ItemCategoryLstViewModel>();
+            SimpleIoc.Default.Register<ItemCategoryDtlViewModel>();
+            SimpleIoc.Default.Register<PurchaseLstViewModel>();
+            SimpleIoc.Default.Register<PurchaseDtlViewModel>();
+            SimpleIoc.Default.Register<PurchaseItemDtlViewModel>();
+            SimpleIoc.Default.Register<PurchaseConfirmQtyDtlViewModel>();
+            SimpleIoc.Default.Register<PurchaseItemSerialDtlViewModel>();
+            SimpleIoc.Default.Register<PurchaseItemSerialLstViewModel>();
+            SimpleIoc.Default.Register<StockAdjustmentLstViewModel>();
+            SimpleIoc.Default.Register<StockAdjustmentDtlViewModel>();
+            SimpleIoc.Default.Register<StockAdjustmentItemDtlViewModel>();
+            SimpleIoc.Default.Register<StockAdjustmentLotNoDtlViewModel>();
+            SimpleIoc.Default.Register<StockSalesLstViewModel>();
+            SimpleIoc.Default.Register<StockSalesDtlViewModel>();
+            //SimpleIoc.Default.Register<StockSalesItemDtlViewModel>();
+            //SimpleIoc.Default.Register<StockSalesLotNoDtlViewModel>();
+            SimpleIoc.Default.Register<StockMovementLstViewModel>();
+            SimpleIoc.Default.Register<StockMovementDtlViewModel>();
+            SimpleIoc.Default.Register<StockMovementItemDtlViewModel>();
+            SimpleIoc.Default.Register<StockMovementLotNoDtlViewModel>();
+            SimpleIoc.Default.Register<StockInventoryLstViewModel>();
+            SimpleIoc.Default.Register<StockInventoryDetailLstViewModel>();
         }
 
         #region Vendor Master

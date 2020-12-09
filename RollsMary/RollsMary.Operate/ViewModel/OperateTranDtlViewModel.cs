@@ -198,6 +198,12 @@ namespace RollsMary.Operate.ViewModel {
                 return false;
             }
 
+            Regex _bPlayCommStr = new Regex("^[0-9]+$");
+            if (!_bPlayCommStr.IsMatch(_OperateTranDtl.wBPlayCommStr)) {
+                ShowMessage(DialogType.Warning, Lang.msgBPlayCommStr);
+                return false;
+            }
+
             #region 檢查跟單員工
             string __compExclude = SysInfo.GetLoginInfoSysParam("COMP_EXCLUDE_FOLLOWER", "");
             string[] __compExcludeCompNo = __compExclude.Split(',').Select(x => x).ToArray();
@@ -1243,15 +1249,6 @@ namespace RollsMary.Operate.ViewModel {
                     CalcwAmount();//#35269 2017-07-20 结算金额是可以手动填的，默认是本金 * 汇率
                 }
             }
-        }
-
-        private string _TxtComm;
-        public string TxtComm {
-            get {
-
-                return _TxtComm;
-            }
-            set { Set(() => TxtComm, ref _TxtComm, value); }
         }
 
         private bool _IsEnableCbPlayType = true;
@@ -2552,7 +2549,7 @@ namespace RollsMary.Operate.ViewModel {
                 } else {
                     if (_rp.wRecordCount > 0) {
                         OperateTableHisLst = new ObservableCollection<GetOperateTableHisListResult>(_rp.wLst);
-                    } else {                        
+                    } else {
                         //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 }
@@ -3736,11 +3733,15 @@ namespace RollsMary.Operate.ViewModel {
 
         private void SetComm() {
             if (CommOptLst != null && CommOptLst.Count() > 0) {
-                TxtComm = Lang.wAgentComm + ":" + CommOptLst.Where(s => s.Key == OperateTranDtl.wCommType).Select(p => p.Title).FirstOrDefault() ?? string.Empty;
+                //if (string.IsNullOrEmpty(TxtComm)) {
+                //    TxtComm = Lang.wAgentComm + ":" + CommOptLst.Where(s => s.Key == OperateTranDtl.wCommType).Select(p => p.Title).FirstOrDefault() ?? string.Empty;
+                //}
+                if (string.IsNullOrEmpty(OperateTranDtl.wBPlayCommStr)) {
+                    OperateTranDtl.wBPlayCommStr = CommOptLst.Where(s => s.Key == OperateTranDtl.wCommType).Select(p => p.Title).FirstOrDefault() ?? string.Empty;
+                }
                 if (OperateTranDtl != null && OperateTranDtl.wCommType == "7") {
                     VisComm = Visibility.Visible;
                 } else {
-
                     VisComm = Visibility.Collapsed;
                 }
             }

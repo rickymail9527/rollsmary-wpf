@@ -13,7 +13,7 @@
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
-    
+
     <DockPanel x:Name="layout">
         <DockPanel.Resources>
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
@@ -30,9 +30,11 @@
                         <ColumnDefinition Width="180" />
                         <ColumnDefinition Width="120" />
                         <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="12"/>
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="60" />
+                        <RowDefinition Height="*" />
                         <RowDefinition Height="*" />
                         <RowDefinition Height="*" />
                         <RowDefinition Height="*" />
@@ -45,7 +47,7 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4" Height="60">
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="5" Height="60">
                         <uc:UcAgentView DataContext="{Binding DataContext.UcAgentCodeVM,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"  Margin="10,0,0,0"></uc:UcAgentView>
                     </Border>
 
@@ -59,7 +61,7 @@
                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="1">
                         <TextBlock Text="{x:Static lang:Lang.wAgentCardType}" Style="{StaticResource LabelStyle}"></TextBlock>
                     </Border>
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="1">
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="1" Grid.ColumnSpan="2">
                         <TextBox Text="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardTypeLst.Options}}" MinWidth="120" IsEnabled="False" Style="{StaticResource TextBoxStyle_Text}"/>
                     </Border>
 
@@ -73,7 +75,7 @@
                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="2">
                         <TextBlock Text="{x:Static lang:Lang.wCName_Last}" Style="{StaticResource LabelStyle}"></TextBlock>
                     </Border>
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="2">
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="2" Grid.ColumnSpan="2">
                         <TextBox Text="{Binding wCName_Last, Mode=TwoWay}" MinWidth="120" Style="{StaticResource TextBoxStyle_Text}"/>
                     </Border>
 
@@ -87,7 +89,7 @@
                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="3">
                         <TextBlock Text="{x:Static lang:Lang.wEName_Last}" Style="{StaticResource LabelStyle}"></TextBlock>
                     </Border>
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="3">
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="3" Grid.ColumnSpan="2">
                         <TextBox Text="{Binding wEName_Last, Mode=TwoWay}" MinWidth="120" Style="{StaticResource TextBoxStyle_Text}"/>
                     </Border>
 
@@ -101,7 +103,7 @@
                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="4">
                         <TextBlock Text="{x:Static lang:Lang.wIDNo}" Style="{StaticResource LabelStyle}"></TextBlock>
                     </Border>
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="4">
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="4" Grid.ColumnSpan="2">
                         <TextBox Text="{Binding wIdNo, Mode=TwoWay}" MinWidth="120" Style="{StaticResource TextBoxStyle_Text}"/>
                     </Border>
 
@@ -115,7 +117,7 @@
                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="5">
                         <TextBlock Text="{x:Static lang:Lang.global_txtTelNo}" Style="{StaticResource LabelStyle}"></TextBlock>
                     </Border>
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="5">
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="5" Grid.ColumnSpan="2">
                         <TextBox Text="{Binding wTelNo, Mode=TwoWay}" MinWidth="120" Style="{StaticResource TextBoxStyle_Text}"/>
                     </Border>
 
@@ -129,23 +131,41 @@
                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="6">
                         <TextBlock Text="{x:Static lang:Lang.txtCreditAmt}" Style="{StaticResource LabelStyle}"></TextBlock>
                     </Border>
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="6">
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="6" Grid.ColumnSpan="2">
                         <TextBox Text="{Binding wCreditAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="False" MinWidth="120"></TextBox>
                     </Border>
-
                     <!--Row 7-->
                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="7">
-                        <TextBlock Text="{x:Static lang:Lang.wRecMembCard}" Style="{StaticResource LabelStyle}"></TextBlock>
+                        <TextBlock Text="{x:Static lang:Lang.global_txtCardIdentity}" Style="{StaticResource LabelStyle}"></TextBlock>
                     </Border>
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="7" Grid.ColumnSpan="3">
-                        <CheckBox IsChecked="{Binding wIsReceive, Converter={StaticResource CheckBoxValConverter}}" />
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="7">
+                        <ComboBox 
+                            x:Name="cbAuthIdentity" 
+                            MinWidth="120"  
+                            DisplayMemberPath="Title" 
+                            ItemsSource="{x:Static opt:AgentCardCreditIdentLst.Options}"
+                            SelectedValuePath="Key">
+                            <ComboBox.SelectedValue>
+                                <Binding
+                                    Mode="TwoWay"
+                                    NotifyOnValidationError="True"
+                                    Path="wCardIdentity"
+                                    ValidatesOnExceptions="True" />
+                            </ComboBox.SelectedValue>
+                            </ComboBox>
                     </Border>
-
                     <!--Row 8-->
                     <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="8">
+                        <TextBlock Text="{x:Static lang:Lang.wRecMembCard}" Style="{StaticResource LabelStyle}"></TextBlock>
+                    </Border>
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="8" Grid.ColumnSpan="4">
+                        <CheckBox IsChecked="{Binding wIsReceive, Converter={StaticResource CheckBoxValConverter}}" />
+                    </Border>
+                    <!--Row 9-->
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="9">
                         <TextBlock Text="{x:Static lang:Lang.txtDisplay}" Style="{StaticResource LabelStyle}"></TextBlock>
                     </Border>
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="8" Grid.ColumnSpan="3" Height="40">
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="9" Grid.ColumnSpan="4" Height="40" Margin="0,10">
                         <WrapPanel>
                             <CheckBox Width="100" IsChecked="{Binding wShowIOU, Converter={StaticResource CheckBoxValConverter}}" Content="{x:Static lang:Lang.txtTranGroupI}"/>
                             <CheckBox Width="100" IsChecked="{Binding wShowIOU_DnLv, Converter={StaticResource CheckBoxValConverter}}" Content="{x:Static lang:Lang.wShowIOU_DnLv}"/>
@@ -159,27 +179,27 @@
                         </WrapPanel>
                     </Border>
 
-                    <!--Row 9-->
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="9">
+                    <!--Row 10-->
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="10">
                         <TextBlock Text="{x:Static lang:Lang.txtExpireDate}" Style="{StaticResource LabelStyle}"></TextBlock>
                     </Border>
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="9">
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="10">
                         <DatePicker MinWidth="120" SelectedDate="{Binding wExpireDate,NotifyOnValidationError=True,ValidatesOnExceptions=True}" Style="{StaticResource DatePickerStyle}"/>
                     </Border>
 
-                    <!--Row 10-->
-                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="10">
+                    <!--Row 11-->
+                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="11">
                         <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"></TextBlock>
                     </Border>
-                    <Border Grid.Column="1" Grid.Row="10" Grid.ColumnSpan="3">
+                    <Border Grid.Column="1" Grid.Row="11" Grid.ColumnSpan="4">
                         <StackPanel Margin="0,5,5,5" Orientation="Horizontal">
                             <TextBox Text="{Binding wRemark}" TextWrapping="Wrap" Style="{Binding TextContentStyle}" AcceptsReturn="True" Width="400" MinHeight="50" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"></TextBox>
                         </StackPanel>
                     </Border>
                 </Grid>
             </StackPanel>
-            
+
         </ScrollViewer>
     </DockPanel>
-    
+
 </local:BaseCore>

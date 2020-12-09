@@ -128,6 +128,8 @@ namespace RollsMary.Base.Service {
         GetUsrSMSTel_BASERp GetUsrSMSTel_BASE(GetUsrSMSTel_BASERt pRt);
 
         Task<GetTransferAllTranRp> GetTransferAllTranAsync(GetByGUIDRt pRt);
+
+        GetTransferAllTranRp GetTransferAllTran(GetByGUIDRt pRt);
         Task<GetTransferAllTran_PrintRp> GetTransferAllTran_PrintAsync(GetByGUIDRt pRt);
         Task<GetSettleTranCommSummaryRp> GetSettleTranCommSummaryAsync(GetSettleTranCommSummaryRt pRt);
 
@@ -334,6 +336,12 @@ namespace RollsMary.Base.Service {
 
         Task<GetBPlayTranDtl_BaseRp> GetBPlayTranDtl_BaseAsync(GetBPlayTranDtl_BaseRt pRt);
 
+        GetAgentReferrerUCRp GetAgentReferrerUC(GetAgentReferrerUCRt pRt);
+        Task<GetAgentReferrerUCRp> GetAgentReferrerUCAsync(GetAgentReferrerUCRt pRt);
+
+        GetUsrSMSTel_CountTelRp GetUsrSMSTel_CountTel(GetUsrSMSTel_CountTelRt pRt);
+
+        Task<GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(GetUsrSMSTel_CountTelRt pRt);
 
         #region "SUNERP"
         Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);
@@ -357,6 +365,14 @@ namespace RollsMary.Base.Service {
         GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
 
         Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2Async(GetBlackListInfoByMatchKeyV2Rt pRt);
+
+        Task<GetAgentRelatedOutstandingRp> GetAgentRelatedOutstandingAsync(GetAgentRelatedOutstandingRt pRt);
+        GetSMSAgentOutstandingRp GetSMSAgentOutstanding(GetSMSAgentOutstandingRt pRt);
+        Task<GetSMSAgentOutstandingRp> GetSMSAgentOutstandingAsync(GetSMSAgentOutstandingRt pRt);
+        GetSMSAgentCreditLabelRp GetSMSAgentCreditLabel(GetByAgentCodeIn_Base pRt);
+        Task<GetSMSAgentCreditLabelRp> GetSMSAgentCreditLabelAsync(GetByAgentCodeIn_Base pRt);
+        string GetIsSkipAgentRelatedOutstandingAuthRight(long pUserRid, string pViewModelCode);
+
         #endregion  "SUNERP"
 
         #region "SUNERP Warehouse"

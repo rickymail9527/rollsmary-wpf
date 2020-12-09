@@ -54,6 +54,7 @@
             this.groupFooter2 = new DataDynamics.ActiveReports.GroupFooter();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
+            this.tbUSDDtl_V = new DataDynamics.ActiveReports.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.tbUSDDtl_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtDispatchCommission)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbCNYDtl_C)).BeginInit();
@@ -76,6 +77,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbHKDShareDtlWynn_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbHKDShareDtl_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox41)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbUSDDtl_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -109,7 +111,8 @@
             this.tbCNYShareDtl_M,
             this.tbHKDShareDtlWynn_M,
             this.tbHKDShareDtl_M,
-            this.textBox41});
+            this.textBox41,
+            this.tbUSDDtl_V});
             this.detail.Height = 0.22125F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
@@ -119,7 +122,7 @@
             this.tbUSDDtl_C.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.tbUSDDtl_C.DataField = "wCambodia_USDStr";
             this.tbUSDDtl_C.Height = 0.22F;
-            this.tbUSDDtl_C.Left = 17.695F;
+            this.tbUSDDtl_C.Left = 18.476F;
             this.tbUSDDtl_C.Name = "tbUSDDtl_C";
             this.tbUSDDtl_C.OutputFormat = "#,###;-#,###";
             this.tbUSDDtl_C.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
@@ -147,7 +150,7 @@
             this.tbCNYDtl_C.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
             this.tbCNYDtl_C.DataField = "wCambodia_CNYStr";
             this.tbCNYDtl_C.Height = 0.22F;
-            this.tbCNYDtl_C.Left = 16.895F;
+            this.tbCNYDtl_C.Left = 17.676F;
             this.tbCNYDtl_C.Name = "tbCNYDtl_C";
             this.tbCNYDtl_C.OutputFormat = "#,###;-#,###";
             this.tbCNYDtl_C.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
@@ -161,7 +164,7 @@
             this.tbHKDDtl_C.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
             this.tbHKDDtl_C.DataField = "wCambodia_HKDStr";
             this.tbHKDDtl_C.Height = 0.22F;
-            this.tbHKDDtl_C.Left = 16.095F;
+            this.tbHKDDtl_C.Left = 16.876F;
             this.tbHKDDtl_C.Name = "tbHKDDtl_C";
             this.tbHKDDtl_C.OutputFormat = "#,###;-#,###";
             this.tbHKDDtl_C.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
@@ -460,13 +463,27 @@
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
+            // tbUSDDtl_V
+            // 
+            this.tbUSDDtl_V.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.tbUSDDtl_V.DataField = "wVietnam_USDStr";
+            this.tbUSDDtl_V.Height = 0.22F;
+            this.tbUSDDtl_V.Left = 16.095F;
+            this.tbUSDDtl_V.Name = "tbUSDDtl_V";
+            this.tbUSDDtl_V.OutputFormat = "#,###;-#,###";
+            this.tbUSDDtl_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.tbUSDDtl_V.Text = null;
+            this.tbUSDDtl_V.Top = 0F;
+            this.tbUSDDtl_V.Width = 0.8F;
+            // 
             // AtRptSalaryStatement_PointExpDtl_CommSub
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
             this.PageSettings.Orientation = DataDynamics.ActiveReports.Document.PageOrientation.Landscape;
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 18.62775F;
+            this.PrintWidth = 19.284F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);
@@ -504,6 +521,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.tbHKDShareDtlWynn_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbHKDShareDtl_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox41)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tbUSDDtl_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -536,5 +554,6 @@
         private DataDynamics.ActiveReports.TextBox tbCNYDtl_V;
         private DataDynamics.ActiveReports.TextBox tbCNYShareDtlWynn_M;
         private DataDynamics.ActiveReports.TextBox tbHKDShareDtlWynn_M;
+        private DataDynamics.ActiveReports.TextBox tbUSDDtl_V;
     }
 }

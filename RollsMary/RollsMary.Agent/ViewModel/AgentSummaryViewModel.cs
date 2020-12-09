@@ -1,16 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using DevExpress.Xpf.Grid;
+﻿using DevExpress.Xpf.Grid;
 using GalaSoft.MvvmLight.CommandWpf;
 using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
@@ -31,6 +19,18 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 //using RollsMary.Base.View.Popup;
 
@@ -672,6 +672,18 @@ namespace RollsMary.Agent.ViewModel {
             set { Set(() => PlayMethod, ref __PlayMethod, value); }
         }
 
+
+        private string __ProgramRolling = "N";
+
+        public string ProgramRolling {
+            get {
+                if (__ProgramRolling == null) {
+                    __ProgramRolling = string.Empty;
+                }
+                return __ProgramRolling;
+            }
+            set { Set(() => ProgramRolling, ref __ProgramRolling, value); }
+        }
 
         //2019-10-17 OP#34202 [新會籍] 消費信用額 Add 消費信用總額 
         public string __ExpCreditTotalAmt;
@@ -3321,7 +3333,8 @@ namespace RollsMary.Agent.ViewModel {
                     pLocationGrp = __UcCompanyVM.SelectedLocation.wLocationGrp,
                     pYearMth = __UcDateVM.wYearMth,
                     pPlayMethod = PlayMethod,
-                    pShowSubLevel = wRbStanda ? "N" : "Y"
+                    pShowSubLevel = wRbStanda ? "N" : "Y",
+                    pIncludeProgramRolling = ProgramRolling
 
                 });
 
@@ -4919,7 +4932,6 @@ namespace RollsMary.Agent.ViewModel {
                 RelateAgent_OtherData = null;
             }
         }
-
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 case ViewModelCode.AGENTLST:
@@ -7614,7 +7626,8 @@ namespace RollsMary.Agent.ViewModel {
                         pChipCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wChipCode,
                         pCurrCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wCurrCode,
                         pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType,
-                        pShowSubLevel = wRbStanda ? "N" : "Y"
+                        pShowSubLevel = wRbStanda ? "N" : "Y",
+                        pIncludeProgramRolling = ProgramRolling
                     };
                     GetRollingByYearMthRp _u = __repository.GetRollingByYearMth(_rt);
                     if (_u.wLst != null) {
@@ -8725,7 +8738,19 @@ namespace RollsMary.Agent.ViewModel {
                 case "PopRemittance":
                     CreatePopup("RollsMary.Others.dll", "RollsMary.Others.View.RemittanceTranDtlView", ViewModelCode.REMITTANCETRANDTL, new ModelBase { bRowID = ((GetRemittanceTranListResult)_pRecord).RowID }, true, ActionType.NONE);
                     break;
-
+                case "PopPrintCard":
+                    CreatePopup(typeof(View.Popup.PopupAgentPrintCardView), "",
+                    new PopupAgentPrintCardModel() {
+                        pDataSet = new List<object>(pValue as object[]),
+                        pView = _GridView,
+                        pTitle = Lang.global_txtCardPrint,
+                        pCardNo = ((GetAgentCardInfoResult)_pRecord).wCardNo,
+                        pCardName = "",
+                        pAgentCode = AgentSummaryData.wAgentCode_Src,
+                        pPage = _pPage
+                    },
+                    true, ActionType.NONE);
+                    break;
             }
             #endregion Call Popup
 
@@ -10593,4 +10618,6 @@ namespace RollsMary.Agent.ViewModel {
         public long? pUpdBy { get; set; }
         public DateTime pUpdDT { get; set; }
     }
+
+
 }

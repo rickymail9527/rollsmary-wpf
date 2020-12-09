@@ -2,7 +2,7 @@
 
 namespace RollsMary.Wcf.ResponseModels.SMS {
     [DataContract]
-    public class SendBaseSunERPSMSResultRp : BaseRp {
+    public class SendBaseSunERPSMSResultRp : BaseSMSRp {
         [DataMember]
         public string wResult { get; set; }
     }

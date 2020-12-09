@@ -50,7 +50,7 @@ BEGIN
 	DECLARE @lWrittenLang varchar(50) = '', @lRefRowID bigint, @lRoomId smallint, @lRtn bigint, @lSendYear int, @lSnedMth int, @lSeqNoMessage nvarchar(MAX) = '',
 			@lMessage	  nvarchar(MAX), @lGunterInfo varchar(1000) = '', @lAppsCnt int = 0, @lPushType varchar(100) = 'PUSH_', @lJson nvarchar(max) = '',
 			@lTel		  nvarchar(500),  @lOutputFlag varchar(1), 
-			@smsProvider  varchar(100), @smsProviderUrl varchar(500),@smsSunPeopleUrl varchar(500),@smsSunSMSUrl varchar(500),@smsSCSMSUrl varchar(500), 
+			@smsProvider  varchar(100), @smsProviderUrl varchar(500),@smsSunPeopleUrl varchar(500),@smsSunSMSUrl varchar(500),@smsSCSMSUrl varchar(500), @smsSFAppsUrl VARCHAR(500),
 			@smsid nvarchar(100), @smspw nvarchar(500), @smsFrom nvarchar(500),
 			@dRowId		  bigint, @dSendDateTime datetime2, @dType varchar(50), @dRoomId smallint, @dMessage nvarchar(MAX), @dReferRid bigint, 
 			@dCompNo int,  @dCompCName nvarchar(30), @dActionDt datetime2,
@@ -72,6 +72,10 @@ BEGIN
 		LEFT JOIN RollsMary.dbo.mCompany mc ON mc.wCompNo = ISNULL(s.CompNo,95)
 		WHERE s.RowID = @pRefRowID;
 
+	IF @dType = 'DAILY_COMP_IOU_NOTICE' BEGIN
+		SET @dActionDt = (DATEADD(HOUR,8,CAST(CAST(dbo.fnUTC8Now() AS DATE) AS DATETIME2(7))))
+	END
+
 	--SET @lWrittenLang = CASE WHEN @dType LIKE 'SMS_TELB_%' THEN '' ELSE @pLang END;
 	--SET @pLang = CASE WHEN @lWrittenLang = '' THEN 'HKG' ELSE @lWrittenLang END;
 
@@ -86,6 +90,7 @@ BEGIN
 			SELECT TOP 1 @smsSunPeopleUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SUNPEOPLE_URL';
 			SELECT TOP 1 @smsSunSMSUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SUNSMS_URL';
 			SELECT TOP 1 @articleV2SunPeopleUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'ARTICLE_V2_SUNPEOPLE_URL';
+			SELECT TOP 1 @smsSFAppsUrl = ItemValue FROM SUNERP.dbo.SysTable WHERE ItemType IN ('SYS','COMP_CTRL') AND ItemCode = 'SFBO_API_URL';
 
 			SELECT TOP 1 @smsid = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_ID';
 			SELECT TOP 1 @smspw = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_PW';
@@ -164,7 +169,7 @@ BEGIN
 					FETCH NEXT FROM curOpApps INTO @cRegId
 					WHILE @@FETCH_STATUS = 0 BEGIN
 						SET @lJson = ''
-						SET @lJson = @lJson + '{"wMessage":"'+ ISNULL(@lSeqNoMessage,'') + '","wType":"' + ISNULL(@lPushType,'') + '","wSmsDtlRID":"' + CAST(@sRowID as varchar(20)) + '"' + @lGunterInfo +'}';
+						SET @lJson = @lJson + '{"wMessage":"'+ ISNULL(@lSeqNoMessage,'') + '","wType":"' + ISNULL(@lPushType,'') + '","wSmsDtlRID":"' + CAST(@sRowID AS VARCHAR(20)) + '"' + @lGunterInfo +'}';
 						EXEC spa.WriteApiLog
 						--(
 							@pCompNo = 0,
@@ -186,7 +191,7 @@ BEGIN
 						SET @pStatus = 'A1';
 
 						INSERT INTO RollsMary.dbo.eAppsPushNotificationDtl (wAppsID, wDate, wCurDateTime, wAgentCodeIn, wRegistrationID, wType, wMessage, wPushData, wStatus)
-							VALUES ('RollexOperate', CAST(GETDATE() AS date), GETDATE(), @pAgentCodeIn, @cRegId, @lPushType, @lSeqNoMessage, @lJson, 'C1');
+							VALUES ('RollexOperate', CAST(GETDATE() AS DATE), GETDATE(), @pAgentCodeIn, @cRegId, @lPushType, @lSeqNoMessage, @lJson, 'C1');
 
     					FETCH NEXT FROM curOpApps INTO @cRegId
 					END 
@@ -212,6 +217,48 @@ BEGIN
 					BEGIN
 					    SET @sSunPeopleSender = @pSender;
 					END
+
+					DECLARE @sIndexStartM INT
+					DECLARE @sIndexEndM INT
+					DECLARE @sIndexStartUM INT
+					DECLARE @sIndexEndUM INT
+					DECLARE @sMaskMessage NVARCHAR(max) = @lSeqNoMessage
+					DECLARE @sUnMaskMessage NVARCHAR(max) = @lSeqNoMessage
+					DECLARE @sMaskNameTag NVARCHAR(100)
+					DECLARE @sMaskName NVARCHAR(100)
+					DECLARE @sUnMaskNameTag NVARCHAR(100)
+					DECLARE @sUnMaskName NVARCHAR(100)
+					
+					WHILE @sMaskMessage LIKE N'%&*&%' OR @sMaskMessage LIKE N'%&#&%' BEGIN
+					
+						SET @sMaskNameTag = ''
+						SET @sMaskName = ''
+						SET @sUnMaskNameTag = ''
+						SET @sUnMaskName = ''
+						
+						IF @sMaskMessage LIKE N'%&*&%' BEGIN
+						SET @sIndexStartM = CHARINDEX('&*&',@sMaskMessage)
+						SET @sIndexEndM = CHARINDEX('&*&',@sMaskMessage, @sIndexStartM+3)
+						SET @sMaskNameTag = SUBSTRING(@sMaskMessage,@sIndexStartM,((@sIndexEndM+3) - @sIndexStartM))
+						SET @sMaskName = SUBSTRING(@sMaskMessage,@sIndexStartM+3,(@sIndexEndM - (@sIndexStartM+3)))
+						END
+						
+						IF @sMaskMessage LIKE N'%&#&%' BEGIN
+						SET @sIndexStartUM = CHARINDEX('&#&',@sUnMaskMessage)
+						SET @sIndexEndUM = CHARINDEX('&#&',@sUnMaskMessage, @sIndexStartUM+3)
+						SET @sUnMaskNameTag = SUBSTRING(@sUnMaskMessage,@sIndexStartUM,((@sIndexEndUM+3) - @sIndexStartUM))
+						SET @sUnMaskName = SUBSTRING(@sUnMaskMessage,@sIndexStartUM+3,(@sIndexEndUM - (@sIndexStartUM+3)))
+						END 
+						
+						SET @sMaskMessage = REPLACE(@sMaskMessage,@sMaskNameTag,@sMaskName)
+						SET @sMaskMessage = REPLACE(@sMaskMessage,@sUnMaskNameTag,'')
+						SET @sUnMaskMessage = REPLACE(@sUnMaskMessage,@sUnMaskNameTag,@sUnMaskName)
+						SET @sUnMaskMessage = REPLACE(@sUnMaskMessage,@sMaskNameTag,'')
+					
+					
+					END
+
+					SET @lSeqNoMessage = @sUnMaskMessage;
 
 					IF ISNULL(@lTel, '') <> ''
 					BEGIN
@@ -412,7 +459,8 @@ BEGIN
 						END
 						ELSE IF @pSMSProvider IN ('ARTICLE_V2', 'ARTICLE_V2_ID') 
 						BEGIN
-							SET @pStatus = 'O';							SET @lJson =
+							SET @pStatus = 'O';
+							SET @lJson =
 							(
 								SELECT '007f6c988553e05a49e129099e969a90'                                                        AS token,
 									   IIF(ISNULL(@sSunPeopleSender, '') <> '', @sSunPeopleSender, NULL)                         AS sender,
@@ -517,10 +565,100 @@ BEGIN
 									@pRtnCode = @pErrCode OUTPUT,
 									@pErrMsg = @pErrMsg OUTPUT;
 								--)
+
+								DECLARE @sRunIndex INT = 1, @sRunCnt INT = 0
+								IF	(SELECT COUNT(*) 
+									 FROM SUNERP.dbo.FinanceAppsRefreshToken fart 
+									 WHERE (RIGHT(fart.AppsId, 4) = '|ios' OR RIGHT(fart.AppsId, 8) = '|android')
+										AND fart.RecStatus = 'A'
+										AND fart.DialCode = @sDial
+										AND fart.Tel = @sPhoneNo
+									) > 0 
+								BEGIN
+									SELECT ROW_NUMBER() OVER (ORDER BY fart.AppsId) AS RunID,
+										fart.AppsId
+									INTO #sTokenList
+									FROM SUNERP.dbo.FinanceAppsRefreshToken fart 
+									WHERE (RIGHT(fart.AppsId, 4) = '|ios' OR RIGHT(fart.AppsId, 8) = '|android')
+										AND fart.RecStatus = 'A'
+										AND fart.DialCode = @sDial
+										AND fart.Tel = @sPhoneNo
+
+									SELECT 
+										@sRunIndex = 1 , 
+										@sRunCnt = COUNT(*) 
+									FROM #sTokenList
+
+									WHILE @sRunIndex <= @sRunCnt
+									BEGIN
+										DECLARE @sAppsID VARCHAR(80) = ''
+
+										SELECT @sAppsID = AppsId
+										FROM #sTokenList
+										WHERE RunID = @sRunIndex
+										
+										-- SunFinance V2 Push notification
+										SELECT @lJson = (
+											SELECT @sAppsID AS appsId,
+													CAST(@pRefRowID AS VARCHAR(30)) AS messageId,
+													ISNULL(@pLang, 'HKG') AS languageCd,
+													@pAgentCodeIn AS agentExternalId,
+													ISNULL(@sDial, '') AS countryDialingCd,
+													ISNULL(@sPhoneNo, '') AS phoneNo,
+													'SMS' AS actionType,
+													'' AS extra,
+													ISNULL(@dType,'') AS typeCd
+											FOR JSON PATH, WITHOUT_ARRAY_WRAPPER 
+										);
+
+										EXEC spa.WriteApiLog
+										--(
+											@pCompNo = @pMainCompNo,
+											@pApiName = 'SFAPPS_API_AgentMessage',
+											@pQueryStr = @smsSFAppsUrl,
+											@pPostData = @lJson,
+											@pTranType = 'O',
+											@pSrc = 'MARY',
+											@pResponse = '',
+											@pFailCnt = 0,
+											@pReferRID = @sRowID,
+											@pStatus = 'O',
+											@pActionDt = @dActionDt,
+											@pType = '',
+											@pRtnCode = @pErrCode OUTPUT,
+											@pErrMsg = @pErrMsg OUTPUT;
+										--)
+
+										-----------------------------------
+										-- SunFinance V2 Unread Settings
+										DECLARE @SMSJson nvarchar(max) = '';
+
+										SELECT @SMSJson = (
+											SELECT
+													ISNULL(@sDial, '') AS wDialCode,
+													ISNULL(@sPhoneNo, '') AS wTel,
+													'' AS wAgentCodeIn, 
+													@pMainCompNo AS wCompNo,
+													CAST(@pRefRowID AS VARCHAR(30)) AS wMessageId,
+													ISNULL(@dType,'') AS wSMSType
+
+	
+											FOR JSON PATH, WITHOUT_ARRAY_WRAPPER 
+										);
+
+										EXEC [SUNERP].[spa].[SetProcessFinanceAppsSMS] 'SET_SMS_RECORD', @SMSJson, @pErrCode, @pErrMsg, 0
+										-----------------------------------
+
+										SET @sRunIndex = @sRunIndex + 1
+									END
+								END
+								
 							--END
 						END
 						ELSE IF @pSMSProvider = 'SMS_SC'
 						BEGIN
+
+								SET @lSeqNoMessage = @sMaskMessage;
 							--IF @dType <> 'SMS_ONETIME_PW' BEGIN
 								SET @pStatus = 'O';
 								SET @lJson = ''
@@ -563,6 +701,7 @@ BEGIN
 						END
 						ELSE --UO
 						BEGIN
+							SET @lSeqNoMessage = @sMaskMessage;
 							IF ((@lSeqNoMessage LIKE N'%V%') OR (@lSeqNoMessage LIKE N'%赖%')) AND @lTel LIKE '%+86%' BEGIN
 								SET @dRoomId = IIF(@dRoomId = 301, 503, @dRoomId + 400)
 							END

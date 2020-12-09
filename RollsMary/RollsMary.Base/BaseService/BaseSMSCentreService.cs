@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.BaseService;
+using RollsMary.Base.Model;
 using RollsMary.Base.Service;
 using RollsMary.Share;
 using RollsMary.Share.Global;
@@ -23,6 +24,7 @@ namespace RollsMary.Base.ViewModel {
             Share.Models.SMS.SetSMSModel _tmpSMSModel = new Share.Models.SMS.SetSMSModel();
             List<Share.Models.SMS.SetSMSCentreModel> smsCentreModelList = new List<Share.Models.SMS.SetSMSCentreModel>();
             List<string> agentList = new List<string>();
+            List<AgentListRt> _ChipBCSAgentLst = new List<AgentListRt>() { };
             List<long> _IOURowIDLst = new List<long>();
             List<long> _excludeTranIDLst = new List<long>();
             List<long> _TranRowIDLst = new List<long>();
@@ -159,6 +161,9 @@ namespace RollsMary.Base.ViewModel {
                                     }
                                 } else if (_result.wType != "H") {
                                     agentList.Add(_result.wTranAgentCodeIn);
+                                    if (_result.wTranType == "CS") {
+                                        _ChipBCSAgentLst.Add(new AgentListRt() { wAgentCodeIn = _result.wTranAgentCodeIn });
+                                    }
                                 }
                                 if (_result.wType != "H" || (_result.wType == "H" && IOUTranCount > 0)) {
                                     _SMSType = SMSTemplateType.SMS_TRANSFER_CENTRE;
@@ -207,6 +212,28 @@ namespace RollsMary.Base.ViewModel {
             //}
             if (smsModelList.Count > 0 || smsCentreModelList.Count > 0)
                 ProcessSMS(smsModelList, _smsResultList, smsCentreModelList);
+
+            if (_ChipBCSAgentLst.Count > 0) {
+                BaseRepository _repository = new BaseRepository();
+
+                GetUsrSMSTel_CountTelRp _rtn = _repository.GetUsrSMSTel_CountTel(new GetUsrSMSTel_CountTelRt() {
+                    pTranAgentList = _ChipBCSAgentLst.ToArray()
+                    , pUserLineGrp = LoginInfo.wLineGrp
+                });
+                string SMSNoticeMsg = "";
+                if (_rtn.wLst != null) {
+                    foreach (GetUsrSMSTel_CountTelResult item in _rtn.wLst.Where(q => q.wTelCount == 0 && q.wExcludeSMSNotice == 'N')) {
+                        SMSNoticeMsg += string.Format(Lang.global_msgSMSNotice, item.wAgentCode_Old) + "\r\n";
+                    }
+                    if (SMSNoticeMsg != "") {
+                        CreatePopup(typeof(View.Popup.PopupMessageConfirmView), "", new MessageModel() {
+                            dialogType = DialogType.Warning
+                                    , pMessage = SMSNoticeMsg
+                        });
+                    }
+                        //ShowMessage(DialogType.PopupInfo, SMSNoticeMsg, 6, false, Lang.global_msgInformationHeader);
+                }
+            }
         }
 
         public async void SendExchangeSMS(string wGuid, string pViewModel = "") {
@@ -218,6 +245,7 @@ namespace RollsMary.Base.ViewModel {
             List<GetTransferAllTranResult> transferAllTranLst = new List<GetTransferAllTranResult>();
             GetByGUIDRt pRt = new GetByGUIDRt() { pGuid = wGuid };
             GetTransferAllTranRp _u = await _repository.GetTransferAllTranAsync(pRt);
+            List<AgentListRt> _ChipBCSAgentLst = new List<AgentListRt>() { };
             decimal chipBAmt = decimal.Zero;
             if (_u.wLst.Any()) {
                 transferAllTranLst = _u.wLst.ToList();
@@ -258,6 +286,9 @@ namespace RollsMary.Base.ViewModel {
                                         //}
                                         if (_tmpResult.wType == "B") {
                                             chipBAmt = chipBAmt + ((_tmpResult.wAmount ?? 0) * ((_tmpResult.wTranType == "CS") ? 1 : -1));
+                                        }
+                                        if (_tmpResult.wTranType == "CS" && _tmpResult.wType == "B") {
+                                            _ChipBCSAgentLst.Add(new AgentListRt() { wAgentCodeIn = _tmpResult.wAgentCodeIn });
                                         }
                                     }
                                 }
@@ -300,9 +331,15 @@ namespace RollsMary.Base.ViewModel {
                             if (_result.wTransferType == TransferType.CHIP.ToString()) {
                                 if (_result.wIsInternal == "N" && (_result.wType != "B" || (_result.wType == "B" && chipBAmt != 0)))
                                     smsModelList.Add(_smsModel);
+                                if (_result.wTranType == "CS" && _result.wType == "B") {
+                                    _ChipBCSAgentLst.Add(new AgentListRt() { wAgentCodeIn = _result.wAgentCodeIn });
+                                }
                             } else {
                                 if (_result.wType != "H")
                                     smsModelList.Add(_smsModel);
+                                if (_result.wTranType == "CS" && _result.wType == "B") {
+                                    _ChipBCSAgentLst.Add(new AgentListRt() { wAgentCodeIn = _result.wAgentCodeIn });
+                                }
                             }
                         }
                         //    _smsList.AddRange(_sms.wData);
@@ -315,6 +352,56 @@ namespace RollsMary.Base.ViewModel {
 
                 if (!string.IsNullOrEmpty(_SMSType)) {
                     BaseSetSMS(smsModelList);
+                }
+
+                if (_ChipBCSAgentLst.Count > 0) {
+                    BaseRepository _repository = new BaseRepository();
+
+                    GetUsrSMSTel_CountTelRp _rtn = _repository.GetUsrSMSTel_CountTel(new GetUsrSMSTel_CountTelRt() {
+                        pTranAgentList = _ChipBCSAgentLst.ToArray()
+                        , pUserLineGrp = LoginInfo.wLineGrp
+                    });
+                    string SMSNoticeMsg = "";
+                    if (_rtn.wLst != null) {
+                        foreach (GetUsrSMSTel_CountTelResult item in _rtn.wLst.Where(q => q.wTelCount == 0 && q.wExcludeSMSNotice == 'N')) {
+                            SMSNoticeMsg += string.Format(Lang.global_msgSMSNotice, item.wAgentCode_Old) + "\r\n";
+                        }
+                        if (SMSNoticeMsg != "") {
+                            CreatePopup(typeof(View.Popup.PopupMessageConfirmView), "", new MessageModel() {
+                                dialogType = DialogType.Warning
+                                        , pMessage = SMSNoticeMsg
+                            });
+                        }
+                        //ShowMessage(DialogType.PopupInfo, SMSNoticeMsg, 6, false, Lang.global_msgInformationHeader);
+                    }
+                }
+            }
+        }
+
+        public void CheckSMSNotice(List<string> agentList) {
+            List<AgentListRt> _ChipBCSAgentLst = new List<AgentListRt>();
+            foreach (string agentCodeIn in agentList) {
+                _ChipBCSAgentLst.Add(new AgentListRt() { wAgentCodeIn = agentCodeIn });
+            }
+            if (_ChipBCSAgentLst.Count > 0) {
+                BaseRepository _repository = new BaseRepository();
+
+                GetUsrSMSTel_CountTelRp _rtn = _repository.GetUsrSMSTel_CountTel(new GetUsrSMSTel_CountTelRt() {
+                    pTranAgentList = _ChipBCSAgentLst.ToArray()
+                    , pUserLineGrp = LoginInfo.wLineGrp
+                });
+                string SMSNoticeMsg = "";
+                if (_rtn.wLst != null) {
+                    foreach (GetUsrSMSTel_CountTelResult item in _rtn.wLst.Where(q => q.wTelCount == 0 && q.wExcludeSMSNotice == 'N')) {
+                        SMSNoticeMsg += string.Format(Lang.global_msgSMSNotice, item.wAgentCode_Old) + "\r\n";
+                    }
+                    if (SMSNoticeMsg != "") {
+                        CreatePopup(typeof(View.Popup.PopupMessageConfirmView), "", new MessageModel() {
+                            dialogType = DialogType.Warning
+                                    , pMessage = SMSNoticeMsg
+                        });
+                    }
+                    //ShowMessage(DialogType.PopupInfo, SMSNoticeMsg, 6, false, Lang.global_msgInformationHeader);
                 }
             }
         }
@@ -366,12 +453,14 @@ namespace RollsMary.Base.ViewModel {
             });
         }
 
-        public async void SendSMSCentre(string wGuid) {
+        //public async void SendSMSCentre(string wGuid) {
+        public void SendSMSCentre(string wGuid) {
             List<SetTransferCentreSMSModel> pTransferCentreLst = new List<SetTransferCentreSMSModel>();
 
             List<GetTransferAllTranResult> transferAllTranLst = new List<GetTransferAllTranResult>();
             GetByGUIDRt pRt = new GetByGUIDRt() { pGuid = wGuid };
-            GetTransferAllTranRp _u = await _repository.GetTransferAllTranAsync(pRt);
+            //GetTransferAllTranRp _u = await _repository.GetTransferAllTranAsync(pRt);
+            GetTransferAllTranRp _u = _repository.GetTransferAllTran(pRt);
 
             if (_u.wLst.Any()) {
                 transferAllTranLst = _u.wLst.ToList();

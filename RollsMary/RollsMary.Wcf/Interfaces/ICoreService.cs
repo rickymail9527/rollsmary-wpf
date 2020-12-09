@@ -422,5 +422,14 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetPitRequestAction_QRCode")]
         SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt);
         #endregion
+
+
+        #region financeapps
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetFinanceAppsLivePitRequestContent")]
+        GetFinanceAppsLivePitRequestContentRp GetFinanceAppsLivePitRequestContent(GetFinanceAppsLivePitRequestContentRt pRt);
+
+        #endregion
     }
 }

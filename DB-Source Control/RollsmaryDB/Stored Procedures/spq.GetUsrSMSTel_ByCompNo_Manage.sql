@@ -18,7 +18,7 @@ BEGIN
 	SET NOCOUNT ON;
 
 	;WITH cteAllUsrSMSTel AS (
-		SELECT RowID, wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wManageLvlAgentCodeIn, wSeq 
+		SELECT RowID, wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wManageLvlAgentCodeIn, wSeq, wReferrerRid 
 		FROM dbo.eUsrSMSTel AS eust WITH (nolock)
 		WHERE eust.wStatus <> 'T'
 		-- UNION ALL

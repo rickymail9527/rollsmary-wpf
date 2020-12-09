@@ -162,5 +162,9 @@ namespace RollsMary.Core.Service {
 
         SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt);
         #endregion
+
+        #region financeapps
+        GetFinanceAppsLivePitRequestContentRp GetFinanceAppsLivePitRequestContent(GetFinanceAppsLivePitRequestContentRt pRt);
+        #endregion
     }
 }

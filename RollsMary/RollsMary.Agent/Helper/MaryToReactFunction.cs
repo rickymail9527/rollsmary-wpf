@@ -1,10 +1,13 @@
-﻿using RollsMary.Base.ViewModel;
+﻿using RollsMary.Agent.ViewModel;
+using RollsMary.Base.ViewModel;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 
 namespace RollsMary.Agent.Helper {
     public class MaryToReactFunction {
         private ViewModelBase __callbackVM;
+        private CustomerManagementCefViewModel _cmCefVM = new CustomerManagementCefViewModel();
+        private Base.Service.IBaseRepository _baserepository = new Base.Service.BaseRepository();
 
         public MaryToReactFunction(ViewModelBase callbackVM) {
             __callbackVM = callbackVM;
@@ -66,5 +69,8 @@ namespace RollsMary.Agent.Helper {
         //    return "The param type is:" + test.GetType();
         //}
 
+        public void popupAgentRelatedOutstanding(string pFunctionCd, string pAgentCodeIn, string pCustomerRid) {
+            _cmCefVM.PopupAgentRelatedOutstanding(pFunctionCd, pAgentCodeIn, long.Parse(pCustomerRid));
+        }
     }
 }

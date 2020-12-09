@@ -34,8 +34,11 @@ namespace RollsMary.Data.RequestModels.Rolling {
 
         [DataMember]
         public string pCurrCode { get; set; }
-
         [DataMember]
         public string pRefTranNo { get; set; }
+        [DataMember]
+        public long pCustomerRID { get; set; }
+        [DataMember]
+        public string pDepositor { get; set; }
     }
 }

@@ -9,7 +9,6 @@
   DataContext="{Binding Source={StaticResource Locator}, Path=ViewModelName}"
 */
 
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Report.Service;
@@ -27,20 +26,11 @@ namespace RollsMary.Report.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<IReportRepository, ReportRepository>();
-                SimpleIoc.Default.Register<ReportSummaryViewModel>();
-                SimpleIoc.Default.Register<ReportOperationViewModel>();
-                SimpleIoc.Default.Register<ICRMReportRepository, CRMReportRepository>();
-                SimpleIoc.Default.Register<CRMReportSummaryViewModel>();
-            } else {
-                SimpleIoc.Default.Register<IReportRepository, ReportRepository>();
-                SimpleIoc.Default.Register<ReportSummaryViewModel>();
-                SimpleIoc.Default.Register<ReportOperationViewModel>();
-                SimpleIoc.Default.Register<ICRMReportRepository, CRMReportRepository>();
-                SimpleIoc.Default.Register<CRMReportSummaryViewModel>();
-            }
-
+            SimpleIoc.Default.Register<IReportRepository, ReportRepository>();
+            SimpleIoc.Default.Register<ReportSummaryViewModel>();
+            SimpleIoc.Default.Register<ReportOperationViewModel>();
+            SimpleIoc.Default.Register<ICRMReportRepository, CRMReportRepository>();
+            SimpleIoc.Default.Register<CRMReportSummaryViewModel>();
         }
 
         public static ReportSummaryViewModel ReportSummary(string pKey) {

@@ -1,12 +1,12 @@
-﻿using CRM.Data.DataContext.ReportDataContext;
-using CRM.Data.RequestModels.Report;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Specialized;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using CRM.Data.DataContext.ReportDataContext;
+using CRM.Data.RequestModels.Report;
+using GemBox.Spreadsheet;
+using RollsMary.Share.Resources;
 
 namespace CRM.Data.Infos.Report.ExcelReport {
     public sealed class CheckBookingExpenseReport : ExcelReport, IExcelReport {
@@ -168,43 +168,46 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                         //客人(自動換行)
                         ws.Cells[row, 22].Value = item.wCustomer;
                         ws.Cells[row, 22].Style.WrapText = true;
+                        //客人(英文)(自動換行)
+                        ws.Cells[row, 23].Value = item.wCustomerEName;
+                        ws.Cells[row, 23].Style.WrapText = true;
                         //訂單狀態
-                        ws.Cells[row, 23].Value = item.wBookingStatus;
+                        ws.Cells[row, 24].Value = item.wBookingStatus;
                         //備註(自動換行)
-                        ws.Cells[row, 24].Value = item.wRemark;
-                        ws.Cells[row, 24].Style.WrapText = true;
+                        ws.Cells[row, 25].Value = item.wRemark;
+                        ws.Cells[row, 25].Style.WrapText = true;
                         //相關訂務
-                        ws.Cells[row, 25].Value = item.wRelatedBookingRefNo;
+                        ws.Cells[row, 26].Value = item.wRelatedBookingRefNo;
                         //取消原因
-                        ws.Cells[row, 26].Value = item.wCancelReason;
+                        ws.Cells[row, 27].Value = item.wCancelReason;
                         //跟進部門
-                        ws.Cells[row, 27].Value = item.wFollowedDeptName;
+                        ws.Cells[row, 28].Value = item.wFollowedDeptName;
                         //跟進同事
-                        ws.Cells[row, 28].Value = item.wFollowedStaffName;
+                        ws.Cells[row, 29].Value = item.wFollowedStaffName;
                         //代訂人
-                        ws.Cells[row, 29].Value = item.wAsstBooker;
+                        ws.Cells[row, 30].Value = item.wAsstBooker;
                         //確認戶主/授權人
-                        ws.Cells[row, 30].Value = item.wApprovalAgentName;
+                        ws.Cells[row, 31].Value = item.wApprovalAgentName;
                         //活動代碼
-                        ws.Cells[row, 31].Value = item.wEventCode;
+                        ws.Cells[row, 32].Value = item.wEventCode;
                         //要求部門
-                        ws.Cells[row, 32].Value = item.wReqDeptName;
+                        ws.Cells[row, 33].Value = item.wReqDeptName;
                         //要求同事
-                        ws.Cells[row, 33].Value = item.wReqStaffName;
+                        ws.Cells[row, 34].Value = item.wReqStaffName;
                         // 要求同事ID
-                        ws.Cells[row, 34].Value = item.wReqStaffID;
+                        ws.Cells[row, 35].Value = item.wReqStaffID;
                         //黑卡
-                        ws.Cells[row, 35].Value = item.wUseBlackCard;
+                        ws.Cells[row, 36].Value = item.wUseBlackCard;
                         //旅遊套票
-                        ws.Cells[row, 36].Value = item.wTravelPkgRefNo;
+                        ws.Cells[row, 37].Value = item.wTravelPkgRefNo;
                         //消費分類
-                        ws.Cells[row, 37].Value = item.wExpCategory;
+                        ws.Cells[row, 38].Value = item.wExpCategory;
                         //ORDER數
-                        ws.Cells[row, 38].Value = item.wSameDebitDtCnt;
+                        ws.Cells[row, 39].Value = item.wSameDebitDtCnt;
                         //按金
-                        ws.Cells[row, 39].Value = item.wIsDeposit;
+                        ws.Cells[row, 40].Value = item.wIsDeposit;
                         //創建日期
-                        ws.Cells[row, 40].Value = item.wCrtDt?.ToString("yyyy-MM-dd HH:mm:ss");
+                        ws.Cells[row, 41].Value = item.wCrtDt?.ToString("yyyy-MM-dd HH:mm:ss");
                     }
 
                     return ExportExcelStream(excel);

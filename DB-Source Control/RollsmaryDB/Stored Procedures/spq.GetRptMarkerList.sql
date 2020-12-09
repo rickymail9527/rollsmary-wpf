@@ -49,7 +49,8 @@ CREATE PROCEDURE [spq].[GetRptMarkerList]
 	@pType					VARCHAR(5), -- CH 現金借貸, IOU 借貸 CC 現金碼 '' 全部
 	@pRollSource			VARCHAR(10),
 	@pLang					VARCHAR(10),
-	@pIncludeInactiveAccount AS			VARCHAR(1)
+	@pIncludeInactiveAccount AS	VARCHAR(1),
+	@pIncludeShareS2		 AS	VARCHAR(1)
 )
 AS
 BEGIN
@@ -478,7 +479,7 @@ BEGIN
 				((datediff(day, CONVERT(date, iou.wCurDateTime), @pCutOffDate)+1-iou.wCreditDay) -1) 
 			 else 0 end))
 		And	(iou.wTranType In ('IO','CIO','PO') or  
-				(iou.wTranType IN ('SO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)	
+				(iou.wTranType IN ('SO') and (@pIncludeShareS2='Y' OR ag2.wShareLevel = ag.wShareLevel)) or ag2.wShareLevel is null)	
 		AND
 			Convert(date, iou.wCurDateTime) <= @pCutOffDate	
 		And 
@@ -583,7 +584,7 @@ BEGIN
 				((datediff(day, CONVERT(date, iou.wCurDateTime), @pCutOffDate)+1-iou.wCreditDay) -1) 
 			 else 0 end))
 		And	(iou.wTranType In ('IO','CIO') or  
-				(iou.wTranType IN ('SO','TSO','CWO') and ag2.wShareLevel = ag.wShareLevel) or ag2.wShareLevel is null)	
+				(iou.wTranType IN ('SO','TSO','CWO') and (@pIncludeShareS2='Y' OR ag2.wShareLevel = ag.wShareLevel)) or ag2.wShareLevel is null)	
 		AND
 			Convert(date, iou.wCurDateTime) <= @pCutOffDate	
 		And 
