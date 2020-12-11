@@ -70739,6 +70739,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 利息.
+        /// </summary>
+        public static string type_SMS_GRP_MTHINT {
+            get {
+                return ResourceManager.GetString("type_SMS_GRP_MTHINT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 其他.
         /// </summary>
         public static string type_SMS_GRP_OTHER {
@@ -70766,7 +70775,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 存取與利息.
+        ///   Looks up a localized string similar to 存取.
         /// </summary>
         public static string type_SMS_GRP_STORE {
             get {
