@@ -11956,7 +11956,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test(), Timeout(180000)]
+        [Test(), Timeout(600000)]
         public void LIMO_GetPointCommInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "LIMO_GetPointCommInfo")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "LIMO_GetPointCommInfo").ToList();
@@ -17191,7 +17191,7 @@ namespace RollsMary.Data.Infos.WebApi.Tests {
             }
         }
 
-        [Test(), Timeout(180000)]
+        [Test(), Timeout(300000)]
         public void UO_GetPenaltySummaryTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "UO_GetPenaltySummary")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "UO_GetPenaltySummary").ToList();

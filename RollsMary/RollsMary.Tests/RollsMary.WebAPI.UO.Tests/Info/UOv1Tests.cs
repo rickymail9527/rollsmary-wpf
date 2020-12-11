@@ -1826,7 +1826,7 @@ namespace RollsMary.WebAPI.UO.Info.Tests {
             }
         }
 
-        [Test()]
+        [Test(), Timeout(180000)]
         public void GetPenaltyDetailTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetPenaltyDetail")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPenaltyDetail").ToList();

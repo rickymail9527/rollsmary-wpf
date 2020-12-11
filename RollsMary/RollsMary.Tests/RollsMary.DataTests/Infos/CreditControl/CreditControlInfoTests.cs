@@ -2330,7 +2330,7 @@ namespace RollsMary.Data.Infos.CreditControl.Tests {
         }
 
 
-        [Test()]
+        [Test(), Timeout(600000)]
         public void GetCreditControlAgentRollingTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetCreditControlAgentRolling")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCreditControlAgentRolling").ToList();

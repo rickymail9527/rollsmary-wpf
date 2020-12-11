@@ -388,7 +388,7 @@ namespace RollsMary.WebAPI.LIMO.Info.Tests {
             }
         }
 
-        [Test()]
+        [Test(), Timeout(600000)]
         public void GetPointCommInfoTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetPointCommInfo")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPointCommInfo").ToList();

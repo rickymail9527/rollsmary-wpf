@@ -275,6 +275,11 @@ namespace RollsMary.Data.Infos.IVR.Tests {
             }*/
         }
 
+        [Test()]
+        public void SetAPIOtpTest() {
+            // No In use IVR that would be replaced by New One           
+        }
+
 
         [Test()]
         public void GetAppsLatestStatusTest() {

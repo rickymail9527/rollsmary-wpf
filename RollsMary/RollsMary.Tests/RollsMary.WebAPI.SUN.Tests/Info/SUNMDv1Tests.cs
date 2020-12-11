@@ -206,7 +206,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                                 _rtnMsg = "OK";
                             } else {
                                 _rtnList = null;
-                                _rtnMsg = "Wrong Parameter";
+                                _rtnMsg = "Unexpected Exception/Wrong Parameter";
                             }
                         }
 

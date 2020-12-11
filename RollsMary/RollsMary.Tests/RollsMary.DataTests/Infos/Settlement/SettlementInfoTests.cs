@@ -48,7 +48,7 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
                 throw;
             }
         }
-        [Test()]
+        [Test(), Timeout(600000)]
         public void GetChipTranInterestTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetChipTranInterest")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetChipTranInterest").ToList();
@@ -4030,7 +4030,7 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
         }
 
 
-        [Test(), Timeout(180000)]
+        [Test(), Timeout(800000)]
         public void GetChipTranForInterestTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetChipTranForInterest")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetChipTranForInterest").ToList();
