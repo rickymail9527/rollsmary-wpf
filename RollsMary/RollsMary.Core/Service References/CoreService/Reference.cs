@@ -3474,6 +3474,7 @@ namespace RollsMary.Core.CoreService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetDeptNoticficationListRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetDeviceListRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetUpdateEndPointRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentRt))]
     public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -4198,6 +4199,29 @@ namespace RollsMary.Core.CoreService {
                 if ((object.ReferenceEquals(this.pLocationGrpField, value) != true)) {
                     this.pLocationGrpField = value;
                     this.RaisePropertyChanged("pLocationGrp");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFinanceAppsLivePitRequestContentRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetFinanceAppsLivePitRequestContentRt : RollsMary.Core.CoreService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pQRCodeIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pQRCodeID {
+            get {
+                return this.pQRCodeIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pQRCodeIDField, value) != true)) {
+                    this.pQRCodeIDField = value;
+                    this.RaisePropertyChanged("pQRCodeID");
                 }
             }
         }
@@ -10916,6 +10940,344 @@ namespace RollsMary.Core.CoreService {
             }
             set {
                 this.wUpdateEndPointField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFinanceAppsLivePitRequestContentRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetFinanceAppsLivePitRequestContentRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFinanceAppsLivePitRequestContentResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.CoreCon" +
+        "text")]
+    [System.SerializableAttribute()]
+    public partial class GetFinanceAppsLivePitRequestContentResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string agentCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string agentNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> amountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string authorNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string companyNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> companyNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string contentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string createAreaCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string createPhoneNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string createPhoneNo1Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string currencyCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string expiredAtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string openTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string remarksField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int reservationTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string serviceNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string serviceTitleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> serviceTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string agentCode {
+            get {
+                return this.agentCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.agentCodeField, value) != true)) {
+                    this.agentCodeField = value;
+                    this.RaisePropertyChanged("agentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string agentName {
+            get {
+                return this.agentNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.agentNameField, value) != true)) {
+                    this.agentNameField = value;
+                    this.RaisePropertyChanged("agentName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> amount {
+            get {
+                return this.amountField;
+            }
+            set {
+                if ((this.amountField.Equals(value) != true)) {
+                    this.amountField = value;
+                    this.RaisePropertyChanged("amount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string authorName {
+            get {
+                return this.authorNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.authorNameField, value) != true)) {
+                    this.authorNameField = value;
+                    this.RaisePropertyChanged("authorName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string companyName {
+            get {
+                return this.companyNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.companyNameField, value) != true)) {
+                    this.companyNameField = value;
+                    this.RaisePropertyChanged("companyName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> companyNo {
+            get {
+                return this.companyNoField;
+            }
+            set {
+                if ((this.companyNoField.Equals(value) != true)) {
+                    this.companyNoField = value;
+                    this.RaisePropertyChanged("companyNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string content {
+            get {
+                return this.contentField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.contentField, value) != true)) {
+                    this.contentField = value;
+                    this.RaisePropertyChanged("content");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string createAreaCode {
+            get {
+                return this.createAreaCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.createAreaCodeField, value) != true)) {
+                    this.createAreaCodeField = value;
+                    this.RaisePropertyChanged("createAreaCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string createPhoneNo {
+            get {
+                return this.createPhoneNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.createPhoneNoField, value) != true)) {
+                    this.createPhoneNoField = value;
+                    this.RaisePropertyChanged("createPhoneNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string createPhoneNo1 {
+            get {
+                return this.createPhoneNo1Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.createPhoneNo1Field, value) != true)) {
+                    this.createPhoneNo1Field = value;
+                    this.RaisePropertyChanged("createPhoneNo1");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string currencyCode {
+            get {
+                return this.currencyCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.currencyCodeField, value) != true)) {
+                    this.currencyCodeField = value;
+                    this.RaisePropertyChanged("currencyCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string expiredAt {
+            get {
+                return this.expiredAtField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.expiredAtField, value) != true)) {
+                    this.expiredAtField = value;
+                    this.RaisePropertyChanged("expiredAt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string openType {
+            get {
+                return this.openTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.openTypeField, value) != true)) {
+                    this.openTypeField = value;
+                    this.RaisePropertyChanged("openType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string remarks {
+            get {
+                return this.remarksField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.remarksField, value) != true)) {
+                    this.remarksField = value;
+                    this.RaisePropertyChanged("remarks");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int reservationType {
+            get {
+                return this.reservationTypeField;
+            }
+            set {
+                if ((this.reservationTypeField.Equals(value) != true)) {
+                    this.reservationTypeField = value;
+                    this.RaisePropertyChanged("reservationType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string serviceNo {
+            get {
+                return this.serviceNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.serviceNoField, value) != true)) {
+                    this.serviceNoField = value;
+                    this.RaisePropertyChanged("serviceNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string serviceTitle {
+            get {
+                return this.serviceTitleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.serviceTitleField, value) != true)) {
+                    this.serviceTitleField = value;
+                    this.RaisePropertyChanged("serviceTitle");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> serviceType {
+            get {
+                return this.serviceTypeField;
+            }
+            set {
+                if ((this.serviceTypeField.Equals(value) != true)) {
+                    this.serviceTypeField = value;
+                    this.RaisePropertyChanged("serviceType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
@@ -19068,6 +19430,12 @@ namespace RollsMary.Core.CoreService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/SetPitRequestAction_QRCode", ReplyAction="http://tempuri.org/ICoreService/SetPitRequestAction_QRCodeResponse")]
         System.Threading.Tasks.Task<RollsMary.Core.CoreService.SetQRCodeRp> SetPitRequestAction_QRCodeAsync(RollsMary.Core.CoreService.SetQRCodeRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetFinanceAppsLivePitRequestContent", ReplyAction="http://tempuri.org/ICoreService/GetFinanceAppsLivePitRequestContentResponse")]
+        RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentRp GetFinanceAppsLivePitRequestContent(RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetFinanceAppsLivePitRequestContent", ReplyAction="http://tempuri.org/ICoreService/GetFinanceAppsLivePitRequestContentResponse")]
+        System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentRp> GetFinanceAppsLivePitRequestContentAsync(RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -19663,6 +20031,14 @@ namespace RollsMary.Core.CoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Core.CoreService.SetQRCodeRp> SetPitRequestAction_QRCodeAsync(RollsMary.Core.CoreService.SetQRCodeRt pRt) {
             return base.Channel.SetPitRequestAction_QRCodeAsync(pRt);
+        }
+        
+        public RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentRp GetFinanceAppsLivePitRequestContent(RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentRt pRt) {
+            return base.Channel.GetFinanceAppsLivePitRequestContent(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentRp> GetFinanceAppsLivePitRequestContentAsync(RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentRt pRt) {
+            return base.Channel.GetFinanceAppsLivePitRequestContentAsync(pRt);
         }
     }
 }

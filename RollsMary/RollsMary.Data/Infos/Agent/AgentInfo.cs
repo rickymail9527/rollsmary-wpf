@@ -277,7 +277,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
 
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPconnectionString)) {
-                    _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, pSort, pPageSize, pPageNum, ref pMsg).ToList();
+                    _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, "", pSort, pPageSize, pPageNum, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -2496,7 +2496,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetRollingByYearMth(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pLocationGrp, pRt.pYearMth, pRt.pChipCode, pRt.pCurrCode, pRt.pShowType, pRt.pShowSubLevel).ToList();
+                    _rtn = _dc.GetRollingByYearMth(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pLocationGrp, pRt.pYearMth, pRt.pChipCode, pRt.pCurrCode, pRt.pShowType, pRt.pShowSubLevel, pRt.pIncludeProgramRolling).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {

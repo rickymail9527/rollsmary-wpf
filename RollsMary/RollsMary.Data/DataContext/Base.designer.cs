@@ -1261,6 +1261,27 @@ namespace RollsMary.Data.DataContext.BaseContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLineGrp, pAgentCode, pAgentCodeIn, pCompNo, pUserRid, pIncludeTerminate, pLocation);
 			return ((ISingleResult<GetAgentByAgentCode_UserControlResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSAgentCreditLabel")]
+		public ISingleResult<GetSMSAgentCreditLabelResult> GetSMSAgentCreditLabel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetSMSAgentCreditLabelResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetIsSkipAgentRelatedOutstandingAuthRight")]
+		public ISingleResult<GetIsSkipAgentRelatedOutstandingAuthRightResult> GetIsSkipAgentRelatedOutstandingAuthRight([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pViewModelCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserRid, pViewModelCode);
+			return ((ISingleResult<GetIsSkipAgentRelatedOutstandingAuthRightResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsrSMSTel_CountTel")]
+		public ISingleResult<GetUsrSMSTel_CountTelResult> GetUsrSMSTel_CountTel([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTranAgentList, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pUserLineGrp)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTranAgentList, pUserLineGrp);
+			return ((ISingleResult<GetUsrSMSTel_CountTelResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentByAgentCodeResult
@@ -62184,6 +62205,228 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wIsCF_NON_STANDARD != value))
 				{
 					this._wIsCF_NON_STANDARD = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSAgentCreditLabelResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wLabel;
+		
+		private System.Nullable<int> _wSeq;
+		
+		private string _wTextColor;
+		
+		private string _wBGColor;
+		
+		private string _wTitle;
+		
+		public GetSMSAgentCreditLabelResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLabel", DbType="NVarChar(20)")]
+		public string wLabel
+		{
+			get
+			{
+				return this._wLabel;
+			}
+			set
+			{
+				if ((this._wLabel != value))
+				{
+					this._wLabel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeq", DbType="Int")]
+		public System.Nullable<int> wSeq
+		{
+			get
+			{
+				return this._wSeq;
+			}
+			set
+			{
+				if ((this._wSeq != value))
+				{
+					this._wSeq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTextColor", DbType="VarChar(20)")]
+		public string wTextColor
+		{
+			get
+			{
+				return this._wTextColor;
+			}
+			set
+			{
+				if ((this._wTextColor != value))
+				{
+					this._wTextColor = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBGColor", DbType="VarChar(20)")]
+		public string wBGColor
+		{
+			get
+			{
+				return this._wBGColor;
+			}
+			set
+			{
+				if ((this._wBGColor != value))
+				{
+					this._wBGColor = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(100)")]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetIsSkipAgentRelatedOutstandingAuthRightResult
+	{
+		
+		private string _wIsSkip;
+		
+		public GetIsSkipAgentRelatedOutstandingAuthRightResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSkip", DbType="VarChar(1)")]
+		public string wIsSkip
+		{
+			get
+			{
+				return this._wIsSkip;
+			}
+			set
+			{
+				if ((this._wIsSkip != value))
+				{
+					this._wIsSkip = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetUsrSMSTel_CountTelResult
+	{
+		
+		private string _wUpAgentCodeIn;
+		
+		private System.Nullable<char> _wExcludeSMSNotice;
+		
+		private System.Nullable<int> _wTelCount;
+		
+		private string _wAgentCode_Old;
+		
+		public GetUsrSMSTel_CountTelResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wUpAgentCodeIn
+		{
+			get
+			{
+				return this._wUpAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wUpAgentCodeIn != value))
+				{
+					this._wUpAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExcludeSMSNotice", DbType="Char(1)")]
+		public System.Nullable<char> wExcludeSMSNotice
+		{
+			get
+			{
+				return this._wExcludeSMSNotice;
+			}
+			set
+			{
+				if ((this._wExcludeSMSNotice != value))
+				{
+					this._wExcludeSMSNotice = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelCount", DbType="Int")]
+		public System.Nullable<int> wTelCount
+		{
+			get
+			{
+				return this._wTelCount;
+			}
+			set
+			{
+				if ((this._wTelCount != value))
+				{
+					this._wTelCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
 				}
 			}
 		}

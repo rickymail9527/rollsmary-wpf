@@ -174,6 +174,18 @@ namespace RollsMary.BPlay.Service {
             return _rtn;
         }
 
+        public GetTransferAllTran_BPlayRp GetTransferAllTran_BPlay(GetTransferAllTran_BPlayRt pRt) {
+            GetTransferAllTran_BPlayRp _rtn = new GetTransferAllTran_BPlayRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTransferAllTran_BPlay(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetBPlayIOURowIDRp GetBPlayIOURowID(GetBPlayIOURowIDRt pRt) {
             GetBPlayIOURowIDRp _rtn = new GetBPlayIOURowIDRp();
             using (var _client = CreateClient()) {

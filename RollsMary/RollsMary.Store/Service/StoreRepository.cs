@@ -680,6 +680,18 @@ namespace RollsMary.Store.Service {
             return _rtn;
         }
 
+        public async Task<GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(GetUsrSMSTel_CountTelRt pRt) {
+            GetUsrSMSTel_CountTelRp _rtn = new GetUsrSMSTel_CountTelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetUsrSMSTel_CountTelAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         #region "SUNERP"
         public async Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt) {
             using (var _client = CreateClient()) {

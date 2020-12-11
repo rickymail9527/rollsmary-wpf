@@ -916,6 +916,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public GetTransferAllTranRp GetTransferAllTran(GetByGUIDRt pRt) {
+            GetTransferAllTranRp _rtn = new GetTransferAllTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetTransferAllTran(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetTransferAllTran_PrintRp> GetTransferAllTran_PrintAsync(GetByGUIDRt pRt) {
             GetTransferAllTran_PrintRp _rtn = new GetTransferAllTran_PrintRp();
             using (var _client = CreateClient()) {
@@ -1884,11 +1896,11 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public GetAgentReferrerByReferrerNoUCRp GetAgentReferrerByReferrerNoUC(GetAgentReferrerByReferrerNoUCRt pRt) {
-            GetAgentReferrerByReferrerNoUCRp _rtn = new GetAgentReferrerByReferrerNoUCRp();
+        public GetAgentReferrerUCRp GetAgentReferrerUC(GetAgentReferrerUCRt pRt) {
+            GetAgentReferrerUCRp _rtn = new GetAgentReferrerUCRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetAgentReferrerByReferrerNoUC(pRt);
+                    _rtn = _client.GetAgentReferrerUC(pRt);
                 } catch (Exception ex) {
                     throw;
                 }
@@ -1896,11 +1908,11 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetAgentReferrerByReferrerNoUCRp> GetAgentReferrerByReferrerNoUCAsync(GetAgentReferrerByReferrerNoUCRt pRt) {
-            GetAgentReferrerByReferrerNoUCRp _rtn = new GetAgentReferrerByReferrerNoUCRp();
+        public async Task<GetAgentReferrerUCRp> GetAgentReferrerUCAsync(GetAgentReferrerUCRt pRt) {
+            GetAgentReferrerUCRp _rtn = new GetAgentReferrerUCRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetAgentReferrerByReferrerNoUCAsync(pRt);
+                    _rtn = await _client.GetAgentReferrerUCAsync(pRt);
                 } catch (Exception ex) {
                     throw;
                 }
@@ -2567,6 +2579,29 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public GetUsrSMSTel_CountTelRp GetUsrSMSTel_CountTel(GetUsrSMSTel_CountTelRt pRt) {
+            GetUsrSMSTel_CountTelRp _rtn = new GetUsrSMSTel_CountTelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUsrSMSTel_CountTel(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(GetUsrSMSTel_CountTelRt pRt) {
+            GetUsrSMSTel_CountTelRp _rtn = new GetUsrSMSTel_CountTelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetUsrSMSTel_CountTelAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
 
         #region "SUNERP"
         public async Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt) {
@@ -2748,6 +2783,80 @@ namespace RollsMary.Base.Service {
                 }
             }
             return _rtn;
+        }
+
+        public async Task<GetAgentRelatedOutstandingRp> GetAgentRelatedOutstandingAsync(GetAgentRelatedOutstandingRt pRt) {
+            GetAgentRelatedOutstandingRp _rtn = new GetAgentRelatedOutstandingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentRelatedOutstandingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetSMSAgentOutstandingRp GetSMSAgentOutstanding(GetSMSAgentOutstandingRt pRt) {
+            GetSMSAgentOutstandingRp _rtn = new GetSMSAgentOutstandingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSAgentOutstanding(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetSMSAgentOutstandingRp> GetSMSAgentOutstandingAsync(GetSMSAgentOutstandingRt pRt) {
+            GetSMSAgentOutstandingRp _rtn = new GetSMSAgentOutstandingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSMSAgentOutstandingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetSMSAgentCreditLabelRp> GetSMSAgentCreditLabelAsync(GetByAgentCodeIn_Base pRt) {
+            GetSMSAgentCreditLabelRp _rtn = new GetSMSAgentCreditLabelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSMSAgentCreditLabelAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public GetSMSAgentCreditLabelRp GetSMSAgentCreditLabel(GetByAgentCodeIn_Base pRt) {
+            GetSMSAgentCreditLabelRp _rtn = new GetSMSAgentCreditLabelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSAgentCreditLabel(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public string GetIsSkipAgentRelatedOutstandingAuthRight(long pUserRid, string pViewModelCode) {
+            string _result = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _result = _client.GetIsSkipAgentRelatedOutstandingAuthRight(pUserRid, pViewModelCode);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _result;
         }
         #endregion
 

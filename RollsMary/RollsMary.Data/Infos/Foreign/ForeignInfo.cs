@@ -11,6 +11,7 @@ namespace RollsMary.Data.Infos.Foreign {
     public class ForeignInfo {
 
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
 
         #region 海外團管理
         public List<GetForeignTourLstResult> GetForeignTourLst(GetForeignTourLstRt pRt, ref string pMsg) {
@@ -129,6 +130,42 @@ namespace RollsMary.Data.Infos.Foreign {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetForeignTourDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetIOU_ForeignResult> GetIOU_Foreign(GetIOU_ForeignRt pRt, ref string pMsg) {
+            List<GetIOU_ForeignResult> _rtnList = null;
+
+            try {
+                using (ForeignDataContext _dc = new ForeignDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetIOU_Foreign(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pRollTranNo, pRt.pStartDateTime, pRt.pCurrCode, pRt.pCurrCodeAvailable).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetRollTranSMSStatusForeign(SetRollTranSMSStatusForeignRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (ForeignDataContext _dc = new ForeignDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _dc.SetRollTranSMSStatus(pRt.pRollTranRid, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "" : pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }

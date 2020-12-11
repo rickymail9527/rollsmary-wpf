@@ -673,7 +673,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
 
-        private string __ProgramRolling = "Y";
+        private string __ProgramRolling = "N";
 
         public string ProgramRolling {
             get {
@@ -7626,7 +7626,8 @@ namespace RollsMary.Agent.ViewModel {
                         pChipCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wChipCode,
                         pCurrCode = ((GetAgentSummary_RollingAmtResult)_pRecord).wCurrCode,
                         pShowType = ((GetAgentSummary_RollingAmtResult)_pRecord).wCounterType,
-                        pShowSubLevel = wRbStanda ? "N" : "Y"
+                        pShowSubLevel = wRbStanda ? "N" : "Y",
+                        pIncludeProgramRolling = ProgramRolling
                     };
                     GetRollingByYearMthRp _u = __repository.GetRollingByYearMth(_rt);
                     if (_u.wLst != null) {
@@ -8745,7 +8746,7 @@ namespace RollsMary.Agent.ViewModel {
                         pTitle = Lang.global_txtCardPrint,
                         pCardNo = ((GetAgentCardInfoResult)_pRecord).wCardNo,
                         pCardName = "",
-                        pAgentCodeIn = "",
+                        pAgentCode = AgentSummaryData.wAgentCode_Src,
                         pPage = _pPage
                     },
                     true, ActionType.NONE);

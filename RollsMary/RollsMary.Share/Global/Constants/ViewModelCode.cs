@@ -21,6 +21,7 @@
         public const string IVRSTATUS = "IVRSTATUS";
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
         public const string POPUPMESSAGECONFIRMCASHOUT = "POPUPMESSAGECONFIRMCASHOUT";
+        public const string POPUPMESSAGECONFIRMSMSNOTICE = "POPUPMESSAGECONFIRMSMSNOTICE";
         public const string TRANSFERALLTRAN = "TRANSFERALLTRAN";
         public const string SEARCHPANELCONFIG = "SEARCHPANELCONFIG";
         public const string SUNERP_SEARCHPANELCONFIG = "SUNERP_SEARCHPANELCONFIG";
@@ -30,6 +31,7 @@
         public const string UCCLIENTDETAILS = "UCCLIENTDETAILS";
         public const string CLIENTDETAILS = "CLIENTDETAILS";
         public const string DEVICESELECTOR = "DEVICESELECTOR";
+        public const string AGENTRELATEDOUTSTANDING = "AGENTRELATEDOUTSTANDING";
 
         public const string AGENTDTL = "AGENTDTL";
         public const string AGENTEXT = "AGENTEXT";
@@ -1160,6 +1162,12 @@
         public const string POPUPMDAGENTCOMPINFO = "POPUPMDAGENTCOMPINFO";
         public const string POPUPMDAGENTOTHERINFO = "POPUPMDAGENTOTHERINFO";
         public const string SUNERP_PREFERENCEPROFILE = "SUNERP_PREFERENCEPROFILE";
+        public const string MEMGIFTTRANLST = "MEMGIFTTRANLST";
+        public const string MEMGIFTTICKETLST = "MEMGIFTTICKETLST";
+        public const string MEMGIFTTICKETSET = "MEMGIFTTICKETSET";
+        public const string MEMGIFTTICKETUSERROLELST = "MEMGIFTTICKETUSERROLELST";
+        public const string MEMGIFTDEPTRANLST = "MEMGIFTDEPTRANLST";
+        public const string MEMGIFTFREEZETRANLST = "MEMGIFTFREEZETRANLST";
 
 
         //VIP

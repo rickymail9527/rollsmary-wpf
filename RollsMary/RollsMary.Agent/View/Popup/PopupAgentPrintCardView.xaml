@@ -25,7 +25,7 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                 <TextBlock Text="{x:Static lang:Lang.global_txtCardAgentCodeIn}" Style="{StaticResource LabelStyle}"></TextBlock>
-                <TextBox Text="{Binding AgentCodeIn}" Style="{StaticResource TextBoxStyle_Text}" MinWidth="150"></TextBox>
+                <TextBox Text="{Binding AgentCode}" IsReadOnly="True" Style="{StaticResource TextBoxStyle_Text}" MinWidth="150"></TextBox>
             </StackPanel>
         </StackPanel>
 

@@ -122,7 +122,9 @@
     <Compile Include="Global\Constants\AgentWrittenLang.cs" />
     <Compile Include="Global\Constants\WrittenLang.cs" />
     <Compile Include="Global\Constants\TeamMember.cs" />
+    <Compile Include="Global\OptionLst\AgentRelatedOutstandingIdentityOptLst.cs" />
     <Compile Include="Global\OptionLst\CiscoDeviceLst.cs" />
+    <Compile Include="Global\OptionLst\AgentCardCreditIdentLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationSubTypeLst.cs" />
     <Compile Include="Global\OptionLst\CreditApplicationMainTypeLst.cs" />
     <Compile Include="Global\Constants\CashTransferRefundStatus.cs" />

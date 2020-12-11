@@ -155,7 +155,7 @@ namespace RollsMary.BPlay.ViewModel.Popup {
             }
         }
 
-        private async void SendBPlayExchangeSMS(string wGuid) {
+        private void SendBPlayExchangeSMS(string wGuid) {
             string _SMSType = "";
             List<long> _TranRowIDLst = new List<long>();
             List<long> _IOURowIDLst = new List<long>();
@@ -163,8 +163,9 @@ namespace RollsMary.BPlay.ViewModel.Popup {
             Share.Models.SMS.SetSMSModel _tmpSMSModel = new Share.Models.SMS.SetSMSModel();
             List<GetTransferAllTran_BPlayResult> transferAllTran_BPlayLst = new List<GetTransferAllTran_BPlayResult>();
             GetTransferAllTran_BPlayRt pRt = new GetTransferAllTran_BPlayRt() { pGuid = wGuid };
-            GetTransferAllTran_BPlayRp _u = await __repository.GetTransferAllTran_BPlayAsync(pRt);
+            GetTransferAllTran_BPlayRp _u = __repository.GetTransferAllTran_BPlay(pRt);
             decimal chipBAmt = decimal.Zero;
+            List<string> smsNoticeAgentLst = new List<string>();
             if (_u.wLst.Any()) {
                 transferAllTran_BPlayLst = _u.wLst.ToList();
                 List<long> _excludeTranIDLst = new List<long>();
@@ -197,6 +198,9 @@ namespace RollsMary.BPlay.ViewModel.Popup {
                                         //}
                                         if (_tmpResult.wType == "B") {
                                             chipBAmt = chipBAmt + ((_tmpResult.wAmount ?? 0) * ((_tmpResult.wTranType == "CS") ? 1 : -1));
+                                        }
+                                        if (_tmpResult.wType == "B" && _tmpResult.wTranType == "CS" && !smsNoticeAgentLst.Contains(_tmpResult.wAgentCodeIn)) {
+                                            smsNoticeAgentLst.Add(_tmpResult.wAgentCodeIn);
                                         }
                                     }
                                 }
@@ -242,6 +246,9 @@ namespace RollsMary.BPlay.ViewModel.Popup {
                                 if (_result.wType != "H")
                                     smsModelList.Add(_smsModel);
                             }
+                            if (_result.wType == "B" && _result.wTranType == "CS" && !smsNoticeAgentLst.Contains(_result.wAgentCodeIn)) {
+                                smsNoticeAgentLst.Add(_result.wAgentCodeIn);
+                            }
                         }
                         //    _smsList.AddRange(_sms.wData);
                     }
@@ -254,6 +261,8 @@ namespace RollsMary.BPlay.ViewModel.Popup {
                 if (!string.IsNullOrEmpty(_SMSType)) {
                     BaseSetSMS(smsModelList);
                 }
+
+                CheckSMSNotice(smsNoticeAgentLst);
             }
         }
 

@@ -104,6 +104,20 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCode);
 			return ((ISingleResult<GetUnCompletedApprovedAgentApplicationCountResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUnCompletedApprovedCreditApplicationCount")]
+		public ISingleResult<GetUnCompletedApprovedCreditApplicationCountResult> GetUnCompletedApprovedCreditApplicationCount()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<GetUnCompletedApprovedCreditApplicationCountResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetFinanceAppsLivePitRequestContent")]
+		public ISingleResult<GetFinanceAppsLivePitRequestContentResult> GetFinanceAppsLivePitRequestContent([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pQRCodeID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pQRCodeID);
+			return ((ISingleResult<GetFinanceAppsLivePitRequestContentResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetTelebetTranFundInRequestCountResult
@@ -355,6 +369,364 @@ namespace RollsMary.Data.DataContext.SUNERP.CoreContext
 				if ((this._Total != value))
 				{
 					this._Total = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetUnCompletedApprovedCreditApplicationCountResult
+	{
+		
+		private System.Nullable<int> _Total;
+		
+		public GetUnCompletedApprovedCreditApplicationCountResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Total", DbType="Int")]
+		public System.Nullable<int> Total
+		{
+			get
+			{
+				return this._Total;
+			}
+			set
+			{
+				if ((this._Total != value))
+				{
+					this._Total = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetFinanceAppsLivePitRequestContentResult
+	{
+		
+		private System.Nullable<int> _companyNo;
+		
+		private string _companyName;
+		
+		private string _createAreaCode;
+		
+		private string _authorName;
+		
+		private string _agentCode;
+		
+		private string _agentName;
+		
+		private string _createPhoneNo;
+		
+		private string _remarks;
+		
+		private string _expiredAt;
+		
+		private string _content;
+		
+		private string _serviceNo;
+		
+		private string _serviceTitle;
+		
+		private string _currencyCode;
+		
+		private System.Nullable<decimal> _amount;
+		
+		private string _createPhoneNo1;
+		
+		private int _reservationType;
+		
+		private System.Nullable<int> _serviceType;
+		
+		private string _openType;
+		
+		public GetFinanceAppsLivePitRequestContentResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_companyNo", DbType="Int")]
+		public System.Nullable<int> companyNo
+		{
+			get
+			{
+				return this._companyNo;
+			}
+			set
+			{
+				if ((this._companyNo != value))
+				{
+					this._companyNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_companyName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string companyName
+		{
+			get
+			{
+				return this._companyName;
+			}
+			set
+			{
+				if ((this._companyName != value))
+				{
+					this._companyName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_createAreaCode", DbType="VarChar(14)")]
+		public string createAreaCode
+		{
+			get
+			{
+				return this._createAreaCode;
+			}
+			set
+			{
+				if ((this._createAreaCode != value))
+				{
+					this._createAreaCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_authorName", DbType="NVarChar(50)")]
+		public string authorName
+		{
+			get
+			{
+				return this._authorName;
+			}
+			set
+			{
+				if ((this._authorName != value))
+				{
+					this._authorName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_agentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string agentCode
+		{
+			get
+			{
+				return this._agentCode;
+			}
+			set
+			{
+				if ((this._agentCode != value))
+				{
+					this._agentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_agentName", DbType="NVarChar(50)")]
+		public string agentName
+		{
+			get
+			{
+				return this._agentName;
+			}
+			set
+			{
+				if ((this._agentName != value))
+				{
+					this._agentName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_createPhoneNo", DbType="VarChar(20)")]
+		public string createPhoneNo
+		{
+			get
+			{
+				return this._createPhoneNo;
+			}
+			set
+			{
+				if ((this._createPhoneNo != value))
+				{
+					this._createPhoneNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_remarks", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string remarks
+		{
+			get
+			{
+				return this._remarks;
+			}
+			set
+			{
+				if ((this._remarks != value))
+				{
+					this._remarks = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_expiredAt", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string expiredAt
+		{
+			get
+			{
+				return this._expiredAt;
+			}
+			set
+			{
+				if ((this._expiredAt != value))
+				{
+					this._expiredAt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_content", DbType="NVarChar(2000)")]
+		public string content
+		{
+			get
+			{
+				return this._content;
+			}
+			set
+			{
+				if ((this._content != value))
+				{
+					this._content = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_serviceNo", DbType="VarChar(14)")]
+		public string serviceNo
+		{
+			get
+			{
+				return this._serviceNo;
+			}
+			set
+			{
+				if ((this._serviceNo != value))
+				{
+					this._serviceNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_serviceTitle", DbType="NVarChar(50)")]
+		public string serviceTitle
+		{
+			get
+			{
+				return this._serviceTitle;
+			}
+			set
+			{
+				if ((this._serviceTitle != value))
+				{
+					this._serviceTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_currencyCode", DbType="VarChar(3)")]
+		public string currencyCode
+		{
+			get
+			{
+				return this._currencyCode;
+			}
+			set
+			{
+				if ((this._currencyCode != value))
+				{
+					this._currencyCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_amount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> amount
+		{
+			get
+			{
+				return this._amount;
+			}
+			set
+			{
+				if ((this._amount != value))
+				{
+					this._amount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_createPhoneNo1", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string createPhoneNo1
+		{
+			get
+			{
+				return this._createPhoneNo1;
+			}
+			set
+			{
+				if ((this._createPhoneNo1 != value))
+				{
+					this._createPhoneNo1 = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_reservationType", DbType="Int NOT NULL")]
+		public int reservationType
+		{
+			get
+			{
+				return this._reservationType;
+			}
+			set
+			{
+				if ((this._reservationType != value))
+				{
+					this._reservationType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_serviceType", DbType="Int")]
+		public System.Nullable<int> serviceType
+		{
+			get
+			{
+				return this._serviceType;
+			}
+			set
+			{
+				if ((this._serviceType != value))
+				{
+					this._serviceType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_openType", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string openType
+		{
+			get
+			{
+				return this._openType;
+			}
+			set
+			{
+				if ((this._openType != value))
+				{
+					this._openType = value;
 				}
 			}
 		}
