@@ -86,12 +86,12 @@ namespace RollsMary.Agent.ViewModel {
 
         public override bool Before_SaveCommand() {
 
-            if (AgentIdentityLstData.GetChange().Count == 0) {
+            if (AgentIdentityLstData.GetChangeOnIgnore(new List<string>() { "AgentIdentityOptLst" }).Count == 0) {
                 ShowMessage(DialogType.Caution, Lang.global_msgNoChange);
                 return false;
             }
 
-            foreach (var item in AgentIdentityLstData.GetChange()) {
+            foreach (var item in AgentIdentityLstData.GetChangeOnIgnore(new List<string>() { "AgentIdentityOptLst" })) {
                 if (string.IsNullOrEmpty(item.wType)) {
                     ShowMessage(DialogType.Caution, string.Concat(Lang.txtMsgInfoPlsInput, Lang.wType));
                     return false;
@@ -101,6 +101,12 @@ namespace RollsMary.Agent.ViewModel {
                     ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgCannotInputDuplicate, Lang.wType));
                     return false;
                 }
+            }
+
+            if (AgentIdentityLstData.GetChangeOnIgnore(new List<string>() { "AgentIdentityOptLst" }).Where(q => new string[] { "CF_INACTIVE", "CF_NON_STANDARD" }.Contains(q.wType) ).Count() > 0) {
+                Set_FunctionEvent("CHECK_AUTH", "Y", typeof(string));
+            } else {
+                Set_FunctionEvent("CHECK_AUTH", "N", typeof(string));
             }
 
             return base.Before_SaveCommand();
@@ -201,6 +207,7 @@ namespace RollsMary.Agent.ViewModel {
                 wType = "",
                 RowID = DateTime.UtcNow.AddHours(8).Ticks * -1,
                 wUpdBy = 0,
+                wAuthBy = 0,
                 wValue = "Y",
                 RecordState = "I",
                 wUpdDt = DateTime.UtcNow.AddHours(8),
@@ -243,10 +250,11 @@ namespace RollsMary.Agent.ViewModel {
         private async void Save_Data() {
             try {
                 IsBusy = true;
-                DataList<GetAgentIdentityLstResult> UpdateData = AgentIdentityLstData.GetChange();
+                DataList<GetAgentIdentityLstResult> UpdateData = AgentIdentityLstData.GetChangeOnIgnore(new List<string>() { "AgentIdentityOptLst" });
 
                 foreach (var item in UpdateData) {
                     item.wUpdBy = UpdateUserRid ?? 0;
+                    item.wAuthBy = UpdateAuthRid ?? 0;
                 }
                 string _u = await __repository.SetAgentIdentity(new SetAgentIdentityRt() { bMainCompNo = LoginInfo.wCompMainNo, pData = UpdateData.ToArray() });
 
@@ -271,8 +279,8 @@ namespace RollsMary.Agent.ViewModel {
             string _contentChangeStr = "";
             _contentChangeStr += Environment.NewLine;
 
-            if (ParamIn.bData is GetAgentSummaryResult && AgentIdentityLstData.GetChange().Any(q => q.wType == "STAR" && (q.RecordState == "I" || q.RecordState == "D"))) {
-                GetAgentIdentityLstResult _model = AgentIdentityLstData.GetChange().Where(q => q.wType == "STAR").FirstOrDefault();
+            if (ParamIn.bData is GetAgentSummaryResult && AgentIdentityLstData.GetChangeOnIgnore(new List<string>() { "AgentIdentityOptLst" }).Any(q => q.wType == "STAR" && (q.RecordState == "I" || q.RecordState == "D"))) {
+                GetAgentIdentityLstResult _model = AgentIdentityLstData.GetChangeOnIgnore(new List<string>() { "AgentIdentityOptLst" }).Where(q => q.wType == "STAR").FirstOrDefault();
                 GetAgentSummaryResult _agent = ParamIn.bData as GetAgentSummaryResult;
 
                 _contentChangeStr += "<wtxtMarketLevelType>： ";

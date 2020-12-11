@@ -8809,6 +8809,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 合資不活躍.
+        /// </summary>
+        public static string global_txtCF_INACTIVE {
+            get {
+                return ResourceManager.GetString("global_txtCF_INACTIVE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 合資不達標.
+        /// </summary>
+        public static string global_txtCF_NON_STANDARD {
+            get {
+                return ResourceManager.GetString("global_txtCF_NON_STANDARD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 籌碼.
         /// </summary>
         public static string global_txtChip {
