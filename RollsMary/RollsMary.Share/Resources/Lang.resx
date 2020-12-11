@@ -34933,4 +34933,7 @@
 	<data name="action_SMSNOTICE_Type" xml:space="preserve">
     <value>電話訊息提示</value>
   </data>
+  <data name="typeSUNPPL_SUNCHAT_Core" xml:space="preserve">
+    <value>SunChat</value>
+  </data>
 </root>
