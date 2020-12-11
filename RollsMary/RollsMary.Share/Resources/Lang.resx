@@ -34735,4 +34735,10 @@
   <data name="msgBPlayCommStr" xml:space="preserve">
     <value>代理佣金只能數字組成</value>
   </data>
+  <data name="global_txtCF_INACTIVE" xml:space="preserve">
+    <value>合資不活躍</value>
+  </data>
+  <data name="global_txtCF_NON_STANDARD" xml:space="preserve">
+    <value>合資不達標</value>
+  </data>
 </root>
