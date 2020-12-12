@@ -680,17 +680,17 @@ namespace RollsMary.Store.Service {
             return _rtn;
         }
 
-        public async Task<GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(GetUsrSMSTel_CountTelRt pRt) {
-            GetUsrSMSTel_CountTelRp _rtn = new GetUsrSMSTel_CountTelRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetUsrSMSTel_CountTelAsync(pRt);
-                } catch (Exception _ex) {
-                    throw _ex;
-                }
-            }
-            return _rtn;
-        }
+        //public async Task<GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(GetUsrSMSTel_CountTelRt pRt) {
+        //    GetUsrSMSTel_CountTelRp _rtn = new GetUsrSMSTel_CountTelRp();
+        //    using (var _client = CreateClient()) {
+        //        try {
+        //            _rtn = await _client.GetUsrSMSTel_CountTelAsync(pRt);
+        //        } catch (Exception _ex) {
+        //            throw _ex;
+        //        }
+        //    }
+        //    return _rtn;
+        //}
 
         #region "SUNERP"
         public async Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt) {
@@ -766,6 +766,18 @@ namespace RollsMary.Store.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SendSunERPSMSResultAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollingApplication_ByAgentCodeInRp> GetRollingApplication_ByAgentCodeInAsync(GetRollingApplication_ByAgentCodeInRt pRt) {
+            GetRollingApplication_ByAgentCodeInRp _rtn = new GetRollingApplication_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingApplication_ByAgentCodeInAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

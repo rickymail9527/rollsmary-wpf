@@ -39,7 +39,6 @@ namespace RollsMary.Store.StoreService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetBPlayTranDtl_StoreRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetBlackListInfoByMatchKeyV2Rt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetAgentDailyCashOutRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetUsrSMSTel_CountTelRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetAgentProfileHoldChipTranListRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetTelebetPropsChipTranListByRowIDRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Store.StoreService.GetChipTranRt))]
@@ -1913,45 +1912,6 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.pTranAgentListField, value) != true)) {
                     this.pTranAgentListField = value;
                     this.RaisePropertyChanged("pTranAgentList");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsrSMSTel_CountTelRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Store")]
-    [System.SerializableAttribute()]
-    public partial class GetUsrSMSTel_CountTelRt : RollsMary.Store.StoreService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Store.StoreService.AgentListRt[] pTranAgentListField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pUserLineGrpField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Store.StoreService.AgentListRt[] pTranAgentList {
-            get {
-                return this.pTranAgentListField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pTranAgentListField, value) != true)) {
-                    this.pTranAgentListField = value;
-                    this.RaisePropertyChanged("pTranAgentList");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pUserLineGrp {
-            get {
-                return this.pUserLineGrpField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pUserLineGrpField, value) != true)) {
-                    this.pUserLineGrpField = value;
-                    this.RaisePropertyChanged("pUserLineGrp");
                 }
             }
         }
@@ -6129,6 +6089,67 @@ namespace RollsMary.Store.StoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingApplication_ByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Store")]
+    [System.SerializableAttribute()]
+    public partial class GetRollingApplication_ByAgentCodeInRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetByRowIdRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
     [System.SerializableAttribute()]
     public partial class GetByRowIdRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -6344,51 +6365,6 @@ namespace RollsMary.Store.StoreService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentDailyCashOut_AgentListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Store")]
     [System.SerializableAttribute()]
     public partial class GetAgentDailyCashOut_AgentListRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAgentCodeInField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAgentCodeIn {
-            get {
-                return this.wAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
-                    this.wAgentCodeInField = value;
-                    this.RaisePropertyChanged("wAgentCodeIn");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="AgentListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Store")]
-    [System.SerializableAttribute()]
-    public partial class AgentListRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -31608,119 +31584,6 @@ namespace RollsMary.Store.StoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsrSMSTel_CountTelRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Store")]
-    [System.SerializableAttribute()]
-    public partial class GetUsrSMSTel_CountTelRp : RollsMary.Base.BaseService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Store.StoreService.GetUsrSMSTel_CountTelResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Store.StoreService.GetUsrSMSTel_CountTelResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsrSMSTel_CountTelResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.StoreContext")]
-    [System.SerializableAttribute()]
-    public partial class GetUsrSMSTel_CountTelResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAgentCode_OldField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wExcludeSMSNoticeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wTelCountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wUpAgentCodeInField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAgentCode_Old {
-            get {
-                return this.wAgentCode_OldField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wAgentCode_OldField, value) != true)) {
-                    this.wAgentCode_OldField = value;
-                    this.RaisePropertyChanged("wAgentCode_Old");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wExcludeSMSNotice {
-            get {
-                return this.wExcludeSMSNoticeField;
-            }
-            set {
-                if ((this.wExcludeSMSNoticeField.Equals(value) != true)) {
-                    this.wExcludeSMSNoticeField = value;
-                    this.RaisePropertyChanged("wExcludeSMSNotice");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wTelCount {
-            get {
-                return this.wTelCountField;
-            }
-            set {
-                if ((this.wTelCountField.Equals(value) != true)) {
-                    this.wTelCountField = value;
-                    this.RaisePropertyChanged("wTelCount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wUpAgentCodeIn {
-            get {
-                return this.wUpAgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wUpAgentCodeInField, value) != true)) {
-                    this.wUpAgentCodeInField = value;
-                    this.RaisePropertyChanged("wUpAgentCodeIn");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentOverdueMarkerSummaryByAgentCodeInRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Store")]
     [System.SerializableAttribute()]
     public partial class GetAgentOverdueMarkerSummaryByAgentCodeInRp : RollsMary.Base.BaseService.BaseListRp {
@@ -32785,6 +32648,168 @@ namespace RollsMary.Store.StoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingApplication_ByAgentCodeInRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Store")]
+    [System.SerializableAttribute()]
+    public partial class GetRollingApplication_ByAgentCodeInRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Store.StoreService.GetRollingApplication_ByAgentCodeInResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Store.StoreService.GetRollingApplication_ByAgentCodeInResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingApplication_ByAgentCodeInResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.StoreCo" +
+        "ntext")]
+    [System.SerializableAttribute()]
+    public partial class GetRollingApplication_ByAgentCodeInResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AppliedAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> EndDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MainTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> StartDateTimeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal AppliedAmt {
+            get {
+                return this.AppliedAmtField;
+            }
+            set {
+                if ((this.AppliedAmtField.Equals(value) != true)) {
+                    this.AppliedAmtField = value;
+                    this.RaisePropertyChanged("AppliedAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CurrCode {
+            get {
+                return this.CurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrCodeField, value) != true)) {
+                    this.CurrCodeField = value;
+                    this.RaisePropertyChanged("CurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> EndDateTime {
+            get {
+                return this.EndDateTimeField;
+            }
+            set {
+                if ((this.EndDateTimeField.Equals(value) != true)) {
+                    this.EndDateTimeField = value;
+                    this.RaisePropertyChanged("EndDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MainType {
+            get {
+                return this.MainTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MainTypeField, value) != true)) {
+                    this.MainTypeField = value;
+                    this.RaisePropertyChanged("MainType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RefNo {
+            get {
+                return this.RefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RefNoField, value) != true)) {
+                    this.RefNoField = value;
+                    this.RaisePropertyChanged("RefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> StartDateTime {
+            get {
+                return this.StartDateTimeField;
+            }
+            set {
+                if ((this.StartDateTimeField.Equals(value) != true)) {
+                    this.StartDateTimeField = value;
+                    this.RaisePropertyChanged("StartDateTime");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentOverdueMarkerSummaryByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Store")]
     [System.SerializableAttribute()]
     public partial class GetAgentOverdueMarkerSummaryByAgentCodeInRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -33419,12 +33444,6 @@ namespace RollsMary.Store.StoreService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/GetAgentDailyCashOut", ReplyAction="http://tempuri.org/IStoreService/GetAgentDailyCashOutResponse")]
         System.Threading.Tasks.Task<RollsMary.Store.StoreService.GetAgentDailyCashOutRp> GetAgentDailyCashOutAsync(RollsMary.Store.StoreService.GetAgentDailyCashOutRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/GetUsrSMSTel_CountTel", ReplyAction="http://tempuri.org/IStoreService/GetUsrSMSTel_CountTelResponse")]
-        RollsMary.Store.StoreService.GetUsrSMSTel_CountTelRp GetUsrSMSTel_CountTel(RollsMary.Store.StoreService.GetUsrSMSTel_CountTelRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/GetUsrSMSTel_CountTel", ReplyAction="http://tempuri.org/IStoreService/GetUsrSMSTel_CountTelResponse")]
-        System.Threading.Tasks.Task<RollsMary.Store.StoreService.GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(RollsMary.Store.StoreService.GetUsrSMSTel_CountTelRt pRt);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/SendOpTeleBetMonitoringSMS", ReplyAction="http://tempuri.org/IStoreService/SendOpTeleBetMonitoringSMSResponse")]
         RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRt pRt);
         
@@ -33468,6 +33487,12 @@ namespace RollsMary.Store.StoreService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/SendSunERPSMSResult", ReplyAction="http://tempuri.org/IStoreService/SendSunERPSMSResultResponse")]
         System.Threading.Tasks.Task<RollsMary.Store.StoreService.SendSunERPSMSResultRp> SendSunERPSMSResultAsync(RollsMary.Store.StoreService.SendSunERPSMSResultRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/GetRollingApplication_ByAgentCodeIn", ReplyAction="http://tempuri.org/IStoreService/GetRollingApplication_ByAgentCodeInResponse")]
+        RollsMary.Store.StoreService.GetRollingApplication_ByAgentCodeInRp GetRollingApplication_ByAgentCodeIn(RollsMary.Store.StoreService.GetRollingApplication_ByAgentCodeInRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/GetRollingApplication_ByAgentCodeIn", ReplyAction="http://tempuri.org/IStoreService/GetRollingApplication_ByAgentCodeInResponse")]
+        System.Threading.Tasks.Task<RollsMary.Store.StoreService.GetRollingApplication_ByAgentCodeInRp> GetRollingApplication_ByAgentCodeInAsync(RollsMary.Store.StoreService.GetRollingApplication_ByAgentCodeInRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -33921,14 +33946,6 @@ namespace RollsMary.Store.StoreService {
             return base.Channel.GetAgentDailyCashOutAsync(pRt);
         }
         
-        public RollsMary.Store.StoreService.GetUsrSMSTel_CountTelRp GetUsrSMSTel_CountTel(RollsMary.Store.StoreService.GetUsrSMSTel_CountTelRt pRt) {
-            return base.Channel.GetUsrSMSTel_CountTel(pRt);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.Store.StoreService.GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(RollsMary.Store.StoreService.GetUsrSMSTel_CountTelRt pRt) {
-            return base.Channel.GetUsrSMSTel_CountTelAsync(pRt);
-        }
-        
         public RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRp SendOpTeleBetMonitoringSMS(RollsMary.Store.StoreService.SendOpTeleBetMonitoringSMSRt pRt) {
             return base.Channel.SendOpTeleBetMonitoringSMS(pRt);
         }
@@ -33983,6 +34000,14 @@ namespace RollsMary.Store.StoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Store.StoreService.SendSunERPSMSResultRp> SendSunERPSMSResultAsync(RollsMary.Store.StoreService.SendSunERPSMSResultRt pRt) {
             return base.Channel.SendSunERPSMSResultAsync(pRt);
+        }
+        
+        public RollsMary.Store.StoreService.GetRollingApplication_ByAgentCodeInRp GetRollingApplication_ByAgentCodeIn(RollsMary.Store.StoreService.GetRollingApplication_ByAgentCodeInRt pRt) {
+            return base.Channel.GetRollingApplication_ByAgentCodeIn(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Store.StoreService.GetRollingApplication_ByAgentCodeInRp> GetRollingApplication_ByAgentCodeInAsync(RollsMary.Store.StoreService.GetRollingApplication_ByAgentCodeInRt pRt) {
+            return base.Channel.GetRollingApplication_ByAgentCodeInAsync(pRt);
         }
     }
 }

@@ -18493,6 +18493,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 核准金額.
+        /// </summary>
+        public static string txRollingApplicationAmt {
+            get {
+                return ResourceManager.GetString("txRollingApplicationAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 交換通訊(可多選).
         /// </summary>
         public static string txSwapContactMethod {
@@ -22431,6 +22440,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAppointmentValidRatio_Percent {
             get {
                 return ResourceManager.GetString("txtAppointmentValidRatio_Percent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 核准單號.
+        /// </summary>
+        public static string txtAPPRefNo {
+            get {
+                return ResourceManager.GetString("txtAPPRefNo", resourceCulture);
             }
         }
         

@@ -113,8 +113,14 @@
                         Grid.Column="3"
                         Margin="0,5"
                         Orientation="Horizontal">
-                        <TextBlock VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
-                        <TextBox HorizontalAlignment="Left" Style="{StaticResource TextBoxStyle}" Text="{Binding wRemark}" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.wRemark}" />
+                        <TextBox
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding wRemark}" />
                     </StackPanel>
                 </Grid>
             </StackPanel>
@@ -282,7 +288,7 @@
 
                         </StackPanel>
                         <StackPanel>
-                            <StackPanel Orientation="Horizontal"/>
+                            <StackPanel Orientation="Horizontal" />
                         </StackPanel>
 
 
@@ -306,17 +312,17 @@
                 </Border>
                 <Border BorderBrush="DarkGray" BorderThickness="1">
                     <StackPanel Orientation="Horizontal">
-                        <Border BorderBrush="DarkGray" BorderThickness="0 0 1 0">
-                            <StackPanel Margin="0, 0, 5, 0">
+                        <Border BorderBrush="DarkGray" BorderThickness="0,0,1,0">
+                            <StackPanel Margin="0,0,5,0">
 
                                 <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTelbCreditAvaliable}" />
                                         <b:TextBoxEx
-                                    MinWidth="100"
-                                    IsReadOnly="True"
-                                    PreviewTextInput="NumberValidationTextBox"
-                                    Text="{Binding wAvaliableAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                            MinWidth="100"
+                                            IsReadOnly="True"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding wAvaliableAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </StackPanel>
 
                                 </StackPanel>
@@ -325,40 +331,40 @@
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtChipTranTypeB_10K}" />
                                         <b:TextBoxEx
-                                    MinWidth="100"
-                                    PreviewTextInput="NumberValidationTextBox"
-                                    Text="{Binding wChipCardAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                            MinWidth="100"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding wChipCardAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </StackPanel>
 
 
                                     <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTips_M}" />
                                         <b:TextBoxEx
-                                    MinWidth="100"
-                                    PreviewTextInput="NumberValidationTextBox"
-                                    Text="{Binding wTips, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                            MinWidth="100"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding wTips, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
                                     </StackPanel>
 
 
-                                    <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
+                                    <!--<StackPanel Margin="0,0,0,0" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCashOut_M}" />
                                         <b:TextBoxEx
                                     MinWidth="100"
                                     PreviewTextInput="NumberValidationTextBox"
                                     Text="{Binding wDrawCashAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
-                                    </StackPanel>
+                                    </StackPanel>-->
                                 </StackPanel>
                                 <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
                                     <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtReturnMarkerAmt10K}" />
                                             <b:TextBoxEx
-                                        MinWidth="100"
-                                        IsReadOnly="True"
-                                        PreviewTextInput="NumberValidationTextBox"
-                                        Text="{Binding wReturnMAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                MinWidth="100"
+                                                IsReadOnly="True"
+                                                PreviewTextInput="NumberValidationTextBox"
+                                                Text="{Binding wReturnMAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                         </StackPanel>
 
                                     </StackPanel>
@@ -367,10 +373,10 @@
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPenaltyInterest}" />
                                             <b:TextBoxEx
-                                        MinWidth="100"
-                                        IsReadOnly="True"
-                                        PreviewTextInput="NumberValidationTextBox"
-                                        Text="{Binding wPenaltyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                MinWidth="100"
+                                                IsReadOnly="True"
+                                                PreviewTextInput="NumberValidationTextBox"
+                                                Text="{Binding wPenaltyAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                         </StackPanel>
 
                                     </StackPanel>
@@ -378,36 +384,43 @@
                             </StackPanel>
                         </Border>
 
-                        <Border BorderBrush="DarkGray" BorderThickness="0" Width="auto">
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Width="auto">
+                        <Border
+                            Width="auto"
+                            BorderBrush="DarkGray"
+                            BorderThickness="0">
+                            <StackPanel
+                                Width="auto"
+                                HorizontalAlignment="Left"
+                                Orientation="Horizontal">
                                 <StackPanel VerticalAlignment="Center">
-                                    <StackPanel Orientation="Horizontal" Width="auto">
+                                    <StackPanel Width="auto" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtChipTranTypeI}" />
                                         <b:TextBoxEx
-                                    MinWidth="100"
-                                    PreviewTextInput="NumberValidationTextBox"
-                                    VerticalAlignment="Center"
-                                    Text="{Binding wCashChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                            MinWidth="100"
+                                            VerticalAlignment="Center"
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Text="{Binding wCashChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </StackPanel>
 
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock
-                                Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.txtOnHold}" />
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOnHold}" />
                                         <CheckBox Margin="5,2,0,0" IsChecked="{Binding Path=wSuspend, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
                                     </StackPanel>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtBChipStoreType}" VerticalAlignment="Center"/>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtBChipStoreType}" />
                                     <b:ListBoxEx
-                                    HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center"
-                                    VerticalContentAlignment="Center"
-                                    VerticalAlignment="Center"
-                                    DisplayMemberPath="Title"
-                                    ItemsSource="{x:Static opt:ChipStoreTypeLst.Options_I}"
-                                    SelectedValue="{Binding ChipStoreType}"
-                                    SelectedValuePath="Key" />
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Center"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        DisplayMemberPath="Title"
+                                        ItemsSource="{x:Static opt:ChipStoreTypeLst.Options_I}"
+                                        SelectedValue="{Binding ChipStoreType}"
+                                        SelectedValuePath="Key" />
 
                                 </StackPanel>
                             </StackPanel>
@@ -504,7 +517,7 @@
 
             <!--  未還款借貸單  -->
             <StackPanel Margin="0,0,0,10" Visibility="{Binding VisIOU_old, Converter={StaticResource BoolToVisibilityConverter}}">
-                <AdornerDecorator/>
+                <AdornerDecorator />
 
             </StackPanel>
 
