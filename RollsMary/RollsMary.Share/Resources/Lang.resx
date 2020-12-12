@@ -33647,6 +33647,9 @@
   <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
+  <data name="typeSUNERP_AGENTAPPLICATIONTOKEN_CORE" xml:space="preserve">
+    <value>轉碼本金提卡申請</value>
+  </data>
   <data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
     <value>相關戶口</value>
   </data>

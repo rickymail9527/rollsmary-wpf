@@ -84527,6 +84527,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉碼本金提卡申請.
+        /// </summary>
+        public static string typeSUNERP_AGENTAPPLICATIONTOKEN_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_AGENTAPPLICATIONTOKEN_CORE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 股東分紅數據.
         /// </summary>
         public static string typeSUNERP_AGENTDIVIDEND_CORE {
