@@ -1111,6 +1111,22 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+        
+        public GetRollingApplication_ByAgentCodeInRp GetRollingApplication_ByAgentCodeIn(GetRollingApplication_ByAgentCodeInRt pRt) {
+            GetRollingApplication_ByAgentCodeInRp _rp = new GetRollingApplication_ByAgentCodeInRp();
+            string _msg = null;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetRollingApplication_ByAgentCodeIn(pRt, out _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst?.Count();
+            } catch (Exception _ex) {
+                _rp.msg = string.Format("{0}{1}", (_ex.Message ?? string.Empty), (_msg ?? string.Empty));
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion "SUNERP"
 
         public SendSunERPSMSResultRp SendSunERPSMSResult(SendSunERPSMSResultRt pRt) {
@@ -1126,5 +1142,7 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        
     }
 }

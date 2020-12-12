@@ -34864,6 +34864,12 @@
   <data name="msgBPlayCommStr" xml:space="preserve">
     <value>代理佣金只能數字組成</value>
   </data>
+  <data name="global_txtCF_INACTIVE" xml:space="preserve">
+    <value>合資不活躍</value>
+  </data>
+  <data name="global_txtCF_NON_STANDARD" xml:space="preserve">
+    <value>合資不達標</value>
+  </data>
 	<data name="global_msgSMSNotice" xml:space="preserve">
     <value>請聯絡{0}戶主</value>
   </data>
@@ -34932,5 +34938,14 @@
   </data>
 	<data name="action_SMSNOTICE_Type" xml:space="preserve">
     <value>電話訊息提示</value>
+  </data>
+  <data name="typeSUNPPL_SUNCHAT_Core" xml:space="preserve">
+    <value>SunChat</value>
+  </data>
+  <data name="txtAPPRefNo" xml:space="preserve">
+    <value>核准單號</value>
+  </data>
+  <data name="txRollingApplicationAmt" xml:space="preserve">
+    <value>核准金額</value>
   </data>
 </root>

@@ -159,34 +159,39 @@
                             <RowDefinition Height="*" />
                             <!--  Row 8 證件  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 9 提款類型  -->
-                            <RowDefinition Height="*" />
-                            <!--  Row 10 還款類型  -->
+
+                            <!--  Row 9 核準單號 |  -->
                             <RowDefinition Height="*" />
 
-                            <!--  Row 11 單號碼 | 存入日期  -->
+                            <!--  Row 10 提款類型  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 12 月息日 | 月息率  -->
-                            <RowDefinition Height="*" />
-                            <!--  Row 13 營運 | 海外  -->
-                            <RowDefinition Height="*" />
-                            <!--  Row 14 B數 |  -->
+                            <!--  Row 11 還款類型  -->
                             <RowDefinition Height="*" />
 
-                            <!--  Row 15 UcAmount From  -->
+                            <!--  Row 12 單號碼 | 存入日期  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 16 UcAmount From Penalty  -->
+                            <!--  Row 13 月息日 | 月息率  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 17 Remark  -->
+                            <!--  Row 14 營運 | 海外  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 18 SysRemark  -->
+                            <!--  Row 15 B數 |  -->
                             <RowDefinition Height="*" />
 
-                            <!--  Row 19 Transfer Capital  -->
+
+                            <!--  Row 16 UcAmount From  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 20 Transfer Penalty  -->
+                            <!--  Row 17 UcAmount From Penalty  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 21 UcAmount To  -->
+                            <!--  Row 18 Remark  -->
+                            <RowDefinition Height="*" />
+                            <!--  Row 19 SysRemark  -->
+                            <RowDefinition Height="*" />
+
+                            <!--  Row 20 Transfer Capital  -->
+                            <RowDefinition Height="*" />
+                            <!--  Row 21 Transfer Penalty  -->
+                            <RowDefinition Height="*" />
+                            <!--  Row 22 UcAmount To  -->
                             <RowDefinition Height="*" />
 
 
@@ -1564,9 +1569,37 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 9 提款類型  -->
+                        <!--  Row 9 核准單號  -->
                         <Border
                             Grid.Row="9"
+                            Grid.Column="0"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_APPRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtAPPRefNo}" />
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="1"
+                            Grid.ColumnSpan="3"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_APPRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                <ComboBox
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    DisplayMemberPath="DisplayRefNo"
+                                    ItemsSource="{Binding RollingApplicationLst}"
+                                    SelectedValue="{Binding RollingApplication}" />
+                            </Border>
+                        </Border>
+
+
+                        <!--  Row 10 提款類型  -->
+                        <Border
+                            Grid.Row="10"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_StoreType, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1575,7 +1608,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="9"
+                            Grid.Row="10"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_StoreType, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1591,9 +1624,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 10 還款類型  -->
+                        <!--  Row 11 還款類型  -->
                         <Border
-                            Grid.Row="10"
+                            Grid.Row="11"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_RepaymentType, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1602,7 +1635,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="10"
+                            Grid.Row="11"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Style="{StaticResource BorderStyle_LeftTop}"
@@ -1620,11 +1653,9 @@
                         </Border>
 
 
-
-
-                        <!--  Row 11 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息  注：月息單管理->新增UI 單號碼不顯示  -->
+                        <!--  Row 12 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息  注：月息單管理->新增UI 單號碼不顯示  -->
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_MIType, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1640,11 +1671,11 @@
                                 </StackPanel>
                             </Border>
                         </Border>
-                        <!--  Row 11 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息 END  -->
-                        <!--  Row 11 單號碼 | 存入日期  -->
+                        <!--  Row 12 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息 END  -->
+                        <!--  Row 12 單號碼 | 存入日期  -->
                         <!--  司警凍結 | 卡錢凍結  -->
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_IsInterest, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1653,7 +1684,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_IsInterest, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1675,7 +1706,7 @@
 
 
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_RefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1684,7 +1715,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_RefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1694,7 +1725,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="2"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_Date_Insert, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1703,7 +1734,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="3"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_Date_Insert, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1712,9 +1743,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 12 月息日 | 月息率  -->
+                        <!--  Row 13 月息日 | 月息率  -->
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_DayIssueInterest, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1723,7 +1754,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_DayIssueInterest, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1737,7 +1768,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="2"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_InterestRate, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1746,7 +1777,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="3"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_InterestRate, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1759,9 +1790,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 13 營運 | 海外  -->
+                        <!--  Row 14 營運 | 海外  -->
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_OperateRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1770,7 +1801,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_OperateRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1780,7 +1811,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="2"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_ForeignRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1789,7 +1820,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="3"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_ForeignRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1798,9 +1829,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 14 B數 |  -->
+                        <!--  Row 15 B數 |  -->
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_BPlayRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1809,7 +1840,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_BPlayRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1819,7 +1850,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="2"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_Program, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1828,7 +1859,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="3"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_Program, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1843,7 +1874,7 @@
                         </Border>
 
 
-                        <!--  Row 15 UcAmount From  -->
+                        <!--  Row 16 UcAmount From  -->
                         <Border
                             Grid.Row="{Binding UcAmountFm_Row}"
                             Grid.Column="0"
@@ -1879,9 +1910,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 16 UcAmount To Penalty  -->
+                        <!--  Row 17 UcAmount To Penalty  -->
                         <Border
-                            Grid.Row="16"
+                            Grid.Row="17"
                             Grid.Column="0"
                             Height="auto"
                             Style="{StaticResource BorderStyle_LeftTop}"
@@ -1891,7 +1922,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="16"
+                            Grid.Row="17"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="auto"
@@ -1905,9 +1936,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 17 Remark  -->
+                        <!--  Row 18 Remark  -->
                         <Border
-                            Grid.Row="17"
+                            Grid.Row="18"
                             Grid.Column="0"
                             Height="Auto"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -1916,7 +1947,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="17"
+                            Grid.Row="18"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="Auto"
@@ -1929,9 +1960,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 18 SysRemark  -->
+                        <!--  Row 19 SysRemark  -->
                         <Border
-                            Grid.Row="18"
+                            Grid.Row="19"
                             Grid.Column="0"
                             Height="Auto"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -1943,7 +1974,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="18"
+                            Grid.Row="19"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="Auto"
@@ -1957,9 +1988,9 @@
                         </Border>
 
 
-                        <!--  Row 19 Transfer Capital  -->
+                        <!--  Row 20 Transfer Capital  -->
                         <Border
-                            Grid.Row="19"
+                            Grid.Row="20"
                             Grid.Column="0"
                             Height="Auto"
                             Style="{StaticResource BorderStyle_LeftTop}"
@@ -1972,7 +2003,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="19"
+                            Grid.Row="20"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="Auto"
@@ -1994,9 +2025,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 20 Transfer Penalty  -->
+                        <!--  Row 21 Transfer Penalty  -->
                         <Border
-                            Grid.Row="20"
+                            Grid.Row="21"
                             Grid.Column="0"
                             Height="Auto"
                             Style="{StaticResource BorderStyle_LeftTop}"
@@ -2004,7 +2035,7 @@
                             <Border Style="{StaticResource BorderStyle_Label}" />
                         </Border>
                         <Border
-                            Grid.Row="20"
+                            Grid.Row="21"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="Auto"
@@ -2027,7 +2058,7 @@
                         </Border>
 
 
-                        <!--  Row 21 UcAmount To  -->
+                        <!--  Row 22 UcAmount To  -->
                         <Border
                             Grid.Row="{Binding UcAmountTo_Row}"
                             Grid.Column="0"
