@@ -4744,8 +4744,13 @@ namespace RollsMary.Agent.ViewModel {
                              new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
                              ((EditAgentMessage)ParamIn).pActionType,
                              AgentDtlResult.wAgentCodeIn,
-                             _allAlteredStr, _allAlteredManageStr, _appliedReason, base.UpdateUserRid, base.UpdateAuthRid
+                             _allAlteredStr, _allAlteredManageStr, _appliedReason, (__isNew == false ? (AgentDtlLogModel.pUpdBy ?? 0) : (base.UpdateUserRid ?? 0)),
+                             (__isNew == false ? (AgentDtlLogModel.pAuthBy ?? 0) : (base.UpdateAuthRid ?? 0))
                              );
+                        if (_rtn.msg == "OK") {
+                            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                            Run_CloseCommand(PopupResultType.Success);
+                        }
                     } else {
                         var _rtn = await _repository.SetAgent(
                              new List<GetAgent_ByKeyResult>() { AgentDtlResult },
