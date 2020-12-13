@@ -2030,6 +2030,7 @@
     <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetProcessTelebetTranPlayTypeInfoRt.cs" />
     <Compile Include="RequestModels\Core\GetFinanceAppsLivePitRequestContentRt.cs" />
+    <Compile Include="RequestModels\Core\GetCFAgentApplicationCountRt.cs" />
     <Compile Include="RequestModels\Core\SetQRCodeRt.cs" />
     <Compile Include="RequestModels\Core\SetQRCodeInfo.cs" />
     <Compile Include="RequestModels\Core\GetAgentCNameRt.cs" />

@@ -35,6 +35,7 @@
         public const string CentralCreditAgentApplication = "CentralCreditAgentApplication";
         public const string AccountAgentApplication = "AccountAgentApplication";
         public const string PitRequest = "PitRequest";
+        public const string CFAgentApplication = "CFAgentApplication";
         public const string PitShift = "PitShift";
 
         public const string SUNERP_TelebetTranFundInRequest = "TelebetTranFundInRequest";

@@ -34951,4 +34951,7 @@
   <data name="txRollingApplicationAmt" xml:space="preserve">
     <value>核准金額</value>
   </data>
+  <data name="global_txtCFAPP" xml:space="preserve">
+    <value>合資</value>
+  </data>
 </root>

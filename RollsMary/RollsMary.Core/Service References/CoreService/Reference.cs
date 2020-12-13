@@ -2939,6 +2939,51 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCFAgentApplicationCountRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetCFAgentApplicationCountRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetTranFundInRequestCountRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
     public partial class GetTelebetTranFundInRequestCountRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -10665,6 +10710,72 @@ namespace RollsMary.Core.CoreService {
                 if ((this.RequestCountField.Equals(value) != true)) {
                     this.RequestCountField = value;
                     this.RaisePropertyChanged("RequestCount");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCFAgentApplicationCountRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetCFAgentApplicationCountRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Core.CoreService.GetCFAgentApplicationCountResult ResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Core.CoreService.GetCFAgentApplicationCountResult Result {
+            get {
+                return this.ResultField;
+            }
+            set {
+                this.ResultField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCFAgentApplicationCountResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SUNERP.CoreCon" +
+        "text")]
+    [System.SerializableAttribute()]
+    public partial class GetCFAgentApplicationCountResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> TotalField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> Total {
+            get {
+                return this.TotalField;
+            }
+            set {
+                if ((this.TotalField.Equals(value) != true)) {
+                    this.TotalField = value;
+                    this.RaisePropertyChanged("Total");
                 }
             }
         }
@@ -19347,6 +19458,12 @@ namespace RollsMary.Core.CoreService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetPitRequestCount", ReplyAction="http://tempuri.org/ICoreService/GetPitRequestCountResponse")]
         System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetPitRequestCountRp> GetPitRequestCountAsync(RollsMary.Core.CoreService.GetPitRequestCountRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetCFAgentApplicationCount", ReplyAction="http://tempuri.org/ICoreService/GetCFAgentApplicationCountResponse")]
+        RollsMary.Core.CoreService.GetCFAgentApplicationCountRp GetCFAgentApplicationCount(RollsMary.Core.CoreService.GetCFAgentApplicationCountRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetCFAgentApplicationCount", ReplyAction="http://tempuri.org/ICoreService/GetCFAgentApplicationCountResponse")]
+        System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetCFAgentApplicationCountRp> GetCFAgentApplicationCountAsync(RollsMary.Core.CoreService.GetCFAgentApplicationCountRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetTelebetTranFundInRequestCount", ReplyAction="http://tempuri.org/ICoreService/GetTelebetTranFundInRequestCountResponse")]
         RollsMary.Core.CoreService.GetTelebetTranFundInRequestCountRp GetTelebetTranFundInRequestCount(RollsMary.Core.CoreService.GetTelebetTranFundInRequestCountRt pRt);
         
@@ -19919,6 +20036,14 @@ namespace RollsMary.Core.CoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetPitRequestCountRp> GetPitRequestCountAsync(RollsMary.Core.CoreService.GetPitRequestCountRt pRt) {
             return base.Channel.GetPitRequestCountAsync(pRt);
+        }
+        
+        public RollsMary.Core.CoreService.GetCFAgentApplicationCountRp GetCFAgentApplicationCount(RollsMary.Core.CoreService.GetCFAgentApplicationCountRt pRt) {
+            return base.Channel.GetCFAgentApplicationCount(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetCFAgentApplicationCountRp> GetCFAgentApplicationCountAsync(RollsMary.Core.CoreService.GetCFAgentApplicationCountRt pRt) {
+            return base.Channel.GetCFAgentApplicationCountAsync(pRt);
         }
         
         public RollsMary.Core.CoreService.GetTelebetTranFundInRequestCountRp GetTelebetTranFundInRequestCount(RollsMary.Core.CoreService.GetTelebetTranFundInRequestCountRt pRt) {
