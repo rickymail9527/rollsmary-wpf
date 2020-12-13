@@ -5236,6 +5236,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 該戶口資料正在審批中.
+        /// </summary>
+        public static string global_MsgErrAccountApplicationInProgress {
+            get {
+                return ResourceManager.GetString("global_MsgErrAccountApplicationInProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口編號已存在.
         /// </summary>
         public static string global_msgErrAgentCodeExists {
@@ -5646,6 +5655,15 @@ namespace RollsMary.Share.Resources {
         public static string global_msgErrRtnTotalAmt {
             get {
                 return ResourceManager.GetString("global_msgErrRtnTotalAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 敏感資料不能與戶口資料同時儲存.
+        /// </summary>
+        public static string global_MsgErrSaveSensitiveData {
+            get {
+                return ResourceManager.GetString("global_MsgErrSaveSensitiveData", resourceCulture);
             }
         }
         

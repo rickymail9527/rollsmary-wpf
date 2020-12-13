@@ -221,6 +221,14 @@ namespace RollsMary.Agent.ViewModel {
 
 
         public override bool Before_SaveCommand() {
+            //如果有等待審批中的數據直接返回ERROR
+            CheckAccountInfoApplicationByAgentCodeInRp _rp = new CheckAccountInfoApplicationByAgentCodeInRp();
+            _rp = _repository.CheckAccountInfoApplicationByAgentCodeIn(new CheckAccountInfoApplicationByAgentCodeInRt() { pAgentCodeIn = AgentDtlResult.wAgentCodeIn });
+            if (_rp.wLst.Any()) {
+                ShowMessage(DialogType.Error, Lang.global_MsgErrAccountApplicationInProgress);
+                return false;
+            }
+
             string errorMessage = "";
             bool noBindingMobileSunApps = false;
 

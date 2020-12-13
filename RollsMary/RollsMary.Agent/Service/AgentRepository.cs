@@ -3656,5 +3656,19 @@ namespace RollsMary.Agent.Service {
                 return _rtn;
             }
         }
+
+        public CheckAccountInfoApplicationByAgentCodeInRp CheckAccountInfoApplicationByAgentCodeIn(CheckAccountInfoApplicationByAgentCodeInRt pRt) {
+            CheckAccountInfoApplicationByAgentCodeInRp _rtn = new CheckAccountInfoApplicationByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CheckAccountInfoApplicationByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }
