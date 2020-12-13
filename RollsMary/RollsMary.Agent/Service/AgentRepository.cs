@@ -1,4 +1,5 @@
-﻿using RollsMary.Agent.AgentService;
+﻿using Newtonsoft.Json;
+using RollsMary.Agent.AgentService;
 using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
@@ -965,6 +966,67 @@ namespace RollsMary.Agent.Service {
         }
 
         public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType) {
+            SetAgentRp _rtn = new SetAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetAgentAsync(new SetAgentRt() {
+                        bIsOperateNewDbFlow = LoginInfo.wIsOperateNewDbFlow,
+                        pAgentLstData = pCustomerData.ToArray(),
+                        pUsrSMSTelData = pUsrSMSTelData.ToArray(),
+                        pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
+                        pAgentAccountTypeLogData = pAgentAccountTypeLogData.ToArray(),
+                        bActionType = pActionType,
+                        bMainCompNo = LoginInfo.wCompMainNo
+                    });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetProcessAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType,
+                                                                      string pAgentCodeIn, string pAllAlteredStr, string pAllAlteredManageStr, string pAppliedReason, long? pUpdBy, long? pAuthBy) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string _agentDataJson = "";
+
+                    SetAgentRt _agentRt = new SetAgentRt();
+                    _agentRt = new SetAgentRt() {
+                        bIsOperateNewDbFlow = LoginInfo.wIsOperateNewDbFlow,
+                        pAgentLstData = pCustomerData.ToArray(),
+                        pUsrSMSTelData = pUsrSMSTelData.ToArray(),
+                        pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
+                        pAgentAccountTypeLogData = pAgentAccountTypeLogData.ToArray(),
+                        bActionType = pActionType,
+                        bMainCompNo = LoginInfo.wCompMainNo
+                    };
+
+                    _agentDataJson = JsonConvert.SerializeObject(_agentRt);
+
+                    SetProcessAccountInfoApplicationRt _rt = new SetProcessAccountInfoApplicationRt();
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    _rt.pAgentDataJson = _agentDataJson;
+                    _rt.pAgentCodeIn = pAgentCodeIn;
+                    _rt.pAllAlteredStr = pAllAlteredStr;
+                    _rt.pAllAlteredManageStr = pAllAlteredManageStr;
+                    _rt.pAppliedReason = pAppliedReason;
+                    _rt.pUpdBy = pUpdBy ?? 0;
+                    _rt.pAuthBy = pAuthBy ?? 0;
+
+                    _rtn = await _client.SetProcessAccountInfoApplicationAsync(_rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetAgentRp> SetAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType) {
             SetAgentRp _rtn = new SetAgentRp();
             using (var _client = CreateClient()) {
                 try {

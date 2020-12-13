@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.Linq;
-using System.Linq;
-using System.Xml;
-using System.Xml.Linq;
-using AcsFabric.Data.Helper;
+﻿using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
 using Newtonsoft.Json;
 using RollsMary.Data;
@@ -24,6 +18,12 @@ using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using SMSEngine;
 using SMSEngine.Models;
+using System;
+using System.Collections.Generic;
+using System.Data.Linq;
+using System.Linq;
+using System.Xml;
+using System.Xml.Linq;
 
 
 namespace RollsMary.Queue.Infos {
@@ -6771,6 +6771,20 @@ namespace RollsMary.Queue.Infos {
                 Data.AcsUtils.WriteEvtLog("SetProcessOperateCustWinDoubleSMS", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public GetAccountInfoApplicationByRowIDResult GetAccountInfoApplicationByRowID(long pAccountInfoApplicationRid) {
+            GetAccountInfoApplicationByRowIDResult _rtn = null;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.GetAccountInfoApplicationByRowID(pAccountInfoApplicationRid).FirstOrDefault();
+
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
     }
 }

@@ -195,6 +195,29 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 			pMsg = ((string)(result.GetParameterValue(10)));
 			return ((ISingleResult<GetCustWinLossTranListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentReferrer_UserControl")]
+		public ISingleResult<GetAgentReferrer_UserControlResult> GetAgentReferrer_UserControl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(8)")] string pReferrerNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pReferrerNo);
+			return ((ISingleResult<GetAgentReferrer_UserControlResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.CheckAccountInfoApplicationByAgentCodeIn")]
+		public ISingleResult<CheckAccountInfoApplicationByAgentCodeInResult> CheckAccountInfoApplicationByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<CheckAccountInfoApplicationByAgentCodeInResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessAccountInfoApplication")]
+		public int SetProcessAccountInfoApplication([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pMainCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pAgentDataJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pAllAlteredStr, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pAllAlteredManageStr, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pAppliedReason, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAuthBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pMainCompNo, pMainCageCodeIn, pAgentCodeIn, pAgentDataJson, pAllAlteredStr, pAllAlteredManageStr, pAppliedReason, pUpdBy, pAuthBy, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(9)));
+			pErrMsg = ((string)(result.GetParameterValue(10)));
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgentProfileAppsSettingResult
@@ -5684,6 +5707,490 @@ namespace RollsMary.Data.DataContext.SUNERP.AgentContext
 				if ((this._wTtlWinLossHKD != value))
 				{
 					this._wTtlWinLossHKD = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentReferrer_UserControlResult
+	{
+		
+		private long _RowID;
+		
+		private string _ReferrerNo;
+		
+		private string _ReferrerName;
+		
+		private string _NickName;
+		
+		private char _RecStatus;
+		
+		public GetAgentReferrer_UserControlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferrerNo", DbType="VarChar(8) NOT NULL", CanBeNull=false)]
+		public string ReferrerNo
+		{
+			get
+			{
+				return this._ReferrerNo;
+			}
+			set
+			{
+				if ((this._ReferrerNo != value))
+				{
+					this._ReferrerNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReferrerName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string ReferrerName
+		{
+			get
+			{
+				return this._ReferrerName;
+			}
+			set
+			{
+				if ((this._ReferrerName != value))
+				{
+					this._ReferrerName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NickName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string NickName
+		{
+			get
+			{
+				return this._NickName;
+			}
+			set
+			{
+				if ((this._NickName != value))
+				{
+					this._NickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+	}
+	
+	public partial class CheckAccountInfoApplicationByAgentCodeInResult
+	{
+		
+		private long _RowID;
+		
+		private long _AppRID;
+		
+		private string _RefNo;
+		
+		private string _RecType;
+		
+		private string _SubRecType;
+		
+		private System.DateTime _CrtTimestamp;
+		
+		private long _CreatedBy;
+		
+		private string _AgentCodeIn;
+		
+		private char _RecStatus;
+		
+		private string _AppliedReason;
+		
+		private string _ExaminedReason;
+		
+		private System.Nullable<System.DateTime> _ExaminedDt;
+		
+		private System.Nullable<long> _ExaminedBy;
+		
+		private System.DateTime _UpdDt;
+		
+		private long _UpdBy;
+		
+		private System.Nullable<System.DateTime> _AppliedDt;
+		
+		private System.Nullable<long> _AppliedBy;
+		
+		private string _DeptRemark;
+		
+		private System.Nullable<long> _DeptBy;
+		
+		private System.Nullable<System.DateTime> _DeptDt;
+		
+		private string _NoticeGrp;
+		
+		public CheckAccountInfoApplicationByAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppRID", DbType="BigInt NOT NULL")]
+		public long AppRID
+		{
+			get
+			{
+				return this._AppRID;
+			}
+			set
+			{
+				if ((this._AppRID != value))
+				{
+					this._AppRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RefNo
+		{
+			get
+			{
+				return this._RefNo;
+			}
+			set
+			{
+				if ((this._RefNo != value))
+				{
+					this._RefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RecType
+		{
+			get
+			{
+				return this._RecType;
+			}
+			set
+			{
+				if ((this._RecType != value))
+				{
+					this._RecType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubRecType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string SubRecType
+		{
+			get
+			{
+				return this._SubRecType;
+			}
+			set
+			{
+				if ((this._SubRecType != value))
+				{
+					this._SubRecType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CrtTimestamp", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CrtTimestamp
+		{
+			get
+			{
+				return this._CrtTimestamp;
+			}
+			set
+			{
+				if ((this._CrtTimestamp != value))
+				{
+					this._CrtTimestamp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="BigInt NOT NULL")]
+		public long CreatedBy
+		{
+			get
+			{
+				return this._CreatedBy;
+			}
+			set
+			{
+				if ((this._CreatedBy != value))
+				{
+					this._CreatedBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecStatus", DbType="Char(1) NOT NULL")]
+		public char RecStatus
+		{
+			get
+			{
+				return this._RecStatus;
+			}
+			set
+			{
+				if ((this._RecStatus != value))
+				{
+					this._RecStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedReason", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string AppliedReason
+		{
+			get
+			{
+				return this._AppliedReason;
+			}
+			set
+			{
+				if ((this._AppliedReason != value))
+				{
+					this._AppliedReason = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExaminedReason", DbType="NVarChar(MAX)")]
+		public string ExaminedReason
+		{
+			get
+			{
+				return this._ExaminedReason;
+			}
+			set
+			{
+				if ((this._ExaminedReason != value))
+				{
+					this._ExaminedReason = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExaminedDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> ExaminedDt
+		{
+			get
+			{
+				return this._ExaminedDt;
+			}
+			set
+			{
+				if ((this._ExaminedDt != value))
+				{
+					this._ExaminedDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExaminedBy", DbType="BigInt")]
+		public System.Nullable<long> ExaminedBy
+		{
+			get
+			{
+				return this._ExaminedBy;
+			}
+			set
+			{
+				if ((this._ExaminedBy != value))
+				{
+					this._ExaminedBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime UpdDt
+		{
+			get
+			{
+				return this._UpdDt;
+			}
+			set
+			{
+				if ((this._UpdDt != value))
+				{
+					this._UpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdBy", DbType="BigInt NOT NULL")]
+		public long UpdBy
+		{
+			get
+			{
+				return this._UpdBy;
+			}
+			set
+			{
+				if ((this._UpdBy != value))
+				{
+					this._UpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> AppliedDt
+		{
+			get
+			{
+				return this._AppliedDt;
+			}
+			set
+			{
+				if ((this._AppliedDt != value))
+				{
+					this._AppliedDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedBy", DbType="BigInt")]
+		public System.Nullable<long> AppliedBy
+		{
+			get
+			{
+				return this._AppliedBy;
+			}
+			set
+			{
+				if ((this._AppliedBy != value))
+				{
+					this._AppliedBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeptRemark", DbType="NVarChar(MAX)")]
+		public string DeptRemark
+		{
+			get
+			{
+				return this._DeptRemark;
+			}
+			set
+			{
+				if ((this._DeptRemark != value))
+				{
+					this._DeptRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeptBy", DbType="BigInt")]
+		public System.Nullable<long> DeptBy
+		{
+			get
+			{
+				return this._DeptBy;
+			}
+			set
+			{
+				if ((this._DeptBy != value))
+				{
+					this._DeptBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeptDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> DeptDt
+		{
+			get
+			{
+				return this._DeptDt;
+			}
+			set
+			{
+				if ((this._DeptDt != value))
+				{
+					this._DeptDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NoticeGrp", DbType="VarChar(10)")]
+		public string NoticeGrp
+		{
+			get
+			{
+				return this._NoticeGrp;
+			}
+			set
+			{
+				if ((this._NoticeGrp != value))
+				{
+					this._NoticeGrp = value;
 				}
 			}
 		}

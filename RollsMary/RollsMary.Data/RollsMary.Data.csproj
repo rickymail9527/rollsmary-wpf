@@ -1957,6 +1957,7 @@
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
     <Compile Include="RequestModels\Agent\ActionGetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
+    <Compile Include="RequestModels\Agent\CheckAccountInfoApplicationByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentAccAppFormVisibilityRt.cs" />
@@ -1990,6 +1991,7 @@
     <Compile Include="RequestModels\Agent\SetBlackListImportRt.cs" />
     <Compile Include="RequestModels\Agent\SetBlackListRt.cs" />
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
+    <Compile Include="RequestModels\Agent\SetProcessAccountInfoApplicationRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentAccountTypeRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessImportManualAgentAccountTypeV4Rt.cs" />

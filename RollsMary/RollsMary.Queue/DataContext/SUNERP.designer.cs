@@ -136,6 +136,13 @@ namespace RollsMary.Queue.DataContext
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SetProcessAgentPreferenceDtlResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAccountInfoApplicationByRowID")]
+		public ISingleResult<GetAccountInfoApplicationByRowIDResult> GetAccountInfoApplicationByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAccountInfoApplicationRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAccountInfoApplicationRid);
+			return ((ISingleResult<GetAccountInfoApplicationByRowIDResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetFundInBPlayInfoResult
@@ -1439,6 +1446,140 @@ namespace RollsMary.Queue.DataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAccountInfoApplicationByRowIDResult
+	{
+		
+		private long _RowID;
+		
+		private string _AgentUpdateJson;
+		
+		private string _AllAlteredStr;
+		
+		private string _AllAlteredManageStr;
+		
+		private string _SensitiveAlteredStr;
+		
+		private string _NegativeSMSJson;
+		
+		private string _AgentTypeSMSStr;
+		
+		public GetAccountInfoApplicationByRowIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentUpdateJson", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string AgentUpdateJson
+		{
+			get
+			{
+				return this._AgentUpdateJson;
+			}
+			set
+			{
+				if ((this._AgentUpdateJson != value))
+				{
+					this._AgentUpdateJson = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AllAlteredStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string AllAlteredStr
+		{
+			get
+			{
+				return this._AllAlteredStr;
+			}
+			set
+			{
+				if ((this._AllAlteredStr != value))
+				{
+					this._AllAlteredStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AllAlteredManageStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string AllAlteredManageStr
+		{
+			get
+			{
+				return this._AllAlteredManageStr;
+			}
+			set
+			{
+				if ((this._AllAlteredManageStr != value))
+				{
+					this._AllAlteredManageStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SensitiveAlteredStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string SensitiveAlteredStr
+		{
+			get
+			{
+				return this._SensitiveAlteredStr;
+			}
+			set
+			{
+				if ((this._SensitiveAlteredStr != value))
+				{
+					this._SensitiveAlteredStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NegativeSMSJson", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string NegativeSMSJson
+		{
+			get
+			{
+				return this._NegativeSMSJson;
+			}
+			set
+			{
+				if ((this._NegativeSMSJson != value))
+				{
+					this._NegativeSMSJson = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentTypeSMSStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string AgentTypeSMSStr
+		{
+			get
+			{
+				return this._AgentTypeSMSStr;
+			}
+			set
+			{
+				if ((this._AgentTypeSMSStr != value))
+				{
+					this._AgentTypeSMSStr = value;
 				}
 			}
 		}
