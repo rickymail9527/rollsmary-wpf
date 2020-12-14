@@ -2294,6 +2294,7 @@ namespace RollsMary.Store.ViewModel {
                             }
                             break;
                         case "ONETIME_TRANSFER":
+                            TransferAgent_Data = null;
                             GetRollingApplicationAgent_ByAPPRID(RollingApplication.RowID);
                             break;
                         case "ONETIME_RTN_OTHERS_IOU":
