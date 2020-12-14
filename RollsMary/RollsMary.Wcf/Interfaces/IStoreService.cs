@@ -321,6 +321,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRollingApplication_ByAgentCodeIn")]
         GetRollingApplication_ByAgentCodeInRp GetRollingApplication_ByAgentCodeIn(GetRollingApplication_ByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingApplicationAgent_ByAPPRID")]
+        GetRollingApplicationAgent_ByAPPRIDRp GetRollingApplicationAgent_ByAPPRID(GetRollingApplicationAgent_ByAPPRIDRt pRt);
         #endregion "SUNERP"
 
 

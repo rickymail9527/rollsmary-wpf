@@ -2101,7 +2101,9 @@
                             Style="{StaticResource TextStyle_Header}"
                             Text="{x:Static lang:Lang.typeChipService_TRANSFER}" />
                     </Border>
-                    <uc:UcAgentView DataContext="{Binding UcAgentVM_Transfer}" DockPanel.Dock="Top" />
+                    <Border DockPanel.Dock="Top" Visibility="{Binding Vis_Transfer_Agent, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <uc:UcAgentView DataContext="{Binding UcAgentVM_Transfer}" DockPanel.Dock="Top" />
+                    </Border>
 
                     <AdornerDecorator>
                         <b:ListViewEx
@@ -2119,7 +2121,8 @@
                                                 <Button
                                                     Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                     CommandParameter="{Binding}"
-                                                    Style="{StaticResource GridDelButton}" />
+                                                    Style="{StaticResource GridDelButton}"
+                                                    Visibility="{Binding DataContext.Vis_Transfer_Agent, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type AdornerDecorator}}, Converter={StaticResource BoolToVisibilityConverter}}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
@@ -2204,14 +2207,16 @@
                     <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                         <StackPanel Orientation="Vertical">
                             <StackPanel Orientation="Horizontal">
-                                <b:ListBoxEx
-                                    DisplayMemberPath="Title"
-                                    DockPanel.Dock="Left"
-                                    ItemsSource="{Binding ChipRtnPTypeList}"
-                                    SelectedValue="{Binding ChipRtnPType}"
-                                    SelectedValuePath="Key" />
-                                <StackPanel Visibility="{Binding Vis_UcAgentVM_Repayment, Converter={StaticResource BoolToVisibilityConverter}}">
-                                    <uc:UcAgentView DataContext="{Binding UcAgentVM_Repayment}" DockPanel.Dock="Top" />
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding Vis_Repayment_Ageent, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <b:ListBoxEx
+                                        DisplayMemberPath="Title"
+                                        DockPanel.Dock="Left"
+                                        ItemsSource="{Binding ChipRtnPTypeList}"
+                                        SelectedValue="{Binding ChipRtnPType}"
+                                        SelectedValuePath="Key" />
+                                    <StackPanel Visibility="{Binding Vis_UcAgentVM_Repayment, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <uc:UcAgentView DataContext="{Binding UcAgentVM_Repayment}" DockPanel.Dock="Top" />
+                                    </StackPanel>
                                 </StackPanel>
                                 <b:ListBoxEx
                                     Margin="10,0"

@@ -114,6 +114,7 @@ namespace RollsMary.Store.Service {
 
         Task<GetRollingApplication_ByAgentCodeInRp> GetRollingApplication_ByAgentCodeInAsync(GetRollingApplication_ByAgentCodeInRt pRt);
 
+        Task<GetRollingApplicationAgent_ByAPPRIDRp> GetRollingApplicationAgent_ByAPPRIDAsync(GetRollingApplicationAgent_ByAPPRIDRt pRt);
         #endregion "SUNERP"
     }
 }

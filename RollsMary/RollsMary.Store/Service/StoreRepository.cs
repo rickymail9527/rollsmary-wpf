@@ -784,6 +784,18 @@ namespace RollsMary.Store.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetRollingApplicationAgent_ByAPPRIDRp> GetRollingApplicationAgent_ByAPPRIDAsync(GetRollingApplicationAgent_ByAPPRIDRt pRt) {
+            GetRollingApplicationAgent_ByAPPRIDRp _rtn = new GetRollingApplicationAgent_ByAPPRIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingApplicationAgent_ByAPPRIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion
     }
 }

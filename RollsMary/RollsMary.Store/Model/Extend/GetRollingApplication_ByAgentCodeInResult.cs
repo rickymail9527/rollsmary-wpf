@@ -14,10 +14,13 @@ namespace RollsMary.Store.StoreService {
                 string _DisplayRefNo = "";
 
                 switch (MainType) {
+                    case "ONETIME_WITHDRAW":
+                    case "ONETIME_TRANSFER":
+                    case "ONETIME_RTN_OTHERS_IOU":
                     case "ONETIME_ROLLING":
                         _DisplayRefNo = string.Concat(RefNo," (", (AppliedAmt / 10000).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Share.Resources.Lang.tenk, CurrCode, ")");
                         break;
-                    case "PEROID_ROLLING":
+                    case "PERIOD_ROLLING":
                         _DisplayRefNo = string.Concat(RefNo, " (", 
                             ((DateTime)StartDateTime).ToString(Share.Global.Constants.ConstantString.STR_DATEMINUTE), "-", 
                             ((DateTime)EndDateTime).ToString(Share.Global.Constants.ConstantString.STR_DATEMINUTE), ")");
