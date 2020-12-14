@@ -14666,6 +14666,9 @@ namespace RollsMary.Agent.AgentService {
         private string pAgentDataJsonField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentExtDataJsonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAllAlteredManageStrField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14712,6 +14715,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pAgentDataJsonField, value) != true)) {
                     this.pAgentDataJsonField = value;
                     this.RaisePropertyChanged("pAgentDataJson");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentExtDataJson {
+            get {
+                return this.pAgentExtDataJsonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentExtDataJsonField, value) != true)) {
+                    this.pAgentExtDataJsonField = value;
+                    this.RaisePropertyChanged("pAgentExtDataJson");
                 }
             }
         }

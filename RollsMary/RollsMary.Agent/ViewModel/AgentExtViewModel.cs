@@ -621,11 +621,26 @@ namespace RollsMary.Agent.ViewModel {
                         }
                     }
                 }
+                SetAgentExtRt _rt = new SetAgentExtRt() { pData = _tempResult.ToArray(), bActionType = _actionType, bMainCompNo = LoginInfo.wCompMainNo, bMainCageCodeIn = LoginInfo.wCageMainCodeIn };
+
                 if (__isSensitiveAltered) {
+                    string _sensitiveContentChangeStr = "";
+                    _sensitiveContentChangeStr += Environment.NewLine;
+                    if (prevMDBossCName != AgentExtByAgentCodeIn.wMDBossCName) {
+                        _sensitiveContentChangeStr += "幕佬-MD提供 " + Environment.NewLine + "由" + prevMDBossCName + " 改為 " + AgentExtByAgentCodeIn.wMDBossCName + Environment.NewLine;
+                    }
+                    if (prevMDBossBirthDate != AgentExtByAgentCodeIn.wMDBossBirthDate) {
+                        _sensitiveContentChangeStr += "出生日期 " + Environment.NewLine + "由" + prevMDBossBirthDate + " 改為 " + AgentExtByAgentCodeIn.wMDBossBirthDate + Environment.NewLine;
+                    }
 
+                    var _rtn = await __repository.SetProcessAccountInfoApplication_AgentExt(_rt, AgentDtlResult.wAgentCodeIn, _sensitiveContentChangeStr, base.UpdateUserRid ?? 0, base.UpdateUserRid ?? 0);
 
+                    if (_rtn.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        Run_CloseCommand(PopupResultType.Success);
+                    }
                 } else {
-                    SetAgentExtRt _rt = new SetAgentExtRt() { pData = _tempResult.ToArray(), bActionType = _actionType, bMainCompNo = LoginInfo.wCompMainNo, bMainCageCodeIn = LoginInfo.wCageMainCodeIn };
+
                     string _msg = await __repository.SetAgentExt(_rt);
 
                     string _fromValue = string.Empty;
