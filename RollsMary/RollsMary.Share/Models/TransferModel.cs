@@ -229,6 +229,13 @@ namespace RollsMary.Share.Models {
         /// </summary>
         public char wIsFreeHandlingFee { get { return _wIsFreeHandlingFee; } set { _wIsFreeHandlingFee = value; } }
 
+        private long _wAppRID;
+        /// <summary>
+        /// 核准ID
+        /// </summary>
+        public long wAppRID  { get { return _wAppRID; } set { _wAppRID = value; } }
+
+
 
         /// <summary>
         /// Transfer Detail

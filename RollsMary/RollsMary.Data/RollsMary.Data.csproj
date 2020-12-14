@@ -2032,6 +2032,7 @@
     <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetProcessTelebetTranPlayTypeInfoRt.cs" />
     <Compile Include="RequestModels\Core\GetFinanceAppsLivePitRequestContentRt.cs" />
+    <Compile Include="RequestModels\Core\GetCFAgentApplicationCountRt.cs" />
     <Compile Include="RequestModels\Core\SetQRCodeRt.cs" />
     <Compile Include="RequestModels\Core\SetQRCodeInfo.cs" />
     <Compile Include="RequestModels\Core\GetAgentCNameRt.cs" />
@@ -2219,6 +2220,7 @@
     <Compile Include="RequestModels\SMS\SetOneTimePWRt.cs" />
     <Compile Include="RequestModels\SMS\SetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\Store\CheckAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Store\GetRollingApplication_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentProfileHoldChipTranListRt.cs" />

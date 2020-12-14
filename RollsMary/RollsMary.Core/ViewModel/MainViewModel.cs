@@ -75,6 +75,7 @@ namespace RollsMary.Core.ViewModel {
         private DispatcherTimer __cashTransferRefundTimer;
         private DispatcherTimer __agentApplicationTimer;
         private DispatcherTimer __pitTimer;
+        private DispatcherTimer __CFAPPTimer;
         private DispatcherTimer __exchangeTimer;
         private bool __cardReaderInited = false;
         private volatile bool __isQRDataNamedPipeServerStreamStarted = false;
@@ -129,6 +130,11 @@ namespace RollsMary.Core.ViewModel {
             __pitTimer.Tick += PitTimer_Tick;
             __pitTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
             __pitTimer.Start();
+
+            __CFAPPTimer = new DispatcherTimer();
+            __CFAPPTimer.Tick += CFAPPTimer_Tick;
+            __CFAPPTimer.Interval = new TimeSpan(0, 0, 0, 0, 550);
+            __CFAPPTimer.Start();
 
             __exchangeTimer = new DispatcherTimer();
             __exchangeTimer.Tick += ExchangeTimer_Tick;
@@ -231,6 +237,7 @@ namespace RollsMary.Core.ViewModel {
                 GetCashTransferRefundCount();
                 GetUnCompletedApprovedAgentApplicationCount();
                 GetPitRequestCount();
+                GetCFAPPRequestCount();
                 GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
                 GetTelebetTranFundInRequestCount();
@@ -1594,6 +1601,13 @@ namespace RollsMary.Core.ViewModel {
             set { Set(() => PitCnt, ref __pitCnt, value); }
         }
 
+        private int __CFAPPCnt = 0;
+
+        public int CFAPPCnt {
+            get { return __CFAPPCnt; }
+            set { Set(() => CFAPPCnt, ref __CFAPPCnt, value); }
+        }
+
         private int __exchangeCnt = 0;
 
         public int ExchangeCnt {
@@ -1704,6 +1718,20 @@ namespace RollsMary.Core.ViewModel {
         public SolidColorBrush PitBtnBackgroundColor {
             get { return __pitBtnBackgroundColor; }
             set { Set(() => PitBtnBackgroundColor, ref __pitBtnBackgroundColor, value); }
+        }
+
+        private SolidColorBrush __CFAPPBtnForegroundColor = new SolidColorBrush(Colors.White);
+
+        public SolidColorBrush CFAPPBtnForegroundColor {
+            get { return __CFAPPBtnForegroundColor; }
+            set { Set(() => CFAPPBtnForegroundColor, ref __CFAPPBtnForegroundColor, value); }
+        }
+
+        private SolidColorBrush __CFAPPBtnBackgroundColor = new SolidColorBrush(Colors.Black);
+
+        public SolidColorBrush CFAPPBtnBackgroundColor {
+            get { return __CFAPPBtnBackgroundColor; }
+            set { Set(() => CFAPPBtnBackgroundColor, ref __CFAPPBtnBackgroundColor, value); }
         }
 
         private SolidColorBrush __exchangeBtnForegroundColor = new SolidColorBrush(Colors.White);
@@ -2066,6 +2094,7 @@ namespace RollsMary.Core.ViewModel {
                 GetCashTransferRefundCount();
                 GetUnCompletedApprovedAgentApplicationCount();
                 GetPitRequestCount();
+                GetCFAPPRequestCount();
                 GetRemittanceTranExchangeCount();
                 GetCustomerCountTelebetTran();
                 GetTelebetTranFundInRequestCount();
@@ -2119,6 +2148,7 @@ namespace RollsMary.Core.ViewModel {
             Messenger.Default.Register<UpdateCashTransferRefundCountMessage>(this, OnUpdateGetCashTransferRefundCountMessage);
             Messenger.Default.Register<UpdateAgentApplicationCountMessage>(this, OnUpdateAgentApplicationCountMessage);
             Messenger.Default.Register<UpdatePitRequestCountMessage>(this, OnUpdatePitRequestCountMessage);
+            Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCFAgentApplicationCountMessage);
             Messenger.Default.Register<UpdateRemittanceTranExchangeCountMessage>(this, OnUpdateRemittanceTranExchangeCountMessage);
 
             // 需求訂務
@@ -2896,6 +2926,10 @@ namespace RollsMary.Core.ViewModel {
 
         private void OnUpdatePitRequestCountMessage(UpdatePitRequestCountMessage pMessage) {
             GetPitRequestCount();
+        }
+
+        private void OnUpdateCFAgentApplicationCountMessage(UpdateCountMessage pMessage) {
+            GetCFAPPRequestCount();
         }
 
         private void OnUpdateRemittanceTranExchangeCountMessage(UpdateRemittanceTranExchangeCountMessage pMessage) {
@@ -4032,6 +4066,22 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private async void GetCFAPPRequestCount() {
+            try {
+                GetCFAgentApplicationCountRt _rt = new GetCFAgentApplicationCountRt() { pCompNo = LoginInfo.wCompNo };
+                GetCFAgentApplicationCountRp _u = await __repository.GetCFAgentApplicationCount(_rt);
+                if (_u.msg == "OK") {
+                    if (_u.Result == null) {
+                        ShowMessage(DialogType.Information, Lang.txtNoData);
+                    } else {
+                        CFAPPCnt = _u.Result.Total ?? 0;
+                    }
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
+            }
+        }
+
         private async void GetRemittanceTranExchangeCount() {
             try {
                 GetRemittanceTranExchangeCountRt _rt = new GetRemittanceTranExchangeCountRt() { pCompNo = LoginInfo.wCompNo, pCageCodeIn = LoginInfo.wCageCodeIn };
@@ -4526,6 +4576,21 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private void CFAPPTimer_Tick(object sender, EventArgs e) {
+            if (CFAPPCnt > 0) {
+                if (Colors.Red.Equals(CFAPPBtnBackgroundColor.Color)) {
+                    Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                    CFAPPBtnBackgroundColor = new SolidColorBrush(color);
+                } else {
+                    CFAPPBtnBackgroundColor = new SolidColorBrush(Colors.Red);
+                }
+            } else {
+                Color color = (Color)ColorConverter.ConvertFromString("#545554");
+                CFAPPBtnBackgroundColor = new SolidColorBrush(color);
+                CFAPPBtnForegroundColor = new SolidColorBrush(Colors.White);
+            }
+        }
+
         private void ExchangeTimer_Tick(object sender, EventArgs e) {
             if (ExchangeCnt > 0) {
                 if (Colors.Red.Equals(ExchangeBtnBackgroundColor.Color)) {
@@ -4926,6 +4991,17 @@ namespace RollsMary.Core.ViewModel {
                     _PitCommand = new RelayCommand(OnPitCommand);
                 }
                 return _PitCommand;
+            }
+        }
+
+        private ICommand _CFAPPCommand;
+
+        public ICommand CFAPPCommand {
+            get {
+                if (_CFAPPCommand == null) {
+                    _CFAPPCommand = new RelayCommand(OnCFAPPCommand);
+                }
+                return _CFAPPCommand;
             }
         }
 
@@ -5392,6 +5468,10 @@ namespace RollsMary.Core.ViewModel {
             CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.PitRequestLstView", ViewModelCode.PITREQUESTLST, new ModelBase() { bFunctionCd = qrCodeRequestFnCode, bType = requestType });
             requestType = "";
             qrCodeRequestFnCode = "";
+        }
+
+        private void OnCFAPPCommand() {
+            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.AgentApplicationTokenView", ViewModelCode.SUNERP_AGENTAPPLICATIONTOKEN, new ModelBase() { });
         }
 
         private void OnRemittanceCommand() {

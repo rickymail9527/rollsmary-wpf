@@ -317,6 +317,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SendSunERPSMSResult")]
         SendSunERPSMSResultRp SendSunERPSMSResult(SendSunERPSMSResultRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingApplication_ByAgentCodeIn")]
+        GetRollingApplication_ByAgentCodeInRp GetRollingApplication_ByAgentCodeIn(GetRollingApplication_ByAgentCodeInRt pRt);
         #endregion "SUNERP"
 
 

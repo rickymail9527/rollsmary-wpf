@@ -627,6 +627,7 @@
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\BPlay\SetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\Core\GetFinanceAppsLivePitRequestContentRp.cs" />
+    <Compile Include="ResponseModels\Core\GetCFAgentApplicationCountRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeInfoRp.cs" />
     <Compile Include="ResponseModels\Core\GetAgentCNameRp.cs" />
@@ -1742,6 +1743,7 @@
     <Compile Include="ResponseModels\SMS\GetListStringRp.cs" />
     <Compile Include="ResponseModels\SMS\SendBaseSunERPSMSResultRp.cs" />
     <Compile Include="ResponseModels\SMS\SetTransferSMSRp.cs" />
+    <Compile Include="ResponseModels\Store\GetRollingApplication_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentIsCreateQualifiedRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentOverdueMarkerSummaryByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentProfileHoldChipTranListRp.cs" />

@@ -1489,6 +1489,20 @@ namespace RollsMary.Data.Infos.Store {
             }
         }
 
+        public List<DataContext.SUNERP.StoreContext.GetRollingApplication_ByAgentCodeInResult> GetRollingApplication_ByAgentCodeIn(GetRollingApplication_ByAgentCodeInRt pRt, out string pMsg) {
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    pMsg = "OK";
+                    return _dc.GetRollingApplication_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pCurrCode).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingApplication_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #endregion  "SUNERP db"
 
     }

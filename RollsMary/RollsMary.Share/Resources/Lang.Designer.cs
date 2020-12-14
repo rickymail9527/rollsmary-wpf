@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -8841,6 +8841,15 @@ namespace RollsMary.Share.Resources {
         public static string global_txtCF_NON_STANDARD {
             get {
                 return ResourceManager.GetString("global_txtCF_NON_STANDARD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 合資.
+        /// </summary>
+        public static string global_txtCFAPP {
+            get {
+                return ResourceManager.GetString("global_txtCFAPP", resourceCulture);
             }
         }
         
@@ -18511,6 +18520,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 核准金額.
+        /// </summary>
+        public static string txRollingApplicationAmt {
+            get {
+                return ResourceManager.GetString("txRollingApplicationAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 交換通訊(可多選).
         /// </summary>
         public static string txSwapContactMethod {
@@ -22449,6 +22467,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAppointmentValidRatio_Percent {
             get {
                 return ResourceManager.GetString("txtAppointmentValidRatio_Percent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 核准單號.
+        /// </summary>
+        public static string txtAPPRefNo {
+            get {
+                return ResourceManager.GetString("txtAPPRefNo", resourceCulture);
             }
         }
         
@@ -84559,6 +84586,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUGTRANSTATRPT_ReportGrp {
             get {
                 return ResourceManager.GetString("typeSUGTRANSTATRPT_ReportGrp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼本金提卡申請.
+        /// </summary>
+        public static string typeSUNERP_AGENTAPPLICATIONTOKEN_CORE {
+            get {
+                return ResourceManager.GetString("typeSUNERP_AGENTAPPLICATIONTOKEN_CORE", resourceCulture);
             }
         }
         

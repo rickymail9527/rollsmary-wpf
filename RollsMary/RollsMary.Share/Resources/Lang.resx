@@ -33647,6 +33647,9 @@
   <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
+  <data name="typeSUNERP_AGENTAPPLICATIONTOKEN_CORE" xml:space="preserve">
+    <value>轉碼本金提卡申請</value>
+  </data>
   <data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
     <value>相關戶口</value>
   </data>
@@ -34947,5 +34950,14 @@
   </data>
   <data name="global_MsgErrAccountApplicationInProgress" xml:space="preserve">
     <value>該戶口資料正在審批中</value>
+  </data>
+  <data name="txtAPPRefNo" xml:space="preserve">
+    <value>核准單號</value>
+  </data>
+  <data name="txRollingApplicationAmt" xml:space="preserve">
+    <value>核准金額</value>
+  </data>
+  <data name="global_txtCFAPP" xml:space="preserve">
+    <value>合資</value>
   </data>
 </root>
