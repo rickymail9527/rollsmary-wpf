@@ -4758,6 +4758,8 @@ namespace RollsMary.Agent.ViewModel {
                         if (_rtn.msg == "OK") {
                             ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                             Run_CloseCommand(PopupResultType.Success);
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rtn.msg);
                         }
                     } else {
                         var _rtn = await _repository.SetAgent(
