@@ -2218,6 +2218,7 @@
     <Compile Include="RequestModels\SMS\SetOneTimePWRt.cs" />
     <Compile Include="RequestModels\SMS\SetSMSRecoveryRt.cs" />
     <Compile Include="RequestModels\Store\CheckAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Store\GetRollingApplicationAgent_ByAPPRIDRt.cs" />
     <Compile Include="RequestModels\Store\GetRollingApplication_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentOverdueMarkerSummaryByAgentCodeInRt.cs" />

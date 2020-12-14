@@ -1494,11 +1494,25 @@ namespace RollsMary.Data.Infos.Store {
                 using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     pMsg = "OK";
-                    return _dc.GetRollingApplication_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pCurrCode).ToList();
+                    return _dc.GetRollingApplication_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pMainType).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetRollingApplication_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.StoreContext.GetRollingApplicationAgent_ByAPPRIDResult> GetRollingApplicationAgent_ByAPPRID(GetRollingApplicationAgent_ByAPPRIDRt pRt, out string pMsg) {
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    pMsg = "OK";
+                    return _dc.GetRollingApplicationAgent_ByAPPRID(pRt.pAPPRID).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingApplicationAgent_ByAPPRID", _ex);
                 throw new Exception(_ex.Message);
             }
         }

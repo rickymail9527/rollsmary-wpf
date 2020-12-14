@@ -11,5 +11,8 @@ namespace RollsMary.Data.RequestModels.Store {
 
         [DataMember]
         public string pCurrCode { get; set; }
+
+        [DataMember]
+        public string pMainType{ get; set; }
     }
 }
