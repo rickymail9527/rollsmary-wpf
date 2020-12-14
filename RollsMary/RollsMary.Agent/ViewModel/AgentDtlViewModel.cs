@@ -4734,7 +4734,7 @@ namespace RollsMary.Agent.ViewModel {
                     }
 
                     //如果敏感資料有修改, 需要審批
-                    if (__isSensitiveAltered && IsSendSMS) {
+                    if ((__isSensitiveAltered || (AgentDtlResult.wType == "AUTH" && PageActionType == ActionType.INSERT)) && IsSendSMS) {
                         string _allAlteredStr = "";
                         string _allAlteredManageStr = "";
                         string _appliedReason = "";
@@ -5738,6 +5738,9 @@ namespace RollsMary.Agent.ViewModel {
             // AllAlteredStr + AllAlteredManageStr + SensitiveAlteredStr
             _contentChangeStr += Environment.NewLine;
             _sensitiveContentChangeStr += Environment.NewLine;
+            if(AgentDtlResult.wType == "AUTH" && PageActionType == ActionType.INSERT){
+                _sensitiveContentChangeStr += "新增授權人\r\n";
+            }
 
             if (_oldAgent.wCName != _newAgent.wCName) {
                 _contentChangeStr += "<wtxtAgentCName> \r\n<wtxtFr> " + _oldAgent.wCName + " <wtxtChangeTo> " + _newAgent.wCName + Environment.NewLine;
@@ -6436,8 +6439,11 @@ namespace RollsMary.Agent.ViewModel {
                     });
                 }
 
-                List<long?> _SensitiveDataTypeList = new List<long?>() { 4, 5, 9, 24, 25, 40, 41, 42, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 133 };
-                if (_agentChangedField.Any(item => _SensitiveDataTypeList.Contains(item.OrderNum))) {
+                List<long?> _SensitiveDataTypeList = new List<long?>() { 4, 5, 9, 24, 25, 40, 41, 42, 73, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 133 };
+
+                List<long?> _AuthSensitiveDataTypeList = new List<long?>() {20, 73 };
+                if (_agentChangedField.Any(item => _SensitiveDataTypeList.Contains(item.OrderNum))
+                     ||( _agentChangedField.Any(item => _SensitiveDataTypeList.Contains(item.OrderNum)) && AgentDtlResult.wType == "AUTH")) {
                     __isSensitiveAltered = true;
                 } else {
                     __isSensitiveAltered = false;
