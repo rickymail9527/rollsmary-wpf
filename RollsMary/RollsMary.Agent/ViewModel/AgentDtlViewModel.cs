@@ -4734,7 +4734,7 @@ namespace RollsMary.Agent.ViewModel {
                     }
 
                     //如果敏感資料有修改, 需要審批
-                    if (__isSensitiveAltered) {
+                    if (__isSensitiveAltered && IsSendSMS) {
                         string _allAlteredStr = "";
                         string _allAlteredManageStr = "";
                         string _appliedReason = "";
