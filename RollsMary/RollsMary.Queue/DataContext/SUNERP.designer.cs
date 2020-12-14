@@ -1456,13 +1456,19 @@ namespace RollsMary.Queue.DataContext
 		
 		private long _RowID;
 		
+		private int _CompNo;
+		
+		private string _CageCodeIn;
+		
 		private string _AgentUpdateJson;
+		
+		private string _AgentExtUpdateJson;
+		
+		private string _SensitiveAlteredStr;
 		
 		private string _AllAlteredStr;
 		
 		private string _AllAlteredManageStr;
-		
-		private string _SensitiveAlteredStr;
 		
 		private string _NegativeSMSJson;
 		
@@ -1488,6 +1494,38 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int NOT NULL")]
+		public int CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string CageCodeIn
+		{
+			get
+			{
+				return this._CageCodeIn;
+			}
+			set
+			{
+				if ((this._CageCodeIn != value))
+				{
+					this._CageCodeIn = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentUpdateJson", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
 		public string AgentUpdateJson
 		{
@@ -1500,6 +1538,38 @@ namespace RollsMary.Queue.DataContext
 				if ((this._AgentUpdateJson != value))
 				{
 					this._AgentUpdateJson = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentExtUpdateJson", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string AgentExtUpdateJson
+		{
+			get
+			{
+				return this._AgentExtUpdateJson;
+			}
+			set
+			{
+				if ((this._AgentExtUpdateJson != value))
+				{
+					this._AgentExtUpdateJson = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SensitiveAlteredStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string SensitiveAlteredStr
+		{
+			get
+			{
+				return this._SensitiveAlteredStr;
+			}
+			set
+			{
+				if ((this._SensitiveAlteredStr != value))
+				{
+					this._SensitiveAlteredStr = value;
 				}
 			}
 		}
@@ -1532,22 +1602,6 @@ namespace RollsMary.Queue.DataContext
 				if ((this._AllAlteredManageStr != value))
 				{
 					this._AllAlteredManageStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SensitiveAlteredStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
-		public string SensitiveAlteredStr
-		{
-			get
-			{
-				return this._SensitiveAlteredStr;
-			}
-			set
-			{
-				if ((this._SensitiveAlteredStr != value))
-				{
-					this._SensitiveAlteredStr = value;
 				}
 			}
 		}

@@ -485,6 +485,7 @@
     <Parameter Name="pMainCageCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentDataJson" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pAgentExtDataJson" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pAllAlteredStr" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pAllAlteredManageStr" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pAppliedReason" Type="System.String" DbType="NVarChar(MAX)" />

@@ -9,6 +9,8 @@ namespace RollsMary.Data.RequestModels.Agent {
         [DataMember]
         public string pAgentDataJson { get; set; }
         [DataMember]
+        public string pAgentExtDataJson { get; set; }
+        [DataMember]
         public string pAllAlteredStr { get; set; }
         [DataMember]
         public string pAllAlteredManageStr { get; set; }

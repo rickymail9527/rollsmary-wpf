@@ -1026,19 +1026,26 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public async Task<SetAgentRp> SetAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType) {
-            SetAgentRp _rtn = new SetAgentRp();
+        public async Task<SetBaseRp> SetProcessAccountInfoApplication_AgentExt(SetAgentExtRt pRt, string pAgentCodeIn, string pAppliedReason, long? pUpdBy, long? pAuthBy) {
+            SetBaseRp _rtn = new SetBaseRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.SetAgentAsync(new SetAgentRt() {
-                        bIsOperateNewDbFlow = LoginInfo.wIsOperateNewDbFlow,
-                        pAgentLstData = pCustomerData.ToArray(),
-                        pUsrSMSTelData = pUsrSMSTelData.ToArray(),
-                        pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
-                        pAgentAccountTypeLogData = pAgentAccountTypeLogData.ToArray(),
-                        bActionType = pActionType,
-                        bMainCompNo = LoginInfo.wCompMainNo
-                    });
+                    string _agentExtDataJson = "";
+                    _agentExtDataJson = JsonConvert.SerializeObject(pRt);
+
+                    SetProcessAccountInfoApplicationRt _rt = new SetProcessAccountInfoApplicationRt();
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    _rt.pAgentDataJson = "";
+                    _rt.pAgentExtDataJson = _agentExtDataJson;
+                    _rt.pAgentCodeIn = pAgentCodeIn;
+                    _rt.pAllAlteredStr = "";
+                    _rt.pAllAlteredManageStr = "";
+                    _rt.pAppliedReason = pAppliedReason;
+                    _rt.pUpdBy = pUpdBy ?? 0;
+                    _rt.pAuthBy = pAuthBy ?? 0;
+
+                    _rtn = await _client.SetProcessAccountInfoApplicationAsync(_rt);
                 } catch (Exception ex) {
                     throw ex;
                 }
