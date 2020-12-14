@@ -5552,9 +5552,9 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void Check_Detail(string DetailTitle) {
-            AuthorizedModel _Authorized = __Authorized;
+            // AuthorizedModel _Authorized = __Authorized;
             __Authorized = null;
-            Check_ActionCodeProcess("VIEW", null, DetailTitle, _Authorized);
+            Check_ActionCodeProcess("VIEW", null, DetailTitle, __Authorized);
         }
 
         private void Show_Detail(string DetailTitle) {
