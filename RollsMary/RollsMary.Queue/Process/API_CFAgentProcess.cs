@@ -35,7 +35,7 @@ namespace RollsMary.Queue {
                     _agentInfo.SetAgent(_setAgentRt, ref _errCode, ref _errMsg);
 
                     if (_errMsg == "OK") {
-                    __info.SUN_SetAgentApplication(pAccountInfoApplicationRid, "ACCTINFO_APP", "ACCTINFO_APP",_data.ExaminedBy, _data.AgentCodeIn,'M', "", "", "", 'U', true, 95, null, null, false, 0);
+                        __info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref _errCode, ref _errMsg);
                         //可負數卡Send Email
                         if (_agentOld.wStoreNegativeAmt != _agent.wStoreNegativeAmt) {
                             //可負數卡Send Email
@@ -53,8 +53,8 @@ namespace RollsMary.Queue {
 
                         //SMS - SMS_AGENTUPD
                         SMSInfo _smsInfo = new SMSInfo();
-                    RollsMary.Data.DataContext.SMSContext.GetSMSCompanyLineGrpResult smsCompanyLineGrp = new RollsMary.Data.DataContext.SMSContext.GetSMSCompanyLineGrpResult();
-                    smsCompanyLineGrp = _smsInfo.GetSMSCompanyLineGrp(_data.CompNo, _data.CageCodeIn, "");
+                        RollsMary.Data.DataContext.SMSContext.GetSMSCompanyLineGrpResult smsCompanyLineGrp = new RollsMary.Data.DataContext.SMSContext.GetSMSCompanyLineGrpResult();
+                        smsCompanyLineGrp = _smsInfo.GetSMSCompanyLineGrp(_data.CompNo, _data.CageCodeIn, "");
 
                         SetTransferSMSRt pRt = new SetTransferSMSRt();
 
@@ -72,8 +72,8 @@ namespace RollsMary.Queue {
                             _smsTmp.wAgentEName = _agent.wEName;
                             _smsTmp.wType = _agent.wType;
                             _smsTmp.wChangedContent = _data.AllAlteredStr;
-                        _smsTmp.wCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
-                        _smsTmp.wCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
+                            _smsTmp.wCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+                            _smsTmp.wCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
                             _smsTmp.wCurDateTime = _agent.wUpdDt ?? DateTime.UtcNow.AddHours(8);
                             pRt.pAgentUpdateModel = _smsTmp;
                             pRt.pUpdBy = _agent.wUpdBy;
@@ -81,7 +81,7 @@ namespace RollsMary.Queue {
                             _smsInfo.SetTransferSMS(pRt, ref _errMsg);
                         }
 
-                    //SMS - SMS_AGENTUPD_MANAGE
+                        //SMS - SMS_AGENTUPD_MANAGE
                         if (!string.IsNullOrEmpty(_data.AllAlteredManageStr)) {
                             pRt = new SetTransferSMSRt();
                             pRt.pAgentCodeIn = _agent.wAgentCodeIn;
@@ -96,8 +96,8 @@ namespace RollsMary.Queue {
                             _smsTmp.wAgentEName = _agent.wEName;
                             _smsTmp.wType = _agent.wType;
                             _smsTmp.wChangedContent = _data.AllAlteredManageStr;
-                        _smsTmp.wCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
-                        _smsTmp.wCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
+                            _smsTmp.wCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+                            _smsTmp.wCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
                             _smsTmp.wCurDateTime = _agent.wUpdDt ?? DateTime.UtcNow.AddHours(8);
                             pRt.pAgentUpdateModel = _smsTmp;
                             pRt.pUpdBy = _agent.wUpdBy;
@@ -105,7 +105,7 @@ namespace RollsMary.Queue {
                             _smsInfo.SetTransferSMS(pRt, ref _errMsg);
                         }
 
-                    //SMS - 可負數帳戶監控 SMS
+                        //SMS - 可負數帳戶監控 SMS
                         if ((_agentOld.wStoreNegative != _agent.wStoreNegative || (_agent.wStoreNegative == 'Y' && _agentOld.wStoreNegativeAmt != _agent.wStoreNegativeAmt))) {
                             pRt = new SetTransferSMSRt();
                             pRt.pAgentCodeIn = _agent.wAgentCodeIn;
@@ -120,8 +120,8 @@ namespace RollsMary.Queue {
                             _smsTmp.wType = _agent.wType;
                             _smsTmp.wPrevStoreNegativeAmt = _agentOld.wStoreNegative == 'N' ? 0 : _agentOld.wStoreNegativeAmt ?? 0;
                             _smsTmp.wNewStoreNegativeAmt = _agent.wStoreNegative == 'N' ? 0 : _agent.wStoreNegativeAmt ?? 0;
-                        _smsTmp.wCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
-                        _smsTmp.wCageEName = smsCompanyLineGrp.wLineGrpCompEName; //"Suncity Macau Centre";
+                            _smsTmp.wCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+                            _smsTmp.wCageEName = smsCompanyLineGrp.wLineGrpCompEName; //"Suncity Macau Centre";
                             _smsTmp.wCurDateTime = _agent.wUpdDt ?? DateTime.UtcNow.AddHours(8);
                             pRt.pAgentUpdateModel = _smsTmp;
                             pRt.pUpdBy = _agent.wUpdBy;

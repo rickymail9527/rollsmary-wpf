@@ -176,6 +176,7 @@
       <Column Name="AgentTypeSMSStr" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
       <Column Name="ExaminedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentAppRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

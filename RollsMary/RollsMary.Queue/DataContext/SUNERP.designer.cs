@@ -1531,6 +1531,8 @@ namespace RollsMary.Queue.DataContext
 		
 		private string _AgentCodeIn;
 		
+		private long _AgentAppRowID;
+		
 		public GetAccountInfoApplicationByRowIDResult()
 		{
 		}
@@ -1723,6 +1725,22 @@ namespace RollsMary.Queue.DataContext
 				if ((this._AgentCodeIn != value))
 				{
 					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentAppRowID", DbType="BigInt NOT NULL")]
+		public long AgentAppRowID
+		{
+			get
+			{
+				return this._AgentAppRowID;
+			}
+			set
+			{
+				if ((this._AgentAppRowID != value))
+				{
+					this._AgentAppRowID = value;
 				}
 			}
 		}

@@ -6787,15 +6787,16 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
-        public void SUN_SetAgentApplication(long? pAgARowID, string pAgARecType, string pAgASubRecType, long? pAgAExecutedBy, string pAgAAgentCodeIn, Char pAgARecStatus, string pAgAAppliedReason, string pAgAExaminedReason, string pAgADeptRemark,Char pActionType, bool pIsExamined,int pMainCompNo,string pIndividualJson,string pDtlJson,bool pNeedReturnResult, int pTestMode) {
-            int pErrCode = 0;
-            string ErrMsg = "";
+        public void SUN_SetAgentApplication(long? pAgARowID, string pAgARecType, string pAgASubRecType, long? pAgAExecutedBy, string pAgAAgentCodeIn, Char pAgARecStatus, string pAgAAppliedReason, string pAgAExaminedReason, string pAgADeptRemark, Char pActionType, 
+                    bool pIsExamined, int pMainCompNo, string pIndividualJson, string pDtlJson, bool pNeedReturnResult, int pTestMode, ref int? pErrCode, ref string pErrMsg) {
+            //int? pErrCode;
+            //string ErrMsg = "";
 
-                try {
-                    using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
-                        dc.CommandTimeout = 300;
-                        dc.SUN_SetAgentApplication(pAgARowID, pAgARecType, pAgASubRecType, pAgAExecutedBy, pAgAAgentCodeIn, pAgARecStatus, pAgAAppliedReason, pAgAExaminedReason, pAgADeptRemark, pActionType, pIsExamined, pMainCompNo, pIndividualJson, pDtlJson, pNeedReturnResult, pTestMode, ref pErrCode, ref ErrMsg);
-                    }
+            try {
+                using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    dc.CommandTimeout = 300;
+                    dc.SUN_SetAgentApplication(pAgARowID, pAgARecType, pAgASubRecType, pAgAExecutedBy, pAgAAgentCodeIn, pAgARecStatus, pAgAAppliedReason, pAgAExaminedReason, pAgADeptRemark, pActionType, pIsExamined, pMainCompNo, pIndividualJson, pDtlJson, pNeedReturnResult, pTestMode, ref pErrCode, ref pErrMsg);
+                }
 
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
