@@ -5741,7 +5741,10 @@ namespace RollsMary.Agent.ViewModel {
             if (PageActionType == ActionType.INSERT)
                 _sensitiveContentChangeStr += "新增";
             if (AgentDtlResult.wType == "AUTH") {
-                _sensitiveContentChangeStr += "授權人\r\n";
+                _sensitiveContentChangeStr += "授權人";
+                if (PageActionType == ActionType.INSERT)
+                    _sensitiveContentChangeStr += "(" + _newAgent.wCName + ")";
+                _sensitiveContentChangeStr += "\r\n";
             }
 
             if (_oldAgent.wCName != _newAgent.wCName) {
@@ -6097,12 +6100,12 @@ namespace RollsMary.Agent.ViewModel {
                     _contentChangeStr += _authActionStr;
                     if (_oldAccountAuthAction != _newAccountAuthAction) {
                         _contentChangeStr += "<wtxtCageAuth> <wtxtFr>" + ReplaceLastLetter(_oldAccountAuthAction, "、", "。") + " <wtxtChangeTo> " + ReplaceLastLetter(_newAccountAuthAction, "、", "。");
-                        if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
-                            if (PageActionType == ActionType.INSERT)
-                                _sensitiveContentChangeStr += "帳房授權：" + _newAccountAuthAction_Sensitive + Environment.NewLine;
-                            else
-                                _sensitiveContentChangeStr += "帳房授權 " + Environment.NewLine + "由" + _oldAccountAuthAction_Sensitive + " 改為 " + _newAccountAuthAction_Sensitive + Environment.NewLine;
-                        }
+                        //if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
+                        if (PageActionType == ActionType.INSERT)
+                            _sensitiveContentChangeStr += "帳房授權：" + _newAccountAuthAction_Sensitive + Environment.NewLine;
+                        else
+                            _sensitiveContentChangeStr += "帳房授權 " + Environment.NewLine + "由" + _oldAccountAuthAction_Sensitive + " 改為 " + _newAccountAuthAction_Sensitive + Environment.NewLine;
+                        //}
                     }
                     //if (_oldExpAuthAction != _newExpAuthAction) {
                     //    _contentChangeStr += "<wtxtExpAuth> <wtxtFr>" + ReplaceLastLetter(_oldExpAuthAction, "、", "。") + " <wtxtChangeTo> " + ReplaceLastLetter(_newExpAuthAction, "、", "。");

@@ -36,19 +36,21 @@ namespace RollsMary.Queue {
 
                     if (_errMsg == "OK") {
                         __info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref _errCode, ref _errMsg);
-                        if (_agent.wType == "AGENT") {
-                            //可負數卡Send Email
-                            if (_agentOld.wStoreNegativeAmt != _agent.wStoreNegativeAmt) {
+                        if (_agentOld != null) {
+                            if (_agent.wType == "AGENT") {
                                 //可負數卡Send Email
-                                SetNegativeStoreSendEmailRt _rt = new SetNegativeStoreSendEmailRt {
-                                    wStoreNegativeAmt_Orign = _agentOld.wStoreNegative == 'N' ? 0 : _agentOld.wStoreNegativeAmt ?? 0,
-                                    wStoreNegativeAmt = _agent.wStoreNegative == 'N' ? 0 : _agent.wStoreNegativeAmt ?? 0,
-                                    pAgentCode_Display = _agent.wAgentCode_Display,
-                                    pCName = _agent.wCName,
-                                    pUpdBy = _agent.wUpdBy,
-                                    pAuthoize = _agent.wAuthBy,
-                                };
-                                string msg = _agentInfo.SetNegativeStoreSendEmail(_rt, ref _errMsg);
+                                if (_agentOld.wStoreNegativeAmt != _agent.wStoreNegativeAmt) {
+                                    //可負數卡Send Email
+                                    SetNegativeStoreSendEmailRt _rt = new SetNegativeStoreSendEmailRt {
+                                        wStoreNegativeAmt_Orign = _agentOld.wStoreNegative == 'N' ? 0 : _agentOld.wStoreNegativeAmt ?? 0,
+                                        wStoreNegativeAmt = _agent.wStoreNegative == 'N' ? 0 : _agent.wStoreNegativeAmt ?? 0,
+                                        pAgentCode_Display = _agent.wAgentCode_Display,
+                                        pCName = _agent.wCName,
+                                        pUpdBy = _agent.wUpdBy,
+                                        pAuthoize = _agent.wAuthBy,
+                                    };
+                                    string msg = _agentInfo.SetNegativeStoreSendEmail(_rt, ref _errMsg);
+                                }
                             }
 
 
@@ -107,26 +109,28 @@ namespace RollsMary.Queue {
                             }
 
                             //SMS - 可負數帳戶監控 SMS
-                            if ((_agentOld.wStoreNegative != _agent.wStoreNegative || (_agent.wStoreNegative == 'Y' && _agentOld.wStoreNegativeAmt != _agent.wStoreNegativeAmt))) {
-                                pRt = new SetTransferSMSRt();
-                                pRt.pAgentCodeIn = _agent.wAgentCodeIn;
-                                pRt.pSMSType = SMSTemplateType.SMS_STORE_NEGATIVE;
-                                pRt.bMainCompNo = 95;
-                                pRt.bActionType = 'I';
+                            if (_agent.wType == "AGENT") {
+                                if ((_agentOld.wStoreNegative != _agent.wStoreNegative || (_agent.wStoreNegative == 'Y' && _agentOld.wStoreNegativeAmt != _agent.wStoreNegativeAmt))) {
+                                    pRt = new SetTransferSMSRt();
+                                    pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                                    pRt.pSMSType = SMSTemplateType.SMS_STORE_NEGATIVE;
+                                    pRt.bMainCompNo = 95;
+                                    pRt.bActionType = 'I';
 
-                                Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
-                                _smsTmp.wAgentCode = _agent.wAgentCode;
-                                _smsTmp.wAgentCName = _agent.wCName;
-                                _smsTmp.wAgentEName = _agent.wEName;
-                                _smsTmp.wType = _agent.wType;
-                                _smsTmp.wPrevStoreNegativeAmt = _agentOld.wStoreNegative == 'N' ? 0 : _agentOld.wStoreNegativeAmt ?? 0;
-                                _smsTmp.wNewStoreNegativeAmt = _agent.wStoreNegative == 'N' ? 0 : _agent.wStoreNegativeAmt ?? 0;
-                                _smsTmp.wCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
-                                _smsTmp.wCageEName = smsCompanyLineGrp.wLineGrpCompEName; //"Suncity Macau Centre";
-                                _smsTmp.wCurDateTime = _agent.wUpdDt ?? DateTime.UtcNow.AddHours(8);
-                                pRt.pAgentUpdateModel = _smsTmp;
-                                pRt.pUpdBy = _agent.wUpdBy;
-                                _smsInfo.SetTransferSMS(pRt, ref _errMsg);
+                                    Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
+                                    _smsTmp.wAgentCode = _agent.wAgentCode;
+                                    _smsTmp.wAgentCName = _agent.wCName;
+                                    _smsTmp.wAgentEName = _agent.wEName;
+                                    _smsTmp.wType = _agent.wType;
+                                    _smsTmp.wPrevStoreNegativeAmt = _agentOld.wStoreNegative == 'N' ? 0 : _agentOld.wStoreNegativeAmt ?? 0;
+                                    _smsTmp.wNewStoreNegativeAmt = _agent.wStoreNegative == 'N' ? 0 : _agent.wStoreNegativeAmt ?? 0;
+                                    _smsTmp.wCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+                                    _smsTmp.wCageEName = smsCompanyLineGrp.wLineGrpCompEName; //"Suncity Macau Centre";
+                                    _smsTmp.wCurDateTime = _agent.wUpdDt ?? DateTime.UtcNow.AddHours(8);
+                                    pRt.pAgentUpdateModel = _smsTmp;
+                                    pRt.pUpdBy = _agent.wUpdBy;
+                                    _smsInfo.SetTransferSMS(pRt, ref _errMsg);
+                                }
                             }
                         }
                     }
