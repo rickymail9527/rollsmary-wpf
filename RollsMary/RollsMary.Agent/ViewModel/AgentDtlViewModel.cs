@@ -5775,7 +5775,6 @@ namespace RollsMary.Agent.ViewModel {
                 else
                     _sensitiveContentChangeStr += "出生日期 " + Environment.NewLine + "由" + (_oldAgent.wBirthDate != null ? ((DateTime)_oldAgent.wBirthDate).ToString(ConstantString.STR_DATE) : "") + " 改為 " + (_newAgent.wBirthDate != null ? ((DateTime)_newAgent.wBirthDate).ToString(ConstantString.STR_DATE) : "") + Environment.NewLine;
             }
-
             SMSTelNoModel oldTelNoModel = new SMSTelNoModel();
             SMSTelNoModel newTelNoModel = new SMSTelNoModel();
 
@@ -5946,6 +5945,10 @@ namespace RollsMary.Agent.ViewModel {
                     _sensitiveContentChangeStr += "證件" + Environment.NewLine + "由" + _oldIDType + " " + _oldAgent.wIDNo + " 改為 " + _newIDType + " " + _newAgent.wIDNo + Environment.NewLine;
             }
 
+            if (_oldAgent.wPassptExpiry != _newAgent.wPassptExpiry) {
+                _sensitiveContentChangeStr += Lang.txtIDExpireDate + " " + Environment.NewLine + "由" + (_oldAgent.wPassptExpiry != null ? ((DateTime)_oldAgent.wPassptExpiry).ToString(ConstantString.STR_DATE) : "") + " 改為 " + (_newAgent.wPassptExpiry != null ? ((DateTime)_newAgent.wPassptExpiry).ToString(ConstantString.STR_DATE) : "") + Environment.NewLine;
+            }
+
             if (_oldAgent.wNationality != _newAgent.wNationality) {
                 _fromValue = _countryList.Where(q => q.wCountryCode == _oldAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _oldAgent.wNationality).FirstOrDefault().wCName : "";
                 _toValue = _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).FirstOrDefault().wCName : "";
@@ -6097,12 +6100,13 @@ namespace RollsMary.Agent.ViewModel {
                     _contentChangeStr += _authActionStr;
                     if (_oldAccountAuthAction != _newAccountAuthAction) {
                         _contentChangeStr += "<wtxtCageAuth> <wtxtFr>" + ReplaceLastLetter(_oldAccountAuthAction, "、", "。") + " <wtxtChangeTo> " + ReplaceLastLetter(_newAccountAuthAction, "、", "。");
-                        if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
-                            if (PageActionType == ActionType.INSERT)
-                                _sensitiveContentChangeStr += "帳房授權：" + _newAccountAuthAction_Sensitive + Environment.NewLine;
-                            else
-                                _sensitiveContentChangeStr += "帳房授權 " + Environment.NewLine + "由" + _oldAccountAuthAction_Sensitive + " 改為 " + _newAccountAuthAction_Sensitive + Environment.NewLine;
+                        //if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
+                        if (PageActionType == ActionType.INSERT) {
+                            _sensitiveContentChangeStr += "帳房授權：" + _newAccountAuthAction_Sensitive + Environment.NewLine;
+                        } else {
+                            _sensitiveContentChangeStr += "帳房授權 " + Environment.NewLine + "由" + _oldAccountAuthAction_Sensitive + " 改為 " + _newAccountAuthAction_Sensitive + Environment.NewLine;
                         }
+                        //}
                     }
                     //if (_oldExpAuthAction != _newExpAuthAction) {
                     //    _contentChangeStr += "<wtxtExpAuth> <wtxtFr>" + ReplaceLastLetter(_oldExpAuthAction, "、", "。") + " <wtxtChangeTo> " + ReplaceLastLetter(_newExpAuthAction, "、", "。");
