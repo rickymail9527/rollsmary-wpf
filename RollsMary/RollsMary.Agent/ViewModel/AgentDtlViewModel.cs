@@ -5970,7 +5970,10 @@ namespace RollsMary.Agent.ViewModel {
             if (PageActionType == ActionType.INSERT)
                 _sensitiveContentChangeStr += "新增";
             if (AgentDtlResult.wType == "AUTH") {
-                _sensitiveContentChangeStr += "授權人\r\n";
+                _sensitiveContentChangeStr += "授權人";
+                if (PageActionType == ActionType.INSERT)
+                    _sensitiveContentChangeStr += "(" + _newAgent.wCName + ")";
+                _sensitiveContentChangeStr += "\r\n";
             }
 
             if (_oldAgent.wCName != _newAgent.wCName) {
