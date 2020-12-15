@@ -484,6 +484,14 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            //如果有等待審批中的數據直接返回ERROR
+            CheckAccountInfoApplicationByAgentCodeInRp _rp = new CheckAccountInfoApplicationByAgentCodeInRp();
+            _rp = __repository.CheckAccountInfoApplicationByAgentCodeIn(new CheckAccountInfoApplicationByAgentCodeInRt() { pAgentCodeIn = AgentSummaryData.wAgentCodeIn, pAlteredAgentCodeIn = AgentSummaryData.wAgentCodeIn });
+            if (_rp.wLst.Any()) {
+                ShowMessage(DialogType.Error, Lang.global_MsgErrAccountApplicationInProgress);
+                return false;
+            }
+
             if (!Check_AgentNickname(AgentSummaryData.wNickName)) {
                 ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
                 return false;
@@ -527,14 +535,6 @@ namespace RollsMary.Agent.ViewModel {
 
             if (UcMDBossNationVM.EnteredCountry.wCountryCode == "CHN" && !string.IsNullOrEmpty(prevMDBossProvinceCode) && string.IsNullOrEmpty(UcMDBossNationVM.EnteredProvince.wCountryCode)) {
                 ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
-                return false;
-            }
-
-            //如果有等待審批中的數據直接返回ERROR
-            CheckAccountInfoApplicationByAgentCodeInRp _rp = new CheckAccountInfoApplicationByAgentCodeInRp();
-            _rp = __repository.CheckAccountInfoApplicationByAgentCodeIn(new CheckAccountInfoApplicationByAgentCodeInRt() { pAgentCodeIn = AgentSummaryData.wAgentCodeIn });
-            if (_rp.wLst.Any()) {
-                ShowMessage(DialogType.Error, Lang.global_MsgErrAccountApplicationInProgress);
                 return false;
             }
 

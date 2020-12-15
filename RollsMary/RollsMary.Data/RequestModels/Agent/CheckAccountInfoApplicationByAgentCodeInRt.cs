@@ -7,5 +7,7 @@ namespace RollsMary.Data.RequestModels.Agent {
     public class CheckAccountInfoApplicationByAgentCodeInRt : BaseRt {
         [DataMember]
         public string pAgentCodeIn { get; set; }
+        [DataMember]
+        public string pAlteredAgentCodeIn { get; set; }
     }
 }

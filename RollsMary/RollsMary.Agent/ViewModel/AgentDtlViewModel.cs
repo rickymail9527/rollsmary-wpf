@@ -223,7 +223,7 @@ namespace RollsMary.Agent.ViewModel {
         public override bool Before_SaveCommand() {
             //如果有等待審批中的數據直接返回ERROR
             CheckAccountInfoApplicationByAgentCodeInRp _rp = new CheckAccountInfoApplicationByAgentCodeInRp();
-            _rp = _repository.CheckAccountInfoApplicationByAgentCodeIn(new CheckAccountInfoApplicationByAgentCodeInRt() { pAgentCodeIn = AgentDtlResult.wAgentCodeIn });
+            _rp = _repository.CheckAccountInfoApplicationByAgentCodeIn(new CheckAccountInfoApplicationByAgentCodeInRt() { pAgentCodeIn = (AgentDtlResult.wType == "AUTH") ? AgentDtlResult.wUpLvlAgentCodeIn : AgentDtlResult.wAgentCodeIn, pAlteredAgentCodeIn = AgentDtlResult.wAgentCodeIn ?? "" });
             if (_rp.wLst.Any()) {
                 ShowMessage(DialogType.Error, Lang.global_MsgErrAccountApplicationInProgress);
                 return false;
@@ -4742,8 +4742,7 @@ namespace RollsMary.Agent.ViewModel {
                         GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
 
                         //Province, City, County Update Later
-                        GenAccountInfoAllAlteredStr(_newAgent, _oldAgent, "", "", ""
-                         , out _allAlteredStr, out _allAlteredManageStr, out _appliedReason);
+                        GenAccountInfoAllAlteredStr(_newAgent, _oldAgent, "", "", "", out _allAlteredStr, out _allAlteredManageStr, out _appliedReason);
 
                         var _rtn = await _repository.SetProcessAccountInfoApplication(new List<GetAgent_ByKeyResult>() { AgentDtlResult },
                              //new List<GetUsrSMSTel_ByUserResult>(UsrSMSTel_ByUser.GetChange()),
@@ -4751,7 +4750,8 @@ namespace RollsMary.Agent.ViewModel {
                              new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
                              new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
                              ((EditAgentMessage)ParamIn).pActionType,
-                             (AgentDtlResult.wType == "AUTH" && PageActionType == ActionType.INSERT) ? AgentDtlResult.wUpLvlAgentCodeIn : AgentDtlResult.wAgentCodeIn,
+                             (AgentDtlResult.wType == "AUTH") ? AgentDtlResult.wUpLvlAgentCodeIn : AgentDtlResult.wAgentCodeIn,
+                             AgentDtlResult.wAgentCodeIn ?? "",
                              _allAlteredStr, _allAlteredManageStr, _appliedReason, (__isNew == false ? (AgentDtlLogModel.pUpdBy ?? 0) : (base.UpdateUserRid ?? 0)),
                              (__isNew == false ? (AgentDtlLogModel.pAuthBy ?? 0) : (base.UpdateAuthRid ?? 0))
                              );
@@ -5738,7 +5738,7 @@ namespace RollsMary.Agent.ViewModel {
             // AllAlteredStr + AllAlteredManageStr + SensitiveAlteredStr
             _contentChangeStr += Environment.NewLine;
             _sensitiveContentChangeStr += Environment.NewLine;
-            if(PageActionType == ActionType.INSERT)
+            if (PageActionType == ActionType.INSERT)
                 _sensitiveContentChangeStr += "新增";
             if (AgentDtlResult.wType == "AUTH") {
                 _sensitiveContentChangeStr += "授權人\r\n";
@@ -5748,7 +5748,7 @@ namespace RollsMary.Agent.ViewModel {
                 _contentChangeStr += "<wtxtAgentCName> \r\n<wtxtFr> " + _oldAgent.wCName + " <wtxtChangeTo> " + _newAgent.wCName + Environment.NewLine;
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "中文名稱：" + _newAgent.wCName + Environment.NewLine;
-                    else
+                else
                     _sensitiveContentChangeStr += "戶主 " + Environment.NewLine + "由" + _oldAgent.wCName + " 改為 " + _newAgent.wCName + Environment.NewLine;
             }
             if (_oldAgent.wEName != _newAgent.wEName) {
@@ -5756,7 +5756,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "英文名稱：" + _newAgent.wEName + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "英文名稱 " + Environment.NewLine + "由" + _oldAgent.wEName + " 改為 " + _newAgent.wEName + Environment.NewLine;
+                    _sensitiveContentChangeStr += "英文名稱 " + Environment.NewLine + "由" + _oldAgent.wEName + " 改為 " + _newAgent.wEName + Environment.NewLine;
             }
             if (_oldAgent.wNickName != _newAgent.wNickName) {
                 _contentChangeStr += "<wtxtAgentNickName> \r\n<wtxtFr> " + _oldAgent.wNickName + " <wtxtChangeTo> " + _newAgent.wNickName + Environment.NewLine;
@@ -5773,7 +5773,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "出生日期：" + (_newAgent.wBirthDate != null ? ((DateTime)_newAgent.wBirthDate).ToString(ConstantString.STR_DATE) : "") + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "出生日期 " + Environment.NewLine + "由" + (_oldAgent.wBirthDate != null ? ((DateTime)_oldAgent.wBirthDate).ToString(ConstantString.STR_DATE) : "") + " 改為 " + (_newAgent.wBirthDate != null ? ((DateTime)_newAgent.wBirthDate).ToString(ConstantString.STR_DATE) : "") + Environment.NewLine;
+                    _sensitiveContentChangeStr += "出生日期 " + Environment.NewLine + "由" + (_oldAgent.wBirthDate != null ? ((DateTime)_oldAgent.wBirthDate).ToString(ConstantString.STR_DATE) : "") + " 改為 " + (_newAgent.wBirthDate != null ? ((DateTime)_newAgent.wBirthDate).ToString(ConstantString.STR_DATE) : "") + Environment.NewLine;
             }
 
             SMSTelNoModel oldTelNoModel = new SMSTelNoModel();
@@ -5859,7 +5859,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "電話號碼：" + _newAgent.wTel + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "電話號碼 " + Environment.NewLine + "由" + _oldAgent.wTel + " 改為 " + _newAgent.wTel + Environment.NewLine;
+                    _sensitiveContentChangeStr += "電話號碼 " + Environment.NewLine + "由" + _oldAgent.wTel + " 改為 " + _newAgent.wTel + Environment.NewLine;
             }
 
             if (CompareIsTelChange(oldTelNoModel.wTelSMS_Account, newTelNoModel.wTelSMS_Account)) {
@@ -5867,7 +5867,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "戶口號碼：" + newTelNoModel.wTelSMS_Account + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "戶口號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_Account + " 改為 " + newTelNoModel.wTelSMS_Account + Environment.NewLine;
+                    _sensitiveContentChangeStr += "戶口號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_Account + " 改為 " + newTelNoModel.wTelSMS_Account + Environment.NewLine;
             }
 
             if (CompareIsTelChange(oldTelNoModel.wTelSMS_AGENTUPD, newTelNoModel.wTelSMS_AGENTUPD)) {
@@ -5875,7 +5875,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "戶口修改號碼：" + newTelNoModel.wTelSMS_AGENTUPD + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "戶口修改號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_AGENTUPD + " 改為 " + newTelNoModel.wTelSMS_AGENTUPD + Environment.NewLine;
+                    _sensitiveContentChangeStr += "戶口修改號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_AGENTUPD + " 改為 " + newTelNoModel.wTelSMS_AGENTUPD + Environment.NewLine;
             }
 
             if (CompareIsTelChange(oldTelNoModel.wTelSMS_IOU, newTelNoModel.wTelSMS_IOU)) {
@@ -5883,14 +5883,14 @@ namespace RollsMary.Agent.ViewModel {
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "貸款號碼：" + newTelNoModel.wTelSMS_IOU + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "貸款號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_IOU + " 改為 " + newTelNoModel.wTelSMS_IOU + Environment.NewLine;
+                    _sensitiveContentChangeStr += "貸款號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_IOU + " 改為 " + newTelNoModel.wTelSMS_IOU + Environment.NewLine;
             }
             if (CompareIsTelChange(oldTelNoModel.wTelSMS_ROLLING, newTelNoModel.wTelSMS_ROLLING)) {
                 _contentChangeStr += "<wtxtAgentTelSMS_Roll> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_ROLLING + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_ROLLING + Environment.NewLine;
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "轉碼SMS號碼：" + newTelNoModel.wTelSMS_ROLLING + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "轉碼SMS號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_ROLLING + " 改為 " + newTelNoModel.wTelSMS_ROLLING + Environment.NewLine;
+                    _sensitiveContentChangeStr += "轉碼SMS號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_ROLLING + " 改為 " + newTelNoModel.wTelSMS_ROLLING + Environment.NewLine;
             }
 
             if (CompareIsTelChange(oldTelNoModel.wTelSMS_COMMISSION, newTelNoModel.wTelSMS_COMMISSION)) {
@@ -5898,14 +5898,14 @@ namespace RollsMary.Agent.ViewModel {
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "佣金號碼：" + newTelNoModel.wTelSMS_COMMISSION + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "佣金號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_COMMISSION + " 改為 " + newTelNoModel.wTelSMS_COMMISSION + Environment.NewLine;
+                    _sensitiveContentChangeStr += "佣金號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_COMMISSION + " 改為 " + newTelNoModel.wTelSMS_COMMISSION + Environment.NewLine;
             }
             if (CompareIsTelChange(oldTelNoModel.wTelSMS_STORE, newTelNoModel.wTelSMS_STORE)) {
                 _contentChangeStr += "<wtxtAgentTelSMS_Store> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_STORE + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_STORE + Environment.NewLine;
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "存取號碼：" + newTelNoModel.wTelSMS_STORE + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "存取號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_STORE + " 改為 " + newTelNoModel.wTelSMS_STORE + Environment.NewLine;
+                    _sensitiveContentChangeStr += "存取號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_STORE + " 改為 " + newTelNoModel.wTelSMS_STORE + Environment.NewLine;
             }
 
             if (CompareIsTelChange(oldTelNoModel.wTelSMS_EXPENSE, newTelNoModel.wTelSMS_EXPENSE)) {
@@ -5913,21 +5913,21 @@ namespace RollsMary.Agent.ViewModel {
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "消費號碼：" + newTelNoModel.wTelSMS_EXPENSE + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "消費號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_EXPENSE + " 改為 " + newTelNoModel.wTelSMS_EXPENSE + Environment.NewLine;
+                    _sensitiveContentChangeStr += "消費號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_EXPENSE + " 改為 " + newTelNoModel.wTelSMS_EXPENSE + Environment.NewLine;
             }
             if (CompareIsTelChange(oldTelNoModel.wTelSMS_PROMO, newTelNoModel.wTelSMS_PROMO)) {
                 _contentChangeStr += "<wtxtAgentTelSMS_Promo> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_PROMO + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_PROMO + Environment.NewLine;
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "推廣號碼：" + newTelNoModel.wTelSMS_PROMO + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "推廣號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_PROMO + " 改為 " + newTelNoModel.wTelSMS_PROMO + Environment.NewLine;
+                    _sensitiveContentChangeStr += "推廣號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_PROMO + " 改為 " + newTelNoModel.wTelSMS_PROMO + Environment.NewLine;
             }
             if (CompareIsTelChange(oldTelNoModel.wTelSMS_OTHER, newTelNoModel.wTelSMS_OTHER)) {
                 _contentChangeStr += "<wtxtAgentTelSMS_Other> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_OTHER + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_OTHER + Environment.NewLine;
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "其他號碼：" + newTelNoModel.wTelSMS_OTHER + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "其他號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_OTHER + " 改為 " + newTelNoModel.wTelSMS_OTHER + Environment.NewLine;
+                    _sensitiveContentChangeStr += "其他號碼 " + Environment.NewLine + "由" + oldTelNoModel.wTelSMS_OTHER + " 改為 " + newTelNoModel.wTelSMS_OTHER + Environment.NewLine;
             }
 
             if (_oldAgent.wIntroducerStaff != _newAgent.wIntroducerStaff) {
@@ -5943,7 +5943,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
                     _sensitiveContentChangeStr += "證件：" + _newIDType + " " + _newAgent.wIDNo + Environment.NewLine;
                 else
-                            _sensitiveContentChangeStr += "證件" + Environment.NewLine + "由" + _oldIDType + " " + _oldAgent.wIDNo + " 改為 " + _newIDType + " " + _newAgent.wIDNo + Environment.NewLine;
+                    _sensitiveContentChangeStr += "證件" + Environment.NewLine + "由" + _oldIDType + " " + _oldAgent.wIDNo + " 改為 " + _newIDType + " " + _newAgent.wIDNo + Environment.NewLine;
             }
 
             if (_oldAgent.wNationality != _newAgent.wNationality) {

@@ -454,36 +454,11 @@
       <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.CheckAccountInfoApplicationByAgentCodeIn" Method="CheckAccountInfoApplicationByAgentCodeIn">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="CheckAccountInfoApplicationByAgentCodeInResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="AppRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="RefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="RecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="SubRecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="CrtTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="RecStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="ExaminedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="ExaminedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="ExaminedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="UpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="UpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="AppliedDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="AppliedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="DeptRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="DeptBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="DeptDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="NoticeGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetProcessAccountInfoApplication" Method="SetProcessAccountInfoApplication">
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pMainCageCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAlteredAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentDataJson" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pAgentExtDataJson" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pAllAlteredStr" Type="System.String" DbType="NVarChar(MAX)" />
@@ -494,5 +469,12 @@
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.CheckAccountInfoApplicationByAgentCodeIn" Method="CheckAccountInfoApplicationByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAlteredAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="CheckAccountInfoApplicationByAgentCodeInResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
   </Function>
 </Database>
