@@ -5993,8 +5993,8 @@ namespace RollsMary.Agent.ViewModel {
             if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
                 _contentChangeStr += "<wtxtAuthIdentity> \r\n<wtxtFr> " + "<wtxtAuthIdentity_" + _oldAgent.wAuthIdentity + ">" + " <wtxtChangeTo> " + "<wtxtAuthIdentity_" + _newAgent.wAuthIdentity + ">" + Environment.NewLine;
                 if (AgentDtlResult.wType == "AUTH") {
-                    _fromValue = Share.Global.OptionLst.AuthIdentityLst.Options.Where(q => q.Key == (_oldAgent.wAuthIdentity)).FirstOrDefault().Title;
-                    _toValue = Share.Global.OptionLst.AuthIdentityLst.Options.Where(q => q.Key == (_newAgent.wAuthIdentity)).FirstOrDefault().Title;
+                    _fromValue = _oldAgent.wAuthIdentity != null ? Share.Global.OptionLst.AuthIdentityLst.Options.Where(q => q.Key == (_oldAgent.wAuthIdentity)).FirstOrDefault().Title : "";
+                    _toValue = _newAgent.wAuthIdentity != null ? Share.Global.OptionLst.AuthIdentityLst.Options.Where(q => q.Key == (_newAgent.wAuthIdentity)).FirstOrDefault().Title : "";
 
                     if (PageActionType == ActionType.INSERT)
                         _sensitiveContentChangeStr += "授權身份：" + _newAgent.wAuthIdentity + Environment.NewLine;
@@ -6099,7 +6099,7 @@ namespace RollsMary.Agent.ViewModel {
                         _contentChangeStr += "<wtxtCageAuth> <wtxtFr>" + ReplaceLastLetter(_oldAccountAuthAction, "、", "。") + " <wtxtChangeTo> " + ReplaceLastLetter(_newAccountAuthAction, "、", "。");
                         if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
                             if (PageActionType == ActionType.INSERT)
-                                _sensitiveContentChangeStr += "帳房授權：" + _newAgent.wAuthIdentity + Environment.NewLine;
+                                _sensitiveContentChangeStr += "帳房授權：" + _newAccountAuthAction_Sensitive + Environment.NewLine;
                             else
                                 _sensitiveContentChangeStr += "帳房授權 " + Environment.NewLine + "由" + _oldAccountAuthAction_Sensitive + " 改為 " + _newAccountAuthAction_Sensitive + Environment.NewLine;
                         }
