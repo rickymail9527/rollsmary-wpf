@@ -987,7 +987,7 @@ namespace RollsMary.Agent.Service {
         }
 
         public async Task<SetBaseRp> SetProcessAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType,
-                                                                      string pAgentCodeIn, string pAlteredAgentCodeIn, string pAllAlteredStr, string pAllAlteredManageStr, string pAppliedReason, long? pUpdBy, long? pAuthBy) {
+                                                                      string pAgentCodeIn, string pAlteredAgentCodeIn, string pAllAlteredStr, string pAllAlteredManageStr, string pAppliedReason, string pAgentExtDataJson, string pAgentAuthAccessJson, long? pUpdBy, long? pAuthBy) {
             SetBaseRp _rtn = new SetBaseRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1010,6 +1010,8 @@ namespace RollsMary.Agent.Service {
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
                     _rt.pAgentDataJson = _agentDataJson;
+                    _rt.pAgentExtDataJson = pAgentExtDataJson;
+                    _rt.pAgentAuthAccessJson = pAgentAuthAccessJson;
                     _rt.pAgentCodeIn = pAgentCodeIn;
                     _rt.pAlteredAgentCodeIn = pAlteredAgentCodeIn;
                     _rt.pAllAlteredStr = pAllAlteredStr;

@@ -1517,6 +1517,8 @@ namespace RollsMary.Queue.DataContext
 		
 		private string _AgentExtUpdateJson;
 		
+		private string _AgentAuthAccessJson;
+		
 		private string _SensitiveAlteredStr;
 		
 		private string _AllAlteredStr;
@@ -1613,6 +1615,22 @@ namespace RollsMary.Queue.DataContext
 				if ((this._AgentExtUpdateJson != value))
 				{
 					this._AgentExtUpdateJson = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentAuthAccessJson", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string AgentAuthAccessJson
+		{
+			get
+			{
+				return this._AgentAuthAccessJson;
+			}
+			set
+			{
+				if ((this._AgentAuthAccessJson != value))
+				{
+					this._AgentAuthAccessJson = value;
 				}
 			}
 		}
