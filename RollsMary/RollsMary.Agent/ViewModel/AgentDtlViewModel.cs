@@ -5992,7 +5992,17 @@ namespace RollsMary.Agent.ViewModel {
             //授權身份
             if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
                 _contentChangeStr += "<wtxtAuthIdentity> \r\n<wtxtFr> " + "<wtxtAuthIdentity_" + _oldAgent.wAuthIdentity + ">" + " <wtxtChangeTo> " + "<wtxtAuthIdentity_" + _newAgent.wAuthIdentity + ">" + Environment.NewLine;
+                if (AgentDtlResult.wType == "AUTH") {
+                    _fromValue = Share.Global.OptionLst.AuthIdentityLst.Options.Where(q => q.Key == (_oldAgent.wAuthIdentity)).FirstOrDefault().Title;
+                    _toValue = Share.Global.OptionLst.AuthIdentityLst.Options.Where(q => q.Key == (_newAgent.wAuthIdentity)).FirstOrDefault().Title;
+
+                    if (PageActionType == ActionType.INSERT)
+                        _sensitiveContentChangeStr += "授權身份：" + _newAgent.wAuthIdentity + Environment.NewLine;
+                    else
+                        _sensitiveContentChangeStr += "授權身份 " + Environment.NewLine + "由" + _fromValue + " 改為 " + _toValue + Environment.NewLine;
+                }
             }
+
             string _contentChangeStr_Manage = "";
             _contentChangeStr_Manage += Environment.NewLine;
             if (_oldAgent.wStatus != _newAgent.wStatus) {
@@ -6000,6 +6010,8 @@ namespace RollsMary.Agent.ViewModel {
                 _fromValue = _agentStatusLst.Where(q => q.Key == _oldAgent.wStatus.ToString()).Any() ? _agentStatusLst.Where(q => q.Key == _oldAgent.wStatus.ToString()).FirstOrDefault().Title : "";
                 _toValue = _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).Any() ? _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).FirstOrDefault().Title : "";
                 _contentChangeStr_Manage += _statusStr + " \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
+                if (AgentDtlResult.wType == "AUTH")
+                    _sensitiveContentChangeStr += "狀態：" + _toValue + Environment.NewLine;
             }
 
             if (!string.IsNullOrEmpty(_contentChangeStr)) {
