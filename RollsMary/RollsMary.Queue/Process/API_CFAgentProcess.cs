@@ -35,7 +35,7 @@ namespace RollsMary.Queue {
                     _agentInfo.SetAgent(_setAgentRt, ref _errCode, ref _errMsg);
 
                     if (_errMsg == "OK") {
-                        __info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref _errCode, ref _errMsg);
+                        //__info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref _errCode, ref _errMsg);
                         if (_agentOld != null) {
                             if (_agent.wType == "AGENT") {
                                 //可負數卡Send Email
@@ -134,15 +134,26 @@ namespace RollsMary.Queue {
                             }
                         }
                     }
-                } else if (!string.IsNullOrEmpty(_data.AgentExtUpdateJson)) {
+                }  
+				if (!string.IsNullOrEmpty(_data.AgentExtUpdateJson)) {
                     //Data Update 
                     SetAgentExtRt _setAgentExtRt = new SetAgentExtRt();
                     _setAgentExtRt = JsonConvert.DeserializeObject<SetAgentExtRt>(_data.AgentExtUpdateJson);
 
                     _agentInfo.SetAgentExt(_setAgentExtRt, ref _RecRowID, ref _errCode, ref _errMsg);
 
-                    __info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref _errCode, ref _errMsg);
+                    //__info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref _errCode, ref _errMsg);
 
+                }
+                if (!string.IsNullOrEmpty(_data.AgentAuthAccessJson)) {
+                    //Data Update 
+                    SetAgentAuthAccessRt _setAgentAuthAccessRt = new SetAgentAuthAccessRt();
+                    _setAgentAuthAccessRt = JsonConvert.DeserializeObject<SetAgentAuthAccessRt>(_data.AgentAuthAccessJson);
+                    _agentInfo.SetAgentAuthAccess(_setAgentAuthAccessRt, ref _errCode, ref _errMsg);
+
+                }
+                if (_errMsg == "OK") {
+                    __info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref _errCode, ref _errMsg);
                 }
             }
         }

@@ -14676,6 +14676,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentAuthAccessJsonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14709,6 +14712,19 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentAuthAccessJson {
+            get {
+                return this.pAgentAuthAccessJsonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentAuthAccessJsonField, value) != true)) {
+                    this.pAgentAuthAccessJsonField = value;
+                    this.RaisePropertyChanged("pAgentAuthAccessJson");
+                }
             }
         }
         
