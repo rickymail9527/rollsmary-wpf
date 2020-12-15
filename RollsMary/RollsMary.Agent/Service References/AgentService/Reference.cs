@@ -14617,6 +14617,9 @@ namespace RollsMary.Agent.AgentService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAlteredAgentCodeInField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -14636,6 +14639,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAlteredAgentCodeIn {
+            get {
+                return this.pAlteredAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAlteredAgentCodeInField, value) != true)) {
+                    this.pAlteredAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAlteredAgentCodeIn");
                 }
             }
         }
@@ -14673,6 +14689,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAllAlteredStrField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAlteredAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAppliedReasonField;
@@ -14754,6 +14773,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pAllAlteredStrField, value) != true)) {
                     this.pAllAlteredStrField = value;
                     this.RaisePropertyChanged("pAllAlteredStr");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAlteredAgentCodeIn {
+            get {
+                return this.pAlteredAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAlteredAgentCodeInField, value) != true)) {
+                    this.pAlteredAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAlteredAgentCodeIn");
                 }
             }
         }
@@ -63879,67 +63911,7 @@ namespace RollsMary.Agent.AgentService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long AppRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> AppliedByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> AppliedDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AppliedReasonField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long CreatedByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime CrtTimestampField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> DeptByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> DeptDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string DeptRemarkField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> ExaminedByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> ExaminedDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ExaminedReasonField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NoticeGrpField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char RecStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RecTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RefNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string SubRecTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long UpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime UpdDtField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -63952,227 +63924,6 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AgentCodeIn {
-            get {
-                return this.AgentCodeInField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AgentCodeInField, value) != true)) {
-                    this.AgentCodeInField = value;
-                    this.RaisePropertyChanged("AgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long AppRID {
-            get {
-                return this.AppRIDField;
-            }
-            set {
-                if ((this.AppRIDField.Equals(value) != true)) {
-                    this.AppRIDField = value;
-                    this.RaisePropertyChanged("AppRID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> AppliedBy {
-            get {
-                return this.AppliedByField;
-            }
-            set {
-                if ((this.AppliedByField.Equals(value) != true)) {
-                    this.AppliedByField = value;
-                    this.RaisePropertyChanged("AppliedBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> AppliedDt {
-            get {
-                return this.AppliedDtField;
-            }
-            set {
-                if ((this.AppliedDtField.Equals(value) != true)) {
-                    this.AppliedDtField = value;
-                    this.RaisePropertyChanged("AppliedDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AppliedReason {
-            get {
-                return this.AppliedReasonField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AppliedReasonField, value) != true)) {
-                    this.AppliedReasonField = value;
-                    this.RaisePropertyChanged("AppliedReason");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long CreatedBy {
-            get {
-                return this.CreatedByField;
-            }
-            set {
-                if ((this.CreatedByField.Equals(value) != true)) {
-                    this.CreatedByField = value;
-                    this.RaisePropertyChanged("CreatedBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime CrtTimestamp {
-            get {
-                return this.CrtTimestampField;
-            }
-            set {
-                if ((this.CrtTimestampField.Equals(value) != true)) {
-                    this.CrtTimestampField = value;
-                    this.RaisePropertyChanged("CrtTimestamp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> DeptBy {
-            get {
-                return this.DeptByField;
-            }
-            set {
-                if ((this.DeptByField.Equals(value) != true)) {
-                    this.DeptByField = value;
-                    this.RaisePropertyChanged("DeptBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> DeptDt {
-            get {
-                return this.DeptDtField;
-            }
-            set {
-                if ((this.DeptDtField.Equals(value) != true)) {
-                    this.DeptDtField = value;
-                    this.RaisePropertyChanged("DeptDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string DeptRemark {
-            get {
-                return this.DeptRemarkField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.DeptRemarkField, value) != true)) {
-                    this.DeptRemarkField = value;
-                    this.RaisePropertyChanged("DeptRemark");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> ExaminedBy {
-            get {
-                return this.ExaminedByField;
-            }
-            set {
-                if ((this.ExaminedByField.Equals(value) != true)) {
-                    this.ExaminedByField = value;
-                    this.RaisePropertyChanged("ExaminedBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> ExaminedDt {
-            get {
-                return this.ExaminedDtField;
-            }
-            set {
-                if ((this.ExaminedDtField.Equals(value) != true)) {
-                    this.ExaminedDtField = value;
-                    this.RaisePropertyChanged("ExaminedDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ExaminedReason {
-            get {
-                return this.ExaminedReasonField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ExaminedReasonField, value) != true)) {
-                    this.ExaminedReasonField = value;
-                    this.RaisePropertyChanged("ExaminedReason");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string NoticeGrp {
-            get {
-                return this.NoticeGrpField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NoticeGrpField, value) != true)) {
-                    this.NoticeGrpField = value;
-                    this.RaisePropertyChanged("NoticeGrp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char RecStatus {
-            get {
-                return this.RecStatusField;
-            }
-            set {
-                if ((this.RecStatusField.Equals(value) != true)) {
-                    this.RecStatusField = value;
-                    this.RaisePropertyChanged("RecStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RecType {
-            get {
-                return this.RecTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RecTypeField, value) != true)) {
-                    this.RecTypeField = value;
-                    this.RaisePropertyChanged("RecType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RefNo {
-            get {
-                return this.RefNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RefNoField, value) != true)) {
-                    this.RefNoField = value;
-                    this.RaisePropertyChanged("RefNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public long RowID {
             get {
                 return this.RowIDField;
@@ -64181,45 +63932,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string SubRecType {
-            get {
-                return this.SubRecTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.SubRecTypeField, value) != true)) {
-                    this.SubRecTypeField = value;
-                    this.RaisePropertyChanged("SubRecType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long UpdBy {
-            get {
-                return this.UpdByField;
-            }
-            set {
-                if ((this.UpdByField.Equals(value) != true)) {
-                    this.UpdByField = value;
-                    this.RaisePropertyChanged("UpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime UpdDt {
-            get {
-                return this.UpdDtField;
-            }
-            set {
-                if ((this.UpdDtField.Equals(value) != true)) {
-                    this.UpdDtField = value;
-                    this.RaisePropertyChanged("UpdDt");
                 }
             }
         }
