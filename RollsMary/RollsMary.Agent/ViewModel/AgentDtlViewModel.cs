@@ -5997,7 +5997,7 @@ namespace RollsMary.Agent.ViewModel {
                     _toValue = _newAgent.wAuthIdentity != null ? Share.Global.OptionLst.AuthIdentityLst.Options.Where(q => q.Key == (_newAgent.wAuthIdentity)).FirstOrDefault().Title : "";
 
                     if (PageActionType == ActionType.INSERT)
-                        _sensitiveContentChangeStr += "授權身份：" + _newAgent.wAuthIdentity + Environment.NewLine;
+                        _sensitiveContentChangeStr += "授權身份：" + _toValue + Environment.NewLine;
                     else
                         _sensitiveContentChangeStr += "授權身份 " + Environment.NewLine + "由" + _fromValue + " 改為 " + _toValue + Environment.NewLine;
                 }
