@@ -6497,7 +6497,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 List<long?> _SensitiveDataTypeList = new List<long?>() { 4, 5, 9, 24, 25, 40, 41, 42, 73, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 133 };
 
-                List<long?> _AuthSensitiveDataTypeList = new List<long?>() { 20, 73 };
+                List<long?> _AuthSensitiveDataTypeList = new List<long?>() { 20, 73, 74, 75, 76, 77, 78 };
                 if (_agentChangedField.Any(item => _SensitiveDataTypeList.Contains(item.OrderNum))
                      || (_agentChangedField.Any(item => _SensitiveDataTypeList.Contains(item.OrderNum)) && AgentDtlResult.wType == "AUTH")) {
                     __isSensitiveAltered = true;
