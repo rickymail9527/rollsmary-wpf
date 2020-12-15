@@ -6014,6 +6014,110 @@ namespace RollsMary.Agent.ViewModel {
                     _sensitiveContentChangeStr += "狀態：" + _toValue + Environment.NewLine;
             }
 
+            if (_newAgent.wType == "AUTH") {
+                //2018-06-29 授權新修改SMS模板
+                //賬房授權
+                string _oldAccountAuthAction = "";
+                string _newAccountAuthAction = "";
+
+                //消費授權
+                string _oldExpAuthAction = "";
+                string _newExpAuthAction = "";
+
+                // _oldAuthAction += _oldAgent.wau_ == 'Y' ? "<wtxtAuComm> " : "";
+                //賬房授權
+                _oldAccountAuthAction += __orgAgentAuthAccess.wAu_Comm ? "<wtxtAu_Comm>、" : "";
+                _oldAccountAuthAction += __orgAgentAuthAccess.wAu_Store ? "<wtxtAu_Store>、" : "";
+                _oldAccountAuthAction += __orgAgentAuthAccess.wAu_IOU ? "<wtxtAu_IOU>、" : "";
+                _oldAccountAuthAction += _oldAgent.wAuOther == 'Y' ? ("<wtxtAu_Other>-" + _oldAgent.wAuOtherRemark + "、") : "";
+
+                _newAccountAuthAction += AgentAuthAccessResult.wAu_Comm ? "<wtxtAu_Comm>、" : "";
+                _newAccountAuthAction += AgentAuthAccessResult.wAu_Store ? "<wtxtAu_Store>、" : "";
+                _newAccountAuthAction += AgentAuthAccessResult.wAu_IOU ? "<wtxtAu_IOU>、" : "";
+                _newAccountAuthAction += _newAgent.wAuOther == 'Y' ? ("<wtxtAu_Other>-" + _newAgent.wAuOtherRemark + "、") : "";
+
+                string _oldAccountAuthAction_Sensitive = "";
+                string _newAccountAuthAction_Sensitive = "";
+                _oldAccountAuthAction_Sensitive += __orgAgentAuthAccess.wAu_Comm ? "取佣、" : "";
+                _oldAccountAuthAction_Sensitive += __orgAgentAuthAccess.wAu_Store ? "取存碼、" : "";
+                _oldAccountAuthAction_Sensitive += __orgAgentAuthAccess.wAu_IOU ? "簽貸款、" : "";
+                _oldAccountAuthAction_Sensitive += _oldAgent.wAuOther == 'Y' ? ("其他-" + _oldAgent.wAuOtherRemark + "、") : "";
+
+                _newAccountAuthAction_Sensitive += AgentAuthAccessResult.wAu_Comm ? "取佣、" : "";
+                _newAccountAuthAction_Sensitive += AgentAuthAccessResult.wAu_Store ? "取存碼、" : "";
+                _newAccountAuthAction_Sensitive += AgentAuthAccessResult.wAu_IOU ? "簽貸款、" : "";
+                _newAccountAuthAction_Sensitive += _newAgent.wAuOther == 'Y' ? ("其他-" + _newAgent.wAuOtherRemark + "、") : "";
+
+                //消費
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Room ? "<wtxtAu_Room>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Free_Car ? "<wtxtAu_Free_Car>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Charged_Car ? "<wtxtAu_Charged_Car>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Place_Expense_Cate_F ? "<wtxtAu_Place_Expense_Cate_F>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Signthe_Bill ? "<wtxtAu_Signthe_Bill>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Boat ? "<wtxtAu_Boat>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Show_Ticket ? "<wtxtAu_Show_Ticket>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Ticket ? "<wtxtAu_Ticket>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Flight ? "<wtxtAu_Flight>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Private_Plane_Booking ? "<wtxtAu_Private_Plane_Booking>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Checkin_Booking ? "<wtxtAu_Checkin_Booking>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Visa ? "<wtxtAu_Visa>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Shopping ? "<wtxtAu_Shopping>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Wallet ? "<wtxtAu_Wallet>、" : "";
+                //_oldExpAuthAction += __orgAgentAuthAccess.wAu_Check_Point ? "<txtAu_Check_Point>、" : "";
+                //_oldExpAuthAction += __orgAgentExt.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + __orgAgentExt.wAuRemarkValue + "、") : "";
+
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Room ? "<wtxtAu_Room>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Free_Car ? "<wtxtAu_Free_Car>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Charged_Car ? "<wtxtAu_Charged_Car>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Place_Expense_Cate_F ? "<wtxtAu_Place_Expense_Cate_F>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Signthe_Bill ? "<wtxtAu_Signthe_Bill>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Boat ? "<wtxtAu_Boat>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Show_Ticket ? "<wtxtAu_Show_Ticket>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Ticket ? "<wtxtAu_Ticket>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Flight ? "<wtxtAu_Flight>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Private_Plane_Booking ? "<wtxtAu_Private_Plane_Booking>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Checkin_Booking ? "<wtxtAu_Checkin_Booking>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Visa ? "<wtxtAu_Visa>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Shopping ? "<wtxtAu_Shopping>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Wallet ? "<wtxtAu_Wallet>、" : "";
+                //_newExpAuthAction += AgentAuthAccessResult.wAu_Check_Point ? "<txtAu_Check_Point>、" : "";
+                //_newExpAuthAction += AgentExtResult.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + AgentExtResult.wAuRemarkValue + "、") : "";
+
+
+                /*
+                賬房授權   wtxtCageAuth
+                消費授權   wtxtExpAuth 
+                 */
+                if (_oldAccountAuthAction != _newAccountAuthAction || _oldExpAuthAction != _newExpAuthAction) {
+                    string _authActionStr = "<wtxtAuthAction>\r\n";
+                    _contentChangeStr += _authActionStr;
+                    if (_oldAccountAuthAction != _newAccountAuthAction) {
+                        _contentChangeStr += "<wtxtCageAuth> <wtxtFr>" + ReplaceLastLetter(_oldAccountAuthAction, "、", "。") + " <wtxtChangeTo> " + ReplaceLastLetter(_newAccountAuthAction, "、", "。");
+                        if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
+                            if (PageActionType == ActionType.INSERT)
+                                _sensitiveContentChangeStr += "帳房授權：" + _newAgent.wAuthIdentity + Environment.NewLine;
+                            else
+                                _sensitiveContentChangeStr += "帳房授權 " + Environment.NewLine + "由" + _oldAccountAuthAction_Sensitive + " 改為 " + _newAccountAuthAction_Sensitive + Environment.NewLine;
+                        }
+                    }
+                    //if (_oldExpAuthAction != _newExpAuthAction) {
+                    //    _contentChangeStr += "<wtxtExpAuth> <wtxtFr>" + ReplaceLastLetter(_oldExpAuthAction, "、", "。") + " <wtxtChangeTo> " + ReplaceLastLetter(_newExpAuthAction, "、", "。");
+                    //    if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
+                    //        if (PageActionType == ActionType.INSERT)
+
+                    //                else
+
+                    //    }
+                    //}
+                    _contentChangeStr += Environment.NewLine;
+
+                }
+            }
+
             if (!string.IsNullOrEmpty(_contentChangeStr)) {
                 _contentChangeStr = _contentChangeStr.Substring(0, _contentChangeStr.Length - 2);
             }
