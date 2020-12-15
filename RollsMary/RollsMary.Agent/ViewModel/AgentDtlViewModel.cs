@@ -122,6 +122,8 @@ namespace RollsMary.Agent.ViewModel {
         private char _wIsEnableUcTelTab = 'T';
 
         private ObservableCollection<SMSTelModel> __TelData = new ObservableCollection<SMSTelModel>();
+
+        private ObservableCollection<UcTelInputModel> __IVRTelData = new ObservableCollection<UcTelInputModel>();
         private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
         private List<GetUsrSMSGroupSetResult> __AppData = new List<GetUsrSMSGroupSetResult>();
         private List<GetUsrSMSGroupSetResult> __SCSMSData = new List<GetUsrSMSGroupSetResult>();
@@ -3760,7 +3762,16 @@ namespace RollsMary.Agent.ViewModel {
                 }
                 UcTelInputVM.InputDataList = new ObservableCollection<dynamic>(UsrSMSTel_ByAgentCodeIn_Display.OrderBy(x => x.wSeq).ThenByDescending(o => o.TEL_GRP_TEL == 'A').ThenBy(q => q.wDialCode).ThenBy(q => q.wTel));
 
-
+                foreach (UcTelInputModel model in UcTelInputVM.InputDataList)
+                    __IVRTelData.Add(new UcTelInputModel {
+                        wTel = model.wTel,
+                        wDialCode = model.wDialCode,
+                        wSeq = model.wSeq,
+                        TEL_GRP_APP = model.TEL_GRP_APP,
+                        TEL_GRP_OTHERS = model.TEL_GRP_OTHERS,
+                        TEL_GRP_TEL = model.TEL_GRP_TEL,
+                        wCountryCode = model.wCountryCode
+                    });
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
             }
@@ -5188,8 +5199,18 @@ namespace RollsMary.Agent.ViewModel {
                                     _contentChangeStr += "<wtxtAgentBDay> \r\n<wtxtFr> " + (_oldAgent.wBirthDate != null ? ((DateTime)_oldAgent.wBirthDate).ToString(ConstantString.STR_DATE) : "") + " <wtxtChangeTo> " + (_newAgent.wBirthDate != null ? ((DateTime)_newAgent.wBirthDate).ToString(ConstantString.STR_DATE) : "") + Environment.NewLine;
                                 }
 
+
                                 SMSTelNoModel oldTelNoModel = new SMSTelNoModel();
                                 SMSTelNoModel newTelNoModel = new SMSTelNoModel();
+
+                                foreach (UcTelInputModel model in __IVRTelData) {
+                                    if (model.TEL_GRP_TEL == 'A' || model.TEL_GRP_OTHERS == 'A') {
+                                        oldTelNoModel.wIVRTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                    }
+                                    if (model.TEL_GRP_APP == 'A') {
+                                        oldTelNoModel.wAPPTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                    }
+                                }
 
 
                                 foreach (SMSTelModel model in __TelData) {
@@ -5228,6 +5249,16 @@ namespace RollsMary.Agent.ViewModel {
                                         oldTelNoModel.wTelSMS_OTHER += (oldTelNoModel.wTelSMS_OTHER.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                     }
 
+                                }
+
+                                foreach (UcTelInputModel model in UsrSMSTel_ByAgentCodeIn_Display) {
+                                    if (model.TEL_GRP_TEL == 'A' || model.TEL_GRP_OTHERS == 'A') {
+                                        newTelNoModel.wIVRTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                    }
+
+                                    if (model.TEL_GRP_APP == 'A') {
+                                        newTelNoModel.wAPPTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                    }
                                 }
 
                                 foreach (SMSTelModel model in UsrSMSTel_ByUser_Display) {
@@ -5275,7 +5306,13 @@ namespace RollsMary.Agent.ViewModel {
                                 //    _contentChangeStr += "<wtxtAgentTelSMS> \r\n<wtxtFr> " + _oldAgent.wTelSMS + " <wtxtChangeTo> " + _newAgent.wTelSMS + Environment.NewLine;
                                 //}
 
+                                if (CompareIsTelChange(oldTelNoModel.wIVRTel, newTelNoModel.wIVRTel)) {
+                                    _contentChangeStr += "IVR電話 \r\n<wtxtFr> " + oldTelNoModel.wIVRTel + " <wtxtChangeTo> " + newTelNoModel.wIVRTel + Environment.NewLine;
+                                }
 
+                                if (CompareIsTelChange(oldTelNoModel.wAPPTel, newTelNoModel.wAPPTel)) {
+                                    _contentChangeStr += "APP電話 \r\n<wtxtFr> " + oldTelNoModel.wAPPTel + " <wtxtChangeTo> " + newTelNoModel.wAPPTel + Environment.NewLine;
+                                }
 
                                 if (CompareIsTelChange(oldTelNoModel.wTelSMS_Account, newTelNoModel.wTelSMS_Account)) {
                                     _contentChangeStr += "<wtxtAgentTelSMS_Account> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_Account + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_Account + Environment.NewLine;
@@ -5742,8 +5779,8 @@ namespace RollsMary.Agent.ViewModel {
                 _sensitiveContentChangeStr += "新增";
             if (AgentDtlResult.wType == "AUTH") {
                 _sensitiveContentChangeStr += "授權人";
-                if (PageActionType == ActionType.INSERT)
-                    _sensitiveContentChangeStr += "(" + _newAgent.wCName + ")";
+                //if (PageActionType == ActionType.INSERT)
+                _sensitiveContentChangeStr += "(" + _newAgent.wCName + ")";
                 _sensitiveContentChangeStr += "\r\n";
             }
 
@@ -5781,6 +5818,14 @@ namespace RollsMary.Agent.ViewModel {
             SMSTelNoModel oldTelNoModel = new SMSTelNoModel();
             SMSTelNoModel newTelNoModel = new SMSTelNoModel();
 
+            foreach (UcTelInputModel model in __IVRTelData) {
+                if (model.TEL_GRP_TEL == 'A' || model.TEL_GRP_OTHERS == 'A') {
+                    oldTelNoModel.wIVRTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                }
+                if (model.TEL_GRP_APP == 'A') {
+                    oldTelNoModel.wAPPTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                }
+            }
 
             foreach (SMSTelModel model in __TelData) {
                 if (model.SMS_GRP_ACCOUNT == 'A') {
@@ -5820,6 +5865,16 @@ namespace RollsMary.Agent.ViewModel {
 
             }
 
+            foreach (UcTelInputModel model in UsrSMSTel_ByAgentCodeIn_Display) {
+                if (model.TEL_GRP_TEL == 'A' || model.TEL_GRP_OTHERS == 'A') {
+                    newTelNoModel.wIVRTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                }
+
+                if (model.TEL_GRP_APP == 'A') {
+                    newTelNoModel.wAPPTel += (newTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                }
+            }
+
             foreach (SMSTelModel model in UsrSMSTel_ByUser_Display) {
                 if (model.SMS_GRP_ACCOUNT == 'A') {
                     newTelNoModel.wTelSMS_Account += (newTelNoModel.wTelSMS_Account.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
@@ -5856,6 +5911,9 @@ namespace RollsMary.Agent.ViewModel {
                 }
             }
 
+
+
+
             if (CompareIsTelChange(_oldAgent.wTel, _newAgent.wTel)) {
                 _contentChangeStr += "<wtxtAgentTel> \r\n<wtxtFr> " + _oldAgent.wTel + " <wtxtChangeTo> " + _newAgent.wTel + Environment.NewLine;
                 if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
@@ -5863,6 +5921,23 @@ namespace RollsMary.Agent.ViewModel {
                 else
                     _sensitiveContentChangeStr += "電話號碼 " + Environment.NewLine + "由" + _oldAgent.wTel + " 改為 " + _newAgent.wTel + Environment.NewLine;
             }
+
+            if (CompareIsTelChange(oldTelNoModel.wIVRTel, newTelNoModel.wIVRTel)) {
+                _contentChangeStr += "IVR電話 \r\n<wtxtFr> " + oldTelNoModel.wIVRTel + " <wtxtChangeTo> " + newTelNoModel.wIVRTel + Environment.NewLine;
+                if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
+                    _sensitiveContentChangeStr += "IVR電話：" + newTelNoModel.wIVRTel + Environment.NewLine;
+                else
+                    _sensitiveContentChangeStr += "IVR電話 " + Environment.NewLine + "由" + oldTelNoModel.wIVRTel + " 改為 " + newTelNoModel.wIVRTel + Environment.NewLine;
+            }
+
+            if (CompareIsTelChange(oldTelNoModel.wAPPTel, newTelNoModel.wAPPTel)) {
+                _contentChangeStr += "APP電話 \r\n<wtxtFr> " + oldTelNoModel.wAPPTel + " <wtxtChangeTo> " + newTelNoModel.wAPPTel + Environment.NewLine;
+                if (PageActionType == ActionType.INSERT && AgentDtlResult.wType == "AUTH")
+                    _sensitiveContentChangeStr += "APP電話：" + newTelNoModel.wAPPTel + Environment.NewLine;
+                else
+                    _sensitiveContentChangeStr += "APP電話 " + Environment.NewLine + "由" + oldTelNoModel.wAPPTel + " 改為 " + newTelNoModel.wAPPTel + Environment.NewLine;
+            }
+
 
             if (CompareIsTelChange(oldTelNoModel.wTelSMS_Account, newTelNoModel.wTelSMS_Account)) {
                 _contentChangeStr += "<wtxtAgentTelSMS_Account> \r\n<wtxtFr> " + oldTelNoModel.wTelSMS_Account + " <wtxtChangeTo> " + newTelNoModel.wTelSMS_Account + Environment.NewLine;
