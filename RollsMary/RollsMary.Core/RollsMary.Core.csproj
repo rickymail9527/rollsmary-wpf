@@ -419,6 +419,9 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCashTransferRefundCountRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCFAgentApplicationCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetChipListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

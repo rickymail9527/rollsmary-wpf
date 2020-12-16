@@ -1,15 +1,15 @@
 ﻿using RollsMary.SignalR.DataContext;
 using RollsMary.SignalR.Model;
+using RollsMary.SignalR.QueryNotification;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Linq;
-using RollsMary.SignalR.QueryNotification;
 
 namespace RollsMary.QueryNotification {
     public class Core {
-        private const bool IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY = true;
+        private const bool IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY = false;
         private const string RM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.RollsMaryConnectionString";
         private const string CRM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.CRMConnectionString";
         private const string SUNERP_CONNECTION_STR = "RollsMary.Data.Properties.Settings.SUNERPConnectionString";
@@ -42,15 +42,14 @@ namespace RollsMary.QueryNotification {
             if (IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY) {
                 __rabbitClient?.Dispose();
                 __rabbitClient = null;
-            }
-            else {
+            } else {
                 SqlDependency.Stop(__connectionStr);
                 SqlDependency.Stop(__crmConnectionStr);
                 SqlDependency.Stop(__sunerpConnectionStr);
 
                 __logger.Info("stopped all SqlDependency");
             }
-            
+
             GC.SuppressFinalize(this);
         }
 
@@ -128,8 +127,7 @@ namespace RollsMary.QueryNotification {
 
                     __nameToQueryListener[data.QueryName].ProcessDataChanged(data.DataTable);
                 };
-            }
-            else {
+            } else {
                 foreach (QueryListenerModel _ql in __nameToQueryListener.Values) {
                     _ql.RebindDependency();
                 }

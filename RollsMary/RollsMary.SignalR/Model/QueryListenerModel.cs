@@ -310,6 +310,10 @@ namespace RollsMary.SignalR.Model {
                             _context.Clients.All.pushUpdateAccountAgentApplicationCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                         } else if (__queryName == QueryName.PitRequest.ToString()) {
                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdatePitRequestCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
+                        } else if (__queryName == QueryName.CFAgentApplication.ToString()) {
+                            foreach (var item in _dataList) {
+                                _context.Clients.Group(item.CompNo.ToString()).pushUpdateCFAgentApplicationCount(__queryName, item.RecCount, item.ShiftDate, item.Shift, item.UpdByName);
+                            }
                         } else if (__queryName == QueryName.RemittanceTranExchange.ToString()) {
                             _context.Clients.Group(_model.CompNo.ToString()).pushUpdateRemittanceTranExchangeCount(__queryName, _model.RecCount, _model.ShiftDate, _model.Shift, _model.UpdByName);
                         } else if (__queryName == QueryName.PitShift.ToString()) {

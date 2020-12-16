@@ -134,6 +134,8 @@ namespace RollsMary.Core.Service {
 
         Task<GetPitRequestCountRp> GetPitRequestCount(GetPitRequestCountRt pRt);
 
+        Task<GetCFAgentApplicationCountRp> GetCFAgentApplicationCount(GetCFAgentApplicationCountRt pRt);
+
         Task<GetTelebetTranFundInRequestCountRp> GetTelebetTranFundInRequestCountAsync(GetTelebetTranFundInRequestCountRt pRt);
 
         Task<GetTelebetTranListCountRp> GetTelebetTranListCountAsync(GetTelebetTranListCountRt pRt);

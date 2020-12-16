@@ -144,6 +144,7 @@ namespace RollsMary.Core {
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetTranListCount", OnUpdateTelebetTranListCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetV2Count", OnUpdateTelebetV2Count);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdatePitRequestCount", OnUpdatePitRequestCount);
+                __proxy.On<string, int, DateTime, char?, string>("pushUpdateCFAgentApplicationCount", OnUpdateCFAgentApplicationCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateRemittanceTranExchangeCount", OnUpdateRemittanceTranExchangeCount);
                 __proxy.On<string, int, DateTime, string>("pushUpdateRemittanceShiftCount", OnUpdateRemittanceShiftCount);
                 __proxy.On<string, char>("pushRollsMaryVersion", OnPushRollsMaryVersion);
@@ -407,6 +408,19 @@ namespace RollsMary.Core {
             });
 
             OnPushMessage(new UpdatePitRequestCountMessage {
+                Type = pType,
+                Count = pCount,
+                UpdByName = pUpdByName
+            });
+        }
+
+        private static void OnUpdateCFAgentApplicationCount(string pType, int pCount, DateTime pShiftDate, char? pShift, string pUpdByName) {
+            Messenger.Default.Send(new UpdateCountMessage {
+                Type = pType,
+                Count = pCount
+            });
+
+            OnPushMessage(new UpdateCountMessage {
                 Type = pType,
                 Count = pCount,
                 UpdByName = pUpdByName
