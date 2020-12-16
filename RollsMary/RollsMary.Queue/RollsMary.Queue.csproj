@@ -246,6 +246,7 @@
     <Compile Include="Model\OpsCurrencyPeriodParamModel.cs" />
     <Compile Include="Model\OpsTotalWinLossRollingDateParamModel.cs" />
     <Compile Include="Model\MDAgentFollowUpdModel.cs" />
+    <Compile Include="Process\API_CFAgentProcess.cs" />
     <Compile Include="Process\API_MaryOther_Process.cs" />
     <Compile Include="Process\API_SCSMS_Process.cs" />
     <Compile Include="Process\API_SFAPPS_Process.cs" />

@@ -27,7 +27,6 @@ namespace RollsMary.Data.Infos.Agent {
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
-        private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
 
@@ -276,7 +275,7 @@ namespace RollsMary.Data.Infos.Agent {
 
             try {
 
-                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPconnectionString)) {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, "", pSort, pPageSize, pPageNum, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
@@ -293,7 +292,7 @@ namespace RollsMary.Data.Infos.Agent {
 
             try {
 
-                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPConnectionString)) {
                     _rtnList = _dc.GetPokerCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pSort, pPageSize, pPageNum, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
@@ -3970,7 +3969,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 List<SUNCRM_GetAgentLastActivityResult> _rtnList = new List<SUNCRM_GetAgentLastActivityResult>();
 
-                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.SUNCRM_GetAgentLastActivity(pRt.pAgentCodeIn).ToList();
 
@@ -4514,7 +4513,7 @@ namespace RollsMary.Data.Infos.Agent {
         public List<GetCustWinLossTranLogResult> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt) {
             List<GetCustWinLossTranLogResult> _result = null;
             try {
-                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _result = _dc.GetCustWinLossTranLog(pRt.pCustWinLossTranRID).ToList();
                 }
@@ -4528,7 +4527,7 @@ namespace RollsMary.Data.Infos.Agent {
         public List<GetCustWinLossTranEditLogResult> GetCustWinLossTranEditLog(GetCustWinLossTranEditLogRt pRt) {
             List<GetCustWinLossTranEditLogResult> _result = null;
             try {
-                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _result = _dc.GetCustWinLossTranEditLog(pRt.pCustWinLossTranRID).ToList();
                 }
@@ -5564,6 +5563,41 @@ namespace RollsMary.Data.Infos.Agent {
             }
 
             return _rtnList;
+        }
+
+        public List<DataContext.SUNERP.AgentContext.CheckAccountInfoApplicationByAgentCodeInResult> CheckAccountInfoApplicationByAgentCodeIn(CheckAccountInfoApplicationByAgentCodeInRt pRt, ref string pMsg) {
+            try {
+                List<DataContext.SUNERP.AgentContext.CheckAccountInfoApplicationByAgentCodeInResult> _rtnList = new List<DataContext.SUNERP.AgentContext.CheckAccountInfoApplicationByAgentCodeInResult>();
+
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.CheckAccountInfoApplicationByAgentCodeIn(pRt.pAgentCodeIn, pRt.pAlteredAgentCodeIn).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CheckAccountInfoApplicationByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetProcessAccountInfoApplication(SetProcessAccountInfoApplicationRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _dc.SetProcessAccountInfoApplication(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.pAgentCodeIn, pRt.pAlteredAgentCodeIn, pRt.pAgentDataJson ?? "", pRt.pAgentExtDataJson ?? "", pRt.pAgentAuthAccessJson ?? "", pRt.pAllAlteredStr, pRt.pAllAlteredManageStr, pRt.pAppliedReason, pRt.pUpdBy, pRt.pAuthBy, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcessAccountInfoApplication", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

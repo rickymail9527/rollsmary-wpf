@@ -77,6 +77,11 @@ namespace RollsMary.Agent.Service {
         Task<GetAgent_ByFollowRp> GetAgent_ByFollowAsync(GetAgent_ByFollowRt pRt);
         Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType);
 
+        Task<SetBaseRp> SetProcessAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType,
+                                                                      string pAgentCodeIn, string pAlteredAgentCodeIn, string pAllAlteredStr, string pAllAlteredManageStr, string pAppliedReason, string pAgentExtDataJson, string pAgentAuthAccessJson, long? pUpdBy, long? pAuthBy);
+
+        Task<SetBaseRp> SetProcessAccountInfoApplication_AgentExt(SetAgentExtRt pRt, string pAgentCodeIn, string pAppliedReason, long? pUpdBy, long? pAuthBy);
+
         Task<GetNewAgentCodeListRp> GetNewAgentCodeList(GetNewAgentCodeListRt pRt);
         Task<GetAgentListRp> GetAgentList(GetAgentListRt pRt);
         GetBTM_Api_EmptyCardRp GetBTM_Api_EmptyCard(GetBTM_Api_EmptyCardRt pRt);
@@ -435,5 +440,8 @@ namespace RollsMary.Agent.Service {
         GetSunPosExpTranSummaryByAgentCageRp GetSunPosExpTranSummaryByAgentCage(GetSunPosExpTranSummaryByAgentCageRt pRt);
 
         Task<GetSunPosExpTranDtlRp> GetSunPosExpTranDtl(GetSunPosExpTranDtlRt pRt);
+
+        CheckAccountInfoApplicationByAgentCodeInRp CheckAccountInfoApplicationByAgentCodeIn(CheckAccountInfoApplicationByAgentCodeInRt pRt);
+
     }
 }

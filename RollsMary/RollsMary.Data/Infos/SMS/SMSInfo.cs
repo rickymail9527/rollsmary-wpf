@@ -248,6 +248,17 @@ namespace RollsMary.Data.Infos.SMS {
             return pMsg;
         }
 
+        public GetSMSCompanyLineGrpResult GetSMSCompanyLineGrp(int pCompNo, string pCageCodeIn, string pLineGrp) {
+            GetSMSCompanyLineGrpResult compLineGrp = new GetSMSCompanyLineGrpResult();
+            using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                List<GetSMSCompanyLineGrpResult> compLineGrpLst = _dc.GetSMSCompanyLineGrp(pCompNo, pCageCodeIn, pLineGrp).ToList();
+                if (compLineGrpLst != null) {
+                    compLineGrp = compLineGrpLst.FirstOrDefault();
+                }
+                return compLineGrp;
+            }
+        }
+
         public void GetSMSLvlTemplate(string SMSTemplateType, int RecipientType, string lang, ref List<SMSStage1Model> lv1List, ref List<SMSStage2Model> lv2List, ref List<SMSStage3Model> lv3List) {
             using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
                 lv1List = _dc.GetSMSLvl1Template(SMSTemplateType, RecipientType, lang, 99999, 1).Select(s => s.CastWithPropertyNames<SMSStage1Model>()).ToList();

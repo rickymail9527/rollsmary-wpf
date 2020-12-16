@@ -4683,27 +4683,32 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnNewAuthorizeCommand() {
-            var _data = AgentSummaryData;
-            Check_ActionCodeProcess(ActionType.INSERT.ToString(), new EditAgentMessage() {
-                RowId = _data.RowID,
-                pActionType = 'I',
-                bActionType = ActionType.INSERT,
-                Key = "NewAuthorize",
-                Agent = new GetAgent_ByKeyResult() {
-                    RowID = _data.RowID,
-                    wAgentCode = _data.wAgentCode,
-                    wGroupNo = _data.wGroupNo,
-                    wAgentNo = _data.wAgentNo,
-                    wAgentCode_Src = _data.wAgentCode_Src,
-                    wAgentCode_Old = _data.wAgentCode_Old,
-                    wAgentCode_Display = _data.wAgentCode_Display,
-                    wAgentCodeIn = _data.wAgentCodeIn,
-                    wCName = _data.wCName,
-                    wAgentLevel = _data.wAgentLevel,
-                    wShareGrp = _data.wShareGrp,
-                    wLineGrp = _data.wLineGrp
-                }
-            }, ViewModelCode.AGENTLST);
+            if (AgentSummaryData.wStatus == 'A') {
+                var _data = AgentSummaryData;
+                Check_ActionCodeProcess(ActionType.INSERT.ToString(), new EditAgentMessage() {
+                    RowId = _data.RowID,
+                    pActionType = 'I',
+                    bActionType = ActionType.INSERT,
+                    Key = "NewAuthorize",
+                    Agent = new GetAgent_ByKeyResult() {
+                        RowID = _data.RowID,
+                        wAgentCode = _data.wAgentCode,
+                        wGroupNo = _data.wGroupNo,
+                        wAgentNo = _data.wAgentNo,
+                        wAgentCode_Src = _data.wAgentCode_Src,
+                        wAgentCode_Old = _data.wAgentCode_Old,
+                        wAgentCode_Display = _data.wAgentCode_Display,
+                        wAgentCodeIn = _data.wAgentCodeIn,
+                        wCName = _data.wCName,
+                        wAgentLevel = _data.wAgentLevel,
+                        wShareGrp = _data.wShareGrp,
+                        wLineGrp = _data.wLineGrp
+                    }
+                }, ViewModelCode.AGENTLST);
+
+            } else {
+                ShowMessage(DialogType.Warning, "戶口不活躍不能新增授權人");
+            }
         }
 
         private void OnAddNewIOUCommand() {
