@@ -538,7 +538,8 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
-            if (prevMDBossCName != AgentExtByAgentCodeIn.wMDBossCName || prevMDBossBirthDate != AgentExtByAgentCodeIn.wMDBossBirthDate) {
+            if ((((string.IsNullOrEmpty(prevMDBossCName) ? "" : prevMDBossCName) != (string.IsNullOrEmpty(AgentExtByAgentCodeIn.wMDBossCName) ? "" : AgentExtByAgentCodeIn.wMDBossCName) ||
+                prevMDBossBirthDate != AgentExtByAgentCodeIn.wMDBossBirthDate) && AgentExtByAgentCodeIn.wIsPatron == 'Y') || AgentExtByAgentCodeIn.wIsPatron != prevIsPatron) {
                 if (prevAgentType != AgentSummaryData.wAgentType || prevNickName != AgentSummaryData.wNickName) {
                     ShowMessage(DialogType.Error, Lang.global_MsgErrSaveSensitiveData);
                     return false;
@@ -626,11 +627,12 @@ namespace RollsMary.Agent.ViewModel {
                 if (__isSensitiveAltered) {
                     string _sensitiveContentChangeStr = "";
                     _sensitiveContentChangeStr += Environment.NewLine;
+                    _sensitiveContentChangeStr += "幕佬-MD提供" + Environment.NewLine;
                     if (prevMDBossCName != AgentExtByAgentCodeIn.wMDBossCName) {
                         _sensitiveContentChangeStr += "幕佬-MD提供 " + Environment.NewLine + "由" + prevMDBossCName + " 改為 " + AgentExtByAgentCodeIn.wMDBossCName + Environment.NewLine;
                     }
                     if (prevMDBossBirthDate != AgentExtByAgentCodeIn.wMDBossBirthDate) {
-                        _sensitiveContentChangeStr += "出生日期 " + Environment.NewLine + "由" + prevMDBossBirthDate + " 改為 " + AgentExtByAgentCodeIn.wMDBossBirthDate + Environment.NewLine;
+                        _sensitiveContentChangeStr += "出生日期 " + Environment.NewLine + "由" + (prevMDBossBirthDate == null ? "" : (prevMDBossBirthDate ?? DateTime.Today).ToString(ConstantString.STR_DATE)) + " 改為 " + (AgentExtByAgentCodeIn.wMDBossBirthDate == null ? "" : (AgentExtByAgentCodeIn.wMDBossBirthDate ?? DateTime.Today).ToString(ConstantString.STR_DATE)) + Environment.NewLine;
                     }
 
                     var _rtn = await __repository.SetProcessAccountInfoApplication_AgentExt(_rt, AgentDtlResult.wAgentCodeIn, _sensitiveContentChangeStr, base.UpdateUserRid ?? 0, base.UpdateUserRid ?? 0);
