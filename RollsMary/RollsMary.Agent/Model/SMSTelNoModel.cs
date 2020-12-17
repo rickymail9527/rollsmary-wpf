@@ -62,5 +62,15 @@
             set { __wTelSMS_OTHER = value; }
         }
 
+        private string __wIVRTel = "";
+        public string wIVRTel {
+            get { return __wIVRTel; }
+            set { __wIVRTel = value; }
+        }
+        private string __wAPPTel = "";
+        public string wAPPTel {
+            get { return __wAPPTel; }
+            set { __wAPPTel = value; }
+        }
     }
 }

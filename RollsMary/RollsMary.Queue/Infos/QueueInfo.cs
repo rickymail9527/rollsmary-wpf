@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.Linq;
-using System.Linq;
-using System.Xml;
-using System.Xml.Linq;
-using AcsFabric.Data.Helper;
+﻿using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
 using Newtonsoft.Json;
 using RollsMary.Data;
@@ -24,6 +18,12 @@ using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using SMSEngine;
 using SMSEngine.Models;
+using System;
+using System.Collections.Generic;
+using System.Data.Linq;
+using System.Linq;
+using System.Xml;
+using System.Xml.Linq;
 
 
 namespace RollsMary.Queue.Infos {
@@ -6769,6 +6769,37 @@ namespace RollsMary.Queue.Infos {
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("SetProcessOperateCustWinDoubleSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetAccountInfoApplicationByRowIDResult GetAccountInfoApplicationByRowID(long pAccountInfoApplicationRid) {
+            GetAccountInfoApplicationByRowIDResult _rtn = null;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.GetAccountInfoApplicationByRowID(pAccountInfoApplicationRid).FirstOrDefault();
+
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public void SUN_SetAgentApplication(long? pAgARowID, string pAgARecType, string pAgASubRecType, long? pAgAExecutedBy, string pAgAAgentCodeIn, Char pAgARecStatus, string pAgAAppliedReason, string pAgAExaminedReason, string pAgADeptRemark, Char pActionType, 
+                    bool pIsExamined, int pMainCompNo, string pIndividualJson, string pDtlJson, bool pNeedReturnResult, int pTestMode, ref int? pErrCode, ref string pErrMsg) {
+            //int? pErrCode;
+            //string ErrMsg = "";
+
+            try {
+                using (SUNERPDataContext dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    dc.CommandTimeout = 300;
+                    dc.SUN_SetAgentApplication(pAgARowID, pAgARecType, pAgASubRecType, pAgAExecutedBy, pAgAAgentCodeIn, pAgARecStatus, pAgAAppliedReason, pAgAExaminedReason, pAgADeptRemark, pActionType, pIsExamined, pMainCompNo, pIndividualJson, pDtlJson, pNeedReturnResult, pTestMode, ref pErrCode, ref pErrMsg);
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
                 throw new Exception(_ex.Message);
             }
         }

@@ -930,6 +930,9 @@
     <None Include="Service References\AgentService\AgentService19.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\AgentService\AgentService191.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\AgentService\AgentService192.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -956,6 +959,9 @@
     </None>
     <None Include="Service References\AgentService\AgentService9.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.CheckAccountInfoApplicationByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.CheckAgentAccAppFormVisibilityRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
