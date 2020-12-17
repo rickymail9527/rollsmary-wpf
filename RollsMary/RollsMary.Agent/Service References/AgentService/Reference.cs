@@ -14703,6 +14703,9 @@ namespace RollsMary.Agent.AgentService {
         private long pAuthByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDataChangedFieldJsonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pUpdByField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -14828,6 +14831,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.pAuthByField.Equals(value) != true)) {
                     this.pAuthByField = value;
                     this.RaisePropertyChanged("pAuthBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDataChangedFieldJson {
+            get {
+                return this.pDataChangedFieldJsonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDataChangedFieldJsonField, value) != true)) {
+                    this.pDataChangedFieldJsonField = value;
+                    this.RaisePropertyChanged("pDataChangedFieldJson");
                 }
             }
         }

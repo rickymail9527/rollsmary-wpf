@@ -93,6 +93,7 @@ namespace RollsMary.Agent.ViewModel {
         private AgentRepository _repository = new AgentRepository();
         public bool __isNew = false;
         public bool __isSensitiveAltered = false;
+        public string __sensitiveDataChangedFieldStr = "";
         public string __key;
         public string __agentType;
         public int __thisLv = 1;
@@ -4772,8 +4773,7 @@ namespace RollsMary.Agent.ViewModel {
                          (AgentDtlResult.wType == "AUTH") ? AgentDtlResult.wUpLvlAgentCodeIn : AgentDtlResult.wAgentCodeIn,
                          AgentDtlResult.wAgentCodeIn ?? "",
                          _allAlteredStr, _allAlteredManageStr, _appliedReason,
-                         _setAgentExtJson,
-                         _setAgentAuthAccessLstJson,
+                         _setAgentExtJson, _setAgentAuthAccessLstJson, __sensitiveDataChangedFieldStr,
                          (__isNew == false ? (AgentDtlLogModel.pUpdBy ?? 0) : (base.UpdateUserRid ?? 0)),
                          (__isNew == false ? (AgentDtlLogModel.pAuthBy ?? 0) : (base.UpdateAuthRid ?? 0))
                          );
@@ -6916,6 +6916,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (_agentChangedField.Any(item => _SensitiveDataTypeList.Contains(item.OrderNum))
                      || (_agentChangedField.Any(item => _AuthSensitiveDataTypeList.Contains(item.OrderNum)) && AgentDtlResult.wType == "AUTH")) {
                     __isSensitiveAltered = true;
+                    __sensitiveDataChangedFieldStr = JsonConvert.SerializeObject(_agentChangedField);
                 } else {
                     __isSensitiveAltered = false;
                 }

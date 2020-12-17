@@ -5588,7 +5588,10 @@ namespace RollsMary.Data.Infos.Agent {
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    _dc.SetProcessAccountInfoApplication(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.pAgentCodeIn, pRt.pAlteredAgentCodeIn, pRt.pAgentDataJson ?? "", pRt.pAgentExtDataJson ?? "", pRt.pAgentAuthAccessJson ?? "", pRt.pAllAlteredStr, pRt.pAllAlteredManageStr, pRt.pAppliedReason, pRt.pUpdBy, pRt.pAuthBy, ref pErrCode, ref pMsg);
+                    _dc.SetProcessAccountInfoApplication(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.pAgentCodeIn, pRt.pAlteredAgentCodeIn,
+                                                         pRt.pAgentDataJson ?? "", pRt.pAgentExtDataJson ?? "", pRt.pAgentAuthAccessJson ?? "",
+                                                         pRt.pAllAlteredStr, pRt.pAllAlteredManageStr, pRt.pAppliedReason,
+                                                         pRt.pDataChangedFieldJson, pRt.pUpdBy, pRt.pAuthBy, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
