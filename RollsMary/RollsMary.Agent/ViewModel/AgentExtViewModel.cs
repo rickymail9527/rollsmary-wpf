@@ -629,7 +629,7 @@ namespace RollsMary.Agent.ViewModel {
                     _sensitiveContentChangeStr += Environment.NewLine;
                     _sensitiveContentChangeStr += "幕佬-MD提供" + Environment.NewLine;
                     if (prevMDBossCName != AgentExtByAgentCodeIn.wMDBossCName) {
-                        _sensitiveContentChangeStr += "幕佬-MD提供 " + Environment.NewLine + "由" + prevMDBossCName + " 改為 " + AgentExtByAgentCodeIn.wMDBossCName + Environment.NewLine;
+                        _sensitiveContentChangeStr += "中文名稱 " + Environment.NewLine + "由" + prevMDBossCName + " 改為 " + AgentExtByAgentCodeIn.wMDBossCName + Environment.NewLine;
                     }
                     if (prevMDBossBirthDate != AgentExtByAgentCodeIn.wMDBossBirthDate) {
                         _sensitiveContentChangeStr += "出生日期 " + Environment.NewLine + "由" + (prevMDBossBirthDate == null ? "" : (prevMDBossBirthDate ?? DateTime.Today).ToString(ConstantString.STR_DATE)) + " 改為 " + (AgentExtByAgentCodeIn.wMDBossBirthDate == null ? "" : (AgentExtByAgentCodeIn.wMDBossBirthDate ?? DateTime.Today).ToString(ConstantString.STR_DATE)) + Environment.NewLine;
