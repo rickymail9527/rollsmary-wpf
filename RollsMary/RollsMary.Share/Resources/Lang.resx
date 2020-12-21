@@ -34960,4 +34960,25 @@
   <data name="global_txtCFAPP" xml:space="preserve">
     <value>合資</value>
   </data>
+  <data name="typeSUNPPL_MARKERRPT_Core" xml:space="preserve">
+    <value>借貸現況表</value>
+  </data>
+  <data name="typeSUNPPL_MARKERTRANRPT_Core" xml:space="preserve">
+    <value>借貸提存表</value>
+  </data>
+  <data name="typeSUNPPL_ROLLINGSUMRPT_Core" xml:space="preserve">
+    <value>轉碼總數表</value>
+  </data>
+  <data name="typeSUNPPL_ROLLINGDETAILRPT_Core" xml:space="preserve">
+    <value>轉碼細數表</value>
+  </data>
+  <data name="typeSUNPPL_STORERPT_Core" xml:space="preserve">
+    <value>存碼細數表</value>
+  </data>
+  <data name="typeSUNPPL_COMMRPT_Core" xml:space="preserve">
+    <value>出糧報表</value>
+  </data>
+  <data name="typeSUNPPL_EXPRPT_Core" xml:space="preserve">
+    <value>消費報表</value>
+  </data>
 </root>
