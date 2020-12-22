@@ -658,7 +658,8 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_CHIPI:
                             case SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER:
                             case SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER_REFUND:
-                                #region SMS_STORE||SMS_MONTHLYINT||SMS_CHIPI
+                            case SMSTemplateType.SMS_MTH_INTER_WORK:
+                            #region SMS_STORE||SMS_MONTHLYINT||SMS_CHIPI
                                 //if (pRt.pSMSType SMSTemplateType.SMS_STORE== SMSTemplateType.SMS_STORE.ToString()) {
                                 //_ChipTranStore = _dc.GetSMSChip(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
                                 _ttlAmt = 0;

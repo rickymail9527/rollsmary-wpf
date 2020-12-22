@@ -16064,7 +16064,10 @@
     <value>轉碼及上下數</value>
   </data>
   <data name="type_SMS_GRP_STORE" xml:space="preserve">
-    <value>存取與利息</value>
+    <value>存取</value>
+  </data>
+	<data name="type_SMS_GRP_MTHINT" xml:space="preserve">
+    <value>利息</value>
   </data>
   <data name="type_SMS_GRP_TELEBET" xml:space="preserve">
     <value>電投訊息</value>

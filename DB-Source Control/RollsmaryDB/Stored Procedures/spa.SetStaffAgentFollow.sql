@@ -42,6 +42,13 @@ BEGIN
 		wAgentCodeIn VARCHAR(14)
 	)
 
+	DECLARE
+		@sSyncUrl nvarchar(3000),
+		@sApiName varchar(50) = '',
+        @sDataStr nvarchar(max) = '',
+		@sSyncRefRowID BIGINT,
+		@sUsrRid BIGINT = 0
+
     -- For dbml 
     /*
 	SELECT RowID 
@@ -52,6 +59,11 @@ BEGIN
     SET @sBeginTranCount = @@trancount;
 
     SELECT @pErrCode = 0, @pErrMsg = '';
+
+	/* Api info */
+	SET @sApiName = 'RemoveAgentFollow'	
+	SET @sSyncUrl = dbo.fnTrim(ISNULL((SELECT wValue FROM dbo.mSysTable WHERE wItemCode = 'SunFinance_RemoveAgentFollow_URL'), ''));
+
 
     EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
 
@@ -375,9 +387,12 @@ BEGIN
                      
 
 		  END;
+
+
+		  -----------------------------------------------------------
+		  -- #Delete
 		  ELSE IF (SELECT RecordState FROM #sDataSet_SetStaffFollow WHERE wRowNum = @sLoopStart) = 'D'
 		  BEGIN
-
 
 		  		
 				 SET @pIsSyncToSUNPBX=1;
@@ -417,6 +432,9 @@ BEGIN
 				WHERE sdds.wRowNum = @sLoopStart;
 			 END;
 
+
+			SELECT @pAgentCodeIn = tmp.wAgentCodeIn, @sUsrRid = tmp.wUsrRid, @sSyncRefRowID = tmp.wAgentFollowRid FROM #sDataSet_SetStaffFollow tmp WHERE tmp.wRowNum = @sLoopStart;
+
 		  END;
 
 		  SET @sLoopStart = @sLoopStart + 1;
@@ -455,6 +473,59 @@ BEGIN
 				CLOSE MY_CURSOR
 				DEALLOCATE MY_CURSOR			
 		END
+
+
+		---------------------------------------------------------------------
+		-- #ApiLog . Write
+		DECLARE @cAgentCodeIn VARCHAR(14), @sUsrRidStr VARCHAR(MAX), @cSyncRefRowID BIGINT 
+			
+		DECLARE curDtlDataSet CURSOR FOR
+		SELECT maf.wAgentCodeIn, ds.wAgentFollowRid
+		FROM #sDataSet_SetStaffFollow ds
+		INNER JOIN dbo.mAgentFollow maf ON ds.wAgentFollowRid = maf.RowID WHERE ds.RecordState = 'D'
+		GROUP BY maf.wAgentCodeIn, ds.wAgentFollowRid
+
+		OPEN curDtlDataSet
+		FETCH NEXT FROM curDtlDataSet INTO @cAgentCodeIn, @cSyncRefRowID
+		WHILE @@FETCH_STATUS = 0 BEGIN
+				
+			-- UsrRidStr
+			SELECT @sUsrRidStr = CONCAT('"', STRING_AGG(ds.wUsrRid, '","') WITHIN GROUP (ORDER BY ds.wUsrRid) ,'"')
+			FROM #sDataSet_SetStaffFollow ds INNER JOIN RollsMary.dbo.mAgentFollow maf ON ds.wAgentFollowRid = maf.RowID  
+			WHERE maf.wAgentCodeIn = @cAgentCodeIn AND ds.wAgentFollowRid = @cSyncRefRowID AND ds.RecordState = 'D'
+			GROUP BY maf.wAgentCodeIn, ds.wAgentFollowRid
+
+
+			SELECT @pAgentCodeIn= maf.wAgentCodeIn, @sSyncRefRowID=maf.RowID, @sUsrRid = ds.wUsrRid
+			FROM #sDataSet_SetStaffFollow ds
+			INNER JOIN dbo.mAgentFollow maf ON ds.wAgentFollowRid = maf.RowID 
+			INNER JOIN dbo.mAgentFollowDtl AS mafd ON ds.RowID = mafd.RowID
+			WHERE ds.wRowNum=@sRuningIndex
+					
+			SET @sDataStr = '{"agentExternalId": "'+ ISNULL(@cAgentCodeIn,'') + '","agentFollows": [' + ISNULL(@sUsrRidStr,'') + ']}';
+
+			EXEC [spa].[WriteApiLog] 
+				@pCompNo = @pMainCompNo,
+				@pApiName = @sApiName,
+				@pQueryStr = @sSyncUrl,
+				@pPostData = @sDataStr,
+				@pTranType = 'O',
+				@pSrc = 'RollsMary',
+				@pResponse = '',
+				@pFailCnt = 0,
+				@pReferRID = @cSyncRefRowID,
+				@pStatus = 'O',
+				@pActionDt = NULL,
+				@pType = '',
+				@pRtnCode = @pErrCode OUTPUT,
+				@pErrMsg = @pErrMsg OUTPUT          
+							
+
+			FETCH NEXT FROM curDtlDataSet INTO @cAgentCodeIn, @cSyncRefRowID
+		END
+		CLOSE curDtlDataSet
+		DEALLOCATE curDtlDataSet
+		-----------------------------------
 
 
 	   -- Return RowID affected
