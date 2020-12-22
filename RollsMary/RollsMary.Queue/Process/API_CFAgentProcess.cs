@@ -7,13 +7,12 @@ using RollsMary.Queue.DataContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace RollsMary.Queue {
     public partial class ApiProcess {
-        public void ProcessCFAgent(long pAccountInfoApplicationRid) {
-            int? _errCode = 0;
-            string _errMsg = "";
+        public void ProcessCFAgent(long pAccountInfoApplicationRid, ref int? pErrCode, ref string pErrMsg) {
             long? _RecRowID = 0;
             GetAccountInfoApplicationByRowIDResult _data = __info.GetAccountInfoApplicationByRowID(pAccountInfoApplicationRid);
 
@@ -30,12 +29,12 @@ namespace RollsMary.Queue {
                     _agent = _setAgentRt.pAgentLstData.Select(s => s.CastWithPropertyNames<GetAgent_ByKeyResult>()).FirstOrDefault();
                     GetAgentByKeyRt _agentByKeyRt = new GetAgentByKeyRt { RowID = 0, AgentCodeIn = _agent.wAgentCodeIn };
 
-                    _agentOld = _agentInfo.GetAgent_ByKey(_agentByKeyRt, ref _errMsg);
+                    _agentOld = _agentInfo.GetAgent_ByKey(_agentByKeyRt, ref pErrMsg);
 
-                    _agentInfo.SetAgent(_setAgentRt, ref _errCode, ref _errMsg);
+                    _agentInfo.SetAgent(_setAgentRt, ref pErrCode, ref pErrMsg);
 
-                    if (_errMsg == "OK") {
-                        //__info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref _errCode, ref _errMsg);
+                    if (pErrMsg == "OK") {
+                        //__info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref pErrCode, ref pErrMsg);
                         if (_agentOld != null) {
                             if (_agent.wType == "AGENT") {
                                 //可負數卡Send Email
@@ -49,7 +48,7 @@ namespace RollsMary.Queue {
                                         pUpdBy = _agent.wUpdBy,
                                         pAuthoize = _agent.wAuthBy,
                                     };
-                                    string msg = _agentInfo.SetNegativeStoreSendEmail(_rt, ref _errMsg);
+                                    string msg = _agentInfo.SetNegativeStoreSendEmail(_rt, ref pErrMsg);
                                 }
                             }
 
@@ -62,12 +61,22 @@ namespace RollsMary.Queue {
                             SetTransferSMSRt pRt = new SetTransferSMSRt();
 
                             if (!string.IsNullOrEmpty(_data.AllAlteredStr)) {
-                                pRt = new SetTransferSMSRt();
+                                GetUsrSMSRt UsrSMSRt = new GetUsrSMSRt() {
+                                    pAgentCodeIn = _agent.wAgentCodeIn
+                                };
+                                string UsrSMSMsg = "";
+                                List<RollsMary.Data.DataContext.AgentContext.GetUsrSMSTel_ByUserResult> _usrSMSList = _agentInfo.GetUsrSMSTel_ByUser(UsrSMSRt, ref UsrSMSMsg);
+
+                                List<RollsMary.Data.DataContext.AgentContext.GetUsrSMSTel_ByUserResult> OrgUsrSMSTel_ByUser = new List<RollsMary.Data.DataContext.AgentContext.GetUsrSMSTel_ByUserResult>(_usrSMSList.Where(w => w.wSMSGrp.StartsWith("SMS_")).ToList());
+
+                                    pRt = new SetTransferSMSRt();
                                 pRt.pAgentCodeIn = _agent.wAgentCodeIn;
                                 pRt.pSMSType = SMSTemplateType.SMS_AGENTUPD;
                                 pRt.bMainCompNo = 95;
                                 pRt.pCompNo = 95;
                                 pRt.bActionType = 'I';
+                                pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+                                pRt.pCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
 
                                 Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
                                 _smsTmp.wAgentCode = _agent.wAgentCode;
@@ -81,7 +90,10 @@ namespace RollsMary.Queue {
                                 pRt.pAgentUpdateModel = _smsTmp;
                                 pRt.pUpdBy = _agent.wUpdBy;
 
-                                _smsInfo.SetTransferSMS(pRt, ref _errMsg);
+                                pRt.pOrgSMSTel = new List<string>();
+                                pRt.pOrgSMSTel = OrgUsrSMSTel_ByUser.Where(m => m.wSMSGrp == "SMS_GRP_ACCOUNT").Select(s => "+" + s.wDialCode + "-" + s.wTel).ToList();
+
+                                _smsInfo.SetTransferSMS(pRt, ref pErrMsg);
                             }
 
                             //SMS - SMS_AGENTUPD_MANAGE
@@ -92,6 +104,8 @@ namespace RollsMary.Queue {
                                 pRt.bMainCompNo = 95;
                                 pRt.pCompNo = 95;
                                 pRt.bActionType = 'I';
+                                pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+                                pRt.pCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
 
                                 Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
                                 _smsTmp.wAgentCode = _agent.wAgentCode;
@@ -105,7 +119,7 @@ namespace RollsMary.Queue {
                                 pRt.pAgentUpdateModel = _smsTmp;
                                 pRt.pUpdBy = _agent.wUpdBy;
 
-                                _smsInfo.SetTransferSMS(pRt, ref _errMsg);
+                                _smsInfo.SetTransferSMS(pRt, ref pErrMsg);
                             }
 
                             //SMS - 可負數帳戶監控 SMS
@@ -116,6 +130,8 @@ namespace RollsMary.Queue {
                                     pRt.pSMSType = SMSTemplateType.SMS_STORE_NEGATIVE;
                                     pRt.bMainCompNo = 95;
                                     pRt.bActionType = 'I';
+                                    pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+                                    pRt.pCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
 
                                     Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
                                     _smsTmp.wAgentCode = _agent.wAgentCode;
@@ -129,31 +145,34 @@ namespace RollsMary.Queue {
                                     _smsTmp.wCurDateTime = _agent.wUpdDt ?? DateTime.UtcNow.AddHours(8);
                                     pRt.pAgentUpdateModel = _smsTmp;
                                     pRt.pUpdBy = _agent.wUpdBy;
-                                    _smsInfo.SetTransferSMS(pRt, ref _errMsg);
+                                    _smsInfo.SetTransferSMS(pRt, ref pErrMsg);
                                 }
                             }
                         }
                     }
-                }  
-				if (!string.IsNullOrEmpty(_data.AgentExtUpdateJson)) {
+                }
+
+                if (!string.IsNullOrEmpty(_data.AgentExtUpdateJson)) {
                     //Data Update 
                     SetAgentExtRt _setAgentExtRt = new SetAgentExtRt();
                     _setAgentExtRt = JsonConvert.DeserializeObject<SetAgentExtRt>(_data.AgentExtUpdateJson);
 
-                    _agentInfo.SetAgentExt(_setAgentExtRt, ref _RecRowID, ref _errCode, ref _errMsg);
+                    _agentInfo.SetAgentExt(_setAgentExtRt, ref _RecRowID, ref pErrCode, ref pErrMsg);
 
-                    //__info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref _errCode, ref _errMsg);
-
-                }
-                if (!string.IsNullOrEmpty(_data.AgentAuthAccessJson)) {
-                    //Data Update 
-                    SetAgentAuthAccessRt _setAgentAuthAccessRt = new SetAgentAuthAccessRt();
-                    _setAgentAuthAccessRt = JsonConvert.DeserializeObject<SetAgentAuthAccessRt>(_data.AgentAuthAccessJson);
-                    _agentInfo.SetAgentAuthAccess(_setAgentAuthAccessRt, ref _errCode, ref _errMsg);
+                    //__info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref pErrCode, ref pErrMsg);
 
                 }
-                if (_errMsg == "OK") {
-                    __info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref _errCode, ref _errMsg);
+                if (pErrMsg == "OK") {
+                    if (!string.IsNullOrEmpty(_data.AgentAuthAccessJson)) {
+                        //Data Update 
+                        SetAgentAuthAccessRt _setAgentAuthAccessRt = new SetAgentAuthAccessRt();
+                        _setAgentAuthAccessRt = JsonConvert.DeserializeObject<SetAgentAuthAccessRt>(_data.AgentAuthAccessJson);
+                        _agentInfo.SetAgentAuthAccess(_setAgentAuthAccessRt, ref pErrCode, ref pErrMsg);
+
+                    }
+                }
+                if (pErrMsg == "OK") {
+                    __info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref pErrCode, ref pErrMsg);
                 }
             }
         }

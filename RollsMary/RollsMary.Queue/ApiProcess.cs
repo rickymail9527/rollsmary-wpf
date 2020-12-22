@@ -1811,6 +1811,8 @@ namespace RollsMary.Queue {
                         break;
                     case "CF_AGENT_UPDATE":
                         try {
+                            int? _errCode = 0;
+                            string _errMsg = "";
                             long _AccountInfoApplicationRid = 0;
 
                             pData.wSpParam = pData.wSpParam.Replace(" ", "");
@@ -1820,18 +1822,18 @@ namespace RollsMary.Queue {
                                 if (spParam.StartsWith("@pAccountInfoApplicationRid")) {
                                     _AccountInfoApplicationRid = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
 
-                                    ProcessCFAgent(_AccountInfoApplicationRid);
+                                    ProcessCFAgent(_AccountInfoApplicationRid, ref _errCode, ref _errMsg);
                                 }
                             }
 
-                            int? _errCode = 0;
-                            //ProcessAgentPreferenceDtl(pAgentCodeIn, pProcessCode, ref _errCode, ref pMsg);
-                            if (string.IsNullOrEmpty(pMsg)) {
+                            if (_errMsg == "OK") {
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
+                            } else {
+                                __info.UpdateQueProcs(pData.RowID, pMsg, "F"); ;
                             }
 
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                 }
