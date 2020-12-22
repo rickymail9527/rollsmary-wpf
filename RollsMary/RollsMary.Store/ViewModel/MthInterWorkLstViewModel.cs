@@ -575,7 +575,7 @@ namespace RollsMary.Store.ViewModel {
         private void SendSMS(long wRowID) {
             List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
             Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            _smsModel.SMSType = SMSTemplateType.SMS_STORE;
+            _smsModel.SMSType = SMSTemplateType.SMS_MTH_INTER_WORK;
             _smsModel.MainCompNo = LoginInfo.wCompMainNo;
             _smsModel.ActionType = 'I';
             _smsModel.RowID = wRowID;
