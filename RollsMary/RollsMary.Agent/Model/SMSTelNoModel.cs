@@ -36,6 +36,11 @@
             get { return __wTelSMS_STORE; }
             set { __wTelSMS_STORE = value; }
         }
+        private string __wTelSMS_MTHINT = "";
+        public string wTelSMS_MTHINT {
+            get { return __wTelSMS_MTHINT; }
+            set { __wTelSMS_MTHINT = value; }
+        }
         private string __wTelSMS_EXPENSE = "";
         public string wTelSMS_EXPENSE {
             get { return __wTelSMS_EXPENSE; }
