@@ -7,6 +7,7 @@ using RollsMary.Queue.DataContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace RollsMary.Queue {
@@ -60,12 +61,22 @@ namespace RollsMary.Queue {
                             SetTransferSMSRt pRt = new SetTransferSMSRt();
 
                             if (!string.IsNullOrEmpty(_data.AllAlteredStr)) {
-                                pRt = new SetTransferSMSRt();
+                                GetUsrSMSRt UsrSMSRt = new GetUsrSMSRt() {
+                                    pAgentCodeIn = _agent.wAgentCodeIn
+                                };
+                                string UsrSMSMsg = "";
+                                List<RollsMary.Data.DataContext.AgentContext.GetUsrSMSTel_ByUserResult> _usrSMSList = _agentInfo.GetUsrSMSTel_ByUser(UsrSMSRt, ref UsrSMSMsg);
+
+                                List<RollsMary.Data.DataContext.AgentContext.GetUsrSMSTel_ByUserResult> OrgUsrSMSTel_ByUser = new List<RollsMary.Data.DataContext.AgentContext.GetUsrSMSTel_ByUserResult>(_usrSMSList.Where(w => w.wSMSGrp.StartsWith("SMS_")).ToList());
+
+                                    pRt = new SetTransferSMSRt();
                                 pRt.pAgentCodeIn = _agent.wAgentCodeIn;
                                 pRt.pSMSType = SMSTemplateType.SMS_AGENTUPD;
                                 pRt.bMainCompNo = 95;
                                 pRt.pCompNo = 95;
                                 pRt.bActionType = 'I';
+                                pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+                                pRt.pCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
 
                                 Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
                                 _smsTmp.wAgentCode = _agent.wAgentCode;
@@ -79,6 +90,9 @@ namespace RollsMary.Queue {
                                 pRt.pAgentUpdateModel = _smsTmp;
                                 pRt.pUpdBy = _agent.wUpdBy;
 
+                                pRt.pOrgSMSTel = new List<string>();
+                                pRt.pOrgSMSTel = OrgUsrSMSTel_ByUser.Where(m => m.wSMSGrp == "SMS_GRP_ACCOUNT").Select(s => "+" + s.wDialCode + "-" + s.wTel).ToList();
+
                                 _smsInfo.SetTransferSMS(pRt, ref pErrMsg);
                             }
 
@@ -90,6 +104,8 @@ namespace RollsMary.Queue {
                                 pRt.bMainCompNo = 95;
                                 pRt.pCompNo = 95;
                                 pRt.bActionType = 'I';
+                                pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+                                pRt.pCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
 
                                 Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
                                 _smsTmp.wAgentCode = _agent.wAgentCode;
@@ -114,6 +130,8 @@ namespace RollsMary.Queue {
                                     pRt.pSMSType = SMSTemplateType.SMS_STORE_NEGATIVE;
                                     pRt.bMainCompNo = 95;
                                     pRt.bActionType = 'I';
+                                    pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
+                                    pRt.pCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
 
                                     Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
                                     _smsTmp.wAgentCode = _agent.wAgentCode;
