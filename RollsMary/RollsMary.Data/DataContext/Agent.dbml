@@ -1435,55 +1435,6 @@
       <Column Name="wDept" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentCardInfo" Method="GetAgentCardInfo">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCardCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pYear" Type="System.String" DbType="VarChar(4)" />
-    <Parameter Name="pMonth" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetAgentCardInfoResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wMainCardCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCardCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wFullCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wCName_First" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCName_Last" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wFullEName" Type="System.String" DbType="NVarChar(41)" CanBeNull="true" />
-      <Column Name="wEName_First" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wEName_Last" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wBirthDay" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wIdNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wTelCountryCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wTelNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wShowIOU" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wShowDeposit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wShowDepositCard" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wShowRoll" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wShowExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wShowComm" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wShowDrink" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wExpireDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wMainCard" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wCardExpAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wCardExpAmt_Int" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wCardExpAmt_Ext" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wTempCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wCardGroup" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRoveCountryMapping" Method="GetRoveCountryMapping">
     <ElementType Name="GetRoveCountryMappingResult">
       <Column Name="wCountryCode" Type="System.String" DbType="Char(3) NOT NULL" CanBeNull="false" />
@@ -7130,6 +7081,56 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SetAgentExtResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentCardInfo" Method="GetAgentCardInfo">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCardCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYear" Type="System.String" DbType="VarChar(4)" />
+    <Parameter Name="pMonth" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetAgentCardInfoResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wMainCardCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCardCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCardNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wFullCName" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCName_First" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCName_Last" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wFullEName" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wEName_First" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wEName_Last" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wBirthDay" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wIdNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTelCountryCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTelNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wShowIOU" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wShowDeposit" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wShowDepositCard" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wShowRoll" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wShowExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wShowComm" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wShowDrink" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wExpireDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wMainCard" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUpdCName" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wUpdEName" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCardExpAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCardExpAmt_Int" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCardExpAmt_Ext" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTempCreditAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCardGroup" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCardIdentity" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetRollingByYearMth" Method="GetRollingByYearMth">

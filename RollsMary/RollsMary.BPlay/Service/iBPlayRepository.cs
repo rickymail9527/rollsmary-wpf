@@ -28,6 +28,8 @@ namespace RollsMary.BPlay.Service {
 
         Task<GetTransferAllTran_BPlayRp> GetTransferAllTran_BPlayAsync(GetTransferAllTran_BPlayRt pRt);
 
+        GetTransferAllTran_BPlayRp GetTransferAllTran_BPlay(GetTransferAllTran_BPlayRt pRt);
+
         SetBPlayRp SetBPlay(SetBPlayRt pRt);
 
         SetBPlaySettleRp SetBPlaySettle(SetBPlaySettleRt pRt);

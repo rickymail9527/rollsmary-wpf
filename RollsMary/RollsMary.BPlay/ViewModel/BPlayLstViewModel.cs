@@ -34,6 +34,7 @@ namespace RollsMary.BPlay.ViewModel {
         }
 
         private IBPlayRepository __repository;
+        private Base.Service.IBaseRepository _baserepository = new Base.Service.BaseRepository();
 
         public BPlayLstViewModel(IBPlayRepository pRepository) { __repository = pRepository; }
 
@@ -172,6 +173,15 @@ namespace RollsMary.BPlay.ViewModel {
             }
         }
 
+        private ICommand __ViewRelatedOutstandingCommand;
+        public ICommand ViewRelatedOutstandingCommand {
+            get {
+                if (__ViewRelatedOutstandingCommand == null) {
+                    __ViewRelatedOutstandingCommand = new RelayCommand<object>((param) => View_RelatedOutstanding((GetBPlayTranDtlResult)param));
+                }
+                return __ViewRelatedOutstandingCommand;
+            }
+        }
         #endregion
 
         #region Data Binding
@@ -264,6 +274,22 @@ namespace RollsMary.BPlay.ViewModel {
         private void Continue_Data(GetBPlayTranDtlResult pRecord) {
             CreateFlowPopup(typeof(View.BPlayDtlView).Module.Name, typeof(View.BPlayDtlView).FullName, ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = pRecord.wRefNo, pCapitalType = pRecord.wCapitalType, pCapLimit = pRecord.wCapLimit ?? 'N', pBPlayRollSource = pRecord.wRollSource, bActionType = ActionType.EDIT, pRateType = pRecord.wRateType }, new BPlayModel() { bRowID = pRecord.RowID, bRefNo = pRecord.wRefNo, pBPlayTranRID = pRecord.wBPlayTranRID }, ActionType.CONTINUE);
             //CreatePage(typeof(View.BPlayDtlView).Module.Name, typeof(View.BPlayDtlView).FullName, ViewModelCode.BPLAY_DTL, new Model.BPlayModel() { bRowID = pRecord.RowID, bRefNo = pRecord.wRefNo, pBPlayTranRID = pRecord.wBPlayTranRID }, ActionType.CONTINUE);
+        }
+
+        private void View_RelatedOutstanding(GetBPlayTranDtlResult pRecord) {
+            string _isSkip = "N";
+            _isSkip = _baserepository.GetIsSkipAgentRelatedOutstandingAuthRight(LoginInfo.wUserRid ?? 0, this.FunctionCd);
+            Set_FunctionEvent("SKIP_AUTH", _isSkip ?? "N", typeof(string));
+
+            Check_ActionCodeProcess(ActionType.SEARCH.ToString(), new ModelBase() { bFunctionCd = ViewModelCode.AGENTRELATEDOUTSTANDING, bRefNo = pRecord.wRefNo }, ViewModelCode.AGENTRELATEDOUTSTANDING);
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            base.px_ProcessAction(pFunctionCd, pActionType, pParam);
+            
+            if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING) {
+                CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bRefNo = pParam.bRefNo }, true);
+            }
         }
 
         private void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {

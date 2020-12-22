@@ -55,6 +55,9 @@ namespace RollsMary.Base.ViewModel {
 
             SimpleIoc.Default.Register<Popup.PopupMessageQRCodeViewModel>();
             SimpleIoc.Default.Register<Popup.PopupMessageQRCodeV2ViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAgentRelatedOutstandingViewModel>();
+
+            SimpleIoc.Default.Register<Popup.PopupMessageConfirmViewModel>();
         }
 
 
@@ -355,6 +358,20 @@ namespace RollsMary.Base.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopupAgentRelatedOutstandingViewModel PopupAgentRelatedOutstanding(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupAgentRelatedOutstandingViewModel>(pKey);
+            Popup.PopupAgentRelatedOutstandingViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupAgentRelatedOutstandingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupMessageConfirmViewModel PopupMessageConfirm(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupMessageConfirmViewModel>(pKey);
+            Popup.PopupMessageConfirmViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupMessageConfirmViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.BaseRepository>();
 
@@ -403,7 +420,9 @@ namespace RollsMary.Base.ViewModel {
 
             SimpleIoc.Default.Unregister<Popup.PopupMessageQRCodeViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupMessageQRCodeV2ViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupAgentRelatedOutstandingViewModel>();
 
+            SimpleIoc.Default.Unregister<Popup.PopupMessageConfirmViewModel>();
         }
     }
 }

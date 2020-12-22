@@ -43,6 +43,8 @@ using System.Windows.Threading;
 using static RollsMary.Share.Global.Constants.AgentApplication;
 using static RollsMary.Share.Global.Constants.Department;
 
+using System.Web.Script.Serialization;
+
 namespace RollsMary.Core.ViewModel {
 
     public class MainViewModel : ViewModelBase {
@@ -652,6 +654,7 @@ namespace RollsMary.Core.ViewModel {
                 if (e == null)
                     return;
 
+                string _orgInputKeyStr = __inputKeyStr;
                 System.Diagnostics.Debug.WriteLine("--------" + e.KeyCode);
 
                 char _currentChar = ' ';
@@ -727,40 +730,119 @@ namespace RollsMary.Core.ViewModel {
 
                         __QRDataResult = Func.StringToCaseSensitive(__QRDataResult, false, '-').Replace("`", "");
 
-                        string __privateKey_apps = "-----BEGIN RSA PRIVATE KEY-----"
-                            + "MIICXQIBAAKBgQDEbxvoY8sITwkWhK2I8tvo9GXlFGYpM/MHTgF3w5x/N0/DwTGW"
-                            + "kHoSqLEpAGzP9BfQ1yN+p8CA4AuJWDB0AT27mgnpI8PC6bRPyZIT34IzBriO/HUp"
-                            + "6+0wo/BiNtNUPFafrGuZZg48wrZIj4dAxeJoQCEi9C8WVwYdMJ5xpu8+WQIDAQAB"
-                            + "AoGBAJrrHdFrUqac3of533qQPks85FeEfQWlyNdL9/BiPzw9fRTfeqJKE1w/2miB"
-                            + "w09GLLox0faDiliZWb/Z42y5xdqYb+mISLQL/Br6/Gud6TC8TbpDWu3NeaOaUQnN"
-                            + "eGZs1zbop1d0sCGqwqrzd9TabjmrpR2LgFF1drkifc1MkkjhAkEA/HkbkCEdFm9f"
-                            + "toC8/rcJ1joKlHjTcT/BvR7IVhKRhN8ZWur0aOjzNtSf6EXCOyVH5b0NXtrSlWqT"
-                            + "ngdhkIEYDQJBAMctmEqgjlMsp0o3nPD+6piaidRNNFTR0ok+aF2JmENwprOestto"
-                            + "cCfMv6yU1OahkUWatbheBG2xdNLQ1eNggH0CQBLwMrUZBsmMCS3zcjnZGQ/MwsZo"
-                            + "WdQA6FN7X6O1ON0yrwA256aG8teGE4ik0vEE1uPQzpPy7iDvIauU+iiQxnECQHEC"
-                            + "LaYp8pa+fyxc4W7bM7/h7tHF/Csj4ZB9GDn6F6osAGlpYZGbcAck5JvG1gUFJqeX"
-                            + "YAN7VIfoZ6A1XSXlWwECQQCvLUsM4gz9wYUvt1GbMok3y+SVGg5bGSK4/e0P6V2E"
-                            + "2sUg6QuNhpaNgcWzLsKV9F92zGIKcnDX5TWle/WtHOax"
-                            + "-----END RSA PRIVATE KEY-----";
+                        //string __privateKey_apps = "-----BEGIN RSA PRIVATE KEY-----"
+                        //    + "MIICXQIBAAKBgQDEbxvoY8sITwkWhK2I8tvo9GXlFGYpM/MHTgF3w5x/N0/DwTGW"
+                        //    + "kHoSqLEpAGzP9BfQ1yN+p8CA4AuJWDB0AT27mgnpI8PC6bRPyZIT34IzBriO/HUp"
+                        //    + "6+0wo/BiNtNUPFafrGuZZg48wrZIj4dAxeJoQCEi9C8WVwYdMJ5xpu8+WQIDAQAB"
+                        //    + "AoGBAJrrHdFrUqac3of533qQPks85FeEfQWlyNdL9/BiPzw9fRTfeqJKE1w/2miB"
+                        //    + "w09GLLox0faDiliZWb/Z42y5xdqYb+mISLQL/Br6/Gud6TC8TbpDWu3NeaOaUQnN"
+                        //    + "eGZs1zbop1d0sCGqwqrzd9TabjmrpR2LgFF1drkifc1MkkjhAkEA/HkbkCEdFm9f"
+                        //    + "toC8/rcJ1joKlHjTcT/BvR7IVhKRhN8ZWur0aOjzNtSf6EXCOyVH5b0NXtrSlWqT"
+                        //    + "ngdhkIEYDQJBAMctmEqgjlMsp0o3nPD+6piaidRNNFTR0ok+aF2JmENwprOestto"
+                        //    + "cCfMv6yU1OahkUWatbheBG2xdNLQ1eNggH0CQBLwMrUZBsmMCS3zcjnZGQ/MwsZo"
+                        //    + "WdQA6FN7X6O1ON0yrwA256aG8teGE4ik0vEE1uPQzpPy7iDvIauU+iiQxnECQHEC"
+                        //    + "LaYp8pa+fyxc4W7bM7/h7tHF/Csj4ZB9GDn6F6osAGlpYZGbcAck5JvG1gUFJqeX"
+                        //    + "YAN7VIfoZ6A1XSXlWwECQQCvLUsM4gz9wYUvt1GbMok3y+SVGg5bGSK4/e0P6V2E"
+                        //    + "2sUg6QuNhpaNgcWzLsKV9F92zGIKcnDX5TWle/WtHOax"
+                        //    + "-----END RSA PRIVATE KEY-----";
+                        //string _decryptedStr = Share.Helper.API_Cryptography.DecryptAppsQRCode(__privateKey_apps, __QRDataResult);
 
-
-                        string _decryptedStr = Share.Helper.API_Cryptography.DecryptAppsQRCode(__privateKey_apps, __QRDataResult);
+                         Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                        string _decryptedStr = _symCrpt.Decrypt(__QRDataResult);
 
                         //_decryptedStr = "1";
-                        string appsqrcodestr = __repository.SUNAPPS_GetQRCodeData(_decryptedStr);
+                        //string appsqrcodestr = __repository.SUNAPPS_GetQRCodeData(_decryptedStr);
+
+                        GetFinanceAppsLivePitRequestContentRt _rt = new GetFinanceAppsLivePitRequestContentRt();
+                        _rt.pQRCodeID = _decryptedStr;
+                        GetFinanceAppsLivePitRequestContentRp _rp = __repository.GetFinanceAppsLivePitRequestContent(_rt);
+
+                        List<FinanceAppQRCodeModel> _list = new List<FinanceAppQRCodeModel>();
+                        List<FinanceAppQRCodeDtlModel> _detailList = new List<FinanceAppQRCodeDtlModel>();
 
 
-                        if (!appsqrcodestr.Contains("\"status_code\":404") && !appsqrcodestr.StartsWith("[Err]")) {
-                            if (__isQREnabled)
-                                __broadcast.SendToChannel("RollsMaryQR_APPS", appsqrcodestr);
-                        } else {
-                            ShowMessage(DialogType.Error, appsqrcodestr);
+
+                        if (_rp != null && _rp.wLst != null && _rp.wLst.Any()) {
+                            int _Seq = 1;
+                            foreach (var item in _rp.wLst) {
+                                _detailList.Add(new FinanceAppQRCodeDtlModel() {
+
+                                    serviceNo = item.serviceNo,
+                                    agentCode = item.agentCode,
+                                    agentName = item.agentName,
+                                    agentTypeCode = "",
+                                    currencyCode = item.currencyCode,
+                                    serviceType = item.serviceType,
+                                    openType = item.openType,
+                                    amount = item.amount,
+                                    remarks = item.remarks,
+                                    authorName = item.authorName,
+                                    agentSysName = item.agentName,
+                                    seqNo = _Seq
+                                });
+                                _Seq++;
+                            }
+
+                            var _data = _rp.wLst.FirstOrDefault();
+
+                            _list.Add(new FinanceAppQRCodeModel() {
+
+                                serviceNo = _data.serviceNo,
+                                serviceTitle = _data.serviceTitle,
+                                companyNo = _data.companyNo,
+                                companyName = _data.companyName,
+                                reservationType = _data.reservationType,
+                                reservationTime = null,
+                                expiredAt = null,
+                                services = _detailList
+                            });
+
+                            string appsqrcodestr = new JavaScriptSerializer().Serialize(_list);
+                            appsqrcodestr = appsqrcodestr.Substring(1, appsqrcodestr.Length - 1);
+                            appsqrcodestr = appsqrcodestr.Remove(appsqrcodestr.Length - 1);
+
+
+                            /* result sample from SUNApp*/
+                            //string appsqrcodestr = "{'createAreaCode': null, 'createPhoneNo': null,'createAgent': null, 'serviceTitle': '123','serviceNo': 'N8F6G9','companyNo': null,'companyName': null,'services': [{'serviceNo': 'N8F6G9','agentCode': '001組 9999','agentName': '陳大文','reservationType': 1,'reservationTime': null,'currencyCode': 'HKD','authorName': '陳大文','serviceType': 1,'serviceTypeName': '入場','openType':'','amount': '1.0000','remarks': null,'content': '入場 HKD 1 萬','expiredAt': null}]}";
+
+
+                            if (!appsqrcodestr.Contains("\"status_code\":404") && !appsqrcodestr.StartsWith("[Err]")) {
+                                if (__isQREnabled)
+                                    __broadcast.SendToChannel("RollsMaryQR_APPS", appsqrcodestr);
+                            } else {
+                                ShowMessage(DialogType.Error, appsqrcodestr);
+                            }
+
+
+                        } else { 
+                            ShowMessage(DialogType.Error, "QRCode" + Lang.global_msgErrRecordNotFound ); 
                         }
+
+                    
 
 
                     } catch (Exception ex) {
                         ShowMessage(DialogType.Error, ex.ToString());
                     }
+
+
+
+
+
+                    /* Sun Finance */
+
+                    //string appsqrcodestr = "{'createAreaCode': null, 'createPhoneNo': null,'createAgent': null, 'serviceTitle': '123','serviceNo': 'N8F6G9','companyNo': null,'companyName': null,'services': [{'serviceNo': 'N8F6G9','agentCode': '001組 9999','agentName': '陳大文','reservationType': 1,'reservationTime': null,'currencyCode': 'HKD','authorName': '陳大文','serviceType': 1,'serviceTypeName': '入場','openType':'','amount': '1.0000','remarks': null,'content': '入場 HKD 1 萬','expiredAt': null}]}";
+
+                    //__broadcast.SendToChannel("RollsMaryQR_APPS", appsqrcodestr);
+
+                    //string __QRDataResult = Func.ExtractFromString(_orgInputKeyStr, _prefix, "``y").FirstOrDefault() ?? "";
+                    //string newOdd = __QRDataResult.ToString().Replace("``a", "");
+                    //newOdd = newOdd.ToString().Replace("``y", "");
+
+                    //Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                    //_symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                    //string _decryptedStr = _symCrpt.Decrypt(newOdd);
 
 
                 } else if (_isEnd) {

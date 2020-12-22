@@ -21,6 +21,7 @@
         public const string IVRSTATUS = "IVRSTATUS";
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
         public const string POPUPMESSAGECONFIRMCASHOUT = "POPUPMESSAGECONFIRMCASHOUT";
+        public const string POPUPMESSAGECONFIRMSMSNOTICE = "POPUPMESSAGECONFIRMSMSNOTICE";
         public const string TRANSFERALLTRAN = "TRANSFERALLTRAN";
         public const string SEARCHPANELCONFIG = "SEARCHPANELCONFIG";
         public const string SUNERP_SEARCHPANELCONFIG = "SUNERP_SEARCHPANELCONFIG";
@@ -30,6 +31,7 @@
         public const string UCCLIENTDETAILS = "UCCLIENTDETAILS";
         public const string CLIENTDETAILS = "CLIENTDETAILS";
         public const string DEVICESELECTOR = "DEVICESELECTOR";
+        public const string AGENTRELATEDOUTSTANDING = "AGENTRELATEDOUTSTANDING";
 
         public const string AGENTDTL = "AGENTDTL";
         public const string AGENTEXT = "AGENTEXT";
@@ -60,6 +62,7 @@
         public const string POPUPMODIFYBENEFITS = "POPUPMODIFYBENEFITS";
         public const string AGENTLOGCHANGEDTL = "AGENTLOGCHANGEDTL";
         public const string POPUPAGENTACCTYPEIMPORTPREVIEW = "POPUPAGENTACCTYPEIMPORTPREVIEW";
+        public const string POPUPAGENTPRINTCARD = "POPUPMEMBERCARD_PRINT";
 
         //Place
         public const string PLACE = "PLACE";
@@ -82,7 +85,7 @@
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
         public const string SUNERP_PIT = "SUNERP_PIT";
         public const string SUNERP_PITINFOMANAGEMENT = "SUNERP_PITINFOMANAGEMENT";
-        
+
         public const string CEFPITREGISTER = "CefPitRegister";
         public const string CEFTABLEFOLLOWMANAGEMENT = "CefTableFollowManagement";
         public const string CEFPITSUPPORT = "CEFPITSUPPORT";
@@ -575,7 +578,7 @@
         public const string LIMOBOOKING = "LIMOBOOKING";
         public const string MDDASHBOARD = "MDDASHBOARD";
         public const string COMPLAINTREQUESTSUMMARY = "COMPLAINTREQUESTSUMMARY";
-        public const string SUNERP_CUSTOMERMANAGEMENT = "SUNERP_CUSTOMERMANAGEMENT"; 
+        public const string SUNERP_CUSTOMERMANAGEMENT = "SUNERP_CUSTOMERMANAGEMENT";
 
         //Enquiry
         public const string TRANLOGENQUIRY = "TRANLOGENQUIRY";
@@ -1159,6 +1162,12 @@
         public const string POPUPMDAGENTCOMPINFO = "POPUPMDAGENTCOMPINFO";
         public const string POPUPMDAGENTOTHERINFO = "POPUPMDAGENTOTHERINFO";
         public const string SUNERP_PREFERENCEPROFILE = "SUNERP_PREFERENCEPROFILE";
+        public const string MEMGIFTTRANLST = "MEMGIFTTRANLST";
+        public const string MEMGIFTTICKETLST = "MEMGIFTTICKETLST";
+        public const string MEMGIFTTICKETSET = "MEMGIFTTICKETSET";
+        public const string MEMGIFTTICKETUSERROLELST = "MEMGIFTTICKETUSERROLELST";
+        public const string MEMGIFTDEPTRANLST = "MEMGIFTDEPTRANLST";
+        public const string MEMGIFTFREEZETRANLST = "MEMGIFTFREEZETRANLST";
 
 
         //VIP

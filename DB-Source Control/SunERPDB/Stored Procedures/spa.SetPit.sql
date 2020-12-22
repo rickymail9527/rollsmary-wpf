@@ -600,6 +600,7 @@ BEGIN
         @sXML_TripSMSQue			XML,
         @sXML_MDTripSMSQue			XML,
 		@sXML_CustomerExt			XML,
+		@sXML_CheckInSMSQue			XML,
 		-- added new setpit
         @sIsexec_Roll				CHAR(1)			= 'Y',
         @sIsexec_Seat				CHAR(1)			= 'Y',
@@ -625,6 +626,7 @@ BEGIN
 		@sIsSetTRSMSQue				CHAR(1)			= 'N',
         @sIsSetTripSMSQue			CHAR(1)			= 'N',
         @sIsSetMDTripSMSQue			CHAR(1)			= 'N',
+		@sIsSetCheckInSMSQue		CHAR(1)			= 'N',
         @sAgentCodeIn				VARCHAR(14)		= '',
 		@sInputType					VARCHAR(10)		= '',
 		@sOrgXMLStr					NVARCHAR(MAX),
@@ -633,6 +635,7 @@ BEGIN
         @sJsonTripSMSQueRequest		NVARCHAR(4000),
         @sJsonSMSQueRequest			NVARCHAR(4000),
 		@sJsonTRSMSQueRequest		NVARCHAR(4000),
+		@sJsonCheckInSMSQueRequest	NVARCHAR(4000),
 		@sCheckInDT					DATETIME2(7),
 		@sIsDuplicateCheck			CHAR(1)			= 'Y',
 		@sIsPitTranNewRowID			CHAR(1)			= 'N',
@@ -3255,11 +3258,20 @@ BEGIN
 			FROM Rollsmary.dbo.fnGetAgentIdentity(@sAgentCodeIn)
 			WHERE
 				@sIsSetSMSQue = 'Y'
-				AND @pIsSend = 'Y'
-				AND (
-						wAgentIdentity = 'GAMBLERS'
-						OR wAgentIdentity = 'CREDIT_GAMBLERS'
-					);
+
+			IF EXISTS (
+				SELECT 1 
+				FROM RollsMary.dbo.mAgent 
+				WHERE wAgentCodeIn = @sAgentCodeIn AND wAgentLevel = 3
+			) AND EXISTS (
+				SELECT 1
+				FROM RollsMary.dbo.mCage cage
+				INNER JOIN RollsMary.dbo.mCompany comp ON comp.wCompNo = cage.wCompNo
+				WHERE cage.wCageCodeIn = @sCageCodeIn AND comp.wLocation = 'macau'
+			) AND @sCheckOutSMS <> 'Y' AND @sAddCapitalSMS <> 'Y'
+			BEGIN
+				SET @sIsSetCheckInSMSQue = 'Y'
+			END
 
 			IF @sDataSetCapitalCount > 0 OR @sOrgPitTranStatus <> @sPitTranStatus OR (@sPitTranStatus = 'T' AND @sDataSetLeaveCount > 0) 
 			BEGIN
@@ -3452,6 +3464,37 @@ BEGIN
 												);
 				END;
 
+				-- CheckInSMSQue
+				IF @sIsSetCheckInSMSQue = 'Y'
+				BEGIN 
+					SET @sJsonCheckInSMSQueRequest
+						= N'{"pSMSType":"PITTRAN_CHECKIN_LOCATION","pAgentCodeIn":"' + @sAgentCodeIn + N'","pRowID":' + @sRowID + N',"pUUID":"'
+							+ @sUUID + N'","pCageCodeIn":"' + @sCageCodeIn + N'}';
+
+					SET @sXML_CheckInSMSQue = (
+													SELECT --TOP 1
+														0 AS RowID,
+														vdsspt.CompNo AS CompNo,
+														'PITTRAN_CHECKIN_LOCATION' AS SMSType,
+														@sRowID AS ReferRID,
+														@sUUID AS UUID,
+														@sJsonCheckInSMSQueRequest AS JsonRequest,
+														'' AS JsonContent,
+														'O' AS RecStatus,
+														GETDATE() AS CrtDT,
+														vdsspt.UpdBy AS CrtBy,
+														GETDATE() AS UpdDT,
+														vdsspt.UpdBy AS UpdBy,
+														'' AS Response,
+														5 AS Priority,
+														GETDATE() AS ActionDT
+													FROM @vDataSet_SetPitTran vdsspt
+													LEFT JOIN Rollsmary.dbo.mSysTable mst ON mst.wItemCode IN('PROPS_CHIP_ACCT','PROPS_CHIP_ACCT_SCMV3') AND mst.wValue = vdsspt.AgentCodeIn
+													WHERE mst.wValue IS NULL
+													FOR XML RAW('Record'), ROOT('DataSet')
+												);
+				END 
+
 				IF @sIsSetTRSMSQue = 'Y'
 				BEGIN
 					EXEC spa.SetSMSQueProcs
@@ -3509,6 +3552,23 @@ BEGIN
 				BEGIN
 					EXEC spa.SetSMSQueProcs
 						@pXML = @sXML_MDTripSMSQue,
+						@pActionType = 'I',
+						@pMainCompNo = 99,
+						@pTestMode = 0,
+						@pIsReturnRID = 'N',
+						@pNonceToken = '',
+						@pErrCode = @pErrCode OUTPUT,
+						@pErrMsg = @pErrMsg OUTPUT;
+					IF @pErrCode > 0
+					BEGIN
+						RAISERROR(@pErrMsg, 16, 1);
+					END;
+				END;
+
+				IF @sIsSetCHECKINSMSQue = 'Y'
+				BEGIN
+					EXEC spa.SetSMSQueProcs
+						@pXML = @sXML_CheckInSMSQue,
 						@pActionType = 'I',
 						@pMainCompNo = 99,
 						@pTestMode = 0,

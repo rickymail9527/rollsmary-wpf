@@ -22,6 +22,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAPIOtp")]
+        SetCiscoAPIRp SetAPIOtp(SetAPIOtpRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetAPIPinVerify")]
         SetCiscoAPIRp SetAPIPinVerify(SetAPIPinVerifyRt pRt);
 

@@ -56,7 +56,8 @@ BEGIN
 			ac.wRemark,
 			ac.wUpdBy,
 			u.wCName AS wUpdCName,
-			ac.wUpdDt
+			ac.wUpdDt,
+			ac.wCardIdentity AS wCardIdentity
 		FROM
 			mAgentCard ac
 		LEFT JOIN

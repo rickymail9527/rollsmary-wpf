@@ -76659,7 +76659,7 @@ namespace RollsMary.Agent.AgentService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
+        private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCodeInField;
@@ -76677,16 +76677,19 @@ namespace RollsMary.Agent.AgentService {
         private string wCardCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wCardExpAmtField;
+        private System.Nullable<decimal> wCardExpAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wCardExpAmt_ExtField;
+        private System.Nullable<decimal> wCardExpAmt_ExtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wCardExpAmt_IntField;
+        private System.Nullable<decimal> wCardExpAmt_IntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCardGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCardIdentityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCardNoField;
@@ -76713,7 +76716,7 @@ namespace RollsMary.Agent.AgentService {
         private string wIdNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wMainCardField;
+        private System.Nullable<int> wMainCardField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMainCardCodeInField;
@@ -76789,7 +76792,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
+        public System.Nullable<long> RowID {
             get {
                 return this.RowIDField;
             }
@@ -76867,7 +76870,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wCardExpAmt {
+        public System.Nullable<decimal> wCardExpAmt {
             get {
                 return this.wCardExpAmtField;
             }
@@ -76880,7 +76883,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wCardExpAmt_Ext {
+        public System.Nullable<decimal> wCardExpAmt_Ext {
             get {
                 return this.wCardExpAmt_ExtField;
             }
@@ -76893,7 +76896,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wCardExpAmt_Int {
+        public System.Nullable<decimal> wCardExpAmt_Int {
             get {
                 return this.wCardExpAmt_IntField;
             }
@@ -76914,6 +76917,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wCardGroupField, value) != true)) {
                     this.wCardGroupField = value;
                     this.RaisePropertyChanged("wCardGroup");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCardIdentity {
+            get {
+                return this.wCardIdentityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCardIdentityField, value) != true)) {
+                    this.wCardIdentityField = value;
+                    this.RaisePropertyChanged("wCardIdentity");
                 }
             }
         }
@@ -77023,7 +77039,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wMainCard {
+        public System.Nullable<int> wMainCard {
             get {
                 return this.wMainCardField;
             }

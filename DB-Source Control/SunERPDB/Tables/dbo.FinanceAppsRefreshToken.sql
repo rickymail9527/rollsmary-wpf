@@ -1,0 +1,15 @@
+CREATE TABLE [dbo].[FinanceAppsRefreshToken]
+(
+[RowID] [bigint] NOT NULL IDENTITY(1, 1),
+[CrtTimestamp] [datetime2] NOT NULL,
+[AppsId] [varchar] (80) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsRefreshToken_AppsId] DEFAULT (''),
+[AgentCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[DialCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[Tel] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[TokenUID] [nvarchar] (256) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[RecStatus] [char] (1) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF_FinanceAppsRefreshToken_RecStatus] DEFAULT ('T'),
+[UpdDT] [datetime2] NOT NULL
+)
+GO
+ALTER TABLE [dbo].[FinanceAppsRefreshToken] ADD CONSTRAINT [PK_FinanceAppsRefreshToken] PRIMARY KEY CLUSTERED  ([RowID])
+GO

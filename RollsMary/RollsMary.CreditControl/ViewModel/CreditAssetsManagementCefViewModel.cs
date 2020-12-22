@@ -21,7 +21,7 @@ namespace RollsMary.CreditControl.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<CreditAssetsManagementCefViewModel>(TypeKey);
         }
         
-        private string __sunerp_url_item_code = "SUNERP_CLIENT_URL";
+        private string __sunerp_url_item_code = "SUNERP_EX_CLIENT_URL";
         private string __function_url = "creditAssetsManagement";
 
         public override void Set_ViewModel() {

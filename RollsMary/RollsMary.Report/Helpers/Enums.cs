@@ -71,6 +71,18 @@
         /// <summary>
         /// date period 不包含更數  UcDateTimePeriodView.xaml 顯示為 日期.. 至..(不顯示時間)
         /// </summary>
+        UC_DATE_IS,
+        /// <summary>
+        /// 使用時間選擇組，用 radiobtn 控制使用哪個控件. 此為包括 UcDateShiftView.xaml, UcDateTimePeriodView.xaml, UcDateView.xaml
+        /// </summary>
+        UC_DATE_RE,
+        /// <summary>
+        /// 使用時間選擇組，用 radiobtn 控制使用哪個控件. 此為包括 UcDateShiftView.xaml, UcDateTimePeriodView.xaml, UcDateView.xaml
+        /// </summary>
+        UC_DATE_CN,
+        /// <summary>
+        /// 使用時間選擇組，用 radiobtn 控制使用哪個控件. 此為包括 UcDateShiftView.xaml, UcDateTimePeriodView.xaml, UcDateView.xaml
+        /// </summary>
         UC_DATE_PD,
         /// <summary>
         /// 搜尋類型, 月息單 UcDepositSearchView.xaml 帶有月息日的輸入

@@ -179,6 +179,8 @@
     <Compile Include="Model\Extend\GetRoleFunctionListResult.cs" />
     <Compile Include="Model\Extend\GetRoleFunctionList_OfflineResult.cs" />
     <Compile Include="Model\Extend\GetUsr_ByRowIDResult.cs" />
+    <Compile Include="Model\FinanceAppQRCodeDtlModel.cs" />
+    <Compile Include="Model\FinanceAppQRCodeModel.cs" />
     <Compile Include="Model\USBDeviceInfoModel.cs" />
     <Compile Include="Model\NavigateHistory.cs" />
     <Compile Include="Service References\CoreService\Reference.cs">
@@ -486,6 +488,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetDocumentLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetFinanceAppsLivePitRequestContentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetFunctionSortRp.datasource">

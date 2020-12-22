@@ -8094,6 +8094,9 @@
                                 <b:ListViewEx.View>
                                     <GridView>
                                         <GridViewColumn
+                                            DisplayMemberBinding="{Binding wCardIdentity, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCardCreditIdentLst.Options}}"
+                                            Header="{x:Static lang:Lang.global_txtCardIdentity}" />
+                                        <GridViewColumn
                                             DisplayMemberBinding="{Binding wCardNo}"
                                             Header="{x:Static lang:Lang.global_txtMemberCardNo}" />
                                         <GridViewColumn
@@ -8266,6 +8269,34 @@
                                         <GridViewColumn
                                             DisplayMemberBinding="{Binding wCardGroup}"
                                             Header="{x:Static lang:Lang.wAgentCardType}" />
+                                        <GridViewColumn
+                                            Header="{x:Static lang:Lang.global_txtCardControl}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Foreground="{StaticResource Brush_AgentSummary_1_Text}"
+                                                        Style="{StaticResource TextStyle_Path}"
+                                                        Text="{x:Static lang:Lang.global_txtCardPrint}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding
+                                                                Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}"
+                                                                MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding
+                                                                        Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding
+                                                                            Source="PopPrintCard" />
+                                                                        <Binding
+                                                                            Source="I" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>

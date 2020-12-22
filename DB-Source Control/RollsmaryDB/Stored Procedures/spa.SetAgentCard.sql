@@ -47,7 +47,7 @@ GO
 	                    wShowIOU_DnLv char(1),wShowDeposit char(1),wShowDepositCard char(1),wShowRoll char(1),wShowRoll_DnLv char(1),
 	                    wShowExp char(1),wShowComm char(1),wShowDrink char(1),wCardPass varchar(30),wCreditType varchar(10),
 	                    wCreditAmt numeric(18, 4),wRemark nvarchar(100),wType varchar(5),wStatus char(1),wExpireDate date,
-	                    wUpdBy bigint,wUpdDt datetime2(7),wIsReceive char(1), wCardGroup varchar(10)
+	                    wUpdBy bigint,wUpdDt datetime2(7),wIsReceive char(1), wCardGroup varchar(10), wCardIdentity VARCHAR(20)
 	    )
 	    
 	    -- better don't put everything within try, for example
@@ -83,7 +83,7 @@ GO
 	                    wShowIOU_DnLv,wShowDeposit,wShowDepositCard,wShowRoll,wShowRoll_DnLv,
 	                    wShowExp,wShowComm,wShowDrink,wCardPass,wCreditType,
 	                    wCreditAmt,wRemark,wType,wStatus,wExpireDate,
-	                    wUpdBy,wUpdDt,wIsReceive, wCardGroup)
+	                    wUpdBy,wUpdDt,wIsReceive, wCardGroup, wCardIdentity)
 				SELECT
 	            	-- Can use dbo.fnGetAllFieldNameInTable('mAgentCard','','N','N','N','') to get below string
 					RowID,wCompNo,wAgentCodeIn,wMainCardCodeIn,wCardCodeIn,
@@ -92,7 +92,7 @@ GO
 	                    wShowIOU_DnLv,wShowDeposit,wShowDepositCard,wShowRoll,wShowRoll_DnLv,
 	                    wShowExp,wShowComm,wShowDrink,wCardPass,wCreditType,
 	                    wCreditAmt,wRemark,wType,wStatus,wExpireDate,
-	                    wUpdBy,wUpdDt,wIsReceive,ISNULL(wCardGroup,'UO')
+	                    wUpdBy,wUpdDt,wIsReceive,ISNULL(wCardGroup,'UO'), wCardIdentity
 				FROM
 					#sDataSet
 	        END
@@ -109,7 +109,7 @@ GO
 	                    wShowDeposit = tmp.wShowDeposit,wShowDepositCard = tmp.wShowDepositCard,wShowRoll = tmp.wShowRoll,wShowRoll_DnLv = tmp.wShowRoll_DnLv,wShowExp = tmp.wShowExp,
 	                    wShowComm = tmp.wShowComm,wShowDrink = tmp.wShowDrink,wCardPass = tmp.wCardPass,wCreditType = tmp.wCreditType,wCreditAmt = tmp.wCreditAmt,
 	                    wRemark = tmp.wRemark,wType = tmp.wType,wStatus = tmp.wStatus,wExpireDate = tmp.wExpireDate,wUpdBy = tmp.wUpdBy,
-	                    wUpdDt = tmp.wUpdDt,wIsReceive = tmp.wIsReceive, wCardGroup = ISNULL(tmp.wCardGroup,'UO')
+	                    wUpdDt = tmp.wUpdDt,wIsReceive = tmp.wIsReceive, wCardGroup = ISNULL(tmp.wCardGroup,'UO'), wCardIdentity = tmp.wCardIdentity
 	            FROM
 	            	[dbo].[mAgentCard] ct 
 	            INNER JOIN
