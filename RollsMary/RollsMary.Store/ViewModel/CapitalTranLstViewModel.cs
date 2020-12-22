@@ -186,7 +186,7 @@ namespace RollsMary.Store.ViewModel {
             //            bActionType = ActionType.INSERT
             //        }
             //, true, ActionType.INSERT);
-            CreatePopup(typeof(FinancialCentreView), "FINANCIALCENTRE_RTN",
+            CreatePopup(typeof(FinancialCentreView_Inactive), "FINANCIALCENTRE_RTN",
                 new FinancialCentreModel { pDisplayType = capitalType == 'M' ? FinancialDisplayType.MTHINTEREST_DEPOSIT : FinancialDisplayType.HOLD_DEPOSIT
                 , wCRMSkipAuth = ((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_H_LST_BOOKING
                 , wCRMSkipIVR = ((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_H_LST_BOOKING
@@ -301,7 +301,7 @@ namespace RollsMary.Store.ViewModel {
             //    bFunctionCd = FunctionCd == ViewModelCode.CAPITALTRAN_M_LST ? ViewModelCode.CAPITALTRAN_M_DTL_WD : ViewModelCode.CAPITALTRAN_H_DTL_WD,
             //    bActionType = ActionType.INSERT
             //}, true, ActionType.INSERT);
-            CreatePopup(typeof(FinancialCentreView), "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+            CreatePopup(typeof(FinancialCentreView_Inactive), "FINANCIALCENTRE_RTN", new FinancialCentreModel {
                 pDisplayType = capitalType == 'M' ? FinancialDisplayType.MTHINTEREST_WITHDRAWAL : FinancialDisplayType.HOLD_WITHDRAWAL,
                 bRowID = ((GetCapitalTran_StoreResult)pRecord).RowID,
                 bRefNo = ((GetCapitalTran_StoreResult)pRecord).wRefNo,

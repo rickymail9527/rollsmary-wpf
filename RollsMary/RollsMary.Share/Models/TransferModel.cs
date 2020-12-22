@@ -236,6 +236,16 @@ namespace RollsMary.Share.Models {
         public long wAppRID  { get { return _wAppRID; } set { _wAppRID = value; } }
 
 
+        private char _wBypassInactive = 'N';
+        /// <summary>
+        /// 不活躍戶口可以做某D 動作
+        /// FinancialCentreViewModel_Inactive
+        /// 凍結 解凍 存款 消費
+        /// </summary>
+        public char wBypassInactive { get { return _wBypassInactive; } set { _wBypassInactive = value; } }
+
+
+
 
         /// <summary>
         /// Transfer Detail

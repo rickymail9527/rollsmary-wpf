@@ -4543,6 +4543,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 綜合理財(不活躍).
+        /// </summary>
+        public static string global_FinancialCentre_Inactive {
+            get {
+                return ResourceManager.GetString("global_FinancialCentre_Inactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 認証.
         /// </summary>
         public static string global_fnAuthentication {
