@@ -34960,4 +34960,7 @@
   <data name="global_txtCFAPP" xml:space="preserve">
     <value>合資</value>
   </data>
+  <data name="global_FinancialCentre_Inactive" xml:space="preserve">
+    <value>綜合理財(不活躍)</value>
+  </data>
 </root>

@@ -268,6 +268,7 @@ namespace RollsMary.Agent.ViewModel {
 
             EditAccountTypeCommand = new RelayCommand(OnEditAccountTypeCommand);
             Call_FinancialCentreCommand = new RelayCommand(Call_FinancialCentre);
+            Call_FinancialCentre_InactiveCommand = new RelayCommand(Call_FinancialCentre_Inactive);
             ShowAdvButtonCommand = new RelayCommand(() => ShowAgentSummaryAuthButton_ADV = !ShowAgentSummaryAuthButton_ADV);
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
             PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
@@ -327,6 +328,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public RelayCommand EditAccountTypeCommand { get; private set; }
         public RelayCommand Call_FinancialCentreCommand { get; private set; }
+        public RelayCommand Call_FinancialCentre_InactiveCommand { get; private set; }
         public RelayCommand ShowAdvButtonCommand { get; private set; }
         public RelayCommand<object> ShowDtl_Command { get; private set; }
         public RelayCommand<object> PopPageCommand { get; private set; }
@@ -767,6 +769,9 @@ namespace RollsMary.Agent.ViewModel {
                     Messenger.Default.Send(new Base.Model.AgentNavigateHistoryRefreshMessage {
                         pAgentCode = GetAgentSummaryRt != null ? GetAgentSummaryRt.pAgentCode : value.wAgentCode
                     });
+
+                    RaisePropertyChanged("VisFinancialCentre_active");
+                    RaisePropertyChanged("VisFinancialCentre_Inactive");
                 }
             }
         }
@@ -4227,6 +4232,13 @@ namespace RollsMary.Agent.ViewModel {
             }, true, ActionType.NONE, false);
         }
 
+        private void Call_FinancialCentre_Inactive() {
+            CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView_Inactive", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                pDisplayType = FinancialDisplayType.ALL
+            }, true, ActionType.NONE, false);
+        }
+
         private void Call_GroupMarkerInfo() {
             CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.GroupMarkerInfoView", "GROUP_MARKER_INFO", new ModelBase {
                 bFlowCd = "GroupMarker",
@@ -5454,7 +5466,29 @@ namespace RollsMary.Agent.ViewModel {
         public Visibility VisNewAuthorize { get { return _VisNewAuthorize; } set { Set(() => VisNewAuthorize, ref _VisNewAuthorize, value); } }
 
         private Visibility _VisWithdrawChipBook = Visibility.Collapsed;
-        public Visibility VisWithdrawChipBook { get { return _VisWithdrawChipBook; } set { Set(() => VisWithdrawChipBook, ref _VisWithdrawChipBook, value); } }
+        public Visibility VisWithdrawChipBook {
+            get { return _VisWithdrawChipBook; }
+            set {
+                Set(() => VisWithdrawChipBook, ref _VisWithdrawChipBook, value);
+                RaisePropertyChanged("VisFinancialCentre_active");
+                RaisePropertyChanged("VisFinancialCentre_Inactive");
+            }
+        }
+        
+        public Visibility VisFinancialCentre_active {
+            get {
+                bool _rtn = VisWithdrawChipBook == Visibility.Visible && AgentSummaryData != null && AgentSummaryData.wStatus == 'A';
+                return _rtn ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
+        public Visibility VisFinancialCentre_Inactive {
+            get {
+                bool _rtn = VisWithdrawChipBook == Visibility.Visible && AgentSummaryData != null && AgentSummaryData.wStatus == 'I';
+                return _rtn ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
 
         private Visibility _VisGroupMarkerInfo = Visibility.Collapsed;
         public Visibility VisGroupMarkerInfo { get { return _VisGroupMarkerInfo; } set { Set(() => VisGroupMarkerInfo, ref _VisGroupMarkerInfo, value); } }
