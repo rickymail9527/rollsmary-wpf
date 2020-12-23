@@ -310,7 +310,7 @@ namespace CRM.Master.ViewModel {
         public UcAgentViewModel UcAgentVM {
             get {
                 if (__UcAgentVM == null) {
-                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd);
+                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { IncludeTerminate = "I" };
                     __UcAgentVM.wAgentCodeText = Lang.wAgentCodeIn;
                     __UcAgentVM.IsShowAgentRemark = false;
                     //__UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
