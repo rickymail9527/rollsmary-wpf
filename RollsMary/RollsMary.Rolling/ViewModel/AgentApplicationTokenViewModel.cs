@@ -8,6 +8,7 @@ using RollsMary.Base.Model;
 using RollsMary.Rolling.Helper;
 using CefSharp;
 using RollsMary.Share.Models;
+using GalaSoft.MvvmLight.Messaging;
 
 namespace RollsMary.Rolling.ViewModel {
     public class AgentApplicationTokenViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -37,7 +38,7 @@ namespace RollsMary.Rolling.ViewModel {
                     // ShowMessage(DialogType.Warning, Lang.msgNotSetClientURL);
                     return null;
                 }
-                if (_winFormsBrowser == null) {
+                //if (_winFormsBrowser == null) {
                     _winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser(sysMode.wValue + (sysMode.wValue.EndsWith("/") ? "" : "/") + __function_url);
                     //_winFormsBrowser = new CefSharp.WinForms.ChromiumWebBrowser("http://localhost:3000/" + __function_url);
                     _winFormsBrowser.JavascriptObjectRepository.Register("MaryVM", new MaryToReactFunction(this), true);
@@ -48,7 +49,7 @@ namespace RollsMary.Rolling.ViewModel {
                             _winFormsBrowser.ExecuteScriptAsync($"setLoginInfo('{SerializeLoginInfo.ToJson()}')");
                         }
                     };
-                }
+                //}
 
                 return new WindowsFormsHost() { Child = _winFormsBrowser };
             }
@@ -56,11 +57,11 @@ namespace RollsMary.Rolling.ViewModel {
 
         private CefSharp.WinForms.ChromiumWebBrowser _winFormsBrowser;
 
-        public CefSharp.WinForms.ChromiumWebBrowser WinFormsBrowser {
-            get {
-                return _winFormsBrowser;
-            }
-        }
+        //public CefSharp.WinForms.ChromiumWebBrowser WinFormsBrowser {
+        //    get {
+        //        return _winFormsBrowser;
+        //    }
+        //}
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
@@ -112,6 +113,20 @@ namespace RollsMary.Rolling.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             // Core View            
             ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
+        }
+
+        public override void Run_CloseCommand(PopupResultType pResult) {
+            Messenger.Default.Send(new Base.Model.FunctionMessage {
+                pNamespace = "RollsMary.Agent.View.AgentRecentRemarkHisView",
+                pLibraryName = "RollsMary.Agent.dll",
+                pMenuFunctionCd = ViewModelCode.AGENTRECENTREMARKHIS,
+                pPassBackKey = ParentTypeKey,
+                pReturnMsg = new PopupReturnMessage() {
+                    pFunctionCd = FunctionCd,
+                    pResult = pResult,
+                    pResultModel = ParamOut
+                }
+            });
         }
     }
 }

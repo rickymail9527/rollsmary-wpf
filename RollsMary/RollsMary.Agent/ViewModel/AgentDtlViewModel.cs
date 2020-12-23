@@ -3212,7 +3212,11 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnChangeIVRPwdCommand() {
             try {
-                Check_ActionCodeProcess("CLICK_RESET", new ModelBase(), ViewModelCode.IVR);
+                if (!__isNew && (__orgStatus == 'I' || __orgStatus == 'T')) {
+                    ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
+                } else {
+                    Check_ActionCodeProcess("CLICK_RESET", new ModelBase(), ViewModelCode.IVR);
+                }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
             }
@@ -3220,7 +3224,11 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnResetIVRPwdAuthCommand() {
             try {
-                Check_ActionCodeProcess("CLICK_FIRST_SET", new ModelBase(), ViewModelCode.IVR);
+                if (!__isNew && (__orgStatus == 'I' || __orgStatus == 'T')) {
+                    ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
+                } else {
+                    Check_ActionCodeProcess("CLICK_FIRST_SET", new ModelBase(), ViewModelCode.IVR);
+                }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
             }
