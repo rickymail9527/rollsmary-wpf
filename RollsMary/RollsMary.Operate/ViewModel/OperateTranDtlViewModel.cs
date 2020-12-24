@@ -198,10 +198,12 @@ namespace RollsMary.Operate.ViewModel {
                 return false;
             }
 
-            Regex _bPlayCommStr = new Regex("^[0-9]+$");
-            if (!_bPlayCommStr.IsMatch(_OperateTranDtl.wBPlayCommStr)) {
-                ShowMessage(DialogType.Warning, Lang.msgBPlayCommStr);
-                return false;
+            if (OperateTranDtl != null && OperateTranDtl.wCommType == "7") {
+                Regex _bPlayCommStr = new Regex("^[0-9]+$");
+                if (!_bPlayCommStr.IsMatch(_OperateTranDtl.wBPlayCommStr)) {
+                    ShowMessage(DialogType.Warning, Lang.msgBPlayCommStr);
+                    return false;
+                }
             }
 
             #region 檢查跟單員工

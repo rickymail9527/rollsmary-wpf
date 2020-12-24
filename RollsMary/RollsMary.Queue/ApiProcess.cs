@@ -1826,7 +1826,7 @@ namespace RollsMary.Queue {
                                 }
                             }
 
-                            if (_errMsg == "OK") {
+                            if (_errMsg == "") {
                                 __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
                             } else {
                                 __info.UpdateQueProcs(pData.RowID, pMsg, "F"); ;
