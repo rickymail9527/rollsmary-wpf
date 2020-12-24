@@ -72,8 +72,9 @@ namespace RollsMary.Queue {
                                     pRt = new SetTransferSMSRt();
                                 pRt.pAgentCodeIn = _agent.wAgentCodeIn;
                                 pRt.pSMSType = SMSTemplateType.SMS_AGENTUPD;
-                                pRt.bMainCompNo = 95;
-                                pRt.pCompNo = 95;
+                                pRt.bMainCompNo = _data.CompNo;
+                                pRt.pCompNo = _data.CompNo;
+                                pRt.pCageCodeIn = _data.CageCodeIn;
                                 pRt.bActionType = 'I';
                                 pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
                                 pRt.pCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
@@ -101,8 +102,9 @@ namespace RollsMary.Queue {
                                 pRt = new SetTransferSMSRt();
                                 pRt.pAgentCodeIn = _agent.wAgentCodeIn;
                                 pRt.pSMSType = SMSTemplateType.SMS_AGENTUPD_MANAGE;
-                                pRt.bMainCompNo = 95;
-                                pRt.pCompNo = 95;
+                                pRt.bMainCompNo = _data.CompNo;
+                                pRt.pCompNo = _data.CompNo;
+                                pRt.pCageCodeIn = _data.CageCodeIn;
                                 pRt.bActionType = 'I';
                                 pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
                                 pRt.pCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
@@ -128,7 +130,8 @@ namespace RollsMary.Queue {
                                     pRt = new SetTransferSMSRt();
                                     pRt.pAgentCodeIn = _agent.wAgentCodeIn;
                                     pRt.pSMSType = SMSTemplateType.SMS_STORE_NEGATIVE;
-                                    pRt.bMainCompNo = 95;
+                                    pRt.bMainCompNo = _data.CompNo;
+                                    pRt.pCageCodeIn = _data.CageCodeIn;
                                     pRt.bActionType = 'I';
                                     pRt.pCageCName = smsCompanyLineGrp.wLineGrpCompCName;// "太陽城中央賬房";
                                     pRt.pCageEName = smsCompanyLineGrp.wLineGrpCompEName;// "Suncity Macau Centre";
