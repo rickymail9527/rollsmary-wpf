@@ -1327,8 +1327,7 @@ namespace RollsMary.Store.ViewModel {
 
                     RaisePropertyChanged("FinancialTranTypeLst");
                     //Set Default
-                    //FinancialTranType = __DisplayModel.wTranType.FirstOrDefault();
-                    FinancialTranType = "HOLD";
+                    FinancialTranType = __DisplayModel.wTranType.FirstOrDefault();
 
                     switch (FinancialServiceType) {
                         case "WITHDRAWAL":
@@ -1424,7 +1423,7 @@ namespace RollsMary.Store.ViewModel {
         public List<Option> FinancialTranTypeLst {
             get {
 
-                List<Option> _Rtn = Share.Global.OptionLst.Financial.FinancialTranTypeLst.Options.Where(q => new string[] { "HOLD" }.Contains(q.Key) ).ToList();
+                List<Option> _Rtn = Share.Global.OptionLst.Financial.FinancialTranTypeLst.Options.Where(q => new string[] { "HOLD", "CHIPB" }.Contains(q.Key) ).ToList();
 
                 foreach (var item in _Rtn) {
                     if (!__DisplayModel.wTranType.Contains(item.Key)) {
@@ -1471,7 +1470,7 @@ namespace RollsMary.Store.ViewModel {
         public List<Option> FinancialActionTypeLst {
             get {
 
-                List<Option> _Rtn = Share.Global.OptionLst.Financial.FinancialActionTypeLst.Options;
+                List<Option> _Rtn = Share.Global.OptionLst.Financial.FinancialActionTypeLst.Options.Where(q => new string[] { "CASH" }.Contains(q.Key)).ToList();
 
                 foreach (var item in _Rtn) {
                     if (!FinancialTypeComboLst.Options.Where(q => q.wServiceType == FinancialServiceType && q.wTranType == FinancialTranType && q.wActionType == item.Key).Any()) {
@@ -1657,15 +1656,15 @@ namespace RollsMary.Store.ViewModel {
                 List<Option> _Rtn = new List<Option>();
 
                 _Rtn.Add(new Option() { Key = "L", Title = Lang.txtLocal });
-                _Rtn.Add(new Option() {
-                    Key = "O",
-                    Title = Lang.txtOverSea,
-                    IsEnabled =
-                    (FinancialServiceType == "TRANSFER"
-                    || (FinancialServiceType == "WITHDRAWAL" && FinancialTranType == "CHIPB" && FinancialActionType == "REPAYMENT")
-                    || (FinancialServiceType == "WITHDRAWAL" && FinancialTranType == "CHIPB" && FinancialActionType == "CASH")
-                    || (FinancialServiceType == "WITHDRAWAL" && FinancialTranType == "CHIPB" && FinancialActionType == "FREEZE"))
-                });
+                //_Rtn.Add(new Option() {
+                //    Key = "O",
+                //    Title = Lang.txtOverSea,
+                //    IsEnabled =
+                //    (FinancialServiceType == "TRANSFER"
+                //    || (FinancialServiceType == "WITHDRAWAL" && FinancialTranType == "CHIPB" && FinancialActionType == "REPAYMENT")
+                //    || (FinancialServiceType == "WITHDRAWAL" && FinancialTranType == "CHIPB" && FinancialActionType == "CASH")
+                //    || (FinancialServiceType == "WITHDRAWAL" && FinancialTranType == "CHIPB" && FinancialActionType == "FREEZE"))
+                //});
 
                 return _Rtn;
             }
