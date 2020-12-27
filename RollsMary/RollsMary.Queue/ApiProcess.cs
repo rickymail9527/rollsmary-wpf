@@ -1836,6 +1836,33 @@ namespace RollsMary.Queue {
                             __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
+                    case "CF_AGENT_CHIPINT":
+                        try {
+                            int? _errCode = 0;
+                            string _errMsg = "";
+                            long _rebateApplicationRid = 0;
+
+                            pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            spParamLst = pData.wSpParam.Split(',');
+
+                            foreach (string spParam in spParamLst) {
+                                if (spParam.StartsWith("@pRebateApplicationRid")) {
+                                    _rebateApplicationRid = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+
+                                    ProcessCFAgentChipInt(_rebateApplicationRid, ref _errCode, ref _errMsg);
+                                }
+                            }
+
+                            if (_errMsg == "") {
+                                __info.UpdateQueProcs(pData.RowID, "Success", "C"); ;
+                            } else {
+                                __info.UpdateQueProcs(pData.RowID, pMsg, "F"); ;
+                            }
+
+                        } catch (Exception _ex) {
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
+                        }
+                        break;
                 }
             } else {
                 bool _isSuccess = false;

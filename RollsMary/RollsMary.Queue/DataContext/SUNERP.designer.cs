@@ -170,6 +170,13 @@ namespace RollsMary.Queue.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAccountInfoApplicationRid);
 			return ((ISingleResult<GetAccountInfoApplicationByRowIDResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRebateApplicationByRowID")]
+		public ISingleResult<GetRebateApplicationByRowIDResult> GetRebateApplicationByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRebateApplicationRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRebateApplicationRid);
+			return ((ISingleResult<GetRebateApplicationByRowIDResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetFundInBPlayInfoResult
@@ -1711,6 +1718,104 @@ namespace RollsMary.Queue.DataContext
 				if ((this._AgentTypeSMSStr != value))
 				{
 					this._AgentTypeSMSStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ExaminedBy", DbType="BigInt")]
+		public System.Nullable<long> ExaminedBy
+		{
+			get
+			{
+				return this._ExaminedBy;
+			}
+			set
+			{
+				if ((this._ExaminedBy != value))
+				{
+					this._ExaminedBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentAppRowID", DbType="BigInt NOT NULL")]
+		public long AgentAppRowID
+		{
+			get
+			{
+				return this._AgentAppRowID;
+			}
+			set
+			{
+				if ((this._AgentAppRowID != value))
+				{
+					this._AgentAppRowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRebateApplicationByRowIDResult
+	{
+		
+		private long _RowID;
+		
+		private string _JsonContent;
+		
+		private System.Nullable<long> _ExaminedBy;
+		
+		private string _AgentCodeIn;
+		
+		private long _AgentAppRowID;
+		
+		public GetRebateApplicationByRowIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JsonContent", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string JsonContent
+		{
+			get
+			{
+				return this._JsonContent;
+			}
+			set
+			{
+				if ((this._JsonContent != value))
+				{
+					this._JsonContent = value;
 				}
 			}
 		}

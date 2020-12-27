@@ -6787,7 +6787,21 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
-        public void SUN_SetAgentApplication(long? pAgARowID, string pAgARecType, string pAgASubRecType, long? pAgAExecutedBy, string pAgAAgentCodeIn, Char pAgARecStatus, string pAgAAppliedReason, string pAgAExaminedReason, string pAgADeptRemark, Char pActionType, 
+        public GetRebateApplicationByRowIDResult GetRebateApplicationByRowID(long pRebateApplicationRid) {
+            GetRebateApplicationByRowIDResult _rtn = null;
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _rtn = _dc.GetRebateApplicationByRowID(pRebateApplicationRid).FirstOrDefault();
+
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public void SUN_SetAgentApplication(long? pAgARowID, string pAgARecType, string pAgASubRecType, long? pAgAExecutedBy, string pAgAAgentCodeIn, Char pAgARecStatus, string pAgAAppliedReason, string pAgAExaminedReason, string pAgADeptRemark, Char pActionType,
                     bool pIsExamined, int pMainCompNo, string pIndividualJson, string pDtlJson, bool pNeedReturnResult, int pTestMode, ref int? pErrCode, ref string pErrMsg) {
             //int? pErrCode;
             //string ErrMsg = "";
