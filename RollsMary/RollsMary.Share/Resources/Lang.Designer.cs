@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -4539,6 +4539,15 @@ namespace RollsMary.Share.Resources {
         public static string global_eSettleTranStatusOpt_O {
             get {
                 return ResourceManager.GetString("global_eSettleTranStatusOpt_O", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 綜合理財(不活躍).
+        /// </summary>
+        public static string global_FinancialCentre_Inactive {
+            get {
+                return ResourceManager.GetString("global_FinancialCentre_Inactive", resourceCulture);
             }
         }
         
@@ -85157,6 +85166,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 出糧報表.
+        /// </summary>
+        public static string typeSUNPPL_COMMRPT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_COMMRPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 集團接觸.
         /// </summary>
         public static string typeSUNPPL_COMPCONTACT_Core {
@@ -85265,6 +85283,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 消費報表.
+        /// </summary>
+        public static string typeSUNPPL_EXPRPT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_EXPRPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 喜爰場地.
         /// </summary>
         public static string typeSUNPPL_FAVOURITEPLACE_Core {
@@ -85324,6 +85351,24 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNPPL_LIMO_Core {
             get {
                 return ResourceManager.GetString("typeSUNPPL_LIMO_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 借貸現況表.
+        /// </summary>
+        public static string typeSUNPPL_MARKERRPT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_MARKERRPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 借貸提存表.
+        /// </summary>
+        public static string typeSUNPPL_MARKERTRANRPT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_MARKERTRANRPT_Core", resourceCulture);
             }
         }
         
@@ -85436,6 +85481,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉碼細數表.
+        /// </summary>
+        public static string typeSUNPPL_ROLLINGDETAILRPT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_ROLLINGDETAILRPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼總數表.
+        /// </summary>
+        public static string typeSUNPPL_ROLLINGSUMRPT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_ROLLINGSUMRPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 派房管理.
         /// </summary>
         public static string typeSUNPPL_ROOMREQUEST_Core {
@@ -85468,6 +85531,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSUNPPL_SPECIALAGENTVIEW_Core {
             get {
                 return ResourceManager.GetString("typeSUNPPL_SPECIALAGENTVIEW_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存碼細數表.
+        /// </summary>
+        public static string typeSUNPPL_STORERPT_Core {
+            get {
+                return ResourceManager.GetString("typeSUNPPL_STORERPT_Core", resourceCulture);
             }
         }
         

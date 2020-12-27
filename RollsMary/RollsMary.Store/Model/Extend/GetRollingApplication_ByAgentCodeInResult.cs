@@ -22,8 +22,9 @@ namespace RollsMary.Store.StoreService {
                         break;
                     case "PERIOD_ROLLING":
                         _DisplayRefNo = string.Concat(RefNo, " (", 
-                            ((DateTime)StartDateTime).ToString(Share.Global.Constants.ConstantString.STR_DATEMINUTE), "-", 
-                            ((DateTime)EndDateTime).ToString(Share.Global.Constants.ConstantString.STR_DATEMINUTE), ")");
+                            ((DateTime)StartDateTime).ToString(Share.Global.Constants.ConstantString.STR_DATEMINUTE), "-",
+                            EndDateTime == null ? " 不限 " : ((DateTime)EndDateTime).ToString(Share.Global.Constants.ConstantString.STR_DATEMINUTE)
+                            , ")");
                         break;
                     default:
                         _DisplayRefNo = RefNo;

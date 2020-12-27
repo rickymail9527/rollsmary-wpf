@@ -21,6 +21,8 @@ namespace RollsMary.Data.RequestModels.Agent {
         [DataMember]
         public string pAppliedReason { get; set; }
         [DataMember]
+        public string pDataChangedFieldJson { get; set; }
+        [DataMember]
         public long pUpdBy { get; set; }
         [DataMember]
         public long pAuthBy { get; set; }

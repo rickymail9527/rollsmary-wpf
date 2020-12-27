@@ -93,6 +93,7 @@ namespace RollsMary.Agent.ViewModel {
         private AgentRepository _repository = new AgentRepository();
         public bool __isNew = false;
         public bool __isSensitiveAltered = false;
+        public string __sensitiveDataChangedFieldStr = "";
         public string __key;
         public string __agentType;
         public int __thisLv = 1;
@@ -3211,7 +3212,11 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnChangeIVRPwdCommand() {
             try {
-                Check_ActionCodeProcess("CLICK_RESET", new ModelBase(), ViewModelCode.IVR);
+                if (!__isNew && (__orgStatus == 'I' || __orgStatus == 'T')) {
+                    ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
+                } else {
+                    Check_ActionCodeProcess("CLICK_RESET", new ModelBase(), ViewModelCode.IVR);
+                }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
             }
@@ -3219,7 +3224,11 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnResetIVRPwdAuthCommand() {
             try {
-                Check_ActionCodeProcess("CLICK_FIRST_SET", new ModelBase(), ViewModelCode.IVR);
+                if (!__isNew && (__orgStatus == 'I' || __orgStatus == 'T')) {
+                    ShowMessage(DialogType.Error, Lang.msgCannotSaveInactiveAndTerminate);
+                } else {
+                    Check_ActionCodeProcess("CLICK_FIRST_SET", new ModelBase(), ViewModelCode.IVR);
+                }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
             }
@@ -3739,7 +3748,7 @@ namespace RollsMary.Agent.ViewModel {
             if (_rp.msg == "OK") {
                 UsrSMSTel_ByAgentCodeIn = new DataList<GetUsrSMSTel_ByAgentCodeInResult>(_rp.wLst.Where(w => w.wSMSGrp.StartsWith("TEL_")).OrderByDescending(o => o.wSMSGrp == "TEL_GRP_OTHERS").ToList());
                 UsrSMSTel_ByAgentCodeIn_Display = new List<UcTelInputModel>();
-
+                int tmpSeq = 0;
                 foreach (var item in UsrSMSTel_ByAgentCodeIn) {
                     var _DisplayData = UsrSMSTel_ByAgentCodeIn_Display.Where(q => q.wTel == item.wTel && q.wDialCode == item.wDialCode);
                     if (!_DisplayData.Any()) {
@@ -3748,7 +3757,7 @@ namespace RollsMary.Agent.ViewModel {
                             wTel = item.wTel,
                             wDialCode = item.wDialCode,
                             wCountryCode = item.wCountryCode,
-                            wSeq = item.wSeq,
+                            wSeq = item.wSeq == 0 ? 1 : item.wSeq,
                             wSMSGrpDisplay = (item.wSMSGrp == "TEL_GRP_TEL" || item.wSMSGrp == "TEL_GRP_APP") ? "TEL_GRP_TEL" : "TEL_GRP_OTHERS",
                             TEL_GRP_APP = 'T',
                             TEL_GRP_TEL = 'T',
@@ -3766,7 +3775,7 @@ namespace RollsMary.Agent.ViewModel {
                     __IVRTelData.Add(new UcTelInputModel {
                         wTel = model.wTel,
                         wDialCode = model.wDialCode,
-                        wSeq = model.wSeq,
+                        wSeq = model.wSeq == 0 ? 1 : model.wSeq,
                         TEL_GRP_APP = model.TEL_GRP_APP,
                         TEL_GRP_OTHERS = model.TEL_GRP_OTHERS,
                         TEL_GRP_TEL = model.TEL_GRP_TEL,
@@ -3812,7 +3821,7 @@ namespace RollsMary.Agent.ViewModel {
                     __TelData.Add(new SMSTelModel {
                         wTel = model.wTel,
                         wDialCode = model.wDialCode,
-                        wSeq = model.wSeq,
+                        wSeq = model.wSeq == 0 ? 1 : model.wSeq,
                         SMS_GRP_ACCOUNT = model.SMS_GRP_ACCOUNT,
                         SMS_GRP_AGENTUPD = model.SMS_GRP_AGENTUPD,
                         SMS_GRP_COMMISSION = model.SMS_GRP_COMMISSION,
@@ -4772,8 +4781,7 @@ namespace RollsMary.Agent.ViewModel {
                          (AgentDtlResult.wType == "AUTH") ? AgentDtlResult.wUpLvlAgentCodeIn : AgentDtlResult.wAgentCodeIn,
                          AgentDtlResult.wAgentCodeIn ?? "",
                          _allAlteredStr, _allAlteredManageStr, _appliedReason,
-                         _setAgentExtJson,
-                         _setAgentAuthAccessLstJson,
+                         _setAgentExtJson, _setAgentAuthAccessLstJson, __sensitiveDataChangedFieldStr,
                          (__isNew == false ? (AgentDtlLogModel.pUpdBy ?? 0) : (base.UpdateUserRid ?? 0)),
                          (__isNew == false ? (AgentDtlLogModel.pAuthBy ?? 0) : (base.UpdateAuthRid ?? 0))
                          );
@@ -6916,6 +6924,7 @@ namespace RollsMary.Agent.ViewModel {
                 if (_agentChangedField.Any(item => _SensitiveDataTypeList.Contains(item.OrderNum))
                      || (_agentChangedField.Any(item => _AuthSensitiveDataTypeList.Contains(item.OrderNum)) && AgentDtlResult.wType == "AUTH")) {
                     __isSensitiveAltered = true;
+                    __sensitiveDataChangedFieldStr = JsonConvert.SerializeObject(_agentChangedField);
                 } else {
                     __isSensitiveAltered = false;
                 }

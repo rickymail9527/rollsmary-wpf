@@ -472,6 +472,7 @@
     <Parameter Name="pAllAlteredStr" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pAllAlteredManageStr" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pAppliedReason" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pDataChangedFieldJson" Type="System.String" DbType="NVarChar(MAX)" />
     <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pAuthBy" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
