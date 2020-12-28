@@ -3,7 +3,8 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spq].[GetMDAgentLst] (
-	@pAgentCodeIn VARCHAR(14) = ''
+	@pAgentCodeIn VARCHAR(14) = '',
+	@pIncludeInactiveAccount VARCHAR(1)='N'
 )
 AS
 BEGIN
@@ -24,7 +25,7 @@ BEGIN
 	   ON ma.wUpLvlAgentCodeIn = md.wAgentCodeIn
 	   AND md.wStatus = 'A'
 	   WHERE ma.wType = 'AGENT'
-		  AND ma.wStatus = 'A'
+		  AND (ma.wStatus = 'A' OR 	(ma.wStatus IN('A','I')	AND @pIncludeInactiveAccount='Y'))
 		  AND md.wType = 'INCLUDE_LINE'
     ), cteExLine AS (
 	   SELECT ma.wAgentCodeIn
@@ -33,7 +34,7 @@ BEGIN
 	   ON ma.wUpLvlAgentCodeIn = md.wAgentCodeIn
 	   AND md.wStatus = 'A'
 	   WHERE ma.wType = 'AGENT'
-		  AND ma.wStatus = 'A'
+		  AND (ma.wStatus = 'A' OR 	(ma.wStatus IN('A','I')	AND @pIncludeInactiveAccount='Y'))
 		  AND md.wType = 'EXCLUDE_LINE'
     ), cteLine AS (
 	   SELECT il.wAgentCodeIn, il.wUpdDt FROM cteInLine il
@@ -55,7 +56,7 @@ BEGIN
 	   ON ma.wAgentCodeIn = md.wAgentCodeIn
 	   AND md.wStatus = 'A'
 	   WHERE ma.wType = 'AGENT'
-		  AND ma.wStatus = 'A'
+		  AND (ma.wStatus = 'A' OR 	(ma.wStatus IN('A','I')	AND @pIncludeInactiveAccount='Y'))
 		  AND md.wType = 'INCLUDE_AGENT'
 	   UNION ALL
 	   SELECT csa.wAgentCodeIn, csa.wUpdDt FROM cteShareAgent csa
@@ -68,7 +69,7 @@ BEGIN
 	   ON ma.wAgentCodeIn = md.wAgentCodeIn
 	   AND md.wStatus = 'A'
 	   WHERE ma.wType = 'AGENT'
-		  AND ma.wStatus = 'A'
+		  AND (ma.wStatus = 'A' OR 	(ma.wStatus IN('A','I')	AND @pIncludeInactiveAccount='Y'))
 		  AND md.wType = 'EXCLUDE_AGENT'
     ), cteAgent AS (
 	   SELECT il.wAgentCodeIn, il.wUpdDt FROM cteInAgent_Group il
