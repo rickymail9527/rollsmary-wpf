@@ -4301,6 +4301,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         smsCentreModel.wDepositor = _ChipTranStore.wDepositor;
                                         smsCentreModel.wRemark = _ChipTranStore.wRemarkStr;
                                         smsCentreModel.wMthInterestAmtStr = _ChipTranStore.wMthInterestAmtStr;
+                                        smsCentreModel.wCFLabel = _ChipTranStore.wCFLabel;
                                         pRt.pRowID = transferResult.RowID;
                                         smsCentreModel.wRatioStr = _ratio == null ? "" : "- " + Convert.ToInt32(_ratio).ToString() + "%"; //2018-10-08,OP#21377, 代理存取錢包優化SMS,加占成
                                     }
@@ -4339,6 +4340,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         smsCentreModel.wAuthByCName = _SMSCapitalTran.wAuthByCName;
                                         smsCentreModel.wDepositor = _SMSCapitalTran.wDepositor;
                                         smsCentreModel.wRemark = _SMSCapitalTran.wType.Value == 'H' ? string.Join("\r\n", _TransferAllTranLst.Where(m => m.wTransferType == TransferType.CAPITAL.ToString() && m.wType == "H").Select(s => s.wRemark).ToList()) : _SMSCapitalTran.wRemark;
+                                        smsCentreModel.wCFLabel = _SMSCapitalTran.wCFLabel;
                                         pRt.pRowID = transferResult.RowID;
                                     }
                                     switch (transferResult.wType) {

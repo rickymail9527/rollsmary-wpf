@@ -197,9 +197,21 @@ namespace RollsMary.Queue {
                         }
                         break;
                     case "CHIPINTGRP":
-                        if (pData.wSpName == "spq.GetChipIntTmpBatchNo")
+                        if (pData.wSpName == "spq.GetChipIntTmpBatchNo" || pData.wSpName == "spq.GetChipIntTmpBatchNo_App") {
                             ProcessChipTranIntSMS(pRtnBatchNo);
-                        else if (!string.IsNullOrEmpty(pRtnBatchNo)) {
+                            //else if (pData.wSpName == "spq.GetChipIntTmpRowID") {
+                            //    pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                            //    spParamLst = pData.wSpParam.Split(',');
+                            //    string pChipIntTmpRowIDStr = "" ;
+                            //    long pChipIntTmpRowID;
+                            //    foreach (string spParam in spParamLst) {
+                            //        if (spParam.StartsWith("@pRowID")) {
+                            //            pChipIntTmpRowIDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            //        }
+                            //    }
+                            //    pChipIntTmpRowID = Convert.ToInt64(pChipIntTmpRowIDStr);
+                            //    ProcessAgentTranLogSMS(pChipIntTmpRowID);
+                        } else if (!string.IsNullOrEmpty(pRtnBatchNo)) {
                             pData.wSpParam = pData.wSpParam.Replace(" ", "");
                             spParamLst = pData.wSpParam.Split(',');
                             string pYear = "";

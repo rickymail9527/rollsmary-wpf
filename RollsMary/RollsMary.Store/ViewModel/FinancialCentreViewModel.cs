@@ -7257,12 +7257,25 @@ namespace RollsMary.Store.ViewModel {
 
                 GetRollingApplication_ByAgentCodeInRp _rp = await __repository.GetRollingApplication_ByAgentCodeInAsync(_rt);
                 if (_rp.msg == "OK") {
+
+                    GetRollingApplication_ByAgentCodeInResult _tmpresult = null;
+                    if (RollingApplication != null) {
+                        _tmpresult = RollingApplication;
+                    }
+
                     if (_rp.wLst != null && _rp.wLst.Any()) {
                         RollingApplicationLst = new ObservableCollection<GetRollingApplication_ByAgentCodeInResult>(){ new GetRollingApplication_ByAgentCodeInResult() { RowID = 0, RefNo = "" } };
 
                         foreach (var item in _rp.wLst) {
                             RollingApplicationLst.Add(item);
                         }
+
+                        if (_tmpresult != null) {
+                            if (RollingApplicationLst.Where(q => q.RowID == _tmpresult.RowID).Count() > 0) {
+                                RollingApplication = RollingApplicationLst.Where(q => q.RowID == _tmpresult.RowID).First();
+                                RaisePropertyChanged("RollingApplication");
+                            }
+                        }                        
 
                     } else {
                         RollingApplicationLst = null;
