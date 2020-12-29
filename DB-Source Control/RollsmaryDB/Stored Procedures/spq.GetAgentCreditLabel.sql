@@ -15,7 +15,7 @@ CREATE PROCEDURE [spq].[GetAgentCreditLabel]
 		 2020-01-10 OP#35685, 壊帳和停M 不看欠M100天也觸發: "凍結禮遇"   "凍結服務"
 		 2020-05-19 OP#38607, 修改欠M有轉碼且30天有回數 標籤條件
 
-		 EXEC [spq].[GetAgentCreditLabel] '1000010180'
+		 EXEC [spq].[GetAgentCreditLabel] '1000010187'
    */
 	@pAgentCodeIn VARCHAR(14)
 )
@@ -637,19 +637,27 @@ BEGIN
 	acit.AgentCodeIn AS wAgentCodeIn,
 	acit.ChipIntType AS wLabel,
 	0 AS wSeq ,
-	'#FFFFFF' AS wTextColor,
-	'#000000' AS wBGColor,
+	( CASE
+			WHEN acit.ChipIntType = 'HOLD_INT'
+				THEN '#B63A49'
+			WHEN acit.ChipIntType = 'EXPIRE_INT'
+				THEN '#FFFFFF'
+		END ) AS wTextColor,
+	( CASE
+			WHEN acit.ChipIntType = 'HOLD_INT'
+				THEN '#FBE900'
+			WHEN acit.ChipIntType = 'EXPIRE_INT'
+				THEN '#555555'
+        END ) AS wBGColor,
 	 (
 		CASE
 			WHEN acit.ChipIntType = 'HOLD_INT'
 				THEN N'保留日息'
 			WHEN acit.ChipIntType = 'EXPIRE_INT'
 				THEN N'暫停日息'
-				WHEN acit.ChipIntType = 'CUR_INT'
-				THEN N'本月日息'
              END ) AS  wTitle
 	FROM SUNERP.dbo.AgentChipIntType acit 
-	WHERE acit.AgentCodeIn = @pAgentCodeIn
+	WHERE acit.AgentCodeIn = @pAgentCodeIn AND (acit.ChipIntType = 'HOLD_INT' OR acit.ChipIntType = 'EXPIRE_INT')
 	ORDER BY acit.YearMth desc
 
 	--Convert Lang

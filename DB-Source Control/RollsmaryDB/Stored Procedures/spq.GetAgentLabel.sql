@@ -1210,20 +1210,38 @@ BEGIN
 	acit.AgentCodeIn AS wAgentCodeIn,
 	acit.ChipIntType AS wLabel,
 	0 AS wSeq ,
-	'#E51400' AS wColorA,
-	'#D61300' AS wColorB,
-	 (
-		CASE
+	( CASE
+			WHEN acit.ChipIntType = 'HOLD_INT'
+				THEN '#FBE900'
+			WHEN acit.ChipIntType = 'EXPIRE_INT'
+				THEN '#555555'
+        END 
+	) AS wColorA,
+	( CASE
+			WHEN acit.ChipIntType = 'HOLD_INT'
+				THEN '#FBE900'
+			WHEN acit.ChipIntType = 'EXPIRE_INT'
+				THEN '#555555'
+             END 
+	 ) AS wColorB,
+	 ( CASE
 			WHEN acit.ChipIntType = 'HOLD_INT'
 				THEN N'保留日息'
 			WHEN acit.ChipIntType = 'EXPIRE_INT'
 				THEN N'暫停日息'
-				WHEN acit.ChipIntType = 'CUR_INT'
-				THEN N'本月日息'
-             END ) AS  wTitle,
-	'#FFFFFF' AS wTextColor
+				--WHEN acit.ChipIntType = 'CUR_INT'
+				--THEN N'本月日息'
+			END 
+		) AS  wTitle,
+		( CASE
+			WHEN acit.ChipIntType = 'HOLD_INT'
+				THEN '#B63A49'
+			WHEN acit.ChipIntType = 'EXPIRE_INT'
+				THEN '#FFFFFF'
+             END 
+		 )  AS wTextColor
 	FROM SUNERP.dbo.AgentChipIntType acit 
-	WHERE acit.AgentCodeIn = @pAgentCodeIn
+	WHERE acit.AgentCodeIn = @pAgentCodeIn AND (acit.ChipIntType = 'HOLD_INT' OR acit.ChipIntType = 'EXPIRE_INT')
 	ORDER BY acit.YearMth DESC
     ------------------------
 
@@ -1276,7 +1294,7 @@ BEGIN
 		FROM #FinalResultData rd 
 		INNER JOIN #ShowLabel sl 
 		ON rd.wLabel = sl.wLabel
-		AND sl.wShowType = @pType      
+		AND sl.wShowType = @pType  
 		ORDER BY rd.wSeq
 	END
 	ELSE
