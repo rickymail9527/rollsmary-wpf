@@ -60,7 +60,7 @@ SET XACT_ABORT ON;
 		wCustCName NVARCHAR(30), wGameSiteName NVARCHAR(50), wIntroducerAgentCName NVARCHAR(30),wNewGameSite VARCHAR(50), wStartBy BIGINT, wEndBy BIGINT, wSendAgentSMS VARCHAR(1),
 		wSPIOURefNo varchar(15), wOpenBalance NUMERIC(18, 4), wOpenBalanceRemark NVARCHAR(500),            
 		wGunterLogin NVARCHAR(30), wGunterPassword NVARCHAR(30), wExternalAgentCodeName NVARCHAR(100),
-		wFollowStaff NVARCHAR(100), wFollowStaffTel VARCHAR(26), wCapitalFxRateDiv NUMERIC(12,6), wCustFxRateDiv NUMERIC(12,6), wCapitalTempRemark NVARCHAR(100), wMainDailySeqNo int,
+		wFollowStaff NVARCHAR(100), wFollowStaffTel NVARCHAR(100), wCapitalFxRateDiv NUMERIC(12,6), wCustFxRateDiv NUMERIC(12,6), wCapitalTempRemark NVARCHAR(100), wMainDailySeqNo int,
 		wCustToCompFxRate NUMERIC(12,6), wCustToCompFxRateDiv NUMERIC(12,6),
 		wCapitalToCompFxRate NUMERIC(12,6), wCapitalToCompFxRateDiv NUMERIC(12,6),
 		wCompCommRate NUMERIC(18, 4), wCompDrinkRate NUMERIC(18, 4), wCompDiscountRebateRate NUMERIC(18, 4),
