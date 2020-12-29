@@ -6,10 +6,10 @@ namespace RollsMary.Queue {
             long? _RecRowID = 0;
             GetRebateApplicationByRowIDResult _data = __info.GetRebateApplicationByRowID(pRebateApplicationRid);
 
+            if (!string.IsNullOrEmpty(_data.JsonContent)) {
 
+                __info.ProcessHoldChipInt(_data.AgentAppRowID, _data.ExaminedBy ?? 0, _data.AgentCodeIn, _data.JsonContent, ref pErrCode, ref pErrMsg);
 
-            if (pErrMsg == "OK") {
-                __info.SUN_SetAgentApplication(_data.AgentAppRowID, "REBATE_APP", "REBATE_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref pErrCode, ref pErrMsg);
             }
         }
     }

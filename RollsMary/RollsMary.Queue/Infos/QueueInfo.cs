@@ -6817,5 +6817,18 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public void ProcessHoldChipInt(long pAgentAppRowID, long pExaminedBy, string pAgentCodeIn, string pJsonData, ref int? pErrCode, ref string pErrMsg) {
+            try {
+                using (SUNERPDataContext _dc = new SUNERPDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = 300;
+                    _dc.ProcessHoldChipInt(pAgentAppRowID, pExaminedBy, pAgentCodeIn, pJsonData, ref pErrCode, ref pErrMsg);
+
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

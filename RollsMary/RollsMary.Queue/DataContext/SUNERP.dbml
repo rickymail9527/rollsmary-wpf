@@ -190,4 +190,13 @@
       <Column Name="AgentAppRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spa.ProcessHoldChipInt" Method="ProcessHoldChipInt">
+    <Parameter Name="pAgentAppRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pExaminedBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pJsonData" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>
