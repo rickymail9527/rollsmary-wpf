@@ -1,0 +1,42 @@
+﻿1.sp
+[RollsMary].[spa].[CalcChipTranInterest]
+[RollsMary].[test].[CalcChipTranInterest]
+[RollsMary].[spa].[ExecuteQueProcs]
+[RollsMary].[spq].[GetCalcChipTranInterest]
+[RollsMary].[spa].[schInactivateAgent]
+[RollsMary].[spa].[SetQueProcsChipIntTmp]
+[RollsMary].[spa].[SetQueProcsTelebetExit]
+[RollsMary].[dbo].[spaCalcChipTranInterest]
+[RollsMary].[dbo].[spaCalcChipTranInterest_Dtl]
+[RollsMary].[test].[spaCalcChipTranInterest]
+[RollsMary].[dbo].[spqGetChipTranInterest]
+[RollsMary].[apiGet].[SUNCRM_GetAgentComplexSMS]
+[RollsMary].[apiGet].[SUNCRM_GetAgentSavingHistory]
+[RollsMary].[apiGet].[SUNCRM_GetAgentSavingHistoryV2] 
+
+[CRM].[util].[CompareResourceWithRollsmary]
+[SUNERP].[apiGet].[SUNCRM_GetAgentComplexSMS]
+
+2.update RollsMary.dbo.eChipTran data
+UPDATE RollsMary.dbo.eChipTran
+SET wRemark = REPLACE(wRemark,N'存碼回贈',N'回贈')
+WHERE wRemark LIKE N'%存碼回贈%' 
+
+UPDATE RollsMary.dbo.eChipTran
+SET wSysRemark = REPLACE(wSysRemark,N'存碼回贈',N'回贈')
+WHERE wSysRemark LIKE N'%存碼回贈%' 
+
+3.update RollsMary.dbo.mSysTable data
+UPDATE RollsMary.dbo.mSysTable
+SET wDesc = REPLACE(wDesc,N'存碼回贈',N'回贈')
+WHERE wItemCode IN ('IR_SYSDEBUCTACC','IR_SYSDEBUCTACC_F') AND wDesc LIKE N'%存碼回贈%' 
+
+4.update RollsMary.dbo.mLookUp data
+UPDATE RollsMary.dbo.mLookUp
+SET wTitle = REPLACE(wTitle,N'存碼回贈',N'回贈')
+WHERE wCode = 'SETTLEINTERESTRATELST' AND wTitle LIKE N'%存碼回贈%' 
+
+5.update   RollsMary.dbo.mLookUpLang data
+UPDATE  RollsMary.dbo.mLookUpLang
+SET wTitle = REPLACE(wTitle,N'存碼回贈',N'回贈')
+WHERE wCode = 'SMS_MONTHLYINT' AND wTitle LIKE N'%存碼回贈%' 

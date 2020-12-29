@@ -1,0 +1,32 @@
+﻿1.[RollsMary_Operate].[spa].[SetProcessOperateSMSCustWinDoubleToOpsMan]
+2.[RollsMary_Operate].[spa].[SetProcessOperateCustWinDoubleSMS]
+3.[RollsMary_Operate].[spa].[SetProcessOperatingApproval]
+4.[RollsMary_Operate].[spa].[eOperateTranInsertUpdate]
+5.[RollsMary_Operate].[spq].[GetSMSOperateCustWinDouble] 
+6.[RollsMary_Operate].[spa].[WriteApiLog]
+7.[RollsMary].[apiGet].[OP_GetValue_GetSMSOperateCustWinDouble] 
+8. insert data into RollsMary.dbo.mSysTable
+
+--上Live的時候，Group Id要改為=bw56F
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSysTable WHERE wItemCode = 'OPERATE_CUST_WIN_DOUBLE_SMS_GROUPID')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSysTable
+	(
+	    wItemCode,
+	    wDesc,
+	    wValue,
+	    wType,
+	    wCompNo,
+	    wIsEditByUser,
+	    wLocationGrp
+	)
+	VALUES
+	(   'OPERATE_CUST_WIN_DOUBLE_SMS_GROUPID',  -- wItemCode - varchar(50)
+	    N'客上2倍SMS報數 To OpsMan -GroupID', -- wDesc - nvarchar(100)
+	    N'=bw56E', -- wValue - nvarchar(3000)
+	    'SYS',  -- wType - varchar(10)
+	    0,   -- wCompNo - int
+	    0,   -- wIsEditByUser - smallint
+	    ''   -- wLocationGrp - varchar(15)
+	    )
+END

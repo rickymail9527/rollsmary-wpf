@@ -1,0 +1,59 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.Popup.PopupAgentRelatedOutstandingView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+	    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:behav="clr-namespace:RollsMary.Base"
+        xmlns:bv="clr-namespace:RollsMary.Base.View.Popup"
+        mc:Ignorable="d ignore"
+        MinWidth="500">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <Grid>
+        <AdornerDecorator>
+        <StackPanel
+            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <StackPanel Orientation="Horizontal" Margin="5,5,5,5" HorizontalAlignment="Right">
+                <TextBlock Text="{x:Static lang:Lang.txtLastUpdateDateTime}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                <TextBlock Text="{Binding CurrDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+            </StackPanel>
+            <DockPanel Background="LightGray">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10,5">
+                    <TextBlock Text="{x:Static lang:Lang.txtRelatedAgent}" Style="{StaticResource TextStyle_Data}"/>
+                    <TextBlock Text="{Binding RelatedName}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                    <TextBlock Text="{x:Static lang:Lang.txtRelatedRule}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                    <TextBlock Text="{Binding RelatedRule}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="10,5">
+                    <TextBlock Text="{Binding RelatedAgent}" Style="{StaticResource TextStyle_Data}" Margin="5,0"/>
+                </StackPanel>
+            </DockPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="10,5,10,5" HorizontalAlignment="Left">
+                <TextBlock Text="{x:Static lang:Lang.txtRelateAgent}" Style="{StaticResource TextStyle_Data}"/>                
+            </StackPanel>
+            <StackPanel Margin="5,0,5,0" Orientation="Horizontal">
+                <bv:PopupAgentRelatedOutstandingItemView MaxHeight="300" MinWidth="1000" Margin="20,0,0,0" DataContext="{Binding RelatedAgentVM}" Height="{Binding ActualHeight, ElementName=dpContent, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="10,15,10,5" HorizontalAlignment="Left">
+                <TextBlock Text="{x:Static lang:Lang.txtRelateAgentCust}" Style="{StaticResource TextStyle_Data}"/>
+            </StackPanel>
+            <StackPanel Margin="5,0,5,0" Orientation="Horizontal">
+                <bv:PopupAgentRelatedOutstandingItemView MaxHeight="300" MinWidth="1000" Margin="20,0,0,0" DataContext="{Binding RelatedAgentCustVM}" Height="{Binding ActualHeight, ElementName=dpContent, Converter={converter:CalculationConverter OperatorType=Minus}, ConverterParameter=40}"/>
+            </StackPanel>
+            <StackPanel Margin="5,5,5,5">
+            </StackPanel>
+        </StackPanel>
+        </AdornerDecorator>
+    </Grid>
+</local:BaseCore>

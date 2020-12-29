@@ -1,0 +1,278 @@
+﻿CREATE PROCEDURE [spq].[GetIOUTran_ByCage]
+	--MarkerLst 貸款管理/個人貸款管理列表
+	--OldView: vwIOUTran
+	--OldCode:1.Wcf.Views.cs -> GetVwIOUTranByCage(string CageCodeIn, string TranType)  & 2.Rollex.Views.Marker.MarkerLst.xaml.cs  --> LoadData
+	-- Example: EXEC [GetIOUTran_ByCage] @pCurDateFrom='20150301', @pCompNo = 10, @pCompLocation = 'macau', @pCompLocationGrp='mac01', @pLineGrp = ''
+	@pAllLevelAgentCodeIn VARCHAR(200) = '',
+	@pStatus VARCHAR(2) = '',
+	@pPendingAmount NUMERIC(19, 4) = NULL, --??????????
+	@pIOUType VARCHAR(10) = '',
+	@pCurDateFrom DATETIME2,
+	@pCurDateTo DATETIME2,
+	@pCompNo INT = 0,
+	@pRefNo VARCHAR(15) = '',
+	@pCompLocation VARCHAR(50) = '',
+	@pCompLocationGrp VARCHAR(15) = '',
+	@pCurrCode VARCHAR(3) = '',
+	@pLineGrp NVARCHAR(10) = '',
+	@pCageCodeIn VARCHAR(14) = '',
+	@pTranType VARCHAR(5) = '',
+	@pPageNum INT = 1,
+	@pPageSize INT = 20,
+	@pMsg VARCHAR(100) OUTPUT
+AS
+BEGIN TRY
+	SET NOCOUNT ON;
+	SET @pMsg = 'OK';
+	SET @pAllLevelAgentCodeIn = ISNULL(@pAllLevelAgentCodeIn, '');
+	SET @pStatus = ISNULL(@pStatus, '');
+	SET @pIOUType = ISNULL(@pIOUType, '');
+	SET @pCompNo = ISNULL(@pCompNo, 0);
+	SET @pRefNo = ISNULL(@pRefNo, '');
+	SET @pCompLocation = ISNULL(@pCompLocation, '');
+	SET @pCompLocationGrp = ISNULL(@pCompLocationGrp, '');
+	SET @pCurrCode = ISNULL(@pCurrCode, '');
+	SET @pLineGrp = ISNULL(@pLineGrp, '');
+	SET @pCageCodeIn = ISNULL(@pCageCodeIn, '');
+	SET @pTranType = ISNULL(@pTranType, '');
+
+	WITH cteData
+	AS (
+		SELECT iou.RowID,
+			m.wLocation AS wCompLocation,
+			m.wLocationGrp AS wCompLocationGrp,
+			iou.wCompNo,
+			iou.wCageCodeIn,
+			iou.wDate,
+			iou.wCurDateTime,
+			iou.wShift,
+			iou.wCounter,
+			iou.wTranType,
+			iou.wIOUType,
+			iou.wAgentCodeIn,
+			iou.wAgentCodeInRoll,
+			iou.wAgentStaff,
+			ISNULL(mc.wCustCName, '') AS wBorrower,
+			iou.wOrgDate,
+			iou.wRefNo,
+			iou.wCurrCode,
+			iou.wFxRate,
+			iou.wAmount,
+			iou.wAmountHKD,
+			iou.wCreditDay,
+			iou.wPenaltyRate,
+			iou.wRemark,
+			iou.wGuarantorCodeIn,
+			iou.wChqCodeIn,
+			iou.wStatus,
+			iou.wLastSettleDate,
+			iou.wReturnType,
+			iou.wTotSetAmt,
+			iou.wTotSetAmtHKD,
+			iou.wReferRID,
+			iou.wPeriodCodeIn,
+			iou.wUpdBy,
+			iou.wUpdDt,
+			iou.wAuthBy,
+			iou.wConditionType,
+			iou.wVoidRid,
+			ISNULL(iou.wIsVoid, 'N') AS wIsVoid,
+			iou.wCageTotal,
+			iou.wGroupTotal,
+			iou.wGroupAllTotal,
+			iou.wSettleCompNo,
+			iou.wSPIOURefNo,
+			iou.wToken,
+			iou.wCheckOutDateTime,
+			aR.wAgentCode AS wAgentCodeRoll,
+			aR.wAgentCode_Old AS wAgentCode_OldRoll,
+			aR.wAgentCode_Src AS wAgentCode_SrcRoll,
+			aR.wCName AS wAgentCNameRoll,
+			m.wCName AS wCompCName,
+			mc2.wShortName AS wCompShortName,
+			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO') THEN (iou.wAmount - iou.wTotSetAmt
+							) ELSE (iouCS.wAmount - iouCS.wTotSetAmt) END AS 
+			wPendingAmount,
+			CASE WHEN iou.wTranType IN ('SO', 'IO', 'CIO') THEN (iou.wAmountHKD - iou.wTotSetAmtHKD
+							) ELSE (iouCS.wAmountHKD - iouCS.wTotSetAmtHKD) END AS 
+			wPendingAmountHKD,
+			a.wAgentCode,
+			a.wAgentCode_Old,
+			a.wAgentCode_Src,
+			a.wCName AS wAgentCName,
+			a.wEName AS wAgentEName,
+			a.wAgentCode_Display,
+			a.wUpLvlAgentCodeIn,
+			a.wAllLevelAgentCodeIn,
+			a.wLineGrp,
+			a.wViewGrp,
+			ag.wAgentCode AS wGuarantorCode,
+			ag.wAgentCode_Old AS wGuarantorCode_Old,
+			ag.wAgentCode_Src AS wGuarantorCode_Src,
+			ag.wCName AS wGuarantorCName,
+			ag.wEName AS wGuarantorEName,
+			u.wCName AS wUserName,
+			u.wUsrId AS wUsrID,
+			iou.wTotSetAmt * 0.0 AS wAgentSelfTotalAmount,
+			iou.wTotSetAmtHKD * 0.0 AS wAgentSelfTotalAmountHKD,
+			'N' AS wSMSSelected,
+			iou.wCustomerRid AS wCustomerRowID,
+			uu.wUsrId AS wAuthUsrID,
+			uu.wCName AS wAuthCName,
+			mc.wIDNo,
+			iou.wTotSetAmt * 0.0 AS wPenaltyAmount,
+			iou.wPenaltyRtnAmount,
+			iou.wPenaltyRtnRid,
+			iou.wTotSetAmtHKD * 0.0 AS wPenaltyAmountHKD,
+			iou.wPenaltyRtnAmountHKD,
+			(
+				CASE WHEN (
+							isnull(iou.wBadDebt, '') = ''
+							OR iou.wBadDebt = 'N'
+							) THEN 'N' ELSE 'Y' END
+				) AS wBadDebt,
+			iou.wIOUContractNo,
+			iou.wIOUContractNoAgentCodeIn,
+			iou.wCashIOUContractNo,
+			iou.wBPlayRefNo,
+			iou.wFBPlayRefNo,
+			iou.wTelbSessionID,
+			iou.wTelebetRid,
+			iou.wTelebetSessionID,
+			iou.wGuid,
+			iou.wSysRemark,
+			CASE WHEN ISNULL(iou.wBPlayRefNo, '') != '' THEN 'BPLAY' WHEN ISNULL(iou.wTelbSessionID, '') != '' 
+					THEN 'TELEBET' ELSE '' END AS wBindingType,
+			mc2.wCName AS wCageCName
+		FROM dbo.eIOUTran AS iou
+		LEFT OUTER JOIN dbo.eIOUTran AS iouCS
+			ON iou.wTranType IN ('SR', 'IR', 'CIR')
+				AND iouCS.wTranType IN ('SO', 'IO', 'CIO')
+				AND iou.wRefNo = iouCS.wRefNo
+		INNER JOIN dbo.mAgent AS a WITH (NOLOCK)
+			ON iou.wAgentCodeIn = a.wAgentCodeIn
+		LEFT OUTER JOIN dbo.mAgent AS ag WITH (NOLOCK)
+			ON iou.wGuarantorCodeIn = ag.wAgentCodeIn
+		LEFT OUTER JOIN dbo.mAgent AS aR WITH (NOLOCK)
+			ON iou.wAgentCodeInRoll = aR.wAgentCodeIn
+		LEFT OUTER JOIN dbo.mUsr AS u WITH (NOLOCK)
+			ON iou.wUpdBy = u.RowID
+		LEFT OUTER JOIN dbo.mUsr AS uu WITH (NOLOCK)
+			ON iou.wAuthBy = uu.RowID
+		LEFT OUTER JOIN dbo.mCompany AS m WITH (NOLOCK)
+			ON m.wCompNo = iou.wCompNo
+		LEFT OUTER JOIN dbo.mCustomer AS mc
+			ON iou.wCustomerRid = mc.RowID
+		LEFT OUTER JOIN dbo.mCage AS mc2 WITH (NOLOCK)
+			ON mc2.wCageCodeIn = iou.wCageCodeIn
+		WHERE (
+				iou.wCurDateTime <= ISNULL(@pCurDateTo, '2099-01-01')
+				)
+			AND (
+				iou.wCurDateTime > = ISNULL(@pCurDateFrom, '1990-01-01')
+				)
+			AND (
+				@pIOUType = ''
+				OR iou.wIOUType = @pIOUType
+				)
+			AND (
+				@pCompNo = 0
+				OR iou.wCompNo = @pCompNo
+				)
+			AND (
+				@pRefNo = ''
+				OR iou.wRefNo = @pRefNo
+				)
+			AND (
+				@pCurrCode = ''
+				OR iou.wCurrCode = @pCurrCode
+				)
+			--AND (
+			--	(
+			--		@pCageCodeIn <> ''
+			--		AND (
+			--			@pTranType = ''
+			--			OR iou.wTranType LIKE '%' + @pTranType
+			--			)
+			--		)
+			--	OR (
+			--		@pCageCodeIn = ''
+			--		AND iou.wTranType LIKE '%' + @pTranType
+			--		)
+			--	)
+			AND (
+				@pStatus = ''
+				OR iou.wStatus = @pStatus
+				)
+			AND (
+				@pCompLocation = ''
+				OR m.wLocation = @pCompLocation
+				)
+			AND (
+				@pCompLocationGrp = ''
+				OR m.wLocationGrp = @pCompLocationGrp
+				)
+			AND (
+				@pLineGrp = ''
+				OR a.wLineGrp = @pLineGrp
+				OR a.wViewGrp = @pLineGrp
+				)
+			AND (
+				@pAllLevelAgentCodeIn = ''
+				OR a.wAllLevelAgentCodeIn LIKE '%' + @pAllLevelAgentCodeIn + '%'
+				)
+			AND ( 
+				@pCageCodeIn = '' 
+				OR @pCageCodeIn = iou.wCageCodeIn
+				)
+			AND (
+				@pTranType = ''
+				OR iou.wTranType LIKE '%' + @pTranType
+				)
+		),
+	cteView
+	AS (
+		SELECT *
+		FROM cteData
+		WHERE (
+				@pStatus = 'O'
+				AND wPendingAmount > 0
+				AND wStatus = @pStatus
+				)
+			OR (
+				@pStatus <> 'O'
+				AND wStatus = @pStatus
+				)
+			OR (@pStatus = '')
+		),
+	cteCnt
+	AS (
+		SELECT COUNT(cd.RowID) AS wCnt
+		FROM cteView AS cd
+		)
+	SELECT *
+	FROM cteView AS cd,
+		cteCnt AS cc
+	ORDER BY wCurDateTime DESC OFFSET @pPageSize * (@pPageNum - 1) ROWS
+
+	FETCH NEXT @pPageSize ROWS ONLY OPTION (RECOMPILE);
+
+END TRY
+
+BEGIN CATCH
+	SET @pMsg = 'SYSTEM_ERROR';
+
+	-- Raise an error with the details of the exception
+	DECLARE @ErrMsg AS NVARCHAR(4000),
+		@ErrSeverity AS INT,
+		@dRtnCode AS INT;
+
+	SELECT @ErrMsg = ERROR_MESSAGE(),
+		@ErrSeverity = ERROR_SEVERITY();
+
+	RAISERROR (
+			@ErrMsg,
+			@ErrSeverity,
+			1
+			);
+END CATCH

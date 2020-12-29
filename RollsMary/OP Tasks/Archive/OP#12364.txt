@@ -1,0 +1,20 @@
+2018-0816 1909
+
+INSERT INTO dbo.mParam
+(
+    wFunctionCd,
+    wParamName,
+    wLabelName,
+    wParamType,
+    wDesc,
+    wSourceType,
+    wSource,
+    wInputValidation,
+    wIsNull,
+    wInternalRemark,
+    wHasAllOption,
+    wSort
+)
+VALUES
+(32793, 'RCHIPTRANRPT', 'pIsSystran={0}', 'global_txtIsSystemProcess', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'',
+ 'N', 0);

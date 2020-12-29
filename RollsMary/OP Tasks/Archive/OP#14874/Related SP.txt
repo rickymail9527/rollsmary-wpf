@@ -1,0 +1,13 @@
+﻿arch.vwUsrSMSTel
+dbo.eUsrSMSTel
+spa.mAgentInsert
+spa.mAgentUpdate
+spa.SetAgentInsert
+spa.SetCustomer
+spa.SetUsrSMSTel
+spq.GetUsrSMSTel_ByAgentCodeIn
+spq.GetUsrSMSTel_ByUser
+spq.GetUsrSMSTel_ByUser_Telb
+spq.GetUsrSMSTel_ByUser_WebApi
+
+

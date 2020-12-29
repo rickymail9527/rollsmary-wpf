@@ -1,0 +1,5 @@
+2018-0109 18:57
+外團操作修改
+[spq].[GetAgentList]
+[spq].[GetEnquiryTranLog]
+[spq].[GetAgentSummary]

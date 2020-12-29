@@ -1,0 +1,17 @@
+﻿SP:
+
+[RollsMary].[spq].[GetBFTran]
+[RollsMary].[spq].[GetRptExpenseBF]
+[RollsMary].[spq].[GetExpenseDtl_BF]
+
+
+
+TABLE:
+
+INSERT  INTO dbo.mRptLang(wType, wLang,wFieldName,wItemDesc,wValue,wFontName, wFontSize)
+VALUES
+('rExpenseBF', 'zh-TW',  'txtCardExpense',   N'卡消費',N'卡消費',N'新細明體',11  )
+
+GO
+
+

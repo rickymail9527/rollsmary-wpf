@@ -1,0 +1,47 @@
+DECLARE @sContext_info VARBINARY(128);
+SET @sContext_info = CAST('skipTableLog' AS VARBINARY(128));
+SET CONTEXT_INFO @sContext_info;
+
+Select	
+--UPDATE m  
+--SET wPlaceOfIssue = 
+	(CASE  
+		WHEN wPlaceOfIssue = '3' THEN '10000000010002'
+		WHEN wPlaceOfIssue = '6' THEN '10000000010005'
+		WHEN wPlaceOfIssue = '16' THEN '10000000010015'
+		WHEN wPlaceOfIssue = '32' THEN '10000000010006'
+		WHEN wPlaceOfIssue = '2' THEN '10000000010001'
+		WHEN wPlaceOfIssue = '1' THEN '10000000010000'
+		WHEN wPlaceOfIssue = '7' THEN '10000000010031'
+		WHEN wPlaceOfIssue = '22' THEN '10000000010022'
+		WHEN wPlaceOfIssue = '21' THEN '10000000010027'
+		WHEN wPlaceOfIssue = '9' THEN '10000000010008'
+		WHEN wPlaceOfIssue = '13' THEN '10000000010012'
+		WHEN wPlaceOfIssue = '15' THEN '10000000010014'
+		WHEN wPlaceOfIssue = '11' THEN '10000000010010'
+		WHEN wPlaceOfIssue = '29' THEN '10000000010025'
+		WHEN wPlaceOfIssue = '5' THEN '10000000010004'
+		WHEN wPlaceOfIssue = '17' THEN '10000000010016'
+		WHEN wPlaceOfIssue = '26' THEN '10000000010028'
+		WHEN wPlaceOfIssue = '4' THEN '10000000010003'
+		WHEN wPlaceOfIssue = '34' THEN '10000000010032'
+		WHEN wPlaceOfIssue = '12' THEN '10000000010011'
+		WHEN wPlaceOfIssue = '24' THEN '10000000010021'
+		WHEN wPlaceOfIssue = '27' THEN '10000000010026'
+		WHEN wPlaceOfIssue = '18' THEN '10000000010017'
+		WHEN wPlaceOfIssue = '19' THEN '10000000010018'
+		WHEN wPlaceOfIssue = '23' THEN '10000000010023'
+		WHEN wPlaceOfIssue = '25' THEN '10000000010024'
+		WHEN wPlaceOfIssue = '10' THEN '10000000010009'
+		WHEN wPlaceOfIssue = '31' THEN '10000000010030'
+		WHEN wPlaceOfIssue = '30' THEN '10000000010029'
+		WHEN wPlaceOfIssue = '14' THEN '10000000010013'
+		WHEN wPlaceOfIssue = '28' THEN '10000000010020'
+		WHEN wPlaceOfIssue = '20' THEN '10000000010019'
+		WHEN wPlaceOfIssue = '33' THEN '10000000010033'
+		WHEN wPlaceOfIssue = '8' THEN '10000000010007'
+		ELSE  wPlaceOfIssue
+	END) 
+AS nwPlaceOfIssue, wPlaceOfIssue, *
+FROM mAgentExt m
+INNER JOIN mLookUp mlk ON mlk.wCode = m.wPlaceOfIssue AND mlk.wType = 'ACCT_PROVI'

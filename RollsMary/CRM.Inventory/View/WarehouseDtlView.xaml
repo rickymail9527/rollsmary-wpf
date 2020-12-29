@@ -1,0 +1,178 @@
+﻿<local:BaseCore
+    x:Class="CRM.Inventory.View.WarehouseDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:providers="clr-namespace:CRM.Inventory.Provider"
+    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:uc1="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    mc:Ignorable="d ignore">
+
+    <DockPanel LastChildFill="True">
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <providers:DepartmentSuggestionProvider x:Key="DepartmentSuggestionProvider" />
+                <providers:ServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
+                <DataTemplate x:Key="AutoTemplate">
+                    <Grid>
+                        <TextBlock Text="{Binding Path=Title}" />
+                    </Grid>
+                </DataTemplate>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <Style x:Key="flatButton" TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}">
+                                    <ContentPresenter />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="Blue" />
+                    <Setter Property="Cursor" Value="Hand" />
+                </Style>
+            </ResourceDictionary>
+        </DockPanel.Resources>
+
+        <StackPanel DockPanel.Dock="Top">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeWAREHOUSEDTL_Core}" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <AdornerDecorator>
+            <DockPanel>
+                <DockPanel.Resources>
+                    <!-- <convert:CRMStatusToVisibilityConverter x:Key="StatusToVisibilityConverter"/>-->
+                </DockPanel.Resources>
+                <StackPanel>
+                    <StackPanel.Resources>
+                        <Style x:Key="BigLabelStyle" TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="16" />
+                            <Setter Property="VerticalAlignment" Value="Top" />
+                            <Setter Property="Padding" Value="5" />
+                            <Setter Property="MinWidth" Value="100" />
+                            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                            <Setter Property="Margin" Value="10,0,5,0" />
+                            <Setter Property="Width" Value="200" />
+                        </Style>
+                    </StackPanel.Resources>
+                    <StackPanel>
+                        <!--  Row 3  -->
+                        <StackPanel IsEnabled="{Binding IsActive}">
+
+                            <!--  Details  -->
+                            <StackPanel>
+                                <StackPanel>
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            IsEnabled="True"
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.txtChinsesName}" />
+                                        <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding WarehouseResultData.wCName, Mode=TwoWay}" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock
+                                            IsEnabled="True"
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.txtEnglishName}" />
+                                        <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding WarehouseResultData.wEName, Mode=TwoWay}" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wDepartment}" />
+                                        <!--<ComboBox ItemsSource="{Binding DepartmentLst}" SelectedValue="{Binding SelectedDepartment, Mode=TwoWay}" SelectedValuePath="Key" DisplayMemberPath="Title" IsEnabled="{Binding IsEnable}"
+                                                  IsEditable="True" IsTextSearchEnabled="True"/>-->
+                                        <editors:AutoCompleteTextBox
+                                            Width="220"
+                                            Height="26"
+                                            HorizontalAlignment="Left"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            IsEnabled="{Binding IsEnable}"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
+                                            Text="{Binding DepartName, Mode=TwoWay}"
+                                            Watermark="">
+                                            <editors:AutoCompleteTextBox.SelectedItem>
+                                                <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedDepart"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                            </editors:AutoCompleteTextBox.SelectedItem>
+                                        </editors:AutoCompleteTextBox>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Width="50" Style="{StaticResource LabelStyle}">
+                                            <Run Text="{x:Static lang:Lang.global_txtServiceCounter}" />
+                                            <!--<Run Foreground="Red" Text="*" />-->
+                                        </TextBlock>
+                                        <editors:AutoCompleteTextBox
+                                            Width="220"
+                                            Height="26"
+                                            HorizontalAlignment="Left"
+                                            CharacterCasing="Upper"
+                                            DisplayMember="Title"
+                                            ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                                            MaxLength="50"
+                                            Provider="{StaticResource ResourceKey=ServiceCounterSuggestionProvider}"
+                                            Text=""
+                                            Watermark="">
+                                            <editors:AutoCompleteTextBox.SelectedItem>
+                                                <Binding
+                                                    Mode="TwoWay"
+                                                    Path="SelectedServiceStrCounter"
+                                                    UpdateSourceTrigger="PropertyChanged"
+                                                    ValidatesOnDataErrors="True" />
+                                            </editors:AutoCompleteTextBox.SelectedItem>
+                                        </editors:AutoCompleteTextBox>
+                                    </StackPanel>
+                                    <StackPanel Margin="105,5,0,5" Orientation="Horizontal">
+                                        <CheckBox
+                                            Content="{x:Static lang:Lang.txtDefaultWarehouse}"
+                                            IsChecked="{Binding IsDefault, Mode=TwoWay}"
+                                            Style="{StaticResource CheckBoxTextStyle}" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
+                                        <ComboBox
+                                            DisplayMemberPath="Title"
+                                            IsEnabled="{Binding IsEnable}"
+                                            ItemsSource="{Binding StatusLst}"
+                                            SelectedValue="{Binding SelectedStatus, Mode=TwoWay}"
+                                            SelectedValuePath="Key" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </AdornerDecorator>
+
+    </DockPanel>
+
+</local:BaseCore>

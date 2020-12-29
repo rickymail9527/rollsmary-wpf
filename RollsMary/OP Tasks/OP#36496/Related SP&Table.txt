@@ -1,0 +1,11 @@
+SP:
+RollsMary.[spq].[GetRptChipTranDtl]
+
+
+TABLE:
+IF NOT EXISTS(SELECT  * FROM dbo.mParam  WHERE wFunctionCd='CHIPSTORE1RPT' AND wLabelName='txtIsInternalRemark' )BEGIN
+INSERT INTO dbo.mParam
+(  wFunctionCd, wParamName,  wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation,wIsNull, wInternalRemark,wHasAllOption,wSort)
+VALUES
+(  'CHIPSTORE1RPT', 'pIsInternalRemark={0}', 'txtIsInternalRemark', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'顯示內部備註', 'N', 3 )
+END 

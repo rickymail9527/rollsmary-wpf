@@ -1,0 +1,13 @@
+﻿using System.Runtime.Serialization;
+
+
+namespace RollsMary.Data.RequestModels.Rolling {
+    [DataContract]
+    public class GetTelebetExtNoRt {
+        [DataMember]
+        public int pCompNo { get; set; }
+
+        [DataMember]
+        public string pCageCodeIn { get; set; }
+    }
+}

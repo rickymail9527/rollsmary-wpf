@@ -1,0 +1,1 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="HealthCheck.aspx.cs" EnableSessionState="False" Inherits="CRM.Wcf.HealthCheck" %>

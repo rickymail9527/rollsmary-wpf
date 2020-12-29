@@ -1,0 +1,8 @@
+--sp
+RollsMary_Operate.spa.GenOperateTableHisSMS
+RollsMary_Operate.spa.GenOpsManTableHisTotalAndDetailSMS
+RollsMary_Operate.spa.GenOpsTotalWinLossRollingByDateSMS
+RollsMary_Operate.spa.GenOpsTotalWinLossRollingByShiftSMS
+RollsMary_Operate.spa.GenReadyTo_OpsTotalWinLossRollingByDate
+RollsMary_Operate.spa.SetQueProcs
+RollsMary_Operate.spa.ReadyTo_OpsTotalWinLossRollingByDateSMS

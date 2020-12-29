@@ -1,0 +1,969 @@
+CREATE PROCEDURE [spa].[SetWinLoss_PLACE] (
+	/*
+		版面: 場面app
+	*/
+	@pXML XML,
+	@pActionType CHAR(1), -- I/U/D
+	@pMainCompNo INT,
+	@pNonceToken VARCHAR(64),
+	@pErrCode INT = 0 OUTPUT,
+	@pErrMsg NVARCHAR(200) OUTPUT
+	)
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	DECLARE @sBeginTranCount INT = 0
+	DECLARE @sTempRID BIGINT = - 1
+	------------
+	DECLARE @sRollTranRowID BIGINT
+	DECLARE @sCustWinLossRowID BIGINT
+	DECLARE @sCompNo INT
+	DECLARE @sCageCodeIn VARCHAR(14)
+	DECLARE @sRollTranNo VARCHAR(14)
+	DECLARE @sDate DATETIME
+	DECLARE @sCustName NVARCHAR(30)
+	DECLARE @sCapitalRemark NVARCHAR(200)
+	DECLARE @sLeaveRemark NVARCHAR(200)
+	DECLARE @sCustRemark NVARCHAR(200)
+	DECLARE @sLikeRemark NVARCHAR(200)
+	DECLARE @sStartTime DATETIME2(7)
+	DECLARE @sEndTime DATETIME2(7)
+	DECLARE @sWinLoss NUMERIC(18, 4)
+	DECLARE @sTableCodeIn VARCHAR(14)
+	DECLARE @sRealStartTime DATETIME2(7)
+	DECLARE @sRealEndTime DATETIME2(7)
+	DECLARE @sStatus CHAR(1)
+	DECLARE @sRemark NVARCHAR(200)
+	DECLARE @sUpdBy BIGINT
+	DECLARE @sUpdDt DATETIME2(7)
+	DECLARE @sCapitalAmt NUMERIC(18, 4)
+	DECLARE @sCustomerRowID BIGINT
+	DECLARE @sRollingAmt NUMERIC(18, 4)
+	DECLARE @sBatchNo VARCHAR(14)
+	DECLARE @sCurrCode VARCHAR(3)
+	DECLARE @sFxRate NUMERIC(12, 6)
+	DECLARE @sOperateType VARCHAR(5)
+	DECLARE @sPlayType VARCHAR(10)
+	DECLARE @sRouteUsrID VARCHAR(50)
+	DECLARE @sRouteSessionID VARCHAR(50)
+	DECLARE @sAgentType VARCHAR(15)
+	DECLARE @sAgentCodeIn VARCHAR(14)
+	DECLARE @sIDNo VARCHAR(30)
+	DECLARE @sFeatureRemark NVARCHAR(200)
+	DECLARE @sGroup VARCHAR(10)
+	DECLARE @sDocHandle INT
+	DECLARE @sCurrRate NUMERIC(12, 6)
+	DECLARE @sShiftDateTime DATETIME2(7)
+	DECLARE @sShift CHAR(1)
+	DECLARE @sSettleYearMth VARCHAR(6)
+	DECLARE @sChipCode VARCHAR(10)
+	DECLARE @sAgentStaffName NVARCHAR(50)
+	DECLARE @sAgentStaffName_ORI NVARCHAR(50)
+	DECLARE @sPeriodCodeIn VARCHAR(14)
+	DECLARE @sSeatID INT
+	DECLARE @sRelateCustWLTranRID BIGINT
+	DECLARE @sXMLStr NVARCHAR(MAX)
+	DECLARE @sIsShareGame CHAR(1)
+	DECLARE @sIsGambleTableUp CHAR(1)
+	DECLARE @sGambleTableUpAmt NUMERIC(18,4)
+	DECLARE @sPotentialSMS CHAR(1)
+	DECLARE @sSeatType VARCHAR(5)
+	DECLARE @sOccupiedTable CHAR(1)
+	DECLARE @sGunterLogin VARCHAR(30)
+	DECLARE @sGunterPassword VARCHAR(30)
+	DECLARE @sSMSRemark nvarchar(200), @sShowSMSRemark char(1)
+
+	DECLARE @sTelbSessionID BIGINT
+
+	BEGIN TRY
+		--SELECT @sCustWinLossRowID AS wCustWinLossRowID
+		SET @sBeginTranCount = @@trancount;
+
+		IF @sBeginTranCount = 0
+		BEGIN
+			BEGIN TRAN
+		END
+
+		/*----------
+		Get XML data
+		-----------*/
+		EXEC sp_xml_preparedocument @sDocHandle OUTPUT,
+			@pXML
+
+		SELECT *
+		INTO #sSetWinLossDataSet
+		FROM OPENXML(@sDocHandle, 'DataSet/Record', 1) WITH (
+				RowID BIGINT,
+				wCompLocation VARCHAR(50),
+				wCompLocationGrp VARCHAR(15),
+				wCompNo INT,
+				wCageCodeIn VARCHAR(14),
+				wRollTranNo VARCHAR(14),
+				wDate DATE,
+				wCustName NVARCHAR(30),
+				wCapitalAmt NUMERIC(18, 4),
+				wCapitalRemark NVARCHAR(200),
+				wLeaveRemark NVARCHAR(200),
+				wCustRemark NVARCHAR(200),
+				wLikeRemark NVARCHAR(200),
+				wStartTime DATETIME2(7),
+				wEndTime DATETIME2(7),
+				wWinLoss NUMERIC(18, 4),
+				wWinLossHKD NUMERIC(31, 10),
+				wTableCodeIn VARCHAR(14),
+				wRealStartTime DATETIME2(7),
+				wCurrCode VARCHAR(3),
+				wFxRate NUMERIC(12, 6),
+				wOperateType VARCHAR(5),
+				wPlayType VARCHAR(10),
+				wRealEndTime DATETIME2(7),
+				wStatus CHAR(1),
+				wRemark NVARCHAR(200),
+				wUpdBy BIGINT,
+				wUpdDt DATETIME2(7),
+				wAgentCodeIn VARCHAR(14),
+				wAgentCode NVARCHAR(20),
+				wCardCode NVARCHAR(5),
+				wLineGrp NVARCHAR(10),
+				wViewGrp VARCHAR(50),
+				wAgentCName NVARCHAR(30),
+				wAgentEName NVARCHAR(40),
+				wCreateDate DATETIME2(7),
+				wAccountType VARCHAR(10),
+				wSort1 NVARCHAR(20),
+				wSort2 NVARCHAR(20),
+				wSort3 NVARCHAR(20),
+				wMthInterestAmt NUMERIC(38, 6),
+				wShareAmt NUMERIC(18, 4),
+				wStoreCashChip NUMERIC(38, 6),
+				wCustomerRid BIGINT,
+				wAgentStaffName NVARCHAR(50),
+				wUpdByCName NVARCHAR(30),
+				wCompCName NVARCHAR(30),
+				wRollingAmt NUMERIC(18, 4),
+				wBatchNo VARCHAR(14),
+				wAgentCode_Display NVARCHAR(30),
+				wTableName NVARCHAR(30),
+				wRoomCName NVARCHAR(50),
+				wEliteCodeIn VARCHAR(14),
+				wIsOperateTran CHAR(1),
+				wOperateTranDtlRID BIGINT,
+				wOpStatusOperate VARCHAR(5),
+				wOpStatusPlace VARCHAR(5),
+				wOpAmount NUMERIC(18, 4),
+				wOpRolling NUMERIC(18, 4),
+				wOpWinLoss NUMERIC(18, 4),
+				wRouteUsrID VARCHAR(50),
+				wRouteSessionID VARCHAR(50),
+				wRefNoBPlay VARCHAR(200),
+				wBPlaySeqNo INT,
+				wAgentType VARCHAR(15),
+				wChipCode VARCHAR(10),
+				wSeatID INT,
+				wRelateCustWLTranRID BIGINT,
+				wIsShareGame CHAR(1),
+				wIsGambleTableUp CHAR(1),
+				wGambleTableUpAmt NUMERIC(18,4),
+				wPotentialSMS CHAR(1),
+				wSeatType VARCHAR(5),
+				wOccupiedTable CHAR(1),
+				wGunterLogin VARCHAR(30),
+				wGunterPassword VARCHAR(30),
+				wSMSRemark nvarchar(200),
+				wShowSMSRemark char(1)
+				)
+
+		SELECT TOP 1 @sCustomerRowID = ds.wCustomerRid,
+			@sAgentCodeIn = ds.wAgentCodeIn,
+			@sFeatureRemark = ds.wCustRemark,
+			@sCurrCode = ds.wCurrCode,
+			@sSettleYearMth = LEFT(CONVERT(VARCHAR, ds.wDate, 112), 6),
+			@sChipCode = ds.wChipCode,
+			@sAgentStaffName = ds.wAgentStaffName,
+			@sBatchNo = ds.wBatchNo,
+			/*---------
+			eCustWinLoss
+			----------*/
+			@sCustWinLossRowID = ds.RowID,
+			@sCompNo = ds.wCompNo,
+			@sCageCodeIn = ds.wCageCodeIn,
+			@sRollTranNo = ds.wRollTranNo,
+			@sDate = ds.wDate,
+			@sCustName = ds.wCustName,
+			@sCapitalRemark = ds.wCapitalRemark,
+			@sLeaveRemark = ds.wLeaveRemark,
+			@sCustRemark = ds.wCustRemark,
+			@sLikeRemark = ds.wLikeRemark,
+			@sStartTime = ds.wStartTime,
+			@sEndTime = ds.wEndTime,
+			@sWinLoss = ds.wWinLoss,
+			@sTableCodeIn = ds.wTableCodeIn,
+			@sRealStartTime = ds.wRealStartTime,
+			@sRealEndTime = ds.wRealEndTime,
+			@sStatus = ds.wStatus,
+			@sRemark = ds.wRemark,
+			@sUpdBy = ds.wUpdBy,
+			@sUpdDt = ds.wUpdDt,
+			@sCapitalAmt = ds.wCapitalAmt,
+			@sCustomerRowID = ds.wCustomerRid,
+			@sRollingAmt = ds.wRollingAmt,
+			@sBatchNo = ds.wBatchNo,
+			@sCurrCode = ds.wCurrCode,
+			@sFxRate = ds.wFxRate,
+			@sOperateType = ds.wOperateType,
+			@sPlayType = ds.wPlayType,
+			@sRouteUsrID = ds.wRouteUsrID,
+			@sRouteSessionID = ds.wRouteSessionID,
+			@sAgentType = ds.wAgentType,
+			@sSeatID = ds.wSeatID,
+			@sSeatType = ds.wSeatType,
+			@sOccupiedTable = ds.wOccupiedTable,
+			@sGunterLogin = ds.wGunterLogin,
+			@sGunterPassword = ds.wGunterPassword,
+
+			/*-------
+			eRollTran
+			--------*/
+			@sChipCode = ds.wChipCode,
+			@sRelateCustWLTranRID = ds.wRelateCustWLTranRID,
+			@sIsShareGame = wIsShareGame,
+			@sIsGambleTableUp = wIsGambleTableUp,
+			@sGambleTableUpAmt = wGambleTableUpAmt,
+			@sPotentialSMS = wPotentialSMS,
+			@sSMSRemark = wSMSRemark,
+			@sShowSMSRemark = wShowSMSRemark
+		FROM #sSetWinLossDataSet ds
+
+
+		-- Check SeatID
+		IF (ISNULL(@sTableCodeIn, '') != '') 
+		BEGIN
+			IF (SELECT COUNT(ecwlt.RowID) FROM dbo.eCustWinLossTran ecwlt
+				INNER JOIN dbo.eCustWinLossDtl ecwld
+					ON ecwld.wCustWinLossTranRID = ecwlt.RowID
+				WHERE 
+					ecwlt.RowID != @sCustWinLossRowID
+					AND ecwlt.wSeatType = @sSeatType
+					AND ecwlt.wTableCodeIn = @sTableCodeIn
+					AND ecwld.wSeatID = @sSeatID
+					AND ecwlt.wStatus = 'O') > 0
+			BEGIN 
+				SET @pErrCode = 1
+				SET @pErrMsg = N'這位置已有客人, 請重新選擇'
+				RAISERROR (@pErrMsg, 11, 1)
+			END 
+		END
+
+
+		/*-------------
+		Update Customer
+		--------------*/
+		IF @pActionType = 'I'
+			OR @pActionType = 'U'
+		BEGIN
+			SELECT TOP 1 @sCompNo = wCompNo,
+				@sCageCodeIn = wCageCodeIn--ISNULL(@sCageCodeIn,wCageCodeIn)
+			FROM eRollTran
+			WHERE wTranNo = @sRollTranNo
+
+			IF (
+					ISNULL(@sCustName, '') <> ''
+					AND ISNULL(@sAgentCodeIn, '') <> ''
+					)
+			BEGIN
+				SET @sCustName = LTRIM(RTRIM(ISNULL(@sCustName, '')))
+				SET @sTempRID = - 1
+
+				SELECT TOP 1 @sTempRID = RowID,
+					@sIDNo = wIDNo
+				FROM mCustomer
+				WHERE wAgentCodeIn = @sAgentCodeIn
+					AND wCustCName = @sCustName
+					AND wStatus = 'A'
+					AND (
+						ISNULL(@sGroup, '') = ''
+						OR wGroup = @sGroup
+						)
+				ORDER BY wUpdDt DESC
+
+				IF @sTempRID <> - 1
+				BEGIN
+					UPDATE mCustomer WITH (ROWLOCK)
+					SET wIDNo = @sIDNo,
+						wFeatureRemark = @sFeatureRemark,
+						wLikeRemark = @sLikeRemark,
+						wUpdDt = DATEADD(hour, 8, GETUTCDATE())
+					WHERE 
+						--wAgentCodeIn = @sAgentCodeIn
+						--AND wCustCName = @sCustName
+						--AND wStatus = 'A'
+						--AND (
+						--	ISNULL(@sGroup, '') = ''
+						--	OR wGroup = @sGroup
+						--	)
+						RowID = @sTempRID
+						AND (wIDNo <> @sIDNo
+						OR wFeatureRemark <> @sFeatureRemark
+						OR wLikeRemark <> @sLikeRemark
+						)
+				END
+				ELSE
+				BEGIN
+					EXEC spa.GetRowID @sCompNo,
+						'mCustomer',
+						@sCustomerRowID OUTPUT;
+
+					SET @sXMLStr = (
+							SELECT *
+							FROM (
+								SELECT @sCustomerRowID AS RowID, -- bigint
+									@sCompNo AS wCompNo, -- int
+									@sCageCodeIn AS wCageCodeIn, -- varchar
+									@sAgentCodeIn AS wAgentCodeIn, -- varchar
+									@sCustName AS wCustCName, -- nvarchar
+									'CUST' AS wType, -- varchar
+									@sFeatureRemark AS wFeatureRemark, -- nvarchar
+									@sLikeRemark AS wLikeRemark, -- nvarchar
+									@sIDNo AS wIDNo, -- varchar
+									'A' AS wStatus, -- char		
+									'' AS wGroup, -- varchar			
+									@sUpdBy AS wUpdBy, -- bigint
+									DATEADD(hour, 8, GETUTCDATE()) AS wUpdDt, -- datetime2		
+									N'' AS wCustEName, -- nvarchar
+									N'' AS wNickName, -- nvarchar					
+									N'' AS wAddress, -- nvarchar
+									N'' AS wOccupation, -- nvarchar
+									N'' AS wPost, -- nvarchar
+									'' AS wSex, -- char
+									NULL AS wBirthDate, -- date
+									N'' AS wBirthNationality, -- nvarchar
+									'' AS wIDType, -- varchar
+									N'' AS wIDNationality, -- nvarchar								
+									'' AS wEliteCodeIn, -- varchar					
+									NULL AS wImportRid, -- bigint
+									'' AS wIsTelbet, -- char
+									'' AS wTelbCustomerID, -- varchar
+									'' AS wTelbPw, -- varchar
+									'' AS wTelbSMS, -- varchar
+									'' AS wTelbCreditType, -- varchar
+									0 AS wTelbCredit, -- numeric
+									NULL AS wTelbExpireDate, -- date
+									'' AS wTelbCurrCode, -- char
+									'' AS wTelbWrittenLang -- varchar												
+								) AS tempXML
+							FOR XML RAW('Record'),
+								ROOT('DataSet')
+							)
+
+					EXEC [spa].[SetCustomer] @sXMLStr,
+						'I',
+						@pMainCompNo,
+						@pNonceToken,
+						'N',
+						@sCustomerRowID OUTPUT,
+						@pErrCode OUTPUT,
+						@pErrMsg OUTPUT
+				END
+			END
+		END
+
+		/*----------
+		Get Fx Rate
+		-----------*/
+		IF @pActionType = 'I'
+		BEGIN
+			SET @sCurrRate = 1
+
+			SELECT @sCurrRate = cp.wFxRate
+			FROM dbo.mCurrencyPeriod AS cp
+			WHERE cp.wCurrCode = @sCurrCode
+				AND cp.wToCurrCode = 'HKD'
+
+			UPDATE #sSetWinLossDataSet
+			SET wFxRate = @sCurrRate
+
+			/*--------------
+			Insert eRollTran
+			---------------*/
+			IF (@sRollTranNo = '-1')
+			BEGIN
+				SELECT TOP 1 @sShiftDateTime = wDate,
+					@sShift = wShift
+				FROM eCompShift
+				WHERE wCageCodeIn = @sCageCodeIn
+					AND wComplete = 0
+				ORDER BY wDate ASC,
+					wShift DESC
+
+				SELECT TOP 1 @sPeriodCodeIn = wPeriodCodeIn
+				FROM mSettlePeriod sp
+				WHERE wYear + wMonth = @sSettleYearMth
+
+				--if ( mChip.Where(q => q.wCompNo == row.wCompNo && q.wCurrCodeRelate.Contains((row.wCurrCode ?? "HKD"))).Any()) {
+				--    _chipCode = this.ObjectContext.mChip.Where(q => q.wCompNo == row.wCompNo && q.wCurrCodeRelate.Contains((row.wCurrCode ?? "HKD"))).FirstOrDefault().wChipCode ?? "";
+				--}
+				IF EXISTS (
+						SELECT RowID
+						FROM dbo.eRollTran rt
+						WHERE wCompNo = @sCompNo
+							AND wCageCodeIn = @sCageCodeIn
+							AND wAgentCodeIn = @sAgentCodeIn
+							AND wDate = @sDate
+							AND wStatus = 'O'
+						)
+				BEGIN				
+					SELECT @sRollTranNo = wTranNo,
+					@sRollTranNo = wTranNo
+					FROM dbo.eRollTran rt WITH (NOLOCK) 
+					WHERE wCompNo = @sCompNo
+						AND wCageCodeIn = @sCageCodeIn
+						AND wAgentCodeIn = @sAgentCodeIn
+						AND wDate = @sDate
+						AND wStatus = 'O'
+				END
+				ELSE
+				BEGIN
+					EXEC spa.GetRowID @sCompNo,
+						'eRollTran',
+						@sRollTranRowID OUTPUT;					
+					INSERT INTO dbo.eRollTran (
+						RowID,
+						wCompNo,
+						wCageCodeIn,
+						wTranNo,
+						wDate,
+						wShift,
+						wInDateTime,
+						wOutDateTime,
+						wCounter,
+						wRollCount,
+						wChipCode,
+						wAgentCodeIn,
+						wCurrCode,
+						wCardCode,
+						wRolling,
+						wRollingKey,
+						wCustWinLoss,
+						wStatus,
+						wStatus_Place,
+						wStatus_SMS,
+						wPeriodCodeIn,
+						wUpdBy,
+						wUpdDt,
+						wAgentStaffName,
+						wSettleInstantTranNo,
+						wIsOperateTran,
+						wIsGrpFirst,
+						wIsCageFirst,
+						wFxRate,
+						wIsPotentialAgent,
+						wPotentialFollowUpBy,
+						wPotentialFollowUpDt,
+						wTableType,
+						wRefNoOperate,
+						wRefNoForeign,
+						wRefNoBPlay,
+						wShowType,
+						wTelbSessionID,
+						wCustType,
+						wPlayType
+						)
+					VALUES (
+						@sRollTranRowID, -- RowID - bigint
+						@sCompNo, -- wCompNo - int
+						@sCageCodeIn, -- wCageCodeIn - varchar
+						CAST(@sRollTranRowID AS VARCHAR(max)), -- wTranNo - varchar
+						ISNULL(@sShiftDateTime, DATEADD(hour, 8, GETUTCDATE())), -- wDate - date
+						@sShift, -- wShift - char
+						@sStartTime, -- wInDateTime - datetime2
+						NULL, -- wOutDateTime - datetime2
+						'1', -- wCounter - varchar
+						'0', -- wRollCount - varchar
+						@sChipCode, -- wChipCode - varchar
+						@sAgentCodeIn, -- wAgentCodeIn - varchar
+						ISNULL(@sCurrCode, 'HKD'), -- wCurrCode - varchar
+						N'', -- wCardCode - nvarchar
+						0, -- wRolling - numeric
+						0, -- wRollingKey - numeric
+						NULL, -- wCustWinLoss - numeric
+						'O', -- wStatus - char
+						NULL, -- wStatus_Place - char
+						NULL, -- wStatus_SMS - char
+						@sPeriodCodeIn, -- wPeriodCodeIn - char
+						@sUpdBy, -- wUpdBy - bigint
+						DATEADD(hour, 8, GETUTCDATE()), -- wUpdDt - datetime2
+						@sAgentStaffName, -- wAgentStaffName - nvarchar
+						'', -- wSettleInstantTranNo - varchar
+						'', -- wIsOperateTran - char
+						'N', -- wIsGrpFirst - char
+						'N', -- wIsCageFirst - char
+						@sCurrRate, -- wFxRate - numeric
+						'', -- wIsPotentialAgent - char
+						0, -- wPotentialFollowUpBy - bigint
+						NULL, -- wPotentialFollowUpDt - datetime2
+						'', -- wTableType - varchar
+						'', -- wRefNoOperate - varchar
+						'', -- wRefNoForeign - varchar
+						'', -- wRefNoBPlay - varchar
+						'', -- wShowType - varchar
+						NULL, -- wTelbSessionID - varchar
+						'N', -- wCustType - char
+						'' -- wPlayType - varchar
+						)
+						--InsertERollTranSync(_rt, false);
+						SET @sRollTranNo = CAST(@sRollTranRowID AS VARCHAR(MAX))
+				END			
+			END
+			ELSE
+			BEGIN
+				IF EXISTS (
+						SELECT RowID
+						FROM dbo.eRollTran rt
+						WHERE (wTranNo = @sRollTranNo)
+						)
+				BEGIN
+					SELECT @sAgentStaffName_ORI = wAgentStaffName
+					FROM dbo.eRollTran rt
+					WHERE wTranNo = @sRollTranNo
+
+					IF @sAgentStaffName_ORI <> @sAgentStaffName
+					BEGIN
+						UPDATE eRollTran
+						SET wAgentStaffName = @sAgentStaffName
+						WHERE wTranNo = @sRollTranNo
+							--SET @sAgentStaffName = @sAgentStaffName_ORI
+							--_roll.wAgentStaffName = row.wAgentStaffName;
+							--UpdateERollTranSync(_roll, false);
+					END
+				END
+			END
+
+			IF @sCustName = ''
+			BEGIN
+				SELECT @sBatchNo = CAST(@sCustWinLossRowID AS VARCHAR(max)),
+				@sRelateCustWLTranRID = @sCustWinLossRowID
+			END
+
+			EXEC spa.GetRowID @sCompNo,
+				'eCustWinLossTran',
+				@sCustWinLossRowID OUTPUT;
+			SET @sXMLStr = (
+					SELECT *
+					FROM (
+						SELECT @sCustWinLossRowID AS RowID, -- bigint
+							@sCompNo AS wCompNo, -- int
+							@sCageCodeIn AS wCageCodeIn, -- varchar
+							@sRollTranNo AS wRollTranNo, -- varchar
+							@sDate AS wDate, -- date
+							@sCustName AS wCustName, -- nvarchar
+							@sCapitalRemark AS wCapitalRemark, -- nvarchar
+							@sLeaveRemark AS wLeaveRemark, -- nvarchar
+							@sCustRemark AS wCustRemark, -- nvarchar
+							@sLikeRemark AS wLikeRemark, -- nvarchar
+							@sStartTime AS wStartTime, -- datetime2
+							@sEndTime AS wEndTime, -- datetime2
+							@sWinLoss AS wWinLoss, -- numeric
+							@sTableCodeIn AS wTableCodeIn, -- varchar
+							@sRealStartTime AS wRealStartTime, -- datetime2
+							@sRealEndTime AS wRealEndTime, -- datetime2
+							@sStatus AS wStatus, -- char
+							@sRemark AS wRemark, -- nvarchar
+							@sUpdBy AS wUpdBy, -- bigint
+							@sUpdDt AS wUpdDt, -- datetime2
+							@sCapitalAmt AS wCapitalAmt, -- numeric
+							@sCustomerRowID AS wCustomerRid, -- bigint
+							@sRollingAmt AS wRollingAmt, -- numeric
+							@sBatchNo AS wBatchNo, -- varchar
+							@sCurrCode AS wCurrCode, -- char
+							@sCurrRate AS wFxRate, -- numeric
+							@sOperateType AS wOperateType, -- varchar
+							@sPlayType AS wPlayType, -- varchar
+							@sRouteUsrID AS wRouteUsrID, -- varchar
+							@sRouteSessionID AS wRouteSessionID, -- varchar
+							@sAgentType AS wAgentType, -- varchar
+							@sSeatID AS wSeatID,
+							@sRelateCustWLTranRID AS wRelateCustWLTranRID, 
+							@sIsShareGame AS wIsShareGame,
+							@sIsGambleTableUp AS wIsGambleTableUp,
+							@sGambleTableUpAmt AS wGambleTableUpAmt,
+							@sPotentialSMS AS wPotentialSMS,
+							@sSeatType AS wSeatType,
+							@sOccupiedTable AS wOccupiedTable,
+							@sGunterLogin AS wGunterLogin,
+							@sGunterPassword AS wGunterPassword,
+							@sSMSRemark as wSMSRemark,
+							@sShowSMSRemark AS wShowSMSRemark,
+							@sAgentStaffName AS wAgentStaffName
+						) AS tempXML
+					FOR XML RAW('Record'),
+						ROOT('DataSet')
+					)
+
+			EXEC [spa].[SetCustWinLossTran] @sXMLStr,
+				'I',
+				@pMainCompNo,
+				@pNonceToken,
+				@pErrCode OUTPUT,
+				@pErrMsg OUTPUT
+				--mAgent _agent = ObjectContext.mAgent.Where(q => q.wAgentCodeIn == row.wAgentCodeIn).FirstOrDefault();
+				--SyncRecToOtherLineGrp(row, row.RowID, "I", (_agent != null) ? _agent.wLineGrp : string.Empty);
+				-------------
+		END
+
+		IF @pActionType = 'U'
+		BEGIN
+			SET @sXMLStr = (
+					SELECT *
+					FROM (
+						SELECT RowID = @sCustWinLossRowID,
+							wCompNo = @sCompNo, -- int
+							wCageCodeIn = @sCageCodeIn, -- varchar
+							wRollTranNo = @sRollTranNo, -- varchar
+							wDate = @sDate, -- date
+							wCustName = @sCustName, -- nvarchar
+							wCapitalRemark = @sCapitalRemark, -- nvarchar
+							wLeaveRemark = @sLeaveRemark, -- nvarchar
+							wCustRemark = @sCustRemark, -- nvarchar
+							wLikeRemark = @sLikeRemark, -- nvarchar
+							wStartTime = @sStartTime, -- datetime2
+							wEndTime = @sEndTime, -- datetime2
+							wWinLoss = @sWinLoss, -- numeric
+							wTableCodeIn = @sTableCodeIn, -- varchar
+							wRealStartTime = @sRealStartTime, -- datetime2
+							wRealEndTime = @sRealEndTime, -- datetime2
+							wStatus = @sStatus, -- char
+							wRemark = @sRemark, -- nvarchar
+							wUpdBy = @sUpdBy, -- bigint
+							wUpdDt = @sUpdDt, -- datetime2
+							wCapitalAmt = @sCapitalAmt, -- numeric
+							wCustomerRid = @sCustomerRowID, -- bigint
+							wRollingAmt = @sRollingAmt, -- numeric
+							wBatchNo = @sBatchNo, -- varchar
+							wCurrCode = @sCurrCode, -- char
+							wFxRate = @sFxRate, -- numeric
+							wOperateType = @sOperateType, -- varchar
+							wPlayType = @sPlayType, -- varchar
+							wRouteUsrID = @sRouteUsrID, -- varchar
+							wRouteSessionID = @sRouteSessionID, -- varchar
+							wAgentType = @sAgentType, -- varchar
+							@sSeatID AS wSeatID,
+							wRelateCustWLTranRID = @sRelateCustWLTranRID,
+							wIsShareGame = @sIsShareGame,
+							wIsGambleTableUp = @sIsGambleTableUp,
+							wGambleTableUpAmt = @sGambleTableUpAmt,
+							wPotentialSMS = @sPotentialSMS,
+							wSeatType = @sSeatType,
+							wOccupiedTable = @sOccupiedTable,
+							wGunterLogin = @sGunterLogin,
+							wGunterPassword = @sGunterPassword,
+							wSMSRemark = @sSMSRemark,
+							wShowSMSRemark = @sShowSMSRemark,
+							@sAgentStaffName AS wAgentStaffName
+						) AS tempXML
+					FOR XML RAW('Record'),
+						ROOT('DataSet')
+					)
+
+			EXEC [spa].[SetCustWinLossTran] @sXMLStr,
+				'U',
+				@pMainCompNo,
+				@pNonceToken,
+				@pErrCode OUTPUT,
+				@pErrMsg OUTPUT
+			
+			IF @sStatus = 'C' 
+			BEGIN
+				--客人離場
+				UPDATE ecwls 
+				SET wStatus = 'C', ecwls.wEndDt = @sUpdDt
+				FROM dbo.eCustWinLossStaff ecwls
+				WHERE ecwls.wStatus = 'O' AND ecwls.wCustWinLossTranRID = @sCustWinLossRowID
+				
+				--電投客人現場遊戲記錄 OP#6540
+				IF (
+					SELECT COUNT(1)
+					FROM dbo.eTelebetFundTran etft
+					WHERE etft.wType = 'WIN_LOSS'
+						AND etft.wActionType = 'LIVE_PLAY_EXIT'
+						AND etft.wTranNo = @sCustWinLossRowID
+				) = 0
+				BEGIN
+					SELECT @sTelbSessionID = ert.wTelbSessionID 
+					FROM dbo.eRollTran ert
+					WHERE ert.wTranNo = @sRollTranNo
+
+					IF (ISNULL(@sTelbSessionID, 0) <= 0)
+						AND (
+							(
+								SELECT COUNT(1)
+								FROM dbo.mCustomer mc
+								WHERE mc.RowID = @sCustomerRowID
+									AND mc.wIsTelbet = 'Y'
+								) = 1
+							)
+					BEGIN
+						DECLARE @sCustBalCnt INT
+						DECLARE @sCustWinLossBal NUMERIC(18, 4)
+
+						SELECT @sCustBalCnt = count(*)
+						FROM dbo.eTelebetCustBal etcb
+						WHERE etcb.wType = 'LIVE_WIN_LOSS'
+							AND etcb.wCustomerRid = @sCustomerRowID
+							AND etcb.wCurrCode = @sCurrCode
+
+						SELECT @sCustWinLossBal = etcb.wAmount
+						FROM dbo.eTelebetCustBal etcb
+						WHERE etcb.wType = 'LIVE_WIN_LOSS'
+							AND etcb.wCustomerRid = @sCustomerRowID
+							AND etcb.wCurrCode = @sCurrCode
+
+						INSERT INTO dbo.eTelebetFundTran
+						(
+							wType,
+							wActionType,
+							wCurDateTime,
+							wCustomerRid,
+							wCurrCode,
+							wAmount,
+							wTotSetAmt,
+							wCompanyCode,
+							wSessionID,
+							wTranNo,
+							wRemark,
+							wUpdDt,
+							wTelbBPlayRatio,
+							wRollingAmt
+						)
+						VALUES
+						(
+							'LIVE_WIN_LOSS', -- wType - varchar
+							'LIVE_PLAY_EXIT', -- wActionType - varchar
+							dbo.fnUTC8Now(), -- wCurDateTime - datetime2
+							@sCustomerRowID, -- wCustomerRid - bigint
+							@sCurrCode, -- wCurrCode - varchar
+							ISNULL(@sWinLoss, 0), -- wAmount - numeric
+							isnull(@sCustWinLossBal, 0) + @sWinLoss, -- wTotSetAmt - numeric
+							'', -- wCompanyCode - varchar
+							NULL, -- wSessionID - bigint
+							@sCustWinLossRowID, -- wTranNo - bigint
+							N'', -- wRemark - nvarchar
+							dbo.fnUTC8Now(), -- wUpdDt - datetime2
+							0,
+							ISNULL(@sRollingAmt, 0)
+						)
+
+						IF (@sCustBalCnt = 0)
+						BEGIN
+							INSERT INTO dbo.eTelebetCustBal
+							(
+								wType,
+								wAgentCodeIn,
+								wCustomerRid,
+								wCurrCode,
+								wAmount,
+								wUpdDt
+							)
+							VALUES
+							(
+								'LIVE_WIN_LOSS', -- wType - varchar
+								@sAgentCodeIn, -- wAgentCodeIn - varchar
+								@sCustomerRowID, -- wCustomerRid - bigint
+								@sCurrCode, -- wCurrCode - varchar
+								@sWinLoss, -- wAmount - numeric
+								dbo.fnUTC8Now() -- wUpdDt - datetime2
+							)
+						END 
+						ELSE IF (@sCustBalCnt = 1)
+						BEGIN
+							UPDATE etcb
+							SET etcb.wAmount = etcb.wAmount + @sWinLoss,
+								etcb.wUpdDt = dbo.fnUTC8Now()
+							--SELECT *
+							FROM dbo.eTelebetCustBal etcb
+							WHERE etcb.wType = 'LIVE_WIN_LOSS'
+								AND etcb.wCustomerRid = @sCustomerRowID
+								AND etcb.wCurrCode = @sCurrCode
+						END
+					END
+				END
+			END
+
+			UPDATE dbo.eRollTran
+			SET wAgentStaffName = @sAgentStaffName -- nvarchar
+			WHERE wTranNo = @sRollTranNo
+				--mAgent _agent = ObjectContext.mAgent.Where(q => q.wAgentCodeIn == row.wAgentCodeIn).FirstOrDefault();
+				--    SyncRecToOtherLineGrp(row, row.RowID, "U", (_agent != null) ? _agent.wLineGrp : string.Empty);
+				--UPDATE  #sSetWinLossDataSet SET wUpdDt = DATEADD(hour, 8, GETUTCDATE())
+		END
+
+		IF @pActionType = 'D'
+		BEGIN
+			IF ISNULL(@sCustWinLossRowID, - 1) > 0
+			BEGIN
+				SET @sXMLStr = (
+					SELECT *
+					FROM (
+						SELECT RowID = @sCustWinLossRowID,
+							wCompNo = @sCompNo, -- int
+							wCageCodeIn = @sCageCodeIn, -- varchar
+							wRollTranNo = @sRollTranNo, -- varchar
+							wDate = @sDate, -- date
+							wCustName = @sCustName, -- nvarchar
+							wCapitalRemark = @sCapitalRemark, -- nvarchar
+							wLeaveRemark = @sLeaveRemark, -- nvarchar
+							wCustRemark = @sCustRemark, -- nvarchar
+							wLikeRemark = @sLikeRemark, -- nvarchar
+							wStartTime = @sStartTime, -- datetime2
+							wEndTime = @sEndTime, -- datetime2
+							wWinLoss = @sWinLoss, -- numeric
+							wTableCodeIn = @sTableCodeIn, -- varchar
+							wRealStartTime = @sRealStartTime, -- datetime2
+							wRealEndTime = @sRealEndTime, -- datetime2
+							wStatus = @sStatus, -- char
+							wRemark = @sRemark, -- nvarchar
+							wUpdBy = @sUpdBy, -- bigint
+							wUpdDt = @sUpdDt, -- datetime2
+							wCapitalAmt = @sCapitalAmt, -- numeric
+							wCustomerRid = @sCustomerRowID, -- bigint
+							wRollingAmt = @sRollingAmt, -- numeric
+							wBatchNo = @sBatchNo, -- varchar
+							wCurrCode = @sCurrCode, -- char
+							wFxRate = @sFxRate, -- numeric
+							wOperateType = @sOperateType, -- varchar
+							wPlayType = @sPlayType, -- varchar
+							wRouteUsrID = @sRouteUsrID, -- varchar
+							wRouteSessionID = @sRouteSessionID, -- varchar
+							wAgentType = @sAgentType, -- varchar
+							@sSeatID AS wSeatID,
+							wRelateCustWLTranRID = @sRelateCustWLTranRID,
+							wIsShareGame = @sIsShareGame,
+							wIsGambleTableUp = @sIsGambleTableUp,
+							wGambleTableUpAmt = @sGambleTableUpAmt,
+							wPotentialSMS = @sPotentialSMS,
+							wSeatType = @sSeatType,
+							wOccupiedTable = @sOccupiedTable,
+							wGunterLogin = @sGunterLogin,
+							wGunterPassword = @sGunterPassword,
+							wSMSRemark = @sSMSRemark,
+							wShowSMSRemark = @sShowSMSRemark,
+							@sAgentStaffName AS wAgentStaffName
+						) AS tempXML
+					FOR XML RAW('Record'),
+						ROOT('DataSet')
+					)
+
+				EXEC [spa].[SetCustWinLossTran] @sXMLStr,
+					'D',
+					@pMainCompNo,
+					@pNonceToken,
+					@pErrCode OUTPUT,
+					@pErrMsg OUTPUT
+
+				--放到[spa].[SetCustWinLossTran]裡面作刪除操作 20170819
+				--DELETE
+				--FROM dbo.eCustWinLossTran
+				--WHERE RowID = @sCustWinLossRowID
+
+				--DELETE
+				--FROM dbo.eCustWinLossRemark
+				--WHERE wCustWinLossTranRID = @sCustWinLossRowID
+
+				--DECLARE @sFollowStaffXMLStr xml, @sRtnRowID bigint
+				--	SET @sFollowStaffXMLStr = (
+				--SELECT *
+				--FROM (
+				--	SELECT ecwls.RowID AS RowID,
+				--	ecwls.wCustWinLossTranRID AS wCustWinLossTranRID,
+				--	ecwls.wOperateTranDtlRID AS wOperateTranDtlRID,
+				--	ecwls.wFollowBy AS wFollowBy,
+				--	ecwls.wStartDt AS wStartDt,
+				--	ecwls.wEndDt AS wEndDt,
+				--	'D' as wStatus,
+				--	ecwls.wUpdDt AS wUpdDt,
+				--	ecwls.wAuthBy AS wAuthBy
+				--	FROM eCustWinLossStaff ecwls
+				--	WHERE ecwls.wCustWinLossTranRID = @sCustWinLossRowID
+				--	) AS tempXML
+				--FOR XML RAW('Record'),
+				--	ROOT('DataSet')
+				--)
+
+				--EXEC [spa].[SetCustWinLossStaff] @sFollowStaffXMLStr,
+				--'U',
+				--@pMainCompNo,
+				--@pNonceToken,
+				--@sRtnRowID OUTPUT,			
+				--@pErrCode OUTPUT,
+				--@pErrMsg OUTPUT
+			END
+					/* eCustWinLossTran _data = this.ObjectContext.eCustWinLossTran.Where(q => q.RowID == row.RowID).FirstOrDefault();
+            DeleteECustWinLossTran(_data);
+            mAgent _agent = ObjectContext.mAgent.Where(q => q.wAgentCodeIn == row.wAgentCodeIn).FirstOrDefault();
+            SyncRecToOtherLineGrp(row, row.RowID, "d", (_agent != null) ? _agent.wLineGrp : string.Empty);
+			*/
+		END
+
+		IF @sBeginTranCount = 0
+			AND @@trancount > 0
+		BEGIN
+			COMMIT
+		END
+
+		SELECT @sCustWinLossRowID AS wCustWinLossRowID
+	END TRY
+
+	BEGIN CATCH
+		DECLARE @sErrorNum INT,
+			@sCatchErrorMessage NVARCHAR(4000),
+			@xstate INT,
+			@sProcedureName VARCHAR(100),
+			@sRtnCodeLog INT,
+			@sErrMessageLog NVARCHAR(4000)
+
+		SELECT @sErrorNum = ERROR_NUMBER(),
+			@sCatchErrorMessage = ERROR_MESSAGE(),
+			@xstate = XACT_STATE(),
+			@sProcedureName = OBJECT_NAME(@@PROCID)
+
+		IF ISNULL(@pErrCode, 0) = 0
+		BEGIN
+			SET @pErrCode = 999;
+		END
+
+		SET @pErrMsg = CONCAT (
+				@pErrMsg,
+				CHAR(10),
+				'(',
+				@sErrorNum,
+				') ',
+				@sCatchErrorMessage
+				);
+
+		IF @sBeginTranCount = 0
+			AND (
+				@xstate = 1
+				OR @xstate = - 1
+				)
+		BEGIN
+			-- transaction created within this sp
+			ROLLBACK;
+		END
+
+		-- Write Log
+		EXEC spa.WriteErrorLog @pMainCompNo,
+			@pMainCompNo,
+			@sProcedureName,
+			@pErrMsg,
+			@sRtnCodeLog OUTPUT,
+			@sErrMessageLog OUTPUT
+	END CATCH
+
+	EXEC sp_xml_removedocument @sDocHandle
+END
+
+
+
+GO
+
+

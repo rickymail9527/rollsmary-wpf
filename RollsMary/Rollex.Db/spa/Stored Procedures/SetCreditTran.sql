@@ -1,0 +1,342 @@
+﻿
+CREATE PROCEDURE [spa].[SetCreditTran]
+(
+	@pXML		    XML,
+	@pActionType	CHAR(1), -- I/U/D
+	@pMainCompNo	INT,
+	@pNonceToken	VARCHAR(64), 
+	@pRtnTable		CHAR(1),		-- Y | N
+	@pRtnRowID		BIGINT = 0 OUTPUT,
+	@pErrCode		INT = 0 OUTPUT,
+	@pErrMsg		NVARCHAR(200) OUTPUT
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+	DECLARE
+	    @sThisTableName			VARCHAR(50) = 'eCreditTran', -- For RowID
+	    @sBeginTranCount		INT = 0,
+	    @sRecCount				INT = 0,
+	    @sRuningIndex			INT = 1,
+	    @sRowID					BIGINT = 0,
+	    @sDocHandle				INT
+
+	DECLARE @sReturnRowID TABLE (
+	    RowID		BIGINT
+	)
+
+	SET @sBeginTranCount = @@trancount;
+	SELECT @pErrCode = 0, @pErrMsg = 'OK';
+
+	EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML
+
+	--  eCreditTran
+	SELECT
+	    wRowNum = ROW_NUMBER() OVER(ORDER BY wCurDateTime), 
+	    *
+	INTO
+	    #sDataSet_SetCreditTran
+	FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
+	WITH (
+		RowID bigint,wCompNo int,wCageCodeIn varchar(14),wCurDateTime datetime2(7),wAgentCodeIn varchar(14),
+	                wType varchar(10),wCreditDay int,wCreditAmt numeric(18, 4),wCapitalAmt numeric(18, 4),wMthInterestAmt numeric(18, 4),
+	                wPercent numeric(18, 4),wGuarantorCodeIn varchar(14),wCreateDate date,wRemark nvarchar(500),wUpdBy bigint,
+	                wUpdDt datetime2(7),wCreditCapitalAmt numeric(18, 4),wStatus char(1),wURemark varchar(20),wMasterCasinoCreditAmt numeric(18, 4),
+	                wCashLoanAmt numeric(18, 4),wCreditAmtYellow numeric(18, 4),wCreditAmtForeign numeric(18, 4),wCreditYellow_Type varchar(2),wCreditForeign_Type varchar(2),
+	                wCreditAmtDiff numeric(18, 4),wCapitalAmtDiff numeric(18, 4),wMthInterestAmtDiff numeric(18, 4),wCreditCapitalAmtDiff numeric(18, 4),wMasterCasinoCreditAmtDiff numeric(18, 4),
+	                wCashLoanAmtDiff numeric(18, 4),wCreditAmtYellowDiff numeric(18, 4),wCreditAmtForeignDiff numeric(18, 4),wURemarkDiff varchar(20),wCreditYellow_TypeDiff varchar(2),
+	                wCreditForeign_TypeDiff varchar(2),wIOUContractNo varchar(50),wAuthBy bigint,wLocationGrp varchar(15),wCurrCode varchar(3),
+	                wExpiryDateTime datetime2(7),wForeignCapitalAmt numeric(18, 4),wForeignCapitalAmtDiff numeric(18, 4),wFxRate numeric(12, 6),wShareDate DATE, wCreditExpiryDate DATE,
+					wPresetRID BIGINT, wPresetEndRID BIGINT, wExtGrpCreditAmt numeric(18, 4),wExtGrpCreditAmtDiff NUMERIC(18, 4)
+	)
+
+	-- better don't put everything within try, for example
+	-- getting mSysTable value
+	-- getting currency, period, mCompany ...
+
+	BEGIN TRY
+		-- Try to make the transaction scope as small as possible to reduce locking
+		DECLARE @cRowNum bigint,@cCapitalAmt numeric(18, 4),@cAgentCodeIn varchar(14),@cCurrCode varchar(3), @lastCapitalAmt decimal  = -1, @pHasCapital bit,
+				@dRowId bigint,@dCapitalAmt numeric(18, 4),@rtnRowId bigint,@sCreditTranXml	XML;
+
+	    IF @sBeginTranCount = 0 BEGIN
+	        BEGIN TRAN
+	    END
+
+	    DECLARE cur1 CURSOR LOCAL FOR
+		SELECT wRowNum,wAgentCodeIn,wCurrCode,wCapitalAmt
+		FROM #sDataSet_SetCreditTran
+		OPEN cur1
+		FETCH NEXT FROM cur1 INTO @cRowNum,@cAgentCodeIn,@cCurrCode,@cCapitalAmt
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+
+			IF @pActionType = 'I' BEGIN
+				-- Set RowID by Sequence
+				UPDATE #sDataSet_SetCreditTran SET RowID = 0 WHERE wRowNum = @cRowNum;
+				EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT
+
+				UPDATE #sDataSet_SetCreditTran SET RowID = @sRowID WHERE wRowNum = @cRowNum
+
+				IF (SELECT COUNT(*) FROM eCreditTran WHERE wAgentCodeIn = @cAgentCodeIn) > 0
+				BEGIN
+					DECLARE cur2 CURSOR LOCAL FOR
+					SELECT 
+						RowID,wCapitalAmt
+					FROM eCreditTran
+					WHERE wAgentCodeIn = @cAgentCodeIn AND wStatus != 'C' AND wCurrCode = @cCurrCode 
+					ORDER BY wUpdDt;
+					OPEN cur2
+					FETCH NEXT FROM cur2 INTO @dRowId,@dCapitalAmt
+					WHILE @@FETCH_STATUS = 0
+					BEGIN
+						--SELECT @sCreditTranXml = (
+						--	SELECT 
+						--		[RowID],[wCompNo],[wCageCodeIn],[wCurDateTime],[wAgentCodeIn],[wType],[wCreditDay],[wCreditAmt],[wCapitalAmt],[wMthInterestAmt],[wPercent],[wGuarantorCodeIn]
+						--	  ,[wCreateDate],[wRemark],[wUpdBy],[wUpdDt],[wCreditCapitalAmt]
+						--	  ,'C' AS wStatus
+						--	  ,[wURemark],[wMasterCasinoCreditAmt],[wCashLoanAmt],[wCreditAmtYellow],[wCreditAmtForeign],[wCreditYellow_Type],[wCreditForeign_Type],[wCreditAmtDiff],[wCapitalAmtDiff]
+						--	  ,[wMthInterestAmtDiff],[wCreditCapitalAmtDiff],[wMasterCasinoCreditAmtDiff],[wCashLoanAmtDiff],[wCreditAmtYellowDiff],[wCreditAmtForeignDiff],[wURemarkDiff]
+						--	  ,[wCreditYellow_TypeDiff],[wCreditForeign_TypeDiff],[wIOUContractNo],[wAuthBy],[wLocationGrp],[wCurrCode],[wExpiryDateTime],[wForeignCapitalAmt],[wForeignCapitalAmtDiff],[wFxRate] 
+						--	FROM eCreditTran WHERE RowID = @dRowId FOR XML RAW('Record'), ROOT('DataSet')
+						--)
+						UPDATE eCreditTran SET
+							wStatus = 'C'
+						WHERE RowID = @dRowId;
+
+						--SP 不能同時使用#sDataSet_SetCreditTran
+						--INSERT INTO @sReturnRowID
+						--EXEC [spa].[SetCreditTran] @sCreditTranXml,'U',@pMainCompNo,@pNonceToken,@pErrCode OUTPUT,@pErrMsg OUTPUT;
+
+						SET @pHasCapital = CASE WHEN @dCapitalAmt > 0 THEN 1 ELSE 0 END;
+						EXEC spa.UpdateAgentLevelWhenCreditCapitalChange @cAgentCodeIn,@pHasCapital
+
+						SET @lastCapitalAmt = @dCapitalAmt 
+
+						FETCH NEXT FROM cur2 INTO @dRowId,@dCapitalAmt
+					END
+					CLOSE cur2
+					DEALLOCATE cur2
+
+				END	     
+
+				-- MAIN Logic here, example here is inserting dataset to eCreditTran
+				INSERT INTO 
+					[dbo].[eCreditTran](RowID,wCompNo,wCageCodeIn,wCurDateTime,wAgentCodeIn,
+						wType,wCreditDay,wCreditAmt,wCapitalAmt,wMthInterestAmt,
+						wPercent,wGuarantorCodeIn,wCreateDate,wRemark,wUpdBy,
+						wUpdDt,wCreditCapitalAmt,wStatus,wURemark,wMasterCasinoCreditAmt,
+						wCashLoanAmt,wCreditAmtYellow,wCreditAmtForeign,wCreditYellow_Type,wCreditForeign_Type,
+						wCreditAmtDiff,wCapitalAmtDiff,wMthInterestAmtDiff,wCreditCapitalAmtDiff,wMasterCasinoCreditAmtDiff,
+						wCashLoanAmtDiff,wCreditAmtYellowDiff,wCreditAmtForeignDiff,wURemarkDiff,wCreditYellow_TypeDiff,
+						wCreditForeign_TypeDiff,wIOUContractNo,wAuthBy,wLocationGrp,wCurrCode,
+						wExpiryDateTime,wForeignCapitalAmt,wForeignCapitalAmtDiff,wFxRate,wShareDate,wCreditExpiryDate,wExtGrpCreditAmt,wExtGrpCreditAmtDiff)
+				SELECT
+	            	-- Can use dbo.fnGetAllFieldNameInTable('eCreditTran','','N','N','N','') to get below string
+					RowID,wCompNo,wCageCodeIn,wCurDateTime,wAgentCodeIn,
+						wType,wCreditDay,wCreditAmt,wCapitalAmt,wMthInterestAmt,
+						wPercent,wGuarantorCodeIn,wCreateDate,wRemark,wUpdBy,
+						wUpdDt,wCreditCapitalAmt,wStatus,wURemark,wMasterCasinoCreditAmt,
+						wCashLoanAmt,wCreditAmtYellow,wCreditAmtForeign,wCreditYellow_Type,wCreditForeign_Type,
+						wCreditAmtDiff,wCapitalAmtDiff,wMthInterestAmtDiff,wCreditCapitalAmtDiff,wMasterCasinoCreditAmtDiff,
+						wCashLoanAmtDiff,wCreditAmtYellowDiff,wCreditAmtForeignDiff,wURemarkDiff,wCreditYellow_TypeDiff,
+						wCreditForeign_TypeDiff,wIOUContractNo,wAuthBy,wLocationGrp,wCurrCode,
+						wExpiryDateTime,wForeignCapitalAmt,wForeignCapitalAmtDiff,wFxRate,wShareDate,wCreditExpiryDate,ISNULL(wExtGrpCreditAmt, 0), ISNULL(wExtGrpCreditAmtDiff, 0)
+				FROM
+					#sDataSet_SetCreditTran
+				WHERE wRowNum = @cRowNum;
+
+				SET @pHasCapital = CASE WHEN @cCapitalAmt > 0 THEN 1 ELSE 0 END;
+				EXEC spa.UpdateAgentLevelWhenCreditCapitalChange @cAgentCodeIn,@pHasCapital   
+
+				UPDATE ctp SET ctp.wCreditTranRefRID = sdssct.RowID
+				FROM dbo.eCreditTranPreset ctp 
+				INNER JOIN #sDataSet_SetCreditTran sdssct
+					ON sdssct.wPresetRID = ctp.RowID
+				WHERE 
+					wRowNum = @cRowNum
+					AND sdssct.wPresetRID IS NOT NULL;
+
+				UPDATE ctp SET ctp.wCreditPresetEndRID = sdssct.RowID
+				FROM dbo.eCreditTranPreset ctp 
+				INNER JOIN #sDataSet_SetCreditTran sdssct
+					ON sdssct.wPresetEndRID = ctp.RowID
+				WHERE 
+					wRowNum = @cRowNum
+					AND sdssct.wPresetEndRID IS NOT NULL;
+
+				/* Cancel CRM2011 Old API 20160323
+				IF (@lastCapitalAmt = -1 AND @cCapitalAmt > 0) OR (@lastCapitalAmt > 0 AND @lastCapitalAmt <> @cCapitalAmt)
+				BEGIN
+					EXEC [spa].[WriteApiLog]
+						@pCompNo = @pMainCompNo,
+						@pApiName = 'updateCreditTranShare',
+						@pQueryStr = '',
+						@pPostData = '',
+						@pTranType = 'O',
+						@pSrc = 'Rollex',
+						@pResponse = '',
+						@pFailCnt = 0,
+						@pReferRID = @sRowID,
+						@pStatus = 'O',
+						@pActionDt = NULL,
+						@pType = ''
+				END
+				*/
+			END
+			ELSE IF @pActionType = 'U' BEGIN
+	        	-- Comment field(s) not allow to update
+	        	-- For exmaple Here, wCashChip & wNNChip is not allowed to update
+				UPDATE 
+					ct
+				SET
+	            	-- Can use dbo.fnGetAllFieldNameInTable('eCreditTran','','N','N','Y','tmp') to get below string
+						wCompNo = tmp.wCompNo,wCageCodeIn = tmp.wCageCodeIn,wCurDateTime = tmp.wCurDateTime,wAgentCodeIn = tmp.wAgentCodeIn,wType = tmp.wType,
+						wCreditDay = tmp.wCreditDay,wCreditAmt = tmp.wCreditAmt,wCapitalAmt = tmp.wCapitalAmt,wMthInterestAmt = tmp.wMthInterestAmt,wPercent = tmp.wPercent,
+						wGuarantorCodeIn = tmp.wGuarantorCodeIn,wCreateDate = tmp.wCreateDate,wRemark = tmp.wRemark,wUpdBy = tmp.wUpdBy,wUpdDt = tmp.wUpdDt,
+						wCreditCapitalAmt = tmp.wCreditCapitalAmt,wStatus = tmp.wStatus,wURemark = tmp.wURemark,wMasterCasinoCreditAmt = tmp.wMasterCasinoCreditAmt,wCashLoanAmt = tmp.wCashLoanAmt,
+						wCreditAmtYellow = tmp.wCreditAmtYellow,wCreditAmtForeign = tmp.wCreditAmtForeign,wCreditYellow_Type = tmp.wCreditYellow_Type,wCreditForeign_Type = tmp.wCreditForeign_Type,wCreditAmtDiff = tmp.wCreditAmtDiff,
+						wCapitalAmtDiff = tmp.wCapitalAmtDiff,wMthInterestAmtDiff = tmp.wMthInterestAmtDiff,wCreditCapitalAmtDiff = tmp.wCreditCapitalAmtDiff,wMasterCasinoCreditAmtDiff = tmp.wMasterCasinoCreditAmtDiff,wCashLoanAmtDiff = tmp.wCashLoanAmtDiff,
+						wCreditAmtYellowDiff = tmp.wCreditAmtYellowDiff,wCreditAmtForeignDiff = tmp.wCreditAmtForeignDiff,wURemarkDiff = tmp.wURemarkDiff,wCreditYellow_TypeDiff = tmp.wCreditYellow_TypeDiff,wCreditForeign_TypeDiff = tmp.wCreditForeign_TypeDiff,
+						wIOUContractNo = tmp.wIOUContractNo,wAuthBy = tmp.wAuthBy,wLocationGrp = tmp.wLocationGrp,wCurrCode = tmp.wCurrCode,wExpiryDateTime = tmp.wExpiryDateTime,
+						wForeignCapitalAmt = tmp.wForeignCapitalAmt,wForeignCapitalAmtDiff = tmp.wForeignCapitalAmtDiff,wFxRate = tmp.wFxRate,wShareDate = tmp.wShareDate, wCreditExpiryDate = tmp.wCreditExpiryDate,
+						wExtGrpCreditAmt = ISNULL(tmp.wExtGrpCreditAmt, wExtGrpCreditAmt), wExtGrpCreditAmtDiff = ISNULL(tmp.wExtGrpCreditAmtDiff, wExtGrpCreditAmtDiff)
+				FROM
+	            	[dbo].[eCreditTran] ct 
+				INNER JOIN
+	            	#sDataSet_SetCreditTran tmp ON ct.RowID = tmp.RowID
+				WHERE tmp.wRowNum = @cRowNum; 
+
+				SET @pHasCapital = CASE WHEN @cCapitalAmt > 0 THEN 1 ELSE 0 END;
+				EXEC spa.UpdateAgentLevelWhenCreditCapitalChange @cAgentCodeIn,@pHasCapital 
+			END
+			ELSE IF @pActionType = 'D' BEGIN
+	        	--DELETE [dbo].[eCreditTran] WHERE RowID IN (SELECT RowID FROM #sDataSet_SetCreditTran);
+	        	-- Delete is not allowed for many transaction tables, if not sure, just follow Rollex.Web.Service.wcf*
+				SET @pErrCode = 1;
+				RAISERROR ('Deleted operation is not allowed', 16, 1);
+			END
+
+
+			--Update mAgentExt wStopM-------------------------------------------------------------------------------
+			DECLARE @sStopM CHAR(1) = 'N'
+			SELECT @sStopM = 'Y' FROM eCreditTran (NOLOCK) WHERE wAgentCodeIn = @cAgentCodeIn AND wStatus = 'O' AND wURemark like '%PAUSE%'
+
+			IF (SELECT COUNT(1) FROM mAgentExt WHERE wAgentCodeIn = @cAgentCodeIn AND wStopM != @sStopM) > 0
+			BEGIN
+				DECLARE @dAuthExtDataXml XML;
+
+				SET @dAuthExtDataXml = ( 
+					SELECT wAgentCodeIn
+					,wOutsideCreditRemark
+					,wIntroducerCredit
+					,@sStopM AS wStopM
+					,wStopMRecoverCount
+					,wStopSettleTran
+					,wCreditBlackList
+					,wLastSettleDt
+					,wLastOverdueSettleDt
+					,wExpCreditAmt
+					,wStopExp
+					,wExpAutoPay
+					,wMarketLevelType
+					,wAccAppFormData
+					,wAccAppFormSignRID
+					,wSmallAmount
+					,wRollSMSUnderAgent
+					,wDownloadSunCityApp
+					,wSubscribeSunCity
+					,wIntroSunChat
+					,wDoNotDistrubList
+					,wCardValidFrom
+					,wFirstChoiceMessage
+					,wMembershipClubRemark
+					,wInternalUse
+					,wPlaceOfIssue
+					,wBindingSunAppTel
+					,wUpdBy
+					,wUpdDt
+					,wIsSupremacy
+					,wStoreOutPeriodLimit
+					,wStoreOutPeriodLimitAmt
+					,wStoreOutOneTimeLimit
+					,wStoreOutOneTimeLimitAmt
+					,wIsManualAgentType
+					,wIsPatron
+					,wIsMDCount
+					,wMDAdjust
+					,wIsNewsSubscripted
+					,wIsIntroSunChat
+					,wIsOnDontDisturbList
+					,wAgentTypeRemark
+					,wExtGrpProfitRate
+					,wIsExtGrp
+					,wLabelCashSecretPlay
+					,wLabelCreditSecretPlay
+					,wLabelIsFreeMargin
+					FROM mAgentExt WHERE wAgentCodeIn = @cAgentCodeIn AND wStopM != @sStopM
+					FOR XML RAW('Record'), ROOT('DataSet'));
+
+				EXEC [spa].[SetAgentExt] @dAuthExtDataXml, 'U', @pMainCompNo, '', @pErrCode, @pErrMsg
+
+				IF (@pErrCode != 0)
+				begin
+					RAISERROR (@pErrMsg, 11, 1)
+				end
+
+			END
+
+
+			FETCH NEXT FROM cur1 INTO @cRowNum,@cAgentCodeIn,@cCurrCode,@cCapitalAmt
+		END
+		CLOSE cur1
+		DEALLOCATE cur1
+
+		-- Return RowID affected
+		IF @pRtnTable = 'Y' BEGIN
+			SELECT TOP 1 @pRtnRowID = RowID FROM #sDataSet_SetCreditTran;
+
+			SELECT RowID FROM #sDataSet_SetCreditTran;
+
+		END
+		ELSE
+		BEGIN
+			SELECT @pRtnRowID = RowID FROM #sDataSet_SetCreditTran;
+		END
+
+	    IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+	        COMMIT
+	    END
+
+	END TRY
+	BEGIN CATCH
+		DECLARE 
+	        @sErrorNum INT, 
+	        @sCatchErrorMessage NVARCHAR(4000), 
+	        @xstate INT,
+	        @sProcedureName VARCHAR(100),
+	        @sRtnCodeLog INT,
+	        @sErrMessageLog NVARCHAR(4000)
+
+		SELECT 
+	        @sErrorNum = ERROR_NUMBER(), 
+	        @sCatchErrorMessage = ERROR_MESSAGE(), 
+	        @xstate = XACT_STATE(), 
+	        @sProcedureName = OBJECT_NAME(@@PROCID)
+
+	    IF ISNULL(@pErrCode, 0) = 0 BEGIN
+	        SET @pErrCode = 999;
+	    END
+	    SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+
+	    IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
+			-- transaction created within this sp
+	        ROLLBACK;
+		END
+
+	    -- Write Log
+	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+	END CATCH
+
+	EXEC sp_xml_removedocument @sDocHandle
+END
