@@ -1,0 +1,104 @@
+﻿<Window  x:Class="RollsMary.Base.View.Popup.PopupAgentBlackLstView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        mc:Ignorable="d ignore"  
+        xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        WindowStartupLocation="CenterScreen"
+        VerticalAlignment="Top"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        SizeToContent="Height"
+        Width="1110"
+        MinHeight="150"
+        WindowStyle="None" 
+        >
+    <intr:Interaction.Triggers>
+        <intr:EventTrigger EventName="LayoutUpdated">
+            <intr:InvokeCommandAction Command="{Binding LoadedCommand}" />
+        </intr:EventTrigger>
+    </intr:Interaction.Triggers>
+    <Border BorderThickness="1" BorderBrush="LightBlue">
+        <DockPanel>
+            <DockPanel x:Name="TitleBar" DockPanel.Dock="Top" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Border Padding="5,0,10,0">
+                    <Grid>
+                        <TextBlock Text="{Binding Title}" FontWeight="Bold" Foreground="Black"  Style="{StaticResource Header4Style }" />
+                        <Button MaxWidth="25"  HorizontalAlignment="Right" Style="{StaticResource ButtonStyle_CRM_Close}" Command="{Binding CloseCommand}"/>
+                    </Grid>
+                </Border>
+            </DockPanel>
+
+            <DockPanel Margin="5"  DockPanel.Dock="Bottom" >
+                <TextBlock Visibility="Collapsed" DockPanel.Dock="Top" Margin="10,0" Text="{x:Static lang:Lang.txtNoCreateAcc}" Foreground="Red"  Style="{StaticResource DataTextBlock }" />
+                <Border DockPanel.Dock="Top"  BorderThickness="0,0,1,1" BorderBrush="LightGray">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Background="#CEDCDF"  Width="150" TextAlignment="Center"  Text="{x:Static lang:Lang.txtBalckLstID}" Style="{StaticResource DataTextBlock }" />
+                        <TextBlock Background="#CEDCDF"  Width="120" TextAlignment="Center"  Text="{x:Static lang:Lang.global_txtName}" Style="{StaticResource DataTextBlock }" />
+                        <TextBlock Background="#CEDCDF"  Width="110" TextAlignment="Center"  Text="{x:Static lang:Lang.BlackListType}" Style="{StaticResource DataTextBlock }" />
+                        <TextBlock Background="#CEDCDF"  Width="100" TextAlignment="Center"  Text="{x:Static lang:Lang.global_txtBlackListCompNo}" Style="{StaticResource DataTextBlock }" />
+                        <TextBlock Background="#CEDCDF"  Width="100" TextAlignment="Center"  Text="{x:Static lang:Lang.txtBalckLstBirthDate}" Style="{StaticResource DataTextBlock }" />
+                        <TextBlock Background="#CEDCDF"  Width="100" TextAlignment="Center"  Text="{x:Static lang:Lang.global_txtIDNo}" Style="{StaticResource DataTextBlock }" />
+                        <TextBlock Background="#CEDCDF"  Width="100" TextAlignment="Center"  Text="{x:Static lang:Lang.wIDType}" Style="{StaticResource DataTextBlock }" />
+                        <TextBlock Background="#CEDCDF"  Width="110" TextAlignment="Center"  Text="{x:Static lang:Lang.txtHitBirthDate}" Style="{StaticResource DataTextBlock }" />
+                        <TextBlock Background="#CEDCDF"  Width="110" TextAlignment="Center"  Text="{x:Static lang:Lang.txtHitIDNo}" Style="{StaticResource DataTextBlock }" />
+                        <TextBlock Background="#CEDCDF"  Width="100" TextAlignment="Center"  Text="{x:Static lang:Lang.txtHitName}" Style="{StaticResource DataTextBlock }" />
+                    </StackPanel>
+                </Border>
+                <ScrollViewer MaxHeight="600" DockPanel.Dock="Top" >
+                    <StackPanel>
+                        <ItemsControl ItemsSource="{Binding AgentBlackList}" >
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel  HorizontalAlignment="Left"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,0,0,1" BorderBrush="LightGray" >
+                                        <DockPanel>
+                                            <StackPanel DockPanel.Dock="Right">
+                                                <Border BorderThickness="0,0,0,1" BorderBrush="LightGray">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Width="120" TextAlignment="Center"  Text="{Binding BlackListName}" Style="{StaticResource DataTextBlock }" />
+                                                        <TextBlock Width="110" TextAlignment="Center"  Text="{Binding BlackListType}" Style="{StaticResource DataTextBlock }" />
+                                                        <TextBlock Width="100" TextAlignment="Center"  Text="{Binding BlackListCompName}" Style="{StaticResource DataTextBlock }" />
+                                                        <TextBlock Width="100" TextAlignment="Center"  Text="{Binding BirthDate, StringFormat={x:Static const:ConstantString.STR_DATE }}" Style="{StaticResource DataTextBlock }" />
+                                                        <TextBlock Width="100" TextAlignment="Center"  Text="{Binding IDNo}" Style="{StaticResource DataTextBlock }" />
+                                                        <TextBlock Width="100" TextAlignment="Center"  Text="{Binding IDTypeName}" Style="{StaticResource DataTextBlock }" />
+                                                        <TextBlock Width="110" TextAlignment="Center"  Text="{Binding IsMatchBirthDate}" Style="{StaticResource DataTextBlock }" />
+                                                        <TextBlock Width="110" TextAlignment="Center"  Text="{Binding IsMatchIDNo}" Style="{StaticResource DataTextBlock }" />
+                                                        <TextBlock Width="80"  TextAlignment="Center"  Text="{Binding IsMatchName}" Style="{StaticResource DataTextBlock }" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border>
+                                                    <TextBlock Text="{Binding Remark}" Style="{StaticResource DataTextBlock }" />
+                                                </Border>
+                                            </StackPanel> 
+                                            <StackPanel DockPanel.Dock="Left" Width="150" MinHeight="80" HorizontalAlignment="Left">
+                                                <Button Visibility="{Binding VisPhoto, Converter={StaticResource BoolToVisibilityConverter}}" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
+                                                        Cursor="Hand" Command="{Binding DataContext.PhotoClickCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}, Mode=FindAncestor}}" CommandParameter="{Binding}" >
+                                                    <Image Width="120" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Source="{Binding Photo}"/>
+                                                </Button>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                    </StackPanel>
+                </ScrollViewer>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom"  DockPanel.Dock="Bottom" >
+                    <Button Width="150" Content="{x:Static lang:Lang.global_btnClose}" Margin="0,10,10,5" Command="{Binding CloseCommand}" CommandParameter="OK"></Button>
+                </StackPanel>
+            </DockPanel>
+        </DockPanel>
+    </Border>
+</Window>

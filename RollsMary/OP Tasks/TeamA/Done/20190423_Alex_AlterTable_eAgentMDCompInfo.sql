@@ -1,0 +1,16 @@
+ALTER TABLE eAgentMDCompInfo
+  ADD wBusinessType NVARCHAR(10);
+ALTER TABLE eAgentMDCompInfo
+  ADD wBusinessCategory NVARCHAR(50);
+ALTER TABLE eAgentMDCompInfo
+  ADD wUpdBy BIGINT;
+ALTER TABLE eAgentMDCompInfo
+  ADD wUpdDt datetime2(7);
+ALTER TABLE eAgentMDCompInfo
+  ADD wDialCode VARCHAR(5);
+ALTER TABLE eAgentMDCompInfo
+  ADD wTel VARCHAR(20);
+ALTER TABLE eAgentMDCompInfo
+  ADD wCountryCode VARCHAR(14);
+ALTER TABLE eAgentMDCompInfo
+  ADD wStatus CHAR(1);

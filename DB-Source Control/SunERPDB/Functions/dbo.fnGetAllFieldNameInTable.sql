@@ -1,0 +1,58 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE FUNCTION [dbo].[fnGetAllFieldNameInTable] 
+(
+/*
+ select  [dbo].[fnGetAllFieldNameInTable] ('AgentProfileExt','','Y','N','N','','N')
+*/
+	@pTableName AS			VARCHAR(100),
+    @pTableAlias AS			VARCHAR(100),
+    @pWithDataType AS 		CHAR(1) = 'N',
+    @pDeclareLocalVar AS	CHAR(1) = 'N',
+    @pForUpdate	AS			CHAR(1) = 'N',
+    @pForUpdateAlias AS		VARCHAR(100),
+	@pForXMLInsert AS		CHAR(1) = 'Y'
+)
+RETURNS VARCHAR(8000)
+AS
+BEGIN
+    DECLARE @rtn AS VARCHAR(8000) 
+    SET @rtn = ''
+
+    SELECT 
+         @rtn = 
+            @rtn + 
+         	CASE WHEN ISNULL(@rtn,'') = '' THEN '' ELSE ', ' END + 
+         	CASE WHEN ISNULL(@pTableAlias,'') = '' 
+            	THEN '' 
+                ELSE @pTableAlias + '.' END + 
+            CASE WHEN @pDeclareLocalVar = 'Y' THEN '@' ELSE '' END + 
+            COLUMN_NAME + 
+            CASE WHEN @pWithDataType = 'Y' 
+				THEN space(1) + UPPER(DATA_TYPE) + CASE WHEN UPPER(DATA_TYPE) = 'DATETIME2' THEN ISNULL('(' + CAST(DATETIME_PRECISION AS VARCHAR(50)) + ')','') ELSE ISNULL('(' + CAST(CHARACTER_MAXIMUM_LENGTH AS VARCHAR(50)) + ')','') END
+            	-- THEN CHAR(9) + UPPER(DATA_TYPE) + ISNULL('(' + CAST(CHARACTER_MAXIMUM_LENGTH AS VARCHAR(50)) + ')','') 
+                ELSE '' END + 
+            CASE WHEN @pForUpdate = 'Y'
+            	THEN ' = ' + @pForUpdateAlias + '.' + COLUMN_NAME
+                ELSE ''
+            END +
+			CASE WHEN @pForXMLInsert = 'Y'
+				THEN CHAR(9) + ' = T.tmp.value(''@' + COLUMN_NAME + ''', ''' + UPPER(DATA_TYPE) + CASE WHEN UPPER(DATA_TYPE) = 'DATETIME2' THEN ISNULL('(' + CAST(DATETIME_PRECISION AS VARCHAR(50)) + ')','') ELSE ISNULL('(' + CAST(CHARACTER_MAXIMUM_LENGTH AS VARCHAR(50)) + ')','') END + ''')'
+				ELSE ''
+            END
+    FROM   
+      INFORMATION_SCHEMA.COLUMNS 
+    WHERE   
+      TABLE_NAME = @pTableName
+    AND
+      TABLE_SCHEMA = 'dbo'
+    ORDER BY 
+      ORDINAL_POSITION ASC; 
+      
+    RETURN @rtn
+END
+
+
+GO

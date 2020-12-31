@@ -1,0 +1,10 @@
+﻿update column:
+
+ALTER TABLE [RollsMary].dbo.eExpTran ALTER COLUMN wShopName NVARCHAR(100) NULL; 
+
+
+
+[spa].[SetProcessExpTran]
+[spa].[SetExpTran]
+[spq].[GetExpTran_Dtl]
+[spa].[Process_AgentCard] 

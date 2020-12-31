@@ -1,0 +1,105 @@
+﻿@using RollexSupportTools.Models
+@using RollexSupportTools.Controllers
+@using RollexSupportTools.Resources
+@model IEnumerable<RollexSupportTools.Models.AgentChangeLineModel>
+
+@{
+    ViewBag.Title = RollexSupportTools.Resources.Lang.txtFnAgentChangeLine;
+}
+
+<h2>@ViewBag.Title.</h2>
+<div class="row">
+    <div class="col-md-8">
+        <section id="ChangeLineForm">
+            @using (Html.BeginForm()) {
+                <fieldset>
+                    <label class="col-md-2 control-label">@Lang.txtDatabase </label> <select id="dbConnect" name="dbConnect">
+                        <option @ViewData["SelectSuncity"] @ViewData["HiddenSuncity"] value="1">Rollex Suncity</option>
+                        <option @ViewData["SelectCali"] @ViewData["HiddenCali"] value="2">Rollex Cali</option>
+                        @*<option @ViewData["SelectJiuDing"] @ViewData["HiddenJiuDing"] value="3">Rollex JiuDing</option>*@
+                    </select>
+                </fieldset>
+                <br />
+
+                <label class="col-md-2 control-label" for="AgentCode">@Lang.txtAgentCode</label>
+                <input name="AgentCode" class="form-control input-validation-error" id="AgentCode" type="text" data-val-required="The Agent Code field is required." data-val="true" value="@ViewData["AgentCode"]"></input>
+                <span class="field-validation-valid text-danger" data-valmsg-replace="true" data-valmsg-for="AgentCode"></span>
+                <br />
+                <label class="col-md-2 control-label" for="PrefixOld">@Lang.txtPrefixOld</label>
+                <input name="PrefixOld" class="form-control" id="PrefixOld" type="text" data-val-required="The PrefixOld field is required." data-val="true" value="@ViewData["PrefixOld"]"></input>
+                <span class="field-validation-valid text-danger" data-valmsg-replace="true" data-valmsg-for="PrefixOld"></span>
+                <br />
+                <label class="col-md-2 control-label" for="PrefixNew">@Lang.txtPrefixNew</label>
+                <input name="PrefixNew" class="form-control" id="PrefixNew" type="text" data-val-required="The PrefixNew field is required." data-val="true" value="@ViewData["PrefixNew"]"></input>
+                <span class="field-validation-valid text-danger" data-valmsg-replace="true" data-valmsg-for="PrefixNew"></span>
+                <br />
+                <label class="col-md-2 control-label" for="UpperLineAgentCode">@Lang.txtUpperAgentCode</label>
+                <input name="UpperLineAgentCode" class="form-control" id="UpperLineAgentCode" type="text" data-val-required="The Upper Line Agent Code field is required." data-val="true" value="@ViewData["UpperAgent"]"></input>
+                <span class="field-validation-valid text-danger" data-valmsg-replace="true" data-valmsg-for="UpperLineAgentCode"></span>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Preview" name="button" />  <input type="submit" value="Submit" name="button" @ViewData["ChangeLineSubmitCrl"] />
+                    </div>
+                </div>
+                <br />
+
+                <table border="1">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wAgentCodeIn)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wOldAgentCode)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wNewAgentCode)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wNewAgentCodeUpper)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wEffYearMth)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wNewAgentLevel)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.wNewShareLevel)
+                        </th>
+                    </tr>
+
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wAgentCodeIn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wOldAgentCode)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wNewAgentCode)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wNewAgentCodeUpper)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wEffYearMth)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wNewAgentLevel)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.wNewShareLevel)
+                            </td>
+                        </tr>
+                    }
+                </table>
+                @*@{((RollexController)this.ViewContext.Controller).SetAgentChangeLineParam()};*@
+            }
+        </section>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

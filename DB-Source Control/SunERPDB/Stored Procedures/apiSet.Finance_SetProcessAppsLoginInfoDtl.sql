@@ -1,0 +1,525 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+
+CREATE PROCEDURE [apiSet].[Finance_SetProcessAppsLoginInfoDtl]
+(
+	/*
+		版面: SFAPPS API, Log住不同形式登入的內容
+	*/	
+	@pBaseJson NVARCHAR(MAX),--TestMode,NonceToken & LastUpdDT
+    @pJson NVARCHAR(MAX) ,    
+	@pMainCompNo INT,  	  
+    @pErrCode INT = 0 OUTPUT ,
+    @pErrMsg NVARCHAR(200) OUTPUT
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+	SET XACT_ABORT ON;
+	SET TRANSACTION ISOLATION LEVEL READ COMMITTED;;
+	
+	DECLARE  @sBeginTranCount	INT = 0,
+			 @sNow				DATETIME2(7) = dbo.fnUTC8Now(),
+			 @sTestMode			INT = 0, -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
+			 @sNonceToken		VARCHAR(64) = '',			 
+			 @sLastUpdDT		DATETIME2(7) = dbo.fnUTC8Now(),  -- For Checking Update is valid
+			 @sUpdBy			BIGINT = 100000001; --Apps交易 经手人
+		
+
+	SET @sBeginTranCount = @@trancount;
+    SET @pErrCode = 0;
+    SET @pErrMsg = '';
+
+    --------------------CREATE  TABLE  ------------------------------
+	CREATE TABLE #sBaseDataSet_FinanceApps_SetProcessAppsLoginInfoDtl(
+		TestMode INT, 
+		NonceToken VARCHAR(64),			
+		LastUpdDT datetime2(7)
+	)
+
+	CREATE TABLE #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl(
+		AppsId VARCHAR(80), 
+		DialCode VARCHAR(5), 
+		Tel VARCHAR(20), 
+		AgentCodeIn VARCHAR(14), 
+		LoginStatus VARCHAR(50), 
+		ApiName VARCHAR(100), 
+		ApiRequestStr  VARCHAR(MAX),
+		ErrCode INT,
+		ErrMsg NVARCHAR(200)
+	);        
+
+	CREATE TABLE #sTmpAppsLoginStatus(
+		DialCode VARCHAR(5),
+		Tel VARCHAR(20),
+		AgentCodeIn VARCHAR(14),
+		CrtTimestamp DATETIME2(7),
+        AppsLoginContinueFailCnt INT,
+		AppsLastLoginSuccess DATETIME2(7),
+		AppsLastLoginFail DATETIME2(7),
+		AppsLastLock DATETIME2(7),
+		AppsLastLockContinueFailCnt INT,
+		AppsLastFreeLock DATETIME2(7),
+		AppsIdLastLogin VARCHAR(80),
+		UpdBy BIGINT,
+		UpdDT DATETIME2(7),
+		RecordState VARCHAR(1)
+	)
+	--------------------CREATE  TABLE  END---------------------------
+
+	INSERT INTO #sBaseDataSet_FinanceApps_SetProcessAppsLoginInfoDtl
+	(
+	    TestMode,
+	    NonceToken,
+	    LastUpdDT
+	)
+	SELECT TestMode, 
+		   NonceToken, 
+		   LastUpdDT 
+	FROM 
+		OPENJSON(@pBaseJson) 
+	WITH (			 	  
+		TestMode INT, 
+		NonceToken VARCHAR(64),			
+		LastUpdDT datetime2(7)
+	);
+
+	IF EXISTS(SELECT 1 FROM #sBaseDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds)
+	BEGIN
+		SELECT TOP 1 
+			@sTestMode = ISNULL(ds.TestMode, 0),
+			@sNonceToken = ISNULL(ds.NonceToken, ''),
+			@sLastUpdDT = ISNULL(ds.LastUpdDT, dbo.fnUTC8Now())
+		FROM #sBaseDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
+	END
+
+	INSERT INTO #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl
+	(
+	    AppsId, 
+		DialCode, 
+		Tel, 
+		AgentCodeIn,
+		LoginStatus, 
+		ApiName, 
+		ApiRequestStr,
+		ErrCode,
+		ErrMsg
+	)
+	SELECT AppsId, 
+		   DialCode, 
+		   Tel, 
+		   ISNULL(AgentCodeIn,''), --AgentCodeIn不能為null
+		   LoginStatus, 
+		   ApiName, 
+		   ApiRequestStr,
+		   ErrCode,
+		   ErrMsg
+	FROM OPENJSON(@pJson) 		
+	WITH (
+		AppsId VARCHAR(80), 
+		DialCode VARCHAR(5), 
+		Tel VARCHAR(20), 
+		AgentCodeIn VARCHAR(14), 
+		LoginStatus VARCHAR(50), 
+		ApiName VARCHAR(100), 
+		ApiRequestStr  VARCHAR(MAX),
+		ErrCode INT,
+		ErrMsg NVARCHAR(200)
+	);
+
+	BEGIN TRY
+
+		IF NOT EXISTS (SELECT 1 FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl)
+		BEGIN
+			SET @pErrCode = 1000;
+			SET @pErrMsg = N'ERR_REQUIRED_ATTR_MISSING';
+			RAISERROR(@pErrMsg,16,1);
+		END
+
+		IF (SELECT COUNT(1) FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl) > 1
+		BEGIN
+			SET @pErrCode = 8011;
+			SET @pErrMsg = N'ERR_ONLY_CAN_UPDATE_ONE_RECORD';
+			RAISERROR(@pErrMsg,16,1);
+		END
+	
+		IF EXISTS(SELECT 1 
+				  FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl
+				  WHERE ISNULL(AppsId,'') = '' OR
+						ISNULL(DialCode,'') = '' OR 
+						ISNULL(Tel,'') = '' OR
+						AgentCodeIn IS NULL OR --AgentCodeIn可以為'',電話一次性密碼登入的時候可以不需要AgentCodeIn
+						ISNULL(LoginStatus,'') = '' OR
+						ISNULL(ApiName,'') = '' OR
+						ISNULL(ApiRequestStr,'') = '' OR
+						ErrCode IS NULL OR
+						ErrMsg IS NULL
+				  )
+		BEGIN
+			SET @pErrCode = 1000;
+			SET @pErrMsg = N'ERR_REQUIRED_ATTR_MISSING';
+			RAISERROR(@pErrMsg,16,1);
+		END	
+
+		IF @sBeginTranCount = 0
+		BEGIN
+			BEGIN TRAN;
+		END;
+
+		INSERT INTO #sTmpAppsLoginStatus
+		(
+		    DialCode,
+		    Tel,
+			AgentCodeIn,
+		    CrtTimestamp,
+		    AppsLoginContinueFailCnt,
+		    AppsLastLoginSuccess,
+		    AppsLastLoginFail,
+		    AppsLastLock,
+		    AppsLastLockContinueFailCnt,
+		    AppsLastFreeLock,
+		    AppsIdLastLogin,
+			UpdBy,
+		    UpdDT,
+		    RecordState
+		)
+		SELECT als.DialCode,
+		       als.Tel,
+			   als.AgentCodeIn,
+		       als.CrtTimestamp,
+		       als.AppsLoginContinueFailCnt,
+		       als.AppsLastLoginSuccess,
+		       als.AppsLastLoginFail,
+		       als.AppsLastLock,
+		       als.AppsLastLockContinueFailCnt,
+		       als.AppsLastFreeLock,
+		       als.AppsIdLastLogin,
+			   als.UpdBy,
+		       als.UpdDT,
+		       'U' AS RecordState
+		FROM dbo.FinanceAppsLoginStatus als
+		INNER JOIN #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds ON ds.DialCode = als.DialCode AND ds.Tel = als.Tel AND ds.AgentCodeIn = als.AgentCodeIn
+
+		--AppsLoginStatus不存在記錄，需要Insert一條
+		IF NOT EXISTS(SELECT 1 FROM #sTmpAppsLoginStatus)
+		BEGIN
+			INSERT INTO #sTmpAppsLoginStatus
+			(
+			    DialCode,
+			    Tel,
+				AgentCodeIn,
+			    CrtTimestamp,
+			    AppsLoginContinueFailCnt,
+			    AppsLastLoginSuccess,
+			    AppsLastLoginFail,
+			    AppsLastLock,
+			    AppsLastLockContinueFailCnt,
+			    AppsLastFreeLock,
+			    AppsIdLastLogin,
+				UpdBy,
+			    UpdDT,
+			    RecordState
+			)
+			SELECT ds.DialCode,
+				   ds.Tel,
+				   ds.AgentCodeIn,
+				   CrtTimestamp = @sNow,
+				   0,
+				   NULL,
+				   NULL,
+				   NULL,
+				   0,
+				   NULL,
+				   NULL,
+				   @sUpdBy,
+				   UpdDT = @sNow,
+				   RecordState = 'I'
+			FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
+		END
+
+		IF EXISTS(SELECT 1
+				  FROM #sTmpAppsLoginStatus tals
+				  WHERE tals.AppsLoginContinueFailCnt >= 5 AND
+					    tals.AppsLastLockContinueFailCnt >= 5 AND
+					    (tals.AppsLastLock >= tals.AppsLastFreeLock OR tals.AppsLastFreeLock IS NULL) AND
+					    (	
+							/* UE - OLD VERSION */
+							--如果存在密碼錯誤的情況下，需要判斷是否需要LOCK，LOCK的情況如下：
+							--1.入錯密碼5次，  鎖15分鐘
+							--2.再入錯密碼3次，鎖30分鐘
+							--3.再入錯密碼2次，鎖45分鐘
+							--4.再入錯密碼1次，鎖60分鐘
+							--5.再入錯密碼1次，鎖75分鐘
+							--6.再入錯密碼1次，鎖90分鐘
+							--7.其後再入錯密發1次，上次之時間再加15分鐘
+							-- (tals.AppsLastLock >= DATEADD(MINUTE,-15,@sNow) AND tals.AppsLastLockContinueFailCnt = 5) OR
+							--  (tals.AppsLastLock >= DATEADD(MINUTE,-30,@sNow) AND tals.AppsLastLockContinueFailCnt = 8) OR
+							--  (tals.AppsLastLock >= DATEADD(MINUTE,-45,@sNow) AND tals.AppsLastLockContinueFailCnt = 10) OR
+							--  (tals.AppsLastLock >= DATEADD(MINUTE,((AppsLoginContinueFailCnt - 10) * 15 + 45) * (-1),@sNow) AND tals.AppsLastLockContinueFailCnt > 10) 
+						 
+							/* SunFinanceApps @08-OCTOBER-2020 */ 
+							--輸入登陸密碼錯誤5次 (Total 5次)，鎖15分鐘，
+							--再入錯密碼3次 (Total 8次)，鎖30分鐘
+							--再入錯密碼2次 (Total 10次)，鎖45分鐘
+							--再入錯密碼1次 (Total 11次)，鎖60分鐘
+							--再入錯密碼1次 就鎖了賬號，需要客人致電賬房進行IVR認證才能修改
+							(tals.AppsLastLock >= DATEADD(MINUTE,-15,@sNow) AND tals.AppsLastLockContinueFailCnt = 5) OR  --鎖15分鐘，
+							(tals.AppsLastLock >= DATEADD(MINUTE,-30,@sNow) AND tals.AppsLastLockContinueFailCnt = 8) OR  --鎖30分鐘，
+							(tals.AppsLastLock >= DATEADD(MINUTE,-45,@sNow) AND tals.AppsLastLockContinueFailCnt = 10) OR --鎖45分鐘，
+							(tals.AppsLastLock >= DATEADD(MINUTE,-60,@sNow) AND tals.AppsLastLockContinueFailCnt = 11) OR 
+							(tals.AppsLastLock >= DATEADD(YEAR,-999,@sNow) AND tals.AppsLastLockContinueFailCnt = 12)
+					    )
+				  )
+		BEGIN
+			SET @pErrCode = 8012;
+			SET @pErrMsg = N'ERR_LOGIN_ACCOUNT_LOCK';
+
+			INSERT INTO dbo.FinanceAppsLoginInfoDtl(
+				CrtTimestamp, 
+				AppsId, 
+				DialCode, 
+				Tel, 
+				AgentCodeIn,
+				LoginStatus, 
+				ApiName, 
+				ApiRequestStr,
+				ErrCode,
+				ErrMsg
+			)
+			SELECT @sNow AS CrtTimestamp,
+				   ds.AppsId, 
+				   ds.DialCode, 
+				   ds.Tel, 
+				   ds.AgentCodeIn,
+				   'FAIL' AS LoginStatus, 
+				   ds.ApiName, 
+				   ds.ApiRequestStr,
+				   @pErrCode AS ErrCode,
+				   @pErrMsg AS ErrMsg
+			FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
+		END
+		ELSE
+		BEGIN
+			INSERT INTO dbo.FinanceAppsLoginInfoDtl(
+				CrtTimestamp, 
+				AppsId, 
+				DialCode, 
+				Tel, 
+				AgentCodeIn,
+				LoginStatus, 
+				ApiName, 
+				ApiRequestStr,
+				ErrCode,
+				ErrMsg
+			)
+			SELECT @sNow AS CrtTimestamp,
+				   ds.AppsId, 
+				   ds.DialCode, 
+				   ds.Tel, 
+				   ds.AgentCodeIn,
+				   ds.LoginStatus, 
+				   ds.ApiName, 
+				   ds.ApiRequestStr,
+				   ds.ErrCode,
+				   ds.ErrMsg
+			FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
+
+			DECLARE @sAppsLoginContinueFailCnt INT = 0,
+					@sSetAppsLoginStatusJson NVARCHAR(MAX),
+					@sExecErrcode INT = 0,
+					@sExecErrMsg NVARCHAR(20) = ''
+			
+			/* UE - OLD VERSION */
+			--如果存在密碼錯誤的情況下，需要判斷是否需要LOCK，LOCK的情況如下：
+			--1.入錯密碼5次，  鎖15分鐘
+			--2.再入錯密碼3次，鎖30分鐘
+			--3.再入錯密碼2次，鎖45分鐘
+			--4.再入錯密碼1次，鎖60分鐘
+			--5.再入錯密碼1次，鎖75分鐘
+			--6.再入錯密碼1次，鎖90分鐘
+			--7.其後再入錯密發1次，上次之時間再加15分鐘
+
+			/* SunFinanceApps @08-OCTOBER-2020 */ 
+			--輸入登陸密碼錯誤5次，鎖15分鐘，
+			--再入錯密碼3次 (Total 8次)，鎖30分鐘
+			--再入錯密碼2次 (Total 10次)，鎖45分鐘
+			--再入錯密碼1次 (Total 11次)，鎖60分鐘
+			--再入錯密碼1次 就鎖了賬號，需要客人致電賬房進行IVR認證才能修改
+
+			IF EXISTS(SELECT 1 
+					  FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl
+					  WHERE LoginStatus = 'FAIL' AND
+							ErrCode = 8009 AND
+							ErrMsg = 'ERR_INCORRECT_PASSWORD')
+			BEGIN
+				SELECT @sAppsLoginContinueFailCnt = tals.AppsLoginContinueFailCnt + 1
+				FROM #sTmpAppsLoginStatus tals
+
+				IF @sAppsLoginContinueFailCnt >= 5
+				BEGIN
+					--Add LoginStatus=ACCOUNT_LOCK Into AppsLoginInfoDtl
+					IF @sAppsLoginContinueFailCnt IN (5,8,10) OR @sAppsLoginContinueFailCnt > 10
+					BEGIN
+						INSERT INTO dbo.FinanceAppsLoginInfoDtl(
+							CrtTimestamp, 
+							AppsId, 
+							DialCode, 
+							Tel, 
+							AgentCodeIn,
+							LoginStatus, 
+							ApiName, 
+							ApiRequestStr,
+							ErrCode,
+							ErrMsg
+						)
+						SELECT @sNow AS CrtTimestamp,
+							   ds.AppsId, 
+							   ds.DialCode, 
+							   ds.Tel, 
+							   ds.AgentCodeIn,
+							   CONCAT('ACCOUNT_LOCK_',CONVERT(VARCHAR(20),@sAppsLoginContinueFailCnt)) AS LoginStatus, 
+							   ds.ApiName, 
+							   ds.ApiRequestStr,
+							   0 AS ErrCode,
+							   '' AS ErrMsg
+						FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
+
+						SET @pErrCode = 8013;
+						SET @pErrMsg = N'ERR_FAIL_AND_LOGIN_ACCOUNT_LOCK';
+					END
+				END
+				
+				SET @sSetAppsLoginStatusJson = (
+					SELECT tals.DialCode ,
+						   tals.Tel,
+						   tals.AgentCodeIn,
+						   tals.CrtTimestamp,
+						   AppsLoginContinueFailCnt = tals.AppsLoginContinueFailCnt + 1,
+						   tals.AppsLastLoginSuccess,
+						   AppsLastLoginFail = @sNow,
+						   AppsLastLock = IIF((tals.AppsLoginContinueFailCnt + 1) IN (5,8,10) OR (tals.AppsLoginContinueFailCnt + 1) > 10,DATEADD(MICROSECOND,1,@sNow),tals.AppsLastLock),
+						   AppsLastLockContinueFailCnt = IIF((tals.AppsLoginContinueFailCnt + 1) IN (5,8,10) OR (tals.AppsLoginContinueFailCnt + 1) > 10,tals.AppsLoginContinueFailCnt + 1,tals.AppsLastLockContinueFailCnt),
+						   tals.AppsLastFreeLock,
+						   tals.AppsIdLastLogin, 
+						   UpdBy = @sUpdBy,
+						   UpdDT = @sNow,
+						   tals.RecordState
+					FROM #sTmpAppsLoginStatus tals
+					FOR JSON PATH
+				);
+
+				EXEC spa.SetFinanceAppsLoginStatus @pBaseJson = @pBaseJson,      -- nvarchar(max)
+										    @pJson = @sSetAppsLoginStatusJson,   -- nvarchar(max)
+										    @pMainCompNo = @pMainCompNo,             -- int
+										    @pErrCode = @sExecErrcode OUTPUT, -- int
+										    @pErrMsg = @sExecErrMsg OUTPUT    -- nvarchar(200) 
+
+				IF @sExecErrcode <> 0
+				BEGIN
+					SET @pErrCode = @sExecErrcode;
+					SET @pErrMsg = @sExecErrMsg;
+					RAISERROR(@sExecErrMsg,16,1);
+				END
+			END
+			ELSE IF EXISTS(SELECT 1 
+						   FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl
+						   WHERE LoginStatus = 'SUCCESS')
+			BEGIN
+				SET @sSetAppsLoginStatusJson = (
+					SELECT tals.DialCode ,
+						   tals.Tel,
+						   tals.AgentCodeIn,
+						   tals.CrtTimestamp,
+						   AppsLoginContinueFailCnt = 0,
+						   AppsLastLoginSuccess = @sNow,
+						   tals.AppsLastLoginFail,
+						   tals.AppsLastLock,
+						   tals.AppsLastLockContinueFailCnt,
+						   tals.AppsLastFreeLock,
+						   tals.AppsIdLastLogin, 
+						   UpdBy = @sUpdBy,
+						   UpdDT = @sNow,
+						   tals.RecordState
+					FROM #sTmpAppsLoginStatus tals
+					FOR JSON PATH
+				);
+
+				EXEC spa.SetFinanceAppsLoginStatus @pBaseJson = @pBaseJson,      -- nvarchar(max)
+										    @pJson = @sSetAppsLoginStatusJson,   -- nvarchar(max)
+										    @pMainCompNo = @pMainCompNo,             -- int
+										    @pErrCode = @sExecErrcode OUTPUT, -- int
+										    @pErrMsg = @sExecErrMsg OUTPUT    -- nvarchar(200) 
+
+				IF @sExecErrcode <> 0
+				BEGIN
+					SET @pErrCode = @sExecErrcode;
+					SET @pErrMsg = @sExecErrMsg;
+					RAISERROR(@sExecErrMsg,16,1);
+				END
+			END
+		END
+		
+		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+			IF @sTestMode = 1
+				ROLLBACK;
+			ELSE
+				COMMIT;
+		END
+
+    END TRY
+	BEGIN CATCH
+		DECLARE @sErrorNum INT ,
+			@sCatchErrorMessage NVARCHAR(4000) ,
+			@xstate INT ,
+			@sProcedureName VARCHAR(100) ,
+			@sRtnCodeLog INT ,
+			@sErrMessageLog NVARCHAR(4000);
+        
+		SET @sErrorNum = ERROR_NUMBER();
+		SET @sCatchErrorMessage = ERROR_MESSAGE();
+		SET @xstate = XACT_STATE();
+		SET @sProcedureName = OBJECT_NAME(@@PROCID);
+		
+		IF ISNULL(@pErrCode, 0) = 0
+			BEGIN
+				SET @pErrCode = 70001;
+			END;
+
+		SET @pErrMsg = CONCAT('(', @sErrorNum, ') ', @sCatchErrorMessage);
+
+		IF @sBeginTranCount = 0
+			BEGIN
+				IF @xstate <> 0
+					ROLLBACK;
+
+				-- Write Log	
+				EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, 'DB', 'ERROR', @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+
+				--Log Json SP Param  ***s***
+				EXEC spa.WriteJsonSpLog  @sProcedureName, @pBaseJson, @pJson,  @pErrCode,  @pErrMsg  -- ErrMsg Only Log,不會 OUTPUT
+				
+			END;
+		ELSE
+			THROW;  
+	END CATCH
+
+    IF OBJECT_ID('tempdb..#sBaseDataSet_FinanceApps_SetProcessAppsLoginInfoDtl') IS NOT NULL
+        DROP TABLE #sBaseDataSet_FinanceApps_SetProcessAppsLoginInfoDtl
+
+    IF OBJECT_ID('tempdb..#sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl') IS NOT NULL
+        DROP TABLE #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl;
+
+	IF OBJECT_ID('tempdb..#sTmpAppsLoginStatus') IS NOT NULL
+        DROP TABLE #sTmpAppsLoginStatus;
+		
+END
+
+
+
+
+
+
+
+GO

@@ -1,0 +1,35 @@
+﻿--2016.04.26 之前的InitSQL Copy to zData/InitSQL2016_04_26
+--下面加的Script(mFunctionSort)是在這個Script的基礎上作出的修改
+
+
+
+
+/*
+
+--Update to v2db  2016.05.06
+
+INSERT INTO mFunctionSort(wFunctionCd,wDataType,wDefaultSort, wAvailableSort)
+VALUES('IOUBONUSLST','GetIOUBonusWorkList','|wIOURefNos|wOutDateTime|','|wCompCName_DESC|wRollAgentCName_DESC|wCardCode_DESC|wOutDateTime_DESC|wRolling_DESC|wIOUAmount_DESC|wIOUOutstanding_DESC|wChipTranICnt_DESC|wIOURefNos_DESC|wHoldAgentCode_DESC|wHoldAgentCName_DESC|wCompleteYearMth_DESC|wDiffAmt_DESC|wCompleteDatetime_DESC|wUpdByCName_DESC|wUpdDt_DESC|')
+
+INSERT INTO mFunctionSort(wFunctionCd,wDataType,wDefaultSort, wAvailableSort)
+VALUES('IOU_IOENQUIRY','GetIOEnquiry','|rAgentCode|','|rAgentCode_DESC|rCName_DESC|rEName_DESC|rOutBefAmt_DESC|rInBefAmt_DESC|rSumAmt_DESC|')
+
+
+--Update to v2db 2016.05.06
+INSERT INTO mFunctionSort(wFunctionCd,wDataType,wDefaultSort, wAvailableSort)
+VALUES('AGENT_SUMMARY','GetAgentSummary_AllIOUTrace','|wCurDateTime_DESC|','|wCurDateTime_DESC|wAmountHKD_DESC|wAmount_DESC|wCurDateTime_DESC|wCompCName_DESC|wCurrCode_DESC|wTranType_DESC|wIOUTypeDesc_DESC|wAgentCName_DESC|wCustCName_DESC|wAmountHKD_DESC|wAmount_DESC|')
+
+INSERT INTO mFunctionSort(wFunctionCd,wDataType,wDefaultSort, wAvailableSort)
+VALUES('AGENT_SUMMARY','GetCustWinLossTranList','|wStartTime_DESC|','|wStartTime_DESC|wCompCName_DESC|wCustName_DESC|wEndTime_DESC|wWinLossHKD_DESC|wPlayType_DESC|wRefNoBPlay_DESC|wCurrCode_DESC|wWinLoss_DESC|')
+Update to v2db end
+
+*/
+
+UPDATE dbo.mFunctionSort SET wAvailableSort='|wDeptCode_DESC|wDeptName_DESC|wDeptEName_DESC|'WHERE wFunctionCd='DEPARTMENT_LST'
+
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('OPERATETRANLST', 'GetOperateTranDtl', '|wUpdDt_DESC|','|wCurDateTime_DESC|wSeqNo_DESC|wRefNoOutside_DESC|wMutiplyPercentage_DESC|wOccupiedPercentage_DESC|wCapital_DESC|wRolling_DESC|wWinLoss_DESC|wStatusOperate_DESC|wStatusPlace_DESC|wStatusSMS_DESC|wEndDate_DESC|wUpdDt_DESC|')
+
+INSERT mFunctionSort(wFunctionCd,wDataType,wDefaultSort,wAvailableSort)
+VALUES('OPERATETRANCOMPLST', 'GetOperateTranCompLst', '|wUpdDt_DESC|','|wCName_DESC|wRatio_DESC|wUpdDt_DESC|')
+

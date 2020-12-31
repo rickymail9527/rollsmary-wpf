@@ -1,0 +1,1 @@
+[apiGet].[SUNTrip_GetPointBalance]

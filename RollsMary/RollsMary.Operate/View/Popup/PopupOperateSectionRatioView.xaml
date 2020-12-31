@@ -1,0 +1,414 @@
+﻿<local:BaseCore x:Class="RollsMary.Operate.View.Popup.PopupOperateSectionRatioView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"     
+        xmlns:ignore="http://www.galasoft.ch/ignore"
+        mc:Ignorable="d ignore"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"       
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" 
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share">
+    <DockPanel x:Name="spRoot" >
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="UcBusy" />
+            <converter:AmountConvertor x:Key="AmountConvertor" />
+        </DockPanel.Resources>
+        <DockPanel DockPanel.Dock="Top" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                              b:AdornerBehaviour.Control="{StaticResource UcBusy}">
+
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                <!--隔線-->
+                <!--<StackPanel  DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Left"  Margin="15,10,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="530" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="6" />
+                </Grid>
+            </StackPanel>-->
+
+                <StackPanel Orientation="Vertical">
+                    <!--本局-->
+                    <StackPanel Orientation="Vertical" Visibility="{Binding VisThisSection}" IsEnabled="{Binding IsThisSectionEnabled}">
+                        <!--本局-->
+                        <StackPanel  DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Left"  Margin="15,20,0,20" >
+                            <TextBlock Text="{x:Static lang:Lang.txtThisGame}" FontStretch="ExtraExpanded" FontWeight="ExtraBold" FontSize="18"/>
+                            <TextBlock Text="  [ " FontStretch="ExtraExpanded" FontWeight="ExtraBold" FontSize="18"/>
+                            <TextBlock Text="{x:Static lang:Lang.global_txtNumber}" FontStretch="ExtraExpanded" FontWeight="ExtraBold" FontSize="18"/>
+                            <TextBlock Text="{ Binding wSeqNo}" FontStretch="ExtraExpanded" FontWeight="ExtraBold" FontSize="18"/>
+
+                            <TextBlock Text="{x:Static lang:Lang.txtGame}" FontStretch="ExtraExpanded" FontWeight="ExtraBold" FontSize="18" Width="18"/>
+                            <TextBlock Text=" , " FontStretch="ExtraExpanded" FontWeight="ExtraBold" FontSize="18"/>
+                            <TextBlock Text="{x:Static lang:Lang.global_txtNumber}" FontStretch="ExtraExpanded" FontWeight="ExtraBold" FontSize="18"/>
+                            <TextBlock Text="{ Binding wLastSectionNo}" FontStretch="ExtraExpanded" FontWeight="ExtraBold" FontSize="18"/>
+
+                            <TextBlock Text="{x:Static lang:Lang.txtGameSeq}" FontStretch="ExtraExpanded" FontWeight="ExtraBold" FontSize="18" Width="18"/>
+                            <TextBlock Text=" ] " FontStretch="ExtraExpanded" FontWeight="ExtraBold" FontSize="18"/>
+
+                        </StackPanel>
+                        <!--本局:本金/轉碼數/上下數-->
+                        <StackPanel  DockPanel.Dock="Top" Orientation="Vertical" HorizontalAlignment="Left"  Margin="15,0,50,0">
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                    <StackPanel  Orientation="Horizontal" HorizontalAlignment="Left"  Margin="0,0,0,0" >
+                                        <Border Style="{StaticResource BorderStyle_LeftTop}" Width="120">
+                                            <Border Style="{StaticResource BorderStyle_Label}" >
+                                                <TextBlock Text="{x:Static lang:Lang.txtRealCapital}" Style="{StaticResource TextStyle_Data}"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Style="{StaticResource BorderStyle_LeftTop}" >
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}"  Width="120" >
+                                                <b:TextBoxEx x:Name="numLastCapital" Text="{Binding TxtCapital,Mode=TwoWay, TargetNullValue='',Converter={StaticResource Amount10kConvertor}}" 
+                                             Style="{StaticResource TextBoxStyle_Text}" IsEnabled="False">
+                                                </b:TextBoxEx>
+                                            </Border>
+                                        </Border>
+
+
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,0">
+                                    <StackPanel  Orientation="Horizontal" HorizontalAlignment="Left"  Margin="0,0,0,0">
+                                        <Border Style="{StaticResource BorderStyle_LeftTop}" Width="120">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.wRolling_10K}" Style="{StaticResource TextStyle_Data}"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}" Width="120" >
+                                                <b:TextBoxEx x:Name="numRolling" Text="{Binding TxtRolling,Mode=TwoWay, TargetNullValue='',Converter={StaticResource Amount10kConvertor}}" 
+                                             Style="{StaticResource TextBoxStyle_Text}"  IsEnabled="{Binding IsEnableNumRolling}">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="LostFocus">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.NumWinLoseAndRollingLostFocusCommmand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type local:BaseCore}}}"/>
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </b:TextBoxEx>
+                                            </Border>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,0,0,0" >
+                                        <Border Style="{StaticResource BorderStyle_LeftTop}" Width="120">
+                                            <Border Style="{StaticResource BorderStyle_Label}">
+                                                <TextBlock Text="{x:Static lang:Lang.txtGrpPlace_10k}" Style="{StaticResource TextStyle_Data}"/>
+                                            </Border>
+                                        </Border>
+                                        <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}"  Width="120">
+                                                <b:TextBoxEx x:Name="numWinLose" Text="{Binding TxtWinLoss,Mode=TwoWay, TargetNullValue='',Converter={StaticResource Amount10kConvertor}}" Style="{StaticResource TextBoxStyle_Text}"
+                                          Width="140"  IsEnabled="{Binding IsEnableNumWinlose}">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="LostFocus">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.NumWinLoseAndRollingLostFocusCommmand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type local:BaseCore}}}"/>
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </b:TextBoxEx>
+                                            </Border>
+                                        </Border>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Width="120" Margin="0,0,0,0">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtOrgRemark}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding TxtOrgRemark,Mode=TwoWay}" Style="{StaticResource TextBoxStyle_Text}"  Width="340"/>
+                                    </Border>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!--隔線-->
+                    <StackPanel  DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Left"  Margin="15,10,0,0" Visibility="{Binding VisRectangle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="760" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="6" />
+                        </Grid>
+                    </StackPanel>
+
+                    <!--下一局-->
+                    <StackPanel IsEnabled="{Binding IsRationEnabled}">
+                        <!--下一局-->
+                        <StackPanel  DockPanel.Dock="Top" Orientation="Vertical" HorizontalAlignment="Left"  Margin="15,10,0,20" >
+                            <TextBlock Text="{x:Static lang:Lang.txtNextGame}" FontStretch="ExtraExpanded"  FontWeight="ExtraBold" FontSize="18"/>
+                        </StackPanel>
+                        <!--下一局:加彩-->
+                        <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="15,0,0,0" >
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,0" Width="120">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtRollTranTenk}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}" Width="120">
+                                            <b:TextBoxEx Text="{Binding TxtCapitalTemp,Mode=TwoWay, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"  Width="140">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Width="120" Margin="0,0,0,0">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtOnTableCapitalAmt}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}" Width="120">
+                                            <TextBox Text="{Binding TxtNextOnTableCapitalAmt,Mode=TwoWay, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"  Width="140"/>
+                                        </Border>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,0" Width="120">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtGunterPassword}" Width="67" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}" Width="160">
+                                            <TextBox Text="{Binding TxtGunterPassword,Mode=TwoWay}" Style="{StaticResource TextBoxStyle_Text}"  IsEnabled="{Binding IsEnableTbGunterPassword}" />
+
+                                        </Border>
+                                    </Border>
+                                </StackPanel>
+
+
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Width="120" Margin="0,0,0,0">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtIntroduceRemark}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}" Width="240">
+                                            <TextBox Text="{Binding TxtIntroduceRemark,Mode=TwoWay}" Style="{StaticResource TextBoxStyle_Text}"  />
+                                        </Border>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Width="120" Margin="0,0,0,0">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtNewRatioRemark}" Style="{StaticResource TextStyle_Data}" HorizontalAlignment="Stretch" Margin="0,6,18,6"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}"   Width="280">
+                                            <TextBox Text="{Binding TxtNewRatioRemark,Mode=TwoWay}" Style="{StaticResource TextBoxStyle_Text}"/>
+                                        </Border>
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Width="120" Margin="0,0,0,0">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.wCapitalTempRemark}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}"  Width="360">
+                                            <TextBox Text="{Binding TxtCapitalTempRemark,Mode=TwoWay}" Style="{StaticResource TextBoxStyle_Text}" />
+                                        </Border>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Margin="0,0,0,0" Width="120">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtOpenAmount}" Width="67" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}" Width="160">
+                                            <TextBox Text="{Binding TxtOpenAmountStr,Mode=TwoWay}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="{Binding IsEnabledOpenAmountStr}"/>
+
+                                        </Border>
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!--下一局:佔成-->
+                        <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Left" Orientation="Horizontal" Margin="15,20,0,0" Visibility="{Binding VisOpeTranComp}" >
+                            <StackPanel>
+                                <Border Style="{StaticResource BorderStyle_Header}" Width="530">
+                                    <DockPanel>
+                                        <StackPanel HorizontalAlignment="Left">
+                                            <TextBlock Text="{x:Static lang:Lang.txtBPlayRatio}" Style="{StaticResource TextStyle_Header}" />
+                                        </StackPanel>
+                                        <StackPanel  HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal" >
+                                            <Rectangle Margin="1,0" Width="1" Fill="#676767" />
+                                            <Button Margin="0,0,10,0" Content="{x:Static lang:Lang.global_btnAdd}" Style="{StaticResource ButtonStyle_InHeader}"
+                                                IsEnabled="{Binding IsEnableBtnAddOpeTranComp}"
+                                                Command="{Binding AddRatioCommand}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                                <!--Row 0-->
+                                <b:ListViewEx x:Name="lvOperateTran" IsEnabled="{Binding IsEnableLbOpeTranComp}" Tag="GetOperateTranCompLstResult" ItemsSource="{Binding OperateTranCompLst}" >
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridView.Columns>
+                                                <!--<GridViewColumn Width="150" DisplayMemberBinding="{Binding wOperateCompRID}"/>-->
+                                                <GridViewColumn Width="150" DisplayMemberBinding="{Binding wCName}"/>
+                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.wBPlayRatio}" >
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <b:TextBoxEx Text="{Binding wRatioWithNull, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="{Binding wCanEditRatio}">
+                                                                <i:Interaction.Triggers>
+                                                                    <i:EventTrigger EventName="LostFocus">
+                                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextLostFocusCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
+                                                                    </i:EventTrigger>
+                                                                </i:Interaction.Triggers>
+                                                            </b:TextBoxEx>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.wCommRate}" >
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <b:TextBoxEx Text="{Binding wCommRate}" Style="{StaticResource TextBoxStyle_Text}">
+                                                            </b:TextBoxEx>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                            </GridView.Columns>
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Left" Orientation="Horizontal" Margin="395,0,0,30"  Visibility="{Binding VisOpeTranComp}" >
+                            <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Width="290">
+                    <Border Style="{StaticResource BorderStyle_RightBottom}" >
+                        <CheckBox  IsChecked="{Binding ChkIsMainIntroduce, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" Content="{x:Static lang:Lang.wIsMainIntroduce}" VerticalAlignment="Center" VerticalContentAlignment="Center" 
+                                                       IsEnabled="{Binding IsEnableChkIsMainIntroduce}"/>
+                    </Border>
+                </Border>
+                <Border Style="{StaticResource BorderStyle_LeftTop}" Visibility="Hidden" Width="12">
+                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                        <CheckBox  IsChecked="{Binding ChkIsAllowSubmitRatio, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" Content="{x:Static lang:Lang.wIsAllowSubmitRatio}" VerticalAlignment="Center" VerticalContentAlignment="Center" 
+                                                       IsEnabled="{Binding IsEnableIsAllowSubmitRatio}"/>
+                    </Border>
+                </Border>-->
+
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Width="60">
+                                <Border Style="{StaticResource BorderStyle_Label}">
+                                    <TextBlock Text="{x:Static lang:Lang.txtTotal}" Style="{StaticResource TextStyle_Data}"/>
+                                </Border>
+                            </Border>
+                            <Border Style="{StaticResource BorderStyle_LeftTop}" Width="90">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                    <TextBlock Text="{Binding PercentageTotalVal, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                </Border>
+                            </Border>
+
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel  Margin="0,20,0,0" Visibility="{Binding VisBlank}" >
+
+                    </StackPanel>
+
+                </StackPanel>
+
+                <!--上一局-->
+                <StackPanel Orientation="Vertical" Visibility="{Binding VisLastSection}">
+                    <!--上一局-->
+                    <StackPanel  DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Left"  Margin="15,20,0,20" >
+                        <TextBlock Text="{x:Static lang:Lang.txtLastSecondGame}" FontStretch="ExtraExpanded" FontWeight="ExtraBold" FontSize="18"/>
+
+                    </StackPanel>
+                    <!--上一局:本金/轉碼數/上下數-->
+                    <StackPanel  DockPanel.Dock="Top" Orientation="Vertical" HorizontalAlignment="Left"  Margin="15,0,50,0">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                            <StackPanel  Orientation="Horizontal" HorizontalAlignment="Left"  Margin="0,0,10,0">
+                                <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                    <Border Style="{StaticResource BorderStyle_Label}" Width="96">
+                                        <TextBlock Text="{x:Static lang:Lang.wCapital}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}" Width="120" >
+                                        <b:TextBoxEx x:Name="numLastSecondCapital" Text="{Binding TxtLastSecondCapital,Mode=TwoWay, TargetNullValue='',Converter={StaticResource Amount10kConvertor}}" 
+                                             Style="{StaticResource TextBoxStyle_Text}" IsEnabled="False">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+
+
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="0,0,10,0">
+                            <StackPanel  Orientation="Horizontal" HorizontalAlignment="Left"  Margin="0,0,10,0">
+                                <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wRolling_10K}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}"  Width="120">
+                                        <b:TextBoxEx x:Name="numLastSecondRolling" Text="{Binding TxtLastSecondRolling,Mode=TwoWay, TargetNullValue='',Converter={StaticResource Amount10kConvertor}}" 
+                                             Style="{StaticResource TextBoxStyle_Text}"  IsEnabled="False">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+
+
+                            </StackPanel>
+
+                            <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,0,0,0" >
+                                <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtGrpPlace_10k}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}"  Width="120">
+                                        <b:TextBoxEx x:Name="numLastSecondWinLoss" Text="{Binding TxtLastSecondWinLoss,Mode=TwoWay, TargetNullValue='',Converter={StaticResource Amount10kConvertor}}" Style="{StaticResource TextBoxStyle_Text}"
+                                           IsEnabled="False">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+
+            </StackPanel>
+
+
+        </DockPanel>
+    </DockPanel>
+</local:BaseCore>
