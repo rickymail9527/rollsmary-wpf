@@ -114,8 +114,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Name = Lang.txtSummaryLst;
 
                     _ws.Cells["B2"].Value = pYear + "/" + pMonth;
-                    _ws.Cells["I2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
-                    _ws.Cells["I3"].Value = __compMainName;
+                    _ws.Cells["K2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                    _ws.Cells["K3"].Value = __compMainName;
 
                     startRow = 5;
                     string _rowNum = startRow.ToString();
@@ -129,7 +129,9 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["F" + _rowNum].Value = item.wNormInterst - item.wInterest;
                         _ws.Cells["G" + _rowNum].Value = item.wInterest;
                         _ws.Cells["H" + _rowNum].Value = item.wPeriod.Substring(0, 4) + "/" + item.wPeriod.Substring(4, 2);
-                        _ws.Cells["I" + _rowNum].Value = ((DateTime)item.wUpdateDate).ToString(ConstantString.STR_DATEMINUTE) == "1900-01-01 00:00" ? "" : ((DateTime)item.wUpdateDate).ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["I" + _rowNum].Value = item.wChipIntTypeStr;
+                        _ws.Cells["J" + _rowNum].Value = item.wStatusStr;
+                        _ws.Cells["K" + _rowNum].Value = ((DateTime)item.wUpdateDate).ToString(ConstantString.STR_DATEMINUTE) == "1900-01-01 00:00" ? "" : ((DateTime)item.wUpdateDate).ToString(ConstantString.STR_DATEMINUTE);
                         startRow++;
                     }
 
