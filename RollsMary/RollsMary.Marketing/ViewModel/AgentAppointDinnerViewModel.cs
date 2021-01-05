@@ -1,4 +1,8 @@
-﻿using RollsMary.Base.BaseService;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using RollsMary.Base.BaseService;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
@@ -6,10 +10,6 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
 
 namespace RollsMary.Marketing.ViewModel {
     public class AgentAppointDinnerViewModel : RollsMary.Base.ViewModel.ViewModelBase {

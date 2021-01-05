@@ -1,5 +1,4 @@
-﻿using GalaSoft.MvvmLight;
-using GalaSoft.MvvmLight.Ioc;
+﻿using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
 
@@ -8,35 +7,17 @@ namespace RollsMary.Enquiry.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //will change to design service
-                SimpleIoc.Default.Register<Enquiry.Service.IEnquiryRepository, Enquiry.Service.EnquiryRepository>();
+            SimpleIoc.Default.Register<Enquiry.Service.IEnquiryRepository, Enquiry.Service.EnquiryRepository>();
 
-                SimpleIoc.Default.Register<IOU_IOEnquiryViewModel>();
-                SimpleIoc.Default.Register<PoteRollingAgenEnquiryViewModel>();
-                SimpleIoc.Default.Register<RollingEnquiryViewModel>();
-                SimpleIoc.Default.Register<SMSEnquiryViewModel>();
-                SimpleIoc.Default.Register<TranLogEnquiryViewModel>();
-                SimpleIoc.Default.Register<SettleCommisionEnquiryViewModel>();
-                SimpleIoc.Default.Register<CiscoActionHisEnquiryViewModel>();
-                SimpleIoc.Default.Register<CiscoActionHisEnquiryDtlViewModel>();
-                SimpleIoc.Default.Register<ApiAuthTranEnquiryViewModel>();
-
-            } else {
-                SimpleIoc.Default.Register<Enquiry.Service.IEnquiryRepository, Enquiry.Service.EnquiryRepository>();
-
-                SimpleIoc.Default.Register<IOU_IOEnquiryViewModel>();
-                SimpleIoc.Default.Register<PoteRollingAgenEnquiryViewModel>();
-                SimpleIoc.Default.Register<RollingEnquiryViewModel>();
-                SimpleIoc.Default.Register<SMSEnquiryViewModel>();
-                SimpleIoc.Default.Register<TranLogEnquiryViewModel>();
-                SimpleIoc.Default.Register<SettleCommisionEnquiryViewModel>();
-                SimpleIoc.Default.Register<CiscoActionHisEnquiryDtlViewModel>();
-                SimpleIoc.Default.Register<CiscoActionHisEnquiryViewModel>();
-                SimpleIoc.Default.Register<ApiAuthTranEnquiryViewModel>();
-            }
-
-
+            SimpleIoc.Default.Register<IOU_IOEnquiryViewModel>();
+            SimpleIoc.Default.Register<PoteRollingAgenEnquiryViewModel>();
+            SimpleIoc.Default.Register<RollingEnquiryViewModel>();
+            SimpleIoc.Default.Register<SMSEnquiryViewModel>();
+            SimpleIoc.Default.Register<TranLogEnquiryViewModel>();
+            SimpleIoc.Default.Register<SettleCommisionEnquiryViewModel>();
+            SimpleIoc.Default.Register<CiscoActionHisEnquiryDtlViewModel>();
+            SimpleIoc.Default.Register<CiscoActionHisEnquiryViewModel>();
+            SimpleIoc.Default.Register<ApiAuthTranEnquiryViewModel>();
         }
 
 

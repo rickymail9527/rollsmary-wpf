@@ -18,6 +18,8 @@ using System.Transactions;
 using System.Web.Http.Results;
 using System.Web.Http;
 using WebAPITestModel = RollsMary.Data.RequestModels.WebApi.WebAPITestModel;
+using RollsMary.Data.Infos.Base;
+using RollsMary.WebAPI.SUN.DomainService.Agent;
 
 namespace RollsMary.WebAPI.SUN.Info.Tests {
     [TestFixture()]
@@ -30,7 +32,9 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         string __testProcessID = null;
         private static AutoMapperBase _autoMapperBase = new AutoMapperBase();
         private static DocumentRepository _documentRepository = new DocumentRepository(_autoMapperBase);
-        private static DocumentService _documentService = new DocumentService(_documentRepository, _autoMapperBase);
+        private static BaseInfo _baseInfo = new BaseInfo();
+        private static IAgentRepository _agentRepository = new AgentRepository(_autoMapperBase);
+        private static DocumentService _documentService = new DocumentService(_documentRepository, _baseInfo, _agentRepository, _autoMapperBase);       
         private IOptionListService ApiGeneralController = new DomainService.OptionList.OptionListService();
 
         [OneTimeSetUp]

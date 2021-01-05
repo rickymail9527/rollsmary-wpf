@@ -121,6 +121,7 @@
     <Compile Include="ViewModel\GiftTranRedemViewModel.cs" />
     <Compile Include="ViewModel\GiftTranLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\RemittanceExchangeCancelViewModel.cs" />
+    <Compile Include="ViewModel\ReferrerProfileCefViewModel.cs" />
     <Compile Include="ViewModel\RemittanceCefViewModel.cs" />
     <Compile Include="ViewModel\RemittanceTranExchangeViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
@@ -131,6 +132,9 @@
     </Compile>
     <Compile Include="View\Popup\RemittanceExchangeCancelView.xaml.cs">
       <DependentUpon>RemittanceExchangeCancelView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ReferrerProfileCefView.xaml.cs">
+      <DependentUpon>ReferrerProfileCefView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\RemittanceCefView.xaml.cs">
       <DependentUpon>RemittanceCefView.xaml</DependentUpon>
@@ -211,6 +215,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\RemittanceExchangeCancelView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ReferrerProfileCefView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

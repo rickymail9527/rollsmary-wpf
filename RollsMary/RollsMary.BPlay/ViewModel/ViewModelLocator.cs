@@ -9,7 +9,6 @@
   DataContext="{Binding Source={StaticResource Locator}, Path=ViewModelName}"
 */
 
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
@@ -26,26 +25,14 @@ namespace RollsMary.BPlay.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<Service.IBPlayRepository, Service.BPlayRepository>();
-                SimpleIoc.Default.Register<BPlayLstViewModel>();
-                SimpleIoc.Default.Register<BPlayDtlViewModel>();
-                SimpleIoc.Default.Register<BPlaySettingViewModel>();
-                SimpleIoc.Default.Register<BPlaySettleItemSetLstViewModel>();
-                SimpleIoc.Default.Register<Popup.BPlayRatioViewModel>();
-                SimpleIoc.Default.Register<Popup.BPlaySettleViewModel>();
-                SimpleIoc.Default.Register<Popup.BPlayExchangeViewModel>();
-            } else {
-                SimpleIoc.Default.Register<Service.IBPlayRepository, Service.BPlayRepository>();
-                SimpleIoc.Default.Register<BPlayLstViewModel>();
-                SimpleIoc.Default.Register<BPlayDtlViewModel>();
-                SimpleIoc.Default.Register<BPlaySettingViewModel>();
-                SimpleIoc.Default.Register<BPlaySettleItemSetLstViewModel>();
-                SimpleIoc.Default.Register<Popup.BPlayRatioViewModel>();
-                SimpleIoc.Default.Register<Popup.BPlaySettleViewModel>();
-                SimpleIoc.Default.Register<Popup.BPlayExchangeViewModel>();
-            }
-
+            SimpleIoc.Default.Register<Service.IBPlayRepository, Service.BPlayRepository>();
+            SimpleIoc.Default.Register<BPlayLstViewModel>();
+            SimpleIoc.Default.Register<BPlayDtlViewModel>();
+            SimpleIoc.Default.Register<BPlaySettingViewModel>();
+            SimpleIoc.Default.Register<BPlaySettleItemSetLstViewModel>();
+            SimpleIoc.Default.Register<Popup.BPlayRatioViewModel>();
+            SimpleIoc.Default.Register<Popup.BPlaySettleViewModel>();
+            SimpleIoc.Default.Register<Popup.BPlayExchangeViewModel>();
         }
 
 

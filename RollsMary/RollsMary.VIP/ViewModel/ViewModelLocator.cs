@@ -1,5 +1,4 @@
-﻿using GalaSoft.MvvmLight;
-using GalaSoft.MvvmLight.Ioc;
+﻿using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
 using RollsMary.VIP.ViewModel.PopUp;
@@ -18,33 +17,16 @@ namespace RollsMary.VIP.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<Service.IVIPRepository, Service.VIPRepository>();
-                //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
-                SimpleIoc.Default.Register<TipsTranLstViewModel>();
-                SimpleIoc.Default.Register<TipsTranDtlViewModel>();
-                SimpleIoc.Default.Register<VIPServiceListViewModel>();
-                SimpleIoc.Default.Register<RollTranInTouchDtlViewModel>();
-                SimpleIoc.Default.Register<VIPServicePopUpViewModel>();
-                SimpleIoc.Default.Register<RollTranInTouchLstViewModel>();
-                SimpleIoc.Default.Register<VIPRealTimeWorkListViewModel>();
-                SimpleIoc.Default.Register<VIPRealTimeWorkPopUpViewModel>();
-
-
-
-            } else {
-                //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
-                SimpleIoc.Default.Register<Service.IVIPRepository, Service.VIPRepository>();
-                SimpleIoc.Default.Register<TipsTranLstViewModel>();
-                SimpleIoc.Default.Register<TipsTranDtlViewModel>();
-                SimpleIoc.Default.Register<RollTranInTouchDtlViewModel>();
-                SimpleIoc.Default.Register<VIPServiceListViewModel>();
-                SimpleIoc.Default.Register<VIPServicePopUpViewModel>();
-                SimpleIoc.Default.Register<RollTranInTouchLstViewModel>();
-                SimpleIoc.Default.Register<VIPRealTimeWorkListViewModel>();
-                SimpleIoc.Default.Register<VIPRealTimeWorkPopUpViewModel>();
-            }
-
+            //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
+            SimpleIoc.Default.Register<Service.IVIPRepository, Service.VIPRepository>();
+            SimpleIoc.Default.Register<TipsTranLstViewModel>();
+            SimpleIoc.Default.Register<TipsTranDtlViewModel>();
+            SimpleIoc.Default.Register<RollTranInTouchDtlViewModel>();
+            SimpleIoc.Default.Register<VIPServiceListViewModel>();
+            SimpleIoc.Default.Register<VIPServicePopUpViewModel>();
+            SimpleIoc.Default.Register<RollTranInTouchLstViewModel>();
+            SimpleIoc.Default.Register<VIPRealTimeWorkListViewModel>();
+            SimpleIoc.Default.Register<VIPRealTimeWorkPopUpViewModel>();
         }
 
         public static TipsTranLstViewModel TipsTranLstView(string pKey) {

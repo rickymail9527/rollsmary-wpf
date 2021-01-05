@@ -107,6 +107,20 @@ namespace RollsMary.Data.DataContext.SUNERP.StoreContext
 			pResultJson = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<GetBlackListInfoByMatchKeyV2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollingApplication_ByAgentCodeIn")]
+		public ISingleResult<GetRollingApplication_ByAgentCodeInResult> GetRollingApplication_ByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pMainType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pMainType);
+			return ((ISingleResult<GetRollingApplication_ByAgentCodeInResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRollingApplicationAgent_ByAPPRID")]
+		public ISingleResult<GetRollingApplicationAgent_ByAPPRIDResult> GetRollingApplicationAgent_ByAPPRID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAPPRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAPPRID);
+			return ((ISingleResult<GetRollingApplicationAgent_ByAPPRIDResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetTelebetPropsChipTranListByRowIDResult
@@ -1472,7 +1486,7 @@ namespace RollsMary.Data.DataContext.SUNERP.StoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhotoData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhotoData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary PhotoData
 		{
 			get
@@ -1548,6 +1562,220 @@ namespace RollsMary.Data.DataContext.SUNERP.StoreContext
 				if ((this._Remark != value))
 				{
 					this._Remark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRollingApplication_ByAgentCodeInResult
+	{
+		
+		private long _RowID;
+		
+		private string _RefNo;
+		
+		private string _MainType;
+		
+		private string _CurrCode;
+		
+		private decimal _AppliedAmt;
+		
+		private System.Nullable<System.DateTime> _StartDateTime;
+		
+		private System.Nullable<System.DateTime> _EndDateTime;
+		
+		public GetRollingApplication_ByAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string RefNo
+		{
+			get
+			{
+				return this._RefNo;
+			}
+			set
+			{
+				if ((this._RefNo != value))
+				{
+					this._RefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MainType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string MainType
+		{
+			get
+			{
+				return this._MainType;
+			}
+			set
+			{
+				if ((this._MainType != value))
+				{
+					this._MainType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CurrCode", DbType="VarChar(3)")]
+		public string CurrCode
+		{
+			get
+			{
+				return this._CurrCode;
+			}
+			set
+			{
+				if ((this._CurrCode != value))
+				{
+					this._CurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal AppliedAmt
+		{
+			get
+			{
+				return this._AppliedAmt;
+			}
+			set
+			{
+				if ((this._AppliedAmt != value))
+				{
+					this._AppliedAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StartDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> StartDateTime
+		{
+			get
+			{
+				return this._StartDateTime;
+			}
+			set
+			{
+				if ((this._StartDateTime != value))
+				{
+					this._StartDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> EndDateTime
+		{
+			get
+			{
+				return this._EndDateTime;
+			}
+			set
+			{
+				if ((this._EndDateTime != value))
+				{
+					this._EndDateTime = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRollingApplicationAgent_ByAPPRIDResult
+	{
+		
+		private long _RowID;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode_Display;
+		
+		private string _CName;
+		
+		public GetRollingApplicationAgent_ByAPPRIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Display", DbType="NVarChar(30)")]
+		public string AgentCode_Display
+		{
+			get
+			{
+				return this._AgentCode_Display;
+			}
+			set
+			{
+				if ((this._AgentCode_Display != value))
+				{
+					this._AgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CName", DbType="NVarChar(50)")]
+		public string CName
+		{
+			get
+			{
+				return this._CName;
+			}
+			set
+			{
+				if ((this._CName != value))
+				{
+					this._CName = value;
 				}
 			}
 		}

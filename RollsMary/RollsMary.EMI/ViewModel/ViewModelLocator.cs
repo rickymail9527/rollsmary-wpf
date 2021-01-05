@@ -1,5 +1,4 @@
-﻿using GalaSoft.MvvmLight;
-using GalaSoft.MvvmLight.Ioc;
+﻿using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.EMI.Service;
 using RollsMary.EMI.ViewModel.Popup;
@@ -17,32 +16,17 @@ namespace RollsMary.EMI.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<IEMIRepository, EMIRepository>();
+            SimpleIoc.Default.Register<IEMIRepository, EMIRepository>();
 
-                SimpleIoc.Default.Register<UsrCapitalTranLstViewModel>();
-                SimpleIoc.Default.Register<UsrCapitalTranDtlViewModel>();
-                SimpleIoc.Default.Register<UsrPreviewDepositWithdrawViewModel>();
-                SimpleIoc.Default.Register<UsrChipTranLstViewModel>();
-                SimpleIoc.Default.Register<UsrChipTranDtlViewModel>();
-                SimpleIoc.Default.Register<UsrChipTranWithdrawViewModel>();
-                SimpleIoc.Default.Register<UsrDepositWithdrawRequestLstViewModel>();
-                SimpleIoc.Default.Register<UsrDepositWithdrawRequestDtlViewModel>();
-                SimpleIoc.Default.Register<UsrChipCapitalBalViewModel>();
-            } else {
-                SimpleIoc.Default.Register<IEMIRepository, EMIRepository>();
-
-                SimpleIoc.Default.Register<UsrCapitalTranLstViewModel>();
-                SimpleIoc.Default.Register<UsrCapitalTranDtlViewModel>();
-                SimpleIoc.Default.Register<UsrPreviewDepositWithdrawViewModel>();
-                SimpleIoc.Default.Register<UsrChipTranLstViewModel>();
-                SimpleIoc.Default.Register<UsrChipTranDtlViewModel>();
-                SimpleIoc.Default.Register<UsrChipTranWithdrawViewModel>();
-                SimpleIoc.Default.Register<UsrDepositWithdrawRequestLstViewModel>();
-                SimpleIoc.Default.Register<UsrDepositWithdrawRequestDtlViewModel>();
-                SimpleIoc.Default.Register<UsrChipCapitalBalViewModel>();
-            }
-
+            SimpleIoc.Default.Register<UsrCapitalTranLstViewModel>();
+            SimpleIoc.Default.Register<UsrCapitalTranDtlViewModel>();
+            SimpleIoc.Default.Register<UsrPreviewDepositWithdrawViewModel>();
+            SimpleIoc.Default.Register<UsrChipTranLstViewModel>();
+            SimpleIoc.Default.Register<UsrChipTranDtlViewModel>();
+            SimpleIoc.Default.Register<UsrChipTranWithdrawViewModel>();
+            SimpleIoc.Default.Register<UsrDepositWithdrawRequestLstViewModel>();
+            SimpleIoc.Default.Register<UsrDepositWithdrawRequestDtlViewModel>();
+            SimpleIoc.Default.Register<UsrChipCapitalBalViewModel>();
         }
 
         public static UsrCapitalTranLstViewModel UsrCapitalTranLstView(string pKey) {

@@ -58,6 +58,12 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentTypeApproveViewModel>();
                 SimpleIoc.Default.Register<PreferenceProfileViewModel>();
                 SimpleIoc.Default.Register<PreferenceChangeLogViewModel>();
+                SimpleIoc.Default.Register<MemGiftTranLstViewModel>();
+                SimpleIoc.Default.Register<MemGiftTicketLstViewModel>();
+                SimpleIoc.Default.Register<MemGiftTicketSetViewModel>();
+                SimpleIoc.Default.Register<MemGiftTicketUserRoleLstViewModel>();
+                SimpleIoc.Default.Register<MemGiftDepTranLstViewModel>();
+                SimpleIoc.Default.Register<MemGiftFreezeTranLstViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -100,6 +106,12 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentTypeApproveViewModel>();
                 SimpleIoc.Default.Register<PreferenceProfileViewModel>();
                 SimpleIoc.Default.Register<PreferenceChangeLogViewModel>();
+                SimpleIoc.Default.Register<MemGiftTranLstViewModel>();
+                SimpleIoc.Default.Register<MemGiftTicketLstViewModel>();
+                SimpleIoc.Default.Register<MemGiftTicketSetViewModel>();
+                SimpleIoc.Default.Register<MemGiftTicketUserRoleLstViewModel>();
+                SimpleIoc.Default.Register<MemGiftDepTranLstViewModel>();
+                SimpleIoc.Default.Register<MemGiftFreezeTranLstViewModel>();
             }
 
         }
@@ -375,10 +387,47 @@ namespace RollsMary.Marketing.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-        
+
         public static PreferenceChangeLogViewModel PreferenceChangeLogView(string pKey) {
             string _key = Func.Get_RealKey<PreferenceChangeLogViewModel>(pKey);
             PreferenceChangeLogViewModel _vm = ServiceLocator.Current.GetInstance<PreferenceChangeLogViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static MemGiftTranLstViewModel MemGiftTranLstView(string pKey) {
+            string _key = Func.Get_RealKey<MemGiftTranLstViewModel>(pKey);
+            MemGiftTranLstViewModel _vm = ServiceLocator.Current.GetInstance<MemGiftTranLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static MemGiftTicketLstViewModel MemGiftTicketLstView(string pKey) {
+            string _key = Func.Get_RealKey<MemGiftTranLstViewModel>(pKey);
+            MemGiftTicketLstViewModel _vm = ServiceLocator.Current.GetInstance<MemGiftTicketLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static MemGiftTicketSetViewModel MemGiftTicketSetView(string pKey) {
+            string _key = Func.Get_RealKey<MemGiftTicketSetViewModel>(pKey);
+            MemGiftTicketSetViewModel _vm = ServiceLocator.Current.GetInstance<MemGiftTicketSetViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static MemGiftTicketUserRoleLstViewModel MemGiftTicketUserRoleLstView(string pKey) {
+            string _key = Func.Get_RealKey<MemGiftTicketUserRoleLstViewModel>(pKey);
+            MemGiftTicketUserRoleLstViewModel _vm = ServiceLocator.Current.GetInstance<MemGiftTicketUserRoleLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static MemGiftDepTranLstViewModel MemGiftDepTranLstView(string pKey) {
+            string _key = Func.Get_RealKey<MemGiftDepTranLstViewModel>(pKey);
+            MemGiftDepTranLstViewModel _vm = ServiceLocator.Current.GetInstance<MemGiftDepTranLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static MemGiftFreezeTranLstViewModel MemGiftFreezeTranLstView(string pKey) {
+            string _key = Func.Get_RealKey<MemGiftFreezeTranLstViewModel>(pKey);
+            MemGiftFreezeTranLstViewModel _vm = ServiceLocator.Current.GetInstance<MemGiftFreezeTranLstViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -426,6 +475,12 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<MDAgentTypeApproveViewModel>();
             SimpleIoc.Default.Unregister<PreferenceProfileViewModel>();
             SimpleIoc.Default.Unregister<PreferenceChangeLogViewModel>();
+            SimpleIoc.Default.Unregister<MemGiftTranLstViewModel>();
+            SimpleIoc.Default.Unregister<MemGiftTicketLstViewModel>();
+            SimpleIoc.Default.Unregister<MemGiftTicketSetViewModel>();
+            SimpleIoc.Default.Unregister<MemGiftTicketUserRoleLstViewModel>();
+            SimpleIoc.Default.Unregister<MemGiftDepTranLstViewModel>();
+            SimpleIoc.Default.Unregister<MemGiftFreezeTranLstViewModel>();
         }
     }
 }

@@ -24,7 +24,7 @@ namespace RollsMary.Wcf.Services {
                 string _errMsg = "";
                 string _response = _info.SetAPIClickToDial(pRt, ref _guid, ref _errMsg);
 
-                if (string.IsNullOrEmpty(_response) && !string.IsNullOrEmpty(_errMsg)) {
+                if (!string.IsNullOrEmpty(_errMsg)) {
                     _rp.msg = _errMsg;
                 } else {
                     _rp.data = JsonConvert.DeserializeObject<SetCiscoAPIData>(_response);
@@ -50,13 +50,38 @@ namespace RollsMary.Wcf.Services {
                 string _errMsg = "";
                 string _response = _info.SetAPIRedial(pRt, ref _guid, ref _errMsg);
 
-                if (string.IsNullOrEmpty(_response) && !string.IsNullOrEmpty(_errMsg)) {
+                if (!string.IsNullOrEmpty(_errMsg)) {
                     _rp.msg = _errMsg;
                 } else {
                     _rp.data = JsonConvert.DeserializeObject<SetCiscoAPIData>(_response);
                     _rp.guid = _guid;
                     _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 }
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.data = null;
+            }
+
+            return _rp;
+        }
+
+        public SetCiscoAPIRp SetAPIOtp(SetAPIOtpRt pRt) {
+            SetCiscoAPIRp _rp = new SetCiscoAPIRp();
+            string _msg = string.Empty;
+
+            try {
+                IVRInfo _info = new IVRInfo();
+                string _guid = "";
+                string _errMsg = "";
+                string _response = _info.SetAPIOtp(pRt, ref _guid, ref _errMsg);
+
+                if (!string.IsNullOrEmpty(_errMsg)) {
+                    _rp.msg = _errMsg;
+                } else {
+                    _rp.data = JsonConvert.DeserializeObject<SetCiscoAPIData>(_response);
+                    _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                }
+                _rp.guid = _guid;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.data = null;
@@ -75,7 +100,7 @@ namespace RollsMary.Wcf.Services {
                 string _errMsg = "";
                 string _response = _info.SetAPIPinVerify(pRt, ref _guid, ref _errMsg);
 
-                if (string.IsNullOrEmpty(_response) && !string.IsNullOrEmpty(_errMsg)) {
+                if (!string.IsNullOrEmpty(_errMsg)) {
                     _rp.msg = _errMsg;
                 } else {
                     _rp.data = JsonConvert.DeserializeObject<SetCiscoAPIData>(_response);
@@ -100,7 +125,7 @@ namespace RollsMary.Wcf.Services {
                 string _errMsg = "";
                 string _response = _info.SetAPIPinReset(pRt, ref _guid, ref _errMsg);
 
-                if (string.IsNullOrEmpty(_response) && !string.IsNullOrEmpty(_errMsg)) {
+                if (!string.IsNullOrEmpty(_errMsg)) {
                     _rp.msg = _errMsg;
                 } else {
                     _rp.data = JsonConvert.DeserializeObject<SetCiscoAPIData>(_response);

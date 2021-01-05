@@ -9,6 +9,8 @@ namespace RollsMary.Base.Service {
 
         SetCiscoAPIRp SetAPIRedial(SetAPIRedialRt pRt);
 
+        SetCiscoAPIRp SetAPIOtp(SetAPIOtpRt pRt);
+
         SetCiscoAPIRp SetAPIPinVerify(SetAPIPinVerifyRt pRt);
 
         SetCiscoAPIRp SetAPIPinReset(SetAPIPinResetRt pRt);

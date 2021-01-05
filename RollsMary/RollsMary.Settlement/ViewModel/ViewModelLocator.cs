@@ -9,7 +9,6 @@
   DataContext="{Binding Source={StaticResource Locator}, Path=ViewModelName}"
 */
 
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
@@ -26,112 +25,58 @@ namespace RollsMary.Settlement.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<Service.ISettlementRepository, Service.SettlementRepository>();
-                SimpleIoc.Default.Register<DrinkBFLstViewModel>();
-                SimpleIoc.Default.Register<DrinkBFDtlViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltyAdjDtlViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltyAdjLstViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltySetDtlViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltySetLstViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltySetUpdViewModel>();
-                SimpleIoc.Default.Register<MonthEndAdjustViewModel>();
-                SimpleIoc.Default.Register<RollingMonthlyAdjustLstViewModel>();
-                SimpleIoc.Default.Register<SalarySettlementLstViewModel>();
-                SimpleIoc.Default.Register<SettleInstantSetLstViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetDrinkLstViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetLstViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetLstV2ViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetDtlViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetOtherDtlViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetOtherLstViewModel>();
-                SimpleIoc.Default.Register<SettleInstantViewModel>();
-                SimpleIoc.Default.Register<SettleInstantV2ViewModel>();
-                SimpleIoc.Default.Register<SettleTranInstantLstViewModel>();
-                SimpleIoc.Default.Register<SettleTranLstViewModel>();
-                SimpleIoc.Default.Register<SettleLocationPeriodDtlViewModel>();
-                SimpleIoc.Default.Register<SettleRemarkDtlViewModel>();
-                SimpleIoc.Default.Register<InterestRateLstViewModel>();
-                SimpleIoc.Default.Register<BonusPointsLstViewModel>();
-                SimpleIoc.Default.Register<BonusPointsDtlViewModel>();
-                SimpleIoc.Default.Register<BonusPointsWorkLstViewModel>();
-                SimpleIoc.Default.Register<BonusPointsLogDtlViewModel>();
-                SimpleIoc.Default.Register<ShowErrorMsgLstViewModel>();
-                SimpleIoc.Default.Register<BonusPointsApproveViewModel>();
-                SimpleIoc.Default.Register<SettleTranComplexLstViewModel>();
-                SimpleIoc.Default.Register<SettleRemarkComplexDtlViewModel>();
-                SimpleIoc.Default.Register<SettleTranComplexPreviewViewModel>();
-                SimpleIoc.Default.Register<SettleTranAdminModeViewModel>();
-                SimpleIoc.Default.Register<SettleItemDrinkSetDtlViewModel>();
-                SimpleIoc.Default.Register<SettleItemDrinkSetLstViewModel>();
-                SimpleIoc.Default.Register<BFTranTransferLstViewModel>();
-                SimpleIoc.Default.Register<BFTranTransferDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSettleListViewModel>();
-                SimpleIoc.Default.Register<GroupMarkerSettleLstViewModel>();
-                SimpleIoc.Default.Register<SettleInstantCardSetLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopCustomerLstViewModel>();
-                SimpleIoc.Default.Register<SettleInstantLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAddSettleInstantCommViewModel>();
-                SimpleIoc.Default.Register<SettleInstantV3ViewModel>();
-                SimpleIoc.Default.Register<SettleOutlineItemSetLstViewModel>();
-                SimpleIoc.Default.Register<SettleTranComplexLst_DICJViewModel>();
-                SimpleIoc.Default.Register<AWPointSpecialSetLstViewModel>();
-                SimpleIoc.Default.Register<AWPointSpecialSetDtlViewModel>();
-            } else {
-                SimpleIoc.Default.Register<Service.ISettlementRepository, Service.SettlementRepository>();
+            SimpleIoc.Default.Register<Service.ISettlementRepository, Service.SettlementRepository>();
 
-                SimpleIoc.Default.Register<DrinkBFLstViewModel>();
-                SimpleIoc.Default.Register<DrinkBFDtlViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltyAdjDtlViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltyAdjLstViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltySetDtlViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltySetLstViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltySetUpdViewModel>();
-                SimpleIoc.Default.Register<MonthEndAdjustViewModel>();
-                SimpleIoc.Default.Register<RollingMonthlyAdjustLstViewModel>();
-                SimpleIoc.Default.Register<SalarySettlementLstViewModel>();
-                SimpleIoc.Default.Register<SettleInstantSetLstViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetDrinkLstViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetDrinkLstViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetLstViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetLstV2ViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetDtlViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetOtherDtlViewModel>();
-                SimpleIoc.Default.Register<SettleItemSetOtherLstViewModel>();
-                SimpleIoc.Default.Register<SettleTranInstantLstViewModel>();
-                SimpleIoc.Default.Register<SettleTranLstViewModel>();
-                SimpleIoc.Default.Register<SettleLocationPeriodDtlViewModel>();
-                SimpleIoc.Default.Register<SettleRemarkDtlViewModel>();
-                SimpleIoc.Default.Register<InterestRateLstViewModel>();
-                SimpleIoc.Default.Register<SettleInstantViewModel>();
-                SimpleIoc.Default.Register<SettleInstantV2ViewModel>();
-                SimpleIoc.Default.Register<BonusPointsLstViewModel>();
-                SimpleIoc.Default.Register<BonusPointsDtlViewModel>();
-                SimpleIoc.Default.Register<BonusPointsWorkLstViewModel>();
-                SimpleIoc.Default.Register<BonusPointsLogDtlViewModel>();
-                SimpleIoc.Default.Register<ShowErrorMsgLstViewModel>();
-                SimpleIoc.Default.Register<BonusPointsApproveViewModel>();
-                SimpleIoc.Default.Register<SettleTranComplexLstViewModel>();
-                SimpleIoc.Default.Register<SettleRemarkComplexDtlViewModel>();
-                SimpleIoc.Default.Register<SettleTranComplexPreviewViewModel>();
-                SimpleIoc.Default.Register<SettleTranAdminModeViewModel>();
-                SimpleIoc.Default.Register<SettleItemDrinkSetDtlViewModel>();
-                SimpleIoc.Default.Register<SettleItemDrinkSetLstViewModel>();
-                SimpleIoc.Default.Register<BFTranTransferLstViewModel>();
-                SimpleIoc.Default.Register<BFTranTransferDtlViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupSettleListViewModel>();
-                SimpleIoc.Default.Register<GroupMarkerSettleLstViewModel>();
-                SimpleIoc.Default.Register<SettleInstantCardSetLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopCustomerLstViewModel>();
-                SimpleIoc.Default.Register<SettleInstantLstViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAddSettleInstantCommViewModel>();
-                SimpleIoc.Default.Register<SettleInstantV3ViewModel>();
-                SimpleIoc.Default.Register<SettleOutlineItemSetLstViewModel>();
-                SimpleIoc.Default.Register<SettleTranComplexLst_DICJViewModel>();
-                SimpleIoc.Default.Register<AWPointSpecialSetLstViewModel>();
-                SimpleIoc.Default.Register<AWPointSpecialSetDtlViewModel>();
-            }
-
+            SimpleIoc.Default.Register<DrinkBFLstViewModel>();
+            SimpleIoc.Default.Register<DrinkBFDtlViewModel>();
+            SimpleIoc.Default.Register<IOUPenaltyAdjDtlViewModel>();
+            SimpleIoc.Default.Register<IOUPenaltyAdjLstViewModel>();
+            SimpleIoc.Default.Register<IOUPenaltySetDtlViewModel>();
+            SimpleIoc.Default.Register<IOUPenaltySetLstViewModel>();
+            SimpleIoc.Default.Register<IOUPenaltySetUpdViewModel>();
+            SimpleIoc.Default.Register<MonthEndAdjustViewModel>();
+            SimpleIoc.Default.Register<RollingMonthlyAdjustLstViewModel>();
+            SimpleIoc.Default.Register<SalarySettlementLstViewModel>();
+            SimpleIoc.Default.Register<SettleInstantSetLstViewModel>();
+            SimpleIoc.Default.Register<SettleItemSetDrinkLstViewModel>();
+            SimpleIoc.Default.Register<SettleItemSetDrinkLstViewModel>();
+            SimpleIoc.Default.Register<SettleItemSetLstViewModel>();
+            SimpleIoc.Default.Register<SettleItemSetLstV2ViewModel>();
+            SimpleIoc.Default.Register<SettleItemSetDtlViewModel>();
+            SimpleIoc.Default.Register<SettleItemSetOtherDtlViewModel>();
+            SimpleIoc.Default.Register<SettleItemSetOtherLstViewModel>();
+            SimpleIoc.Default.Register<SettleTranInstantLstViewModel>();
+            SimpleIoc.Default.Register<SettleTranLstViewModel>();
+            SimpleIoc.Default.Register<SettleLocationPeriodDtlViewModel>();
+            SimpleIoc.Default.Register<SettleRemarkDtlViewModel>();
+            SimpleIoc.Default.Register<InterestRateLstViewModel>();
+            SimpleIoc.Default.Register<SettleInstantViewModel>();
+            SimpleIoc.Default.Register<SettleInstantV2ViewModel>();
+            SimpleIoc.Default.Register<BonusPointsLstViewModel>();
+            SimpleIoc.Default.Register<BonusPointsDtlViewModel>();
+            SimpleIoc.Default.Register<BonusPointsWorkLstViewModel>();
+            SimpleIoc.Default.Register<BonusPointsLogDtlViewModel>();
+            SimpleIoc.Default.Register<ShowErrorMsgLstViewModel>();
+            SimpleIoc.Default.Register<BonusPointsApproveViewModel>();
+            SimpleIoc.Default.Register<SettleTranComplexLstViewModel>();
+            SimpleIoc.Default.Register<SettleRemarkComplexDtlViewModel>();
+            SimpleIoc.Default.Register<SettleTranComplexPreviewViewModel>();
+            SimpleIoc.Default.Register<SettleTranAdminModeViewModel>();
+            SimpleIoc.Default.Register<SettleItemDrinkSetDtlViewModel>();
+            SimpleIoc.Default.Register<SettleItemDrinkSetLstViewModel>();
+            SimpleIoc.Default.Register<BFTranTransferLstViewModel>();
+            SimpleIoc.Default.Register<BFTranTransferDtlViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupSettleListViewModel>();
+            SimpleIoc.Default.Register<GroupMarkerSettleLstViewModel>();
+            SimpleIoc.Default.Register<SettleInstantCardSetLstViewModel>();
+            SimpleIoc.Default.Register<Popup.PopCustomerLstViewModel>();
+            SimpleIoc.Default.Register<SettleInstantLstViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAddSettleInstantCommViewModel>();
+            SimpleIoc.Default.Register<SettleInstantV3ViewModel>();
+            SimpleIoc.Default.Register<SettleOutlineItemSetLstViewModel>();
+            SimpleIoc.Default.Register<SettleTranComplexLst_DICJViewModel>();
+            SimpleIoc.Default.Register<AWPointSpecialSetLstViewModel>();
+            SimpleIoc.Default.Register<AWPointSpecialSetDtlViewModel>();
         }
 
         public static DrinkBFLstViewModel DrinkBFLst(string pKey) {
@@ -450,15 +395,13 @@ namespace RollsMary.Settlement.ViewModel {
             return _vm;
         }
 
-        public static AWPointSpecialSetLstViewModel AWPointSpecialSetLst(string pKey)
-        {
+        public static AWPointSpecialSetLstViewModel AWPointSpecialSetLst(string pKey) {
             string _key = Func.Get_RealKey<AWPointSpecialSetLstViewModel>(pKey);
             AWPointSpecialSetLstViewModel _vm = ServiceLocator.Current.GetInstance<AWPointSpecialSetLstViewModel>(_key);
             return _vm;
         }
 
-        public static AWPointSpecialSetDtlViewModel AWPointSpecialSetDtl(string pKey)
-        {
+        public static AWPointSpecialSetDtlViewModel AWPointSpecialSetDtl(string pKey) {
             string _key = Func.Get_RealKey<AWPointSpecialSetDtlViewModel>(pKey);
             AWPointSpecialSetDtlViewModel _vm = ServiceLocator.Current.GetInstance<AWPointSpecialSetDtlViewModel>(_key);
             return _vm;

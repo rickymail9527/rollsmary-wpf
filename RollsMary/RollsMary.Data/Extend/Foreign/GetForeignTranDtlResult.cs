@@ -41,13 +41,23 @@ namespace RollsMary.Data.DataContext.ForeignDataContext {
                 } // 結算
                 else if (wStatusForeign == "11") {
                     return "5";
-                }
-                else { // 停止
+                } else { // 停止
                     return "2";
                 }
             }
             set { }
         }
+
+        private bool _IsSmsEnabled = false;
+
+        [DataMember]
+        public bool IsSmsEnabled {
+            get {
+                return _IsSmsEnabled;
+            }
+            set { _IsSmsEnabled = value; }
+        }
+
 
         private string _RecordState = "N";
 

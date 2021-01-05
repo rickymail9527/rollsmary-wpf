@@ -124,16 +124,24 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["BM" + _sRow].Value = _item.wCamb_PointToCash_HKD;            //折現積分  柬埔寨 HKD 
                         _tempWS.Cells["BN" + _sRow].Value = _item.wCamb_PointToCash_CNY;            //折現積分  柬埔寨 CNY 
                         _tempWS.Cells["BO" + _sRow].Value = _item.wCamb_PointToCash_USD;            //折現積分  柬埔寨 USD OP#16443
-                        //_tempWS.Cells["BD" + _sRow].Value = _item.wMacau_MthIntExpired_HKD;         //殺分 澳門 HKD      
-                        //_tempWS.Cells["BE" + _sRow].Value = _item.wMacau_MthIntExpired_CNY;         //殺分 澳門 CNY
-                        _tempWS.Cells["BP" + _sRow].Value = _item.wPhilip_TeleExpired_HKD;          //殺分 菲律賓 HKD---------------------------殺分 begin    
-                        _tempWS.Cells["BQ" + _sRow].Value = _item.wPhilip_TeleExpired_CNY;          //殺分 菲律賓 CNY
-                        _tempWS.Cells["BR" + _sRow].Value = _item.wPhilip_TeleExpired_PHP;          //殺分 菲律賓 PHP OP#S16443
-                        _tempWS.Cells["BS" + _sRow].Value = _item.wPhilip_TeleExpired_TWD;          //殺分 菲律賓 TWD OP#16443      
+                        _tempWS.Cells["BP" + _sRow].Value = _item.wMacau_MthIntExpired_HKD;         //殺分 澳門 HKD      
+                        _tempWS.Cells["BQ" + _sRow].Value = _item.wMacau_MthIntExpired_CNY;         //殺分 澳門 CNY
+                        _tempWS.Cells["BR" + _sRow].Value = _item.wPhilip_TeleExpired_HKD;          //殺分 菲律賓 HKD---------------------------殺分 begin    
+                        _tempWS.Cells["BS" + _sRow].Value = _item.wPhilip_TeleExpired_CNY;          //殺分 菲律賓 CNY
+                        _tempWS.Cells["BT" + _sRow].Value = _item.wPhilip_TeleExpired_PHP;          //殺分 菲律賓 PHP OP#S16443
+                        _tempWS.Cells["BU" + _sRow].Value = _item.wPhilip_TeleExpired_TWD;          //殺分 菲律賓 TWD OP#16443      
                         //****刪除 _tempWS.Cells["AV" + _sRow].Value = _item.wAust_Expired_CNY;     //OP#16443 刪除 殺分 澳洲 CNY
                         //***刪除 _tempWS.Cells["AW" + _sRow].Value = _item.wAust_Expired_AUD;      //OP#16443 刪除 殺分 澳洲 AUD
-
-
+                        _tempWS.Cells["BV" + _sRow].Value = _item.wAust_Expired_CNY;         //殺分 澳洲 CNY
+                        _tempWS.Cells["BW" + _sRow].Value = _item.wAust_Expired_HKD;         //殺分 澳洲 HKD 
+                        _tempWS.Cells["BX" + _sRow].Value = _item.wAust_Expired_AUD;         //殺分 澳洲 AUD 
+                        _tempWS.Cells["BY" + _sRow].Value = _item.wKorea_Expired_KRW;         //殺分 韓國 KRW
+                        _tempWS.Cells["BZ" + _sRow].Value = _item.wKorea_Expired_CNY;         //殺分 韓國 CNY 
+                        _tempWS.Cells["CA" + _sRow].Value = _item.wViet_Expired_HKD;         //殺分 越南 HKD 
+                        _tempWS.Cells["CB" + _sRow].Value = _item.wViet_Expired_CNY;         //殺分 越車 HKD 
+                        _tempWS.Cells["CC" + _sRow].Value = _item.wCamb_Expired_HKD;         //殺分 柬埔寨 HKD 
+                        _tempWS.Cells["CD" + _sRow].Value = _item.wCamb_Expired_CNY;         //殺分 柬埔寨 HKD 
+                        _tempWS.Cells["CE" + _sRow].Value = _item.wCamb_Expired_USD;         //殺分 柬埔寨 HKD 
                         _tempStartRow++;
                     }
                 } else {

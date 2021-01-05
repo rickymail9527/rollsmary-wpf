@@ -19,5 +19,7 @@ namespace RollsMary.Data.RequestModels.Agent {
         public string pShowType { get; set; }
         [DataMember]
         public string pShowSubLevel { get; set; }
+        [DataMember]
+        public string pIncludeProgramRolling { get; set; }
     }
 }

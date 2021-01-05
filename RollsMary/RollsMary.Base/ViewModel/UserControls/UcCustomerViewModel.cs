@@ -1,4 +1,7 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Base.View.Popup;
@@ -6,9 +9,6 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
-using System.Linq;
-using System.Windows;
 
 namespace RollsMary.Base.ViewModel.UserControls {
 
@@ -151,7 +151,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 TextChanged(value);
             }
         }
-
+      
         public long? wCustomerRID {
             get {
                 if (CustomerDataFullLst != null) {
@@ -345,6 +345,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
             FunctionCd = "UCCUSTOMER";
         }
 
+
+
+        public void Reset() {
+            wAgentCodeIn = "";
+            wCustomerRID = 0;
+        }
         #endregion public functions
 
         #region private functions

@@ -66,6 +66,7 @@ namespace RollsMary.Share.Models.SUNERP_EX {
         public DateTime UpdDT { get; set; }
         public long AuthBy { get; set; }
         public string IsCrossStoreCard { get; set; }
+        public double CrossStoreCardFxRate { get; set; }
         public string CrossStoreCardCode { get { return IsCrossStoreCard == "Y" ? "人3" : ""; } }
         public string BatchUUID { get; set; }
         public string RefundBatchUUID { get; set; }

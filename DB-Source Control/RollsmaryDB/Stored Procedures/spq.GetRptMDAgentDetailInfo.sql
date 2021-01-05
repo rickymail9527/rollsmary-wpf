@@ -22,14 +22,14 @@ BEGIN
 	;WITH  cteAgentRollDayCount AS (
 			SELECT mabrd.wAgentCodeIn, COUNT(DISTINCT mabrd.wDate) AS wRollDayCount
 			FROM  dbo.mAgentBalRollingDay AS mabrd 
-			WHERE mabrd.wAgentCodeIn=@pAgentCodeIn
+			WHERE (mabrd.wAgentCodeIn=@pAgentCodeIn OR ISNULL(@pAgentCodeIn,'')='')
 			GROUP BY mabrd.wAgentCodeIn
 		), cteAgentMD AS (
 			SELECT am.AgentCodeIn wAgentCodeIn, COUNT(amci.RowID) AS wCompCnt, ISNULL(ami.LoyaltyRating, '') AS wLoyaltyRating 
 			FROM  SUNERP.dbo.AgentMD AS am 
 			LEFT JOIN sunerp.dbo.AgentMDInfo AS ami ON ami.RefRID = am.RowID
 			LEFT JOIN SUNERP.dbo.AgentMDCompInfo AS amci ON amci.RefRID = am.RowID AND amci.RecStatus = 'A'
-			WHERE am.AgentCodeIn=@pAgentCodeIn AND am.RecStatus <> 'D'
+			WHERE (am.AgentCodeIn=@pAgentCodeIn OR ISNULL(@pAgentCodeIn,'')='') AND am.RecStatus <> 'D'
 			GROUP BY ISNULL(ami.LoyaltyRating, ''),
                      am.AgentCodeIn
 		), cteIsCredit AS (
@@ -42,7 +42,7 @@ BEGIN
 					END
 				   ) AS wIsCredit
 			FROM dbo.eCreditTran AS ect
-			WHERE ect.wAgentCodeIn = @pAgentCodeIn AND ect.wStatus = 'O'
+			WHERE (ect.wAgentCodeIn=@pAgentCodeIn OR ISNULL(@pAgentCodeIn,'')='') AND ect.wStatus = 'O'
 			GROUP BY ect.wAgentCodeIn
 		),cteAgentMiss AS(
 		
@@ -94,7 +94,7 @@ BEGIN
 					  AND cis.wIsCredit = 'Y'
 				  )
 			  )
-			  AND ardc.wRollDayCount >= 3  AND ma.wAgentCodeIn=@pAgentCodeIn
+			  AND ardc.wRollDayCount >= 3  AND (ma.wAgentCodeIn=@pAgentCodeIn OR ISNULL(@pAgentCodeIn,'')='')
 	  ),cteAgentLabel AS (	
 		SELECT ma.wAgentCodeIn,
 			   mae.wStopM,
@@ -159,7 +159,7 @@ BEGIN
 	CROSS APPLY  dbo.fnGetAgentIdentity (m.wAgentCodeIn) AS fnai
 	LEFT JOIN dbo.mLookUp AS mlu2 ON mlu2.wCode = fnai.wAgentIdentity AND mlu2.wType = 'AGENTIDENTITY'
 	LEFT JOIN cteAgentLabel cteal ON cteal.wAgentCodeIn=maf.wAgentCodeIn 
-	LEFT JOIN cteAgentMiss cteam ON cteam.wAgentCodeIn=maf.wAgentCodeIn
+	LEFT JOIN cteAgentMiss cteam ON cteam.wAgentCodeIn=m.wAgentCodeIn
     WHERE    
         maf.wYearMth = ''
 		AND (m.wStatus='A' OR @pIncludeInactiveAccount='Y')

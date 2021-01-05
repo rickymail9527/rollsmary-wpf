@@ -2886,6 +2886,9 @@ namespace RollsMary.Expense.ExpenseService {
         private string wCardGroupField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCardIdentityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCardNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3082,6 +3085,19 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((object.ReferenceEquals(this.wCardGroupField, value) != true)) {
                     this.wCardGroupField = value;
                     this.RaisePropertyChanged("wCardGroup");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCardIdentity {
+            get {
+                return this.wCardIdentityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCardIdentityField, value) != true)) {
+                    this.wCardIdentityField = value;
+                    this.RaisePropertyChanged("wCardIdentity");
                 }
             }
         }
@@ -7400,6 +7416,9 @@ namespace RollsMary.Expense.ExpenseService {
         private string wCardCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCardIdentityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCardNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7610,6 +7629,19 @@ namespace RollsMary.Expense.ExpenseService {
                 if ((object.ReferenceEquals(this.wCardCodeInField, value) != true)) {
                     this.wCardCodeInField = value;
                     this.RaisePropertyChanged("wCardCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCardIdentity {
+            get {
+                return this.wCardIdentityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCardIdentityField, value) != true)) {
+                    this.wCardIdentityField = value;
+                    this.RaisePropertyChanged("wCardIdentity");
                 }
             }
         }

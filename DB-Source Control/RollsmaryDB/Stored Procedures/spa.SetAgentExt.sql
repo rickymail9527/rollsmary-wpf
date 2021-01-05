@@ -85,11 +85,13 @@ AS
 			wFirstChoiceMessage VARCHAR(36), wMembershipClubRemark NVARCHAR(300), wInternalUse CHAR(1), wPlaceOfIssue VARCHAR(14), wBindingSunAppTel NVARCHAR(300), wIsSupremacy CHAR(1),
             wStoreOutPeriodLimit CHAR(1), wStoreOutPeriodLimitAmt NUMERIC(18, 4), wStoreOutOneTimeLimit CHAR(1), wStoreOutOneTimeLimitAmt NUMERIC(18, 4), wIsManualAgentType CHAR(1), wIsPatron CHAR(1),
 			wIsMDCount CHAR(1), wMDAdjust NUMERIC(12,6), wIsNewsSubscripted char(1), wIsIntroSunChat char(1), wIsOnDontDisturbList char(1), wAgentTypeRemark nvarchar(500),
-			wExtGrpProfitRate NUMERIC(12,6), wIsExtGrp CHAR(1), wLabelCashSecretPlay CHAR(1), wLabelCreditSecretPlay CHAR(1),wLabelIsFreeMargin CHAR(1), wIsFamous CHAR(1), wSunAppTransferLimit NUMERIC(18, 4), wIsSpecApprovedCredit CHAR(1)
+			wExtGrpProfitRate NUMERIC(12,6), wIsExtGrp CHAR(1), wLabelCashSecretPlay CHAR(1), wLabelCreditSecretPlay CHAR(1),wLabelIsFreeMargin CHAR(1), wIsFamous CHAR(1), wSunAppTransferLimit NUMERIC(18, 4), wIsSunAppTransfer VARCHAR(1), wIsSpecApprovedCredit CHAR(1)
 			,wAgentType varchar(15), wMDBossAgentCodeIn VARCHAR(14), wMDBossCName NVARCHAR(30), wMDBossNickName NVARCHAR(30), wMDBossSex char(1), wProvinceCode varchar(14), wCityCode varchar(14), wCountyCode varchar(14), wStreetCode varchar(14), wIsCompRelate CHAR(1), wAgentCodeIn_CompRelate VARCHAR(14),
 			wNationality varchar(3), wFollowByUsrID varchar(15), wAuRemark CHAR(1), wAuRemarkValue NVARCHAR(100), wIsSpecialCreateAcct VARCHAR(1), wSpecialCreateDept VARCHAR(15), wSpecialCreateContent VARCHAR(15), wIsSpecialCreateQualified VARCHAR(1),
 			wMDBossBirthDate DATETIME2,wMDBossProvinceCode varchar(14), wMDBossCityCode varchar(14), wMDBossCountyCode varchar(14), wMDBossStreetCode varchar(14),wMDBossNationality varchar(3),
-			wOtherLineGrpStoreNegative CHAR(1), wOtherLineGrpStoreNegativeAmt NUMERIC(18,4), wFreeHandlingFee CHAR(1), wIsAgentNameChanged CHAR(1)
+			wOtherLineGrpStoreNegative CHAR(1), wOtherLineGrpStoreNegativeAmt NUMERIC(18,4), wFreeHandlingFee CHAR(1), wIsAgentNameChanged CHAR(1), 
+			wProfessionCode VARCHAR(30), wProfessionRemark NVARCHAR(1000), wProfessionPosition NVARCHAR(100), wSourceOfFundCode VARCHAR(30), wSourceOfFundRemark NVARCHAR(1000), wReferrerProfileRID BIGINT, -- added on 30/09/2020 (OP 40782)
+			wExcludeSMSNotice CHAR(1)
 	    );
 
 	    -- better don't put everything within try, for example
@@ -191,6 +193,7 @@ AS
 							  wLabelIsFreeMargin,
 							  wIsFamous,
 							  wSunAppTransferLimit,
+							  wIsSunAppTransfer,
 							  wIsSpecApprovedCredit,
 							  wProvinceCode,
 							  wCityCode,
@@ -208,7 +211,14 @@ AS
 							  wOtherLineGrpStoreNegative,
 							  wOtherLineGrpStoreNegativeAmt,
 							  wFreeHandlingFee,
-							  wIsAgentNameChanged
+							  wIsAgentNameChanged,
+							  wProfessionCode,
+							  wProfessionRemark,
+						      wProfessionPosition,
+							  wSourceOfFundCode,
+							  wSourceOfFundRemark,
+							  wReferrerProfileRID,
+							  wExcludeSMSNotice
 							)
 					SELECT
 	            		-- Can use dbo.fnGetAllFieldNameInTable('mAgentBal','','N','N','N','') to get below string
@@ -256,6 +266,7 @@ AS
 						ISNULL(ds.wLabelIsFreeMargin, 'N'),
 						ISNULL(ds.wIsFamous, 'N'),
 						ISNULL(ds.wSunAppTransferLimit, 0),
+						ISNULL(ds.wIsSunAppTransfer,'Y'),
 						ISNULL(ds.wIsSpecApprovedCredit, 'N'),
 						ISNULL(ds.wProvinceCode,''),
 						ISNULL(ds.wCityCode,''),
@@ -295,7 +306,14 @@ AS
 						ISNULL(ds.wOtherLineGrpStoreNegative,'N'),
 						ISNULL(ds.wOtherLineGrpStoreNegativeAmt,0),
 						ISNULL(ds.wFreeHandlingFee, 'N'),
-						ISNULL(ds.wIsAgentNameChanged, 'N')
+						ISNULL(ds.wIsAgentNameChanged, 'N'),
+						ISNULL(ds.wProfessionCode, ''),
+						ISNULL(ds.wProfessionRemark, N''),
+						ISNULL(ds.wProfessionPosition, N''),
+						ISNULL(ds.wSourceOfFundCode, ''),
+						ISNULL(ds.wSourceOfFundRemark, N''),
+						ISNULL(ds.wReferrerProfileRID, 0),
+						ISNULL(ds.wExcludeSMSNotice,'N')
 					FROM
 						#sDataSet_SetAgentExt ds
 					INNER JOIN dbo.mAgent ma
@@ -466,6 +484,7 @@ AS
 							wLabelIsFreeMargin = ISNULL(tmp.wLabelIsFreeMargin, 'N'),
 							wIsFamous = ISNULL(tmp.wIsFamous, 'N'),
 							wSunAppTransferLimit = ISNULL(tmp.wSunAppTransferLimit, 0),
+							wIsSunAppTransfer = ISNULL(tmp.wIsSunAppTransfer,'Y'),
 							wIsSpecApprovedCredit = ISNULL(tmp.wIsSpecApprovedCredit, 'N'),
 							wProvinceCode = ISNULL(tmp.wProvinceCode,''),
 							wCityCode = ISNULL(tmp.wCityCode,''),
@@ -483,7 +502,14 @@ AS
 							t.wOtherLineGrpStoreNegative = ISNULL(tmp.wOtherLineGrpStoreNegative,'N'),
 							t.wOtherLineGrpStoreNegativeAmt =ISNULL(tmp.wOtherLineGrpStoreNegativeAmt,0),	
 							t.wFreeHandlingFee = ISNULL(tmp.wFreeHandlingFee,'N'),
-							t.wIsAgentNameChanged = ISNULL(tmp.wIsAgentNameChanged, t.wIsAgentNameChanged)
+							t.wIsAgentNameChanged = ISNULL(tmp.wIsAgentNameChanged, t.wIsAgentNameChanged),
+							t.wProfessionCode = ISNULL(tmp.wProfessionCode, t.wProfessionCode),
+							t.wProfessionRemark = ISNULL(tmp.wProfessionRemark, t.wProfessionRemark),
+							t.wProfessionPosition = ISNULL(tmp.wProfessionPosition, t.wProfessionPosition),
+							t.wSourceOfFundCode = ISNULL(tmp.wSourceOfFundCode, t.wSourceOfFundCode),
+							t.wSourceOfFundRemark  = ISNULL(tmp.wSourceOfFundRemark , t.wSourceOfFundRemark),
+							t.wReferrerProfileRID = ISNULL(tmp.wReferrerProfileRID, t.wReferrerProfileRID),
+							t.wExcludeSMSNotice = ISNULL(tmp.wExcludeSMSNotice, t.wExcludeSMSNotice)
 						FROM
 							[dbo].[mAgentExt] t
 						INNER JOIN #sDataSet_SetAgentExt tmp
@@ -680,7 +706,6 @@ AS
 					                                  @pErrCode = @pErrCode OUTPUT, -- int
 					                                  @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
 				END
-
 				 --- UPDATE eUsrSMSTel wSunBinding
 				--EXEC spq.SetUsrSMSTelbyBindingTel @pXML = @sBindingTelXML,      -- xml
 				--                                  @pActionType = 'U',           -- char(1)
@@ -750,6 +775,74 @@ AS
 			IF @pRtnTable = 'Y' BEGIN
 				SELECT
 					wAgentCodeIn = wAgentCodeIn
+				FROM
+					#sDataSet_SetAgentExt;
+			END
+	
+			IF @sBeginTranCount = 0
+				AND @@trancount > 0
+				BEGIN
+					COMMIT;
+				END;
+			
+		END TRY
+		BEGIN CATCH
+			DECLARE
+				@sErrorNum INT,
+				@sCatchErrorMessage NVARCHAR(4000),
+				@xstate INT,
+				@sProcedureName VARCHAR(100),
+				@sRtnCodeLog INT,
+				@sErrMessageLog NVARCHAR(4000);
+	        
+			SELECT
+				@sErrorNum = ERROR_NUMBER(),
+				@sCatchErrorMessage = ERROR_MESSAGE(),
+				@xstate = XACT_STATE(),
+				@sProcedureName = OBJECT_NAME(@@PROCID);
+			
+			IF ISNULL(@pErrCode, 0) = 0
+				BEGIN
+					SET @pErrCode = 999;
+				END;
+			SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+			
+			IF @sBeginTranCount = 0
+				AND ( @xstate = 1
+					  OR @xstate = -1 )
+				BEGIN
+				-- transaction created within this sp
+					ROLLBACK;
+				END;
+	        
+	        -- Write Log
+			EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+		END CATCH;
+	
+		EXEC sp_xml_removedocument @sDocHandle;
+
+		IF OBJECT_ID('tempdb..#sTmpSettleItemSetLevel') IS NOT NULL
+			DROP TABLE #sTmpSettleItemSetLevel 
+		IF OBJECT_ID('tempdb..#sSetAgentExt_RoveIdentity') IS NOT NULL
+			DROP TABLE #sSetAgentExt_RoveIdentity 	
+		IF OBJECT_ID('tempdb..#SetAgentExt_AgentProfileConditionSetTemp') IS NOT NULL
+			DROP TABLE #SetAgentExt_AgentProfileConditionSetTemp 					
+	END;
+
+
+
+
+
+
+
+
+
+
+
+
+
+GO
+				wAgentCodeIn = wAgentCodeIn
 				FROM
 					#sDataSet_SetAgentExt;
 			END

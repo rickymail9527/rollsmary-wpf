@@ -17,7 +17,7 @@ AS
 
 		SELECT  rc.wRefNo, rc.RowID, rc.wAgentCodeIn, rc.wBatchGuid, rc.wChipCode, rc.wCurrCode, rc.wSettleCurrCode, rc.wIsSkipNation,
 			rc.wRateType, rc.wStatus, rc.wSystage ,min(rcd.wCurDateTime) AS wCurDateTime , rc.wCompNo, MAX(ISNULL(rt.wAgentStaffName,'')) AS wAgentStaffName,
-			rc.wFxRate, rc.wRemark	
+			rc.wFxRate, rc.wRemark,rc.wCustomerRid,rc.wDepositor,rc.wIDNo
 		FROM eRollingCentre rc
 		INNER JOIN eRollingCentreDtl rcd	
 		ON rc.wBatchGuid = rcd.wBatchGuid	
@@ -26,7 +26,7 @@ AS
 		AND rcd.wRefNo = rt.wTranNo
 		WHERE rc.wBatchGuid = @pBatchGuid
 		GROUP BY rc.RowID, rc.wAgentCodeIn, rc.wBatchGuid, rc.wChipCode, rc.wCurrCode, rc.wSettleCurrCode, rc.wIsSkipNation,
-			rc.wRateType, rc.wStatus, rc.wSystage,rc.wRefNo, rc.wCompNo,rc.wFxRate, rc.wRemark
+			rc.wRateType, rc.wStatus, rc.wSystage,rc.wRefNo, rc.wCompNo,rc.wFxRate, rc.wRemark,rc.wCustomerRid,rc.wDepositor,rc.wIDNo
 		
 	END
 

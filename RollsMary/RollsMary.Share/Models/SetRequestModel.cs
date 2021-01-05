@@ -463,6 +463,7 @@ namespace RollsMary.Share.Models {
         public char wStatus { get; set; }
         public string RecordState { get; set; }
         public long wUpdBy { get; set; }
+        public DateTime? wUpdDt { get; set; }
     }
 
     public class GetUsrSMSTel_ByUserModel {
@@ -478,6 +479,8 @@ namespace RollsMary.Share.Models {
         public int wSeq { get; set; }
         public string wCountryCode { get; set; }
         public string RecordState { get; set; }
+        public long wUpdBy { get; set; }
+        public DateTime? wUpdDt { get; set; }
     }
 
 

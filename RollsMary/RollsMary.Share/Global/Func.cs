@@ -1204,21 +1204,21 @@ namespace RollsMary.Share.Global {
             string _pwd = _symCrpt.Aes_Decrypt(pIVR_Pwd);
             List<int> _verifyDigitsLst = new List<int>();
 
-
-            Random rnd = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);
-            while (_verifyDigitsLst.Count < pDigitCnt) {
-                int flip = rnd.Next(1, _pwd.Count() + 1);
-
-                if (_verifyDigitsLst.Contains(flip))
-                    continue;
-
-                _verifyDigitsLst.Add(flip);
-            }
-
-
-            _verifyDigitsLst.Sort();
-
+            
             if (!string.IsNullOrEmpty(_pwd) && (pIVRType == IVRType.CHECKING_PWD || pIVRType == IVRType.RESET_PWD)) {
+
+                Random rnd = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);
+                while (_verifyDigitsLst.Count < pDigitCnt) {
+                    int flip = rnd.Next(1, _pwd.Count() + 1);
+
+                    if (_verifyDigitsLst.Contains(flip))
+                        continue;
+
+                    _verifyDigitsLst.Add(flip);
+                }
+
+                _verifyDigitsLst.Sort();
+
                 for (int i = 0; i < pDigitCnt; i++) {
                     _digits = _digits + _verifyDigitsLst[i];
                     if (i + 1 != pDigitCnt) {

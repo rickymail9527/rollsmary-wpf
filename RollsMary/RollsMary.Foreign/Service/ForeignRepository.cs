@@ -297,6 +297,44 @@ namespace RollsMary.Foreign.Service {
             return _rtn;
         }
 
+        public async Task<GetIOU_ForeignRp> GetIOU_Foreign(int? pCompNo, string pAgentCodeIn, string pRollTranNo, DateTime? pStartDateTime, string pCurrCode, string pCurrCodeAvailable) {
+            GetIOU_ForeignRp _rtn = new GetIOU_ForeignRp();
+            using (var _client = CreateClient()) {
+                try {
+                    GetIOU_ForeignRt _rt = new GetIOU_ForeignRt() {
+                        pCompNo = pCompNo,
+                        pAgentCodeIn = pAgentCodeIn,
+                        pRollTranNo = pRollTranNo,
+                        pStartDateTime = pStartDateTime,
+                        pCurrCode = pCurrCode,
+                        pCurrCodeAvailable = pCurrCodeAvailable
+                    };
+                    _rtn = await _client.GetIOU_ForeignAsync(_rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetRollTranSMSStatusForeignRp> SetRollTranSMSStatusForeign(long? pRollTranRid) {
+            SetRollTranSMSStatusForeignRp _rtn = new SetRollTranSMSStatusForeignRp();
+            using (var _client = CreateClient()) {
+                try {
+                    SetRollTranSMSStatusForeignRt _rt = new SetRollTranSMSStatusForeignRt() {
+                        pRollTranRid = pRollTranRid,
+                    };
+                    _rtn = await _client.SetRollTranSMSStatusForeignAsync(_rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+
         #region V2
         public async Task<GetForeignTranDtlRollRp> GetForeignTranDtlRollAsync(GetForeignTranDtlRollRt pRt) {
             GetForeignTranDtlRollRp _rtn = new GetForeignTranDtlRollRp();

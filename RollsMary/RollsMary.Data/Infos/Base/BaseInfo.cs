@@ -426,6 +426,21 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public DataContext.SUNERP.BaseContext.GetAgentReferrer_UserControlResult GetAgentReferrerUC(GetAgentReferrerUCRt pRt, ref string pMsg) {
+            DataContext.SUNERP.BaseContext.GetAgentReferrer_UserControlResult _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _rtnList = _dc.GetAgentReferrer_UserControl(pRt.pRowID, pRt.pReferrerNo).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         public List<GetUser_UserControlResult> GetUser_UserControl(ref string pMsg) {
             List<GetUser_UserControlResult> _rtnList = null;
             try {
@@ -1088,7 +1103,7 @@ namespace RollsMary.Data.Infos.Base {
         }
 
         public bool Check_Contains(string source, string toCheck) {
-            return (source == null ? "":source).IndexOf(toCheck, StringComparison.OrdinalIgnoreCase) >= 0;
+            return (source == null ? "" : source).IndexOf(toCheck, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         public List<GetAgentCreditLabelResult> GetAgentCreditLabel(GetAgentCreditLabelRt pRt, ref string pMsg) {
@@ -3734,6 +3749,94 @@ namespace RollsMary.Data.Infos.Base {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetBlackListInfoByMatchKeyV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetAgentRelatedOutstandingResult> GetAgentRelatedOutstanding(GetAgentRelatedOutstandingRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<DataContext.SUNERP.BaseContext.GetAgentRelatedOutstandingResult> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetAgentRelatedOutstanding(pRt.pRefNo, pRt.pAgentCodeIn, pRt.pCustomerRid, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentRelatedOutstanding", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.BaseContext.GetSMSAgentOutstandingResult> GetSMSAgentOutstanding(GetSMSAgentOutstandingRt pRt) {
+            List<DataContext.SUNERP.BaseContext.GetSMSAgentOutstandingResult> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetSMSAgentOutstanding(pRt.pAgentCodeIn).ToList();
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentRelatedOutstanding", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSMSAgentCreditLabelResult> GetSMSAgentCreditLabel(GetByAgentCodeIn_Base pRt, ref string pMsg) {
+            List<GetSMSAgentCreditLabelResult> _rtnList = new List<GetSMSAgentCreditLabelResult>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetSMSAgentCreditLabel(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSAgentCreditLabel", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string GetIsSkipAgentRelatedOutstandingAuthRight(long pUserRid, string pViewModelCode) {
+            string _result = string.Empty;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {                    
+                    _result = _dc.GetIsSkipAgentRelatedOutstandingAuthRight(pUserRid, pViewModelCode).Select(s => s.wIsSkip).FirstOrDefault();                    
+                }
+            } catch (Exception ex) {
+                _result = ex.Message;
+            }
+            return _result;
+        }
+
+        public List<GetUsrSMSTel_CountTelResult> GetUsrSMSTel_CountTel(GetUsrSMSTel_CountTelRt pRt, ref string pMsg) {
+            List<GetUsrSMSTel_CountTelResult> _rtn = null;
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+
+                    XElement _pAgentListXML = null;
+                    if (pRt.pTranAgentList != null) {
+                        string _pXMLStr = Transform.ToXML<AgentListRt>(pRt.pTranAgentList).InnerXml;
+                        _pAgentListXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtn = _dc.GetUsrSMSTel_CountTel(_pAgentListXML, pRt.pUserLineGrp).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentDailyCashOut", _ex);
                 throw new Exception(_ex.Message);
             }
         }

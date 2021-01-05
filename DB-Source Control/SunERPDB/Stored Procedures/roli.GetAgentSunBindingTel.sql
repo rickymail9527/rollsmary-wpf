@@ -7,6 +7,7 @@ CREATE PROCEDURE [roli].[GetAgentSunBindingTel]
 AS
 BEGIN
 	SET NOCOUNT ON;
+	-- OP#40947 激活APP QR code 生成後3分鐘內有效，QR code使用後便會無效
 
 	DECLARE @sAgentCodeIn		VARCHAR(14) = @pAgentCodeIn
 	/*
@@ -25,10 +26,16 @@ BEGIN
 		eust.wSeq AS Seq,
 		eust.wCountryCode AS CountryCode
 	FROM RollsMary.dbo.eUsrSMSTel eust
+	LEFT JOIN dbo.FinanceAppsLoginInfo fali
+		ON fali.AgentCodeIn = eust.wAgentCodeIn
+		AND fali.DialCode = eust.wDialCode
+		AND fali.Tel = eust.wTel
+		AND fali.IsActive = 'Y'
 	WHERE
 		eust.wAgentCodeIn = @sAgentCodeIn
 		AND eust.wSMSGrp = 'TEL_GRP_APP'
 		AND eust.wStatus <> 'T'
+		AND fali.AgentCodeIn IS NULL
 
 END
 GO

@@ -20,7 +20,7 @@ BEGIN
 
 	;WITH cteAllUsrSMSTel AS (
 		SELECT RowID, wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wManageLvlAgentCodeIn, wSeq, wCountryCode , eust.wSunBinding,
-		eust.wUpdBy,eust.wUpdDt,eust.wStatus
+		eust.wUpdBy,eust.wUpdDt,eust.wStatus, eust.wReferrerRid
 		FROM dbo.eUsrSMSTel AS eust WITH (nolock)
 		WHERE eust.wStatus <> 'T'
 		-- UNION ALL

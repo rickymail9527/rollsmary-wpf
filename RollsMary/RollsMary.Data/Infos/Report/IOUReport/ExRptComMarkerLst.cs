@@ -1,14 +1,14 @@
-﻿using GemBox.Spreadsheet;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Drawing;
+using System.Linq;
+using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Drawing;
-using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
     /// <summary>
@@ -26,6 +26,8 @@ namespace RollsMary.Data.Infos.Report {
             string pLocation = "";
             string pLocationName = "";
             string pShowByCurrCode = "N";
+            string pIncludeInactiveAccount = "Y";
+            string pIncludeShareS2 = "";
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pCompanies"] is string) pSelectedCompany = __valCollect["pCompanies"].ToString();
@@ -44,6 +46,9 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pRollSource"] is string) pRollSource = __valCollect["pRollSource"].ToString();
             if (__valCollect["pShowByCurrCode"] is string) pShowByCurrCode = __valCollect["pShowByCurrCode"].ToString();
             if (__valCollect["pIncludeNonSettle"] is string) pIncludeNonSettle = __valCollect["pIncludeNonSettle"].ToString();
+            if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+            if (__valCollect["pIncludeShareS2"] is string) pIncludeShareS2 = __valCollect["pIncludeShareS2"].ToString();
+
 
             try {
                 ReportInfo _info = new ReportInfo();
@@ -55,7 +60,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 #region 借貸
                 List<GetRptMarkerListResult> _allLst = _info.GetMarkerList(pAgentCodeIn, pSelectedCompany, pCages, pRefNo, pShowSubLevel, pLineGrp, pShowOverDueOnly,
-                                                                       pSettleDate, pShowLineGrp, pIncludeOthLineGrp, pType, pRollSource, pLangCode);
+                                                                       pSettleDate, pShowLineGrp, pIncludeOthLineGrp, pType, pRollSource, pLangCode, pIncludeInactiveAccount, pIncludeShareS2);
 
                 langDict = new Dictionary<string, string>();
                 List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "rMarkerLstReport");

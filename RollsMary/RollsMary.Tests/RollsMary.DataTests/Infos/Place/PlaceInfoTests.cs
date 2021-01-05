@@ -27,7 +27,7 @@ namespace RollsMary.Data.Infos.Place.Tests {
             try {
                 UnitTest.Data.Repository.InitRepository("ROLLSMARY");
                 UnitTest.Data.Repository.InitRepository("ROLLSMARYRPT");
-                UnitTest.Data.Repository.InitRepository("SUNERP");                
+                UnitTest.Data.Repository.InitRepository("SUNERP");
                 UnitTest.Data.Repository.InitRepository("SUNERPRPT");
 
                 if (__testCaseList == null) {
@@ -1756,7 +1756,7 @@ namespace RollsMary.Data.Infos.Place.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<GetSysTable_ByItemCode_PlaceResult> _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType)) {                            
+                        if (Func.IsUnitTestCase(_t.wType)) {
                             TestCaseRt _rt = JsonConvert.DeserializeObject<TestCaseRt>(_t.wInputJson);
                             _rtnList = __info.GetSysTable_ByItemCode_Place(_rt.pItemCode, ref _rtnMsg);
                         }
@@ -5376,7 +5376,7 @@ namespace RollsMary.Data.Infos.Place.Tests {
                     string _rtnMsg = "";
                     int? _rtnErrCode = null;
                     Stopwatch _sw = Stopwatch.StartNew();
-                    string _rtnList = null;
+                    SetTableResult _rtnList = null;
 
                     try {
                         if (Func.IsSetUnitTestCase(_t.wType)) {

@@ -1127,6 +1127,22 @@ namespace RollsMary.Data.Infos.Core {
             return _rtn;
         }
 
+        public DataContext.SUNERP.CoreContext.GetCFAgentApplicationCountResult GetCFAgentApplicationCount(GetCFAgentApplicationCountRt pRt, ref string pMsg) {
+            DataContext.SUNERP.CoreContext.GetCFAgentApplicationCountResult _rtn = new DataContext.SUNERP.CoreContext.GetCFAgentApplicationCountResult();
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetCFAgentApplicationCount(pRt.pCompNo).FirstOrDefault();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCFAgentApplicationCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
         public List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> GetTelebetTranFundInRequestCount(GetTelebetTranFundInRequestCountRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.CoreContext.GetTelebetTranFundInRequestCountResult> _rtnList = null;
             try {
@@ -1360,5 +1376,25 @@ namespace RollsMary.Data.Infos.Core {
         }
 
         #endregion Private Function
+
+
+        #region financeapps
+        public List<DataContext.SUNERP.CoreContext.GetFinanceAppsLivePitRequestContentResult> GetFinanceAppsLivePitRequestContent(GetFinanceAppsLivePitRequestContentRt pRt, ref string pMsg) {
+
+            List<DataContext.SUNERP.CoreContext.GetFinanceAppsLivePitRequestContentResult> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.CoreContext.CoreDataContext _dc = new DataContext.SUNERP.CoreContext.CoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetFinanceAppsLivePitRequestContent(pRt.pQRCodeID).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetFinanceAppsLivePitRequestContent", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+        #endregion
     }
 }

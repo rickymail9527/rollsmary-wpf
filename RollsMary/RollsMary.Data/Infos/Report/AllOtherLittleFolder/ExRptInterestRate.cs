@@ -1,13 +1,13 @@
-﻿using System;
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Data.DataContext.StaticSysContext;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
 using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Data.DataContext.StaticSysContext;
-using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -79,8 +79,8 @@ namespace RollsMary.Data.Infos.Report {
                         _excelSheet++;
 
                         _ws.Cells["B2"].Value = pYear + "/" + pMonth;
-                        _ws.Cells["I2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
-                        _ws.Cells["I3"].Value = __compMainName;
+                        _ws.Cells["K2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["K3"].Value = __compMainName;
                         startRow = 5;
                         string _rowId = startRow.ToString();
                         foreach (var item in _lst) {
@@ -93,7 +93,9 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["F" + _rowId].Value = item.wNormInterst - item.wInterest;
                             _ws.Cells["G" + _rowId].Value = item.wInterest;
                             _ws.Cells["H" + _rowId].Value = item.wPeriod.Substring(0, 4) + "/" + item.wPeriod.Substring(4, 2);
-                            _ws.Cells["I" + _rowId].Value = ((DateTime)item.wUpdateDate).ToString(ConstantString.STR_DATEMINUTE) == "1900-01-01 00:00" ? "" : ((DateTime)item.wUpdateDate).ToString(ConstantString.STR_DATEMINUTE);
+                            _ws.Cells["I" + _rowId].Value = item.wChipIntTypeStr;
+                            _ws.Cells["J" + _rowId].Value = item.wStatusStr;
+                            _ws.Cells["K" + _rowId].Value = ((DateTime)item.wUpdateDate).ToString(ConstantString.STR_DATEMINUTE) == "1900-01-01 00:00" ? "" : ((DateTime)item.wUpdateDate).ToString(ConstantString.STR_DATEMINUTE);
                             startRow++;
                         }
 

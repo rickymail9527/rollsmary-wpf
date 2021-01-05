@@ -36,7 +36,7 @@ BEGIN TRY
 					  wKeyCol BIGINT)
     DECLARE @RowID BIGINT, @wCompNo INT, @wCageCodeIn varchar(14), @wAgentCode NVARCHAR(20), @wSubCode NVARCHAR(2), @wAgentCodeIn varchar(14),
     @wCName NVARCHAR(50), @wEName NVARCHAR(40), @wNickName NVARCHAR(40), @wSex VARCHAR(1), @wBirthDate DATETIME, @wAddress NVARCHAR(200),
-    @wTel NVARCHAR(150), @wTelSMS NVARCHAR(200), @wTelSMS_Roll NVARCHAR(200), @wIDType VARCHAR(50), @wOthersIDType NVARCHAR(50), @wIDNo VARCHAR(50), @wIDExpireDate DATE, @wNationality VARCHAR(50),
+    @wTel NVARCHAR(150), @wTelSMS NVARCHAR(200), @wTelSMS_Roll NVARCHAR(200), @wIDType VARCHAR(50), @wOthersIDType NVARCHAR(50), @wIDNo VARCHAR(50), @wIDExpireDate DATE, @wNationality VARCHAR(50), @wReferrerRid BIGINT,
     @wProvince VARCHAR(30), @wLang1 VARCHAR(50), @wLang2 VARCHAR(50), @wEmail NVARCHAR(50), @wRemark NVARCHAR(500), @wGroupRemark NVARCHAR(2000),
     @wWebPassword VARCHAR(64), @wAgentLevel int, @wUpLvlAgentCodeIn varchar(14), @wIntroducerCodeIn VARCHAR(14), @wIntroducerCodeIn2 VARCHAR(14),
     @wIntroducerRemark NVARCHAR(200), @wAllLevelAgentCodeIn NVARCHAR(200), @wMemberCardNo NVARCHAR(20), @wAuComm VARCHAR(1), @wAuStore VARCHAR(1),
@@ -250,7 +250,8 @@ BEGIN TRY
 	   @wTelebetCurrCode = wTelebetCurrCode,
 	   @wIsSysTelbPw = wIsSysTelbPw,
 	   @wTelbCashType = wTelbCashType,
-	   @wBindingSunAppTel = CASE WHEN CHARINDEX('*',wTel) > 0 THEN SUBSTRING(wTel, CHARINDEX('*',wTel)+1, 300) ELSE '' END -- for 1.48 eg. wTel = '85291111111*85382222222' , then @wTel ='85382222222' (ipad use wTel field share with wBindingSunAppTel)
+	   @wBindingSunAppTel = CASE WHEN CHARINDEX('*',wTel) > 0 THEN SUBSTRING(wTel, CHARINDEX('*',wTel)+1, 300) ELSE '' END, -- for 1.48 eg. wTel = '85291111111*85382222222' , then @wTel ='85382222222' (ipad use wTel field share with wBindingSunAppTel)
+	   @wReferrerRid = wReferrerRid
 
 	   --@wBindingSunAppTel = wTel -- 1.47
 
@@ -259,7 +260,7 @@ BEGIN TRY
 		  RowID bigint '@RowID', wCompNo int '@wCompNo', wCageCodeIn varchar(14) '@wCageCodeIn', wAgentCode nvarchar(20) '@wAgentCode', wSubCode nvarchar(2) '@wSubCode', 
 		  wAgentCodeIn varchar(14) '@wAgentCodeIn', wCName nvarchar(50) '@wCName', wEName nvarchar(40) '@wEName', wNickName nvarchar(40) '@wNickName', 
 		  wSex varchar(1) '@wSex', wBirthDate datetime '@wBirthDate', wAddress nvarchar(200) '@wAddress', wTel nvarchar(150) '@wTel', wTelSMS nvarchar(200) '@wTelSMS',
-		  wTelSMS_Roll nvarchar(200) '@wTelSMS_Roll', wIDType varchar(50) '@wIDType', wOthersIDType nvarchar(50) '@wOthersIDType', wIDNo varchar(50) '@wIDNo', wIDExpireDate date '@wIDExpireDate', wNationality varchar(50) '@wNationality',
+		  wTelSMS_Roll nvarchar(200) '@wTelSMS_Roll', wIDType varchar(50) '@wIDType', wOthersIDType nvarchar(50) '@wOthersIDType', wIDNo varchar(50) '@wIDNo', wIDExpireDate date '@wIDExpireDate', wNationality varchar(50) '@wNationality', wReferrerRid BIGINT '@wReferrerRid',
 		  wProvince nvarchar(30) '@wProvince', wLang1 varchar(50) '@wLang1', wLang2 varchar(50) '@wLang2', wEmail nvarchar(50) '@wEmail', wRemark nvarchar(500) '@wRemark',
 		  wGroupRemark nvarchar(2000) '@wGroupRemark',	wWebPassword varchar(64) '@wWebPassword', wAgentLevel int '@wAgentLevel', 
 		  wUpLvlAgentCodeIn varchar(14) '@wUpLvlAgentCodeIn', wIntroducerCodeIn VARCHAR(14) '@wIntroducerCodeIn', wIntroducerCodeIn2 VARCHAR(14) '@wIntroducerCodeIn2',
@@ -846,6 +847,7 @@ BEGIN TRY
 		SELECT @wAgentCodeIn AS wAgentCodeIn,
 			   @wBindingSunAppTel AS wBindingSunAppTel,
 			   1000000.0000 AS wSunAppTransferLimit,
+			   'Y' AS wIsSunAppTransfer,
 			   @wUpdBy AS wUpdBy, 
 			   @wUpdDt AS wUpdDt
 			   FOR XML RAW('Record'), ROOT('DataSet'));
@@ -1119,6 +1121,7 @@ BEGIN TRY
 			SELECT @Auth_AgentCodeIn AS wAgentCodeIn,
 				   @wBindingSunAppTel AS wBindingSunAppTel,
 				   1000000.0000 AS wSunAppTransferLimit,
+				   'Y' AS wIsSunAppTransfer,
 				   @wUpdBy AS wUpdBy, 
 				   @wUpdDt AS wUpdDt
 				   FOR XML RAW('Record'), ROOT('DataSet'));
@@ -1361,13 +1364,14 @@ BEGIN TRY
 			wType VARCHAR(30),
 			wAgentCodeIn VARCHAR(14),
 			wTel VARCHAR(500)
+			,wReferrerRid BIGINT
 		)
 		CREATE NONCLUSTERED INDEX PI_Temp ON #TmpmAgent_Auth (wType, wAgentCodeIn, wTel)
 
 		IF ((@wTel IS NOT NULL OR @wTel <> '') AND @wTel LIKE '%[^a-zA-z]%')
 		BEGIN
-			INSERT INTO #TmpmAgent_Auth (wType, wAgentCodeIn, wTel)
-			VALUES('WTEL', @Auth_AgentCodeIn, @wTel)
+			INSERT INTO #TmpmAgent_Auth (wType, wAgentCodeIn, wTel, wReferrerRid)
+			VALUES('WTEL', @Auth_AgentCodeIn, @wTel, @wReferrerRid)
 		END
 
 		INSERT INTO #sTmpTel_Auth (RefRowNum, item)
@@ -1444,9 +1448,10 @@ BEGIN TRY
 			,wSMSGrp
 			,wManageLvlAgentCodeIn
 			,wCountryCode
+			,wReferrerRid
 		)
 		SELECT 
-			@SMSTelRowID_Auth + ROW_NUMBER() OVER (ORDER BY RowID) - 1,wAgentCodeIn,NULL AS wCustomerRid, 'AUTH' AS wType, NULL AS wUserLineGrp,wDailCode,tel.wTel,Map.wSMSGrp,NULL,tel.wCountryCode
+			@SMSTelRowID_Auth + ROW_NUMBER() OVER (ORDER BY RowID) - 1,wAgentCodeIn,NULL AS wCustomerRid, 'AUTH' AS wType, NULL AS wUserLineGrp,wDailCode,tel.wTel,Map.wSMSGrp,NULL,tel.wCountryCode, a.wReferrerRid
 		FROM 
 			#TmpmAgent_Auth a 
 		INNER JOIN

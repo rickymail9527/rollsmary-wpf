@@ -143,6 +143,25 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtRollTranYearMth}" DisplayMemberBinding="{Binding wRollTranYearMth}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtViewRelatedAgent}" >
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>                          
+                                    <Button
+                                    x:Name="btnSearch"
+                                    MinWidth="24"
+                                    Margin="10,0,0,0"
+                                    Padding="2"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Command="{Binding DataContext.ViewRelatedOutstandingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}">
+                                        <Image
+                                        Width="18"
+                                        Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
+                                    </Button>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

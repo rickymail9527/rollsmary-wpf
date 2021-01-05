@@ -173,9 +173,6 @@
     <None Include="Service References\SMSService\SMSService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SMSService\SMSService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\SMSService\SMSService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -198,15 +195,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SMSService\SMSService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SMSService\SMSService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SMSService\SMSService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SMSService\SMSService93.xsd">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>

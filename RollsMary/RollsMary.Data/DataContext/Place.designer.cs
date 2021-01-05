@@ -47892,7 +47892,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		
 		private System.Nullable<decimal> _wWinLossHKD;
 		
-		private string _wTableCodeIn;
+		private System.Nullable<long> _wTableCodeIn;
 		
 		private System.Nullable<System.DateTime> _wRealStartTime;
 		
@@ -48049,10 +48049,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		private System.Nullable<char> _wLastStatus;
 		
 		private System.Nullable<char> _wLastPotentialSMS;
-		
-		private System.Nullable<long> _wAdmissionID;
-		
-		private string _wZoneCD;
 		
 		public GetCustWinLoss_PLACEResult()
 		{
@@ -48378,8 +48374,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableCodeIn", DbType="VarChar(30)")]
-		public string wTableCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableCodeIn", DbType="BigInt")]
+		public System.Nullable<long> wTableCodeIn
 		{
 			get
 			{
@@ -49638,38 +49634,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wLastPotentialSMS != value))
 				{
 					this._wLastPotentialSMS = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdmissionID", DbType="BigInt")]
-		public System.Nullable<long> wAdmissionID
-		{
-			get
-			{
-				return this._wAdmissionID;
-			}
-			set
-			{
-				if ((this._wAdmissionID != value))
-				{
-					this._wAdmissionID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wZoneCD", DbType="VarChar(10)")]
-		public string wZoneCD
-		{
-			get
-			{
-				return this._wZoneCD;
-			}
-			set
-			{
-				if ((this._wZoneCD != value))
-				{
-					this._wZoneCD = value;
 				}
 			}
 		}

@@ -9,7 +9,6 @@
   DataContext="{Binding Source={StaticResource Locator}, Path=ViewModelName}"
 */
 
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
@@ -26,85 +25,43 @@ namespace RollsMary.CreditControl.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<Service.ICreditControlRepository, Service.CreditControlRepository>();
-                SimpleIoc.Default.Register<CCAgentAssetsRecordViewModel>();
-                SimpleIoc.Default.Register<CCAgentContactHistoryViewModel>();
-                SimpleIoc.Default.Register<CCAgentCreditViewModel>();
-                SimpleIoc.Default.Register<CCAgentChipAmountByCurrCodeViewModel>();
-                SimpleIoc.Default.Register<CCAgentIOUOsViewModel>();
-                SimpleIoc.Default.Register<CCAgentIOUReturnViewModel>();
-                SimpleIoc.Default.Register<CCAgentStoreViewModel>();
-                SimpleIoc.Default.Register<AgentProfileCefCCViewModel>();
-                SimpleIoc.Default.Register<CreditControlContactViewModel>();
-                SimpleIoc.Default.Register<CreditControlLstViewModel>();
-                SimpleIoc.Default.Register<CreditControlLstV2ViewModel>();
-                SimpleIoc.Default.Register<CreditControlLstV3ViewModel>();
-                SimpleIoc.Default.Register<CCAgentFreezeViewModel>();
-                SimpleIoc.Default.Register<CreditControlAssessViewModel>();
-                SimpleIoc.Default.Register<CCAgentAccessHistoryViewModel>();
-                SimpleIoc.Default.Register<CCAgentAccessHistoryV2ViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCreditControlListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCreditControlListV3ViewModel>();
-                SimpleIoc.Default.Register<CreditControlContactV2ViewModel>();
-                SimpleIoc.Default.Register<CreditControlPenaltyProblemViewModel>();
-                SimpleIoc.Default.Register<CreditControlNoticeViewModel>();
-                SimpleIoc.Default.Register<CreditControlTmpCreditViewModel>();
-                SimpleIoc.Default.Register<SUNERPCefCreditControlV4ViewModel>();
-                SimpleIoc.Default.Register<SUNERPCefCreditTeamViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCreditControlStoreListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupByCageItemViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupDocPreviewViewModel>();
-                SimpleIoc.Default.Register<CreditControlAppointmentViewModel>();
-                SimpleIoc.Default.Register<LyncsonCreditRptDtlViewModel>();
-                SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
-                SimpleIoc.Default.Register<CCAgentIOUArViewModel>();
-                SimpleIoc.Default.Register<CreditControlV3FollowerManagementViewModel>();
-                SimpleIoc.Default.Register<CreditAssetsManagementCefViewModel>();
-                SimpleIoc.Default.Register<CashLoanControlCefViewModel>();
-                SimpleIoc.Default.Register<SUNERPCefCreditControlIOUExcludeViewModel>();
-
-            } else {
-                SimpleIoc.Default.Register<RollsMary.CreditControl.Service.ICreditControlRepository, RollsMary.CreditControl.Service.CreditControlRepository>();
-                SimpleIoc.Default.Register<CCAgentAssetsRecordViewModel>();
-                SimpleIoc.Default.Register<CCAgentContactHistoryViewModel>();
-                SimpleIoc.Default.Register<CCAgentCreditViewModel>();
-                SimpleIoc.Default.Register<CCAgentChipAmountByCurrCodeViewModel>();
-                SimpleIoc.Default.Register<CCAgentIOUOsViewModel>();
-                SimpleIoc.Default.Register<CCAgentIOUReturnViewModel>();
-                SimpleIoc.Default.Register<CCAgentStoreViewModel>();
-                SimpleIoc.Default.Register<AgentProfileCefCCViewModel>();
-                SimpleIoc.Default.Register<CreditControlContactViewModel>();
-                SimpleIoc.Default.Register<CreditControlLstViewModel>();
-                SimpleIoc.Default.Register<CreditControlLstV2ViewModel>();
-                SimpleIoc.Default.Register<CreditControlLstV3ViewModel>();
-                SimpleIoc.Default.Register<SUNERPCefCreditControlV4ViewModel>();
-                SimpleIoc.Default.Register<SUNERPCefCreditTeamViewModel>();
-                SimpleIoc.Default.Register<CCAgentFreezeViewModel>();
-                SimpleIoc.Default.Register<CreditControlAssessViewModel>();
-                SimpleIoc.Default.Register<CCAgentAccessHistoryViewModel>();
-                SimpleIoc.Default.Register<CCAgentAccessHistoryV2ViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCreditControlListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCreditControlListV3ViewModel>();
-                SimpleIoc.Default.Register<CreditControlContactV2ViewModel>();
-                SimpleIoc.Default.Register<CreditControlPenaltyProblemViewModel>();
-                SimpleIoc.Default.Register<CreditControlNoticeViewModel>();
-                SimpleIoc.Default.Register<CreditControlTmpCreditViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupCreditControlStoreListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupByCageItemViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
-                SimpleIoc.Default.Register<Popup.PopupDocPreviewViewModel>();
-                SimpleIoc.Default.Register<CreditControlAppointmentViewModel>();
-                SimpleIoc.Default.Register<LyncsonCreditRptDtlViewModel>();
-                SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
-                SimpleIoc.Default.Register<CCAgentIOUArViewModel>();
-                SimpleIoc.Default.Register<CreditControlV3FollowerManagementViewModel>();
-                SimpleIoc.Default.Register<CreditAssetsManagementCefViewModel>();
-                SimpleIoc.Default.Register<CashLoanControlCefViewModel>();
-                SimpleIoc.Default.Register<SUNERPCefCreditControlIOUExcludeViewModel>();
-            }
-
+            SimpleIoc.Default.Register<RollsMary.CreditControl.Service.ICreditControlRepository, RollsMary.CreditControl.Service.CreditControlRepository>();
+            SimpleIoc.Default.Register<CCAgentAssetsRecordViewModel>();
+            SimpleIoc.Default.Register<CCAgentContactHistoryViewModel>();
+            SimpleIoc.Default.Register<CCAgentCreditViewModel>();
+            SimpleIoc.Default.Register<CCAgentChipAmountByCurrCodeViewModel>();
+            SimpleIoc.Default.Register<CCAgentIOUOsViewModel>();
+            SimpleIoc.Default.Register<CCAgentIOUReturnViewModel>();
+            SimpleIoc.Default.Register<CCAgentStoreViewModel>();
+            SimpleIoc.Default.Register<AgentProfileCefCCViewModel>();
+            SimpleIoc.Default.Register<CreditControlContactViewModel>();
+            SimpleIoc.Default.Register<CreditControlLstViewModel>();
+            SimpleIoc.Default.Register<CreditControlLstV2ViewModel>();
+            SimpleIoc.Default.Register<CreditControlLstV3ViewModel>();
+            SimpleIoc.Default.Register<SUNERPCefCreditControlV4ViewModel>();
+            SimpleIoc.Default.Register<SUNERPCefCreditTeamViewModel>();
+            SimpleIoc.Default.Register<CCAgentFreezeViewModel>();
+            SimpleIoc.Default.Register<CreditControlAssessViewModel>();
+            SimpleIoc.Default.Register<CCAgentAccessHistoryViewModel>();
+            SimpleIoc.Default.Register<CCAgentAccessHistoryV2ViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupCreditControlListViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupCreditControlListV3ViewModel>();
+            SimpleIoc.Default.Register<CreditControlContactV2ViewModel>();
+            SimpleIoc.Default.Register<CreditControlPenaltyProblemViewModel>();
+            SimpleIoc.Default.Register<CreditControlNoticeViewModel>();
+            SimpleIoc.Default.Register<CreditControlTmpCreditViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupCreditControlStoreListViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupByCageItemViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupDocPreviewViewModel>();
+            SimpleIoc.Default.Register<CreditControlAppointmentViewModel>();
+            SimpleIoc.Default.Register<LyncsonCreditRptDtlViewModel>();
+            SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
+            SimpleIoc.Default.Register<CCAgentIOUArViewModel>();
+            SimpleIoc.Default.Register<CreditControlV3FollowerManagementViewModel>();
+            SimpleIoc.Default.Register<CreditAssetsManagementCefViewModel>();
+            SimpleIoc.Default.Register<CashLoanControlCefViewModel>();
+            SimpleIoc.Default.Register<SUNERPCefCreditControlIOUExcludeViewModel>();
         }
 
 
@@ -139,8 +96,7 @@ namespace RollsMary.CreditControl.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-        public static SUNERPCefCreditControlIOUExcludeViewModel SUNERPCefCreditControlIOUExclude(string pKey)
-        {
+        public static SUNERPCefCreditControlIOUExcludeViewModel SUNERPCefCreditControlIOUExclude(string pKey) {
             string _key = Func.Get_RealKey<SUNERPCefCreditControlIOUExcludeViewModel>(pKey);
             SUNERPCefCreditControlIOUExcludeViewModel _vm = ServiceLocator.Current.GetInstance<SUNERPCefCreditControlIOUExcludeViewModel>(_key);
             _vm.TypeKey = _key;

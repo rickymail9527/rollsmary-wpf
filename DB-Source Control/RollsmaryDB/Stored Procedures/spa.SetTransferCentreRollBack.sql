@@ -6,7 +6,7 @@ CREATE PROCEDURE [spa].[SetTransferCentreRollBack] (
 	@pMainCompNo INT,
 	@pMainCageCodeIn VARCHAR(14),
 	@pMainCounter VARCHAR(2),
-	@pType VARCHAR(20), -- SETTLE | CENTRE | BPLAY | MTHINT | INSTANT | REMITTANCE | EMI | GMSETTLE | TELEBET | CRMTRANSFER | ROLLING_EXCHANGE | PROGRAM_EXCHANGE
+	@pType VARCHAR(20), -- SETTLE | CENTRE | BPLAY | MTHINT | INSTANT | REMITTANCE | EMI | GMSETTLE | TELEBET | CRMTRANSFER | ROLLING_EXCHANGE | PROGRAM_EXCHANGE | PROGRAM_EXCHANGER
 	@pRemark NVARCHAR(500),
 	@pRollBackGUID VARCHAR(30),
 	@pTryRun CHAR(1),
@@ -115,12 +115,14 @@ BEGIN
 		@sGuid VARCHAR(30) = dbo.fnGetGuid(@pMainCompNo, 'TRB'), --FORMAT( DATEADD(HOUR,8,GETUTCDATE()),'yyyyMMddHHmmssfff')
 		@sPenaltyRID BIGINT,
 		@sRtnRemark NVARCHAR(2000),
-		@sRunEMI CHAR(1) = 'N'
+		@sRunEMI CHAR(1) = 'N',
+		@sRunReferrer CHAR(1) = 'N'
 
 	DECLARE @sNow DATETIME2 = dbo.fnUTC8Now()
 
 	--Special Case for emi
 	SELECT @sRunEMI = 'Y' FROM dbo.eUsrChipTran euct WHERE wGuid = @pRollBackGUID
+	SELECT @sRunReferrer = 'Y' FROM SUNERP.dbo.ReferrerChipTran rct WHERE rct.UUID = @pRollBackGUID
 
 	SET @sBeginTranCount = @@trancount;
 
@@ -313,7 +315,7 @@ BEGIN
 		END;
 
 		-- Check Type
-		IF (@pType NOT IN ('SETTLE','CENTRE','BPLAY','MTHINT','INSTANT','REMITTANCE','EMI','GMSETTLE','TELEBET','CRMTRANSFER','ROLLING_EXCHANGE','PROGRAM_EXCHANGE'))
+		IF (@pType NOT IN ('SETTLE','CENTRE','BPLAY','MTHINT','INSTANT','REMITTANCE','EMI','GMSETTLE','TELEBET','CRMTRANSFER','ROLLING_EXCHANGE','PROGRAM_EXCHANGE','PROGRAM_EXCHANGER'))
 		BEGIN
 
 			SET @pErrCode = '666';
@@ -602,6 +604,20 @@ BEGIN
 						);
 			END;
 		END;
+		
+		--GetBackRemark -- PROGRAM_EXCHANGER
+
+		DECLARE @sProgramExchangeRemark TABLE (
+			CurrCode VARCHAR(3), Remark NVARCHAR(1000)
+		)
+
+		IF @pType = 'PROGRAM_EXCHANGER'
+		BEGIN
+			INSERT INTO @sProgramExchangeRemark
+			SELECT pcel.CurrCode,
+                   pcel.Remark	
+			FROM SUNERP.dbo.ProgramCentreExchangeLog pcel WHERE pcel.GuidGen = @pRollBackGUID
+		END
 
 		-- Run RollBack Data  -----------------------------------------------------------------------------
 		IF (@pIsTransfer = 'Y')
@@ -665,10 +681,12 @@ BEGIN
 										,
 										wSysRemark = CONCAT (
 											N'系統取消 - ',
-											@pRemark
+											CASE WHEN @pType = 'PROGRAM_EXCHANGER' THEN pr.Remark ELSE @pRemark END 
 											),
 										wRefNo = wRefNo
-									FROM #VoidData
+									FROM #VoidData vd
+									LEFT JOIN @sProgramExchangeRemark pr
+									ON vd.wCurrCode = pr.CurrCode
 									WHERE wRowNum = @sLoopStart
 									FOR XML RAW('TransferModelDtl'),
 										TYPE
@@ -1706,7 +1724,7 @@ BEGIN
 				ON pcd.ProgramCentreRID = pc.RowID
 				WHERE pcd.UUID = @pRollBackGUID
 
-				UPDATE pcd SET pcd.RecType = 'T'
+				UPDATE pcd SET pcd.RecStatus = 'T'
 				, pcd.UpdBy = @pUpdBy
 				, pcd.UpdDT = @sNow
 				FROM SUNERP.dbo.ProgramCentreDtl pcd 
@@ -1818,9 +1836,89 @@ BEGIN
 			END
 		END
 
-		--------------------------------------------------------------------------------------------------------
+		--Update Program Centre 推薦人--------------------------------------------------------------------------------------------------------------
+		IF (
+			@pTryRun = 'N'
+			AND @pType = 'PROGRAM_EXCHANGER'
+		)
+		BEGIN
+			--Rollback ProgramCentre
+			BEGIN 
+
+				UPDATE pc SET pc.ReferrerRecStatus = 'S' 
+				,pc.UpdBy = @pUpdBy
+				,pc.UpdDT = @sNow
+				FROM SUNERP.dbo.ProgramCentreDtl pcd
+				INNER JOIN sunerp.dbo.ProgramCentre pc
+				ON pcd.ProgramCentreRID = pc.RowID
+				WHERE pcd.UUID = @pRollBackGUID
+
+				UPDATE pcd SET pcd.RecStatus = 'T'
+				, pcd.UpdBy = @pUpdBy
+				, pcd.UpdDT = @sNow
+				FROM SUNERP.dbo.ProgramCentreDtl pcd 
+				WHERE pcd.UUID = @pRollBackGUID
+
+				UPDATE erl SET
+				erl.GuidVoid = @sGuid
+				, erl.UpdBy = @pUpdBy
+				, erl.UpdDT = @sNow
+				, erl.RecStatus = 'T'
+				FROM SUNERP.dbo.ProgramCentreExchangeLog erl
+				WHERE erl.GuidGen = @pRollBackGUID
+
+			END
+		END
+
+		--Update ReferrerChipTran --------------------------------------------------------------------------------------------------------------
+		IF (
+			@pTryRun = 'N'
+			AND @sRunReferrer = 'Y'
+		)
+		BEGIN
+			--SetReferrerChipTran
+			DECLARE @vJson      NVARCHAR(MAX) = ''
+
+			SET @vJson = (
+				SELECT  0 AS RowID,
+                        @sNow AS CrtTimestamp,
+                        rct.ReferrerProfileRID,
+                        rct.CompNo,
+                        rct.CageCodeIn,
+                        CASE WHEN rct.TranType = 'CS' THEN 'CR' ELSE 'CS' END AS TranType,
+                        rct.SubType,
+                        rct.CurrCode,
+                        rct.FxRate,
+                        rct.Amt,
+                        rct.TotSetAmt,
+                        @sGuid AS UUID,
+                        rct.IsTransfer,
+                        rct.CustomerRid,
+                        @pRemark AS SysRemark,
+                        '' AS Remark,
+                        @pUpdBy AS UpdBy,
+                        @sNow AS UpdDT,
+                        @pAuthBy AS AuthBy
+				FROM sunerp.dbo.ReferrerChipTran rct
+				WHERE rct.UUID = @pRollBackGUID
+				FOR JSON PATH
+			);
+
+			EXEC SUNERP.spa.SetReferrerChipTran @pBaseJson = N'{"TestMode":0,"NonceToken":""}',             -- nvarchar(max)
+			                             @pJson = @vJson,                 -- nvarchar(max)
+			                             @pActionType = 'I',            -- char(1)
+			                             @pMainCompNo = @pMainCompNo,             -- int
+			                             @pIsReturnRID = 'N',           -- char(1)
+			                             @pErrCode = @pErrCode OUTPUT, -- int
+			                             @pErrMsg = @pErrMsg OUTPUT    -- nvarchar(200)
+
+			IF @pErrCode > 0 BEGIN		
+				RAISERROR (@pErrMsg, 16, 1);
+			END; 	
+		END
 
 		--------------------------------------------------------------------------------------------------------
+		
 		--Update eTransferCentre  ------------------------------------------------------------------------------
 		IF (@pTryRun = 'N')
 		BEGIN
@@ -1834,6 +1932,62 @@ BEGIN
 			FROM eTransferCentre etc
 			WHERE wGuid = @pRollBackGUID;
 		END;
+		--------------------------------------------------------------------------------------------------------
+		--Recal magentbalDtl
+		IF (@pTryRun = 'N')
+		BEGIN
+			DECLARE @sAgentCodeInStr VARCHAR(1000) = ''
+
+			SELECT @sAgentCodeInStr = @sAgentCodeInStr + tt.wAgentCodeIn + ',' 
+			FROM #VoidData tt
+			inner JOIN dbo.mAgent ma
+			ON tt.wAgentCodeIn = ma.wAgentCodeIn
+			WHERE ma.wType= 'AGENT'
+
+			SET @sAgentCodeInStr = SUBSTRING(@sAgentCodeInStr, 0, LEN(@sAgentCodeInStr))
+				 
+			--EXEC Rollsmary_Archive.dbo.RecalmAgentBalDtlTran @pAgentCodeInStr = @sAgentCodeInStr,                      -- varchar(14)
+			--			@pCutOffDate = @sUpdDt ,    -- datetime2(7)
+			--			@pCutOffDateEnd = NULL, -- datetime2(7)
+			--			@pRunUpdate = 'Y',                        -- char(1)
+			--			@pErrCode = @pErrCode OUTPUT,            -- int
+			--			@pErrMsg = @pErrMsg OUTPUT               -- nvarchar(200)
+
+			IF	ISNULL(@sAgentCodeInStr, '') <> ''
+				 BEGIN
+				--Queue-----------
+				DECLARE  @vXML XML,
+					@vSpName VARCHAR(50) = 'Rollsmary_Archive.dbo.RecalmAgentBalDtlTran',
+					@vSpParam NVARCHAR(MAX)
+
+				SET @vSpParam = '@pAgentCodeInStr=' + 'N''' + @sAgentCodeInStr + '''' +  
+								', @pCutOffDate=''' + FORMAT(@sUpdDt,'yyyy-MM-dd HH:mm:ss.fffffff') + '''' + 
+								', @pCutOffDateEnd= NULL' + 
+								', @pRunUpdate=''Y''' +
+								',@pErrCode=@pErrCode OUTPUT,@pErrMsg=@pErrMsg OUTPUT '
+
+
+				SELECT @vXML = (
+					SELECT @pMainCompNo AS wCompNo,
+						'RECALMAGENTBALDTLTRAN' AS wProcsType,
+						@vSpName AS wSpName,
+						@vSpParam AS wSpParam,
+						@pUpdBy AS wUpdBy
+					FOR XML RAW('Record'),
+						ROOT('DataSet')
+					)
+
+
+				EXEC [spa].[SetQueProcs] 'RECALMAGENTBALDTLTRAN',
+					@vXML,
+					@pErrCode OUTPUT,
+					@pErrMsg OUTPUT
+				
+				IF @pErrCode > 0 BEGIN
+					RAISERROR ('UPDATE mAgentBalDtlTran ERROR', 16, 1);
+				END
+			END
+		END
 
 		--------------------------------------------------------------------------------------------------------
 		IF @sBeginTranCount = 0

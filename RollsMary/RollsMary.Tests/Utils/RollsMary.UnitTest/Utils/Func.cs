@@ -160,7 +160,8 @@ namespace RollsMary.UnitTest {
         }
 
         public static TestResultDtlModel GetTestResultObject(string sTestBatchID, DateTime dtStart, DateTime dtEnd, long iDuration, string sClassName, string sFunctionName,
-                                                                int iTestCaseSeqNo, string sInputJson, string sOutputJson, string sTestResult, string sTestResultMessage, long? sTestRID = null) {
+                                                                int iTestCaseSeqNo, string sInputJson, string sOutputJson, string sTestResult, string sTestResultMessage,
+                                                                int sRtnCode = 0, long? sTestRID = null, int sResultLen = 0) {
             TestResultDtlModel testresult = new TestResultDtlModel() {
                 wDuration = iDuration,
                 wProjectName = RollsMary.UnitTest.Global.TestInfo.Info().TestInfoDtl.Where(q => q.ClassName == TestContext.CurrentContext.Test.ClassName).Select(q => q.ProjectName).FirstOrDefault(),
@@ -172,10 +173,12 @@ namespace RollsMary.UnitTest {
                 wFunctionName = sFunctionName,
                 wTestCaseSeqNo = iTestCaseSeqNo,
                 wInputJson = sInputJson,
+                wUrlPath = "",
                 wResultJson = sOutputJson,
                 wTestResult = sTestResult,
-                wTestResultMessage = sTestResultMessage
-
+                wResultLen = sResultLen,
+                wTestResultMessage = sTestResultMessage,
+                wRtnCode = sRtnCode
             };
 
             return testresult;
@@ -247,6 +250,7 @@ namespace RollsMary.UnitTest {
             }
             return _rtn;
         }
+
 
         public static bool SaveTestFlowResult(DateTime? dtTestStartTime, List<TestFlowResultDtlModel> listTestResult, int iPassCount, int iFailCount, string sConnectionString, string testProcessID = "") {
             /* no need to skip when count is zero, need to update PassCount at AfterAllTest
@@ -770,6 +774,10 @@ namespace RollsMary.UnitTest {
             string _inputJson = "";
             long? _testRID = null;
             long _elapsedMilliseconds = (pSw != null) ? pSw.ElapsedMilliseconds : 0;
+            int _resultLen = 0;
+            int _rtnCode = 0;
+            bool _checkDuration = false;
+            bool _checkExpect = false;
             //var _datetimeformat = "yyyy-MM-dd HH:mm:ss:fff";
             //var _dtStart = "";
             //var _dtEnd = "";
@@ -786,9 +794,8 @@ namespace RollsMary.UnitTest {
 
             try {
                 if (pIsError) {
-                    if (IsSetUnitTestCase(pTestCase.wType) && pTestCase.wExpectTestResult == "Fail") {
-                        _sMessage = "Expected Case [Fail]";
-                        _testResult = "Pass";
+                    if (CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
+                        _checkExpect = true;
                     } else {
                         // 如果已經知係 error, 就直接加入 Test Result
                         _sMessage = pRtnMsg;
@@ -819,7 +826,16 @@ namespace RollsMary.UnitTest {
                                 } else {
                                     List<ResultSetModel> resultSetDataTable = RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure(_testSPInfo.wSchema, _testSPInfo.wStoredProceName, _testSPInfo.wProjectName);
 
-                                    if (resultSetDataTable.Count == 1 && resultSetDataTable[0].wColumnName == null && resultSetDataTable[0].wTypeStr == null) {
+                                    bool _getColumn = false;
+                                    foreach (ResultSetModel resultSet in resultSetDataTable) {
+                                        if (resultSet.wColumnName != null && resultSet.wTypeStr != null) {
+                                            _getColumn = true;
+                                            break;
+                                        }
+                                    }
+
+                                    //if (resultSetDataTable.Count == 1 && resultSetDataTable[0].wColumnName == null && resultSetDataTable[0].wTypeStr == null) {
+                                    if (_getColumn == false) {
                                         _testResult = "Fail";
                                         _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Can't get SP's result column/ SP without result column: " + _testSPInfo.wProjectName + "." + _testSPInfo.wSchema + "." + _testSPInfo.wStoredProceName;
                                     } else {
@@ -843,7 +859,8 @@ namespace RollsMary.UnitTest {
                         }
 
                     } else if (IsBasicUnitTestCase(pTestCase.wType)) {
-                        // Basic Check Case
+                        // Basic Get Case
+                        // method return OK or return list 有 record
                         if (pRtnMsg.ToUpper() == "OK" || pRtnList != null) {
 
                             _returnData = ""; // set to empty (no data compare, no need to store return data)
@@ -881,41 +898,54 @@ namespace RollsMary.UnitTest {
                                         3. pRtnList is not List, it class model eg. RollsMary.WebAPI.BTM.Models.GetAgentInfoByQRRp
                                     */
                                     _returnData = JsonConvert.SerializeObject(pRtnList);
+                                    _resultLen = _returnData.Length;
+
                                     _returnData = _returnData.Substring(0, (_returnData.Length > 50 ? 50 : _returnData.Length));
                                 } catch {
                                     _returnData = "None";
                                 }
                             }
 
-                            // method return OK or return list 有 record    
-                            if ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds / 1000) > pTestCase.wMaxSec)) {
-                                // check time limit exceed (timeout)
-                                _testResult = "Fail";
-                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds * 1000) > pTestCase.wMaxSec) ? (" Time is longer than expected: " + (pSw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                            } else if ((pRtnList == null)) {
-                                // some sp return "OK" but result list is null
-                                // record count can allow zero because only check sp runnable, not for result compare
-                                // but not allow null result list (some result list get from method FirstOrDefault())
-                                _testResult = "Fail";
-                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "null result output";
+                            // check Expect case
+                            if (_testResult != "Fail") {
+                                _checkExpect = CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage);
                             }
 
                             // test case success
+                            _checkDuration = false;
                             if (_testResult != "Fail") {
-                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Basic Test case is passed";
-                                _testResult = "Pass";
+                                if (_checkExpect == false && pRtnMsg.ToUpper() != "" && !(new[] { "OK", "SUCCESS" }.Contains(pRtnMsg.ToUpper()))) {
+                                    _testResult = "Fail";
+                                    _sMessage = "Exception Error: ";
+                                    _sMessage += (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "");
+                                } else if ((pRtnList == null)) {
+                                    // some sp return "OK" but result list is null
+                                    // record count can allow zero because only check sp runnable, not for result compare
+                                    // but not allow null result list (some result list get from method FirstOrDefault())
+                                    _testResult = "Fail";
+                                    _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "null result output";
+                                } else {
+                                    _testResult = "Pass";
+                                    _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "");
+                                    _sMessage += "Basic Test case is passed";
+
+                                    //// 1. check time limit at code if need, 2. expect case can't check the time limit
+                                    //if (_checkDuration == true && pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds / 1000) > pTestCase.wMaxSec) {
+                                    //    _sMessage += ", but time is longer than expected: " + (pSw.ElapsedMilliseconds / 1000).ToString() + "sec";
+                                    //}
+                                }
                             }
                         } else {
-                            if (pRtnMsg != "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
-                                _sMessage = "Expected Case [Fail]: " + "Basic Test case is passed";
-                                _testResult = "Pass";
-                            } else {
-                                _testResult = "Fail";
-                                _sMessage = pRtnMsg;
+                            _testResult = "Fail";
+                            _sMessage = pRtnMsg;
+
+                            if (CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
+                                _checkExpect = true;
                             }
                         }
                     } else if (IsCompareUnitTestCase(pTestCase.wType)) {
                         // Result Compare Check Case
+                        // method return OK or return list 有 record 
                         if (pRtnMsg.ToUpper() == "OK" || pRtnList != null) {
 
                             // Check Record Count
@@ -936,31 +966,39 @@ namespace RollsMary.UnitTest {
                                 _returnData = JsonConvert.SerializeObject(pRtnList);
                             }
 
-                            // method return OK or return list 有 record    
-                            if ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds / 1000) > pTestCase.wMaxSec)) {
-                                // check time limit exceed (timeout)
-                                _testResult = "Fail";
-                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds * 1000) > pTestCase.wMaxSec) ? (" Time is longer than expected: " + (pSw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                            } else if ((pRtnList == null) || ((pRtnList is IList) && ((IList)pRtnList).Count == 0)) {
-                                // recordcount must greater than zero and not allow null result list
-                                _testResult = "Fail";
-                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "result count is zero or null result output";
-                            }
-
-                            // Compare Result
-                            if (pTestCase.wResultJson != _returnData && _recordCountPass == true) {
-                                _testResult = "Fail";
-                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Result Compare Not Match";
+                            // check Expect case
+                            if (_testResult != "Fail") {
+                                _checkExpect = CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage);
                             }
 
                             // test case success
+                            _checkDuration = false;
                             if (_testResult != "Fail") {
-                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Compare Test case is passed";
-                                _testResult = "Pass";
+                                if (_checkExpect == false && pRtnMsg.ToUpper() != "" && !(new[] { "OK", "SUCCESS" }.Contains(pRtnMsg.ToUpper()))) {
+                                    _testResult = "Fail";
+                                    _sMessage = "Exception Error: ";
+                                    _sMessage += (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "");
+                                } else if ((pRtnList == null) || ((pRtnList is IList) && ((IList)pRtnList).Count == 0)) {
+                                    // recordcount must greater than zero and not allow null result list
+                                    _testResult = "Fail";
+                                    _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "result count is zero or null result output";
+                                } else {
+                                    _testResult = "Pass";
+                                    _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + "Compare Test case is passed";
+
+                                    //// 1. check time limit at code if need, 2. expect case can't check the time limit
+                                    //if (_checkDuration == true && pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds / 1000) > pTestCase.wMaxSec) {
+                                    //    _sMessage += ", but time is longer than expected: " + (pSw.ElapsedMilliseconds / 1000).ToString() + "sec";
+                                    //}
+                                }
                             }
                         } else {
                             _testResult = "Fail";
                             _sMessage = pRtnMsg;
+
+                            if (CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
+                                _checkExpect = true;
+                            }
                         }
 
                     } else if (IsSetUnitTestCase(pTestCase.wType)) {
@@ -968,42 +1006,37 @@ namespace RollsMary.UnitTest {
                         if (pRtnList != null) {
                             _returnData = ""; // set to empty (no data compare, no need to store return data)
 
-                            // method return OK or return list 有 record    
-                            if ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds / 1000) > pTestCase.wMaxSec)) {
-                                // check time limit exceed (timeout)
-                                _testResult = "Fail";
-                                _sMessage = (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "") + ((pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds * 1000) > pTestCase.wMaxSec) ? (" Time is longer than expected: " + (pSw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+                            // check Expect case
+                            if (_testResult != "Fail") {
+                                _checkExpect = CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage);
                             }
 
                             // test case success
                             if (_testResult != "Fail") {
-                                if (pRtnMsg == "OK" && pTestCase.wExpectTestResult == "") {
-                                    _sMessage = "Expected Case [Pass]: " + "Set Test case is passed.";
-                                    _testResult = "Pass";
-
-                                } else if (pRtnMsg != "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
-                                    _sMessage = "Expected Case [Fail]: " + "Set Test case is passed.";
-                                    _testResult = "Pass";
-
-                                } else if (pRtnMsg == "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
-                                    _sMessage = "CASE: " + pTestCase.wDesc + ", Expect Result is Fail but the return is Passed";
+                                if (_checkExpect == false && pRtnMsg.ToUpper() != "" && !(new[] { "OK", "SUCCESS" }.Contains(pRtnMsg.ToUpper()))) {
                                     _testResult = "Fail";
-
+                                    _sMessage = "Exception Error: ";
+                                    _sMessage += (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "");
                                 } else {
-                                    _sMessage = "Unexpected Case : " + (pRtnMsg.Trim() != "" ? pRtnMsg + "; " : "");
-                                    _testResult = "Fail";
+                                    _testResult = "Pass";
+
+                                    if (_checkExpect == false) {
+                                        _sMessage = "Test case is passed.";
+
+                                        //// 1. check time limit at code if need, 2. expect case can't check the time limit
+                                        //if (_checkDuration == true && pTestCase.wMaxSec > 0 && (pSw.ElapsedMilliseconds / 1000) > pTestCase.wMaxSec) {
+                                        //    _sMessage += ", but time is longer than expected: " + (pSw.ElapsedMilliseconds / 1000).ToString() + "sec";
+                                        //}
+                                    }
                                 }
-                                _sMessage += " (SP Return Error Code: " + pTestCase.wRtnErrCode.ToString() + " Error Message: " + pTestCase.wRtnMsg + ")";
+                                // _sMessage += " (SP Return Error Code: " + pTestCase.wRtnErrCode.ToString() + " Error Message: " + pTestCase.wRtnMsg + ")";
                             }
                         } else {
                             _testResult = "Fail";
                             _sMessage = pRtnMsg;
 
-                            if (pRtnMsg != "OK" && pTestCase.wExpectTestResult.Trim() == "Fail") {
-                                _sMessage = "Expected Case [Fail]: " + "Set Test case is passed.";
-                                _sMessage += " (SP Return Error Code: " + pTestCase.wRtnErrCode.ToString() + " Error Message: " + pTestCase.wRtnMsg + ")";
-                                _testResult = "Pass";
-
+                            if (CheckExpectResult(pTestCase.wType, pTestCase.wExpectTestResult, pTestCase.wResultJson, _returnData, pRtnMsg, ref _testResult, ref _sMessage)) {
+                                _checkExpect = true;
                             }
                         }
                     } else {
@@ -1019,13 +1052,19 @@ namespace RollsMary.UnitTest {
 
             //_dtEnd = DateTime.Now.ToString(_datetimeformat); // include sp get result time
             DateTime dtEnd = DateTime.Now;
+            if (_testResult == "Pass") {
+                _rtnCode = 200;
+            } else if (_testResult == "Fail") {
+                _rtnCode = 400;
+
+            }
             _testResultDtlModel = Func.GetTestResultObject(pGUIDForTestBatchNo,
                                     //DateTime.ParseExact(_dtStart, _datetimeformat, CultureInfo.InvariantCulture),
                                     //DateTime.ParseExact(_dtEnd, _datetimeformat, CultureInfo.InvariantCulture),
                                     dtStart, dtEnd,
                                     _elapsedMilliseconds,
                                     TestContext.CurrentContext.Test.ClassName,
-                                    TestContext.CurrentContext.Test.MethodName, pTestCaseSeqNo, _inputJson, _returnData, _testResult, _sMessage, _testRID);
+                                    TestContext.CurrentContext.Test.MethodName, pTestCaseSeqNo, _inputJson, _returnData, _testResult, _sMessage, _rtnCode, _testRID, _resultLen);
             if (pTestResultList != null)
                 pTestResultList.Add(_testResultDtlModel);
 
@@ -1039,6 +1078,60 @@ namespace RollsMary.UnitTest {
             }
 
             return _testResultDtlModel;
+        }
+
+        public static bool CheckExpectResult(string pCaseType, string pExpectResult, string pResultExpect, string pResult, string pRtnMsg, ref string pTestResult, ref string pTestMessage) {
+            bool _checkExpect_fn = false;
+            bool _isExpectError = false;
+            string _expectCheckType = "";
+            string _expectResult = pExpectResult.Trim();
+
+            if (pCaseType == "RESULT_CHECK" || _expectResult != "") {
+                _checkExpect_fn = true;
+
+                // Checking
+                if (pCaseType == "RESULT_CHECK") {
+                    // Compare Result
+                    _expectCheckType = "Result";
+                    if (pResult.Contains(pResultExpect)) {
+                        pTestResult = "Pass";
+                        _isExpectError = true;
+                    } else {
+                        pTestResult = "Fail";
+                    }
+                } else if (_expectResult != "Fail") {
+                    // Compare Error Message
+                    _expectCheckType = "Error";
+                    if (pRtnMsg.Contains(_expectResult)) {
+                        pTestResult = "Pass";
+                        _isExpectError = true;
+                    } else {
+                        pTestResult = "Fail";
+                    }
+                } else if (_expectResult == "Fail") {
+                    // Check Status
+                    _expectCheckType = "Status";
+                    if (pRtnMsg != "OK" && _expectResult == "Fail") {
+                        pTestResult = "Pass";
+                    } else if (pRtnMsg == "OK" && _expectResult == "Fail") {
+                        pTestResult = "Fail";
+                        _isExpectError = true;
+                    }
+                }
+
+                if (pTestResult == "Pass") {
+                    pTestMessage = string.Format("Expected Case: Pass, (matched with {0})", _expectCheckType);
+                } else {
+                    pTestMessage = string.Format("Expected Case: Fail, (not match with {0} - {1})", _expectCheckType, _expectResult.Substring(0, 100));
+                }
+
+                if (_isExpectError == false && pRtnMsg != "OK") {
+                    pTestMessage = pTestMessage.Replace("Expected Case:", "Expected Case (?):");
+                    pTestMessage += " (SP return error : " + pRtnMsg + ")";
+                }
+            }
+
+            return _checkExpect_fn;
         }
 
         public static TestFlowResultDtlModel AddToTestFlowResult(object pRtnList, string pGUIDForTestBatchNo, Stopwatch pSw, int pTestCaseSeqNo, TestFlowCaseModel pTestCase, string pRtnMsg, bool pIsError,
@@ -1203,6 +1296,6 @@ namespace RollsMary.UnitTest {
             }
             //return rtnStatus;
         }
-             
+
     }
 }

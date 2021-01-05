@@ -7,31 +7,38 @@ namespace CRM.DataTests.StepDefinitions {
     public class MarketingSteps {
 
         private Data.FlowTests.MarketingFlowTests _flowTest = null;
+        private bool _isPass = false;
 
         [Given(@"get steps from feature marketing of processGrp '(.*)'")]
         public void GivenGetStepsFromFeatureMarketingOfProcessGrp(string p0) {
             _flowTest = new Data.FlowTests.MarketingFlowTests();
             _flowTest.Setup();
-            bool pass = _flowTest.stepStart(p0, true);
-            Assert.IsTrue(pass, "stepStart: it is OK?");
+            _isPass = _flowTest.stepStart(p0, true);
+            Assert.IsTrue(_isPass, "stepStart: it is OK?");
         }
 
         [Given(@"do DataCompare")]
         public void GivenDoDataCompare() {
-            bool pass = _flowTest.stepDataCompare();
-            Assert.IsTrue(pass, "stepDataCompare: it is OK?");
+            if (_isPass) {
+                _isPass = _flowTest.stepDataCompare();
+                try { Assert.IsTrue(_isPass, "stepDataCompare: it is OK?"); } catch { }
+            }
         }
 
         [Given(@"do SetTestFlowTranDel")]
         public void GivenDoSetTestFlowTranDel() {
-            bool pass = _flowTest.stepFinish();
-            Assert.IsTrue(pass, "stepFinish: it is OK?");
+            if (_isPass) {
+                _isPass = _flowTest.stepFinish();
+                try { Assert.IsTrue(_isPass, "stepFinish: it is OK?"); } catch { }
+            }
         }
 
         [Given(@"do SetCorpEvent with remark '(.*)'")]
         public void GivenDoSetCorpEvent(string p_remark) {
-            bool pass = _flowTest.stepSetCorpEvent(p_remark);
-            Assert.IsTrue(pass, "stepSetCorpEvent: it is OK?");
+            if (_isPass) {
+                _isPass = _flowTest.stepSetCorpEvent(p_remark);
+                try { Assert.IsTrue(_isPass, "stepSetCorpEvent: it is OK?"); } catch { }
+            }
         }
 
     }

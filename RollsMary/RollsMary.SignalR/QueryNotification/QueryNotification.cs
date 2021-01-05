@@ -9,7 +9,7 @@ using RollsMary.SignalR.QueryNotification;
 
 namespace RollsMary.QueryNotification {
     public class Core {
-        private const bool IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY = true;
+        private const bool IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY = false;
         private const string RM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.RollsMaryConnectionString";
         private const string CRM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.CRMConnectionString";
         private const string SUNERP_CONNECTION_STR = "RollsMary.Data.Properties.Settings.SUNERPConnectionString";

@@ -925,6 +925,18 @@
                                                 Visibility="{Binding NVisAgentList}">
                                                 <uc:UcAgentListView DataContext="{Binding UcAgentListVM}" />
                                             </StackPanel>
+
+                                            <!--  UcCustomer  -->
+                                            <StackPanel
+                                                Grid.Row="{Binding SeqUcCustomer}"
+                                                Margin="0,0,0,3"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding NVisCustomer}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wUcCustomerText}" />
+
+                                                <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
+                                            </StackPanel>
+                                            
                                             <!--  UcCustomerID  -->
                                             <StackPanel
                                                 Grid.Row="{Binding SeqUcCustomerID}"

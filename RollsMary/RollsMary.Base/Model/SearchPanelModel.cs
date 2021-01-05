@@ -1,9 +1,9 @@
-﻿using RollsMary.Base.SystemClass;
+﻿using System.Collections.Generic;
+using RollsMary.Base.SystemClass;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
 
 namespace RollsMary.Base.Model {
 
@@ -351,6 +351,7 @@ namespace RollsMary.Base.Model {
         //RadioGrp1,
         UcCustomerID,
 
+        UcCustomer,
         UcDepartment,
         UcPhotoUpload,
 

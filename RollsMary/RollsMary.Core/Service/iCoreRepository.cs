@@ -134,6 +134,8 @@ namespace RollsMary.Core.Service {
 
         Task<GetPitRequestCountRp> GetPitRequestCount(GetPitRequestCountRt pRt);
 
+        Task<GetCFAgentApplicationCountRp> GetCFAgentApplicationCount(GetCFAgentApplicationCountRt pRt);
+
         Task<GetTelebetTranFundInRequestCountRp> GetTelebetTranFundInRequestCountAsync(GetTelebetTranFundInRequestCountRt pRt);
 
         Task<GetTelebetTranListCountRp> GetTelebetTranListCountAsync(GetTelebetTranListCountRt pRt);
@@ -161,6 +163,10 @@ namespace RollsMary.Core.Service {
         string SUNAPPS_GetQRCodeData(string pRt);
 
         SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt);
+        #endregion
+
+        #region financeapps
+        GetFinanceAppsLivePitRequestContentRp GetFinanceAppsLivePitRequestContent(GetFinanceAppsLivePitRequestContentRt pRt);
         #endregion
     }
 }

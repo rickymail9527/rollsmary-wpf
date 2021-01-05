@@ -138,6 +138,14 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["BK" + _sRow].Value = _item.RelateAgentStr;//相關戶口
                         _tempWS.Cells["BL" + _sRow].Value = _item.OtherAgentStr;//其他戶口
                         _tempWS.Cells["BM" + _sRow].Value = _item.AgentTypeStr;//基本會籍類別
+                        _tempWS.Cells["BN" + _sRow].Value = _item.AgentStatus;//狀態
+                        _tempWS.Cells["BO" + _sRow].Value = _item.AgentSex;//姓別
+                        _tempWS.Cells["BP" + _sRow].Value = (_item.AgentGiftStatus == null) ? "" : (_item.AgentGiftStatus == "FREEZE_GIFT") ? "特批凍結" : (_item.AgentGiftStatus == "DE_FREEZE_GIFT") ? "特批解凍" : (_item.AgentGiftStatus == "sys_FREEZE") ? "系統凍結" : "正常使用";//禮遇狀態
+                        _tempWS.Cells["BQ" + _sRow].Value = (_item.AgentGiftStatus == null) ? "" : (_item.AgentGiftStatus == "FREEZE_GIFT") ? "特批凍結" : (_item.AgentGiftStatus == "DE_FREEZE_GIFT") ? "特批解凍" : (_item.AgentGiftStatus == "sys_FREEZE") ? "系統凍結" : "正常使用";//服務狀態
+                        _tempWS.Cells["BR" + _sRow].Value = (string.IsNullOrEmpty(_item.AgentFollowMD)) ? "" : "MD | " + _item.AgentFollowMD;//MD助理(主)
+                        _tempWS.Cells["BS" + _sRow].Value = (string.IsNullOrEmpty(_item.AgentFollowVIP)) ? "" : "VIP | " + _item.AgentFollowVIP;//VIP助理(主)
+                        _tempWS.Cells["BT" + _sRow].Value = (string.IsNullOrEmpty(_item.AgentFollowMD)) ? "" : "MEM | " + _item.AgentFollowMD;//MEM助理(主)
+
                         _tempStartRow++;
                     }
                 } else {

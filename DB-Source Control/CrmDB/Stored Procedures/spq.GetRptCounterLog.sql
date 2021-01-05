@@ -49,7 +49,7 @@ AS
              wType NVARCHAR(50)
         );
 
-        IF @pType='' OR EXISTS(SELECT 1 FROM @tmpFilterType WHERE wType IN('13', '14','15','16','17','20','21','25','29','30','31'))
+        IF @pType='' OR EXISTS(SELECT 1 FROM @tmpFilterType WHERE wType IN('13', '14','15','16','17','20','21','25','29','30','31','32'))
         BEGIN
             INSERT INTO #tResult(
                 wTitle,
@@ -90,7 +90,7 @@ AS
                 AND ( @pFromDt IS NULL OR eLog.wCrtDt >= @pFromDt ) 
                 AND ( @pToDt IS NULL OR  eLog.wCrtDt <= @pToDt )
                 AND ( @pType = '' OR regfil.wType IS NOT NULL )
-                AND eLog.wType IN('13', '14','15','16','17','20','21','25','29','30','31')
+                AND eLog.wType IN('13', '14','15','16','17','20','21','25','29','30','31','32')
         END;
 
         IF @pType='' OR CHARINDEX('001', @pType) > 0 --勾选了不达标

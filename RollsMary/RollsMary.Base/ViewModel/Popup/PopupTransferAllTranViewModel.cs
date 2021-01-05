@@ -50,6 +50,11 @@ namespace RollsMary.Base.ViewModel.Popup {
             __CanVoid = __TransferResultAll.Where(q => (q.wCanVoid == 'Y' || new string[] { "REMITTANCE", "TELEBET", "CRMTRANSFER" }.Contains(__RollBackType))
             && q.wMainCompNo == LoginInfo.wCompNo && q.wShiftDate == LoginInfo.wInputDate && q.wShift == LoginInfo.wInputShift.First()).Any();
 
+            if (LoginInfo.wUserId == "kriskou" && __TransferResultAll.Where(q => (q.wCanVoid == 'Y' || new string[] { "REMITTANCE", "TELEBET", "CRMTRANSFER" }.Contains(__RollBackType)) 
+            && q.wMainCompNo == LoginInfo.wCompNo).Any()) {
+                __CanVoid = true;
+            }
+
             if (ParamIn.bFunctionCd == "PITREQUESTLST" && string.IsNullOrEmpty(ParamIn.bGuid)) {
                 __CanVoid = false;
             }

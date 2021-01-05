@@ -1485,6 +1485,23 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetCFAgentApplicationCountRp GetCFAgentApplicationCount(GetCFAgentApplicationCountRt pRt) {
+            GetCFAgentApplicationCountRp _rp = new GetCFAgentApplicationCountRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.Result = _info.GetCFAgentApplicationCount(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.Result = null;
+            }
+
+            return _rp;
+        }
+
         public GetTelebetTranFundInRequestCountRp GetTelebetTranFundInRequestCount(GetTelebetTranFundInRequestCountRt pRt) {
             GetTelebetTranFundInRequestCountRp _rp = new GetTelebetTranFundInRequestCountRp();
 
@@ -1743,5 +1760,25 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
         #endregion
+
+
+        #region financeapps
+        public GetFinanceAppsLivePitRequestContentRp GetFinanceAppsLivePitRequestContent(GetFinanceAppsLivePitRequestContentRt pRt) {
+            GetFinanceAppsLivePitRequestContentRp _rp = new GetFinanceAppsLivePitRequestContentRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetFinanceAppsLivePitRequestContent(pRt,  ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+        #endregion
+
     }
 }

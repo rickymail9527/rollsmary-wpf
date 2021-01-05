@@ -93,6 +93,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lst.Add(new Option() { Key = "wOverseasArea", Title = Lang.txtArea, wDescr = Lang.txtOther, KeyID = 72 });
 
+            __lst.Add(new Option() { Key = "wReferrerProfileRID", Title = Lang.wReferrer, wDescr = Lang.txtOther, KeyID = 136 });
 
 
 
@@ -177,6 +178,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lst.Add(new Option() { Key = "wFreeHandlingFee", Title = Lang.txtFreeHandlingFee, wDescr = Lang.txtFreeHandlingFee, KeyID = 134 });
 
+            __lst.Add(new Option() { Key = "wExcludeSMSNotice", Title = Lang.txtExcludeSMSNotice, wDescr = Lang.txtAgentSpecialLabel, KeyID = 137 });
 
         }
 

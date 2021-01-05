@@ -42,7 +42,7 @@ BEGIN TRY
 					  wKeyCol BIGINT)
     DECLARE @RowID BIGINT, @wCompNo INT, @wCageCodeIn varchar(14), @wAgentCode NVARCHAR(20), @wSubCode NVARCHAR(2), @wAgentCodeIn varchar(14),
     @wCName NVARCHAR(50), @wEName NVARCHAR(40), @wNickName NVARCHAR(40), @wSex VARCHAR(1), @wBirthDate DATETIME, @wAddress NVARCHAR(200),
-    @wTel NVARCHAR(150), @wTelSMS NVARCHAR(200), @wTelSMS_Roll NVARCHAR(200), @wIDType VARCHAR(50), @wOthersIDType NVARCHAR(50), @wIDNo VARCHAR(50), @wIDExpireDate DATE, @wNationality VARCHAR(50),
+    @wTel NVARCHAR(150), @wTelSMS NVARCHAR(200), @wTelSMS_Roll NVARCHAR(200), @wIDType VARCHAR(50), @wOthersIDType NVARCHAR(50), @wIDNo VARCHAR(50), @wIDExpireDate DATE, @wNationality VARCHAR(50), @wReferrerRid BIGINT,
     @wProvince VARCHAR(30), @wLang1 VARCHAR(50), @wLang2 VARCHAR(50), @wEmail NVARCHAR(50), @wRemark NVARCHAR(500), @wGroupRemark NVARCHAR(2000),
     @wWebPassword VARCHAR(64), @wAgentLevel int, @wUpLvlAgentCodeIn varchar(14), @wIntroducerCodeIn VARCHAR(14), @wIntroducerCodeIn2 VARCHAR(14),
     @wIntroducerRemark NVARCHAR(200), @wAllLevelAgentCodeIn NVARCHAR(200), @wMemberCardNo NVARCHAR(20), @wAuComm VARCHAR(1), @wAuStore VARCHAR(1),
@@ -331,7 +331,7 @@ BEGIN TRY
 		    #sDataSet_SetUsrSMSTel_Tmp
 		FROM OPENXML (@vDocHandle_UsrSMSTel, 'DataSet/Record', 1)
 		WITH (
-			RowID BIGINT, wAgentCodeIn VARCHAR(14), wCustomerRid VARCHAR(14), wType VARCHAR(10), wUserLineGrp NVARCHAR(10), wDialCode VARCHAR(5), wTel VARCHAR(20), wSMSGrp VARCHAR(50), wSeq INT, wCountryCode CHAR(3), wSunBinding char(1),wUpdBy BIGINT,wUpdDt DATETIME2(7),wStatus CHAR(1), RecordState VARCHAR(1)
+			RowID BIGINT, wAgentCodeIn VARCHAR(14), wCustomerRid VARCHAR(14), wType VARCHAR(10), wUserLineGrp NVARCHAR(10), wDialCode VARCHAR(5), wTel VARCHAR(20), wSMSGrp VARCHAR(50), wSeq INT, wCountryCode CHAR(3), wSunBinding char(1),wUpdBy BIGINT,wUpdDt DATETIME2(7),wStatus CHAR(1), wReferrerRid BIGINT, RecordState VARCHAR(1)
 		)
 
 	/*
@@ -373,7 +373,7 @@ BEGIN TRY
     SET @sCheckLineGrp = '';
     IF (SELECT
 			COUNT(*)
-	   FROM mCompanyLineGrp
+	   FROM RollsMary.dbo.mCompanyLineGrp
 	   WHERE wExpireYearMth = ''
 		AND wLineGrp = @wLineGrp) > 0
 	   BEGIN
@@ -850,6 +850,7 @@ BEGIN TRY
 	 --OP#17353 && OP#17113_Fixbug 20180321 
 	IF (ISNULL(@sAuthCheckCount, 0)) > 0
 	BEGIN
+		SET @pRtnCode = 1
 		SET @pErrMessage = N'暱稱不能與[授權人]或[幕後老闆]或[幕佬 - MD提供] 名稱相同'
 		RAISERROR (@pErrMessage, 16, 1);
 	END
@@ -858,6 +859,7 @@ BEGIN TRY
 	IF (ISNULL(@sAgentCheckCount, 0)) > 0
 	BEGIN
 		--RAISERROR (N'暱稱不能與[戶主]或[授權人] 其中一個名稱相同', 16, 1); OP#17353 && OP#17113_Fixbug 20180321 
+		SET @pRtnCode = 1
 		SET @pErrMessage = N'暱稱不能與[上線]名稱相同'
 		RAISERROR (@pErrMessage, 16, 1);
 	END
@@ -866,6 +868,7 @@ BEGIN TRY
 	IF (ISNULL(@sXmlCheckCount, 0)) > 0
 	BEGIN
 		--RAISERROR (N'暱稱不能與[戶主]或[授權人] 其中一個名稱相同', 16, 1); OP#17353 && OP#17113_Fixbug 20180321 
+		SET @pRtnCode = 1
 		SET @pErrMessage = N'暱稱不能與[戶主]名稱相同'
 		RAISERROR (@pErrMessage, 16, 1);
 	END
@@ -1450,6 +1453,7 @@ BEGIN TRY
 		    wUpdBy,
 		    wUpdDt,
 		    wStatus
+			, wReferrerRid
 		)
 		SELECT 
 			@SMSTelRowID_Auth + ROW_NUMBER() OVER (ORDER BY RowID),
@@ -1467,6 +1471,7 @@ BEGIN TRY
             @wUpdBy AS wUpdBy,
             @wUpdDt AS wUpdDt,
             'A' AS wStatus 
+            , sdssustt.wReferrerRid
 		FROM #sDataSet_SetUsrSMSTel_Tmp sdssustt
 		WHERE 
 			sdssustt.wSMSGrp IN ('TEL_GRP_TEL', 'TEL_GRP_OTHERS')
@@ -2107,6 +2112,48 @@ BEGIN TRY
 		
     SET @pRtnCode = 0
     SET @pErrMessage = 'OK'
+
+	------------------NEW AUTH SMS-------------------------------------------------------------------------------
+	IF @wType = 'AUTH'
+	BEGIN
+		DECLARE @sJsonSMSQueRequest NVARCHAR(4000), 
+				@sXML_RelatedAgentSMSQue XML;
+
+		SET @sJsonSMSQueRequest
+			= CONCAT('{"pSMSType":"AGENT_NEW_AUTH","pAgentCodeIn":"',@wAgentCodeIn,'","pUpdDT":"',GETDATE(),'","pAuthBy":',@wAuthBy,',"pUpdBy":', @wUpdBy,'}')
+		
+		SET @sXML_RelatedAgentSMSQue =
+		(
+			SELECT --TOP 1
+				0								AS RowID,
+				95								AS CompNo,
+				'AGENT_NEW_AUTH'				AS SMSType,
+				@wAgentCodeIn					AS ReferRID,
+				''								AS UUID,
+				@sJsonSMSQueRequest				AS JsonRequest,
+				''								AS JsonContent,
+				'O'								AS RecStatus,
+				GETDATE()						AS CrtDT,
+				0								AS CrtBy,
+				GETDATE()						AS UpdDT,
+				0								AS UpdBy,
+				''								AS Response,
+				5								AS Priority,
+				GETDATE()						AS ActionDT
+			FOR XML RAW('Record'), ROOT('DataSet')
+		);
+		
+		EXEC SUNERP.spa.SetSMSQueProcs
+			@pXML = @sXML_RelatedAgentSMSQue,
+			@pActionType = 'I',
+			@pMainCompNo = 99,
+			@pTestMode = 0,
+			@pIsReturnRID = 'N',
+			@pNonceToken = '',
+			@pErrCode = 0,
+			@pErrMsg = '';
+	END 
+	------------------NEW AUTH SMS-------------------------------------------------------------------------------
 
     /* RESULT */
 	select a.RowID, a.wCompNo, a.wCageCodeIn, a.wAgentCode, a.wGroupNo, a.wAgentNo, a.wAgentCode_Src, a.wAgentCode_Old, 

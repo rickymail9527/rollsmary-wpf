@@ -1,5 +1,4 @@
-﻿using GalaSoft.MvvmLight;
-using GalaSoft.MvvmLight.Ioc;
+﻿using GalaSoft.MvvmLight.Ioc;
 
 using Microsoft.Practices.ServiceLocation;
 
@@ -13,38 +12,20 @@ namespace RollsMary.Core.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //Add design data later
-                SimpleIoc.Default.Register<ISignalRHubService, DesignSignalRHubService>();
-                SimpleIoc.Default.Register<Service.ICoreRepository, Service.CoreRepository>();
-                //SimpleIoc.Default.Register<MainViewModel>();
-                SimpleIoc.Default.Register<AgentNavigateHistoryViewModel>();
-                SimpleIoc.Default.Register<NavigateHistoryViewModel>();
-                SimpleIoc.Default.Register<ShiftCutViewModel>();
-                SimpleIoc.Default.Register<LoginViewModel>();
-                SimpleIoc.Default.Register<NavigationBarViewModel>();
-                SimpleIoc.Default.Register<ChangeCompViewModel>();
-                SimpleIoc.Default.Register<ProfileViewModel>();
-                SimpleIoc.Default.Register<TelExtViewModel>();
-                SimpleIoc.Default.Register<CiscoBarMessageViewModel>();
-                SimpleIoc.Default.Register<DeptNotificationLstViewModel>();
-                SimpleIoc.Default.Register<TraceRemarkViewModel>();
-            } else {
-                SimpleIoc.Default.Register<ISignalRHubService, SignalRHubService>();
-                SimpleIoc.Default.Register<Service.ICoreRepository, Service.CoreRepository>();
-                //SimpleIoc.Default.Register<MainViewModel>();
-                SimpleIoc.Default.Register<AgentNavigateHistoryViewModel>();
-                SimpleIoc.Default.Register<NavigateHistoryViewModel>();
-                SimpleIoc.Default.Register<ShiftCutViewModel>();
-                SimpleIoc.Default.Register<LoginViewModel>();
-                SimpleIoc.Default.Register<NavigationBarViewModel>();
-                SimpleIoc.Default.Register<ChangeCompViewModel>();
-                SimpleIoc.Default.Register<ProfileViewModel>();
-                SimpleIoc.Default.Register<TelExtViewModel>();
-                SimpleIoc.Default.Register<CiscoBarMessageViewModel>();
-                SimpleIoc.Default.Register<DeptNotificationLstViewModel>();
-                SimpleIoc.Default.Register<TraceRemarkViewModel>();
-            }
+            SimpleIoc.Default.Register<ISignalRHubService, SignalRHubService>();
+            SimpleIoc.Default.Register<Service.ICoreRepository, Service.CoreRepository>();
+            //SimpleIoc.Default.Register<MainViewModel>();
+            SimpleIoc.Default.Register<AgentNavigateHistoryViewModel>();
+            SimpleIoc.Default.Register<NavigateHistoryViewModel>();
+            SimpleIoc.Default.Register<ShiftCutViewModel>();
+            SimpleIoc.Default.Register<LoginViewModel>();
+            SimpleIoc.Default.Register<NavigationBarViewModel>();
+            SimpleIoc.Default.Register<ChangeCompViewModel>();
+            SimpleIoc.Default.Register<ProfileViewModel>();
+            SimpleIoc.Default.Register<TelExtViewModel>();
+            SimpleIoc.Default.Register<CiscoBarMessageViewModel>();
+            SimpleIoc.Default.Register<DeptNotificationLstViewModel>();
+            SimpleIoc.Default.Register<TraceRemarkViewModel>();
         }
 
         public static MainViewModel Main {

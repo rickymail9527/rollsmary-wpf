@@ -55,6 +55,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         private bool __startedPINVerify = false;
         private bool __startedPINUpdate = false;
         private bool __startedPINReset = false;
+        private bool __startedSFPwdReset = false;
 
         private bool __NeedForceUpdateIVRPwd_Check = true; //OP#14145, 1月1日密碼認證長度必須為6-10位
         private bool __forceUpdateIVRPwd = false;
@@ -318,6 +319,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         public bool StartedDial { get { return __startedDial; } set { Set(() => StartedDial, ref __startedDial, value); RaisePropertyChanged("AllowIVRAction"); } }
         public bool StartedPINVerify { get { return __startedPINVerify; } set { Set(() => StartedPINVerify, ref __startedPINVerify, value); RaisePropertyChanged("AllowIVRAction"); } }
         public bool StartedPINReset { get { return __startedPINReset; } set { Set(() => StartedPINReset, ref __startedPINReset, value); RaisePropertyChanged("AllowIVRAction"); } }
+        public bool StartedSFPwdReset { get { return __startedSFPwdReset; } set { Set(() => StartedSFPwdReset, ref __startedSFPwdReset, value); } }
 
         public bool AllowIVRAction {
             get {
@@ -339,8 +341,6 @@ namespace RollsMary.Base.ViewModel.Popup {
                 return _rtn && (!StartedPINVerify && !StartedPINReset && !StartedDial);
             }
         }
-
-
 
         public bool AllowAppIVRAction {
             get {
@@ -803,6 +803,17 @@ namespace RollsMary.Base.ViewModel.Popup {
                     __CheckTelPWDQueueCommand = new RelayCommand(CheckTelPWDQueue);
                 }
                 return __CheckTelPWDQueueCommand;
+            }
+        }
+
+        private ICommand __sfPwdResetCommand;
+
+        public ICommand SFPwdResetCommand {
+            get {
+                if (__sfPwdResetCommand == null) {
+                    __sfPwdResetCommand = new RelayCommand(OnSFPwdResetCommand);
+                }
+                return __sfPwdResetCommand;
             }
         }
 
@@ -2017,7 +2028,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 } else {
                     _rt.pVerifyDigits = Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
                 }
-                
+
 
                 GetAppsLatestStatusRp _rp = new GetAppsLatestStatusRp();
                 SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();
@@ -2438,12 +2449,22 @@ namespace RollsMary.Base.ViewModel.Popup {
         //    }
         //}
 
+        private void OnSFPwdResetCommand() {
+            if (PinVerify()) {
+                StartedSFPwdReset = true;
+            }
+        }
+
         private void OnPinVerifyCommand() {
-            // SysInfo.SignalRConnected = true; //2018-08-06 16:05 重要 這一行不要Push  by Simon
-            //SysInfo.CiscoOut.Guid = "demo";//2018-08-06 16:05 重要 這一行不要Push  by Simon
+            PinVerify();
+        }
+
+        private bool PinVerify() {
+            bool _isSuccess = true;
+
             if (!SysInfo.SignalRConnected) {
                 ShowMessage(DialogType.Warning, Lang.glabal_msgRetryForSignalRDisconnected);
-                return;
+                return false;
             }
 
             string _curGuid = "";
@@ -2463,7 +2484,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             if (string.IsNullOrEmpty(_curGuid)) {
                 ShowMessage(DialogType.Warning, Lang.txtNo + Lang.txtDial + Lang.txtConnected);
-                return;
+                return false;
             }
 
             if (IVRAuthPerson is GetIVRAuthPersonResult) {
@@ -2530,9 +2551,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                             _errMsg += "\r\n" + _rp.data.error;
 
                         MessageBox.Show(Lang.txtStartIVRProcess + Lang.msgErrFail + "(" + _authPerson.wTel + ")" + _errMsg);
+                        _isSuccess = false;
                     }
                 } catch (Exception ex) {
                     MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
+                    _isSuccess = false;
                 } finally {
                     StartedPINVerify = false;
                 }
@@ -2541,7 +2564,8 @@ namespace RollsMary.Base.ViewModel.Popup {
             if (!SysInfo.IsTelB) {
                 OnAppAuthCommand();
             }
-       
+
+            return _isSuccess;
         }
 
 
@@ -2565,7 +2589,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         private async void Load_IVRAuthPerson() {
             try {
-                GetIVRAuthPersonRp _rp = __repository.GetIVRAuthPerson(new GetIVRAuthPersonRt() { pAgentCodeIn = __PageAgentCodeIn});
+                GetIVRAuthPersonRp _rp = __repository.GetIVRAuthPerson(new GetIVRAuthPersonRt() { pAgentCodeIn = __PageAgentCodeIn });
                 if (_rp.wRecordCount > 0 && _rp.wLst != null) {
                     _rp.wLst.ToList().ForEach(e => {
                         e.wIVRMethod = IVRMethod;
@@ -3293,7 +3317,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                 string _decryptedPIN = "";
                 //細過30 為APPS 入IVR
-                if (pMessage.PIN.Length > 30) {                                
+                if (pMessage.PIN.Length > 30) {
                     using (RSACryptoServiceProvider _rsa = new RSACryptoServiceProvider()) {
                         try {
                             string _pk = "<RSAKeyValue><Modulus>vGGfdELNZ2zGYzyOlkEGw5FDie02Zxw9h1RRKudgZqSK67Ksfol29EmPM2CYqZgyYajpzVn7Tn1tD8CpZ8fkiHzWdfUqFw5Je01eVZSMpWmiXcHlxx54FnKxI1AEyFrnde9owFY2FOy3vuE/EFB7BbE+zzBVtG1w5mm1CmKq+eM=</Modulus><Exponent>AQAB</Exponent><P>3XuvxANCuUJg0dMHoKekqiXqCrAK1AfSwn+NPYxUs8lTWUAbZ1SzLvWcCcOa/r53qJluSBHOmkIL9hCpOLuxMw==</P><Q>2b1NnVwClgiHXVNt0haTzNVDzsyALFOoBCSDfkDUHPCUq2mIDkoiLR+eWuj6lDzpQfWzsp1/aFlNMhkR9K30kQ==</Q><DP>a/4KFsYMO66c7NI7zt7PEFOKSYnKzdW+sy1kXdVV24/XvxXeBsUq1UPWwIAKzBls2N1vA18DYP3BPUqkaFBENw==</DP><DQ>edGZbOKfZ8VZxnL4zENpaX4fs8FiLGqZY8fx8V7fzVkkNEqUnjoHqOs5s28JUopJjmeio9nOAFmGAPNZwmTYoQ==</DQ><InverseQ>xjwFRIHx500KJpSyM9AlxErOlnJgW3T61y9FY/9b741b3jhPmqrMb0Gxp9q3Jd8bbogcO1pwKbMJjy0cUsbSWA==</InverseQ><D>GE5gTJfx+M5IKrW9kBWD0egEVt+MjXFPXw66ClcgUR4Z7p93Mjx6ZLq5B2AHUpqYpZEt2Zkqm84DLG0nboSUL+9/ifdHzBhgsIrNmtXB1LzaZYwPR/p6pntklGkbZDJn/k+zqP4xhbobvgx0ufGJbrFUKX0qozxVoYw7dVThwQE=</D></RSAKeyValue>";
@@ -3353,7 +3377,6 @@ namespace RollsMary.Base.ViewModel.Popup {
                 SysInfo.IVR.wAgentCode_Display = IVRAuthPerson.wAgentCode_Display;
 
                 ShowMessage(DialogType.Information, Lang.txtInfoIVRAuthSuccess);
-                MessageBox.Show(Lang.txtInfoIVRAuthSuccess);
 
                 if (SysInfo.CiscoOut != null && pMessage.Guid == SysInfo.CiscoOut.Guid) {
                     SysInfo.CiscoOut.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.txtInfoIVRAuthSuccess + "\r\n" + SysInfo.CiscoOut.StatusHistory;
@@ -3371,6 +3394,72 @@ namespace RollsMary.Base.ViewModel.Popup {
                         bMsg = SysInfo.CiscoIOU.Status
                     };
                 }
+
+                if (StartedSFPwdReset) {
+                    SetCiscoAPIRp _rp;
+
+                    string _lang = wIVRLang == "MD" ? "zh-CN"
+                                : wIVRLang == "EN" ? "en"
+                                : wIVRLang == "KR" ? "kr"
+                                : wIVRLang == "JP" ? "jp"
+                                : wIVRLang == "TH" ? "th"
+                                : wIVRLang == "VN" ? "vn"
+                                : "zh-HK";
+
+                    string _curGuid = "";
+                    string _tel = "";
+                    string _countryCode = "";
+
+                    try {
+                        if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid)) {
+                            _curGuid = SysInfo.CiscoOut.Guid;
+                            _tel = SysInfo.CiscoOut.TelNo;
+                            _countryCode = SysInfo.CiscoOut.CountryCode;
+                        } else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
+                            _curGuid = SysInfo.CiscoIn.Guid;
+                            _tel = SysInfo.CiscoIn.TelNo;
+                            _countryCode = SysInfo.CiscoIn.CountryCode;
+                        } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid)) {
+                            _curGuid = SysInfo.CiscoIOU.Guid;
+                            _tel = SysInfo.CiscoIOU.TelNo;
+                            _countryCode = SysInfo.CiscoIOU.CountryCode;
+                        }
+
+                        if (string.IsNullOrEmpty(_tel) || string.IsNullOrEmpty(_countryCode)) {
+                            if (IVRAuthPerson is GetIVRAuthPersonResult) {
+                                GetIVRAuthPersonResult _authPerson = IVRAuthPerson as GetIVRAuthPersonResult;
+                                _tel = _authPerson.wTel;
+                                _countryCode = _authPerson.wDialCode;
+                            }
+                        }
+
+                        if (!string.IsNullOrEmpty(_tel) && !string.IsNullOrEmpty(_countryCode)) {
+                            _rp = __IVRrepository.SetAPIOtp(new SetAPIOtpRt() { bMainCompNo = LoginInfo.wCompMainNo, pGuid = _curGuid, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pLang = _lang, pDialCode = _countryCode, pTel = _tel });
+
+                            if (_rp != null && _rp.data != null && _rp.data.status != null && _rp.data.status.ToUpper() == "OK") {
+                                MessageBox.Show($"OTP {Lang.txtAlready + Lang.txtSend}");
+                            } else {
+                                string _errMsg = "";
+
+                                if (_rp != null && !string.IsNullOrEmpty(_rp.msg) && _rp.msg != "OK")
+                                    _errMsg = "\r\n" + _rp.msg;
+
+                                if (_rp != null && _rp.data != null && !string.IsNullOrEmpty(_rp.data.error))
+                                    _errMsg += "\r\n" + _rp.data.error;
+
+                                MessageBox.Show($"OTP {Lang.txtSend + Lang.msgErrFail}({_errMsg})");
+                            }
+                        } else {
+                            MessageBox.Show("SF" + Lang.txtResetPwd + Lang.msgErrFail + $"({(string.IsNullOrEmpty(_tel) ? (Lang.txtTel + Lang.global_txtNotObtained) : (Lang.txtTel + Lang.global_txtNotObtained))})");
+                        }
+                    } catch (Exception ex) {
+
+                    } finally {
+                        StartedSFPwdReset = false;
+                    }
+                }
+
+                MessageBox.Show(Lang.txtInfoIVRAuthSuccess);
 
                 PopupClose(true);
             }

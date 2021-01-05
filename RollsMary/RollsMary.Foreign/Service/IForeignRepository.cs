@@ -52,6 +52,10 @@ namespace RollsMary.Foreign.Service {
 
         Task<GetForeignTourByTourNoRp> GetForeignTourByTourNoAsync(GetForeignRt pRt);
 
+        Task<GetIOU_ForeignRp> GetIOU_Foreign(int? pCompNo, string pAgentCodeIn, string pRollTranNo, DateTime? pStartDateTime, string pCurrCode, string pCurrCodeAvailable);
+
+        Task<SetRollTranSMSStatusForeignRp> SetRollTranSMSStatusForeign(long? pRollTranRid);
+
         Task<GetForeignTranDtlRollRp> GetForeignTranDtlRollAsync(GetForeignTranDtlRollRt pRt);
 
         Task<SetForeignV2Rp> SetForeignV2(SetForeignV2Rt pRt);

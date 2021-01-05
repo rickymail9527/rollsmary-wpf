@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Transactions;
+using System.Web.Script.Serialization;
 
 namespace RollsMary.Data.Infos.IVR.Tests {
     [TestFixture()]
@@ -290,8 +291,13 @@ namespace RollsMary.Data.Infos.IVR.Tests {
                     string pGuid = "";
                     List<SC_SetRequestIDResult> pSetRequestIDResult = new List<SC_SetRequestIDResult>();
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))  // when wType = [STRUCTURE] skip this 
-                            _rtnList = __info.GetAppsLatestStatus(JsonConvert.DeserializeObject<GetAppsLatestStatusRt>(_t.wInputJson), ref pSetRequestIDResult, ref _rtnMsg, ref pGuid);
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            GetAppsLatestStatusRt _rt = JsonConvert.DeserializeObject<GetAppsLatestStatusRt>(_t.wInputJson);
+                            _rt.pGuid = Guid.NewGuid().ToString();
+                            _t.wInputJson = new JavaScriptSerializer().Serialize(_rt);                          
+
+                            _rtnList = __info.GetAppsLatestStatus(_rt, ref pSetRequestIDResult, ref _rtnMsg, ref pGuid);
+                        }
 
                         TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, typeof(SC_SetRequestIDResult), __testresultlist);
                         //__testresultlist.Add(_testResultDtlModel);

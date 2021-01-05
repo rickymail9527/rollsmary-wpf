@@ -425,6 +425,10 @@
         public const string ACCOUNTTYPE_UP_COMP = "ACCOUNTTYPE_UP_COMP";
         public const string ROLLINGDAILY_V3 = "ROLLINGDAILY_V3";
 
+        //SUNERP - SunFinanceV2 SMS
+        public const string SFV2_ONETIME_PASSWORD = "SFV2_ONETIME_PASSWORD";
+
+
         //OP#30626 卡消費管理增加發送信息功能
         public const string SMS_EXPENSE = "SMS_EXPENSE";
 

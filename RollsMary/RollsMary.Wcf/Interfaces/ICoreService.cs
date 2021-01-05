@@ -351,6 +351,12 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestCount")]
         GetPitRequestCountRp GetPitRequestCount(GetPitRequestCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCFAgentApplicationCount")]
+        GetCFAgentApplicationCountRp GetCFAgentApplicationCount(GetCFAgentApplicationCountRt pRt);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranFundInRequestCount")]
@@ -421,6 +427,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetPitRequestAction_QRCode")]
         SetQRCodeRp SetPitRequestAction_QRCode(SetQRCodeRt pRt);
+        #endregion
+
+
+        #region financeapps
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetFinanceAppsLivePitRequestContent")]
+        GetFinanceAppsLivePitRequestContentRp GetFinanceAppsLivePitRequestContent(GetFinanceAppsLivePitRequestContentRt pRt);
+
         #endregion
     }
 }

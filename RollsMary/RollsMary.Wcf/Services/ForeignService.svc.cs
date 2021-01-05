@@ -367,6 +367,40 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetIOU_ForeignRp GetIOU_Foreign(GetIOU_ForeignRt pRt) {
+            GetIOU_ForeignRp _rp = new GetIOU_ForeignRp();
+            string _msg = String.Empty;
+
+            try {
+                ForeignInfo _info = new ForeignInfo();
+                _rp.wLst = _info.GetIOU_Foreign(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetRollTranSMSStatusForeignRp SetRollTranSMSStatusForeign(SetRollTranSMSStatusForeignRt pRt) {
+            SetRollTranSMSStatusForeignRp _rp = new SetRollTranSMSStatusForeignRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                ForeignInfo _info = new ForeignInfo();
+                _info.SetRollTranSMSStatusForeign(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
         #endregion 海外管理
 
         #region 海外管理v2

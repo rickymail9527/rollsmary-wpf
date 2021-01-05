@@ -1,7 +1,6 @@
 ﻿using CRM.Share.Service;
 using CRM.Share.ViewModel.Popup;
 using CRM.Share.ViewModel.UserControls;
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
@@ -20,29 +19,16 @@ namespace CRM.Share.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<IShareRepository, ShareRepository>();
-                SimpleIoc.Default.Register<eVoucherLstViewModel>();
-                SimpleIoc.Default.Register<UcTaskSheetLstViewModel>();
-                SimpleIoc.Default.Register<TaskSheetDtlViewModel>();
-                SimpleIoc.Default.Register<PopupUploadFileViewModel>();
-                SimpleIoc.Default.Register<PopupTaskSheetViewModel>();
-                SimpleIoc.Default.Register<PopupCRMSMSPreviewViewModel>();
-                SimpleIoc.Default.Register<UnqualifiedLstViewModel>();
-                SimpleIoc.Default.Register<UnqualifiedDtlViewModel>();
-                SimpleIoc.Default.Register<TaskSheetFollowDtlViewModel>();
-            } else {
-                SimpleIoc.Default.Register<IShareRepository, ShareRepository>();
-                SimpleIoc.Default.Register<eVoucherLstViewModel>();
-                SimpleIoc.Default.Register<UcTaskSheetLstViewModel>();
-                SimpleIoc.Default.Register<TaskSheetDtlViewModel>();
-                SimpleIoc.Default.Register<PopupUploadFileViewModel>();
-                SimpleIoc.Default.Register<PopupTaskSheetViewModel>();
-                SimpleIoc.Default.Register<PopupCRMSMSPreviewViewModel>();
-                SimpleIoc.Default.Register<UnqualifiedLstViewModel>();
-                SimpleIoc.Default.Register<UnqualifiedDtlViewModel>();
-                SimpleIoc.Default.Register<TaskSheetFollowDtlViewModel>();
-            }
+            SimpleIoc.Default.Register<IShareRepository, ShareRepository>();
+            SimpleIoc.Default.Register<eVoucherLstViewModel>();
+            SimpleIoc.Default.Register<UcTaskSheetLstViewModel>();
+            SimpleIoc.Default.Register<TaskSheetDtlViewModel>();
+            SimpleIoc.Default.Register<PopupUploadFileViewModel>();
+            SimpleIoc.Default.Register<PopupTaskSheetViewModel>();
+            SimpleIoc.Default.Register<PopupCRMSMSPreviewViewModel>();
+            SimpleIoc.Default.Register<UnqualifiedLstViewModel>();
+            SimpleIoc.Default.Register<UnqualifiedDtlViewModel>();
+            SimpleIoc.Default.Register<TaskSheetFollowDtlViewModel>();
         }
 
         #region Voucher List

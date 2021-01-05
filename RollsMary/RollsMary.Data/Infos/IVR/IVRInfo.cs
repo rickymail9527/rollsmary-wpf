@@ -8,21 +8,22 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Net;
 using System.Text;
 using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.IVR {
 
     public class IVRInfo {
-        private string ivrConnectionString = RollsMary.Data.Properties.Settings.Default.cisco_ivrConnectionString;
-        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string _ivrConnectionString = RollsMary.Data.Properties.Settings.Default.cisco_ivrConnectionString;
+        private string _connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string _sunERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         Ipad3BoUtils _ipadUtils = new Ipad3BoUtils();
 
         private const string __publickey_SCService = "BgIAAACkAABSU0ExAAgAAAEAAQDVmGfxNNdy13KdvQP2Mf9z7gwGSGWRZcA3AP3JOHvYNAQvbTEf4LTyyE74Hvzu4GEuR/wPXUatkdDphHRlKMzppqU117u6mveYz3DaLPEuL9WnGdbEjCrt4ola+BROgvOAtvkQV7Sa5My12th75YDq1lHgH6DShjlm/M7eITMO1iLCgL25oUT+OkLqyWjsYtFdZx8yOo/VW3PL/tVn3b51DfccR4TGd3pUukVr/JjAUfXpShJXnZllcvrnUHcNUxZX39gTGnQEuh577xMl9urIsYP274S/yu/LXRxji4dNFl5Ex47K00/Nu9dgDd1xpcGWa6NW6HdmQSLkTEsKIijG";
         private const string __privatekey_SCService = "BwIAAACkAABSU0EyAAgAAAEAAQDVmGfxNNdy13KdvQP2Mf9z7gwGSGWRZcA3AP3JOHvYNAQvbTEf4LTyyE74Hvzu4GEuR/wPXUatkdDphHRlKMzppqU117u6mveYz3DaLPEuL9WnGdbEjCrt4ola+BROgvOAtvkQV7Sa5My12th75YDq1lHgH6DShjlm/M7eITMO1iLCgL25oUT+OkLqyWjsYtFdZx8yOo/VW3PL/tVn3b51DfccR4TGd3pUukVr/JjAUfXpShJXnZllcvrnUHcNUxZX39gTGnQEuh577xMl9urIsYP274S/yu/LXRxji4dNFl5Ex47K00/Nu9dgDd1xpcGWa6NW6HdmQSLkTEsKIijGa2v5p5zNvPEAn8W4kotXOoSF/MG6/keWhdeeL02Ax0lEwYEo8pXsLxXM7eDl+5fowvPq/mytgFm8LCrBKd5ZsHGIXzBnynqQVZ1qNaLCsIch+TQbm4jSssovWPk1THI9Wf2xIcVZcQjc+gRD5cXS06l+e68kh2nSL6LkLUlXEf2/XKKGMmqTg8orwPWcsgJEY3oSMmkG3tjdVoMsLP9jrakOZL8Y9MLxD07cw6TiH3PXWINLMCzVSAq9+m6e3VyoX6ikdeSGKj80DY5UcVQUADpXnU1SujaqWQDlsHVKMWfQogGoYpSbyOjPr/SJD6p9OIOtdj+7JVZXsDtJvOlzyLUJ6tJmxMInX/cQnmEe6MTmF3q1UAb8frcyidiXfs0Jxif0jqFtfErjRW0+10piRCa25vQ8xeFdkk59Nf03RhwstcwF3GF8dlsSzsnnfFKAFsOj0Hfej0tAFKH/6z8Zyay0fxm1IsJ6R3McIFp+ecI0z1wDBuEefuLbBLJKu+6X5TTgJijbg63hKdZAnk0wBAvbbjFVDX3PbEW8wZUGFpcRQonmSk0llACPSb+B9fBRDjQCx2owlUOuvL2CZBFMpnbC1CEO88m+8xULdWdlGTSmuMftBxcNeKr58Wy+lXjRY3VhTnPmVAfC9oDgojEkWBKIpbN29dSeOjRBFaHuP8HAx3AF4DHhQRHde/tvfkAeLIj4kbvjDg/D6eM80yQjMt1WfzLmdVeq3dy4PjBe8Jpza0j9ah5SerzhHdJkRC/A/MuRRSrkjBphXYEL+Yde9n50DCYdiGq/zNL2OOw0uLHrNIws2doYWAO96YO2SmIBFWIm/O/a6508hWwNdss7ve3ppAcJr0sv2akWGTFJr24Mwp6qYQDhmS+8fgVE/fVgfxPqa8zjhm2voKO9O19tZSuN31TkWQRqJhVCCQUjpLD1KRdDa4lmEOW6xFWWiskzTb5Z4oIUtfNsz6C4Bp7TSYcXerC5JIL+viQY2gUDeH8ZEI8fjbtUDh3R+IYPlgiZLFBau+CvcyCcdVIcRa4srXOGImdV/a1SH3H+/PzdO4O0hvEVJHGq2CaBKdzQHMbbyUv3t5SMBOkxR3Zuwtnk4xmGQNcyqtw+eNPS3w5svs63kH9C/j33JjjQW6VCpyZdah5l++Djn14Cpt5pnwQXK7x+ujrGgMxSJJ2DwEwPeKk=";
+
+        private const string __pbx_Licence_Key = "90693E75-1D37-4411-832A-9BE00D20D178";
 
         private const string __privatekey_SCService_XML = "-----BEGIN RSA PRIVATE KEY-----"
                                                    + "MIIEwAIBADANBgkqhkiG9w0BAQEFAASCBKowggSmAgEAAoIBAQDGKCIKS0zkIkFm"
@@ -91,7 +92,7 @@ namespace RollsMary.Data.Infos.IVR {
                 long? _rsltRID = -1;
 
                 GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
 
                     /*                    
@@ -137,7 +138,7 @@ namespace RollsMary.Data.Infos.IVR {
                     _url += "/sunpbx/ctd/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString() + "&appcode=" + pRt.pAppCode;
                 }
 
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     XElement _XML = null;
                     string _XMLStr = "";
 
@@ -170,6 +171,10 @@ namespace RollsMary.Data.Infos.IVR {
                     return _response;
 
                 _response = Utils.PostDataToRESTSimpleUrl(_url, 5000, true, "SetAPIClickToDial");
+
+                if (_response != null && _response.Contains("[Err]")) {
+                    pErrMsg = _response;
+                }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 pErrMsg = _ex.Message;
@@ -212,7 +217,7 @@ namespace RollsMary.Data.Infos.IVR {
                 long? _rsltRID = -1;
 
                 GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
                     /*
                     _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -268,7 +273,7 @@ namespace RollsMary.Data.Infos.IVR {
                     + "&appcode=" + pRt.pAppCode;
                 }
 
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     XElement _XML = null;
                     string _XMLStr = "";
 
@@ -316,6 +321,111 @@ namespace RollsMary.Data.Infos.IVR {
                     return _response;
 
                 _response = Utils.PostDataToRESTSimpleUrl(_url, 5000, true, "SetAPIRedial");
+
+                if (_response != null && _response.Contains("[Err]")) {
+                    pErrMsg = _response;
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                pErrMsg = _ex.Message;
+            }
+
+            return _response;
+        }
+
+        public string SetAPIOtp(SetAPIOtpRt pRt, ref string pGuid, ref string pErrMsg) {
+            string _response = "";
+
+            string _url = "";
+            string _apiKey = "";
+
+            bool _newGuid = false;
+            string _guid = "";
+            string _otp = "";
+
+            if (!string.IsNullOrEmpty(pRt.pGuid))
+                _guid = pRt.pGuid;
+            else {
+                _guid = Guid.NewGuid().ToString();
+                _newGuid = true;
+            }
+
+            try {
+                int? _errCode = 0;
+                string _errMsg = string.Empty;
+                long? _rsltRID = -1;
+
+                using (IVR_SunERPDataContext _dc = new IVR_SunERPDataContext(_sunERPConnectionString)) {
+                    _dc.CommandTimeout = 15;
+
+                    DateTime _now = DateTime.UtcNow;
+
+
+                    _dc.CommandTimeout = 45;
+
+                    RequestModels.IVR.BaseJsonModel _baseJsonModel = new RequestModels.IVR.BaseJsonModel() {
+                        TestMode = 0,
+                        NonceToken = "",
+                        LastUpdDT = DateTime.UtcNow
+                    };
+
+                    SetRequestIdModel _setRequestIdModel = new SetRequestIdModel() {
+                        LicenseKey = __pbx_Licence_Key, // license key for called started from PBX Api
+                        RecType = "PBX_API",
+                        ProcessType = "APPS_FORGOT_PASSWORD",
+                        AppsId = "",
+                        DialCode = pRt.pDialCode,
+                        Tel = pRt.pTel,
+                        AgentCodeIn = pRt.pAgentCodeIn,
+                        AgentCodeIn_Auth = "",
+                        ReferGuid = _guid,
+                        PasswordType = "",
+                        QueryStr = JsonConvert.SerializeObject(pRt),
+                    };
+
+                    List<Finance_SetRequestIdResult> _lst = _dc.Finance_SetRequestId(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, 'Y', ref _errCode, ref _errMsg).ToList();
+
+                    if (_lst != null && _lst.Any() && _errCode == 0) {
+                        long _requestId = _lst.Select(s => s.RequestId ?? 0).FirstOrDefault();
+
+                        if (_requestId > 0) {
+                            _otp = _dc.CISCO_GetOTP(_requestId).Select(s => s.OneTimePassword)?.FirstOrDefault() ?? "";
+                        }
+                    }
+                }
+
+                pGuid = _guid.ToString();
+
+                if (_errMsg != "") {
+                    throw new Exception(_errMsg);
+                }
+
+                GetSysTable_IVRResult _pbxURL = new GetSysTable_IVRResult();
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
+                    _pbxURL = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+
+                    if (_pbxURL != null) {
+                        _url = _pbxURL.wValue ?? "";
+                    }
+
+                    _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            try {
+                _url += "/corepbx/pin/otp" + "?guid=" + pRt.pGuid + "&lang=" + pRt.pLang + "&api_key=" + _apiKey + "&appcode=SF" + "&otp=" + _otp;
+
+                if (_url == "")
+                    return _response;
+
+                _response = Utils.PostDataToRESTSimpleUrl(_url, 5000, true, "SetAPIOtp");
+
+                if (_response != null && _response.Contains("[Err]")) {
+                    pErrMsg = _response;
+                }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 pErrMsg = _ex.Message;
@@ -366,7 +476,7 @@ namespace RollsMary.Data.Infos.IVR {
                     string _msg = "";
                     long? _rsltRID = -1;
 
-                    using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                         _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
                     }
 
@@ -376,7 +486,7 @@ namespace RollsMary.Data.Infos.IVR {
                         throw new Exception(_msg);
                     }
                 } else {
-                    using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                         GetTelRequestResult _tr = _dc.GetTelRequest(_guid).FirstOrDefault();
                         _tr.wAgentCodeIn = pRt.pAgentCodeIn;
                         _tr.wHasIVR = 'Y';
@@ -400,7 +510,7 @@ namespace RollsMary.Data.Infos.IVR {
                 }
 
                 GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     /*
                     _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).Select(s => s.wValue).FirstOrDefault() ?? "";
 
@@ -432,7 +542,7 @@ namespace RollsMary.Data.Infos.IVR {
                     _url += "/sunpbx/pin/login" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey + "&appcode=" + pRt.pAppCode;
                 }
 
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     XElement _XML = null;
                     string _XMLStr = "";
 
@@ -465,6 +575,58 @@ namespace RollsMary.Data.Infos.IVR {
                     return _response;
 
                 _response = Utils.PostDataToRESTSimpleUrl(_url, 5000, true, "SetAPIPinVerify");
+
+                if (_response != null && _response.Contains("[Err]")) {
+                    pErrMsg = _response;
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                pErrMsg = _ex.Message;
+            }
+
+            try {
+                int? _errCode = 0;
+                string _errMsg = string.Empty;
+                string _otp = "";
+
+                using (IVR_SunERPDataContext _dc = new IVR_SunERPDataContext(_sunERPConnectionString)) {
+                    _dc.CommandTimeout = 15;
+
+                    DateTime _now = DateTime.UtcNow;
+
+
+                    _dc.CommandTimeout = 45;
+
+                    RequestModels.IVR.BaseJsonModel _baseJsonModel = new RequestModels.IVR.BaseJsonModel() {
+                        TestMode = 0,
+                        NonceToken = "",
+                        LastUpdDT = DateTime.UtcNow
+                    };
+
+                    SetRequestIdModel _setRequestIdModel = new SetRequestIdModel() {
+                        LicenseKey = "2AF5A105-84B9-4669-BD5E-8961DD623586", // license key for called started from PBX Api
+                        RecType = "SFAPPS",
+                        ProcessType = "IVR_APP",
+                        AppsId = "",
+                        DialCode = pRt.pCountryCode,
+                        Tel = pRt.pTel,
+                        AgentCodeIn = pRt.pAgentCodeIn,
+                        AgentCodeIn_Auth = "",
+                        ReferGuid = _guid,
+                        PasswordType = "",
+                        QueryStr = JsonConvert.SerializeObject(pRt),
+                    };
+
+                    List<Finance_SetRequestIdResult> _lst = _dc.Finance_SetRequestId(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, 'Y', ref _errCode, ref _errMsg).ToList();
+
+                    if (_lst != null && _lst.Any() && _errCode == 0) {
+                        long _requestId = _lst.Select(s => s.RequestId ?? 0).FirstOrDefault();
+
+                        if (_requestId > 0) {
+                            _otp = _dc.CISCO_GetOTP(_requestId).Select(s => s.OneTimePassword)?.FirstOrDefault() ?? "";
+                        }
+                    }
+                }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 pErrMsg = _ex.Message;
@@ -514,7 +676,7 @@ namespace RollsMary.Data.Infos.IVR {
                     string _msg = "";
                     long? _rsltRID = -1;
 
-                    using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                         _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
                     }
 
@@ -524,7 +686,7 @@ namespace RollsMary.Data.Infos.IVR {
                         throw new Exception(_msg);
                     }
                 } else {
-                    using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                         GetTelRequestResult _tr = _dc.GetTelRequest(_guid).FirstOrDefault();
                         _tr.wAgentCodeIn = pRt.pAgentCodeIn;
 
@@ -547,7 +709,7 @@ namespace RollsMary.Data.Infos.IVR {
                 }
 
                 GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     /*
                     _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).Select(s => s.wValue).FirstOrDefault() ?? "";
                     
@@ -580,7 +742,7 @@ namespace RollsMary.Data.Infos.IVR {
                     _url += "/sunpbx/pin/reset" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey + "&type=" + pRt.pType.ToLower() + "&appcode=" + pRt.pAppCode;
                 }
 
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     XElement _XML = null;
                     string _XMLStr = "";
 
@@ -613,6 +775,10 @@ namespace RollsMary.Data.Infos.IVR {
                     return _response;
 
                 _response = Utils.PostDataToRESTSimpleUrl(_url, 5000, true, "SetAPIPinReset");
+
+                if (_response != null && _response.Contains("[Err]")) {
+                    pErrMsg = _response;
+                }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 pErrMsg = _ex.Message;
@@ -624,7 +790,7 @@ namespace RollsMary.Data.Infos.IVR {
         public List<GetPasswordByTokenResult> GetPasswordByToken(GetPasswordByTokenRt pRt, ref string pMsg) {
             List<GetPasswordByTokenResult> _rtnList = null;
             try {
-                using (IVRDataContext _dc = new IVRDataContext(ivrConnectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_ivrConnectionString)) {
                     //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetPasswordByToken(pRt.bToken).ToList();
@@ -641,7 +807,7 @@ namespace RollsMary.Data.Infos.IVR {
         public List<GetPasswordByToken_QueueResult> GetPasswordByToken_Queue(GetPasswordByToken_QueueRt pRt, ref string pMsg) {
             List<GetPasswordByToken_QueueResult> _rtnList = null;
             try {
-                using (IVRDataContext _dc = new IVRDataContext(ivrConnectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_ivrConnectionString)) {
                     //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetPasswordByToken_Queue(pRt.bToken).ToList();
@@ -658,7 +824,7 @@ namespace RollsMary.Data.Infos.IVR {
         public List<GetQueueMessageByTokenResult> GetQueueMessageByToken(GetQueueMessageByTokenRt pRt, ref string pMsg) {
             List<GetQueueMessageByTokenResult> _rtnList = null;
             try {
-                using (IVRDataContext _dc = new IVRDataContext(ivrConnectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_ivrConnectionString)) {
                     //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetQueueMessageByToken(pRt.bToken).ToList();
@@ -677,7 +843,7 @@ namespace RollsMary.Data.Infos.IVR {
         public List<Setdb_ivr1_bufferResult> Setdb_ivr1_buffer(Setdb_ivr1_bufferRt pRt, ref string pToken, ref int? pErrCode, ref string pMsg) {
             List<Setdb_ivr1_bufferResult> _rtnLst = null;
             try {
-                using (IVRDataContext _dc = new IVRDataContext(ivrConnectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_ivrConnectionString)) {
                     //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetPasswordByTokenResult>(pRt.pIVRData).InnerXml;
@@ -699,7 +865,7 @@ namespace RollsMary.Data.Infos.IVR {
         public List<Setdb_ivr_queueResult> Setdb_ivr_queue(Setdb_ivr_queueRt pRt, ref string pToken, ref int? pErrCode, ref string pMsg) {
             List<Setdb_ivr_queueResult> _rtnLst = null;
             try {
-                using (IVRDataContext _dc = new IVRDataContext(ivrConnectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_ivrConnectionString)) {
                     //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetPasswordByToken_QueueResult>(pRt.pIVRData).InnerXml;
@@ -727,7 +893,7 @@ namespace RollsMary.Data.Infos.IVR {
             int? __errNo = 0;
 
             try {
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     //Check Agent installed SunApp or not
                     string _sunAppAPI_URL = _dc.GetSysTable_ByItemCode_Base("APPIVR_URL").Select(s => s.wValue).FirstOrDefault();
                     string _sunAppAPI_TOKEN = _dc.GetSysTable_ByItemCode_Base("APPIVR_TOKEN").Select(s => s.wValue).FirstOrDefault();
@@ -878,7 +1044,7 @@ namespace RollsMary.Data.Infos.IVR {
             string __ApierrMsg = "";
 
             try {
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     _syncURL = _dc.GetSysTable_ByItemCode_Base("APPIVR_URL").Select(s => s.wValue).FirstOrDefault();
                     _syncURL += "/SetIVRAction";
 
@@ -906,7 +1072,7 @@ namespace RollsMary.Data.Infos.IVR {
         public List<SetApiAuthDoneResult> SetApiAuthDone(SetApiAuthDoneRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetApiAuthDoneResult> _rtnLst = null;
             try {
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
 
                     _rtnLst = _dc.SetApiAuthDone(pRt.pRequestID, pRt.pGUID, pRt.pIsSuccess, pRt.pQueryStr, ref pErrCode, ref pMsg).ToList();
                 }
@@ -929,7 +1095,7 @@ namespace RollsMary.Data.Infos.IVR {
             int? __errNo = 0;
 
             try {
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     if (string.IsNullOrEmpty(pRt.pGuid))
                         pRt.pGuid = Guid.NewGuid().ToString();
 
@@ -1051,7 +1217,7 @@ namespace RollsMary.Data.Infos.IVR {
             List<GetIVRActionVerifyRequestDtlResult> _rtnList = null;
 
             try {
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     _rtnList = _dc.GetIVRActionVerifyRequestDtl(pRt.pRowID, pRt.pIVRActionVerifyRequestRid).ToList();
                 }
                 pMsg = "OK";
@@ -1066,7 +1232,7 @@ namespace RollsMary.Data.Infos.IVR {
         public List<SetProcessIVRActionVerifyRequestResult> SetProcessIVRActionVerifyRequest(SetProcessIVRActionVerifyRequestRt pRt, ref List<GetIVRActionVerifyRequestDtlResult> pDtlList, ref int? pErrCode, ref string pMsg) {
             List<SetProcessIVRActionVerifyRequestResult> _rtnLst = null;
             try {
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     int? _errorCode = 0;
                     string _errorMsg = "";
 
@@ -1214,7 +1380,7 @@ namespace RollsMary.Data.Infos.IVR {
             GetIVRActionVerifyRequestByRowIDResult _rtn = null;
 
             try {
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     _rtn = _dc.GetIVRActionVerifyRequestByRowID(pRt.RowID).FirstOrDefault();
                 }
                 pMsg = "OK";
@@ -1229,7 +1395,7 @@ namespace RollsMary.Data.Infos.IVR {
         public List<SetIVRActionVerifyRequestResult> SetIVRActionVerifyRequest(SetIVRActionVerifyRequestRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetIVRActionVerifyRequestResult> _rtnList = null;
             try {
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetIVRActionVerifyRequestByRowIDResult>(pRt.pData).InnerXml;
@@ -1251,7 +1417,7 @@ namespace RollsMary.Data.Infos.IVR {
         public List<GetApiLookUpRpModel> GetApiLookUp(GetApiLookUpRt pRt, ref int? pErrCode, ref string pMsg) {
             List<GetApiLookUpRpModel> _rtnLst = null;
             try {
-                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
                     List<ApiLookUpRequestModel> _dataLst = new List<ApiLookUpRequestModel>();
                     if (pRt.pDataLst != null) {
                         foreach (GetApiLookUpRtModel item in pRt.pDataLst) {

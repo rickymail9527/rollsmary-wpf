@@ -85,14 +85,18 @@ namespace RollsMary.UnitTest.Data {
         }
 
         public static List<TestCaseModel> GetUnitTestQueryList(string version, string module, string pDBName = "ROLLSMARY", string projectName = "UNITTEST") {
-            string _spName = (pDBName == "ROLLSMARY") ? "RollsmarySpq.GetUnitTest_Rm" : "CrmSpq.GetUnitTest_Crm";
+            //string _spName = (pDBName == "ROLLSMARY") ? "RollsmarySpq.GetUnitTest_Rm" : "CrmSpq.GetUnitTest_Crm";
+            string _spName = "qaSpq.GetUnitTest";
             List<TestCaseModel> _rsltList = new List<TestCaseModel>();
 
             using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
                 using (SqlCommand _sqlCmd = new SqlCommand(_spName, _sqlConn)) {
                     _sqlCmd.CommandType = CommandType.StoredProcedure;
+                    _sqlCmd.Parameters.AddWithValue("@pProject", pDBName.ToLower());
                     _sqlCmd.Parameters.AddWithValue("@pEnvironment", __testEnvironment);
                     _sqlCmd.Parameters.AddWithValue("@pModule", module);
+                    _sqlCmd.Parameters.AddWithValue("@pFunctionName", "");
+                    _sqlCmd.Parameters.AddWithValue("@pType", "");
 
                     if (_sqlCmd.Connection.State != ConnectionState.Open)
                         _sqlCmd.Connection.Open();
@@ -236,14 +240,17 @@ AND wStatus = 'A'";
         }
 
         public static List<TestFlowCaseModel> GetFlowTestQueryList(string pDBName = "ROLLSMARY", string projectName = "UNITTEST") {
-            string _spName = (pDBName == "ROLLSMARY") ? "RollsmarySpq.GetFlowTest_Rm" : "CrmSpq.GetFlowTest_Crm";
+            //string _spName = (pDBName == "ROLLSMARY") ? "RollsmarySpq.GetFlowTest_Rm" : "CrmSpq.GetFlowTest_Crm";
+            string _spName = "qaSpq.GetFlowTest";
             List<TestFlowCaseModel> _rsltList = new List<TestFlowCaseModel>();
 
             using (SqlConnection _sqlConn = new SqlConnection(__connectionStrDict[projectName])) {
                 using (SqlCommand _sqlCmd = new SqlCommand(_spName, _sqlConn)) {
                     _sqlCmd.CommandType = CommandType.StoredProcedure;
+                    _sqlCmd.Parameters.AddWithValue("@pProject", pDBName.ToLower());
                     _sqlCmd.Parameters.AddWithValue("@pEnvironment", __testEnvironment);
-
+                    _sqlCmd.Parameters.AddWithValue("@pFeature", "");
+                    _sqlCmd.Parameters.AddWithValue("@pProcessGrp", "");
                     if (_sqlCmd.Connection.State != ConnectionState.Open)
                         _sqlCmd.Connection.Open();
 

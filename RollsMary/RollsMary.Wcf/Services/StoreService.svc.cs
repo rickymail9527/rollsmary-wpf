@@ -993,6 +993,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        //public GetUsrSMSTel_CountTelRp GetUsrSMSTel_CountTel(GetUsrSMSTel_CountTelRt pRt) {
+        //    GetUsrSMSTel_CountTelRp _rp = new GetUsrSMSTel_CountTelRp();
+
+        //    string _msg = String.Empty;
+
+        //    try {
+        //        StoreInfo _info = new StoreInfo();
+        //        _rp.wLst = _info.GetUsrSMSTel_CountTel(pRt, ref _msg);
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //        _rp.wRecordCount = _rp.wLst.Count;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
+
+        //    return _rp;
+        //}
+
 
         #region "SUNERP"
 
@@ -1093,6 +1111,38 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+        
+        public GetRollingApplication_ByAgentCodeInRp GetRollingApplication_ByAgentCodeIn(GetRollingApplication_ByAgentCodeInRt pRt) {
+            GetRollingApplication_ByAgentCodeInRp _rp = new GetRollingApplication_ByAgentCodeInRp();
+            string _msg = null;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetRollingApplication_ByAgentCodeIn(pRt, out _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst?.Count();
+            } catch (Exception _ex) {
+                _rp.msg = string.Format("{0}{1}", (_ex.Message ?? string.Empty), (_msg ?? string.Empty));
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetRollingApplicationAgent_ByAPPRIDRp GetRollingApplicationAgent_ByAPPRID(GetRollingApplicationAgent_ByAPPRIDRt pRt) {
+            GetRollingApplicationAgent_ByAPPRIDRp _rp = new GetRollingApplicationAgent_ByAPPRIDRp();
+            string _msg = null;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetRollingApplicationAgent_ByAPPRID(pRt, out _msg);
+                _rp.msg = _msg;
+                _rp.wRecordCount = _rp.wLst?.Count();
+            } catch (Exception _ex) {
+                _rp.msg = string.Format("{0}{1}", (_ex.Message ?? string.Empty), (_msg ?? string.Empty));
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion "SUNERP"
 
         public SendSunERPSMSResultRp SendSunERPSMSResult(SendSunERPSMSResultRt pRt) {
@@ -1108,5 +1158,7 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        
     }
 }

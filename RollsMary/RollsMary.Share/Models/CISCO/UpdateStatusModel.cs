@@ -3,6 +3,7 @@
 namespace RollsMary.Share.Models {
 
     public class UpdateStatusModel {
+        public string agent_code_in { get; set; }
         public string status { get; set; }
         public string pwd { get; set; }
         public string guid { get; set; }

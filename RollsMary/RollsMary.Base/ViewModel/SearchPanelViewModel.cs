@@ -1,4 +1,11 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Base.Provider;
@@ -9,13 +16,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
 
 namespace RollsMary.Base.ViewModel {
 
@@ -169,6 +169,11 @@ namespace RollsMary.Base.ViewModel {
             if (_UcDateShiftVM != null) {
                 _UcDateShiftVM.Cleanup();
             }
+
+            if (UcCustomerVM != null) {
+                UcCustomerVM.Cleanup();
+            }
+
 
             if (_UcCustomerIDVM != null) {
                 _UcCustomerIDVM.Cleanup();
@@ -911,6 +916,8 @@ namespace RollsMary.Base.ViewModel {
                                     case SearchControl.UcIntRange9:
                                         Set_UcIntRange_Config(_Name, _Value, UcIntRangeVM9);
                                         break;
+                                    case SearchControl.UcCustomer:
+                                        break;
                                     case SearchControl.UcCustomerID:
                                         break;
                                     case SearchControl.UcDepartment:
@@ -1214,6 +1221,8 @@ namespace RollsMary.Base.ViewModel {
                         break;
                     case SearchControl.UcIntRange9:
                         _ConfigStr += Get_UcIntRange_Config(item, UcIntRangeVM9);
+                        break;
+                    case SearchControl.UcCustomer:
                         break;
                     case SearchControl.UcCustomerID:
                         break;
@@ -1709,6 +1718,9 @@ namespace RollsMary.Base.ViewModel {
                     case SearchControl.UcIntRange13:
                         AddShortItem(UcIntRangeVM13);
                         // _ConfigStr += Get_UcIntRange_Config(item, UcIntRangeVM13);
+                        break;
+                    case SearchControl.UcCustomer:
+                        AddShortItem(UcCustomerVM);
                         break;
                     case SearchControl.UcCustomerID:
                         AddShortItem(UcCustomerIDVM);
@@ -5075,6 +5087,42 @@ namespace RollsMary.Base.ViewModel {
         //    }
         //}
         //#endregion
+        #region UcCustomer
+
+        public string wUcCustomerText {
+            get { return Get_Record(SearchControl.UcCustomer).pText_Text; }
+        }
+
+        public int SeqUcCustomer {
+            get {
+                return Get_Seq(SearchControl.UcCustomer);
+            }
+        }
+
+        public Visibility NVisCustomer {
+            get {
+                return Get_Vis(SearchControl.UcCustomer, ParentPanel.NormalPanel);
+            }
+        }
+
+        public Visibility AVisCustomer {
+            get {
+                return Get_Vis(SearchControl.UcCustomer, ParentPanel.AdvPanel);
+            }
+        }
+
+        private UserControls.UcCustomerViewModel _UcCustomerVM;
+
+        public UserControls.UcCustomerViewModel UcCustomerVM {
+            get {
+                //Load when using control
+                if (_UcCustomerVM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.UcCustomer).Any()) {
+                    _UcCustomerVM = new UserControls.UcCustomerViewModel();
+                }
+                return _UcCustomerVM;
+            }
+        }
+        #endregion
 
         #region UcCustomerID
 
@@ -5381,6 +5429,10 @@ namespace RollsMary.Base.ViewModel {
                 _UcAgentListVM.Reset();
             }
 
+            if (_UcCustomerVM != null) {
+                _UcCustomerVM.Reset();
+
+            }
             if (_UcCustomerIDVM != null) {
                 _UcCustomerIDVM.Reset();
             }

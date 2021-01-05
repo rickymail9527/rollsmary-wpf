@@ -54,6 +54,72 @@ namespace RollsMary.WebAPI.SMS.Controllers.V1 {
                         return _rtn;
                     }
 
+                    int sIndexStartM;
+                    int sIndexEndM;
+                    int sIndexStartUM;
+                    int sIndexEndUM;
+                    string sMaskMessage;
+                    string sUnMaskMessage;
+                    string sMaskNameTag;
+                    string sMaskName;
+                    string sUnMaskNameTag;
+                    string sUnMaskName;
+                    foreach (SMS_GetAgentSMSByPhoneNoBySequenceAllGrpResult _m in _resultLst_SMS_GRP) {
+                        sUnMaskMessage = _m.wMessage;
+                        sMaskMessage = _m.wMessage;
+                        while (sUnMaskMessage.Contains("&#&") || sUnMaskMessage.Contains("&*&")) {
+                            sMaskNameTag = "";
+                            sMaskName = "";
+                            sUnMaskNameTag = "";
+                            sUnMaskName = "";
+
+                            if (sUnMaskMessage.Contains("&*&")) {
+                                sIndexStartM = sMaskMessage.IndexOf("&*&");
+
+                                sIndexEndM = sMaskMessage.IndexOf("&*&", sIndexStartM + 3);
+
+                                sMaskNameTag = sMaskMessage.Substring(sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
+
+                                sMaskName = sMaskMessage.Substring(sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+                            }
+
+                            if (sUnMaskMessage.Contains("&#&")) {
+                                sIndexStartUM = sUnMaskMessage.IndexOf("&#&");
+
+                                sIndexEndUM = sUnMaskMessage.IndexOf("&#&", sIndexStartUM + 3);
+
+                                sUnMaskNameTag = sUnMaskMessage.Substring(sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
+
+                                sUnMaskName = sUnMaskMessage.Substring(sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+
+                            }
+
+                            if (!string.IsNullOrEmpty(sMaskNameTag)) {
+                                sMaskMessage = sMaskMessage.Replace(sMaskNameTag, sMaskName);
+                                sUnMaskMessage = sUnMaskMessage.Replace(sMaskNameTag, "");
+                            }
+                            if (!string.IsNullOrEmpty(sUnMaskNameTag)) {
+                                sUnMaskMessage = sUnMaskMessage.Replace(sUnMaskNameTag, sUnMaskName);
+                                sMaskMessage = sMaskMessage.Replace(sUnMaskNameTag, "");
+                            }
+                        }
+
+                        _m.wMessage = sUnMaskMessage;
+                        //_list.Add(new AgentSMSByPhoneNoBySequence() {
+                        //    agent_codein = _m.wAgentCodeIn,
+                        //    datetime = _m.wSendDateTime,
+                        //    sms_type_TT = _m.wSMSType_TT,
+                        //    sms_type = _m.wSMSType,
+                        //    sms_grp_TT = _m.wSMSGrp_TT,
+                        //    sms_grp = _m.wSMSGrp,
+                        //    company_no_TT = _m.wCompNo_TT,
+                        //    company_no = _m.wCompNo.GetValueOrDefault(),
+                        //    messageid = _m.wMessageId.GetValueOrDefault(),
+                        //    company_name = _m.wCompCName,
+                        //    sms_message = sUnMaskMessage
+                        //});
+                    }
+
                     if (_resultLst_SMS_GRP.Where(s => s.wSMSGrp == "SMS_GRP_ACCOUNT").Any()) {
                         int smsCount = 0;
                         _dataList = new List<AgentSMSByPhoneNoBySequence>();
@@ -331,7 +397,56 @@ namespace RollsMary.WebAPI.SMS.Controllers.V1 {
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
                     }
+                    int sIndexStartM;
+                    int sIndexEndM;
+                    int sIndexStartUM;
+                    int sIndexEndUM;
+                    string sMaskMessage;
+                    string sUnMaskMessage;
+                    string sMaskNameTag;
+                    string sMaskName;
+                    string sUnMaskNameTag;
+                    string sUnMaskName;
                     foreach (SUN_GetAgentSMSByPhoneNoBySequenceResult _m in _resultLst) {
+                        sUnMaskMessage = _m.wMessage;
+                        sMaskMessage = _m.wMessage;
+                        while (sUnMaskMessage.Contains("&#&") || sUnMaskMessage.Contains("&*&")) {
+                            sMaskNameTag = "";
+                            sMaskName = "";
+                            sUnMaskNameTag = "";
+                            sUnMaskName = "";
+
+                            if (sUnMaskMessage.Contains("&*&")) {
+                                sIndexStartM = sMaskMessage.IndexOf("&*&");
+
+                                sIndexEndM = sMaskMessage.IndexOf("&*&", sIndexStartM + 3);
+
+                                sMaskNameTag = sMaskMessage.Substring(sIndexStartM, ((sIndexEndM + 3) - sIndexStartM));
+
+                                sMaskName = sMaskMessage.Substring(sIndexStartM + 3, (sIndexEndM - (sIndexStartM + 3)));
+                            }
+
+                            if (sUnMaskMessage.Contains("&#&")) {
+                                sIndexStartUM = sUnMaskMessage.IndexOf("&#&");
+
+                                sIndexEndUM = sUnMaskMessage.IndexOf("&#&", sIndexStartUM + 3);
+
+                                sUnMaskNameTag = sUnMaskMessage.Substring(sIndexStartUM, ((sIndexEndUM + 3) - sIndexStartUM));
+
+                                sUnMaskName = sUnMaskMessage.Substring(sIndexStartUM + 3, (sIndexEndUM - (sIndexStartUM + 3)));
+
+                            }
+
+                            if (!string.IsNullOrEmpty(sMaskNameTag)) {
+                                sMaskMessage = sMaskMessage.Replace(sMaskNameTag, sMaskName);
+                                sUnMaskMessage = sUnMaskMessage.Replace(sMaskNameTag, "");
+                            }
+                            if (!string.IsNullOrEmpty(sUnMaskNameTag)) {
+                                sUnMaskMessage = sUnMaskMessage.Replace(sUnMaskNameTag, sUnMaskName);
+                                sMaskMessage = sMaskMessage.Replace(sUnMaskNameTag, "");
+                            }
+                        }
+
                         _list.Add(new AgentSMSByPhoneNoBySequence() {
                             agent_codein = _m.wAgentCodeIn,
                             datetime = _m.wSendDateTime,
@@ -343,9 +458,24 @@ namespace RollsMary.WebAPI.SMS.Controllers.V1 {
                             company_no = _m.wCompNo.GetValueOrDefault(),
                             messageid = _m.wMessageId.GetValueOrDefault(),
                             company_name = _m.wCompCName,
-                            sms_message = _m.wMessage
+                            sms_message = sUnMaskMessage
                         });
                     }
+                    //foreach (SUN_GetAgentSMSByPhoneNoBySequenceResult _m in _resultLst) {
+                    //    _list.Add(new AgentSMSByPhoneNoBySequence() {
+                    //        agent_codein = _m.wAgentCodeIn,
+                    //        datetime = _m.wSendDateTime,
+                    //        sms_type_TT = _m.wSMSType_TT,
+                    //        sms_type = _m.wSMSType,
+                    //        sms_grp_TT = _m.wSMSGrp_TT,
+                    //        sms_grp = _m.wSMSGrp,
+                    //        company_no_TT = _m.wCompNo_TT,
+                    //        company_no = _m.wCompNo.GetValueOrDefault(),
+                    //        messageid = _m.wMessageId.GetValueOrDefault(),
+                    //        company_name = _m.wCompCName,
+                    //        sms_message = _m.wMessage
+                    //    });
+                    //}
 
                     _rtn.data = _list;
                     _rtn.wSuccess = true;

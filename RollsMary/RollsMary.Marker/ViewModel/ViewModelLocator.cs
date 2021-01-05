@@ -9,7 +9,6 @@
   DataContext="{Binding Source={StaticResource Locator}, Path=ViewModelName}"
 */
 
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
@@ -26,59 +25,30 @@ namespace RollsMary.Marker.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                //will change to design service
-                SimpleIoc.Default.Register<Marker.Service.IMarkerRepository, Marker.Service.MarkerRepository>();
-                //  Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
-                //SimpleIoc.Default.Register<Popup.PrintPreviewMarker_AustViewModel>();
-                //SimpleIoc.Default.Register<Popup.PrintPreviewMarker_GhenLangViewModel>();
-                //SimpleIoc.Default.Register<Popup.PrintPreviewMarkerViewModel>();
-                //SimpleIoc.Default.Register<Popup.PrintPreviewPenaltyRtnReceiptViewModel>();
-                //SimpleIoc.Default.Register<Popup.PrintPreviewSpecialMarkerViewModel>();   
+            SimpleIoc.Default.Register<Marker.Service.IMarkerRepository, Marker.Service.MarkerRepository>();
+            //Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
+            //SimpleIoc.Default.Register<Popup.PrintPreviewMarker_AustViewModel>();
+            //SimpleIoc.Default.Register<Popup.PrintPreviewMarker_GhenLangViewModel>();
+            //SimpleIoc.Default.Register<Popup.PrintPreviewMarkerViewModel>();
+            //SimpleIoc.Default.Register<Popup.PrintPreviewPenaltyRtnReceiptViewModel>();
+            //SimpleIoc.Default.Register<Popup.PrintPreviewSpecialMarkerViewModel>();
 
-                //SimpleIoc.Default.Register<CapitalDtlViewModel>();
-                //SimpleIoc.Default.Register<CapitalTranWithdrawViewModel>();                
-                SimpleIoc.Default.Register<CreditDtlViewModel>();
-                SimpleIoc.Default.Register<CreditDtlPresetViewModel>();
-                SimpleIoc.Default.Register<CreditLstViewModel>();
-                SimpleIoc.Default.Register<IOUBonusLstViewModel>();
-                SimpleIoc.Default.Register<MarkerDtlViewModel>();
-                SimpleIoc.Default.Register<MarkerLstViewModel>();
-                SimpleIoc.Default.Register<MarkerReturnDtlViewModel>();
-                SimpleIoc.Default.Register<SpecialMarkerDtlViewModel>();
-                SimpleIoc.Default.Register<SpecialMarkerLstViewModel>();
-                SimpleIoc.Default.Register<SpecialMarkerReturnViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltyStatusViewModel>();
-                SimpleIoc.Default.Register<MarkerDtlV2ViewModel>();
-                SimpleIoc.Default.Register<MarkerRoveRefNoLstViewModel>();
-                SimpleIoc.Default.Register<MarkerDtlV2_DICJViewModel>();
-            } else {
-                SimpleIoc.Default.Register<Marker.Service.IMarkerRepository, Marker.Service.MarkerRepository>();
-                //Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
-                //SimpleIoc.Default.Register<Popup.PrintPreviewMarker_AustViewModel>();
-                //SimpleIoc.Default.Register<Popup.PrintPreviewMarker_GhenLangViewModel>();
-                //SimpleIoc.Default.Register<Popup.PrintPreviewMarkerViewModel>();
-                //SimpleIoc.Default.Register<Popup.PrintPreviewPenaltyRtnReceiptViewModel>();
-                //SimpleIoc.Default.Register<Popup.PrintPreviewSpecialMarkerViewModel>();
-
-                //SimpleIoc.Default.Register<CapitalDtlViewModel>();
-                //SimpleIoc.Default.Register<CapitalTranWithdrawViewModel>();
-                SimpleIoc.Default.Register<CreditDtlViewModel>();
-                SimpleIoc.Default.Register<CreditDtlPresetViewModel>();
-                SimpleIoc.Default.Register<CreditLstViewModel>();
-                SimpleIoc.Default.Register<IOUBonusLstViewModel>();
-                SimpleIoc.Default.Register<MarkerDtlViewModel>();
-                SimpleIoc.Default.Register<MarkerLstViewModel>();
-                SimpleIoc.Default.Register<MarkerReturnDtlViewModel>();
-                SimpleIoc.Default.Register<SpecialMarkerDtlViewModel>();
-                SimpleIoc.Default.Register<SpecialMarkerLstViewModel>();
-                SimpleIoc.Default.Register<SpecialMarkerReturnViewModel>();
-                SimpleIoc.Default.Register<IOUPenaltyStatusViewModel>();
-                SimpleIoc.Default.Register<MarkerDtlV2ViewModel>();
-                SimpleIoc.Default.Register<MarkerRoveRefNoLstViewModel>();
-                SimpleIoc.Default.Register<MarkerDtlV2_DICJViewModel>();
-            }
-
+            //SimpleIoc.Default.Register<CapitalDtlViewModel>();
+            //SimpleIoc.Default.Register<CapitalTranWithdrawViewModel>();
+            SimpleIoc.Default.Register<CreditDtlViewModel>();
+            SimpleIoc.Default.Register<CreditDtlPresetViewModel>();
+            SimpleIoc.Default.Register<CreditLstViewModel>();
+            SimpleIoc.Default.Register<IOUBonusLstViewModel>();
+            SimpleIoc.Default.Register<MarkerDtlViewModel>();
+            SimpleIoc.Default.Register<MarkerLstViewModel>();
+            SimpleIoc.Default.Register<MarkerReturnDtlViewModel>();
+            SimpleIoc.Default.Register<SpecialMarkerDtlViewModel>();
+            SimpleIoc.Default.Register<SpecialMarkerLstViewModel>();
+            SimpleIoc.Default.Register<SpecialMarkerReturnViewModel>();
+            SimpleIoc.Default.Register<IOUPenaltyStatusViewModel>();
+            SimpleIoc.Default.Register<MarkerDtlV2ViewModel>();
+            SimpleIoc.Default.Register<MarkerRoveRefNoLstViewModel>();
+            SimpleIoc.Default.Register<MarkerDtlV2_DICJViewModel>();
         }
 
         /*

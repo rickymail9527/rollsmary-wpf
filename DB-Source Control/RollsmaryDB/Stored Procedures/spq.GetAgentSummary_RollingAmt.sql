@@ -13,7 +13,8 @@ CREATE PROCEDURE [spq].[GetAgentSummary_RollingAmt] (
 	@pCompNo INT,
 	@pLocationGrp VARCHAR(15),
 	@pPlayMethod VARCHAR(15),
-	@pShowSubLevel	VARCHAR(1)	= 'N'	-- 單一:N,  B包下線: Y	-- OP#17347 [查數易]轉碼概況加入包下線選項20180322 
+	@pShowSubLevel	VARCHAR(1)	= 'N',	-- 單一:N,  B包下線: Y	-- OP#17347 [查數易]轉碼概況加入包下線選項20180322 
+	@pIncludeProgramRolling AS VARCHAR(1) = 'N' --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
 	)
 AS
 BEGIN
@@ -33,9 +34,9 @@ BEGIN
 		wRollingHKD NUMERIC(18, 4)
 		)
 
-	/*for demo
-	SELECT * FROM @rtn RETURN;
-	*/
+	--for dbml 
+	--SELECT * FROM @rtn RETURN;
+	
 
 	--OP#17347 [查數易]轉碼概況加入包下線選項20180322 
 	CREATE TABLE #sAgentCodeIn (
@@ -91,8 +92,10 @@ BEGIN
 	;With cteAllRollTran AS
 	(
 		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID from arch.vwRollTran WITH (nolock) WHERE @sUseArcheRollTran = 'Y'
+		AND ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
 		UNION ALL
 		Select RowID, wShowType, wCurrCode, wChipCode, wTranNo, wAgentCodeIn, wTelbSessionID from dbo.eRollTran WITH (nolock)
+		WHERE ((@pIncludeProgramRolling='Y') OR (@pIncludeProgramRolling='N' AND ISNULL(wProgramCentreRID,0)=0) OR (@pIncludeProgramRolling='O' AND ISNULL(wProgramCentreRID,0)<>0))  --OP#41370, 轉碼概況加入Filter : 加入Program數Section顯示  Y:包括Program  N:不包括Program  O:只顯示Program
 	), cteAllRollTranDtl AS
 	(
 		Select RowID, wRolling, wRollingHKD, wFxRateChip, wTranNo, wCompNo, wCageCodeIn, wCurrCode, wYear, wMonth from arch.vwRollTranDtl WITH (nolock) WHERE @sUseArcheRollTran = 'Y'

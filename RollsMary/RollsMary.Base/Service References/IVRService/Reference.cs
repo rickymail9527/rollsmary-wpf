@@ -313,6 +313,115 @@ namespace RollsMary.Base.IVRService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetAPIOtpRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.IVR")]
+    [System.SerializableAttribute()]
+    public partial class SetAPIOtpRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDialCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTelField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDialCode {
+            get {
+                return this.pDialCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDialCodeField, value) != true)) {
+                    this.pDialCodeField = value;
+                    this.RaisePropertyChanged("pDialCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pGuid {
+            get {
+                return this.pGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pGuidField, value) != true)) {
+                    this.pGuidField = value;
+                    this.RaisePropertyChanged("pGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLang {
+            get {
+                return this.pLangField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLangField, value) != true)) {
+                    this.pLangField = value;
+                    this.RaisePropertyChanged("pLang");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTel {
+            get {
+                return this.pTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTelField, value) != true)) {
+                    this.pTelField = value;
+                    this.RaisePropertyChanged("pTel");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetAPIPinVerifyRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.IVR")]
     [System.SerializableAttribute()]
     public partial class SetAPIPinVerifyRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -5269,6 +5378,12 @@ namespace RollsMary.Base.IVRService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/SetAPIRedial", ReplyAction="http://tempuri.org/IIVRService/SetAPIRedialResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.IVRService.SetCiscoAPIRp> SetAPIRedialAsync(RollsMary.Base.IVRService.SetAPIRedialRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/SetAPIOtp", ReplyAction="http://tempuri.org/IIVRService/SetAPIOtpResponse")]
+        RollsMary.Base.IVRService.SetCiscoAPIRp SetAPIOtp(RollsMary.Base.IVRService.SetAPIOtpRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/SetAPIOtp", ReplyAction="http://tempuri.org/IIVRService/SetAPIOtpResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.IVRService.SetCiscoAPIRp> SetAPIOtpAsync(RollsMary.Base.IVRService.SetAPIOtpRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/SetAPIPinVerify", ReplyAction="http://tempuri.org/IIVRService/SetAPIPinVerifyResponse")]
         RollsMary.Base.IVRService.SetCiscoAPIRp SetAPIPinVerify(RollsMary.Base.IVRService.SetAPIPinVerifyRt pRt);
         
@@ -5401,6 +5516,14 @@ namespace RollsMary.Base.IVRService {
         
         public System.Threading.Tasks.Task<RollsMary.Base.IVRService.SetCiscoAPIRp> SetAPIRedialAsync(RollsMary.Base.IVRService.SetAPIRedialRt pRt) {
             return base.Channel.SetAPIRedialAsync(pRt);
+        }
+        
+        public RollsMary.Base.IVRService.SetCiscoAPIRp SetAPIOtp(RollsMary.Base.IVRService.SetAPIOtpRt pRt) {
+            return base.Channel.SetAPIOtp(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Base.IVRService.SetCiscoAPIRp> SetAPIOtpAsync(RollsMary.Base.IVRService.SetAPIOtpRt pRt) {
+            return base.Channel.SetAPIOtpAsync(pRt);
         }
         
         public RollsMary.Base.IVRService.SetCiscoAPIRp SetAPIPinVerify(RollsMary.Base.IVRService.SetAPIPinVerifyRt pRt) {

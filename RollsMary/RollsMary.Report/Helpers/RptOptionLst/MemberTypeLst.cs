@@ -1,6 +1,4 @@
 ﻿using RollsMary.Base.Helpers;
-using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;

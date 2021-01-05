@@ -56,7 +56,10 @@ namespace RollsMary.Share.Models {
         public decimal wMIOUAmt { get; set; }
         public string wSetType { get; set; }
         public decimal wPokerChipAmt { get; set; }
-        public string wRemark { get; set; }
+        public string wRemark { get; set; }        
+        public long wCustomerRid { get; set; }
+        public string wDepositor { get; set; }
+        public string wIDNo { get; set; }
     }
 
     public class RollingDetailModel {

@@ -38,6 +38,7 @@ BEGIN
     --    wHotel                  NVARCHAR(500),  -- 酒店
     --    wDetail                 NVARCHAR(4000), -- 明細
     --    wCustomer               NVARCHAR(1000), -- 客人
+	--	  wCustomerEName          NVARCHAR(1000), -- 客人(英文)
     --    wBookingStatus          NVARCHAR(10),   -- 訂單狀態
     --    wRemark                 NVARCHAR(4000), -- 備註
     --    wCancelReason           NVARCHAR(200),  -- 取消原因
@@ -146,6 +147,7 @@ BEGIN
         wHotel                  NVARCHAR(500),              -- 酒店
         wDetail                 NVARCHAR(4000),             -- 明細
         wCustomer               NVARCHAR(4000),             -- 客人
+		wCustomerEName          NVARCHAR(4000),             -- 客人(英文)
         wBookingStatus          VARCHAR(30),                -- 訂單狀態
         wRemark                 NVARCHAR(4000),             -- 備註
         wCancelReasonCd         VARCHAR(30),                -- 取消原因 code
@@ -262,6 +264,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -311,6 +314,7 @@ BEGIN
                              N'申請豁免: ', IIF(ferry.wWaived = 'Y', N'是', N'否'), CHAR(10),
                              IIF(furl.wTitle IS NULL, NULL, CONCAT(N'URL類型: ', furl.wTitle, CHAR(10), ferry.wURLAddress))),
             wCustomer = N'',
+			wCustomerEName = N'',
             wBookingStatus = ferry.wBookingStatus,
             wRemark = ferry.wRemark,
             wCancelReasonCd = eb.wCancelReasonCd,
@@ -351,12 +355,21 @@ BEGIN
         -- 客戶第一個旅行證件（多旅行證件會出現重複數據）
         UPDATE r
         SET wCustomer = STUFF(
-            (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName), IIF(NULLIF(ptd.wEnglishPinyin, '') IS NULL, NULL, ' (' + ptd.wEnglishPinyin + ')'))
+            (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName))
             From dbo.ePassengerDetails AS pd
             INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
             LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
             LEFT JOIN dbo.mPersonTravelDoc AS ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
             WHERE pd.wStatus = 'A'
+                AND pd.wBookingRid = r.wBookingRid
+                AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
+            FOR XML PATH('')), 1, 1, N''),
+		wCustomerEName = STUFF((SELECT IIF(mp.wEName = '', '', CONCAT(CHAR(10),mp.wEName))
+			FROM dbo.ePassengerDetails AS pd
+			INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
+			LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
+            LEFT JOIN dbo.mPersonTravelDoc AS ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+			 WHERE pd.wStatus = 'A'
                 AND pd.wBookingRid = r.wBookingRid
                 AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
             FOR XML PATH('')), 1, 1, N'')
@@ -459,6 +472,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -507,6 +521,7 @@ BEGIN
             wHotel = NULL,
             wDetail = CONCAT(N'包機：', IIF(heli.wIsCharteredFlight = 'Y', N'是', N'否')),
             wCustomer = N'',
+			wCustomerEName = N'',
             wBookingStatus = IIF(heli.wIsCharteredFlight = 'Y', ps.wMapBookingStatus, pd.wPassengerBookingStatus),
             wRemark = IIF(heli.wIsCharteredFlight != 'Y' AND pd.wPassengerBookingStatus = 'RF' AND pd.wCancelDt != ISNULL(eb.wCancelDt, @sStartDate), pd.wRemark, heli.wRemark),
             wCancelReasonCd = IIF(heli.wIsCharteredFlight = 'Y' OR pd.wCancelDt = eb.wCancelDt, eb.wCancelReasonCd, pd.wCancelReasonCd),
@@ -551,7 +566,7 @@ BEGIN
         UPDATE r
         SET wCustomer = IIF(wBookingDtlRid <= 0,
             -- 包機
-            STUFF(( SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName), IIF(NULLIF(ptd.wEnglishPinyin, '') IS NULL, NULL, ' (' + ptd.wEnglishPinyin + ')'))
+            STUFF(( SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName))
                     From dbo.ePassengerDetails AS pd
                     INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
                     LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
@@ -561,7 +576,31 @@ BEGIN
                         AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
                     FOR XML PATH('')), 1, 1, N''),
             -- 非包機
-            STUFF(( SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName), IIF(NULLIF(ptd.wEnglishPinyin, '') IS NULL, NULL, ' (' + ptd.wEnglishPinyin + ')'))
+            STUFF(( SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName))
+                    FROM dbo.ePassengerDetails AS pd
+                    INNER JOIN @vBookingStatus AS ps ON ps.wBookingStatus = pd.wPassengerBookingStatus
+                    INNER JOIN dbo.mPerson AS mp ON pd.wPersonRid = mp.RowID
+                    LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
+                    LEFT JOIN dbo.mPersonTravelDoc AS ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                    WHERE pd.wStatus = 'A'
+                        AND pd.wBookingRid = r.wBookingRid
+                        AND ps.wMapBookingStatus = r.wBookingStatus
+                        AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
+                        AND (r.wBookingStatus <> 'RF' OR (r.wBookingStatus = 'RF' AND pd.wCancelDt = r.wCancelDt AND pd.wCancelDebitDt BETWEEN @pFromDt AND @pToDt)) -- 非退款，所有乘客Group埋一齊，退款，按退款批次Group埋一齊（在大單一齊退款Group埋一齊，在小單退款獨立分開）
+                    FOR XML PATH('')), 1, 1, N'')),
+			wCustomerEName = IIF(wBookingDtlRid <= 0,
+				-- 包機
+				STUFF((SELECT IIF(mp.wEName = '', '', CONCAT(CHAR(10),mp.wEName))
+                    From dbo.ePassengerDetails AS pd
+                    INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
+                    LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
+                    LEFT JOIN dbo.mPersonTravelDoc AS ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                    WHERE pd.wStatus = 'A'
+                        AND pd.wBookingRid = r.wBookingRid
+                        AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
+                    FOR XML PATH('')), 1, 1, N''),
+				-- 非包機
+				STUFF((SELECT IIF(mp.wEName = '', '', CONCAT(CHAR(10),mp.wEName))
                     FROM dbo.ePassengerDetails AS pd
                     INNER JOIN @vBookingStatus AS ps ON ps.wBookingStatus = pd.wPassengerBookingStatus
                     INNER JOIN dbo.mPerson AS mp ON pd.wPersonRid = mp.RowID
@@ -670,6 +709,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -718,6 +758,7 @@ BEGIN
             wHotel = NULL,
             wDetail = CONCAT(N'到期日：', CONVERT(CHAR(10), air.wExpiryDt, 20)),
             wCustomer = N'',
+			wCustomerEName = N'',
             wBookingStatus = ISNULL(pd.wPassengerBookingStatus, air.wBookingStatus),
             wRemark = IIF(pd.wPassengerBookingStatus = 'RF' AND pd.wCancelDt != ISNULL(eb.wCancelDt, @sStartDate), pd.wRemark, air.wRemark),
             wCancelReasonCd = IIF(pd.wCancelDt = eb.wCancelDt, eb.wCancelReasonCd, pd.wCancelReasonCd),
@@ -817,7 +858,20 @@ BEGIN
         SELECT
             r.RowID,
             wCustomer = STUFF(
-                (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName), IIF(NULLIF(ptd.wEnglishPinyin, '') IS NULL, NULL, ' (' + ptd.wEnglishPinyin + ')'))
+                (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName))
+                FROM dbo.ePassengerDetails AS pd
+                INNER JOIN @vBookingStatus AS ps ON ps.wBookingStatus = pd.wPassengerBookingStatus 
+                INNER JOIN dbo.mPerson AS mp ON pd.wPersonRid = mp.RowID
+                LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
+                LEFT JOIN dbo.mPersonTravelDoc AS ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                WHERE pd.wStatus = 'A'
+                    AND pd.wBookingRid = r.wBookingRid 
+                    AND ps.wMapBookingStatus = r.wBookingStatus
+                    AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
+                    AND (r.wBookingStatus <> 'RF' OR (r.wBookingStatus = 'RF' AND pd.wCancelDt = r.wCancelDt AND pd.wCancelDebitDt BETWEEN @pFromDt AND @pToDt))
+                FOR XML PATH('')), 1, 1, N''),
+			wCustomerEName = STUFF(
+                (SELECT IIF(mp.wEName = '', '', CONCAT(CHAR(10),mp.wEName))
                 FROM dbo.ePassengerDetails AS pd
                 INNER JOIN @vBookingStatus AS ps ON ps.wBookingStatus = pd.wPassengerBookingStatus 
                 INNER JOIN dbo.mPerson AS mp ON pd.wPersonRid = mp.RowID
@@ -854,6 +908,7 @@ BEGIN
                              N'票號：', pd.wTicketNo
                             ),
             wCustomer = pd.wCustomer,
+			wCustomerEName = pd.wCustomerEName,
             wTicketType = NULL,
             wHotelChangeRid = -1
         FROM #tmpResult r
@@ -936,6 +991,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -1012,8 +1068,15 @@ BEGIN
                              N'床類：',        bed.wTitle, char(10),
                              N'房號：',        br.wRoomNo, char(10),
                              N'是否含早餐：',   IIF(br.wIncludeBreakfast = 'Y', N'是', N'否'), char(10),
-                             N'確認號：',       br.wConfirmationNo),
+                             N'確認號：',       br.wConfirmationNo, CHAR(10),
+							 N'房間消費: ', CASE br.wRoomExpenseState 
+											WHEN 'AL' THEN N'全鎖'
+											WHEN 'AP' THEN N'全開'
+											WHEN 'PP' THEN N'部分開'
+											ELSE '' END
+							 ),							
             wCustomer = N'',
+			wCustomerEName = N'',
             wBookingStatus = br.wBookingStatus,
             wRemark = br.wRemark,
             wCancelReasonCd = eb.wCancelReasonCd,
@@ -1089,7 +1152,17 @@ BEGIN
         -- 客户
         UPDATE r
         SET wCustomer = STUFF(
-            (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName), IIF(NULLIF(ptd.wEnglishPinyin, '') IS NULL, NULL, ' (' + ptd.wEnglishPinyin + ')'))
+            (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName))
+            From dbo.ePassengerDetails AS pd
+            INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
+            LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
+            LEFT JOIN dbo.mPersonTravelDoc AS ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+            WHERE pd.wStatus = 'A'
+                AND pd.wRoomBookingRid = r.wBookingDtlRid -- 此處要用房間的RowID，wBookingRid為酒店
+                AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
+            FOR XML PATH('')), 1, 1, N''),
+		wCustomerEName = STUFF(
+            (SELECT IIF(mp.wEName = '', '', CONCAT(CHAR(10),mp.wEName))
             From dbo.ePassengerDetails AS pd
             INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
             LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
@@ -1154,6 +1227,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -1201,6 +1275,7 @@ BEGIN
             wHotel = NULL,
             wDetail = CONCAT(IIF(region.wTitle IS NULL, NULL, CONCAT(N'地區：', region.wTitle, CHAR(10))), N'警察數量：', lead.wNoofPolice),
             wCustomer = NULL,
+			wCustomerEName = NULL,
             wBookingStatus = lead.wBookingStatus,
             wRemark = lead.wRemark,
             wCancelReasonCd = eb.wCancelReasonCd,
@@ -1280,6 +1355,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -1327,6 +1403,7 @@ BEGIN
             wHotel = NULL,
             wDetail = IIF(place.wTitle IS NULL, NUll, CONCAT(N'簽發地：', place.wTitle)),
             wCustomer = N'',
+			wCustomerEName = N'',
             wBookingStatus = visa.wBookingStatus,
             wRemark = visa.wRemark,
             wCancelReasonCd = eb.wCancelReasonCd,
@@ -1366,7 +1443,16 @@ BEGIN
                 wTotalAmount = SUM(rpd.wAmount),
                 wTotalCost = SUM(rpd.wCost),
                 wCustomer = STUFF(
-                    (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName), IIF(NULLIF(ptd.wEnglishPinyin, '') IS NULL, NULL, ' (' + ptd.wEnglishPinyin + ')'))
+                    (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName))
+                    From dbo.ePassengerDetails AS spd
+                    INNER JOIN dbo.mPerson AS mp ON mp.RowID = spd.wPersonRid
+                    LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = spd.RowID
+                    LEFT JOIN dbo.mPersonTravelDoc AS ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                    WHERE spd.wStatus = 'A'
+                        AND spd.wBookingRid = rpd.wBookingRid 
+                        AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = spd.RowID)
+                    FOR XML PATH('')), 1, 1, N''),
+				wCustomerEName = STUFF((SELECT IIF(mp.wEName = '', '', CONCAT(CHAR(10),mp.wEName))
                     From dbo.ePassengerDetails AS spd
                     INNER JOIN dbo.mPerson AS mp ON mp.RowID = spd.wPersonRid
                     LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = spd.RowID
@@ -1382,7 +1468,8 @@ BEGIN
 
         UPDATE r
         SET r.wTotalCost = pd.wTotalCost,
-            r.wCustomer = pd.wCustomer
+            r.wCustomer = pd.wCustomer,
+			r.wCustomerEName = pd.wCustomerEName
         FROM #tmpResult r
         LEFT JOIN tPassenger pd ON pd.wBookingRid = r.wBookingRid
         WHERE r.wBookingType = 'Visa';
@@ -1421,6 +1508,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -1471,6 +1559,7 @@ BEGIN
                              N'貴賓包廂數量：', 1, CHAR(10),
                              N'坐位要求：', ci.wSeatRequest),
             wCustomer = N'',
+			wCustomerEName = N'',
             wBookingStatus = ci.wBookingStatus,
             wRemark = ci.wRemark,
             wCancelReasonCd = eb.wCancelReasonCd,
@@ -1507,7 +1596,17 @@ BEGIN
         -- 客戶
         UPDATE r
         SET wCustomer = STUFF(
-            (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName), IIF(NULLIF(ptd.wEnglishPinyin, '') IS NULL, NULL, ' (' + ptd.wEnglishPinyin + ')'))
+            (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName))
+            From dbo.ePassengerDetails AS pd
+            INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
+            LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
+            LEFT JOIN dbo.mPersonTravelDoc AS ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+            WHERE pd.wStatus = 'A'
+                AND pd.wBookingRid = r.wBookingRid
+                AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
+            FOR XML PATH('')), 1, 1, N''),
+		wCustomerEName = STUFF(
+            (SELECT IIF(mp.wEName = '', '', CONCAT(CHAR(10),mp.wEName))
             From dbo.ePassengerDetails AS pd
             INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
             LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
@@ -1551,6 +1650,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -1604,6 +1704,7 @@ BEGIN
                              CHAR(10),
                              N'顯示名稱：', pickup.wDisplayName),
             wCustomer = N'',
+			wCustomerEName = N'',
             wBookingStatus = pickup.wBookingStatus,
             wRemark = pickup.wRemark,
             wCancelReasonCd = eb.wCancelReasonCd,
@@ -1640,7 +1741,17 @@ BEGIN
         -- 客戶
         UPDATE r
         SET wCustomer = STUFF(
-                (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName), IIF(NULLIF(ptd.wEnglishPinyin, '') IS NULL, NULL, ' (' + ptd.wEnglishPinyin + ')'))
+                (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName))
+                From dbo.ePassengerDetails AS pd
+                INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
+                LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
+                LEFT JOIN dbo.mPersonTravelDoc AS ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                WHERE pd.wStatus = 'A'
+                    AND pd.wBookingRid = r.wBookingRid 
+                    AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
+                FOR XML PATH('')), 1, 1, N''),
+			wCustomerEName = STUFF(
+				(SELECT IIF(mp.wEName = '', '', CONCAT(CHAR(10),mp.wEName))
                 From dbo.ePassengerDetails AS pd
                 INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
                 LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
@@ -1696,6 +1807,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -1743,6 +1855,7 @@ BEGIN
             wHotel = NULL,
             wDetail = N'',
             wCustomer = NULL,
+			wCustomerEName = NULL,
             wBookingStatus = ae.wBookingStatus,
             wRemark = ae.wRemark,
             wCancelReasonCd = eb.wCancelReasonCd,
@@ -1836,6 +1949,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -1883,6 +1997,7 @@ BEGIN
             wHotel = NULL,
             wDetail = IIF(NULLIF(ms.wName, '') IS NULL, NULL, CONCAT(N'表演：', ms.wName)),
             wCustomer = NULL,
+			wCustomerEName = NULL,
             wBookingStatus = show.wBookingStatus,
             wRemark = show.wRemark,
             wCancelReasonCd = eb.wCancelReasonCd,
@@ -1986,6 +2101,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -2035,6 +2151,7 @@ BEGIN
                              IIF(dest.wTitle IS NULL, NULL, CONCAT(N'目的地：', dest.wTitle))
             ),
             wCustomer = N'',
+			wCustomerEName = N'',
             wBookingStatus = pkg.wBookingStatus,
             wRemark = pkg.wRemark,
             wCancelReasonCd = eb.wCancelReasonCd,
@@ -2072,7 +2189,17 @@ BEGIN
         -- 旅遊套票預訂類型
         UPDATE r
         SET wCustomer = STUFF(
-                (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName), IIF(NULLIF(ptd.wEnglishPinyin, '') IS NULL, NULL, ' (' + ptd.wEnglishPinyin + ')'))
+                (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName))
+                From dbo.ePassengerDetails AS pd
+                INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
+                LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
+                LEFT JOIN dbo.mPersonTravelDoc ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                WHERE pd.wStatus = 'A'
+                    AND pd.wBookingRid = r.wBookingRid 
+                    AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
+                FOR XML PATH('')), 1, 1, N''),
+			wCustomerEName = STUFF(
+                (SELECT IIF(mp.wEName = '', '', CONCAT(CHAR(10),mp.wEName))
                 From dbo.ePassengerDetails AS pd
                 INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
                 LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
@@ -2142,6 +2269,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -2194,6 +2322,7 @@ BEGIN
                              N'WIFI: ',     IIF(pp.wHasWifi = 'Y', N'是', N'否'), CHAR(10),
                              N'客服人數: ',  CAST(pp.wNoOfServiceStaff AS VARCHAR)),
             wCustomer = N'',
+			wCustomerEName = N'',
             wBookingStatus = pp.wBookingStatus,
             wRemark = pp.wRemark,
             wCancelReasonCd = eb.wCancelReasonCd,
@@ -2231,7 +2360,17 @@ BEGIN
         -- 私人飛機航線
         UPDATE r
         SET wCustomer = STUFF(
-                (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName), IIF(NULLIF(ptd.wEnglishPinyin, '') IS NULL, NULL, ' (' + ptd.wEnglishPinyin + ')'))
+                (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName))
+                From dbo.ePassengerDetails AS pd
+                INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
+                LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
+                LEFT JOIN dbo.mPersonTravelDoc ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                WHERE pd.wStatus = 'A'
+                    AND pd.wBookingRid = r.wBookingRid 
+                    AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
+                FOR XML PATH('')), 1, 1, N''),
+			wCustomerEName = STUFF(
+                (SELECT IIF(mp.wEName = '', '', CONCAT(CHAR(10),mp.wEName))
                 From dbo.ePassengerDetails AS pd
                 INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
                 LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID
@@ -2316,6 +2455,7 @@ BEGIN
             wHotel,
             wDetail,
             wCustomer,
+			wCustomerEName,
             wBookingStatus,
             wRemark,
             wCancelReasonCd,
@@ -2365,6 +2505,7 @@ BEGIN
                              IIF(lang.wTitle IS NULL, NULL, CONCAT(N'語言：', lang.wTitle, CHAR(10))),
                              N'時數：', tour.wPeriod),
             wCustomer = N'',
+			wCustomerEName = N'',
             wBookingStatus = tour.wBookingStatus,
             wRemark = tour.wRemark,
             wCancelReasonCd = eb.wCancelReasonCd,
@@ -2401,7 +2542,17 @@ BEGIN
         -- 客戶
         UPDATE r
         SET wCustomer = STUFF(
-                (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName), IIF(NULLIF(ptd.wEnglishPinyin, '') IS NULL, NULL, ' (' + ptd.wEnglishPinyin + ')'))
+                (SELECT CONCAT(CHAR(10), IIF(@pLangCd = 'en-GB', mp.wEName, mp.wCName))
+                From dbo.ePassengerDetails AS pd
+                INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
+                LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID 
+                LEFT JOIN dbo.mPersonTravelDoc ptd ON ptd.RowID = ptdd.wPersonTravelDocRid
+                WHERE pd.wStatus = 'A'
+                    AND pd.wBookingRid = r.wBookingRid 
+                    AND ptdd.RowID = (SELECT MIN(RowID) FROM dbo.ePassengerTravelDocDetail WHERE wPassengerDetailsRid = pd.RowID)
+                FOR XML PATH('')), 1, 1, N''),
+			wCustomerEName = STUFF(
+               (SELECT IIF(mp.wEName = '', '', CONCAT(CHAR(10),mp.wEName))
                 From dbo.ePassengerDetails AS pd
                 INNER JOIN dbo.mPerson AS mp ON mp.RowID = pd.wPersonRid
                 LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ptdd.wPassengerDetailsRid = pd.RowID 
@@ -2573,6 +2724,7 @@ BEGIN
         r.wHotel,           -- 酒店
         wDetail = IIF(NULLIF(ev.wVoucher, '') IS NULL, r.wDetail, CONCAT(r.wDetail, CHAR(10), N'消費券：', ev.wVoucher)),    -- 明細
         r.wCustomer,        -- 客人
+		r.wCustomerEName,   -- 客人(英文)
         wBookingStatus = (
             CASE r.wBookingStatus
             WHEN 'P'    THEN N'處理中'
@@ -2728,6 +2880,7 @@ BEGIN
         r.wHotel,                   -- 酒店
         r.wDetail,                  -- 明細
         r.wCustomer,                -- 客人
+		r.wCustomerEName,           -- 客人(英文)
         r.wBookingStatus,           -- 訂單狀態
         r.wRemark,                  -- 備註
         r.wCancelReason,            -- 取消原因 code

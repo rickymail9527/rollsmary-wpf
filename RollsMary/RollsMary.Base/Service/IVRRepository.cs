@@ -52,6 +52,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public SetCiscoAPIRp SetAPIOtp(SetAPIOtpRt pRt) {
+            SetCiscoAPIRp _rtn = new SetCiscoAPIRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetAPIOtp(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public SetCiscoAPIRp SetAPIPinVerify(SetAPIPinVerifyRt pRt) {
             SetCiscoAPIRp _rtn = new SetCiscoAPIRp();
             using (var _client = CreateClient()) {

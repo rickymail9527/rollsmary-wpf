@@ -1,4 +1,12 @@
-﻿using CRM.Booking.BookingService;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Share.Global.Constants;
@@ -14,14 +22,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.UserControls {
     public class UcAdditionalExpensesDtlViewModel : ViewModelBase {
@@ -442,6 +442,12 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => RestaurantSettingsLst, ref __restaurantSettingsLst, value); }
         }
 
+        private ObservableCollection<GetRestaurantSettings_BookingResult> __restaurantFullLst;
+        public ObservableCollection<GetRestaurantSettings_BookingResult> RestaurantFullLst {
+            get { return __restaurantFullLst; }
+            set { Set(() => RestaurantFullLst, ref __restaurantFullLst, value); }
+        }
+
         private ObservableCollection<VoucherDetails> __voucherLst;
         public ObservableCollection<VoucherDetails> VoucherLst {
             get { return __voucherLst ?? (__voucherLst = new ObservableCollection<VoucherDetails>()); }
@@ -465,9 +471,13 @@ namespace CRM.Booking.ViewModel.UserControls {
             get { return __expenseTypeSettingId; }
             set {
                 if (Set(() => ExpenseTypeSettingId, ref __expenseTypeSettingId, value)) {
-                    if (IsExpenseTypeRestaurant)
+                    if (IsExpenseTypeRestaurant) {
                         RestaurantOption = this.RestaurantSettingsLst.FirstOrDefault(item => item.Key == value.ToString());
-                    else if (!IsExpenseTypeRestaurant)
+                        IsBTM = value != -1 ? this.RestaurantFullLst.FirstOrDefault(item => item.RowID == value).wIsBtm : 'N';
+                        if (IsBTM == 'Y') {
+                            ShowMessage(DialogType.PopupInfo, Lang.txtIsBTMRestaurant, 6, false, Lang.global_msgInformationHeader);
+                        }
+                    } else if (!IsExpenseTypeRestaurant)
                         SpaOption = SpaAllLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).FirstOrDefault(obj => obj.Key == value.ToString());
                 }
             }
@@ -712,6 +722,14 @@ namespace CRM.Booking.ViewModel.UserControls {
         public bool IsProgramIDEnabled {
             get { return __isProgramIDEnabled; }
             set { Set(() => IsProgramIDEnabled, ref __isProgramIDEnabled, value); }
+        }
+
+        private char __isBTM;
+        public char IsBTM {
+            get { return __isBTM; }
+            set {
+                Set(() => IsBTM, ref __isBTM, value);
+            }
         }
         #endregion
 
@@ -997,6 +1015,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 ObservableCollection<Option> _travelAgencyList = null;
                 ObservableCollection<GetSpaListResult> _spaLst = null;
                 ObservableCollection<Option> _restaurantSettingsLst = null;
+                ObservableCollection<GetRestaurantSettings_BookingResult> _restaurantFullLst = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
@@ -1007,7 +1026,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                         () => _giftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason),
                         () => _travelAgencyList = TravelAgencyList.GetAddExpTravelAgencyLst(),
                         () => _spaLst = this.LoadSpa(),
-                        () => _restaurantSettingsLst = this.LoadRestaurantSettings());
+                        () => _restaurantSettingsLst = this.LoadRestaurantSettings().Item1,
+                        () => _restaurantFullLst = this.LoadRestaurantSettings().Item2);
                 });
 
                 StatusLst = _statusLst;
@@ -1016,6 +1036,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                 SpaAllLst = _spaLst;
                 SpaLst = new ObservableCollection<Option>(_spaLst.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Key));
                 RestaurantSettingsLst = _restaurantSettingsLst;
+                RestaurantFullLst = _restaurantFullLst;
                 GiftReasonLst = _giftReasonLst;
                 SupplierLst = _travelAgencyList;
 
@@ -1061,8 +1082,9 @@ namespace CRM.Booking.ViewModel.UserControls {
             return _spaLst;
         }
 
-        private ObservableCollection<Option> LoadRestaurantSettings() {
+        private (ObservableCollection<Option>, ObservableCollection<GetRestaurantSettings_BookingResult>) LoadRestaurantSettings() {
             var _restaurantSettingsLst = new ObservableCollection<Option>();
+
 
             var _rt = new GetRestaurantSettingsRt() {
                 pStatus = "A",
@@ -1074,8 +1096,9 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             var _rp = __repository.GetRestaurantSettings(_rt);
             _restaurantSettingsLst.AddRange(_rp?.wLst.Select(item => new Option { Title = item.wName, Key = item.RowID.ToString() }).OrderBy(item => item.Key));
+            var _restaurantFullLst = new ObservableCollection<GetRestaurantSettings_BookingResult>(_rp?.wLst);
 
-            return _restaurantSettingsLst;
+            return (_restaurantSettingsLst, _restaurantFullLst);
         }
 
         private ObservableCollection<Option> LoadExpenseType() {

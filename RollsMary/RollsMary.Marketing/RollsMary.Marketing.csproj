@@ -182,6 +182,11 @@
     <Compile Include="ViewModel\AccountDataAnalysisViewModel.cs" />
     <Compile Include="ViewModel\AgentMDLstViewModel.cs" />
     <Compile Include="ViewModel\AgentAppointDinnerViewModel.cs" />
+    <Compile Include="ViewModel\MemGiftFreezeTranLstViewModel.cs" />
+    <Compile Include="ViewModel\MemGiftDepTranLstViewModel.cs" />
+    <Compile Include="ViewModel\MemGiftTicketSetViewModel.cs" />
+    <Compile Include="ViewModel\MemGiftTicketUserRoleLstViewModel.cs" />
+    <Compile Include="ViewModel\MemGiftTicketLstViewModel.cs" />
     <Compile Include="ViewModel\GiftLstViewModel.cs" />
     <Compile Include="ViewModel\KPIReturnMCommisionSettingViewModel.cs" />
     <Compile Include="ViewModel\KPITeamTargetSettingDtlViewModel.cs" />
@@ -192,6 +197,7 @@
     <Compile Include="ViewModel\MDPeriodFollowViewModel.cs" />
     <Compile Include="ViewModel\MemAgentFollowMovementDtlViewModel.cs" />
     <Compile Include="ViewModel\MemAgentFollowMovementViewModel.cs" />
+    <Compile Include="ViewModel\MemGiftTranLstViewModel.cs" />
     <Compile Include="ViewModel\PreferenceChangeLogViewModel.cs" />
     <Compile Include="ViewModel\PreferenceProfileViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
@@ -238,6 +244,24 @@
     </Compile>
     <Compile Include="View\MemAgentFollowMovementView.xaml.cs">
       <DependentUpon>MemAgentFollowMovementView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MemGiftTranLstView.xaml.cs">
+      <DependentUpon>MemGiftTranLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MemGiftTicketLstView.xaml.cs">
+      <DependentUpon>MemGiftTicketLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MemGiftTicketUserRoleLstView.xaml.cs">
+      <DependentUpon>MemGiftTicketUserRoleLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MemGiftTicketSetView.xaml.cs">
+      <DependentUpon>MemGiftTicketSetView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MemGiftDepTranLstView.xaml.cs">
+      <DependentUpon>MemGiftDepTranLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MemGiftFreezeTranLstView.xaml.cs">
+      <DependentUpon>MemGiftFreezeTranLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PreferenceChangeLogView.xaml.cs">
       <DependentUpon>PreferenceChangeLogView.xaml</DependentUpon>
@@ -896,6 +920,30 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\MemAgentFollowMovementView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MemGiftTranLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MemGiftTicketLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MemGiftTicketUserRoleLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MemGiftTicketSetView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MemGiftDepTranLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MemGiftFreezeTranLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

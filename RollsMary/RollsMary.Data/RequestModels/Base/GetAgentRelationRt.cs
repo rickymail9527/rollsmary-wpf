@@ -1,9 +1,10 @@
 ﻿using System.Runtime.Serialization;
+using RollsMary.Share.Models;
 
 namespace RollsMary.Data.RequestModels.Base {
 
     [DataContract]
-    public class GetAgentRelationRt : BaseListRt {
+    public class GetAgentRelationRt : BaseRt {
 
         [DataMember]
         public string pAgentCodeIn { get; set; }

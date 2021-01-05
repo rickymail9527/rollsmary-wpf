@@ -9,7 +9,6 @@
   DataContext="{Binding Source={StaticResource Locator}, Path=ViewModelName}"
 */
 
-using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Operate.Model;
@@ -28,75 +27,37 @@ namespace RollsMary.Operate.ViewModel {
         static ViewModelLocator() {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
-            if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<IDataService, Design.DesignDataService>();
-                SimpleIoc.Default.Register<OpTranLogEnquiryViewModel>();
-                SimpleIoc.Default.Register<OperateCompLstViewModel>();
-                SimpleIoc.Default.Register<OperateCompDtlViewModel>();
-                SimpleIoc.Default.Register<OperateCompShareDtlViewModel>();
-                SimpleIoc.Default.Register<OperateCompCreditViewModel>();
-                SimpleIoc.Default.Register<OperateCompCreditDtlViewModel>();
-                SimpleIoc.Default.Register<OperateTranSMSLstViewModel>();
-                SimpleIoc.Default.Register<OperateTranLstViewModel>();
-                SimpleIoc.Default.Register<OperateTranDtlViewModel>();
-                SimpleIoc.Default.Register<PopupOperateSettleViewModel>();
-                SimpleIoc.Default.Register<PopupOpSmsDemoViewModel>();
-                SimpleIoc.Default.Register<PopupOperateSettleViewModel>();
-                SimpleIoc.Default.Register<PopupOperateSettleViewModel>();
-                SimpleIoc.Default.Register<PopupOperateCompShareLstViewModel>();
-                SimpleIoc.Default.Register<PopupRouteLstViewModel>();
-                SimpleIoc.Default.Register<PopupByOperateItemViewModel>();
-                SimpleIoc.Default.Register<OperateSMSEnquiryViewModel>();
-                SimpleIoc.Default.Register<OperatingPlaceApprovalViewModel>();
-                SimpleIoc.Default.Register<FollowStaffViewModel>();
-                SimpleIoc.Default.Register<ShiftUserLstViewModel>();
-                SimpleIoc.Default.Register<PopupOperateFaceProcessViewModel>();
-                SimpleIoc.Default.Register<PopupOperateSectionRatioViewModel>();
-                SimpleIoc.Default.Register<OperateTranCustEnquiryViewModel>();
-                SimpleIoc.Default.Register<OperateLocationGrpLstViewModel>();
-                SimpleIoc.Default.Register<OperateLocationGrpDtlViewModel>();
-                SimpleIoc.Default.Register<OperateGameSiteDtlViewModel>();
-                SimpleIoc.Default.Register<OperateCustomerLstViewModel>();
-                SimpleIoc.Default.Register<OperateCustomerDtlViewModel>();
-                SimpleIoc.Default.Register<PopupOperateDtlSMSResendViewModel>();
-                SimpleIoc.Default.Register<OperateSMSResendViewModel>();
-                SimpleIoc.Default.Register<PopupOperateSMSPreviewViewModel>();
-                SimpleIoc.Default.Register<PopupOperateTableHisViewModel>();
-
-            } else {
-                SimpleIoc.Default.Register<IDataService, DataService>();
-                SimpleIoc.Default.Register<OpTranLogEnquiryViewModel>();
-                SimpleIoc.Default.Register<OperateCompLstViewModel>();
-                SimpleIoc.Default.Register<OperateCompDtlViewModel>();
-                SimpleIoc.Default.Register<OperateCompShareDtlViewModel>();
-                SimpleIoc.Default.Register<OperateCompCreditViewModel>();
-                SimpleIoc.Default.Register<OperateCompCreditDtlViewModel>();
-                SimpleIoc.Default.Register<OperateTranSMSLstViewModel>();
-                SimpleIoc.Default.Register<OperateTranLstViewModel>();
-                SimpleIoc.Default.Register<OperateTranDtlViewModel>();
-                SimpleIoc.Default.Register<PopupOperateSettleViewModel>();
-                SimpleIoc.Default.Register<PopupOpSmsDemoViewModel>();
-                SimpleIoc.Default.Register<PopupOperateCompShareLstViewModel>();
-                SimpleIoc.Default.Register<PopupRouteLstViewModel>();
-                SimpleIoc.Default.Register<PopupByOperateItemViewModel>();
-                SimpleIoc.Default.Register<OperateSMSEnquiryViewModel>();
-                SimpleIoc.Default.Register<OperatingPlaceApprovalViewModel>();
-                SimpleIoc.Default.Register<FollowStaffViewModel>();
-                SimpleIoc.Default.Register<ShiftUserLstViewModel>();
-                SimpleIoc.Default.Register<PopupOperateFaceProcessViewModel>();
-                SimpleIoc.Default.Register<PopupOperateSectionRatioViewModel>();
-                SimpleIoc.Default.Register<OperateTranCustEnquiryViewModel>();
-                SimpleIoc.Default.Register<OperateLocationGrpLstViewModel>();
-                SimpleIoc.Default.Register<OperateLocationGrpDtlViewModel>();
-                SimpleIoc.Default.Register<OperateGameSiteDtlViewModel>();
-                SimpleIoc.Default.Register<OperateCustomerLstViewModel>();
-                SimpleIoc.Default.Register<OperateCustomerDtlViewModel>();
-                SimpleIoc.Default.Register<PopupOperateDtlSMSResendViewModel>();
-                SimpleIoc.Default.Register<OperateSMSResendViewModel>();
-                SimpleIoc.Default.Register<PopupOperateSMSPreviewViewModel>();
-                SimpleIoc.Default.Register<PopupOperateTableHisViewModel>();
-            }
-
+            SimpleIoc.Default.Register<IDataService, DataService>();
+            SimpleIoc.Default.Register<OpTranLogEnquiryViewModel>();
+            SimpleIoc.Default.Register<OperateCompLstViewModel>();
+            SimpleIoc.Default.Register<OperateCompDtlViewModel>();
+            SimpleIoc.Default.Register<OperateCompShareDtlViewModel>();
+            SimpleIoc.Default.Register<OperateCompCreditViewModel>();
+            SimpleIoc.Default.Register<OperateCompCreditDtlViewModel>();
+            SimpleIoc.Default.Register<OperateTranSMSLstViewModel>();
+            SimpleIoc.Default.Register<OperateTranLstViewModel>();
+            SimpleIoc.Default.Register<OperateTranDtlViewModel>();
+            SimpleIoc.Default.Register<PopupOperateSettleViewModel>();
+            SimpleIoc.Default.Register<PopupOpSmsDemoViewModel>();
+            SimpleIoc.Default.Register<PopupOperateCompShareLstViewModel>();
+            SimpleIoc.Default.Register<PopupRouteLstViewModel>();
+            SimpleIoc.Default.Register<PopupByOperateItemViewModel>();
+            SimpleIoc.Default.Register<OperateSMSEnquiryViewModel>();
+            SimpleIoc.Default.Register<OperatingPlaceApprovalViewModel>();
+            SimpleIoc.Default.Register<FollowStaffViewModel>();
+            SimpleIoc.Default.Register<ShiftUserLstViewModel>();
+            SimpleIoc.Default.Register<PopupOperateFaceProcessViewModel>();
+            SimpleIoc.Default.Register<PopupOperateSectionRatioViewModel>();
+            SimpleIoc.Default.Register<OperateTranCustEnquiryViewModel>();
+            SimpleIoc.Default.Register<OperateLocationGrpLstViewModel>();
+            SimpleIoc.Default.Register<OperateLocationGrpDtlViewModel>();
+            SimpleIoc.Default.Register<OperateGameSiteDtlViewModel>();
+            SimpleIoc.Default.Register<OperateCustomerLstViewModel>();
+            SimpleIoc.Default.Register<OperateCustomerDtlViewModel>();
+            SimpleIoc.Default.Register<PopupOperateDtlSMSResendViewModel>();
+            SimpleIoc.Default.Register<OperateSMSResendViewModel>();
+            SimpleIoc.Default.Register<PopupOperateSMSPreviewViewModel>();
+            SimpleIoc.Default.Register<PopupOperateTableHisViewModel>();
         }
         public static OpTranLogEnquiryViewModel OpTranLogEnquiry(string pKey) {
             string _key = Func.Get_RealKey<OpTranLogEnquiryViewModel>(pKey);

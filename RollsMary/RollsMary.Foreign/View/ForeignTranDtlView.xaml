@@ -67,7 +67,7 @@
                             <Border Style="{StaticResource BorderStyle_Header}" />
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="140" />
                                     <ColumnDefinition Width="160" />
                                     <ColumnDefinition Width="120" />
                                     <ColumnDefinition Width="160" />
@@ -438,6 +438,7 @@
                                 <!--  Row 11  -->
                                 <Border
                                     Style="{StaticResource BorderStyle_LeftTop}"
+                                    Visibility="Collapsed"
                                     Grid.Column="0"
                                     Grid.Row="11"
                                     Grid.ColumnSpan="6">
@@ -617,7 +618,7 @@
                                 <!--  Row 17  -->
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="17">
                                     <Border Style="{StaticResource BorderStyle_Label}">
-                                        <TextBlock Text="{x:Static lang:Lang.wFollowStaff}" Style="{StaticResource TextStyle_Data}" />
+                                        <TextBlock Text="{x:Static lang:Lang.txtAssistantStaffAndTel}" Style="{StaticResource TextStyle_Data}" />
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="17">
@@ -649,7 +650,7 @@
                                 <!--  Row 18  -->
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="18">
                                     <Border Style="{StaticResource BorderStyle_Label}">
-                                        <TextBlock Text="{x:Static lang:Lang.wFollowStaffTel}" Style="{StaticResource TextStyle_Data}" />
+                                        <TextBlock Text="{x:Static lang:Lang.txtServiceStaffAndTel}" Style="{StaticResource TextStyle_Data}" />
                                     </Border>
                                 </Border>
                                 <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="18">
@@ -1077,6 +1078,19 @@
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <TextBlock Text="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" Foreground="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                    <GridViewColumn Header="">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <Button
+                                                        Command="{Binding Path=DataContext.SMSWinLossCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        IsEnabled="{Binding IsSmsEnabled}"
+                                                        Style="{StaticResource GridSMSButton}"
+                                                        ToolTip="{x:Static lang:Lang.global_btnSMS}" />
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>

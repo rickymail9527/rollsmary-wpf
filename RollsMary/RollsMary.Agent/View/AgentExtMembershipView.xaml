@@ -466,7 +466,7 @@
                                 </StackPanel>
 
 
-                                <StackPanel
+                                <!--<StackPanel
                                     Margin="0,0,0,5"
                                     IsEnabled="{Binding IsEnabledOtherC}"
                                     Orientation="Horizontal">
@@ -496,6 +496,85 @@
                                                 ValidatesOnExceptions="True" />
                                         </TextBox.Text>
                                     </TextBox>
+                                </StackPanel>-->
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    IsEnabled="{Binding IsEnabledOtherC}"
+                                    Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOccupation}" />
+                                    <ComboBox
+                                            x:Name="cbProfessionCode"
+                                            MinWidth="120"
+                                            DisplayMemberPath="wTitle"
+                                            ItemsSource="{Binding ProfessionList}"
+                                            SelectedValuePath="wCode">
+                                        <ComboBox.SelectedValue>
+                                            <Binding
+                                                    Mode="TwoWay"
+                                                    NotifyOnValidationError="True"
+                                                    Path="AgentExtByAgentCodeIn.wProfessionCode"
+                                                    ValidatesOnExceptions="True" />
+                                        </ComboBox.SelectedValue>
+                                    </ComboBox>
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRemark}" />
+                                    <TextBox
+                                        x:Name="tbProfessionRemark"
+                                        MaxLength="50"
+                                        Style="{StaticResource TextBoxStyle}">
+                                        <TextBox.Text>
+                                            <Binding
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtByAgentCodeIn.wProfessionRemark"
+                                                ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wPost}" />
+                                    <TextBox
+                                        x:Name="tbPost"
+                                        MaxLength="50"
+                                        Style="{StaticResource TextBoxStyle}">
+                                        <TextBox.Text>
+                                            <Binding
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtByAgentCodeIn.wProfessionPosition"
+                                                ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    IsEnabled="{Binding IsEnabledOtherC}"
+                                    Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSourceOfFund_Roli}" />
+                                    <ComboBox
+                                            x:Name="cbSourceOfFundCode"
+                                            MinWidth="120"
+                                            DisplayMemberPath="wTitle"
+                                            ItemsSource="{Binding SourceOfFundList}"
+                                            SelectedValuePath="wCode">
+                                        <ComboBox.SelectedValue>
+                                            <Binding
+                                                    Mode="TwoWay"
+                                                    NotifyOnValidationError="True"
+                                                    Path="AgentExtByAgentCodeIn.wSourceOfFundCode"
+                                                    ValidatesOnExceptions="True" />
+                                        </ComboBox.SelectedValue>
+                                    </ComboBox>
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRemark}" />
+                                    <TextBox
+                                        x:Name="tbSourceOfFundRemark"
+                                        MaxLength="50"
+                                        Style="{StaticResource TextBoxStyle}">
+                                        <TextBox.Text>
+                                            <Binding
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtByAgentCodeIn.wSourceOfFundRemark"
+                                                ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>                                    
                                 </StackPanel>
                                 <StackPanel
                                     Margin="0,0,0,5"

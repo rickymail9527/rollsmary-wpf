@@ -65,6 +65,7 @@ BEGIN
 		ac.wUpdDt, 
 		ac.wIsReceive,
 		ac.wCardGroup,
+		ac.wCardIdentity,
 		eaca.wNameOnCard,
 		eaca.wCardCollection,
 		eaca.wGender
