@@ -82,6 +82,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _UcAgentVM = new UcAgentViewModel(this.FunctionCd);
                     //_UcAgentVM.isUseCardCode = true;
                     //_UcAgentVM.IsShowAgentRemark = false; //2019-08-30 R#61962,OP#31790,[ATA/BTA] 加入提示
+                    _UcAgentVM.IncludeTerminate = "I";      // OP#42411
                     _UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
                 }
                 return _UcAgentVM;
