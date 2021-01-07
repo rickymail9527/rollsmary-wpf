@@ -6586,6 +6586,9 @@ namespace RollsMary.Store.StoreService {
         private string wDepositorField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wFxRateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7128,6 +7131,19 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wDepositorField, value) != true)) {
                     this.wDepositorField = value;
                     this.RaisePropertyChanged("wDepositor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDept {
+            get {
+                return this.wDeptField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptField, value) != true)) {
+                    this.wDeptField = value;
+                    this.RaisePropertyChanged("wDept");
                 }
             }
         }

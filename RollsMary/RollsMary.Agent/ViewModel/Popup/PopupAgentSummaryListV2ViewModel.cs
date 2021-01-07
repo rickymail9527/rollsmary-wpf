@@ -144,6 +144,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             GridViewColumn _Col_wSysRemark = new GridViewColumn { Header = Lang.wInternalRemark, CellTemplate = Application.Current.FindResource("Template_SysRemark") as DataTemplate };
             GridViewColumn _Col_wDate = new GridViewColumn { Header = Lang.global_txtInputDate, DisplayMemberBinding = new Binding("wDate") { StringFormat = ConstantString.STR_DATE } };
             GridViewColumn _Col_wUpdByCName = new GridViewColumn { Header = Lang.wUpdBy, DisplayMemberBinding = new Binding("wUpdByCName") };
+            GridViewColumn _Col_wDept = new GridViewColumn { Header = Lang.wDept, DisplayMemberBinding = new Binding("wDept") };
             GridViewColumn _Col_wTotSetAmt_Cash = new GridViewColumn { Header = Lang.wCageBalance, DisplayMemberBinding = new Binding("wTotSetAmt_Cash") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
             GridViewColumn _Col_wAgentCode = new GridViewColumn { Header = Lang.global_txtAgent, CellTemplate = Application.Current.FindResource("Template_AgentCode") as DataTemplate };
@@ -240,6 +241,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     DisplayView_Detail.Columns.Add(_Col_wSysRemark);
                     DisplayView_Detail.Columns.Add(_Col_wDate);
                     DisplayView_Detail.Columns.Add(_Col_wUpdByCName);
+                    DisplayView_Detail.Columns.Add(_Col_wDept);
 
                     VisDepositType = Visibility.Visible;
 
@@ -260,6 +262,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     DisplayView_Detail.Columns.Add(_Col_wSysRemark);
                     DisplayView_Detail.Columns.Add(_Col_wDate);
                     DisplayView_Detail.Columns.Add(_Col_wUpdByCName);
+                    
                     break;
                 case "PopCS_CA_IOUPenalty":
                     //DisplayView_Detail.Columns.Add(_Col_wCompCName);
