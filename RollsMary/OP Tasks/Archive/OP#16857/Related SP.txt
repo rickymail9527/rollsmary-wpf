@@ -1,0 +1,7 @@
+--OP#16857
+[apiGet].[SUNCRM_GetAgentScheduleByDate]  
+[apiGet].[SUNCRM_GetAgentPerformanceV2]   
+[apiGet].[SUNCRM_GetAgentLastActivity]  
+[apiGet].[SUNCRM_GetAgentCheckinActivities] 
+[apiGet].[SUNMD_GetAgentActivityByDate]
+[apiGet].[SUNMD_GetCurActiveRollTran] 

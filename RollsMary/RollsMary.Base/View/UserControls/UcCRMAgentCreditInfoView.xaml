@@ -1,0 +1,236 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcCRMAgentCreditInfoView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+            xmlns:local="clr-namespace:RollsMary.Base.View"
+            xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+            xmlns:bv="clr-namespace:RollsMary.Base.View"
+            xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls"
+            xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share">
+    <bv:BaseCore.Resources>
+        <buc:UcBusyCtrl x:Key="BusyCtrl1" />
+    </bv:BaseCore.Resources>
+    <Grid>
+        <StackPanel>
+            <!--<b:ListBoxEx ItemsSource="{Binding ShiftItemSource}" SelectedValue="{Binding wNumOfMonth}"
+                         DisplayMemberPath="Title" SelectedValuePath="Key" 
+                         Width="240" Margin="5,0,0,0" >
+            </b:ListBoxEx>-->
+            <TextBlock Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+            <AdornerDecorator>
+                <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}" Margin="0,0,0,10">
+                    <!--<Grid Margin="0,0,0,3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="600" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" Height="50">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Grid Visibility="{Binding VisOutStandingPct}">
+                                        <Rectangle HorizontalAlignment="Center" Width="{Binding wTotalOutstandingPctBar}" Fill="#3DA127" />
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding wTotalOutstandingPctBar, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Foreground="#0F6305" Style="{StaticResource BarChatTextStyle_Data}" />
+                                            <TextBlock Text="%" Style="{StaticResource BarChatTextStyle_Data}" Foreground="#0F6305" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid Visibility="{Binding VisTotalAvaiblePct}">
+                                        <Rectangle HorizontalAlignment="Center" Width="{Binding wTotalAvaiblePctBar}" Fill="WhiteSmoke" />
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding wTotalAvaiblePct, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Foreground="Gray" Style="{StaticResource BarChatTextStyle_Data}"/>
+                                            <TextBlock Text="%" Style="{StaticResource BarChatTextStyle_Data}" Foreground="Gray"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                    </Grid>-->
+                    <Grid Margin="0,0,0,3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="300" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" Height="40">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtCRMTotalCredit}" />
+                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text=" HKD " FontSize="12" HorizontalAlignment="Left"/>
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{Binding wCreditAmt, 
+                                        Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}" Height="40">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtCRMAvaibleCredit}" />
+                                    <TextBlock Style="{StaticResource TextStyle_Data}" Text=" HKD " FontSize="12" HorizontalAlignment="Left"/>
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{Binding wAvaibleCreditAmt, 
+                                        Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                    </Grid>
+                    <Grid Margin="0,0,0,3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="600" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" Height="50">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Grid Visibility="{Binding VisFreezePct}" >
+                                        <Rectangle HorizontalAlignment="Center" Width="{Binding wFreezePctBar}" Fill="#0A5BAD" />
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding wFreezePct, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource BarChatTextStyle_Data}" Foreground="#022076"/>
+                                            <TextBlock Text="%" Style="{StaticResource BarChatTextStyle_Data}" Foreground="#022076"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid Visibility="{Binding VisOverduePct}" >
+                                        <Rectangle HorizontalAlignment="Center" Width="{Binding wOverduePctBar}" Fill="#D24819" />
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding wOverduePct, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource BarChatTextStyle_Data}" Foreground="#AF1402"/>
+                                            <TextBlock Text="%" Style="{StaticResource BarChatTextStyle_Data}" Foreground="#AF1402"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid Visibility="{Binding VisOutStandingPct}">
+                                        <Rectangle HorizontalAlignment="Center" Width="{Binding wOutstandingPctBar}" Fill="#3DA127" />
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding wOutstandingPct, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" Style="{StaticResource BarChatTextStyle_Data}" Foreground="#0F6305"/>
+                                            <TextBlock Text="%" Style="{StaticResource BarChatTextStyle_Data}" Foreground="#0F6305"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                    </Grid>
+
+                    <Grid Margin="0,5,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="150" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}" Height="60">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Rectangle HorizontalAlignment="Center" Width="10" Fill="#3DA127" Margin="0,0,3,0" />
+                                    <Rectangle HorizontalAlignment="Center" Width="10" Fill="Transparent" Margin="0,0,3,0" />
+                                    <Rectangle HorizontalAlignment="Center" Width="10" Fill="Transparent" Margin="0,0,3,0" />
+                                    <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                                        <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{x:Static lang:Lang.txtCRMOutstandingAmt}" Foreground="#3DA127"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="HKD " FontSize="12" HorizontalAlignment="Left" Foreground="#3DA127"/>
+                                            <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Foreground="#3DA127" Text="{Binding wOutstanding, 
+                                        Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontSize="20"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}"  Height="60">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Rectangle HorizontalAlignment="Center" Width="10" Fill="#3DA127" Margin="0,0,3,0" />
+                                    <Rectangle HorizontalAlignment="Center" Width="10" Fill="#D24819" Margin="0,0,3,0" />
+                                    <Rectangle HorizontalAlignment="Center" Width="10" Fill="Transparent" Margin="0,0,3,0" />
+                                    <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                                        <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{x:Static lang:Lang.txtCRMOverdueOutstandingAmt}" Foreground="#D24819"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="HKD " FontSize="12" HorizontalAlignment="Left" Foreground="#D24819"/>
+                                            <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Foreground="#D24819" Text="{Binding wOverdueOutstanding, 
+                                        Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontSize="20"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}"  Height="60">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Rectangle HorizontalAlignment="Center" Width="10" Fill="#3DA127" Margin="0,0,3,0" />
+                                    <Rectangle HorizontalAlignment="Center" Width="10" Fill="#D24819" Margin="0,0,3,0" />
+                                    <Rectangle HorizontalAlignment="Center" Width="10" Fill="#0A5BAD" Margin="0,0,3,0" />
+                                    <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                                        <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{x:Static lang:Lang.txtCRMFreezeAmt}" Foreground="#0A5BAD"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="HKD " FontSize="12" HorizontalAlignment="Left" Foreground="#0A5BAD"/>
+                                            <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Foreground="#0A5BAD" Text="{Binding wFreezeAmt, 
+                                        Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontSize="20"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}"  Height="60">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Left" >
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{x:Static lang:Lang.txtCRMLastIOUDate}" Foreground="#3DA127"/>
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{Binding wLastIOUDateStr, 
+                                        StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}"  Height="60">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{x:Static lang:Lang.txtCRMLastOverdueDate}" Foreground="#D24819"/>
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{Binding wLastOverdueDateStr, 
+                                        StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}"  Height="60">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{x:Static lang:Lang.txtCRMFreezeDay}" Foreground="#0A5BAD"/>
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{Binding wFreezeDay, 
+                                        StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}"  Height="60">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{x:Static lang:Lang.txtCRMOverduePercentage}" Foreground="#D24819"/>
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{Binding wOverduePercentage,
+                                        StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}"  Height="60">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{x:Static lang:Lang.txtCRMAvgOverdueDay}" Foreground="#D24819"/>
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{Binding wAvgOverdueDay, 
+                                        StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}"  Height="60">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{x:Static lang:Lang.txtCRMMaxOverdueDay}" Foreground="#D24819"/>
+                                    <TextBlock Style="{StaticResource BarChatTextStyle_Data}" Text="{Binding wMaxOverdueDay, 
+                                        StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </AdornerDecorator>
+        </StackPanel>
+    </Grid>
+</local:BaseCore>

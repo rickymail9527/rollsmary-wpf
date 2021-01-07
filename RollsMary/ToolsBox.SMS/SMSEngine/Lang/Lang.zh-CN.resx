@@ -1,0 +1,3592 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="mHome" xml:space="preserve">
+    <value>主页</value>
+  </data>
+  <data name="mLogin" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="mProfile" xml:space="preserve">
+    <value>我的帐户</value>
+  </data>
+  <data name="mRoleDtl" xml:space="preserve">
+    <value>权限记录</value>
+  </data>
+  <data name="mRoleLst" xml:space="preserve">
+    <value>权限管理</value>
+  </data>
+  <data name="msgAskAbortModify" xml:space="preserve">
+    <value>要放弃储存修改么?</value>
+  </data>
+  <data name="msgAskConfirm" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="msgAskConfirmDel" xml:space="preserve">
+    <value>确定要删除记录?</value>
+  </data>
+  <data name="msgErrFailedLoadingData" xml:space="preserve">
+    <value>未能载入资料</value>
+  </data>
+  <data name="msgErrFailedLoadingPage" xml:space="preserve">
+    <value>载入页面失败</value>
+  </data>
+  <data name="msgErrLoginFailed" xml:space="preserve">
+    <value>登入错误</value>
+  </data>
+  <data name="msgErrPwdCantEmpty" xml:space="preserve">
+    <value>必须填写密码</value>
+  </data>
+  <data name="msgErrPwdInvalidFormat" xml:space="preserve">
+    <value>密码格式不正确</value>
+  </data>
+  <data name="msgErrPwdNotMatch" xml:space="preserve">
+    <value>密码不符</value>
+  </data>
+  <data name="msgErrRecInUsedCantDel" xml:space="preserve">
+    <value>记录使用中不能删除</value>
+  </data>
+  <data name="msgErrSystem" xml:space="preserve">
+    <value>系统错误</value>
+  </data>
+  <data name="msgErrUnauthorized" xml:space="preserve">
+    <value>没有权限</value>
+  </data>
+  <data name="msgInfoNewRecSaved" xml:space="preserve">
+    <value>新增记录已储存</value>
+  </data>
+  <data name="msgInfoPlsWait" xml:space="preserve">
+    <value>请稍候......</value>
+  </data>
+  <data name="msgInfoRecDeleted" xml:space="preserve">
+    <value>已成功删除记录</value>
+  </data>
+  <data name="msgInfoRecSaved" xml:space="preserve">
+    <value>记录已储存</value>
+  </data>
+  <data name="msgInfoSignOnNow" xml:space="preserve">
+    <value>登入中.......</value>
+  </data>
+  <data name="mUsrDtl" xml:space="preserve">
+    <value>用户记录</value>
+  </data>
+  <data name="mUsrLst" xml:space="preserve">
+    <value>用户管理</value>
+  </data>
+  <data name="statusActive" xml:space="preserve">
+    <value>有效</value>
+  </data>
+  <data name="statusNo" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="statusPlsSelect" xml:space="preserve">
+    <value>请选择</value>
+  </data>
+  <data name="statusSuspend" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="statusYes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="wSalt" xml:space="preserve">
+    <value>RollexSamLin</value>
+  </data>
+  <data name="btnAddNew" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="btnBack" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="btnCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="btnDelete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="btnLogin" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="btnLogout" xml:space="preserve">
+    <value>登出</value>
+  </data>
+  <data name="btnReset" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="btnSave" xml:space="preserve">
+    <value>储存</value>
+  </data>
+  <data name="btnSearch" xml:space="preserve">
+    <value>搜寻</value>
+  </data>
+  <data name="btnSelAll" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="btnSelNone" xml:space="preserve">
+    <value>全不选</value>
+  </data>
+  <data name="btnSet" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="btnVoid" xml:space="preserve">
+    <value>註销</value>
+  </data>
+  <data name="msgInfoPlsLogin" xml:space="preserve">
+    <value>请先登入系统.......</value>
+  </data>
+  <data name="wLogin" xml:space="preserve">
+    <value>登入名称</value>
+  </data>
+  <data name="wNewPwd" xml:space="preserve">
+    <value>新密码</value>
+  </data>
+  <data name="wPwd" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="wUsrId" xml:space="preserve">
+    <value>登入名称</value>
+  </data>
+  <data name="btnRefresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="GrpAcc" xml:space="preserve">
+    <value>用户管理</value>
+  </data>
+  <data name="GrpSetup" xml:space="preserve">
+    <value>设定</value>
+  </data>
+  <data name="GrpSys" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="GrpUtil" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="msgInfoWelcome" xml:space="preserve">
+    <value>欢迎回来！</value>
+  </data>
+  <data name="totalCardDeposite" xml:space="preserve">
+    <value>总大薄</value>
+  </data>
+  <data name="totalCashDeposite" xml:space="preserve">
+    <value>总存款</value>
+  </data>
+  <data name="totalIOU" xml:space="preserve">
+    <value>总贷款</value>
+  </data>
+  <data name="totalRolling" xml:space="preserve">
+    <value>总转码</value>
+  </data>
+  <data name="wCrtBy" xml:space="preserve">
+    <value>建立者</value>
+  </data>
+  <data name="wCrtDt" xml:space="preserve">
+    <value>建立日期</value>
+  </data>
+  <data name="wDtLastFailed" xml:space="preserve">
+    <value>最后登入错误时间</value>
+  </data>
+  <data name="wDtLastLogin" xml:space="preserve">
+    <value>最后登入时间</value>
+  </data>
+  <data name="wEmail" xml:space="preserve">
+    <value>电邮</value>
+  </data>
+  <data name="wGrantAdd" xml:space="preserve">
+    <value>可新增</value>
+  </data>
+  <data name="wGrantDel" xml:space="preserve">
+    <value>可删除</value>
+  </data>
+  <data name="wGrantExp" xml:space="preserve">
+    <value>可汇出</value>
+  </data>
+  <data name="wGrantPnt" xml:space="preserve">
+    <value>可列印</value>
+  </data>
+  <data name="wGrantUpd" xml:space="preserve">
+    <value>可更新</value>
+  </data>
+  <data name="wPnt" xml:space="preserve">
+    <value>列印</value>
+  </data>
+  <data name="wRoleCd" xml:space="preserve">
+    <value>权限</value>
+  </data>
+  <data name="wRowId" xml:space="preserve">
+    <value>序号</value>
+  </data>
+  <data name="wStatus" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="wTitle" xml:space="preserve">
+    <value>题目</value>
+  </data>
+  <data name="wUpd" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="wUpdBy" xml:space="preserve">
+    <value>经手人</value>
+  </data>
+  <data name="wUpdDt" xml:space="preserve">
+    <value>更新日期</value>
+  </data>
+  <data name="GrpAgent" xml:space="preserve">
+    <value>户口资料</value>
+  </data>
+  <data name="mAgentLst" xml:space="preserve">
+    <value>户口列表</value>
+  </data>
+  <data name="SexOptF" xml:space="preserve">
+    <value>女</value>
+  </data>
+  <data name="SexOptM" xml:space="preserve">
+    <value>男</value>
+  </data>
+  <data name="statusTerminate" xml:space="preserve">
+    <value>中止</value>
+  </data>
+  <data name="tenk" xml:space="preserve">
+    <value>万</value>
+  </data>
+  <data name="txtAction" xml:space="preserve">
+    <value>功能键</value>
+  </data>
+  <data name="wAgentCode" xml:space="preserve">
+    <value>户口号码</value>
+  </data>
+  <data name="wAgentLevel" xml:space="preserve">
+    <value>层数</value>
+  </data>
+  <data name="wAuthoize" xml:space="preserve">
+    <value>授权人</value>
+  </data>
+  <data name="wBirthDate" xml:space="preserve">
+    <value>出生日期</value>
+  </data>
+  <data name="wCaseCodeIn" xml:space="preserve">
+    <value>wCaseCodeIn</value>
+  </data>
+  <data name="wCName" xml:space="preserve">
+    <value>中文姓名</value>
+  </data>
+  <data name="wCompNo" xml:space="preserve">
+    <value>公司编号</value>
+  </data>
+  <data name="wCreateDate" xml:space="preserve">
+    <value>建立日期</value>
+  </data>
+  <data name="wEName" xml:space="preserve">
+    <value>英文姓名</value>
+  </data>
+  <data name="wIDNo" xml:space="preserve">
+    <value>证件号码</value>
+  </data>
+  <data name="wIOUCrDay" xml:space="preserve">
+    <value>每日贷款上限</value>
+  </data>
+  <data name="wIOUCrLimit" xml:space="preserve">
+    <value>贷款上限</value>
+  </data>
+  <data name="wIsShare" xml:space="preserve">
+    <value>Share IOU</value>
+  </data>
+  <data name="wLang1" xml:space="preserve">
+    <value>主语言</value>
+  </data>
+  <data name="wLang2" xml:space="preserve">
+    <value>次语言</value>
+  </data>
+  <data name="wNationality" xml:space="preserve">
+    <value>国藉</value>
+  </data>
+  <data name="wNickName" xml:space="preserve">
+    <value>别名</value>
+  </data>
+  <data name="wRemark" xml:space="preserve">
+    <value>备註</value>
+  </data>
+  <data name="wSex" xml:space="preserve">
+    <value>性别</value>
+  </data>
+  <data name="wShareIOUCrDay" xml:space="preserve">
+    <value>每日股本贷款上限</value>
+  </data>
+  <data name="wShareIOUCrLimit" xml:space="preserve">
+    <value>股本贷款上限</value>
+  </data>
+  <data name="wTel" xml:space="preserve">
+    <value>电话</value>
+  </data>
+  <data name="wTerminateDate" xml:space="preserve">
+    <value>终止日期</value>
+  </data>
+  <data name="wUpLvlAgentCode" xml:space="preserve">
+    <value>上层代理编号</value>
+  </data>
+  <data name="wWebPassword" xml:space="preserve">
+    <value>网上登入密码</value>
+  </data>
+  <data name="GrpExpense" xml:space="preserve">
+    <value>消费</value>
+  </data>
+  <data name="mExpenseDtl" xml:space="preserve">
+    <value>消费记录</value>
+  </data>
+  <data name="mExpenseLst" xml:space="preserve">
+    <value>消费管理</value>
+  </data>
+  <data name="txtCompany" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="txtFilters" xml:space="preserve">
+    <value>过滤器</value>
+  </data>
+  <data name="txtName" xml:space="preserve">
+    <value>姓名</value>
+  </data>
+  <data name="wConfPwd" xml:space="preserve">
+    <value>确认新密码</value>
+  </data>
+  <data name="wName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="wPhone" xml:space="preserve">
+    <value>电话</value>
+  </data>
+  <data name="txtNumberOfRecord" xml:space="preserve">
+    <value>记录总数</value>
+  </data>
+  <data name="wDeductType" xml:space="preserve">
+    <value>扣取类型</value>
+  </data>
+  <data name="wPrice" xml:space="preserve">
+    <value>单价</value>
+  </data>
+  <data name="wTypeCode" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="wExpCode" xml:space="preserve">
+    <value>消费代号</value>
+  </data>
+  <data name="mAgentDtl" xml:space="preserve">
+    <value>户口记录</value>
+  </data>
+  <data name="mExpenseTypeDtl" xml:space="preserve">
+    <value>消费类型记录</value>
+  </data>
+  <data name="mExpenseTypeLst" xml:space="preserve">
+    <value>消费类型管理</value>
+  </data>
+  <data name="wCurrCode" xml:space="preserve">
+    <value>货币</value>
+  </data>
+  <data name="wLocation" xml:space="preserve">
+    <value>地点</value>
+  </data>
+  <data name="wShortName" xml:space="preserve">
+    <value>简称</value>
+  </data>
+  <data name="wSortSeq" xml:space="preserve">
+    <value>排序位置</value>
+  </data>
+  <data name="mCompanyDtl" xml:space="preserve">
+    <value>公司记录</value>
+  </data>
+  <data name="mCompanyLst" xml:space="preserve">
+    <value>公司管理</value>
+  </data>
+  <data name="wtxtCurrCodeOptHKD" xml:space="preserve">
+    <value>港币</value>
+  </data>
+  <data name="wCurrCodeOptRMB" xml:space="preserve">
+    <value>人民币</value>
+  </data>
+  <data name="wCurrCodeOptUSD" xml:space="preserve">
+    <value>美金</value>
+  </data>
+  <data name="wDeductType01" xml:space="preserve">
+    <value>码佣或饮食津贴</value>
+  </data>
+  <data name="wDeductType02" xml:space="preserve">
+    <value>只限码佣</value>
+  </data>
+  <data name="wLocationOptM" xml:space="preserve">
+    <value>澳门</value>
+  </data>
+  <data name="wLocationOptP" xml:space="preserve">
+    <value>菲律宾</value>
+  </data>
+  <data name="mBankDtl" xml:space="preserve">
+    <value>银行记录</value>
+  </data>
+  <data name="mBankLst" xml:space="preserve">
+    <value>银行管理</value>
+  </data>
+  <data name="mChipDtl" xml:space="preserve">
+    <value>筹码记录</value>
+  </data>
+  <data name="mChipLst" xml:space="preserve">
+    <value>筹码管理</value>
+  </data>
+  <data name="mRollTypeDtl" xml:space="preserve">
+    <value>转码类型记录</value>
+  </data>
+  <data name="mRollTypeLst" xml:space="preserve">
+    <value>转码类型管理</value>
+  </data>
+  <data name="wBankCode" xml:space="preserve">
+    <value>银行代号</value>
+  </data>
+  <data name="mCageDtl" xml:space="preserve">
+    <value>贵宾厅记录</value>
+  </data>
+  <data name="mCageLst" xml:space="preserve">
+    <value>贵宾厅管理</value>
+  </data>
+  <data name="wCageCode" xml:space="preserve">
+    <value>贵宾厅</value>
+  </data>
+  <data name="wChipCode" xml:space="preserve">
+    <value>筹码代号</value>
+  </data>
+  <data name="txtSearchComboEmpty" xml:space="preserve">
+    <value>(全部)</value>
+  </data>
+  <data name="wRollTypeCode" xml:space="preserve">
+    <value>转码类型代号</value>
+  </data>
+  <data name="txtShift1" xml:space="preserve">
+    <value>早更</value>
+  </data>
+  <data name="txtShift2" xml:space="preserve">
+    <value>中更</value>
+  </data>
+  <data name="txtShift3" xml:space="preserve">
+    <value>夜更</value>
+  </data>
+  <data name="btnUpload" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="txtUploadAppForm" xml:space="preserve">
+    <value>申请表</value>
+  </data>
+  <data name="txtUploadID" xml:space="preserve">
+    <value>身份证明文件</value>
+  </data>
+  <data name="txtUploadPassport" xml:space="preserve">
+    <value>护照</value>
+  </data>
+  <data name="txtUploadPhoto" xml:space="preserve">
+    <value>照片</value>
+  </data>
+  <data name="wSettleTypeI" xml:space="preserve">
+    <value>即出</value>
+  </data>
+  <data name="wSettleTypeM" xml:space="preserve">
+    <value>月结</value>
+  </data>
+  <data name="eSettleItemSetDtl" xml:space="preserve">
+    <value>佣金设定记录</value>
+  </data>
+  <data name="eSettleItemSetLst" xml:space="preserve">
+    <value>佣金设定表</value>
+  </data>
+  <data name="wItemCode" xml:space="preserve">
+    <value>wItemCode</value>
+  </data>
+  <data name="wItemValue" xml:space="preserve">
+    <value>wItemValue</value>
+  </data>
+  <data name="wSettleType" xml:space="preserve">
+    <value>wSettleType</value>
+  </data>
+  <data name="txtExpTranDate" xml:space="preserve">
+    <value>消费日期</value>
+  </data>
+  <data name="txtExpTranDateTo" xml:space="preserve">
+    <value>至</value>
+  </data>
+  <data name="txtSearchAgent" xml:space="preserve">
+    <value>搜寻户口</value>
+  </data>
+  <data name="errSearchAgent" xml:space="preserve">
+    <value>没有找到户口</value>
+  </data>
+  <data name="Shift1" xml:space="preserve">
+    <value>早更</value>
+  </data>
+  <data name="Shift2" xml:space="preserve">
+    <value>中更</value>
+  </data>
+  <data name="Shift3" xml:space="preserve">
+    <value>夜更</value>
+  </data>
+  <data name="eExpTranDtl" xml:space="preserve">
+    <value>消费记录</value>
+  </data>
+  <data name="eExpTranLst" xml:space="preserve">
+    <value>消费管理</value>
+  </data>
+  <data name="mAgent" xml:space="preserve">
+    <value>户口</value>
+  </data>
+  <data name="mCurrency" xml:space="preserve">
+    <value>货币</value>
+  </data>
+  <data name="mExpense" xml:space="preserve">
+    <value>消费</value>
+  </data>
+  <data name="wAmount" xml:space="preserve">
+    <value>总额</value>
+  </data>
+  <data name="wCounter" xml:space="preserve">
+    <value>柜</value>
+  </data>
+  <data name="wDate" xml:space="preserve">
+    <value>入数日期</value>
+  </data>
+  <data name="wExpLocation" xml:space="preserve">
+    <value>消费地点</value>
+  </data>
+  <data name="wNight" xml:space="preserve">
+    <value>晚</value>
+  </data>
+  <data name="wShift" xml:space="preserve">
+    <value>更期</value>
+  </data>
+  <data name="wUnit" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="btnAllCheckOut" xml:space="preserve">
+    <value>全部离场</value>
+  </data>
+  <data name="btnCheckIn" xml:space="preserve">
+    <value>入场</value>
+  </data>
+  <data name="btnCheckOut" xml:space="preserve">
+    <value>离场</value>
+  </data>
+  <data name="btnEdit" xml:space="preserve">
+    <value>编缉</value>
+  </data>
+  <data name="btnNewTopAgent" xml:space="preserve">
+    <value>新增大股东</value>
+  </data>
+  <data name="txtNewStore" xml:space="preserve">
+    <value>新增过数卡</value>
+  </data>
+  <data name="txtNewOther" xml:space="preserve">
+    <value>新增其他</value>
+  </data>
+  <data name="btnNewUnderAgent" xml:space="preserve">
+    <value>下线</value>
+  </data>
+  <data name="btnShiftCut" xml:space="preserve">
+    <value>截更</value>
+  </data>
+  <data name="btnSubmit" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="eCounterRolling" xml:space="preserve">
+    <value>柜檯转码</value>
+  </data>
+  <data name="GrpRolling" xml:space="preserve">
+    <value>转码</value>
+  </data>
+  <data name="userVerifyPassword" xml:space="preserve">
+    <value>经手人密码</value>
+  </data>
+  <data name="wAgentLevel1" xml:space="preserve">
+    <value>大股东</value>
+  </data>
+  <data name="wAgentLevel2" xml:space="preserve">
+    <value>股东</value>
+  </data>
+  <data name="wAgentLevel3" xml:space="preserve">
+    <value>代理</value>
+  </data>
+  <data name="btnReturn" xml:space="preserve">
+    <value>还款</value>
+  </data>
+  <data name="CashTypeCC" xml:space="preserve">
+    <value>现金码</value>
+  </data>
+  <data name="CashTypeCH" xml:space="preserve">
+    <value>现金</value>
+  </data>
+  <data name="CashTypeIOU" xml:space="preserve">
+    <value>借贷</value>
+  </data>
+  <data name="txtNumOfDay" xml:space="preserve">
+    <value>天数</value>
+  </data>
+  <data name="wBorrower" xml:space="preserve">
+    <value>借款人</value>
+  </data>
+  <data name="wGuarantor" xml:space="preserve">
+    <value>担保人</value>
+  </data>
+  <data name="allBorrower" xml:space="preserve">
+    <value>全部借款人</value>
+  </data>
+  <data name="btnNewMarker" xml:space="preserve">
+    <value>新增贷款</value>
+  </data>
+  <data name="eMarkerDtl" xml:space="preserve">
+    <value>贷款记录</value>
+  </data>
+  <data name="eMarkerLst" xml:space="preserve">
+    <value>贷款管理</value>
+  </data>
+  <data name="GrpMarker" xml:space="preserve">
+    <value>贷款</value>
+  </data>
+  <data name="hour" xml:space="preserve">
+    <value>时</value>
+  </data>
+  <data name="Limit" xml:space="preserve">
+    <value>限额</value>
+  </data>
+  <data name="LimitCompany" xml:space="preserve">
+    <value>本厅批额(万)</value>
+  </data>
+  <data name="LimitGroup" xml:space="preserve">
+    <value>集团批额(万)</value>
+  </data>
+  <data name="LoanCompany" xml:space="preserve">
+    <value>本厅已签额(万)</value>
+  </data>
+  <data name="LoanGroup" xml:space="preserve">
+    <value>集团已签额(万)</value>
+  </data>
+  <data name="minute" xml:space="preserve">
+    <value>分</value>
+  </data>
+  <data name="wRefNo" xml:space="preserve">
+    <value>单号码</value>
+  </data>
+  <data name="btnScan" xml:space="preserve">
+    <value>扫描</value>
+  </data>
+  <data name="ExpenseCateF" xml:space="preserve">
+    <value>食单</value>
+  </data>
+  <data name="ExpenseCateH" xml:space="preserve">
+    <value>酒店</value>
+  </data>
+  <data name="ExpenseCateO" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="ExpenseCateS" xml:space="preserve">
+    <value>船票</value>
+  </data>
+  <data name="ExpenseCateTC" xml:space="preserve">
+    <value>直升机/车</value>
+  </data>
+  <data name="wRoomBookDt" xml:space="preserve">
+    <value>订房时间</value>
+  </data>
+  <data name="wRoomDateTypePrice_Fri" xml:space="preserve">
+    <value>星期五</value>
+  </data>
+  <data name="wRoomDateTypePrice_Normal" xml:space="preserve">
+    <value>平日价</value>
+  </data>
+  <data name="wRoomDateTypePrice_Sat" xml:space="preserve">
+    <value>星期六</value>
+  </data>
+  <data name="wRoomDeptDt" xml:space="preserve">
+    <value>退房日期</value>
+  </data>
+  <data name="wRoomExpAmt" xml:space="preserve">
+    <value>房消费</value>
+  </data>
+  <data name="wRoomNo" xml:space="preserve">
+    <value>房号</value>
+  </data>
+  <data name="wRoomType" xml:space="preserve">
+    <value>房间类型</value>
+  </data>
+  <data name="wVoucherDt" xml:space="preserve">
+    <value>单日期</value>
+  </data>
+  <data name="wVoucherNo" xml:space="preserve">
+    <value>单编号</value>
+  </data>
+  <data name="btnNewChild" xml:space="preserve">
+    <value>新增下层</value>
+  </data>
+  <data name="wExpParentCode" xml:space="preserve">
+    <value>消费类型</value>
+  </data>
+  <data name="wExpSubCode" xml:space="preserve">
+    <value>消费分类</value>
+  </data>
+  <data name="msgErrActionCheck" xml:space="preserve">
+    <value>经手人密码错误</value>
+  </data>
+  <data name="btnNewAuthorize" xml:space="preserve">
+    <value>授权人</value>
+  </data>
+  <data name="btnSameAbove" xml:space="preserve">
+    <value>同上</value>
+  </data>
+  <data name="wAddress" xml:space="preserve">
+    <value>联络地址</value>
+  </data>
+  <data name="msgInfoPlsInput" xml:space="preserve">
+    <value>请输入</value>
+  </data>
+  <data name="btnChgShift" xml:space="preserve">
+    <value>截更</value>
+  </data>
+  <data name="wAuComm" xml:space="preserve">
+    <value>取佣</value>
+  </data>
+  <data name="wAuExp" xml:space="preserve">
+    <value>签单</value>
+  </data>
+  <data name="wAuIOU" xml:space="preserve">
+    <value>签贷款</value>
+  </data>
+  <data name="wAuOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="wAuOtherRemark" xml:space="preserve">
+    <value>备註</value>
+  </data>
+  <data name="wAuRoom" xml:space="preserve">
+    <value>取房</value>
+  </data>
+  <data name="wAuStore" xml:space="preserve">
+    <value>取存码</value>
+  </data>
+  <data name="wAuStoreBook" xml:space="preserve">
+    <value>大薄</value>
+  </data>
+  <data name="wAuTicket" xml:space="preserve">
+    <value>取飞</value>
+  </data>
+  <data name="wCompanyRemark" xml:space="preserve">
+    <value>本厅备註</value>
+  </data>
+  <data name="wGroupRemark" xml:space="preserve">
+    <value>集团备註</value>
+  </data>
+  <data name="wIntroducerCodeIn" xml:space="preserve">
+    <value>介绍人</value>
+  </data>
+  <data name="wMemberCardNo" xml:space="preserve">
+    <value>会员卡号码</value>
+  </data>
+  <data name="wTelSMS" xml:space="preserve">
+    <value>短信号码</value>
+  </data>
+  <data name="wTelSMS_CHN" xml:space="preserve">
+    <value>中国(+86)</value>
+  </data>
+  <data name="wTelSMS_HK" xml:space="preserve">
+    <value>香港(+852)</value>
+  </data>
+  <data name="wTelSMS_MAC" xml:space="preserve">
+    <value>澳门(+853)</value>
+  </data>
+  <data name="wTelSMS_Roll" xml:space="preserve">
+    <value>转码号码</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>首页</value>
+  </data>
+  <data name="txtUpLvAgent" xml:space="preserve">
+    <value>上线代理</value>
+  </data>
+  <data name="txtAgent" xml:space="preserve">
+    <value>代理</value>
+  </data>
+  <data name="txtAgentType" xml:space="preserve">
+    <value>身份</value>
+  </data>
+  <data name="txtAuthorize" xml:space="preserve">
+    <value>授权</value>
+  </data>
+  <data name="wIDType" xml:space="preserve">
+    <value>证件类型</value>
+  </data>
+  <data name="wIDType_ID" xml:space="preserve">
+    <value>身份证</value>
+  </data>
+  <data name="wIDType_Passport" xml:space="preserve">
+    <value>护照</value>
+  </data>
+  <data name="txtUpperAgent" xml:space="preserve">
+    <value>上线</value>
+  </data>
+  <data name="mChangeShift" xml:space="preserve">
+    <value>截更</value>
+  </data>
+  <data name="btnConfirm" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="msgAskChangeShift" xml:space="preserve">
+    <value>转换更期 ?</value>
+  </data>
+  <data name="eCreditTranDtl" xml:space="preserve">
+    <value>借贷批额记录</value>
+  </data>
+  <data name="eCreditTranLst" xml:space="preserve">
+    <value>借贷批额管理</value>
+  </data>
+  <data name="CreditTypeLongTerm" xml:space="preserve">
+    <value>长期</value>
+  </data>
+  <data name="CreditTypeMonRate" xml:space="preserve">
+    <value>月息</value>
+  </data>
+  <data name="CreditTypeOnce" xml:space="preserve">
+    <value>一次</value>
+  </data>
+  <data name="CreditTypeStopM" xml:space="preserve">
+    <value>停M</value>
+  </data>
+  <data name="txtGuareantor" xml:space="preserve">
+    <value>担保人</value>
+  </data>
+  <data name="wCapitalAmt" xml:space="preserve">
+    <value>股本(万)</value>
+  </data>
+  <data name="wCreditAmt" xml:space="preserve">
+    <value>可签额(万)</value>
+  </data>
+  <data name="wCreditDay" xml:space="preserve">
+    <value>宽限天数</value>
+  </data>
+  <data name="wGuareantorAgentCode" xml:space="preserve">
+    <value>担保人编号</value>
+  </data>
+  <data name="wGuareantorCName" xml:space="preserve">
+    <value>担保人姓名</value>
+  </data>
+  <data name="wPercent" xml:space="preserve">
+    <value>息率</value>
+  </data>
+  <data name="wCageCodeIn" xml:space="preserve">
+    <value>贵宾厅</value>
+  </data>
+  <data name="wTerminationDate" xml:space="preserve">
+    <value>终止日期</value>
+  </data>
+  <data name="wActionCode" xml:space="preserve">
+    <value>行动码</value>
+  </data>
+  <data name="msgInfoRecExisted" xml:space="preserve">
+    <value>档案已存在</value>
+  </data>
+  <data name="IOUTranTypeLstIO" xml:space="preserve">
+    <value>IOU</value>
+  </data>
+  <data name="IOUTranTypeLstIR" xml:space="preserve">
+    <value>归还IOU</value>
+  </data>
+  <data name="IOUTranTypeLstSO" xml:space="preserve">
+    <value>股本</value>
+  </data>
+  <data name="IOUTranTypeLstSR" xml:space="preserve">
+    <value>归还股本</value>
+  </data>
+  <data name="btnSaveAndClose" xml:space="preserve">
+    <value>储存并关闭</value>
+  </data>
+  <data name="Cheque" xml:space="preserve">
+    <value>支票</value>
+  </data>
+  <data name="error" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="IOU10k" xml:space="preserve">
+    <value>借款(万)</value>
+  </data>
+  <data name="IOUReturn10k" xml:space="preserve">
+    <value>还款(万)</value>
+  </data>
+  <data name="ReturnRecords" xml:space="preserve">
+    <value>还款记录</value>
+  </data>
+  <data name="txtSearchMarker" xml:space="preserve">
+    <value>搜寻借贷</value>
+  </data>
+  <data name="wOrgDate" xml:space="preserve">
+    <value>原单日期</value>
+  </data>
+  <data name="msgInfoReLogin" xml:space="preserve">
+    <value>用户资料已改, 请重新登入</value>
+  </data>
+  <data name="msgInfoUpdUserNotFound" xml:space="preserve">
+    <value>经手不存在</value>
+  </data>
+  <data name="wPendingAmount" xml:space="preserve">
+    <value>倘欠(万)</value>
+  </data>
+  <data name="btnGenActCode" xml:space="preserve">
+    <value>重设行动码</value>
+  </data>
+  <data name="allDepositor" xml:space="preserve">
+    <value>全部存款人</value>
+  </data>
+  <data name="btnNewChipTranBook" xml:space="preserve">
+    <value>新增存卡</value>
+  </data>
+  <data name="btnNewChipTranCash" xml:space="preserve">
+    <value>新增存单</value>
+  </data>
+  <data name="btnWithdraw" xml:space="preserve">
+    <value>提取</value>
+  </data>
+  <data name="ChipTranTypeB" xml:space="preserve">
+    <value>存卡</value>
+  </data>
+  <data name="ChipTranTypeI" xml:space="preserve">
+    <value>存单</value>
+  </data>
+  <data name="eChipTranDtl" xml:space="preserve">
+    <value>存单/存卡记录</value>
+  </data>
+  <data name="eChipTranLst" xml:space="preserve">
+    <value>存单管理</value>
+  </data>
+  <data name="errSearchMarker" xml:space="preserve">
+    <value>没有找到借贷</value>
+  </data>
+  <data name="GrpChip" xml:space="preserve">
+    <value>存单</value>
+  </data>
+  <data name="mChip" xml:space="preserve">
+    <value>筹码</value>
+  </data>
+  <data name="wCashChip" xml:space="preserve">
+    <value>现码</value>
+  </data>
+  <data name="wCashChip10k" xml:space="preserve">
+    <value>现码(万)</value>
+  </data>
+  <data name="wDepositor" xml:space="preserve">
+    <value>存款人</value>
+  </data>
+  <data name="WithdrawRecords" xml:space="preserve">
+    <value>取码记录</value>
+  </data>
+  <data name="wNNChip" xml:space="preserve">
+    <value>特码</value>
+  </data>
+  <data name="wNNChip10k" xml:space="preserve">
+    <value>特码(万)</value>
+  </data>
+  <data name="wStoreType" xml:space="preserve">
+    <value>存款类型</value>
+  </data>
+  <data name="wTotalAmount" xml:space="preserve">
+    <value>总额</value>
+  </data>
+  <data name="ChipTranTypeOptLstB" xml:space="preserve">
+    <value>存卡</value>
+  </data>
+  <data name="ChipTranTypeOptLstI" xml:space="preserve">
+    <value>存单</value>
+  </data>
+  <data name="wComp" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="ChipWithdraw10k" xml:space="preserve">
+    <value>取码(万)</value>
+  </data>
+  <data name="txtCage" xml:space="preserve">
+    <value>贵宾厅</value>
+  </data>
+  <data name="wExpSubCode2" xml:space="preserve">
+    <value>消费分类2</value>
+  </data>
+  <data name="wTypeCName" xml:space="preserve">
+    <value>消费代号</value>
+  </data>
+  <data name="wAllBalance" xml:space="preserve">
+    <value>集团结存</value>
+  </data>
+  <data name="wCageBalance" xml:space="preserve">
+    <value>厅结存</value>
+  </data>
+  <data name="wCompBalance" xml:space="preserve">
+    <value>公司结存</value>
+  </data>
+  <data name="wTotalPendingAmount" xml:space="preserve">
+    <value>未提取余额(万)</value>
+  </data>
+  <data name="wCageAsOfBalance" xml:space="preserve">
+    <value>结存</value>
+  </data>
+  <data name="msgErrMissWIADevice" xml:space="preserve">
+    <value>找不到可用扫瞄器</value>
+  </data>
+  <data name="msgInfoNoWIADevice" xml:space="preserve">
+    <value>找不到可用装置，请检查相关装置是否正常运作 ...</value>
+  </data>
+  <data name="wExpTypeCode" xml:space="preserve">
+    <value>消费项目</value>
+  </data>
+  <data name="msgInfoInputMissing" xml:space="preserve">
+    <value>仍未输入所有资料!</value>
+  </data>
+  <data name="txtDest" xml:space="preserve">
+    <value>目的地</value>
+  </data>
+  <data name="txtExpType" xml:space="preserve">
+    <value>消费类型</value>
+  </data>
+  <data name="txtHotelType" xml:space="preserve">
+    <value>酒店类型</value>
+  </data>
+  <data name="txtMiscSubType" xml:space="preserve">
+    <value>杂项分类</value>
+  </data>
+  <data name="txtMiscType" xml:space="preserve">
+    <value>杂项类型</value>
+  </data>
+  <data name="txtResturant" xml:space="preserve">
+    <value>餐厅</value>
+  </data>
+  <data name="txtRoomType" xml:space="preserve">
+    <value>房间类型</value>
+  </data>
+  <data name="txtSitType" xml:space="preserve">
+    <value>座位类型</value>
+  </data>
+  <data name="wCustName" xml:space="preserve">
+    <value>客人名称</value>
+  </data>
+  <data name="wExpDesc" xml:space="preserve">
+    <value>消费</value>
+  </data>
+  <data name="date" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="MonthFilterOptLstPre" xml:space="preserve">
+    <value>上月</value>
+  </data>
+  <data name="MonthFilterOptLstThis" xml:space="preserve">
+    <value>本月</value>
+  </data>
+  <data name="PrintPreview" xml:space="preserve">
+    <value>预览列印</value>
+  </data>
+  <data name="txtVehicleType" xml:space="preserve">
+    <value>工具类型</value>
+  </data>
+  <data name="wRoomCfmCode" xml:space="preserve">
+    <value>确认号码</value>
+  </data>
+  <data name="btnPrint" xml:space="preserve">
+    <value>列印</value>
+  </data>
+  <data name="btnSaveAndPrint" xml:space="preserve">
+    <value>储存併列印</value>
+  </data>
+  <data name="wInDateTime" xml:space="preserve">
+    <value>入场时间</value>
+  </data>
+  <data name="wOutDateTime" xml:space="preserve">
+    <value>离场时间</value>
+  </data>
+  <data name="wDailyBal" xml:space="preserve">
+    <value>本日累计(万)</value>
+  </data>
+  <data name="wMthBal" xml:space="preserve">
+    <value>本月累计(万)</value>
+  </data>
+  <data name="wRolling" xml:space="preserve">
+    <value>转码数</value>
+  </data>
+  <data name="wRolling_10K" xml:space="preserve">
+    <value>转码数(万)</value>
+  </data>
+  <data name="eRollTranLst" xml:space="preserve">
+    <value>账房转码</value>
+  </data>
+  <data name="wPrtGrp" xml:space="preserve">
+    <value>列印组</value>
+  </data>
+  <data name="txtPrintSet" xml:space="preserve">
+    <value>列印设定</value>
+  </data>
+  <data name="wPrtPage" xml:space="preserve">
+    <value>页数</value>
+  </data>
+  <data name="wPrtRow" xml:space="preserve">
+    <value>行数</value>
+  </data>
+  <data name="msgInfoAgentNotFound" xml:space="preserve">
+    <value>户口不存在</value>
+  </data>
+  <data name="wRollDateTime" xml:space="preserve">
+    <value>转码时间</value>
+  </data>
+  <data name="msgAskConfirmAllOut" xml:space="preserve">
+    <value>确定把所有户口离场?</value>
+  </data>
+  <data name="btnNext" xml:space="preserve">
+    <value>下一页</value>
+  </data>
+  <data name="btnPrevious" xml:space="preserve">
+    <value>上一页</value>
+  </data>
+  <data name="msgAskPrinterNotFound" xml:space="preserve">
+    <value>找不到预设的打印机，你要自行选择打印机进行列印吗？</value>
+  </data>
+  <data name="msgInfoPrinterSettingNotFound" xml:space="preserve">
+    <value>找不到相关的打印机设定</value>
+  </data>
+  <data name="msgInfoSystem" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="wNewRefNo" xml:space="preserve">
+    <value>新存单编号</value>
+  </data>
+  <data name="wExpTargetCode" xml:space="preserve">
+    <value>目标类型</value>
+  </data>
+  <data name="txtSMSTerms" xml:space="preserve">
+    <value>(如有错漏,以账房数据为准)</value>
+  </data>
+  <data name="btnHold" xml:space="preserve">
+    <value>待发</value>
+  </data>
+  <data name="btnSend" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="PopupSMSPreview" xml:space="preserve">
+    <value>发送短讯预览</value>
+  </data>
+  <data name="tbExtraNumber" xml:space="preserve">
+    <value>短讯号码</value>
+  </data>
+  <data name="txtRelatedMarkerReturn" xml:space="preserve">
+    <value>相关还款</value>
+  </data>
+  <data name="txtUnderAgent" xml:space="preserve">
+    <value>下线</value>
+  </data>
+  <data name="txtUpLvTotalM" xml:space="preserve">
+    <value>M大数</value>
+  </data>
+  <data name="txtWithdrawM" xml:space="preserve">
+    <value>取M</value>
+  </data>
+  <data name="btnPrintRoomBooking" xml:space="preserve">
+    <value>列印订房资料</value>
+  </data>
+  <data name="GrpReport" xml:space="preserve">
+    <value>报表</value>
+  </data>
+  <data name="GrpSettle" xml:space="preserve">
+    <value>月结</value>
+  </data>
+  <data name="wIOUType" xml:space="preserve">
+    <value>借贷类</value>
+  </data>
+  <data name="rMarkerReport" xml:space="preserve">
+    <value>借贷报表</value>
+  </data>
+  <data name="txtSettleDate" xml:space="preserve">
+    <value>到期日</value>
+  </data>
+  <data name="wOverdueDay" xml:space="preserve">
+    <value>过期日数</value>
+  </data>
+  <data name="txtReturnAmount" xml:space="preserve">
+    <value>归还额</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>所有</value>
+  </data>
+  <data name="msgInfoAgentRequired" xml:space="preserve">
+    <value>必需讚取户口</value>
+  </data>
+  <data name="hidden" xml:space="preserve">
+    <value>不显示</value>
+  </data>
+  <data name="MarkerReportSearchType_Completed" xml:space="preserve">
+    <value>已归还</value>
+  </data>
+  <data name="MarkerReportSearchType_Outstanding" xml:space="preserve">
+    <value>未归还</value>
+  </data>
+  <data name="returnInformation" xml:space="preserve">
+    <value>归还资料</value>
+  </data>
+  <data name="searchType" xml:space="preserve">
+    <value>搜寻类型</value>
+  </data>
+  <data name="visible" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="wOutstanding" xml:space="preserve">
+    <value>已签额(万)</value>
+  </data>
+  <data name="msgInfoNorecord" xml:space="preserve">
+    <value>没有付合的资料</value>
+  </data>
+  <data name="markerAmount" xml:space="preserve">
+    <value>借贷额</value>
+  </data>
+  <data name="printDate" xml:space="preserve">
+    <value>列印日期</value>
+  </data>
+  <data name="wDueDate" xml:space="preserve">
+    <value>到期日</value>
+  </data>
+  <data name="AgentSummary" xml:space="preserve">
+    <value>查数易</value>
+  </data>
+  <data name="msgInfoSysUpdatedFail" xml:space="preserve">
+    <value>系统更新出现问题, 请联络有关人员.</value>
+  </data>
+  <data name="msgInfoSysUpdatedSuccess" xml:space="preserve">
+    <value>系统已更新, 请重新开啟.</value>
+  </data>
+  <data name="OutstandingMarker" xml:space="preserve">
+    <value>未归还借贷</value>
+  </data>
+  <data name="totalIOUGroup" xml:space="preserve">
+    <value>集团总贷款</value>
+  </data>
+  <data name="wCashChip_Book" xml:space="preserve">
+    <value>存卡</value>
+  </data>
+  <data name="wOutstandingGroup" xml:space="preserve">
+    <value>已签额(万)</value>
+  </data>
+  <data name="wTotalCredit_10K" xml:space="preserve">
+    <value>总批额(万)</value>
+  </data>
+  <data name="wTotalCreditGroup_10K" xml:space="preserve">
+    <value>总批额(万)</value>
+  </data>
+  <data name="wTotalCreditLeft" xml:space="preserve">
+    <value>可签额(万)</value>
+  </data>
+  <data name="wTotalCreditLeftGroup" xml:space="preserve">
+    <value>可签余额(万)</value>
+  </data>
+  <data name="IOUTranTypeLstCIO" xml:space="preserve">
+    <value>公司IOU</value>
+  </data>
+  <data name="IOUTranTypeLstCIR" xml:space="preserve">
+    <value>归还公司IOU</value>
+  </data>
+  <data name="AmountByCage" xml:space="preserve">
+    <value>用户各厅概况</value>
+  </data>
+  <data name="btnClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="detail" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="wExpAmount" xml:space="preserve">
+    <value>消费额</value>
+  </data>
+  <data name="wIOUAmount_10K" xml:space="preserve">
+    <value>已签贷款(万)</value>
+  </data>
+  <data name="wIOUAmount" xml:space="preserve">
+    <value>已签贷款</value>
+  </data>
+  <data name="btnNewExp" xml:space="preserve">
+    <value>新增消费</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>批额</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>资讯</value>
+  </data>
+  <data name="btnEditAgent" xml:space="preserve">
+    <value>编辑户口</value>
+  </data>
+  <data name="month" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="SalaryTitleEnd" xml:space="preserve">
+    <value>月份码佣</value>
+  </data>
+  <data name="SalaryTitleEndShareHolder" xml:space="preserve">
+    <value>月份(股东)码佣</value>
+  </data>
+  <data name="SuncityGroup" xml:space="preserve">
+    <value>太阳城集团</value>
+  </data>
+  <data name="total" xml:space="preserve">
+    <value>合计</value>
+  </data>
+  <data name="year" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="msgErrAgentCodeExists" xml:space="preserve">
+    <value>户口编号已存在</value>
+  </data>
+  <data name="msgInfoSimilarAgentExists" xml:space="preserve">
+    <value>相似户口</value>
+  </data>
+  <data name="btnChgComp" xml:space="preserve">
+    <value>转场</value>
+  </data>
+  <data name="wAgentCreateDate" xml:space="preserve">
+    <value>开户日期</value>
+  </data>
+  <data name="wMthInterestAmt" xml:space="preserve">
+    <value>月息 (万)</value>
+  </data>
+  <data name="btnSetType" xml:space="preserve">
+    <value>加彩</value>
+  </data>
+  <data name="btnNew" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="mChangeComp" xml:space="preserve">
+    <value>转场</value>
+  </data>
+  <data name="wCutDateTime" xml:space="preserve">
+    <value>截更时间</value>
+  </data>
+  <data name="wStartDateTime" xml:space="preserve">
+    <value>开始时间</value>
+  </data>
+  <data name="wCashAmt" xml:space="preserve">
+    <value>现金(万)</value>
+  </data>
+  <data name="wCIOUAmt" xml:space="preserve">
+    <value>公司U(万)</value>
+  </data>
+  <data name="wIOUAmt" xml:space="preserve">
+    <value>IOU(万)</value>
+  </data>
+  <data name="txtSearchDeposit" xml:space="preserve">
+    <value>搜寻存单</value>
+  </data>
+  <data name="qTranLogLst" xml:space="preserve">
+    <value>资料日志查询</value>
+  </data>
+  <data name="wLogDesc" xml:space="preserve">
+    <value>资料</value>
+  </data>
+  <data name="wDataCode" xml:space="preserve">
+    <value>档案类型</value>
+  </data>
+  <data name="wDateTime" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="wOperation" xml:space="preserve">
+    <value>行动</value>
+  </data>
+  <data name="txtSearchComboEmptySign" xml:space="preserve">
+    <value>--</value>
+  </data>
+  <data name="wUpLvlAgent" xml:space="preserve">
+    <value>上层代理</value>
+  </data>
+  <data name="onlyChipStatusOpen" xml:space="preserve">
+    <value>只显示倘有余额</value>
+  </data>
+  <data name="onlyIOUStatusOpen" xml:space="preserve">
+    <value>只显示倘有未清还</value>
+  </data>
+  <data name="onlyIOUStatusComplete" xml:space="preserve">
+    <value>只显示已清还</value>
+  </data>
+  <data name="btnChgShiftLst" xml:space="preserve">
+    <value>截更表</value>
+  </data>
+  <data name="wComplete" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="btnEditCredit" xml:space="preserve">
+    <value>编辑批额</value>
+  </data>
+  <data name="chkIsCash" xml:space="preserve">
+    <value>客人提供现金作转码？</value>
+  </data>
+  <data name="wHasRollingThisMth" xml:space="preserve">
+    <value>已有卡?</value>
+  </data>
+  <data name="wIOUOutstanding" xml:space="preserve">
+    <value>倘欠贷款(万)</value>
+  </data>
+  <data name="wRollCageAmt" xml:space="preserve">
+    <value>本厅本日(万)</value>
+  </data>
+  <data name="wRollDailyAmt" xml:space="preserve">
+    <value>集团本日(万)</value>
+  </data>
+  <data name="wROllMothlyAmt" xml:space="preserve">
+    <value>集团本月(万)</value>
+  </data>
+  <data name="txtSearchComboAllComp" xml:space="preserve">
+    <value>集团</value>
+  </data>
+  <data name="EntranceCounter" xml:space="preserve">
+    <value>场面管理</value>
+  </data>
+  <data name="txtGroupAmount" xml:space="preserve">
+    <value>集团各额(万)</value>
+  </data>
+  <data name="txtCreditInfo" xml:space="preserve">
+    <value>批额资料</value>
+  </data>
+  <data name="wCustWinLoss" xml:space="preserve">
+    <value>输赢数(万)</value>
+  </data>
+  <data name="popupExitWinlose" xml:space="preserve">
+    <value>离场及输赢</value>
+  </data>
+  <data name="btnCombine" xml:space="preserve">
+    <value>合併待发短讯</value>
+  </data>
+  <data name="btnSms" xml:space="preserve">
+    <value>短讯</value>
+  </data>
+  <data name="tbSMSContent" xml:space="preserve">
+    <value>短讯内容</value>
+  </data>
+  <data name="txtCapital" xml:space="preserve">
+    <value>本金</value>
+  </data>
+  <data name="txtOutDateTime" xml:space="preserve">
+    <value>离檯时间</value>
+  </data>
+  <data name="txtOutResult" xml:space="preserve">
+    <value>离檯</value>
+  </data>
+  <data name="txtRolling" xml:space="preserve">
+    <value>转码数(万)</value>
+  </data>
+  <data name="txtYearMth" xml:space="preserve">
+    <value>週期</value>
+  </data>
+  <data name="wYearMth" xml:space="preserve">
+    <value>週期</value>
+  </data>
+  <data name="msgCheckAndDLNewVer" xml:space="preserve">
+    <value>检视及下载新版本</value>
+  </data>
+  <data name="txtNotification" xml:space="preserve">
+    <value>通告</value>
+  </data>
+  <data name="txtCageTotal" xml:space="preserve">
+    <value>本厅结存</value>
+  </data>
+  <data name="txtChipTranCompanyTotalAmount" xml:space="preserve">
+    <value>集团结存</value>
+  </data>
+  <data name="txtDepositor" xml:space="preserve">
+    <value>存款人</value>
+  </data>
+  <data name="txtThisChipTran" xml:space="preserve">
+    <value>本次白卡</value>
+  </data>
+  <data name="store" xml:space="preserve">
+    <value>存入</value>
+  </data>
+  <data name="withdraw" xml:space="preserve">
+    <value>取出</value>
+  </data>
+  <data name="tbSMSContentUpLv" xml:space="preserve">
+    <value>上线内容</value>
+  </data>
+  <data name="txtOffline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="txtOnline" xml:space="preserve">
+    <value>在线</value>
+  </data>
+  <data name="txtSyncError" xml:space="preserve">
+    <value>同步错误</value>
+  </data>
+  <data name="txtSyncNormal" xml:space="preserve">
+    <value>同步正常</value>
+  </data>
+  <data name="txtSiteSyncInfo" xml:space="preserve">
+    <value>各场同步状况</value>
+  </data>
+  <data name="wLastDownDt" xml:space="preserve">
+    <value>最后下载时间</value>
+  </data>
+  <data name="wLastUpDt" xml:space="preserve">
+    <value>最后上传时间</value>
+  </data>
+  <data name="wSyncStatus" xml:space="preserve">
+    <value>同步状况</value>
+  </data>
+  <data name="txtInputPrvShift" xml:space="preserve">
+    <value>输入旧更记录</value>
+  </data>
+  <data name="msgAskShiftCut" xml:space="preserve">
+    <value>确定要截更吗?</value>
+  </data>
+  <data name="wUpperAgent1" xml:space="preserve">
+    <value>上线代理1</value>
+  </data>
+  <data name="wUpperAgent2" xml:space="preserve">
+    <value>上线代理2</value>
+  </data>
+  <data name="wUpperAgent3" xml:space="preserve">
+    <value>上线代理3</value>
+  </data>
+  <data name="wAgent" xml:space="preserve">
+    <value>代理</value>
+  </data>
+  <data name="wIntroducer1" xml:space="preserve">
+    <value>介绍人1</value>
+  </data>
+  <data name="wIntroducer2" xml:space="preserve">
+    <value>介绍人2</value>
+  </data>
+  <data name="wShare" xml:space="preserve">
+    <value>股东</value>
+  </data>
+  <data name="wShareGrp" xml:space="preserve">
+    <value>股东组</value>
+  </data>
+  <data name="wTopShare" xml:space="preserve">
+    <value>大股东</value>
+  </data>
+  <data name="wTotal" xml:space="preserve">
+    <value>合计</value>
+  </data>
+  <data name="CompletedMarker" xml:space="preserve">
+    <value>已归还借贷</value>
+  </data>
+  <data name="RollTypeCodeCaptital" xml:space="preserve">
+    <value>股本</value>
+  </data>
+  <data name="RollTypeCodeCash" xml:space="preserve">
+    <value>现金</value>
+  </data>
+  <data name="RollTypeCodeCIOU" xml:space="preserve">
+    <value>公司U</value>
+  </data>
+  <data name="RollTypeCodeIOU" xml:space="preserve">
+    <value>IOU</value>
+  </data>
+  <data name="eRollTranMgmLst" xml:space="preserve">
+    <value>转码管理</value>
+  </data>
+  <data name="wRatio" xml:space="preserve">
+    <value>比例(%)</value>
+  </data>
+  <data name="wRollInput" xml:space="preserve">
+    <value>输入数(万)</value>
+  </data>
+  <data name="wRollRatio" xml:space="preserve">
+    <value>按比例数(万)</value>
+  </data>
+  <data name="txtTableBooking" xml:space="preserve">
+    <value>预订贵宾厅</value>
+  </data>
+  <data name="wTableCName" xml:space="preserve">
+    <value>贵宾厅名称</value>
+  </data>
+  <data name="txtShowIntroducer" xml:space="preserve">
+    <value>介绍人</value>
+  </data>
+  <data name="txtStandalone" xml:space="preserve">
+    <value>单一</value>
+  </data>
+  <data name="txtTo" xml:space="preserve">
+    <value>至</value>
+  </data>
+  <data name="txtWithDownLv" xml:space="preserve">
+    <value>连下线</value>
+  </data>
+  <data name="txtDefaulSet" xml:space="preserve">
+    <value>预设值</value>
+  </data>
+  <data name="txtDefaulSetting" xml:space="preserve">
+    <value>预设</value>
+  </data>
+  <data name="txtIndividualSetting" xml:space="preserve">
+    <value>个别设定</value>
+  </data>
+  <data name="wDrinkPeriod" xml:space="preserve">
+    <value>可累积月</value>
+  </data>
+  <data name="wDrinkToCashRate" xml:space="preserve">
+    <value>(股东,代理) 回现金%</value>
+  </data>
+  <data name="SettleSetConfirm" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="SettleSetNotConfirm" xml:space="preserve">
+    <value>未确认</value>
+  </data>
+  <data name="txtType" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="WinloseFormTitle" xml:space="preserve">
+    <value>上下数输入表</value>
+  </data>
+  <data name="wCommRate" xml:space="preserve">
+    <value>佣金率</value>
+  </data>
+  <data name="wDrinkRate" xml:space="preserve">
+    <value>饮食率</value>
+  </data>
+  <data name="msgAskCancelChanges" xml:space="preserve">
+    <value>取消所有未储存的修改吗?</value>
+  </data>
+  <data name="msgErrNewRefNoRequired" xml:space="preserve">
+    <value>部份提单必需要填入新单号码</value>
+  </data>
+  <data name="wAgentCardCode" xml:space="preserve">
+    <value>卡号码</value>
+  </data>
+  <data name="txtCommRate" xml:space="preserve">
+    <value>佣</value>
+  </data>
+  <data name="txtDrinkRate" xml:space="preserve">
+    <value>饮</value>
+  </data>
+  <data name="msgInfoCommRateGreatThanDefault" xml:space="preserve">
+    <value>'佣金设定' 大于 '预设值'</value>
+  </data>
+  <data name="msgInfoDrinkRateGreatThanDefault" xml:space="preserve">
+    <value>'饮食设定' 大于 '预设值'</value>
+  </data>
+  <data name="wCapitalRemark" xml:space="preserve">
+    <value>本金备註</value>
+  </data>
+  <data name="wCustRemark" xml:space="preserve">
+    <value>客人特徵</value>
+  </data>
+  <data name="wEndTime" xml:space="preserve">
+    <value>离枱时间</value>
+  </data>
+  <data name="wLeaveRemark" xml:space="preserve">
+    <value>离枱备註</value>
+  </data>
+  <data name="wStartTime" xml:space="preserve">
+    <value>开始时间</value>
+  </data>
+  <data name="wWinLoss" xml:space="preserve">
+    <value>输赢数(万)</value>
+  </data>
+  <data name="txtRollingCapital" xml:space="preserve">
+    <value>转码本金(万)</value>
+  </data>
+  <data name="btnNewCustWinLossTran" xml:space="preserve">
+    <value>新增上下数</value>
+  </data>
+  <data name="wPenaltyRate" xml:space="preserve">
+    <value>息率(%)</value>
+  </data>
+  <data name="RollStatusOptC" xml:space="preserve">
+    <value>离场</value>
+  </data>
+  <data name="RollStatusOptO" xml:space="preserve">
+    <value>在场</value>
+  </data>
+  <data name="txtLevel" xml:space="preserve">
+    <value>层</value>
+  </data>
+  <data name="msgInfoConnectDbErr" xml:space="preserve">
+    <value>找不到资料库</value>
+  </data>
+  <data name="msgAskRetry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="btnLeaveRemarkDeposit" xml:space="preserve">
+    <value>存</value>
+  </data>
+  <data name="btnLeaveRemarkReturn" xml:space="preserve">
+    <value>赎</value>
+  </data>
+  <data name="btnLeaveRemarkTake" xml:space="preserve">
+    <value>袋</value>
+  </data>
+  <data name="btnPlaceShiftCut" xml:space="preserve">
+    <value>场面截更表</value>
+  </data>
+  <data name="btnNow" xml:space="preserve">
+    <value>现在</value>
+  </data>
+  <data name="btnToday" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="btnRegister" xml:space="preserve">
+    <value>系统登录</value>
+  </data>
+  <data name="txtSignature" xml:space="preserve">
+    <value>签名</value>
+  </data>
+  <data name="wCageCName" xml:space="preserve">
+    <value>厅名</value>
+  </data>
+  <data name="txtCompanyGroupName" xml:space="preserve">
+    <value>太阳城集团</value>
+  </data>
+  <data name="eEntranceCounter" xml:space="preserve">
+    <value>场面管理</value>
+  </data>
+  <data name="msgInfoTelFormat" xml:space="preserve">
+    <value>格式: +(国家号码)(电话号码), 例子: +85223456789</value>
+  </data>
+  <data name="txtNNChip" xml:space="preserve">
+    <value>泥码</value>
+  </data>
+  <data name="txtStore_Cash" xml:space="preserve">
+    <value>存C</value>
+  </data>
+  <data name="txtStore_Marker" xml:space="preserve">
+    <value>存M</value>
+  </data>
+  <data name="msgInfoSameRefNo" xml:space="preserve">
+    <value>单号码已使用，请使用新号码。</value>
+  </data>
+  <data name="GrpEnquiry" xml:space="preserve">
+    <value>查询</value>
+  </data>
+  <data name="qSMSLst" xml:space="preserve">
+    <value>SMS 查询</value>
+  </data>
+  <data name="txtReturnM" xml:space="preserve">
+    <value>还M</value>
+  </data>
+  <data name="txtWithdrawer" xml:space="preserve">
+    <value>提款人</value>
+  </data>
+  <data name="wCashType" xml:space="preserve">
+    <value>持现金</value>
+  </data>
+  <data name="btnWithdrawChipBook" xml:space="preserve">
+    <value>提卡/转账</value>
+  </data>
+  <data name="txtAgentTypeGolden" xml:space="preserve">
+    <value>金咭户</value>
+  </data>
+  <data name="txtAgentTypeNew" xml:space="preserve">
+    <value>新开户</value>
+  </data>
+  <data name="txtAgentTypeNormal" xml:space="preserve">
+    <value>基本户</value>
+  </data>
+  <data name="txtAgentTypeShare" xml:space="preserve">
+    <value>股东</value>
+  </data>
+  <data name="txtAgentTypeShareInt" xml:space="preserve">
+    <value>股息</value>
+  </data>
+  <data name="txtAgentTypeVIP" xml:space="preserve">
+    <value>VIP</value>
+  </data>
+  <data name="txtAgentTypeVVIP" xml:space="preserve">
+    <value>VVIP</value>
+  </data>
+  <data name="wAccountType" xml:space="preserve">
+    <value>会员级别</value>
+  </data>
+  <data name="wRelatedAgentCodeIn" xml:space="preserve">
+    <value>相关代理</value>
+  </data>
+  <data name="txtCutOffDate" xml:space="preserve">
+    <value>截数日</value>
+  </data>
+  <data name="eIOUPenaltyLst" xml:space="preserve">
+    <value>M息查询</value>
+  </data>
+  <data name="wBFPenalty" xml:space="preserve">
+    <value>前月M息</value>
+  </data>
+  <data name="wCurPenalty" xml:space="preserve">
+    <value>本月M息</value>
+  </data>
+  <data name="wPenaltyDay" xml:space="preserve">
+    <value>M息日数</value>
+  </data>
+  <data name="wCurPenaltyRtn" xml:space="preserve">
+    <value>本月还息</value>
+  </data>
+  <data name="wRemainIOU" xml:space="preserve">
+    <value>IOU余额</value>
+  </data>
+  <data name="wRemainPenalty" xml:space="preserve">
+    <value>M息余额</value>
+  </data>
+  <data name="wRtnDate" xml:space="preserve">
+    <value>归还日期</value>
+  </data>
+  <data name="txtIOUInfo" xml:space="preserve">
+    <value>IOU资料</value>
+  </data>
+  <data name="txtRtnInfo" xml:space="preserve">
+    <value>归还资料</value>
+  </data>
+  <data name="eExpTranOtherLst" xml:space="preserve">
+    <value>欠前消费管理</value>
+  </data>
+  <data name="eExpTranOtherDtl" xml:space="preserve">
+    <value>欠前消费记录</value>
+  </data>
+  <data name="eExpTranCardLst" xml:space="preserve">
+    <value>卡消费管理</value>
+  </data>
+  <data name="btnCustomer" xml:space="preserve">
+    <value>选取人客</value>
+  </data>
+  <data name="wInAmt" xml:space="preserve">
+    <value>金额(加)</value>
+  </data>
+  <data name="wOutAmt" xml:space="preserve">
+    <value>金额(减)</value>
+  </data>
+  <data name="txtTxID" xml:space="preserve">
+    <value>交易编号</value>
+  </data>
+  <data name="wExpType" xml:space="preserve">
+    <value>消费类型</value>
+  </data>
+  <data name="wShopName" xml:space="preserve">
+    <value>商户名称</value>
+  </data>
+  <data name="txtInternalExp" xml:space="preserve">
+    <value>内消费</value>
+  </data>
+  <data name="txtExternalExp" xml:space="preserve">
+    <value>外消费</value>
+  </data>
+  <data name="qRollingLst" xml:space="preserve">
+    <value>转码查询</value>
+  </data>
+  <data name="btnSelect" xml:space="preserve">
+    <value>选取</value>
+  </data>
+  <data name="wCustCName" xml:space="preserve">
+    <value>客人中文名称</value>
+  </data>
+  <data name="wCustEName" xml:space="preserve">
+    <value>客人英文名称</value>
+  </data>
+  <data name="wLikeRemark" xml:space="preserve">
+    <value>客人喜好</value>
+  </data>
+  <data name="wType" xml:space="preserve">
+    <value>分类</value>
+  </data>
+  <data name="GrpWinLoss" xml:space="preserve">
+    <value>枱面</value>
+  </data>
+  <data name="LookupAgent" xml:space="preserve">
+    <value>选取用户</value>
+  </data>
+  <data name="LookupCustomer" xml:space="preserve">
+    <value>选取客人</value>
+  </data>
+  <data name="txtRollingInfo" xml:space="preserve">
+    <value>转码资料</value>
+  </data>
+  <data name="txtMarkerAmt" xml:space="preserve">
+    <value>贷款额</value>
+  </data>
+  <data name="txtMarkerRtnAmt" xml:space="preserve">
+    <value>已还款</value>
+  </data>
+  <data name="txtMarkerRemainAmt" xml:space="preserve">
+    <value>贷款余额</value>
+  </data>
+  <data name="eTableTranLst" xml:space="preserve">
+    <value>贵宾厅管理</value>
+  </data>
+  <data name="VIPRoom" xml:space="preserve">
+    <value>贵宾厅</value>
+  </data>
+  <data name="wAgentCName" xml:space="preserve">
+    <value>户主</value>
+  </data>
+  <data name="btnBook" xml:space="preserve">
+    <value>预订</value>
+  </data>
+  <data name="GrpPlace" xml:space="preserve">
+    <value>上下数</value>
+  </data>
+  <data name="eTableTranDtl" xml:space="preserve">
+    <value>贵宾厅记录</value>
+  </data>
+  <data name="txtIOURtn" xml:space="preserve">
+    <value>贷款归还</value>
+  </data>
+  <data name="txtRollWinLoss" xml:space="preserve">
+    <value>转码及上下数</value>
+  </data>
+  <data name="eChipTranBLst" xml:space="preserve">
+    <value>存卡管理</value>
+  </data>
+  <data name="GrpChipB" xml:space="preserve">
+    <value>存卡</value>
+  </data>
+  <data name="chkSyncRemark" xml:space="preserve">
+    <value>同步备註</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>金额</value>
+  </data>
+  <data name="btnTransfer" xml:space="preserve">
+    <value>转账</value>
+  </data>
+  <data name="wSMSDateTime" xml:space="preserve">
+    <value>SMS发送时间</value>
+  </data>
+  <data name="txtStoreAmt" xml:space="preserve">
+    <value>存码额</value>
+  </data>
+  <data name="txtStoreOutAmt" xml:space="preserve">
+    <value>取码额</value>
+  </data>
+  <data name="txtStoreRemainAmt" xml:space="preserve">
+    <value>存码余额</value>
+  </data>
+  <data name="msgErrAmountDifferent" xml:space="preserve">
+    <value>金额不同</value>
+  </data>
+  <data name="msgErrAmountSmallerThanZero" xml:space="preserve">
+    <value>金额必需大于 0 </value>
+  </data>
+  <data name="msgErrCompStoreCardMissing" xml:space="preserve">
+    <value>公司过数卡不齐全，请联络系统管理员。</value>
+  </data>
+  <data name="txtChangeAgent" xml:space="preserve">
+    <value>户口转换</value>
+  </data>
+  <data name="btnExchange" xml:space="preserve">
+    <value>转换</value>
+  </data>
+  <data name="txtNewAgentCode" xml:space="preserve">
+    <value>新户口编号</value>
+  </data>
+  <data name="uChangeAgentUtil" xml:space="preserve">
+    <value>户口转换工具</value>
+  </data>
+  <data name="msgErrFail" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Amount10k" xml:space="preserve">
+    <value>金额(万)</value>
+  </data>
+  <data name="cage" xml:space="preserve">
+    <value>厅</value>
+  </data>
+  <data name="ChipB10k" xml:space="preserve">
+    <value>存卡(万)</value>
+  </data>
+  <data name="ChipTransferRemarkAgentInTotal" xml:space="preserve">
+    <value>从{0}转入共{1}万</value>
+  </data>
+  <data name="ChipTransferRemarkIn" xml:space="preserve">
+    <value>从[{0}]转入</value>
+  </data>
+  <data name="ChipTransferRemarkOut" xml:space="preserve">
+    <value>转账到[{0}]</value>
+  </data>
+  <data name="wTotalAmount10k" xml:space="preserve">
+    <value>总金额(万)</value>
+  </data>
+  <data name="btnAddNewBFExp" xml:space="preserve">
+    <value>新增欠费</value>
+  </data>
+  <data name="btnAddNewBFExpRtn" xml:space="preserve">
+    <value>新增欠费归还</value>
+  </data>
+  <data name="wExpOutstanding" xml:space="preserve">
+    <value>尚欠费用</value>
+  </data>
+  <data name="Lobby" xml:space="preserve">
+    <value>大堂</value>
+  </data>
+  <data name="wAgentStaff" xml:space="preserve">
+    <value>伙计</value>
+  </data>
+  <data name="txtChangeUpperAgent" xml:space="preserve">
+    <value>转新上线</value>
+  </data>
+  <data name="txtDnLvChangeUpperAgent" xml:space="preserve">
+    <value>下线转新上线</value>
+  </data>
+  <data name="txtRollingGreaterThan_10k" xml:space="preserve">
+    <value>转码超过(万)</value>
+  </data>
+  <data name="eSettleItemSetDrinkLst" xml:space="preserve">
+    <value>食津期限设定表</value>
+  </data>
+  <data name="TableTranStatusOptC" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="TableTranStatusOptO" xml:space="preserve">
+    <value>有效</value>
+  </data>
+  <data name="txtSMSManual" xml:space="preserve">
+    <value>手动SMS</value>
+  </data>
+  <data name="eCounterBal" xml:space="preserve">
+    <value>柜数表</value>
+  </data>
+  <data name="TableBookingStatus_Booked" xml:space="preserve">
+    <value>已预订</value>
+  </data>
+  <data name="TableBookingStatus_Empty" xml:space="preserve">
+    <value>閒置</value>
+  </data>
+  <data name="TableBookingStatus_Occupied" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="wBookDateTime" xml:space="preserve">
+    <value>预订时间</value>
+  </data>
+  <data name="wAgentCodeInRoll" xml:space="preserve">
+    <value>转码户口</value>
+  </data>
+  <data name="wIDType_VISA" xml:space="preserve">
+    <value>簽证</value>
+  </data>
+  <data name="wIDType_PERMIT" xml:space="preserve">
+    <value>通行证</value>
+  </data>
+  <data name="txtUploadSignature" xml:space="preserve">
+    <value>签名</value>
+  </data>
+  <data name="txtCommSetting" xml:space="preserve">
+    <value>佣金设定</value>
+  </data>
+  <data name="txtOtherSetting" xml:space="preserve">
+    <value>其他设定</value>
+  </data>
+  <data name="txtCanUsedCompCapital" xml:space="preserve">
+    <value>可动用银头(不包括借入)</value>
+  </data>
+  <data name="txtCash" xml:space="preserve">
+    <value>现   金</value>
+  </data>
+  <data name="txtCheque" xml:space="preserve">
+    <value>支票/本票</value>
+  </data>
+  <data name="txtCompCapital" xml:space="preserve">
+    <value>柜面银头</value>
+  </data>
+  <data name="txtCompCapital_Lend" xml:space="preserve">
+    <value>对外借入银头</value>
+  </data>
+  <data name="txtCounterBalAmt" xml:space="preserve">
+    <value>银头对比</value>
+  </data>
+  <data name="txtCounterBalNoIOU" xml:space="preserve">
+    <value>银头结算(包括借入)</value>
+  </data>
+  <data name="txtCSum" xml:space="preserve">
+    <value>本日余特码</value>
+  </data>
+  <data name="txtIOU" xml:space="preserve">
+    <value>本厅MARKER</value>
+  </data>
+  <data name="txtMthBuyChipTot" xml:space="preserve">
+    <value>本月买码数</value>
+  </data>
+  <data name="txtMthRollingTot" xml:space="preserve">
+    <value>本月转码数</value>
+  </data>
+  <data name="txtNNChip_BF" xml:space="preserve">
+    <value>上更余特码</value>
+  </data>
+  <data name="txtNNChip_Buy" xml:space="preserve">
+    <value>本更买特码</value>
+  </data>
+  <data name="txtRollingBalAmt" xml:space="preserve">
+    <value>转码对比</value>
+  </data>
+  <data name="txtRollingShift" xml:space="preserve">
+    <value>本更转码数</value>
+  </data>
+  <data name="txtSTORECHIP_LEND" xml:space="preserve">
+    <value>对外借入存码</value>
+  </data>
+  <data name="txtLastRolling" xml:space="preserve">
+    <value>最后转码</value>
+  </data>
+  <data name="txtLastRollingTime" xml:space="preserve">
+    <value>最后转码时间</value>
+  </data>
+  <data name="txtLoadShift" xml:space="preserve">
+    <value>开啟更数资料</value>
+  </data>
+  <data name="txtMthRollingBal" xml:space="preserve">
+    <value>转码月结</value>
+  </data>
+  <data name="txtShiftRolling" xml:space="preserve">
+    <value>本更转码</value>
+  </data>
+  <data name="txtRollTranDtlKEY" xml:space="preserve">
+    <value>加彩明细</value>
+  </data>
+  <data name="wRoomCheckInDt" xml:space="preserve">
+    <value>入住日期</value>
+  </data>
+  <data name="txtDrinkPeriodDef" xml:space="preserve">
+    <value>预设可累积月</value>
+  </data>
+  <data name="txtWithDrinkPeriod" xml:space="preserve">
+    <value>有累积</value>
+  </data>
+  <data name="txtWithOutDrinkPeriod" xml:space="preserve">
+    <value>无累积</value>
+  </data>
+  <data name="btnSetBelowToDefault" xml:space="preserve">
+    <value>设定以下至预设</value>
+  </data>
+  <data name="Notify_VIPRolling" xml:space="preserve">
+    <value>{0}户口:({1}) {2} 于 {3} 进场</value>
+  </data>
+  <data name="qIOU_IOLst" xml:space="preserve">
+    <value>IOU出入查询</value>
+  </data>
+  <data name="txtIOULimitDate" xml:space="preserve">
+    <value>限期</value>
+  </data>
+  <data name="txtIOURemain" xml:space="preserve">
+    <value>余额</value>
+  </data>
+  <data name="wIOUSumAmt" xml:space="preserve">
+    <value>累计数</value>
+  </data>
+  <data name="wRtnRefNo" xml:space="preserve">
+    <value>归还(单号)</value>
+  </data>
+  <data name="btnReadCard" xml:space="preserve">
+    <value>读卡(F1)</value>
+  </data>
+  <data name="msgErrBrowserMode" xml:space="preserve">
+    <value>使用瀏览器模式无方使用印表机、素描器及读卡机</value>
+  </data>
+  <data name="btnWriteTempCard" xml:space="preserve">
+    <value>写入临时卡</value>
+  </data>
+  <data name="wProvince" xml:space="preserve">
+    <value>省份</value>
+  </data>
+  <data name="txtOutstandAmt" xml:space="preserve">
+    <value>余额</value>
+  </data>
+  <data name="AccTypeDn" xml:space="preserve">
+    <value>会员降级</value>
+  </data>
+  <data name="AccTypeUp" xml:space="preserve">
+    <value>会员升级</value>
+  </data>
+  <data name="rHotelRoomReserved" xml:space="preserve">
+    <value>每日户口取房间登记表</value>
+  </data>
+  <data name="msgInfoAgentCreditExists" xml:space="preserve">
+    <value>户口批额已存在，请按确定以继续编辑，按取消重新输入户口。</value>
+  </data>
+  <data name="LastestWinLoss" xml:space="preserve">
+    <value>最近输赢数</value>
+  </data>
+  <data name="txtOtherCodeIn1" xml:space="preserve">
+    <value>其他户口1</value>
+  </data>
+  <data name="txtOtherCodeIn2" xml:space="preserve">
+    <value>其他户口2</value>
+  </data>
+  <data name="AccountTypeEnq" xml:space="preserve">
+    <value>会员每月升跌表</value>
+  </data>
+  <data name="CustCondEnquiry" xml:space="preserve">
+    <value>户口状况查询</value>
+  </data>
+  <data name="CustWinLossEnquiry" xml:space="preserve">
+    <value>上下数查询</value>
+  </data>
+  <data name="txtContent" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="qAccTypeLst" xml:space="preserve">
+    <value>会员每月升跌表</value>
+  </data>
+  <data name="qCustCondLst" xml:space="preserve">
+    <value>户口状况查询</value>
+  </data>
+  <data name="qCustWinLossLst" xml:space="preserve">
+    <value>上下数查询</value>
+  </data>
+  <data name="txtFr" xml:space="preserve">
+    <value>由</value>
+  </data>
+  <data name="ChipTranTranTypeCR" xml:space="preserve">
+    <value>提取</value>
+  </data>
+  <data name="ChipTranTranTypeCS" xml:space="preserve">
+    <value>存入</value>
+  </data>
+  <data name="WELCOMESMS" xml:space="preserve">
+    <value>太阳城集团欢迎尊敬的&lt;wAgentCName&gt;&lt;wTitle&gt;(&lt;wAgentCode&gt;)，为提供优质服务，集团设有市场发展部，客户可因应各种服务资询及投诉:如贵宾厅公关服务、帐房、车队、酒店房间，澳门所有订务及活动门票等问题;也提供客户信息信贷申请；并设有海外部，代办各国签证、预订机位、安排多国娱乐行程及接送；查询可致电太阳城市场发展部 +853-63009911
+太阳城集团
+总机： 853-66336600/ 86-15344886600
+网址:www.suncity-Group.com
+电邮：Suncity@suncity-group.com
+服务：订车、集团业务查询
+转线点：各厅订房部、帐房。
+贵宾厅:共14个(澳门区),星际,永利1,2,3,永利鉅星,新葡京,美高梅,美高梅33,兰桂坊(氹仔区)银河,新濠天地,威尼斯人,四季,凯旋门</value>
+  </data>
+  <data name="txtAgentCode" xml:space="preserve">
+    <value>代理号码</value>
+  </data>
+  <data name="txtCageName" xml:space="preserve">
+    <value>柜名称</value>
+  </data>
+  <data name="txtCapitalRemark" xml:space="preserve">
+    <value>本金备註</value>
+  </data>
+  <data name="txtCompName" xml:space="preserve">
+    <value>公司名称</value>
+  </data>
+  <data name="txtCustName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="txtHour" xml:space="preserve">
+    <value>小时</value>
+  </data>
+  <data name="txtLeaveRemark" xml:space="preserve">
+    <value>离开备註</value>
+  </data>
+  <data name="txtStatus" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="txtWinLoss" xml:space="preserve">
+    <value>输嬴</value>
+  </data>
+  <data name="txtDrinkShare" xml:space="preserve">
+    <value>津贴(共用)</value>
+  </data>
+  <data name="txtDrinkNonShare" xml:space="preserve">
+    <value>津贴(不共用)</value>
+  </data>
+  <data name="txtCommission" xml:space="preserve">
+    <value>佣金</value>
+  </data>
+  <data name="wBFExpAmount" xml:space="preserve">
+    <value>其他欠费</value>
+  </data>
+  <data name="wBFExpRtnAmount" xml:space="preserve">
+    <value>欠费归还</value>
+  </data>
+  <data name="wAgentCardType10" xml:space="preserve">
+    <value>尊华会卡</value>
+  </data>
+  <data name="wAgentCardType20" xml:space="preserve">
+    <value>预付卡</value>
+  </data>
+  <data name="wAgentCardType30" xml:space="preserve">
+    <value>太阳城卡</value>
+  </data>
+  <data name="wAgentCardType31" xml:space="preserve">
+    <value>太阳城附属卡</value>
+  </data>
+  <data name="txtLineGrp" xml:space="preserve">
+    <value>组别</value>
+  </data>
+  <data name="PopupCounterBalBuyChip" xml:space="preserve">
+    <value>买码</value>
+  </data>
+  <data name="txtBuyChip" xml:space="preserve">
+    <value>买码</value>
+  </data>
+  <data name="eAgentCardLst" xml:space="preserve">
+    <value>会员卡管理</value>
+  </data>
+  <data name="wAgentCardCreditAmt" xml:space="preserve">
+    <value>信用额</value>
+  </data>
+  <data name="wAgentCardCreditTypeNone" xml:space="preserve">
+    <value>没有</value>
+  </data>
+  <data name="wAgentCardCreditTypeShare" xml:space="preserve">
+    <value>共用</value>
+  </data>
+  <data name="wAgentCardCreditTypeSole" xml:space="preserve">
+    <value>独立</value>
+  </data>
+  <data name="wBirthDay" xml:space="preserve">
+    <value>出生日期</value>
+  </data>
+  <data name="wCardNo" xml:space="preserve">
+    <value>卡号</value>
+  </data>
+  <data name="wCName_First" xml:space="preserve">
+    <value>中文名字</value>
+  </data>
+  <data name="wCName_Last" xml:space="preserve">
+    <value>中文姓氏</value>
+  </data>
+  <data name="wCreditType" xml:space="preserve">
+    <value>信用额方式</value>
+  </data>
+  <data name="wEName_First" xml:space="preserve">
+    <value>英文名字</value>
+  </data>
+  <data name="wEName_Last" xml:space="preserve">
+    <value>英文姓氏</value>
+  </data>
+  <data name="wExpireDate" xml:space="preserve">
+    <value>到期日</value>
+  </data>
+  <data name="wHolderCName" xml:space="preserve">
+    <value>持卡人姓名</value>
+  </data>
+  <data name="wShowComm" xml:space="preserve">
+    <value>佣金</value>
+  </data>
+  <data name="wShowDeposit" xml:space="preserve">
+    <value>存单</value>
+  </data>
+  <data name="wShowDepositCard" xml:space="preserve">
+    <value>存卡</value>
+  </data>
+  <data name="wShowDrink" xml:space="preserve">
+    <value>食额</value>
+  </data>
+  <data name="wShowExp" xml:space="preserve">
+    <value>消费</value>
+  </data>
+  <data name="wShowIOU" xml:space="preserve">
+    <value>IOU</value>
+  </data>
+  <data name="wShowIOU_DnLv" xml:space="preserve">
+    <value>IOU(下线)</value>
+  </data>
+  <data name="wShowRoll" xml:space="preserve">
+    <value>转码</value>
+  </data>
+  <data name="wShowRoll_DnLv" xml:space="preserve">
+    <value>转码(下线)</value>
+  </data>
+  <data name="wTelCountryCode" xml:space="preserve">
+    <value>国家码</value>
+  </data>
+  <data name="wTelNo" xml:space="preserve">
+    <value>电话号码</value>
+  </data>
+  <data name="txtCardExp" xml:space="preserve">
+    <value>卡消费</value>
+  </data>
+  <data name="txtCardType" xml:space="preserve">
+    <value>卡类别</value>
+  </data>
+  <data name="txtRollingDaily" xml:space="preserve">
+    <value>本日转码数</value>
+  </data>
+  <data name="txtCChip_Cur" xml:space="preserve">
+    <value>本更余现金码</value>
+  </data>
+  <data name="txtNNChip_Cur" xml:space="preserve">
+    <value>本更余泥码</value>
+  </data>
+  <data name="eAgentCardDtl" xml:space="preserve">
+    <value>消费卡记录</value>
+  </data>
+  <data name="txtInAmt" xml:space="preserve">
+    <value>还款额</value>
+  </data>
+  <data name="txtOutAmt" xml:space="preserve">
+    <value>借款额</value>
+  </data>
+  <data name="qDepositCondLst" xml:space="preserve">
+    <value>存码状况查询</value>
+  </data>
+  <data name="qIOUCondLst" xml:space="preserve">
+    <value>IOU状况查询</value>
+  </data>
+  <data name="qTableCondLst" xml:space="preserve">
+    <value>场面状况查询</value>
+  </data>
+  <data name="btnSetTempCredit" xml:space="preserve">
+    <value>设定临时信用额</value>
+  </data>
+  <data name="eSetTempCredit" xml:space="preserve">
+    <value>会员卡临时信用额</value>
+  </data>
+  <data name="txtIOUTime" xml:space="preserve">
+    <value>借贷时间</value>
+  </data>
+  <data name="txtDepositTime" xml:space="preserve">
+    <value>存取时间</value>
+  </data>
+  <data name="wWinLossCapital" xml:space="preserve">
+    <value>入枱本金(万)</value>
+  </data>
+  <data name="btnDontSend" xml:space="preserve">
+    <value>不发送</value>
+  </data>
+  <data name="txtDept_Front" xml:space="preserve">
+    <value>市场及贵宾部</value>
+  </data>
+  <data name="txtDept_Cage" xml:space="preserve">
+    <value>账房</value>
+  </data>
+  <data name="txtDept_Member" xml:space="preserve">
+    <value>会籍部</value>
+  </data>
+  <data name="txtDept_Room" xml:space="preserve">
+    <value>客户服务部</value>
+  </data>
+  <data name="txtDept_CustRelate" xml:space="preserve">
+    <value>业务发展部</value>
+  </data>
+  <data name="txtDept_Vehicle" xml:space="preserve">
+    <value>车务部</value>
+  </data>
+  <data name="txtDept_Develop" xml:space="preserve">
+    <value>市场拓展部</value>
+  </data>
+  <data name="txtDEVELOP" xml:space="preserve">
+    <value>账房</value>
+  </data>
+  <data name="eSuggestDtl" xml:space="preserve">
+    <value>客人特徵及部门备註记录</value>
+  </data>
+  <data name="eSuggestLst" xml:space="preserve">
+    <value>客人特徵及部门备註管理</value>
+  </data>
+  <data name="txtHaveRollingOnly" xml:space="preserve">
+    <value>本月有转码</value>
+  </data>
+  <data name="txtAddNew" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="txtsCage" xml:space="preserve">
+    <value>账房</value>
+  </data>
+  <data name="txtDept" xml:space="preserve">
+    <value>部门</value>
+  </data>
+  <data name="eDrinkBFLst" xml:space="preserve">
+    <value>食津累数管理</value>
+  </data>
+  <data name="eIOUPenaltyAdjLst" xml:space="preserve">
+    <value>M息调整管理</value>
+  </data>
+  <data name="GrpOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="msgInfoNotDeductPoints" xml:space="preserve">
+    <value>此消费不需要扣食额</value>
+  </data>
+  <data name="txtGamePlayed" xml:space="preserve">
+    <value>留枱时间(小时)</value>
+  </data>
+  <data name="txtNNChipMth_BF" xml:space="preserve">
+    <value>上月余特码</value>
+  </data>
+  <data name="txtTransferCard" xml:space="preserve">
+    <value>过数卡</value>
+  </data>
+  <data name="txtOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="txtBFShiftCounterBal" xml:space="preserve">
+    <value>请检查上更资料是否已结算</value>
+  </data>
+  <data name="txtCounterBalRemark1" xml:space="preserve">
+    <value>转码比对 = (上更余数 + 本更买泥码  - 本更转码)   - ( 本更余泥码 )</value>
+  </data>
+  <data name="txtCounterBalRemark2" xml:space="preserve">
+    <value>银头比对 =(本更余泥码 +  现金筹码 + iou借货  + 现金) - (公司银头+公司对外借用银头 +  对外借入存码 )</value>
+  </data>
+  <data name="btnWriteTempCardF2" xml:space="preserve">
+    <value>写入临时卡(F2)</value>
+  </data>
+  <data name="btnPrintCard" xml:space="preserve">
+    <value>印卡</value>
+  </data>
+  <data name="txtPenaltyInfo" xml:space="preserve">
+    <value>罚息资料</value>
+  </data>
+  <data name="txtPenaltyRtnInfo" xml:space="preserve">
+    <value>罚息归还</value>
+  </data>
+  <data name="btnAddNewPenalty" xml:space="preserve">
+    <value>新增罚息</value>
+  </data>
+  <data name="btnAddNewPenaltyRtn" xml:space="preserve">
+    <value>新增罚息归还</value>
+  </data>
+  <data name="txtPenaltyOutstanding" xml:space="preserve">
+    <value>尚欠罚息</value>
+  </data>
+  <data name="btnNewWinLossTran" xml:space="preserve">
+    <value>新增客人</value>
+  </data>
+  <data name="wGame10k" xml:space="preserve">
+    <value>本场累计(万)</value>
+  </data>
+  <data name="btnUpdateVer" xml:space="preserve">
+    <value>更新版本</value>
+  </data>
+  <data name="msgErrCurrencyMissing" xml:space="preserve">
+    <value>货币类资料不齐全</value>
+  </data>
+  <data name="msgInfoVLineCannotTranfer" xml:space="preserve">
+    <value>V线用户暂无法使用此功能</value>
+  </data>
+  <data name="rChipTran" xml:space="preserve">
+    <value>存码报表</value>
+  </data>
+  <data name="LookupExpense" xml:space="preserve">
+    <value>选取消费</value>
+  </data>
+  <data name="msgInfoNoChange" xml:space="preserve">
+    <value>无改动</value>
+  </data>
+  <data name="Suncity" xml:space="preserve">
+    <value>太阳城</value>
+  </data>
+  <data name="down" xml:space="preserve">
+    <value>下</value>
+  </data>
+  <data name="level" xml:space="preserve">
+    <value>和</value>
+  </data>
+  <data name="up" xml:space="preserve">
+    <value>上</value>
+  </data>
+  <data name="msgErrFailToWriteCard" xml:space="preserve">
+    <value>写临时卡失败</value>
+  </data>
+  <data name="msgErrFailConnectCardReader" xml:space="preserve">
+    <value>未能连接读卡器</value>
+  </data>
+  <data name="msgErrCannotBeZero" xml:space="preserve">
+    <value>数值不能为零</value>
+  </data>
+  <data name="btnPrintRollDtl" xml:space="preserve">
+    <value>列印转码细数表</value>
+  </data>
+  <data name="txtUpdByCName" xml:space="preserve">
+    <value>跟单员工</value>
+  </data>
+  <data name="txtDepositCondRule" xml:space="preserve">
+    <value>在小时内( ) 有存码但没有转码资料</value>
+  </data>
+  <data name="msgErrHasNoRefNo" xml:space="preserve">
+    <value>必需填入单号码</value>
+  </data>
+  <data name="txtDepositCondTab1" xml:space="preserve">
+    <value>存码()小时内没有转码资料表</value>
+  </data>
+  <data name="txtDepositCondTab2" xml:space="preserve">
+    <value>存码现况总数表</value>
+  </data>
+  <data name="txtRptDtl" xml:space="preserve">
+    <value>细数表</value>
+  </data>
+  <data name="txtRptSum" xml:space="preserve">
+    <value>总数表</value>
+  </data>
+  <data name="msgInfoCannotEditOtherCompanyData" xml:space="preserve">
+    <value>不能修改其他场的数据资料，如有需要，请按右下角经授权的场作出修改。</value>
+  </data>
+  <data name="wCreditCapitalAmt" xml:space="preserve">
+    <value>U可签额(万)</value>
+  </data>
+  <data name="wReturnType" xml:space="preserve">
+    <value>归还类</value>
+  </data>
+  <data name="txtIOUCondEnquiryTab1" xml:space="preserve">
+    <value>IOU大过金额() 的三更前资料</value>
+  </data>
+  <data name="txtIOUCondEnquiryTab2" xml:space="preserve">
+    <value>IOU细/总数表</value>
+  </data>
+  <data name="txtSMSPressReply" xml:space="preserve">
+    <value>如有任何查询，请回覆此讯息或致电我们。</value>
+  </data>
+  <data name="crewNo" xml:space="preserve">
+    <value>员工编号</value>
+  </data>
+  <data name="cashShort" xml:space="preserve">
+    <value>现</value>
+  </data>
+  <data name="ciouShort" xml:space="preserve">
+    <value>公司U</value>
+  </data>
+  <data name="txtSMSPressReplyHotline" xml:space="preserve">
+    <value>如有任何查询，请致电28555234联络我们。</value>
+  </data>
+  <data name="ReturnType_C" xml:space="preserve">
+    <value>现码还M</value>
+  </data>
+  <data name="ReturnType_M" xml:space="preserve">
+    <value>M还M</value>
+  </data>
+  <data name="ReturnType_R" xml:space="preserve">
+    <value>存M还M</value>
+  </data>
+  <data name="txtExpAmount" xml:space="preserve">
+    <value>消费数</value>
+  </data>
+  <data name="msgInfoNotFound" xml:space="preserve">
+    <value>不存在</value>
+  </data>
+  <data name="msgInfoReturnTypeIsRequired" xml:space="preserve">
+    <value>必需选择归还类</value>
+  </data>
+  <data name="uRollingDaily" xml:space="preserve">
+    <value>转码按场日结</value>
+  </data>
+  <data name="wComp10Rolling" xml:space="preserve">
+    <value>星际</value>
+  </data>
+  <data name="wComp15Rolling" xml:space="preserve">
+    <value>兰桂坊</value>
+  </data>
+  <data name="wComp16Rolling" xml:space="preserve">
+    <value>MGM2</value>
+  </data>
+  <data name="wComp18Rolling" xml:space="preserve">
+    <value>多3</value>
+  </data>
+  <data name="wComp19Rolling" xml:space="preserve">
+    <value>MGM33</value>
+  </data>
+  <data name="wComp21Rolling" xml:space="preserve">
+    <value>银河</value>
+  </data>
+  <data name="wComp22Rolling" xml:space="preserve">
+    <value>鉅星</value>
+  </data>
+  <data name="wComp23Rolling" xml:space="preserve">
+    <value>四季</value>
+  </data>
+  <data name="wComp25Rolling" xml:space="preserve">
+    <value>凯旋门</value>
+  </data>
+  <data name="wComp40Rolling" xml:space="preserve">
+    <value>葡京</value>
+  </data>
+  <data name="wComp50Rolling" xml:space="preserve">
+    <value>威尼斯</value>
+  </data>
+  <data name="wComp60Rolling" xml:space="preserve">
+    <value>多1</value>
+  </data>
+  <data name="wComp70Rolling" xml:space="preserve">
+    <value>多2</value>
+  </data>
+  <data name="wComp90Rolling" xml:space="preserve">
+    <value>新濠</value>
+  </data>
+  <data name="RollingDailySMS" xml:space="preserve">
+    <value>太阳城转码里程:截至{0}月{1}日，早上 8 时，阁下户口{2}
+永利1: {10}万
+永利2: {11}万
+永利3: {12}万
+永利鉅星: {9}万
+MGM2: {16}万
+MGM33: {7}万
+威尼斯人: {5}万
+新濠: {6}万
+星际:{3}万
+银河: {8}万
+四季: {14}万
+新葡京: {4}万
+兰桂芳: {13}万
+凯旋门: {15}万
+全日总转码: {17}万
+全月总转码: {18}万
+大展鸿图，运筹帷幄
+{19}
+{20}</value>
+  </data>
+  <data name="cbShowBalance" xml:space="preserve">
+    <value>显示结存</value>
+  </data>
+  <data name="msgInfoNoCombineMessage" xml:space="preserve">
+    <value>不能发送，缺少赎回Marker的部份讯息。</value>
+  </data>
+  <data name="msgInfoLevel2MustBeLetters" xml:space="preserve">
+    <value>股东组编号必需为英文字母</value>
+  </data>
+  <data name="SMS_ROLLDAILY" xml:space="preserve">
+    <value>转码日结</value>
+  </data>
+  <data name="msgErrTelSMSInvalid" xml:space="preserve">
+    <value>短讯号码必需有国家码，如+852</value>
+  </data>
+  <data name="records" xml:space="preserve">
+    <value>记录</value>
+  </data>
+  <data name="txtFalse" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="txtTrue" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="txtRptRoll" xml:space="preserve">
+    <value>转码日/月/年数表</value>
+  </data>
+  <data name="IsViewAll" xml:space="preserve">
+    <value>是否显示所有场资料</value>
+  </data>
+  <data name="txtGrpCardMode" xml:space="preserve">
+    <value>是否以卡号计算</value>
+  </data>
+  <data name="txtIsAllLine" xml:space="preserve">
+    <value>是否查询所有线</value>
+  </data>
+  <data name="txtIsViewAll" xml:space="preserve">
+    <value>是否查询所有场资料</value>
+  </data>
+  <data name="btnReConnect" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="txtNumberOfCustomer" xml:space="preserve">
+    <value>全日人客数</value>
+  </data>
+  <data name="txtCustOnBoard" xml:space="preserve">
+    <value>客人正在场面</value>
+  </data>
+  <data name="txtReportBtn" xml:space="preserve">
+    <value>报表</value>
+  </data>
+  <data name="btnPrintCounterAllSettle" xml:space="preserve">
+    <value>列印三间结算计</value>
+  </data>
+  <data name="txtCounterAllSettle" xml:space="preserve">
+    <value>三更结算表</value>
+  </data>
+  <data name="msgInfoPlsInputActionCode" xml:space="preserve">
+    <value>请输入经手人</value>
+  </data>
+  <data name="msgErrRecordNotFound" xml:space="preserve">
+    <value>找不到相关记录</value>
+  </data>
+  <data name="msg" xml:space="preserve">
+    <value />
+  </data>
+  <data name="msgErrSMSTemplateNotFound" xml:space="preserve">
+    <value>找不到短讯文档类型</value>
+  </data>
+  <data name="msgInfoPlsWaitForChecking" xml:space="preserve">
+    <value>请稍候... ...系统正在覆核资料 ...</value>
+  </data>
+  <data name="SMSStatus_C1" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="SMSStatus_F" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="SMSStatus_O" xml:space="preserve">
+    <value>发讯系统故障</value>
+  </data>
+  <data name="eRollingMonthlyAdjust" xml:space="preserve">
+    <value>转码月转换</value>
+  </data>
+  <data name="btnLock" xml:space="preserve">
+    <value>开锁</value>
+  </data>
+  <data name="btnAddNewBFDrink" xml:space="preserve">
+    <value>新增食津</value>
+  </data>
+  <data name="btnAddNewBFDrinkRtn" xml:space="preserve">
+    <value>新增食津扣减</value>
+  </data>
+  <data name="wBFDrinkAmount" xml:space="preserve">
+    <value>食津累数</value>
+  </data>
+  <data name="wBFDrinkRtnAmount" xml:space="preserve">
+    <value>食津累数扣减</value>
+  </data>
+  <data name="txtDeductInfo" xml:space="preserve">
+    <value>扣减资料</value>
+  </data>
+  <data name="wExpirePeriod" xml:space="preserve">
+    <value>限期</value>
+  </data>
+  <data name="rTopVIPRollTree" xml:space="preserve">
+    <value>VIP转码报表</value>
+  </data>
+  <data name="btnLastestSalary" xml:space="preserve">
+    <value>最近粮单</value>
+  </data>
+  <data name="rSalarySettlementLst" xml:space="preserve">
+    <value>月结出粮总表</value>
+  </data>
+  <data name="txtAgentTypeVIPAndVVIP" xml:space="preserve">
+    <value>VVIP及VIP</value>
+  </data>
+  <data name="btnReprint" xml:space="preserve">
+    <value>重印</value>
+  </data>
+  <data name="eSettleTranLst" xml:space="preserve">
+    <value>出粮管理</value>
+  </data>
+  <data name="msgAskConfirmReprint" xml:space="preserve">
+    <value>确定重印？</value>
+  </data>
+  <data name="wCommissionCutoff" xml:space="preserve">
+    <value>实出佣</value>
+  </data>
+  <data name="wPaidByCName" xml:space="preserve">
+    <value>出粮经手人</value>
+  </data>
+  <data name="wPaidCompCName" xml:space="preserve">
+    <value>出粮地点</value>
+  </data>
+  <data name="wPaidDt" xml:space="preserve">
+    <value>出粮时间</value>
+  </data>
+  <data name="cbConfirmSettleTran" xml:space="preserve">
+    <value>确认此月份码粮</value>
+  </data>
+  <data name="errSearchChipI" xml:space="preserve">
+    <value>没有找到存单</value>
+  </data>
+  <data name="wTempCreditAmt" xml:space="preserve">
+    <value>临时信用额</value>
+  </data>
+  <data name="txtDepositCondTab3" xml:space="preserve">
+    <value>存码细数表</value>
+  </data>
+  <data name="rExpenseTranReportStr" xml:space="preserve">
+    <value>消费报表</value>
+  </data>
+  <data name="rRollRpt" xml:space="preserve">
+    <value>转码报表</value>
+  </data>
+  <data name="txtRollingPeriod" xml:space="preserve">
+    <value>转码时期</value>
+  </data>
+  <data name="txtRollingPeriod_DAY" xml:space="preserve">
+    <value>日数</value>
+  </data>
+  <data name="txtRollingPeriod_MTH" xml:space="preserve">
+    <value>月数</value>
+  </data>
+  <data name="txtRollingPeriod_YER" xml:space="preserve">
+    <value>年数</value>
+  </data>
+  <data name="btnPrintAll" xml:space="preserve">
+    <value>列印全部</value>
+  </data>
+  <data name="btnPrintRollDMYRpt" xml:space="preserve">
+    <value>列印日/月/年报表</value>
+  </data>
+  <data name="btnPrintRollRpt" xml:space="preserve">
+    <value>列印转码总报表</value>
+  </data>
+  <data name="msgInfoRefNoOnlyAlphaNumeric" xml:space="preserve">
+    <value>单号只接受英文字母和数目字</value>
+  </data>
+  <data name="btnPrintAllRoom" xml:space="preserve">
+    <value>列印全部房间</value>
+  </data>
+  <data name="rCustWinLossReport" xml:space="preserve">
+    <value>上下数报表</value>
+  </data>
+  <data name="txtDate" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="txtPageNum" xml:space="preserve">
+    <value>页数</value>
+  </data>
+  <data name="txtCIO" xml:space="preserve">
+    <value>公司IOU</value>
+  </data>
+  <data name="txtIO" xml:space="preserve">
+    <value>IOU</value>
+  </data>
+  <data name="txtSO" xml:space="preserve">
+    <value>股本</value>
+  </data>
+  <data name="msgInfoAgentExisted" xml:space="preserve">
+    <value>户口已存在</value>
+  </data>
+  <data name="txtTranGroupCI" xml:space="preserve">
+    <value>公司IOU</value>
+  </data>
+  <data name="txtTranGroupI" xml:space="preserve">
+    <value>IOU</value>
+  </data>
+  <data name="txtTranGroupS" xml:space="preserve">
+    <value>股本</value>
+  </data>
+  <data name="rDepositCondReport" xml:space="preserve">
+    <value>存码报表</value>
+  </data>
+  <data name="txtAgentVIPType" xml:space="preserve">
+    <value>VIP 级别</value>
+  </data>
+  <data name="msgInfoNoSmarrtCardDetected" xml:space="preserve">
+    <value>请放上智能卡</value>
+  </data>
+  <data name="showCommDrink" xml:space="preserve">
+    <value>显示佣金与津贴</value>
+  </data>
+  <data name="wCurDateTime" xml:space="preserve">
+    <value>记录时间</value>
+  </data>
+  <data name="msgInfoNoEditRollingLastMonth" xml:space="preserve">
+    <value>不允许修正本月以外的转码数</value>
+  </data>
+  <data name="txtItem" xml:space="preserve">
+    <value>项</value>
+  </data>
+  <data name="txtWinLossTable" xml:space="preserve">
+    <value>输嬴数表</value>
+  </data>
+  <data name="rAgWLYearMth" xml:space="preserve">
+    <value>上下数月结总表</value>
+  </data>
+  <data name="txtAgWLYearMth" xml:space="preserve">
+    <value>上下数月结总表</value>
+  </data>
+  <data name="txtThisIsCounter" xml:space="preserve">
+    <value>这是帐房柜面电脑</value>
+  </data>
+  <data name="rVIPInOutTime" xml:space="preserve">
+    <value>VIP进出时间报表</value>
+  </data>
+  <data name="txtAgentTypeTitle" xml:space="preserve">
+    <value>身份︰</value>
+  </data>
+  <data name="wDaysPassed" xml:space="preserve">
+    <value>已过天数</value>
+  </data>
+  <data name="txtAgentTypeHighDeposit" xml:space="preserve">
+    <value>大额</value>
+  </data>
+  <data name="rExpenseBF" xml:space="preserve">
+    <value>欠前消费报表</value>
+  </data>
+  <data name="rFoodDrinkBF" xml:space="preserve">
+    <value>食津累数报表</value>
+  </data>
+  <data name="txtLoadingData" xml:space="preserve">
+    <value>载入数据中</value>
+  </data>
+  <data name="btnPrintThisRollTran" xml:space="preserve">
+    <value>列印本场</value>
+  </data>
+  <data name="msgErrPlaceShiftDateLargerThanToday" xml:space="preserve">
+    <value>场面截更日不能大于当日</value>
+  </data>
+  <data name="btnRolling" xml:space="preserve">
+    <value>转码</value>
+  </data>
+  <data name="rIOUPenaltyStatus" xml:space="preserve">
+    <value>M息现况报表</value>
+  </data>
+  <data name="rChipTranBReport" xml:space="preserve">
+    <value>存卡报表</value>
+  </data>
+  <data name="msgInfoSuccess" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="txtShowOne" xml:space="preserve">
+    <value>单一</value>
+  </data>
+  <data name="txtShowTree" xml:space="preserve">
+    <value>下线</value>
+  </data>
+  <data name="Female" xml:space="preserve">
+    <value>女仕</value>
+  </data>
+  <data name="Male" xml:space="preserve">
+    <value>先生</value>
+  </data>
+  <data name="printTime" xml:space="preserve">
+    <value>列日时间</value>
+  </data>
+  <data name="wRollingSummaryPrintTableHeader" xml:space="preserve">
+    <value>次序   时间　　　转码　　　本场　　本日</value>
+  </data>
+  <data name="rMarkerStatus" xml:space="preserve">
+    <value>借贷现况表</value>
+  </data>
+  <data name="rMarkerTran" xml:space="preserve">
+    <value>借贷提存表</value>
+  </data>
+  <data name="txtShowUCredit" xml:space="preserve">
+    <value>可签额</value>
+  </data>
+  <data name="txtShowUCredit_Share" xml:space="preserve">
+    <value>U可签额</value>
+  </data>
+  <data name="txtShowShareCredit" xml:space="preserve">
+    <value>股本</value>
+  </data>
+  <data name="txtShowMthInt" xml:space="preserve">
+    <value>月息</value>
+  </data>
+  <data name="txtShowCurrentMth" xml:space="preserve">
+    <value>只显示本月</value>
+  </data>
+  <data name="txtShowSettle" xml:space="preserve">
+    <value>已归还</value>
+  </data>
+  <data name="txtBFAmt" xml:space="preserve">
+    <value>前欠费</value>
+  </data>
+  <data name="txtBFRtnAmt" xml:space="preserve">
+    <value>归还额</value>
+  </data>
+  <data name="txtBFDrinkAmt" xml:space="preserve">
+    <value>食津累数</value>
+  </data>
+  <data name="txtBFDrinkRtnAmt" xml:space="preserve">
+    <value>食津使用</value>
+  </data>
+  <data name="btnStoreCTransfer" xml:space="preserve">
+    <value>内部转帐</value>
+  </data>
+  <data name="wAgentType_StoreC" xml:space="preserve">
+    <value>公司过数卡</value>
+  </data>
+  <data name="txtShowBFTranOutstand" xml:space="preserve">
+    <value>欠费余数记录</value>
+  </data>
+  <data name="txtShowBFRtnTran" xml:space="preserve">
+    <value>归还记录</value>
+  </data>
+  <data name="txtShowBFDrinkOutstand" xml:space="preserve">
+    <value>食津余数记录</value>
+  </data>
+  <data name="txtShowBFDrinkRtn" xml:space="preserve">
+    <value>累数使用记录</value>
+  </data>
+  <data name="txtShowUsed" xml:space="preserve">
+    <value>已使用</value>
+  </data>
+  <data name="txtShowOutstandAmt" xml:space="preserve">
+    <value>未使用</value>
+  </data>
+  <data name="txtAgentName" xml:space="preserve">
+    <value>代理名称</value>
+  </data>
+  <data name="txtFnTypeDesc" xml:space="preserve">
+    <value>由等级</value>
+  </data>
+  <data name="txtToTypeDesc" xml:space="preserve">
+    <value>至等级</value>
+  </data>
+  <data name="txtUpDnStatus" xml:space="preserve">
+    <value>升降</value>
+  </data>
+  <data name="txtSumTotal" xml:space="preserve">
+    <value>全部总计</value>
+  </data>
+  <data name="txtTotal" xml:space="preserve">
+    <value>总计</value>
+  </data>
+  <data name="btnStoreCTransferTo" xml:space="preserve">
+    <value>内部转帐</value>
+  </data>
+  <data name="txtPenaltyAmt" xml:space="preserve">
+    <value>罚息金额</value>
+  </data>
+  <data name="txtPenaltyRtnAmt" xml:space="preserve">
+    <value>归还额</value>
+  </data>
+  <data name="txtCreateDate" xml:space="preserve">
+    <value>开单日期</value>
+  </data>
+  <data name="txtPenaltyDate" xml:space="preserve">
+    <value>罚息日期</value>
+  </data>
+  <data name="txtOutstandAmt10K" xml:space="preserve">
+    <value>未归还(万)</value>
+  </data>
+  <data name="txtOutstandAmt_S" xml:space="preserve">
+    <value>未归还</value>
+  </data>
+  <data name="txtRtnAmt10K" xml:space="preserve">
+    <value>归还(万)</value>
+  </data>
+  <data name="txtRtnAmt_S" xml:space="preserve">
+    <value>归还</value>
+  </data>
+  <data name="txtDisablePermanent" xml:space="preserve">
+    <value>永久</value>
+  </data>
+  <data name="txtDisableCurrent" xml:space="preserve">
+    <value>本次</value>
+  </data>
+  <data name="txtDisablePermanent_L" xml:space="preserve">
+    <value>永久不收</value>
+  </data>
+  <data name="txtDisableCurrent_L" xml:space="preserve">
+    <value>本次不收</value>
+  </data>
+  <data name="txtRptDtlRoll" xml:space="preserve">
+    <value>转码细数表</value>
+  </data>
+  <data name="txtReturnDateTime" xml:space="preserve">
+    <value>还款时间</value>
+  </data>
+  <data name="msgInfoOnlyAgentOrStore" xml:space="preserve">
+    <value>只能选择户口或过数卡</value>
+  </data>
+  <data name="msgInfoSameAgent" xml:space="preserve">
+    <value>户口相同</value>
+  </data>
+  <data name="txtAllCommission" xml:space="preserve">
+    <value>佣金总额(万)</value>
+  </data>
+  <data name="txtOutstandingCommission" xml:space="preserve">
+    <value>未出佣金(万)</value>
+  </data>
+  <data name="txtSettledCommission" xml:space="preserve">
+    <value>已出佣金(万)</value>
+  </data>
+  <data name="eSettleTranStatusOpt_C" xml:space="preserve">
+    <value>已出</value>
+  </data>
+  <data name="eSettleTranStatusOpt_O" xml:space="preserve">
+    <value>未出</value>
+  </data>
+  <data name="wCashRollC" xml:space="preserve">
+    <value>现金(万)</value>
+  </data>
+  <data name="wCashRollS" xml:space="preserve">
+    <value>股本(万)</value>
+  </data>
+  <data name="wCIOURoll" xml:space="preserve">
+    <value>公司IOU(万)</value>
+  </data>
+  <data name="wIOURoll" xml:space="preserve">
+    <value>IOU(万)</value>
+  </data>
+  <data name="wTotRollAmt" xml:space="preserve">
+    <value>总转码(万)</value>
+  </data>
+  <data name="rMarkerLst" xml:space="preserve">
+    <value>借贷现况列表</value>
+  </data>
+  <data name="txtSelf" xml:space="preserve">
+    <value>自己</value>
+  </data>
+  <data name="rMarkerLstTran" xml:space="preserve">
+    <value>借贷还款列表</value>
+  </data>
+  <data name="txtFieldNeeded" xml:space="preserve">
+    <value>**此栏必须填写</value>
+  </data>
+  <data name="txtRollRpt" xml:space="preserve">
+    <value>转码总数表</value>
+  </data>
+  <data name="emptyString" xml:space="preserve">
+    <value>(空白)</value>
+  </data>
+  <data name="wURemarkOptCIOU" xml:space="preserve">
+    <value>公Ｕ</value>
+  </data>
+  <data name="wURemarkOptPause" xml:space="preserve">
+    <value>停Ｍ</value>
+  </data>
+  <data name="btnPreview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="wInterestRate" xml:space="preserve">
+    <value>利率</value>
+  </data>
+  <data name="txtMthEndRptDetail" xml:space="preserve">
+    <value>列印出粮下线细数表</value>
+  </data>
+  <data name="txtPrintSalarySummary" xml:space="preserve">
+    <value>列印出粮总报表</value>
+  </data>
+  <data name="mInterestRateLst" xml:space="preserve">
+    <value>利息管理</value>
+  </data>
+  <data name="mInterestRateDtl" xml:space="preserve">
+    <value>利息记录</value>
+  </data>
+  <data name="msgErrCannotBeNegativeOrZero" xml:space="preserve">
+    <value>数值不可以是负数或为零</value>
+  </data>
+  <data name="msgErrDuplicateRecordInterestRate" xml:space="preserve">
+    <value>不可以新增数据与现有月份及年份相同</value>
+  </data>
+  <data name="txtYear" xml:space="preserve">
+    <value>年份</value>
+  </data>
+  <data name="msgInfoOnlyAgent" xml:space="preserve">
+    <value>只能选择代理户口</value>
+  </data>
+  <data name="wTelSMS_IOU" xml:space="preserve">
+    <value>贷款号码</value>
+  </data>
+  <data name="rInterestRateLst" xml:space="preserve">
+    <value>月结派息总报表</value>
+  </data>
+  <data name="cbConfirmInterestRate" xml:space="preserve">
+    <value>确认此月份派息</value>
+  </data>
+  <data name="txtPrintInterestRate" xml:space="preserve">
+    <value>列印月结派息总报表</value>
+  </data>
+  <data name="mNewAgentCodeLst" xml:space="preserve">
+    <value>开户格仔表</value>
+  </data>
+  <data name="msgErrAgentCodeIsEmpty" xml:space="preserve">
+    <value>户口不能为空白</value>
+  </data>
+  <data name="msgErrAgentLevel2" xml:space="preserve">
+    <value>户口级别要股东级别以上</value>
+  </data>
+  <data name="btnPrintRollDetailsList" xml:space="preserve">
+    <value>列印转码细数列表</value>
+  </data>
+  <data name="txtRptDtlListRoll" xml:space="preserve">
+    <value>转码细数列表</value>
+  </data>
+  <data name="txtIOUCond" xml:space="preserve">
+    <value>借贷状况</value>
+  </data>
+  <data name="txtIOUTotal" xml:space="preserve">
+    <value>总IOU</value>
+  </data>
+  <data name="txtIOUExpired" xml:space="preserve">
+    <value>过期</value>
+  </data>
+  <data name="txtIOUNotExpired" xml:space="preserve">
+    <value>未过期</value>
+  </data>
+  <data name="txtIOUExcess" xml:space="preserve">
+    <value>超额</value>
+  </data>
+  <data name="btnLeaveRemarkReturn2" xml:space="preserve">
+    <value>回</value>
+  </data>
+  <data name="txtNumber" xml:space="preserve">
+    <value>编号</value>
+  </data>
+  <data name="txtInputPeriod" xml:space="preserve">
+    <value>输入期</value>
+  </data>
+  <data name="txtProcessPeriod" xml:space="preserve">
+    <value>执行期</value>
+  </data>
+  <data name="txtCustFeature" xml:space="preserve">
+    <value>客人特徵喜好</value>
+  </data>
+  <data name="txtDeptRemark" xml:space="preserve">
+    <value>部门备註</value>
+  </data>
+  <data name="txtDeptCommon" xml:space="preserve">
+    <value>部门共用</value>
+  </data>
+  <data name="txtShowCustFeature" xml:space="preserve">
+    <value>只显示客人特徵</value>
+  </data>
+  <data name="WelcomeSMSLevel3" xml:space="preserve">
+    <value>太阳城集团欢迎尊敬的&lt;wAgentCName&gt;&lt;wTitle&gt;(&lt;wAgentCode&gt;)。我们为您提供最优质的服务。贵宾厅内服务包括：公关、帐房、客户信贷申请及短讯通知等。其他週边服务包括：海陆空交通预订、酒店预订、各类活动门票代订等。集团亦设有海外部，代办各国签证、安排多国行程及接送服务。详情请致电太阳城市场发展部 +853-6300 9911
+网址: www.suncity-group.com 
+电邮: suncity@suncity-group.com 
+贵宾厅: 共14个(澳门区),星际,永利1,2,3,永利鉅星, 新葡京, 美高梅, 美高梅33, 兰桂坊(氹仔区), 银河, 新濠天地, 威尼斯人, 四季, 凯旋门</value>
+  </data>
+  <data name="WelcomeSMSUnder" xml:space="preserve">
+    <value>太阳城集团欢迎尊敬的&lt;wAgentCName&gt;&lt;wTitle&gt;(&lt;wAgentCode&gt;)。我们为您提供最优质的服务。贵宾厅内服务包括：公关、帐房、集团业务查询等。其他週边服务包括：海陆空交通预订、酒店预订、各类活动门票代订等。集团亦设有海外部，代办各国签证、安排多国行程及接送服务。详情请致电太阳城集团总机 +853-6633 6600 / +86-153 4488 6600
+网址: www.suncity-group.com 
+电邮: suncity@suncity-group.com</value>
+  </data>
+  <data name="WelcomeSMSXZUnder" xml:space="preserve">
+    <value>太阳城集团欢迎尊敬的&lt;wAgentCName&gt;&lt;wTitle&gt;(&lt;wAgentCode&gt;)。我们为您提供最优质的服务。贵宾厅内服务包括：公关、帐房、客户信贷申请及短讯通知等。其他週边服务包括：海陆空交通预订、酒店预订、各类活动门票代订等。集团亦设有海外部，代办各国签证、安排多国行程及接送服务。详情请致电太阳城市场发展部 +853-6300 9911
+网址: www.suncity-group.com 
+电邮: suncity@suncity-group.com 
+贵宾厅: 共14个(澳门区),星际,永利1,2,3,永利鉅星, 新葡京, 美高梅, 美高梅33, 兰桂坊(氹仔区), 银河, 新濠天地, 威尼斯人, 四季, 凯旋门</value>
+  </data>
+  <data name="msgInfoUploading" xml:space="preserve">
+    <value>上传中，请稍候 ... ...</value>
+  </data>
+  <data name="btnRoomExt" xml:space="preserve">
+    <value>续房</value>
+  </data>
+  <data name="ePopupShiftAuthDtl" xml:space="preserve">
+    <value>帐房授权人记录</value>
+  </data>
+  <data name="eShiftAuthLst" xml:space="preserve">
+    <value>帐房授权人管理</value>
+  </data>
+  <data name="wAuthCName" xml:space="preserve">
+    <value>授权人</value>
+  </data>
+  <data name="msgInfoCardReaderConnectionFailed" xml:space="preserve">
+    <value>连接不到读卡器</value>
+  </data>
+  <data name="txtVIPName" xml:space="preserve">
+    <value>客名</value>
+  </data>
+  <data name="txtPrintRollingCard" xml:space="preserve">
+    <value>印转码卡</value>
+  </data>
+  <data name="msgCannotLoadData" xml:space="preserve">
+    <value>不能载入数据</value>
+  </data>
+  <data name="msgErrWrongAuthBy" xml:space="preserve">
+    <value>授权人错误</value>
+  </data>
+  <data name="SMSExpenseBookRoom" xml:space="preserve">
+    <value>&lt;{0}太阳城服务部&gt;通知阁下，在({1}) {2}户口已经订好{3}，{4} 间 {5} 晚，入住日期{6}，退房日期{7}。如有任何查询，请联络{0}服务部，谢谢！</value>
+  </data>
+  <data name="SMSExpenseRoomExtent" xml:space="preserve">
+    <value>&lt;{0}太阳城服务部&gt;通知阁下，在({1}) {2}户口已经续好{3} {4}，{5} 间 {6} 晚，入住日期{7}，退房日期{8}。如有任何查询，请联络{0}服务部，谢谢！</value>
+  </data>
+  <data name="SMSExpenseHelicopter" xml:space="preserve">
+    <value>&lt;{0}太阳城服务部&gt;通知阁下，在({1}) {2}户口已经订好{3}-XX-XX XX:XX澳门--&gt;香港直昇机XX张，请贵客提前三十分鐘抵达登机处，如有任何查询，请联络{0}服务部，谢谢！</value>
+  </data>
+  <data name="txtLeftRightMargin" xml:space="preserve">
+    <value>左右对位</value>
+  </data>
+  <data name="txtTopBottomMargin" xml:space="preserve">
+    <value>上下对位</value>
+  </data>
+  <data name="btnExport" xml:space="preserve">
+    <value>汇出</value>
+  </data>
+  <data name="rAgentLevelLst" xml:space="preserve">
+    <value>户口层级树列表</value>
+  </data>
+  <data name="txtIndivdualSettle" xml:space="preserve">
+    <value>个别处理</value>
+  </data>
+  <data name="RoomThisCage" xml:space="preserve">
+    <value>本馆</value>
+  </data>
+  <data name="txtShowBFExp" xml:space="preserve">
+    <value>欠费</value>
+  </data>
+  <data name="txtShowZeroComm" xml:space="preserve">
+    <value>零佣金</value>
+  </data>
+  <data name="txtShowHaveComm" xml:space="preserve">
+    <value>有佣金</value>
+  </data>
+  <data name="wStoreLock" xml:space="preserve">
+    <value>锁卡</value>
+  </data>
+  <data name="txtShowPenaltyOutstand" xml:space="preserve">
+    <value>罚息余数记录</value>
+  </data>
+  <data name="txtShowPenaltyRtn" xml:space="preserve">
+    <value>罚息归还记录</value>
+  </data>
+  <data name="msgInfoSettleItemSetNotFinish" xml:space="preserve">
+    <value>佣金设定尚未完成</value>
+  </data>
+  <data name="txtDateOption" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="txtDatePeriodOption" xml:space="preserve">
+    <value>日期范围</value>
+  </data>
+  <data name="txtDateTimePeriodOption" xml:space="preserve">
+    <value>日期范围及时间</value>
+  </data>
+  <data name="txtUnderAgentNameHidden" xml:space="preserve">
+    <value>包括下线(不显示下线名)</value>
+  </data>
+  <data name="txtUnderAgentNameShow" xml:space="preserve">
+    <value>包括下线(显示下线名)</value>
+  </data>
+  <data name="txtYearMonthOption" xml:space="preserve">
+    <value>年月份</value>
+  </data>
+  <data name="txtYearOption" xml:space="preserve">
+    <value>年份</value>
+  </data>
+  <data name="msgErrRequireAgentCode" xml:space="preserve">
+    <value>户口不能为空白</value>
+  </data>
+  <data name="txtPreviewCurPenalty" xml:space="preserve">
+    <value>预视此月份罚息</value>
+  </data>
+  <data name="txtConfirmCurPenalty" xml:space="preserve">
+    <value>确认此月份罚息</value>
+  </data>
+  <data name="wCommissionCutoff10k" xml:space="preserve">
+    <value>实出佣(万)</value>
+  </data>
+  <data name="txtShowCurrentPeriod" xml:space="preserve">
+    <value>此月份记录</value>
+  </data>
+  <data name="txtIOUAgent" xml:space="preserve">
+    <value>借贷户口</value>
+  </data>
+  <data name="eIOUPenaltySetLst" xml:space="preserve">
+    <value>M息设定表</value>
+  </data>
+  <data name="btnAddNewPenaltySet" xml:space="preserve">
+    <value>新增M息设定</value>
+  </data>
+  <data name="txtShareCreditDay" xml:space="preserve">
+    <value>股东天数</value>
+  </data>
+  <data name="txtSharePenaltyRate" xml:space="preserve">
+    <value>股东息率(分)</value>
+  </data>
+  <data name="txtIndividualAgent" xml:space="preserve">
+    <value>个别户口</value>
+  </data>
+  <data name="txtDown_Indv_CreditDay" xml:space="preserve">
+    <value>下线/个别天数</value>
+  </data>
+  <data name="txtDown_Indv_PenaltyRate" xml:space="preserve">
+    <value>下线/个别息率(分)</value>
+  </data>
+  <data name="txtDownLineCreditDay" xml:space="preserve">
+    <value>下线天数</value>
+  </data>
+  <data name="txtDownLinePenaltyRate" xml:space="preserve">
+    <value>下线息率(分)</value>
+  </data>
+  <data name="txtIndividualCreditDay" xml:space="preserve">
+    <value>个别天数</value>
+  </data>
+  <data name="txtIndividualPenaltyRate" xml:space="preserve">
+    <value>个别息率(分)</value>
+  </data>
+  <data name="txtIndividualAgentSetting" xml:space="preserve">
+    <value>个别户口设定</value>
+  </data>
+  <data name="AccTypeUpDn_D" xml:space="preserve">
+    <value>降</value>
+  </data>
+  <data name="AccTypeUpDn_U" xml:space="preserve">
+    <value>升</value>
+  </data>
+  <data name="msgErrActCodeUsed" xml:space="preserve">
+    <value>此 Action Code 已被使用過</value>
+  </data>
+  <data name="msgErrOldPwdRequired" xml:space="preserve">
+    <value>必须填止目前的密码</value>
+  </data>
+  <data name="errExceedMaxAgentLevel" xml:space="preserve">
+    <value>戶口超過了最大層數</value>
+  </data>
+</root>

@@ -1,0 +1,8 @@
+﻿1.[RollsMary].[telb].[SCMv3_GetSMSMoreThanEightMillionDaily]
+2.update mSMSLexL1
+UPDATE RollsMary.dbo.mSMSLexL1
+SET wTemplateValue = N'客上大於800萬日結
+<wDate>
+
+<wDetailStr>'
+WHERE wTemplateType = 'SMS_SCMV3_MORE_THAN_EIGHT_MILLION_DAILY'

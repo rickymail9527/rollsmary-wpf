@@ -1,0 +1,136 @@
+﻿<base:BaseCore
+    x:Class="RollsMary.Agent.View.AgentSummaryMainView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:agentview="clr-namespace:RollsMary.Agent.View"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:ucCRMBar="clr-namespace:RollsMary.Base.View.UserControls.CRMBar;assembly=RollsMary.Base">
+    <DockPanel>
+        <!--  CRM Top Bar  -->
+        <WebBrowser
+            Height="150"
+            b:WebBrowserBehavior.Source="{Binding Path=CRM_TopBarURL}"
+            DockPanel.Dock="Top"
+            Visibility="{Binding ShowCRMURLTopBar, Converter={StaticResource BoolToVisibilityConverter}}" />
+        <Border
+            Height="10"
+            Background="#d6d6d6"
+            CornerRadius="0,2,2,0"
+            Cursor="Hand"
+            DockPanel.Dock="Top"
+            Visibility="{Binding ShowCRMURLBar, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Image
+                Width="4"
+                Height="7"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Source="/RollsMary.Share;Component/Resources/images/grey_s_top_arr_4x7.png" />
+            <Border.InputBindings>
+                <MouseBinding Command="{Binding Path=TopURLBarClickCommand}" MouseAction="LeftClick" />
+            </Border.InputBindings>
+        </Border>
+
+        <!--  CRM Top Bar V2  -->
+        <DockPanel DockPanel.Dock="Top" LastChildFill="False">
+            <StackPanel
+                DockPanel.Dock="Top"
+                Orientation="Vertical"
+                Visibility="{Binding ShowCRMTopBar, Converter={StaticResource BoolToVisibilityConverter}}">
+                <ucCRMBar:UcCRMTopBarView DataContext="{Binding UcCRMTopBarVM}" DockPanel.Dock="Top" />
+            </StackPanel>
+            <Border
+                Height="15"
+                Background="#d6d6d6"
+                CornerRadius="0,2,2,0"
+                Cursor="Hand"
+                DockPanel.Dock="Top"
+                Visibility="{Binding ShowCRMBar, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Image
+                    Width="4"
+                    Height="10"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Source="/RollsMary.Share;Component/Resources/images/grey_s_top_arr_4x7.png" />
+                <Border.InputBindings>
+                    <MouseBinding Command="{Binding Path=TopBarClickCommand}" MouseAction="LeftClick" />
+                </Border.InputBindings>
+            </Border>
+        </DockPanel>
+        <!--  End CRM Top Bar  -->
+
+        <!--  CRM Right Bar  -->
+        <WebBrowser
+            Width="210"
+            b:WebBrowserBehavior.Source="{Binding Path=CRM_RightBarURL}"
+            DockPanel.Dock="Right"
+            Visibility="{Binding ShowCRMURLRightBar, Converter={StaticResource BoolToVisibilityConverter}}" />
+        <Border
+            Width="10"
+            Background="#d6d6d6"
+            CornerRadius="0,2,2,0"
+            Cursor="Hand"
+            DockPanel.Dock="Right"
+            Visibility="{Binding ShowCRMURLBar, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Image
+                Width="4"
+                Height="7"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Source="/RollsMary.Share;Component/Resources/images/grey_s_right_arr_4x7.png" />
+            <Border.InputBindings>
+                <MouseBinding Command="{Binding Path=RightURLBarClickCommand}" MouseAction="LeftClick" />
+            </Border.InputBindings>
+        </Border>
+        <!--  CRM Right Bar V2  -->
+        <DockPanel DockPanel.Dock="Right" LastChildFill="False">
+            <Border
+                Width="15"
+                Background="#d6d6d6"
+                CornerRadius="0,2,2,0"
+                Cursor="Hand"
+                DockPanel.Dock="Left"
+                Visibility="{Binding ShowCRMBar, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Image
+                    Width="4"
+                    Height="10"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Source="/RollsMary.Share;Component/Resources/images/grey_s_right_arr_4x7.png" />
+                <Border.InputBindings>
+                    <MouseBinding Command="{Binding Path=RightBarClickCommand}" MouseAction="LeftClick" />
+                </Border.InputBindings>
+            </Border>
+
+            <DockPanel DockPanel.Dock="Left" Visibility="{Binding ShowCRMRightBar, Converter={StaticResource BoolToVisibilityConverter}}">
+                <ucCRMBar:UcCRMRightBarView HorizontalAlignment="Left" DataContext="{Binding UcCRMRightBarVM}" />
+            </DockPanel>
+        </DockPanel>
+        <!--  End CRM Right Bar  -->
+
+        <DockPanel
+            HorizontalAlignment="Right"
+            DockPanel.Dock="Top"
+            LastChildFill="False">
+            <StackPanel Margin="2,0,10,0">
+                <Button
+                    Width="120"
+                    Command="{Binding SwitchPageCommand}"
+                    Content="{Binding txtSwitchPageBtn}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisSwitchPageBtn, Converter={StaticResource BoolToVisibilityConverter}}" />
+            </StackPanel>
+        </DockPanel>
+
+        <DockPanel DockPanel.Dock="Top" LastChildFill="False">
+            <ContentControl Content="{Binding CurrentView}" />
+            <!--<agentview:CRMDashboardView HorizontalAlignment="Left" DataContext="{Binding CRMDashboardViewModel}" />-->
+        </DockPanel>
+        <!--<DockPanel DockPanel.Dock="Top" LastChildFill="False"  Visibility="{Binding ShowCRMDashboard, Converter={StaticResource BoolToVisibilityConverter}}">
+            <agentview:CRMDashboardView HorizontalAlignment="Left" DataContext="{Binding CRMDashboardViewModel}" />
+        </DockPanel>
+        <DockPanel DockPanel.Dock="Top" LastChildFill="False"  Visibility="{Binding ShowAgentSummary, Converter={StaticResource BoolToVisibilityConverter}}" >
+            <agentview:AgentSummaryView HorizontalAlignment="Left" DataContext="{Binding AgentSummaryViewModel}"/>
+        </DockPanel>-->
+    </DockPanel>
+</base:BaseCore>

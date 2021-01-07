@@ -1,0 +1,252 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.CRMBar.UcCRMBarAgentCommentView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    xmlns:uccrm="clr-namespace:RollsMary.Base.View.UserControls.CRMBar">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <StackPanel
+            Margin="0,0,0,0"
+            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+            DockPanel.Dock="Top">
+
+            <ToggleButton
+                VerticalAlignment="Top"
+                Command="{Binding ShowDtl_Command}"
+                CommandParameter="SHOWTAB"
+                Style="{StaticResource ToggleButtonStyle_ShowDetail}" />
+
+            <!--  Recent  -->
+            <StackPanel Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                <DockPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Vertical">
+
+                        <uccrm:UcCRMBarSubHeaderView DataContext="{Binding UcSubHeaderShowRecentVM}" />
+
+                        <StackPanel Visibility="{Binding IsShowRecent, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                            <DockPanel DockPanel.Dock="Top">
+                                <StackPanel Orientation="Vertical">
+                                    <Grid Margin="0,5,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <ItemsControl ItemsSource="{Binding RecentList}">
+                                            <!--<ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <UniformGrid Columns="1" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>-->
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Background="#ecf5fe">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                FontSize="12"
+                                                                Style="{StaticResource TextStyle_Path}"
+                                                                Text="{Binding wRefNo}">
+
+                                                                <TextBlock.InputBindings>
+                                                                    <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                        <MouseBinding.CommandParameter>
+                                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                <Binding Source="ViewComplainDtl" />
+                                                                                <Binding Source="" />
+                                                                                <Binding />
+                                                                            </MultiBinding>
+                                                                        </MouseBinding.CommandParameter>
+                                                                    </MouseBinding>
+                                                                </TextBlock.InputBindings>
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <!--<TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap" FontWeight="Bold"/>
+
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap"/>-->
+
+
+                                                            <TextBlock
+                                                                MaxWidth="300"
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Text="{Binding wContent}"
+                                                                TextWrapping="Wrap" />
+                                                        </StackPanel>
+
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <TextBlock
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Text="{Binding wUpdDt}" />
+
+                                                        </StackPanel>
+
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <TextBlock
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Text="{Binding wUpdDt}" />
+
+                                                        </StackPanel>
+
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <TextBlock
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Background="{Binding wStatusColor}"
+                                                                Foreground="White"
+                                                                Text="{Binding wComplaintStatus}" />
+                                                            <TextBlock
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Text="{Binding wUpdCName}" />
+
+
+                                                        </StackPanel>
+
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+
+                                        </ItemsControl>
+                                    </Grid>
+
+
+
+
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+
+
+                    </StackPanel>
+                </DockPanel>
+
+            </StackPanel>
+
+            <!--  Past  -->
+            <StackPanel Visibility="{Binding IsShowTab, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                <DockPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Vertical">
+
+                        <uccrm:UcCRMBarSubHeaderView DataContext="{Binding UcSubHeaderShowPastVM}" />
+
+                        <StackPanel Visibility="{Binding IsShowPast, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                            <DockPanel DockPanel.Dock="Top">
+                                <StackPanel Orientation="Vertical">
+                                    <Grid Margin="0,5,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <ItemsControl ItemsSource="{Binding PastList}">
+                                            <!--<ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <UniformGrid Columns="1" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>-->
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                FontSize="12"
+                                                                Style="{StaticResource TextStyle_Path}"
+                                                                Text="{Binding wRefNo}">
+
+                                                                <TextBlock.InputBindings>
+                                                                    <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                        <MouseBinding.CommandParameter>
+                                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                <Binding Source="ViewComplainDtl" />
+                                                                                <Binding Source="" />
+                                                                                <Binding />
+                                                                            </MultiBinding>
+                                                                        </MouseBinding.CommandParameter>
+                                                                    </MouseBinding>
+                                                                </TextBlock.InputBindings>
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <!--<TextBlock Text="{Binding wSubject}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap" FontWeight="Bold"/>
+
+
+                                                            <TextBlock Text="{Binding wContent}" HorizontalAlignment="Left" Margin="2,0,0,0" MaxWidth="150" TextWrapping="Wrap"/>-->
+                                                            <TextBlock
+                                                                MaxWidth="300"
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Text="{Binding wContent}"
+                                                                TextWrapping="Wrap" />
+                                                        </StackPanel>
+
+
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <TextBlock
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Text="{Binding wUpdDt}" />
+
+                                                        </StackPanel>
+
+                                                        <StackPanel Orientation="Horizontal">
+
+                                                            <TextBlock
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Background="{Binding wStatusColor}"
+                                                                Foreground="White"
+                                                                Text="{Binding wComplaintStatus}" />
+                                                            <TextBlock
+                                                                Margin="2,0,0,0"
+                                                                HorizontalAlignment="Left"
+                                                                Text="{Binding wUpdCName}" />
+
+
+                                                        </StackPanel>
+
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+
+                                        </ItemsControl>
+                                    </Grid>
+
+
+
+
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+
+
+                    </StackPanel>
+                </DockPanel>
+
+            </StackPanel>
+
+
+        </StackPanel>
+
+
+    </DockPanel>
+</local:BaseCore>

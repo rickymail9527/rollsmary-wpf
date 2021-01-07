@@ -1,0 +1,28 @@
+﻿[apiGet].[SUNTrip_GetAuthAccess]
+[dbo].[mAgentAuthAccess]
+[util].[Sync_mAgent_To_mAgentAuthAccess]
+
+--insert data into [mLookUp]
+
+IF NOT EXISTS(SELECT 1 FROM  [dbo].[mLookUp] WHERE wType = 'AG_AUTH_ACCESS')
+BEGIN
+INSERT INTO [dbo].[mLookUp](wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
+SELECT 'AG_AUTH_ACCESS','AU_COMM',1,N'取佣','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_STORE',2,N'取存碼','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_IOU',3,N'簽貸款','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_FREE_CAR',4,N'免費車','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_CHARGED_CAR',5,N'收費車','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_PLACE_EXPENSE_CATE_F',6,N'場面食單','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_SIGNTHE_BILL',7,N'餐廳簽單','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_ROOM',8,N'房','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_BOAT',9,N'船','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_TICKET',10,N'機票','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_FLIGHT',11,N'直升機','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_SHOW_TICKET',12,N'門票','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_CHECKIN_BOOKING',13,N'流動登機','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_PRIVATE_PLANE_BOOKING',14,N'私人飛機','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_VISA',15,N'簽證','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_SHOPPING',16,N'購物','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_YACHT',17,N'遊艇','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_SUN_TRIP',18,N'是否連接SunTrip','','Y',1,'2018-06-20','',null,'N','Y'  
+END

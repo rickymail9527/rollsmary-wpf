@@ -1,0 +1,1 @@
+ALTER TABLE dbo.mUsr ADD wNickName NVARCHAR(40) NULL;

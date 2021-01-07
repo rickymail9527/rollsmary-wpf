@@ -1,0 +1,6 @@
+﻿注意：如果code有上了UE，UE也需要Deploy sp,因為RollsMary.WebAPI.UE也有用到SUN_GetAgent，重新拖動了dbml, 但是不需要Sync新加的3個字段，這個只是為了發SMS用
+1.[RollsMary].[spa].[SynRecToOtherParties]
+2.[RollsMary].[apiGet].[SUN_GetAgent]
+3.[RollsMary].[spa].[SetIOUTran]
+4.[RollsMary].[spa].[SetSpecialIOUTran]
+5.[RollsMary].[spa].[SetQueProcsDaily_S01_IOUOverdue100Days]

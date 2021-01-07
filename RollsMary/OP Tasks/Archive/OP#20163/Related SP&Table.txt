@@ -1,0 +1,36 @@
+﻿1.sp:[RollsMary].[spq].[GetAgentSummary_AgentAuth]
+2.update mLookup
+DECLARE @sSeqTable TABLE(
+	wCode VARCHAR(30),
+	wSeqNo INT
+)
+
+INSERT @sSeqTable (wCode, wSeqNo)
+VALUES  ('AU_COMM',1),
+		('AU_STORE', 2),
+		('AU_IOU', 3),
+		('AU_ROOM',4),
+		('AU_FREE_CAR', 5),
+		('AU_CHARGED_CAR', 6),
+		('AU_PLACE_EXPENSE_CATE_F',7),
+		('AU_SIGNTHE_BILL', 8),
+		('AU_BOAT', 9),
+		('AU_SHOW_TICKET',10),
+		('AU_TICKET', 11),
+		('AU_FLIGHT', 12),
+		('AU_PRIVATE_PLANE_BOOKING',13),
+		('AU_CHECKIN_BOOKING', 14),
+		('AU_VISA', 15),
+		('AU_SHOPPING', 16),
+		('AU_YACHT', 17),
+		('AU_SUN_TRIP', 18)
+
+UPDATE lu
+SET lu.wSeqNo = st.wSeqNo
+FROM dbo.mLookUp lu
+INNER JOIN @sSeqTable st ON lu.wCode = st.wCode
+WHERE lu.wType = 'AG_AUTH_ACCESS'
+
+UPDATE dbo.mLookUp
+SET wTitle = N'連結SUNTRIP'
+WHERE wType = 'AG_AUTH_ACCESS' AND wCode = 'AU_SUN_TRIP'
