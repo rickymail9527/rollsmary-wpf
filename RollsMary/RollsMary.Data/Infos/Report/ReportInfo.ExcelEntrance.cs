@@ -1685,7 +1685,6 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-
                 #region VIP飯局/約會/應酬報表
                 case "VIPCONTACTTRANRPT":
                     _rpt = new ExRptCRMContactTran(__valCollect);

@@ -180,4 +180,23 @@
       <Column Name="AgentAppRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRebateApplicationByRowID" Method="GetRebateApplicationByRowID">
+    <Parameter Name="pRebateApplicationRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetRebateApplicationByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="JsonContent" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="ExaminedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentAppRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.ProcessHoldChipInt" Method="ProcessHoldChipInt">
+    <Parameter Name="pAgentAppRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pExaminedBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pJsonData" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>

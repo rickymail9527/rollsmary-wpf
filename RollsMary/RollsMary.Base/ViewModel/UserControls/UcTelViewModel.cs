@@ -95,6 +95,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool __SetCheckAll = false;
         public bool SetCheckAll { get { return __SetCheckAll; } set { Set(() => SetCheckAll, ref __SetCheckAll, value); } }
 
+        private bool _IsEnabledCRMSMS = false;
+        public bool IsEnabledCRMSMS {
+            get { return _IsEnabledCRMSMS; }
+            set { Set(() => IsEnabledCRMSMS, ref _IsEnabledCRMSMS, value); }
+        }
 
         private ICommand _CheckAllCommand2;
         public ICommand CheckAllCommand2 {

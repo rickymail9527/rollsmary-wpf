@@ -3808,8 +3808,9 @@ namespace RollsMary.Agent.ViewModel {
 
 
                     PropertyInfo _propInfo = typeof(SMSTelModel).GetProperty(item.wSMSGrp);
-
-                    _propInfo.SetValue(_DisplayData.FirstOrDefault(), 'A');
+                    if (_propInfo != null) {
+                        _propInfo.SetValue(_DisplayData.FirstOrDefault(), 'A');
+                    }
                 }
 
                 UcTelVM.TelData = new ObservableCollection<dynamic>(UsrSMSTel_ByUser_Display);
@@ -7309,6 +7310,7 @@ namespace RollsMary.Agent.ViewModel {
             if (AdminAction == "#" + _adminActionCode + "#") {
                 IsSendSMS = !IsSendSMS;
                 _wIsEnableUcTelTab = 'A';
+                UcTelVM.IsEnabledCRMSMS = true;
                 foreach (GetCRMAgentSMSPreferenceResult _rec in UcTelVM.SMSCRMData) {
                     _rec.wIsEnable = 'A';
                 }

@@ -34,27 +34,27 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
 
                 if (pYearMth != "" && pYearMth.Length == 6) {
-                    _tempWS.Cells["B2"].Value = pYearMth.Substring(0, 4) + "/" + pYearMth.Substring(4, 2);//週期
+                    _tempWS.Cells["C2"].Value = pYearMth.Substring(0, 4) + "/" + pYearMth.Substring(4, 2);//週期
                 }
-                _tempWS.Cells["D2"].Value = __compMainName;
-                _tempWS.Cells["F2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                //_tempWS.Cells["D2"].Value = __compMainName;
+                //_tempWS.Cells["F2"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
 
-                int _sRow = 4;
+                int _sRow = 5;
 
                 if (_allLst != null && _allLst.Count > 0) {
                     foreach (var _item in _allLst) {
-                        _tempWS.Cells["A" + _sRow].Value = _item.YearMonth;//月份
-                        _tempWS.Cells["B" + _sRow].Value = _item.wDrinkGrp;//積分類別
-                        _tempWS.Cells["C" + _sRow].Value = _item.WynnCommon;//通/永
-                        _tempWS.Cells["D" + _sRow].Value = _item.wCurrCode;//貨幣  
-                        _tempWS.Cells["E" + _sRow].Value = (_item.TotalAmt == null || _item.TotalAmt == 0) ? null : ((decimal)_item.TotalAmt / 10000).ToString(ConstantString.STR_AMT_FORMAT); //總額   
-                        _tempWS.Cells["F" + _sRow].Value = _item.LocationGrp;//地區
+                        _tempWS.Cells["B" + _sRow].Value = _item.YearMonth;     //月份
+                        _tempWS.Cells["C" + _sRow].Value = _item.wDrinkGrp;     //積分類別
+                        _tempWS.Cells["D" + _sRow].Value = _item.WynnCommon;    //通/永
+                        _tempWS.Cells["E" + _sRow].Value = _item.wCurrCode;     //貨幣  
+                        _tempWS.Cells["F" + _sRow].Value = (_item.TotalAmt == null || _item.TotalAmt == 0) ? null : ((decimal)_item.TotalAmt / 10000).ToString(ConstantString.STR_AMT_FORMAT);  //總額   
+                        _tempWS.Cells["G" + _sRow].Value = _item.LocationGrp;   //地區
 
                         FormatCell(_tempWS, _sRow - 1);
                         _sRow++;
                     }
                 } else {
-                    _tempWS.Cells["A" + _sRow.ToString()].Value = Lang.txtMsgNoRecord;
+                    _tempWS.Cells["B" + _sRow.ToString()].Value = Lang.txtMsgNoRecord;
                 }
                 return ExportExcelStream(__excel);
             } catch (Exception ex) {
@@ -65,7 +65,7 @@ namespace RollsMary.Data.Infos.Report {
             return __streamArr;
         }
         private void FormatCell(ExcelWorksheet ws, int currRow) {
-            for (int i = 0; i < 6; i++) {
+            for (int i = 1; i < 7; i++) {//cols 
                 ws.Rows[currRow].Cells[i].Style.Borders.SetBorders(MultipleBorders.All, Color.Black, LineStyle.Thin);
             }
         }
