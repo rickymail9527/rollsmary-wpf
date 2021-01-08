@@ -2108,30 +2108,30 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void OutSideData(GetCounterRollingRollTranResult pRecord) {
             string pRtnToken = "CounterRollOutSide";
-            if ((pRecord.wTelbSessionID ?? -1) != -1) {
-                GetMCustomerTelbLogBySessionIDRp _rp = new GetMCustomerTelbLogBySessionIDRp();
-                _rp = __repository.GetMCustomerTelbLogBySessionID(
-                            new GetMCustomerTelbLogBySessionIDRt {
-                                pSessionID = pRecord.wTelbSessionID ?? -1,
-                                pRollTranRid = pRecord.RowID ?? 0
-                            }
-                );
-                if (_rp.wLst.Select(s => s.wRollingStatus).FirstOrDefault() == '2') {
-                    CreatePopup(typeof(CounterRollOutSideView), pRtnToken, new RollingTranModel() {
-                        wAgentCodeIn = pRecord.wAgentCodeIn,
-                        wTranNo = pRecord.wTranNo,
-                        wAgentCardCodeDisplay = pRecord.wAgentCardCodeDisplay,
-                        wAgentCode_Display = pRecord.wAgentCode_Display,
-                        wAgentCode = pRecord.wAgentCode,
-                        wRollingKey = pRecord.wRollingKey ?? 0,
-                        wCurrCode = pRecord.wCurrCode,
-                        wCName = pRecord.wCName,
-                        wShowType = pRecord.wShowType
-                    }, true);
-                } else {
-                    ShowMessage(DialogType.Information, Lang.msgSCMCustExitYet);
-                }
-            } else {
+            //if ((pRecord.wTelbSessionID ?? -1) != -1) {
+            //    GetMCustomerTelbLogBySessionIDRp _rp = new GetMCustomerTelbLogBySessionIDRp();
+            //    _rp = __repository.GetMCustomerTelbLogBySessionID(
+            //                new GetMCustomerTelbLogBySessionIDRt {
+            //                    pSessionID = pRecord.wTelbSessionID ?? -1,
+            //                    pRollTranRid = pRecord.RowID ?? 0
+            //                }
+            //    );
+            //    if (_rp.wLst.Select(s => s.wRollingStatus).FirstOrDefault() == '2') {
+            //        CreatePopup(typeof(CounterRollOutSideView), pRtnToken, new RollingTranModel() {
+            //            wAgentCodeIn = pRecord.wAgentCodeIn,
+            //            wTranNo = pRecord.wTranNo,
+            //            wAgentCardCodeDisplay = pRecord.wAgentCardCodeDisplay,
+            //            wAgentCode_Display = pRecord.wAgentCode_Display,
+            //            wAgentCode = pRecord.wAgentCode,
+            //            wRollingKey = pRecord.wRollingKey ?? 0,
+            //            wCurrCode = pRecord.wCurrCode,
+            //            wCName = pRecord.wCName,
+            //            wShowType = pRecord.wShowType
+            //        }, true);
+            //    } else {
+            //        ShowMessage(DialogType.Information, Lang.msgSCMCustExitYet);
+            //    }
+            //} else {
                 CreatePopup(typeof(CounterRollOutSideView), pRtnToken, new RollingTranModel() {
                     wAgentCodeIn = pRecord.wAgentCodeIn,
                     wTranNo = pRecord.wTranNo,
@@ -2143,7 +2143,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wCName = pRecord.wCName,
                     wShowType = pRecord.wShowType
                 }, true);
-            }
+            //}
 
 
         }

@@ -741,22 +741,22 @@ namespace RollsMary.Place.ViewModel {
                         Messenger.Default.Unregister<PopupReturnMessage>(this, TypeKey + "_CHECKOUT");
                         LoadData();
                     });
-                    if ((((GetRollTranInForPlaceByCageResult)pParam.bData).wTelbSessionID ?? -1) != -1) {
-                        GetMCustomerTelbLogBySessionIDRp _rp = new GetMCustomerTelbLogBySessionIDRp();
-                        _rp = __repository.GetMCustomerTelbLogBySessionID(
-                                    new GetMCustomerTelbLogBySessionIDRt {
-                                        pSessionID = Convert.ToInt64(((GetRollTranInForPlaceByCageResult)pParam.bData).wTelbSessionID),
-                                        pRollTranRid = ((GetRollTranInForPlaceByCageResult)pParam.bData).RowID
-                                    }
-                        );
-                        if (_rp.wLst.FirstOrDefault().wRollingStatus == '2') {
-                            CreatePopup(typeof(PlaceCheckoutView), TypeKey + "_CHECKOUT", pParam, true, pParam.bActionType, true);
-                        } else {
-                            ShowMessage(DialogType.Information, Lang.msgSCMCustExitYet);
-                        }
-                    } else {
+                    //if ((((GetRollTranInForPlaceByCageResult)pParam.bData).wTelbSessionID ?? -1) != -1) {
+                    //    GetMCustomerTelbLogBySessionIDRp _rp = new GetMCustomerTelbLogBySessionIDRp();
+                    //    _rp = __repository.GetMCustomerTelbLogBySessionID(
+                    //                new GetMCustomerTelbLogBySessionIDRt {
+                    //                    pSessionID = Convert.ToInt64(((GetRollTranInForPlaceByCageResult)pParam.bData).wTelbSessionID),
+                    //                    pRollTranRid = ((GetRollTranInForPlaceByCageResult)pParam.bData).RowID
+                    //                }
+                    //    );
+                    //    if (_rp.wLst.FirstOrDefault().wRollingStatus == '2') {
+                    //        CreatePopup(typeof(PlaceCheckoutView), TypeKey + "_CHECKOUT", pParam, true, pParam.bActionType, true);
+                    //    } else {
+                    //        ShowMessage(DialogType.Information, Lang.msgSCMCustExitYet);
+                    //    }
+                    //} else {
                         CreatePopup(typeof(PlaceCheckoutView), TypeKey + "_CHECKOUT", pParam, true, pParam.bActionType, true);
-                    }
+                    //}
                 } else if (_pat.HasFlag(PlaceActionType.EDIT)) {
                     if (pParam.bData is GetCustWinLossTranByCompResult) {
                         //Messenger.Default.Register<PopupReturnMessage>(this, TypeKey + "_INSERT", m => {

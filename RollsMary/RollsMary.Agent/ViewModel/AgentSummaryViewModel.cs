@@ -5573,7 +5573,8 @@ namespace RollsMary.Agent.ViewModel {
             IsShowCustomer = Check_RoleFunction("VIEW", "CUSTOMER");
             IsShowCompAllStatus = Check_RoleFunction("VIEW", "COMPALLSTATUS");
             IsShowPointsStatus = Check_RoleFunction("VIEW", "POINTSSTATUS");
-            IsShowCustomerInfo = Check_RoleFunction("VIEW", "SCMCUSTSTATUS");
+            //IsShowCustomerInfo = Check_RoleFunction("VIEW", "SCMCUSTSTATUS");
+            IsShowCustomerInfo = false; //SCMReview
             IsShowCreditStatus = Check_RoleFunction("VIEW", "CREDITSTATUS");
             IsShowCreditControl = Check_RoleFunction("VIEW", "CREDITCONTROL");
             IsShowLastestWinLoss = Check_RoleFunction("VIEW", "LASTESTWINLOSS");
@@ -6071,13 +6072,13 @@ namespace RollsMary.Agent.ViewModel {
 
                 case "PopTotCustCashChip":
                     _GridView.Columns.Add(_Col_wCompCName);
-                    _GridView.Columns.Add(_Col_wTelbCustomerID);
+                    //_GridView.Columns.Add(_Col_wTelbCustomerID); //SCMReview
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wTelBChip);
                     break;
 
                 case "PopTotCustWallet":
-                    _GridView.Columns.Add(_Col_wTelbCustomerID);
+                    //_GridView.Columns.Add(_Col_wTelbCustomerID); //SCMReview
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCustWallet);
                     break;
@@ -10247,7 +10248,7 @@ namespace RollsMary.Agent.ViewModel {
                     __detailTitleLst.Add(ShowTypeLst.Customer);
                     __detailTitleLst.Add(ShowTypeLst.CompAllStatus);
                     __detailTitleLst.Add(ShowTypeLst.PointsStatus);
-                    __detailTitleLst.Add(ShowTypeLst.SCMCustStatus);
+                    //__detailTitleLst.Add(ShowTypeLst.SCMCustStatus);
                     //__detailTitleLst.Add(ShowTypeLst.CreditStatus);
                     __detailTitleLst.Add(ShowTypeLst.CreditStatus_V2);
                     __detailTitleLst.Add(ShowTypeLst.CreditControl);

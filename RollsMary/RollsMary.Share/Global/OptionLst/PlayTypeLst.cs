@@ -13,13 +13,13 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "", Title = Lang.global_txtEmptyString });
             __lst.Add(new Option() { Key = "LIVE", Title = Lang.global_txtLive });
             __lst.Add(new Option() { Key = "LIVE_RM", Title = Lang.global_txtLive + " (" + Lang.global_txtGunnerMachine + ")" });
-            __lst.Add(new Option() { Key = "TEL", Title = Lang.global_txtTel });
-            __lst.Add(new Option() { Key = "TEL_RM", Title = Lang.global_txtTel + " (" + Lang.global_txtGunnerMachine + ")" });
-            __lst.Add(new Option() { Key = "EASYBET", Title = Lang.global_txtEasyBet });
+            //__lst.Add(new Option() { Key = "TEL", Title = Lang.global_txtTel });
+            //__lst.Add(new Option() { Key = "TEL_RM", Title = Lang.global_txtTel + " (" + Lang.global_txtGunnerMachine + ")" });
+            //__lst.Add(new Option() { Key = "EASYBET", Title = Lang.global_txtEasyBet });
 
 
             __lstPlayMethod.Add(new Option { Key = "LIVE", Title = Lang.global_txtLive });
-            __lstPlayMethod.Add(new Option { Key = "SCM", Title = Lang.global_txtSCMTelB });
+            //__lstPlayMethod.Add(new Option { Key = "SCM", Title = Lang.global_txtSCMTelB });
 
             __lstPlayMethod_All.Add(new Option { Key = "", Title = Lang.global_txtSelectAll });
             __lstPlayMethod_All.AddRange(__lstPlayMethod);

@@ -4782,7 +4782,8 @@ namespace RollsMary.Agent.ViewModel {
             IsShowCustomer = Check_RoleFunction("VIEW", "CUSTOMER");
             IsShowCompAllStatus = Check_RoleFunction("VIEW", "COMPALLSTATUS");
             IsShowPointsStatus = Check_RoleFunction("VIEW", "POINTSSTATUS");
-            IsShowCustomerInfo = Check_RoleFunction("VIEW", "SCMCUSTSTATUS");
+            //IsShowCustomerInfo = Check_RoleFunction("VIEW", "SCMCUSTSTATUS");
+            IsShowCustomerInfo = false; //SCMReview
             IsShowCreditStatus = Check_RoleFunction("VIEW", "CREDITSTATUS");
             IsShowCreditControl = Check_RoleFunction("VIEW", "CREDITCONTROL");
             IsShowLastestWinLoss = Check_RoleFunction("VIEW", "LASTESTWINLOSS");
@@ -5160,7 +5161,7 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wExpUnlimtedCredit = new GridViewColumn { Header = Lang.txtExpUnlimitedCredit, DisplayMemberBinding = new Binding("wUnlimitedCredit") };
 
             //SCM客人概況
-            GridViewColumn _Col_wTelbCustomerID = new GridViewColumn { Header = Lang.wTelbLoginID, DisplayMemberBinding = new Binding("wTelbCustomerID") };
+            //GridViewColumn _Col_wTelbCustomerID = new GridViewColumn { Header = Lang.wTelbLoginID, DisplayMemberBinding = new Binding("wTelbCustomerID") };
             GridViewColumn _Col_wTelBChip = new GridViewColumn { Header = Lang.txtTotCustCashChip, DisplayMemberBinding = new Binding("wTelBChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCustWallet = new GridViewColumn { Header = Lang.txtTotCustWallet, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
@@ -5223,13 +5224,13 @@ namespace RollsMary.Agent.ViewModel {
 
                 case "PopTotCustCashChip":
                     _GridView.Columns.Add(_Col_wCompCName);
-                    _GridView.Columns.Add(_Col_wTelbCustomerID);
+                    //_GridView.Columns.Add(_Col_wTelbCustomerID); //SCMReview
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wTelBChip);
                     break;
 
                 case "PopTotCustWallet":
-                    _GridView.Columns.Add(_Col_wTelbCustomerID);
+                    //_GridView.Columns.Add(_Col_wTelbCustomerID); //SCMReview
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCustWallet);
                     break;

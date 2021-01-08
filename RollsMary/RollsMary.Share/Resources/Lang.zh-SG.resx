@@ -2973,9 +2973,9 @@
   <data name="global_txtSave" xml:space="preserve">
     <value>儲存</value>
   </data>
-  <data name="global_txtSCMTelB" xml:space="preserve">
+  <!--<data name="global_txtSCMTelB" xml:space="preserve">
     <value>UE電投</value>
-  </data>
+  </data>-->
   <data name="global_txtSearchAgent" xml:space="preserve">
     <value>搜尋戶口</value>
   </data>
@@ -3741,9 +3741,9 @@
   <data name="msgRptNeedDate" xml:space="preserve">
     <value>請選擇日期範圍</value>
   </data>
-  <data name="msgSCMCustExitYet" xml:space="preserve">
+  <!--<data name="msgSCMCustExitYet" xml:space="preserve">
     <value>UE 客人還未完成離場</value>
-  </data>
+  </data>-->
   <data name="msgSelectSeatError" xml:space="preserve">
     <value>這位置已有客人, 請重新選擇</value>
   </data>
@@ -10591,9 +10591,9 @@
   <data name="txtSCMCustStatus" xml:space="preserve">
     <value>UE客人概況</value>
   </data>
-  <data name="txtSCMGunner" xml:space="preserve">
+  <!--<data name="txtSCMGunner" xml:space="preserve">
     <value>UE電投員</value>
-  </data>
+  </data>-->
   <data name="txtSearchByBarcode" xml:space="preserve">
     <value>條碼</value>
   </data>
@@ -20338,9 +20338,9 @@
   <data name="wTelbExpirDate" xml:space="preserve">
     <value>到期日期</value>
   </data>
-  <data name="wTelbLoginID" xml:space="preserve">
+  <!--<data name="wTelbLoginID" xml:space="preserve">
     <value>電投登入戶口</value>
-  </data>
+  </data>-->
   <data name="wTelBRollingAmt" xml:space="preserve">
     <value>電投轉碼數(萬)</value>
   </data>

@@ -11266,15 +11266,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SCM電投.
-        /// </summary>
-        public static string global_txtSCMTelB {
-            get {
-                return ResourceManager.GetString("global_txtSCMTelB", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 搜尋戶口.
         /// </summary>
         public static string global_txtSearchAgent {
@@ -15654,15 +15645,6 @@ namespace RollsMary.Share.Resources {
         public static string MsgSaveFailTel {
             get {
                 return ResourceManager.GetString("MsgSaveFailTel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to SCM 客人還未完成離場.
-        /// </summary>
-        public static string msgSCMCustExitYet {
-            get {
-                return ResourceManager.GetString("msgSCMCustExitYet", resourceCulture);
             }
         }
         
@@ -59931,15 +59913,6 @@ namespace RollsMary.Share.Resources {
         public static string txtSCMCustStatus {
             get {
                 return ResourceManager.GetString("txtSCMCustStatus", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to SCM電投員.
-        /// </summary>
-        public static string txtSCMGunner {
-            get {
-                return ResourceManager.GetString("txtSCMGunner", resourceCulture);
             }
         }
         

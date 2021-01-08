@@ -1420,22 +1420,22 @@ namespace RollsMary.Place.ViewModel {
                         LoadCustomer();
 
                     });
-                    if ((((GetRollTranInForPlaceByCageV2Result)pParam.bData).wTelbSessionID ?? -1) != -1) {
-                        GetMCustomerTelbLogBySessionIDRp _rp = new GetMCustomerTelbLogBySessionIDRp();
-                        _rp = __repository.GetMCustomerTelbLogBySessionID(
-                                    new GetMCustomerTelbLogBySessionIDRt {
-                                        pSessionID = Convert.ToInt64(((GetRollTranInForPlaceByCageV2Result)pParam.bData).wTelbSessionID),
-                                        pRollTranRid = ((GetRollTranInForPlaceByCageV2Result)pParam.bData).RowID
-                                    }
-                        );
-                        if (_rp.wLst.FirstOrDefault().wRollingStatus == '2') {
-                            CreatePopup(typeof(PlaceCheckoutView), TypeKey + "_CHECKOUT", pParam, true, pParam.bActionType, true);
-                        } else {
-                            ShowMessage(DialogType.Information, Lang.msgSCMCustExitYet);
-                        }
-                    } else {
+                    //if ((((GetRollTranInForPlaceByCageV2Result)pParam.bData).wTelbSessionID ?? -1) != -1) {
+                    //    GetMCustomerTelbLogBySessionIDRp _rp = new GetMCustomerTelbLogBySessionIDRp();
+                    //    _rp = __repository.GetMCustomerTelbLogBySessionID(
+                    //                new GetMCustomerTelbLogBySessionIDRt {
+                    //                    pSessionID = Convert.ToInt64(((GetRollTranInForPlaceByCageV2Result)pParam.bData).wTelbSessionID),
+                    //                    pRollTranRid = ((GetRollTranInForPlaceByCageV2Result)pParam.bData).RowID
+                    //                }
+                    //    );
+                    //    if (_rp.wLst.FirstOrDefault().wRollingStatus == '2') {
+                    //        CreatePopup(typeof(PlaceCheckoutView), TypeKey + "_CHECKOUT", pParam, true, pParam.bActionType, true);
+                    //    } else {
+                    //        ShowMessage(DialogType.Information, Lang.msgSCMCustExitYet);
+                    //    }
+                    //} else {
                         CreatePopup(typeof(PlaceCheckoutView), TypeKey + "_CHECKOUT", pParam, true, pParam.bActionType, true);
-                    }
+                    //}
                 } else if (_pat.HasFlag(PlaceActionType.SMS)) {
                     if (pParam.bData is GetRollTranInForPlaceByCageV2Result) {
                         GetRollTranInForPlaceByCageV2Result _data = pParam.bData as GetRollTranInForPlaceByCageV2Result;

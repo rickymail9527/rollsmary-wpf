@@ -3348,9 +3348,9 @@
   <data name="global_txtSave" xml:space="preserve">
     <value>Save</value>
   </data>
-  <data name="global_txtSCMTelB" xml:space="preserve">
+  <!--<data name="global_txtSCMTelB" xml:space="preserve">
     <value>SCM TeleBet</value>
-  </data>
+  </data>-->
   <data name="global_txtSearchAgent" xml:space="preserve">
     <value>Search agent</value>
   </data>
@@ -4395,9 +4395,9 @@
   <data name="MsgSaveFailTel" xml:space="preserve">
     <value>The storage failed. Please enter the full phone number.</value>
   </data>
-  <data name="msgSCMCustExitYet" xml:space="preserve">
+  <!--<data name="msgSCMCustExitYet" xml:space="preserve">
     <value>SCM customer have not completed check-out</value>
-  </data>
+  </data>-->
   <data name="msgSelectSeatError" xml:space="preserve">
     <value>There are already customer in this location, please re-select</value>
   </data>
@@ -15983,9 +15983,9 @@
   <data name="txtSCMCustStatus" xml:space="preserve">
     <value>SCM customer status</value>
   </data>
-  <data name="txtSCMGunner" xml:space="preserve">
+  <!--<data name="txtSCMGunner" xml:space="preserve">
     <value>SCM TeleBet gunner</value>
-  </data>
+  </data>-->
   <data name="txtSearch" xml:space="preserve">
     <value>Search</value>
   </data>
@@ -27767,9 +27767,9 @@
   <data name="wTelbExpirDate" xml:space="preserve">
     <value>Due Date</value>
   </data>
-  <data name="wTelbLoginID" xml:space="preserve">
+  <!--<data name="wTelbLoginID" xml:space="preserve">
     <value>TeleBet login ID</value>
-  </data>
+  </data>-->
   <data name="wTelBRollingAmt" xml:space="preserve">
     <value>TeleBet rolling amount (10K)</value>
   </data>
