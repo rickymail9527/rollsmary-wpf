@@ -76,7 +76,7 @@
                     Command="{Binding RefreshCommand}"
                     IsEnabled="{Binding AllowRefresh}"
                     Style="{StaticResource RefreshButton}" />
-                <Button
+                <!--<Button
                     Width="50"
                     Margin="5,0,0,0"
                     Command="{Binding TelebetDetailPlaceCommand}"
@@ -97,7 +97,7 @@
                             Foreground="Red"
                             Text="{Binding TelBCount}" />
                     </StackPanel>
-                </Button>
+                </Button>-->
                 <Button
                     x:Name="btnOperate"
                     Width="50"
@@ -244,7 +244,7 @@
                             Text="{Binding txtNumberOfCustomerOut}" />
                         <TextBlock  VerticalAlignment="Center" Text=")" />
                         <!--電投人客數-->
-                        <TextBlock 
+                        <!--<TextBlock 
                             Margin="10,0,0,0"
                             VerticalAlignment="Center"
                             Text="{x:Static lang:Lang.global_txtNumberOfTelbet}" />
@@ -262,7 +262,7 @@
                             VerticalAlignment="Center"
                             Foreground="Red"
                             Text="{Binding txtNumberOfTelbetOut}" />
-                        <TextBlock  VerticalAlignment="Center" Text=")" />
+                        <TextBlock  VerticalAlignment="Center" Text=")" />-->
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <!--現場人客數-->
@@ -286,7 +286,7 @@
                             Text="{Binding txtNumberOfliveOut}" />
                         <TextBlock  VerticalAlignment="Center" Text=")" />
                         <!--好e投人客數-->
-                        <TextBlock 
+                        <!--<TextBlock 
                             Margin="10,0,0,0"
                             VerticalAlignment="Center"
                             Text="{x:Static lang:Lang.global_txtNumberOfEasyBet}"/>
@@ -304,7 +304,7 @@
                             VerticalAlignment="Center"
                             Foreground="Red"
                             Text="{Binding txtNumberOfEasyBetOut}" />
-                        <TextBlock  VerticalAlignment="Center" Text=")" />
+                        <TextBlock  VerticalAlignment="Center" Text=")" />-->
                     </StackPanel>
                 </StackPanel>
             </StackPanel>

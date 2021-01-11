@@ -10,7 +10,7 @@ namespace RollsMary.Report.Helpers.RptOptionLst {
                 Options = new List<Option>();
                 Options.Add(new Option() { Key = "LIVE", Title = Lang.global_txtLive });
                 Options.Add(new Option() { Key = "LIVE_RM", Title = Lang.global_txtOperate });
-                Options.Add(new Option() { Key = "TEL", Title = Lang.global_txtTelbDetail });
+                //Options.Add(new Option() { Key = "TEL", Title = Lang.global_txtTelbDetail });
             }
         }
     }

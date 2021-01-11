@@ -379,7 +379,7 @@
                         </StackPanel>
                     </Button>
 
-                    <Button
+                    <!--<Button
                         x:Name="btnTeleB"
                         Width="Auto"
                         MaxWidth="280"
@@ -398,7 +398,7 @@
                                 VerticalAlignment="Center"
                                 Background="Transparent"
                                 CornerRadius="2">
-                                <!--<Border.Style>
+                                --><!--<Border.Style>
                                     <Style TargetType="{x:Type Border}">
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding TeleBCnt, Converter={converter:ComparisonConverter CompareType=GT}, ConverterParameter=0}" Value="True">
@@ -413,13 +413,13 @@
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </Border.Style>-->
+                                </Border.Style>--><!--
                                 <TextBlock Text="{Binding TeleBCnt}" />
                             </Border>
                         </StackPanel>
-                    </Button>
+                    </Button>-->
 
-                    <Button
+                    <!--<Button
                         x:Name="btnSCMv3TelbApprovalDtl"
                         Width="Auto"
                         MaxWidth="300"
@@ -510,7 +510,7 @@
                                 <TextBlock Text="{Binding TelbV2Cnt}" />
                             </Border>
                         </StackPanel>
-                    </Button>
+                    </Button>-->
 
                     <Button
                         x:Name="btnPokerTranCentre"

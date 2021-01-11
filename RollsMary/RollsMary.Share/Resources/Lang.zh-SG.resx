@@ -1245,9 +1245,9 @@
   <data name="global_msgBothCreditDebitZeroh" xml:space="preserve">
     <value>借項額和貸項額同時為零</value>
   </data>
-  <data name="global_msgBuyChipRequestNotReady" xml:space="preserve">
+  <!--<data name="global_msgBuyChipRequestNotReady" xml:space="preserve">
     <value>電投短號配對中，請稍後再列印。</value>
-  </data>
+  </data>-->
   <data name="global_msgCannotInputDuplicate" xml:space="preserve">
     <value>不能重複輸入</value>
   </data>
@@ -2457,9 +2457,9 @@
   <data name="global_txtCustRemark" xml:space="preserve">
     <value>客人特徵</value>
   </data>
-  <data name="global_txtCustTelB" xml:space="preserve">
+  <!--data name="global_txtCustTelB" xml:space="preserve">
     <value>電投</value>
-  </data>
+  </data>-->
   <data name="global_txtCustWinLoss" xml:space="preserve">
     <value>輸贏數(萬)</value>
   </data>
@@ -3156,9 +3156,9 @@
   <data name="global_txtTelB" xml:space="preserve">
     <value>電投</value>
   </data>
-  <data name="global_txtTelbDetail" xml:space="preserve">
+  <!--<data name="global_txtTelbDetail" xml:space="preserve">
     <value>電投</value>
-  </data>
+  </data>-->
   <data name="global_txtTelExt" xml:space="preserve">
     <value>內線編號</value>
   </data>
@@ -4899,9 +4899,9 @@
   <data name="txtAgentSummaryView" xml:space="preserve">
     <value>查數易版面</value>
   </data>
-  <data name="txtAgentTelbCurrency" xml:space="preserve">
+  <!--<data name="txtAgentTelbCurrency" xml:space="preserve">
     <value>代理電投貨幣</value>
-  </data>
+  </data>-->
   <data name="txtAgentTimes" xml:space="preserve">
     <value>代理進場(次數)</value>
   </data>
@@ -5721,9 +5721,9 @@
   <data name="txtCashToDrinkRate" xml:space="preserve">
     <value>{0}折</value>
   </data>
-  <data name="txtCashType" xml:space="preserve">
+  <!--<data name="txtCashType" xml:space="preserve">
     <value>電投出碼類型</value>
-  </data>
+  </data>-->
   <data name="txtCashTypeCC" xml:space="preserve">
     <value>現金碼</value>
   </data>
@@ -10588,9 +10588,9 @@
   <data name="txtSchedule_Now" xml:space="preserve">
     <value>今日參與的行程</value>
   </data>
-  <data name="txtSCMCustStatus" xml:space="preserve">
+  <!--<data name="txtSCMCustStatus" xml:space="preserve">
     <value>UE客人概況</value>
-  </data>
+  </data>-->
   <!--<data name="txtSCMGunner" xml:space="preserve">
     <value>UE電投員</value>
   </data>-->
@@ -11701,9 +11701,9 @@
   <data name="txtTelbV2" xml:space="preserve">
     <value>好運來</value>
   </data>
-  <data name="txtTelbWebPassword" xml:space="preserve">
+  <!--<data name="txtTelbWebPassword" xml:space="preserve">
     <value>電投管理網密碼</value>
-  </data>
+  </data>-->
   <data name="txtTELEBET_CHIP" xml:space="preserve">
     <value>電投出柴</value>
   </data>
@@ -30014,9 +30014,9 @@
   <data name="txtIDBack" xml:space="preserve">
     <value>反面</value>
   </data>
-  <data name="txtSCMv3TelbApprovalDtl" xml:space="preserve">
+  <!--<data name="txtSCMv3TelbApprovalDtl" xml:space="preserve">
     <value>e城出碼</value>
-  </data>
+  </data>-->
   <data name="txtTelbTranVer" xml:space="preserve">
     <value>電投方式</value>
   </data>
@@ -30116,9 +30116,9 @@
   <data name="global_msgInvalidOperateRefNo" xml:space="preserve">
     <value>營運編號不存在/已取消/已離場/已結算</value>
   </data>
-  <data name="txtSCMv3TelbTranLst" xml:space="preserve">
+  <!--<data name="txtSCMv3TelbTranLst" xml:space="preserve">
     <value>e城結算</value>
-  </data>
+  </data>-->
   <data name="txtTelbActionType_EXCHANGE" xml:space="preserve">
     <value>交易完成</value>
   </data>

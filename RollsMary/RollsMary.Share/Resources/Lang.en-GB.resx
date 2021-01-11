@@ -1455,9 +1455,9 @@
   <data name="global_msgBothCreditDebitZeroh" xml:space="preserve">
     <value>Debit and credit are zero</value>
   </data>
-  <data name="global_msgBuyChipRequestNotReady" xml:space="preserve">
+  <!--<data name="global_msgBuyChipRequestNotReady" xml:space="preserve">
     <value>TeleBet mapping. Please print later.</value>
-  </data>
+  </data>-->
   <data name="global_msgCannotCancelCredit" xml:space="preserve">
     <value>Rolling amount unqualified. Cannot cancel credit.</value>
   </data>
@@ -2760,9 +2760,9 @@
   <data name="global_txtCustRemark" xml:space="preserve">
     <value>Customer characteristics</value>
   </data>
-  <data name="global_txtCustTelB" xml:space="preserve">
+  <!--<data name="global_txtCustTelB" xml:space="preserve">
     <value>TeleBet</value>
-  </data>
+  </data>-->
   <data name="global_txtCustWinLoss" xml:space="preserve">
     <value>Win&amp;loss (10K)</value>
   </data>
@@ -3537,9 +3537,9 @@
   <data name="global_txtTelB" xml:space="preserve">
     <value>TeleBet</value>
   </data>
-  <data name="global_txtTelbDetail" xml:space="preserve">
+  <!--<data name="global_txtTelbDetail" xml:space="preserve">
     <value>TeleBet</value>
-  </data>
+  </data>-->
   <data name="global_txtTelExt" xml:space="preserve">
     <value>ExtNo</value>
   </data>
@@ -6192,9 +6192,9 @@
   <data name="txtAgentTeam" xml:space="preserve">
     <value>Agent team</value>
   </data>
-  <data name="txtAgentTelbCurrency" xml:space="preserve">
+  <!--<data name="txtAgentTelbCurrency" xml:space="preserve">
     <value>Agent TeleBet currency</value>
-  </data>
+  </data>-->
   <data name="txtAgentTimes" xml:space="preserve">
     <value>Agent check-in (times)</value>
   </data>
@@ -7471,9 +7471,9 @@
   <data name="txtCashTransferRefNo" xml:space="preserve">
     <value>Deposit card transfre RefNo</value>
   </data>
-  <data name="txtCashType" xml:space="preserve">
+  <!--<data name="txtCashType" xml:space="preserve">
     <value>TeleBet cash type</value>
-  </data>
+  </data>-->
   <data name="txtCashTypeCC" xml:space="preserve">
     <value>Cash chip</value>
   </data>
@@ -15980,9 +15980,9 @@
   <data name="txtSchedule_Now" xml:space="preserve">
     <value>Today schedule</value>
   </data>
-  <data name="txtSCMCustStatus" xml:space="preserve">
+  <!--<data name="txtSCMCustStatus" xml:space="preserve">
     <value>SCM customer status</value>
-  </data>
+  </data>-->
   <!--<data name="txtSCMGunner" xml:space="preserve">
     <value>SCM TeleBet gunner</value>
   </data>-->
@@ -17543,9 +17543,9 @@
   <data name="txtTelbWalletCustFundOut" xml:space="preserve">
     <value>TeleBet customer wallet (EasyBet customer return point)</value>
   </data>
-  <data name="txtTelbWebPassword" xml:space="preserve">
+  <!--<data name="txtTelbWebPassword" xml:space="preserve">
     <value>TeleBet management web password</value>
-  </data>
+  </data>-->
   <data name="txtTelebet" xml:space="preserve">
     <value>TeleBet</value>
   </data>

@@ -199,7 +199,7 @@
                                     Text="{Binding OPCount}" />
                             </StackPanel>
 
-                            <StackPanel
+                            <!--<StackPanel
                                 Grid.Row="0"
                                 Grid.Column="2"
                                 Background="#ecb75e"
@@ -215,7 +215,7 @@
                                     VerticalAlignment="Center"
                                     Style="{StaticResource TexStyle_WinLoss_2}"
                                     Text="{Binding TelBCount}" />
-                            </StackPanel>
+                            </StackPanel>-->
 
                         </Grid>
 
@@ -315,7 +315,7 @@
                                     Content="{x:Static lang:Lang.global_txtShiftCut}"
                                     Style="{StaticResource ButtonStyle_Global}" />
 
-                                <Button
+                                <!--<Button
                                     Width="50"
                                     Margin="5,0,0,0"
                                     Command="{Binding TelebetDetailPlaceCommand}"
@@ -340,7 +340,7 @@
                                             Foreground="Red"
                                             Text="{Binding TelBCount}" />
                                     </StackPanel>
-                                </Button>
+                                </Button>-->
                                 <Button
                                     x:Name="btnOperate"
                                     Width="50"

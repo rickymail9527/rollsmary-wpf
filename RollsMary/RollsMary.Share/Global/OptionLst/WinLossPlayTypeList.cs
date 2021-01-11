@@ -11,12 +11,12 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = "", Title = Lang.global_txtAll });
             _lst.Add(new Option() { Key = "LIVE", Title = Lang.global_txtLive });
             _lst.Add(new Option() { Key = "LIVE_RM", Title = Lang.global_txtOperate });
-            _lst.Add(new Option() { Key = "TEL", Title = Lang.global_txtTelbDetail });
+            //_lst.Add(new Option() { Key = "TEL", Title = Lang.global_txtTelbDetail });
 
 
             _lstWithoutOperate.Add(new Option() { Key = "", Title = Lang.global_txtAll });
             _lstWithoutOperate.Add(new Option() { Key = "LIVE", Title = Lang.global_txtLive });
-            _lstWithoutOperate.Add(new Option() { Key = "TEL", Title = Lang.global_txtTelbDetail });
+            //_lstWithoutOperate.Add(new Option() { Key = "TEL", Title = Lang.global_txtTelbDetail });
         }
 
 

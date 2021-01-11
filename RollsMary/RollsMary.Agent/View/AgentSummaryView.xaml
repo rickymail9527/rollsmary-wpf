@@ -3389,7 +3389,7 @@
                 </AdornerDecorator>
 
                 <!--  SCM客人概況  -->
-                <AdornerDecorator Visibility="{Binding IsShowCustomerInfo, Converter={StaticResource BoolToVisibilityConverter}}">
+                <!--<AdornerDecorator Visibility="{Binding IsShowCustomerInfo, Converter={StaticResource BoolToVisibilityConverter}}">
                     <StackPanel
                         Margin="0,0,0,10"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl11}"
@@ -3479,7 +3479,7 @@
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
-                </AdornerDecorator>
+                </AdornerDecorator>-->
 
                 <!--  信貸額概況 CreditStatus  -->
                 <AdornerDecorator Visibility="{Binding IsShowCreditStatus, Converter={StaticResource BoolToVisibilityConverter}}">

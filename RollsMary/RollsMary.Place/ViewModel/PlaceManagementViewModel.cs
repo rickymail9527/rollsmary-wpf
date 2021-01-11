@@ -1204,14 +1204,14 @@ namespace RollsMary.Place.ViewModel {
                 case "D":
                     ScrollVecEnable = "Auto";
 
-                    _lst.Add(new CustomerListItem {
-                        wTitle = Lang.global_txtCustTelB,
-                        wMaxHeight = "auto",
-                        CustomerDataLst = GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType == "TEL").Any() ? GetCustomerDataLst(GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType == "TEL").ToList()) : new List<CustomerDataItem>(),
-                        wType = "D_TEL",
-                        SortingList = new SortingList()
+                    //_lst.Add(new CustomerListItem {
+                    //    wTitle = Lang.global_txtCustTelB,
+                    //    wMaxHeight = "auto",
+                    //    CustomerDataLst = GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType == "TEL").Any() ? GetCustomerDataLst(GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType == "TEL").ToList()) : new List<CustomerDataItem>(),
+                    //    wType = "D_TEL",
+                    //    SortingList = new SortingList()
 
-                    });
+                    //});
 
                     _lst.Add(new CustomerListItem {
                         wTitle = Lang.global_txtLive,

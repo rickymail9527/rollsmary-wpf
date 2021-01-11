@@ -85,11 +85,11 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "wRelation", Title = Lang.txtRelation, wDescr = Lang.txtOther, KeyID = 64 });
             __lst.Add(new Option() { Key = "wRelativeName", Title = Lang.global_txtName, wDescr = Lang.txtOther, KeyID = 65 });
             __lst.Add(new Option() { Key = "wRelativeDepartment", Title = Lang.txtDept, wDescr = Lang.txtOther, KeyID = 66 });
-            __lst.Add(new Option() { Key = "wTelebetCurrCode", Title = Lang.txtAgentTelbCurrency, wDescr = Lang.txtOther, KeyID = 67 });
-            __lst.Add(new Option() { Key = "wTelbCashType", Title = Lang.txtCashType, wDescr = Lang.txtOther, KeyID = 68 });
+            //__lst.Add(new Option() { Key = "wTelebetCurrCode", Title = Lang.txtAgentTelbCurrency, wDescr = Lang.txtOther, KeyID = 67 });
+            //__lst.Add(new Option() { Key = "wTelbCashType", Title = Lang.txtCashType, wDescr = Lang.txtOther, KeyID = 68 });
             __lst.Add(new Option() { Key = "wOtherCageType", Title = Lang.txtOtherCageType, wDescr = Lang.txtOther, KeyID = 69 });
-            __lst.Add(new Option() { Key = "wTelebetCurrCode", Title = Lang.txtAgentTelbCurrency, wDescr = Lang.txtOther, KeyID = 70 });
-            __lst.Add(new Option() { Key = "wTelbCashType", Title = Lang.txtCashType, wDescr = Lang.txtOther, KeyID = 71 });
+            //__lst.Add(new Option() { Key = "wTelebetCurrCode", Title = Lang.txtAgentTelbCurrency, wDescr = Lang.txtOther, KeyID = 70 });
+            //__lst.Add(new Option() { Key = "wTelbCashType", Title = Lang.txtCashType, wDescr = Lang.txtOther, KeyID = 71 });
 
             __lst.Add(new Option() { Key = "wOverseasArea", Title = Lang.txtArea, wDescr = Lang.txtOther, KeyID = 72 });
 

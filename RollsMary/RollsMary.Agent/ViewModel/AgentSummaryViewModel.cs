@@ -5982,7 +5982,7 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wExpUnlimtedCredit = new GridViewColumn { Header = Lang.txtExpUnlimitedCredit, DisplayMemberBinding = new Binding("wUnlimitedCredit") };
 
             //SCM客人概況
-            GridViewColumn _Col_wTelbCustomerID = new GridViewColumn { Header = Lang.wTelbLoginID, DisplayMemberBinding = new Binding("wTelbCustomerID") };
+            //GridViewColumn _Col_wTelbCustomerID = new GridViewColumn { Header = Lang.wTelbLoginID, DisplayMemberBinding = new Binding("wTelbCustomerID") }; //SCMReview
             GridViewColumn _Col_wTelBChip = new GridViewColumn { Header = Lang.txtTotCustCashChip, DisplayMemberBinding = new Binding("wTelBChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCustWallet = new GridViewColumn { Header = Lang.txtTotCustWallet, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
@@ -10248,7 +10248,7 @@ namespace RollsMary.Agent.ViewModel {
                     __detailTitleLst.Add(ShowTypeLst.Customer);
                     __detailTitleLst.Add(ShowTypeLst.CompAllStatus);
                     __detailTitleLst.Add(ShowTypeLst.PointsStatus);
-                    //__detailTitleLst.Add(ShowTypeLst.SCMCustStatus);
+                    __detailTitleLst.Add(ShowTypeLst.SCMCustStatus);
                     //__detailTitleLst.Add(ShowTypeLst.CreditStatus);
                     __detailTitleLst.Add(ShowTypeLst.CreditStatus_V2);
                     __detailTitleLst.Add(ShowTypeLst.CreditControl);
