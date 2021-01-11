@@ -181,7 +181,7 @@ namespace RollsMary.SignalR_PitPad.QueryNotification {
             }
             catch (Exception _ex) {
                 Console.WriteLine(_ex.Message);
-                EventLog.WriteEntry("RollsMarySignalR_PitPadService", "OnQueryNotificationDataReceived failed:" + _ex.Message, EventLogEntryType.Error);
+                EventLog.WriteEntry("RollsMarySignalR_PitPadService", $"OnQueryNotificationDataReceived failed (queryName={_queryName}): {_ex.Message}", EventLogEntryType.Error);
                 throw;
             }
         }
