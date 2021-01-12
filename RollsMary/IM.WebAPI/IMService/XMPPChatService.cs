@@ -352,7 +352,7 @@ namespace IM.WebAPI.IMService {
             if (__nickname == msg.From.Resource)//驗證自己發的消息
             {
                 if (msg.Error != null){
-                    sendMessageResult.TrySetResult(String.Format("{0}:{1}",msg.Error.Code.ToString(), msg.Error.ErrorText));
+                    sendMessageResult.TrySetResult(String.Format("{0}:{1}",msg.Error.Code.ToString(), msg.Error.Message));
                 } 
                 else if (IsInRoom(msg.From.Bare.ToString()) && msg.Type == agsXMPP.protocol.client.MessageType.groupchat) {
                     sendMessageResult.TrySetResult("OK");
