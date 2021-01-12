@@ -226,9 +226,9 @@ namespace RollsMary.Rolling.ViewModel {
               else if (__tranNo == "-1" && RollTranDtl.wDate >= LoginInfo.wInputDate) {
                 ShowMessage(DialogType.Error, Lang.global_msgErrBackDayRollingShouldNotBeToday);
                 return false;
-            } else if (RollTranDtl.wSetType == "KEY" && __telbRowID == -99) {
-                ShowMessage(DialogType.Error, Lang.txtTelbRecordCannotAddCapital);
-                return false;
+            //} else if (RollTranDtl.wSetType == "KEY" && __telbRowID == -99) {
+            //    ShowMessage(DialogType.Error, Lang.txtTelbRecordCannotAddCapital);
+            //    return false;
             } else if (__telbRowID != -99 && __telbRowID != -1 && __telbOrgRolling != 0 && ((((RollTranDtl.wCapitalAmt ?? 0) + (RollTranDtl.wCashAmt ?? 0) + (RollTranDtl.wCIOUAmt ?? 0) + (RollTranDtl.wIOUAmt ?? 0) + (RollTranDtl.wMIOAmt ?? 0)) > 0 && __telbOrgRolling < 0) || (((RollTranDtl.wCapitalAmt ?? 0) + (RollTranDtl.wCashAmt ?? 0) + (RollTranDtl.wCIOUAmt ?? 0) + (RollTranDtl.wIOUAmt ?? 0) + (RollTranDtl.wMIOAmt ?? 0)) < 0 && __telbOrgRolling > 0))) {
                 ShowMessage(DialogType.Error, Lang.global_msgTelbPositiveNegativeNotCorrect);
                 return false;

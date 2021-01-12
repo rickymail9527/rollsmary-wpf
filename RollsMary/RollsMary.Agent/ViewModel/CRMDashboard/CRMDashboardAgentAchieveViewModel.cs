@@ -1481,13 +1481,13 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalOSum / _totalSum)),
                         wLastDesc = string.Format("{0:F0}{1}", (_totalOSum / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
                     });
-                if (_totalTSum != 0)
-                    _agentGamblingList.Add(new ChartPieModel {
-                        wPercent = _totalTSum / _totalSum,
-                        wPointName = Lang.txtTelbDetail,
-                        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalTSum / _totalSum)),
-                        wLastDesc = string.Format("{0:F0}{1}", (_totalTSum / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
-                    });
+                //if (_totalTSum != 0)
+                //    _agentGamblingList.Add(new ChartPieModel {
+                //        wPercent = _totalTSum / _totalSum,
+                //        wPointName = Lang.txtTelbDetail,
+                //        wSubDesc = string.Format("{0:P0}", (_totalSum == 0) ? 0 : (_totalTSum / _totalSum)),
+                //        wLastDesc = string.Format("{0:F0}{1}", (_totalTSum / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT), Lang.global_txt10k)
+                //    });
             }
 
             UcChartPieAgentGamblingByTypeVM.PieDataList = _agentGamblingList;

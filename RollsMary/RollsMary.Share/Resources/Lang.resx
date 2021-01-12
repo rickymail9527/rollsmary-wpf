@@ -6624,15 +6624,15 @@
   <data name="txtCustChipTranB" xml:space="preserve">
     <value>電投存卡</value>
   </data>
-  <data name="txtCustChipTranBShift" xml:space="preserve">
+  <!--<data name="txtCustChipTranBShift" xml:space="preserve">
     <value>本更電投存卡數</value>
-  </data>
+  </data>-->
   <data name="txtCustChipTranTBShift" xml:space="preserve">
     <value>本更電投存卡數</value>
   </data>
-  <data name="txtCustChipTranTypeTB" xml:space="preserve">
+  <!--<data name="txtCustChipTranTypeTB" xml:space="preserve">
     <value>電投客人存卡</value>
-  </data>
+  </data>-->
   <data name="txtCustCName" xml:space="preserve">
     <value>存/提款人</value>
   </data>
@@ -11035,9 +11035,9 @@
   <data name="txtShowSubLevel" xml:space="preserve">
     <value>包下線</value>
   </data>
-  <data name="txtShowTelbCustOnly" xml:space="preserve">
+  <!--<data name="txtShowTelbCustOnly" xml:space="preserve">
     <value>只顯示電投客人</value>
-  </data>
+  </data>-->
   <data name="txtShowUCredit" xml:space="preserve">
     <value>可簽額(萬)</value>
   </data>
@@ -11662,21 +11662,21 @@
   <data name="txtTelbCName" xml:space="preserve">
     <value>客人姓名</value>
   </data>
-  <data name="txtTelbCust" xml:space="preserve">
+  <!--<data name="txtTelbCust" xml:space="preserve">
     <value>電投客人</value>
-  </data>
+  </data>-->
   <data name="txtTelbCustWallet" xml:space="preserve">
     <value>客人錢包(萬)</value>
   </data>
-  <data name="txtTelbDetail" xml:space="preserve">
+  <!--<data name="txtTelbDetail" xml:space="preserve">
     <value>電投</value>
-  </data>
-  <data name="txtTelbNum" xml:space="preserve">
+  </data>-->
+  <!--<data name="txtTelbNum" xml:space="preserve">
     <value>電投數</value>
-  </data>
-  <data name="txtTelbRecordCannotAddCapital" xml:space="preserve">
+  </data>-->
+  <!--<data name="txtTelbRecordCannotAddCapital" xml:space="preserve">
     <value>電投紀錄不能加彩</value>
-  </data>
+  </data>-->
   <data name="txtTelbReservationData" xml:space="preserve">
     <value>預約資料</value>
   </data>
@@ -11728,9 +11728,9 @@
   <!--<data name="txtTelbWebPassword" xml:space="preserve">
     <value>電投管理網密碼</value>
   </data>-->
-  <data name="txtTELEBET_CHIP" xml:space="preserve">
+  <!--<data name="txtTELEBET_CHIP" xml:space="preserve">
     <value>電投出柴</value>
-  </data>
+  </data>-->
   <data name="txtTelExtAgent" xml:space="preserve">
     <value>來電戶口</value>
   </data>
@@ -13642,12 +13642,12 @@
   <data name="typeCUSTEXTERNALROLLAPPROVAL_Core" xml:space="preserve">
     <value>客人買碼確認</value>
   </data>
-  <data name="typeCUSTOMERCHIPTRANBDTL_Core" xml:space="preserve">
+  <!--<data name="typeCUSTOMERCHIPTRANBDTL_Core" xml:space="preserve">
     <value>電投存卡紀錄</value>
-  </data>
-  <data name="typeCUSTOMERCHIPTRANBLST_Core" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeCUSTOMERCHIPTRANBLST_Core" xml:space="preserve">
     <value>電投客人存款及明細</value>
-  </data>
+  </data>-->
   <data name="typeCUSTOMERDTL_Core" xml:space="preserve">
     <value>客人記錄</value>
   </data>
@@ -13660,12 +13660,12 @@
   <data name="typeCUSTOMERTELBDTL_Core" xml:space="preserve">
     <value>客人記錄</value>
   </data>
-  <data name="typeCUSTOMERTELBLSTV2_Core" xml:space="preserve">
+  <!--<data name="typeCUSTOMERTELBLSTV2_Core" xml:space="preserve">
     <value>電投客人管理V2</value>
-  </data>
-  <data name="typeCUSTOMERTELBLST_Core" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeCUSTOMERTELBLST_Core" xml:space="preserve">
     <value>電投客人管理</value>
-  </data>
+  </data>-->
   <data name="typeCUSTSTAYINFORPT_ReportGrp" xml:space="preserve">
     <value>戶口留擡時間報表</value>
   </data>

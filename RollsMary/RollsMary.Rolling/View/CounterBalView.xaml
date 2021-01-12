@@ -1159,7 +1159,7 @@
                                         Content="{x:Static lang:Lang.txtRptDtl}" />
                                 </StackPanel>
                                 <!--  本更電投存數卡  好E投隱藏  -->
-                                <StackPanel
+                                <!--<StackPanel
                                     Margin="0,0,0,5"
                                     Orientation="Horizontal"
                                     Visibility="{Binding VisHiddenIsEasyBetShowType}">
@@ -1180,7 +1180,7 @@
                                         Padding="5"
                                         Command="{Binding CustChipTranBShiftCommand}"
                                         Content="{x:Static lang:Lang.txtRptDtl}" />
-                                </StackPanel>
+                                </StackPanel>-->
                             </StackPanel>
                         </StackPanel>
                         <StackPanel

@@ -8740,15 +8740,15 @@
   <data name="txtCustChipTranB" xml:space="preserve">
     <value>TeleBet storage card</value>
   </data>
-  <data name="txtCustChipTranBShift" xml:space="preserve">
+  <!--<data name="txtCustChipTranBShift" xml:space="preserve">
     <value>This shift TeleBet deposit card amount</value>
-  </data>
+  </data>-->
   <data name="txtCustChipTranTBShift" xml:space="preserve">
     <value>This shift TeleBet deposit card amount</value>
   </data>
-  <data name="txtCustChipTranTypeTB" xml:space="preserve">
+  <!--<data name="txtCustChipTranTypeTB" xml:space="preserve">
     <value>TeleBet customer storage card</value>
-  </data>
+  </data>-->
   <data name="txtCustCName" xml:space="preserve">
     <value>Deposit/withdraw customer</value>
   </data>
@@ -16475,9 +16475,9 @@
   <data name="txtShowSubLevel" xml:space="preserve">
     <value>Show sub-line</value>
   </data>
-  <data name="txtShowTelbCustOnly" xml:space="preserve">
+  <!--<data name="txtShowTelbCustOnly" xml:space="preserve">
     <value>Only show TeleBet customer</value>
-  </data>
+  </data>-->
   <data name="txtShowUCredit" xml:space="preserve">
     <value>Credit (10K)</value>
   </data>
@@ -17459,30 +17459,30 @@
   <data name="txtTelbCName" xml:space="preserve">
     <value>Customer name</value>
   </data>
-  <data name="txtTelbCust" xml:space="preserve">
+  <!--<data name="txtTelbCust" xml:space="preserve">
     <value>TeleBet customer</value>
-  </data>
+  </data>-->
   <data name="txtTelbCustWallet" xml:space="preserve">
     <value>Customer wallet (10K)</value>
   </data>
-  <data name="txtTelbDetail" xml:space="preserve">
+  <!--<data name="txtTelbDetail" xml:space="preserve">
     <value>TeleBet</value>
-  </data>
+  </data>-->
   <data name="txtTelbetRolling" xml:space="preserve">
     <value>TeleBet rolling</value>
   </data>
   <data name="txtTelbetRolling_10M" xml:space="preserve">
     <value>TeleBet rolling (100M)</value>
   </data>
-  <data name="txtTelbNum" xml:space="preserve">
+  <!--<data name="txtTelbNum" xml:space="preserve">
     <value>TeleBet amount</value>
-  </data>
+  </data>-->
   <data name="txtTelbRecord" xml:space="preserve">
     <value>TeleBet record</value>
   </data>
-  <data name="txtTelbRecordCannotAddCapital" xml:space="preserve">
+  <!--<data name="txtTelbRecordCannotAddCapital" xml:space="preserve">
     <value>TeleBet record cannot add capital</value>
-  </data>
+  </data>-->
   <data name="txtTelbReservationData" xml:space="preserve">
     <value>Reservation information</value>
   </data>
@@ -20204,12 +20204,12 @@
   <data name="typeCUSTEXTERNALROLLAPPROVAL_Core" xml:space="preserve">
     <value>Customer external rolling confirmation</value>
   </data>
-  <data name="typeCUSTOMERCHIPTRANBDTL_Core" xml:space="preserve">
+  <!--<data name="typeCUSTOMERCHIPTRANBDTL_Core" xml:space="preserve">
     <value>TeleBet storage card record</value>
-  </data>
-  <data name="typeCUSTOMERCHIPTRANBLST_Core" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeCUSTOMERCHIPTRANBLST_Core" xml:space="preserve">
     <value>TeleBet customer deposits and details</value>
-  </data>
+  </data>-->
   <data name="typeCUSTOMERDTL_Core" xml:space="preserve">
     <value>Customer record</value>
   </data>
@@ -20222,12 +20222,12 @@
   <data name="typeCUSTOMERTELBDTL_Core" xml:space="preserve">
     <value>Customer record</value>
   </data>
-  <data name="typeCUSTOMERTELBLSTV2_Core" xml:space="preserve">
+  <!--<data name="typeCUSTOMERTELBLSTV2_Core" xml:space="preserve">
     <value>TeleBet customer management V2</value>
-  </data>
-  <data name="typeCUSTOMERTELBLST_Core" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeCUSTOMERTELBLST_Core" xml:space="preserve">
     <value>TeleBet customer management</value>
-  </data>
+  </data>-->
   <data name="typeCUSTSTAYINFORPT_ReportGrp" xml:space="preserve">
     <value>Agent table stay time report</value>
   </data>

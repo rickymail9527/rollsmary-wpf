@@ -2232,11 +2232,11 @@ namespace RollsMary.Rolling.ViewModel {
                 _data = RollingTranData.Where(q => q.wAgentCardCodeDisplay == string.Format("{0}{1}", UcAgentVM.wAgentCode_DisPlay, UcAgentVM.wCardCode)).ToList();
                 if (_data.Any()) {
 
-                    if ((_data.FirstOrDefault().wTelbSessionID ?? -1) != -1 && _data.FirstOrDefault().wShowType == "KEY") {
-                        ShowMessage(DialogType.Error, Lang.txtTelbRecordCannotAddCapital);
-                        __isSaveRolling = false;
-                        return false;
-                    }
+                    //if ((_data.FirstOrDefault().wTelbSessionID ?? -1) != -1 && _data.FirstOrDefault().wShowType == "KEY") {
+                    //    ShowMessage(DialogType.Error, Lang.txtTelbRecordCannotAddCapital);
+                    //    __isSaveRolling = false;
+                    //    return false;
+                    //}
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.txtMsgInfoAgentRequired);

@@ -104,7 +104,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 AddLangDict("txtCHSCard", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCHSCard", Lang.txtCHSCard));
                 AddLangDict("CapitalTranTypeH", _info.GetRptTranslatedCode(_langLst, pLangCode, "CapitalTranTypeH", Lang.txtFDeSlip));                        // 凍結存款單
                 AddLangDict("CapitalTranTypeO", _info.GetRptTranslatedCode(_langLst, pLangCode, "CapitalTranTypeO", Lang.txtCapitalTranO));                        // 營運卡
-                AddLangDict("CustChipTranTypeTB", _info.GetRptTranslatedCode(_langLst, pLangCode, "CustChipTranTypeTB", Lang.txtCustChipTranTypeTB));                  // 電投客人存卡
+                //AddLangDict("CustChipTranTypeTB", _info.GetRptTranslatedCode(_langLst, pLangCode, "CustChipTranTypeTB", Lang.txtCustChipTranTypeTB));                  // 電投客人存卡
                 AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langLst, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard));                        // 凍M存卡
                 AddLangDict("CapitalTranTypeG", _info.GetRptTranslatedCode(_langLst, pLangCode, "CapitalTranTypeG", Lang.txtGMCard));                    // 團M存卡
                 AddLangDict("txtTo", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtTo", Lang.txtTo));                                                         // 至
@@ -157,8 +157,8 @@ namespace RollsMary.Data.Infos.Report.Store {
                             (_r.wType == "C" ? langDict["txtCHSCard"] :
                             (_r.wType == "H" ? langDict["CapitalTranTypeH"] :
                             (_r.wType == "O" ? langDict["CapitalTranTypeO"] :
-                            (_r.wType == "TB" ? langDict["CustChipTranTypeTB"] :
-                            (_r.wType == "G" ? langDict["CapitalTranTypeG"] : langDict["CapitalTranTypeF"])))))))));
+                            //(_r.wType == "TB" ? langDict["CustChipTranTypeTB"] :
+                            (_r.wType == "G" ? langDict["CapitalTranTypeG"] : langDict["CapitalTranTypeF"]))))))));
                 }
 
                 __excel = ExcelFile.Load(_templatePath);
@@ -226,8 +226,8 @@ namespace RollsMary.Data.Infos.Report.Store {
                              (pSearchType == "C" ? langDict["txtCHSCard"] :
                              (pSearchType == "H" ? langDict["CapitalTranTypeH"] :
                              (pSearchType == "O" ? langDict["CapitalTranTypeO"] :
-                             (pSearchType == "TB" ? langDict["CustChipTranTypeTB"] :
-                             (pSearchType == "G" ? langDict["CapitalTranTypeG"] : langDict["CapitalTranTypeF"])))))))));
+                             //(pSearchType == "TB" ? langDict["CustChipTranTypeTB"] :
+                             (pSearchType == "G" ? langDict["CapitalTranTypeG"] : langDict["CapitalTranTypeF"]))))))));
                 if (pSearchType == "M") {
                     _ws.Cells["J5"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
                     //_ws.Cells["J4"].Value = __compMainName;

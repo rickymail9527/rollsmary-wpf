@@ -10,7 +10,7 @@ namespace RollsMary.Share.Global.OptionLst {
         static PropsChipTypeList() {
 
             __lst.Insert(0, new Option() { Key = "PLACE_CHIP", Title = Lang.txtPLACE_CHIP });
-            __lst.Insert(1, new Option() { Key = "TELEBET_CHIP", Title = Lang.txtTELEBET_CHIP });
+            //__lst.Insert(1, new Option() { Key = "TELEBET_CHIP", Title = Lang.txtTELEBET_CHIP });
         }
 
         public static List<Option> Options { get { return __lst; } }

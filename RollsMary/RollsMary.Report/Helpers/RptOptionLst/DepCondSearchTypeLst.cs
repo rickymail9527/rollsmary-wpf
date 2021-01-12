@@ -28,7 +28,7 @@ namespace RollsMary.Report.Helpers.RptOptionLst {
                 if (!Share.Global.SysInfo.IsTelB) {
                     Options.Add(new Option() { Key = DepCondSearchType.O.ToString(), Title = Lang.txtOpCard });
                 }
-                Options.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
+                //Options.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
 
                 if (!Share.Global.SysInfo.IsTelB) {
                     Options.Add(new Option() { Key = DepCondSearchType.G.ToString(), Title = Lang.txtGMCard });

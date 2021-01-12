@@ -31371,27 +31371,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 本更電投存卡數.
         /// </summary>
-        public static string txtCustChipTranBShift {
-            get {
-                return ResourceManager.GetString("txtCustChipTranBShift", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 本更電投存卡數.
-        /// </summary>
         public static string txtCustChipTranTBShift {
             get {
                 return ResourceManager.GetString("txtCustChipTranTBShift", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投客人存卡.
-        /// </summary>
-        public static string txtCustChipTranTypeTB {
-            get {
-                return ResourceManager.GetString("txtCustChipTranTypeTB", resourceCulture);
             }
         }
         
@@ -61438,15 +61420,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 只顯示電投客人.
-        /// </summary>
-        public static string txtShowTelbCustOnly {
-            get {
-                return ResourceManager.GetString("txtShowTelbCustOnly", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 可簽額(萬).
         /// </summary>
         public static string txtShowUCredit {
@@ -65200,29 +65173,11 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 電投客人.
-        /// </summary>
-        public static string txtTelbCust {
-            get {
-                return ResourceManager.GetString("txtTelbCust", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 客人錢包(萬).
         /// </summary>
         public static string txtTelbCustWallet {
             get {
                 return ResourceManager.GetString("txtTelbCustWallet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投.
-        /// </summary>
-        public static string txtTelbDetail {
-            get {
-                return ResourceManager.GetString("txtTelbDetail", resourceCulture);
             }
         }
         
@@ -65263,29 +65218,11 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 電投數.
-        /// </summary>
-        public static string txtTelbNum {
-            get {
-                return ResourceManager.GetString("txtTelbNum", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 電投紀錄.
         /// </summary>
         public static string txtTelbRecord {
             get {
                 return ResourceManager.GetString("txtTelbRecord", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投紀錄不能加彩.
-        /// </summary>
-        public static string txtTelbRecordCannotAddCapital {
-            get {
-                return ResourceManager.GetString("txtTelbRecordCannotAddCapital", resourceCulture);
             }
         }
         
@@ -65593,15 +65530,6 @@ namespace RollsMary.Share.Resources {
         public static string txtTelebet {
             get {
                 return ResourceManager.GetString("txtTelebet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投出柴.
-        /// </summary>
-        public static string txtTELEBET_CHIP {
-            get {
-                return ResourceManager.GetString("txtTELEBET_CHIP", resourceCulture);
             }
         }
         
@@ -75536,24 +75464,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 電投存卡紀錄.
-        /// </summary>
-        public static string typeCUSTOMERCHIPTRANBDTL_Core {
-            get {
-                return ResourceManager.GetString("typeCUSTOMERCHIPTRANBDTL_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投客人存款及明細.
-        /// </summary>
-        public static string typeCUSTOMERCHIPTRANBLST_Core {
-            get {
-                return ResourceManager.GetString("typeCUSTOMERCHIPTRANBLST_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 客人記錄.
         /// </summary>
         public static string typeCUSTOMERDTL_Core {
@@ -75586,24 +75496,6 @@ namespace RollsMary.Share.Resources {
         public static string typeCUSTOMERTELBDTL_Core {
             get {
                 return ResourceManager.GetString("typeCUSTOMERTELBDTL_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投客人管理.
-        /// </summary>
-        public static string typeCUSTOMERTELBLST_Core {
-            get {
-                return ResourceManager.GetString("typeCUSTOMERTELBLST_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投客人管理V2.
-        /// </summary>
-        public static string typeCUSTOMERTELBLSTV2_Core {
-            get {
-                return ResourceManager.GetString("typeCUSTOMERTELBLSTV2_Core", resourceCulture);
             }
         }
         

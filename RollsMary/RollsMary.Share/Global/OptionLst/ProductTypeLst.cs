@@ -10,7 +10,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "A", Title = "A" });
             __lst.Add(new Option() { Key = "B", Title = "B" });
             __lst.Add(new Option() { Key = "Y", Title = Lang.txtOperating });
-            __lst.Add(new Option() { Key = "T", Title = Lang.txtTelbDetail });
+            //__lst.Add(new Option() { Key = "T", Title = Lang.txtTelbDetail });
         }
 
 

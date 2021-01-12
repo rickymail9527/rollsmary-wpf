@@ -21,7 +21,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = DepCondSearchType.C.ToString(), Title = Lang.txtCHSCard });
             __lst.Add(new Option() { Key = DepCondSearchType.H.ToString(), Title = Lang.txtFDeSlip });
             __lst.Add(new Option() { Key = DepCondSearchType.O.ToString(), Title = Lang.txtOpCard });
-            __lst.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
+            //__lst.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
             __lst.Add(new Option() { Key = DepCondSearchType.G.ToString(), Title = Lang.txtGMCard });
 
             __lst_CHIPSTORE2RPT.Add(new Option() { Key = DepCondSearchType.I.ToString(), Title = Lang.global_txtChipTranTypeI });
@@ -34,7 +34,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_CHIPSTORE2RPT.Add(new Option() { Key = DepCondSearchType.C.ToString(), Title = Lang.txtCHSCard });
             __lst_CHIPSTORE2RPT.Add(new Option() { Key = DepCondSearchType.H.ToString(), Title = Lang.txtFDeSlip });
             __lst_CHIPSTORE2RPT.Add(new Option() { Key = DepCondSearchType.O.ToString(), Title = Lang.txtOpCard });
-            __lst_CHIPSTORE2RPT.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
+            //__lst_CHIPSTORE2RPT.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
             __lst_CHIPSTORE2RPT.Add(new Option() { Key = DepCondSearchType.G.ToString(), Title = Lang.txtGMCard });
 
             __lstDIJC.Add(new Option() { Key = DepCondSearchType.I.ToString(), Title = Lang.global_txtChipTranTypeI });
@@ -47,7 +47,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstTelB.Add(new Option() { Key = DepCondSearchType.FI.ToString(), Title = Lang.txtFMSCard });
             __lstTelB.Add(new Option() { Key = DepCondSearchType.S.ToString(), Title = Lang.txtHSCard });
             __lstTelB.Add(new Option() { Key = DepCondSearchType.H.ToString(), Title = Lang.txtFDeSlip });
-            __lstTelB.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
+            //__lstTelB.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
 
 
             __lst_RCHIPTRANRPT.Add(new Option() { Key = DepCondSearchType.I.ToString(), Title = Lang.global_txtChipTranTypeI });
@@ -65,7 +65,7 @@ namespace RollsMary.Share.Global.OptionLst {
             if (!Share.Global.SysInfo.IsTelB) {
                 __lst_RCHIPTRANRPT.Add(new Option() { Key = DepCondSearchType.O.ToString(), Title = Lang.txtOpCard });
             }
-            __lst_RCHIPTRANRPT.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
+            //__lst_RCHIPTRANRPT.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
 
             if (!Share.Global.SysInfo.IsTelB) {
                 __lst_RCHIPTRANRPT.Add(new Option() { Key = DepCondSearchType.G.ToString(), Title = Lang.txtGMCard });

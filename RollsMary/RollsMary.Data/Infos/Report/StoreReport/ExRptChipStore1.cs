@@ -93,7 +93,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 AddLangDict("CapitalTranTypeS", _info.GetRptTranslatedCode(__langList, pLangCode, "CapitalTranTypeS", Lang.txtHSCard));              // 股本存卡
                 AddLangDict("CapitalTranTypeH", _info.GetRptTranslatedCode(__langList, pLangCode, "CapitalTranTypeH", Lang.typeCAPITALTRAN_H_DTL_Core));              // 凍結存款單
                 AddLangDict("CapitalTranTypeO", _info.GetRptTranslatedCode(__langList, pLangCode, "CapitalTranTypeO", Lang.txtCapitalTranO));              // 營運卡
-                AddLangDict("CustChipTranTypeTB", _info.GetRptTranslatedCode(__langList, pLangCode, "CustChipTranTypeTB", Lang.txtCustChipTranTypeTB));        // 電投客人存卡
+                //AddLangDict("CustChipTranTypeTB", _info.GetRptTranslatedCode(__langList, pLangCode, "CustChipTranTypeTB", Lang.txtCustChipTranTypeTB));        // 電投客人存卡
                 AddLangDict("CapitalTranTypeG", _info.GetRptTranslatedCode(__langList, pLangCode, "CapitalTranTypeG", Lang.txtGMCard));        // 團M存卡
                 AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(__langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard));              // 凍M存卡
                 AddLangDict("txtFrom", _info.GetRptTranslatedCode(__langList, pLangCode, "txtFrom", Lang.txtFr));                                           // 由
@@ -200,8 +200,8 @@ namespace RollsMary.Data.Infos.Report.Store {
                                            (pSearchType == "S" ? langDict["CapitalTranTypeS"] :
                                            (pSearchType == "H" ? langDict["CapitalTranTypeH"] :
                                            (pSearchType == "O" ? langDict["CapitalTranTypeO"] :
-                                           (pSearchType == "TB" ? langDict["CustChipTranTypeTB"] :
-                                           (pSearchType == "G" ? langDict["CapitalTranTypeG"] : langDict["CapitalTranTypeF"]))))))));
+                                           //(pSearchType == "TB" ? langDict["CustChipTranTypeTB"] :
+                                           (pSearchType == "G" ? langDict["CapitalTranTypeG"] : langDict["CapitalTranTypeF"])))))));
 
                 if (pSearchType == "B" || pSearchType == "TB") {
                     _sheet.Cells["A5"].Value = langDict["txtAgent"] + ": ";

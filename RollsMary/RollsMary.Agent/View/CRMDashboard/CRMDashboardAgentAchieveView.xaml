@@ -644,9 +644,9 @@
                                                     <TextBlock Text="{x:Static lang:Lang.txtCNY}" Style="{StaticResource TypeTextStyle}" />
                                                 </Border>
 
-                                                <Border Grid.Column="0" Grid.Row="1"  VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
+                                                <!--<Border Grid.Column="0" Grid.Row="1"  VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
                                                     <TextBlock Text="{x:Static lang:Lang.txtTelbDetail}" Style="{StaticResource TypeTextStyle}" />
-                                                </Border>
+                                                </Border>-->
 
                                                 <Border Grid.Column="1" Grid.Row="2" VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}">
                                                     <TextBlock Text="{x:Static lang:Lang.global_txtCustomerGroup_OP}" Style="{StaticResource TypeTextStyle}" />
