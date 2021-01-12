@@ -307,7 +307,6 @@
     <Content Include="Key\privateKey.pem" />
     <Content Include="Key\publicKey.pem" />
     <None Include="packages.config" />
-    <None Include="Properties\JenkinsLab.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
