@@ -8845,9 +8845,9 @@
   <data name="txtCustStatus" xml:space="preserve">
     <value>Customer status</value>
   </data>
-  <data name="txtCustTelCName" xml:space="preserve">
+  <!--<data name="txtCustTelCName" xml:space="preserve">
     <value>TeleBet chinese name</value>
-  </data>
+  </data>-->
   <data name="txtCutoff" xml:space="preserve">
     <value>Cut off</value>
   </data>
@@ -9529,15 +9529,15 @@
   <data name="txtEstReadyDate" xml:space="preserve">
     <value>Expected completion date</value>
   </data>
-  <data name="txteTelbetAccount" xml:space="preserve">
+  <!--<data name="txteTelbetAccount" xml:space="preserve">
     <value>EasyBet account</value>
-  </data>
-  <data name="txteTelbetRolling" xml:space="preserve">
+  </data>-->
+  <!--<data name="txteTelbetRolling" xml:space="preserve">
     <value>EasyBet rolling</value>
-  </data>
-  <data name="txteTelbetRolling_10M" xml:space="preserve">
+  </data>-->
+  <!--<data name="txteTelbetRolling_10M" xml:space="preserve">
     <value>EasyBet rolling (100M)</value>
-  </data>
+  </data>-->
   <data name="txtEventCode" xml:space="preserve">
     <value>Event code</value>
   </data>
@@ -11188,9 +11188,9 @@
   <data name="txtIsSummary" xml:space="preserve">
     <value>Show statistics</value>
   </data>
-  <data name="txtIsTelebetOrEasyBet" xml:space="preserve">
+  <!--<data name="txtIsTelebetOrEasyBet" xml:space="preserve">
     <value>TeleBet / EasyBet</value>
-  </data>
+  </data>-->
   <data name="txtIsTextInput" xml:space="preserve">
     <value>Text input</value>
   </data>
@@ -12037,9 +12037,9 @@
   <data name="txtMDFilter_AreaMacauProduct_Rolling_Op" xml:space="preserve">
     <value>Australia product - operation</value>
   </data>
-  <data name="txtMDFilter_AreaMacauProduct_Tel" xml:space="preserve">
+  <!--<data name="txtMDFilter_AreaMacauProduct_Tel" xml:space="preserve">
     <value>Australia product - TeleBet</value>
-  </data>
+  </data>-->
   <data name="txtMDFilter_AreaManilaProduct_Rolling_A" xml:space="preserve">
     <value>Manila Product - A</value>
   </data>
@@ -12052,9 +12052,9 @@
   <data name="txtMDFilter_AreaManilaProduct_Rolling_Op" xml:space="preserve">
     <value>Manila Product - Operation</value>
   </data>
-  <data name="txtMDFilter_AreaManilaProduct_Tel" xml:space="preserve">
+  <!--<data name="txtMDFilter_AreaManilaProduct_Tel" xml:space="preserve">
     <value>Manila Product - TeleBet</value>
-  </data>
+  </data>-->
   <data name="txtMDFilter_AreaOverseaProduct_Rolling_A" xml:space="preserve">
     <value>Overseas junket product distribution - A Play</value>
   </data>
@@ -12067,9 +12067,9 @@
   <data name="txtMDFilter_AreaOverseaProduct_Rolling_Op" xml:space="preserve">
     <value>Overseas junket product distribution - Operation</value>
   </data>
-  <data name="txtMDFilter_AreaOverseaProduct_Rolling_Tel" xml:space="preserve">
+  <!--<data name="txtMDFilter_AreaOverseaProduct_Rolling_Tel" xml:space="preserve">
     <value>Overseas junket product distribution - TeleBet</value>
-  </data>
+  </data>-->
   <data name="txtMDFilter_AreaOversea_Aust" xml:space="preserve">
     <value>Overseas junket rolling distribution - Australia</value>
   </data>
@@ -12280,18 +12280,18 @@
   <data name="txtMDFilter_ProductRoll_B" xml:space="preserve">
     <value>Product Distribution - B Play</value>
   </data>
-  <data name="txtMDFilter_ProductRoll_TEL" xml:space="preserve">
+  <!--<data name="txtMDFilter_ProductRoll_TEL" xml:space="preserve">
     <value>Product Distribution - TeleBet</value>
-  </data>
+  </data>-->
   <data name="txtMDFilter_Product_Rolling_CNY" xml:space="preserve">
     <value>Product Distribution - RMB</value>
   </data>
   <data name="txtMDFilter_Product_Rolling_Op" xml:space="preserve">
     <value>Product Distribution - Operations</value>
   </data>
-  <data name="txtMDFilter_Product_Rolling_Tel" xml:space="preserve">
+  <!--<data name="txtMDFilter_Product_Rolling_Tel" xml:space="preserve">
     <value>Product Distribution - TeleBet</value>
-  </data>
+  </data>-->
   <data name="txtMDFilter_RollingCashAndMarker_Cash" xml:space="preserve">
     <value>Cash and marker performance ratio - Cash</value>
   </data>
@@ -17441,9 +17441,9 @@
   <data name="txtTelbAgentWallet" xml:space="preserve">
     <value>EasyBet wallet</value>
   </data>
-  <data name="txtTelBatRate" xml:space="preserve">
+  <!--<data name="txtTelBatRate" xml:space="preserve">
     <value>TeleBet rate</value>
-  </data>
+  </data>-->
   <data name="txtTelbBPlayRatio_100" xml:space="preserve">
     <value>100%</value>
   </data>
@@ -17468,18 +17468,18 @@
   <!--<data name="txtTelbDetail" xml:space="preserve">
     <value>TeleBet</value>
   </data>-->
-  <data name="txtTelbetRolling" xml:space="preserve">
+  <!--<data name="txtTelbetRolling" xml:space="preserve">
     <value>TeleBet rolling</value>
-  </data>
-  <data name="txtTelbetRolling_10M" xml:space="preserve">
+  </data>-->
+  <!--<data name="txtTelbetRolling_10M" xml:space="preserve">
     <value>TeleBet rolling (100M)</value>
-  </data>
+  </data>-->
   <!--<data name="txtTelbNum" xml:space="preserve">
     <value>TeleBet amount</value>
   </data>-->
-  <data name="txtTelbRecord" xml:space="preserve">
+  <!--<data name="txtTelbRecord" xml:space="preserve">
     <value>TeleBet record</value>
-  </data>
+  </data>-->
   <!--<data name="txtTelbRecordCannotAddCapital" xml:space="preserve">
     <value>TeleBet record cannot add capital</value>
   </data>-->
@@ -17489,12 +17489,12 @@
   <data name="txtTelbReservationDateTime" xml:space="preserve">
     <value>Appointment</value>
   </data>
-  <data name="txtTelbRolling" xml:space="preserve">
+  <!--<data name="txtTelbRolling" xml:space="preserve">
     <value>TeleBet rolling</value>
-  </data>
-  <data name="txtTelbRollingCurrMonth" xml:space="preserve">
+  </data>-->
+  <!--<data name="txtTelbRollingCurrMonth" xml:space="preserve">
     <value>TeleBet rolling (This month)</value>
-  </data>
+  </data>-->
   <data name="txtTelbStartBet" xml:space="preserve">
     <value>Firist start TeleBet message</value>
   </data>
@@ -17546,9 +17546,9 @@
   <!--<data name="txtTelbWebPassword" xml:space="preserve">
     <value>TeleBet management web password</value>
   </data>-->
-  <data name="txtTelebet" xml:space="preserve">
+  <!--<data name="txtTelebet" xml:space="preserve">
     <value>TeleBet</value>
-  </data>
+  </data>-->
   <data name="txtTelExtAgent" xml:space="preserve">
     <value>Call account</value>
   </data>
@@ -17903,7 +17903,7 @@
   <data name="txtTotalRollingReturnM_10M" xml:space="preserve">
     <value>Return M rolling (100M)</value>
   </data>
-  <data name="txtTotalRollingTel" xml:space="preserve">
+  <!--<data name="txtTotalRollingTel" xml:space="preserve">
     <value>TeleBet rolling</value>
   </data>
   <data name="txtTotalRollingTelAgentCnt" xml:space="preserve">
@@ -17914,7 +17914,7 @@
   </data>
   <data name="txtTotalRollingTelebetAgentCnt" xml:space="preserve">
     <value>EasyBet account</value>
-  </data>
+  </data>-->
   <data name="txtTotalRollingWin" xml:space="preserve">
     <value>Total rolling win</value>
   </data>
@@ -22607,9 +22607,9 @@
   <data name="typeTELBCONFIRMRPT_Report" xml:space="preserve">
     <value>Customer Telebet confirmation report</value>
   </data>
-  <data name="typeTELBEMPTYPAGE_Core" xml:space="preserve">
+  <!--<data name="typeTELBEMPTYPAGE_Core" xml:space="preserve">
     <value>TeleBet confirmation</value>
-  </data>
+  </data>-->
   <data name="typeTELBONETIME_Core" xml:space="preserve">
     <value>One-time buy chip confirm</value>
   </data>
@@ -22625,9 +22625,9 @@
   <data name="typeTELEBETTRANLST_Core" xml:space="preserve">
     <value>TeleBet management record</value>
   </data>
-  <data name="typeTELEBET_ROOT_Core" xml:space="preserve">
+  <!--<data name="typeTELEBET_ROOT_Core" xml:space="preserve">
     <value>TeleBet</value>
-  </data>
+  </data>-->
   <data name="typeTELEBWALLETTRAN_SCMRPT_Core" xml:space="preserve">
     <value>Wallet in/out record (SCM) Report</value>
   </data>
@@ -22967,9 +22967,9 @@
   <data name="type_CounterChipCode_CNYB" xml:space="preserve">
     <value>CNY B</value>
   </data>
-  <data name="type_CounterChipCode_EB" xml:space="preserve">
+  <!--<data name="type_CounterChipCode_EB" xml:space="preserve">
     <value>EasyBet chip</value>
-  </data>
+  </data>-->
   <data name="type_CounterChipCode_HKD" xml:space="preserve">
     <value>HKD</value>
   </data>
@@ -27380,12 +27380,12 @@
   <data name="wShiftChipIOutAmt" xml:space="preserve">
     <value>Withdraw receipt amount (10K)</value>
   </data>
-  <data name="wShiftCustChipBInAmt" xml:space="preserve">
+  <!--<data name="wShiftCustChipBInAmt" xml:space="preserve">
     <value>TeleBet customer storage card amount (10K)</value>
-  </data>
-  <data name="wShiftCustChipBOutAmt" xml:space="preserve">
+  </data>-->
+  <!--<data name="wShiftCustChipBOutAmt" xml:space="preserve">
     <value>TeleBet customer withdraw card amount (10K)</value>
-  </data>
+  </data>-->
   <data name="wShiftDate" xml:space="preserve">
     <value>Shift handover date</value>
   </data>
@@ -27761,30 +27761,30 @@
   <data name="wTelbCreditTypeAmount10K" xml:space="preserve">
     <value>Credit type/amount (10K)</value>
   </data>
-  <data name="wTelbCustomerID" xml:space="preserve">
+  <!--<data name="wTelbCustomerID" xml:space="preserve">
     <value>TeleBet account</value>
-  </data>
+  </data>-->
   <data name="wTelbExpirDate" xml:space="preserve">
     <value>Due Date</value>
   </data>
   <!--<data name="wTelbLoginID" xml:space="preserve">
     <value>TeleBet login ID</value>
   </data>-->
-  <data name="wTelBRollingAmt" xml:space="preserve">
+  <!--<data name="wTelBRollingAmt" xml:space="preserve">
     <value>TeleBet rolling amount (10K)</value>
-  </data>
+  </data>-->
   <data name="wTelbSMS" xml:space="preserve">
     <value>Message number</value>
   </data>
   <data name="wTelBusiness" xml:space="preserve">
     <value>Telephone(Company)</value>
   </data>
-  <data name="wTelebetDateTime" xml:space="preserve">
+  <!--<data name="wTelebetDateTime" xml:space="preserve">
     <value>TeleBet datetime</value>
   </data>
   <data name="wTelebetPhoneNumber" xml:space="preserve">
     <value>TeleBet telephone number</value>
-  </data>
+  </data>-->
   <data name="wTelephone" xml:space="preserve">
     <value>Telephone</value>
   </data>

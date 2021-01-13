@@ -668,7 +668,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             GridViewColumn _Col_wChipCode = new GridViewColumn { Header = Lang.wChipCode, DisplayMemberBinding = new Binding("wChipCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipCodeTypeLst.Options } };
             GridViewColumn _Col_wRolling = new GridViewColumn { Header = Lang.wRollingAmt, DisplayMemberBinding = new Binding("wRolling") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
 
-            GridViewColumn _Col_wCustomerID = new GridViewColumn { Header = Lang.wTelbCustomerID, DisplayMemberBinding = new Binding("wCustomerID") };
+           // GridViewColumn _Col_wCustomerID = new GridViewColumn { Header = Lang.wTelbCustomerID, DisplayMemberBinding = new Binding("wCustomerID") };
             GridViewColumn _Col_wCustomerCName = new GridViewColumn { Header = Lang.global_txtCustName, DisplayMemberBinding = new Binding("wCustomerCName") };
 
             GridViewColumn _Col_wTranType_Chip = new GridViewColumn { Header = Lang.wType, DisplayMemberBinding = new Binding("wTranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipTranTypeLst.Options } };
@@ -709,7 +709,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _GridView.Columns.Add(_Col_wRolling);
                     break;
                 case "TELBEMPTYPAGE":
-                    _GridView.Columns.Add(_Col_wCustomerID);
+                    //_GridView.Columns.Add(_Col_wCustomerID);
                     break;
                 case "CUSTEXTERNALROLLAPPROVAL":
                     _GridView.Columns.Add(_Col_wCustomerCName);

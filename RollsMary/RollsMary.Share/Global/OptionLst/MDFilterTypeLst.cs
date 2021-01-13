@@ -22,7 +22,7 @@ namespace RollsMary.Share.Global.OptionLst {
             //產品分佈 - 
             _lst.Add(new Option() { Key = "PRODUCT_ROLLING_A", Title = Lang.txtMDFilter_ProductRoll_A }); //產品分佈 - A數
             _lst.Add(new Option() { Key = "PRODUCT_ROLLING_B", Title = Lang.txtMDFilter_ProductRoll_B });//產品分佈 - B數
-            _lst.Add(new Option() { Key = "PRODUCT_ROLLING_TEL", Title = Lang.txtMDFilter_Product_Rolling_Tel });//產品分佈 - 電投
+            //_lst.Add(new Option() { Key = "PRODUCT_ROLLING_TEL", Title = Lang.txtMDFilter_Product_Rolling_Tel });//產品分佈 - 電投
             _lst.Add(new Option() { Key = "PRODUCT_ROLLING_OP", Title = Lang.txtMDFilter_Product_Rolling_Op });//產品分佈 - 營運
             _lst.Add(new Option() { Key = "PRODUCT_ROLLING_CNY", Title = Lang.txtMDFilter_Product_Rolling_CNY });//產品分佈 - 人民幣
 
@@ -48,7 +48,7 @@ namespace RollsMary.Share.Global.OptionLst {
             //澳洲產品分佈 - 
             _lst.Add(new Option() { Key = "AREAMACAUPRODUCT_ROLLING_A", Title = Lang.txtMDFilter_AreaMacauProduct_Rolling_A }); //澳洲產品分佈 - A數
             _lst.Add(new Option() { Key = "AREAMACAUPRODUCT_ROLLING_B", Title = Lang.txtMDFilter_AreaMacauProduct_Rolling_B });//澳洲產品分佈 - B數
-            _lst.Add(new Option() { Key = "AREAMACAUPRODUCT_TEL", Title = Lang.txtMDFilter_AreaMacauProduct_Tel });//澳洲產品分佈 - 電投
+            //_lst.Add(new Option() { Key = "AREAMACAUPRODUCT_TEL", Title = Lang.txtMDFilter_AreaMacauProduct_Tel });//澳洲產品分佈 - 電投
             _lst.Add(new Option() { Key = "AREAMACAUPRODUCT_ROLLING_OP", Title = Lang.txtMDFilter_AreaMacauProduct_Rolling_Op });//澳洲產品分佈 - 營運
             _lst.Add(new Option() { Key = "AREAMACAUPRODUCT_ROLLING_CNY", Title = Lang.txtMDFilter_AreaMacauProduct_Rolling_CNY });//澳洲產品分佈 - 人民幣
 
@@ -56,7 +56,7 @@ namespace RollsMary.Share.Global.OptionLst {
             //馬尼拉產品分佈 - 
             _lst.Add(new Option() { Key = "AREAMANILAPRODUCT_ROLLING_A", Title = Lang.txtMDFilter_AreaManilaProduct_Rolling_A }); //馬尼拉產品分佈 - A數
             _lst.Add(new Option() { Key = "AREAMANILAPRODUCT_ROLLING_B", Title = Lang.txtMDFilter_AreaManilaProduct_Rolling_B });//馬尼拉產品分佈 - B數
-            _lst.Add(new Option() { Key = "AREAMANILAPRODUCT_TEL", Title = Lang.txtMDFilter_AreaManilaProduct_Tel });//馬尼拉產品分佈 - 電投
+            //_lst.Add(new Option() { Key = "AREAMANILAPRODUCT_TEL", Title = Lang.txtMDFilter_AreaManilaProduct_Tel });//馬尼拉產品分佈 - 電投
             _lst.Add(new Option() { Key = "AREAMANILAPRODUCT_ROLLING_OP", Title = Lang.txtMDFilter_AreaManilaProduct_Rolling_Op });// - 營運馬尼拉產品分佈
             _lst.Add(new Option() { Key = "AREAMANILAPRODUCT_ROLLING_CNY", Title = Lang.txtMDFilter_AreaManilaProduct_Rolling_CNY });//馬尼拉產品分佈 - 人民幣
 
@@ -68,7 +68,7 @@ namespace RollsMary.Share.Global.OptionLst {
             //海外聽產品分佈 - 
             _lst.Add(new Option() { Key = "AREAOVERSEAPRODUCT_ROLLING_A", Title = Lang.txtMDFilter_AreaOverseaProduct_Rolling_A }); //海外聽產品分佈 - A數
             _lst.Add(new Option() { Key = "AREAOVERSEAPRODUCT_ROLLING_B", Title = Lang.txtMDFilter_AreaOverseaProduct_Rolling_B });//海外聽產品分佈 - B數
-            _lst.Add(new Option() { Key = "AREAOVERSEAPRODUCT_ROLLING_TEL", Title = Lang.txtMDFilter_AreaOverseaProduct_Rolling_Tel });//海外聽產品分佈 - 電投
+            //_lst.Add(new Option() { Key = "AREAOVERSEAPRODUCT_ROLLING_TEL", Title = Lang.txtMDFilter_AreaOverseaProduct_Rolling_Tel });//海外聽產品分佈 - 電投
             _lst.Add(new Option() { Key = "AREAOVERSEAPRODUCT_ROLLING_OP", Title = Lang.txtMDFilter_AreaOverseaProduct_Rolling_Op });//海外聽產品分佈 - 營運
             _lst.Add(new Option() { Key = "AREAOVERSEAPRODUCT_ROLLING_CNY", Title = Lang.txtMDFilter_AreaOverseaProduct_Rolling_CNY });//海外聽產品分佈 - 人民幣
 

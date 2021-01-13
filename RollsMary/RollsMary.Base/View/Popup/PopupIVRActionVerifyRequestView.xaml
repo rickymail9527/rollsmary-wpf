@@ -192,7 +192,7 @@
                         </Border>
                     </Border>
 
-                    <Border
+                    <!--<Border
                         Grid.Row="3"
                         Grid.Column="0"
                         Style="{StaticResource BorderStyle_LeftTop}"
@@ -212,7 +212,7 @@
                                 <CheckBox x:Name="cbIsTelebetOrEasyBet" IsChecked="{Binding IsTelebetOrEasyBet}" />
                             </StackPanel>
                         </Border>
-                    </Border>
+                    </Border>-->
 
                     <Border
                         Grid.Row="3"
@@ -231,7 +231,7 @@
                     </Border>
 
                     <Border
-                        Grid.Row="4"
+                        Grid.Row="3"
                         Grid.Column="0"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding VisRatio}">
@@ -241,7 +241,7 @@
                     </Border>
 
                     <Border
-                        Grid.Row="4"
+                        Grid.Row="3"
                         Grid.Column="1"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding VisRatio}">
@@ -279,7 +279,7 @@
                     </Border>
 
                     <Border
-                        Grid.Row="5"
+                        Grid.Row="4"
                         Grid.Column="0"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding VisIsCompRate}">
@@ -289,7 +289,7 @@
                     </Border>
 
                     <Border
-                        Grid.Row="5"
+                        Grid.Row="4"
                         Grid.Column="1"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding VisIsCompRate}">
@@ -317,7 +317,7 @@
                     </Border>
 
                     <Border
-                        Grid.Row="6"
+                        Grid.Row="5"
                         Grid.Column="0"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
@@ -327,7 +327,7 @@
                     </Border>
 
                     <Border
-                        Grid.Row="6"
+                        Grid.Row="5"
                         Grid.Column="1"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
@@ -359,7 +359,7 @@
                     </Border>
 
                     <Border
-                        Grid.Row="7"
+                        Grid.Row="6"
                         Grid.Column="0"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
@@ -369,7 +369,7 @@
                     </Border>
 
                     <Border
-                        Grid.Row="7"
+                        Grid.Row="6"
                         Grid.Column="1"
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
@@ -390,7 +390,7 @@
                         </Border>
                     </Border>
 
-                    <Border
+                    <!--<Border
                         Grid.Row="7"
                         Grid.Column="2"
                         Style="{StaticResource BorderStyle_LeftTop}"
@@ -404,7 +404,7 @@
                         Style="{StaticResource BorderStyle_LeftTop}"
                         Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
                         <Border Style="{StaticResource BorderStyle_RightBottom}" />
-                    </Border>
+                    </Border>-->
                 </Grid>
 
                 <!--<DockPanel>

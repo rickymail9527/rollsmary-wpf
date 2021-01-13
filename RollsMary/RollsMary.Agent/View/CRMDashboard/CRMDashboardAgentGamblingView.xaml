@@ -178,7 +178,7 @@
                                                 </dxg:GridColumn.CellTemplate>
                                             </dxg:GridColumn>
                                         </dxg:GridControlBand>
-                                        <dxg:GridControlBand Header="{x:Static lang:Lang.typeTELEBET_ROOT_Core}"  VisibleIndex="4">
+                                        <!--<dxg:GridControlBand Header="{x:Static lang:Lang.typeTELEBET_ROOT_Core}"  VisibleIndex="4">
                                             <dxg:GridControlBand.HeaderStyle>
                                                 <Style  TargetType="{x:Type dxg:BaseGridHeader}">
                                                     <Setter Property="Background" Value="#f79646"/>
@@ -206,7 +206,7 @@
                                                     </DataTemplate>
                                                 </dxg:GridColumn.CellTemplate>
                                             </dxg:GridColumn>
-                                        </dxg:GridControlBand>
+                                        </dxg:GridControlBand>-->
                                     </dxg:GridControl.Bands>
                                     <dxg:GridControl.View>
                                         <dxg:TableView UseLightweightTemplates ="None"

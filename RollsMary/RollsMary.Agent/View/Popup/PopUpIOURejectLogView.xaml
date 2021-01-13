@@ -188,7 +188,7 @@
                                 </RadioButton.Content>
                             </RadioButton>
 
-                            <RadioButton
+                            <!--<RadioButton
                                 Grid.Column="1"
                                 VerticalContentAlignment="Center"
                                 IsChecked="{Binding IsTelbCustomer}">
@@ -201,7 +201,7 @@
                                             Text="{Binding TelbCustomerID}" />
                                     </StackPanel>
                                 </RadioButton.Content>
-                            </RadioButton>
+                            </RadioButton>-->
 
                             <RadioButton Grid.Column="2" IsChecked="{Binding IsCustomer, Mode=TwoWay}">
                                 <RadioButton.Content>

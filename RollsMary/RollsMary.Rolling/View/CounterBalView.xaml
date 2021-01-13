@@ -1548,7 +1548,7 @@
                                             Style="{StaticResource RightAlignStyle}"
                                             Text="{Binding TotalCountAmt}" />
 
-                                        <TextBlock
+                                        <!--<TextBlock
                                             Grid.Row="13"
                                             Grid.Column="0"
                                             Style="{StaticResource RightAlignStyle}"
@@ -1580,7 +1580,7 @@
                                             CommandParameter="btnShiftCustChipBOutAmt"
                                             Style="{StaticResource FlatButtonStyle}">
                                             <TextBlock Foreground="Blue" Text="{Binding CounterBalAuditV2Result.wShiftCustChipBOutAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                        </Button>
+                                        </Button>-->
 
                                         <TextBlock
                                             Grid.Row="15"

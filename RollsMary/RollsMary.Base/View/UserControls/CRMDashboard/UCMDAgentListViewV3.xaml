@@ -1030,7 +1030,7 @@
                                     </dxg:GridColumn.CellStyle>
                                 </dxg:GridColumn>
 
-                                <dxg:GridColumn 
+                                <!--<dxg:GridColumn 
                             Binding="{Binding wCurrTtlRollingTel, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                             Header="{x:Static lang:Lang.txtTelbRolling}">
                                     <dxg:GridColumn.EditSettings>
@@ -1040,7 +1040,7 @@
                                         <Style >
                                         </Style>
                                     </dxg:GridColumn.CellStyle>
-                                </dxg:GridColumn>
+                                </dxg:GridColumn>-->
 
                             </dxg:GridControl.Columns>
 

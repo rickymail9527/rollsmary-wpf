@@ -32,11 +32,11 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "OPERATE_AGENT_CNT", Title = Lang.txtTeamTargetType_OperateAgentCnt, wDescr = TeamTargetTypeUnit.Person.ToString() });
             __lst.Add(new Option() { Key = "CNY_AGENT_CNT", Title = Lang.txtTeamTargetType_CNYAgentCnt, wDescr = TeamTargetTypeUnit.Person.ToString() });
             __lst.Add(new Option() { Key = "AANDB_AGENT_CNT", Title = Lang.txtTeamTargetType_AandBAgentCnt, wDescr = TeamTargetTypeUnit.Person.ToString() });
-            __lst.Add(new Option() { Key = "TOTAL_ROLLING_TEL_AGENT_CNT", Title = Lang.txtTotalRollingTelAgentCnt, wDescr = TeamTargetTypeUnit.Person.ToString() });
-            __lst.Add(new Option() { Key = "TOTAL_TELEBET_AGENT_CNT", Title = Lang.txtTotalRollingTelebetAgentCnt, wDescr = TeamTargetTypeUnit.Person.ToString() });
+            //__lst.Add(new Option() { Key = "TOTAL_ROLLING_TEL_AGENT_CNT", Title = Lang.txtTotalRollingTelAgentCnt, wDescr = TeamTargetTypeUnit.Person.ToString() });
+            //__lst.Add(new Option() { Key = "TOTAL_TELEBET_AGENT_CNT", Title = Lang.txtTotalRollingTelebetAgentCnt, wDescr = TeamTargetTypeUnit.Person.ToString() });
             __lst.Add(new Option() { Key = "TOTAL_ROLLING", Title = Lang.txtTeamTargetType_TotalRolling, wDescr = TeamTargetTypeUnit.TenK.ToString() });
-            __lst.Add(new Option() { Key = "TOTAL_ROLLING_TEL", Title = Lang.txtTotalRollingTel, wDescr = TeamTargetTypeUnit.TenK.ToString() });
-            __lst.Add(new Option() { Key = "TOTAL_ROLLING_TELEBET", Title = Lang.txtTotalRollingTelebet, wDescr = TeamTargetTypeUnit.TenK.ToString() });
+            //__lst.Add(new Option() { Key = "TOTAL_ROLLING_TEL", Title = Lang.txtTotalRollingTel, wDescr = TeamTargetTypeUnit.TenK.ToString() });
+            //__lst.Add(new Option() { Key = "TOTAL_ROLLING_TELEBET", Title = Lang.txtTotalRollingTelebet, wDescr = TeamTargetTypeUnit.TenK.ToString() });
             __lst.Add(new Option() { Key = "AREA_MACAU", Title = Lang.txtTeamTargetType_Macau, wDescr = TeamTargetTypeUnit.Person.ToString() });
             __lst.Add(new Option() { Key = "AREA_PHILIPPINES", Title = Lang.txtTeamTargetType_Philippines, wDescr = TeamTargetTypeUnit.Person.ToString() });
             __lst.Add(new Option() { Key = "AREA_KOREA", Title = Lang.txtTeamTargetType_Korea, wDescr = TeamTargetTypeUnit.Person.ToString() });

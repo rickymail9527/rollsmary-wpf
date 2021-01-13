@@ -156,8 +156,8 @@
                                                     DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wDepositor}"
                                                     DisplayMemberBinding="{Binding wDepositor}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wTelbCustomerID}"
-                                                    DisplayMemberBinding="{Binding wTelbCustomerID}"/>
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.wTelbCustomerID}"
+                                                    DisplayMemberBinding="{Binding wTelbCustomerID}"/>-->
                             <GridViewColumn Header="{x:Static lang:Lang.wTranType}"
                                                     DisplayMemberBinding="{Binding wTranType,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ChipTranTypeLst.Options}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wCashChip_Tenk}"

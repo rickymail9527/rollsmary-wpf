@@ -243,7 +243,7 @@
 						</TextBlock>
 					</StackPanel>
 
-					<StackPanel
+					<!--<StackPanel
 								Grid.Row="0"
 								Grid.Column="6"
 								HorizontalAlignment="Center"
@@ -264,8 +264,8 @@
 									<Setter Property="Text" Value="{Binding TopAccountData.Product_Rolling_TelCnt}"/>
 									<Style.Triggers>
 										<DataTrigger Binding="{Binding TopAccountData.TargetTotalRollingTelAgentCnt}" Value="0">
-											<Setter Property="Text" Value="--"/>
-										</DataTrigger>
+                                            <Setter Property="Text" Value=""></Setter>
+                                        </DataTrigger>
 									</Style.Triggers>
 								</Style>
 
@@ -295,18 +295,18 @@
 									<Setter Property="Text" Value="{Binding TopAccountData.TotalRolling_TelebetCnt}"/>
 									<Style.Triggers>
 										<DataTrigger Binding="{Binding TopAccountData.TargetTotalTelebetAgentCnt}" Value="0">
-											<Setter Property="Text" Value="--"/>
+											<Setter Property="Text" Value=""/>
 										</DataTrigger>
 									</Style.Triggers>
 								</Style>
 
 							</TextBlock.Resources>
 						</TextBlock>
-					</StackPanel>
+					</StackPanel>-->
 
 					<StackPanel
 								Grid.Row="0"
-								Grid.Column="8"
+								Grid.Column="6"
 								HorizontalAlignment="Center"
 								VerticalAlignment="Center">
 						<StackPanel Orientation="Horizontal">
@@ -336,7 +336,7 @@
 
 					<StackPanel
 								Grid.Row="0"
-								Grid.Column="9"
+								Grid.Column="7"
 								HorizontalAlignment="Center"
 								VerticalAlignment="Center">
 						<StackPanel Orientation="Horizontal">
@@ -609,7 +609,7 @@
 
 
 
-                    <StackPanel
+                    <!--<StackPanel
 								Grid.Row="0"
 								Grid.Column="7"
 								HorizontalAlignment="Center"
@@ -630,7 +630,7 @@
                                     <Setter Property="Text" Value="{Binding TopAccountData.Product_Rolling_Tel, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"/>
 									<Style.Triggers>
                                         <DataTrigger Binding="{Binding TopAccountData.TargetTotalRollingTel}" Value="0">
-											<Setter Property="Text" Value="--"/>
+											<Setter Property="Text" Value=""/>
 										</DataTrigger>
 									</Style.Triggers>
 								</Style>
@@ -660,14 +660,14 @@
                                     <Setter Property="Text" Value="{Binding TopAccountData.TotalRolling_Telebet, Converter={StaticResource AmountConvertor}, ConverterParameter='M4'}"/>
 									<Style.Triggers>
                                         <DataTrigger Binding="{Binding TopAccountData.TargetTotalRollingTelebet}" Value="0">
-											<Setter Property="Text" Value="--"/>
+											<Setter Property="Text" Value=""/>
 										</DataTrigger>
 									</Style.Triggers>
 								</Style>
 
 							</TextBlock.Resources>
 						</TextBlock>
-					</StackPanel>
+					</StackPanel>-->
 
 				   
 

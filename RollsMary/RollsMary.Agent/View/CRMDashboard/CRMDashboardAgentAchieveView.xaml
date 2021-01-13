@@ -830,7 +830,7 @@
                                                     Header="{x:Static lang:Lang.txtCRMWinLossRatio}"  HeaderContainerStyle="{StaticResource CHeaderStyle}"/>
 
 
-                                                    <GridViewColumn HeaderContainerStyle="{StaticResource THeaderStyle}">
+                                                    <!--<GridViewColumn HeaderContainerStyle="{StaticResource THeaderStyle}">
                                                         <GridViewColumn.HeaderTemplate>
                                                             <DataTemplate>
                                                                 <StackPanel>
@@ -847,7 +847,7 @@
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
-                                                    </GridViewColumn>
+                                                    </GridViewColumn>-->
 
                                                     <GridViewColumn HeaderContainerStyle="{StaticResource THeaderStyle}">
                                                         <GridViewColumn.HeaderTemplate>

@@ -20,9 +20,9 @@ namespace RollsMary.Base.IVRService {
                 } else if (wActionType == "MARKER_ROLL" || wActionType == "CHIPB_ROLL") {
                     _rtn = _rtn + "," + Lang.txtActionRatio + string.Format(ConstantString.STR_AMT_FORMAT_SMS, wRatio) + Lang.txtPercentageSign;
 
-                    if (wIsTeleBet == "Y") {
-                        _rtn = _rtn + "," + Lang.txtIsTelebetOrEasyBet;
-                    }
+                    //if (wIsTeleBet == "Y") {
+                    //    _rtn = _rtn + "," + Lang.txtIsTelebetOrEasyBet;
+                    //}
 
                     if (wActionType == "MARKER_ROLL") {
                         if (!string.IsNullOrEmpty(wSourceCurrCode)) {

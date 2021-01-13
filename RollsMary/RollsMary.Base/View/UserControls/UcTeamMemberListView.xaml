@@ -317,7 +317,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingTelAgentCnt}">
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingTelAgentCnt}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel>
@@ -335,7 +335,7 @@
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
 
                         <GridViewColumn Header="{x:Static lang:Lang.txtGroupTotalRolling}">
                             <GridViewColumn.CellTemplate>
@@ -347,7 +347,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingTel}">
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtTotalRollingTel}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel>
@@ -365,7 +365,7 @@
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
 
                         <GridViewColumn Header="{x:Static lang:Lang.txtMacau}">
                             <GridViewColumn.CellTemplate>

@@ -454,20 +454,20 @@ namespace RollsMary.Base.ViewModel.Popup {
             TargetAandBAgentCntTips = Lang.txtTarget + Lang.txtABAccount + Lang.txtNumberCount + "\n"
                + (TopAccountData.TargetAandBAgentCnt).ToString();
 
-            TargetTotalRollingTelAgentCntTips = Lang.txtTarget + Lang.wTelbCustomerID + Lang.txtNumberCount + "\n"
-               + (TopAccountData.TargetTotalRollingTelAgentCnt).ToString();
+            //TargetTotalRollingTelAgentCntTips = Lang.txtTarget + Lang.wTelbCustomerID + Lang.txtNumberCount + "\n"
+            //   + (TopAccountData.TargetTotalRollingTelAgentCnt).ToString();
 
-            TargetTotalTelebetAgentCntTips = Lang.txtTarget + Lang.txteTelbetAccount + Lang.txtNumberCount + "\n"
-               + (TopAccountData.TargetTotalTelebetAgentCnt).ToString();
+            //TargetTotalTelebetAgentCntTips = Lang.txtTarget + Lang.txteTelbetAccount + Lang.txtNumberCount + "\n"
+            //   + (TopAccountData.TargetTotalTelebetAgentCnt).ToString();
 
             TargetTotalRollingTips = Lang.txtTarget + Lang.txtCompTotalRolling + Lang.txtNumberCount + "\n"
                 + (TopAccountData.TargetTotalRolling / 100000000).ToString() + Lang.hundredm;
 
-            TargetTotalRollingTelTips = Lang.txtTarget + Lang.txtTelbetRolling + Lang.txtNumberCount + "\n"
-                + (TopAccountData.TargetTotalRollingTel / 100000000).ToString() + Lang.hundredm;
+            //TargetTotalRollingTelTips = Lang.txtTarget + Lang.txtTelbetRolling + Lang.txtNumberCount + "\n"
+            //    + (TopAccountData.TargetTotalRollingTel / 100000000).ToString() + Lang.hundredm;
 
-            TargetTotalRollingTelebetTips = Lang.txtTarget + Lang.txteTelbetRolling + Lang.txtNumberCount + "\n"
-                + (TopAccountData.TargetTotalRollingTelebet / 100000000).ToString() + Lang.hundredm;
+            //TargetTotalRollingTelebetTips = Lang.txtTarget + Lang.txteTelbetRolling + Lang.txtNumberCount + "\n"
+            //    + (TopAccountData.TargetTotalRollingTelebet / 100000000).ToString() + Lang.hundredm;
 
             TargetAreaMacauTips = Lang.txtTarget + Lang.txtMacau + Lang.txtNumberCount + "\n"
                + (TopAccountData.TargetAreaMacau).ToString();

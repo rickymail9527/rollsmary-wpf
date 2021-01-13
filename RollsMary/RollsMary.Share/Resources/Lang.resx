@@ -15655,15 +15655,15 @@
   <data name="typeTEAMTARGET_SETTING_Core" xml:space="preserve">
     <value>組別目標設定</value>
   </data>
-  <data name="typeTELBAPPROVALDTL_Core" xml:space="preserve">
+  <!--<data name="typeTELBAPPROVALDTL_Core" xml:space="preserve">
     <value>電投確定</value>
-  </data>
+  </data>-->
   <data name="typeTELBCONFIRMRPT_Report" xml:space="preserve">
     <value>客人電投確認報表</value>
   </data>
-  <data name="typeTELBEMPTYPAGE_Core" xml:space="preserve">
+  <!--<data name="typeTELBEMPTYPAGE_Core" xml:space="preserve">
     <value>電投確認</value>
-  </data>
+  </data>-->
   <data name="typeTELBONETIME_Core" xml:space="preserve">
     <value>一次性買碼確定</value>
   </data>
@@ -15676,12 +15676,12 @@
   <data name="typeTELEBETROLLINGREQUESTLST_Core" xml:space="preserve">
     <value>現金轉泥碼管理</value>
   </data>
-  <data name="typeTELEBETTRANLST_Core" xml:space="preserve">
+  <!--<data name="typeTELEBETTRANLST_Core" xml:space="preserve">
     <value>電投記錄管理</value>
-  </data>
-  <data name="typeTELEBET_ROOT_Core" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeTELEBET_ROOT_Core" xml:space="preserve">
     <value>電投</value>
-  </data>
+  </data>-->
   <data name="typeTICKETBOOKING_Core" xml:space="preserve">
     <value>船票預訂</value>
   </data>
@@ -15958,18 +15958,18 @@
   <data name="type_CounterChipCode_TWDB" xml:space="preserve">
     <value>新台幣B</value>
   </data>
-  <data name="type_CounterChipCode_EB" xml:space="preserve">
+  <!--<data name="type_CounterChipCode_EB" xml:space="preserve">
     <value>好E投碼</value>
-  </data>
-  <data name="type_CounterChipCode_TB" xml:space="preserve">
+  </data>-->
+  <!--<data name="type_CounterChipCode_TB" xml:space="preserve">
     <value>電投碼</value>
-  </data>
-  <data name="type_CounterChipCode_EC" xml:space="preserve">
+  </data>-->
+  <!--<data name="type_CounterChipCode_EC" xml:space="preserve">
     <value>E城碼</value>
-  </data>
-  <data name="type_CounterChipCode_NEB" xml:space="preserve">
+  </data>-->
+  <!--<data name="type_CounterChipCode_NEB" xml:space="preserve">
     <value>新好E投碼</value>
-  </data>
+  </data>-->
   <data name="type_CounterChipCode_POKER" xml:space="preserve">
     <value>POKER碼</value>
   </data>
@@ -19987,12 +19987,12 @@
   <data name="wShiftChipIOutAmt" xml:space="preserve">
     <value>取單總數(萬)</value>
   </data>
-  <data name="wShiftCustChipBInAmt" xml:space="preserve">
+  <!--<data name="wShiftCustChipBInAmt" xml:space="preserve">
     <value>電投客人存卡總數(萬)</value>
-  </data>
-  <data name="wShiftCustChipBOutAmt" xml:space="preserve">
+  </data>-->
+  <!--<data name="wShiftCustChipBOutAmt" xml:space="preserve">
     <value>電投客人取卡總數(萬)</value>
-  </data>
+  </data>-->
   <data name="wShiftDate" xml:space="preserve">
     <value>交更日期</value>
   </data>
@@ -20362,30 +20362,30 @@
   <data name="wTelbCreditType" xml:space="preserve">
     <value>批額類型</value>
   </data>
-  <data name="wTelbCustomerID" xml:space="preserve">
+  <!--<data name="wTelbCustomerID" xml:space="preserve">
     <value>電投戶口</value>
-  </data>
+  </data>-->
   <data name="wTelbExpirDate" xml:space="preserve">
     <value>到期日期</value>
   </data>
   <!--<data name="wTelbLoginID" xml:space="preserve">
     <value>電投登入戶口</value>
   </data>-->
-  <data name="wTelBRollingAmt" xml:space="preserve">
+  <!--<data name="wTelBRollingAmt" xml:space="preserve">
     <value>電投轉碼數(萬)</value>
-  </data>
+  </data>-->
   <data name="wTelbSMS" xml:space="preserve">
     <value>訊息號碼</value>
   </data>
   <data name="wTelBusiness" xml:space="preserve">
     <value>電話(公司)</value>
   </data>
-  <data name="wTelebetDateTime" xml:space="preserve">
+  <!--<data name="wTelebetDateTime" xml:space="preserve">
     <value>電投時間</value>
-  </data>
-  <data name="wTelebetPhoneNumber" xml:space="preserve">
+  </data>-->
+  <!--<data name="wTelebetPhoneNumber" xml:space="preserve">
     <value>電投號碼</value>
-  </data>
+  </data>-->
   <data name="wTelephone" xml:space="preserve">
     <value>電話</value>
   </data>
@@ -22813,10 +22813,10 @@
     <value>海外點轉碼
 (本月)</value>
   </data>
-  <data name="txtTelbRollingCurrMonth" xml:space="preserve">
+  <!--<data name="txtTelbRollingCurrMonth" xml:space="preserve">
     <value>電投轉碼
 (本月)</value>
-  </data>
+  </data>-->
   <data name="txtCashRolling" xml:space="preserve">
     <value>現金轉碼</value>
   </data>
@@ -22832,9 +22832,9 @@
   <data name="txtOverseaRolling" xml:space="preserve">
     <value>海外點轉碼</value>
   </data>
-  <data name="txtTelbRolling" xml:space="preserve">
+  <!--<data name="txtTelbRolling" xml:space="preserve">
     <value>電投轉碼</value>
-  </data>
+  </data>-->
   <data name="txtWinLossCurrMonth" xml:space="preserve">
     <value>上下數 (本月)</value>
   </data>
@@ -22979,9 +22979,9 @@
   <data name="txtMDFilter_ProductRoll_B" xml:space="preserve">
     <value>產品分佈 - B數</value>
   </data>
-  <data name="txtMDFilter_ProductRoll_TEL" xml:space="preserve">
+  <!--<data name="txtMDFilter_ProductRoll_TEL" xml:space="preserve">
     <value>產品分佈 - 電投</value>
-  </data>
+  </data>-->
   <data name="txtMDFilter_AreaMacauProduct_Rolling_A" xml:space="preserve">
     <value>澳洲產品分佈 - A數</value>
   </data>
@@ -22994,9 +22994,9 @@
   <data name="txtMDFilter_AreaMacauProduct_Rolling_Op" xml:space="preserve">
     <value>澳洲產品分佈 - 營運</value>
   </data>
-  <data name="txtMDFilter_AreaMacauProduct_Tel" xml:space="preserve">
+  <!--<data name="txtMDFilter_AreaMacauProduct_Tel" xml:space="preserve">
     <value>澳洲產品分佈 - 電投</value>
-  </data>
+  </data>-->
   <data name="txtMDFilter_AreaManilaProduct_Rolling_A" xml:space="preserve">
     <value>馬尼拉產品分佈 - A數</value>
   </data>
@@ -23009,9 +23009,9 @@
   <data name="txtMDFilter_AreaManilaProduct_Rolling_Op" xml:space="preserve">
     <value>馬尼拉產品分佈 - 營運</value>
   </data>
-  <data name="txtMDFilter_AreaManilaProduct_Tel" xml:space="preserve">
+  <!--<data name="txtMDFilter_AreaManilaProduct_Tel" xml:space="preserve">
     <value>馬尼拉產品分佈 - 電投</value>
-  </data>
+  </data>-->
   <data name="txtMDFilter_AreaOverseaProduct_Rolling_A" xml:space="preserve">
     <value>海外聽產品分佈 - A數</value>
   </data>
@@ -23024,9 +23024,9 @@
   <data name="txtMDFilter_AreaOverseaProduct_Rolling_Op" xml:space="preserve">
     <value>海外聽產品分佈 - 營運</value>
   </data>
-  <data name="txtMDFilter_AreaOverseaProduct_Rolling_Tel" xml:space="preserve">
+  <!--<data name="txtMDFilter_AreaOverseaProduct_Rolling_Tel" xml:space="preserve">
     <value>海外聽產品分佈 - 電投</value>
-  </data>
+  </data>-->
   <data name="txtMDFilter_AreaOversea_Aust" xml:space="preserve">
     <value>海外廳轉碼分佈 - 澳洲</value>
   </data>
@@ -23147,9 +23147,9 @@
   <data name="txtMDFilter_Product_Rolling_Op" xml:space="preserve">
     <value>產品分佈 - 營運</value>
   </data>
-  <data name="txtMDFilter_Product_Rolling_Tel" xml:space="preserve">
+  <!--<data name="txtMDFilter_Product_Rolling_Tel" xml:space="preserve">
     <value>產品分佈 - 電投</value>
-  </data>
+  </data>-->
   <data name="txtMDFilter_RollingCashAndMarker_Cash" xml:space="preserve">
     <value>現金及借貸業績比例 - 現金</value>
   </data>
@@ -23240,9 +23240,9 @@
   <data name="wCRM_C_RollingAmt" xml:space="preserve">
     <value>人民幣 轉碼(萬)</value>
   </data>
-  <data name="wCRM_T_RollingAmt" xml:space="preserve">
+  <!--<data name="wCRM_T_RollingAmt" xml:space="preserve">
     <value>電投 轉碼(萬)</value>
-  </data>
+  </data>-->
   <data name="wCRM_O_RollingAmt" xml:space="preserve">
     <value>營運 轉碼(萬)</value>
   </data>
@@ -23255,9 +23255,9 @@
   <data name="wCRM_C_RollingAmt100M" xml:space="preserve">
     <value>人民幣 轉碼(億)</value>
   </data>
-  <data name="wCRM_T_RollingAmt100M" xml:space="preserve">
+  <!--<data name="wCRM_T_RollingAmt100M" xml:space="preserve">
     <value>電投 轉碼(億)</value>
-  </data>
+  </data>-->
   <data name="wCRM_O_RollingAmt100M" xml:space="preserve">
     <value>營運 轉碼(億)</value>
   </data>
@@ -25055,12 +25055,12 @@
   <data name="txtNumberCount" xml:space="preserve">
     <value>數</value>
   </data>
-  <data name="txtTelbetRolling" xml:space="preserve">
+  <!--<data name="txtTelbetRolling" xml:space="preserve">
     <value>電投轉碼</value>
-  </data>
-  <data name="txteTelbetRolling" xml:space="preserve">
+  </data>-->
+  <!--<data name="txteTelbetRolling" xml:space="preserve">
     <value>好e投轉碼</value>
-  </data>
+  </data>-->
   <data name="txtIsCertification" xml:space="preserve">
     <value>實名登記</value>
   </data>
@@ -25118,7 +25118,7 @@
   <data name="txtGroupTotalRollingAgentCnt" xml:space="preserve">
     <value>集團總轉碼戶口</value>
   </data>
-  <data name="txtTotalRollingTel" xml:space="preserve">
+  <!--<data name="txtTotalRollingTel" xml:space="preserve">
     <value>電投轉碼</value>
   </data>
   <data name="txtTotalRollingTelAgentCnt" xml:space="preserve">
@@ -25129,7 +25129,7 @@
   </data>
   <data name="txtTotalRollingTelebetAgentCnt" xml:space="preserve">
     <value>好e投戶口</value>
-  </data>
+  </data>-->
   <data name="txtGroupTotalRolling" xml:space="preserve">
     <value>集團總轉碼</value>
   </data>
@@ -25166,9 +25166,9 @@
   <data name="txtABAccount" xml:space="preserve">
     <value>A+B數戶口</value>
   </data>
-  <data name="txteTelbetAccount" xml:space="preserve">
+  <!--<data name="txteTelbetAccount" xml:space="preserve">
     <value>好e投戶口</value>
-  </data>
+  </data>-->
   <data name="txtBookingRatio_WorkAC" xml:space="preserve">
     <value>預約比例(開工戶口)</value>
   </data>
@@ -25181,15 +25181,15 @@
   <data name="txtReturnMarkerRolling_B" xml:space="preserve">
     <value>已回M總轉碼 (億)</value>
   </data>
-  <data name="txtTelbetRolling_10M" xml:space="preserve">
+  <!--<data name="txtTelbetRolling_10M" xml:space="preserve">
     <value>電投轉碼 (億)</value>
-  </data>
+  </data>-->
   <data name="txtForeginRolling_10M" xml:space="preserve">
     <value>海外廳轉碼 (億)</value>
   </data>
-  <data name="txteTelbetRolling_10M" xml:space="preserve">
+  <!--<data name="txteTelbetRolling_10M" xml:space="preserve">
     <value>好e投轉碼 (億)</value>
-  </data>
+  </data>-->
   <data name="txtRegionAccount" xml:space="preserve">
     <value>地區使用戶口</value>
   </data>
@@ -25483,9 +25483,9 @@
   <data name="txtOperateRate" xml:space="preserve">
     <value>營運比率</value>
   </data>
-  <data name="txtTelBatRate" xml:space="preserve">
+  <!--<data name="txtTelBatRate" xml:space="preserve">
     <value>電投比率</value>
-  </data>
+  </data>-->
   <data name="txtActiveAccount" xml:space="preserve">
     <value>有開工戶口</value>
   </data>
@@ -25594,9 +25594,9 @@
   <data name="txtMarker" xml:space="preserve">
     <value>借貸</value>
   </data>
-  <data name="txtTelebet" xml:space="preserve">
+  <!--<data name="txtTelebet" xml:space="preserve">
     <value>電投</value>
-  </data>
+  </data>-->
   <data name="txtInUsed" xml:space="preserve">
     <value>有使用</value>
   </data>
@@ -26104,9 +26104,9 @@
   <data name="typeChip_Lose" xml:space="preserve">
     <value>輸錢</value>
   </data>
-  <data name="txtCustTelCName" xml:space="preserve">
+  <!--<data name="txtCustTelCName" xml:space="preserve">
     <value>電投中文名字</value>
-  </data>
+  </data>-->
   <data name="txtBetType" xml:space="preserve">
     <value>資金類型</value>
   </data>
@@ -26116,9 +26116,9 @@
   <data name="txtCustomerBet" xml:space="preserve">
     <value>客人投注</value>
   </data>
-  <data name="txtTelbRecord" xml:space="preserve">
+  <!--<data name="txtTelbRecord" xml:space="preserve">
     <value>電投紀錄</value>
-  </data>
+  </data>-->
   <data name="global_msgInfoSimilarCustBlackList" xml:space="preserve">
     <value>該客人: {0} 於戶口: {1} 客人: {2} 為黑名單</value>
   </data>
@@ -28589,9 +28589,9 @@
   <data name="IVRStatus_S" xml:space="preserve">
     <value>客戶確認</value>
   </data>
-  <data name="txtIsTelebetOrEasyBet" xml:space="preserve">
+  <!--<data name="txtIsTelebetOrEasyBet" xml:space="preserve">
     <value>電投/好E投</value>
-  </data>
+  </data>-->
   <data name="global_msgErrGuidIsNull" xml:space="preserve">
     <value>Guid為空</value>
   </data>
@@ -30017,30 +30017,30 @@
   <data name="txtLastNameTel" xml:space="preserve">
     <value>名</value>
   </data>
-  <data name="txtTelbDisplayName" xml:space="preserve">
+  <!--<data name="txtTelbDisplayName" xml:space="preserve">
     <value>電投顯示名稱</value>
-  </data>
-  <data name="txtTelbTel" xml:space="preserve">
+  </data>-->
+  <!--<data name="txtTelbTel" xml:space="preserve">
     <value>電投電話</value>
-  </data>
-  <data name="txtRatioTelb" xml:space="preserve">
+  </data>-->
+  <!--<data name="txtRatioTelb" xml:space="preserve">
     <value>電投占成</value>
-  </data>
-  <data name="txtCurrCodeTelb" xml:space="preserve">
+  </data>-->
+  <!--<data name="txtCurrCodeTelb" xml:space="preserve">
     <value>電投貨幣</value>
-  </data>
-  <data name="txtCreditAmountTelb" xml:space="preserve">
+  </data>-->
+  <!--<data name="txtCreditAmountTelb" xml:space="preserve">
     <value>電投存點</value>
-  </data>
+  </data>-->
   <data name="txtIsReadyRemittance" xml:space="preserve">
     <value>客人是否現在裝備匯款</value>
   </data>
   <data name="txtContactIM" xml:space="preserve">
     <value>可聯絡之聊天軟件</value>
   </data>
-  <data name="txtRemarkTelb" xml:space="preserve">
+  <!--<data name="txtRemarkTelb" xml:space="preserve">
     <value>電投備註</value>
-  </data>
+  </data>-->
   <data name="btnInfo" xml:space="preserve">
     <value>查看</value>
   </data>
@@ -30062,12 +30062,12 @@
   <data name="txtApprovedStatusTelb" xml:space="preserve">
     <value>審批狀態</value>
   </data>
-  <data name="typeSCMV3TELBTRANLST_Core" xml:space="preserve">
+  <!--<data name="typeSCMV3TELBTRANLST_Core" xml:space="preserve">
     <value>電投記錄管理V3</value>
-  </data>
-  <data name="typeSCMV3TELEBETPROPSCHIPTRANLST_Core" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeSCMV3TELEBETPROPSCHIPTRANLST_Core" xml:space="preserve">
     <value>E城道具碼管理V3</value>
-  </data>
+  </data>-->
   <data name="txtIDFront" xml:space="preserve">
     <value>正面</value>
   </data>
@@ -30077,18 +30077,18 @@
   <!--<data name="txtSCMv3TelbApprovalDtl" xml:space="preserve">
     <value>e城出碼</value>
   </data>-->
-  <data name="txtTelbTranVer" xml:space="preserve">
+  <!--<data name="txtTelbTranVer" xml:space="preserve">
     <value>電投方式</value>
-  </data>
+  </data>-->
   <data name="txtTelbTranVer_v1" xml:space="preserve">
     <value>電投</value>
   </data>
   <data name="txtTelbTranVer_v2" xml:space="preserve">
     <value>好E投</value>
   </data>
-  <data name="typeSCMV3TELBAPPROVALDTL_Core" xml:space="preserve">
+  <!--<data name="typeSCMV3TELBAPPROVALDTL_Core" xml:space="preserve">
     <value>SCMv3出碼確認</value>
-  </data>
+  </data>-->
   <data name="msgDiaOrSmsNumEmpty" xml:space="preserve">
     <value>電話或短信號碼沒有填寫，繼續儲存嗎？</value>
   </data>
@@ -30158,9 +30158,9 @@
   <data name="txtChooseAction" xml:space="preserve">
     <value>請選擇動作</value>
   </data>
-  <data name="typePOPUPSCMV3TELBCAGEBUYCHIP_Core" xml:space="preserve">
+  <!--<data name="typePOPUPSCMV3TELBCAGEBUYCHIP_Core" xml:space="preserve">
     <value>賬房買碼</value>
-  </data>
+  </data>-->
   <data name="txtBPlayRefNoSample2" xml:space="preserve">
     <value>例如: BTA00019</value>
   </data>
@@ -30170,9 +30170,9 @@
   <data name="txtOperateRefNoSample2" xml:space="preserve">
     <value>例如: YTA00017</value>
   </data>
-  <data name="typePOPUPSCMV3TELEBETTRANPLAYTYPEINFO_Core" xml:space="preserve">
+  <!--<data name="typePOPUPSCMV3TELEBETTRANPLAYTYPEINFO_Core" xml:space="preserve">
     <value>電投記錄玩法</value>
-  </data>
+  </data>-->
   <data name="global_msgInvalidOperateRefNo" xml:space="preserve">
     <value>營運編號不存在/已取消/已離場/已結算</value>
   </data>
@@ -30218,9 +30218,9 @@
   <data name="txtTelbSysStageOptLst_v3_9" xml:space="preserve">
     <value>交易完成</value>
   </data>
-  <data name="typeSCMV3TELEBETADJUSTROLLING_Core" xml:space="preserve">
+  <!--<data name="typeSCMV3TELEBETADJUSTROLLING_Core" xml:space="preserve">
     <value>電投轉碼調整</value>
-  </data>
+  </data>-->
   <data name="global_msgAdmissionIDNotExists" xml:space="preserve">
     <value>入場編號不存在</value>
   </data>
@@ -30794,15 +30794,15 @@
   <data name="global_txtNumberOfLiveSum" xml:space="preserve">
     <value>場面人客數</value>
   </data>
-  <data name="global_txtNumberOfTelbet" xml:space="preserve">
+  <!--<data name="global_txtNumberOfTelbet" xml:space="preserve">
     <value>電投人客數</value>
-  </data>
-  <data name="global_txtEasyBet" xml:space="preserve">
+  </data>-->
+  <!--<data name="global_txtEasyBet" xml:space="preserve">
     <value>好E投</value>
-  </data>
-  <data name="global_txtNumberOfEasyBet" xml:space="preserve">
+  </data>-->
+  <!--<data name="global_txtNumberOfEasyBet" xml:space="preserve">
     <value>好E投人客數</value>
-  </data>
+  </data>-->
   <data name="txtAgentLossing" xml:space="preserve">
     <value>30日內無入場</value>
   </data>

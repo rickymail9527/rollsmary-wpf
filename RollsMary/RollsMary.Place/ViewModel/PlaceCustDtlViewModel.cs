@@ -2168,12 +2168,12 @@ namespace RollsMary.Place.ViewModel {
                         _playTypeDesc = Lang.global_txtLive;
                     } else if (wPlayType == "LIVE_RM") {
                         _playTypeDesc = Lang.global_txtLive + " (" + Lang.global_txtGunnerMachine + ")";
-                    } else if (wPlayType == "TEL") {
-                        _playTypeDesc = Lang.global_txtTel;
-                    } else if (wPlayType == "TEL_RM") {
-                        _playTypeDesc = Lang.global_txtTel + " (" + Lang.global_txtGunnerMachine + ")";
-                    } else if (wPlayType == "EASYBET") {
-                        _playTypeDesc = Lang.global_txtEasyBet;
+                    //} else if (wPlayType == "TEL") {
+                    //    _playTypeDesc = Lang.global_txtTel;
+                    //} else if (wPlayType == "TEL_RM") {
+                    //    _playTypeDesc = Lang.global_txtTel + " (" + Lang.global_txtGunnerMachine + ")";
+                    //} else if (wPlayType == "EASYBET") {
+                    //    _playTypeDesc = Lang.global_txtEasyBet;
                     }
 
                     _returnStr += "投注方法：" + _playTypeDesc + Environment.NewLine;
