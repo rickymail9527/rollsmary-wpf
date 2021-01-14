@@ -1373,7 +1373,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             }
         }
 
-        [Test()]
+        [Test(), Timeout(180000)]
         public void GetRptRollingSumTest() {
             if (__testCaseList.Any(x => x.wFunctionName == "GetRptRollingSum")) {
                 List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptRollingSum").ToList();
