@@ -113,7 +113,8 @@ namespace RollsMary.QueryNotification {
                             }
                         }
 
-                        __nameToQueryListener[_qn.QueryName] = new QueryListenerModel(_dbConnStr, _qn.QueryName, _qn.RecType, _qn.ObserveCmd, _qn.AnalyseCmd, _qn.LastestUpdateTime ?? DateTime.Now, _qn.TableName, _qn.ExtraCondition, _qn.DBName);
+                        var _lowerQueryName = _qn.QueryName.ToLowerInvariant(); // Use lowercase since we're using lowercase bindingKey/routingKey as the queryName.
+                        __nameToQueryListener.Add(_lowerQueryName, new QueryListenerModel(_dbConnStr, _qn.QueryName, _qn.RecType, _qn.ObserveCmd, _qn.AnalyseCmd, _qn.LastestUpdateTime ?? DateTime.Now, _qn.TableName, _qn.ExtraCondition, _qn.DBName));
                     }
                 }
             }
@@ -126,7 +127,8 @@ namespace RollsMary.QueryNotification {
                         return;
                     }
 
-                    __nameToQueryListener[data.QueryName].ProcessDataChanged(data.DataTable);
+                    var _lowerQueryName = data.QueryName.ToLowerInvariant(); // Use lowercase since we're using lowercase bindingKey/routingKey as the queryName.
+                    __nameToQueryListener[_lowerQueryName].ProcessDataChanged(data.DataTable);
                 };
             }
             else {

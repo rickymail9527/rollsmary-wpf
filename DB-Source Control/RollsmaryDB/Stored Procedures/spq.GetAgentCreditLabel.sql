@@ -13,8 +13,9 @@ CREATE PROCEDURE [spq].[GetAgentCreditLabel]
 		 2019-12-18 OP#35685,一熊API特批會籍解凍狀態sync過mary 新增特批凍結禮遇、特批凍結服務、特批解凍服務 、特批解凍禮遇label
 		 2019-12-26 OP#35685,欠M100天 和 壊帳 和 停M 都會觸發 : "凍結禮遇"   "凍結服務"
 		 2020-01-10 OP#35685, 壊帳和停M 不看欠M100天也觸發: "凍結禮遇"   "凍結服務"
+		 2020-05-19 OP#38607, 修改欠M有轉碼且30天有回數 標籤條件
 
-		 EXEC [spq].[GetAgentCreditLabel] '1000010180'
+		 EXEC [spq].[GetAgentCreditLabel] '1000010187'
    */
 	@pAgentCodeIn VARCHAR(14)
 )
@@ -354,7 +355,6 @@ BEGIN
 	AND iou.wOverdue = 'Y'
 	AND ISNULL(iou.wMType,'') <> 'CH' --扣除個人借貸, 2019-10-28_11:03:43 OP#34768 欠M 及天數 都要把戶口全線"凍結數"及"個人借貸"扣除後, 原本已經扣除(凍結數)
 
-
 	INSERT INTO #sDayPassed	( wAgentCodeIn, wDayPassed )
 	SELECT 
 		dla.wLvlAgentCodeIn,
@@ -368,7 +368,7 @@ BEGIN
 		AND ISNULL(iou.wMType,'') <> 'CH' --扣除個人借貸, 2019-10-28_11:03:43 OP#34768 欠M 及天數 都要把戶口全線"凍結數"及"個人借貸"扣除後, 原本已經扣除(凍結數)
 	GROUP BY 
 		dla.wLvlAgentCodeIn
-				
+
 	INSERT INTO #GetAgentLabel_ResultData ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )		
 	SELECT wAgentCodeIn,
 		'IOU_OVER100DAYS',
@@ -483,7 +483,7 @@ BEGIN
 		WHERE RIGHT(esit.wTranType, 1) = 'R'
 			AND esit.wLastSettleDate IS NOT NULL
 			AND ISNULL(esit.wIsVoid, 'N') = 'N'
-			AND esit.wReturnType = 'C'
+			AND esit.wReturnType IN ('C', 'S', 'T')
 		GROUP BY dla.wLvlAgentCodeIn
 
 		UNION ALL
@@ -497,7 +497,7 @@ BEGIN
 		WHERE RIGHT(eit.wTranType, 1) = 'R'
 			AND eit.wLastSettleDate IS NOT NULL
 			AND ISNULL(eit.wIsVoid, 'N') = 'N'
-			AND eit.wReturnType = 'C'
+			AND eit.wReturnType IN ('C', 'S', 'T')
 		GROUP BY dla.wLvlAgentCodeIn				
 	)
 	INSERT INTO #sMinDateDiff ( wAgentCodeIn, wDateDiff )					
@@ -536,18 +536,18 @@ BEGIN
 	------------------------------------------------------------------------------------------------------
 	;With cteAllRollTranDtl AS
 	(
-		Select vr.wAgentCodeIn, wRolling, wDate from arch.vwRollTranDtl vr WITH (nolock)
-		INNER JOIN #sAgentOverdueLst saol
-			ON saol.wAgentCodeIn = vr.wAgentCodeIn
-		INNER JOIN #tmpDownLineAgent dla
-			ON vr.wAgentCodeIn = dla.wAgentCodeIn	
-		INNER JOIN #sDayPassed sdp
-			ON sdp.wAgentCodeIn = vr.wAgentCodeIn
-		WHERE 
-			DATEDIFF(DAY, vr.wDate, @sNow) <= sdp.wDayPassed
+		--Select vr.wAgentCodeIn, wRolling, wDate from arch.vwRollTranDtl vr WITH (nolock)
+		--INNER JOIN #sAgentOverdueLst saol
+		--	ON saol.wAgentCodeIn = vr.wAgentCodeIn
+		--INNER JOIN #tmpDownLineAgent dla
+		--	ON vr.wAgentCodeIn = dla.wAgentCodeIn	
+		--INNER JOIN #sDayPassed sdp
+		--	ON sdp.wAgentCodeIn = vr.wAgentCodeIn
+		--WHERE 
+		--	DATEDIFF(DAY, vr.wDate, @sNow) <= sdp.wDayPassed
 
-		UNION ALL
-
+		--UNION ALL
+		-- 拎30日內既轉碼數
 		Select r.wAgentCodeIn, wRolling, wDate from dbo.eRollTranDtl r WITH (nolock)
 		INNER JOIN #sAgentOverdueLst saol
 			ON saol.wAgentCodeIn = r.wAgentCodeIn
@@ -556,7 +556,8 @@ BEGIN
 		INNER JOIN #sDayPassed sdp
 			ON sdp.wAgentCodeIn = r.wAgentCodeIn
 		WHERE 
-			DATEDIFF(DAY, r.wDate, @sNow) <= sdp.wDayPassed
+			--DATEDIFF(DAY, r.wDate, @sNow) <= sdp.wDayPassed
+			DATEDIFF(DAY, r.wDate, @sNow) <= 30
 	)
 	INSERT INTO #sAgentHaveRollingLst ( wAgentCodeIn, wHaveRolling )					
 	SELECT 
@@ -575,19 +576,25 @@ BEGIN
 	--OP#4730 
 	--補充定義: 欠M為30天或以上,過期期間沒有轉碼,及無安排回數。睇最長天期 (數據需扣除本戶及連下線的凍結)
 
+	-- 2020-05-19 OP#38607
+	-- 欠M, 有轉碼且30天有回數：欠M戶口, 30天內有轉碼且30天內有安排回數 (數據需扣除本戶及連下線的凍結)
+	-- 欠M, 有轉碼且30天無回數：欠M戶口, 30天內有轉碼且30天內無安排回數 (數據需扣除本戶及連下線的凍結)
+	-- 欠M, 無轉碼且30天無回數：欠M戶口, 30天內無轉碼且30天內無安排回數 (數據需扣除本戶及連下線的凍結)
+	-- 欠M, 無轉碼且30天有回數：欠M戶口, 30天內無轉碼且30天內有安排回數 (數據需扣除本戶及連下線的凍結)
+
 	INSERT INTO #GetAgentLabel_ResultData ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )				
 	SELECT saol.wAgentCodeIn,
-		CASE WHEN ISNULL(smdd.wDateDiff, 9999) > sdp.wDayPassed THEN 
+		CASE WHEN ISNULL(smdd.wDateDiff, 9999) > 30 THEN 
 			IIF(ISNULL(wHaveRolling, 'N') = 'Y', '30NORETURNROLLING', --有轉碼
 				'30NORETURNNOROLLING') --冇轉碼
 		ELSE 
 			IIF(ISNULL(wHaveRolling, 'N') = 'Y', '30RETURNROLLING', --有轉碼
 				'30RETURNNOROLLING') --冇轉碼
 		END, 
-		CASE WHEN ISNULL(smdd.wDateDiff, 9999) > sdp.wDayPassed THEN '5' ELSE '8' END,
-		CASE WHEN ISNULL(smdd.wDateDiff, 9999) > sdp.wDayPassed THEN '#FFFFFF' ELSE '#000000' END,
+		CASE WHEN ISNULL(smdd.wDateDiff, 9999) > 30 THEN '5' ELSE '8' END,
+		CASE WHEN ISNULL(smdd.wDateDiff, 9999) > 30 THEN '#FFFFFF' ELSE '#000000' END,
 		'#FF0000',
-		CASE WHEN ISNULL(smdd.wDateDiff, 9999) > sdp.wDayPassed THEN 
+		CASE WHEN ISNULL(smdd.wDateDiff, 9999) > 30 THEN 
 			IIF(ISNULL(wHaveRolling, 'N') = 'Y', '30NORETURNROLLING', --有轉碼
 				'30NORETURNNOROLLING') --冇轉碼
 		ELSE 
@@ -604,7 +611,54 @@ BEGIN
 	WHERE 
 		ISNULL(sdp.wDayPassed, 0) >= 30				
 						
-			
+	-- OP#38754, 系統自動計算建議壞帳戶口, 查數易show呆賬
+	INSERT INTO #GetAgentLabel_ResultData ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )
+	SELECT 
+		als.AgentCodeIn,
+		als.LabelCode,
+		2,
+		ls.FontColor,
+		ls.BackgroundColor,
+		ll.LabelTitle
+	FROM SUNERP.dbo.AgentLabelSnapshot als
+	INNER JOIN SUNERP.dbo.LabelSet ls
+		ON ls.LabelCode = als.LabelCode
+	INNER JOIN SUNERP.dbo.LabelLang ll
+		ON ll.LabelCode = ls.LabelCode
+		AND ll.Lang = 'zh-TW'
+	WHERE 
+		(als.AgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = 'ALL')
+		AND als.LabelCode = 'CREDITBADDEBT'
+
+
+	-- OP#42212, 存款回贈更改 20201228
+	INSERT INTO #GetAgentLabel_ResultData ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )
+	SELECT TOP 1 
+	acit.AgentCodeIn AS wAgentCodeIn,
+	acit.ChipIntType AS wLabel,
+	0 AS wSeq ,
+	( CASE
+			WHEN acit.ChipIntType = 'HOLD_INT'
+				THEN '#B63A49'
+			WHEN acit.ChipIntType = 'EXPIRE_INT'
+				THEN '#FFFFFF'
+		END ) AS wTextColor,
+	( CASE
+			WHEN acit.ChipIntType = 'HOLD_INT'
+				THEN '#FBE900'
+			WHEN acit.ChipIntType = 'EXPIRE_INT'
+				THEN '#555555'
+        END ) AS wBGColor,
+	 (
+		CASE
+			WHEN acit.ChipIntType = 'HOLD_INT'
+				THEN N'保留日息'
+			WHEN acit.ChipIntType = 'EXPIRE_INT'
+				THEN N'暫停日息'
+             END ) AS  wTitle
+	FROM SUNERP.dbo.AgentChipIntType acit 
+	WHERE acit.AgentCodeIn = @pAgentCodeIn AND (acit.ChipIntType = 'HOLD_INT' OR acit.ChipIntType = 'EXPIRE_INT')
+	ORDER BY acit.YearMth desc
 
 	--Convert Lang
 	UPDATE rd
@@ -613,7 +667,7 @@ BEGIN
 	INNER JOIN dbo.mLookUp lu
 		ON rd.wLabel = lu.wCode
 			AND lu.wType =  'AGENTCREDITLBL'
-			AND lu.wCode != 'REOWEM'
+			AND lu.wCode NOT IN ('REOWEM', 'CREDITBADDEBT')
 
 	--Update Color when null
 	UPDATE rd
@@ -665,9 +719,4 @@ BEGIN
 		DROP TABLE #sAgentHoldServiceLst;	
 
 END;
-
-
-
-
-
 GO

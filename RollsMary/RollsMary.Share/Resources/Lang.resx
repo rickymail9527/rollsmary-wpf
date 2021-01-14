@@ -12892,6 +12892,9 @@
   <data name="typeBPlayCapital_CAPITAL" xml:space="preserve">
     <value>股本</value>
   </data>
+  <data name="typeBPlayCapital_CHIP" xml:space="preserve">
+    <value>卡錢</value>
+  </data>
   <data name="typeBPlayCapital_CASH" xml:space="preserve">
     <value>現金</value>
   </data>
@@ -33647,6 +33650,9 @@
   <data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
+  <data name="typeSUNERP_AGENTAPPLICATIONTOKEN_CORE" xml:space="preserve">
+    <value>轉碼本金提卡申請</value>
+  </data>
   <data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
     <value>相關戶口</value>
   </data>
@@ -34864,6 +34870,12 @@
   <data name="msgBPlayCommStr" xml:space="preserve">
     <value>代理佣金只能數字組成</value>
   </data>
+  <data name="global_txtCF_INACTIVE" xml:space="preserve">
+    <value>合資不活躍</value>
+  </data>
+  <data name="global_txtCF_NON_STANDARD" xml:space="preserve">
+    <value>合資不達標</value>
+  </data>
 	<data name="global_msgSMSNotice" xml:space="preserve">
     <value>請聯絡{0}戶主</value>
   </data>
@@ -34935,5 +34947,44 @@
   </data>
   <data name="typeSUNPPL_SUNCHAT_Core" xml:space="preserve">
     <value>SunChat</value>
+  </data>
+  <data name="global_MsgErrSaveSensitiveData" xml:space="preserve">
+    <value>敏感資料不能與戶口資料同時儲存</value>
+  </data>
+  <data name="global_MsgErrAccountApplicationInProgress" xml:space="preserve">
+    <value>該戶口資料正在審批中</value>
+  </data>
+  <data name="txtAPPRefNo" xml:space="preserve">
+    <value>核准單號</value>
+  </data>
+  <data name="txRollingApplicationAmt" xml:space="preserve">
+    <value>核准金額</value>
+  </data>
+  <data name="global_txtCFAPP" xml:space="preserve">
+    <value>合資</value>
+  </data>
+  <data name="typeSUNPPL_MARKERRPT_Core" xml:space="preserve">
+    <value>借貸現況表</value>
+  </data>
+  <data name="typeSUNPPL_MARKERTRANRPT_Core" xml:space="preserve">
+    <value>借貸提存表</value>
+  </data>
+  <data name="typeSUNPPL_ROLLINGSUMRPT_Core" xml:space="preserve">
+    <value>轉碼總數表</value>
+  </data>
+  <data name="typeSUNPPL_ROLLINGDETAILRPT_Core" xml:space="preserve">
+    <value>轉碼細數表</value>
+  </data>
+  <data name="typeSUNPPL_STORERPT_Core" xml:space="preserve">
+    <value>存碼細數表</value>
+  </data>
+  <data name="typeSUNPPL_COMMRPT_Core" xml:space="preserve">
+    <value>出糧報表</value>
+  </data>
+  <data name="typeSUNPPL_EXPRPT_Core" xml:space="preserve">
+    <value>消費報表</value>
+  </data>
+  <data name="global_FinancialCentre_Inactive" xml:space="preserve">
+    <value>綜合理財(不活躍)</value>
   </data>
 </root>

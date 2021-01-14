@@ -53,4 +53,34 @@ namespace RollsMary.Base.Model {
         public char SMS_GRP_TELEBET { get { return _SMS_GRP_TELEBET; } set { _SMS_GRP_TELEBET = value; } }
         public char SMS_GRP_PROMO { get { return _SMS_GRP_PROMO; } set { _SMS_GRP_PROMO = value; } }
     }
+
+    public class IVRTelModel : ModelBase {
+        public long RowID { get; set; }
+        public string wDialCode { get; set; }
+        public string wTel { get; set; }
+        public int wSeq { get; set; }
+        public string wCountryCode { get; set; }
+        public string wCountryCodeAndDialCode {
+            get {
+                return string.Format("{0},{1}", wCountryCode, wDialCode);
+            }
+            set {
+                if (value != null) {
+                    string[] _strLst = value.Split(',');
+                    if (_strLst.Length == 2) {
+                        wCountryCode = _strLst[0];
+                        wDialCode = _strLst[1];
+                    }
+                }
+            }
+        }
+
+        private char _TEL_GRP_TEL = 'T';
+        private char _TEL_GRP_OTHERS = 'T';
+        private char _TEL_GRP_APP = 'T';
+
+        public char TEL_GRP_TEL { get { return _TEL_GRP_TEL; } set { _TEL_GRP_TEL = value; } }
+        public char TEL_GRP_OTHERS { get { return _TEL_GRP_OTHERS; } set { _TEL_GRP_OTHERS = value; } }
+        public char TEL_GRP_APP { get { return _TEL_GRP_APP; } set { _TEL_GRP_APP = value; } }
+    }
 }

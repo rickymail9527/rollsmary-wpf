@@ -44,12 +44,14 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 CardName = ((PopupAgentPrintCardModel)ParamIn).pCardName;
             }
             if (!string.IsNullOrEmpty(CardNo)) {
+                //CardNo = CardNo.Substring(0, 4) + " " + CardNo.Substring(4, 8) + " " + CardNo.Substring(8, 12) + " " + CardNo.Substring(12);
                 CardNo = string.Format("{0:#### #### #### ####}", Int64.Parse(((PopupAgentPrintCardModel)ParamIn).pCardNo));
                 CardNo = CardNo.PadLeft(19, '0');
             }
             if (!string.IsNullOrEmpty(AgentCode)) {
-                AgentCode = string.Format("{0:###-####}", Int32.Parse(((PopupAgentPrintCardModel)ParamIn).pAgentCode));
-                AgentCode = AgentCode.PadLeft(8, '0');
+                AgentCode = AgentCode.Substring(0, 3) + "-" + AgentCode.Substring(3);
+                //AgentCode = string.Format("{0:###-#######}", Int32.Parse(((PopupAgentPrintCardModel)ParamIn).pAgentCode));
+                //AgentCode = AgentCode.PadLeft(AgentCode.Length + 1, '0');
             }
             Set_CommandEnable(CommandLst.ExportCommand, false);//應為PUPUPLIST這funcitonCd已經有地方用到，而這個界面不需要匯出
             base.Preload();
@@ -95,8 +97,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         AgentName = CardName,
                         CardNumber = CardNo,
                     });
-                } catch (Exception) {
-                    ShowMessage(DialogType.Error, Lang.global_txtCardPrint + Lang.msgErrFail);
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, Lang.global_txtCardPrint + Lang.msgErrFail + " (" + ex.Message + ")");
                 }
             }
             base.Run_SaveCommand();

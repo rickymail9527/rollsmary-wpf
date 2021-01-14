@@ -48859,22 +48859,10 @@ namespace RollsMary.Base.BaseService {
         private string wCageCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wCapitalAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCardNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wCreateDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wCreditAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wCreditDayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurAgentCodeInField;
@@ -48892,15 +48880,6 @@ namespace RollsMary.Base.BaseService {
         private string wGroupNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wGrpTotAmt_CashField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wHasLabelField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wHighImportanceField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIDNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -48908,6 +48887,12 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIVRPwdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsCF_INACTIVEField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsCF_NON_STANDARDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsDirectCreditAccField;
@@ -48925,13 +48910,7 @@ namespace RollsMary.Base.BaseService {
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wLowImportanceField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMarketLevelTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wMthInterestAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNationalityField;
@@ -48941,9 +48920,6 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wNoIVRField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wPercentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRelateAgentCodeInField;
@@ -49176,32 +49152,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wCapitalAmt {
-            get {
-                return this.wCapitalAmtField;
-            }
-            set {
-                if ((this.wCapitalAmtField.Equals(value) != true)) {
-                    this.wCapitalAmtField = value;
-                    this.RaisePropertyChanged("wCapitalAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCardNo {
-            get {
-                return this.wCardNoField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCardNoField, value) != true)) {
-                    this.wCardNoField = value;
-                    this.RaisePropertyChanged("wCardNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<int> wCompNo {
             get {
                 return this.wCompNoField;
@@ -49223,32 +49173,6 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wCreateDateField.Equals(value) != true)) {
                     this.wCreateDateField = value;
                     this.RaisePropertyChanged("wCreateDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wCreditAmt {
-            get {
-                return this.wCreditAmtField;
-            }
-            set {
-                if ((this.wCreditAmtField.Equals(value) != true)) {
-                    this.wCreditAmtField = value;
-                    this.RaisePropertyChanged("wCreditAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wCreditDay {
-            get {
-                return this.wCreditDayField;
-            }
-            set {
-                if ((this.wCreditDayField.Equals(value) != true)) {
-                    this.wCreditDayField = value;
-                    this.RaisePropertyChanged("wCreditDay");
                 }
             }
         }
@@ -49319,45 +49243,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wGrpTotAmt_Cash {
-            get {
-                return this.wGrpTotAmt_CashField;
-            }
-            set {
-                if ((this.wGrpTotAmt_CashField.Equals(value) != true)) {
-                    this.wGrpTotAmt_CashField = value;
-                    this.RaisePropertyChanged("wGrpTotAmt_Cash");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wHasLabel {
-            get {
-                return this.wHasLabelField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wHasLabelField, value) != true)) {
-                    this.wHasLabelField = value;
-                    this.RaisePropertyChanged("wHasLabel");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wHighImportance {
-            get {
-                return this.wHighImportanceField;
-            }
-            set {
-                if ((this.wHighImportanceField.Equals(value) != true)) {
-                    this.wHighImportanceField = value;
-                    this.RaisePropertyChanged("wHighImportance");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wIDNo {
             get {
                 return this.wIDNoField;
@@ -49392,6 +49277,32 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wIVRPwdField, value) != true)) {
                     this.wIVRPwdField = value;
                     this.RaisePropertyChanged("wIVRPwd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsCF_INACTIVE {
+            get {
+                return this.wIsCF_INACTIVEField;
+            }
+            set {
+                if ((this.wIsCF_INACTIVEField.Equals(value) != true)) {
+                    this.wIsCF_INACTIVEField = value;
+                    this.RaisePropertyChanged("wIsCF_INACTIVE");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsCF_NON_STANDARD {
+            get {
+                return this.wIsCF_NON_STANDARDField;
+            }
+            set {
+                if ((this.wIsCF_NON_STANDARDField.Equals(value) != true)) {
+                    this.wIsCF_NON_STANDARDField = value;
+                    this.RaisePropertyChanged("wIsCF_NON_STANDARD");
                 }
             }
         }
@@ -49462,19 +49373,6 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wLowImportance {
-            get {
-                return this.wLowImportanceField;
-            }
-            set {
-                if ((this.wLowImportanceField.Equals(value) != true)) {
-                    this.wLowImportanceField = value;
-                    this.RaisePropertyChanged("wLowImportance");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wMarketLevelType {
             get {
                 return this.wMarketLevelTypeField;
@@ -49483,19 +49381,6 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wMarketLevelTypeField, value) != true)) {
                     this.wMarketLevelTypeField = value;
                     this.RaisePropertyChanged("wMarketLevelType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wMthInterestAmt {
-            get {
-                return this.wMthInterestAmtField;
-            }
-            set {
-                if ((this.wMthInterestAmtField.Equals(value) != true)) {
-                    this.wMthInterestAmtField = value;
-                    this.RaisePropertyChanged("wMthInterestAmt");
                 }
             }
         }
@@ -49535,19 +49420,6 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wNoIVRField, value) != true)) {
                     this.wNoIVRField = value;
                     this.RaisePropertyChanged("wNoIVR");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wPercent {
-            get {
-                return this.wPercentField;
-            }
-            set {
-                if ((this.wPercentField.Equals(value) != true)) {
-                    this.wPercentField = value;
-                    this.RaisePropertyChanged("wPercent");
                 }
             }
         }

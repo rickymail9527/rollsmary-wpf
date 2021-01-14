@@ -67,6 +67,7 @@ namespace CRM.Share.ViewModel.UserControls {
                         wAgentCodeText = Lang.wActReqForBooking,
                         wAgentCodeMinWidth = 160,
                         IsShowAgentRemark = false,
+                        IncludeTerminate = "I",
                     };
                     __UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
                 }
@@ -81,7 +82,8 @@ namespace CRM.Share.ViewModel.UserControls {
                     __UcAgentVM1 = new UcAgentViewModel(this.FunctionCd) {
                         wAgentCodeText = Lang.wDebitAccount,
                         wAgentCodeMinWidth = 160,
-                        IsShowAgentRemark = false
+                        IsShowAgentRemark = false,
+                        IncludeTerminate = "I",
                     };
                     __UcAgentVM1.PropertyChanged += UcAgentVM1_PropertyChanged;
                 }

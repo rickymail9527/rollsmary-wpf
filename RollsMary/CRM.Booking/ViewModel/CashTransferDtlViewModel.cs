@@ -367,7 +367,7 @@ namespace CRM.Booking.ViewModel {
         public UcAgentViewModel UcInAgentVM {
             get {
                 if (__ucInAgentVM == null) {
-                    __ucInAgentVM = new UcAgentViewModel(FunctionCd);
+                    __ucInAgentVM = new UcAgentViewModel(FunctionCd) { IncludeTerminate = "I" };
                     __ucInAgentVM.wAgentCodeText = Lang.txtInAgentCodeIn;
                     __ucInAgentVM.wAgentCodeMinWidth = 160;
                     __ucInAgentVM.IsShowAgentRemark = false;
@@ -382,7 +382,7 @@ namespace CRM.Booking.ViewModel {
         public UcAgentViewModel UcOutAgentVM {
             get {
                 if (__ucOutAgentVM == null) {
-                    __ucOutAgentVM = new UcAgentViewModel(FunctionCd);
+                    __ucOutAgentVM = new UcAgentViewModel(FunctionCd) { IncludeTerminate = "I" };
                     __ucOutAgentVM.wAgentCodeText = Lang.txtOutAgentCodeIn;
                     __ucOutAgentVM.wAgentCodeMinWidth = 160;
                     __ucOutAgentVM.IsShowAgentRemark = false;
@@ -1316,6 +1316,7 @@ namespace CRM.Booking.ViewModel {
             pTM.wWinFirst = 'Y';
             pTM.wType = "CRMTRAN";
             pTM.wCRMSkipIVR = IsByPass ? 'Y' : 'N';
+            pTM.wBypassInactive = 'Y';
 
             if (wTotalWithDraw > 0) {
                 foreach (GetAgentChipsByCage_CRMResult item in AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0)) {

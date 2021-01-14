@@ -248,6 +248,17 @@ namespace RollsMary.Data.Infos.SMS {
             return pMsg;
         }
 
+        public GetSMSCompanyLineGrpResult GetSMSCompanyLineGrp(int pCompNo, string pCageCodeIn, string pLineGrp) {
+            GetSMSCompanyLineGrpResult compLineGrp = new GetSMSCompanyLineGrpResult();
+            using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                List<GetSMSCompanyLineGrpResult> compLineGrpLst = _dc.GetSMSCompanyLineGrp(pCompNo, pCageCodeIn, pLineGrp).ToList();
+                if (compLineGrpLst != null) {
+                    compLineGrp = compLineGrpLst.FirstOrDefault();
+                }
+                return compLineGrp;
+            }
+        }
+
         public void GetSMSLvlTemplate(string SMSTemplateType, int RecipientType, string lang, ref List<SMSStage1Model> lv1List, ref List<SMSStage2Model> lv2List, ref List<SMSStage3Model> lv3List) {
             using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
                 lv1List = _dc.GetSMSLvl1Template(SMSTemplateType, RecipientType, lang, 99999, 1).Select(s => s.CastWithPropertyNames<SMSStage1Model>()).ToList();
@@ -4290,6 +4301,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         smsCentreModel.wDepositor = _ChipTranStore.wDepositor;
                                         smsCentreModel.wRemark = _ChipTranStore.wRemarkStr;
                                         smsCentreModel.wMthInterestAmtStr = _ChipTranStore.wMthInterestAmtStr;
+                                        smsCentreModel.wCFLabel = _ChipTranStore.wCFLabel;
                                         pRt.pRowID = transferResult.RowID;
                                         smsCentreModel.wRatioStr = _ratio == null ? "" : "- " + Convert.ToInt32(_ratio).ToString() + "%"; //2018-10-08,OP#21377, 代理存取錢包優化SMS,加占成
                                     }
@@ -4328,6 +4340,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         smsCentreModel.wAuthByCName = _SMSCapitalTran.wAuthByCName;
                                         smsCentreModel.wDepositor = _SMSCapitalTran.wDepositor;
                                         smsCentreModel.wRemark = _SMSCapitalTran.wType.Value == 'H' ? string.Join("\r\n", _TransferAllTranLst.Where(m => m.wTransferType == TransferType.CAPITAL.ToString() && m.wType == "H").Select(s => s.wRemark).ToList()) : _SMSCapitalTran.wRemark;
+                                        smsCentreModel.wCFLabel = _SMSCapitalTran.wCFLabel;
                                         pRt.pRowID = transferResult.RowID;
                                     }
                                     switch (transferResult.wType) {
