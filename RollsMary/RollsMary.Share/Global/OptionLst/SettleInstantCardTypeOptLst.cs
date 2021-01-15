@@ -12,7 +12,7 @@ namespace RollsMary.Share.Global.OptionLst {
         static SettleInstantCardTypeOptLst() {
             __lst.Add(new Option() { Key = "BFEXP_CARD", Title = Lang.txtInstantCardTypeBFEXP });
             __lst.Add(new Option() { Key = "BPLAY_CARD", Title = Lang.txtInstantCardTypeBPLAY });
-            __lst.Add(new Option() { Key = "EASYBET_CARD", Title = Lang.txtInstantCardTypeEASYBET });
+            //__lst.Add(new Option() { Key = "EASYBET_CARD", Title = Lang.txtInstantCardTypeEASYBET });
             __lst.Add(new Option() { Key = "EXP_CARD2", Title = Lang.txtInstantCardTypeEXP });
             __lst.Add(new Option() { Key = "INST_CARD", Title = Lang.txtInstantCard });
 

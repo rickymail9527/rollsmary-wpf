@@ -1417,15 +1417,15 @@ namespace RollsMary.BPlay.ViewModel {
                 }
             }
 
-            if (BPlayTranDtlData.wTelebetTranDtlRowID != null || wTelebetTranDtlRowID != 0) {
-                //2019-03-10 R#56561 Fix 電投玩法的B數出現 Warn “好E投B數單不能偷食”
-                //電投玩法的B數去掉這個Warn
-                bool _isSCMV3BPlay = IsFlow && FlowCd == "SCMv3_BPlay";
-                if (BPlayTranDtlData.wIsSecretPlay == 'Y' && !_isSCMV3BPlay) {
-                    ShowMessage(DialogType.Caution, Lang.msgBPlayEasyBetCannotSecretPlay);
-                    return false;
-                }
-            }
+            //if (BPlayTranDtlData.wTelebetTranDtlRowID != null || wTelebetTranDtlRowID != 0) {
+            //    //2019-03-10 R#56561 Fix 電投玩法的B數出現 Warn “好E投B數單不能偷食”
+            //    //電投玩法的B數去掉這個Warn
+            //    bool _isSCMV3BPlay = IsFlow && FlowCd == "SCMv3_BPlay";
+            //    if (BPlayTranDtlData.wIsSecretPlay == 'Y' && !_isSCMV3BPlay) {
+            //        ShowMessage(DialogType.Caution, Lang.msgBPlayEasyBetCannotSecretPlay);
+            //        return false;
+            //    }
+            //}
 
             if (BPlayTranDtlData.wIsMaxIOU == 'Y' && BPlayTranDtlData.wCompNo > 0 && BPlayTranRatioData.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).Select(s => s.wRatio).FirstOrDefault() > 99) {
                 ShowMessage(DialogType.Caution, string.Concat(Lang.msgRatioLargerThan, 99));

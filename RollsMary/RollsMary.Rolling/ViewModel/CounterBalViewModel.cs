@@ -649,18 +649,18 @@ namespace RollsMary.Rolling.ViewModel {
                 Set_CommandEnable(CommandLst.SaveCommand, true, false);
                 SelectCounterBalIndex = __CurrCounterBalIndex = 1;
                 CounterBalListVis = true;
-            } else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
-                //2018-08-13 OP#20985 好E投櫃數表
-                FunctionCd = ViewModelCode.COUNTERBAL_EASYBET;
-                this.TitleName = Lang.typeCOUNTERBAL_EASYBET_Core;
-                CounterBalV3Rt.pShowType = "EAB";
-                VisHiddenIsBShowType = Visibility.Collapsed;
-                VisHiddenIsEasyBetShowType = Visibility.Collapsed;
-                VisCounterBalRollingAmtDetail = Visibility.Visible;
-                Set_CommandEnable(CommandLst.SearchCommand, true, false);
-                Set_CommandEnable(CommandLst.ExportCommand, true, false);
-                Set_CommandEnable(CommandLst.PrintCommand, true, false);
-                Set_CommandEnable(CommandLst.SaveCommand, true, false);
+            //} else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
+            //    //2018-08-13 OP#20985 好E投櫃數表
+            //    FunctionCd = ViewModelCode.COUNTERBAL_EASYBET;
+            //    this.TitleName = Lang.typeCOUNTERBAL_EASYBET_Core;
+            //    CounterBalV3Rt.pShowType = "EAB";
+            //    VisHiddenIsBShowType = Visibility.Collapsed;
+            //    VisHiddenIsEasyBetShowType = Visibility.Collapsed;
+            //    VisCounterBalRollingAmtDetail = Visibility.Visible;
+            //    Set_CommandEnable(CommandLst.SearchCommand, true, false);
+            //    Set_CommandEnable(CommandLst.ExportCommand, true, false);
+            //    Set_CommandEnable(CommandLst.PrintCommand, true, false);
+            //    Set_CommandEnable(CommandLst.SaveCommand, true, false);
             } else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_POKER) {
                 FunctionCd = ViewModelCode.COUNTERBAL_POKER;
                 this.TitleName = Lang.typeCOUNTERBAL_POKER_Core;

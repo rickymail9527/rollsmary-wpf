@@ -13687,15 +13687,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 好易投B數單不能偷食.
-        /// </summary>
-        public static string msgBPlayEasyBetCannotSecretPlay {
-            get {
-                return ResourceManager.GetString("msgBPlayEasyBetCannotSecretPlay", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 該場館存卡不足以凍結.
         /// </summary>
         public static string msgBPlayNotenoughStore {
@@ -33691,15 +33682,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 好E投詳情.
-        /// </summary>
-        public static string txtEasyBetDetail {
-            get {
-                return ResourceManager.GetString("txtEasyBetDetail", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 買賣點訊息.
         /// </summary>
         public static string txtEasyBetFundIn {
@@ -33709,29 +33691,11 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 好E投即出咭戶口.
-        /// </summary>
-        public static string txtEasyBetInstantCardAgent {
-            get {
-                return ResourceManager.GetString("txtEasyBetInstantCardAgent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 好E投月結未離場報表.
         /// </summary>
         public static string txtEasyBetMth {
             get {
                 return ResourceManager.GetString("txtEasyBetMth", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 好易投月結出糧.
-        /// </summary>
-        public static string txtEasyBetMthEnd {
-            get {
-                return ResourceManager.GetString("txtEasyBetMthEnd", resourceCulture);
             }
         }
         
@@ -39107,15 +39071,6 @@ namespace RollsMary.Share.Resources {
         public static string txtInstantCardTypeBPLAY {
             get {
                 return ResourceManager.GetString("txtInstantCardTypeBPLAY", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 好E投即出咭.
-        /// </summary>
-        public static string txtInstantCardTypeEASYBET {
-            get {
-                return ResourceManager.GetString("txtInstantCardTypeEASYBET", resourceCulture);
             }
         }
         
@@ -61051,15 +61006,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 只顯示好E投B數.
-        /// </summary>
-        public static string txtShowEasyBetBOnly {
-            get {
-                return ResourceManager.GetString("txtShowEasyBetBOnly", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 海外借貸(萬).
         /// </summary>
         public static string txtShowForeignCredit {
@@ -61209,15 +61155,6 @@ namespace RollsMary.Share.Resources {
         public static string txtShowRemark {
             get {
                 return ResourceManager.GetString("txtShowRemark", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 只顯示E城B數.
-        /// </summary>
-        public static string txtShowSCMv3BOnly {
-            get {
-                return ResourceManager.GetString("txtShowSCMv3BOnly", resourceCulture);
             }
         }
         
@@ -73888,15 +73825,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 好E投櫃數表.
-        /// </summary>
-        public static string typeCOUNTERBAL_EASYBET_Core {
-            get {
-                return ResourceManager.GetString("typeCOUNTERBAL_EASYBET_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Poker 櫃數表.
         /// </summary>
         public static string typeCOUNTERBAL_POKER_Core {
@@ -75621,15 +75549,6 @@ namespace RollsMary.Share.Resources {
         public static string typeEQUAL {
             get {
                 return ResourceManager.GetString("typeEQUAL", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 好E投報表.
-        /// </summary>
-        public static string typeETELEBETRPT_ReportGrp {
-            get {
-                return ResourceManager.GetString("typeETELEBETRPT_ReportGrp", resourceCulture);
             }
         }
         
@@ -80881,60 +80800,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to E城轉碼月結報表.
-        /// </summary>
-        public static string typeRETELEBETROLLINGSUMSCMV3RPT_REPORT {
-            get {
-                return ResourceManager.GetString("typeRETELEBETROLLINGSUMSCMV3RPT_REPORT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 好E投日結報表.
-        /// </summary>
-        public static string typeRETELEBTDAILYRPT_REPORT {
-            get {
-                return ResourceManager.GetString("typeRETELEBTDAILYRPT_REPORT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 日結報表(E城).
-        /// </summary>
-        public static string typeRETELEBTDAILYRPTSCMV3_REPORT {
-            get {
-                return ResourceManager.GetString("typeRETELEBTDAILYRPTSCMV3_REPORT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 好E投月結未離場報表.
-        /// </summary>
-        public static string typeRETELEBTMTHRPT_Core {
-            get {
-                return ResourceManager.GetString("typeRETELEBTMTHRPT_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 好E投報表.
-        /// </summary>
-        public static string typeRETELEBTRPT_REPORT {
-            get {
-                return ResourceManager.GetString("typeRETELEBTRPT_REPORT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to E城報表.
-        /// </summary>
-        public static string typeRETELEBTSCMV3RPT_REPORT {
-            get {
-                return ResourceManager.GetString("typeRETELEBTSCMV3RPT_REPORT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 回M佣金設定.
         /// </summary>
         public static string typeRETURNMCOMMISSIONSETTING_Core {
@@ -82722,15 +82587,6 @@ namespace RollsMary.Share.Resources {
         public static string typeSALARYSETTLEMENTLST_Core {
             get {
                 return ResourceManager.GetString("typeSALARYSETTLEMENTLST_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to E城.
-        /// </summary>
-        public static string typeSCMV3RPT_ReportGrp {
-            get {
-                return ResourceManager.GetString("typeSCMV3RPT_ReportGrp", resourceCulture);
             }
         }
         
@@ -85210,47 +85066,11 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 好E投錢包記錄.
-        /// </summary>
-        public static string typeTELBAGENTWALLETTRANDTL_Core {
-            get {
-                return ResourceManager.GetString("typeTELBAGENTWALLETTRANDTL_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 好E投錢包管理.
-        /// </summary>
-        public static string typeTELBAGENTWALLETTRANLST_Core {
-            get {
-                return ResourceManager.GetString("typeTELBAGENTWALLETTRANLST_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 客人電投確認報表.
-        /// </summary>
-        public static string typeTELBCONFIRMRPT_Report {
-            get {
-                return ResourceManager.GetString("typeTELBCONFIRMRPT_Report", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 一次性買碼確定.
         /// </summary>
         public static string typeTELBONETIME_Core {
             get {
                 return ResourceManager.GetString("typeTELBONETIME_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投報表.
-        /// </summary>
-        public static string typeTELBREPORT_ReportGrp {
-            get {
-                return ResourceManager.GetString("typeTELBREPORT_ReportGrp", resourceCulture);
             }
         }
         
@@ -85278,42 +85098,6 @@ namespace RollsMary.Share.Resources {
         public static string typeTELEBETROLLINGREQUESTLST_Core {
             get {
                 return ResourceManager.GetString("typeTELEBETROLLINGREQUESTLST_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to E城點數轉移報表.
-        /// </summary>
-        public static string typeTELEBETTRANTRANSFERFUND_SCMV3_RPT_REPORT {
-            get {
-                return ResourceManager.GetString("typeTELEBETTRANTRANSFERFUND_SCMV3_RPT_REPORT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 好E投錢包記錄V3.
-        /// </summary>
-        public static string typeTELEBETWALLETTRANDTL_Core {
-            get {
-                return ResourceManager.GetString("typeTELEBETWALLETTRANDTL_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 好E投錢包管理V3.
-        /// </summary>
-        public static string typeTELEBETWALLETTRANLST_Core {
-            get {
-                return ResourceManager.GetString("typeTELEBETWALLETTRANLST_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 錢包出入數(SCM)報表.
-        /// </summary>
-        public static string typeTELEBWALLETTRAN_SCMRPT_Core {
-            get {
-                return ResourceManager.GetString("typeTELEBWALLETTRAN_SCMRPT_Core", resourceCulture);
             }
         }
         

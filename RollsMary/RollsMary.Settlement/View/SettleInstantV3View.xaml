@@ -53,11 +53,11 @@
                             <StackPanel Name ="spl2a" Orientation="Horizontal" >
                                 <uc:UcAgentView x:Name="ucAgentBPlay" Margin="0,5,0,0" DataContext="{Binding AgentBPlayVM}"  LabelWidth="150"/>
                             </StackPanel>
-                            <StackPanel Name ="spl3" Orientation="Horizontal" >
+                            <!--<StackPanel Name ="spl3" Orientation="Horizontal" >
                                 <TextBlock Text="{x:Static lang:Lang.txtEasyBetInstantCardAgent}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}"/>
                                 <TextBox x:Name="txtEasyBetInstantCardAgentCode" MinWidth="100" Margin="0,5,0,5" IsReadOnly="True" Text="{Binding Path=EasyBetInstantCard.wInstantAgentCode_Display}" Style="{StaticResource TextBoxStyle}" />
                                 <TextBox x:Name="txtEasyBetInstantCardAgentName" Width="300" Margin="5,5,0,5" IsReadOnly="True" Text="{Binding Path=EasyBetInstantCard.wInstantAgentName}" Style="{StaticResource TextBoxStyle}"/>
-                            </StackPanel>
+                            </StackPanel>-->
                             <StackPanel Name ="spl4" Orientation="Horizontal" >
                                 <TextBlock Text="{x:Static lang:Lang.txtInstantExpCard2}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}"/>
                                 <TextBox x:Name="txtInstantExpCard2Code" MinWidth="100" Margin="0,5,0,5" IsReadOnly="True" Text="{Binding Path=InstantExpCard.wInstantAgentCode_Display}" Style="{StaticResource TextBoxStyle}" />

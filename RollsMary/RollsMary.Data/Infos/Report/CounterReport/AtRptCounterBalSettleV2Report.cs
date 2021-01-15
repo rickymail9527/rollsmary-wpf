@@ -41,7 +41,7 @@ namespace RollsMary.Data.Infos.Report {
             // Loop and Gen report
             int tmpcheck = 0;
             if (pType == "EAB") {
-                __compGroupName = __compGroupName + RollsMary.Share.Resources.Lang.txtTelbV2;
+                //__compGroupName = __compGroupName + RollsMary.Share.Resources.Lang.txtTelbV2;
             } else {
                 __compGroupName = pType == "B" ? __compGroupName + RollsMary.Share.Resources.Lang.txtBNumber : __compGroupName;
             }

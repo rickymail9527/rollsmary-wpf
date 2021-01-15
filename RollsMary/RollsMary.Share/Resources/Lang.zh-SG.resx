@@ -15628,18 +15628,18 @@
   <data name="typeTELBAPPROVALDTL_Core" xml:space="preserve">
     <value>電投確定</value>
   </data>
-  <data name="typeTELBCONFIRMRPT_Report" xml:space="preserve">
+  <!--<data name="typeTELBCONFIRMRPT_Report" xml:space="preserve">
     <value>客人電投確認報表</value>
-  </data>
+  </data>-->
   <!--<data name="typeTELBEMPTYPAGE_Core" xml:space="preserve">
     <value>電投確認</value>
   </data>-->
   <data name="typeTELBONETIME_Core" xml:space="preserve">
     <value>一次性買碼確定</value>
   </data>
-  <data name="typeTELBREPORT_ReportGrp" xml:space="preserve">
+  <!--<data name="typeTELBREPORT_ReportGrp" xml:space="preserve">
     <value>電投報表</value>
-  </data>
+  </data>-->
   <data name="typeTELBSMSENQUIRY_Core" xml:space="preserve">
     <value>SMS查詢(電投)</value>
   </data>
@@ -21535,24 +21535,24 @@
   <data name="wChangeType" xml:space="preserve">
     <value>更改類型</value>
   </data>
-  <data name="typeETELEBETRPT_ReportGrp" xml:space="preserve">
+  <!--<data name="typeETELEBETRPT_ReportGrp" xml:space="preserve">
     <value>好運來報表</value>
-  </data>
-  <data name="typeRETELEBTRPT_REPORT" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeRETELEBTRPT_REPORT" xml:space="preserve">
     <value>好運來報表</value>
-  </data>
+  </data>-->
   <data name="global_txtNextWeek" xml:space="preserve">
     <value>下一周</value>
   </data>
   <data name="global_txtPreWeek" xml:space="preserve">
     <value>上一周</value>
   </data>
-  <data name="txtShowEasyBetBOnly" xml:space="preserve">
+  <!--<data name="txtShowEasyBetBOnly" xml:space="preserve">
     <value>只顯示好運來B數</value>
-  </data>
-  <data name="txtEasyBetMthEnd" xml:space="preserve">
+  </data>-->
+  <!--<data name="txtEasyBetMthEnd" xml:space="preserve">
     <value>好運來月結出糧</value>
-  </data>
+  </data>-->
   <data name="txtGetEasyBetMthEndData" xml:space="preserve">
     <value>獲取數據</value>
   </data>
@@ -21604,9 +21604,9 @@
   <data name="txtEasyBetMth" xml:space="preserve">
     <value>好運來月結未離場報表</value>
   </data>
-  <data name="typeRETELEBTMTHRPT_Core" xml:space="preserve">
+  <!--<data name="typeRETELEBTMTHRPT_Core" xml:space="preserve">
     <value>好運來月結未離場報表</value>
-  </data>
+  </data>-->
   <data name="typePOPUPSCHEDULEINFO_Core" xml:space="preserve">
     <value>行程</value>
   </data>
@@ -21685,9 +21685,9 @@
   <data name="txtQueryTotalQuantity" xml:space="preserve">
     <value>總數量</value>
   </data>
-  <data name="msgBPlayEasyBetCannotSecretPlay" xml:space="preserve">
+  <!--<data name="msgBPlayEasyBetCannotSecretPlay" xml:space="preserve">
     <value>好運來B數單不能偷食</value>
-  </data>
+  </data>-->
   <data name="txtQueryDepartAirportByName" xml:space="preserve">
     <value>出發地</value>
   </data>
@@ -25396,9 +25396,9 @@
   <data name="txtProgressOrUntreated" xml:space="preserve">
     <value>跟進中&amp;待處理</value>
   </data>
-  <data name="typeRETELEBTDAILYRPT_REPORT" xml:space="preserve">
+  <!--<data name="typeRETELEBTDAILYRPT_REPORT" xml:space="preserve">
     <value>好運來日結報表</value>
-  </data>
+  </data>-->
   <data name="txtNotExit" xml:space="preserve">
     <value>未離場</value>
   </data>
@@ -26728,9 +26728,9 @@
   <data name="txtInstantCardTypeBPLAY" xml:space="preserve">
     <value>B數即出咭</value>
   </data>
-  <data name="txtInstantCardTypeEASYBET" xml:space="preserve">
+  <!--<data name="txtInstantCardTypeEASYBET" xml:space="preserve">
     <value>好運來即出咭</value>
-  </data>
+  </data>-->
   <data name="txtInstantCardTypeEXP" xml:space="preserve">
     <value>消費即出咭</value>
   </data>
@@ -26782,9 +26782,9 @@
   <data name="msgErrMustInputAgentIfGroupIndividualSelected" xml:space="preserve">
     <value>選個人時， 必需選擇公司</value>
   </data>
-  <data name="txtEasyBetInstantCardAgent" xml:space="preserve">
+  <!--<data name="txtEasyBetInstantCardAgent" xml:space="preserve">
     <value>好運來即出咭戶口</value>
-  </data>
+  </data>-->
   <data name="txtRolling_S_10K" xml:space="preserve">
     <value>股本轉碼(萬)</value>
   </data>
@@ -27436,12 +27436,12 @@
   <data name="typeSEARCHBOOKING_Core" xml:space="preserve">
     <value>預訂單號搜尋</value>
   </data>
-  <data name="typeTELBAGENTWALLETTRANDTL_Core" xml:space="preserve">
+  <!--<data name="typeTELBAGENTWALLETTRANDTL_Core" xml:space="preserve">
     <value>好運來錢包記錄</value>
-  </data>
-  <data name="typeTELBAGENTWALLETTRANLST_Core" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeTELBAGENTWALLETTRANLST_Core" xml:space="preserve">
     <value>好運來錢包管理</value>
-  </data>
+  </data>-->
   <data name="wChipRefNo" xml:space="preserve">
     <value>Chip單號</value>
   </data>
@@ -27691,9 +27691,9 @@
   <data name="TranType_PLAY_EXIT_SETTLE" xml:space="preserve">
     <value>離場結算</value>
   </data>
-  <data name="typeTELEBWALLETTRAN_SCMRPT_Core" xml:space="preserve">
+  <!--<data name="typeTELEBWALLETTRAN_SCMRPT_Core" xml:space="preserve">
     <value>錢包出入數(UE)報表</value>
-  </data>
+  </data>-->
   <data name="typeTELEBWALLETTRAN_SCMRPT_Report" xml:space="preserve">
     <value>錢包出入數(UE)報表</value>
   </data>
@@ -29285,12 +29285,12 @@
   <data name="action_EDITNICKNAME_type" xml:space="preserve">
     <value>戶口暱稱修改</value>
   </data>
-  <data name="txtEasyBetDetail" xml:space="preserve">
+  <!--<data name="txtEasyBetDetail" xml:space="preserve">
     <value>好運來詳情</value>
-  </data>
-  <data name="typeCOUNTERBAL_EASYBET_Core" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeCOUNTERBAL_EASYBET_Core" xml:space="preserve">
     <value>好運來櫃數表</value>
-  </data>
+  </data>-->
   <data name="typeRAGENTSPECIALCREATERPT_Core" xml:space="preserve">
     <value>特批開戶報表</value>
   </data>
@@ -29918,12 +29918,12 @@
   <data name="wLastNoticeDate" xml:space="preserve">
     <value>最後通報日期</value>
   </data>
-  <data name="typeTELEBETWALLETTRANDTL_Core" xml:space="preserve">
+  <!--<data name="typeTELEBETWALLETTRANDTL_Core" xml:space="preserve">
     <value>好運來錢包記錄V3</value>
-  </data>
-  <data name="typeTELEBETWALLETTRANLST_Core" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeTELEBETWALLETTRANLST_Core" xml:space="preserve">
     <value>好運來錢包管理V3</value>
-  </data>
+  </data>-->
   <data name="Msg_txtAskDeleteCashTransferDtl" xml:space="preserve">
     <value>是否確定刪除交易？</value>
   </data>
@@ -30527,18 +30527,18 @@
   <data name="txtSMSSCMv3TelbAgentDailySum" xml:space="preserve">
     <value>每日電投總結</value>
   </data>
-  <data name="typeSCMV3RPT_ReportGrp" xml:space="preserve">
+  <!--<data name="typeSCMV3RPT_ReportGrp" xml:space="preserve">
     <value>E城</value>
-  </data>
-  <data name="typeRETELEBTDAILYRPTSCMV3_REPORT" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeRETELEBTDAILYRPTSCMV3_REPORT" xml:space="preserve">
     <value>日結報表(E城)</value>
-  </data>
+  </data>-->
   <data name="typeTELEBWALLETTRAN_SCMV3_RPT_REPORT" xml:space="preserve">
     <value>錢包出入數(E城)報表</value>
   </data>
-  <data name="typeTELEBETTRANTRANSFERFUND_SCMV3_RPT_REPORT" xml:space="preserve">
+  <!--<data name="typeTELEBETTRANTRANSFERFUND_SCMV3_RPT_REPORT" xml:space="preserve">
     <value>E城點數轉移報表</value>
-  </data>
+  </data>-->
   <data name="txtSMSSCMv3EasyBetAgentDaily" xml:space="preserve">
     <value>好運來戶口日結</value>
   </data>
@@ -30719,12 +30719,12 @@
   <data name="typeROLLINGCENTRESPECIALSETLST_Core" xml:space="preserve">
     <value>一條龍特別轉碼設定</value>
   </data>
-  <data name="typeRETELEBTSCMV3RPT_REPORT" xml:space="preserve">
+  <!--<data name="typeRETELEBTSCMV3RPT_REPORT" xml:space="preserve">
     <value>E城報表</value>
-  </data>
-  <data name="typeRETELEBETROLLINGSUMSCMV3RPT_REPORT" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeRETELEBETROLLINGSUMSCMV3RPT_REPORT" xml:space="preserve">
     <value>E城轉碼月結報表</value>
-  </data>
+  </data>-->
   <data name="txtTelebBet_O" xml:space="preserve">
     <value>E城未結算報表</value>
   </data>
@@ -31262,9 +31262,9 @@
   <data name="typePOPUPPOKERINSURANCETRAN_Core" xml:space="preserve">
     <value>德州撲克玩家結算</value>
   </data>
-  <data name="txtShowSCMv3BOnly" xml:space="preserve">
+  <!--<data name="txtShowSCMv3BOnly" xml:space="preserve">
     <value>只顯示E城B數</value>
-  </data>
+  </data>-->
   <data name="txtDrawChipIAmt10K" xml:space="preserve">
     <value>提單金額(萬)</value>
   </data>

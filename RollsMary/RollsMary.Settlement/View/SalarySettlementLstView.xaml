@@ -100,17 +100,17 @@
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
-                            <Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="Brown" Margin="8">
+                            <!--<Border DockPanel.Dock="Top" BorderThickness="1" BorderBrush="Brown" Margin="8">
                                 <StackPanel Orientation="Vertical">
                                     <StackPanel Orientation="Horizontal"  Margin="10,10,0,5">
                                         <TextBlock Text="{x:Static lang:Lang.txtEasyBetMthEnd}" Style="{StaticResource TextStyle_AgentSummary_Label}"
                                            />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10,0,10,10">
-                                        <!--btnSalarySummaryRpt_Click-->
+                                        --><!--btnSalarySummaryRpt_Click--><!--
                                         <Button Content="{x:Static lang:Lang.txtGetEasyBetMthEndData}" Command="{Binding GetEasyBetMthEndInfoCommand}" IsEnabled="{Binding IsTelebetPrepareEnable}" Padding="5" MinWidth="120" IsTabStop="False" />
                                         <Button Content="{x:Static lang:Lang.txtEasyBetMthEndReport}" Command="{Binding GetRptMthEndEasyBetCommand}"  Padding="5" MinWidth="120" IsTabStop="False" Margin="10,0,0,0"/>
-                                        <!--btnSalaryDtlRpt_Click-->
+                                        --><!--btnSalaryDtlRpt_Click--><!--
                                         <Button Content="{x:Static lang:Lang.txtEasyBetMthEndSettle}" Command="{Binding SetEasyBetMthEndSettleCommand}" IsEnabled="{Binding IsTelebetSettleEnable}" Padding="5" MinWidth="120" IsTabStop="False" Margin="5,0,0,0"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding VisTelebetMthEndStatus}">
@@ -122,7 +122,7 @@
                                         <TextBlock Text="{Binding wTelebetEndDateTime,Mode=TwoWay}" VerticalAlignment="Center" TextAlignment="Right"  Width="Auto"  Margin="0,0,5,0" />
                                     </StackPanel>
                                 </StackPanel>
-                            </Border>
+                            </Border>-->
                             <!-- Old ver 201604前-->
                             <b:ListViewEx x:Name="lvCurrList" Visibility="{Binding VisLvCurrList}"
                                   ItemsSource="{Binding SettleCurrLst}" SelectionMode="Single"

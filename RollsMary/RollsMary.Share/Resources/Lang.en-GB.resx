@@ -3888,9 +3888,9 @@
   <data name="msgBookingTypeError" xml:space="preserve">
     <value>Booking type was entered incorrectly, please refill</value>
   </data>
-  <data name="msgBPlayEasyBetCannotSecretPlay" xml:space="preserve">
+  <!--<data name="msgBPlayEasyBetCannotSecretPlay" xml:space="preserve">
     <value>EasyBet B play can not secret play</value>
-  </data>
+  </data>-->
   <data name="msgBPlayNotenoughStore" xml:space="preserve">
     <value>The center deposit card is not enough to freeze</value>
   </data>
@@ -9337,21 +9337,21 @@
   <data name="txtEasyBetAgentDaily" xml:space="preserve">
     <value>EasyBet account daily report</value>
   </data>
-  <data name="txtEasyBetDetail" xml:space="preserve">
+  <!--<data name="txtEasyBetDetail" xml:space="preserve">
     <value>EasyBet detail</value>
-  </data>
+  </data>-->
   <data name="txtEasyBetFundIn" xml:space="preserve">
     <value>Fund in/out message</value>
   </data>
-  <data name="txtEasyBetInstantCardAgent" xml:space="preserve">
+  <!--<data name="txtEasyBetInstantCardAgent" xml:space="preserve">
     <value>EasyBet instant card account</value>
-  </data>
+  </data>-->
   <data name="txtEasyBetMth" xml:space="preserve">
     <value>EasyBet monthly uncheck-out report</value>
   </data>
-  <data name="txtEasyBetMthEnd" xml:space="preserve">
+  <!--<data name="txtEasyBetMthEnd" xml:space="preserve">
     <value>EasyBet month end</value>
-  </data>
+  </data>-->
   <data name="txtEasyBetMthEndReport" xml:space="preserve">
     <value>monthly report</value>
   </data>
@@ -10795,9 +10795,9 @@
   <data name="txtInstantCardTypeBPLAY" xml:space="preserve">
     <value>B Play instant card</value>
   </data>
-  <data name="txtInstantCardTypeEASYBET" xml:space="preserve">
+  <!--<data name="txtInstantCardTypeEASYBET" xml:space="preserve">
     <value>EasyBet instant card</value>
-  </data>
+  </data>-->
   <data name="txtInstantCardTypeEXP" xml:space="preserve">
     <value>Expenses instant card</value>
   </data>
@@ -16409,9 +16409,9 @@
   <data name="txtShowDisable_Preview" xml:space="preserve">
     <value>Show disable (Preview)</value>
   </data>
-  <data name="txtShowEasyBetBOnly" xml:space="preserve">
+  <!--<data name="txtShowEasyBetBOnly" xml:space="preserve">
     <value>Show EasyBet B</value>
-  </data>
+  </data>-->
   <data name="txtShowForeignCredit" xml:space="preserve">
     <value>Overseas marker (10K)</value>
   </data>
@@ -19793,9 +19793,9 @@
   <data name="typeCOUNTERBAL_Core" xml:space="preserve">
     <value>Counter balance</value>
   </data>
-  <data name="typeCOUNTERBAL_EASYBET_Core" xml:space="preserve">
+  <!--<data name="typeCOUNTERBAL_EASYBET_Core" xml:space="preserve">
     <value>EasyBet counter report</value>
-  </data>
+  </data>-->
   <data name="typeCOUNTERDTL_Core" xml:space="preserve">
     <value>Service center departmant contact management</value>
   </data>
@@ -20342,9 +20342,9 @@
   <data name="typeEQUAL" xml:space="preserve">
     <value>Equal</value>
   </data>
-  <data name="typeETELEBETRPT_ReportGrp" xml:space="preserve">
+  <!--<data name="typeETELEBETRPT_ReportGrp" xml:space="preserve">
     <value>EasyBet report</value>
-  </data>
+  </data>-->
   <data name="typeEVENTCODEDTL_Core" xml:space="preserve">
     <value>Event data</value>
   </data>
@@ -21698,15 +21698,15 @@
   <data name="typeRESTAURANT_Core" xml:space="preserve">
     <value>Restaurant management</value>
   </data>
-  <data name="typeRETELEBTDAILYRPT_REPORT" xml:space="preserve">
+  <!--<data name="typeRETELEBTDAILYRPT_REPORT" xml:space="preserve">
     <value>EasyBet daily report</value>
-  </data>
-  <data name="typeRETELEBTMTHRPT_Core" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeRETELEBTMTHRPT_Core" xml:space="preserve">
     <value>EasyBet monthly uncheck-out report</value>
-  </data>
-  <data name="typeRETELEBTRPT_REPORT" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeRETELEBTRPT_REPORT" xml:space="preserve">
     <value>EasyBet report</value>
-  </data>
+  </data>-->
   <data name="typeRETURNMCOMMISSIONSETTING_Core" xml:space="preserve">
     <value>Return M commission setting</value>
   </data>
@@ -22595,27 +22595,27 @@
   <data name="typeTEAMTARGET_SETTING_Core" xml:space="preserve">
     <value>Team target setting</value>
   </data>
-  <data name="typeTELBAGENTWALLETTRANDTL_Core" xml:space="preserve">
+  <!--<data name="typeTELBAGENTWALLETTRANDTL_Core" xml:space="preserve">
     <value>EasyBet wallet record</value>
-  </data>
-  <data name="typeTELBAGENTWALLETTRANLST_Core" xml:space="preserve">
+  </data>-->
+  <!--<data name="typeTELBAGENTWALLETTRANLST_Core" xml:space="preserve">
     <value>EasyBet wallet management</value>
-  </data>
+  </data>-->
   <data name="typeTELBAPPROVALDTL_Core" xml:space="preserve">
     <value>TeleBet confirmation</value>
   </data>
-  <data name="typeTELBCONFIRMRPT_Report" xml:space="preserve">
+  <!--<data name="typeTELBCONFIRMRPT_Report" xml:space="preserve">
     <value>Customer Telebet confirmation report</value>
-  </data>
+  </data>-->
   <!--<data name="typeTELBEMPTYPAGE_Core" xml:space="preserve">
     <value>TeleBet confirmation</value>
   </data>-->
   <data name="typeTELBONETIME_Core" xml:space="preserve">
     <value>One-time buy chip confirm</value>
   </data>
-  <data name="typeTELBREPORT_ReportGrp" xml:space="preserve">
+  <!--<data name="typeTELBREPORT_ReportGrp" xml:space="preserve">
     <value>TeleBet report</value>
-  </data>
+  </data>-->
   <data name="typeTELBSMSENQUIRY_Core" xml:space="preserve">
     <value>SMS Inquiry (TeleBet)</value>
   </data>
@@ -22628,9 +22628,9 @@
   <!--<data name="typeTELEBET_ROOT_Core" xml:space="preserve">
     <value>TeleBet</value>
   </data>-->
-  <data name="typeTELEBWALLETTRAN_SCMRPT_Core" xml:space="preserve">
+  <!--<data name="typeTELEBWALLETTRAN_SCMRPT_Core" xml:space="preserve">
     <value>Wallet in/out record (SCM) Report</value>
-  </data>
+  </data>-->
   <data name="typeTELEBWALLETTRAN_SCMRPT_Report" xml:space="preserve">
     <value>Wallet in/out record (SCM) Report</value>
   </data>
