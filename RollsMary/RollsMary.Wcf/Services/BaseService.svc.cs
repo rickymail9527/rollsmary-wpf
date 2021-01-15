@@ -1,4 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.ServiceModel;
+using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.Helpers;
@@ -10,10 +14,6 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Wcf.ResponseModels.Base;
 using RollsMary.Wcf.ResponseModels.CRMBar;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.ServiceModel;
 
 
 namespace RollsMary.Wcf.Services {
@@ -1372,7 +1372,7 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
-   
+
             return _rp;
         }
 
@@ -3536,6 +3536,25 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetRecentAgentBenefitsListV2Rp GetRecentAgentBenefitsListV2(GetRecentAgentBenefitsListV2Rt pRt) {
+            GetRecentAgentBenefitsListV2Rp _rp = new GetRecentAgentBenefitsListV2Rp();
+
+            string _msg = String.Empty;
+
+            try {
+                BaseInfo _info = new BaseInfo();
+                _rp.wLst = _info.GetRecentAgentBenefitsListV2(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
 
         public GetAgentBenefitsLstRp GetAgentBenefitsLst(GetAgentBenefitsLstRt pRt) {
             GetAgentBenefitsLstRp _rp = new GetAgentBenefitsLstRp();
