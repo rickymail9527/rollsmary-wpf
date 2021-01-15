@@ -1,0 +1,28 @@
+[SUNERP].[spq].[GetRptMembership]
+
+
+IF EXISTS (SELECT 1 FROM  mFunction WHERE wFunctionCd='RMEMBERSHIPRPT')
+BEGIN
+	INSERT INTO dbo.mFunction VALUES
+	( 'RMEMBERSHIPRPT', 'FOODDRINKBFRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 2, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ), 
+	( 'RMEMBERSHIPRPT', 'FOODDRINKBFRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 2, 'N', 'N', 'N', 'N', 'N', 'Y', 'N', N'' )
+END 
+
+IF EXISTS(SELECT  1 FROM  mParam WHERE wFunctionCd ='RMEMBERSHIPRPT')
+BEGIN
+	INSERT INTO dbo.mParam( wFunctionCd,wParamName,wLabelName,wParamType, wDesc, wSourceType,wSource,wInputValidation,
+	wIsNull,wInternalRemark,wHasAllOption,wSort)VALUES
+	('RMEMBERSHIPRPT', 'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}', 'global_txtAgent', 'UC_AGENT', N'', NULL, NULL, NULL, 'Y', N'戶口', 'N', 1 ),
+	( 'RMEMBERSHIPRPT', 'pMemberShipCardGrp={0}', 'txtMemberShipCard', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.MemberShipCardLst', NULL, 'N', N'會籍卡', 'N', 2 ),
+	( 'RMEMBERSHIPRPT', 'pQueryIsCompAcc={0}', 'txtQueryIsCompAcc', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'公司戶口', 'N', 3 ),
+	( 'RMEMBERSHIPRPT', 'pwExtGrpProfitAcc={0}', 'wExtGrpProfitAcc', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'外團戶口', 'N', 3 ),
+	( 'RMEMBERSHIPRPT', 'pTypeARestAcc={0}', 'txtTypeARestAcc', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'尊盈卡休息戶口', 'N', 3 ),
+	( 'RMEMBERSHIPRPT', 'pTypeGRestAcc={0}', 'txtTypeGRestAcc', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'尊悅卡休息戶口', 'N', 3 ),
+	( 'RMEMBERSHIPRPT', 'pNotCategoryAcc={0}', 'txtNotCategoryAcc', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'未分類戶口', 'N', 3 ),
+	( 'RMEMBERSHIPRPT', 'pExpenseAcc={0}', 'txtExpenseAcc', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'消費戶口', 'N', 3 ),
+	( 'RMEMBERSHIPRPT', 'pUpDownLevelGrp={0}', 'txtUpDownLevel', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.UpDownLevelLst', NULL, 'N', N'將升降級', 'N', 4 ),
+	( 'RMEMBERSHIPRPT', 'pHighDepositGrp={0}', 'txtHighDeposit', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.HighDepositLst', NULL, 'N', N'大額', 'N', 5 ),
+	( 'RMEMBERSHIPRPT', 'pFDate={0}&pTDate={1}', 'wAgentCreateDate', 'UC_DATE_PT', N'', NULL, NULL, NULL, 'N', N'開戶日期/至', 'N', NULL )
+END 
+
+

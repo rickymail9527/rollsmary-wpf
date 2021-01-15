@@ -1,0 +1,288 @@
+﻿create PROCEDURE  [test].[UO_GetAgentInHouseSummary]
+(	
+	/*
+	Uo Apps 2015, 
+	3.1   Get Agent In House Summary 
+	戶口動態 (一日場面狀況）
+	*/
+
+	-- exec [apiGet].[UO_GetAgentInHouseSummary] '1000051066', '2015-10-26', 10 -- 依日期
+	-- exec [apiGet].[UO_GetAgentInHouseSummary] '1000010180', null, 10			-- 依貴賓廳 
+	-- exec [apiGet].[UO_GetAgentInHouseSummary] '1000010180', null, 0			-- 依貴賓廳 (ALL)
+	
+	@pAgentCodeIn	VARCHAR(14),		
+	@pDate			DATE,
+	@pCompNo		INT = 0,
+	@pPageNo		INT = 0,
+	@pPageSize		INT = 100
+
+)
+AS
+BEGIN
+	SET NOCOUNT ON
+
+	--FOR DBML
+	/*
+	declare  @sRtnLst as TABLE
+	(
+		RowID					BIGINT,
+		wCustomer_In			INT,
+		wCustomer_Out			INT,
+		wCustomer_Total			INT, 
+		wCompNo					INT,								-- 公司編號
+		wCompCName				NVARCHAR(20),						-- 公司名稱
+		wAgentCodeIn			VARCHAR(14),						-- AgentCodeIn
+		wAgentCode				NVARCHAR(20),						-- 戶口號碼
+		wAgentCName				NVARCHAR(30),						-- 戶口姓名
+		wCustCName				NVARCHAR(30),						-- 客人姓名
+		wDate					DATE,								-- 轉碼日期
+		wCurrCode				VARCHAR(3),							-- 貨幣碼
+		wCurrCName				NVARCHAR(20),						-- 貨幣名稱
+		wRoll					NUMERIC(18,4) default 0,			-- 轉碼
+		wWinLoss				NUMERIC(18,4) default 0,			-- 上下數
+		wInDateTime				DATETIME2(7),						-- 進場時間
+		wOutDateTime			DATETIME2(7),						-- 離場時間
+		wIsBPlay				VARCHAR(1) default 'N',				-- Y: 是B數
+		wIsTelebet				VARCHAR(1) default 'N',				-- Y: 是電投
+		wIsOperate				VARCHAR(1) default 'N',				-- Y: 是營運
+	--	wCapitalRemark			NVARCHAR(2000),						-- 本金備註 in JSON format
+		wStatus					CHAR(1),
+		wCustomerCount			INT
+	);
+	select * from @sRtnLst
+	return
+	*/
+	CREATE TABLE #sRtn
+	(
+		RowID					BIGINT,
+		wCustomer_In			INT,
+		wCustomer_Out			INT,
+		wCustomer_Total			INT, 
+		wCompNo					INT,								-- 公司編號
+		wCompCName				NVARCHAR(20),						-- 公司名稱
+		wAgentCodeIn			VARCHAR(14),						-- AgentCodeIn
+		wAgentCode				NVARCHAR(20),						-- 戶口號碼
+		wAgentCName				NVARCHAR(30),						-- 戶口姓名
+		wCustCName				NVARCHAR(30),						-- 客人姓名
+		wDate					DATE,								-- 轉碼日期
+		wCurrCode				VARCHAR(3),							-- 貨幣碼
+		wCurrCName				NVARCHAR(20),						-- 貨幣名稱
+		wRoll					NUMERIC(18,4) default 0,			-- 轉碼
+		wWinLoss				NUMERIC(18,4) default 0,			-- 上下數
+		wInDateTime				DATETIME2(7),						-- 進場時間
+		wOutDateTime			DATETIME2(7),						-- 離場時間
+		wIsBPlay				VARCHAR(1) default 'N',				-- Y: 是B數
+		wIsTelebet				VARCHAR(1) default 'N',				-- Y: 是電投
+		wIsOperate				VARCHAR(1) default 'N',				-- Y: 是營運
+		--wCapitalRemark			NVARCHAR(2000),						-- 本金備註 in JSON format
+		wStatus					CHAR(1),
+		wCustomerCount			INT
+	)
+
+	DECLARE @sStartDate DATE,
+			@sEndDate DATE, 
+			@sYearMth VARCHAR(6),
+			@sDefaultMainCompNo INT,
+			@sDate DATE = GETDATE()  -- 按貴賓廳排序
+
+	--######Testing purpose
+	IF @@SERVERNAME = 'V2-DB01'
+	BEGIN
+		SET @sDate = '2014-05-28';
+	END
+
+	SELECT @sStartDate = wStartDate, @sEndDate = wEndDate, @sYearMth = wYear + wMonth from mSettlePeriod 
+		Where wCompNo = (CASE WHEN @pCompNo = 0 THEN 10 ELSE @pCompNo END) And @sDate between wStartDate And wEndDate 
+	----------------------------------------------
+	 -- 下線戶口 --------------------------------------------------------------------------------------------------------------------
+    SELECT * INTO #subAgentCodeInRolling FROM dbo.fnGetLevelListWithFilter(NULL, @sYearMth, 'N', 'Y', '', @pAgentCodeIn, 0, 'N')
+
+	--delete from #subAgentCodeInRolling where wAgentCodeIn=@pAgentCodeIn
+
+
+	;With cteWinLossDtl AS 
+	(
+	SELECT MAX(cwt.RowID) AS RowID
+			from eCustWinLossTran cwt  with (nolock)
+			inner join eRollTran rt with (nolock) on rt.wTranNo=cwt.wRollTranNo 
+			WHERE rt.wAgentCodeIn in (select wAgentCodeIn from  #subAgentCodeInRolling)
+				  --and (cwt.wDate = @pDate or  @pDate is null)
+				  --and (cwt.wDate = @pDate or (@pDate is null And cwt.wDate between @sStartDate and @sEndDate))
+				  and (rt.wDate = @pDate or (@pDate is null And rt.wDate between @sStartDate and @sEndDate))
+				  and (cwt.wCompNo =@pCompNo or @pCompNo =0)
+				 -- and (m.wYear + m.wMonth =@sYearMth)
+			GROUP BY wBatchNo
+	
+	),
+	cteRollingCount AS 
+	(
+	SELECT rt.wTranNo,COUNT(*) AS wCustomerCount
+			from eCustWinLossTran cwt  with (nolock)
+			INNER JOIN cteWinLossDtl cwld ON cwt.RowID = cwld.RowID
+			inner join eRollTran rt with (nolock) on rt.wTranNo=cwt.wRollTranNo 
+	GROUP BY wTranNo
+	
+	),
+	
+	cteWinLoss AS (
+		SELECT cwt.RowID, cwt.wDate, cwt.wCompNo, cwt.wCurrCode ,  c.wAgentCodeIn,  c.wCustCName AS wCustName, 
+			 cwt.wRealStartTime as wInDateTime , cwt.wEndTime as wOutDateTime,
+			 cwt.wWinLoss as wCustWinLoss, 
+			--(isnull(cwt.wCapitalAmt,0) +isnull(cwt.wRollingAmt,0)) as wRolling,
+			rt.wRolling as wRolling,
+			cwt.wStatus,
+			rc.wCustomerCount,
+			(CASE WHEN ISNULL(rt.wRefNoBPlay, '') = '' THEN 'N' ELSE 'Y' END) AS wIsBPlay,
+			(CASE WHEN ISNULL(rt.wTelbSessionID, '') = '' THEN 'N' ELSE 'Y' END) AS wIsTelebet,
+			(CASE WHEN ISNULL(rt.wRefNoOperate, '') = '' THEN 'N' ELSE 'Y' END) AS wIsOperate
+			from eCustWinLossTran cwt  with (nolock)
+			INNER JOIN cteWinLossDtl cwld ON cwt.RowID = cwld.RowID
+			inner join mCustomer c  with (nolock) on c.RowID =cwt.wCustomerRid 
+			inner join eRollTran rt with (nolock) on rt.wTranNo=cwt.wRollTranNo 
+			INNER JOIN cteRollingCount rc ON rc.wTranNo = cwt.wRollTranNo
+			
+			
+				 -- and (m.wYear + m.wMonth =@sYearMth)
+
+		--SELECT wRollTranNo, MAX(c.wCustCName) AS wCustName,
+		--max(wCapitalRemark) as wCapitalRemark
+		--from eCustWinLossTran cwt
+		--INNER JOIN eRollTran rt ON rt.wTranNo = cwt.wRollTranNo
+		--LEFT JOIN mCustomer c on c.RowID =cwt.wCustomerRid 
+		--WHERE rt.wAgentCodeIn in (select wAgentCodeIn from  #subAgentCodeInRolling)
+		--GROUP BY wRollTranNo
+	)
+	/*,	
+	cteRoll AS (
+		Select rd.wTranNo , 
+			rd.wCurrCode,
+			SUM(rd.wRolling) AS wRolling
+    	From mSettlePeriod s WITH (NOLOCK) 
+			inner Join eRollTranDtl rd WITH (NOLOCK) on rd.wPeriodCodeIn=s.wPeriodCodeIn
+			inner Join eRollTran t WITH (NOLOCK) on t.wTranNo=rd.wTranNo
+			inner join mCompany mc on mc.wCompNo = rd.wCompNo				
+		Where t.wAgentCodeIn = @pAgentCodeIn  
+				And s.wYear+s.wMonth=@sYearMth 
+				AND ISNULL(t.wShowType,'') in ('','BX')
+				AND (rd.wCompNo = @pCompNo OR @pCompNo = 0)
+				--AND (mc.wLocationGrp = @pLocationGrp or @pLocationGrp = '')
+			Group by rd.wTranNo, rd.wCurrCode
+	)*/
+	INSERT INTO #sRtn (RowID, wCustomer_In,	wCustomer_Out,	wCustomer_Total, 
+						wCompNo,wCompCName,
+						wAgentCodeIn, wAgentCode, wAgentCName, wCustCName,	
+						wDate, wCurrCode, wCurrCName, wRoll, wWinLoss,
+						wInDateTime, wOutDateTime, wIsBPlay, wIsTelebet, wIsOperate,	
+						wStatus,wCustomerCount)
+	SELECT 
+		cwt.RowID ,
+		0 as wCustomer_In,
+		0 as wCustomer_Out,
+		0 as wCustomer_Total, 
+		cwt.wCompNo AS wCompNo,
+		c.wCName AS wCompCName,
+		cwt.wAgentCodeIn AS wAgentCodeIn,
+		m.wAgentCode AS wAgentCode,
+		m.wCName AS wAgentCName,
+		cwt.wCustName AS wCustCName,
+		cwt.wDate,
+		cwt.wCurrCode AS wCurrCode,
+		curr.wCName AS wCurrCName,
+		cwt.wRolling AS wRoll,
+		cwt.wCustWinLoss AS wWinLoss,
+		cwt.wInDateTime AS wInDateTime,
+		cwt.wOutDateTime AS wOutDateTime,
+		cwt.wIsBPlay, 
+		cwt.wIsTelebet,
+		cwt.wIsOperate,
+		--'' AS wCapitalRemark,
+		cwt.wStatus,
+		cwt.wCustomerCount 
+	FROM cteWinLoss cwt
+		INNER JOIN mCompany c ON cwt.wCompNo = c.wCompNo
+		INNER JOIN mAgent m ON cwt.wAgentCodeIn = m.wAgentCodeIn
+		INNER JOIN mCurrency curr ON cwt.wCurrCode = curr.wCurrCode		
+	/*
+	WHERE
+		(@pAgentCodeIn = '' OR @pAgentCodeIn = rt.wAgentCodeIn)
+	AND
+		(@pCompNo = 0 OR @pCompNo = rt.wCompNo)
+	AND
+		(
+			(@pDate is null)-- AND rt.wDate BETWEEN @sStartDate AND @sEndDate) 
+			OR 
+			@pDate = rt.wDate
+		)
+	AND
+		c.wStatus='A' 
+	AND 
+		c.wNotForRolling = 0
+	*/
+
+	
+		
+
+	declare @sCustomer_In int
+	declare @sCustomer_Out int
+	Select  @sCustomer_In=sum((case when wStatus='O' then 1 else 0 end)),
+			@sCustomer_Out=sum((case when wStatus='C' then 1 else 0 end))
+		from #sRtn 
+	update e set e.wCustomer_In =@sCustomer_In,
+				 e.wCustomer_Out =@sCustomer_Out,
+				 e.wCustomer_Total =@sCustomer_In +@sCustomer_Out 
+	from #sRtn e 
+
+
+	INSERT INTO #sRtn (RowID, wCustomer_In,	wCustomer_Out,	wCustomer_Total, 
+						wCompNo,wCompCName,
+						wAgentCodeIn, wAgentCode, wAgentCName, wCustCName,	
+						wDate, wCurrCode, wCurrCName, wRoll, wWinLoss,
+						wInDateTime, wOutDateTime, wIsBPlay, wIsTelebet, wIsOperate,	
+						wStatus,wCustomerCount)
+			
+	Select 0 as RowID ,
+		0 as wCustomer_In,
+		0 as wCustomer_Out,
+		0 as wCustomer_Total, 
+		0 AS wCompNo,
+		'RollingCageTTL' AS wCompCName,
+		''  AS wAgentCodeIn,
+		''  AS wAgentCode,
+		'' AS wAgentCName,
+		'' AS wCustCName,
+		null as wDate,
+		rd.wCurrCode AS wCurrCode,
+		'' AS wCurrCName,
+		sum(isnull(rd.wRolling,0))  AS wRoll,
+		0  AS wWinLoss,
+		null AS wInDateTime,
+		null AS wOutDateTime,
+		'N' as wIsBPlay, 
+		'N' as wIsTelebet,
+		'N' as wIsOperate,
+		'' as wStatus,
+		0 as wCustomerCount		
+	From mSettlePeriod s WITH (NOLOCK) 
+				inner Join eRollTranDtl rd WITH (NOLOCK) on rd.wPeriodCodeIn=s.wPeriodCodeIn
+				inner Join eRollTran t WITH (NOLOCK) on t.wTranNo=rd.wTranNo				
+	--Where rd.wAgentCodeIn = @pAgentCodeIn   
+	Where rd.wAgentCodeIn in (Select wAgentCodeIn from #subAgentCodeInRolling)
+				And s.wYear+s.wMonth=@sYearMth 
+				AND ISNULL(t.wShowType,'') in ('','BX')
+				and (rd.wCompNo =@pCompNo or @pCompNo =0)				
+	Group by rd.wCurrCode 
+
+
+	IF(@pDate is not null)
+	BEGIN
+	SELECT * FROM #sRtn ORDER BY wDate
+	END
+	ELSE
+	BEGIN
+	SELECT * FROM #sRtn ORDER BY wCompNo, wDate DESC
+	END
+	IF OBJECT_ID('tempdb..#sRtn') IS NOT NULL
+		DROP TABLE #sRtn
+	IF OBJECT_ID('tempdb..#subAgentCodeInRolling') IS NOT NULL
+		DROP TABLE #subAgentCodeInRolling
+END

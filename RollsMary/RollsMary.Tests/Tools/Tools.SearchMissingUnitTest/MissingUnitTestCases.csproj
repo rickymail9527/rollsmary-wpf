@@ -1,0 +1,297 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{1607DC89-2659-4CFF-8D3E-6857C84D1E57}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>MissingUnitTestCases</RootNamespace>
+    <AssemblyName>MissingUnitTestCases</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>..\Libs\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>D:\software\Json110r2\Bin\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="nunit.framework">
+      <HintPath>..\..\..\packages\NUnit.3.7.1\lib\net45\nunit.framework.dll</HintPath>
+    </Reference>
+    <Reference Include="RollsMary.WebAPI.SMS">
+      <HintPath>..\..\..\RollsMary.WebAPI.SMS\bin\RollsMary.WebAPI.SMS.dll</HintPath>
+    </Reference>
+    <Reference Include="RollsMary.WebAPI.SMS.Tests">
+      <HintPath>..\..\RollsMary.WebAPI.SMS.Tests\bin\Debug\RollsMary.WebAPI.SMS.Tests.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Model\CompareDtlModel.cs" />
+    <Compile Include="Model\CompareModel.cs" />
+    <Compile Include="MissingTestCase.cs" />
+    <Compile Include="Model\MethodDtl.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="DBConfigForAll.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\CRM.Data\CRM.Data.csproj">
+      <Project>{3556efa7-8cf2-47cf-a5c1-4a62e91b1f90}</Project>
+      <Name>CRM.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
+      <Name>RollsMary.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.BNU\RollsMary.WebAPI.BNU.csproj">
+      <Project>{28625d85-cc0c-4d01-9933-17db955cbe8a}</Project>
+      <Name>RollsMary.WebAPI.BNU</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.BTM\RollsMary.WebAPI.BTM.csproj">
+      <Project>{e9ecb1fe-b77b-4a96-9d8e-47abaad8c1c5}</Project>
+      <Name>RollsMary.WebAPI.BTM</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.CER\RollsMary.WebAPI.CER.csproj">
+      <Project>{50dc896b-ca0d-4f57-9c2c-b9e47e4beab9}</Project>
+      <Name>RollsMary.WebAPI.CER</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.CISCO\RollsMary.WebAPI.CISCO.csproj">
+      <Project>{21f82a4c-7da1-4cbe-80b5-73ca0fa045d7}</Project>
+      <Name>RollsMary.WebAPI.CISCO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.CRMDB\RollsMary.WebAPI.CRMDB.csproj">
+      <Project>{09f0f03e-a128-40e2-94d7-afd0008e0753}</Project>
+      <Name>RollsMary.WebAPI.CRMDB</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.CRM\RollsMary.WebAPI.CRM.csproj">
+      <Project>{2000ec43-53c1-4ca2-860e-f08c641ed539}</Project>
+      <Name>RollsMary.WebAPI.CRM</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.EMI\RollsMary.WebAPI.EMI.csproj">
+      <Project>{5fea7db6-40ea-4621-905e-b36d07d2c51d}</Project>
+      <Name>RollsMary.WebAPI.EMI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.LIMO\RollsMary.WebAPI.LIMO.csproj">
+      <Project>{c12e696c-b2aa-4a2f-b886-455345a3f4ab}</Project>
+      <Name>RollsMary.WebAPI.LIMO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Rollsmary.WebAPI.Lyncson\RollsMary.WebAPI.Lyncson.csproj">
+      <Project>{1c54b4c0-6f86-4caa-aaf2-ea4bf3063f95}</Project>
+      <Name>RollsMary.WebAPI.Lyncson</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebApi.OpAPIPage\RollsMary.WebApi.OpAPIPage.csproj">
+      <Project>{3098c1e4-7ecb-438f-bd26-5eb38b39a608}</Project>
+      <Name>RollsMary.WebApi.OpAPIPage</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.OpAPI\RollsMary.WebAPI.OpAPI.csproj">
+      <Project>{44c2ae2b-4034-4cca-8bdd-015ec9e7d399}</Project>
+      <Name>RollsMary.WebAPI.OpAPI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.OpCentralBid\RollsMary.WebAPI.OpCentralBid.csproj">
+      <Project>{1a99f1a5-e6eb-4ad2-9f8f-e2df5bcfde35}</Project>
+      <Name>RollsMary.WebAPI.OpCentralBid</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.OPDB\RollsMary.WebAPI.OPDB.csproj">
+      <Project>{a2fb4445-70b6-45e5-9710-71dc98c5c403}</Project>
+      <Name>RollsMary.WebAPI.OPDB</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.OpWS\RollsMary.WebAPI.OpWS.csproj">
+      <Project>{22c7be0f-85e5-45c4-a8c6-f5d964c5e75e}</Project>
+      <Name>RollsMary.WebAPI.OpWS</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.OP\RollsMary.WebAPI.OP.csproj">
+      <Project>{a567e5d6-2e1a-45c7-9205-5feba88b9637}</Project>
+      <Name>RollsMary.WebAPI.OP</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.POKER\RollsMary.WebAPI.POKER.csproj">
+      <Project>{53eccd8f-28f9-478f-bc42-94b8827ecf4e}</Project>
+      <Name>RollsMary.WebAPI.POKER</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.RoliPad\RollsMary.WebAPI.RoliPad.csproj">
+      <Project>{ba72a15b-60f2-4886-9658-280f727e77a7}</Project>
+      <Name>RollsMary.WebAPI.RoliPad</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Rollsmary.WebAPI.Route\Rollsmary.WebAPI.Route.csproj">
+      <Project>{9f2f3205-f77c-4996-9899-ab06219d3461}</Project>
+      <Name>Rollsmary.WebAPI.Route</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.SCM\RollsMary.WebAPI.SCM.csproj">
+      <Project>{569f9296-a4e6-474b-aa45-523132880f3f}</Project>
+      <Name>RollsMary.WebAPI.SCM</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.SC\RollsMary.WebAPI.SC.csproj">
+      <Project>{c9c8200c-f6ed-49b3-95b0-055475130b51}</Project>
+      <Name>RollsMary.WebAPI.SC</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.SUNKitchen\RollsMary.WebAPI.SUNKitchen.csproj">
+      <Project>{3d63c4a4-222b-4a06-9ca7-eadf221b7ec8}</Project>
+      <Name>RollsMary.WebAPI.SUNKitchen</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.SUN\RollsMary.WebAPI.SUN.csproj">
+      <Project>{55aa93d4-3aa5-4719-92a4-2638dbb5ec50}</Project>
+      <Name>RollsMary.WebAPI.SUN</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.TG\RollsMary.WebAPI.TG.csproj">
+      <Project>{892a51b2-6415-4a38-8393-7173a8b6575e}</Project>
+      <Name>RollsMary.WebAPI.TG</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.UE\RollsMary.WebAPI.UE.csproj">
+      <Project>{8bebd58d-af26-4146-8c94-957f094d8014}</Project>
+      <Name>RollsMary.WebAPI.UE</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.UO\RollsMary.WebAPI.UO.csproj">
+      <Project>{f6fa0690-f82b-4ff0-98e4-c95cd4717915}</Project>
+      <Name>RollsMary.WebAPI.UO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\RollsMary.WebAPI.YEALINK\RollsMary.WebAPI.YEALINK.csproj">
+      <Project>{7d9a8d64-7c4b-4de4-bac8-238e5c870649}</Project>
+      <Name>RollsMary.WebAPI.YEALINK</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\CRM.DataTests\CRM.Data.Tests.csproj">
+      <Project>{b0459a9b-6568-4fc3-96be-e63fa71e6043}</Project>
+      <Name>CRM.Data.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.DataTests\RollsMary.Data.Tests.csproj">
+      <Project>{30e726bc-168b-4bcc-8d7c-daf5adc422a8}</Project>
+      <Name>RollsMary.Data.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.BNU.Tests\RollsMary.WebAPI.BNU.Tests.csproj">
+      <Project>{d5199ac8-a4bf-4b2c-b837-39f891d74088}</Project>
+      <Name>RollsMary.WebAPI.BNU.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.BTM.Tests\RollsMary.WebAPI.BTM.Tests.csproj">
+      <Project>{e7446981-dc9f-4618-a341-6c40da037266}</Project>
+      <Name>RollsMary.WebAPI.BTM.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.CER.Tests\RollsMary.WebAPI.CER.Tests.csproj">
+      <Project>{f0fd7d11-83c9-4c45-8539-cc1c667915bf}</Project>
+      <Name>RollsMary.WebAPI.CER.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.CISCO.Tests\RollsMary.WebAPI.CISCO.Tests.csproj">
+      <Project>{e3380246-fd47-49a8-8f65-2b6a8c784a08}</Project>
+      <Name>RollsMary.WebAPI.CISCO.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.CRM.Tests\RollsMary.WebAPI.CRM.Tests.csproj">
+      <Project>{18625e93-48c1-4e8f-aab6-dea91d0c0607}</Project>
+      <Name>RollsMary.WebAPI.CRM.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.CRMDB.Tests\RollsMary.WebAPI.CRMDB.Tests.csproj">
+      <Project>{2a900410-5d14-4bb0-9f5c-a4804a6f8eb8}</Project>
+      <Name>RollsMary.WebAPI.CRMDB.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.EMI.Tests\RollsMary.WebAPI.EMI.Tests.csproj">
+      <Project>{62d2e4b1-32c1-4e4b-8756-d4f8ca425dfd}</Project>
+      <Name>RollsMary.WebAPI.EMI.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.LIMO.Tests\RollsMary.WebAPI.LIMO.Tests.csproj">
+      <Project>{a8138d66-d752-408b-9732-bd9579d09cb2}</Project>
+      <Name>RollsMary.WebAPI.LIMO.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.Lyncson.Tests\RollsMary.WebAPI.Lyncson.Tests.csproj">
+      <Project>{2f2a1aeb-dc8d-4666-92a7-f78e7e588e9b}</Project>
+      <Name>RollsMary.WebAPI.Lyncson.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.OP.Tests\RollsMary.WebAPI.OP.Tests.csproj">
+      <Project>{b10aaea3-c321-4eee-bb1c-b2200bb5d5d2}</Project>
+      <Name>RollsMary.WebAPI.OP.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.OPAPI.Tests\RollsMary.WebAPI.OPAPI.Tests.csproj">
+      <Project>{909012c7-424d-412d-9d6f-724796520a83}</Project>
+      <Name>RollsMary.WebAPI.OPAPI.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.OPDB.Tests\RollsMary.WebAPI.OPDB.Tests.csproj">
+      <Project>{ab89d53c-ce31-444f-90c7-328148098f44}</Project>
+      <Name>RollsMary.WebAPI.OPDB.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.POKER.Tests\RollsMary.WebAPI.POKER.Tests.csproj">
+      <Project>{4fd3236d-78cd-45a9-9522-6ecd0be8cf7a}</Project>
+      <Name>RollsMary.WebAPI.POKER.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.RoliPad.Tests\RollsMary.WebAPI.RoliPad.Tests.csproj">
+      <Project>{92c3068d-36ca-456e-9221-c35be6632946}</Project>
+      <Name>RollsMary.WebAPI.RoliPad.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.Route.Tests\RollsMary.WebAPI.Route.Tests.csproj">
+      <Project>{e60e8cd4-3764-4ecd-b1ce-c094a3d1c115}</Project>
+      <Name>RollsMary.WebAPI.Route.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.SC.Tests\RollsMary.WebAPI.SC.Tests.csproj">
+      <Project>{9faef8bb-06b3-44a0-b386-ce480e316c22}</Project>
+      <Name>RollsMary.WebAPI.SC.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.SCM.Tests\RollsMary.WebAPI.SCM.Tests.csproj">
+      <Project>{6a59c6e3-b9c5-494a-bbd4-0d75a44a87c4}</Project>
+      <Name>RollsMary.WebAPI.SCM.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.SUN.Tests\RollsMary.WebAPI.SUN.Tests.csproj">
+      <Project>{c3aa1c74-89a7-4bc8-8ec6-02cd10714f07}</Project>
+      <Name>RollsMary.WebAPI.SUN.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.SUNKitchen.Tests\RollsMary.WebAPI.SUNKitchen.Tests.csproj">
+      <Project>{ef88b622-41e5-466f-b399-08ebcebfeb29}</Project>
+      <Name>RollsMary.WebAPI.SUNKitchen.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.TG.Tests\RollsMary.WebAPI.TG.Tests.csproj">
+      <Project>{885cceb7-bad3-4b6b-bd49-bb320bdea240}</Project>
+      <Name>RollsMary.WebAPI.TG.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.UE.Tests\RollsMary.WebAPI.UE.Tests.csproj">
+      <Project>{536eb423-dfcf-42af-92e9-fd5298ef0fb8}</Project>
+      <Name>RollsMary.WebAPI.UE.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.UO.Tests\RollsMary.WebAPI.UO.Tests.csproj">
+      <Project>{3df16458-82fb-4f41-ac89-a5e8df929408}</Project>
+      <Name>RollsMary.WebAPI.UO.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.WebAPI.YEALINK.Tests\RollsMary.WebAPI.YEALINK.Tests.csproj">
+      <Project>{8ce9f9e8-9f5c-481e-9d2b-6a770337417e}</Project>
+      <Name>RollsMary.WebAPI.YEALINK.Tests</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

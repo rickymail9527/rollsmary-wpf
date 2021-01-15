@@ -1,0 +1,3 @@
+CREATE SCHEMA [apiSet]
+AUTHORIZATION [db_owner]
+GO

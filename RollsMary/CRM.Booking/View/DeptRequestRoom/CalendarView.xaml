@@ -1,0 +1,416 @@
+﻿<UserControl
+    x:Class="CRM.Booking.View.DeptRequestRoom.CalendarView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
+    xmlns:sdk="clr-namespace:RollsMary.Share.CRM.Controls;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    x:Name="RoomCalendar"
+    PopupProxy.IsOpened="False">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+            <!--  Converter  -->
+            <Comparison x:Key="NotEqual" Operator="NotEqual" />
+            <Comparison x:Key="LessThan" Operator="LessThan" />
+            <Comparison x:Key="GreaterThan" Operator="GreaterThan" />
+            <ValueSelector
+                x:Key="AllotmentLessThanRequestQtySelector"
+                FalseValue="{StaticResource Faded_Orange_FFF5A623}"
+                TrueValue="{StaticResource Faded_Red_FFD74153}" />
+            <ValueSelector
+                x:Key="RequestNotEqualCompletedQtySelector"
+                FalseValue="{StaticResource Faded_Green_FF5BAA00}"
+                TrueValue="{StaticResource Faded_Blue_FF347BCC}" />
+
+            <converter:CalculationConverter x:Key="MinusCalculationConverter" OperatorType="Minus" />
+
+            <BindingProxy x:Key="ExpandProxy" Value="{Binding RelativeSource={RelativeSource AncestorType=local:CalendarView}, Path=IsCalendarVisible, Mode=TwoWay}" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <AdornerDecorator>
+        <Grid b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <b:AdornerBehaviour.ShowAdorner>
+                <MultiBinding Converter="{MultiBooleanOperator}">
+                    <Binding Path="IsBusy" />
+                    <Binding Path="ShowBusyCtrl" />
+                    <Binding Path="Value" Source="{StaticResource ExpandProxy}" />
+                </MultiBinding>
+            </b:AdornerBehaviour.ShowAdorner>
+            <sdk:Calendar x:Name="Calendar" SelectedDate="{Binding SelectedDate, Mode=TwoWay}" Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Converter={ValueToVisibility}, ConverterParameter='True'}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Loaded">
+                        <i:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=Calendar, Path=Items}" />
+                    </i:EventTrigger>
+                    <ei:PropertyChangedTrigger Binding="{Binding ElementName=Calendar, Path=Items}">
+                        <i:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" Parameter="{Binding ElementName=Calendar, Path=Items}" />
+                    </ei:PropertyChangedTrigger>
+                    <ei:PropertyChangedTrigger Binding="{Binding SelectedYearMonth}">
+                        <i:Interaction.Behaviors>
+                            <ei:ConditionBehavior>
+                                <ei:ConditionalExpression ForwardChaining="And">
+                                    <ei:ComparisonCondition
+                                        LeftOperand="{Binding SelectedYearMonth}"
+                                        Operator="NotEqual"
+                                        RightOperand="{x:Null}" />
+                                    <ei:ComparisonCondition LeftOperand="{Binding ElementName=Calendar, Path=IsLoaded}" RightOperand="{x:True}" />
+                                </ei:ConditionalExpression>
+                            </ei:ConditionBehavior>
+                        </i:Interaction.Behaviors>
+                        <i:CallMethodAction
+                            MethodName="SetYearMonth"
+                            Parameter="{Binding SelectedYearMonth}"
+                            TargetObject="{Binding ElementName=Calendar}" />
+                    </ei:PropertyChangedTrigger>
+                </i:Interaction.Triggers>
+                <sdk:Calendar.CalendarDayStyle>
+                    <Style TargetType="{x:Type ListBoxItem}">
+                        <Setter Property="BorderBrush" Value="{StaticResource Faded_Gray_FF8F8F8F}" />
+                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                        <Setter Property="Foreground" Value="#FF475F77" />
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                    <ControlTemplate.Resources>
+                                        <Style
+                                            x:Key="SpecialDayToggleButtonStyle"
+                                            BasedOn="{StaticResource StandardToggleButtonStyle}"
+                                            TargetType="{x:Type ToggleButton}">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                        <Border
+                                                            Padding="{TemplateBinding Padding}"
+                                                            Background="{TemplateBinding Background}"
+                                                            CornerRadius="9">
+                                                            <TextBlock
+                                                                Style="{x:Null}"
+                                                                Text="{TemplateBinding Content}"
+                                                                TextAlignment="Center"
+                                                                TextTrimming="CharacterEllipsis" />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Style.Triggers>
+                                                <Trigger Property="DataContext" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+
+                                        <Style x:Key="SpecialDayListBoxStyle" TargetType="{x:Type ListBox}">
+                                            <Setter Property="Background" Value="sc#0.7,0,0,0" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource Faded_LightGray_FFE0E0E0}" />
+                                            <Setter Property="BorderThickness" Value="1" />
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type ListBox}">
+                                                        <Border
+                                                            Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                                            <ItemsPresenter />
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Setter Property="ItemsPanel">
+                                                <Setter.Value>
+                                                    <ItemsPanelTemplate>
+                                                        <VirtualizingStackPanel />
+                                                    </ItemsPanelTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Setter Property="ItemContainerStyle">
+                                                <Setter.Value>
+                                                    <Style TargetType="{x:Type ListBoxItem}">
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                                    <StackPanel Margin="5,0" Orientation="Horizontal">
+                                                                        <Ellipse
+                                                                            Width="10"
+                                                                            Height="10"
+                                                                            VerticalAlignment="Center"
+                                                                            Fill="{Binding Color}" />
+                                                                        <TextBlock
+                                                                            Padding="3"
+                                                                            Foreground="White"
+                                                                            Text="{Binding Title}" />
+                                                                    </StackPanel>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Style>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </ControlTemplate.Resources>
+                                    <Border
+                                        x:Name="PART_RootBorder"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        ClipToBounds="True">
+                                        <Grid Margin="8,8,8,5">
+                                            <TextBlock>
+                                                <TextBlock
+                                                    x:Name="CalendarDayText"
+                                                    Width="24"
+                                                    Height="24"
+                                                    Padding="0,3"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Top"
+                                                    FontSize="14"
+                                                    FontWeight="Bold"
+                                                    Text="{Binding Date.Day}"
+                                                    TextAlignment="Center" />
+                                                <LineBreak />
+                                                <TextBlock
+                                                    Padding="4,0"
+                                                    FontSize="10"
+                                                    Text="{Binding ChineseDate}" />
+                                            </TextBlock>
+                                            <DockPanel x:Name="PART_ScheduleJob" DataContext="{Binding Schedule, Mode=OneWay}">
+                                                <Grid Height="36" DockPanel.Dock="Top">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="26" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Popup
+                                                        x:Name="Popup_SpecialDay"
+                                                        MinWidth="{Binding ElementName=PART_RootBorder, Path=ActualWidth}"
+                                                        MinHeight="{Binding ElementName=PART_RootBorder, Path=ActualHeight}"
+                                                        AllowsTransparency="True"
+                                                        IsOpen="{Binding ElementName=RoomCalendar, Path=(PopupProxy.IsOpened), Mode=OneWayToSource}"
+                                                        Placement="Top"
+                                                        PlacementTarget="{Binding ElementName=PART_RootBorder}"
+                                                        PopupAnimation="Slide"
+                                                        StaysOpen="False">
+                                                        <ListBox ItemsSource="{Binding SpecialDayLst, Mode=OneWay, IsAsync=True}" Style="{StaticResource SpecialDayListBoxStyle}">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="PreviewMouseWheel">
+                                                                    <i:EventAction Handle="True" />
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </ListBox>
+                                                    </Popup>
+                                                    <ToggleButton
+                                                        Grid.Column="1"
+                                                        Margin="3,0"
+                                                        Padding="2,2,2,4"
+                                                        VerticalAlignment="Center"
+                                                        Background="{Binding Color}"
+                                                        ComparisonExtension.Result="{Binding ElementName=PART_ScheduleJob, Path=DataContext.SpecialDayLst.Count, Mode=OneWay, Converter={StaticResource GreaterThan}, ConverterParameter=0}"
+                                                        Content="{Binding Title}"
+                                                        FontSize="12"
+                                                        Foreground="White"
+                                                        IsChecked="{Binding ElementName=Popup_SpecialDay, Path=IsOpen, Mode=TwoWay}">
+                                                        <ToggleButton.Style>
+                                                            <Style BasedOn="{StaticResource SpecialDayToggleButtonStyle}" TargetType="{x:Type ToggleButton}">
+                                                                <Setter Property="DataContext" Value="{x:Null}" />
+                                                                <Style.Triggers>
+                                                                    <Trigger Property="DataContext" Value="{x:Null}">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </Trigger>
+                                                                    <Trigger Property="ComparisonExtension.Result" Value="{x:True}">
+                                                                        <Setter Property="DataContext" Value="{Binding SpecialDayLst[0]}" />
+                                                                    </Trigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </ToggleButton.Style>
+                                                    </ToggleButton>
+                                                    <ToggleButton
+                                                        Grid.Column="2"
+                                                        Margin="3,0"
+                                                        Padding="2"
+                                                        VerticalAlignment="Center"
+                                                        Background="{Binding Color}"
+                                                        ComparisonExtension.Result="{Binding ElementName=PART_ScheduleJob, Path=DataContext.SpecialDayLst.Count, Mode=OneWay, Converter={StaticResource GreaterThan}, ConverterParameter=1}"
+                                                        Content="{Binding Title}"
+                                                        FontSize="12"
+                                                        Foreground="White"
+                                                        IsChecked="{Binding ElementName=Popup_SpecialDay, Path=IsOpen, Mode=TwoWay}">
+                                                        <ToggleButton.Style>
+                                                            <Style BasedOn="{StaticResource SpecialDayToggleButtonStyle}" TargetType="{x:Type ToggleButton}">
+                                                                <Setter Property="DataContext" Value="{x:Null}" />
+                                                                <Style.Triggers>
+                                                                    <Trigger Property="DataContext" Value="{x:Null}">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </Trigger>
+                                                                    <Trigger Property="ComparisonExtension.Result" Value="{x:True}">
+                                                                        <Setter Property="DataContext" Value="{Binding SpecialDayLst[1]}" />
+                                                                    </Trigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </ToggleButton.Style>
+                                                    </ToggleButton>
+                                                    <ToggleButton
+                                                        Grid.Column="3"
+                                                        FontSize="12"
+                                                        Foreground="{StaticResource Faded_Red_FFD74153}"
+                                                        IsChecked="{Binding ElementName=Popup_SpecialDay, Path=IsOpen, Mode=TwoWay}"
+                                                        Style="{StaticResource StandardToggleButtonStyle}"
+                                                        Visibility="{Binding SpecialDayLst.Count, Converter={ValueToVisibility Operator=GreaterThan}, ConverterParameter=2}">
+                                                        <TextBlock Text="{Binding SpecialDayLst.Count, Converter={StaticResource MinusCalculationConverter}, ConverterParameter=2, StringFormat=+{0}}" />
+                                                    </ToggleButton>
+                                                </Grid>
+                                                <UniformGrid
+                                                    Grid.Row="1"
+                                                    Grid.ColumnSpan="4"
+                                                    Margin="-6,2"
+                                                    VerticalAlignment="Center"
+                                                    Columns="4"
+                                                    Rows="1">
+                                                    <Label
+                                                        Width="36"
+                                                        Height="36"
+                                                        Background="{StaticResource Faded_Gray_FF8F8F8F}"
+                                                        Content="{x:Static lang:Lang.txtAllotment}"
+                                                        FontSize="13"
+                                                        Style="{StaticResource CounterLabelStyle}"
+                                                        Tag="{Binding AllotmentQty, Mode=OneWay}" />
+                                                    <Label
+                                                        Width="36"
+                                                        Height="36"
+                                                        Background="{Binding RelativeSource={RelativeSource Self}, Path=(ComparisonExtension.Result), Converter={StaticResource AllotmentLessThanRequestQtySelector}, ConverterParameter='True'}"
+                                                        Content="{x:Static lang:Lang.txtRequest}"
+                                                        FontSize="13"
+                                                        Style="{StaticResource CounterLabelStyle}"
+                                                        Tag="{Binding RequestQty, Mode=OneWay}">
+                                                        <ComparisonExtension.Result>
+                                                            <MultiBinding Converter="{StaticResource LessThan}">
+                                                                <Binding Mode="OneWay" Path="AllotmentQty" />
+                                                                <Binding Mode="OneWay" Path="RequestQty" />
+                                                            </MultiBinding>
+                                                        </ComparisonExtension.Result>
+                                                    </Label>
+                                                    <Label
+                                                        Width="36"
+                                                        Height="36"
+                                                        Background="{Binding RelativeSource={RelativeSource Self}, Path=(ComparisonExtension.Result), Converter={StaticResource RequestNotEqualCompletedQtySelector}, ConverterParameter='True'}"
+                                                        Content="{x:Static lang:Lang.txtCompleted}"
+                                                        FontSize="13"
+                                                        Style="{StaticResource CounterLabelStyle}"
+                                                        Tag="{Binding CompletedQty, Mode=OneWay}">
+                                                        <ComparisonExtension.Result>
+                                                            <MultiBinding Converter="{StaticResource NotEqual}">
+                                                                <Binding Mode="OneWay" Path="RequestQty" />
+                                                                <Binding Mode="OneWay" Path="CompletedQty" />
+                                                            </MultiBinding>
+                                                        </ComparisonExtension.Result>
+                                                    </Label>
+                                                    <Label
+                                                        Width="36"
+                                                        Height="36"
+                                                        Background="{StaticResource Faded_Purple_FF6B62B3}"
+                                                        Content="{x:Static lang:Lang.txtRoomQueueTitle}"
+                                                        FontSize="13"
+                                                        Style="{StaticResource CounterLabelStyle}"
+                                                        Tag="{Binding QueueQty, Mode=OneWay}" />
+                                                </UniformGrid>
+                                            </DockPanel>
+                                            <Rectangle
+                                                x:Name="PART_NewRequestQty"
+                                                Width="32"
+                                                Height="24"
+                                                Margin="0,-10,-8,0"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Top"
+                                                Fill="#FFCE0022"
+                                                Visibility="{Binding Schedule.NewRequestQty, Mode=OneWay, Converter={ValueToVisibility Operator=GreaterThan}, ConverterParameter=0}">
+                                                <Rectangle.Clip>
+                                                    <PathGeometry Figures="M0,0 L32,0 L32,24" />
+                                                </Rectangle.Clip>
+                                            </Rectangle>
+                                            <TextBlock
+                                                Width="18"
+                                                Margin="0,-8,-8,0"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Top"
+                                                FontSize="10"
+                                                Foreground="White"
+                                                Text="{Binding Schedule.NewRequestQty, Mode=OneWay}"
+                                                TextAlignment="Center"
+                                                Visibility="{Binding ElementName=PART_NewRequestQty, Path=Visibility}" />
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding IsInactive}" Value="True">
+                                            <Setter Property="Opacity" Value="0.5" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsToday}" Value="True">
+                                            <Setter TargetName="CalendarDayText" Property="Foreground" Value="White" />
+                                            <Setter TargetName="CalendarDayText" Property="Background">
+                                                <Setter.Value>
+                                                    <VisualBrush>
+                                                        <VisualBrush.Visual>
+                                                            <Ellipse
+                                                                Width="24"
+                                                                Height="24"
+                                                                Fill="#FF17B4A9" />
+                                                        </VisualBrush.Visual>
+                                                    </VisualBrush>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </DataTrigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#FFB6C7DA" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </sdk:Calendar.CalendarDayStyle>
+            </sdk:Calendar>
+            <StackPanel
+                Height="50"
+                VerticalAlignment="Top"
+                Background="{Binding Source={StaticResource ExpandProxy}, Path=Value, Converter={ValueSelector TrueValue={x:Null}, FalseValue={StaticResource Faded_LightBlue_FFB6C7DA}}, ConverterParameter='True'}"
+                Orientation="Horizontal">
+                <ToggleButton
+                    Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
+                    IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}"
+                    Style="{StaticResource DropDownToggleButtonStyle}">
+                    <Path Style="{StaticResource DropdownPathStyle}" />
+                </ToggleButton>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    FontWeight="Bold"
+                    Foreground="{StaticResource Faded_Black_FF3A3F4B}">
+                    <Run>
+                        <Run.Style>
+                            <Style TargetType="{x:Type Run}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Source={StaticResource ExpandProxy}, Path=Value}" Value="False">
+                                        <Setter Property="Text" Value="{Binding ElementName=Calendar, Path=SelectedDate, StringFormat={}{0:yyyy-MM}}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Run.Style>
+                    </Run>
+                    <Run Text="{Binding SelectedHotel.Title, Mode=OneWay}" /><Run Text="{Binding SelectedRoom.Title, Mode=OneWay}" />
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+    </AdornerDecorator>
+</UserControl>

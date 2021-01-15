@@ -1,0 +1,75 @@
+﻿<local:BaseCore x:Class="RollsMary.CreditControl.View.CCAgentCreditView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"  
+        mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <buc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <StackPanel>
+                <TextBlock Text="{x:Static lang:Lang.txtCredit}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+            </StackPanel>
+            <StackPanel>
+                <b:ListBoxEx ItemsSource="{x:Static opt:LocationGrpLst.OptionsAll}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding SelectedLocationGrp}" BorderBrush="Black" BorderThickness="1">
+                    <b:ListBoxEx.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" IsItemsHost="True" />
+                        </ItemsPanelTemplate>
+                    </b:ListBoxEx.ItemsPanel>
+                </b:ListBoxEx>
+            </StackPanel>
+            <StackPanel>
+
+                <b:ListViewEx ItemsSource="{Binding CreditData}"  Height="500">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime, StringFormat='yy-MM-dd HH:mm'}" />
+
+                            <GridViewColumn Header="{x:Static lang:Lang.wType}" DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CreditTypeLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtExpireDate}" DisplayMemberBinding="{Binding wContactCName}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtArea}" DisplayMemberBinding="{Binding wLocationGrp, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationGrpLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+
+                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtCasinoCreditAmt}" DisplayMemberBinding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtIOUTran_SO}" DisplayMemberBinding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.wMthInterest}" DisplayMemberBinding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtCredit}" DisplayMemberBinding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtUCredit}" DisplayMemberBinding="{Binding wCreditCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+
+                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.txtCashLoan}" DisplayMemberBinding="{Binding wCashloanAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtOperate}" DisplayMemberBinding="{Binding wCreditAmtYellow, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <GridViewColumn Width="80" Header="{x:Static lang:Lang.global_txtForeign}" DisplayMemberBinding="{Binding wCreditAmtForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wRemark}"  TextWrapping="Wrap" MaxWidth="300"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+
+                </b:ListViewEx>
+
+            </StackPanel>
+            <StackPanel>
+                <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+            </StackPanel>
+
+        </StackPanel>
+    </AdornerDecorator>
+</local:BaseCore>

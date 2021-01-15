@@ -1,0 +1,191 @@
+{
+	"variables": [],
+	"info": {
+		"name": "LIMO",
+		"_postman_id": "fee13b5c-40d9-3791-45fa-49d8d9a1b98a",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1.1 SyncExpense",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.LIMO/ApiLIMO/v1/SyncExpense",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"AcsId\":\"123456\",\r\n    \"LimoSysId\":\"123456\",\r\n    \"CompNo\":\"1\",\r\n    \"AgentId\":\"1\",\r\n    \"CustName\":\"Test\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.2 AgentSummary",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.LIMO/ApiLIMO/v1/AgentSummary",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"agent_code\":\"123456\"\r\n    \r\n}"
+				},
+				"description": null
+			},
+			"response": []
+		},
+		{
+			"name": "1.3 GetCustomerProfile",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.LIMO/ApiLIMO/v1/GetCustomerProfile",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"FromDatetime\":\"123456\",\r\n    \"ToDatetime\":\"123456\"\r\n}"
+				},
+				"description": null
+			},
+			"response": []
+		},
+		{
+			"name": "1.4 GetCustomerProfileByAgentCodeIn",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.LIMO/ApiLIMO/v1/GetCustomerProfileByAgentCodeIn",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"FromDatetime\":\"123456\",\r\n    \"ToDatetime\":\"123456\"\r\n}"
+				},
+				"description": null
+			},
+			"response": []
+		},
+		{
+			"name": "1.5 GetCustomerDailyRolling",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.LIMO/ApiLIMO/v1/GetCustomerDailyRolling",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"AgentId\":\"123456\"\r\n\t\r\n}"
+				},
+				"description": null
+			},
+			"response": []
+		},
+		{
+			"name": "1.6 GetPointCommInfo",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.LIMO/ApiLIMO/v1/GetPointCommInfo",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"AgentCodeIn\":\"123456\"\r\n\t\r\n}"
+				},
+				"description": null
+			},
+			"response": []
+		},
+		{
+			"name": "1.7 SetExpTran_Update",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.LIMO/ApiLIMO/v1/SetExpTran_Update",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"AcsId\":\"123456\",\r\n\t\"LimoSysId\":\"123456\",\r\n\t\"CompNo\":\"123456\",\r\n\t\"Remark\":\"123456\",\r\n\t\"ReferenceNo\":\"123456\"\r\n}"
+				},
+				"description": null
+			},
+			"response": []
+		},
+		{
+			"name": "1.8 SetProcessLimoOrder",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.LIMO/ApiLIMO/v1/SetProcessLimoOrder",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n\t\"wLimoOrderLst\" {\r\n\t\t\"wLimoOrderDtlLst\"{\r\n\t\t\t\"RowID\":\"1\",\r\n\t\t\t\"wLimoOrderRid\":\"1\",\r\n\t\t\t\"wOrderID\":\"1\",\r\n\t\t\t\"wCheckpointTitle\":\"1\"\r\n\t\t}\r\n\t}\r\n}"
+				},
+				"description": null
+			},
+			"response": []
+		},
+		{
+			"name": "1.9 GetLimoOrderMaxUpdDt",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.LIMO/v1/apiTG/GetAgentBal",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"description": null
+			},
+			"response": []
+		}
+	]
+}

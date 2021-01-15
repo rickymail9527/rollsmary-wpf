@@ -1,0 +1,3 @@
+﻿CREATE USER [comp30]
+    WITH DEFAULT_SCHEMA = [comp30];
+
