@@ -73,6 +73,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wUsrId { get; set; }
 
+        public string wCFLabel { get; set; }
+
         private string _wWrittenLang;
         public string wWrittenLang {
             get {

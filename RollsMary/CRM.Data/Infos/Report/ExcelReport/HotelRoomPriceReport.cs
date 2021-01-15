@@ -93,7 +93,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     ws.Cells["A5"].Style.Borders.SetBorders(MultipleBorders.Bottom, _borderColor, LineStyle.Thin);
                     ws.Cells["A5"].Style.Font.Size = 14 * 20;
 
-                    var _rowIndex = 4;
+                    var _rowIndex = 5;
                     var _columnIndex = 2;
                     foreach (var date in hotel.GroupBy(item => new { item.wRoomCode, item.wRoomName }).First().OrderBy(item => item.wDate)) {
                         ws.Columns[_columnIndex].SetWidth(128, LengthUnit.Pixel);

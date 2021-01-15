@@ -935,6 +935,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayTranDtl_Base")]
         GetBPlayTranDtl_BaseRp GetBPlayTranDtl_Base(GetBPlayTranDtl_BaseRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUsrSMSTel_CountTel")]
+        GetUsrSMSTel_CountTelRp GetUsrSMSTel_CountTel(GetUsrSMSTel_CountTelRt pRt);
+
         #region "SUNERP"
         [OperationInspectorBehavior]
         [OperationContract]

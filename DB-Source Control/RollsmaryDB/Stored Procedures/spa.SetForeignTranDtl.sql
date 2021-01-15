@@ -60,7 +60,7 @@ GO
 			wOpenBalance NUMERIC(18, 4), wOpenBalanceRemark NVARCHAR(500), wStartBy BIGINT, wEndBy BIGINT, wUpdBy BIGINT, wUpdDt DATETIME2, wGunterLogin VARCHAR(30), 
 			wGunterPassword VARCHAR(30), wExternalAgentCodeName NVARCHAR(100), wFollowStaff NVARCHAR(100), wCapitalTempRemark NVARCHAR(100), wMainDailySeqNo INT, 
 			wOnTableCapitalAmt NUMERIC(18, 4), wExpense NUMERIC(18, 4), wCashOut NUMERIC(18, 4), wCreditDay NUMERIC(18, 4), wAirTicketRebate NUMERIC(18, 4), wInDateTime DATETIME2, wOutDateTime DATETIME2, 
-			wAuthBy BIGINT, wPoint NUMERIC(18, 4), wFollowStaffTel VARCHAR(26), wCapitalThisGame NUMERIC(18, 4), wCreditExpireDate DATETIME2, wQuickRepayDay INT, 
+			wAuthBy BIGINT, wPoint NUMERIC(18, 4), wFollowStaffTel NVARCHAR(100), wCapitalThisGame NUMERIC(18, 4), wCreditExpireDate DATETIME2, wQuickRepayDay INT, 
 			wQuickRepayExpireDate DATETIME2, wQuickRepayCommRebateRate NUMERIC(18, 4), wForeignCashRollQuickRepayRebateRate NUMERIC(18, 4),
 			wGambleTableDownAmt NUMERIC(18, 4), wGambleTableUpAmt NUMERIC(18, 4), wCapitalTmpStr VARCHAR(200), wIsTourFinish CHAR(1),
 			wAddCustType VARCHAR(1) -- For v2 auto insert Rolling use			

@@ -96,9 +96,9 @@ namespace RollsMary.Foreign.ViewModel {
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = "FOREIGN_IOU";
-            ModuleTitle = Lang.global_txtIOU;
+            ModuleTitle = Lang.action_SMS_type;
 
-            TitleName = Lang.global_txtIOU;
+            TitleName = Lang.action_SMS_type;
             base.Set_ViewModel();
         }
 

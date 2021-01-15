@@ -1310,30 +1310,30 @@ namespace RollsMary.Data.Infos.Store {
             }
         }
 
-        public List<GetUsrSMSTel_CountTelResult> GetUsrSMSTel_CountTel(GetUsrSMSTel_CountTelRt pRt, ref string pMsg) {
-            List<GetUsrSMSTel_CountTelResult> _rtn = null;
+        //public List<GetUsrSMSTel_CountTelResult> GetUsrSMSTel_CountTel(GetUsrSMSTel_CountTelRt pRt, ref string pMsg) {
+        //    List<GetUsrSMSTel_CountTelResult> _rtn = null;
 
-            try {
-                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    string strOut = string.Empty;
+        //    try {
+        //        using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            string strOut = string.Empty;
 
-                    XElement _pAgentListXML = null;
-                    if (pRt.pTranAgentList != null) {
-                        string _pXMLStr = Transform.ToXML<AgentListRt>(pRt.pTranAgentList).InnerXml;
-                        _pAgentListXML = XElement.Parse(_pXMLStr);
-                    }
+        //            XElement _pAgentListXML = null;
+        //            if (pRt.pTranAgentList != null) {
+        //                string _pXMLStr = Transform.ToXML<AgentListRt>(pRt.pTranAgentList).InnerXml;
+        //                _pAgentListXML = XElement.Parse(_pXMLStr);
+        //            }
 
-                    _rtn = _dc.GetUsrSMSTel_CountTel(_pAgentListXML, pRt.pUserLineGrp).ToList();
-                }
-                pMsg = "OK";
-                return _rtn;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAgentDailyCashOut", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //            _rtn = _dc.GetUsrSMSTel_CountTel(_pAgentListXML, pRt.pUserLineGrp).ToList();
+        //        }
+        //        pMsg = "OK";
+        //        return _rtn;
+        //    } catch (Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("GetAgentDailyCashOut", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
         public string SendSunERPSMSResult(SendSunERPSMSResultRt pRt, ref string pMsg) {
 
@@ -1485,6 +1485,34 @@ namespace RollsMary.Data.Infos.Store {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetProgramCentreAgent", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.StoreContext.GetRollingApplication_ByAgentCodeInResult> GetRollingApplication_ByAgentCodeIn(GetRollingApplication_ByAgentCodeInRt pRt, out string pMsg) {
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    pMsg = "OK";
+                    return _dc.GetRollingApplication_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pMainType).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingApplication_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<DataContext.SUNERP.StoreContext.GetRollingApplicationAgent_ByAPPRIDResult> GetRollingApplicationAgent_ByAPPRID(GetRollingApplicationAgent_ByAPPRIDRt pRt, out string pMsg) {
+            try {
+                using (DataContext.SUNERP.StoreContext.StoreDataContext _dc = new DataContext.SUNERP.StoreContext.StoreDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    pMsg = "OK";
+                    return _dc.GetRollingApplicationAgent_ByAPPRID(pRt.pAPPRID).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingApplicationAgent_ByAPPRID", _ex);
                 throw new Exception(_ex.Message);
             }
         }

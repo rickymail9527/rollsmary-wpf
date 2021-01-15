@@ -286,5 +286,7 @@ namespace RollsMary.Share.Models.SMS {
         public decimal? wRatio { get; set; }
 
         public decimal wCashAmount { get; set; }
+
+        public string wCFLabel { get; set; }
     }
 }

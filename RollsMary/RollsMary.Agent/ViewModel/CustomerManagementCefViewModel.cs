@@ -71,6 +71,7 @@ namespace RollsMary.Agent.ViewModel {
         public override void Preload() {
             Set_CommandEnable(CommandLst.SaveCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
+            Set_CommandEnable(CommandLst.SearchCommand, false);
             RegisterMessage();
             base.Preload();
         }
@@ -121,11 +122,11 @@ namespace RollsMary.Agent.ViewModel {
 
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            // Core View            
-            ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
-
+            // Core View 
             if (pFunctionCd == ViewModelCode.AGENTRELATEDOUTSTANDING) {
-                CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bRefNo = pParam.bRefNo }, true);
+                CreatePopup(typeof(Base.View.Popup.PopupAgentRelatedOutstandingView), ViewModelCode.AGENTRELATEDOUTSTANDING, new ModelBase() { bRefNo = pParam.bRefNo, bAgentCodeIn = pParam.bAgentCodeIn, bRowID = pParam.bRowID }, true);
+            } else {
+                ExecuteReactFunction($"app2maryBridge.informComponentWithCheckActionCodeSuccess('{pActionType}','{pFunctionCd}','{UpdateUserRid}','{UpdateAuthRid}')");
             }
         }
 

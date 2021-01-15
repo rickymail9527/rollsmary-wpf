@@ -21,6 +21,7 @@
         public const string IVRSTATUS = "IVRSTATUS";
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
         public const string POPUPMESSAGECONFIRMCASHOUT = "POPUPMESSAGECONFIRMCASHOUT";
+        public const string POPUPMESSAGECONFIRMSMSNOTICE = "POPUPMESSAGECONFIRMSMSNOTICE";
         public const string TRANSFERALLTRAN = "TRANSFERALLTRAN";
         public const string SEARCHPANELCONFIG = "SEARCHPANELCONFIG";
         public const string SUNERP_SEARCHPANELCONFIG = "SUNERP_SEARCHPANELCONFIG";
@@ -387,6 +388,7 @@
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
+        public const string SUNERP_AGENTAPPLICATIONTOKEN = "SUNERP_AGENTAPPLICATIONTOKEN";
 
         //B數 CounterBal
         public const string COUNTERBAL_B = "COUNTERBAL_B";

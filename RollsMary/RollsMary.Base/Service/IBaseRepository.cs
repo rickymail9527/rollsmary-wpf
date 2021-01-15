@@ -128,6 +128,8 @@ namespace RollsMary.Base.Service {
         GetUsrSMSTel_BASERp GetUsrSMSTel_BASE(GetUsrSMSTel_BASERt pRt);
 
         Task<GetTransferAllTranRp> GetTransferAllTranAsync(GetByGUIDRt pRt);
+
+        GetTransferAllTranRp GetTransferAllTran(GetByGUIDRt pRt);
         Task<GetTransferAllTran_PrintRp> GetTransferAllTran_PrintAsync(GetByGUIDRt pRt);
         Task<GetSettleTranCommSummaryRp> GetSettleTranCommSummaryAsync(GetSettleTranCommSummaryRt pRt);
 
@@ -336,6 +338,10 @@ namespace RollsMary.Base.Service {
 
         GetAgentReferrerUCRp GetAgentReferrerUC(GetAgentReferrerUCRt pRt);
         Task<GetAgentReferrerUCRp> GetAgentReferrerUCAsync(GetAgentReferrerUCRt pRt);
+
+        GetUsrSMSTel_CountTelRp GetUsrSMSTel_CountTel(GetUsrSMSTel_CountTelRt pRt);
+
+        Task<GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(GetUsrSMSTel_CountTelRt pRt);
 
         #region "SUNERP"
         Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);

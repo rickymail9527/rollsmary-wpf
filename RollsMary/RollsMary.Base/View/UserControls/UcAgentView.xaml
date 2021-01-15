@@ -260,6 +260,24 @@
                     </Border.Background>
                     <TextBlock Text="{x:Static lang:Lang.typeStatus_I}" />
                 </Border>
+                <Border Visibility="{Binding VisCF_INACTIVE}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#B63A49" />
+                            <GradientStop Offset="0.5" Color="#B63A49" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Foreground="#FBE900" Text="{x:Static lang:Lang.global_txtCF_INACTIVE}" />
+                </Border>
+                <Border Visibility="{Binding VisCF_NON_STANDARD}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#FBE900" />
+                            <GradientStop Offset="0.5" Color="#FBE900" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Foreground="#B63A49" Text="{x:Static lang:Lang.global_txtCF_NON_STANDARD}" />
+                </Border>
                 <CheckBox
                     x:Name="chkCompRelate"
                     Margin="20,0,0,0"

@@ -310,7 +310,7 @@ namespace CRM.Master.ViewModel {
         public UcAgentViewModel UcAgentVM {
             get {
                 if (__UcAgentVM == null) {
-                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd);
+                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { IncludeTerminate = "I" };
                     __UcAgentVM.wAgentCodeText = Lang.wAgentCodeIn;
                     __UcAgentVM.IsShowAgentRemark = false;
                     //__UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
@@ -412,9 +412,7 @@ namespace CRM.Master.ViewModel {
                 if (!string.IsNullOrEmpty(PersonResultData.wAgentCodeIn)) {
                     GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = ' ', bIp = LoginInfo.wCurrentIp });
                     if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
-                        UcAgentVM.IncludeTerminate = "Y";
                         UcAgentVM.wAgentCodeIn = objDetails.wLst[0].wAgentCodeIn;
-                        UcAgentVM.IncludeTerminate = string.Empty;
                     }
                 }
                 LoadPersonTravelDocData(PersonResultData.RowID);
@@ -436,7 +434,7 @@ namespace CRM.Master.ViewModel {
                 }
 
                 if (!string.IsNullOrEmpty(PersonResultData.wAgentCodeIn)) {
-                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = 'A', bIp = LoginInfo.wCurrentIp });
+                    GetAgentAuthList_ByAgentCodeInForPassengerRp objDetails = __repository.GetAgentAuthList_ByAgentCodeInForPassenger(new GetAgentAuthList_ByAgentCodeInForPassengerRt() { pAgentCodeIn = PersonResultData.wAgentCodeIn, pwType = "", pwStatus = ' ', bIp = LoginInfo.wCurrentIp });
                     if (objDetails.msg.Equals("OK") && objDetails.wRecordCount > 0 && objDetails.wLst != null && objDetails.wLst.Length > 0) {
                         UcAgentVM.wAgentCodeIn = objDetails.wLst[0].wAgentCodeIn;
                     }
