@@ -662,6 +662,16 @@ namespace RollsMary.Agent.ViewModel {
                 }
             }
 
+            if (AgentExtResult.wProfessionCode == "OTHERS" && string.IsNullOrEmpty(AgentExtResult.wProfessionRemark)) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissData + ": " + Lang.wOccupation + Lang.global_txtRemark);
+                return false;
+            }
+
+            if (AgentExtResult.wSourceOfFundCode == "OTHERS" && string.IsNullOrEmpty(AgentExtResult.wSourceOfFundRemark)) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissData + ": " + Lang.wSourceOfFund_Roli + Lang.global_txtRemark);
+                return false;
+            }
+
             //2020-03-10 OP#37134, 是否check黑名單
             _IsCheckBlackListTran = CheckBlackListTran(AgentDtlResult.wCName, AgentDtlResult.wIDNo, AgentDtlResult.wBirthDate);
             if (PageActionType == ActionType.INSERT && !_IsCheckBlackListTran) {
