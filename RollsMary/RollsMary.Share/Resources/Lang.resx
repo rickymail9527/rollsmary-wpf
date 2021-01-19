@@ -34990,4 +34990,22 @@
   <data name="txtRepayMan" xml:space="preserve">
     <value>歸還人</value>
   </data>
+  <data name="txtCash_New" xml:space="preserve">
+    <value>新現金</value>
+  </data>
+  <data name="txtCashTypeCC_New" xml:space="preserve">
+    <value>新現金碼</value>
+  </data>
+  <data name="txtCashierCheck_New" xml:space="preserve">
+    <value>新本票</value>
+  </data>
+  <data name="typeChip_Win_New" xml:space="preserve">
+    <value>新贏錢</value>
+  </data>
+  <data name="txtRemittanceTran_New" xml:space="preserve">
+    <value>新匯款</value>
+  </data>
+  <data name="txtCommission_New" xml:space="preserve">
+    <value>新佣金</value>
+  </data>
 </root>

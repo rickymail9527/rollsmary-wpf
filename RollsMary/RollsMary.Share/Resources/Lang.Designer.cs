@@ -26353,6 +26353,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新現金.
+        /// </summary>
+        public static string txtCash_New {
+            get {
+                return ResourceManager.GetString("txtCash_New", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 現金積分率.
         /// </summary>
         public static string txtCash_PointRate {
@@ -26421,6 +26430,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCashierCheck {
             get {
                 return ResourceManager.GetString("txtCashierCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新本票.
+        /// </summary>
+        public static string txtCashierCheck_New {
+            get {
+                return ResourceManager.GetString("txtCashierCheck_New", resourceCulture);
             }
         }
         
@@ -26647,6 +26665,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCashTypeCC {
             get {
                 return ResourceManager.GetString("txtCashTypeCC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新現金碼.
+        /// </summary>
+        public static string txtCashTypeCC_New {
+            get {
+                return ResourceManager.GetString("txtCashTypeCC_New", resourceCulture);
             }
         }
         
@@ -27701,6 +27728,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCommission {
             get {
                 return ResourceManager.GetString("txtCommission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新佣金.
+        /// </summary>
+        public static string txtCommission_New {
+            get {
+                return ResourceManager.GetString("txtCommission_New", resourceCulture);
             }
         }
         
@@ -57073,6 +57109,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新匯款.
+        /// </summary>
+        public static string txtRemittanceTran_New {
+            get {
+                return ResourceManager.GetString("txtRemittanceTran_New", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 匯款管理.
         /// </summary>
         public static string txtRemittanceTranLst {
@@ -73687,6 +73732,15 @@ namespace RollsMary.Share.Resources {
         public static string typeChip_Win {
             get {
                 return ResourceManager.GetString("typeChip_Win", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新贏錢.
+        /// </summary>
+        public static string typeChip_Win_New {
+            get {
+                return ResourceManager.GetString("typeChip_Win_New", resourceCulture);
             }
         }
         
