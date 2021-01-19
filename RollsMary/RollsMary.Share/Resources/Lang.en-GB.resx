@@ -18947,6 +18947,12 @@
   <data name="typeAGENTCATEGORYLST_Core" xml:space="preserve">
     <value>Agent category management</value>
   </data>
+  <data name="typeSETTLEADDFEESETDTLT_Core" xml:space="preserve">
+    <value>Additional fee record</value>
+  </data>
+  <data name="typeSETTLEADDFEESETLST_Core" xml:space="preserve">
+    <value>Additional fee management</value>
+  </data>
   <data name="typeAGENTCONTACTDTL_CORE" xml:space="preserve">
     <value>Customer contact record</value>
   </data>

@@ -206,6 +206,9 @@ namespace RollsMary.Settlement.Service {
 
         Task<GetComplexCommSummaryRp> GetComplexCommSummary(GetComplexCommSummaryRt pRt);
 
+
+        Task<GeteSettleTranAdditionalFeeRp> GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt);
+
         Task<GetSettleTranComplexRp> GetSettleTranComplexLst(GetSettleTranComplexRt pRt);
 
         Task<GetSettleTranMgmDtlRp> GetSettleTranMgmDtlAsync(GetSettleTranMgmDtlRt pRt);

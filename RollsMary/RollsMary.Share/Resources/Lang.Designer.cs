@@ -83528,6 +83528,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 額外支出記錄.
+        /// </summary>
+        public static string typeSETTLEADDFEESETDTLT_Core {
+            get {
+                return ResourceManager.GetString("typeSETTLEADDFEESETDTLT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 額外支出管理.
+        /// </summary>
+        public static string typeSETTLEADDFEESETLST_Core {
+            get {
+                return ResourceManager.GetString("typeSETTLEADDFEESETLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 月結佣金設定查詢.
         /// </summary>
         public static string typeSETTLECOMMISIONENQUIRY_Core {

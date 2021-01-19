@@ -2217,6 +2217,7 @@
     <Compile Include="RequestModels\Settlement\GetAgentByCodeWithStatusRt.cs" />
     <Compile Include="RequestModels\Settlement\GetAgentWynnPointSpecialSetByRowIDRt.cs" />
     <Compile Include="RequestModels\Settlement\GetAgentWynnPointSpecialSetLstRt.cs" />
+    <Compile Include="RequestModels\Settlement\GeteSettleTranAdditionalFeeRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstant_ChipTranGuidRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSpecificCommissionApplicationAgentAndAgentFollowDetailRt.cs" />

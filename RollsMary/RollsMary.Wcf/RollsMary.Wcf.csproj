@@ -1668,6 +1668,7 @@
     <Compile Include="ResponseModels\Settlement\GetBFTranTransfer_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetBFTran_ByGuidRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetBFTran_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GeteSettleTranAdditionalFeeRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetBonusPointsLogRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetBonusPointsRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetBonusPoints_ByRowIDRp.cs" />

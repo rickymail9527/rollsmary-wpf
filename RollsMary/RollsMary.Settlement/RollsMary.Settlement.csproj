@@ -126,7 +126,9 @@
     </Compile>
     <Compile Include="Service\ISettlementRepository.cs" />
     <Compile Include="Service\SettlementRepository.cs" />
+    <Compile Include="ViewModel\SettleTranAdditionalFeeSetDtlViewModel.cs" />
     <Compile Include="ViewModel\AWPointSpecialSetDtlViewModel.cs" />
+    <Compile Include="ViewModel\SettleTranAdditionalFeeSetLstViewModel.cs" />
     <Compile Include="ViewModel\AWPointSpecialSetLstViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSettleLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopCustomerLstViewModel.cs" />
@@ -176,8 +178,14 @@
     <Compile Include="ViewModel\SettleTranLstViewModel.cs" />
     <Compile Include="ViewModel\ShowErrorMsgLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\SettleTranAdditionalFeeSetDtlView.xaml.cs">
+      <DependentUpon>SettleTranAdditionalFeeSetDtlView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\AWPointSpecialSetDtlView.xaml.cs">
       <DependentUpon>AWPointSpecialSetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleTranAdditionalFeeSetLstView.xaml.cs">
+      <DependentUpon>SettleTranAdditionalFeeSetLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\AWPointSpecialSetLstView.xaml.cs">
       <DependentUpon>AWPointSpecialSetLstView.xaml</DependentUpon>
@@ -327,9 +335,17 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\SettleTranAdditionalFeeSetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\AWPointSpecialSetDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleTranAdditionalFeeSetLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\AWPointSpecialSetLstView.xaml">
       <SubType>Designer</SubType>
@@ -661,6 +677,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetEasyBetMthEndInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GeteSettleTranAdditionalFeeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetExcelExportRp.datasource">

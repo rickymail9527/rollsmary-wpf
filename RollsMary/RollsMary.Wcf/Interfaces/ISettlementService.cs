@@ -507,6 +507,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GeteSettleTranAdditionalFee")]
+        GeteSettleTranAdditionalFeeRp GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSettleTranComplexLst")]
         GetSettleTranComplexRp GetSettleTranComplexLst(GetSettleTranComplexRt pRt);
 

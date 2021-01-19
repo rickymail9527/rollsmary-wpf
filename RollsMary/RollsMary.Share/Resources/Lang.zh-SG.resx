@@ -12535,6 +12535,12 @@
   <data name="typeAGENTCATEGORYLST_Core" xml:space="preserve">
     <value>代理類別管理</value>
   </data>
+  <data name="typeSETTLEADDFEESETDTLT_Core" xml:space="preserve">
+    <value>額外支出記錄</value>
+  </data>
+  <data name="typeSETTLEADDFEESETLST_Core" xml:space="preserve">
+    <value>額外支出管理</value>
+  </data>
   <data name="typeAGENTCONTACTDTL_CORE" xml:space="preserve">
     <value>客戶聯絡記錄</value>
   </data>
