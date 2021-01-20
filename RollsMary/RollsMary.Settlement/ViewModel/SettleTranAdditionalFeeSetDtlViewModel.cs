@@ -51,55 +51,45 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
-        private string _AgentCategoryType;
-        public string AgentCategoryType {
-            get { return _AgentCategoryType; }
-            set {
-                Set(() => AgentCategoryType, ref _AgentCategoryType, value);
-                //AgentCategoryLstResult = new ObservableCollection<GetAgentCategoryLstResult>();
+        private bool _IsNew;
+        public bool IsNew { get { return _IsNew; } set { Set(() => IsNew, ref _IsNew, value); } }
 
-                RaisePropertyChanged("Vis_AgentCode");
-                RaisePropertyChanged("Vis_YearMth");
-                RaisePropertyChanged("Vis_FreeText");
+        private string _wCurrCode;
+        public string wCurrCode {
+            get { return _wCurrCode; }
+            set {
+                Set(() => wCurrCode, ref _wCurrCode, value);
             }
         }
 
-        private string _wValue_Text;
-        public string wValue_Text {
-            get { return _wValue_Text; }
+        private decimal? _wAmount;
+        public decimal? wAmount {
+            get { return _wAmount; }
             set {
-                Set(() => wValue_Text, ref _wValue_Text, value);
+                Set(() => wAmount, ref _wAmount, value);
             }
         }
 
-        private string _wRemark;
-        public string wRemark {
-            get { return _wRemark; }
+        private decimal? _wTotSetAmt;
+        public decimal? wTotSetAmt {
+            get { return _wTotSetAmt; }
             set {
-                Set(() => wRemark, ref _wRemark, value);
+                Set(() => wTotSetAmt, ref _wTotSetAmt, value);
             }
         }
 
-        private bool _Vis_AgentCode;
-        public bool Vis_AgentCode { get { return (AgentCategoryType != "RESERVED_ACC_NO"); } set { Set(() => Vis_AgentCode, ref _Vis_AgentCode, value); } }
+        private ObservableCollection<GeteSettleTranAdditionalFeeResult> _AgentCategoryLstResult;
+        public ObservableCollection<GeteSettleTranAdditionalFeeResult> AgentCategoryLstResult {
+            get { return _AgentCategoryLstResult; }
+            set { Set(() => AgentCategoryLstResult, ref _AgentCategoryLstResult, value); }
+        }
 
-        private bool _Vis_YearMth;
-        public bool Vis_YearMth { get { return (AgentCategoryType == "COMP_ACC" || AgentCategoryType == "SPECAPP_M_ACC"); } set { Set(() => Vis_YearMth, ref _Vis_YearMth, value); } }
+        private ObservableCollection<GeteSettleTranAdditionalFeeResult> _CurAgentCategoryLstResult;
+        public ObservableCollection<GeteSettleTranAdditionalFeeResult> CurAgentCategoryLstResult {
+            get { return _CurAgentCategoryLstResult; }
+            set { Set(() => CurAgentCategoryLstResult, ref _CurAgentCategoryLstResult, value); }
+        }
 
-        private bool _Vis_FreeText;
-        public bool Vis_FreeText { get { return (AgentCategoryType == "RESERVED_ACC_NO"); } set { Set(() => Vis_FreeText, ref _Vis_FreeText, value); } }
-
-        //private ObservableCollection<GetAgentCategoryLstResult> _AgentCategoryLstResult;
-        //public ObservableCollection<GetAgentCategoryLstResult> AgentCategoryLstResult {
-        //    get { return _AgentCategoryLstResult; }
-        //    set { Set(() => AgentCategoryLstResult, ref _AgentCategoryLstResult, value); }
-        //}
-
-        //private ObservableCollection<GetAgentCategoryLstResult> _CurAgentCategoryLstResult;
-        //public ObservableCollection<GetAgentCategoryLstResult> CurAgentCategoryLstResult {
-        //    get { return _CurAgentCategoryLstResult; }
-        //    set { Set(() => CurAgentCategoryLstResult, ref _CurAgentCategoryLstResult, value); }
-        //}
 
         private RollsMary.Base.ViewModel.UserControls.UcAgentViewModel _UcAgentCodeVM;
         public RollsMary.Base.ViewModel.UserControls.UcAgentViewModel UcAgentCodeVM {
@@ -132,8 +122,7 @@ namespace RollsMary.Settlement.ViewModel {
             FunctionCd = ViewModelCode.SETTLEADDFEESETDTLT;
             SetDtlTitleName(Lang.typeSETTLEADDFEESETDTLT_Core);
 
-             //AgentCategoryLstResult = new ObservableCollection<GetAgentCategoryLstResult>();
-            //AgentCategoryType = "COMP_ACC";
+            AgentCategoryLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>();
 
             base.Set_ViewModel();
         }
@@ -144,16 +133,20 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-            //if (!AgentCategoryLstResult.Any()) {
-            //    ShowMessage(DialogType.Caution, Lang.txtMsgNoRecord);
-            //    return false;
-            //}
-            //foreach (var item in AgentCategoryLstResult) {
-            //    if (CurAgentCategoryLstResult.Where(w => w.wType == item.wType && w.wYearMth == item.wYearMth && w.wValue == item.wValue).Any()) {
-            //        ShowMessage(DialogType.Caution, Lang.global_msgRecordExist + " : " + item.wValue_Display);
-            //        return false;
-            //    }
-            //}
+            if (!AgentCategoryLstResult.Any()) {
+                ShowMessage(DialogType.Caution, Lang.txtMsgNoRecord);
+                return false;
+            }
+
+            if ((ParamIn.bRowID < 1)) { //Create Mode
+                foreach (var item in AgentCategoryLstResult) {
+                    if (CurAgentCategoryLstResult.Where(w => w.wAgentCodeIn == item.wAgentCodeIn && w.wYearMth == item.wYearMth && w.wCurrCode == item.wCurrCode).Any()) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgRecordExist + " : " + item.wAgentCode_Display);
+                        return false;
+                    }
+                }
+            }
+            
 
             return base.Before_SaveCommand();
         }
@@ -172,99 +165,112 @@ namespace RollsMary.Settlement.ViewModel {
 
         #region private Function
         private async void SaveData() {
-            //foreach (var item in AgentCategoryLstResult) {
-            //    item.wUpdBy = base.UpdateUserRid ?? 0;
-            //}
 
-            //SetBaseRp _rtn = await _repository.SetAgentCategory(AgentCategoryLstResult.ToList(), 'I');
-            //if (_rtn.msg == "OK") {
-            //    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-            //    base.Run_CloseCommand();
-            //} else {
-            //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
-            //}
+            SetProcesseSettleTranAdditionalFeeRt _rt = new SetProcesseSettleTranAdditionalFeeRt();
+            if ((ParamIn.bRowID < 1)) {
+                foreach (var item in AgentCategoryLstResult) {
+                    item.wUpdBy = base.UpdateUserRid ?? 0;
+                }
+
+                _rt.pActionType = "SET_RECORD";
+                _rt.pJsonData = Newtonsoft.Json.JsonConvert.SerializeObject(AgentCategoryLstResult.ToList());
+
+            } else {
+                GeteSettleTranAdditionalFeeResult _data = new GeteSettleTranAdditionalFeeResult();
+                _data.RowID = ParamIn.bRowID;
+                _data.wYearMth = UcDateVM.wYearMth;
+                _data.wAgentCodeIn = UcAgentCodeVM.wAgentCodeIn;
+                _data.wAgentCode_Display = UcAgentCodeVM.wAgentCode_DisPlay;
+                _data.wCurrCode = wCurrCode ?? "";
+                _data.wAmount = wAmount ?? 0;
+                _data.wTotSetAmt = wTotSetAmt ?? 0;
+                _data.wUpdDt = System.DateTime.Now;
+                _data.wUpdBy = base.UpdateUserRid ?? 0;
+
+
+                _rt.pActionType = "UPDATE_RECORD";
+                _rt.pJsonData = Newtonsoft.Json.JsonConvert.SerializeObject(_data);
+            }
+
+            SetProcesseSettleTranAdditionalFeeRp _rtn = await _repository.SetProcesseSettleTranAdditionalFee(_rt);
+            if (_rtn.msg == "OK") {
+                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                base.Run_CloseCommand();
+            } else if (_rtn.msg == "Duplicate Record") {
+                ShowMessage(DialogType.Information, Lang.global_msgRecordExist);
+            } else if (_rtn.msg == "Record Not Found") {
+                ShowMessage(DialogType.Information, Lang.global_msgFail);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+            }
+
         }
 
         private void OnAddAgentAccCommand() {
-            //if (AgentCategoryType == "COMP_ACC" || AgentCategoryType == "SPECAPP_M_ACC") {
-            //    if (UcAgentCodeVM.AgentData == null) {
-            //        ShowMessage(DialogType.Information, Lang.txtMsgNoRecord);
-            //    } else {
-            //        if (AgentCategoryLstResult.Where(w => w.wValue == UcAgentCodeVM.wAgentCodeIn).Any()) {
-            //            ShowMessage(DialogType.Information, Lang.global_msgRecordExist);
-            //        } else {
-            //            AgentCategoryLstResult.Add(new GetAgentCategoryLstResult { wType = AgentCategoryType, wValue = UcAgentCodeVM.wAgentCodeIn, wValue_Display = UcAgentCodeVM.wAgentCode_DisPlay, wYearMth = UcDateVM.wYearMth, wRemark = wRemark ?? "" });
-            //            RaisePropertyChanged("AgentCategoryLstResult");
-            //        }
-            //    }
-            //} else if (AgentCategoryType == "RESERVED_ACC_NO") {
-            //    if (string.IsNullOrEmpty(wValue_Text)) {
-            //        ShowMessage(DialogType.Information, Lang.txtMsgNoRecord);
-            //    } else {
-            //        if (AgentCategoryLstResult.Where(w => w.wValue == wValue_Text).Any()) {
-            //            ShowMessage(DialogType.Information, Lang.global_msgRecordExist);
-            //        } else {
-            //            AgentCategoryLstResult.Add(new GetAgentCategoryLstResult { wType = AgentCategoryType, wValue = wValue_Text, wValue_Display = wValue_Text, wYearMth = "", wRemark = wRemark ?? "" });
-            //            RaisePropertyChanged("AgentCategoryLstResult");
-            //        }
-            //    }
-            //} else if (AgentCategoryType == "OTHER_LINEGRP_ACC") {
-            //    if (UcAgentCodeVM.AgentData == null) {
-            //        ShowMessage(DialogType.Information, Lang.txtMsgNoRecord);
-            //    } else {
-            //        if (AgentCategoryLstResult.Where(w => w.wValue == UcAgentCodeVM.wAgentCodeIn).Any()) {
-            //            ShowMessage(DialogType.Information, Lang.global_msgRecordExist);
-            //        } else {
-            //            AgentCategoryLstResult.Add(new GetAgentCategoryLstResult { wType = AgentCategoryType, wValue = UcAgentCodeVM.wAgentCodeIn, wValue_Display = UcAgentCodeVM.wAgentCode_DisPlay, wYearMth = "", wRemark = wRemark ?? "" });
-            //            RaisePropertyChanged("AgentCategoryLstResult");
-            //        }
-            //    }
-            //} else if (AgentCategoryType == "SPECIAL_CASH_ACC") {
-            //    if (UcAgentCodeVM.AgentData == null) {
-            //        ShowMessage(DialogType.Information, Lang.txtMsgNoRecord);
-            //    } else {
-            //        if (AgentCategoryLstResult.Where(w => w.wValue == UcAgentCodeVM.wAgentCodeIn).Any()) {
-            //            ShowMessage(DialogType.Information, Lang.global_msgRecordExist);
-            //        } else {
-            //            AgentCategoryLstResult.Add(new GetAgentCategoryLstResult { wType = AgentCategoryType, wValue = UcAgentCodeVM.wAgentCodeIn, wValue_Display = UcAgentCodeVM.wAgentCode_DisPlay, wYearMth = "", wRemark = wRemark ?? "" });
-            //            RaisePropertyChanged("AgentCategoryLstResult");
-            //        }
-            //    }
-            //} else if (AgentCategoryType == "SPECIAL_M_ACC") {
-            //    if (UcAgentCodeVM.AgentData == null) {
-            //        ShowMessage(DialogType.Information, Lang.txtMsgNoRecord);
-            //    } else {
-            //        if (AgentCategoryLstResult.Where(w => w.wValue == UcAgentCodeVM.wAgentCodeIn).Any()) {
-            //            ShowMessage(DialogType.Information, Lang.global_msgRecordExist);
-            //        } else {
-            //            AgentCategoryLstResult.Add(new GetAgentCategoryLstResult { wType = AgentCategoryType, wValue = UcAgentCodeVM.wAgentCodeIn, wValue_Display = UcAgentCodeVM.wAgentCode_DisPlay, wYearMth = "", wRemark = wRemark ?? "" });
-            //            RaisePropertyChanged("AgentCategoryLstResult");
-            //        }
-            //    }
-            //}
+          
+                if (UcAgentCodeVM.AgentData == null) {
+                    ShowMessage(DialogType.Information, Lang.txtMsgNoRecord);
+                } else {
+                    if (AgentCategoryLstResult.Where(w => w.wAgentCodeIn == UcAgentCodeVM.wAgentCodeIn && w.wYearMth == UcDateVM.wYearMth && w.wCurrCode == wCurrCode).Any()) {
+                        ShowMessage(DialogType.Information, Lang.global_msgRecordExist);
+                    } else {
+                        AgentCategoryLstResult.Add(new GeteSettleTranAdditionalFeeResult {
+                            wYearMth = UcDateVM.wYearMth,
+                            wAgentCodeIn = UcAgentCodeVM.wAgentCodeIn,
+                            wAgentCode_Display = UcAgentCodeVM.wAgentCode_DisPlay,
+                            wCurrCode = wCurrCode ?? "",
+                            wAmount = wAmount ?? 0,
+                            wTotSetAmt = wTotSetAmt ?? 0,
+                            wUpdDt = System.DateTime.Now
+                        }); 
+                        RaisePropertyChanged("AgentCategoryLstResult");
+                    }
+                }
+        
         }
 
         private void DelData(object pRecord) {
-            //AgentCategoryLstResult.Remove((GetAgentCategoryLstResult)pRecord);
+            AgentCategoryLstResult.Remove((GeteSettleTranAdditionalFeeResult)pRecord);
             RaisePropertyChanged("AgentCategoryLstResult");
         }
 
         private async void LoadData() {
-            //try {
-            //    GetAgentCategoryLstRt _rt = new GetAgentCategoryLstRt();
-            //    _rt.pType = "";
-            //    _rt.pYearMth = "";
-            //    _rt.bPageNum = 1;
-            //    _rt.bPageSize = 999999;
-            //    GetAgentCategoryLstRp _c = await _repository.GetAgentCategoryLst(_rt);
-            //    if (_c.msg == "OK") {
-            //        if (_c.wRecordCount > 0) {
-            //            CurAgentCategoryLstResult = new ObservableCollection<GetAgentCategoryLstResult>(_c.wLst);
-            //        }
-            //    }
-            //} catch (System.Exception) {
-            //    throw;
-            //}
+            IsNew = (ParamIn.bActionType == ActionType.INSERT);
+   
+            if (ParamIn.bRowID >= 1) {
+                try {
+                    GeteSettleTranAdditionalFeeRt _rt = new GeteSettleTranAdditionalFeeRt();
+                    _rt.pRowID = ParamIn.bRowID;
+                    _rt.pTop = 1;
+                    GeteSettleTranAdditionalFeeRp _c = await _repository.GeteSettleTranAdditionalFee(_rt);
+                    if (_c.msg == "OK") {
+                        if (_c.wRecordCount > 0) {
+                            AgentCategoryLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>(_c.wLst);
+                            CurAgentCategoryLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>(_c.wLst);
+
+                            var _data = AgentCategoryLstResult.FirstOrDefault();
+                            UcDateVM.wYearMth = _data.wYearMth;
+                            UcAgentCodeVM.wAgentCodeIn = _data.wAgentCodeIn;
+                            UcAgentCodeVM.wAgentCode_DisPlay = _data.wAgentCode_Display;
+                            wCurrCode = _data.wCurrCode;
+                            wAmount = _data.wAmount;
+                            wTotSetAmt = _data.wTotSetAmt;
+
+
+                            RaisePropertyChanged("AgentCategoryLstResult");
+                            RaisePropertyChanged("CurAgentCategoryLstResult");
+                            RaisePropertyChanged("UcDateVM");
+                            RaisePropertyChanged("UcAgentCodeVM");
+                            RaisePropertyChanged("wCurrCode");
+                            RaisePropertyChanged("wAmount");
+                            RaisePropertyChanged("wTotSetAmt");
+                        }
+                    }
+                } catch (System.Exception) {
+                    throw;
+                }
+            }
+            
         }
         #endregion
     }

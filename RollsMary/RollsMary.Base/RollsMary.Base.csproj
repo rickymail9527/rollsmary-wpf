@@ -2078,6 +2078,9 @@
     <None Include="Service References\BaseService\BaseService23.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BaseService\BaseService233.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BaseService\BaseService234.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -2403,6 +2406,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetDocumentLstByRefRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GeteSettleTranAdditionalFeeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetExpTranCard_ByRowIDRp.datasource">

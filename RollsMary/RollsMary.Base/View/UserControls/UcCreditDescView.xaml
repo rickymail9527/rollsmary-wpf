@@ -114,6 +114,23 @@
                 <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
             </Button>
         </StackPanel>
+        <StackPanel
+                Margin="65,10,0,10"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="16"
+                Text="額外支出: " />
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="16"
+                    Text="{Binding AdditionalFeeAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+        </StackPanel>
+
         <AdornerDecorator>
             <StackPanel
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"

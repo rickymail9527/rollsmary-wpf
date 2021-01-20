@@ -871,6 +871,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetProcessAgentWynnPointSpecialSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetProcesseSettleTranAdditionalFeeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetProcessIOUPenaltyRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

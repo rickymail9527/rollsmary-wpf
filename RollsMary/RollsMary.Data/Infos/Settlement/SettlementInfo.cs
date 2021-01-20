@@ -2023,6 +2023,20 @@ namespace RollsMary.Data.Infos.Settlement {
             return _result;
         }
 
+        public List<SetProcesseSettleTranAdditionalFeeResult> SetProcesseSettleTranAdditionalFee(SetProcesseSettleTranAdditionalFeeRt pRt, ref int? pErrCode, ref string pMsg, ref long? pReturnRID) {
+            List<SetProcesseSettleTranAdditionalFeeResult> _result = new List<SetProcesseSettleTranAdditionalFeeResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _result = _dc.SetProcesseSettleTranAdditionalFee(pRt.pActionType, pRt.pJsonData, ref pErrCode, ref pMsg, ref pReturnRID).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcesseSettleTranAdditionalFee", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
 
         public List<GetSettleTranComplexLstResult> GetSettleTranComplexLst(GetSettleTranComplexRt pRt, ref string pMsg) {
             List<GetSettleTranComplexLstResult> _result = new List<GetSettleTranComplexLstResult>();

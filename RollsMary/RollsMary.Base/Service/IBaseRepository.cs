@@ -23,6 +23,8 @@ namespace RollsMary.Base.Service {
 
         GetExpTranCard_ByRowIDRp GetExpTranCard_ByRowId(long RowID);
 
+        Task<GeteSettleTranAdditionalFeeRp> GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt);
+
         GetSMSLang_ByAgentCodeInRp GetSMSLang_ByAgentCodeIn(GetSMSLang_ByAgentCodeInRt pRt);
         Task<GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeAsync(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
 

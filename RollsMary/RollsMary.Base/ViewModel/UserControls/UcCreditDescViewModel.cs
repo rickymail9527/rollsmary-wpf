@@ -776,6 +776,21 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => AuShoppingAmt, ref __AuShoppingAmt, value); }
         }
 
+        //OP#42456,月結加入額外支出
+        private decimal __AdditionalFeeAmt;
+        public decimal AdditionalFeeAmt {
+            get { return __AdditionalFeeAmt; }
+            set { Set(() => AdditionalFeeAmt, ref __AdditionalFeeAmt, value); }
+        }
+
+        private List<GeteSettleTranAdditionalFeeResult> _GeteSettleTranAdditionalFeeResult;
+        public List<GeteSettleTranAdditionalFeeResult> GeteSettleTranAdditionalFeeResult {
+            get { return _GeteSettleTranAdditionalFeeResult; }
+            set {
+                Set(() => GeteSettleTranAdditionalFeeResult, ref _GeteSettleTranAdditionalFeeResult, value);
+            }
+        }
+
         private string __pCurrCode;
         public string pCurrCode {
             get { return __pCurrCode; }
@@ -934,6 +949,21 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     GetMthEndCurrListResult = _mthCurrRp.wLst.ToList();
                     SetMthEndCurrFxRate();
                 }
+
+                //OP#42456,月結加入額外支出
+                GeteSettleTranAdditionalFeeRp _adRp = new GeteSettleTranAdditionalFeeRp();
+                _adRp = await __repository.GeteSettleTranAdditionalFee(new GeteSettleTranAdditionalFeeRt () {
+                    pRowID = 0,
+                    pYearMth = UcDateVM.wYearMth,
+                    pCurrCode = "", 
+                    pAgentCodeIn = AgentCodeIn,
+                    pTop = 1
+                });
+                if (_adRp != null && _adRp.wLst != null && _adRp.wLst.ToList().Count > 0) {
+                    AdditionalFeeAmt = (decimal)_adRp.wLst.ToList().FirstOrDefault().wTotAdditionalFee / (decimal)10000;
+                }
+
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message ?? "");
             } finally {

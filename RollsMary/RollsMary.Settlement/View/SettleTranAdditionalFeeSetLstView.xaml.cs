@@ -11,20 +11,20 @@ namespace RollsMary.Settlement.View
     {
         public SettleTranAdditionalFeeSetLstView()
         {
-            this.DataContext = ViewModel.ViewModelLocator.AWPointSpecialSetLst(null);
+            this.DataContext = ViewModel.ViewModelLocator.SettleTranAdditionalFeeSetLst(null);
             InitializeComponent();
         }
 
         public SettleTranAdditionalFeeSetLstView(string key)
         {
-            this.DataContext = ViewModel.ViewModelLocator.AWPointSpecialSetLst(key);
+            this.DataContext = ViewModel.ViewModelLocator.SettleTranAdditionalFeeSetLst(key);
             InitializeComponent();
         }
 
         public override void ResetViewModel()
         {
             base.ResetViewModel();
-            this.DataContext = ViewModel.ViewModelLocator.AWPointSpecialSetLst(null);
+            this.DataContext = ViewModel.ViewModelLocator.SettleTranAdditionalFeeSetLst(null);
         }
     }
 }

@@ -28,6 +28,19 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<GeteSettleTranAdditionalFeeRp> GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt) {
+            GeteSettleTranAdditionalFeeRp _rtn = new GeteSettleTranAdditionalFeeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GeteSettleTranAdditionalFeeAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
         public async Task<GetCheckActionAuthorityRp> GetCheckActionAuthorityAsync(GetCheckActionAuthorityRt pRt) {
             GetCheckActionAuthorityRp _rtn = new GetCheckActionAuthorityRp();
             using (var _client = CreateClient()) {

@@ -10,13 +10,13 @@ namespace RollsMary.Settlement.View
     {
         public SettleTranAdditionalFeeSetDtlView()
         {
-            this.DataContext = ViewModel.ViewModelLocator.AWPointSpecialSetDtl(null);
+            this.DataContext = ViewModel.ViewModelLocator.SettleTranAdditionalFeeSetDtl(null);
             InitializeComponent();
         }
 
         public SettleTranAdditionalFeeSetDtlView(string key = null)
         {
-            this.DataContext = ViewModel.ViewModelLocator.AWPointSpecialSetDtl(key);
+            this.DataContext = ViewModel.ViewModelLocator.SettleTranAdditionalFeeSetDtl(key);
             InitializeComponent();
         }
 
@@ -24,7 +24,7 @@ namespace RollsMary.Settlement.View
         public override void ResetViewModel()
         {
             base.ResetViewModel();
-            this.DataContext = ViewModel.ViewModelLocator.AWPointSpecialSetDtl(null);
+            this.DataContext = ViewModel.ViewModelLocator.SettleTranAdditionalFeeSetDtl(null);
         }
 
     }

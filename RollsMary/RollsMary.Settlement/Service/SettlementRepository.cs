@@ -1338,6 +1338,18 @@ namespace RollsMary.Settlement.Service {
             return _rtn;
         }
 
+        public async Task<SetProcesseSettleTranAdditionalFeeRp> SetProcesseSettleTranAdditionalFee(SetProcesseSettleTranAdditionalFeeRt pRt) {
+            SetProcesseSettleTranAdditionalFeeRp _rtn = new SetProcesseSettleTranAdditionalFeeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcesseSettleTranAdditionalFeeAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetSettleTranComplexRp> GetSettleTranComplexLst(GetSettleTranComplexRt pRt) {
             GetSettleTranComplexRp _rtn = new GetSettleTranComplexRp();
             using (var _client = CreateClient()) {

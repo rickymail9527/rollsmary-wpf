@@ -102,8 +102,8 @@ BEGIN
 				wUpdBy = ISNULL(sdsfas.wUpdBy,etaf.wUpdBy),
 				wUpdDt= ISNULL(sdsfas.wUpdDt,etaf.wYearMth)
 			FROM #sDataSet_eSettleTranAdditionalFee sdsfas
-			LEFT JOIN RollsMary.dbo.eSettleTranAdditionalFee etaf ON etaf.RowID = sdsfas.RowID
-			WHERE RowID = sdsfas.RowID 
+			INNER JOIN RollsMary.dbo.eSettleTranAdditionalFee etaf ON etaf.RowID = sdsfas.RowID
+			WHERE etaf.RowID = sdsfas.RowID 
 
 			SET @pReturnRID = (SELECT TOP 1 sdsfas.RowID FROM #sDataSet_eSettleTranAdditionalFee sdsfas) 
 
@@ -153,7 +153,7 @@ BEGIN
 
 END
 
-SELECT '[SeteSettleTranAdditionalFee]' , @pErrMsg, @pReturnRID
+--SELECT '[SeteSettleTranAdditionalFee]' , @pErrMsg, @pReturnRID
 
 
 GO

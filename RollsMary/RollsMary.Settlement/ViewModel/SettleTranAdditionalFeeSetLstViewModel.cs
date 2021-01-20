@@ -50,25 +50,16 @@ namespace RollsMary.Settlement.ViewModel {
                 if (_spvm == null) {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.AgentCagegoryOptLst.OptionsAll, pUcList_ItemListName = Lang.wUsageType });
-                    // _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pDateIsShowYearMth = true, pDateIsShowDate = false });
 
-                    // _spvm.UcDateVM.wYearMthText = Lang.txtInputPeriod;
-                    // _spvm.UcDateVM.HasAllYearMthLst = true;
-
-
-                    //公司
+                   
+                    //戶口
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
-                        pControl = SearchControl.Company,
-                        //pCompIsShowAllCompany = false,
-                        //pCompIsShowComp = false,
-                        pCompIsShowAllLocation = false,
-                        pCompIsShowCurrCode = false,
-                        pCompIsShowAllCompany = false,
+                        pControl = SearchControl.AgentCode,
                         pVisibility = true,
                         pSeq = 1,
                         pParentPanel = ParentPanel.NormalPanel
                     });
+
                     //週期
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.Date,
@@ -78,24 +69,24 @@ namespace RollsMary.Settlement.ViewModel {
                         pDate_YearMthText = Lang.global_txtYearMth,
                         pParentPanel = ParentPanel.NormalPanel,
                     });
-                    //戶口
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
-                        pControl = SearchControl.AgentCode,
-                        pVisibility = true,
-                        pSeq = 3,
-                        pParentPanel = ParentPanel.NormalPanel
-                    });
 
+                    //CurrCode
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { 
+                        pControl = SearchControl.CurrCode, 
+                        pSeq = 3, 
+                        pVisibility = true, 
+                        pParentPanel = ParentPanel.NormalPanel 
+                    });
 
                 }
                 return _spvm;
             }
         }
 
-        private ObservableCollection<GeteSettleTranAdditionalFeeResult> _AgentCategoryLstResult;
-        public ObservableCollection<GeteSettleTranAdditionalFeeResult> AgentCategoryLstResult {
-            get { return _AgentCategoryLstResult; }
-            set { Set(() => AgentCategoryLstResult, ref _AgentCategoryLstResult, value); }
+        private ObservableCollection<GeteSettleTranAdditionalFeeResult> _AdditionalFeeLstResult;
+        public ObservableCollection<GeteSettleTranAdditionalFeeResult> AdditionalFeeLstResult {
+            get { return _AdditionalFeeLstResult; }
+            set { Set(() => AdditionalFeeLstResult, ref _AdditionalFeeLstResult, value); }
         }
 
         private UcPagerViewModel _UcPagerVM;
@@ -114,13 +105,13 @@ namespace RollsMary.Settlement.ViewModel {
         #region Command
         //Grid Command
 
-        private ICommand _delGrid;
-        public ICommand delGrid {
+        private ICommand _editGrid;
+        public ICommand editGrid {
             get {
-                if (_delGrid == null) {
-                    _delGrid = new RelayCommand<object>((param) => DelData(param));
+                if (_editGrid == null) {
+                    _editGrid = new RelayCommand<object>((param) => EditData(param));
                 }
-                return _delGrid;
+                return _editGrid;
             }
         }
         #endregion
@@ -140,8 +131,8 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override void Run_AddCommand() {
-          // ModelBase _param = new EditAgentCategoryMessage() { RowId = -1, bActionType = ActionType.INSERT, pActionType = 'I' };
-            //CreatePageAgentCategoryDtl(_param);
+            ModelBase _param = new ModelBase() { bRowID = -1, bActionType = ActionType.INSERT};
+            CreatePageAgentCategoryDtl(_param);
             base.Run_AddCommand();
         }
 
@@ -177,9 +168,9 @@ namespace RollsMary.Settlement.ViewModel {
 
                 GeteSettleTranAdditionalFeeRt _rt = new GeteSettleTranAdditionalFeeRt();
                 _rt.pRowID = 0;
-               // _rt.pYearMth = _spvm.UcDateVM.wYearMth;
+                //_rt.pYearMth = _spvm.UcDateVM.wYearMth;
                 _rt.pYearMth = string.Empty;
-                _rt.pCurrCode = string.Empty;
+                _rt.pCurrCode = string.Empty; //SearchPanelVM.wCurrCode
                 _rt.pAgentCodeIn = string.Empty;
                 //_rt.pAgentCodeIn = _spvm.UcAgentCodeVM.AgentCodeResult;
                 _rt.pTop =  long.MaxValue;
@@ -188,14 +179,14 @@ namespace RollsMary.Settlement.ViewModel {
                 GeteSettleTranAdditionalFeeRp _c = await _repository.GeteSettleTranAdditionalFee(_rt);
                 if (_c.msg == "OK") {
                     if (_c.wRecordCount > 0) {
-                        AgentCategoryLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>(_c.wLst);
+                        AdditionalFeeLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>(_c.wLst);
                         //_UcPagerVM.RecordCount = AgentCategoryLstResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                         if (_spvm != null) {
                             _spvm.ShowShortSearchPanel();
                         }
                     } else {
                         _UcPagerVM.RecordCount = 0;
-                        AgentCategoryLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>();
+                        AdditionalFeeLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>();
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
@@ -209,8 +200,8 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
-        private void DelData(object pRecord) {
-            //Check_ActionCodeProcess("DELETE", new EditAgentCategoryMessage() { bData = pRecord, bActionType = ActionType.DELETE, RowId = ((GetAgentCategoryLstResult)pRecord).RowID, pActionType = 'D' });
+        private void EditData(object pRecord) {
+            Check_ActionCodeProcess("EDIT", new ModelBase() { bData = pRecord, bActionType = ActionType.EDIT, bRowID = (long)((GeteSettleTranAdditionalFeeResult)pRecord).RowID}, ViewModelCode.SETTLEADDFEESETLST);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {

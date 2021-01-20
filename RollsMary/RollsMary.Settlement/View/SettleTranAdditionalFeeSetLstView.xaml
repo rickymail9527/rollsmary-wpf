@@ -35,7 +35,7 @@
                 VerticalAlignment="Stretch"
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                ItemsSource="{Binding AgentCategoryLstResult}"
+                ItemsSource="{Binding AdditionalFeeLstResult}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
                 SelectionMode="Single">
@@ -50,19 +50,24 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button
-                                        Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                         CommandParameter="{Binding}"
-                                        Style="{StaticResource GridDelButton}"
-                                        ToolTipService.ToolTip="{x:Static lang:Lang.global_btnDel}" />
+                                        Style="{StaticResource GridEditButton}"
+                                        ToolTipService.ToolTip="{x:Static lang:Lang.global_btnEdit}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentCagegoryOptLst.Options}}" Header="{x:Static lang:Lang.txtAgentType}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wValue_Display}" Header="{x:Static lang:Lang.global_txtValue}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Display}" Header="{x:Static lang:Lang.wAgentCode_Display}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrCode}" />-->
+                        <GridViewColumn DisplayMemberBinding="{Binding wAmount}" Header="{x:Static lang:Lang.wAmount}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wTotSetAmt}" Header="{x:Static lang:Lang.txtTotSetAmt}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAdditionalFee}" Header="額外支出" />
                         <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" Header="{x:Static lang:Lang.txtYearMth}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.global_txtRemark}" />
+                        
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

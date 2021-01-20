@@ -33,30 +33,51 @@
             <StackPanel Orientation="Horizontal">
                 <StackPanel x:Name="spData" Margin="0,10,5,0">
                     <StackPanel x:Name="spNewEdit">
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                             <TextBlock Text="{x:Static lang:Lang.txtAgentType}" Style="{StaticResource LabelStyle}"/>
                             <b:ListBoxEx SelectedValue="{Binding AgentCategoryType}" ItemsSource="{x:Static optBFAction:AgentCagegoryOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" HorizontalAlignment="Left" />
-                        </StackPanel>
+                        </StackPanel>-->
 
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding Vis_YearMth,Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                             <uc:UcDateView x:Name="ucYearMth" DataContext="{Binding UcDateVM}"/>
                         </StackPanel>
+                        
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                             <StackPanel Visibility="{Binding Vis_AgentCode,Converter={StaticResource BoolToVisibilityConverter}}">
-                                <uc:UcAgentView  DataContext="{Binding UcAgentCodeVM}"/>
+                                <uc:UcAgentView  DataContext="{Binding UcAgentCodeVM}" IsEnabled="{Binding IsNew, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
-                            <StackPanel Orientation="Horizontal"  Visibility="{Binding Vis_FreeText,Converter={StaticResource BoolToVisibilityConverter}}">
-                                <TextBlock Text="{x:Static lang:Lang.global_txtValue}" Style="{StaticResource LabelStyle}"/>
-                                <TextBox x:Name="tbDeptTitle" DockPanel.Dock="Top" Text="{Binding wValue_Text}" Style="{StaticResource TextBoxStyle}" ></TextBox>
-                            </StackPanel>
+                        </StackPanel>
+                        
+                        <!--<StackPanel x:Name="spCurr" Orientation="Horizontal" Margin="0,0,0,5"  VerticalAlignment ="Center">
+                            <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource LabelStyle}"/>
+                            <ComboBox x:Name="cbCurrCode" Width="100"  SelectedValue="{Binding wCurrCode}"
+                                        ItemContainerStyle="{StaticResource ListBoxItemStyle_Currency}"
+                                        SelectedValuePath="wCurrCode" ItemsSource="{x:Static opt:CurrCodeLst.OptionsCurrencyConvert}">
+                            </ComboBox>
+                        </StackPanel>-->
 
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource LabelStyle}" />
+                            <ComboBox ItemsSource="{x:Static opt:CurrCodeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding wCurrCode, Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" 
+                                              />
                         </StackPanel>
+
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                            <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"/>
-                            <TextBox Style="{StaticResource TextContentStyle}" MinWidth="460" AcceptsReturn="True" MinHeight="100" MaxLength="200" 
-                                 MaxWidth="200" Text="{Binding wRemark, Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"/>
+                            <TextBlock Text="{x:Static lang:Lang.wAmount}" Style="{StaticResource LabelStyle}"/>
+                            <TextBox Style="{StaticResource TextBoxStyle}" MinWidth="100" AcceptsReturn="True"
+                                 MaxWidth="200" Text="{Binding wAmount, Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"/>
                         </StackPanel>
+                        
+                     
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                            <TextBlock Text="{x:Static lang:Lang.txtTotSetAmt}" Style="{StaticResource LabelStyle}"/>
+                            <TextBox Style="{StaticResource TextBoxStyle}" MinWidth="100" AcceptsReturn="True"  
+                                    IsEnabled="False"
+                                 MaxWidth="200" Text="{Binding wTotSetAmt, Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"/>
+                        </StackPanel>
+
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsNew, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel>
                                 <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
                                         HorizontalAlignment="Right" Command="{Binding AddAgentAcc}" Margin="5,0" MinWidth="24">
@@ -83,8 +104,13 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtValue}" Width="150" DisplayMemberBinding="{Binding wValue_Display}"/>
-                                        <GridViewColumn Header="{x:Static lang:Lang.wRemark}" Width="150" DisplayMemberBinding="{Binding wRemark}" />
+
+
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtYearMth}" Width="100" DisplayMemberBinding="{Binding wYearMth}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.wAgentCode_Display}" Width="100" DisplayMemberBinding="{Binding wAgentCode_Display}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" Width="100" DisplayMemberBinding="{Binding wCurrCode}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.wAmount}" Width="100" DisplayMemberBinding="{Binding wAmount}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtTotSetAmt}" Width="100" DisplayMemberBinding="{Binding wTotSetAmt}"/>
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>
