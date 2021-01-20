@@ -850,6 +850,7 @@
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListTranLog.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReportV2_Cage.cs" />
     <Compile Include="Infos\Report\MemberShipReport\ExRptGiftApprovalRecord.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptLatestWinLoss.cs" />
     <Compile Include="Infos\Report\ReportInfo.Part3.cs" />
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptComMarkerCutPenaltyLstReport.cs" />
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptMarkerCutPenaltyLstReport.cs" />

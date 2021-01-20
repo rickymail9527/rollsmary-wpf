@@ -321,6 +321,12 @@ namespace RollsMary.Data.Infos {
                 case "RBPLAYDRINKINOUTRPT":
                     _rpt = new ExRptBPlaySHRSettleDrinkInOut(__valCollect);
                     break;
+
+                // 查數易 -> 最近輸贏數
+                case "rLatestWinLoss":
+                    _rpt = new ExRptLatestWinLoss(__valCollect);
+                    break;
+
                 #endregion
 
                 #region 存碼報表

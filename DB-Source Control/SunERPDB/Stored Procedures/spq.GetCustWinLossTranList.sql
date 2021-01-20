@@ -6,7 +6,7 @@ CREATE PROCEDURE [spq].[GetCustWinLossTranList]
     (
 	  /*
 		版面:查數易-->最近輸贏數
-		exec [spq].[GetCustWinLossTranList] '1000010180','',NULL,'20191106','','','',200,1,''
+		exec [spq].[GetCustWinLossTranList] '1000010180','',NULL,'20191106','','',N'SuetWa','',200,1,''
 
 		***** [spq].[GetCreditControlCustWinLossTranList] 係差唔多嫁 ... 記得改埋果邊 .... by nick 2019-04-26 *****
 
@@ -20,15 +20,18 @@ CREATE PROCEDURE [spq].[GetCustWinLossTranList]
       @pEndDate AS DATETIME ,
       @pPlayType AS VARCHAR(10) ,
       @pChipType AS VARCHAR(1) ,
+	  @pCustName AS NVARCHAR(50),
+	  @pLocation AS VARCHAR(50),
+	  @pCompNo AS INT,
+	  @pCurrCode AS VARCHAR(3),
+	  @pStartDT AS DATETIME,
+	  @pEndDT AS DATETIME,
       @pSort AS VARCHAR(200) ,
       @pPageSize INT = 20 ,
       @pPageNum INT = 1 ,
       @pMsg AS NVARCHAR(100) OUTPUT
 	)
 AS
-
-
-
 
     BEGIN TRY
         SET NOCOUNT ON;
@@ -104,11 +107,12 @@ AS
 		wBatchGuid VARCHAR(30), 
 		wSecretPlay varchar(1),
 		wOperateTranNo varchar(20),
-		wCnt	int						
+		wCnt	int,
+		wTtlWinLossHKD	NUMERIC(22,4)
 		)
 		SELECT * FROM @rtn sr;
 		RETURN;
-		*/
+		-- */
 
 		DECLARE @sOpNewDbFlow  VARCHAR(1),
 		@sPageSize int = CASE WHEN ISNULL(@pPageSize, 0) = 0 THEN 10 WHEN @pPageSize = -1 THEN 999 ELSE @pPageSize END,
@@ -122,6 +126,12 @@ AS
                           ELSE @pSort
                      END
         SET @pPlayType = ISNULL(@pPlayType, '');
+
+		SET @pCustName = ISNULL(@pCustName, '');
+		
+		SET @pLocation  = ISNULL(@pLocation , '');
+		SET @pCompNo = ISNULL(@pCompNo, 0);
+		SET @pCurrCode = ISNULL(@pCurrCode, '');
 
 		--DECLARE @sUseArch VARCHAR(1)
 		--SELECT @sUseArch = dbo.fnGetUseArch(ISNULL(@pStartDate, '1900-01-01'))
@@ -195,10 +205,18 @@ AS
 		FROM dbo.PitTran pt
 		WHERE 
 			pt.RecStatus <> 'D'
-			AND ( pt.PitDate >= ISNULL(@pStartDate, '1900-01-01') )
-            AND ( pt.PitDate <= ISNULL(@pEndDate, '2099-12-31') )
+			AND (
+					(@pStartDT IS NULL
+						AND ( pt.PitDate >= ISNULL(@pStartDate, '1900-01-01') )
+						AND ( pt.PitDate <= ISNULL(@pEndDate, '2099-12-31') ) )
+				OR 
+					(@pStartDT IS NOT NULL 
+						AND ( pt.CheckInDT >= ISNULL(@pStartDT, '1900-01-01') )
+						AND ( pt.CheckOutDT <= ISNULL(@pEndDT, '2099-12-31') ) )
+			)
 			AND pt.AgentCodeIn = @pAgentCodeIn
 			AND ( @pPlayType = '' OR (@pPlayType = 'LIVE_RM' AND pt.OperateType IN('OP','EXOP')) OR pt.PlayType = @pPlayType)
+			AND ( @pCurrCode = '' OR @pCurrCode = pt.CurrCode )
                                
 
         ;WITH    cteAgentBal
@@ -376,6 +394,9 @@ AS
                        GROUP BY mab.wAgentCodeIn ,
                                 mab.wCurrCode
                      ),
+				cteCapitalRemark AS (
+					SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID FROM #sCustWinLossTran FOR XML PATH('XML'))AS XML) )
+				),
                 cteData
                   AS ( SELECT   
 								DISTINCT
@@ -388,8 +409,8 @@ AS
                                 cwt.wDate ,                            
 								ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName)) AS  wCustName ,
                                 cwt.wCapitalAmt ,
-                                cwt.wCapitalRemark ,
-                                cwt.wLeaveRemark ,
+                                CASE WHEN cteRemark.wCapitalRemark IS NOT NULL THEN cteRemark.wCapitalRemark ELSE cwt.wCapitalRemark END AS wCapitalRemark,
+								CASE WHEN cteRemark.wLeaveRemark IS NOT NULL THEN cteRemark.wLeaveRemark ELSE cwt.wLeaveRemark END AS wLeaveRemark,
                                 cwt.wCustRemark ,
                                 cwt.wLikeRemark ,
                                 cwt.wStartTime ,
@@ -454,6 +475,7 @@ AS
 								inner JOIN pittran pt ON pt.RowID=cwt.RowID
 								--LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON (ptc.CustType IN ('CUST','WALKIN') AND ptc.PitTranRID=pt.RowID AND pt.AgentType='AGENT') OR (ptc.PitTranRID=pt.RowID AND pt.AgentType='GAMBLERS')		
 								LEFT JOIN dbo.PitTranCust AS ptc WITH (nolock) ON ( ptc.PitTranRID=pt.RowID AND ptc.IsCust = 'Y')
+								LEFT JOIN cteCapitalRemark cteRemark ON cteRemark.PitTranRID = cwt.RowID
 								LEFT JOIN dbo.Customer ct ON ptc.ReferRID=ct.RowID AND ptc.CustType = 'CUST'
 							    LEFT JOIN RollsMary.dbo.mAgent AS ma ON ptc.ReferRID = ma.RowID AND ptc.CustType IN ('OWNER','AUTH','BOSS')
                                 LEFT OUTER JOIN cteAllRollTran AS rt WITH (nolock) ON cwt.wRollTranNo = rt.wTranNo
@@ -479,10 +501,8 @@ AS
                                       OR a.wLineGrp = @pLineGrp
                                       OR a.wViewGrp = @pLineGrp
                                     )
-                                AND ( cwt.wDate >= ISNULL(@pStartDate,
-                                                          '1900-01-01') )
-                                AND ( cwt.wDate <= ISNULL(@pEndDate,
-                                                          '2099-12-31') )
+								--AND ( cwt.wDate >= ISNULL(@pStartDate, '1900-01-01') )
+								--AND ( cwt.wDate <= ISNULL(@pEndDate, '2099-12-31') ) )
                                 AND ( @pPlayType = ''
                                       OR cwt.wPlayType = @pPlayType
                                     )
@@ -495,13 +515,20 @@ AS
                                            AND ISNULL(rt.wShowType, '') IN (
                                            'B','BG', 'BE' )
                                          )
-                                    )							
-            ),cteCapitalRemark AS (
-				SELECT * FROM dbo.fnGetPitTranCapitalDisplayListbyXml(CAST((SELECT DISTINCT RowID FROM cteData FOR XML PATH('XML'))AS XML) )		
+                                    )
+								AND 
+									(@pCustName = '' 
+									OR 
+									ISNULL(ma.wCName, ISNULL(ct.CustName,ptc.CustName)) = @pCustName)				
+								AND ( @pLocation = '' OR @pLocation = c.wLocation )
+								AND ( @pCompNo = 0 OR @pCompNo = c.wCompNo )
 			),
 	         cteCnt
-				 AS ( SELECT   COUNT(cd.RowID) AS wCnt
-                       FROM     cteData cd
+				 AS ( 
+				 SELECT   
+				 COUNT(cd.RowID) AS wCnt,
+				 SUM(ISNULL(cd.wWinLossHKD,0)) AS wTtlWinLossHKD
+                 FROM     cteData cd
               )	
             SELECT  RowID	,
 					wCompLocation	,
@@ -512,8 +539,8 @@ AS
 					wDate	,
 					ISNULL(wCustName, 0) AS wCustName,
 					ISNULL(wCapitalAmt, 0) AS wCapitalAmt,
-					CASE WHEN cteRemark.wCapitalRemark IS NOT NULL THEN cteRemark.wCapitalRemark ELSE cd.wCapitalRemark END AS wCapitalRemark,
-					CASE WHEN cteRemark.wLeaveRemark IS NOT NULL THEN cteRemark.wLeaveRemark ELSE cd.wLeaveRemark END AS wLeaveRemark, 	
+					cd.wCapitalRemark,
+					cd.wLeaveRemark,
 					ISNULL(wCustRemark, '') AS wCustRemark,
 					ISNULL(wLikeRemark, '') AS wLikeRemark,
 					wStartTime	,
@@ -572,9 +599,9 @@ AS
 					cd.wBatchGuid,
 					cd.wSecretPlay,
 					cd.wOperateTranNo,
-					cc.wCnt
-            FROM    cteData cd 
-					LEFT JOIN cteCapitalRemark cteRemark ON cteRemark.PitTranRID=cd.RowID ,
+					cc.wCnt,
+					cc.wTtlWinLossHKD
+            FROM    cteData cd,
                     cteCnt cc
             ORDER BY  CASE WHEN CHARINDEX('|wStartTime_DESC|', @pSort) = 1
                           THEN wStartTime

@@ -18880,6 +18880,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 48小時.
+        /// </summary>
+        public static string txt48hrs {
+            get {
+                return ResourceManager.GetString("txt48hrs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 60日或以上沒有還款記錄.
         /// </summary>
         public static string txt60DaysWithoutRtn {
@@ -32481,6 +32490,15 @@ namespace RollsMary.Share.Resources {
         public static string txtDefaultWarehouse {
             get {
                 return ResourceManager.GetString("txtDefaultWarehouse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 限定.
+        /// </summary>
+        public static string txtDefinedPeriod {
+            get {
+                return ResourceManager.GetString("txtDefinedPeriod", resourceCulture);
             }
         }
         
