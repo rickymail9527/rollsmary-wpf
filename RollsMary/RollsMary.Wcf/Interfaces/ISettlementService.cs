@@ -176,6 +176,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAdditionalFeeExpTran")]
+        SetAdditionalFeeExpTranRp SetAdditionalFeeExpTran(SetAdditionalFeeExpTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetIOUPenalyteSet")]
         string SetIOUPenalyteSet(SetIOUPenalyteSetRt pRt);
 

@@ -24,9 +24,88 @@
         private void InitializeComponent() {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AtRptSalaryStatement_PointExpDtl));
             this.pageHeader = new DataDynamics.ActiveReports.PageHeader();
-            this.textBox38 = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotBPointWynn_HKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotBPoint_CNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotExp_CardCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotExpCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFExp_CardCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFExpCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFExpWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalExpHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalExpWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalExpCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalExpHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalExpWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotBPointWynn_CNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotBPoint_HKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotExp_CardWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotExpHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotExp_CardHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotExpWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFExp_CardHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFExpWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFExp_CardWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFExpHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtNotUniversal = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotDrinkWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotDrinkHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTelbDrinkHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTelbDrinkWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtMthIntDrinkWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFDrinkWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFDrinkHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtMthIntDrinkHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFTelbDrinkHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFTelbDrinkWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalPointWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalPointHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalPointCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotDrinkCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTelbDrinkCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtMthIntDrinkCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFDrinkCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFTelbDrinkCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtMthIntDrinkWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFTelbDrinkWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFDrinkWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalPointWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalPointHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotDrinkHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtMthIntDrinkHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTelbDrinkHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFDrinkHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFTelbDrinkHKD_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtUniversalWynn = new DataDynamics.ActiveReports.TextBox();
+            this.line56 = new DataDynamics.ActiveReports.Line();
+            this.txtUniversalWynn2 = new DataDynamics.ActiveReports.TextBox();
+            this.line63 = new DataDynamics.ActiveReports.Line();
+            this.txtUniversal2 = new DataDynamics.ActiveReports.TextBox();
+            this.txtCardExpenses = new DataDynamics.ActiveReports.TextBox();
             this.textBox6 = new DataDynamics.ActiveReports.TextBox();
+            this.textBox3 = new DataDynamics.ActiveReports.TextBox();
             this.txtCambodia_1 = new DataDynamics.ActiveReports.TextBox();
+            this.txtVietnam_1 = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalExpUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalExpHKD_C = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalExpCNY_C = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalExpUSD_C = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTelbDrinkUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtMthIntDrinkUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFDrinkUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotDrinkUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalPointUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFExpUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFExp_CardUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotExpUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotExp_CardUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtCurTotBPoint_USD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtBFTelbDrinkUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalExpHKD_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalExpCNY_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalPointHKD_C = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalPointUSD_C = new DataDynamics.ActiveReports.TextBox();
+            this.txtTotalPointCNY_C = new DataDynamics.ActiveReports.TextBox();
+            this.textBox38 = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalExpTWD_P = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotBPoint_TWD_P = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExpTWD_P = new DataDynamics.ActiveReports.TextBox();
@@ -51,10 +130,7 @@
             this.txtBFDrinkHKD_P = new DataDynamics.ActiveReports.TextBox();
             this.txtBFDrinkPHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtBFDrinkCNY_A = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFDrinkHKD_M = new DataDynamics.ActiveReports.TextBox();
             this.txtBFDrinkCNYNonShare_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFDrinkCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFDrinkHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtBFDrinkHKD_A = new DataDynamics.ActiveReports.TextBox();
             this.txtBFDrinkCNY_P = new DataDynamics.ActiveReports.TextBox();
             this.txtBFDrinkKRW_K = new DataDynamics.ActiveReports.TextBox();
@@ -66,13 +142,6 @@
             this.txtBFExpCNYNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotDrinkCNYNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtMthIntDrinkCNYNonShare_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotExp_CardCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotExpCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFExp_CardCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFExpCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotDrinkCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtMthIntDrinkCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFExp_CardHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtBFExp_CardHKD_M = new DataDynamics.ActiveReports.TextBox();
             this.txtBFCardExp = new DataDynamics.ActiveReports.TextBox();
             this.textBox19 = new DataDynamics.ActiveReports.TextBox();
@@ -88,30 +157,21 @@
             this.txtBFExpPHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtBFExpAUD_A = new DataDynamics.ActiveReports.TextBox();
             this.txtBFExpKRW_K = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFExpHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtPointsOfTheMonth = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotDrinkHKD_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotDrinkPHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotDrinkKRW_K = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotDrinkHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtExpenses = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExpHKD_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExpPHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExpAUD_A = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExpKRW_K = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotExpHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCardExpenses = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExp_CardHKD_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExp_CardPHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExp_CardAUD_A = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExp_CardKRW_K = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotExp_CardHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtMonthlyInterestPoints = new DataDynamics.ActiveReports.TextBox();
-            this.txtMthIntDrinkHKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtMthIntDrinkHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtMthIntDrinkPHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtMthIntDrinkKRW_K = new DataDynamics.ActiveReports.TextBox();
-            this.txtNotUniversal = new DataDynamics.ActiveReports.TextBox();
             this.txtBFExp_CardPHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtBFExp_CardAUD_A = new DataDynamics.ActiveReports.TextBox();
             this.txtBFExp_CardKRW_K = new DataDynamics.ActiveReports.TextBox();
@@ -155,10 +215,7 @@
             this.textBox129 = new DataDynamics.ActiveReports.TextBox();
             this.txtGiftPoints = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalPointCNYNonShare_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalPointCNY_M = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalPoints = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalPointHKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalPointHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalPointPHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalPointAUD_A = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalPointKRW_K = new DataDynamics.ActiveReports.TextBox();
@@ -167,10 +224,7 @@
             this.txtTotalPointHKD_A = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalPointCNY_A = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalExpenses = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalExpCNY_M = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalExpCNYNonShare_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalExpHKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalExpHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalExpPHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalExpAUD_A = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalExpKRW_K = new DataDynamics.ActiveReports.TextBox();
@@ -182,9 +236,6 @@
             this.line3 = new DataDynamics.ActiveReports.Line();
             this.line24 = new DataDynamics.ActiveReports.Line();
             this.txtBFTelbPoints = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFTelbDrinkHKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFTelbDrinkCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFTelbDrinkHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtBFTelbDrinkCNYNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtBFTelbDrinkPHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtBFTelbDrinkHKD_P = new DataDynamics.ActiveReports.TextBox();
@@ -197,11 +248,8 @@
             this.txtCurTelbDrinkCNYNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTelbDrinkHKD_A = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTelbDrinkCNY_P = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTelbDrinkHKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTelbDrinkCNY_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTelbPoints = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTelbDrinkHKD_P = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTelbDrinkHKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTelbDrinkKRW_K = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTelbDrinkPHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTelbDrinkCNY_A = new DataDynamics.ActiveReports.TextBox();
@@ -220,12 +268,9 @@
             this.txtBFExp_CardCNY_V = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExpCNY_V = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExp_CardCNY_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtVietnam_1 = new DataDynamics.ActiveReports.TextBox();
             this.textBox25 = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalPointHKD_V = new DataDynamics.ActiveReports.TextBox();
             this.txtTotalPointCNY_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalExpHKD_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalExpCNY_V = new DataDynamics.ActiveReports.TextBox();
             this.line43 = new DataDynamics.ActiveReports.Line();
             this.txtBFTelbDrinkHKD_V = new DataDynamics.ActiveReports.TextBox();
             this.txtBFTelbDrinkCNY_V = new DataDynamics.ActiveReports.TextBox();
@@ -233,8 +278,6 @@
             this.txtCurTelbDrinkHKD_V = new DataDynamics.ActiveReports.TextBox();
             this.txtBPointExp = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotBPoint_HKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotBPoint_CNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotBPoint_HKDNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotBPoint_CNYNonShare_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotBPoint_PHP_P = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotBPoint_HKD_P = new DataDynamics.ActiveReports.TextBox();
@@ -247,7 +290,6 @@
             this.txtCurTotBPoint_HKD_V = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotBPoint_CNY_V = new DataDynamics.ActiveReports.TextBox();
             this.line9 = new DataDynamics.ActiveReports.Line();
-            this.line11 = new DataDynamics.ActiveReports.Line();
             this.line16 = new DataDynamics.ActiveReports.Line();
             this.line12 = new DataDynamics.ActiveReports.Line();
             this.line18 = new DataDynamics.ActiveReports.Line();
@@ -275,10 +317,6 @@
             this.txtCurTotExpCNY_C = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExp_CardCNY_C = new DataDynamics.ActiveReports.TextBox();
             this.textBox27 = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalPointHKD_C = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalPointCNY_C = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalExpHKD_C = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalExpCNY_C = new DataDynamics.ActiveReports.TextBox();
             this.txtBFTelbDrinkHKD_C = new DataDynamics.ActiveReports.TextBox();
             this.txtBFTelbDrinkCNY_C = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTelbDrinkCNY_C = new DataDynamics.ActiveReports.TextBox();
@@ -294,60 +332,26 @@
             this.txtBFExp_CardUSD_C = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExpUSD_C = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExp_CardUSD_C = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalPointUSD_C = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalExpUSD_C = new DataDynamics.ActiveReports.TextBox();
             this.txtBFTelbDrinkUSD_C = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTelbDrinkUSD_C = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotBPoint_USD_C = new DataDynamics.ActiveReports.TextBox();
             this.line62 = new DataDynamics.ActiveReports.Line();
             this.line64 = new DataDynamics.ActiveReports.Line();
-            this.txtUniversal2 = new DataDynamics.ActiveReports.TextBox();
-            this.txtUniversalWynn = new DataDynamics.ActiveReports.TextBox();
-            this.txtUniversalWynn2 = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalExpWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalExpWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalPointWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalPointWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtMthIntDrinkWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFTelbDrinkWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFDrinkWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTelbDrinkWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotDrinkWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.line56 = new DataDynamics.ActiveReports.Line();
-            this.txtBFExpWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExp_CardWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
             this.txtCurTotExpWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
             this.txtBFExp_CardWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotBPointWynn_HKD_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFTelbDrinkWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotDrinkWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtMthIntDrinkWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFDrinkWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTelbDrinkWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotExpWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFExpWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFExp_CardWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotExp_CardWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotBPointWynn_CNY_M = new DataDynamics.ActiveReports.TextBox();
-            this.line63 = new DataDynamics.ActiveReports.Line();
             this.line15 = new DataDynamics.ActiveReports.Line();
-            this.line17 = new DataDynamics.ActiveReports.Line();
             this.line23 = new DataDynamics.ActiveReports.Line();
-            this.line5 = new DataDynamics.ActiveReports.Line();
-            this.textBox3 = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFDrinkUSD_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtMthIntDrinkUSD_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotDrinkUSD_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFExpUSD_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtBFExp_CardUSD_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotExpUSD_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotExp_CardUSD_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalPointUSD_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtTotalExpUSD_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTelbDrinkUSD_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtCurTotBPoint_USD_V = new DataDynamics.ActiveReports.TextBox();
             this.line52 = new DataDynamics.ActiveReports.Line();
             this.line57 = new DataDynamics.ActiveReports.Line();
+            this.line7 = new DataDynamics.ActiveReports.Line();
+            this.line1 = new DataDynamics.ActiveReports.Line();
+            this.line6 = new DataDynamics.ActiveReports.Line();
+            this.line5 = new DataDynamics.ActiveReports.Line();
+            this.line11 = new DataDynamics.ActiveReports.Line();
+            this.line17 = new DataDynamics.ActiveReports.Line();
             this.line2 = new DataDynamics.ActiveReports.Line();
             this.detail = new DataDynamics.ActiveReports.Detail();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
@@ -369,10 +373,12 @@
             this.subReport1 = new DataDynamics.ActiveReports.SubReport();
             this.groupHeader2 = new DataDynamics.ActiveReports.GroupHeader();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
-            this.txtGrandTotalPointExpHKD_A = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalPointExpCNY_C = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalPointExpUSD_C = new DataDynamics.ActiveReports.TextBox();
+            this.txtGrandTotalPointExpUSD_V = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalPointExpHKD_C = new DataDynamics.ActiveReports.TextBox();
+            this.txtGrandTotalPointExpCNY_V = new DataDynamics.ActiveReports.TextBox();
+            this.txtGrandTotalPointExpHKD_A = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalPointExpTWD_P = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalPointExpCNY_K = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalPointExpCNYNonShare_M = new DataDynamics.ActiveReports.TextBox();
@@ -397,7 +403,6 @@
             this.line38 = new DataDynamics.ActiveReports.Line();
             this.line39 = new DataDynamics.ActiveReports.Line();
             this.line40 = new DataDynamics.ActiveReports.Line();
-            this.txtGrandTotalPointExpCNY_V = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalPointExpHKD_V = new DataDynamics.ActiveReports.TextBox();
             this.line50 = new DataDynamics.ActiveReports.Line();
             this.line51 = new DataDynamics.ActiveReports.Line();
@@ -413,22 +418,22 @@
             this.txtGrandTotalPointExpWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
             this.line4 = new DataDynamics.ActiveReports.Line();
             this.line31 = new DataDynamics.ActiveReports.Line();
-            this.txtGrandTotalPointExpUSD_V = new DataDynamics.ActiveReports.TextBox();
             this.line58 = new DataDynamics.ActiveReports.Line();
+            this.line45 = new DataDynamics.ActiveReports.Line();
             this.groupFooter2 = new DataDynamics.ActiveReports.GroupFooter();
+            this.txtGrandTotalWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalUSD_C = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalCNY_C = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalHKD_C = new DataDynamics.ActiveReports.TextBox();
+            this.txtGrandTotalUSD_V = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalCNY_V = new DataDynamics.ActiveReports.TextBox();
-            this.txtGrandTotalTWD_P = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalHKD_V = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalCNY_K = new DataDynamics.ActiveReports.TextBox();
-            this.subReport2 = new DataDynamics.ActiveReports.SubReport();
-            this.line42 = new DataDynamics.ActiveReports.Line();
-            this.txtGrandTotalWynnCNY_M = new DataDynamics.ActiveReports.TextBox();
+            this.txtGrandTotalTWD_P = new DataDynamics.ActiveReports.TextBox();
             this.txtGrandTotalWynnHKD_M = new DataDynamics.ActiveReports.TextBox();
             this.line27 = new DataDynamics.ActiveReports.Line();
-            this.txtGrandTotalUSD_V = new DataDynamics.ActiveReports.TextBox();
+            this.subReport2 = new DataDynamics.ActiveReports.SubReport();
+            this.line42 = new DataDynamics.ActiveReports.Line();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
             this.txtTitle = new DataDynamics.ActiveReports.Label();
             this.picture1 = new DataDynamics.ActiveReports.Picture();
@@ -484,14 +489,86 @@
             this.picture2 = new DataDynamics.ActiveReports.Picture();
             this.picture3 = new DataDynamics.ActiveReports.Picture();
             this.picture4 = new DataDynamics.ActiveReports.Picture();
-            this.line6 = new DataDynamics.ActiveReports.Line();
-            this.line7 = new DataDynamics.ActiveReports.Line();
-            this.txtBFTelbDrinkUSD_V = new DataDynamics.ActiveReports.TextBox();
-            this.line1 = new DataDynamics.ActiveReports.Line();
-            this.line45 = new DataDynamics.ActiveReports.Line();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox38)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPointWynn_HKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_CNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpWynnHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpWynnHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPointWynn_CNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_HKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpHKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardHKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardHKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpHKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtNotUniversal)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkHKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkHKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKDNonShare_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkWynnHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkWynnHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkWynnHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointWynnHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKD_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtUniversalWynn)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtUniversalWynn2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtUniversal2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCardExpenses)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox6)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCambodia_1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam_1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpUSD_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_USD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointUSD_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox38)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpTWD_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_TWD_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpTWD_P)).BeginInit();
@@ -516,10 +593,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKD_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkPHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkCNY_A)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKD_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkCNYNonShare_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkCNY_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkKRW_K)).BeginInit();
@@ -531,13 +605,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExpCNYNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkCNYNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkCNYNonShare_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardHKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardHKD_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFCardExp)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox19)).BeginInit();
@@ -553,30 +620,21 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExpPHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExpAUD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExpKRW_K)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpHKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPointsOfTheMonth)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkHKD_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkPHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkKRW_K)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkHKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpenses)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpHKD_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpPHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpAUD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpKRW_K)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpHKDNonShare_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCardExpenses)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardHKD_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardPHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardAUD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardKRW_K)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardHKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMonthlyInterestPoints)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkHKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkPHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkKRW_K)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtNotUniversal)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardPHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardAUD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardKRW_K)).BeginInit();
@@ -620,10 +678,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.textBox129)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGiftPoints)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNYNonShare_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPoints)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointPHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointAUD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointKRW_K)).BeginInit();
@@ -632,10 +687,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpenses)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNYNonShare_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpPHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpAUD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpKRW_K)).BeginInit();
@@ -645,9 +697,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbPoints)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkCNYNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkPHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKD_P)).BeginInit();
@@ -660,11 +709,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNYNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_P)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbPoints)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKD_P)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkKRW_K)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkPHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_A)).BeginInit();
@@ -683,20 +729,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardCNY_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpCNY_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardCNY_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam_1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox25)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKD_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkCNY_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKD_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBPointExp)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_HKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_CNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_HKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_CNYNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_PHP_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_HKD_P)).BeginInit();
@@ -723,10 +764,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpCNY_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardCNY_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox27)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_C)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_C)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_C)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKD_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkCNY_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_C)).BeginInit();
@@ -740,50 +777,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardUSD_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpUSD_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardUSD_C)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointUSD_C)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpUSD_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkUSD_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkUSD_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_USD_C)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUniversal2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUniversalWynn)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUniversalWynn2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpWynnHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointWynnHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkWynnHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkWynnHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkWynnHKD_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkWynnHKD_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkWynnHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpWynnHKD_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardWynnHKD_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpWynnHKD_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardWynnHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPointWynn_HKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPointWynn_CNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkUSD_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkUSD_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkUSD_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpUSD_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardUSD_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpUSD_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardUSD_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointUSD_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpUSD_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkUSD_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_USD_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurrentBalance)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalKRW_K)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalCNY_A)).BeginInit();
@@ -796,10 +797,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalHKDNonShare_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalCNY_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpHKD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpUSD_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpUSD_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpHKD_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpHKD_A)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpTWD_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_K)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNYNonShare_M)).BeginInit();
@@ -813,21 +816,19 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpHKD_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_A)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpHKD_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpWynnHKD_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpWynnCNY_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpUSD_V)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalWynnCNY_M)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalUSD_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalCNY_C)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalHKD_C)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalUSD_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalCNY_V)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalTWD_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalHKD_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalCNY_K)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalWynnCNY_M)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalTWD_P)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalWynnHKD_M)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalUSD_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMacau)).BeginInit();
@@ -880,7 +881,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.picture2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkUSD_V)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -1218,16 +1218,693 @@
             this.pageHeader.Name = "pageHeader";
             this.pageHeader.Format += new System.EventHandler(this.pageHeader_Format);
             // 
-            // textBox38
+            // txtCurTotBPointWynn_HKD_M
             // 
-            this.textBox38.Height = 0.2F;
-            this.textBox38.Left = 18.476F;
-            this.textBox38.Name = "textBox38";
-            this.textBox38.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
+            this.txtCurTotBPointWynn_HKD_M.Height = 0.22F;
+            this.txtCurTotBPointWynn_HKD_M.Left = 3.189F;
+            this.txtCurTotBPointWynn_HKD_M.Name = "txtCurTotBPointWynn_HKD_M";
+            this.txtCurTotBPointWynn_HKD_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotBPointWynn_HKD_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotBPointWynn_HKD_M.Text = null;
+            this.txtCurTotBPointWynn_HKD_M.Top = 3.023F;
+            this.txtCurTotBPointWynn_HKD_M.Width = 0.8F;
+            // 
+            // txtCurTotBPoint_CNY_M
+            // 
+            this.txtCurTotBPoint_CNY_M.Height = 0.22F;
+            this.txtCurTotBPoint_CNY_M.Left = 3.989F;
+            this.txtCurTotBPoint_CNY_M.Name = "txtCurTotBPoint_CNY_M";
+            this.txtCurTotBPoint_CNY_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotBPoint_CNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotBPoint_CNY_M.Text = null;
+            this.txtCurTotBPoint_CNY_M.Top = 3.033F;
+            this.txtCurTotBPoint_CNY_M.Width = 0.86F;
+            // 
+            // txtCurTotExp_CardCNY_M
+            // 
+            this.txtCurTotExp_CardCNY_M.Height = 0.22F;
+            this.txtCurTotExp_CardCNY_M.Left = 3.989F;
+            this.txtCurTotExp_CardCNY_M.Name = "txtCurTotExp_CardCNY_M";
+            this.txtCurTotExp_CardCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotExp_CardCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotExp_CardCNY_M.Text = null;
+            this.txtCurTotExp_CardCNY_M.Top = 2.813F;
+            this.txtCurTotExp_CardCNY_M.Width = 0.86F;
+            // 
+            // txtCurTotExpCNY_M
+            // 
+            this.txtCurTotExpCNY_M.Height = 0.22F;
+            this.txtCurTotExpCNY_M.Left = 3.989F;
+            this.txtCurTotExpCNY_M.Name = "txtCurTotExpCNY_M";
+            this.txtCurTotExpCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotExpCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotExpCNY_M.Text = null;
+            this.txtCurTotExpCNY_M.Top = 2.593F;
+            this.txtCurTotExpCNY_M.Width = 0.86F;
+            // 
+            // txtBFExp_CardCNY_M
+            // 
+            this.txtBFExp_CardCNY_M.Height = 0.22F;
+            this.txtBFExp_CardCNY_M.Left = 3.989F;
+            this.txtBFExp_CardCNY_M.Name = "txtBFExp_CardCNY_M";
+            this.txtBFExp_CardCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtBFExp_CardCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtBFExp_CardCNY_M.Text = null;
+            this.txtBFExp_CardCNY_M.Top = 2.373F;
+            this.txtBFExp_CardCNY_M.Width = 0.86F;
+            // 
+            // txtBFExpCNY_M
+            // 
+            this.txtBFExpCNY_M.Height = 0.22F;
+            this.txtBFExpCNY_M.Left = 3.989F;
+            this.txtBFExpCNY_M.Name = "txtBFExpCNY_M";
+            this.txtBFExpCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtBFExpCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtBFExpCNY_M.Text = null;
+            this.txtBFExpCNY_M.Top = 2.153F;
+            this.txtBFExpCNY_M.Width = 0.86F;
+            // 
+            // txtBFExpWynnHKD_M
+            // 
+            this.txtBFExpWynnHKD_M.Height = 0.22F;
+            this.txtBFExpWynnHKD_M.Left = 3.189F;
+            this.txtBFExpWynnHKD_M.Name = "txtBFExpWynnHKD_M";
+            this.txtBFExpWynnHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtBFExpWynnHKD_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtBFExpWynnHKD_M.Text = null;
+            this.txtBFExpWynnHKD_M.Top = 2.162F;
+            this.txtBFExpWynnHKD_M.Width = 0.8F;
+            // 
+            // txtTotalExpHKD_M
+            // 
+            this.txtTotalExpHKD_M.Height = 0.22F;
+            this.txtTotalExpHKD_M.Left = 2.389F;
+            this.txtTotalExpHKD_M.Name = "txtTotalExpHKD_M";
+            this.txtTotalExpHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtTotalExpHKD_M.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
+    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
+    "";
+            this.txtTotalExpHKD_M.Text = null;
+            this.txtTotalExpHKD_M.Top = 3.244F;
+            this.txtTotalExpHKD_M.Width = 0.7880002F;
+            // 
+            // txtTotalExpWynnHKD_M
+            // 
+            this.txtTotalExpWynnHKD_M.Height = 0.22F;
+            this.txtTotalExpWynnHKD_M.Left = 3.189F;
+            this.txtTotalExpWynnHKD_M.Name = "txtTotalExpWynnHKD_M";
+            this.txtTotalExpWynnHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtTotalExpWynnHKD_M.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
+    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
+    "";
+            this.txtTotalExpWynnHKD_M.Text = null;
+            this.txtTotalExpWynnHKD_M.Top = 3.244F;
+            this.txtTotalExpWynnHKD_M.Width = 0.7999997F;
+            // 
+            // txtTotalExpCNY_M
+            // 
+            this.txtTotalExpCNY_M.Height = 0.22F;
+            this.txtTotalExpCNY_M.Left = 3.989F;
+            this.txtTotalExpCNY_M.Name = "txtTotalExpCNY_M";
+            this.txtTotalExpCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtTotalExpCNY_M.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
+    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
+    "";
+            this.txtTotalExpCNY_M.Text = null;
+            this.txtTotalExpCNY_M.Top = 3.244F;
+            this.txtTotalExpCNY_M.Width = 0.86F;
+            // 
+            // txtTotalExpHKDNonShare_M
+            // 
+            this.txtTotalExpHKDNonShare_M.Height = 0.22F;
+            this.txtTotalExpHKDNonShare_M.Left = 5.675F;
+            this.txtTotalExpHKDNonShare_M.Name = "txtTotalExpHKDNonShare_M";
+            this.txtTotalExpHKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtTotalExpHKDNonShare_M.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
+    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
+    "";
+            this.txtTotalExpHKDNonShare_M.Text = null;
+            this.txtTotalExpHKDNonShare_M.Top = 3.254F;
+            this.txtTotalExpHKDNonShare_M.Width = 0.8F;
+            // 
+            // txtTotalExpWynnCNY_M
+            // 
+            this.txtTotalExpWynnCNY_M.Height = 0.22F;
+            this.txtTotalExpWynnCNY_M.Left = 4.849F;
+            this.txtTotalExpWynnCNY_M.Name = "txtTotalExpWynnCNY_M";
+            this.txtTotalExpWynnCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtTotalExpWynnCNY_M.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
+    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
+    "";
+            this.txtTotalExpWynnCNY_M.Text = null;
+            this.txtTotalExpWynnCNY_M.Top = 3.244F;
+            this.txtTotalExpWynnCNY_M.Width = 0.8259997F;
+            // 
+            // txtCurTotBPointWynn_CNY_M
+            // 
+            this.txtCurTotBPointWynn_CNY_M.Height = 0.22F;
+            this.txtCurTotBPointWynn_CNY_M.Left = 4.849F;
+            this.txtCurTotBPointWynn_CNY_M.Name = "txtCurTotBPointWynn_CNY_M";
+            this.txtCurTotBPointWynn_CNY_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotBPointWynn_CNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotBPointWynn_CNY_M.Text = null;
+            this.txtCurTotBPointWynn_CNY_M.Top = 3.032F;
+            this.txtCurTotBPointWynn_CNY_M.Width = 0.8259997F;
+            // 
+            // txtCurTotBPoint_HKDNonShare_M
+            // 
+            this.txtCurTotBPoint_HKDNonShare_M.Height = 0.22F;
+            this.txtCurTotBPoint_HKDNonShare_M.Left = 5.675001F;
+            this.txtCurTotBPoint_HKDNonShare_M.Name = "txtCurTotBPoint_HKDNonShare_M";
+            this.txtCurTotBPoint_HKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotBPoint_HKDNonShare_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotBPoint_HKDNonShare_M.Text = null;
+            this.txtCurTotBPoint_HKDNonShare_M.Top = 3.033F;
+            this.txtCurTotBPoint_HKDNonShare_M.Width = 0.8F;
+            // 
+            // txtCurTotExp_CardWynnCNY_M
+            // 
+            this.txtCurTotExp_CardWynnCNY_M.Height = 0.22F;
+            this.txtCurTotExp_CardWynnCNY_M.Left = 4.849F;
+            this.txtCurTotExp_CardWynnCNY_M.Name = "txtCurTotExp_CardWynnCNY_M";
+            this.txtCurTotExp_CardWynnCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotExp_CardWynnCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotExp_CardWynnCNY_M.Text = null;
+            this.txtCurTotExp_CardWynnCNY_M.Top = 2.812F;
+            this.txtCurTotExp_CardWynnCNY_M.Width = 0.8259997F;
+            // 
+            // txtCurTotExpHKDNonShare_M
+            // 
+            this.txtCurTotExpHKDNonShare_M.Height = 0.22F;
+            this.txtCurTotExpHKDNonShare_M.Left = 5.675001F;
+            this.txtCurTotExpHKDNonShare_M.Name = "txtCurTotExpHKDNonShare_M";
+            this.txtCurTotExpHKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotExpHKDNonShare_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotExpHKDNonShare_M.Text = null;
+            this.txtCurTotExpHKDNonShare_M.Top = 2.593F;
+            this.txtCurTotExpHKDNonShare_M.Width = 0.8F;
+            // 
+            // txtCurTotExp_CardHKDNonShare_M
+            // 
+            this.txtCurTotExp_CardHKDNonShare_M.Height = 0.22F;
+            this.txtCurTotExp_CardHKDNonShare_M.Left = 5.675001F;
+            this.txtCurTotExp_CardHKDNonShare_M.Name = "txtCurTotExp_CardHKDNonShare_M";
+            this.txtCurTotExp_CardHKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotExp_CardHKDNonShare_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotExp_CardHKDNonShare_M.Text = null;
+            this.txtCurTotExp_CardHKDNonShare_M.Top = 2.813F;
+            this.txtCurTotExp_CardHKDNonShare_M.Width = 0.8F;
+            // 
+            // txtCurTotExpWynnCNY_M
+            // 
+            this.txtCurTotExpWynnCNY_M.Height = 0.22F;
+            this.txtCurTotExpWynnCNY_M.Left = 4.849F;
+            this.txtCurTotExpWynnCNY_M.Name = "txtCurTotExpWynnCNY_M";
+            this.txtCurTotExpWynnCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotExpWynnCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotExpWynnCNY_M.Text = null;
+            this.txtCurTotExpWynnCNY_M.Top = 2.592F;
+            this.txtCurTotExpWynnCNY_M.Width = 0.8259997F;
+            // 
+            // txtBFExp_CardHKDNonShare_M
+            // 
+            this.txtBFExp_CardHKDNonShare_M.Height = 0.22F;
+            this.txtBFExp_CardHKDNonShare_M.Left = 5.675001F;
+            this.txtBFExp_CardHKDNonShare_M.Name = "txtBFExp_CardHKDNonShare_M";
+            this.txtBFExp_CardHKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtBFExp_CardHKDNonShare_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtBFExp_CardHKDNonShare_M.Text = null;
+            this.txtBFExp_CardHKDNonShare_M.Top = 2.373F;
+            this.txtBFExp_CardHKDNonShare_M.Width = 0.8F;
+            // 
+            // txtBFExpWynnCNY_M
+            // 
+            this.txtBFExpWynnCNY_M.Height = 0.22F;
+            this.txtBFExpWynnCNY_M.Left = 4.849F;
+            this.txtBFExpWynnCNY_M.Name = "txtBFExpWynnCNY_M";
+            this.txtBFExpWynnCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtBFExpWynnCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtBFExpWynnCNY_M.Text = null;
+            this.txtBFExpWynnCNY_M.Top = 2.152F;
+            this.txtBFExpWynnCNY_M.Width = 0.8259997F;
+            // 
+            // txtBFExp_CardWynnCNY_M
+            // 
+            this.txtBFExp_CardWynnCNY_M.Height = 0.22F;
+            this.txtBFExp_CardWynnCNY_M.Left = 4.849F;
+            this.txtBFExp_CardWynnCNY_M.Name = "txtBFExp_CardWynnCNY_M";
+            this.txtBFExp_CardWynnCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtBFExp_CardWynnCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtBFExp_CardWynnCNY_M.Text = null;
+            this.txtBFExp_CardWynnCNY_M.Top = 2.372F;
+            this.txtBFExp_CardWynnCNY_M.Width = 0.8259997F;
+            // 
+            // txtBFExpHKDNonShare_M
+            // 
+            this.txtBFExpHKDNonShare_M.Height = 0.22F;
+            this.txtBFExpHKDNonShare_M.Left = 5.675001F;
+            this.txtBFExpHKDNonShare_M.Name = "txtBFExpHKDNonShare_M";
+            this.txtBFExpHKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtBFExpHKDNonShare_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtBFExpHKDNonShare_M.Text = null;
+            this.txtBFExpHKDNonShare_M.Top = 2.153F;
+            this.txtBFExpHKDNonShare_M.Width = 0.8F;
+            // 
+            // txtNotUniversal
+            // 
+            this.txtNotUniversal.Height = 0.2F;
+            this.txtNotUniversal.Left = 5.675001F;
+            this.txtNotUniversal.Name = "txtNotUniversal";
+            this.txtNotUniversal.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
     "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.textBox38.Text = "USD";
-            this.textBox38.Top = 6.984919E-08F;
-            this.textBox38.Width = 0.8F;
+            this.txtNotUniversal.Text = "永利(不通用)";
+            this.txtNotUniversal.Top = 0.4100004F;
+            this.txtNotUniversal.Width = 1.6F;
+            // 
+            // txtCurTotDrinkWynnCNY_M
+            // 
+            this.txtCurTotDrinkWynnCNY_M.Height = 0.22F;
+            this.txtCurTotDrinkWynnCNY_M.Left = 4.849F;
+            this.txtCurTotDrinkWynnCNY_M.Name = "txtCurTotDrinkWynnCNY_M";
+            this.txtCurTotDrinkWynnCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotDrinkWynnCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotDrinkWynnCNY_M.Text = null;
+            this.txtCurTotDrinkWynnCNY_M.Top = 1.713F;
+            this.txtCurTotDrinkWynnCNY_M.Width = 0.8259997F;
+            // 
+            // txtCurTotDrinkHKDNonShare_M
+            // 
+            this.txtCurTotDrinkHKDNonShare_M.Height = 0.22F;
+            this.txtCurTotDrinkHKDNonShare_M.Left = 5.675001F;
+            this.txtCurTotDrinkHKDNonShare_M.Name = "txtCurTotDrinkHKDNonShare_M";
+            this.txtCurTotDrinkHKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotDrinkHKDNonShare_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotDrinkHKDNonShare_M.Text = null;
+            this.txtCurTotDrinkHKDNonShare_M.Top = 1.723F;
+            this.txtCurTotDrinkHKDNonShare_M.Width = 0.8F;
+            // 
+            // txtCurTelbDrinkHKDNonShare_M
+            // 
+            this.txtCurTelbDrinkHKDNonShare_M.Height = 0.22F;
+            this.txtCurTelbDrinkHKDNonShare_M.Left = 5.675001F;
+            this.txtCurTelbDrinkHKDNonShare_M.Name = "txtCurTelbDrinkHKDNonShare_M";
+            this.txtCurTelbDrinkHKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTelbDrinkHKDNonShare_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTelbDrinkHKDNonShare_M.Text = null;
+            this.txtCurTelbDrinkHKDNonShare_M.Top = 1.503F;
+            this.txtCurTelbDrinkHKDNonShare_M.Width = 0.8F;
+            // 
+            // txtCurTelbDrinkWynnCNY_M
+            // 
+            this.txtCurTelbDrinkWynnCNY_M.Height = 0.22F;
+            this.txtCurTelbDrinkWynnCNY_M.Left = 4.849F;
+            this.txtCurTelbDrinkWynnCNY_M.Name = "txtCurTelbDrinkWynnCNY_M";
+            this.txtCurTelbDrinkWynnCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTelbDrinkWynnCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTelbDrinkWynnCNY_M.Text = null;
+            this.txtCurTelbDrinkWynnCNY_M.Top = 1.493F;
+            this.txtCurTelbDrinkWynnCNY_M.Width = 0.8259997F;
+            // 
+            // txtMthIntDrinkWynnCNY_M
+            // 
+            this.txtMthIntDrinkWynnCNY_M.Height = 0.22F;
+            this.txtMthIntDrinkWynnCNY_M.Left = 4.849F;
+            this.txtMthIntDrinkWynnCNY_M.Name = "txtMthIntDrinkWynnCNY_M";
+            this.txtMthIntDrinkWynnCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtMthIntDrinkWynnCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtMthIntDrinkWynnCNY_M.Text = null;
+            this.txtMthIntDrinkWynnCNY_M.Top = 1.273F;
+            this.txtMthIntDrinkWynnCNY_M.Width = 0.8259997F;
+            // 
+            // txtBFDrinkWynnCNY_M
+            // 
+            this.txtBFDrinkWynnCNY_M.Height = 0.22F;
+            this.txtBFDrinkWynnCNY_M.Left = 4.849F;
+            this.txtBFDrinkWynnCNY_M.Name = "txtBFDrinkWynnCNY_M";
+            this.txtBFDrinkWynnCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtBFDrinkWynnCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFDrinkWynnCNY_M.Text = null;
+            this.txtBFDrinkWynnCNY_M.Top = 1.053F;
+            this.txtBFDrinkWynnCNY_M.Width = 0.8259997F;
+            // 
+            // txtBFDrinkHKDNonShare_M
+            // 
+            this.txtBFDrinkHKDNonShare_M.Height = 0.22F;
+            this.txtBFDrinkHKDNonShare_M.Left = 5.675001F;
+            this.txtBFDrinkHKDNonShare_M.Name = "txtBFDrinkHKDNonShare_M";
+            this.txtBFDrinkHKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtBFDrinkHKDNonShare_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFDrinkHKDNonShare_M.Text = null;
+            this.txtBFDrinkHKDNonShare_M.Top = 1.063F;
+            this.txtBFDrinkHKDNonShare_M.Width = 0.8F;
+            // 
+            // txtMthIntDrinkHKDNonShare_M
+            // 
+            this.txtMthIntDrinkHKDNonShare_M.Height = 0.22F;
+            this.txtMthIntDrinkHKDNonShare_M.Left = 5.675001F;
+            this.txtMthIntDrinkHKDNonShare_M.Name = "txtMthIntDrinkHKDNonShare_M";
+            this.txtMthIntDrinkHKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtMthIntDrinkHKDNonShare_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtMthIntDrinkHKDNonShare_M.Text = null;
+            this.txtMthIntDrinkHKDNonShare_M.Top = 1.283F;
+            this.txtMthIntDrinkHKDNonShare_M.Width = 0.8F;
+            // 
+            // txtBFTelbDrinkHKDNonShare_M
+            // 
+            this.txtBFTelbDrinkHKDNonShare_M.Height = 0.22F;
+            this.txtBFTelbDrinkHKDNonShare_M.Left = 5.675001F;
+            this.txtBFTelbDrinkHKDNonShare_M.Name = "txtBFTelbDrinkHKDNonShare_M";
+            this.txtBFTelbDrinkHKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtBFTelbDrinkHKDNonShare_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFTelbDrinkHKDNonShare_M.Text = null;
+            this.txtBFTelbDrinkHKDNonShare_M.Top = 0.8430002F;
+            this.txtBFTelbDrinkHKDNonShare_M.Width = 0.8F;
+            // 
+            // txtBFTelbDrinkWynnCNY_M
+            // 
+            this.txtBFTelbDrinkWynnCNY_M.Height = 0.22F;
+            this.txtBFTelbDrinkWynnCNY_M.Left = 4.849F;
+            this.txtBFTelbDrinkWynnCNY_M.Name = "txtBFTelbDrinkWynnCNY_M";
+            this.txtBFTelbDrinkWynnCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtBFTelbDrinkWynnCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFTelbDrinkWynnCNY_M.Text = null;
+            this.txtBFTelbDrinkWynnCNY_M.Top = 0.8330005F;
+            this.txtBFTelbDrinkWynnCNY_M.Width = 0.8259997F;
+            // 
+            // txtTotalPointWynnCNY_M
+            // 
+            this.txtTotalPointWynnCNY_M.Height = 0.22F;
+            this.txtTotalPointWynnCNY_M.Left = 4.849F;
+            this.txtTotalPointWynnCNY_M.Name = "txtTotalPointWynnCNY_M";
+            this.txtTotalPointWynnCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtTotalPointWynnCNY_M.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtTotalPointWynnCNY_M.Text = null;
+            this.txtTotalPointWynnCNY_M.Top = 1.942F;
+            this.txtTotalPointWynnCNY_M.Width = 0.8259997F;
+            // 
+            // txtTotalPointHKDNonShare_M
+            // 
+            this.txtTotalPointHKDNonShare_M.Height = 0.22F;
+            this.txtTotalPointHKDNonShare_M.Left = 5.675001F;
+            this.txtTotalPointHKDNonShare_M.Name = "txtTotalPointHKDNonShare_M";
+            this.txtTotalPointHKDNonShare_M.OutputFormat = "#,###;-#,###";
+            this.txtTotalPointHKDNonShare_M.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtTotalPointHKDNonShare_M.Text = null;
+            this.txtTotalPointHKDNonShare_M.Top = 1.933F;
+            this.txtTotalPointHKDNonShare_M.Width = 0.8F;
+            // 
+            // txtTotalPointCNY_M
+            // 
+            this.txtTotalPointCNY_M.Height = 0.22F;
+            this.txtTotalPointCNY_M.Left = 3.989F;
+            this.txtTotalPointCNY_M.Name = "txtTotalPointCNY_M";
+            this.txtTotalPointCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtTotalPointCNY_M.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtTotalPointCNY_M.Text = null;
+            this.txtTotalPointCNY_M.Top = 1.933F;
+            this.txtTotalPointCNY_M.Width = 0.8429998F;
+            // 
+            // txtCurTotDrinkCNY_M
+            // 
+            this.txtCurTotDrinkCNY_M.Height = 0.22F;
+            this.txtCurTotDrinkCNY_M.Left = 3.989F;
+            this.txtCurTotDrinkCNY_M.Name = "txtCurTotDrinkCNY_M";
+            this.txtCurTotDrinkCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotDrinkCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotDrinkCNY_M.Text = null;
+            this.txtCurTotDrinkCNY_M.Top = 1.713F;
+            this.txtCurTotDrinkCNY_M.Width = 0.8429998F;
+            // 
+            // txtCurTelbDrinkCNY_M
+            // 
+            this.txtCurTelbDrinkCNY_M.Height = 0.22F;
+            this.txtCurTelbDrinkCNY_M.Left = 3.989F;
+            this.txtCurTelbDrinkCNY_M.Name = "txtCurTelbDrinkCNY_M";
+            this.txtCurTelbDrinkCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTelbDrinkCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTelbDrinkCNY_M.Text = null;
+            this.txtCurTelbDrinkCNY_M.Top = 1.493F;
+            this.txtCurTelbDrinkCNY_M.Width = 0.8429998F;
+            // 
+            // txtMthIntDrinkCNY_M
+            // 
+            this.txtMthIntDrinkCNY_M.Height = 0.22F;
+            this.txtMthIntDrinkCNY_M.Left = 3.989F;
+            this.txtMthIntDrinkCNY_M.Name = "txtMthIntDrinkCNY_M";
+            this.txtMthIntDrinkCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtMthIntDrinkCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtMthIntDrinkCNY_M.Text = null;
+            this.txtMthIntDrinkCNY_M.Top = 1.273F;
+            this.txtMthIntDrinkCNY_M.Width = 0.8429998F;
+            // 
+            // txtBFDrinkCNY_M
+            // 
+            this.txtBFDrinkCNY_M.Height = 0.22F;
+            this.txtBFDrinkCNY_M.Left = 3.989F;
+            this.txtBFDrinkCNY_M.Name = "txtBFDrinkCNY_M";
+            this.txtBFDrinkCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtBFDrinkCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFDrinkCNY_M.Text = null;
+            this.txtBFDrinkCNY_M.Top = 1.053F;
+            this.txtBFDrinkCNY_M.Width = 0.8429998F;
+            // 
+            // txtBFTelbDrinkCNY_M
+            // 
+            this.txtBFTelbDrinkCNY_M.Height = 0.22F;
+            this.txtBFTelbDrinkCNY_M.Left = 3.989F;
+            this.txtBFTelbDrinkCNY_M.Name = "txtBFTelbDrinkCNY_M";
+            this.txtBFTelbDrinkCNY_M.OutputFormat = "#,###;-#,###";
+            this.txtBFTelbDrinkCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFTelbDrinkCNY_M.Text = null;
+            this.txtBFTelbDrinkCNY_M.Top = 0.8330005F;
+            this.txtBFTelbDrinkCNY_M.Width = 0.8429998F;
+            // 
+            // txtMthIntDrinkWynnHKD_M
+            // 
+            this.txtMthIntDrinkWynnHKD_M.Height = 0.22F;
+            this.txtMthIntDrinkWynnHKD_M.Left = 3.199001F;
+            this.txtMthIntDrinkWynnHKD_M.Name = "txtMthIntDrinkWynnHKD_M";
+            this.txtMthIntDrinkWynnHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtMthIntDrinkWynnHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtMthIntDrinkWynnHKD_M.Text = null;
+            this.txtMthIntDrinkWynnHKD_M.Top = 1.273001F;
+            this.txtMthIntDrinkWynnHKD_M.Width = 0.8F;
+            // 
+            // txtBFTelbDrinkWynnHKD_M
+            // 
+            this.txtBFTelbDrinkWynnHKD_M.Height = 0.22F;
+            this.txtBFTelbDrinkWynnHKD_M.Left = 3.199001F;
+            this.txtBFTelbDrinkWynnHKD_M.Name = "txtBFTelbDrinkWynnHKD_M";
+            this.txtBFTelbDrinkWynnHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtBFTelbDrinkWynnHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFTelbDrinkWynnHKD_M.Text = null;
+            this.txtBFTelbDrinkWynnHKD_M.Top = 0.8330009F;
+            this.txtBFTelbDrinkWynnHKD_M.Width = 0.8F;
+            // 
+            // txtBFDrinkWynnHKD_M
+            // 
+            this.txtBFDrinkWynnHKD_M.Height = 0.22F;
+            this.txtBFDrinkWynnHKD_M.Left = 3.199001F;
+            this.txtBFDrinkWynnHKD_M.Name = "txtBFDrinkWynnHKD_M";
+            this.txtBFDrinkWynnHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtBFDrinkWynnHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFDrinkWynnHKD_M.Text = null;
+            this.txtBFDrinkWynnHKD_M.Top = 1.053001F;
+            this.txtBFDrinkWynnHKD_M.Width = 0.8F;
+            // 
+            // txtTotalPointWynnHKD_M
+            // 
+            this.txtTotalPointWynnHKD_M.Height = 0.22F;
+            this.txtTotalPointWynnHKD_M.Left = 3.189F;
+            this.txtTotalPointWynnHKD_M.Name = "txtTotalPointWynnHKD_M";
+            this.txtTotalPointWynnHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtTotalPointWynnHKD_M.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtTotalPointWynnHKD_M.Text = null;
+            this.txtTotalPointWynnHKD_M.Top = 1.933F;
+            this.txtTotalPointWynnHKD_M.Width = 0.8F;
+            // 
+            // txtTotalPointHKD_M
+            // 
+            this.txtTotalPointHKD_M.Height = 0.22F;
+            this.txtTotalPointHKD_M.Left = 2.389F;
+            this.txtTotalPointHKD_M.Name = "txtTotalPointHKD_M";
+            this.txtTotalPointHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtTotalPointHKD_M.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtTotalPointHKD_M.Text = null;
+            this.txtTotalPointHKD_M.Top = 1.933F;
+            this.txtTotalPointHKD_M.Width = 0.8F;
+            // 
+            // txtCurTotDrinkHKD_M
+            // 
+            this.txtCurTotDrinkHKD_M.Height = 0.22F;
+            this.txtCurTotDrinkHKD_M.Left = 2.389F;
+            this.txtCurTotDrinkHKD_M.Name = "txtCurTotDrinkHKD_M";
+            this.txtCurTotDrinkHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTotDrinkHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotDrinkHKD_M.Text = null;
+            this.txtCurTotDrinkHKD_M.Top = 1.713F;
+            this.txtCurTotDrinkHKD_M.Width = 0.8F;
+            // 
+            // txtMthIntDrinkHKD_M
+            // 
+            this.txtMthIntDrinkHKD_M.Height = 0.22F;
+            this.txtMthIntDrinkHKD_M.Left = 2.389F;
+            this.txtMthIntDrinkHKD_M.Name = "txtMthIntDrinkHKD_M";
+            this.txtMthIntDrinkHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtMthIntDrinkHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtMthIntDrinkHKD_M.Text = null;
+            this.txtMthIntDrinkHKD_M.Top = 1.273F;
+            this.txtMthIntDrinkHKD_M.Width = 0.8F;
+            // 
+            // txtCurTelbDrinkHKD_M
+            // 
+            this.txtCurTelbDrinkHKD_M.Height = 0.22F;
+            this.txtCurTelbDrinkHKD_M.Left = 2.389F;
+            this.txtCurTelbDrinkHKD_M.Name = "txtCurTelbDrinkHKD_M";
+            this.txtCurTelbDrinkHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtCurTelbDrinkHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTelbDrinkHKD_M.Text = null;
+            this.txtCurTelbDrinkHKD_M.Top = 1.493F;
+            this.txtCurTelbDrinkHKD_M.Width = 0.8F;
+            // 
+            // txtBFDrinkHKD_M
+            // 
+            this.txtBFDrinkHKD_M.Height = 0.22F;
+            this.txtBFDrinkHKD_M.Left = 2.389F;
+            this.txtBFDrinkHKD_M.Name = "txtBFDrinkHKD_M";
+            this.txtBFDrinkHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtBFDrinkHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFDrinkHKD_M.Text = null;
+            this.txtBFDrinkHKD_M.Top = 1.053F;
+            this.txtBFDrinkHKD_M.Width = 0.8F;
+            // 
+            // txtBFTelbDrinkHKD_M
+            // 
+            this.txtBFTelbDrinkHKD_M.Height = 0.22F;
+            this.txtBFTelbDrinkHKD_M.Left = 2.389F;
+            this.txtBFTelbDrinkHKD_M.Name = "txtBFTelbDrinkHKD_M";
+            this.txtBFTelbDrinkHKD_M.OutputFormat = "#,###;-#,###";
+            this.txtBFTelbDrinkHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFTelbDrinkHKD_M.Text = null;
+            this.txtBFTelbDrinkHKD_M.Top = 0.8330005F;
+            this.txtBFTelbDrinkHKD_M.Width = 0.8F;
+            // 
+            // txtUniversalWynn
+            // 
+            this.txtUniversalWynn.Height = 0.2F;
+            this.txtUniversalWynn.Left = 3.189F;
+            this.txtUniversalWynn.Name = "txtUniversalWynn";
+            this.txtUniversalWynn.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
+    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtUniversalWynn.Text = "永利(通用)";
+            this.txtUniversalWynn.Top = 0.4100001F;
+            this.txtUniversalWynn.Width = 0.8F;
+            // 
+            // line56
+            // 
+            this.line56.Height = 3.053999F;
+            this.line56.Left = 3.988998F;
+            this.line56.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
+            this.line56.LineWeight = 1F;
+            this.line56.Name = "line56";
+            this.line56.Top = 0.4100006F;
+            this.line56.Width = 2.145767E-06F;
+            this.line56.X1 = 3.989F;
+            this.line56.X2 = 3.988998F;
+            this.line56.Y1 = 3.464F;
+            this.line56.Y2 = 0.4100006F;
+            // 
+            // txtUniversalWynn2
+            // 
+            this.txtUniversalWynn2.Height = 0.2F;
+            this.txtUniversalWynn2.Left = 4.832F;
+            this.txtUniversalWynn2.Name = "txtUniversalWynn2";
+            this.txtUniversalWynn2.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
+    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtUniversalWynn2.Text = "永利(通用)";
+            this.txtUniversalWynn2.Top = 0.4100001F;
+            this.txtUniversalWynn2.Width = 0.8529997F;
+            // 
+            // line63
+            // 
+            this.line63.Height = 3.062999F;
+            this.line63.Left = 5.674998F;
+            this.line63.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
+            this.line63.LineWeight = 1F;
+            this.line63.Name = "line63";
+            this.line63.Top = 0.4010005F;
+            this.line63.Width = 2.384186E-06F;
+            this.line63.X1 = 5.675F;
+            this.line63.X2 = 5.674998F;
+            this.line63.Y1 = 3.464F;
+            this.line63.Y2 = 0.4010005F;
+            // 
+            // txtUniversal2
+            // 
+            this.txtUniversal2.Height = 0.2F;
+            this.txtUniversal2.Left = 3.999F;
+            this.txtUniversal2.Name = "txtUniversal2";
+            this.txtUniversal2.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
+    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtUniversal2.Text = "通用";
+            this.txtUniversal2.Top = 0.4100001F;
+            this.txtUniversal2.Width = 0.8330002F;
+            // 
+            // txtCardExpenses
+            // 
+            this.txtCardExpenses.Height = 0.22F;
+            this.txtCardExpenses.Left = 0F;
+            this.txtCardExpenses.Name = "txtCardExpenses";
+            this.txtCardExpenses.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: left; ver" +
+    "tical-align: bottom; white-space: nowrap; ddo-char-set: 0";
+            this.txtCardExpenses.Text = "卡消費¹";
+            this.txtCardExpenses.Top = 2.803F;
+            this.txtCardExpenses.Width = 2.389F;
             // 
             // textBox6
             // 
@@ -1240,6 +1917,17 @@
             this.textBox6.Top = 6.984919E-08F;
             this.textBox6.Width = 0.7739983F;
             // 
+            // textBox3
+            // 
+            this.textBox3.Height = 0.186F;
+            this.textBox3.Left = 16.095F;
+            this.textBox3.Name = "textBox3";
+            this.textBox3.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
+    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.textBox3.Text = "USD";
+            this.textBox3.Top = 0.014F;
+            this.textBox3.Width = 0.8070019F;
+            // 
             // txtCambodia_1
             // 
             this.txtCambodia_1.Height = 0.4F;
@@ -1250,6 +1938,274 @@
             this.txtCambodia_1.Text = "柬埔寨";
             this.txtCambodia_1.Top = 0.2000001F;
             this.txtCambodia_1.Width = 2.373999F;
+            // 
+            // txtVietnam_1
+            // 
+            this.txtVietnam_1.Height = 0.4F;
+            this.txtVietnam_1.Left = 14.495F;
+            this.txtVietnam_1.Name = "txtVietnam_1";
+            this.txtVietnam_1.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
+    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtVietnam_1.Text = "越南";
+            this.txtVietnam_1.Top = 0.2099998F;
+            this.txtVietnam_1.Width = 2.407001F;
+            // 
+            // txtTotalExpUSD_V
+            // 
+            this.txtTotalExpUSD_V.Height = 0.2009997F;
+            this.txtTotalExpUSD_V.Left = 16.104F;
+            this.txtTotalExpUSD_V.Name = "txtTotalExpUSD_V";
+            this.txtTotalExpUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtTotalExpUSD_V.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
+    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
+    "";
+            this.txtTotalExpUSD_V.Text = null;
+            this.txtTotalExpUSD_V.Top = 3.261F;
+            this.txtTotalExpUSD_V.Width = 0.781002F;
+            // 
+            // txtTotalExpHKD_C
+            // 
+            this.txtTotalExpHKD_C.Height = 0.22F;
+            this.txtTotalExpHKD_C.Left = 16.876F;
+            this.txtTotalExpHKD_C.Name = "txtTotalExpHKD_C";
+            this.txtTotalExpHKD_C.OutputFormat = "#,###;-#,###";
+            this.txtTotalExpHKD_C.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
+    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
+    "";
+            this.txtTotalExpHKD_C.Text = null;
+            this.txtTotalExpHKD_C.Top = 3.244F;
+            this.txtTotalExpHKD_C.Width = 0.8F;
+            // 
+            // txtTotalExpCNY_C
+            // 
+            this.txtTotalExpCNY_C.Height = 0.22F;
+            this.txtTotalExpCNY_C.Left = 17.676F;
+            this.txtTotalExpCNY_C.Name = "txtTotalExpCNY_C";
+            this.txtTotalExpCNY_C.OutputFormat = "#,###;-#,###";
+            this.txtTotalExpCNY_C.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
+    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
+    "";
+            this.txtTotalExpCNY_C.Text = null;
+            this.txtTotalExpCNY_C.Top = 3.244F;
+            this.txtTotalExpCNY_C.Width = 0.8F;
+            // 
+            // txtTotalExpUSD_C
+            // 
+            this.txtTotalExpUSD_C.Height = 0.22F;
+            this.txtTotalExpUSD_C.Left = 18.476F;
+            this.txtTotalExpUSD_C.Name = "txtTotalExpUSD_C";
+            this.txtTotalExpUSD_C.OutputFormat = "#,###;-#,###";
+            this.txtTotalExpUSD_C.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
+    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
+    "";
+            this.txtTotalExpUSD_C.Text = null;
+            this.txtTotalExpUSD_C.Top = 3.244F;
+            this.txtTotalExpUSD_C.Width = 0.8000019F;
+            // 
+            // txtCurTelbDrinkUSD_V
+            // 
+            this.txtCurTelbDrinkUSD_V.Height = 0.22F;
+            this.txtCurTelbDrinkUSD_V.Left = 16.095F;
+            this.txtCurTelbDrinkUSD_V.Name = "txtCurTelbDrinkUSD_V";
+            this.txtCurTelbDrinkUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtCurTelbDrinkUSD_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTelbDrinkUSD_V.Text = null;
+            this.txtCurTelbDrinkUSD_V.Top = 1.493F;
+            this.txtCurTelbDrinkUSD_V.Width = 0.8F;
+            // 
+            // txtMthIntDrinkUSD_V
+            // 
+            this.txtMthIntDrinkUSD_V.Height = 0.22F;
+            this.txtMthIntDrinkUSD_V.Left = 16.095F;
+            this.txtMthIntDrinkUSD_V.Name = "txtMthIntDrinkUSD_V";
+            this.txtMthIntDrinkUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtMthIntDrinkUSD_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtMthIntDrinkUSD_V.Text = null;
+            this.txtMthIntDrinkUSD_V.Top = 1.273F;
+            this.txtMthIntDrinkUSD_V.Width = 0.8F;
+            // 
+            // txtBFDrinkUSD_V
+            // 
+            this.txtBFDrinkUSD_V.Height = 0.2099999F;
+            this.txtBFDrinkUSD_V.Left = 16.095F;
+            this.txtBFDrinkUSD_V.Name = "txtBFDrinkUSD_V";
+            this.txtBFDrinkUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtBFDrinkUSD_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFDrinkUSD_V.Text = null;
+            this.txtBFDrinkUSD_V.Top = 1.063F;
+            this.txtBFDrinkUSD_V.Width = 0.8010025F;
+            // 
+            // txtCurTotDrinkUSD_V
+            // 
+            this.txtCurTotDrinkUSD_V.Height = 0.22F;
+            this.txtCurTotDrinkUSD_V.Left = 16.095F;
+            this.txtCurTotDrinkUSD_V.Name = "txtCurTotDrinkUSD_V";
+            this.txtCurTotDrinkUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtCurTotDrinkUSD_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotDrinkUSD_V.Text = null;
+            this.txtCurTotDrinkUSD_V.Top = 1.713F;
+            this.txtCurTotDrinkUSD_V.Width = 0.8F;
+            // 
+            // txtTotalPointUSD_V
+            // 
+            this.txtTotalPointUSD_V.Height = 0.22F;
+            this.txtTotalPointUSD_V.Left = 16.095F;
+            this.txtTotalPointUSD_V.Name = "txtTotalPointUSD_V";
+            this.txtTotalPointUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtTotalPointUSD_V.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtTotalPointUSD_V.Text = null;
+            this.txtTotalPointUSD_V.Top = 1.923F;
+            this.txtTotalPointUSD_V.Width = 0.8F;
+            // 
+            // txtBFExpUSD_V
+            // 
+            this.txtBFExpUSD_V.Height = 0.22F;
+            this.txtBFExpUSD_V.Left = 16.095F;
+            this.txtBFExpUSD_V.Name = "txtBFExpUSD_V";
+            this.txtBFExpUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtBFExpUSD_V.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtBFExpUSD_V.Text = null;
+            this.txtBFExpUSD_V.Top = 2.143F;
+            this.txtBFExpUSD_V.Width = 0.8F;
+            // 
+            // txtBFExp_CardUSD_V
+            // 
+            this.txtBFExp_CardUSD_V.Height = 0.22F;
+            this.txtBFExp_CardUSD_V.Left = 16.095F;
+            this.txtBFExp_CardUSD_V.Name = "txtBFExp_CardUSD_V";
+            this.txtBFExp_CardUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtBFExp_CardUSD_V.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtBFExp_CardUSD_V.Text = null;
+            this.txtBFExp_CardUSD_V.Top = 2.363F;
+            this.txtBFExp_CardUSD_V.Width = 0.8F;
+            // 
+            // txtCurTotExpUSD_V
+            // 
+            this.txtCurTotExpUSD_V.Height = 0.22F;
+            this.txtCurTotExpUSD_V.Left = 16.095F;
+            this.txtCurTotExpUSD_V.Name = "txtCurTotExpUSD_V";
+            this.txtCurTotExpUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtCurTotExpUSD_V.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotExpUSD_V.Text = null;
+            this.txtCurTotExpUSD_V.Top = 2.583F;
+            this.txtCurTotExpUSD_V.Width = 0.8F;
+            // 
+            // txtCurTotExp_CardUSD_V
+            // 
+            this.txtCurTotExp_CardUSD_V.Height = 0.22F;
+            this.txtCurTotExp_CardUSD_V.Left = 16.095F;
+            this.txtCurTotExp_CardUSD_V.Name = "txtCurTotExp_CardUSD_V";
+            this.txtCurTotExp_CardUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtCurTotExp_CardUSD_V.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotExp_CardUSD_V.Text = null;
+            this.txtCurTotExp_CardUSD_V.Top = 2.803F;
+            this.txtCurTotExp_CardUSD_V.Width = 0.8F;
+            // 
+            // txtCurTotBPoint_USD_V
+            // 
+            this.txtCurTotBPoint_USD_V.Height = 0.22F;
+            this.txtCurTotBPoint_USD_V.Left = 16.095F;
+            this.txtCurTotBPoint_USD_V.Name = "txtCurTotBPoint_USD_V";
+            this.txtCurTotBPoint_USD_V.OutputFormat = "#,###;-#,###";
+            this.txtCurTotBPoint_USD_V.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
+    "-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtCurTotBPoint_USD_V.Text = null;
+            this.txtCurTotBPoint_USD_V.Top = 3.021F;
+            this.txtCurTotBPoint_USD_V.Width = 0.8F;
+            // 
+            // txtBFTelbDrinkUSD_V
+            // 
+            this.txtBFTelbDrinkUSD_V.Height = 0.22F;
+            this.txtBFTelbDrinkUSD_V.Left = 16.095F;
+            this.txtBFTelbDrinkUSD_V.Name = "txtBFTelbDrinkUSD_V";
+            this.txtBFTelbDrinkUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtBFTelbDrinkUSD_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
+    "le; white-space: inherit; ddo-char-set: 0";
+            this.txtBFTelbDrinkUSD_V.Text = null;
+            this.txtBFTelbDrinkUSD_V.Top = 0.84F;
+            this.txtBFTelbDrinkUSD_V.Width = 0.8F;
+            // 
+            // txtTotalExpHKD_V
+            // 
+            this.txtTotalExpHKD_V.Height = 0.22F;
+            this.txtTotalExpHKD_V.Left = 14.495F;
+            this.txtTotalExpHKD_V.Name = "txtTotalExpHKD_V";
+            this.txtTotalExpHKD_V.OutputFormat = "#,###;-#,###";
+            this.txtTotalExpHKD_V.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
+    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
+    "";
+            this.txtTotalExpHKD_V.Text = null;
+            this.txtTotalExpHKD_V.Top = 3.254F;
+            this.txtTotalExpHKD_V.Width = 0.8F;
+            // 
+            // txtTotalExpCNY_V
+            // 
+            this.txtTotalExpCNY_V.Height = 0.22F;
+            this.txtTotalExpCNY_V.Left = 15.295F;
+            this.txtTotalExpCNY_V.Name = "txtTotalExpCNY_V";
+            this.txtTotalExpCNY_V.OutputFormat = "#,###;-#,###";
+            this.txtTotalExpCNY_V.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
+    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
+    "";
+            this.txtTotalExpCNY_V.Text = null;
+            this.txtTotalExpCNY_V.Top = 3.254F;
+            this.txtTotalExpCNY_V.Width = 0.8F;
+            // 
+            // txtTotalPointHKD_C
+            // 
+            this.txtTotalPointHKD_C.Height = 0.22F;
+            this.txtTotalPointHKD_C.Left = 16.876F;
+            this.txtTotalPointHKD_C.Name = "txtTotalPointHKD_C";
+            this.txtTotalPointHKD_C.OutputFormat = "#,###;-#,###";
+            this.txtTotalPointHKD_C.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtTotalPointHKD_C.Text = null;
+            this.txtTotalPointHKD_C.Top = 1.923F;
+            this.txtTotalPointHKD_C.Width = 0.8F;
+            // 
+            // txtTotalPointUSD_C
+            // 
+            this.txtTotalPointUSD_C.Height = 0.22F;
+            this.txtTotalPointUSD_C.Left = 18.476F;
+            this.txtTotalPointUSD_C.Name = "txtTotalPointUSD_C";
+            this.txtTotalPointUSD_C.OutputFormat = "#,###;-#,###";
+            this.txtTotalPointUSD_C.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtTotalPointUSD_C.Text = null;
+            this.txtTotalPointUSD_C.Top = 1.922001F;
+            this.txtTotalPointUSD_C.Width = 0.8F;
+            // 
+            // txtTotalPointCNY_C
+            // 
+            this.txtTotalPointCNY_C.Height = 0.22F;
+            this.txtTotalPointCNY_C.Left = 17.695F;
+            this.txtTotalPointCNY_C.Name = "txtTotalPointCNY_C";
+            this.txtTotalPointCNY_C.OutputFormat = "#,###;-#,###";
+            this.txtTotalPointCNY_C.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtTotalPointCNY_C.Text = null;
+            this.txtTotalPointCNY_C.Top = 1.923F;
+            this.txtTotalPointCNY_C.Width = 0.8F;
+            // 
+            // textBox38
+            // 
+            this.textBox38.Height = 0.2F;
+            this.textBox38.Left = 18.476F;
+            this.textBox38.Name = "textBox38";
+            this.textBox38.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
+    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.textBox38.Text = "USD";
+            this.textBox38.Top = 6.984919E-08F;
+            this.textBox38.Width = 0.8F;
             // 
             // txtTotalExpTWD_P
             // 
@@ -1538,18 +2494,6 @@
             this.txtBFDrinkCNY_A.Top = 1.063F;
             this.txtBFDrinkCNY_A.Width = 0.8F;
             // 
-            // txtBFDrinkHKD_M
-            // 
-            this.txtBFDrinkHKD_M.Height = 0.22F;
-            this.txtBFDrinkHKD_M.Left = 2.389F;
-            this.txtBFDrinkHKD_M.Name = "txtBFDrinkHKD_M";
-            this.txtBFDrinkHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtBFDrinkHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFDrinkHKD_M.Text = null;
-            this.txtBFDrinkHKD_M.Top = 1.053F;
-            this.txtBFDrinkHKD_M.Width = 0.8F;
-            // 
             // txtBFDrinkCNYNonShare_M
             // 
             this.txtBFDrinkCNYNonShare_M.Height = 0.22F;
@@ -1561,30 +2505,6 @@
             this.txtBFDrinkCNYNonShare_M.Text = null;
             this.txtBFDrinkCNYNonShare_M.Top = 1.063F;
             this.txtBFDrinkCNYNonShare_M.Width = 0.8F;
-            // 
-            // txtBFDrinkCNY_M
-            // 
-            this.txtBFDrinkCNY_M.Height = 0.22F;
-            this.txtBFDrinkCNY_M.Left = 3.989F;
-            this.txtBFDrinkCNY_M.Name = "txtBFDrinkCNY_M";
-            this.txtBFDrinkCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtBFDrinkCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFDrinkCNY_M.Text = null;
-            this.txtBFDrinkCNY_M.Top = 1.053F;
-            this.txtBFDrinkCNY_M.Width = 0.8429998F;
-            // 
-            // txtBFDrinkHKDNonShare_M
-            // 
-            this.txtBFDrinkHKDNonShare_M.Height = 0.22F;
-            this.txtBFDrinkHKDNonShare_M.Left = 5.675001F;
-            this.txtBFDrinkHKDNonShare_M.Name = "txtBFDrinkHKDNonShare_M";
-            this.txtBFDrinkHKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtBFDrinkHKDNonShare_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFDrinkHKDNonShare_M.Text = null;
-            this.txtBFDrinkHKDNonShare_M.Top = 1.063F;
-            this.txtBFDrinkHKDNonShare_M.Width = 0.8F;
             // 
             // txtBFDrinkHKD_A
             // 
@@ -1715,90 +2635,6 @@
             this.txtMthIntDrinkCNYNonShare_M.Text = null;
             this.txtMthIntDrinkCNYNonShare_M.Top = 1.283F;
             this.txtMthIntDrinkCNYNonShare_M.Width = 0.8F;
-            // 
-            // txtCurTotExp_CardCNY_M
-            // 
-            this.txtCurTotExp_CardCNY_M.Height = 0.22F;
-            this.txtCurTotExp_CardCNY_M.Left = 3.989F;
-            this.txtCurTotExp_CardCNY_M.Name = "txtCurTotExp_CardCNY_M";
-            this.txtCurTotExp_CardCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotExp_CardCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotExp_CardCNY_M.Text = null;
-            this.txtCurTotExp_CardCNY_M.Top = 2.813F;
-            this.txtCurTotExp_CardCNY_M.Width = 0.86F;
-            // 
-            // txtCurTotExpCNY_M
-            // 
-            this.txtCurTotExpCNY_M.Height = 0.22F;
-            this.txtCurTotExpCNY_M.Left = 3.989F;
-            this.txtCurTotExpCNY_M.Name = "txtCurTotExpCNY_M";
-            this.txtCurTotExpCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotExpCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotExpCNY_M.Text = null;
-            this.txtCurTotExpCNY_M.Top = 2.593F;
-            this.txtCurTotExpCNY_M.Width = 0.86F;
-            // 
-            // txtBFExp_CardCNY_M
-            // 
-            this.txtBFExp_CardCNY_M.Height = 0.22F;
-            this.txtBFExp_CardCNY_M.Left = 3.989F;
-            this.txtBFExp_CardCNY_M.Name = "txtBFExp_CardCNY_M";
-            this.txtBFExp_CardCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtBFExp_CardCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtBFExp_CardCNY_M.Text = null;
-            this.txtBFExp_CardCNY_M.Top = 2.373F;
-            this.txtBFExp_CardCNY_M.Width = 0.86F;
-            // 
-            // txtBFExpCNY_M
-            // 
-            this.txtBFExpCNY_M.Height = 0.22F;
-            this.txtBFExpCNY_M.Left = 3.989F;
-            this.txtBFExpCNY_M.Name = "txtBFExpCNY_M";
-            this.txtBFExpCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtBFExpCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtBFExpCNY_M.Text = null;
-            this.txtBFExpCNY_M.Top = 2.153F;
-            this.txtBFExpCNY_M.Width = 0.86F;
-            // 
-            // txtCurTotDrinkCNY_M
-            // 
-            this.txtCurTotDrinkCNY_M.Height = 0.22F;
-            this.txtCurTotDrinkCNY_M.Left = 3.989F;
-            this.txtCurTotDrinkCNY_M.Name = "txtCurTotDrinkCNY_M";
-            this.txtCurTotDrinkCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotDrinkCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotDrinkCNY_M.Text = null;
-            this.txtCurTotDrinkCNY_M.Top = 1.713F;
-            this.txtCurTotDrinkCNY_M.Width = 0.8429998F;
-            // 
-            // txtMthIntDrinkCNY_M
-            // 
-            this.txtMthIntDrinkCNY_M.Height = 0.22F;
-            this.txtMthIntDrinkCNY_M.Left = 3.989F;
-            this.txtMthIntDrinkCNY_M.Name = "txtMthIntDrinkCNY_M";
-            this.txtMthIntDrinkCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtMthIntDrinkCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtMthIntDrinkCNY_M.Text = null;
-            this.txtMthIntDrinkCNY_M.Top = 1.273F;
-            this.txtMthIntDrinkCNY_M.Width = 0.8429998F;
-            // 
-            // txtBFExp_CardHKDNonShare_M
-            // 
-            this.txtBFExp_CardHKDNonShare_M.Height = 0.22F;
-            this.txtBFExp_CardHKDNonShare_M.Left = 5.675001F;
-            this.txtBFExp_CardHKDNonShare_M.Name = "txtBFExp_CardHKDNonShare_M";
-            this.txtBFExp_CardHKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtBFExp_CardHKDNonShare_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtBFExp_CardHKDNonShare_M.Text = null;
-            this.txtBFExp_CardHKDNonShare_M.Top = 2.373F;
-            this.txtBFExp_CardHKDNonShare_M.Width = 0.8F;
             // 
             // txtBFExp_CardHKD_M
             // 
@@ -1970,18 +2806,6 @@
             this.txtBFExpKRW_K.Top = 2.153F;
             this.txtBFExpKRW_K.Width = 0.8F;
             // 
-            // txtBFExpHKDNonShare_M
-            // 
-            this.txtBFExpHKDNonShare_M.Height = 0.22F;
-            this.txtBFExpHKDNonShare_M.Left = 5.675001F;
-            this.txtBFExpHKDNonShare_M.Name = "txtBFExpHKDNonShare_M";
-            this.txtBFExpHKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtBFExpHKDNonShare_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtBFExpHKDNonShare_M.Text = null;
-            this.txtBFExpHKDNonShare_M.Top = 2.153F;
-            this.txtBFExpHKDNonShare_M.Width = 0.8F;
-            // 
             // txtPointsOfTheMonth
             // 
             this.txtPointsOfTheMonth.Height = 0.22F;
@@ -1992,18 +2816,6 @@
             this.txtPointsOfTheMonth.Text = "本月積分";
             this.txtPointsOfTheMonth.Top = 1.713F;
             this.txtPointsOfTheMonth.Width = 2.389F;
-            // 
-            // txtCurTotDrinkHKD_M
-            // 
-            this.txtCurTotDrinkHKD_M.Height = 0.22F;
-            this.txtCurTotDrinkHKD_M.Left = 2.389F;
-            this.txtCurTotDrinkHKD_M.Name = "txtCurTotDrinkHKD_M";
-            this.txtCurTotDrinkHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotDrinkHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotDrinkHKD_M.Text = null;
-            this.txtCurTotDrinkHKD_M.Top = 1.713F;
-            this.txtCurTotDrinkHKD_M.Width = 0.8F;
             // 
             // txtCurTotDrinkPHP_P
             // 
@@ -2028,18 +2840,6 @@
             this.txtCurTotDrinkKRW_K.Text = null;
             this.txtCurTotDrinkKRW_K.Top = 1.723F;
             this.txtCurTotDrinkKRW_K.Width = 0.8F;
-            // 
-            // txtCurTotDrinkHKDNonShare_M
-            // 
-            this.txtCurTotDrinkHKDNonShare_M.Height = 0.22F;
-            this.txtCurTotDrinkHKDNonShare_M.Left = 5.675001F;
-            this.txtCurTotDrinkHKDNonShare_M.Name = "txtCurTotDrinkHKDNonShare_M";
-            this.txtCurTotDrinkHKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotDrinkHKDNonShare_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotDrinkHKDNonShare_M.Text = null;
-            this.txtCurTotDrinkHKDNonShare_M.Top = 1.723F;
-            this.txtCurTotDrinkHKDNonShare_M.Width = 0.8F;
             // 
             // txtExpenses
             // 
@@ -2100,29 +2900,6 @@
             this.txtCurTotExpKRW_K.Top = 2.593F;
             this.txtCurTotExpKRW_K.Width = 0.8F;
             // 
-            // txtCurTotExpHKDNonShare_M
-            // 
-            this.txtCurTotExpHKDNonShare_M.Height = 0.22F;
-            this.txtCurTotExpHKDNonShare_M.Left = 5.675001F;
-            this.txtCurTotExpHKDNonShare_M.Name = "txtCurTotExpHKDNonShare_M";
-            this.txtCurTotExpHKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotExpHKDNonShare_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotExpHKDNonShare_M.Text = null;
-            this.txtCurTotExpHKDNonShare_M.Top = 2.593F;
-            this.txtCurTotExpHKDNonShare_M.Width = 0.8F;
-            // 
-            // txtCardExpenses
-            // 
-            this.txtCardExpenses.Height = 0.22F;
-            this.txtCardExpenses.Left = 0F;
-            this.txtCardExpenses.Name = "txtCardExpenses";
-            this.txtCardExpenses.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: left; ver" +
-    "tical-align: bottom; white-space: nowrap; ddo-char-set: 0";
-            this.txtCardExpenses.Text = "卡消費¹";
-            this.txtCardExpenses.Top = 2.803F;
-            this.txtCardExpenses.Width = 2.389F;
-            // 
             // txtCurTotExp_CardHKD_M
             // 
             this.txtCurTotExp_CardHKD_M.Height = 0.22F;
@@ -2171,18 +2948,6 @@
             this.txtCurTotExp_CardKRW_K.Top = 2.813F;
             this.txtCurTotExp_CardKRW_K.Width = 0.8F;
             // 
-            // txtCurTotExp_CardHKDNonShare_M
-            // 
-            this.txtCurTotExp_CardHKDNonShare_M.Height = 0.22F;
-            this.txtCurTotExp_CardHKDNonShare_M.Left = 5.675001F;
-            this.txtCurTotExp_CardHKDNonShare_M.Name = "txtCurTotExp_CardHKDNonShare_M";
-            this.txtCurTotExp_CardHKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotExp_CardHKDNonShare_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotExp_CardHKDNonShare_M.Text = null;
-            this.txtCurTotExp_CardHKDNonShare_M.Top = 2.813F;
-            this.txtCurTotExp_CardHKDNonShare_M.Width = 0.8F;
-            // 
             // txtMonthlyInterestPoints
             // 
             this.txtMonthlyInterestPoints.Height = 0.22F;
@@ -2193,30 +2958,6 @@
             this.txtMonthlyInterestPoints.Text = "月息積分";
             this.txtMonthlyInterestPoints.Top = 1.273F;
             this.txtMonthlyInterestPoints.Width = 2.389F;
-            // 
-            // txtMthIntDrinkHKD_M
-            // 
-            this.txtMthIntDrinkHKD_M.Height = 0.22F;
-            this.txtMthIntDrinkHKD_M.Left = 2.389F;
-            this.txtMthIntDrinkHKD_M.Name = "txtMthIntDrinkHKD_M";
-            this.txtMthIntDrinkHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtMthIntDrinkHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtMthIntDrinkHKD_M.Text = null;
-            this.txtMthIntDrinkHKD_M.Top = 1.273F;
-            this.txtMthIntDrinkHKD_M.Width = 0.8F;
-            // 
-            // txtMthIntDrinkHKDNonShare_M
-            // 
-            this.txtMthIntDrinkHKDNonShare_M.Height = 0.22F;
-            this.txtMthIntDrinkHKDNonShare_M.Left = 5.675001F;
-            this.txtMthIntDrinkHKDNonShare_M.Name = "txtMthIntDrinkHKDNonShare_M";
-            this.txtMthIntDrinkHKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtMthIntDrinkHKDNonShare_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtMthIntDrinkHKDNonShare_M.Text = null;
-            this.txtMthIntDrinkHKDNonShare_M.Top = 1.283F;
-            this.txtMthIntDrinkHKDNonShare_M.Width = 0.8F;
             // 
             // txtMthIntDrinkPHP_P
             // 
@@ -2241,17 +2982,6 @@
             this.txtMthIntDrinkKRW_K.Text = null;
             this.txtMthIntDrinkKRW_K.Top = 1.283F;
             this.txtMthIntDrinkKRW_K.Width = 0.8F;
-            // 
-            // txtNotUniversal
-            // 
-            this.txtNotUniversal.Height = 0.2F;
-            this.txtNotUniversal.Left = 5.675001F;
-            this.txtNotUniversal.Name = "txtNotUniversal";
-            this.txtNotUniversal.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
-    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtNotUniversal.Text = "永利(不通用)";
-            this.txtNotUniversal.Top = 0.4100004F;
-            this.txtNotUniversal.Width = 1.6F;
             // 
             // txtBFExp_CardPHP_P
             // 
@@ -2760,18 +3490,6 @@
             this.txtTotalPointCNYNonShare_M.Top = 1.933F;
             this.txtTotalPointCNYNonShare_M.Width = 0.8F;
             // 
-            // txtTotalPointCNY_M
-            // 
-            this.txtTotalPointCNY_M.Height = 0.22F;
-            this.txtTotalPointCNY_M.Left = 3.989F;
-            this.txtTotalPointCNY_M.Name = "txtTotalPointCNY_M";
-            this.txtTotalPointCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtTotalPointCNY_M.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtTotalPointCNY_M.Text = null;
-            this.txtTotalPointCNY_M.Top = 1.933F;
-            this.txtTotalPointCNY_M.Width = 0.8429998F;
-            // 
             // txtTotalPoints
             // 
             this.txtTotalPoints.Height = 0.21F;
@@ -2783,30 +3501,6 @@
             this.txtTotalPoints.Text = "積分總計";
             this.txtTotalPoints.Top = 1.933F;
             this.txtTotalPoints.Width = 2.389001F;
-            // 
-            // txtTotalPointHKD_M
-            // 
-            this.txtTotalPointHKD_M.Height = 0.22F;
-            this.txtTotalPointHKD_M.Left = 2.389F;
-            this.txtTotalPointHKD_M.Name = "txtTotalPointHKD_M";
-            this.txtTotalPointHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtTotalPointHKD_M.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtTotalPointHKD_M.Text = null;
-            this.txtTotalPointHKD_M.Top = 1.933F;
-            this.txtTotalPointHKD_M.Width = 0.8F;
-            // 
-            // txtTotalPointHKDNonShare_M
-            // 
-            this.txtTotalPointHKDNonShare_M.Height = 0.22F;
-            this.txtTotalPointHKDNonShare_M.Left = 5.675001F;
-            this.txtTotalPointHKDNonShare_M.Name = "txtTotalPointHKDNonShare_M";
-            this.txtTotalPointHKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtTotalPointHKDNonShare_M.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtTotalPointHKDNonShare_M.Text = null;
-            this.txtTotalPointHKDNonShare_M.Top = 1.933F;
-            this.txtTotalPointHKDNonShare_M.Width = 0.8F;
             // 
             // txtTotalPointPHP_P
             // 
@@ -2904,19 +3598,6 @@
             this.txtTotalExpenses.Top = 3.244F;
             this.txtTotalExpenses.Width = 2.389F;
             // 
-            // txtTotalExpCNY_M
-            // 
-            this.txtTotalExpCNY_M.Height = 0.22F;
-            this.txtTotalExpCNY_M.Left = 3.989F;
-            this.txtTotalExpCNY_M.Name = "txtTotalExpCNY_M";
-            this.txtTotalExpCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtTotalExpCNY_M.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
-    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
-    "";
-            this.txtTotalExpCNY_M.Text = null;
-            this.txtTotalExpCNY_M.Top = 3.244F;
-            this.txtTotalExpCNY_M.Width = 0.86F;
-            // 
             // txtTotalExpCNYNonShare_M
             // 
             this.txtTotalExpCNYNonShare_M.Height = 0.22F;
@@ -2929,32 +3610,6 @@
             this.txtTotalExpCNYNonShare_M.Text = null;
             this.txtTotalExpCNYNonShare_M.Top = 3.254F;
             this.txtTotalExpCNYNonShare_M.Width = 0.8F;
-            // 
-            // txtTotalExpHKD_M
-            // 
-            this.txtTotalExpHKD_M.Height = 0.22F;
-            this.txtTotalExpHKD_M.Left = 2.389F;
-            this.txtTotalExpHKD_M.Name = "txtTotalExpHKD_M";
-            this.txtTotalExpHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtTotalExpHKD_M.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
-    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
-    "";
-            this.txtTotalExpHKD_M.Text = null;
-            this.txtTotalExpHKD_M.Top = 3.244F;
-            this.txtTotalExpHKD_M.Width = 0.7880002F;
-            // 
-            // txtTotalExpHKDNonShare_M
-            // 
-            this.txtTotalExpHKDNonShare_M.Height = 0.22F;
-            this.txtTotalExpHKDNonShare_M.Left = 5.675F;
-            this.txtTotalExpHKDNonShare_M.Name = "txtTotalExpHKDNonShare_M";
-            this.txtTotalExpHKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtTotalExpHKDNonShare_M.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
-    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
-    "";
-            this.txtTotalExpHKDNonShare_M.Text = null;
-            this.txtTotalExpHKDNonShare_M.Top = 3.254F;
-            this.txtTotalExpHKDNonShare_M.Width = 0.8F;
             // 
             // txtTotalExpPHP_P
             // 
@@ -3097,42 +3752,6 @@
             this.txtBFTelbPoints.Text = "前累電投積分";
             this.txtBFTelbPoints.Top = 0.8330001F;
             this.txtBFTelbPoints.Width = 2.389F;
-            // 
-            // txtBFTelbDrinkHKD_M
-            // 
-            this.txtBFTelbDrinkHKD_M.Height = 0.22F;
-            this.txtBFTelbDrinkHKD_M.Left = 2.389F;
-            this.txtBFTelbDrinkHKD_M.Name = "txtBFTelbDrinkHKD_M";
-            this.txtBFTelbDrinkHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtBFTelbDrinkHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFTelbDrinkHKD_M.Text = null;
-            this.txtBFTelbDrinkHKD_M.Top = 0.8330005F;
-            this.txtBFTelbDrinkHKD_M.Width = 0.8F;
-            // 
-            // txtBFTelbDrinkCNY_M
-            // 
-            this.txtBFTelbDrinkCNY_M.Height = 0.22F;
-            this.txtBFTelbDrinkCNY_M.Left = 3.989F;
-            this.txtBFTelbDrinkCNY_M.Name = "txtBFTelbDrinkCNY_M";
-            this.txtBFTelbDrinkCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtBFTelbDrinkCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFTelbDrinkCNY_M.Text = null;
-            this.txtBFTelbDrinkCNY_M.Top = 0.8330005F;
-            this.txtBFTelbDrinkCNY_M.Width = 0.8429998F;
-            // 
-            // txtBFTelbDrinkHKDNonShare_M
-            // 
-            this.txtBFTelbDrinkHKDNonShare_M.Height = 0.22F;
-            this.txtBFTelbDrinkHKDNonShare_M.Left = 5.675001F;
-            this.txtBFTelbDrinkHKDNonShare_M.Name = "txtBFTelbDrinkHKDNonShare_M";
-            this.txtBFTelbDrinkHKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtBFTelbDrinkHKDNonShare_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFTelbDrinkHKDNonShare_M.Text = null;
-            this.txtBFTelbDrinkHKDNonShare_M.Top = 0.8430002F;
-            this.txtBFTelbDrinkHKDNonShare_M.Width = 0.8F;
             // 
             // txtBFTelbDrinkCNYNonShare_M
             // 
@@ -3278,30 +3897,6 @@
             this.txtCurTelbDrinkCNY_P.Top = 1.503F;
             this.txtCurTelbDrinkCNY_P.Width = 0.8F;
             // 
-            // txtCurTelbDrinkHKD_M
-            // 
-            this.txtCurTelbDrinkHKD_M.Height = 0.22F;
-            this.txtCurTelbDrinkHKD_M.Left = 2.389F;
-            this.txtCurTelbDrinkHKD_M.Name = "txtCurTelbDrinkHKD_M";
-            this.txtCurTelbDrinkHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTelbDrinkHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTelbDrinkHKD_M.Text = null;
-            this.txtCurTelbDrinkHKD_M.Top = 1.493F;
-            this.txtCurTelbDrinkHKD_M.Width = 0.8F;
-            // 
-            // txtCurTelbDrinkCNY_M
-            // 
-            this.txtCurTelbDrinkCNY_M.Height = 0.22F;
-            this.txtCurTelbDrinkCNY_M.Left = 3.989F;
-            this.txtCurTelbDrinkCNY_M.Name = "txtCurTelbDrinkCNY_M";
-            this.txtCurTelbDrinkCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTelbDrinkCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTelbDrinkCNY_M.Text = null;
-            this.txtCurTelbDrinkCNY_M.Top = 1.493F;
-            this.txtCurTelbDrinkCNY_M.Width = 0.8429998F;
-            // 
             // txtCurTelbPoints
             // 
             this.txtCurTelbPoints.Height = 0.22F;
@@ -3324,18 +3919,6 @@
             this.txtCurTelbDrinkHKD_P.Text = null;
             this.txtCurTelbDrinkHKD_P.Top = 1.503F;
             this.txtCurTelbDrinkHKD_P.Width = 0.8F;
-            // 
-            // txtCurTelbDrinkHKDNonShare_M
-            // 
-            this.txtCurTelbDrinkHKDNonShare_M.Height = 0.22F;
-            this.txtCurTelbDrinkHKDNonShare_M.Left = 5.675001F;
-            this.txtCurTelbDrinkHKDNonShare_M.Name = "txtCurTelbDrinkHKDNonShare_M";
-            this.txtCurTelbDrinkHKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTelbDrinkHKDNonShare_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTelbDrinkHKDNonShare_M.Text = null;
-            this.txtCurTelbDrinkHKDNonShare_M.Top = 1.503F;
-            this.txtCurTelbDrinkHKDNonShare_M.Width = 0.8F;
             // 
             // txtCurTelbDrinkKRW_K
             // 
@@ -3552,17 +4135,6 @@
             this.txtCurTotExp_CardCNY_V.Top = 2.813F;
             this.txtCurTotExp_CardCNY_V.Width = 0.8F;
             // 
-            // txtVietnam_1
-            // 
-            this.txtVietnam_1.Height = 0.4F;
-            this.txtVietnam_1.Left = 14.495F;
-            this.txtVietnam_1.Name = "txtVietnam_1";
-            this.txtVietnam_1.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
-    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtVietnam_1.Text = "越南";
-            this.txtVietnam_1.Top = 0.2099998F;
-            this.txtVietnam_1.Width = 2.407001F;
-            // 
             // textBox25
             // 
             this.textBox25.Height = 0.2F;
@@ -3597,32 +4169,6 @@
             this.txtTotalPointCNY_V.Text = null;
             this.txtTotalPointCNY_V.Top = 1.933F;
             this.txtTotalPointCNY_V.Width = 0.8F;
-            // 
-            // txtTotalExpHKD_V
-            // 
-            this.txtTotalExpHKD_V.Height = 0.22F;
-            this.txtTotalExpHKD_V.Left = 14.495F;
-            this.txtTotalExpHKD_V.Name = "txtTotalExpHKD_V";
-            this.txtTotalExpHKD_V.OutputFormat = "#,###;-#,###";
-            this.txtTotalExpHKD_V.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
-    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
-    "";
-            this.txtTotalExpHKD_V.Text = null;
-            this.txtTotalExpHKD_V.Top = 3.254F;
-            this.txtTotalExpHKD_V.Width = 0.8F;
-            // 
-            // txtTotalExpCNY_V
-            // 
-            this.txtTotalExpCNY_V.Height = 0.22F;
-            this.txtTotalExpCNY_V.Left = 15.295F;
-            this.txtTotalExpCNY_V.Name = "txtTotalExpCNY_V";
-            this.txtTotalExpCNY_V.OutputFormat = "#,###;-#,###";
-            this.txtTotalExpCNY_V.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
-    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
-    "";
-            this.txtTotalExpCNY_V.Text = null;
-            this.txtTotalExpCNY_V.Top = 3.254F;
-            this.txtTotalExpCNY_V.Width = 0.8F;
             // 
             // line43
             // 
@@ -3707,30 +4253,6 @@
             this.txtCurTotBPoint_HKD_M.Text = null;
             this.txtCurTotBPoint_HKD_M.Top = 3.033F;
             this.txtCurTotBPoint_HKD_M.Width = 0.8F;
-            // 
-            // txtCurTotBPoint_CNY_M
-            // 
-            this.txtCurTotBPoint_CNY_M.Height = 0.22F;
-            this.txtCurTotBPoint_CNY_M.Left = 3.989F;
-            this.txtCurTotBPoint_CNY_M.Name = "txtCurTotBPoint_CNY_M";
-            this.txtCurTotBPoint_CNY_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotBPoint_CNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotBPoint_CNY_M.Text = null;
-            this.txtCurTotBPoint_CNY_M.Top = 3.033F;
-            this.txtCurTotBPoint_CNY_M.Width = 0.86F;
-            // 
-            // txtCurTotBPoint_HKDNonShare_M
-            // 
-            this.txtCurTotBPoint_HKDNonShare_M.Height = 0.22F;
-            this.txtCurTotBPoint_HKDNonShare_M.Left = 5.675001F;
-            this.txtCurTotBPoint_HKDNonShare_M.Name = "txtCurTotBPoint_HKDNonShare_M";
-            this.txtCurTotBPoint_HKDNonShare_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotBPoint_HKDNonShare_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotBPoint_HKDNonShare_M.Text = null;
-            this.txtCurTotBPoint_HKDNonShare_M.Top = 3.033F;
-            this.txtCurTotBPoint_HKDNonShare_M.Width = 0.8F;
             // 
             // txtCurTotBPoint_CNYNonShare_M
             // 
@@ -3877,20 +4399,6 @@
             this.line9.Y1 = 0F;
             this.line9.Y2 = 3.464F;
             // 
-            // line11
-            // 
-            this.line11.Height = 3.454F;
-            this.line11.Left = 2.388999F;
-            this.line11.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
-            this.line11.LineWeight = 1F;
-            this.line11.Name = "line11";
-            this.line11.Top = 0.02000002F;
-            this.line11.Width = 1.192093E-06F;
-            this.line11.X1 = 2.389F;
-            this.line11.X2 = 2.388999F;
-            this.line11.Y1 = 3.474F;
-            this.line11.Y2 = 0.02000002F;
-            // 
             // line16
             // 
             this.line16.Height = 2.864F;
@@ -3899,7 +4407,7 @@
             this.line16.LineWeight = 1F;
             this.line16.Name = "line16";
             this.line16.Top = 0.61F;
-            this.line16.Width = 4.768372E-07F;
+            this.line16.Width = 9.536743E-07F;
             this.line16.X1 = 6.475F;
             this.line16.X2 = 6.475001F;
             this.line16.Y1 = 3.474F;
@@ -3913,7 +4421,7 @@
             this.line12.LineWeight = 1F;
             this.line12.Name = "line12";
             this.line12.Top = 0.02000029F;
-            this.line12.Width = 4.768372E-07F;
+            this.line12.Width = 9.536743E-07F;
             this.line12.X1 = 7.285F;
             this.line12.X2 = 7.285001F;
             this.line12.Y1 = 3.464F;
@@ -3955,7 +4463,7 @@
             this.line13.LineWeight = 1F;
             this.line13.Name = "line13";
             this.line13.Top = 0.02400018F;
-            this.line13.Width = 0.01000118F;
+            this.line13.Width = 0.01000023F;
             this.line13.X1 = 10.495F;
             this.line13.X2 = 10.485F;
             this.line13.Y1 = 3.474F;
@@ -3969,7 +4477,7 @@
             this.line20.LineWeight = 1F;
             this.line20.Name = "line20";
             this.line20.Top = 0.61F;
-            this.line20.Width = 9.536743E-07F;
+            this.line20.Width = 0F;
             this.line20.X1 = 11.285F;
             this.line20.X2 = 11.285F;
             this.line20.Y1 = 3.474F;
@@ -3983,7 +4491,7 @@
             this.line21.LineWeight = 1F;
             this.line21.Name = "line21";
             this.line21.Top = 0.6199989F;
-            this.line21.Width = 9.536743E-07F;
+            this.line21.Width = 0F;
             this.line21.X1 = 12.085F;
             this.line21.X2 = 12.085F;
             this.line21.Y1 = 3.464F;
@@ -4011,7 +4519,7 @@
             this.line22.LineWeight = 1F;
             this.line22.Name = "line22";
             this.line22.Top = 0.62F;
-            this.line22.Width = 9.536743E-07F;
+            this.line22.Width = 0F;
             this.line22.X1 = 13.695F;
             this.line22.X2 = 13.695F;
             this.line22.Y1 = 3.474F;
@@ -4025,7 +4533,7 @@
             this.line10.LineWeight = 1F;
             this.line10.Name = "line10";
             this.line10.Top = 0.01F;
-            this.line10.Width = 9.536743E-07F;
+            this.line10.Width = 0F;
             this.line10.X1 = 14.495F;
             this.line10.X2 = 14.495F;
             this.line10.Y1 = 3.474F;
@@ -4039,7 +4547,7 @@
             this.line49.LineWeight = 1F;
             this.line49.Name = "line49";
             this.line49.Top = 0.6199998F;
-            this.line49.Width = 9.536743E-07F;
+            this.line49.Width = 0F;
             this.line49.X1 = 15.295F;
             this.line49.X2 = 15.295F;
             this.line49.Y1 = 3.474F;
@@ -4047,7 +4555,7 @@
             // 
             // line44
             // 
-            this.line44.Height = 2.854001F;
+            this.line44.Height = 2.854F;
             this.line44.Left = 9.685F;
             this.line44.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
             this.line44.LineWeight = 1F;
@@ -4238,56 +4746,6 @@
             this.textBox27.Top = 6.984919E-08F;
             this.textBox27.Width = 0.8F;
             // 
-            // txtTotalPointHKD_C
-            // 
-            this.txtTotalPointHKD_C.Height = 0.22F;
-            this.txtTotalPointHKD_C.Left = 16.876F;
-            this.txtTotalPointHKD_C.Name = "txtTotalPointHKD_C";
-            this.txtTotalPointHKD_C.OutputFormat = "#,###;-#,###";
-            this.txtTotalPointHKD_C.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtTotalPointHKD_C.Text = null;
-            this.txtTotalPointHKD_C.Top = 1.923F;
-            this.txtTotalPointHKD_C.Width = 0.8F;
-            // 
-            // txtTotalPointCNY_C
-            // 
-            this.txtTotalPointCNY_C.Height = 0.22F;
-            this.txtTotalPointCNY_C.Left = 17.695F;
-            this.txtTotalPointCNY_C.Name = "txtTotalPointCNY_C";
-            this.txtTotalPointCNY_C.OutputFormat = "#,###;-#,###";
-            this.txtTotalPointCNY_C.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtTotalPointCNY_C.Text = null;
-            this.txtTotalPointCNY_C.Top = 1.923F;
-            this.txtTotalPointCNY_C.Width = 0.8F;
-            // 
-            // txtTotalExpHKD_C
-            // 
-            this.txtTotalExpHKD_C.Height = 0.22F;
-            this.txtTotalExpHKD_C.Left = 16.876F;
-            this.txtTotalExpHKD_C.Name = "txtTotalExpHKD_C";
-            this.txtTotalExpHKD_C.OutputFormat = "#,###;-#,###";
-            this.txtTotalExpHKD_C.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
-    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
-    "";
-            this.txtTotalExpHKD_C.Text = null;
-            this.txtTotalExpHKD_C.Top = 3.244F;
-            this.txtTotalExpHKD_C.Width = 0.8F;
-            // 
-            // txtTotalExpCNY_C
-            // 
-            this.txtTotalExpCNY_C.Height = 0.22F;
-            this.txtTotalExpCNY_C.Left = 17.676F;
-            this.txtTotalExpCNY_C.Name = "txtTotalExpCNY_C";
-            this.txtTotalExpCNY_C.OutputFormat = "#,###;-#,###";
-            this.txtTotalExpCNY_C.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
-    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
-    "";
-            this.txtTotalExpCNY_C.Text = null;
-            this.txtTotalExpCNY_C.Top = 3.244F;
-            this.txtTotalExpCNY_C.Width = 0.8F;
-            // 
             // txtBFTelbDrinkHKD_C
             // 
             this.txtBFTelbDrinkHKD_C.Height = 0.22F;
@@ -4471,31 +4929,6 @@
             this.txtCurTotExp_CardUSD_C.Top = 2.802F;
             this.txtCurTotExp_CardUSD_C.Width = 0.8F;
             // 
-            // txtTotalPointUSD_C
-            // 
-            this.txtTotalPointUSD_C.Height = 0.22F;
-            this.txtTotalPointUSD_C.Left = 18.476F;
-            this.txtTotalPointUSD_C.Name = "txtTotalPointUSD_C";
-            this.txtTotalPointUSD_C.OutputFormat = "#,###;-#,###";
-            this.txtTotalPointUSD_C.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtTotalPointUSD_C.Text = null;
-            this.txtTotalPointUSD_C.Top = 1.922001F;
-            this.txtTotalPointUSD_C.Width = 0.8F;
-            // 
-            // txtTotalExpUSD_C
-            // 
-            this.txtTotalExpUSD_C.Height = 0.22F;
-            this.txtTotalExpUSD_C.Left = 18.476F;
-            this.txtTotalExpUSD_C.Name = "txtTotalExpUSD_C";
-            this.txtTotalExpUSD_C.OutputFormat = "#,###;-#,###";
-            this.txtTotalExpUSD_C.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
-    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
-    "";
-            this.txtTotalExpUSD_C.Text = null;
-            this.txtTotalExpUSD_C.Top = 3.244F;
-            this.txtTotalExpUSD_C.Width = 0.8000019F;
-            // 
             // txtBFTelbDrinkUSD_C
             // 
             this.txtBFTelbDrinkUSD_C.Height = 0.22F;
@@ -4553,130 +4986,11 @@
             this.line64.LineWeight = 1F;
             this.line64.Name = "line64";
             this.line64.Top = 0.6100001F;
-            this.line64.Width = 1.907349E-06F;
+            this.line64.Width = 0F;
             this.line64.X1 = 18.476F;
             this.line64.X2 = 18.476F;
             this.line64.Y1 = 3.474F;
             this.line64.Y2 = 0.6100001F;
-            // 
-            // txtUniversal2
-            // 
-            this.txtUniversal2.Height = 0.2F;
-            this.txtUniversal2.Left = 3.999F;
-            this.txtUniversal2.Name = "txtUniversal2";
-            this.txtUniversal2.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
-    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtUniversal2.Text = "通用";
-            this.txtUniversal2.Top = 0.4100001F;
-            this.txtUniversal2.Width = 0.8330002F;
-            // 
-            // txtUniversalWynn
-            // 
-            this.txtUniversalWynn.Height = 0.2F;
-            this.txtUniversalWynn.Left = 3.189F;
-            this.txtUniversalWynn.Name = "txtUniversalWynn";
-            this.txtUniversalWynn.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
-    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtUniversalWynn.Text = "永利(通用)";
-            this.txtUniversalWynn.Top = 0.4100001F;
-            this.txtUniversalWynn.Width = 0.8F;
-            // 
-            // txtUniversalWynn2
-            // 
-            this.txtUniversalWynn2.Height = 0.2F;
-            this.txtUniversalWynn2.Left = 4.832F;
-            this.txtUniversalWynn2.Name = "txtUniversalWynn2";
-            this.txtUniversalWynn2.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
-    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtUniversalWynn2.Text = "永利(通用)";
-            this.txtUniversalWynn2.Top = 0.4100001F;
-            this.txtUniversalWynn2.Width = 0.8529997F;
-            // 
-            // txtTotalExpWynnHKD_M
-            // 
-            this.txtTotalExpWynnHKD_M.Height = 0.22F;
-            this.txtTotalExpWynnHKD_M.Left = 3.189F;
-            this.txtTotalExpWynnHKD_M.Name = "txtTotalExpWynnHKD_M";
-            this.txtTotalExpWynnHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtTotalExpWynnHKD_M.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
-    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
-    "";
-            this.txtTotalExpWynnHKD_M.Text = null;
-            this.txtTotalExpWynnHKD_M.Top = 3.244F;
-            this.txtTotalExpWynnHKD_M.Width = 0.7999997F;
-            // 
-            // txtTotalExpWynnCNY_M
-            // 
-            this.txtTotalExpWynnCNY_M.Height = 0.22F;
-            this.txtTotalExpWynnCNY_M.Left = 4.849F;
-            this.txtTotalExpWynnCNY_M.Name = "txtTotalExpWynnCNY_M";
-            this.txtTotalExpWynnCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtTotalExpWynnCNY_M.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
-    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
-    "";
-            this.txtTotalExpWynnCNY_M.Text = null;
-            this.txtTotalExpWynnCNY_M.Top = 3.244F;
-            this.txtTotalExpWynnCNY_M.Width = 0.8259997F;
-            // 
-            // txtTotalPointWynnHKD_M
-            // 
-            this.txtTotalPointWynnHKD_M.Height = 0.22F;
-            this.txtTotalPointWynnHKD_M.Left = 3.189F;
-            this.txtTotalPointWynnHKD_M.Name = "txtTotalPointWynnHKD_M";
-            this.txtTotalPointWynnHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtTotalPointWynnHKD_M.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtTotalPointWynnHKD_M.Text = null;
-            this.txtTotalPointWynnHKD_M.Top = 1.933F;
-            this.txtTotalPointWynnHKD_M.Width = 0.8F;
-            // 
-            // txtTotalPointWynnCNY_M
-            // 
-            this.txtTotalPointWynnCNY_M.Height = 0.22F;
-            this.txtTotalPointWynnCNY_M.Left = 4.849F;
-            this.txtTotalPointWynnCNY_M.Name = "txtTotalPointWynnCNY_M";
-            this.txtTotalPointWynnCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtTotalPointWynnCNY_M.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtTotalPointWynnCNY_M.Text = null;
-            this.txtTotalPointWynnCNY_M.Top = 1.942F;
-            this.txtTotalPointWynnCNY_M.Width = 0.8259997F;
-            // 
-            // txtMthIntDrinkWynnHKD_M
-            // 
-            this.txtMthIntDrinkWynnHKD_M.Height = 0.22F;
-            this.txtMthIntDrinkWynnHKD_M.Left = 3.199001F;
-            this.txtMthIntDrinkWynnHKD_M.Name = "txtMthIntDrinkWynnHKD_M";
-            this.txtMthIntDrinkWynnHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtMthIntDrinkWynnHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtMthIntDrinkWynnHKD_M.Text = null;
-            this.txtMthIntDrinkWynnHKD_M.Top = 1.273001F;
-            this.txtMthIntDrinkWynnHKD_M.Width = 0.8F;
-            // 
-            // txtBFTelbDrinkWynnHKD_M
-            // 
-            this.txtBFTelbDrinkWynnHKD_M.Height = 0.22F;
-            this.txtBFTelbDrinkWynnHKD_M.Left = 3.199001F;
-            this.txtBFTelbDrinkWynnHKD_M.Name = "txtBFTelbDrinkWynnHKD_M";
-            this.txtBFTelbDrinkWynnHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtBFTelbDrinkWynnHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFTelbDrinkWynnHKD_M.Text = null;
-            this.txtBFTelbDrinkWynnHKD_M.Top = 0.8330009F;
-            this.txtBFTelbDrinkWynnHKD_M.Width = 0.8F;
-            // 
-            // txtBFDrinkWynnHKD_M
-            // 
-            this.txtBFDrinkWynnHKD_M.Height = 0.22F;
-            this.txtBFDrinkWynnHKD_M.Left = 3.199001F;
-            this.txtBFDrinkWynnHKD_M.Name = "txtBFDrinkWynnHKD_M";
-            this.txtBFDrinkWynnHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtBFDrinkWynnHKD_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFDrinkWynnHKD_M.Text = null;
-            this.txtBFDrinkWynnHKD_M.Top = 1.053001F;
-            this.txtBFDrinkWynnHKD_M.Width = 0.8F;
             // 
             // txtCurTelbDrinkWynnHKD_M
             // 
@@ -4701,32 +5015,6 @@
             this.txtCurTotDrinkWynnHKD_M.Text = null;
             this.txtCurTotDrinkWynnHKD_M.Top = 1.713001F;
             this.txtCurTotDrinkWynnHKD_M.Width = 0.8F;
-            // 
-            // line56
-            // 
-            this.line56.Height = 3.054F;
-            this.line56.Left = 3.988998F;
-            this.line56.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
-            this.line56.LineWeight = 1F;
-            this.line56.Name = "line56";
-            this.line56.Top = 0.4100006F;
-            this.line56.Width = 2.145767E-06F;
-            this.line56.X1 = 3.989F;
-            this.line56.X2 = 3.988998F;
-            this.line56.Y1 = 3.464F;
-            this.line56.Y2 = 0.4100006F;
-            // 
-            // txtBFExpWynnHKD_M
-            // 
-            this.txtBFExpWynnHKD_M.Height = 0.22F;
-            this.txtBFExpWynnHKD_M.Left = 3.189F;
-            this.txtBFExpWynnHKD_M.Name = "txtBFExpWynnHKD_M";
-            this.txtBFExpWynnHKD_M.OutputFormat = "#,###;-#,###";
-            this.txtBFExpWynnHKD_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtBFExpWynnHKD_M.Text = null;
-            this.txtBFExpWynnHKD_M.Top = 2.162F;
-            this.txtBFExpWynnHKD_M.Width = 0.8F;
             // 
             // txtCurTotExp_CardWynnHKD_M
             // 
@@ -4764,155 +5052,9 @@
             this.txtBFExp_CardWynnHKD_M.Top = 2.373F;
             this.txtBFExp_CardWynnHKD_M.Width = 0.8F;
             // 
-            // txtCurTotBPointWynn_HKD_M
-            // 
-            this.txtCurTotBPointWynn_HKD_M.Height = 0.22F;
-            this.txtCurTotBPointWynn_HKD_M.Left = 3.189F;
-            this.txtCurTotBPointWynn_HKD_M.Name = "txtCurTotBPointWynn_HKD_M";
-            this.txtCurTotBPointWynn_HKD_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotBPointWynn_HKD_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotBPointWynn_HKD_M.Text = null;
-            this.txtCurTotBPointWynn_HKD_M.Top = 3.023F;
-            this.txtCurTotBPointWynn_HKD_M.Width = 0.8F;
-            // 
-            // txtBFTelbDrinkWynnCNY_M
-            // 
-            this.txtBFTelbDrinkWynnCNY_M.Height = 0.22F;
-            this.txtBFTelbDrinkWynnCNY_M.Left = 4.849F;
-            this.txtBFTelbDrinkWynnCNY_M.Name = "txtBFTelbDrinkWynnCNY_M";
-            this.txtBFTelbDrinkWynnCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtBFTelbDrinkWynnCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFTelbDrinkWynnCNY_M.Text = null;
-            this.txtBFTelbDrinkWynnCNY_M.Top = 0.8330005F;
-            this.txtBFTelbDrinkWynnCNY_M.Width = 0.8259997F;
-            // 
-            // txtCurTotDrinkWynnCNY_M
-            // 
-            this.txtCurTotDrinkWynnCNY_M.Height = 0.22F;
-            this.txtCurTotDrinkWynnCNY_M.Left = 4.849F;
-            this.txtCurTotDrinkWynnCNY_M.Name = "txtCurTotDrinkWynnCNY_M";
-            this.txtCurTotDrinkWynnCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotDrinkWynnCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotDrinkWynnCNY_M.Text = null;
-            this.txtCurTotDrinkWynnCNY_M.Top = 1.713F;
-            this.txtCurTotDrinkWynnCNY_M.Width = 0.8259997F;
-            // 
-            // txtMthIntDrinkWynnCNY_M
-            // 
-            this.txtMthIntDrinkWynnCNY_M.Height = 0.22F;
-            this.txtMthIntDrinkWynnCNY_M.Left = 4.849F;
-            this.txtMthIntDrinkWynnCNY_M.Name = "txtMthIntDrinkWynnCNY_M";
-            this.txtMthIntDrinkWynnCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtMthIntDrinkWynnCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtMthIntDrinkWynnCNY_M.Text = null;
-            this.txtMthIntDrinkWynnCNY_M.Top = 1.273F;
-            this.txtMthIntDrinkWynnCNY_M.Width = 0.8259997F;
-            // 
-            // txtBFDrinkWynnCNY_M
-            // 
-            this.txtBFDrinkWynnCNY_M.Height = 0.22F;
-            this.txtBFDrinkWynnCNY_M.Left = 4.849F;
-            this.txtBFDrinkWynnCNY_M.Name = "txtBFDrinkWynnCNY_M";
-            this.txtBFDrinkWynnCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtBFDrinkWynnCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFDrinkWynnCNY_M.Text = null;
-            this.txtBFDrinkWynnCNY_M.Top = 1.053F;
-            this.txtBFDrinkWynnCNY_M.Width = 0.8259997F;
-            // 
-            // txtCurTelbDrinkWynnCNY_M
-            // 
-            this.txtCurTelbDrinkWynnCNY_M.Height = 0.22F;
-            this.txtCurTelbDrinkWynnCNY_M.Left = 4.849F;
-            this.txtCurTelbDrinkWynnCNY_M.Name = "txtCurTelbDrinkWynnCNY_M";
-            this.txtCurTelbDrinkWynnCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTelbDrinkWynnCNY_M.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTelbDrinkWynnCNY_M.Text = null;
-            this.txtCurTelbDrinkWynnCNY_M.Top = 1.493F;
-            this.txtCurTelbDrinkWynnCNY_M.Width = 0.8259997F;
-            // 
-            // txtCurTotExpWynnCNY_M
-            // 
-            this.txtCurTotExpWynnCNY_M.Height = 0.22F;
-            this.txtCurTotExpWynnCNY_M.Left = 4.849F;
-            this.txtCurTotExpWynnCNY_M.Name = "txtCurTotExpWynnCNY_M";
-            this.txtCurTotExpWynnCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotExpWynnCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotExpWynnCNY_M.Text = null;
-            this.txtCurTotExpWynnCNY_M.Top = 2.592F;
-            this.txtCurTotExpWynnCNY_M.Width = 0.8259997F;
-            // 
-            // txtBFExpWynnCNY_M
-            // 
-            this.txtBFExpWynnCNY_M.Height = 0.22F;
-            this.txtBFExpWynnCNY_M.Left = 4.849F;
-            this.txtBFExpWynnCNY_M.Name = "txtBFExpWynnCNY_M";
-            this.txtBFExpWynnCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtBFExpWynnCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtBFExpWynnCNY_M.Text = null;
-            this.txtBFExpWynnCNY_M.Top = 2.152F;
-            this.txtBFExpWynnCNY_M.Width = 0.8259997F;
-            // 
-            // txtBFExp_CardWynnCNY_M
-            // 
-            this.txtBFExp_CardWynnCNY_M.Height = 0.22F;
-            this.txtBFExp_CardWynnCNY_M.Left = 4.849F;
-            this.txtBFExp_CardWynnCNY_M.Name = "txtBFExp_CardWynnCNY_M";
-            this.txtBFExp_CardWynnCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtBFExp_CardWynnCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtBFExp_CardWynnCNY_M.Text = null;
-            this.txtBFExp_CardWynnCNY_M.Top = 2.372F;
-            this.txtBFExp_CardWynnCNY_M.Width = 0.8259997F;
-            // 
-            // txtCurTotExp_CardWynnCNY_M
-            // 
-            this.txtCurTotExp_CardWynnCNY_M.Height = 0.22F;
-            this.txtCurTotExp_CardWynnCNY_M.Left = 4.849F;
-            this.txtCurTotExp_CardWynnCNY_M.Name = "txtCurTotExp_CardWynnCNY_M";
-            this.txtCurTotExp_CardWynnCNY_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotExp_CardWynnCNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotExp_CardWynnCNY_M.Text = null;
-            this.txtCurTotExp_CardWynnCNY_M.Top = 2.812F;
-            this.txtCurTotExp_CardWynnCNY_M.Width = 0.8259997F;
-            // 
-            // txtCurTotBPointWynn_CNY_M
-            // 
-            this.txtCurTotBPointWynn_CNY_M.Height = 0.22F;
-            this.txtCurTotBPointWynn_CNY_M.Left = 4.849F;
-            this.txtCurTotBPointWynn_CNY_M.Name = "txtCurTotBPointWynn_CNY_M";
-            this.txtCurTotBPointWynn_CNY_M.OutputFormat = "#,###;-#,###";
-            this.txtCurTotBPointWynn_CNY_M.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotBPointWynn_CNY_M.Text = null;
-            this.txtCurTotBPointWynn_CNY_M.Top = 3.032F;
-            this.txtCurTotBPointWynn_CNY_M.Width = 0.8259997F;
-            // 
-            // line63
-            // 
-            this.line63.Height = 3.063F;
-            this.line63.Left = 5.674998F;
-            this.line63.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
-            this.line63.LineWeight = 1F;
-            this.line63.Name = "line63";
-            this.line63.Top = 0.4010005F;
-            this.line63.Width = 2.384186E-06F;
-            this.line63.X1 = 5.675F;
-            this.line63.X2 = 5.674998F;
-            this.line63.Y1 = 3.464F;
-            this.line63.Y2 = 0.4010005F;
-            // 
             // line15
             // 
-            this.line15.Height = 3.074F;
+            this.line15.Height = 3.073999F;
             this.line15.Left = 4.838998F;
             this.line15.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
             this.line15.LineWeight = 1F;
@@ -4923,20 +5065,6 @@
             this.line15.X2 = 4.838998F;
             this.line15.Y1 = 3.474F;
             this.line15.Y2 = 0.4000005F;
-            // 
-            // line17
-            // 
-            this.line17.Height = 3.073999F;
-            this.line17.Left = 3.177F;
-            this.line17.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
-            this.line17.LineWeight = 1F;
-            this.line17.Name = "line17";
-            this.line17.Top = 0.4000007F;
-            this.line17.Width = 0.01200104F;
-            this.line17.X1 = 3.177F;
-            this.line17.X2 = 3.189001F;
-            this.line17.Y1 = 3.474F;
-            this.line17.Y2 = 0.4000007F;
             // 
             // line23
             // 
@@ -4952,166 +5080,9 @@
             this.line23.Y1 = 0.2F;
             this.line23.Y2 = 0.2100002F;
             // 
-            // line5
-            // 
-            this.line5.Height = 0.01299977F;
-            this.line5.Left = 0F;
-            this.line5.LineWeight = 1F;
-            this.line5.Name = "line5";
-            this.line5.Top = 3.241F;
-            this.line5.Width = 19.276F;
-            this.line5.X1 = 0F;
-            this.line5.X2 = 19.276F;
-            this.line5.Y1 = 3.241F;
-            this.line5.Y2 = 3.254F;
-            // 
-            // textBox3
-            // 
-            this.textBox3.Height = 0.186F;
-            this.textBox3.Left = 16.095F;
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Style = "font-family: Cambria; font-size: 9.75pt; font-weight: bold; text-align: center; v" +
-    "ertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.textBox3.Text = "USD";
-            this.textBox3.Top = 0.014F;
-            this.textBox3.Width = 0.8070019F;
-            // 
-            // txtBFDrinkUSD_V
-            // 
-            this.txtBFDrinkUSD_V.Height = 0.2099999F;
-            this.txtBFDrinkUSD_V.Left = 16.095F;
-            this.txtBFDrinkUSD_V.Name = "txtBFDrinkUSD_V";
-            this.txtBFDrinkUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtBFDrinkUSD_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFDrinkUSD_V.Text = null;
-            this.txtBFDrinkUSD_V.Top = 1.063F;
-            this.txtBFDrinkUSD_V.Width = 0.8010025F;
-            // 
-            // txtMthIntDrinkUSD_V
-            // 
-            this.txtMthIntDrinkUSD_V.Height = 0.22F;
-            this.txtMthIntDrinkUSD_V.Left = 16.095F;
-            this.txtMthIntDrinkUSD_V.Name = "txtMthIntDrinkUSD_V";
-            this.txtMthIntDrinkUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtMthIntDrinkUSD_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtMthIntDrinkUSD_V.Text = null;
-            this.txtMthIntDrinkUSD_V.Top = 1.273F;
-            this.txtMthIntDrinkUSD_V.Width = 0.8F;
-            // 
-            // txtCurTotDrinkUSD_V
-            // 
-            this.txtCurTotDrinkUSD_V.Height = 0.22F;
-            this.txtCurTotDrinkUSD_V.Left = 16.095F;
-            this.txtCurTotDrinkUSD_V.Name = "txtCurTotDrinkUSD_V";
-            this.txtCurTotDrinkUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtCurTotDrinkUSD_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotDrinkUSD_V.Text = null;
-            this.txtCurTotDrinkUSD_V.Top = 1.713F;
-            this.txtCurTotDrinkUSD_V.Width = 0.8F;
-            // 
-            // txtBFExpUSD_V
-            // 
-            this.txtBFExpUSD_V.Height = 0.22F;
-            this.txtBFExpUSD_V.Left = 16.095F;
-            this.txtBFExpUSD_V.Name = "txtBFExpUSD_V";
-            this.txtBFExpUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtBFExpUSD_V.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtBFExpUSD_V.Text = null;
-            this.txtBFExpUSD_V.Top = 2.143F;
-            this.txtBFExpUSD_V.Width = 0.8F;
-            // 
-            // txtBFExp_CardUSD_V
-            // 
-            this.txtBFExp_CardUSD_V.Height = 0.22F;
-            this.txtBFExp_CardUSD_V.Left = 16.095F;
-            this.txtBFExp_CardUSD_V.Name = "txtBFExp_CardUSD_V";
-            this.txtBFExp_CardUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtBFExp_CardUSD_V.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtBFExp_CardUSD_V.Text = null;
-            this.txtBFExp_CardUSD_V.Top = 2.363F;
-            this.txtBFExp_CardUSD_V.Width = 0.8F;
-            // 
-            // txtCurTotExpUSD_V
-            // 
-            this.txtCurTotExpUSD_V.Height = 0.22F;
-            this.txtCurTotExpUSD_V.Left = 16.095F;
-            this.txtCurTotExpUSD_V.Name = "txtCurTotExpUSD_V";
-            this.txtCurTotExpUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtCurTotExpUSD_V.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotExpUSD_V.Text = null;
-            this.txtCurTotExpUSD_V.Top = 2.583F;
-            this.txtCurTotExpUSD_V.Width = 0.8F;
-            // 
-            // txtCurTotExp_CardUSD_V
-            // 
-            this.txtCurTotExp_CardUSD_V.Height = 0.22F;
-            this.txtCurTotExp_CardUSD_V.Left = 16.095F;
-            this.txtCurTotExp_CardUSD_V.Name = "txtCurTotExp_CardUSD_V";
-            this.txtCurTotExp_CardUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtCurTotExp_CardUSD_V.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotExp_CardUSD_V.Text = null;
-            this.txtCurTotExp_CardUSD_V.Top = 2.803F;
-            this.txtCurTotExp_CardUSD_V.Width = 0.8F;
-            // 
-            // txtTotalPointUSD_V
-            // 
-            this.txtTotalPointUSD_V.Height = 0.22F;
-            this.txtTotalPointUSD_V.Left = 16.095F;
-            this.txtTotalPointUSD_V.Name = "txtTotalPointUSD_V";
-            this.txtTotalPointUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtTotalPointUSD_V.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtTotalPointUSD_V.Text = null;
-            this.txtTotalPointUSD_V.Top = 1.923F;
-            this.txtTotalPointUSD_V.Width = 0.8F;
-            // 
-            // txtTotalExpUSD_V
-            // 
-            this.txtTotalExpUSD_V.Height = 0.2009997F;
-            this.txtTotalExpUSD_V.Left = 16.104F;
-            this.txtTotalExpUSD_V.Name = "txtTotalExpUSD_V";
-            this.txtTotalExpUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtTotalExpUSD_V.Style = "background-color: #EEECE1; color: Red; font-family: Cambria; font-size: 9.75pt; t" +
-    "ext-align: center; vertical-align: middle; white-space: inherit; ddo-char-set: 0" +
-    "";
-            this.txtTotalExpUSD_V.Text = null;
-            this.txtTotalExpUSD_V.Top = 3.261F;
-            this.txtTotalExpUSD_V.Width = 0.781002F;
-            // 
-            // txtCurTelbDrinkUSD_V
-            // 
-            this.txtCurTelbDrinkUSD_V.Height = 0.22F;
-            this.txtCurTelbDrinkUSD_V.Left = 16.095F;
-            this.txtCurTelbDrinkUSD_V.Name = "txtCurTelbDrinkUSD_V";
-            this.txtCurTelbDrinkUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtCurTelbDrinkUSD_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTelbDrinkUSD_V.Text = null;
-            this.txtCurTelbDrinkUSD_V.Top = 1.493F;
-            this.txtCurTelbDrinkUSD_V.Width = 0.8F;
-            // 
-            // txtCurTotBPoint_USD_V
-            // 
-            this.txtCurTotBPoint_USD_V.Height = 0.22F;
-            this.txtCurTotBPoint_USD_V.Left = 16.095F;
-            this.txtCurTotBPoint_USD_V.Name = "txtCurTotBPoint_USD_V";
-            this.txtCurTotBPoint_USD_V.OutputFormat = "#,###;-#,###";
-            this.txtCurTotBPoint_USD_V.Style = "color: Red; font-family: Cambria; font-size: 9.75pt; text-align: center; vertical" +
-    "-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtCurTotBPoint_USD_V.Text = null;
-            this.txtCurTotBPoint_USD_V.Top = 3.021F;
-            this.txtCurTotBPoint_USD_V.Width = 0.8F;
-            // 
             // line52
             // 
-            this.line52.Height = 0.001000166F;
+            this.line52.Height = 0.0009999275F;
             this.line52.Left = 0F;
             this.line52.LineWeight = 1F;
             this.line52.Name = "line52";
@@ -5130,11 +5101,92 @@
             this.line57.LineWeight = 1F;
             this.line57.Name = "line57";
             this.line57.Top = 0.6F;
-            this.line57.Width = 1.907349E-06F;
+            this.line57.Width = 0F;
             this.line57.X1 = 16.095F;
             this.line57.X2 = 16.095F;
             this.line57.Y1 = 3.464F;
             this.line57.Y2 = 0.6F;
+            // 
+            // line7
+            // 
+            this.line7.Height = 0.004000187F;
+            this.line7.Left = 0F;
+            this.line7.LineWeight = 1F;
+            this.line7.Name = "line7";
+            this.line7.Top = 2.143F;
+            this.line7.Width = 19.276F;
+            this.line7.X1 = 0F;
+            this.line7.X2 = 19.276F;
+            this.line7.Y1 = 2.143F;
+            this.line7.Y2 = 2.147F;
+            // 
+            // line1
+            // 
+            this.line1.Height = 3.46F;
+            this.line1.Left = 16.895F;
+            this.line1.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
+            this.line1.LineWeight = 1F;
+            this.line1.Name = "line1";
+            this.line1.Top = 0.014F;
+            this.line1.Width = 0F;
+            this.line1.X1 = 16.895F;
+            this.line1.X2 = 16.895F;
+            this.line1.Y1 = 3.474F;
+            this.line1.Y2 = 0.014F;
+            // 
+            // line6
+            // 
+            this.line6.Height = 0.01499999F;
+            this.line6.Left = 0F;
+            this.line6.LineWeight = 1F;
+            this.line6.Name = "line6";
+            this.line6.Top = 1.922F;
+            this.line6.Width = 19.276F;
+            this.line6.X1 = 0F;
+            this.line6.X2 = 19.276F;
+            this.line6.Y1 = 1.922F;
+            this.line6.Y2 = 1.937F;
+            // 
+            // line5
+            // 
+            this.line5.Height = 0.01300001F;
+            this.line5.Left = 0F;
+            this.line5.LineWeight = 1F;
+            this.line5.Name = "line5";
+            this.line5.Top = 3.241F;
+            this.line5.Width = 19.276F;
+            this.line5.X1 = 0F;
+            this.line5.X2 = 19.276F;
+            this.line5.Y1 = 3.241F;
+            this.line5.Y2 = 3.254F;
+            // 
+            // line11
+            // 
+            this.line11.Height = 3.454F;
+            this.line11.Left = 2.388999F;
+            this.line11.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
+            this.line11.LineWeight = 1F;
+            this.line11.Name = "line11";
+            this.line11.Top = 0.02000002F;
+            this.line11.Width = 9.536743E-07F;
+            this.line11.X1 = 2.389F;
+            this.line11.X2 = 2.388999F;
+            this.line11.Y1 = 3.474F;
+            this.line11.Y2 = 0.02000002F;
+            // 
+            // line17
+            // 
+            this.line17.Height = 3.073999F;
+            this.line17.Left = 3.177F;
+            this.line17.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
+            this.line17.LineWeight = 1F;
+            this.line17.Name = "line17";
+            this.line17.Top = 0.4000007F;
+            this.line17.Width = 0.01200104F;
+            this.line17.X1 = 3.177F;
+            this.line17.X2 = 3.189001F;
+            this.line17.Y1 = 3.474F;
+            this.line17.Y2 = 0.4000007F;
             // 
             // line2
             // 
@@ -5433,18 +5485,6 @@
             this.groupFooter1.Name = "groupFooter1";
             this.groupFooter1.Format += new System.EventHandler(this.groupFooter1_Format);
             // 
-            // txtGrandTotalPointExpHKD_A
-            // 
-            this.txtGrandTotalPointExpHKD_A.Height = 0.263F;
-            this.txtGrandTotalPointExpHKD_A.Left = 11.285F;
-            this.txtGrandTotalPointExpHKD_A.Name = "txtGrandTotalPointExpHKD_A";
-            this.txtGrandTotalPointExpHKD_A.OutputFormat = "#,###;-#,###";
-            this.txtGrandTotalPointExpHKD_A.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: bottom; white-space: inherit; ddo-char-set: 0";
-            this.txtGrandTotalPointExpHKD_A.Text = null;
-            this.txtGrandTotalPointExpHKD_A.Top = 0F;
-            this.txtGrandTotalPointExpHKD_A.Width = 0.8F;
-            // 
             // txtGrandTotalPointExpCNY_C
             // 
             this.txtGrandTotalPointExpCNY_C.Height = 0.253F;
@@ -5469,6 +5509,18 @@
             this.txtGrandTotalPointExpUSD_C.Top = 0.01000001F;
             this.txtGrandTotalPointExpUSD_C.Width = 0.7999992F;
             // 
+            // txtGrandTotalPointExpUSD_V
+            // 
+            this.txtGrandTotalPointExpUSD_V.Height = 0.243F;
+            this.txtGrandTotalPointExpUSD_V.Left = 16.099F;
+            this.txtGrandTotalPointExpUSD_V.Name = "txtGrandTotalPointExpUSD_V";
+            this.txtGrandTotalPointExpUSD_V.OutputFormat = "#,###;-#,###";
+            this.txtGrandTotalPointExpUSD_V.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: bottom; white-space: inherit; ddo-char-set: 0";
+            this.txtGrandTotalPointExpUSD_V.Text = null;
+            this.txtGrandTotalPointExpUSD_V.Top = 0.02F;
+            this.txtGrandTotalPointExpUSD_V.Width = 0.7870007F;
+            // 
             // txtGrandTotalPointExpHKD_C
             // 
             this.txtGrandTotalPointExpHKD_C.Height = 0.243F;
@@ -5480,6 +5532,30 @@
             this.txtGrandTotalPointExpHKD_C.Text = null;
             this.txtGrandTotalPointExpHKD_C.Top = 0.02000001F;
             this.txtGrandTotalPointExpHKD_C.Width = 0.8F;
+            // 
+            // txtGrandTotalPointExpCNY_V
+            // 
+            this.txtGrandTotalPointExpCNY_V.Height = 0.263F;
+            this.txtGrandTotalPointExpCNY_V.Left = 15.299F;
+            this.txtGrandTotalPointExpCNY_V.Name = "txtGrandTotalPointExpCNY_V";
+            this.txtGrandTotalPointExpCNY_V.OutputFormat = "#,###;-#,###";
+            this.txtGrandTotalPointExpCNY_V.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: bottom; white-space: inherit; ddo-char-set: 0";
+            this.txtGrandTotalPointExpCNY_V.Text = null;
+            this.txtGrandTotalPointExpCNY_V.Top = 0.00999999F;
+            this.txtGrandTotalPointExpCNY_V.Width = 0.7999992F;
+            // 
+            // txtGrandTotalPointExpHKD_A
+            // 
+            this.txtGrandTotalPointExpHKD_A.Height = 0.263F;
+            this.txtGrandTotalPointExpHKD_A.Left = 11.285F;
+            this.txtGrandTotalPointExpHKD_A.Name = "txtGrandTotalPointExpHKD_A";
+            this.txtGrandTotalPointExpHKD_A.OutputFormat = "#,###;-#,###";
+            this.txtGrandTotalPointExpHKD_A.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: bottom; white-space: inherit; ddo-char-set: 0";
+            this.txtGrandTotalPointExpHKD_A.Text = null;
+            this.txtGrandTotalPointExpHKD_A.Top = 0F;
+            this.txtGrandTotalPointExpHKD_A.Width = 0.8F;
             // 
             // txtGrandTotalPointExpTWD_P
             // 
@@ -5790,18 +5866,6 @@
             this.line40.Y1 = 0.263F;
             this.line40.Y2 = 0F;
             // 
-            // txtGrandTotalPointExpCNY_V
-            // 
-            this.txtGrandTotalPointExpCNY_V.Height = 0.263F;
-            this.txtGrandTotalPointExpCNY_V.Left = 15.299F;
-            this.txtGrandTotalPointExpCNY_V.Name = "txtGrandTotalPointExpCNY_V";
-            this.txtGrandTotalPointExpCNY_V.OutputFormat = "#,###;-#,###";
-            this.txtGrandTotalPointExpCNY_V.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: bottom; white-space: inherit; ddo-char-set: 0";
-            this.txtGrandTotalPointExpCNY_V.Text = null;
-            this.txtGrandTotalPointExpCNY_V.Top = 0.00999999F;
-            this.txtGrandTotalPointExpCNY_V.Width = 0.7999992F;
-            // 
             // txtGrandTotalPointExpHKD_V
             // 
             this.txtGrandTotalPointExpHKD_V.Height = 0.263F;
@@ -6004,18 +6068,6 @@
             this.line31.Y1 = 0.273F;
             this.line31.Y2 = 0.009999991F;
             // 
-            // txtGrandTotalPointExpUSD_V
-            // 
-            this.txtGrandTotalPointExpUSD_V.Height = 0.243F;
-            this.txtGrandTotalPointExpUSD_V.Left = 16.099F;
-            this.txtGrandTotalPointExpUSD_V.Name = "txtGrandTotalPointExpUSD_V";
-            this.txtGrandTotalPointExpUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtGrandTotalPointExpUSD_V.Style = "background-color: #EEECE1; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: bottom; white-space: inherit; ddo-char-set: 0";
-            this.txtGrandTotalPointExpUSD_V.Text = null;
-            this.txtGrandTotalPointExpUSD_V.Top = 0.02F;
-            this.txtGrandTotalPointExpUSD_V.Width = 0.7870007F;
-            // 
             // line58
             // 
             this.line58.Height = 0.263F;
@@ -6029,6 +6081,20 @@
             this.line58.X2 = 16.099F;
             this.line58.Y1 = 0.273F;
             this.line58.Y2 = 0.00999999F;
+            // 
+            // line45
+            // 
+            this.line45.Height = 0.263F;
+            this.line45.Left = 18.495F;
+            this.line45.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
+            this.line45.LineWeight = 1F;
+            this.line45.Name = "line45";
+            this.line45.Top = 0.02000001F;
+            this.line45.Width = 0F;
+            this.line45.X1 = 18.495F;
+            this.line45.X2 = 18.495F;
+            this.line45.Y1 = 0.283F;
+            this.line45.Y2 = 0.02000001F;
             // 
             // groupFooter2
             // 
@@ -6063,6 +6129,19 @@
             this.groupFooter2.Height = 0.5555834F;
             this.groupFooter2.Name = "groupFooter2";
             this.groupFooter2.Format += new System.EventHandler(this.groupFooter2_Format);
+            // 
+            // txtGrandTotalWynnCNY_M
+            // 
+            this.txtGrandTotalWynnCNY_M.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.txtGrandTotalWynnCNY_M.Height = 0.263F;
+            this.txtGrandTotalWynnCNY_M.Left = 4.839F;
+            this.txtGrandTotalWynnCNY_M.Name = "txtGrandTotalWynnCNY_M";
+            this.txtGrandTotalWynnCNY_M.OutputFormat = "#,##0;-#,##0";
+            this.txtGrandTotalWynnCNY_M.Style = "background-color: #C4BD97; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtGrandTotalWynnCNY_M.Text = null;
+            this.txtGrandTotalWynnCNY_M.Top = 0.283F;
+            this.txtGrandTotalWynnCNY_M.Width = 0.836F;
             // 
             // txtGrandTotalUSD_C
             // 
@@ -6106,6 +6185,20 @@
             this.txtGrandTotalHKD_C.Top = 0.283F;
             this.txtGrandTotalHKD_C.Width = 0.7999973F;
             // 
+            // txtGrandTotalUSD_V
+            // 
+            this.txtGrandTotalUSD_V.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.txtGrandTotalUSD_V.DataField = "wKorea_KRW";
+            this.txtGrandTotalUSD_V.Height = 0.263F;
+            this.txtGrandTotalUSD_V.Left = 16.086F;
+            this.txtGrandTotalUSD_V.Name = "txtGrandTotalUSD_V";
+            this.txtGrandTotalUSD_V.OutputFormat = "#,##0;-#,##0";
+            this.txtGrandTotalUSD_V.Style = "background-color: #C4BD97; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
+            this.txtGrandTotalUSD_V.Text = null;
+            this.txtGrandTotalUSD_V.Top = 0.283F;
+            this.txtGrandTotalUSD_V.Width = 0.789999F;
+            // 
             // txtGrandTotalCNY_V
             // 
             this.txtGrandTotalCNY_V.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
@@ -6119,20 +6212,6 @@
             this.txtGrandTotalCNY_V.Text = null;
             this.txtGrandTotalCNY_V.Top = 0.283F;
             this.txtGrandTotalCNY_V.Width = 0.8F;
-            // 
-            // txtGrandTotalTWD_P
-            // 
-            this.txtGrandTotalTWD_P.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
-            this.txtGrandTotalTWD_P.DataField = "wPhilips_CNY";
-            this.txtGrandTotalTWD_P.Height = 0.263F;
-            this.txtGrandTotalTWD_P.Left = 9.685001F;
-            this.txtGrandTotalTWD_P.Name = "txtGrandTotalTWD_P";
-            this.txtGrandTotalTWD_P.OutputFormat = "#,##0;-#,##0";
-            this.txtGrandTotalTWD_P.Style = "background-color: #C4BD97; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtGrandTotalTWD_P.Text = null;
-            this.txtGrandTotalTWD_P.Top = 0.283F;
-            this.txtGrandTotalTWD_P.Width = 0.8F;
             // 
             // txtGrandTotalHKD_V
             // 
@@ -6162,42 +6241,19 @@
             this.txtGrandTotalCNY_K.Top = 0.2830001F;
             this.txtGrandTotalCNY_K.Width = 0.8F;
             // 
-            // subReport2
+            // txtGrandTotalTWD_P
             // 
-            this.subReport2.CloseBorder = false;
-            this.subReport2.Height = 0.283F;
-            this.subReport2.Left = 0F;
-            this.subReport2.Name = "subReport2";
-            this.subReport2.Report = null;
-            this.subReport2.ReportName = "subReport2";
-            this.subReport2.Top = 0F;
-            this.subReport2.Width = 19.281F;
-            // 
-            // line42
-            // 
-            this.line42.Height = 0.263F;
-            this.line42.Left = 0F;
-            this.line42.LineWeight = 1F;
-            this.line42.Name = "line42";
-            this.line42.Top = 0.283F;
-            this.line42.Width = 0F;
-            this.line42.X1 = 0F;
-            this.line42.X2 = 0F;
-            this.line42.Y1 = 0.283F;
-            this.line42.Y2 = 0.546F;
-            // 
-            // txtGrandTotalWynnCNY_M
-            // 
-            this.txtGrandTotalWynnCNY_M.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
-            this.txtGrandTotalWynnCNY_M.Height = 0.263F;
-            this.txtGrandTotalWynnCNY_M.Left = 4.839F;
-            this.txtGrandTotalWynnCNY_M.Name = "txtGrandTotalWynnCNY_M";
-            this.txtGrandTotalWynnCNY_M.OutputFormat = "#,##0;-#,##0";
-            this.txtGrandTotalWynnCNY_M.Style = "background-color: #C4BD97; font-family: Cambria; font-size: 9.75pt; text-align: c" +
+            this.txtGrandTotalTWD_P.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
+            this.txtGrandTotalTWD_P.DataField = "wPhilips_CNY";
+            this.txtGrandTotalTWD_P.Height = 0.263F;
+            this.txtGrandTotalTWD_P.Left = 9.685001F;
+            this.txtGrandTotalTWD_P.Name = "txtGrandTotalTWD_P";
+            this.txtGrandTotalTWD_P.OutputFormat = "#,##0;-#,##0";
+            this.txtGrandTotalTWD_P.Style = "background-color: #C4BD97; font-family: Cambria; font-size: 9.75pt; text-align: c" +
     "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtGrandTotalWynnCNY_M.Text = null;
-            this.txtGrandTotalWynnCNY_M.Top = 0.283F;
-            this.txtGrandTotalWynnCNY_M.Width = 0.836F;
+            this.txtGrandTotalTWD_P.Text = null;
+            this.txtGrandTotalTWD_P.Top = 0.283F;
+            this.txtGrandTotalTWD_P.Width = 0.8F;
             // 
             // txtGrandTotalWynnHKD_M
             // 
@@ -6225,19 +6281,29 @@
             this.line27.Y1 = 0.546F;
             this.line27.Y2 = 0.546F;
             // 
-            // txtGrandTotalUSD_V
+            // subReport2
             // 
-            this.txtGrandTotalUSD_V.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Dash;
-            this.txtGrandTotalUSD_V.DataField = "wKorea_KRW";
-            this.txtGrandTotalUSD_V.Height = 0.263F;
-            this.txtGrandTotalUSD_V.Left = 16.086F;
-            this.txtGrandTotalUSD_V.Name = "txtGrandTotalUSD_V";
-            this.txtGrandTotalUSD_V.OutputFormat = "#,##0;-#,##0";
-            this.txtGrandTotalUSD_V.Style = "background-color: #C4BD97; font-family: Cambria; font-size: 9.75pt; text-align: c" +
-    "enter; vertical-align: middle; white-space: inherit; ddo-char-set: 0";
-            this.txtGrandTotalUSD_V.Text = null;
-            this.txtGrandTotalUSD_V.Top = 0.283F;
-            this.txtGrandTotalUSD_V.Width = 0.789999F;
+            this.subReport2.CloseBorder = false;
+            this.subReport2.Height = 0.283F;
+            this.subReport2.Left = 0F;
+            this.subReport2.Name = "subReport2";
+            this.subReport2.Report = null;
+            this.subReport2.ReportName = "subReport2";
+            this.subReport2.Top = 0F;
+            this.subReport2.Width = 19.281F;
+            // 
+            // line42
+            // 
+            this.line42.Height = 0.263F;
+            this.line42.Left = 0F;
+            this.line42.LineWeight = 1F;
+            this.line42.Name = "line42";
+            this.line42.Top = 0.283F;
+            this.line42.Width = 0F;
+            this.line42.X1 = 0F;
+            this.line42.X2 = 0F;
+            this.line42.Y1 = 0.283F;
+            this.line42.Y2 = 0.546F;
             // 
             // reportHeader1
             // 
@@ -6962,72 +7028,6 @@
             this.picture4.Top = 1.224F;
             this.picture4.Width = 3F;
             // 
-            // line6
-            // 
-            this.line6.Height = 0.01499999F;
-            this.line6.Left = 0F;
-            this.line6.LineWeight = 1F;
-            this.line6.Name = "line6";
-            this.line6.Top = 1.922F;
-            this.line6.Width = 19.276F;
-            this.line6.X1 = 0F;
-            this.line6.X2 = 19.276F;
-            this.line6.Y1 = 1.922F;
-            this.line6.Y2 = 1.937F;
-            // 
-            // line7
-            // 
-            this.line7.Height = 0.003999949F;
-            this.line7.Left = 0F;
-            this.line7.LineWeight = 1F;
-            this.line7.Name = "line7";
-            this.line7.Top = 2.143F;
-            this.line7.Width = 19.276F;
-            this.line7.X1 = 0F;
-            this.line7.X2 = 19.276F;
-            this.line7.Y1 = 2.143F;
-            this.line7.Y2 = 2.147F;
-            // 
-            // txtBFTelbDrinkUSD_V
-            // 
-            this.txtBFTelbDrinkUSD_V.Height = 0.22F;
-            this.txtBFTelbDrinkUSD_V.Left = 16.095F;
-            this.txtBFTelbDrinkUSD_V.Name = "txtBFTelbDrinkUSD_V";
-            this.txtBFTelbDrinkUSD_V.OutputFormat = "#,###;-#,###";
-            this.txtBFTelbDrinkUSD_V.Style = "font-family: Cambria; font-size: 9.75pt; text-align: center; vertical-align: midd" +
-    "le; white-space: inherit; ddo-char-set: 0";
-            this.txtBFTelbDrinkUSD_V.Text = null;
-            this.txtBFTelbDrinkUSD_V.Top = 0.84F;
-            this.txtBFTelbDrinkUSD_V.Width = 0.8F;
-            // 
-            // line1
-            // 
-            this.line1.Height = 3.46F;
-            this.line1.Left = 16.895F;
-            this.line1.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
-            this.line1.LineWeight = 1F;
-            this.line1.Name = "line1";
-            this.line1.Top = 0.014F;
-            this.line1.Width = 0F;
-            this.line1.X1 = 16.895F;
-            this.line1.X2 = 16.895F;
-            this.line1.Y1 = 3.474F;
-            this.line1.Y2 = 0.014F;
-            // 
-            // line45
-            // 
-            this.line45.Height = 0.263F;
-            this.line45.Left = 18.495F;
-            this.line45.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
-            this.line45.LineWeight = 1F;
-            this.line45.Name = "line45";
-            this.line45.Top = 0.02000001F;
-            this.line45.Width = 0F;
-            this.line45.X1 = 18.495F;
-            this.line45.X2 = 18.495F;
-            this.line45.Y1 = 0.283F;
-            this.line45.Y2 = 0.02000001F;
-            // 
             // AtRptSalaryStatement_PointExpDtl
             // 
             this.Culture = new System.Globalization.CultureInfo("zh-HK");
@@ -7050,9 +7050,86 @@
             this.StyleSheet.Add(new DDCssLib.StyleSheetRule("font-family: Times New Roman; font-size: 14pt; font-weight: bold; font-style: ita" +
             "lic", "Heading2", "Normal"));
             this.StyleSheet.Add(new DDCssLib.StyleSheetRule("font-size: 13pt; font-weight: bold", "Heading3", "Normal"));
-            ((System.ComponentModel.ISupportInitialize)(this.textBox38)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPointWynn_HKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_CNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpWynnHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpWynnHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPointWynn_CNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_HKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpHKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardHKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardHKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpHKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtNotUniversal)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkHKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkHKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKDNonShare_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkWynnHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkWynnHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkWynnHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointWynnHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKD_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtUniversalWynn)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtUniversalWynn2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtUniversal2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCardExpenses)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox6)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCambodia_1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam_1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpUSD_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_USD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointUSD_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox38)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpTWD_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_TWD_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpTWD_P)).EndInit();
@@ -7077,10 +7154,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKD_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkPHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkCNY_A)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKD_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkCNYNonShare_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkHKD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkCNY_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkKRW_K)).EndInit();
@@ -7092,13 +7166,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExpCNYNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkCNYNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkCNYNonShare_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardHKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardHKD_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFCardExp)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox19)).EndInit();
@@ -7114,30 +7181,21 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExpPHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExpAUD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExpKRW_K)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpHKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtPointsOfTheMonth)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkHKD_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkPHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkKRW_K)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkHKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtExpenses)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpHKD_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpPHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpAUD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpKRW_K)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpHKDNonShare_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCardExpenses)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardHKD_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardPHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardAUD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardKRW_K)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardHKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMonthlyInterestPoints)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkHKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkPHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkKRW_K)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtNotUniversal)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardPHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardAUD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardKRW_K)).EndInit();
@@ -7181,10 +7239,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.textBox129)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGiftPoints)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNYNonShare_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPoints)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointPHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointAUD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointKRW_K)).EndInit();
@@ -7193,10 +7248,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpenses)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNYNonShare_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpPHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpAUD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpKRW_K)).EndInit();
@@ -7206,9 +7258,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbPoints)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkCNYNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkPHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKD_P)).EndInit();
@@ -7221,11 +7270,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNYNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_P)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbPoints)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKD_P)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkKRW_K)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkPHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_A)).EndInit();
@@ -7244,20 +7290,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardCNY_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpCNY_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardCNY_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtVietnam_1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox25)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKD_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkCNY_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkHKD_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBPointExp)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_HKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_CNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_HKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_CNYNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_PHP_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_HKD_P)).EndInit();
@@ -7284,10 +7325,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpCNY_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardCNY_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox27)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointHKD_C)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointCNY_C)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpHKD_C)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpCNY_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkHKD_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkCNY_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkCNY_C)).EndInit();
@@ -7301,50 +7338,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardUSD_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpUSD_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardUSD_C)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointUSD_C)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpUSD_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkUSD_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkUSD_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_USD_C)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUniversal2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUniversalWynn)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtUniversalWynn2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpWynnHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointWynnHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkWynnHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkWynnHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkWynnHKD_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkWynnHKD_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkWynnHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpWynnHKD_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardWynnHKD_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpWynnHKD_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardWynnHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPointWynn_HKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPointWynn_CNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.textBox3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFDrinkUSD_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtMthIntDrinkUSD_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotDrinkUSD_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExpUSD_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFExp_CardUSD_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExpUSD_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotExp_CardUSD_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalPointUSD_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotalExpUSD_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTelbDrinkUSD_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtCurTotBPoint_USD_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurrentBalance)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalKRW_K)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalCNY_A)).EndInit();
@@ -7357,10 +7358,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalHKDNonShare_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalCNY_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpHKD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpUSD_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpUSD_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpHKD_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpHKD_A)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpTWD_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_K)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNYNonShare_M)).EndInit();
@@ -7374,21 +7377,19 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpHKD_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_A)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpCNY_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpHKD_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpWynnHKD_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpWynnCNY_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalPointExpUSD_V)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalWynnCNY_M)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalUSD_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalCNY_C)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalHKD_C)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalUSD_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalCNY_V)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalTWD_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalHKD_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalCNY_K)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalWynnCNY_M)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalTWD_P)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalWynnHKD_M)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtGrandTotalUSD_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMacau)).EndInit();
@@ -7441,7 +7442,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.picture2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtBFTelbDrinkUSD_V)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }

@@ -550,6 +550,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetAdditionalFeeExpTranRp SetAdditionalFeeExpTran(SetAdditionalFeeExpTranRt pRt) {
+            SetAdditionalFeeExpTranRp _rp = new SetAdditionalFeeExpTranRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.SetAdditionalFeeExpTran(pRt, ref _ErrCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
         public string SetBFTran(SetBFTranRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;

@@ -1159,6 +1159,7 @@ namespace RollsMary.Data.Infos.Report {
             }
 
 
+     
 
             // New Salary statement active report template
             AtRptSalaryStatement_UE_Summary rptSalaryStatementSummary = new AtRptSalaryStatement_UE_Summary();

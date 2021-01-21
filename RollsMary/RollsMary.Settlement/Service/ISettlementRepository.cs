@@ -241,6 +241,8 @@ namespace RollsMary.Settlement.Service {
 
         Task<GetBFTranTransferLstRp> GetBFTranTransferLst(GetBFTranTransferLstRt pRt);
 
+        Task<SetAdditionalFeeExpTranRp> SetAdditionalFeeExpTran(SetAdditionalFeeExpTranRt pRt);
+
         Task<GetBFTranLstRp> GetBFTranLst(GetBFTranLstRt pRt);
 
         Task<GetSettleTranExpenseRp> GetSettleTranExpense(GetSettleTranExpenseRt pRt);

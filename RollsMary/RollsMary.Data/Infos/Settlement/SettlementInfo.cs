@@ -557,6 +557,22 @@ namespace RollsMary.Data.Infos.Settlement {
             }
         }
 
+        public List<SetAdditionalFeeExpTranResult> SetAdditionalFeeExpTran(SetAdditionalFeeExpTranRt pRt, ref int? pErrCode, ref string pMsg) {
+            List <SetAdditionalFeeExpTranResult> _rtnList = null;
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.SetAdditionalFeeExpTran(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pCustName, pRt.pExpenseDateTime, pRt.pInvoiceDatetime, pRt.pCurrency, pRt.pExpDesc, pRt.pAmount, pRt.pExtUpdBy, pRt.pRemark, pRt.pAuthorizerName, ref pErrCode, ref pMsg).ToList();
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         public string SetBFTran(SetBFTranRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {

@@ -451,6 +451,18 @@ namespace RollsMary.Settlement.Service {
             return _rtn;
         }
 
+        public async Task<SetAdditionalFeeExpTranRp> SetAdditionalFeeExpTran(SetAdditionalFeeExpTranRt pRt) {
+            SetAdditionalFeeExpTranRp _rtnList = new SetAdditionalFeeExpTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.SetAdditionalFeeExpTranAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
         public async Task<GetBFTran_ByRowIDRp> GetBFTran_ByRowId(long RowID) {
             GetBFTran_ByRowIDRp _rtn = new GetBFTran_ByRowIDRp();
             using (var _client = CreateClient()) {
