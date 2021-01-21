@@ -150,6 +150,8 @@
     <Compile Include="ViewModel\CounterRollOutSideViewModel.cs" />
     <Compile Include="ViewModel\CustChipTranTBShiftViewModel.cs" />
     <Compile Include="ViewModel\ForeignItemViewModel.cs" />
+    <Compile Include="ViewModel\PitRequestDtlViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupRollingRequestEditViewModel.cs" />
     <Compile Include="ViewModel\ReferrerExChangeCefViewModel.cs" />
     <Compile Include="ViewModel\ReferrerCefViewModel.cs" />
     <Compile Include="ViewModel\ProgramSettingCefViewModel.cs" />
@@ -213,6 +215,12 @@
     </Compile>
     <Compile Include="View\ForeignItemView.xaml.cs">
       <DependentUpon>ForeignItemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PitRequestDtlView.xaml.cs">
+      <DependentUpon>PitRequestDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupRollingRequestEditView.xaml.cs">
+      <DependentUpon>PopupRollingRequestEditView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ReferrerExChangeCefView.xaml.cs">
       <DependentUpon>ReferrerExChangeCefView.xaml</DependentUpon>
@@ -352,6 +360,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\ForeignItemView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PitRequestDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupRollingRequestEditView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -524,6 +540,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\RollingService\RollingService123.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\RollingService\RollingService13.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\RollingService\RollingService2.xsd">
@@ -821,6 +840,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetProcessCustExternalRollRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetProcessEditPitReuestDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRp.datasource">

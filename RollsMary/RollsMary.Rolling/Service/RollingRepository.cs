@@ -1,9 +1,9 @@
-﻿using RollsMary.Rolling.RollingService;
-using RollsMary.Share.Class;
-using RollsMary.Share.Global;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using RollsMary.Rolling.RollingService;
+using RollsMary.Share.Class;
+using RollsMary.Share.Global;
 
 namespace RollsMary.Rolling.Service {
     public class RollingRepository : IRollingRepository {
@@ -1526,6 +1526,18 @@ namespace RollsMary.Rolling.Service {
         }
 
         #region "SUNERP"
+
+        public SetProcessEditPitReuestDtlRp SetProcessEditPitReuestDtl(SetProcessEditPitReuestDtlRt pRt) {
+            SetProcessEditPitReuestDtlRp _rtn = new SetProcessEditPitReuestDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetProcessEditPitReuestDtl(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
 
         public async Task<GetAgentOverdueMarkerSummaryByAgentCodeInRp> GetAgentOverdueMarkerSummaryByAgentCodeIn(GetAgentOverdueMarkerSummaryByAgentCodeInRt pRt) {
             GetAgentOverdueMarkerSummaryByAgentCodeInRp _rtn = new GetAgentOverdueMarkerSummaryByAgentCodeInRp();

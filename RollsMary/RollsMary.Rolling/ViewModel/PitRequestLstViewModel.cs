@@ -1,4 +1,11 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
@@ -12,13 +19,6 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
 
 namespace RollsMary.Rolling.ViewModel {
     public class PitRequestLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -276,6 +276,16 @@ namespace RollsMary.Rolling.ViewModel {
                     __RedoIVRCommand = new RelayCommand<object>((param) => OnRedoIVR(param));
                 }
                 return __RedoIVRCommand;
+            }
+        }
+
+        private RelayCommand<object> __EditHistoryCommand;
+        public RelayCommand<object> EditHistoryCommand {
+            get {
+                if (__EditHistoryCommand == null) {
+                    __EditHistoryCommand = new RelayCommand<object>((param) => EditHistory(param));
+                }
+                return __EditHistoryCommand;
             }
         }
 
@@ -806,7 +816,6 @@ namespace RollsMary.Rolling.ViewModel {
                 wOperateRefNo = pRecord.wRefNoOperate,
                 wForeignRefNo = pRecord.wRefNoForeign,
                 wBPlayRefNo = pRecord.wRefNoBPlay,
-
                 wCanEditTableCheckOut = true,
                 wRollingKey = pRecord.wRollingKey ?? 0,
                 wTableCheckOutAmt = pRecord.wTableCheckOutAmt ?? 0,
@@ -1352,6 +1361,40 @@ namespace RollsMary.Rolling.ViewModel {
                 bData = pData
             });
             //}
+        }
+
+        private void EditHistory(object pData) {
+
+            //RedoIVRRequestedRID = _rt.RowID;
+            //IsIVR = _rt.IsIVR ?? 'N';
+
+            //SetPitRequestCageIVRRt _rtIVR = new SetPitRequestCageIVRRt();
+
+            //_rtIVR.pCompNo = LoginInfo.wCompNo;
+            //_rtIVR.pRequestRID = RedoIVRRequestedRID ?? 0;
+            //_rtIVR.pIVR = "Y";
+            //_rtIVR.pSettleUUID = "";
+            //if (_rt.RecStatus == 'W') {
+            //    _rtIVR.pUpdBy = base.UpdateUserRid ?? 0;
+            //} else {
+            //    _rtIVR.pUpdBy = _rt.UpdBy ?? 0;
+            //}
+            //Save_IVR(_rtIVR);
+
+            //if (SysInfo.IsTelB) {
+            //    CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVR_TelBView), "CheckIVR", new RollsMary.Base.Model.ActionByModel() {
+            //        IVRType = IVRType.CHECKING_PWD,
+            //        pAgentCodeIn = _rt.AgentCodeIn,
+            //        pUpLvlAgentCodeIn = "",
+            //        pType = ""
+            //    });
+            //} else {
+
+            GetPitRequestListResult GetPitRequestListData = pData as GetPitRequestListResult;
+            ModelBase _param = new ModelBase() { bData = GetPitRequestListData, bActionType = ActionType.EDIT, bFunctionCd = ViewModelCode.PITREQUESTDTL, bRowID = GetPitRequestListData.RowID ?? 0 };
+
+            CreatePage(typeof(PitRequestDtlView).Module.Name, typeof(PitRequestDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
+
         }
 
         private async void Save_Data(SetPitRequestCageActionRt pRt) {

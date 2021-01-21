@@ -101,6 +101,15 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pAgentCodeIn, pTicketNumber, pStartDT, pEndDT, pRecStatus, pReferNo, pSourceType);
 			return ((ISingleResult<GetPitRequestListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessEditPitReuestDtl")]
+		public ISingleResult<SetProcessEditPitReuestDtlResult> SetProcessEditPitReuestDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pBaseJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string pJson, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsReturnRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBaseJson, pJson, pMainCompNo, pIsReturnRID, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<SetProcessEditPitReuestDtlResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetPitRequestDtlResult
@@ -1186,6 +1195,8 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		
 		private string _ToAgentCName;
 		
+		private System.Nullable<long> _PitTranRequestDtlRID;
+		
 		public GetPitRequestListResult()
 		{
 		}
@@ -2018,6 +2029,48 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._ToAgentCName != value))
 				{
 					this._ToAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PitTranRequestDtlRID", DbType="BigInt")]
+		public System.Nullable<long> PitTranRequestDtlRID
+		{
+			get
+			{
+				return this._PitTranRequestDtlRID;
+			}
+			set
+			{
+				if ((this._PitTranRequestDtlRID != value))
+				{
+					this._PitTranRequestDtlRID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessEditPitReuestDtlResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetProcessEditPitReuestDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

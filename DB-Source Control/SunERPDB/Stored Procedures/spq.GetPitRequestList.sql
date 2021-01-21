@@ -8,21 +8,21 @@ CREATE PROCEDURE [spq].[GetPitRequestList]
 			exec [spq].[GetPitRequestList] 0, '', '' ,'', NULL, NULL, 'W', ''
 	*/
 
-	@pCompNo			INT,
-	@pCageCodeIn		VARCHAR(14),
-	@pAgentCodeIn		VARCHAR(14),
-	@pTicketNumber		VARCHAR(10),
-	@pStartDT			DATETIME2(7),
-	@pEndDT				DATETIME2(7),
-	@pRecStatus			VARCHAR(20),  -- 可接受多於一個recstatus
-	@pReferNo			VARCHAR(30),
-	@pSourceType		VARCHAR(15)
+	@pCompNo			INT=25,
+	@pCageCodeIn		VARCHAR(14)='2500000001',
+	@pAgentCodeIn		VARCHAR(14)='',
+	@pTicketNumber		VARCHAR(10)='',
+	@pStartDT			DATETIME2(7)=NULL,
+	@pEndDT				DATETIME2(7)=NULL,
+	@pRecStatus			VARCHAR(20)='',  -- 可接受多於一個recstatus
+	@pReferNo			VARCHAR(30)='',
+	@pSourceType		VARCHAR(15)=''
 AS
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
 	-- interfering with SELECT statements.
 	SET NOCOUNT ON;
-
+	  
 
 	DECLARE
 	@sCompNo			INT = @pCompNo,
@@ -35,8 +35,8 @@ BEGIN
 	@sReferNo			VARCHAR(30) = @pReferNo,
 	@sSourceType		VARCHAR(15) = @pSourceType
 
-	
-	/*DECLARE @sResult TABLE
+			/*
+	DECLARE @sResult TABLE
 	(
 		RowID					BIGINT,	
 		TicketNumber			VARCHAR(10),
@@ -78,7 +78,7 @@ BEGIN
 		AUOTHER					CHAR(1),
 		LabelCashSecretPlay		CHAR(1),
 		LabelCreditSecretPlay	CHAR(1),
-		ShowType				varchar(5),
+		ShowType				varchar(5),				                  
 		SeqNo					INT,
 		IVRPwd                  varchar(500),
 		CardCode                NVARCHAR(5),  
@@ -89,10 +89,12 @@ BEGIN
 		IsTransferCentre        CHAR(1),
 		TransferCentreGUID      VARCHAR(30),
 		ToAgentCode             NVARCHAR(20),
-		ToAgentCName            NVARCHAR(50)
+		ToAgentCName            NVARCHAR(50),
+		PitTranRequestDtlRID BIGINT
+
 	)
 	select * from @sResult return
-	--*/
+		   */
 
 	
 
@@ -423,7 +425,7 @@ BEGIN
 		mu.wCName,
 		ptrd.ToAgentCodeIn,
 		ISNULL(ma.wAgentCode_Display,'') AS ToAgentCodeInDisplay,
-		ISNULL(ma.wAgentCode,'') AS ToAgentCode,
+		ISNULL(ma.wAgentCode,'') AS ToAgentCode,							   
 		ISNULL(ma.wCName,'') AS ToAgentCName
 	FROM SUNERP.dbo.PitTranRequestDtl ptrd
 	INNER JOIN #sPitTranRequest ptr ON ptr.RowID = ptrd.PitTranRequestRID
@@ -450,8 +452,7 @@ BEGIN
 		--INNER JOIN RollsMary.dbo.eRollingCentre erc
 		--	ON erc.wBatchGuid = ercd.wBatchGuid
 		--WHERE
-		--ptrd.RollType = 'CHIPI' 
-
+		--ptrd.RollType = 'CHIPI' 		
 	    SELECT
 			ptrd.PitTranRequestRID,
 			ptrd.RowID,
@@ -467,10 +468,8 @@ BEGIN
 		INNER JOIN RollsMary.dbo.eRollingCentre erc
 			ON erc.wBatchGuid = ercd.wBatchGuid
 		WHERE ptrd.RollTranNo <>''
-		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.RollTranNo,erc.wRefNo,ercd.wRefNo
-		
-		UNION ALL
-		
+		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.RollTranNo,erc.wRefNo,ercd.wRefNo	
+		UNION ALL						 		
 		SELECT
 			ptrd2.PitTranRequestRID,
 			ptrd2.RowID,
@@ -487,10 +486,8 @@ BEGIN
 			ON erc.wBatchGuid = ercd.wBatchGuid
 		INNER JOIN #sPitTranRequestDtl ptrd2 ON ptrd.PitTranRequestRID = ptrd2.PitTranRequestRID
 		WHERE ptrd.ReferNo <> '' AND ptrd.RollType = 'CHIPI'
-		GROUP BY ptrd2.RowID,ptrd2.PitTranRequestRID,ptrd.ReferNo,erc.wRefNo,ercd.wRefNo
-		
-		UNION ALL
-		
+		GROUP BY ptrd2.RowID,ptrd2.PitTranRequestRID,ptrd.ReferNo,erc.wRefNo,ercd.wRefNo	   		
+		UNION ALL										
 		SELECT
 			ptrd.PitTranRequestRID,
 			ptrd.RowID,
@@ -519,10 +516,8 @@ BEGIN
 			ON ptrd.RollTranNo = etdbp.wTranNo
 		LEFT JOIN RollsMary.dbo.eRollTran et ON ptrd.RollTranNo = et.wTranNo 
 		WHERE ptrd.RollTranNo <>'' AND ptrd.ShowType IN ('B','BX')
-		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.RollTranNo,etdbp.wBPlayTranRefNo,et.wCardCode
-		
+		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd.RollTranNo,etdbp.wBPlayTranRefNo,et.wCardCode 		
 		UNION ALL
-		
 		SELECT
 			ptrd.PitTranRequestRID,
 			ptrd.RowID,
@@ -532,8 +527,19 @@ BEGIN
 		FROM #sPitTranRequestDtl ptrd
 		inner JOIN dbo.PitTranRequestDtl ptrd2 ON ptrd.PitTranRequestRID = ptrd2.PitTranRequestRID AND ptrd2.ReferNo <>'' AND ptrd2.RollType = 'BPLAY'
 		--LEFT JOIN RollsMary.dbo.eRollTranDtlBPlay etdbp ON ptrd.ReferNo = etdbp.wBPlayTranRefNo
-		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd2.ReferNo
-        
+		GROUP BY ptrd.RowID,ptrd.PitTranRequestRID,ptrd2.ReferNo		
+		UNION ALL
+        SELECT
+			ptrd.PitTranRequestRID,
+			ptrd.RowID,
+			ptrd.RollTranNo AS RollTranNo,
+			ebpt.wRefNo AS BTARefNo,
+			'' AS CardCode
+		FROM #sPitTranRequestDtl ptrd
+		INNER JOIN Rollsmary.dbo.eChipTran ect ON ect.wRefNo=ptrd.ReferNo 
+		INNER JOIN Rollsmary.dbo.eChipTranMapping ectm ON ectm.wChipTranRid=ect.RowID AND ectm.wType='BPLAY_B'
+		INNER JOIN Rollsmary.dbo.eBPlayTran ebpt ON ebpt.wRefNo=ectm.wRefNo
+		WHERE ISNULL(ptrd.ReferNo,'')!=''  		
 	),
 	cteATARefNo AS (
 		SELECT 
@@ -607,7 +613,8 @@ BEGIN
 		CASE WHEN ISNULL(citc.PitTranRequestRID,0)=0 THEN 'N' ELSE 'Y' END AS IsTransferCentre,
 		CASE WHEN citc.CountGUID=1 THEN citc.ReferNo ELSE '' END AS TransferCentreGUID,
 		ptrd.ToAgentCode,
-		ptrd.ToAgentCName
+		ptrd.ToAgentCName,
+		ptrd.RowID AS 	PitTranRequestDtlRID
 	FROM #sPitTranRequest ptr
 	INNER JOIN #sPitTranRequestDtl ptrd ON ptrd.PitTranRequestRID = ptr.RowID
 	LEFT JOIN cteATARefNo carn ON carn.RollTranNo = ptrd.RollTranNo AND carn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = carn.RowID

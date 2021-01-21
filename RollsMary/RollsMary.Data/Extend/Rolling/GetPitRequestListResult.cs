@@ -1,5 +1,5 @@
-﻿using RollsMary.Share.Resources;
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
     public partial class GetPitRequestListResult {
@@ -256,5 +256,18 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext {
                 _IsBPlayCompany = value;
             }
         }
+
+
+        private string _RecordState = "";
+        [DataMember]
+        public string RecordState {
+            get {
+                return _RecordState;
+            }
+            set {
+                _RecordState = value;
+            }
+        }
+
     }
 }

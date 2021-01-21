@@ -2732,6 +2732,29 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<SetProcessEditPitReuestDtlResult> SetProcessEditPitReuestDtl(SetProcessEditPitReuestDtlRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetProcessEditPitReuestDtlResult> _rtnList = null;
+            try {
+                using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
+                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                        TestMode = "0",
+                        NonceToken = ""
+                    };
+                    string _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                    string _pJson = JsonConvert.SerializeObject(pRt.wLst);
+
+                    _rtnList = _dc.SetProcessEditPitReuestDtl(_pBaseJson, _pJson, pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         public List<GetPitRequestListResult> GetPitRequestList(GetPitRequestListRt pRt, ref string pMsg) {
             List<GetPitRequestListResult> _rtnList = null;
             try {
@@ -3196,6 +3219,10 @@ namespace RollsMary.Data.Infos.Rolling {
                 throw new Exception(_ex.Message);
             }
         }
+
+
+
+
         #endregion
 
     }

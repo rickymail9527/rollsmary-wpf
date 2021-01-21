@@ -39,6 +39,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Register<Popup.PopupRequestRemarkViewModel>();
             SimpleIoc.Default.Register<Popup.PopupRollingCentreExchangeCurrViewModel>();
             SimpleIoc.Default.Register<PitRequestLstViewModel>();
+            SimpleIoc.Default.Register<PitRequestDtlViewModel>();
             SimpleIoc.Default.Register<Popup.PopupRollingCentreTipsViewModel>();
             SimpleIoc.Default.Register<Popup.PopupRollingCenterPokerViewModel>();
             SimpleIoc.Default.Register<Popup.PopupRollingCentreFundProcessingViewModel>();
@@ -48,6 +49,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Register<ReferrerCefViewModel>();
             SimpleIoc.Default.Register<ReferrerExChangeCefViewModel>();
             SimpleIoc.Default.Register<AgentApplicationTokenViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupRollingRequestEditViewModel>();
         }
 
         public static BuyChipCurrMthViewModel BuyChipCurrMth(string pKey) {
@@ -248,6 +250,21 @@ namespace RollsMary.Rolling.ViewModel {
             return _vm;
         }
 
+        public static PitRequestDtlViewModel PitRequestDtl(string pKey) {
+            string _key = Func.Get_RealKey<PitRequestDtlViewModel>(pKey);
+            PitRequestDtlViewModel _vm = ServiceLocator.Current.GetInstance<PitRequestDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupRollingRequestEditViewModel PopupRollingRequestEdit(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingRequestEditViewModel>(pKey);
+            Popup.PopupRollingRequestEditViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingRequestEditViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
         public static Popup.PopupRequestRemarkViewModel PopupRequestRemark(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupRequestRemarkViewModel>(pKey);
             Popup.PopupRequestRemarkViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRequestRemarkViewModel>(_key);
@@ -329,6 +346,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<RollingViewModel>();
             SimpleIoc.Default.Unregister<RollTranMgmLstViewModel>();
             SimpleIoc.Default.Unregister<PitRequestLstViewModel>();
+            SimpleIoc.Default.Unregister<PitRequestDtlViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupRollingConfirmViewMode>();
             SimpleIoc.Default.Unregister<RollTranTBLstViewModel>();
             SimpleIoc.Default.Unregister<CounterBalRollingAmtViewModel>();
@@ -351,6 +369,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<ReferrerCefViewModel>();
             SimpleIoc.Default.Unregister<ReferrerExChangeCefViewModel>();
             SimpleIoc.Default.Unregister<AgentApplicationTokenViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingRequestEditViewModel>();
         }
     }
 }

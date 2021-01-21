@@ -1,7 +1,7 @@
-﻿using RollsMary.Rolling.RollingService;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using RollsMary.Rolling.RollingService;
 
 namespace RollsMary.Rolling.Service {
     public interface IRollingRepository {
@@ -221,5 +221,6 @@ namespace RollsMary.Rolling.Service {
 
         Task<GetPokerAgentRollInfoRp> GetPokerAgentRollInfo(GetPokerAgentRollInfoRt pRt);
         Task<GetBlackListInfoByMatchKeyV2Rp> GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
+        SetProcessEditPitReuestDtlRp SetProcessEditPitReuestDtl(SetProcessEditPitReuestDtlRt pRt);
     }
 }

@@ -707,6 +707,20 @@
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
+                                                                                <GridViewColumn Width="80" Header="">
+                                                                                    <!--修改紀錄-->
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <Button
+                                                                                                HorizontalAlignment="Center"
+                                                                                                Command="{Binding Path=DataContext.EditHistoryCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                                CommandParameter="{Binding}"
+                                                                                                Content="{x:Static lang:Lang.txtEditHistory}"
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                            </Button>
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>
                                                                                 <GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding ShowType}"
@@ -1390,7 +1404,20 @@
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
-
+                                                                                <GridViewColumn Width="80" Header="">
+                                                                                    <!--修改紀錄-->
+                                                                                    <GridViewColumn.CellTemplate>
+                                                                                        <DataTemplate>
+                                                                                            <Button
+                                                                                                HorizontalAlignment="Center"
+                                                                                                Command="{Binding Path=DataContext.EditHistoryCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                                CommandParameter="{Binding}"
+                                                                                                Content="{x:Static lang:Lang.txtEditHistory}"
+                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                            </Button>
+                                                                                        </DataTemplate>
+                                                                                    </GridViewColumn.CellTemplate>
+                                                                                </GridViewColumn>
                                                                                 <GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding TranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestTranTypeLst.Options}}"

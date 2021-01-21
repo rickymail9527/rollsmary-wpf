@@ -1,8 +1,8 @@
-﻿using RollsMary.Data.RequestModels.Rolling;
+﻿using System.ServiceModel;
+using System.ServiceModel.Web;
+using RollsMary.Data.RequestModels.Rolling;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Rolling;
-using System.ServiceModel;
-using System.ServiceModel.Web;
 
 namespace RollsMary.Wcf.Interfaces {
 
@@ -569,6 +569,11 @@ namespace RollsMary.Wcf.Interfaces {
         GetBlackListInfoByMatchKeyV2Rp GetBlackListInfoByMatchKeyV2(GetBlackListInfoByMatchKeyV2Rt pRt);
 
         #region SUNERP
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessEditPitReuestDtl")]
+        SetProcessEditPitReuestDtlRp SetProcessEditPitReuestDtl(SetProcessEditPitReuestDtlRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

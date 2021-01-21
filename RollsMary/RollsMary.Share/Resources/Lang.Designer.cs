@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -18682,6 +18682,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 修改後的紀錄.
+        /// </summary>
+        public static string txt_EditPitRequestRecord {
+            get {
+                return ResourceManager.GetString("txt_EditPitRequestRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不包括柴戶口轉碼.
         /// </summary>
         public static string txt_ExcludePropsChipAcct {
@@ -18804,6 +18813,15 @@ namespace RollsMary.Share.Resources {
         public static string txt_NaturalResources_Food_Agriculture {
             get {
                 return ResourceManager.GetString("txt_NaturalResources_Food_Agriculture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 原來的內容.
+        /// </summary>
+        public static string txt_OrgPitRequestRecord {
+            get {
+                return ResourceManager.GetString("txt_OrgPitRequestRecord", resourceCulture);
             }
         }
         
@@ -33948,6 +33966,15 @@ namespace RollsMary.Share.Resources {
         public static string txtEditableLookUpItemLst {
             get {
                 return ResourceManager.GetString("txtEditableLookUpItemLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 修改紀錄.
+        /// </summary>
+        public static string txtEditHistory {
+            get {
+                return ResourceManager.GetString("txtEditHistory", resourceCulture);
             }
         }
         
@@ -79474,6 +79501,15 @@ namespace RollsMary.Share.Resources {
         public static string typePITPAD_ROOT_Core {
             get {
                 return ResourceManager.GetString("typePITPAD_ROOT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 帳房修改紀錄.
+        /// </summary>
+        public static string typePITREQUESTDTL_Core {
+            get {
+                return ResourceManager.GetString("typePITREQUESTDTL_Core", resourceCulture);
             }
         }
         

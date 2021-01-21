@@ -426,7 +426,10 @@
         public const string ROLLCENTERLST = "ROLLCENTERLST";
         public const string ROLLCENTERDTL = "ROLLCENTERDTL";
         public const string PITREQUESTLST = "PITREQUESTLST";
+        public const string PITREQUESTDTL = "PITREQUESTDTL";
+        public const string PITREQUESTEDIT = "PITREQUESTEDIT";
         public const string POPUPPITREQUESTREMARK = "POPUPPITREQUESTREMARK";
+
 
         //public const string POPROLLINGOUTSIDE = "POPROLLINGOUTSIDE";
         public const string POPROLLINGCHIPI = "POPROLLINGCHIPI";

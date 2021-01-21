@@ -1,4 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿using System;
+using System.Linq;
+using System.ServiceModel;
+using System.Xml.Linq;
+using Newtonsoft.Json;
 using RollsMary.Data;
 using RollsMary.Data.Infos.Rolling;
 using RollsMary.Data.RequestModels.Rolling;
@@ -7,10 +11,6 @@ using RollsMary.Share.Helper;
 using RollsMary.Wcf.Helpers;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Rolling;
-using System;
-using System.Linq;
-using System.ServiceModel;
-using System.Xml.Linq;
 
 namespace RollsMary.Wcf.Services {
 
@@ -1559,6 +1559,25 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+
+        public SetProcessEditPitReuestDtlRp SetProcessEditPitReuestDtl(SetProcessEditPitReuestDtlRt pRt) {
+            SetProcessEditPitReuestDtlRp _rp = new SetProcessEditPitReuestDtlRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.SetProcessEditPitReuestDtl(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
 
         public string SetPitRequestCageAction(SetPitRequestCageActionRt pRt) {
             int? _ErrCode = 0;
