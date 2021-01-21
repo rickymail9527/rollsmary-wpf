@@ -4680,5 +4680,19 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public string SetTranLogDetail(SetTranLogDetailRt pRt) {
+            string _rtn = String.Empty;
+
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rtn = _info.SetTranLogDetail(pRt, ref _ErrCode, ref _msg);
+            } catch (Exception _ex) {
+                _rtn = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rtn;
+        }
     }
 }
