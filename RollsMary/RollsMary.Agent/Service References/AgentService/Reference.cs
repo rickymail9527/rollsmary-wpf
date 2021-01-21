@@ -3513,13 +3513,28 @@ namespace RollsMary.Agent.AgentService {
         private string pChipTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pEndDTField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pEndDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pPlayTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pStartDTField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pStartDateField;
@@ -3551,6 +3566,45 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCompNo {
+            get {
+                return this.pCompNoField;
+            }
+            set {
+                if ((this.pCompNoField.Equals(value) != true)) {
+                    this.pCompNoField = value;
+                    this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pEndDT {
+            get {
+                return this.pEndDTField;
+            }
+            set {
+                if ((this.pEndDTField.Equals(value) != true)) {
+                    this.pEndDTField = value;
+                    this.RaisePropertyChanged("pEndDT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> pEndDate {
             get {
                 return this.pEndDateField;
@@ -3577,6 +3631,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocation {
+            get {
+                return this.pLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLocationField, value) != true)) {
+                    this.pLocationField = value;
+                    this.RaisePropertyChanged("pLocation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string pPlayType {
             get {
                 return this.pPlayTypeField;
@@ -3585,6 +3652,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pPlayTypeField, value) != true)) {
                     this.pPlayTypeField = value;
                     this.RaisePropertyChanged("pPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pStartDT {
+            get {
+                return this.pStartDTField;
+            }
+            set {
+                if ((this.pStartDTField.Equals(value) != true)) {
+                    this.pStartDTField = value;
+                    this.RaisePropertyChanged("pStartDT");
                 }
             }
         }
@@ -53914,6 +53994,9 @@ namespace RollsMary.Agent.AgentService {
         private string wTableNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTtlWinLossHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -54769,6 +54852,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wTableNameField, value) != true)) {
                     this.wTableNameField = value;
                     this.RaisePropertyChanged("wTableName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTtlWinLossHKD {
+            get {
+                return this.wTtlWinLossHKDField;
+            }
+            set {
+                if ((this.wTtlWinLossHKDField.Equals(value) != true)) {
+                    this.wTtlWinLossHKDField = value;
+                    this.RaisePropertyChanged("wTtlWinLossHKD");
                 }
             }
         }

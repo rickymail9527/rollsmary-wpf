@@ -386,6 +386,25 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //GetCustWinLossTranList
+        public List<DataContext.SUNERP.ReportContext.GetCustWinLossTranListResult> GetCustWinLossTranList(string pAgentCodeIn, string pLineGrp, DateTime? pStartDate, DateTime? pEndDate, string pPlayType, string pChipType, string pLocation, int pCompNo, string pCurrCode, DateTime? pStartDT, DateTime? pEndDT, string pSort, int pPageSize, int pPageNum, ref string pMsg) {
+            List<DataContext.SUNERP.ReportContext.GetCustWinLossTranListResult> _rtnList = new List<DataContext.SUNERP.ReportContext.GetCustWinLossTranListResult>();
+
+            try {
+
+                using (DataContext.SUNERP.ReportContext.ReportDataContext _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString)) {
+                    _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, "", pLocation, pCompNo, pCurrCode, pStartDT, pEndDT, pSort, pPageSize, pPageNum, ref pMsg).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
+
         //GetRptHotelRoomReservedResult
         public List<GetRptHotelRoomReservedResult> GetRptHotelRoomReserved(int pCompNo, DateTime pBookingDate) {
             try {
