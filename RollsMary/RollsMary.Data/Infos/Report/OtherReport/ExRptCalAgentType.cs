@@ -145,7 +145,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["AB" + _rowNum].Value = _rec.wPlace_DownGamblersCount;
                         _ws.Cells["AC" + _rowNum].Value = _convertor.Convert(_rec.wRolling_A, null, null, null);
                         _ws.Cells["AD" + _rowNum].Value = _convertor.Convert(_rec.wRolling_B, null, null, null);
-                        _ws.Cells["AE" + _rowNum].Value = _convertor.Convert(_rec.wTeleBet, null, null, null);
+                        //_ws.Cells["AE" + _rowNum].Value = _convertor.Convert(_rec.wTeleBet, null, null, null);
 
                         _rowNum++;
                     }

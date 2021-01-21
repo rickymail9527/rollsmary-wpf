@@ -1960,7 +1960,7 @@
                                         Text="{x:Static lang:Lang.txtOperateRate}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
-                                <StackPanel
+                                <!--<StackPanel
                                     Margin="2,5,0,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
@@ -1970,7 +1970,7 @@
                                         Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}"
                                         Text="{x:Static lang:Lang.txtTelBatRate}"
                                         TextWrapping="Wrap" />
-                                </StackPanel>
+                                </StackPanel>-->
                             </StackPanel>
                         </Grid>
                         <Border.InputBindings>

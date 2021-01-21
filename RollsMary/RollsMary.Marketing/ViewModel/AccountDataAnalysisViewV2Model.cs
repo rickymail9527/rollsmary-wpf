@@ -1952,8 +1952,8 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
                 case "TotalRollingTelebet":
                 case "TotalRollingTel":
-                    _rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet;
-                    break;
+                    //_rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet;
+                    //break;
                 case "TotalRollingCNY_USED":
                     _rtn = Lang.txtAgentList_Product + "-" + Lang.txtCNY + "-" + Lang.txtInUsed;
                     break;
@@ -1961,8 +1961,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _rtn = Lang.txtAgentList_Product + "-" + Lang.txtOperate + "-" + Lang.txtInUsed;
                     break;
                 case "TotalRollingTelebet_USED":
-                    _rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet + "-" + Lang.txtInUsed;
-                    break;
+                    //_rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet + "-" + Lang.txtInUsed;
+                    //break;
                 case "TotalRollingCNY_NOTUSE":
                     _rtn = Lang.txtAgentList_Product + "-" + Lang.txtCNY + "-" + Lang.txtNotUsed;
                     break;
@@ -1970,8 +1970,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _rtn = Lang.txtAgentList_Product + "-" + Lang.txtOperate + "-" + Lang.txtNotUsed;
                     break;
                 case "TotalRollingTelebet_NOTUSE":
-                    _rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet + "-" + Lang.txtNotUsed;
-                    break;
+                    //_rtn = Lang.txtAgentList_Product + "-" + Lang.txtTelebet + "-" + Lang.txtNotUsed;
+                    //break;
                 case "AppointmentValid":
                     _rtn = Lang.txtAgentLst_AppointmentValid;
                     break;
@@ -2073,8 +2073,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_B;
                     break;
                 case "AreaOverseaProduct_AREAOVERSEAPRODUCT_ROLLING_TEL":
-                    _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_Tel;
-                    break;
+                    //_rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_Tel;
+                    //break;
                 case "AreaOverseaProduct_AREAOVERSEAPRODUCT_ROLLING_OPERATE":
                     _rtn = Lang.txtMDFilter_AreaOverseaProduct_Rolling_Op;
                     break;
