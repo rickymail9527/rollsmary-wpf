@@ -1,0 +1,36 @@
+--OP#25772
+SP:
+[spa].[SetProcessRollingCentreSpecialSet]
+[test].[SetProcessRollingCentreSpecialSet]
+[spq].[GetRollingCentreSpecialSetList]
+
+dbo
+[dbo].[RollingCentreSpecialSet]
+[dbo].[mFunction]
+-------insert dbo.mFunction scripts
+INSERT INTO RollsMary.dbo.mFunction(wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,
+wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock) 
+Values('ROLLINGCENTRESPECIALSETLST','SYSTEM','RollsMary.Master.View.RollingCentreSpecialSetLstView','INSERT','A','RollsMary.Master.dll',
+7,'N','N','N','N','N','N','N')
+
+INSERT INTO RollsMary.dbo.mFunction(wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,
+wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock) 
+Values('ROLLINGCENTRESPECIALSETLST','SYSTEM','RollsMary.Master.View.RollingCentreSpecialSetLstView','MENU','A','RollsMary.Master.dll',
+7,'N','N','N','N','N','N','N')
+
+INSERT INTO RollsMary.dbo.mFunction(wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,
+wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock) 
+Values('ROLLINGCENTRESPECIALSETLST','SYSTEM','RollsMary.Master.View.RollingCentreSpecialSetLstView','RESET','A','RollsMary.Master.dll',
+7,'N','N','N','N','N','N','N')
+
+INSERT INTO RollsMary.dbo.mFunction(wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,
+wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock) 
+Values('ROLLINGCENTRESPECIALSETLST','SYSTEM','RollsMary.Master.View.RollingCentreSpecialSetLstView','SEARCH','A','RollsMary.Master.dll',
+7,'Y','N','N','N','N','Y','N')
+
+INSERT INTO RollsMary.dbo.mFunction(wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,
+wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock) 
+Values('ROLLINGCENTRESPECIALSETLST','SYSTEM','RollsMary.Master.View.RollingCentreSpecialSetLstView','UPDATE','A','RollsMary.Master.dll',
+7,'Y','N','N','N','N','N','N')
+
+

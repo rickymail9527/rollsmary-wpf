@@ -1,0 +1,4 @@
+DELETE FROM  mParam WHERE  wFunctionCd ='ROLLING1RPT' AND wLabelName ='txtTelbV2'
+DELETE FROM  mParam WHERE  wFunctionCd ='ROLLING1RPT' AND wLabelName ='global_txtSCMTelB'
+DELETE FROM  mParam WHERE  wFunctionCd ='RBPLAYCUSTWLRPT' AND wLabelName ='txtShowEasyBetBOnly'
+DELETE FROM  mParam WHERE  wFunctionCd ='RBPLAYCUSTWLRPT' AND wLabelName ='txtShowSCMv3BOnly'

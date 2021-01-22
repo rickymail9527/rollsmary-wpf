@@ -1,0 +1,2 @@
+﻿1.[RollsMary].[spq].[GetAgentProfileCheckInSMSSet]
+2.[SUNERP].[spq].[GetAgentProfileCheckInSMSSet]

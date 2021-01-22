@@ -1,0 +1,4 @@
+﻿1.[RollsMary].[spq].[GetRptRollingSum]
+2.[RollsMary].[spq].[GetRptRollRatioEnq]	
+3.[RollsMary].[spq].[GetRptRollingLstDtl]
+4.[RollsMary].[spq].[GetRptRollingSumDaily]

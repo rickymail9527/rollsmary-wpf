@@ -1,0 +1,19 @@
+﻿1.update RollsMary.dbo.mFlowSet
+UPDATE RollsMary.dbo.mFlowSet
+SET wQueryForNew=N'DECLARE @pBPlayRefNo VARCHAR(20) = ''''
+
+SELECT @pBPlayRefNo = ttpti.RefNo
+FROM SUNERP.dbo.TelebetTranDtl ttd
+INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = ttd.AdmissionID AND ttpti.PlayType = ''BPLAY''
+WHERE ttd.RowID = @pTelebetTranDtlRowID
+
+SELECT wFunctionCd = ''MARKERDTLV2'', wBPlayRefNo = bt.wRefNo,   bAgentCodeIn = bt.wAgentCodeIn, 
+	   wCustomerRID = bt.wCustomerRID , wAmount = (btd.wRollAmount * (100 - ISNULL(bpta.wRatio,0)) / 100), wCurrCode = btd.wCapitalCurrCode, 
+	   wHoldAmt =   CASE WHEN ISNULL(bt.wIsMaxIOU,''N'') = ''Y'' THEN (btd.wRollAmount * (100 - ISNULL(bpta.wRatio,0)) / 100)   WHEN bt.wCapLimitAmt > 0 THEN bt.wCapLimitAmt ELSE   MAX(bt.wCapital) * (1-bpta.wRatio/100) * ISNULL(btd.wCapitalFxRate,''1'') * ISNULL(btd.wCustFxRate,''1'') / ISNULL(btd.wCapitalFxRateDiv,''1'') / ISNULL(btd.wCustFxRateDiv,''1'') END,  
+	   bt.wRollSource,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType, wTelebetTranDtlRowID = @pTelebetTranDtlRowID  
+FROM dbo.eBPlayTran bt   
+INNER JOIN dbo.eBPlayTranDtl btd  ON bt.RowID = btd.wBPlayTranRID  
+INNER JOIN dbo.eBPlayTranAgent bpta  ON bpta.wBPlayTranRID = btd.wBPlayTranRID  AND bpta.wAgentCodeIn = bt.wAgentCodeIn  
+WHERE wRefNo = @pBPlayRefNo  
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode, btd.wCapitalCurrCode,btd.wRollAmount,  bt.wIsMaxIOU,bt.wMaxIOUHoldAmt,bt.wCapLimitAmt,btd.wCapitalFxRate,btd.wCustFxRate,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,bt.wRollSource,  bpta.wBPlayTranRID,bpta.wAgentCodeIn,bpta.wRatio,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType'
+WHERE wFlowCd = 'SCMV3_BPlay' AND wFunctionCd = 'MARKERDTLV2'

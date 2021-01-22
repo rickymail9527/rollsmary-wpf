@@ -1,0 +1,136 @@
+﻿<local:BaseCore x:Class="RollsMary.Operate.View.OperateCompShareDtlView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+            xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+            xmlns:helper="clr-namespace:RollsMary.Share.Helper;assembly=RollsMary.Share"  
+            xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+            xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base" 
+            xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+            mc:Ignorable="d" 
+             >
+    <DockPanel>
+        <DockPanel.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        </DockPanel.Resources>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock x:Name="tbHeader" Text="{x:Static lang:Lang.ePopupOperateCompShareDtl}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        </StackPanel>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+
+                <StackPanel Name ="spl2a" Orientation="Horizontal" Visibility="{Binding VisUcAgentView}" Margin="40 0 0 0">
+                    <uc:UcAgentView x:Name="ucAgent" Margin="0,5,0,0" DataContext="{Binding UcAgentVM}"  />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="40,0,0,5">
+                    <StackPanel x:Name="spCName" Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.txtCustName}" Style="{StaticResource LabelStyle}" Width="100"/>
+                        <TextBox x:Name="tbCName" MaxLength="40" MinWidth="100" >
+                            <TextBox.Text>
+                                <Binding Mode="TwoWay" Path="OpCompDtlEntry.wCName" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                            </TextBox.Text>
+                        </TextBox>
+                    </StackPanel>
+
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="40,0,0,5">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:DbLang.wCreateDate}" Style="{StaticResource LabelStyle}" Width="100"/>
+
+                        <DatePicker x:Name="dpCreateDate" SelectedDate="{Binding OpCompDtlEntry.wCreateDateTime, Mode=TwoWay}" IsEnabled="{Binding IsDpCreateDateEnable}"></DatePicker>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="40,0,0,5">
+                    <StackPanel  Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.txtTelSMS}" Style="{StaticResource LabelStyle}" Width="100" TextAlignment="Right"/>
+                        <TextBox x:Name="tbTelSMS" MaxLength="200" Width="500" Height="70" Style="{StaticResource TextContentStyle}" AcceptsReturn="True"  VerticalScrollBarVisibility="Visible" TextWrapping="Wrap">
+                            <TextBox.Text>
+                                <Binding Mode="TwoWay" Path="OpCompDtlEntry.wTelSMS"/>
+                            </TextBox.Text>
+                        </TextBox>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="40,0,0,5">
+                    <StackPanel  Orientation="Horizontal">
+                        <TextBlock Text="{x:Static lang:Lang.txtSharePercent}" Style="{StaticResource LabelStyle}" Width="100" TextAlignment="Right"/>
+                        <!--<TextBox x:Name="tbSharePercent" MaxLength="40" MinWidth="100" >
+                                            <TextBox.Text>
+                                                <Binding Mode="TwoWay" Path="wSharePercentage" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                            </TextBox.Text>
+                                        </TextBox>-->
+
+                        <TextBox Text="{Binding OpCompDtlEntry.wShare, Mode=TwoWay, StringFormat='#'}" Width="100"></TextBox>
+                    </StackPanel>
+
+
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="40,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}" Width="100" TextAlignment="Right"/>
+                    <TextBox x:Name="tbRemark" Width="480" AcceptsReturn="True" MinHeight="100" MaxLength="500" TextWrapping="Wrap" Style="{StaticResource TextContentStyle}" VerticalScrollBarVisibility="Auto">
+                        <TextBox.Text>
+                            <Binding Mode="TwoWay" Path="OpCompDtlEntry.wRemark" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                        </TextBox.Text>
+                    </TextBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="120,5,0,5">
+                    <CheckBox x:Name="chkIsManagement" VerticalAlignment="Center" VerticalContentAlignment="Center" 
+                          Content="{x:Static lang:Lang.txtManagement}" 
+                                    Margin="20,0,0,0" IsChecked="{Binding IsManagement, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" >
+                    </CheckBox>
+                    <CheckBox x:Name="chkUseAppNotify" VerticalAlignment="Center" VerticalContentAlignment="Center" 
+                          Content="{x:Static lang:DbLang.wUseAppNotify}" 
+                                    Margin="20,0,0,0" Visibility="Collapsed" >
+                        <CheckBox.IsChecked>
+                            <Binding Mode="TwoWay" Path="OpCompDtlEntry.wUseAppNotify" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                        </CheckBox.IsChecked>
+                    </CheckBox>
+                    <CheckBox x:Name="chkSendSMS" VerticalAlignment="Center" VerticalContentAlignment="Center" 
+                          Content="{x:Static lang:DbLang.wSendSMS}" 
+                                    Margin="20,0,0,0" >
+                        <CheckBox.IsChecked>
+                            <Binding Mode="TwoWay" Path="OpCompDtlEntry.wSendSMS" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
+                        </CheckBox.IsChecked>
+                    </CheckBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="40,0,0,5">
+                    <uc:UcListView DataContext="{Binding UcListVM}" Width="210"></uc:UcListView>
+                    <StackPanel x:Name="spStatusTerminateDate"  Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,5" Visibility="{Binding VisSpStatusTerminateDate}">
+                        <TextBlock Text="{x:Static lang:Lang.txtStatusTerminateDate}" 
+                                                Style="{StaticResource LabelStyle}"/>
+                        <TextBlock x:Name="tbStatusTerminateDate" Text="{Binding Mode=TwoWay,Path=OpCompDtlEntry.wTerminatedDateTime,
+                                                    Converter={converter:DateTimeConverter ToLocal=True},StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Width="150" VerticalAlignment="Center"/>
+
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel x:Name="spAppsNewPassword" Orientation="Horizontal" Margin="0,0,0,5" Visibility="Collapsed">
+                    <TextBlock Text="{x:Static lang:Lang.lblAppsNewPassword}" Style="{StaticResource LabelStyle}" Width="140"/>
+                    <PasswordBox x:Name="tbAppsNewPassword" Width="105" MaxLength="15"
+                             helper:PasswordBoxAssistant.BindPassword="true"
+                             helper:PasswordBoxAssistant.BoundPassword="{Binding Path=AppsNewPassword,Mode=TwoWay}"/>
+                    <TextBlock Text="{x:Static lang:DbLang.wConfPwd}" Style="{StaticResource LabelStyle}" Width="100"/>
+                    <PasswordBox x:Name="tbAppsConfirmNewPassword" Width="105" MaxLength="15"
+                             helper:PasswordBoxAssistant.BindPassword="true"
+                             helper:PasswordBoxAssistant.BoundPassword="{Binding Path=AppsConfirmNewPassword,Mode=TwoWay}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5"  Visibility="Collapsed">
+                    <TextBlock Text="{x:Static lang:Lang.lblAppsNewBidPassword}" Style="{StaticResource LabelStyle}" Width="140"/>
+                    <PasswordBox x:Name="tbAppsNewBidPassword" Width="105" MaxLength="15"
+                             helper:PasswordBoxAssistant.BindPassword="true"
+                             helper:PasswordBoxAssistant.BoundPassword="{Binding Path=AppsNewBidPassword,Mode=TwoWay}"/>
+                    <TextBlock Text="{x:Static lang:DbLang.wConfPwd}" Style="{StaticResource LabelStyle}" Width="100"/>
+                    <PasswordBox x:Name="tbAppsConfirmNewBidPassword" Width="105" MaxLength="15"
+                             helper:PasswordBoxAssistant.BindPassword="true"
+                             helper:PasswordBoxAssistant.BoundPassword="{Binding Path=AppsConfirmNewBidPassword,Mode=TwoWay}"/>
+                </StackPanel>
+                <!--<uc:UcActionCodeView x:Name="ucActionCode" Margin="20,0,0,5"/>-->
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

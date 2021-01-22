@@ -1,0 +1,7 @@
+﻿apiGet.SUN_GetSubAgentInfoByType
+apiGet.SUN_GetAgentRollingByMonths
+apiGet.SUN_GetSubAgentRolling
+apiGet.SUN_GetAgentSummary
+apiGet.SUN_GetAgentSummaryDetail
+apiGet.SUN_GetAgentSummaryInHKD
+apiGet.SUN_GetAgentInHouseSummaryByCage

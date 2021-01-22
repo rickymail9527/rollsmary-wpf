@@ -1,0 +1,200 @@
+﻿/*
+	exec spq.GetCounterRollingRollTran 26 ,'', '-1'
+	exec [spqGetCounterRollingRollTran] 10 ,'', '-1'
+*/
+CREATE PROCEDURE [spq].[GetCounterRollingRollTran]
+(
+	@pCompNo			INT,
+    @pLineGrp			NVARCHAR(10),
+	@pTranNo			VARCHAR(14) -- get outstanding when = -1, otherwise get by tranNo
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+	/*
+	DECLARE @sRtn TABLE(
+		RowID				bigint,   
+		wCompNo				int, 
+		wCageCodeIn			varchar(14),     	     
+		wTranNo				varchar(14),     	     
+		wDate				date,
+		wShift				char(1),     
+		wInDateTime			datetime2(7),  
+		wOutDateTime		datetime2(7),    
+		wCounter			varchar(2),     	     
+		wRollCount			varchar(2),     	     
+		wChipCode			varchar(10),     	     
+		wAgentCodeIn		varchar(14),     	     
+		wCurrCode			varchar(3),	     	     
+		wCardCode			nvarchar(5),	     	     
+		wRolling			numeric(22,4), 
+		wRollingKey			numeric(22,4), 
+		wCustWinLoss		numeric(22,4), 
+		wStatus				char(1),	     
+		wStatus_Place		char(1),	     
+		wStatus_SMS			char(1),	     
+		wPeriodCodeIn		varchar(14),	     	     
+		wUpdBy				bigint,
+		wUpdDt				datetime2(7),  
+		wAgentCode			nvarchar(20),     	     
+		wCName				nvarchar(30),     	     
+		wAgentCode_Display	nvarchar(30),     	     
+		wLineGrp			nvarchar(10),     	     
+		wAgentType			varchar(50),     	     
+		wSort1				nvarchar(20),    	     
+		wSort2				nvarchar(20),    	     
+		wSort3				nvarchar(20),    	     
+		wRefNo				varchar(602),     	     
+		wOperateRefNo		varchar(200),     	     
+		wForeignRefNo		varchar(200),    	     
+		wBPlayRefNo			varchar(200),     	     
+		wTableType			varchar(10),    	     
+		wShowType			varchar(3),
+		wPlayType     	    varchar(10),
+		wTelbSessionID      bigint,
+		wTelebetCustID      varchar(35),
+		wIsOtherLineGrpAcc	VARCHAR(1),
+		wIsSCGunner			Char(1),
+        wIsLocalCapital		CHAR(1),
+		wTableCheckOutAmt	numeric(18,4),
+		wTips				numeric(18,4),
+		wWinLoss			numeric(18,4)
+	)
+	SELECT * FROM @sRtn sr RETURN
+	*/
+	DECLARE @sCageCodeIn VARCHAR(14)
+
+	SELECT TOP 1 @sCageCodeIn = mc.wCageCodeIn 
+	FROM dbo.mCage mc
+	WHERE mc.wCompNo = @pCompNo
+	
+	CREATE TABLE #sExAgentList (
+		wAgentCodeIn	VARCHAR(14)
+        PRIMARY KEY (wAgentCodeIn)
+	)
+	INSERT INTO #sExAgentList(wAgentCodeIn)	SELECT rAgentCodeIn FROM dbo.fnCounterExcludeLineGrp(@pCompNo, @sCageCodeIn);
+    
+	---------------------------------------------------------------------
+	CREATE TABLE #sOtherLineGrpAccLst (
+		wAgentCodeIn VARCHAR(14)
+	)
+
+	--Add Other line group account list in temp table.
+	INSERT INTO #sOtherLineGrpAccLst (wAgentCodeIn)
+	SELECT mac.wValue
+	FROM dbo.mAgentCategory mac
+	WHERE mac.wType = 'OTHER_LINEGRP_ACC'
+
+ --   SELECT wTranNo INTO #sFilterTranNo FROM eRollTran WITH (NOLOCK) 
+	--WHERE wCompNo = @pCompNo 
+	--GROUP BY wTranNo
+	
+	IF (ISNULL(@pTranNo, '-1') = '-1')
+	BEGIN
+		SELECT
+			rt.RowID, rt.wCompNo, rt.wCageCodeIn, rt.wTranNo, rt.wDate, rt.wShift, rt.wInDateTime, rt.wOutDateTime, rt.wCounter, rt.wRollCount, rt.wChipCode, rt.wAgentCodeIn, 
+			rt.wCurrCode, rt.wCardCode, rt.wRolling, rt.wRollingKey, rt.wCustWinLoss, rt.wStatus, rt.wStatus_Place, rt.wStatus_SMS, rt.wPeriodCodeIn, rt.wUpdBy, rt.wUpdDt, 
+			a.wAgentCode, 
+			--(CASE WHEN a.wLineGrp = 'V' THEN a.wAgentCode_Old ELSE a.wAgentCode END) AS wAgentCode,
+			a.wCName, 
+			a.wAgentCode_Display,
+			--(CASE WHEN a.wLineGrp = 'V' THEN '('+a.wAgentCode_Old+')'+a.wAgentCode ELSE a.wAgentCode_Display END) AS wAgentCode_Display,
+			a.wLineGrp, a.wType AS wAgentType, a.wSort1, a.wSort2, a.wSort3,
+			--wRefNo= ISNULL(mRefNo.wRefNo, ''),
+			wRefNo = CASE WHEN ISNULL(rt.wRefNoOperate, '') = '' THEN '' ELSE rt.wRefNoOperate + ',' END + 
+        			 CASE WHEN ISNULL(rt.wRefNoForeign, '') = '' THEN '' ELSE rt.wRefNoForeign + ',' END + 
+					 ISNULL(rt.wRefNoBPlay, ''),
+			wOperateRefNo = rt.wRefNoOperate,
+			wForeignRefNo = rt.wRefNoForeign,
+			wBPlayRefNo = rt.wRefNoBPlay,
+			/*
+			wOperateRefNo = ISNULL(opRefNo.wOperateRefNo, ''), 
+			wForeignRefNo = ISNULL(foRefNo.wForeignRefNo, ''),
+			wBPlayRefNo = ISNULL(wBPlayRefNo,''),
+			*/
+			rt.wTableType, 
+			rt.wShowType,
+			wPlayType,
+			(CASE WHEN (rt.wTelbSessionID = 0 OR rt.wTelbSessionID = 9999999999) THEN -1 ELSE rt.wTelbSessionID END) AS wTelbSessionID,
+			wTelebetCustID = mctl.wCustomerID,
+			(CASE WHEN (olgal.wAgentCodeIn IS NOT NULL) THEN 'Y' ELSE 'N' END) AS wIsOtherLineGrpAcc,
+			(CASE WHEN (mctl.wCustomerID IS null) THEN ' ' ELSE rt.wIsSCGunner END) AS wIsSCGunner,
+            wIsLocalCapital = ISNULL(rtd.wIsLocalCapital, 'N'),
+			rt.wTableCheckOutAmt,rt.wTips,rt.wWinLoss
+		FROM
+			eRollTran rt (nolock)
+		INNER JOIN
+    		mAgent aLineGrp WITH (NOLOCK) ON rt.wAgentCodeIn = aLineGrp.wAgentCodeIn
+		LEFT JOIN
+			mAgent a WITH (NOLOCK) ON rt.wAgentCodeIn = a.wAgentCodeIn-- AND a.wStatus='A'
+		LEFT JOIN 
+			dbo.mCustomerTelebetLog mctl WITH (NOLOCK) ON rt.wAgentCodeIn = mctl.wAgentCodeIn AND rt.RowID = mctl.wRollTranID AND rt.wTelbSessionID = mctl.wSessionID AND mctl.wSessionID <> -1 AND mctl.wRollTranID <> -1 AND mctl.wType = 'CUSTLOG'
+		LEFT JOIN 
+			#sOtherLineGrpAccLst olgal ON olgal.wAgentCodeIn = rt.wAgentCodeIn
+		LEFT JOIN
+        	eRollTranDtl rtd ON rt.wTranNo = rtd.wTranNo AND rtd.wSeqNo = 1
+	/*
+		LEFT JOIN
+			cteTempOperateRefNo opRefNo ON rt.wTranNo = opRefNo.wTranNo
+		LEFT JOIN
+			cteTempForeignRefNo foRefNo ON rt.wTranNo = foRefNo.wTranNo
+		LEFT JOIN
+			cteTempBPlayRefNo bpRefNo ON rt.wTranNo = bpRefNo.wTranNo
+		LEFT JOIN
+			cteTempMergerRefNo mRefNo ON rt.wTranNo = mRefNo.wTranNo
+	*/
+		WHERE
+    		rt.wCompNo = @pCompNo
+		AND
+			((@pLineGrp = '' AND NOT EXISTS (SELECT 1 FROM #sExAgentList WHERE wAgentCodeIn=aLineGrp.wAgentCodeIn)) OR aLineGrp.wLineGrp = @pLineGrp  OR aLineGrp.wViewGrp = @pLineGrp)
+		AND
+    		rt.wStatus = 'O'
+		ORDER BY (CASE WHEN (olgal.wAgentCodeIn IS NOT NULL) THEN 'Y' ELSE 'N' END), rt.wStatus DESC, wCustWinLoss, wSort1, wSort2
+
+	END
+	ELSE -- get by tranNo
+	BEGIN
+		SELECT
+			rt.RowID, rt.wCompNo, rt.wCageCodeIn, rt.wTranNo, rt.wDate, rt.wShift, rt.wInDateTime, rt.wOutDateTime, rt.wCounter, rt.wRollCount, rt.wChipCode, rt.wAgentCodeIn, 
+			rt.wCurrCode, rt.wCardCode, rt.wRolling, rt.wRollingKey, rt.wCustWinLoss, rt.wStatus, rt.wStatus_Place, rt.wStatus_SMS, rt.wPeriodCodeIn, rt.wUpdBy, rt.wUpdDt, 
+			a.wAgentCode, 
+			--(CASE WHEN a.wLineGrp = 'V' THEN a.wAgentCode_Old ELSE a.wAgentCode END) AS wAgentCode,
+			a.wCName, 
+			a.wAgentCode_Display,
+			--(CASE WHEN a.wLineGrp = 'V' THEN '('+a.wAgentCode_Old+')'+a.wAgentCode ELSE a.wAgentCode_Display END) AS wAgentCode_Display,
+			a.wLineGrp, a.wType AS wAgentType, a.wSort1, a.wSort2, a.wSort3,
+			wRefNo = CASE WHEN ISNULL(rt.wRefNoOperate, '') = '' THEN '' ELSE rt.wRefNoOperate + ',' END + 
+        			 CASE WHEN ISNULL(rt.wRefNoForeign, '') = '' THEN '' ELSE rt.wRefNoForeign + ',' END + 
+					 ISNULL(rt.wRefNoBPlay, ''),
+			wOperateRefNo = rt.wRefNoOperate,
+			wForeignRefNo = rt.wRefNoForeign,
+			wBPlayRefNo = rt.wRefNoBPlay,
+			rt.wTableType, 
+			rt.wShowType,
+			wPlayType,
+			(CASE WHEN (rt.wTelbSessionID = 0 OR rt.wTelbSessionID = 9999999999) THEN -1 ELSE rt.wTelbSessionID END) AS wTelbSessionID,
+			wTelebetCustID = mctl.wCustomerID,
+			(CASE WHEN (olgal.wAgentCodeIn IS NOT NULL) THEN 'Y' ELSE 'N' END) AS wIsOtherLineGrpAcc,
+			(CASE WHEN (mctl.wCustomerID IS null) THEN ' ' ELSE rt.wIsSCGunner END) AS wIsSCGunner,
+            wIsLocalCapital = ISNULL(rtd.wIsLocalCapital, 'N'),
+			rt.wTableCheckOutAmt,rt.wTips,rt.wWinLoss
+		FROM
+			eRollTran rt (nolock)
+		INNER JOIN
+    		mAgent aLineGrp WITH (NOLOCK) ON rt.wAgentCodeIn = aLineGrp.wAgentCodeIn
+		LEFT JOIN
+			mAgent a WITH (NOLOCK) ON rt.wAgentCodeIn = a.wAgentCodeIn-- AND a.wStatus='A'
+		LEFT JOIN 
+			dbo.mCustomerTelebetLog mctl WITH (NOLOCK) ON rt.wAgentCodeIn = mctl.wAgentCodeIn AND rt.RowID = mctl.wRollTranID AND rt.wTelbSessionID = mctl.wSessionID AND mctl.wSessionID <> -1 AND mctl.wRollTranID <> -1 AND mctl.wType = 'CUSTLOG'
+		LEFT JOIN 
+			#sOtherLineGrpAccLst olgal ON olgal.wAgentCodeIn = rt.wAgentCodeIn
+		LEFT JOIN
+        	eRollTranDtl rtd ON rt.wTranNo = rtd.wTranNo AND rtd.wSeqNo = 1
+		WHERE
+    		rt.wTranNo = @pTranNo
+		ORDER BY (CASE WHEN (olgal.wAgentCodeIn IS NOT NULL) THEN 'Y' ELSE 'N' END), wCustWinLoss, wSort1,wSort2
+	END
+
+	IF OBJECT_ID('tempdb..#sExAgentList') IS NOT NULL
+		DROP TABLE #sExAgentList
+END

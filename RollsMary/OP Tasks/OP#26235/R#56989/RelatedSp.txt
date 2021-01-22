@@ -1,0 +1,154 @@
+﻿
+
+
+UPDATE fs
+SET fs.wParamInField = 'bRowID=bRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wTelebetTranDtlRowID=wTelebetTranDtlRowID,wSessionID=wSessionID,wSessionIDStr=wSessionIDStr,wHoldAmt=wHoldAmt,wRollSource=wRollSource,wMaxIOUHoldAmt=wMaxIOUHoldAmt,bType=bType,wCustomerRID=wCustomerRID,wRollingBatchGuid=wRollingBatchGuid,wRollingCentreRefNo=wRollingCentreRefNo'
+,fs.wQueryForNew = N'SELECT TOP 1 wFunctionCd = ''MARKERDTLV2'',
+	bAgentCodeIn = tt.AgentCodeIn,
+	tt.CurrCode AS wCurrCode,
+	ttd.Amount AS wAmount,
+	ttd.RowID,
+	ttd.RowID  AS wTelebetTranDtlRowID,
+	ttd.Amount  AS wHoldAmt,
+	@pType AS bType,
+	tt.CustomerRID AS wCustomerRID,
+	wRollingCentreRefNo = CONVERT(VARCHAR(20),tt.AdmissionID),
+	wRollingBatchGuid = tt.UUID
+FROM SUNERP.dbo.TelebetTran tt
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tt.AdmissionID 
+WHERE ttd.RowID = @pTelebetTranDtlRowID'
+FROM RollsMary.dbo.mFlowSet  fs
+WHERE wFlowCd = 'SCMv3_APlay'AND wFunctionCd = 'MARKERDTLV2'
+
+
+
+UPDATE fs
+SET fs.wParamInField = 'bRowID=bRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,wBPlayRefNo=wBPlayRefNo,bAgentCodeIn=bAgentCodeIn,wCustomerRID=wCustomerRID,wHoldAmt=wHoldAmt,wRollSource=wRollSource,wRateType=wRateType,wSourceCurrCode=wSourceCurrCode,wCapitalType=wCapitalType,wTelebetTranDtlRowID=wTelebetTranDtlRowID,wRollingBatchGuid=wRollingBatchGuid,wRollingCentreRefNo=wRollingCentreRefNo'
+,fs.wQueryForNew = N'DECLARE @pBPlayRefNo VARCHAR(20) = ''''
+DECLARE @pAdmissionID BIGINT,
+		@pUUID VARCHAR(30)
+
+SELECT TOP 1 @pAdmissionID = ttd.AdmissionID,
+			@pUUID = tt.UUID
+FROM SUNERP.dbo.TelebetTranDtl ttd
+INNER JOIN SUNERP.dbo.TelebetTran tt ON ttd.AdmissionID = tt.AdmissionID
+WHERE ttd.RowID = @pTelebetTranDtlRowID
+
+SELECT @pBPlayRefNo = ttpti.RefNo
+FROM SUNERP.dbo.TelebetTranDtl ttd
+INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = ttd.AdmissionID AND ttpti.PlayType = ''BPLAY''
+WHERE ttd.RowID = @pTelebetTranDtlRowID
+
+SELECT wFunctionCd = ''MARKERDTLV2'', wBPlayRefNo = bt.wRefNo,   bAgentCodeIn = bt.wAgentCodeIn, 
+	   wCustomerRID = bt.wCustomerRID , wAmount = (btd.wRollAmount * (100 - ISNULL(bpta.wRatio,0)) / 100), wCurrCode = btd.wCapitalCurrCode, 
+	   wHoldAmt =   CASE WHEN ISNULL(bt.wIsMaxIOU,''N'') = ''Y'' THEN (btd.wRollAmount * (100 - ISNULL(bpta.wRatio,0)) / 100)   WHEN bt.wCapLimitAmt > 0 THEN bt.wCapLimitAmt ELSE   MAX(bt.wCapital) * (1-bpta.wRatio/100) * ISNULL(btd.wCapitalFxRate,''1'') * ISNULL(btd.wCustFxRate,''1'') / ISNULL(btd.wCapitalFxRateDiv,''1'') / ISNULL(btd.wCustFxRateDiv,''1'') END,  
+	   bt.wRollSource,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType, wTelebetTranDtlRowID = @pTelebetTranDtlRowID,
+	   wRollingCentreRefNo = CONVERT(VARCHAR(20),@pAdmissionID), wRollingBatchGuid = @pUUID
+FROM dbo.eBPlayTran bt   
+INNER JOIN dbo.eBPlayTranDtl btd  ON bt.RowID = btd.wBPlayTranRID  
+INNER JOIN dbo.eBPlayTranAgent bpta  ON bpta.wBPlayTranRID = btd.wBPlayTranRID  AND bpta.wAgentCodeIn = bt.wAgentCodeIn  
+WHERE wRefNo = @pBPlayRefNo  
+GROUP BY bt.wRefNo,bt.wAgentCodeIn,bt.wCustomerRID,bt.wCurrCode, btd.wCapitalCurrCode,btd.wRollAmount,  bt.wIsMaxIOU,bt.wMaxIOUHoldAmt,bt.wCapLimitAmt,btd.wCapitalFxRate,btd.wCustFxRate,btd.wCapitalFxRateDiv,btd.wCustFxRateDiv,bt.wRollSource,  bpta.wBPlayTranRID,bpta.wAgentCodeIn,bpta.wRatio,bt.wRateType,bt.wSourceCurrCode,btd.wCapitalType'
+FROM RollsMary.dbo.mFlowSet  fs
+WHERE wFlowCd = 'SCMv3_BPlay'AND wFunctionCd = 'MARKERDTLV2'
+
+
+
+
+UPDATE fs
+SET fs.wParamInField = 'wTelebetTranDtlRowID=wTelebetTranDtlRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wFinancialServiceType=wFinancialServiceType,wPropsChipAgentCodeIn=wPropsChipAgentCodeIn,wRemark=wRemark,wExtendSysRemark=wExtendSysRemark,bType=bType,wCustomerRID=wCustomerRID,wOperateRefNo=wOperateRefNo,wAdmissionID=wAdmissionID,wRollingBatchGuid=wRollingBatchGuid,wRollingCentreRefNo=wRollingCentreRefNo,pDisplayType=pDisplayType'
+,fs.wQueryForNew = N'DECLARE @sAgentCodeIn VARCHAR(14),
+	        @sMarkerCnt INT = 0,
+			@sOperateRefNo VARCHAR(30) = ''''
+
+SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''SCMV3_STORE_CARD''
+
+SELECT @sMarkerCnt = COUNT(1)
+FROM SUNERP.dbo.TelebetTranDtlFundInRef ttdfir
+WHERE ttdfir.TelebetTranDtlRID = @pTelebetTranDtlRowID
+
+SELECT @sOperateRefNo = ttpti.RefNo  
+FROM SUNERP.dbo.TelebetTranDtl ttd  
+INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = ttd.AdmissionID AND ttpti.PlayType = ''OPERATE'' 
+WHERE ttd.RowID = @pTelebetTranDtlRowID 
+
+SELECT TOP 1 bFunctionCd = ''FINANCIAL_CENTRE'',
+	IIF(@sMarkerCnt>0,@sAgentCodeIn,tt.AgentCodeIn) AS bAgentCodeIn,
+	@sAgentCodeIn  AS wPropsChipAgentCodeIn,
+	ttd.Amount AS wAmount,
+	tt.CurrCode AS wCurrCode,
+	ttd.CompNo AS wCompNo,
+	ttd.RowID AS wTelebetTranDtlRowID,
+	IIF(@sMarkerCnt>0,''DEPOSIT'',''TRANSFER'') AS wFinancialServiceType,
+	1  AS pDisplayType,
+	m.wAgentCode_Display + N'' 出碼確認存入'' AS wRemark,
+	N''[出碼確認]'' AS wExtendSysRemark,
+	@pType AS bType,
+	tt.CustomerRID AS wCustomerRID,
+	@sOperateRefNo AS wOperateRefNo, 
+	ttd.AdmissionID AS  wAdmissionID,
+	CONVERT(VARCHAR(20),ttd.AdmissionID) AS wRollingCentreRefNo
+	tt.UUID AS wRollingBatchGuid
+FROM SUNERP.dbo.TelebetTran tt
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tt.AdmissionID
+LEFT JOIN dbo.mAgent m ON m.wAgentCodeIn =  tt.AgentCodeIn
+WHERE ttd.RowID = @pTelebetTranDtlRowID'
+FROM RollsMary.dbo.mFlowSet  fs
+WHERE wFlowCd = 'SCMv3_APlay'AND wFunctionCd = 'FINANCIAL_CENTRE';
+
+
+UPDATE fs
+SET fs.wParamInField = 'wTelebetTranDtlRowID=wTelebetTranDtlRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wFinancialServiceType=wFinancialServiceType,wPropsChipAgentCodeIn=wPropsChipAgentCodeIn,wRemark=wRemark,wExtendSysRemark=wExtendSysRemark,bType=bType,wCustomerRID=wCustomerRID,wBPlayRowID=wBPlayRowID,wBPlayRefNo=wBPlayRefNo,wOperateRefNo=wOperateRefNo,wAdmissionID=wAdmissionID,wRollingBatchGuid=wRollingBatchGuid,wRollingCentreRefNo=wRollRefNo,pDisplayType=pDisplayType'
+,fs.wQueryForNew = N'DECLARE @sAgentCodeIn VARCHAR(14),
+		@sBPlayRefNo VARCHAR(20) = '''',
+		@sOperateRefNo VARCHAR(20) = '''',
+		@sBPlayRowID BIGINT = 0,
+        @sMarkerCnt INT = 0,
+		@sAgentRatio NUMERIC(18,4)    
+
+SELECT @sAgentCodeIn = mst.wValue 
+FROM dbo.mSysTable mst  
+WHERE mst.wItemCode = ''SCMV3_B_STORE_CARD''
+
+SELECT @sBPlayRefNo = ttpti.RefNo,@sAgentRatio=ISNULL(ebpta.wRatio,0)  
+FROM SUNERP.dbo.TelebetTranDtl ttd  
+INNER JOIN SUNERP.dbo.TelebetTran tt ON tt.AdmissionID = ttd.AdmissionID
+INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = tt.AdmissionID AND ttpti.PlayType = ''BPLAY''
+LEFT JOIN RollsMary.dbo.eBPlayTran ebpt ON ebpt.wRefNo = ttpti.RefNo
+LEFT JOIN RollsMary.dbo.eBPlayTranAgent ebpta ON ebpta.wBPlayTranRID = ebpt.RowID AND ebpta.wAgentCodeIn = tt.AgentCodeIn
+WHERE ttd.RowID = @pTelebetTranDtlRowID  
+
+SELECT @sOperateRefNo = ttpti.RefNo  
+FROM SUNERP.dbo.TelebetTranDtl ttd  
+INNER JOIN SUNERP.dbo.TelebetTranPlayTypeInfo ttpti ON ttpti.AdmissionID = ttd.AdmissionID AND ttpti.PlayType = ''OPERATE'' 
+WHERE ttd.RowID = @pTelebetTranDtlRowID 
+
+SELECT @sBPlayRowID = RowID
+FROM dbo.eBPlayTran
+WHERE wRefNo = @sBPlayRefNo
+    
+SELECT @sMarkerCnt = COUNT(1)
+FROM dbo.eIOUTran 
+WHERE wBPlayRefNo = @sBPlayRefNo AND 
+	  wStatus = ''O'' AND 
+	  wTranType IN (''CIO'',''IO'',''SO'') AND 
+	  wIOUType = ''IOU''
+
+SELECT TOP 1 bFunctionCd = ''FINANCIAL_CENTRE'',   IIF(@sMarkerCnt>0,@sAgentCodeIn,tt.AgentCodeIn) AS bAgentCodeIn,   @sAgentCodeIn  AS wPropsChipAgentCodeIn,   
+			 (ttd.Amount * (1-ISNULL(@sAgentRatio,tt.Ratio)/100)) AS wAmount,   tt.CurrCode AS wCurrCode,   ttd.CompNo AS wCompNo,   ttd.RowID AS wTelebetTranDtlRowID,   
+			 IIF(@sMarkerCnt>0,''DEPOSIT'',''TRANSFER'') AS wFinancialServiceType, 	1  AS pDisplayType,  m.wAgentCode_Display + N'' 出碼確認存入'' AS wRemark,   N''[出碼確認]'' AS wExtendSysRemark,   
+			 @pType AS bType,   tt.CustomerRID AS wCustomerRID, @sBPlayRowID AS wBPlayRowID, @sBPlayRefNo AS wBPlayRefNo, @sOperateRefNo AS wOperateRefNo, ttd.AdmissionID AS  wAdmissionID, CONVERT(VARCHAR(20),ttd.AdmissionID) AS wRollRefNo, tt.UUID AS wRollingBatchGuid
+FROM SUNERP.dbo.TelebetTran tt  
+INNER JOIN SUNERP.dbo.TelebetTranDtl ttd ON ttd.AdmissionID = tt.AdmissionID  
+LEFT JOIN dbo.mAgent m ON m.wAgentCodeIn =  tt.AgentCodeIn  
+WHERE ttd.RowID = @pTelebetTranDtlRowID'
+FROM RollsMary.dbo.mFlowSet  fs
+WHERE wFlowCd = 'SCMv3_BPlay'AND wFunctionCd = 'FINANCIAL_CENTRE'
+
+
+
+
+
+
+

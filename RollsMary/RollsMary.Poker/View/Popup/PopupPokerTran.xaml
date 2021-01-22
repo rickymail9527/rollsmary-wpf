@@ -1,0 +1,84 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Poker.View.PopupPokerTranView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:bv="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst.Poker;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d">
+
+    <DockPanel Margin="0,0,0,30">
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <AdornerDecorator>
+            <StackPanel
+                VerticalAlignment="Stretch"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                Orientation="Vertical">
+
+                <StackPanel VerticalAlignment="Stretch" Orientation="Horizontal">
+                    <b:ListViewEx
+                        VerticalAlignment="Stretch"
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                        ItemsSource="{Binding PokerTranLst}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                        SelectedItem="{Binding PokerTranData}">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding GameType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerGameTypeOptLst.Options}}" Header="{x:Static lang:Lang.txtPokerGameType}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding CompCName}" Header="{x:Static lang:Lang.global_txtComp}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding TableCName}" Header="{x:Static lang:Lang.global_txtGambleTable}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding RefNo}" Header="{x:Static lang:Lang.txtPokerActivityNo}" />
+                                <GridViewColumn
+                                    Width="100"
+                                    DisplayMemberBinding="{Binding PokerDate, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                    Header="{x:Static lang:Lang.wDate}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding CurrCode}" Header="{x:Static lang:Lang.txtQueryCurrency}" />
+                                <GridViewColumn
+                                    Width="170"
+                                    DisplayMemberBinding="{Binding StartDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
+                                    Header="{x:Static lang:Lang.global_txtStartTime}" />
+                                <GridViewColumn
+                                    Width="170"
+                                    DisplayMemberBinding="{Binding EndDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
+                                    Header="{x:Static lang:Lang.global_txtEndTime}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding BigBlind, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtPokerBigblind}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding RecStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PokerGameStageOptLst.Options}}" Header="{x:Static lang:Lang.global_txtStatus}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding UpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                                <GridViewColumn
+                                    Width="170"
+                                    DisplayMemberBinding="{Binding UpdDT, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"
+                                    Header="{x:Static lang:Lang.wUpdDt}" />
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom">
+                    <StackPanel
+                        Margin="5,5,5,5"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+                        <Button Command="{Binding SubmitCommand}" Content="{x:Static lang:Lang.global_btnEnter}" />
+                        <Button
+                            Margin="5,0,0,0"
+                            Command="{Binding CancelCommand}"
+                            Content="{x:Static lang:Lang.global_btnCancel}" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

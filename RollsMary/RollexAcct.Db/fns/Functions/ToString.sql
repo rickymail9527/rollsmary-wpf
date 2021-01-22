@@ -1,0 +1,26 @@
+﻿-- =============================================
+-- Author:          ACS
+-- Create date: 
+-- Description:     
+-- =============================================
+CREATE FUNCTION [fns].[ToString] 
+(
+     @p1 sql_variant
+)
+RETURNS nvarchar(max)
+AS
+BEGIN
+     DECLARE @Result nvarchar(max)
+
+     if @p1 is null
+        set @result='null'
+     
+     else if SQL_VARIANT_PROPERTY(@p1, 'BaseType') = 'datetime'
+		set @Result = convert(nvarchar, @p1, 120)
+	 else
+        set @result = cast(@p1 as nvarchar)
+
+
+     RETURN @Result
+
+END

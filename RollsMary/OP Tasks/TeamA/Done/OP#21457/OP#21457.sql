@@ -1,0 +1,3 @@
+INSERT INTO mLookUp
+VALUES
+('MD_TRANFOLLOW', 'INTOUCH', 5, N'駐場接觸', N'', 'Y', 1000000124, GETDATE(), N'', NULL, 'N', 'Y' )

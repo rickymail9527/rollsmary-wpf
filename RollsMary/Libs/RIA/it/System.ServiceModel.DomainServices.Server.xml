@@ -1,0 +1,1116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Server</name>
+	</assembly>
+	<members>
+		<member name="N:System.ComponentModel.DataAnnotations">
+			<summary>Fornisce le classi Attribute utilizzate per definire i metadati per le classi dell'entità.</summary>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute">
+			<summary>Funge da classe base per le classi utilizzate per controllare l'autorizzazione tramite metadati personalizzati.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute"></see>. </summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.Authorize(System.Security.Principal.IPrincipal,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>Determina se l'oggetto Principal specificato è autorizzato a eseguire un'operazione specifica descritta dall'oggetto <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> specificato.</summary>
+			<returns>Oggetto <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see> che indica se l'operazione è consentita o negata. Restituisce <see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see> quando l'operazione è consentita. Restituisce un oggetto <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see> non Null quando la richiesta è stata negata. La proprietà <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> contiene il messaggio di errore visualizzato agli utenti. </returns>
+			<param name="authorizationContext">Oggetto <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> che descrive il contesto nel quale è stata richiesta l'autorizzazione.</param>
+			<param name="principal">Oggetto IPrincipal da autorizzare.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.FormatErrorMessage(System.String)">
+			<summary>Ottiene il messaggio di errore formattato per l'oggetto <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationAttribute"></see> corrente da visualizzare all'utente.</summary>
+			<returns>Messaggio di errore da visualizzare all'utente.</returns>
+			<param name="operation">Nome dell'operazione negata.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationAttribute.IsAuthorized(System.Security.Principal.IPrincipal,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>Metodo specifico dell'implementazione per determinare se l'oggetto IPrincipal specificato è autorizzato a eseguire un'operazione specifica descritta dall'oggetto <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> specificato.</summary>
+			<returns>Oggetto <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see> che indica se l'operazione è consentita o negata. Restituisce <see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see> quando l'operazione è consentita. Restituisce un oggetto <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see> non Null quando la richiesta è stata negata. La proprietà <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> contiene il messaggio di errore visualizzato agli utenti.</returns>
+			<param name="authorizationContext">Oggetto <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> che descrive il contesto nel quale è stata richiesta l'autorizzazione.</param>
+			<param name="principal">Oggetto IPrincipal da autorizzare.</param>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage">
+			<summary>Ottiene o imposta il messaggio di errore letterale o la chiave di risorsa da restituire in una proprietà <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationResult.ErrorMessage"></see>.</summary>
+			<returns>Stringa letterale o chiave di risorsa.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ResourceType">
+			<summary>Ottiene o imposta l'oggetto Type da utilizzare come gestione risorse per <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see>.</summary>
+			<returns>Type da utilizzare come gestione risorse o null se <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationAttribute.ErrorMessage"></see> contiene un valore letterale.</returns>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationContext">
+			<summary>Descrive il contesto in cui viene eseguita un'autorizzazione.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.IServiceProvider)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> come modello. </summary>
+			<param name="serviceProvider">Oggetto IServiceProvider padre a cui è possibile delegare le chiamate al metodo <see cref="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)"></see>.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.Object,System.String,System.String,System.ComponentModel.DataAnnotations.AuthorizationContext)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> con l'istanza, l'operazione, il tipo di operazione e il contesto di autorizzazione specificati. </summary>
+			<param name="authorizationContext">Classe <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> esistente da utilizzare come modello.</param>
+			<param name="operationType">Descrizione del tipo di operazione che richiede l'autorizzazione, ad esempio "Query".</param>
+			<param name="operation">Nome dell'operazione che richiede l'autorizzazione.</param>
+			<param name="instance">Istanza dell'oggetto facoltativa.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.#ctor(System.Object,System.String,System.String,System.IServiceProvider,System.Collections.Generic.IDictionary{System.Object,System.Object})">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see> con l'istanza, l'operazione, il tipo di operazione, il provider del servizio e gli elementi specificati. </summary>
+			<param name="items">Set facoltativo di coppie chiave/valore da rendere disponibile ai consumer tramite la proprietà <see cref="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Items"></see>. Se è null, verrà creato un dizionario vuoto.  Se non è null, il set di coppie chiave/valore verrà copiato in un nuovo dizionario, evitando la modifica del dizionario originale da parte degli utenti.</param>
+			<param name="operationType">Descrizione del tipo di operazione che richiede l'autorizzazione, ad esempio "Query".</param>
+			<param name="operation">Nome dell'operazione che richiede l'autorizzazione.</param>
+			<param name="serviceProvider">Oggetto IServiceProvider facoltativo da utilizzare quando viene chiamato <see cref="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)"></see>.</param>
+			<param name="instance">Istanza dell'oggetto facoltativa.</param>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.Dispose">
+			<summary>Rilascia tutte le risorse utilizzate dall'istanza corrente della classe <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationContext"></see>.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationContext.GetService(System.Type)">
+			<summary>Restituisce un servizio del tipo di servizio specificato.</summary>
+			<returns>Istanza del servizio oppure null se non è disponibile.</returns>
+			<param name="serviceType">Tipo di servizio necessario.</param>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Instance">
+			<summary>Ottiene l'istanza dell'oggetto autorizzata.</summary>
+			<returns>Istanza dell'oggetto autorizzata.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Items">
+			<summary>Ottiene il dizionario di coppie chiave/valore associato a questo contesto.</summary>
+			<returns>Dizionario di coppie chiave/valore associato a questo contesto.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.Operation">
+			<summary>Ottiene il nome dell'operazione autorizzata.</summary>
+			<returns>Nome dell'operazione autorizzata.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.OperationType">
+			<summary>Ottiene un valore stringa che descrive il tipo di operazione autorizzata.</summary>
+			<returns>Tipo di operazione autorizzata.</returns>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationContext.ServiceContainer">
+			<summary>Ottiene un oggetto IServiceContainer che può essere utilizzato per aggiungere, rimuovere e ottenere servizi utilizzati per l'autorizzazione. </summary>
+			<returns>Oggetto IServiceContainer che può essere utilizzato per aggiungere, rimuovere e ottenere servizi utilizzati per l'autorizzazione.</returns>
+		</member>
+		<member name="T:System.ComponentModel.DataAnnotations.AuthorizationResult">
+			<summary>Contiene i risultati di una richiesta di autorizzazione.</summary>
+		</member>
+		<member name="M:System.ComponentModel.DataAnnotations.AuthorizationResult.#ctor(System.String)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ComponentModel.DataAnnotations.AuthorizationResult"></see>. </summary>
+			<param name="errorMessage">Messaggio di errore visibile all'utente.</param>
+		</member>
+		<member name="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed">
+			<summary>Indica che l'operazione richiesta è consentita.</summary>
+		</member>
+		<member name="P:System.ComponentModel.DataAnnotations.AuthorizationResult.ErrorMessage">
+			<summary>Ottiene il messaggio di errore che descrive il motivo per cui l'autorizzazione è stata negata.</summary>
+			<returns>Messaggio di errore che descrive il motivo per cui l'autorizzazione è stata negata.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeOperation">
+			<summary>Specifica le operazioni di modifica che possono essere eseguite su un oggetto.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Delete">
+			<summary>Operazione di eliminazione.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Insert">
+			<summary>Operazione di inserimento.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.None">
+			<summary>Nessuna operazione di modifica da eseguire.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Update">
+			<summary>Operazione di aggiornamento.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeSet">
+			<summary>Rappresenta un set di modifiche che devono essere elaborate da un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.#ctor(System.Collections.Generic.IEnumerable{System.ServiceModel.DomainServices.Server.ChangeSetEntry})">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>. </summary>
+			<param name="changeSetEntries">Raccolta di oggetti <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> rappresentati da <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.Associate``2(``0,``1,System.Action{``0,``1})">
+			<summary>Associa l'entità specificata a un'entità archivio.</summary>
+			<param name="clientEntity">Entità client.</param>
+			<param name="storeToClientTransform">Trasformazione di entità. Questo delegato viene richiamato dopo il corretto invio di <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> e serve per propagare di nuovo i valori storeEntity a entity.</param>
+			<param name="storeEntity">Entità archivio dati.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedChanges``2(``0,System.Linq.Expressions.Expression{System.Func{``0,``1}})">
+			<summary>Ottiene la raccolta di elementi figlio per l'associazione indicata dall'entità e dall'espressione specificate.</summary>
+			<returns>Raccolta di elementi figlio per l'associazione specificata.</returns>
+			<param name="entity">Istanza padre.</param>
+			<param name="expression">Espressione che si riferisce al membro dell'associazione composizionale. Il membro deve essere contrassegnato con <see cref="T:System.ComponentModel.DataAnnotations.CompositionAttribute"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedChanges``2(``0,System.Linq.Expressions.Expression{System.Func{``0,``1}},System.ServiceModel.DomainServices.Server.ChangeOperation)">
+			<summary>Ottiene la raccolta di elementi figlio per l'associazione indicata dall'entità, dall'espressione e dal tipo di operazione specificati.</summary>
+			<returns>Raccolta di elementi figlio per l'associazione specificata.</returns>
+			<param name="operationType">Tipo di operazione per il quale restituire le modifiche.</param>
+			<param name="entity">Istanza padre.</param>
+			<param name="expression">Espressione che si riferisce al membro dell'associazione composizionale. Il membro deve essere contrassegnato con <see cref="T:System.ComponentModel.DataAnnotations.CompositionAttribute"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetAssociatedEntities``2(``1)">
+			<summary>Ottiene la raccolta di entità modello di presentazione associate all'entità client archivio dati specificata.</summary>
+			<returns>Raccolta di entità modello di presentazione.</returns>
+			<param name="storeEntity">Entità archivio dati.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetChangeOperation(System.Object)">
+			<summary>Ottiene l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeOperation"></see> per il membro specificato di <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>. </summary>
+			<returns>Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeOperation"></see> per l'oggetto specificato. Se <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> non contiene un'operazione per l'oggetto specificato, viene restituito <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.None"></see>.</returns>
+			<param name="entity">Entità per la quale ottenere lo stato.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.GetOriginal``1(``0)">
+			<summary>Ottiene l'entità originale non modificata per l'entità specificata.</summary>
+			<returns>Entità originale non modificata per l'oggetto clientEntity specificato.</returns>
+			<param name="clientEntity">Entità client modificata.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSet.Replace``1(``0,``0)">
+			<summary>Sostituisce l'entità client specificata con l'entità server specificata in tutti gli oggetti <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> inclusi nell'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</summary>
+			<param name="clientEntity">Entità client modificata.</param>
+			<param name="returnedEntity">Entità server modificata che sostituisce clientEntity.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSet.ChangeSetEntries">
+			<summary>Ottiene la raccolta di oggetti <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> rappresentati da <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</summary>
+			<returns>Raccolta di oggetti <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> rappresentati da <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSet.HasError">
+			<summary>Ottiene un valore che indica se per uno o più degli oggetti <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> si è verificato un errore.</summary>
+			<returns>true se per uno o più degli oggetti <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> si è verificato un errore; in caso contrario, false.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry">
+			<summary>Rappresenta un'operazione di dominio da eseguire su un'entità.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSetEntry.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ChangeSetEntry.#ctor(System.Int32,System.Object,System.Object,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> con i parametri specificati. </summary>
+			<param name="operation">Operazione da eseguire.</param>
+			<param name="originalEntity">Entità originale. Può essere null.</param>
+			<param name="entity">Entità.</param>
+			<param name="id">ID client per l'entità.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Associations">
+			<summary>Ottiene o imposta la raccolta di ID delle entità associate per ogni associazione dell'entità.</summary>
+			<returns>Raccolta di ID delle entità associate per ogni associazione dell'entità.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.ConflictMembers">
+			<summary>Ottiene o imposta la raccolta dei membri in conflitto.</summary>
+			<returns>Raccolta dei membri in conflitto.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Entity">
+			<summary>Ottiene o imposta l'entità che si sta utilizzando.</summary>
+			<returns>Entità che si sta utilizzando.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.EntityActions">
+			<summary>Ottiene o imposta i metodi personalizzati richiamati sull'entità come set di coppie nome di metodo/set di parametri.</summary>
+			<returns>Raccolta di metodi personalizzati richiamati sull'entità.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasConflict">
+			<summary>Ottiene un valore che indica se nell'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> sono presenti conflitti.</summary>
+			<returns>true se in <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSetEntry"></see> sono presenti conflitti; in caso contrario, false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasError">
+			<summary>Ottiene un valore che indica se si sono verificati errori durante l'elaborazione dell'operazione.</summary>
+			<returns>true se si sono verificati errori durante l'elaborazione della proprietà; in caso contrario, false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.HasMemberChanges">
+			<summary>Ottiene o imposta un valore che indica se l'entità per questa operazione contiene modifiche di proprietà.</summary>
+			<returns>true se l'entità per questa operazione contiene modifiche di proprietà; in caso contrario, false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Id">
+			<summary>Ottiene o imposta l'ID client per l'entità.</summary>
+			<returns>ID client per l'entità.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.IsDeleteConflict">
+			<summary>Ottiene o imposta un valore che indica se il conflitto è un conflitto di eliminazione, ovvero l'entità non esiste più nell'archivio.</summary>
+			<returns>true se il conflitto è un conflitto di eliminazione; in caso contrario, false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.Operation">
+			<summary>Ottiene o imposta l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> da eseguire sull'entità.</summary>
+			<returns>Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> da eseguire sull'entità.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalAssociations">
+			<summary>Ottiene o imposta la raccolta di ID per ogni associazione dell'oggetto <see cref="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity"></see>.</summary>
+			<returns>Raccolta di ID per ogni associazione dell'oggetto <see cref="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.OriginalEntity">
+			<summary>Ottiene o imposta lo stato originale dell'entità che si sta utilizzando.</summary>
+			<returns>Stato originale dell'entità che si sta utilizzando.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.StoreEntity">
+			<summary>Ottiene o imposta lo stato dell'entità nell'archivio dati.</summary>
+			<returns>Stato dell'entità nell'archivio dati.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ChangeSetEntry.ValidationErrors">
+			<summary>Ottiene o imposta gli errori di convalida verificatisi durante l'elaborazione dell'operazione.</summary>
+			<returns>Errori di convalida verificatisi durante l'elaborazione dell'operazione.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.CodeProcessor">
+			<summary>Fornisce una classe base per tutte le implementazioni di <see cref="T:System.ServiceModel.DomainServices.Server.CodeProcessor"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.CodeProcessor.#ctor(System.CodeDom.Compiler.CodeDomProvider)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.CodeProcessor"></see>. </summary>
+			<param name="codeDomProvider">Oggetto <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see> utilizzato durante la generazione di codice di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.CodeProcessor.ProcessGeneratedCode(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.CodeDom.CodeCompileUnit,System.Collections.Generic.IDictionary{System.Type,System.CodeDom.CodeTypeDeclaration})">
+			<summary>Fornisce un'implementazione per attività di post-elaborazione di <see cref="T:System.CodeDom.CodeCompileUnit"></see>.</summary>
+			<param name="domainServiceDescription">Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> che descrive l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> attualmente esaminato.</param>
+			<param name="typeMapping">Dizionario per il mapping di un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> e dei tipi di entità correlati all'oggetto <see cref="T:System.CodeDom.CodeTypeDeclaration"></see> corrispondente.</param>
+			<param name="codeCompileUnit">Oggetto <see cref="T:System.CodeDom.CodeCompileUnit"></see> in cui viene generato il codice client di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider">
+			<summary>Ottiene l'oggetto <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see> utilizzato durante la generazione di codice di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Oggetto <see cref="P:System.ServiceModel.DomainServices.Server.CodeProcessor.CodeDomProvider"></see> utilizzato durante la generazione di codice di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DeleteAttribute">
+			<summary>Specifica che un metodo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> è un metodo di eliminazione.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DeleteAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DeleteAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainException">
+			<summary>Indica che si è verificato un errore irreversibile durante l'esecuzione di un'operazione di dominio.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> con un messaggio fornito dal sistema in cui viene descritto l'errore.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> con un messaggio specificato in cui viene descritto l'errore.</summary>
+			<param name="message">Messaggio di errore localizzato.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Exception)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> con un messaggio di errore specificato e un riferimento all'eccezione interna che rappresenta la causa dell'eccezione corrente.</summary>
+			<param name="message">Messaggio di errore localizzato.</param>
+			<param name="innerException">Eccezione interna che rappresenta la causa dell'eccezione corrente.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Int32)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> con il messaggio di errore specificato e un codice di errore personalizzato. </summary>
+			<param name="errorCode">Codice di errore personalizzato per l'eccezione.</param>
+			<param name="message">Messaggio di errore localizzato.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainException.#ctor(System.String,System.Int32,System.Exception)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see> con il messaggio di errore specificato, un codice di errore personalizzato e l'eccezione interna che rappresenta la causa dell'eccezione corrente. </summary>
+			<param name="errorCode">Codice di errore personalizzato per l'eccezione.</param>
+			<param name="message">Messaggio di errore localizzato.</param>
+			<param name="innerException">Eccezione interna che rappresenta la causa dell'eccezione corrente.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainException.ErrorCode">
+			<summary>Ottiene o imposta il codice di errore personalizzato per l'eccezione.</summary>
+			<returns>Codice di errore personalizzato per l'eccezione.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperation">
+			<summary>Specifica l'operazione che un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> può eseguire.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Custom">
+			<summary>Indica un'operazione di dominio personalizzata eseguita in modo posticipato.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Delete">
+			<summary>Indica un'operazione tramite cui vengono eliminati i dati esistenti.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Insert">
+			<summary>Indica un'operazione tramite cui vengono inseriti nuovi dati.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Invoke">
+			<summary>Indica un'operazione di dominio personalizzata eseguita immediatamente quando viene chiamata.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.None">
+			<summary>Indica che non deve essere eseguita alcuna operazione.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Query">
+			<summary>Indica un'operazione di query.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperation.Update">
+			<summary>Indica un'operazione tramite cui vengono aggiornati i dati esistenti.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry">
+			<summary>Rappresenta un metodo dell'operazione di dominio in un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.#ctor(System.Type,System.String,System.ServiceModel.DomainServices.Server.DomainOperation,System.Type,System.Collections.Generic.IEnumerable{System.ServiceModel.DomainServices.Server.DomainOperationParameter},System.ComponentModel.AttributeCollection)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>. </summary>
+			<param name="attributes">Attributi a livello di metodo per l'operazione.</param>
+			<param name="domainServiceType">Tipo di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> di cui l'operazione è membro.</param>
+			<param name="operation">Tipo dell'operazione.</param>
+			<param name="name">Nome dell'operazione.</param>
+			<param name="returnType">Tipo restituito dall'operazione.</param>
+			<param name="parameters">Definizioni di parametri per l'operazione.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Invoke(System.ServiceModel.DomainServices.Server.DomainService,System.Object[])">
+			<summary>Richiama questo oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>.</summary>
+			<returns>Valore restituito dal metodo richiamato.</returns>
+			<param name="domainService">Istanza di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> in cui viene richiamata l'operazione.</param>
+			<param name="parameters">Parametri da passare al metodo.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationEntry.ToString">
+			<summary>Restituisce una rappresentazione di stringa dell'operazione.</summary>
+			<returns>Rappresentazione di stringa di <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.AssociatedType">
+			<summary>Ottiene il tipo associato su cui viene eseguito l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>.</summary>
+			<returns>Per i metodi di query, tipo di elemento del tipo restituito o tipo restituito singleton. Per tutti gli altri metodi, tipo del primo parametro del metodo.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Attributes">
+			<summary>Ottiene gli attributi per l'operazione.</summary>
+			<returns>Raccolta di attributi per l'operazione.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.DomainServiceType">
+			<summary>Ottiene il tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> di cui l'operazione è membro.</summary>
+			<returns>Tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> di cui l'operazione è membro.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Name">
+			<summary>Ottiene il nome dell'operazione.</summary>
+			<returns>Nome dell'operazione.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Operation">
+			<summary>Ottiene il tipo di operazione di dominio implementato dal metodo.</summary>
+			<returns>Tipo di operazione di dominio implementato dal metodo.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.OperationAttribute">
+			<summary>Ottiene l'attributo che contiene i metadati relativi all'operazione.</summary>
+			<returns>Attributo che contiene i metadati relativi all'operazione.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.Parameters">
+			<summary>Ottiene i parametri dell'operazione.</summary>
+			<returns>Parametri dell'operazione.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationEntry.ReturnType">
+			<summary>Ottiene il tipo restituito dall'operazione.</summary>
+			<returns>Tipo restituito dall'operazione.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter">
+			<summary>Rappresenta un parametro di un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.#ctor(System.String,System.Type,System.ComponentModel.AttributeCollection)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see> con il nome, il tipo di parametro e la raccolta di attributi specificati. </summary>
+			<param name="parameterType">Tipo del parametro.</param>
+			<param name="name">Nome del parametro.</param>
+			<param name="attributes">Set di attributi per il parametro.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.#ctor(System.String,System.Type,System.ComponentModel.AttributeCollection,System.Boolean)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see> con il nome, il tipo di parametro e la raccolta di attributi specificati e indica se il parametro è di tipo out. </summary>
+			<param name="parameterType">Tipo del parametro.</param>
+			<param name="name">Nome del parametro.</param>
+			<param name="attributes">Raccolta di attributi per il parametro.</param>
+			<param name="isOut">true se il parametro è di tipo out; in caso contrario, false.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainOperationParameter.ToString">
+			<summary>Restituisce una rappresentazione di stringa del parametro.</summary>
+			<returns>Rappresentazione di stringa dell'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationParameter"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.Attributes">
+			<summary>Ottiene la raccolta di attributi per il parametro.</summary>
+			<returns>Raccolta di attributi per il parametro.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.IsOut">
+			<summary>Ottiene un valore che indica se il parametro è di tipo out.</summary>
+			<returns>true se il parametro è di tipo out; in caso contrario, false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.Name">
+			<summary>Ottiene il nome del parametro.</summary>
+			<returns>Nome del parametro.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainOperationParameter.ParameterType">
+			<summary>Ottiene il tipo del parametro.</summary>
+			<returns>Tipo del parametro.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainOperationType">
+			<summary>Specifica il tipo di operazione del dominio in esecuzione.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Invoke">
+			<summary>Specifica che è in esecuzione un'operazione invoke.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Metadata">
+			<summary>Specifica che è in esecuzione un'operazione di analisi dei metadati.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Query">
+			<summary>Specifica che è in esecuzione un'operazione di query.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.DomainOperationType.Submit">
+			<summary>Specifica che è in esecuzione un'operazione di invio.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainService">
+			<summary>Fornisce una classe base per tutte le implementazioni di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.AuthorizeChangeSet">
+			<summary>Restituisce un valore che indica se l'utente è autorizzato a inviare l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> specificato.</summary>
+			<returns>true se l'utente è autorizzato a inviare l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>; in caso contrario, false.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Count``1(System.Linq.IQueryable{``0})">
+			<summary>Restituisce il numero di righe in un oggetto IQueryable.</summary>
+			<returns>Numero totale di righe se i conteggi totali sono supportati; in caso contrario, -1.</returns>
+			<param name="query">Query per la quale viene restituito il conteggio.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Dispose">
+			<summary>Rilascia tutte le risorse utilizzate dall'istanza corrente della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Dispose(System.Boolean)">
+			<summary>Rilascia tutte le risorse utilizzate dall'istanza corrente della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<param name="disposing">true se è in corso l'eliminazione delle risorse da parte di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.ExecuteChangeSet">
+			<summary>Richiama l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> per ogni operazione in <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</summary>
+			<returns>true se l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> è stato elaborato correttamente; in caso contrario, false.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Initialize(System.ServiceModel.DomainServices.Server.DomainServiceContext)">
+			<summary>Inizializza l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<param name="context">Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see> per l'istanza di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>. </param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Invoke(System.ServiceModel.DomainServices.Server.InvokeDescription,System.Collections.Generic.IEnumerable{System.ComponentModel.DataAnnotations.ValidationResult}@)">
+			<summary>Richiama l'operazione specificata.</summary>
+			<returns>Valore restituito dall'operazione invoke.</returns>
+			<param name="validationErrors">Raccolta di parametri di output a cui verranno aggiunti gli errori di convalida. Se non si verificano errori di convalida, il valore viene impostato su null.</param>
+			<param name="invokeDescription">Descrizione dell'operazione invoke da eseguire.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)">
+			<summary>Richiede l'autorizzazione per l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> specificato.</summary>
+			<returns>Risultati dell'autorizzazione. <see cref="F:System.ComponentModel.DataAnnotations.AuthorizationResult.Allowed"></see> indica che la richiesta di autorizzazione è stata accettata.  Qualsiasi altro valore indica che è stata negata.</returns>
+			<param name="domainOperationEntry">Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> da autorizzare.</param>
+			<param name="entity">Istanza di entità facoltativa da autorizzare. Il valore null è accettabile per le query o quando si desidera determinare se un'operazione può essere eseguita al di fuori del contesto di un invio.  Durante un invio o una richiamata, tuttavia, se è disponibile un'istanza di entità, questo valore non sarà null.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.OnError(System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo)">
+			<summary>Chiamato ogni volta che si verifica un errore irreversibile durante l'elaborazione di un'operazione di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<param name="errorInfo">Informazioni sull'errore che si è verificato.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.PersistChangeSet">
+			<summary>Completa le modifiche dopo che tutte le operazioni in <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> sono state richiamate.</summary>
+			<returns>true se è stato possibile rendere persistente <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>; in caso contrario, false.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Query(System.ServiceModel.DomainServices.Server.QueryDescription,System.Collections.Generic.IEnumerable{System.ComponentModel.DataAnnotations.ValidationResult}@,System.Int32@)">
+			<summary>Esegue l'operazione di query indicata dall'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> specificato.</summary>
+			<returns>Risultati della query o null se non vi sono risultati.</returns>
+			<param name="validationErrors">Quando termina, questo metodo contiene una raccolta di errori di convalida. Se non si verificano errori di convalida, il parametro sarà null.</param>
+			<param name="totalCount">Quando termina, questo metodo contiene il numero totale di righe in base alla query specificata, senza applicazione del paging.</param>
+			<param name="queryDescription">Descrizione della query da eseguire.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.Submit(System.ServiceModel.DomainServices.Server.ChangeSet)">
+			<summary>Esegue le operazioni indicate dall'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> specificato richiamando ognuna delle operazioni di dominio corrispondenti.</summary>
+			<returns>true se l'invio è stato eseguito correttamente; in caso contrario, false.</returns>
+			<param name="changeSet">Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> da inviare.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainService.ValidateChangeSet">
+			<summary>Convalida l'intero oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> prima di chiamare <see cref="M:System.ServiceModel.DomainServices.Server.DomainService.ExecuteChangeSet"></see>.</summary>
+			<returns>true se tutte le operazioni in <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> superano la convalida; in caso contrario, false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.AuthorizationContext">
+			<summary>Ottiene o imposta l'oggetto <see cref="P:System.ServiceModel.DomainServices.Server.DomainService.AuthorizationContext"></see> del modello facoltativo da utilizzare per <see cref="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)"></see>.</summary>
+			<returns>Modello da utilizzare per <see cref="M:System.ServiceModel.DomainServices.Server.DomainService.IsAuthorized(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object)"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ChangeSet">
+			<summary>Ottiene l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> corrente.</summary>
+			<returns>Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> corrente o null se non viene eseguita alcuna operazione di modifica.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.Factory">
+			<summary>Ottiene o imposta l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory"></see> utilizzato per creare nuove istanze di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory"></see> utilizzato per creare nuove istanze di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ServiceContext">
+			<summary>Ottiene l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see> attivo per <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see> attivo per <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ServiceDescription">
+			<summary>Ottiene l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> per <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> per <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainService.ValidationContext">
+			<summary>Ottiene o imposta l'oggetto <see cref="T:System.ComponentModel.DataAnnotations.ValidationContext"></see> facoltativo da utilizzare per tutte le operazioni di convalida richiamate da <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Oggetto <see cref="T:System.ComponentModel.DataAnnotations.ValidationContext"></see> da utilizzare per tutte le operazioni di convalida richiamate da <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceContext">
+			<summary>Rappresenta l'ambiente di esecuzione per le operazioni eseguite da un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceContext.#ctor(System.IServiceProvider,System.ServiceModel.DomainServices.Server.DomainOperationType)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see>. </summary>
+			<param name="operationType">Tipo di operazione in esecuzione.</param>
+			<param name="serviceProvider">Provider di servizi.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceContext.GetService(System.Type)">
+			<summary>Ottiene l'oggetto servizio del tipo specificato.</summary>
+			<returns>Oggetto servizio di tipo serviceType o null se non è presente alcun oggetto servizio di tipo serviceType.</returns>
+			<param name="serviceType">Tipo di servizio necessario.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.Operation">
+			<summary>Ottiene l'operazione in esecuzione.</summary>
+			<returns>Operazione in esecuzione.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.OperationType">
+			<summary>Ottiene il tipo di operazione in esecuzione.</summary>
+			<returns>Tipo di operazione in esecuzione.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceContext.User">
+			<summary>Ottiene l'utente per l'istanza di contesto.</summary>
+			<returns>Utente per l'istanza di contesto.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription">
+			<summary>Rappresenta le informazioni su un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.AddOperation(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>Aggiunge l'operazione specificata alla descrizione.</summary>
+			<param name="operation">Operazione da aggiungere.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetCustomMethod(System.Type,System.String)">
+			<summary>Restituisce il metodo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> personalizzato con il nome specificato associato al tipo di entità specificato.</summary>
+			<returns>Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> per il metodo personalizzato o null se non viene trovato alcun metodo.</returns>
+			<param name="entityType">Tipo di entità a cui è associato il metodo personalizzato.</param>
+			<param name="methodName">Nome del metodo personalizzato.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetCustomMethods(System.Type)">
+			<summary>Restituisce la raccolta di metodi personalizzati definiti per il tipo di entità specificato nell'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> corrispondente.</summary>
+			<returns>Raccolta di metodi personalizzati definiti per il tipo di entità specificato.</returns>
+			<param name="entityType">Tipo di entità associato ai metodi personalizzati che devono essere recuperati.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetDescription(System.Type)">
+			<summary>Restituisce l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> per il tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> specificato.</summary>
+			<returns>Descrizione per il tipo di servizio del dominio specificato.</returns>
+			<param name="domainServiceType">Tipo di servizio del dominio per il quale ottenere la descrizione.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetEntityBaseType(System.Type)">
+			<summary>Ottiene il tipo di base del tipo di entità specificato.</summary>
+			<returns>Tipo di base o null se l'oggetto entityType specificato non dispone di tipi di base visibili.</returns>
+			<param name="entityType">Tipo di entità di cui viene richiesto il tipo di base.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetInvokeOperation(System.String)">
+			<summary>Restituisce l'operazione invoke di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> con il nome specificato.</summary>
+			<returns>Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> per il nome dell'operazione specificato.</returns>
+			<param name="operationName">Nome dell'operazione.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetParentAssociations(System.Type)">
+			<summary>Restituisce tutte le associazioni composizionali che compongono il tipo specificato.</summary>
+			<returns>Raccolta di istanze di <see cref="T:System.ComponentModel.PropertyDescriptor"></see> per ogni associazione padre. La raccolta può essere vuota.</returns>
+			<param name="entityType">Tipo da controllare.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetQueryMethod(System.String)">
+			<summary>Restituisce il metodo di query di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> con il nome specificato.</summary>
+			<returns>Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> per il nome di query specificato.</returns>
+			<param name="queryName">Nome della query.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetRootEntityType(System.Type)">
+			<summary>Restituisce il tipo di radice per il tipo di entità specificato.</summary>
+			<returns>Tipo della radice o null se l'oggetto entityType specificato non dispone di tipi di base.</returns>
+			<param name="entityType">Tipo di entità di cui è richiesta la radice.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetSerializationType(System.Type)">
+			<summary>Restituisce il tipo corrispondente esposto dal servizio del dominio, tenendo conto dell'ereditarietà.</summary>
+			<returns>Tipo corrispondente esposto dal servizio del dominio o null se il tipo specificato non è un tipo di entità.</returns>
+			<param name="type">Tipo dell'oggetto.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.GetSubmitMethod(System.Type,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>Restituisce il metodo di invio per il tipo di entità e l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> specificati.</summary>
+			<returns>Metodo di invio per il tipo di entità e l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> specificati o null se il metodo non viene trovato.</returns>
+			<param name="entityType">Tipo di entità.</param>
+			<param name="operation">Tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperation"></see> per cui ottenere il metodo. Deve essere <see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Insert"></see>, <see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Update"></see> o <see cref="F:System.ServiceModel.DomainServices.Server.DomainOperation.Delete"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescription.IsOperationSupported(System.Type,System.ServiceModel.DomainServices.Server.DomainOperation)">
+			<summary>Restituisce un valore che indica se l'operazione di modifica specificata è supportata per il tipo specificato.</summary>
+			<returns>true se l'operazione è supportata; in caso contrario, false.</returns>
+			<param name="entityType">Tipo di entità da controllare.</param>
+			<param name="operationType">Tipo di operazione da controllare. Deve essere <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Insert"></see>, <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Update"></see> o <see cref="F:System.ServiceModel.DomainServices.Server.ChangeOperation.Delete"></see>.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.Attributes">
+			<summary>Ottiene o imposta una raccolta di attributi nel tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Raccolta di attributi nel tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.ComplexTypes">
+			<summary>Ottiene i tipi complessi esposti da <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Tipi complessi esposti da <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.DomainOperationEntries">
+			<summary>Ottiene la raccolta di istanze di <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> per <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Raccolta di istanze di <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> per <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.DomainServiceType">
+			<summary>Ottiene il tipo di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Tipo di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.EntityTypes">
+			<summary>Ottiene i tipi delle entità esposte da <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Raccolta di tipi delle entità esposte da <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescription.RootEntityTypes">
+			<summary>Ottiene tutti i tipi di entità radice esposti dal servizio del dominio.</summary>
+			<returns>Raccolta dei tipi di entità radice esposti dal servizio del dominio.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider">
+			<summary>Crea l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> per un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.#ctor(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>. </summary>
+			<param name="domainServiceType">Tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> per il quale verrà creata una descrizione dal provider.</param>
+			<param name="parent">Provider di descrizioni padre esistente. Questo valore può essere null.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.CreateDescription">
+			<summary>Crea un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>.</summary>
+			<returns>Nuova descrizione vuota.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.CreateDescription(System.ServiceModel.DomainServices.Server.DomainServiceDescription)">
+			<summary>Crea un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> in base alla descrizione specificata.</summary>
+			<returns>Nuova descrizione basata sulla descrizione specificata.</returns>
+			<param name="baseDescription">Descrizione di base.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetDescription">
+			<summary>Restituisce la descrizione per il tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Descrizione per il tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetOperationAttributes(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>Ottiene una raccolta di attributi per l'operazione specificata.</summary>
+			<returns>Raccolta di attributi per l'operazione specificata.</returns>
+			<param name="operation">Operazione per la quale restituire gli attributi.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.GetTypeDescriptor(System.Type,System.ComponentModel.ICustomTypeDescriptor)">
+			<summary>Ottiene l'oggetto TypeDescriptor per il tipo specificato, utilizzando il descrittore padre specificato come base.</summary>
+			<returns>Oggetto TypeDescriptor per il tipo specificato.</returns>
+			<param name="type">Tipo per il quale restituire un descrittore.</param>
+			<param name="parent">Descrittore padre.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.IsEntityType(System.Type)">
+			<summary>Determina se il tipo specificato è un tipo di entità chiamando il metodo <see cref="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.LookupIsEntityType(System.Type)"></see> di tutti gli oggetti <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> nella catena di provider per il servizio del dominio.</summary>
+			<returns>true se il tipo è un'entità; in caso contrario, false.</returns>
+			<param name="type">Tipo da controllare.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider.LookupIsEntityType(System.Type)">
+			<summary>Determina se il tipo specificato è un tipo di entità.</summary>
+			<returns>true se il tipo è considerato un'entità; in caso contrario, false. L'implementazione di base restituisce false.</returns>
+			<param name="type">Tipo da controllare.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute">
+			<summary>Specifica l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see> per il tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.#ctor(System.Type)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute"></see>. </summary>
+			<param name="domainServiceDescriptionProviderType">Tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.CreateProvider(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider)">
+			<summary>Crea un'istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>.</summary>
+			<returns>Provider di descrizioni.</returns>
+			<param name="domainServiceType">Tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> per il quale creare un provider di descrizioni.</param>
+			<param name="parent">Provider padre. Può essere null.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.DomainServiceDescriptionProviderType">
+			<summary>Ottiene il tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>.</summary>
+			<returns>Tipo <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider"></see>.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProviderAttribute.TypeId">
+			<summary>Ottiene un identificatore univoco per questo attributo.</summary>
+			<returns>Identificatore univoco per questo attributo.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo">
+			<summary>Fornisce informazioni su un errore irreversibile che si verifica durante l'elaborazione di un'operazione <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo.#ctor(System.Exception)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo"></see>. </summary>
+			<param name="exception">Eccezione che si è verificata.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.DomainServiceErrorInfo.Error">
+			<summary>Ottiene o imposta l'eccezione che si è verificata.</summary>
+			<returns>Eccezione che si è verificata.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ExcludeAttribute">
+			<summary>Specifica che un membro dell'entità non sarà presente nella visualizzazione client dell'entità generata dal codice e che il valore non deve essere mai inviato al client.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ExcludeAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.ExcludeAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IDomainServiceFactory">
+			<summary>Fornisce un'interfaccia per l'implementazione della factory di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IDomainServiceFactory.CreateDomainService(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceContext)">
+			<summary>Crea una nuova istanza di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+			<returns>Istanza di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</returns>
+			<param name="domainServiceType">Tipo di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> da creare.</param>
+			<param name="context">Oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see> corrente.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IDomainServiceFactory.ReleaseDomainService(System.ServiceModel.DomainServices.Server.DomainService)">
+			<summary>Rilascia un'istanza di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> esistente.</summary>
+			<param name="domainService">Istanza di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> da rilasciare.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IgnoreAttribute">
+			<summary>Specifica che un metodo in un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> non è un'operazione di dominio.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IgnoreAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.IgnoreAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.IncludeAttribute">
+			<summary>Specifica che l'associazione deve fare parte di qualsiasi entità client generata dal codice.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IncludeAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.IncludeAttribute"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.IncludeAttribute.#ctor(System.String,System.String)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.IncludeAttribute"></see> con la proiezione del membro specificata. </summary>
+			<param name="memberName">Nome del membro che verrà generato dal codice per il membro proiettato.</param>
+			<param name="path">Percorso punteggiato che specifica il percorso di navigazione dal membro a cui questo attributo è applicato al membro che deve essere proiettato. Il membro proiettato deve essere un valore scalare.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.IsProjection">
+			<summary>Ottiene un valore che indica se l'attributo rappresenta una proiezione del membro.</summary>
+			<returns>true se l'attributo specifica una proiezione del membro; in caso contrario, false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.MemberName">
+			<summary>Ottiene il nome del membro di destinazione della proiezione.</summary>
+			<returns>Nome del membro di destinazione della proiezione.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.Path">
+			<summary>Ottiene il percorso di proiezione del membro.</summary>
+			<returns>Percorso di proiezione del membro.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.IncludeAttribute.TypeId">
+			<summary>Ottiene un identificatore univoco per questo attributo.</summary>
+			<returns>Identificatore univoco per questo attributo.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InsertAttribute">
+			<summary>Specifica che un metodo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> è un metodo di inserimento.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InsertAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.InsertAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InvokeAttribute">
+			<summary>Specifica che un metodo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> è un'operazione invoke.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InvokeAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.InvokeAttribute"></see>. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeAttribute.HasSideEffects">
+			<summary>Ottiene o imposta un valore che indica se l'operazione invoke ha effetti collaterali.</summary>
+			<returns>true se l'operazione ha effetti collaterali; in caso contrario, false. L'impostazione predefinita è true.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.InvokeDescription">
+			<summary>Rappresenta un'operazione invoke che deve essere elaborata da un servizio del dominio.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.InvokeDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[])">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.InvokeDescription"></see>. </summary>
+			<param name="domainOperationEntry">Operazione invoke da elaborare.</param>
+			<param name="parameterValues">Valori dei parametri per il metodo, se necessari.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeDescription.Method">
+			<summary>Ottiene l'operazione di query da elaborare.</summary>
+			<returns>Operazione di query da elaborare.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.InvokeDescription.ParameterValues">
+			<summary>Ottiene i valori dei parametri per il metodo, se necessari.</summary>
+			<returns>Valori dei parametri per il metodo.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute">
+			<summary>Fornisce una modalità dichiarativa per abilitare la memorizzazione dell'output nella cache.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.ServiceModel.DomainServices.Server.OutputCacheLocation)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see> con l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation"></see> specificato. </summary>
+			<param name="location">Percorso per la memorizzazione nella cache.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.String)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see> con il profilo della cache specificato. </summary>
+			<param name="cacheProfile">Nome delle impostazioni della cache.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.#ctor(System.ServiceModel.DomainServices.Server.OutputCacheLocation,System.Int32)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheAttribute"></see> con <see cref="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation"></see> e durata specificati. </summary>
+			<param name="location">Percorso per la memorizzazione nella cache.</param>
+			<param name="duration">Durata, in secondi, in base a cui la risposta deve essere memorizzata nella cache.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.CacheProfile">
+			<summary>Ottiene il nome delle impostazioni della cache.</summary>
+			<returns>Nome delle impostazioni della cache.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.Duration">
+			<summary>Ottiene la durata, in secondi, in base a cui la risposta deve essere memorizzata nella cache.</summary>
+			<returns>Durata, in secondi, in base a cui la risposta deve essere memorizzata nella cache.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.Location">
+			<summary>Ottiene i percorsi per la memorizzazione nella cache.</summary>
+			<returns>Percorsi per la memorizzazione nella cache del contenuto.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.SqlCacheDependencies">
+			<summary>Ottiene o imposta le dipendenze della cache SQL.</summary>
+			<returns>Dipendenze della cache SQL.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.UseSlidingExpiration">
+			<summary>Ottiene o imposta un valore che indica se per la durata viene utilizza una scadenza variabile o una scadenza assoluta.</summary>
+			<returns>true se per la durata viene utilizzata una scadenza variabile; false se viene utilizzata una scadenza assoluta.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.OutputCacheAttribute.VaryByHeaders">
+			<summary>Ottiene o imposta le intestazioni sulle quali è basata una risposta memorizzata nella cache.</summary>
+			<returns>Intestazioni sulle quali è basata una risposta memorizzata nella cache.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.OutputCacheLocation">
+			<summary>Specifica i valori per il controllo della posizione della risposta HTTP memorizzata nella cache di output per una risorsa.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Any">
+			<summary>La cache di output può trovarsi nel client browser in cui ha avuto origine la richiesta, in un server proxy (o in un altro server) che partecipa alla richiesta oppure nel server dove la richiesta è stata elaborata.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Client">
+			<summary>La cache di output si trova nel client browser in cui ha avuto origine la richiesta.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Downstream">
+			<summary>La cache di output può essere archiviata in qualsiasi dispositivo HTTP 1.1 che supporti la cache, diverso dal server di origine. Sono inclusi i server proxy e il client che ha generato la richiesta.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.None">
+			<summary>La cache di output è disabilitata per la pagina richiesta.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.Server">
+			<summary>La cache di output si trova nel server Web dove la richiesta è stata elaborata.</summary>
+		</member>
+		<member name="F:System.ServiceModel.DomainServices.Server.OutputCacheLocation.ServerAndClient">
+			<summary>La cache di output può essere archiviata solo nel server di origine o nel client richiedente. Ai server proxy non è consentito memorizzare nella cache la risposta.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.QueryAttribute">
+			<summary>Specifica che un metodo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> è un metodo di query.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.QueryAttribute"></see>. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.HasSideEffects">
+			<summary>Ottiene o imposta un valore che indica se il metodo di query ha effetti collaterali.</summary>
+			<returns>true se il metodo di query ha effetti collaterali; in caso contrario, false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.IsComposable">
+			<summary>Ottiene o imposta un valore che indica se il metodo di query consente la composizione di query.</summary>
+			<returns>true se il metodo di query consente la composizione di query; in caso contrario, false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.IsDefault">
+			<summary>Ottiene o imposta un valore che indica se il metodo di query deve essere trattato come query predefinita quando sono disponibili più metodi di query.</summary>
+			<returns>true se il metodo di query corrisponde alla query predefinita; in caso contrario, false. L'impostazione predefinita è false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryAttribute.ResultLimit">
+			<summary>Ottiene o imposta il numero massimo di risultati che possono essere restituiti da un'operazione di query.</summary>
+			<returns>Numero massimo di risultati che possono essere restituiti da un'operazione di query. Il valore predefinito è 0, che indica che non vi è alcun limite.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.QueryDescription">
+			<summary>Rappresenta un'operazione di query che deve essere elaborata da un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> con l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> specificato. </summary>
+			<param name="domainOperationEntry">Operazione di query da elaborare.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[])">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> con l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see> e i valori dei parametri specificati.</summary>
+			<param name="domainOperationEntry">Operazione di query da elaborare.</param>
+			<param name="parameterValues">Valori dei parametri per il metodo, se necessari.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.QueryDescription.#ctor(System.ServiceModel.DomainServices.Server.DomainOperationEntry,System.Object[],System.Boolean,System.Linq.IQueryable)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.QueryDescription"></see> con l'oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>, i valori dei parametri, un flag che indica se valutare e includere il conteggio totale delle entità nel risultato e una query facoltativa specificati.</summary>
+			<param name="includeTotalCount">true per indicare che il conteggio totale delle entità è richiesto; in caso contrario, false.</param>
+			<param name="domainOperationEntry">Operazione di query da elaborare.</param>
+			<param name="query">Query facoltativa in base a cui comporre i risultati.</param>
+			<param name="parameterValues">Valori dei parametri per il metodo, se necessari.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.IncludeTotalCount">
+			<summary>Ottiene un valore che indica se il conteggio totale delle entità deve essere valutato automaticamente e incluso nel risultato.</summary>
+			<returns>true se il conteggio totale delle entità deve essere valutato automaticamente e incluso nel risultato; in caso contrario, false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.Method">
+			<summary>Ottiene l'operazione di query da elaborare.</summary>
+			<returns>Operazione di query da elaborare.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.ParameterValues">
+			<summary>Restituisce i valori dei parametri per il metodo.</summary>
+			<returns>Valori dei parametri per il metodo oppure raccolta vuota se non sono richiesti parametri.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.QueryDescription.Query">
+			<summary>Ottiene la query in base a cui comporre i risultati.</summary>
+			<returns>Query in base a cui comporre i risultati.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute">
+			<summary>Specifica che un'operazione di dominio può essere richiamata solo da un utente autenticato.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.RequiresAuthenticationAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute">
+			<summary>Specifica un set di ruoli a cui è consentito richiamare un oggetto <see cref="T:System.ServiceModel.DomainServices.Server.DomainOperationEntry"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.#ctor(System.String)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute"></see> con il ruolo specificato. </summary>
+			<param name="role">Ruolo a cui l'utente corrente deve appartenere affinché l'operazione di dominio possa essere richiamata.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.#ctor(System.String[])">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute"></see> con il set di ruoli specificato. </summary>
+			<param name="roles">Set di ruoli a cui è consentito richiamare l'operazione di dominio.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.Roles">
+			<summary>Ottiene i ruoli a cui è consentito richiamare l'operazione.</summary>
+			<returns>Ruoli a cui è consentito richiamare l'operazione.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.RequiresRoleAttribute.TypeId">
+			<summary>Ottiene un identificatore univoco per questo attributo.</summary>
+			<returns>Identificatore univoco per questo attributo.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.UpdateAttribute">
+			<summary>Specifica che un metodo <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> è un metodo di aggiornamento.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.UpdateAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.UpdateAttribute"></see>. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.UpdateAttribute.UsingCustomMethod">
+			<summary>Ottiene o imposta un valore che indica se il metodo corrisponde a un'operazione di aggiornamento personalizzata.</summary>
+			<returns>true se il metodo corrisponde a un'operazione di aggiornamento personalizzata; in caso contrario, false.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo">
+			<summary>Contiene informazioni sull'errore che si è verificato durante l'esecuzione di un'operazione nel server.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor(System.String,System.Collections.Generic.IEnumerable{System.String})">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see> con un messaggio di errore localizzato e una raccolta dei nomi dei membri da cui ha avuto origine l'errore.</summary>
+			<param name="message">Messaggio di errore localizzato.</param>
+			<param name="sourceMemberNames">Nomi dei membri da cui ha avuto origine l'errore.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.#ctor(System.String,System.Int32,System.String,System.Collections.Generic.IEnumerable{System.String})">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.ValidationResultInfo"></see> con un errore localizzato, un codice di errore, una traccia dello stack e una raccolta dei nomi dei membri da cui ha avuto origine l'errore.</summary>
+			<param name="errorCode">Codice di errore personalizzato.</param>
+			<param name="stackTrace">Traccia dello stack dell'errore.</param>
+			<param name="message">Messaggio di errore localizzato.</param>
+			<param name="sourceMemberNames">Raccolta dei nomi dei membri da cui ha avuto origine l'errore.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ValidationResultInfo.GetHashCode">
+			<summary>Restituisce il codice hash per questo oggetto.</summary>
+			<returns>Codice hash per l'oggetto.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.ErrorCode">
+			<summary>Ottiene o imposta il codice di errore personalizzato.</summary>
+			<returns>Codice di errore personalizzato.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.Message">
+			<summary>Ottiene o imposta il messaggio di errore.</summary>
+			<returns>Messaggio di errore.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.SourceMemberNames">
+			<summary>Ottiene o imposta i nomi dei membri da cui ha avuto origine l'errore.</summary>
+			<returns>Nomi dei membri da cui ha avuto origine l'errore.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ValidationResultInfo.StackTrace">
+			<summary>Ottiene o imposta la traccia dello stack dell'errore.</summary>
+			<returns>Traccia dello stack dell'errore.</returns>
+		</member>
+		<member name="N:System.ServiceModel.DomainServices.Server.ApplicationServices">
+			<summary>Fornisce le classi per l'implementazione dell'autenticazione, dei ruoli e dei profili come servizio del dominio.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1">
+			<summary>Fornisce un servizio del dominio di base che incapsula il dominio di autenticazione.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.ClearAuthenticationToken">
+			<summary>Cancella tutti i token di autenticazione rilasciati.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.CreateUser">
+			<summary>Crea una nuova istanza di T e la inizializza con i valori predefiniti.</summary>
+			<returns>Nuova istanza di T.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetAnonymousUser">
+			<summary>Ottiene un utente anonimo.</summary>
+			<returns>Utente anonimo. Questo valore non è mai null.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetAuthenticatedUser(System.Security.Principal.IPrincipal)">
+			<summary>Ottiene l'utente per l'entità di sicurezza autenticata.</summary>
+			<returns>Utente per l'entità di sicurezza autenticata. Questo valore non è mai null.</returns>
+			<param name="principal">Entità di sicurezza per la quale ottenere l'utente.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.GetUser">
+			<summary>Ottiene l'entità di sicurezza e il profilo per l'utente corrente.</summary>
+			<returns>Valore enumerabile con un singolo utente.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.IssueAuthenticationToken(System.Security.Principal.IPrincipal,System.Boolean)">
+			<summary>Rilascia un token per l'entità di sicurezza autenticata.</summary>
+			<param name="principal">Entità di sicurezza autenticata.</param>
+			<param name="isPersistent">Valore che indica se il token deve essere mantenuto tra le sessioni.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.Login(System.String,System.String,System.Boolean,System.String)">
+			<summary>Autentica e restituisce l'utente con il nome e la password specificati.</summary>
+			<returns>Singolo utente o null se l'autenticazione non è riuscita.</returns>
+			<param name="customData">Dati facoltativi specifici dell'implementazione. È inutilizzato da questa classe base.</param>
+			<param name="userName">Nome utente associato all'utente da autenticare.</param>
+			<param name="isPersistent">Valore che indica se l'autenticazione deve essere mantenuta tra le sessioni.</param>
+			<param name="password">Password associata all'utente da autenticare.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.Logout">
+			<summary>Disconnette un utente autenticato.</summary>
+			<returns>Singolo utente predefinito.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.UpdateUser(`0)">
+			<summary>Aggiorna il profilo per l'utente autenticato.</summary>
+			<param name="user">Utente aggiornato.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.UpdateUserCore(`0)">
+			<summary>Aggiorna i dati utente per l'identità autenticata.</summary>
+			<param name="user">Utente aggiornato.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationBase`1.ValidateUser(System.String,System.String)">
+			<summary>Verifica che il nome utente e la password forniti siano validi.</summary>
+			<returns>true se l'utente è valido; in caso contrario, false.</returns>
+			<param name="userName">Nome dell'utente da convalidare.</param>
+			<param name="password">Password dell'utente specificato.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute">
+			<summary>Definisce un servizio del dominio come servizio di autenticazione.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.AuthenticationServiceAttribute"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1">
+			<summary>Definisce i metodi per le istanze del servizio del dominio che incapsulano il dominio di autenticazione.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.GetUser">
+			<summary>Recupera l'entità di sicurezza e il profilo per l'utente corrente.</summary>
+			<returns>Valore enumerabile con un singolo utente. Se l'utente non viene autenticato, verrà restituito un utente anonimo.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.Login(System.String,System.String,System.Boolean,System.String)">
+			<summary>Autentica e restituisce l'utente con il nome e la password specificati.</summary>
+			<returns>Singolo utente o null se l'autenticazione non è riuscita.</returns>
+			<param name="customData">Dati facoltativi specifici dell'implementazione.</param>
+			<param name="userName">Nome utente associato all'utente da autenticare.</param>
+			<param name="isPersistent">true se l'autenticazione deve essere mantenuta tra le sessioni; in caso contrario, false.</param>
+			<param name="password">Password associata all'utente da autenticare.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.Logout">
+			<summary>Disconnette un utente autenticato.</summary>
+			<returns>Singolo utente predefinito.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.IAuthentication`1.UpdateUser(`0)">
+			<summary>Aggiorna il profilo per l'utente autenticato.</summary>
+			<param name="user">Utente aggiornato.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser">
+			<summary>Definisce i metodi per le entità utente che passano i valori dell'entità di sicurezza al client.</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser.Name">
+			<summary>Ottiene o imposta il nome.</summary>
+			<returns>Nome dell'utente.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.IUser.Roles">
+			<summary>Ottiene o imposta i ruoli dell'utente.</summary>
+			<returns>Ruoli dell'utente.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute">
+			<summary>Descrive come viene supportata una proprietà in un profilo ASP.NET.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute"></see>. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.Alias">
+			<summary>Ottiene o imposta il nome del membro che supporta la proprietà in un profilo ASP.NET.</summary>
+			<returns>Nome del membro che supporta la proprietà in un profilo ASP.NET.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.ProfileUsageAttribute.IsExcluded">
+			<summary>Ottiene o imposta un valore che indica se la proprietà è supportata da un membro del profilo.</summary>
+			<returns>true se la proprietà non è supportata da un membro del profilo; in caso contrario, false.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase">
+			<summary>Viene utilizzato come classe base per le entità utente che passano valori dell'entità di sicurezza al client.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.#ctor">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.IsInRole(System.String)">
+			<summary>Determina se l'utente corrente appartiene al ruolo specificato.</summary>
+			<returns>true se l'utente corrente è un membro del ruolo specificato; in caso contrario, false.</returns>
+			<param name="role">Nome del ruolo per il quale verificare l'appartenenza.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.IsAuthenticated">
+			<summary>Ottiene un valore che indica se l'utente è stato autenticato.</summary>
+			<returns>true se <see cref="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Name"></see> non è null o è vuoto; in caso contrario, false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Name">
+			<summary>Ottiene o imposta il nome dell'utente.</summary>
+			<returns>Nome utente. L'impostazione predefinita è null.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Server.ApplicationServices.UserBase.Roles">
+			<summary>Ottiene o imposta i ruoli di cui l'utente è membro.</summary>
+			<returns>Ruoli di cui l'utente è membro. L'impostazione predefinita è null.</returns>
+		</member>
+	</members>
+</doc>
