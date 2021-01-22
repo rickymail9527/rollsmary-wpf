@@ -127,6 +127,7 @@ namespace RollsMary.Agent.ViewModel {
         private List<GetCRMAgentSMSPreferenceResult> __SMSEXPData = new List<GetCRMAgentSMSPreferenceResult>();
         private DataList<GetUsrSMSTel_ByAgentCodeInResult> __SMSInputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
         private List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+        private List<GetTranLogDetailResult> tranLogDetailList = new List<GetTranLogDetailResult>();
         //用於記錄Hit中的黑名單
 
         //用於記錄Hit中的黑名單
@@ -4725,7 +4726,9 @@ namespace RollsMary.Agent.ViewModel {
                          _usrSMSTelChangeList,
                          new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
                          new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
-                         ((EditAgentMessage)ParamIn).pActionType);
+                         ((EditAgentMessage)ParamIn).pActionType,
+                         tranLogDetailList
+                         );
                     if (_rtn.msg == "OK") {
                         //if (AgentDtlResult.wType == "AGENT") {
                         if (((EditAgentMessage)ParamIn).pActionType == 'I') {
@@ -6151,6 +6154,21 @@ namespace RollsMary.Agent.ViewModel {
                         OrderNum = _orderNumRelation,
                     });
                 }
+
+                tranLogDetailList = (from f in _agentChangedField
+                                    select new GetTranLogDetailResult {
+                                        wType = f.Type,
+                                        wAction = f.Action,
+                                        wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                        wCurDateTime = DateTime.UtcNow.AddHours(8),
+                                        wNewValue = f.NewValue,
+                                        wObjectName = f.ObjectName,
+                                        wObjectParam = "",
+                                        wOldValue = f.OldVaue,
+                                        wStatus = 'I',
+                                        wTranLogRowID = 0,
+                                        wUpdDT = DateTime.UtcNow.AddHours(8)
+                                    }).ToList();
 
                 CreatePopup(typeof(View.Popup.PopupAgentDtlLogChangeView), ViewModelCode.AGENTLOGCHANGEDTL, new ModelBase() { bData = _agentChangedField.OrderBy(q => q.OrderNum).ToList() }, true);
             }
