@@ -1358,5 +1358,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSunPosExpTranDtl")]
         GetSunPosExpTranDtlRp GetSunPosExpTranDtl(GetSunPosExpTranDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTranLogDetail")]
+        string SetTranLogDetail(SetTranLogDetailRt pRt);
     }
 }

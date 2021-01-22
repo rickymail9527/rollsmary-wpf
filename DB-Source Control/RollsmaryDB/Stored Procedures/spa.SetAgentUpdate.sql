@@ -25,7 +25,8 @@ CREATE PROCEDURE [spa].[SetAgentUpdate]
     @pMAgent		XML,
 	@pIsSyncOthLineGrp	BIT = 0,  --- 0 不 call..
 	@pUsrSMSTel		XML,
-	@pUsrSMSGroupSet	XML
+	@pUsrSMSGroupSet	XML,
+	@pLogDetail		XML
 --@mAgentTT [dbo].mAgent_TT readonly
 AS 
 SET NOCOUNT ON 
@@ -706,7 +707,8 @@ BEGIN TRY
 	  
     --Tran Log
 	SELECT @sAgentXmlNew =
-				(SELECT TOP 1 * 
+				(SELECT TOP 1 *,
+						@pLogDetail AS LogDetail
 					FROM [dbo].[mAgent]
 					WHERE RowID = @RowID
 						FOR XML RAW('Record'), ROOT('DataSet'));

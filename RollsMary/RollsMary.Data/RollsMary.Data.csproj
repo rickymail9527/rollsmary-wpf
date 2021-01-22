@@ -1988,6 +1988,7 @@
     <Compile Include="RequestModels\Agent\SendTelbAgentResetWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SendTelbAgentWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentAppsAuthAccessRt.cs" />
+    <Compile Include="RequestModels\Agent\SetTranLogDetailRt.cs" />
     <Compile Include="RequestModels\Agent\SetBlackListImportRt.cs" />
     <Compile Include="RequestModels\Agent\SetBlackListRt.cs" />
     <Compile Include="RequestModels\Agent\SetApiGoogleTranslateRt.cs" />
