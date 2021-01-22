@@ -63,14 +63,14 @@
                         </StackPanel>
 
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                            <TextBlock Text="{x:Static lang:Lang.wAmount}" Style="{StaticResource LabelStyle}"/>
+                            <TextBlock Text="{x:Static lang:Lang.global_txtAmount10k}" Style="{StaticResource LabelStyle}"/>
                             <TextBox Style="{StaticResource TextBoxStyle}" MinWidth="100" AcceptsReturn="True"
                                  MaxWidth="200" Text="{Binding wAmount, Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"/>
                         </StackPanel>
                         
                      
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                            <TextBlock Text="{x:Static lang:Lang.txtTotSetAmt}" Style="{StaticResource LabelStyle}"/>
+                            <TextBlock Text="{x:Static lang:Lang.txtTotSetAmtM}" Style="{StaticResource LabelStyle}"/>
                             <TextBox Style="{StaticResource TextBoxStyle}" MinWidth="100" AcceptsReturn="True"  
                                     IsEnabled="False"
                                  MaxWidth="200" Text="{Binding wTotSetAmt, Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"/>
@@ -84,7 +84,7 @@
                                     <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" Margin="0" Width="20" Height="20"/>
                                 </Button>
                             </StackPanel>
-                            <b:ListViewEx x:Name="lvAgentCategory" ItemsSource="{Binding AgentCategoryLstResult}"
+                            <b:ListViewEx x:Name="lvAgentCategory" ItemsSource="{Binding AdditionalFeeResult}"
                               SelectionMode="Single"
                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
@@ -109,8 +109,8 @@
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtYearMth}" Width="100" DisplayMemberBinding="{Binding wYearMth}"/>
                                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCode_Display}" Width="100" DisplayMemberBinding="{Binding wAgentCode_Display}"/>
                                         <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" Width="100" DisplayMemberBinding="{Binding wCurrCode}"/>
-                                        <GridViewColumn Header="{x:Static lang:Lang.wAmount}" Width="100" DisplayMemberBinding="{Binding wAmount}"/>
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtTotSetAmt}" Width="100" DisplayMemberBinding="{Binding wTotSetAmt}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" Width="100" DisplayMemberBinding="{Binding wAmount}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtTotSetAmtM}" Width="100" DisplayMemberBinding="{Binding wTotSetAmt}"/>
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>

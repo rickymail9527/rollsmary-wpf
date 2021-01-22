@@ -61,9 +61,9 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wCName}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
                         <!--<GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrCode}" />-->
-                        <GridViewColumn DisplayMemberBinding="{Binding wAmount}" Header="{x:Static lang:Lang.wAmount}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wTotSetAmt}" Header="{x:Static lang:Lang.txtTotSetAmt}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wAdditionalFee}" Header="額外支出" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wTotSetAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTotSetAmtM}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAdditionalFee, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="額外支出 (萬)" />
                         <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" Header="{x:Static lang:Lang.txtYearMth}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />

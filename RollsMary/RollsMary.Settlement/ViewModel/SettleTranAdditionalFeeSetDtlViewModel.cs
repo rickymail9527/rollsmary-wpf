@@ -78,16 +78,16 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
-        private ObservableCollection<GeteSettleTranAdditionalFeeResult> _AgentCategoryLstResult;
-        public ObservableCollection<GeteSettleTranAdditionalFeeResult> AgentCategoryLstResult {
-            get { return _AgentCategoryLstResult; }
-            set { Set(() => AgentCategoryLstResult, ref _AgentCategoryLstResult, value); }
+        private ObservableCollection<GeteSettleTranAdditionalFeeResult> _AdditionalFeeResult;
+        public ObservableCollection<GeteSettleTranAdditionalFeeResult> AdditionalFeeResult {
+            get { return _AdditionalFeeResult; }
+            set { Set(() => AdditionalFeeResult, ref _AdditionalFeeResult, value); }
         }
 
-        private ObservableCollection<GeteSettleTranAdditionalFeeResult> _CurAgentCategoryLstResult;
-        public ObservableCollection<GeteSettleTranAdditionalFeeResult> CurAgentCategoryLstResult {
-            get { return _CurAgentCategoryLstResult; }
-            set { Set(() => CurAgentCategoryLstResult, ref _CurAgentCategoryLstResult, value); }
+        private ObservableCollection<GeteSettleTranAdditionalFeeResult> _CurAdditionalFeeResult;
+        public ObservableCollection<GeteSettleTranAdditionalFeeResult> CurAdditionalFeeResult {
+            get { return _CurAdditionalFeeResult; }
+            set { Set(() => CurAdditionalFeeResult, ref _CurAdditionalFeeResult, value); }
         }
 
 
@@ -122,7 +122,7 @@ namespace RollsMary.Settlement.ViewModel {
             FunctionCd = ViewModelCode.SETTLEADDFEESETDTLT;
             SetDtlTitleName(Lang.typeSETTLEADDFEESETDTLT_Core);
 
-            AgentCategoryLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>();
+            AdditionalFeeResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>();
 
             base.Set_ViewModel();
         }
@@ -133,14 +133,14 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-            if (!AgentCategoryLstResult.Any()) {
+            if (!AdditionalFeeResult.Any()) {
                 ShowMessage(DialogType.Caution, Lang.txtMsgNoRecord);
                 return false;
             }
 
             if ((ParamIn.bRowID < 1)) { //Create Mode
-                foreach (var item in AgentCategoryLstResult) {
-                    if (CurAgentCategoryLstResult.Where(w => w.wAgentCodeIn == item.wAgentCodeIn && w.wYearMth == item.wYearMth && w.wCurrCode == item.wCurrCode).Any()) {
+                foreach (var item in AdditionalFeeResult) {
+                    if (CurAdditionalFeeResult != null && CurAdditionalFeeResult.Where(w => w.wAgentCodeIn == item.wAgentCodeIn && w.wYearMth == item.wYearMth && w.wCurrCode == item.wCurrCode).Any()) {
                         ShowMessage(DialogType.Caution, Lang.global_msgRecordExist + " : " + item.wAgentCode_Display);
                         return false;
                     }
@@ -168,12 +168,15 @@ namespace RollsMary.Settlement.ViewModel {
 
             SetProcesseSettleTranAdditionalFeeRt _rt = new SetProcesseSettleTranAdditionalFeeRt();
             if ((ParamIn.bRowID < 1)) {
-                foreach (var item in AgentCategoryLstResult) {
+
+                foreach (var item in AdditionalFeeResult) {
                     item.wUpdBy = base.UpdateUserRid ?? 0;
+                    item.wAmount = (item.wAmount * (decimal)10000) ?? 0;
+                    item.wTotSetAmt = (item.wTotSetAmt * (decimal)10000) ?? 0;
                 }
 
                 _rt.pActionType = "SET_RECORD";
-                _rt.pJsonData = Newtonsoft.Json.JsonConvert.SerializeObject(AgentCategoryLstResult.ToList());
+                _rt.pJsonData = Newtonsoft.Json.JsonConvert.SerializeObject(AdditionalFeeResult.ToList());
 
             } else {
                 GeteSettleTranAdditionalFeeResult _data = new GeteSettleTranAdditionalFeeResult();
@@ -182,11 +185,10 @@ namespace RollsMary.Settlement.ViewModel {
                 _data.wAgentCodeIn = UcAgentCodeVM.wAgentCodeIn;
                 _data.wAgentCode_Display = UcAgentCodeVM.wAgentCode_DisPlay;
                 _data.wCurrCode = wCurrCode ?? "";
-                _data.wAmount = wAmount ?? 0;
-                _data.wTotSetAmt = wTotSetAmt ?? 0;
+                _data.wAmount = (wAmount*(decimal)10000) ?? 0;
+                _data.wTotSetAmt = (wTotSetAmt * (decimal)10000) ?? 0;
                 _data.wUpdDt = System.DateTime.Now;
                 _data.wUpdBy = base.UpdateUserRid ?? 0;
-
 
                 _rt.pActionType = "UPDATE_RECORD";
                 _rt.pJsonData = Newtonsoft.Json.JsonConvert.SerializeObject(_data);
@@ -211,10 +213,10 @@ namespace RollsMary.Settlement.ViewModel {
                 if (UcAgentCodeVM.AgentData == null) {
                     ShowMessage(DialogType.Information, Lang.txtMsgNoRecord);
                 } else {
-                    if (AgentCategoryLstResult.Where(w => w.wAgentCodeIn == UcAgentCodeVM.wAgentCodeIn && w.wYearMth == UcDateVM.wYearMth && w.wCurrCode == wCurrCode).Any()) {
+                    if (AdditionalFeeResult.Where(w => w.wAgentCodeIn == UcAgentCodeVM.wAgentCodeIn && w.wYearMth == UcDateVM.wYearMth && w.wCurrCode == wCurrCode).Any()) {
                         ShowMessage(DialogType.Information, Lang.global_msgRecordExist);
                     } else {
-                        AgentCategoryLstResult.Add(new GeteSettleTranAdditionalFeeResult {
+                        AdditionalFeeResult.Add(new GeteSettleTranAdditionalFeeResult {
                             wYearMth = UcDateVM.wYearMth,
                             wAgentCodeIn = UcAgentCodeVM.wAgentCodeIn,
                             wAgentCode_Display = UcAgentCodeVM.wAgentCode_DisPlay,
@@ -223,20 +225,20 @@ namespace RollsMary.Settlement.ViewModel {
                             wTotSetAmt = wTotSetAmt ?? 0,
                             wUpdDt = System.DateTime.Now
                         }); 
-                        RaisePropertyChanged("AgentCategoryLstResult");
+                        RaisePropertyChanged("AdditionalFeeResult");
                     }
                 }
         
         }
 
         private void DelData(object pRecord) {
-            AgentCategoryLstResult.Remove((GeteSettleTranAdditionalFeeResult)pRecord);
-            RaisePropertyChanged("AgentCategoryLstResult");
+            AdditionalFeeResult.Remove((GeteSettleTranAdditionalFeeResult)pRecord);
+            RaisePropertyChanged("AdditionalFeeResult");
         }
 
         private async void LoadData() {
             IsNew = (ParamIn.bActionType == ActionType.INSERT);
-   
+
             if (ParamIn.bRowID >= 1) {
                 try {
                     GeteSettleTranAdditionalFeeRt _rt = new GeteSettleTranAdditionalFeeRt();
@@ -245,20 +247,22 @@ namespace RollsMary.Settlement.ViewModel {
                     GeteSettleTranAdditionalFeeRp _c = await _repository.GeteSettleTranAdditionalFee(_rt);
                     if (_c.msg == "OK") {
                         if (_c.wRecordCount > 0) {
-                            AgentCategoryLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>(_c.wLst);
-                            CurAgentCategoryLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>(_c.wLst);
+                            AdditionalFeeResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>(_c.wLst);
+                            CurAdditionalFeeResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>(_c.wLst);
 
-                            var _data = AgentCategoryLstResult.FirstOrDefault();
-                            UcDateVM.wYearMth = _data.wYearMth;
-                            UcAgentCodeVM.wAgentCodeIn = _data.wAgentCodeIn;
-                            UcAgentCodeVM.wAgentCode_DisPlay = _data.wAgentCode_Display;
-                            wCurrCode = _data.wCurrCode;
-                            wAmount = _data.wAmount;
-                            wTotSetAmt = _data.wTotSetAmt;
+                            if (ParamIn.bRowID >= 1) {
+                                var _data = AdditionalFeeResult.FirstOrDefault();
+                                UcDateVM.wYearMth = _data.wYearMth;
+                                UcAgentCodeVM.wAgentCodeIn = _data.wAgentCodeIn;
+                                UcAgentCodeVM.wAgentCode_DisPlay = _data.wAgentCode_Display;
+                                wCurrCode = _data.wCurrCode;
+                                wAmount = _data.wAmount / (decimal)10000;
+                                wTotSetAmt = _data.wTotSetAmt / (decimal)10000;
+                            }
 
 
-                            RaisePropertyChanged("AgentCategoryLstResult");
-                            RaisePropertyChanged("CurAgentCategoryLstResult");
+                            RaisePropertyChanged("AdditionalFeeResult");
+                            RaisePropertyChanged("CurAdditionalFeeResult");
                             RaisePropertyChanged("UcDateVM");
                             RaisePropertyChanged("UcAgentCodeVM");
                             RaisePropertyChanged("wCurrCode");
@@ -269,8 +273,8 @@ namespace RollsMary.Settlement.ViewModel {
                 } catch (System.Exception) {
                     throw;
                 }
+
             }
-            
         }
         #endregion
     }
