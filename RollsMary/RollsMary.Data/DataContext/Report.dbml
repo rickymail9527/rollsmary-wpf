@@ -15727,4 +15727,24 @@
       <Column Name="wCNY_NonSharePoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptTripPoint" Method="GetRptTripPoint">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYear" Type="System.String" DbType="VarChar(4)" />
+    <Parameter Name="pMonth" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <ElementType Name="GetRptTripPointResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wTripPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wExp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurrTripPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBalTripPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wExpirePeriod" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

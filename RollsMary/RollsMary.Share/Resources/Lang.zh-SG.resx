@@ -12535,6 +12535,9 @@
   <data name="typeAGENTCATEGORYLST_Core" xml:space="preserve">
     <value>代理類別管理</value>
   </data>
+	<data name="txtAdditionalFeeAmt" xml:space="preserve">
+    <value>額外支出</value>
+  </data>
   <data name="typeSETTLEADDFEESETDTLT_Core" xml:space="preserve">
     <value>額外支出記錄</value>
   </data>
@@ -23969,6 +23972,9 @@
   <data name="typeRMDWINLOSSRPTV2_REPORT" xml:space="preserve">
     <value>MD殺數報表V2</value>
   </data>
+  <data name="typeTRIPPOINTRPT_REPORT" xml:space="preserve">
+    <value>行程積分報表</value>
+  </data>
   <data name="txtPerson" xml:space="preserve">
     <value>人</value>
   </data>
@@ -29125,6 +29131,12 @@
   </data>
   <data name="txtOutstandShoping" xml:space="preserve">
     <value>購物餘額</value>
+  </data>
+  <data name="txtOutstandBookingAmt" xml:space="preserve">
+    <value>可訂務額</value>
+  </data>
+  <data name="txtOutstandShopingAmt" xml:space="preserve">
+    <value>可物餘額</value>
   </data>
   <data name="msgIVRNotAllowIVRAction" xml:space="preserve">
     <value>不能進入電話認證</value>
