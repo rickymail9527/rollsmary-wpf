@@ -3105,7 +3105,7 @@ namespace RollsMary.Store.ViewModel {
 
 
             //* 14. ONETIME_ROLLING - 金額必需一樣
-            if (RollingApplication != null && RollingApplication.MainType != "PERIOD_ROLLING") {
+            if (RollingApplication != null && RollingApplication.MainType != null && RollingApplication.MainType != "PERIOD_ROLLING") {
 
                 if (AreaType == "O") {
                     if (Math.Round(UcAmountVM.wAmount_Win) != RollingApplication.AppliedAmt) {
