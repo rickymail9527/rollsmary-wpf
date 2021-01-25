@@ -2853,7 +2853,12 @@ namespace RollsMary.Data.Infos.Agent {
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetAgentExtByAgentCodeInResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetAgentExt(pXML, pRt.bActionType, pRt.bMainCompNo, 'Y', pRt.bNonceToken, ref pErrCode, ref pMsg);
+
+                    XElement pXML_TranLogDetail = null;
+                    string _pXML_TranLogDetail = Transform.ToXML<GetTranLogDetailResult>(pRt.pTranLogDetail).InnerXml;
+                    pXML_TranLogDetail = XElement.Parse(_pXML_TranLogDetail);
+
+                    _dc.SetAgentExt(pXML, pRt.bActionType, pRt.bMainCompNo, 'Y', pRt.bNonceToken, pXML_TranLogDetail, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -5587,6 +5592,23 @@ namespace RollsMary.Data.Infos.Agent {
                     pMsg = "OK";
                 }
                 return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTranLogDetailResult> GetTranLogDetail(GetTranLogDetailRt pRt, ref string pMsg) {
+            List<GetTranLogDetailResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTranLogDetail(pRt.pTranLogRowID).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);

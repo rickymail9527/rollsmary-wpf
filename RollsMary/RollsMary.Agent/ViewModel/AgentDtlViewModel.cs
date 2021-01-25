@@ -127,7 +127,8 @@ namespace RollsMary.Agent.ViewModel {
         private List<GetCRMAgentSMSPreferenceResult> __SMSEXPData = new List<GetCRMAgentSMSPreferenceResult>();
         private DataList<GetUsrSMSTel_ByAgentCodeInResult> __SMSInputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
         private List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
-        private List<GetTranLogDetailResult> tranLogDetailList = new List<GetTranLogDetailResult>();
+        private List<GetTranLogDetailResult> agentDtlTranLogDetailList = new List<GetTranLogDetailResult>();
+        private List<GetTranLogDetailResult> agentExtTranLogDetailList = new List<GetTranLogDetailResult>();
         //用於記錄Hit中的黑名單
 
         //用於記錄Hit中的黑名單
@@ -4727,7 +4728,7 @@ namespace RollsMary.Agent.ViewModel {
                          new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
                          new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
                          ((EditAgentMessage)ParamIn).pActionType,
-                         tranLogDetailList
+                         agentDtlTranLogDetailList
                          );
                     if (_rtn.msg == "OK") {
                         //if (AgentDtlResult.wType == "AGENT") {
@@ -4869,7 +4870,12 @@ namespace RollsMary.Agent.ViewModel {
                             var _rp = _repository.SetGroupMarkerSet(s);
 
                             // #Save.Ext
-                            SetAgentExtRt _rt = new SetAgentExtRt() { pData = _tempResult.ToArray(), bActionType = _actionType, bMainCompNo = LoginInfo.wCompMainNo };
+                            SetAgentExtRt _rt = new SetAgentExtRt() { 
+                                pData = _tempResult.ToArray(), 
+                                bActionType = _actionType, 
+                                bMainCompNo = LoginInfo.wCompMainNo, 
+                                pTranLogDetail = agentExtTranLogDetailList.ToArray()
+                            };
                             string _msg = await _repository.SetAgentExt(_rt);
                             if (_msg == "OK") {
                                 if (AgentDtlResult.wType == "AUTH") {
@@ -6105,9 +6111,35 @@ namespace RollsMary.Agent.ViewModel {
                     }
                 }
 
+                agentDtlTranLogDetailList = (from f in _agentChangedField
+                                             select new GetTranLogDetailResult {
+                                                 wType = f.Type,
+                                                 wAction = f.Action,
+                                                 wCurDateTime = DateTime.UtcNow.AddHours(8),
+                                                 wNewValue = f.NewValue,
+                                                 wObjectName = f.ObjectName,
+                                                 wOldValue = f.OldVaue,
+                                                 wStatus = 'I',
+                                                 wTranLogRowID = 0,
+                                                 wUpdDT = DateTime.UtcNow.AddHours(8)
+                                             }).ToList();
+
                 if (_agentExtChangedField.Count() > 0) {
                     _agentChangedField.AddRange(_agentExtChangedField);
                 }
+
+                agentExtTranLogDetailList = (from f in _agentExtChangedField
+                                             select new GetTranLogDetailResult {
+                                                 wType = f.Type,
+                                                 wAction = f.Action,
+                                                 wCurDateTime = DateTime.UtcNow.AddHours(8),
+                                                 wNewValue = f.NewValue,
+                                                 wObjectName = f.ObjectName,
+                                                 wOldValue = f.OldVaue,
+                                                 wStatus = 'I',
+                                                 wTranLogRowID = 0,
+                                                 wUpdDT = DateTime.UtcNow.AddHours(8)
+                                             }).ToList();
 
                 if (_agentAuthAccessChangedField.Count() > 0) {
                     _agentChangedField.AddRange(_agentAuthAccessChangedField);
@@ -6154,21 +6186,6 @@ namespace RollsMary.Agent.ViewModel {
                         OrderNum = _orderNumRelation,
                     });
                 }
-
-                tranLogDetailList = (from f in _agentChangedField
-                                    select new GetTranLogDetailResult {
-                                        wType = f.Type,
-                                        wAction = f.Action,
-                                        wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                                        wCurDateTime = DateTime.UtcNow.AddHours(8),
-                                        wNewValue = f.NewValue,
-                                        wObjectName = f.ObjectName,
-                                        wObjectParam = "",
-                                        wOldValue = f.OldVaue,
-                                        wStatus = 'I',
-                                        wTranLogRowID = 0,
-                                        wUpdDT = DateTime.UtcNow.AddHours(8)
-                                    }).ToList();
 
                 CreatePopup(typeof(View.Popup.PopupAgentDtlLogChangeView), ViewModelCode.AGENTLOGCHANGEDTL, new ModelBase() { bData = _agentChangedField.OrderBy(q => q.OrderNum).ToList() }, true);
             }

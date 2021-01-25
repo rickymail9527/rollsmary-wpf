@@ -1988,6 +1988,7 @@
     <Compile Include="RequestModels\Agent\SendTelbAgentResetWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SendTelbAgentWebPasswordSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentAppsAuthAccessRt.cs" />
+    <Compile Include="RequestModels\Agent\GetTranLogDetailRt.cs" />
     <Compile Include="RequestModels\Agent\SetTranLogDetailRt.cs" />
     <Compile Include="RequestModels\Agent\SetBlackListImportRt.cs" />
     <Compile Include="RequestModels\Agent\SetBlackListRt.cs" />
@@ -2053,6 +2054,7 @@
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgentFollowRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetTeamMemberList_CreditControlRt.cs" />
     <Compile Include="RequestModels\CRMBar\GetSuggestCompAmountRt.cs" />
+    <Compile Include="RequestModels\Enquiry\GetTranLogDetailRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
     <Compile Include="RequestModels\Foreign\GetIOU_ForeignRt.cs" />
     <Compile Include="RequestModels\Foreign\SetRollTranSMSStatusForeignRt.cs" />
