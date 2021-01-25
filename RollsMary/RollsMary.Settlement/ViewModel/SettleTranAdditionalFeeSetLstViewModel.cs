@@ -17,6 +17,9 @@ using System.Windows.Input;
 
 namespace RollsMary.Settlement.ViewModel {
     public class SettleTranAdditionalFeeSetLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+
+        /* @20200125 - SUNERP-6508 OP#42456,月結加入額外支出 */
+
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
             if (_UcPagerVM != null) {
@@ -70,18 +73,33 @@ namespace RollsMary.Settlement.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel,
                     });
 
-                    //CurrCode
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { 
-                        pControl = SearchControl.CurrCode, 
-                        pSeq = 3, 
-                        pVisibility = true, 
-                        pParentPanel = ParentPanel.NormalPanel 
+                    ////貨幣
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { 
+                    //    pControl = SearchControl.CurrCode, 
+                    //    pSeq = 3, 
+                    //    pVisibility = true, 
+                    //    pCompIsShowCurrCode = false,
+                    //    pParentPanel = ParentPanel.NormalPanel 
+                    //});;
+
+                    //貨幣
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.UcList2,
+                        pVisibility = true,
+                        pSeq = 3,
+                        pUcList_ItemListName = Lang.wCurrCode,
+                        pUcList_ItemList = Share.Global.OptionLst.CurrCodeLst.OptionsAll,
+                        pUcList_ShowType = UcListShowType.ComboBox,
+                        pParentPanel = ParentPanel.NormalPanel,
                     });
+
 
                 }
                 return _spvm;
             }
         }
+
+   
 
         private ObservableCollection<GeteSettleTranAdditionalFeeResult> _AdditionalFeeLstResult;
         public ObservableCollection<GeteSettleTranAdditionalFeeResult> AdditionalFeeLstResult {
@@ -168,11 +186,9 @@ namespace RollsMary.Settlement.ViewModel {
 
                 GeteSettleTranAdditionalFeeRt _rt = new GeteSettleTranAdditionalFeeRt();
                 _rt.pRowID = 0;
-                //_rt.pYearMth = _spvm.UcDateVM.wYearMth;
-                _rt.pYearMth = string.Empty;
-                _rt.pCurrCode = string.Empty; //SearchPanelVM.wCurrCode
-                _rt.pAgentCodeIn = string.Empty;
-                //_rt.pAgentCodeIn = _spvm.UcAgentCodeVM.AgentCodeResult;
+                _rt.pYearMth = string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth) ?  "": _spvm.UcDateVM.wYearMth;
+                _rt.pCurrCode = SearchPanelVM.UcList2VM.SelectedItem == null ? "" : SearchPanelVM.UcList2VM.SelectedItem.Key;
+                _rt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn == null ? "" :  _spvm.UcAgentCodeVM.wAgentCodeIn;
                 _rt.pTop =  long.MaxValue;
                 _rt.bPageNum = _UcPagerVM.PageNum;
                 _rt.bPageSize = _UcPagerVM.PageSize;

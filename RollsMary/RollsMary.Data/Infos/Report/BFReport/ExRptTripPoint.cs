@@ -35,7 +35,7 @@ namespace RollsMary.Data.Infos.Report {
                 //Get Rpt Trip Point Data
                 ReportInfo _info = new ReportInfo();
                 List<GetRptTripPointResult> _allLst = new List<GetRptTripPointResult>();
-                Dictionary<string, List<GetRptTripPointResult>> _dict = new Dictionary<string, List<GetRptTripPointResult>>();
+               // Dictionary<string, List<GetRptTripPointResult>> _dict = new Dictionary<string, List<GetRptTripPointResult>>();
                
                 string _year = "", _month = "";
                 if (pYearMth != "" && pYearMth.Length == 6) {
@@ -50,19 +50,21 @@ namespace RollsMary.Data.Infos.Report {
                 //Report Header
                 _tempWS.Cells["A1"].Value = Lang.typeTRIPPOINTRPT_REPORT;
                 _tempWS.Cells["B2"].Value = string.IsNullOrEmpty(pYearMth) ? Lang.txtAll : _year + "-" + _month;
-                _tempWS.Cells["H2"].Value =  __localDateTimeNow.ToString("yyyy-MM-dd HH:mm ");
+                _tempWS.Cells["H2"].Value =  __localDateTimeNow.ToString("yyyy-MM-dd HH:mm");
+                
                 //Report Content
                 int _sRow = 4;
 
                 if (_allLst != null && _allLst.Count > 0) {
                     foreach (var _item in _allLst) {
-                        _tempWS.Cells["A" + _sRow].Value = _item.wAgentCode_Display;    
+                        _tempWS.Cells["A" + _sRow].Value = _item.wAgentCode_Display;
+                        //_tempWS.Cells["A" + _sRow].Value = _item.wAgentCodeCName;
                         _tempWS.Cells["B" + _sRow].Value = _item.wYearMth;    
                         _tempWS.Cells["C" + _sRow].Value = ((decimal)_item.wTripPoint).ToString(ConstantString.STR_AMT_FORMAT);
                         _tempWS.Cells["D" + _sRow].Value = ((decimal)_item.wExp).ToString(ConstantString.STR_AMT_FORMAT);
                         _tempWS.Cells["E" + _sRow].Value = ((decimal)_item.wCurrTripPoint).ToString(ConstantString.STR_AMT_FORMAT);
                         _tempWS.Cells["F" + _sRow].Value = ((decimal)_item.wBalTripPoint).ToString(ConstantString.STR_AMT_FORMAT);
-                        // _tempWS.Cells["F" + _sRow].Value = (_item.TotalAmt == null || _item.TotalAmt == 0) ? null : ((decimal)_item.TotalAmt / 10000).ToString(ConstantString.STR_AMT_FORMAT);  
+                        //_tempWS.Cells["F" + _sRow].Value = (_item.TotalAmt == null || _item.TotalAmt == 0) ? null : ((decimal)_item.TotalAmt / 10000).ToString(ConstantString.STR_AMT_FORMAT);  
                         _tempWS.Cells["G" + _sRow].Value = _item.wExpirePeriod;
                         _tempWS.Cells["H" + _sRow].Value = _item.wUpdDt;
                         _tempWS.Cells["I" + _sRow].Value = _item.wUpdByCName;
@@ -76,7 +78,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 return ExportExcelStream(__excel);
             } catch (Exception ex) {
-                // Response.Write(ex.Message);
+                //Response.Write(ex.Message);
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }
 
