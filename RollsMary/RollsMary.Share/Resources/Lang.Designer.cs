@@ -19987,6 +19987,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 額外支出.
+        /// </summary>
+        public static string txtAdditionalFeeAmt {
+            get {
+                return ResourceManager.GetString("txtAdditionalFeeAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 增加.
         /// </summary>
         public static string txtAddList {
@@ -49735,6 +49744,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 可訂務額.
+        /// </summary>
+        public static string txtOutstandBookingAmt {
+            get {
+                return ResourceManager.GetString("txtOutstandBookingAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 欠M額 : .
         /// </summary>
         public static string txtOutStandCustStr {
@@ -49893,6 +49911,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOutstandShoping {
             get {
                 return ResourceManager.GetString("txtOutstandShoping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 可物餘額.
+        /// </summary>
+        public static string txtOutstandShopingAmt {
+            get {
+                return ResourceManager.GetString("txtOutstandShopingAmt", resourceCulture);
             }
         }
         
@@ -86377,6 +86404,15 @@ namespace RollsMary.Share.Resources {
         public static string typeTRIPLST_Core {
             get {
                 return ResourceManager.GetString("typeTRIPLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 行程積分報表.
+        /// </summary>
+        public static string typeTRIPPOINTRPT_REPORT {
+            get {
+                return ResourceManager.GetString("typeTRIPPOINTRPT_REPORT", resourceCulture);
             }
         }
         
