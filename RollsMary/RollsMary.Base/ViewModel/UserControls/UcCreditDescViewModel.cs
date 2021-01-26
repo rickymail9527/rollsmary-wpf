@@ -950,7 +950,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     SetMthEndCurrFxRate();
                 }
 
-                //OP#42456,月結加入額外支出
+                /* OP#42456,月結加入額外支出 */
                 GeteSettleTranAdditionalFeeRp _adRp = new GeteSettleTranAdditionalFeeRp();
                 _adRp = await __repository.GeteSettleTranAdditionalFee(new GeteSettleTranAdditionalFeeRt () {
                     pRowID = 0,
@@ -965,6 +965,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (_adRp != null && _adRp.wLst != null && _adRp.wLst.ToList().Count > 0) {
                     AdditionalFeeAmt = (decimal)_adRp.wLst.ToList().FirstOrDefault().wTotAdditionalFee / (decimal)10000;
                 }
+                /* OP#42456,月結加入額外支出 End */
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message ?? "");

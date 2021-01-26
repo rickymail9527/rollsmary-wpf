@@ -416,8 +416,8 @@ namespace RollsMary.Settlement.ViewModel {
             string _rtn = await _repository.SetBFTran(new List<GetBFTran_ByRowIDResult>() { BFTranDtlResult }, _pActionType);
             if (_rtn == "OK") {
 
+                /* OP#42165 [新會籍] 行程積分 - 扣減行程積分生成負消費 */
                 if (BFTranDtlResult.wActionType == "ADJ" && BFTranDtlResult.wPointType == "TRIP_POINT") {
-                    /* OP#42165 [新會籍] 行程積分 - 扣減行程積分生成負消費*/
                     SetAdditionalFeeExpTranRt _rt = new SetAdditionalFeeExpTranRt();
                     _rt.pCompNo = LoginInfo.wCompNo;
                     _rt.pAgentCodeIn = UcAgentCodeVM.AgentData.wAgentCodeIn;
@@ -426,13 +426,13 @@ namespace RollsMary.Settlement.ViewModel {
                     _rt.pInvoiceDatetime = DateTime.Now;
                     _rt.pCurrency = UcCompanyVM.wCurrCode;
                     _rt.pExpDesc = "行程積分扣減消費";
-                    _rt.pAmount = -UcAmountVM.wAmountHKD;
+                    _rt.pAmount = -UcAmountVM.wAmountHKD; //負消費
                     _rt.pExtUpdBy = base.UpdateUserRid.ToString() ?? string.Empty;
                     _rt.pRemark = "行程積分扣減消費";
                     _rt.pAuthorizerName = UcAgentCodeVM.AgentData.wCName;
                     SetAdditionalFeeExpTranRp _rp = await _repository.SetAdditionalFeeExpTran(_rt);
-                    /* OP#42165 [新會籍] 行程積分 - 扣減行程積分生成負消費 end */
                 }
+                /* OP#42165 [新會籍] 行程積分 - 扣減行程積分生成負消費 end */
 
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 base.Run_CloseCommand();

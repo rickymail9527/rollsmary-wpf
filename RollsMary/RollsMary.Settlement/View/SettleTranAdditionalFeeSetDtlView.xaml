@@ -41,13 +41,13 @@
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                             <uc:UcDateView x:Name="ucYearMth" DataContext="{Binding UcDateVM}"/>
                         </StackPanel>
-                        
+
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                             <StackPanel Visibility="{Binding Vis_AgentCode,Converter={StaticResource BoolToVisibilityConverter}}">
                                 <uc:UcAgentView  DataContext="{Binding UcAgentCodeVM}" IsEnabled="{Binding IsNew, Converter={StaticResource BoolToVisibilityConverter}}" />
                             </StackPanel>
                         </StackPanel>
-                        
+
                         <!--<StackPanel x:Name="spCurr" Orientation="Horizontal" Margin="0,0,0,5"  VerticalAlignment ="Center">
                             <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource LabelStyle}"/>
                             <ComboBox x:Name="cbCurrCode" Width="100"  SelectedValue="{Binding wCurrCode}"
@@ -67,12 +67,12 @@
                             <TextBox Style="{StaticResource TextBoxStyle}" MinWidth="100" AcceptsReturn="True"
                                  MaxWidth="200" Text="{Binding wAmount, Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"/>
                         </StackPanel>
-                        
-                     
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsEdit, Converter={StaticResource BoolToVisibilityConverter}}">
                             <TextBlock Text="{x:Static lang:Lang.txtTotSetAmtM}" Style="{StaticResource LabelStyle}"/>
                             <TextBox Style="{StaticResource TextBoxStyle}" MinWidth="100" AcceptsReturn="True"  
-                                    IsEnabled="False"
+                                 IsEnabled="False"
                                  MaxWidth="200" Text="{Binding wTotSetAmt, Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}"/>
                         </StackPanel>
 
@@ -80,7 +80,7 @@
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsNew, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel>
                                 <Button ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}"
-                                        HorizontalAlignment="Right" Command="{Binding AddAgentAcc}" Margin="5,0" MinWidth="24">
+                                        HorizontalAlignment="Right" Command="{Binding AddGrid}" Margin="5,0" MinWidth="24">
                                     <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" Margin="0" Width="20" Height="20"/>
                                 </Button>
                             </StackPanel>
@@ -110,7 +110,7 @@
                                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCode_Display}" Width="100" DisplayMemberBinding="{Binding wAgentCode_Display}"/>
                                         <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" Width="100" DisplayMemberBinding="{Binding wCurrCode}"/>
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" Width="100" DisplayMemberBinding="{Binding wAmount}"/>
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtTotSetAmtM}" Width="100" DisplayMemberBinding="{Binding wTotSetAmt}"/>
+                                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtTotSetAmtM}" Width="100" DisplayMemberBinding="{Binding wTotSetAmt}"/>-->
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>
