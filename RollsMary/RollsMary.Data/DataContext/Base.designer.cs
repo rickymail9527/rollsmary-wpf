@@ -1284,9 +1284,9 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GeteSettleTranAdditionalFee")]
-		public ISingleResult<GeteSettleTranAdditionalFeeResult> GeteSettleTranAdditionalFee([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTop)
+		public ISingleResult<GeteSettleTranAdditionalFeeResult> GeteSettleTranAdditionalFee([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTop, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pYearMth, pCurrCode, pAgentCodeIn, pTop);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pYearMth, pCurrCode, pAgentCodeIn, pTop, pPageNum, pPageSize);
 			return ((ISingleResult<GeteSettleTranAdditionalFeeResult>)(result.ReturnValue));
 		}
 	}
@@ -62442,6 +62442,8 @@ namespace RollsMary.Data.DataContext.BaseContext
 	public partial class GeteSettleTranAdditionalFeeResult
 	{
 		
+		private System.Nullable<long> _wRecordCount;
+		
 		private System.Nullable<long> _RowID;
 		
 		private string _wYearMth;
@@ -62478,6 +62480,22 @@ namespace RollsMary.Data.DataContext.BaseContext
 		
 		public GeteSettleTranAdditionalFeeResult()
 		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="BigInt")]
+		public System.Nullable<long> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
+				}
+			}
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]

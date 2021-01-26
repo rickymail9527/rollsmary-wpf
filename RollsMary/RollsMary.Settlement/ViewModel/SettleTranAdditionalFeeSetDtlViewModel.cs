@@ -9,6 +9,10 @@ using System.Windows.Input;
 
 namespace RollsMary.Settlement.ViewModel {
     public class SettleTranAdditionalFeeSetDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+
+        /* @20200125 - SUNERP-6508 OP#42456,月結加入額外支出 */
+
+
         public override void Cleanup() {
             if (_UcAgentCodeVM != null) {
                 //_UcAgentCodeVM.PropertyChanged -= _UcAgentCodeVM_PropertyChanged;
@@ -133,20 +137,32 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+
+            if ((ParamIn.bRowID < 1)) { //Create Mode
+                if (!string.IsNullOrEmpty(UcDateVM.wYearMth) && !string.IsNullOrEmpty(UcAgentCodeVM.wAgentCodeIn) && !string.IsNullOrEmpty(wCurrCode)) {
+                    OnAddAgentAccCommand();
+                }
+            }
+
             if (!AdditionalFeeResult.Any()) {
                 ShowMessage(DialogType.Caution, Lang.txtMsgNoRecord);
                 return false;
-            }
-
-            if ((ParamIn.bRowID < 1)) { //Create Mode
+            } else { 
                 foreach (var item in AdditionalFeeResult) {
-                    if (CurAdditionalFeeResult != null && CurAdditionalFeeResult.Where(w => w.wAgentCodeIn == item.wAgentCodeIn && w.wYearMth == item.wYearMth && w.wCurrCode == item.wCurrCode).Any()) {
-                        ShowMessage(DialogType.Caution, Lang.global_msgRecordExist + " : " + item.wAgentCode_Display);
+                    if ((ParamIn.bRowID < 1)) { //Create Mode
+                        if (CurAdditionalFeeResult != null && CurAdditionalFeeResult.Where(w => w.wAgentCodeIn == item.wAgentCodeIn && w.wYearMth == item.wYearMth && w.wCurrCode == item.wCurrCode).Any()) {
+                            ShowMessage(DialogType.Caution, Lang.global_msgRecordExist + " : " + item.wAgentCode_Display);
+                            return false;
+                        }
+                    }
+
+                    if (string.IsNullOrEmpty(item.wAgentCodeIn) || string.IsNullOrEmpty(item.wYearMth) || string.IsNullOrEmpty(item.wCurrCode)) {
+                        ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing);
                         return false;
                     }
+
                 }
             }
-            
 
             return base.Before_SaveCommand();
         }
@@ -244,6 +260,8 @@ namespace RollsMary.Settlement.ViewModel {
                     GeteSettleTranAdditionalFeeRt _rt = new GeteSettleTranAdditionalFeeRt();
                     _rt.pRowID = ParamIn.bRowID;
                     _rt.pTop = 1;
+                    _rt.bPageNum = 1;
+                    _rt.bPageSize = int.MaxValue;
                     GeteSettleTranAdditionalFeeRp _c = await _repository.GeteSettleTranAdditionalFee(_rt);
                     if (_c.msg == "OK") {
                         if (_c.wRecordCount > 0) {

@@ -53,7 +53,6 @@ namespace RollsMary.Settlement.ViewModel {
                 if (_spvm == null) {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-
                    
                     //戶口
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
@@ -73,7 +72,7 @@ namespace RollsMary.Settlement.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel,
                     });
 
-                    ////貨幣
+                    //貨幣
                     //_spvm.SearchPanelModel.Add(new SearchPanelModel { 
                     //    pControl = SearchControl.CurrCode, 
                     //    pSeq = 3, 
@@ -82,7 +81,6 @@ namespace RollsMary.Settlement.ViewModel {
                     //    pParentPanel = ParentPanel.NormalPanel 
                     //});;
 
-                    //貨幣
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList2,
                         pVisibility = true,
@@ -150,7 +148,7 @@ namespace RollsMary.Settlement.ViewModel {
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bRowID = -1, bActionType = ActionType.INSERT};
-            CreatePageAgentCategoryDtl(_param);
+            CreatePageAdditionalFeeDtl(_param);
             base.Run_AddCommand();
         }
 
@@ -189,14 +187,14 @@ namespace RollsMary.Settlement.ViewModel {
                 _rt.pYearMth = string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth) ?  "": _spvm.UcDateVM.wYearMth;
                 _rt.pCurrCode = SearchPanelVM.UcList2VM.SelectedItem == null ? "" : SearchPanelVM.UcList2VM.SelectedItem.Key;
                 _rt.pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn == null ? "" :  _spvm.UcAgentCodeVM.wAgentCodeIn;
-                _rt.pTop =  long.MaxValue;
+                _rt.pTop = long.MaxValue;
                 _rt.bPageNum = _UcPagerVM.PageNum;
                 _rt.bPageSize = _UcPagerVM.PageSize;
                 GeteSettleTranAdditionalFeeRp _c = await _repository.GeteSettleTranAdditionalFee(_rt);
                 if (_c.msg == "OK") {
                     if (_c.wRecordCount > 0) {
                         AdditionalFeeLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>(_c.wLst);
-                        //_UcPagerVM.RecordCount = AgentCategoryLstResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                        _UcPagerVM.RecordCount = (int)AdditionalFeeLstResult.Select(s => s.wRecordCount).FirstOrDefault();
                         if (_spvm != null) {
                             _spvm.ShowShortSearchPanel();
                         }
@@ -221,24 +219,23 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            // Core View
             if (pParam.bActionType == ActionType.DELETE) {
                 if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
                     return;
                 }
-                DeleteDevice(pParam);
-            } else {
-                CreatePageAgentCategoryDtl(pParam);
+                DeleteRow(pParam);
+            } else if (pParam.bActionType == ActionType.EDIT) {
+                CreatePageAdditionalFeeDtl(pParam);
             }
         }
 
-        private void CreatePageAgentCategoryDtl(ModelBase pParam) {
+        private void CreatePageAdditionalFeeDtl(ModelBase pParam) {
             CreatePage(typeof(SettleTranAdditionalFeeSetDtlView).Module.Name, typeof(SettleTranAdditionalFeeSetDtlView).FullName, ViewModelCode.SETTLEADDFEESETDTLT, pParam, pParam.bActionType);
         }
 
-        private async void DeleteDevice(ModelBase pParam) {
+        private async void DeleteRow(ModelBase pParam) {
             //if (pParam is EditAgentCategoryMessage) {
-            //    GetAgentCategoryLstResult _AgentCategoryResult = pParam.bData as GetAgentCategoryLstResult;
+            //    GeteSettleTranAdditionalFeeResult _AgentCategoryResult = pParam.bData as GeteSettleTranAdditionalFeeResult;
             //    SetBaseRp _rtn = await _repository.SetAgentCategory(new List<GetAgentCategoryLstResult>() { new GetAgentCategoryLstResult { RowID = _AgentCategoryResult.RowID } }, 'D');//由於這裡用類結構轉換的話不是很好，直接傳RowID就好
             //    if (_rtn.msg == "OK") {
             //        ShowMessage(DialogType.Information, Lang.global_msgSuccess);

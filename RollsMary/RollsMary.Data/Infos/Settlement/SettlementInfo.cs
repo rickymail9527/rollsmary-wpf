@@ -2028,7 +2028,7 @@ namespace RollsMary.Data.Infos.Settlement {
             List<GeteSettleTranAdditionalFeeResult> _result = new List<GeteSettleTranAdditionalFeeResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
-                    _result = _dc.GeteSettleTranAdditionalFee(pRt.pRowID, pRt.pYearMth, pRt.pCurrCode, pRt.pAgentCodeIn, pRt.pTop).ToList();
+                    _result = _dc.GeteSettleTranAdditionalFee(pRt.pRowID, pRt.pYearMth, pRt.pCurrCode, pRt.pAgentCodeIn, pRt.pTop, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
