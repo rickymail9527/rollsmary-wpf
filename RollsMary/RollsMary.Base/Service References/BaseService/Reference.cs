@@ -49174,6 +49174,9 @@ namespace RollsMary.Base.BaseService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTotAdditionalFeeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -49340,6 +49343,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                if ((this.wRecordCountField.Equals(value) != true)) {
+                    this.wRecordCountField = value;
+                    this.RaisePropertyChanged("wRecordCount");
                 }
             }
         }

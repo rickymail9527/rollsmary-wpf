@@ -196,7 +196,7 @@ namespace RollsMary.Settlement.ViewModel {
                 if (_c.msg == "OK") {
                     if (_c.wRecordCount > 0) {
                         AdditionalFeeLstResult = new ObservableCollection<GeteSettleTranAdditionalFeeResult>(_c.wLst);
-                        //_UcPagerVM.RecordCount = AgentCategoryLstResult.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                        _UcPagerVM.RecordCount = (int)AdditionalFeeLstResult.Select(s => s.wRecordCount).FirstOrDefault();
                         if (_spvm != null) {
                             _spvm.ShowShortSearchPanel();
                         }

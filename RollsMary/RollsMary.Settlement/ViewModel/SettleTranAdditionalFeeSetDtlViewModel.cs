@@ -244,6 +244,8 @@ namespace RollsMary.Settlement.ViewModel {
                     GeteSettleTranAdditionalFeeRt _rt = new GeteSettleTranAdditionalFeeRt();
                     _rt.pRowID = ParamIn.bRowID;
                     _rt.pTop = 1;
+                    _rt.bPageNum = 1;
+                    _rt.bPageSize = int.MaxValue;
                     GeteSettleTranAdditionalFeeRp _c = await _repository.GeteSettleTranAdditionalFee(_rt);
                     if (_c.msg == "OK") {
                         if (_c.wRecordCount > 0) {

@@ -957,8 +957,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pYearMth = UcDateVM.wYearMth,
                     pCurrCode = "", 
                     pAgentCodeIn = AgentCodeIn,
-                    pTop = 1
+                    pTop = 1,
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue
                 });
+
                 if (_adRp != null && _adRp.wLst != null && _adRp.wLst.ToList().Count > 0) {
                     AdditionalFeeAmt = (decimal)_adRp.wLst.ToList().FirstOrDefault().wTotAdditionalFee / (decimal)10000;
                 }

@@ -7,7 +7,7 @@ CREATE PROCEDURE [spq].[GeteSettleTranAdditionalFee]
 /*
 	/****** Sample  ******/
 
-	EXEC [spq].[GeteSettleTranAdditionalFee] 0, '' ,'' ,'' ,999
+	EXEC [spq].[GeteSettleTranAdditionalFee] 0, '202001' ,'' ,'' ,999,1,19
 
 
 
@@ -17,7 +17,10 @@ CREATE PROCEDURE [spq].[GeteSettleTranAdditionalFee]
 	@pYearMth		VARCHAR(6) = '',
 	@pCurrCode		VARCHAR(3) = '',
 	@pAgentCodeIn	VARCHAR(14) = '',
-	@pTop			BIGINT = 99999
+
+	@pTop			BIGINT = 99999,
+	@pPageNum		INT = 1,
+	@pPageSize		INT = 99999
 )
 AS
 BEGIN
@@ -26,6 +29,7 @@ BEGIN
 	BEGIN
 		DECLARE  @sRtnLst AS TABLE
 		( 
+			wRecordCount 		BIGINT, 
 			RowID				BIGINT,
 			wYearMth			VARCHAR(6),
 			wAgentCodeIn		VARCHAR(14),
@@ -72,6 +76,7 @@ BEGIN
 
 	CREATE TABLE #sReturnTable
 	(
+		wRecordCount 		BIGINT, 
 		RowID				BIGINT,
 		wYearMth			VARCHAR(6),
 		wAgentCodeIn		VARCHAR(14),
@@ -95,6 +100,7 @@ BEGIN
 	
 	INSERT INTO #sReturnTable 
 	SELECT TOP(@pTop) 
+			0 AS wRecordCount,
 			estaf.RowID,
 			estaf.wYearMth,
 			estaf.wAgentCodeIn,
@@ -111,7 +117,7 @@ BEGIN
 			mu.wCName AS wUpdByCName,
 			estaf.wUpdDt,
 			(estaf.wAmount - estaf.wTotSetAmt),
-			0
+			0 AS wTotAdditionalFee
 	FROM RollsMary.dbo.eSettleTranAdditionalFee	estaf
 	LEFT JOIN RollsMary.dbo.mAgent ma ON estaf.wAgentCodeIn = ma.wAgentCodeIn
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = estaf.wUpdBy
@@ -121,9 +127,20 @@ BEGIN
 		AND  (estaf.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn, '') = '')
 
 	UPDATE #sReturnTable
-	SET wTotAdditionalFee  = (SELECT SUM((srt.wAmount - srt.wTotSetAmt)* curr.wFxRate) FROM #sReturnTable srt LEFT JOIN #tmpCurrRate curr ON srt.wCurrCode = curr.wCurrCode)
+	SET wTotAdditionalFee  = (SELECT SUM((srt.wAmount - srt.wTotSetAmt)* curr.wFxRate) 
+								FROM #sReturnTable srt LEFT JOIN #tmpCurrRate curr ON srt.wCurrCode = curr.wCurrCode),
+		wRecordCount = (SELECT count (estaf.RowID) FROM RollsMary.dbo.eSettleTranAdditionalFee estaf 
+								WHERE (estaf.RowID = @pRowID OR ISNULL(@pRowID, 0) = 0)
+								AND  (estaf.wYearMth = @pYearMth OR ISNULL(@pYearMth, '') = '')
+								AND  (estaf.wCurrCode = @pCurrCode OR ISNULL(@pCurrCode, '') = '')
+								AND  (estaf.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn, '') = ''))
+
 
 	SELECT * FROM #sReturnTable srt
+	ORDER BY srt.RowID DESC
+				OFFSET @pPageSize * (@pPageNum - 1) ROWS
+			FETCH NEXT @pPageSize ROWS ONLY  
+
 
 	IF OBJECT_ID('tempdb..#tmpCurrRate') IS NOT NULL
 		DROP TABLE #tmpCurrRate
