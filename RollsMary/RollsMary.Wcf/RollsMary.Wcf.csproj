@@ -602,6 +602,7 @@
     <Compile Include="ResponseModels\Base\CallModifyBenefitsRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GeteSettleTranAdditionalFeeRp.cs" />
+    <Compile Include="ResponseModels\Base\GetRecentAgentBenefitsListV2Rp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSAgentCreditLabelRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentReferrerUCRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentBenefitsLstRp.cs" />

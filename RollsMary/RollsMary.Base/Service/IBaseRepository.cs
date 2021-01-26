@@ -1,5 +1,5 @@
-﻿using RollsMary.Base.BaseService;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
+using RollsMary.Base.BaseService;
 
 namespace RollsMary.Base.Service {
 
@@ -346,6 +346,9 @@ namespace RollsMary.Base.Service {
         Task<GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(GetUsrSMSTel_CountTelRt pRt);
 
         #region "SUNERP"
+
+
+        Task<GetRecentAgentBenefitsListV2Rp> GetRecentAgentBenefitsListV2(GetRecentAgentBenefitsListV2Rt pRt);
         Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);
 
         GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt);

@@ -1,9 +1,9 @@
-﻿using RollsMary.Base.BaseService;
-using RollsMary.Share.Global;
-using System;
+﻿using System;
 using System.Data.Linq;
 using System.Linq;
 using System.Threading.Tasks;
+using RollsMary.Base.BaseService;
+using RollsMary.Share.Global;
 
 namespace RollsMary.Base.Service {
 
@@ -53,6 +53,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+
+        public async Task<GetRecentAgentBenefitsListV2Rp> GetRecentAgentBenefitsListV2(GetRecentAgentBenefitsListV2Rt pRt) {
+            GetRecentAgentBenefitsListV2Rp _rtn = new GetRecentAgentBenefitsListV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRecentAgentBenefitsListV2Async(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
         public GetAgentByAgentCodeUCRp GetAgentByAgentCodeUC(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt) {
             GetAgentByAgentCodeUCRp _rtn = new GetAgentByAgentCodeUCRp();
             using (var _client = CreateClient()) {

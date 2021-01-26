@@ -209,6 +209,13 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 			pErrMsg = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<GetAgentRelatedOutstandingResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRecentAgentBenefitsListV2")]
+		public ISingleResult<GetRecentAgentBenefitsListV2Result> GetRecentAgentBenefitsListV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetRecentAgentBenefitsListV2Result>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetDocumentByCategoryDocTypeResult
@@ -3028,6 +3035,194 @@ namespace RollsMary.Data.DataContext.SUNERP.BaseContext
 				if ((this._wDayPassed != value))
 				{
 					this._wDayPassed = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRecentAgentBenefitsListV2Result
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCodeDisplay;
+		
+		private string _ConditionValue;
+		
+		private string _BenefitTypeName;
+		
+		private System.Nullable<int> _CountUnused;
+		
+		private System.Nullable<int> _CountExchanging;
+		
+		private string _BGColor;
+		
+		private string _FontColor;
+		
+		private System.Nullable<System.DateTime> _UsedTime;
+		
+		public GetRecentAgentBenefitsListV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14)")]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeDisplay", DbType="NVarChar(50)")]
+		public string AgentCodeDisplay
+		{
+			get
+			{
+				return this._AgentCodeDisplay;
+			}
+			set
+			{
+				if ((this._AgentCodeDisplay != value))
+				{
+					this._AgentCodeDisplay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ConditionValue", DbType="VarChar(50)")]
+		public string ConditionValue
+		{
+			get
+			{
+				return this._ConditionValue;
+			}
+			set
+			{
+				if ((this._ConditionValue != value))
+				{
+					this._ConditionValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BenefitTypeName", DbType="NVarChar(100)")]
+		public string BenefitTypeName
+		{
+			get
+			{
+				return this._BenefitTypeName;
+			}
+			set
+			{
+				if ((this._BenefitTypeName != value))
+				{
+					this._BenefitTypeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountUnused", DbType="Int")]
+		public System.Nullable<int> CountUnused
+		{
+			get
+			{
+				return this._CountUnused;
+			}
+			set
+			{
+				if ((this._CountUnused != value))
+				{
+					this._CountUnused = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountExchanging", DbType="Int")]
+		public System.Nullable<int> CountExchanging
+		{
+			get
+			{
+				return this._CountExchanging;
+			}
+			set
+			{
+				if ((this._CountExchanging != value))
+				{
+					this._CountExchanging = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BGColor", DbType="VarChar(15)")]
+		public string BGColor
+		{
+			get
+			{
+				return this._BGColor;
+			}
+			set
+			{
+				if ((this._BGColor != value))
+				{
+					this._BGColor = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FontColor", DbType="VarChar(15)")]
+		public string FontColor
+		{
+			get
+			{
+				return this._FontColor;
+			}
+			set
+			{
+				if ((this._FontColor != value))
+				{
+					this._FontColor = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsedTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> UsedTime
+		{
+			get
+			{
+				return this._UsedTime;
+			}
+			set
+			{
+				if ((this._UsedTime != value))
+				{
+					this._UsedTime = value;
 				}
 			}
 		}
