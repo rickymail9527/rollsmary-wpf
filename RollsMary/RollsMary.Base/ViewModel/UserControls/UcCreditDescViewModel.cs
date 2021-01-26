@@ -959,13 +959,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pAgentCodeIn = AgentCodeIn,
                     pTop = 1,
                     bPageNum = 1,
-                    bPageSize = int.MaxValue
+                    bPageSize = 1
                 });
 
                 if (_adRp != null && _adRp.wLst != null && _adRp.wLst.ToList().Count > 0) {
                     AdditionalFeeAmt = (decimal)_adRp.wLst.ToList().FirstOrDefault().wTotAdditionalFee / (decimal)10000;
                 }
-
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message ?? "");
