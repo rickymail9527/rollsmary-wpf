@@ -1641,7 +1641,7 @@ namespace RollsMary.Agent.ViewModel {
                 Set(() => IsSpecialCreateQualifiedLst, ref __isSpecialCreateQualifiedLst, value);
             }
         }
-        
+
         private ObservableCollection<mLookupModel> _professionList;
 
         public ObservableCollection<mLookupModel> ProfessionList {
@@ -4464,7 +4464,7 @@ namespace RollsMary.Agent.ViewModel {
 
             ProfessionList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ROLI_PROFESSION" && x.wLang == "CHN_T").OrderBy(q => q.wSeqNo));
             ProfessionList.Insert(0, new mLookupModel() { wType = "ROLI_PROFESSION", wSeqNo = -1, wCode = "", wTitle = "" });
-            
+
             SourceOfFundList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ROLI_SOURCE_OF_FUND" && x.wLang == "CHN_T").OrderBy(q => q.wSeqNo));
             SourceOfFundList.Insert(0, new mLookupModel() { wType = "ROLI_SOURCE_OF_FUND", wSeqNo = -1, wCode = "", wTitle = "" });
             // IsNewFormatAgentCodeLineGrpVList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "CHK_AGENTCODE" && x.wCode == "V"));
@@ -5289,9 +5289,9 @@ namespace RollsMary.Agent.ViewModel {
                                     if (model.SMS_GRP_STORE == 'A') {
                                         oldTelNoModel.wTelSMS_STORE += (oldTelNoModel.wTelSMS_STORE.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                     }
-                                if (model.SMS_GRP_MTHINT == 'A') {
-                                    oldTelNoModel.wTelSMS_MTHINT += (oldTelNoModel.wTelSMS_MTHINT.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
-                                }
+                                    if (model.SMS_GRP_MTHINT == 'A') {
+                                        oldTelNoModel.wTelSMS_MTHINT += (oldTelNoModel.wTelSMS_MTHINT.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                    }
                                     if (model.SMS_GRP_BOOKING == 'A') {
                                         oldTelNoModel.wTelSMS_BOOKING += (oldTelNoModel.wTelSMS_BOOKING.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                     }
@@ -5338,9 +5338,9 @@ namespace RollsMary.Agent.ViewModel {
                                     }
                                     if (model.SMS_GRP_STORE == 'A') {
                                         newTelNoModel.wTelSMS_STORE += (newTelNoModel.wTelSMS_STORE.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
-                                }
-                                if (model.SMS_GRP_MTHINT == 'A') {
-                                    newTelNoModel.wTelSMS_MTHINT += (newTelNoModel.wTelSMS_MTHINT.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                    }
+                                    if (model.SMS_GRP_MTHINT == 'A') {
+                                        newTelNoModel.wTelSMS_MTHINT += (newTelNoModel.wTelSMS_MTHINT.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                     }
                                     if (model.SMS_GRP_BOOKING == 'A') {
                                         newTelNoModel.wTelSMS_BOOKING += (newTelNoModel.wTelSMS_BOOKING.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
@@ -6099,48 +6099,66 @@ namespace RollsMary.Agent.ViewModel {
             SMSTelNoModel newTelNoModel = new SMSTelNoModel();
 
             foreach (UcTelInputModel model in __IVRTelData) {
+                char[] telStrList = model.wTel.ToCharArray();
+                string encodedTel = "";
+                for (int i = telStrList.Length - 1; i >= 0; i--) {
+                    if (i < telStrList.Length - 4) {
+                        encodedTel = "X" + encodedTel;
+                    } else {
+                        encodedTel = telStrList[i] + encodedTel;
+                    }
+                }
                 if (model.TEL_GRP_TEL == 'A' || model.TEL_GRP_OTHERS == 'A') {
-                    oldTelNoModel.wIVRTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wIVRTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
                 if (model.TEL_GRP_APP == 'A') {
-                    oldTelNoModel.wAPPTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wAPPTel += (oldTelNoModel.wIVRTel.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
             }
 
             foreach (SMSTelModel model in __TelData) {
+                char[] telStrList = model.wTel.ToCharArray();
+                string encodedTel = "";
+                for (int i = telStrList.Length - 1; i >= 0; i--) {
+                    if (i < telStrList.Length - 4) {
+                        encodedTel = "X" + encodedTel;
+                    } else {
+                        encodedTel = telStrList[i] + encodedTel;
+                    }
+                }
                 if (model.SMS_GRP_ACCOUNT == 'A') {
-                    oldTelNoModel.wTelSMS_Account += (oldTelNoModel.wTelSMS_Account.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wTelSMS_Account += (oldTelNoModel.wTelSMS_Account.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
 
                 }
                 if (model.SMS_GRP_AGENTUPD == 'A') {
-                    oldTelNoModel.wTelSMS_AGENTUPD += (oldTelNoModel.wTelSMS_AGENTUPD.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wTelSMS_AGENTUPD += (oldTelNoModel.wTelSMS_AGENTUPD.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
                 if (model.SMS_GRP_IOU == 'A') {
-                    oldTelNoModel.wTelSMS_IOU += (oldTelNoModel.wTelSMS_IOU.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wTelSMS_IOU += (oldTelNoModel.wTelSMS_IOU.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
                 if (model.SMS_GRP_ROLLING == 'A') {
-                    oldTelNoModel.wTelSMS_ROLLING += (oldTelNoModel.wTelSMS_ROLLING.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wTelSMS_ROLLING += (oldTelNoModel.wTelSMS_ROLLING.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
                 if (model.SMS_GRP_COMMISSION == 'A') {
-                    oldTelNoModel.wTelSMS_COMMISSION += (oldTelNoModel.wTelSMS_COMMISSION.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wTelSMS_COMMISSION += (oldTelNoModel.wTelSMS_COMMISSION.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
                 if (model.SMS_GRP_STORE == 'A') {
-                    oldTelNoModel.wTelSMS_STORE += (oldTelNoModel.wTelSMS_STORE.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wTelSMS_STORE += (oldTelNoModel.wTelSMS_STORE.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
                 if (model.SMS_GRP_BOOKING == 'A') {
-                    oldTelNoModel.wTelSMS_BOOKING += (oldTelNoModel.wTelSMS_BOOKING.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wTelSMS_BOOKING += (oldTelNoModel.wTelSMS_BOOKING.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
                 if (model.SMS_GRP_EXPENSE == 'A') {
-                    oldTelNoModel.wTelSMS_EXPENSE += (oldTelNoModel.wTelSMS_EXPENSE.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wTelSMS_EXPENSE += (oldTelNoModel.wTelSMS_EXPENSE.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
                 if (model.SMS_GRP_TELEBET == 'A') {
-                    oldTelNoModel.wTelSMS_TELEBET += (oldTelNoModel.wTelSMS_TELEBET.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wTelSMS_TELEBET += (oldTelNoModel.wTelSMS_TELEBET.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
                 if (model.SMS_GRP_PROMO == 'A') {
-                    oldTelNoModel.wTelSMS_PROMO += (oldTelNoModel.wTelSMS_PROMO.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wTelSMS_PROMO += (oldTelNoModel.wTelSMS_PROMO.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
                 if (model.SMS_GRP_OTHER == 'A') {
-                    oldTelNoModel.wTelSMS_OTHER += (oldTelNoModel.wTelSMS_OTHER.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                    oldTelNoModel.wTelSMS_OTHER += (oldTelNoModel.wTelSMS_OTHER.Length > 0 ? "," : "") + "+" + model.wDialCode + encodedTel;
                 }
 
             }
