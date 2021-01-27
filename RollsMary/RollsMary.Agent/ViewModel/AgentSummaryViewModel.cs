@@ -6751,6 +6751,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wUpdDt);
                     break;
                 case "PopTripPointView":
+                    /* 2021-01-13 OP#42165, [新會籍] 行程積分 */
                     _GridView.Columns.Add(_Col_wYearMth);
                     _GridView.Columns.Add(_Col_wCompCName);
                     _GridView.Columns.Add(_Col_txtAmount);
@@ -6759,7 +6760,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_txtOutstandAmt);
                     _GridView.Columns.Add(_Col_wExpirePeriod);
                     _GridView.Columns.Add(_Col_wRemark_Instant);
-
+                    /*  2021-01-13 OP#42165, [新會籍] 行程積分   END  */
 
                     break;
             }
@@ -8950,15 +8951,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 case "PopTripPointView":
                     #region "PopTripPointView"
-
-                    //GetAgentSummary_TripPointRp _getAgentSummary_TripPoint =
-                    //    __repository.GetAgentSummary_TripPoint(new GetAgentSummary_TripPointRt() {
-                    //        pAgentCodeIn = AgentCodeIn,
-                    //        pYear = UcCreditDescVM.UcDateVM.wYear,
-                    //        pMonth = UcCreditDescVM.UcDateVM.wMonth,
-                    //        bPageSize = 999999,
-                    //        bPageNum = 1
-                    //    });
+                    /* 2021 - 01 - 13 OP#42165, [新會籍] 行程積分 - PopUP */
 
                     GetExpenseDtl_BFRp _getAgentSummary_TripPoint = __repository.GetExpenseDtl_BF(
                         new GetExpenseDtl_BFRt() {
@@ -8974,22 +8967,23 @@ namespace RollsMary.Agent.ViewModel {
                     );
 
                     if (_getAgentSummary_TripPoint.msg == "OK") {
-                        if (_getAgentSummary_TripPoint.wLst.Count() > 0) {
+                        //if (_getAgentSummary_TripPoint.wLst.Count() > 0) {
                             CreatePopup(typeof(View.Popup.PopupAgentListView), "",
-                            new PopupAgentListModel() {
-                                pView = _GridView,
-                                pDataSet = new List<object>(_getAgentSummary_TripPoint.wLst),
-                                pTitle = Lang.txtDetailInfo
-                            },
+                                new PopupAgentListModel() {
+                                    pView = _GridView,
+                                    pDataSet = new List<object>(_getAgentSummary_TripPoint.wLst),
+                                    pTitle = Lang.txtDetailInfo
+                                },
                             true, ActionType.NONE);
-                        } else {
-                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                        }
+                        //} else {
+                        //    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        //}
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _getAgentSummary_TripPoint.msg);
                     }
 
-                    #endregion "PopPaymentMethod"
+                    /* 2021 - 01 - 13 OP#42165, [新會籍] 行程積分 - PopUP End */
+                    #endregion 
 
                     break;
             }

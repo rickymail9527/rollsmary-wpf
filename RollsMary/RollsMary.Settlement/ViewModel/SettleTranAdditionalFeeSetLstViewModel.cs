@@ -162,7 +162,6 @@ namespace RollsMary.Settlement.ViewModel {
 
         public override bool Before_SearchCommand() {
             SearchStr = _spvm.GetSearchStr();
-
             return base.Before_SearchCommand();
         }
 
@@ -172,9 +171,6 @@ namespace RollsMary.Settlement.ViewModel {
             LoadData();
             base.Run_SearchCommand();
         }
-
-
-
         #endregion
 
         #region private Function
