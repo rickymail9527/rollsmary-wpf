@@ -49852,7 +49852,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 可物餘額.
+        ///   Looks up a localized string similar to 可購物額.
         /// </summary>
         public static string txtOutstandShopingAmt {
             get {
