@@ -32,9 +32,13 @@ CREATE PROCEDURE [spq].[GetExpenseDtl_BF]
 		永利(不通用)積分: @pPointType = 'WYNN_NONSHARE_POINT', 
 						 @pItemGrp = 'DRINK', 
 						 @pExpGroup = ''
+
+
 		
 		e.g. 前累積分
 		exec [spq].[GetExpenseDtl_BF] '201601' , '1000010180', '', 'BFEXP','', 0 ,'PHP', 'philip'
+
+		exec [spq].[GetExpenseDtl_BF] '202009' , '10000000015857', 'TRIP_POINT', 'DRINK','', 0 ,'', ''
 
 		--2019-12-04 fixed live會出現wCageCodeIn=1000000002,wPeriodCodeIn='10_201909_001'的case,對不上，直接信wPeriodCodeIn先
 		--2020-06-17 Fix前累欠費詳情查詢不應該顯示前累卡欠費的Record
@@ -373,6 +377,4 @@ BEGIN
 		DROP TABLE #Result
 
 END
-
-
 GO

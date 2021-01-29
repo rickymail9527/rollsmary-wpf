@@ -324,4 +324,19 @@
       <Column Name="wDayPassed" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRecentAgentBenefitsListV2" Method="GetRecentAgentBenefitsListV2">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRecentAgentBenefitsListV2Result">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCodeDisplay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ConditionValue" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="BenefitTypeName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CountUnused" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CountExchanging" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BGColor" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="FontColor" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="UsedTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

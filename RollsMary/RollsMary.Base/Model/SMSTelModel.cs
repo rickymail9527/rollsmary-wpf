@@ -38,6 +38,7 @@ namespace RollsMary.Base.Model {
         private char _SMS_GRP_OTHER = 'T';
         private char _SMS_GRP_ROLLING = 'T';
         private char _SMS_GRP_STORE = 'T';
+        private char _SMS_GRP_MTHINT = 'T';
         private char _SMS_GRP_TELEBET = 'T';
         private char _SMS_GRP_PROMO = 'T';
 
@@ -50,6 +51,7 @@ namespace RollsMary.Base.Model {
         public char SMS_GRP_OTHER { get { return _SMS_GRP_OTHER; } set { _SMS_GRP_OTHER = value; } }
         public char SMS_GRP_ROLLING { get { return _SMS_GRP_ROLLING; } set { _SMS_GRP_ROLLING = value; } }
         public char SMS_GRP_STORE { get { return _SMS_GRP_STORE; } set { _SMS_GRP_STORE = value; } }
+        public char SMS_GRP_MTHINT { get { return _SMS_GRP_MTHINT; } set { _SMS_GRP_MTHINT = value; } }
         public char SMS_GRP_TELEBET { get { return _SMS_GRP_TELEBET; } set { _SMS_GRP_TELEBET = value; } }
         public char SMS_GRP_PROMO { get { return _SMS_GRP_PROMO; } set { _SMS_GRP_PROMO = value; } }
     }

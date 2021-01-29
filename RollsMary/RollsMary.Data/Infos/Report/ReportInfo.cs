@@ -268,11 +268,11 @@ namespace RollsMary.Data.Infos {
         }
 
         public List<GetRptBPlayWinLossCustResult> GetRptBPlayWinLossCust(int? pCompNo, string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pShowCompWinLoss,
-                                                            string pShowType, int? pIntroduceMode, long? pBPlayCompRID, string pShowCustWinLoss, string pIsCompSummary, string pRollTranYearMth, string pLineGrp, string pShowEasyBetBOnly, string pShowSCMv3BOnly, string pIncludeInactiveAccount = "Y") {
+                                                            string pShowType, int? pIntroduceMode, long? pBPlayCompRID, string pShowCustWinLoss, string pIsCompSummary, string pRollTranYearMth, string pLineGrp, string pShowEasyBetBOnly, string pShowSCMv3BOnly, string pIncludeInactiveAccount = "Y", string pShowIsSecretPlayOnly = "N") {
             try {
                 List<GetRptBPlayWinLossCustResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptBPlayWinLossCust(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly, pShowSCMv3BOnly, pIncludeInactiveAccount).ToList();
+                    _return = _db.GetRptBPlayWinLossCust(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly, pShowSCMv3BOnly, pIncludeInactiveAccount, pShowIsSecretPlayOnly).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -385,6 +385,25 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        //GetCustWinLossTranList
+        public List<DataContext.SUNERP.ReportContext.GetCustWinLossTranListResult> GetCustWinLossTranList(string pAgentCodeIn, string pLineGrp, DateTime? pStartDate, DateTime? pEndDate, string pPlayType, string pChipType, string pLocation, int pCompNo, string pCurrCode, DateTime? pStartDT, DateTime? pEndDT, string pSort, int pPageSize, int pPageNum, ref string pMsg) {
+            List<DataContext.SUNERP.ReportContext.GetCustWinLossTranListResult> _rtnList = new List<DataContext.SUNERP.ReportContext.GetCustWinLossTranListResult>();
+
+            try {
+
+                using (DataContext.SUNERP.ReportContext.ReportDataContext _dc = new DataContext.SUNERP.ReportContext.ReportDataContext(SUNERPconnectionString)) {
+                    _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, "", pLocation, pCompNo, pCurrCode, pStartDT, pEndDT, pSort, pPageSize, pPageNum, ref pMsg).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
 
         //GetRptHotelRoomReservedResult
         public List<GetRptHotelRoomReservedResult> GetRptHotelRoomReserved(int pCompNo, DateTime pBookingDate) {
@@ -1744,6 +1763,20 @@ namespace RollsMary.Data.Infos {
             } catch (Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetMthEndBPointExp_Report", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<GetTripPointSummary_ReportResult> GetTripPointSummary_Report(string pAgentCodeIn, string pYear, string pMonth) {
+            List<GetTripPointSummary_ReportResult> _rtn = new List<GetTripPointSummary_ReportResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
+                    _rtn = _dc.GetTripPointSummary_Report(pAgentCodeIn, pYear, pMonth).ToList();
+                }
+            } catch (Exception _ex) {
+                //pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTripPointSummary_Report", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtn;

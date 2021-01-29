@@ -77,6 +77,8 @@ namespace RollsMary.Settlement.ViewModel {
             SimpleIoc.Default.Register<SettleTranComplexLst_DICJViewModel>();
             SimpleIoc.Default.Register<AWPointSpecialSetLstViewModel>();
             SimpleIoc.Default.Register<AWPointSpecialSetDtlViewModel>();
+            SimpleIoc.Default.Register<SettleTranAdditionalFeeSetLstViewModel>();
+            SimpleIoc.Default.Register<SettleTranAdditionalFeeSetDtlViewModel>();
         }
 
         public static DrinkBFLstViewModel DrinkBFLst(string pKey) {
@@ -407,6 +409,18 @@ namespace RollsMary.Settlement.ViewModel {
             return _vm;
         }
 
+        public static SettleTranAdditionalFeeSetLstViewModel SettleTranAdditionalFeeSetLst(string pKey) {
+            string _key = Func.Get_RealKey<SettleTranAdditionalFeeSetLstViewModel>(pKey);
+            SettleTranAdditionalFeeSetLstViewModel _vm = ServiceLocator.Current.GetInstance<SettleTranAdditionalFeeSetLstViewModel>(_key);
+            return _vm;
+        }
+
+        public static SettleTranAdditionalFeeSetDtlViewModel SettleTranAdditionalFeeSetDtl(string pKey) {
+            string _key = Func.Get_RealKey<SettleTranAdditionalFeeSetDtlViewModel>(pKey);
+            SettleTranAdditionalFeeSetDtlViewModel _vm = ServiceLocator.Current.GetInstance<SettleTranAdditionalFeeSetDtlViewModel>(_key);
+            return _vm;
+        }
+
 
         /// <summary>
         /// Cleans up all the resources.
@@ -461,6 +475,8 @@ namespace RollsMary.Settlement.ViewModel {
             SimpleIoc.Default.Unregister<SettleTranComplexLst_DICJViewModel>();
             SimpleIoc.Default.Unregister<AWPointSpecialSetLstViewModel>();
             SimpleIoc.Default.Unregister<AWPointSpecialSetDtlViewModel>();
+            SimpleIoc.Default.Unregister<SettleTranAdditionalFeeSetLstViewModel>();
+            SimpleIoc.Default.Unregister<SettleTranAdditionalFeeSetDtlViewModel>();
         }
     }
 }

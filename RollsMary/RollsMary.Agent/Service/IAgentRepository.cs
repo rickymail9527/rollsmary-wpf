@@ -171,6 +171,9 @@ namespace RollsMary.Agent.Service {
         Task<GetAgentSummary_CustomerByAgentCodeRp> GetAgentSummary_CustomerByAgentCode(GetAgentSummary_CustomerByAgentCodeRt pRt);
         Task<GetAgentSummary_PaymentSolutionRp> GetAgentSummary_PaymentSolutionPopUp(GetAgentSummary_PaymentSolutionRt pRt);
         GetAgentSummary_PaymentSolutionRp GetAgentSummary_PaymentSolution(GetAgentSummary_PaymentSolutionRt pRt);
+
+        GetAgentSummary_TripPointRp GetAgentSummary_TripPoint(GetAgentSummary_TripPointRt pRt);
+
         GetAgentSummary_PaymentSolutionDtlRp GetAgentSummary_PaymentSolutionDtl(GetAgentSummary_PaymentSolutionDtlRt pRt);
         Task<GetExpTranByAgentCageRp> GetExpTranByAgentCageTask(GetExpTranByAgentCageRt pRt);
         Task<GetAgentCompanyStoreCardRp> GetAgentCompanyStoreCard(GetAgentCompanyStoreCardRt pRt);

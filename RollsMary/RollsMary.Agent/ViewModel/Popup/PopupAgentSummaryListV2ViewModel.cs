@@ -381,6 +381,14 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                 wChip_W_Comm = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_W_Comm ?? 0;
                                 wChip_W_Remittance = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_W_Remittance ?? 0;
                                 wChip_W_Win = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_W_Win ?? 0;
+                                
+                                // new
+                                wChip_S_Cash_New = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_S_Cash_New ?? 0;
+                                wChip_S_CashChip_New = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_S_CashChip_New ?? 0;
+                                wChip_S_Cheque_New = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_S_Cheque_New ?? 0;
+                                wChip_W_Comm_New = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_W_Comm_New ?? 0;
+                                wChip_W_Remittance_New = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_W_Remittance_New ?? 0;
+                                wChip_W_Win_New = ((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wBChip_W_Win_New ?? 0;
 
                                 InitDetailCol();
                                 __UcPagerVM.PageNum = 1;
@@ -397,7 +405,15 @@ namespace RollsMary.Agent.ViewModel.Popup {
                                 wChip_S_Cheque = _result.wBChip_S_Cheque ?? 0;
                                 wChip_W_Comm = _result.wBChip_W_Comm ?? 0;
                                 wChip_W_Remittance = _result.wBChip_W_Remittance ?? 0;
-                                wChip_W_Win = _result.wBChip_Win ?? 0;
+                                wChip_W_Win = _result.wBChip_W_Win ?? 0;
+
+                                // new
+                                wChip_S_Cash_New = _result.wBChip_S_Cash_New ?? 0;
+                                wChip_S_CashChip_New = _result.wBChip_S_CashChip_New ?? 0;
+                                wChip_S_Cheque_New = _result.wBChip_S_Cheque_New ?? 0;
+                                wChip_W_Comm_New = _result.wBChip_W_Comm_New ?? 0;
+                                wChip_W_Remittance_New = _result.wBChip_W_Remittance_New ?? 0;
+                                wChip_W_Win_New = _result.wBChip_W_Win_New ?? 0;
 
                                 InitDetailCol();
                                 __UcPagerVM.PageNum = 1;
@@ -545,6 +561,14 @@ namespace RollsMary.Agent.ViewModel.Popup {
                             wChip_W_Comm = 0;
                             wChip_W_Remittance = 0;
                             wChip_W_Win = 0;
+
+                            // new
+                            wChip_S_Cash_New = 0;
+                            wChip_S_CashChip_New = 0;
+                            wChip_S_Cheque_New = 0;
+                            wChip_W_Comm_New = 0;
+                            wChip_W_Remittance_New = 0;
+                            wChip_W_Win_New = 0;
                             ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         }
                     } else {
@@ -936,6 +960,37 @@ namespace RollsMary.Agent.ViewModel.Popup {
         public decimal wChip_W_Win {
             get { return __wChip_W_Win; }
             set { Set(() => wChip_W_Win, ref __wChip_W_Win, value); }
+        }
+
+        private decimal __wChip_S_Cash_New;
+        public decimal wChip_S_Cash_New {
+            get { return __wChip_S_Cash_New; }
+            set { Set(() => wChip_S_Cash_New, ref __wChip_S_Cash_New, value); }
+        }
+        private decimal __wChip_S_CashChip_New;
+        public decimal wChip_S_CashChip_New {
+            get { return __wChip_S_CashChip_New; }
+            set { Set(() => wChip_S_CashChip_New, ref __wChip_S_CashChip_New, value); }
+        }
+        private decimal __wChip_S_Cheque_New;
+        public decimal wChip_S_Cheque_New {
+            get { return __wChip_S_Cheque_New; }
+            set { Set(() => wChip_S_Cheque_New, ref __wChip_S_Cheque_New, value); }
+        }
+        private decimal __wChip_W_Remittance_New;
+        public decimal wChip_W_Remittance_New {
+            get { return __wChip_W_Remittance_New; }
+            set { Set(() => wChip_W_Remittance_New, ref __wChip_W_Remittance_New, value); }
+        }
+        private decimal __wChip_W_Comm_New;
+        public decimal wChip_W_Comm_New {
+            get { return __wChip_W_Comm_New; }
+            set { Set(() => wChip_W_Comm_New, ref __wChip_W_Comm_New, value); }
+        }
+        private decimal __wChip_W_Win_New;
+        public decimal wChip_W_Win_New {
+            get { return __wChip_W_Win_New; }
+            set { Set(() => wChip_W_Win_New, ref __wChip_W_Win_New, value); }
         }
 
 

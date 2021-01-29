@@ -192,7 +192,7 @@ namespace RollsMary.Queue {
                 string pMsg = "";
                 SetTransferSMSRt pRt = new SetTransferSMSRt();
                 pRt.pRowID = _rtn.RowID;
-                pRt.pSMSType = SMSTemplateType.SMS_STORE;
+                pRt.pSMSType = SMSTemplateType.SMS_MTH_INTER_WORK;
                 pRt.bMainCompNo = 10;
                 //pRt.bActionType = 'I';
                 try {

@@ -13582,6 +13582,12 @@
   <data name="txtOutstandShoping" xml:space="preserve">
     <value>Shopping balance</value>
   </data>
+  <data name="txtOutstandBookingAmt" xml:space="preserve">
+    <value>Outstand Booking Amt</value>
+  </data>
+	  <data name="txtOutstandShopingAmt" xml:space="preserve">
+    <value>Shopping Booking Amt</value>
+  </data>
   <data name="txtOverCreditMarker" xml:space="preserve">
     <value>Peak month in half year</value>
   </data>
@@ -18947,6 +18953,15 @@
   <data name="typeAGENTCATEGORYLST_Core" xml:space="preserve">
     <value>Agent category management</value>
   </data>
+	<data name="txtAdditionalFeeAmt" xml:space="preserve">
+    <value>Additional Fee</value>
+  </data>
+  <data name="typeSETTLEADDFEESETDTLT_Core" xml:space="preserve">
+    <value>Additional fee record</value>
+  </data>
+  <data name="typeSETTLEADDFEESETLST_Core" xml:space="preserve">
+    <value>Additional fee management</value>
+  </data>
   <data name="typeAGENTCONTACTDTL_CORE" xml:space="preserve">
     <value>Customer contact record</value>
   </data>
@@ -21835,6 +21850,9 @@
   </data>
   <data name="typeRMDWINLOSSRPT_REPORT" xml:space="preserve">
     <value>MD win&amp;loss report</value>
+  </data>
+  <data name="typeTRIPPOINTRPT_REPORT" xml:space="preserve">
+    <value>Trip Point Report</value>
   </data>
   <data name="typeRMEMBERSHIPCOMPLEXRPT_Report" xml:space="preserve">
     <value>Membership Department Comprehensive Report</value>

@@ -161,7 +161,7 @@ namespace RollsMary.Wcf.Services {
 
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.GetCustWinLossTranList(pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pStartDate, pRt.pEndDate, pRt.pPlayType, pRt.pChipType, pRt.bSort, pRt.bPageSize, pRt.bPageNum, ref _msg).ToList();
+                _rp.wLst = _info.GetCustWinLossTranList(pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pStartDate, pRt.pEndDate, pRt.pPlayType, pRt.pChipType, pRt.pLocation, pRt.pCompNo, pRt.pCurrCode, pRt.pStartDT, pRt.pEndDT, pRt.bSort, pRt.bPageSize, pRt.bPageNum, ref _msg).ToList();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -2096,6 +2096,21 @@ namespace RollsMary.Wcf.Services {
             try {
                 AgentInfo _info = new AgentInfo();
                 _rp.wLst = _info.GetAgentSummary_PaymentSolutionDtl(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetAgentSummary_TripPointRp GetAgentSummary_TripPoint(GetAgentSummary_TripPointRt pRt) {
+            GetAgentSummary_TripPointRp _rp = new GetAgentSummary_TripPointRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentSummary_TripPoint(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

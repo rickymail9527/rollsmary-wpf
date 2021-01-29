@@ -215,6 +215,14 @@
                                             <GridViewColumn DisplayMemberBinding="{Binding wBAmount_W_Comm, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCommission}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wBAmount_W_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.typeChip_Win}" />
 
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_S_Cash_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCash_New}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_S_CashChip_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCashTypeCC_New}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_S_Cheque_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCashierCheck_New}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_W_Remittance_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtRemittanceTran_New}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_W_Comm_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCommission_New}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wBAmount_W_Win_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.typeChip_Win_New}" />
+
+
                                             <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>

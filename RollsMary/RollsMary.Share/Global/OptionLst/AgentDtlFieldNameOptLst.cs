@@ -2,12 +2,15 @@
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 
-namespace RollsMary.Share.Global.OptionLst {
+namespace RollsMary.Share.Global.OptionLst
+{
 
-    public class AgentDtlFieldNameOptLst {
+    public class AgentDtlFieldNameOptLst
+    {
         private static List<Option> __lst = new List<Option>();
 
-        static AgentDtlFieldNameOptLst() {
+        static AgentDtlFieldNameOptLst()
+        {
             //基本資料
             __lst.Add(new Option() { Key = "wSmallAmount", Title = Lang.wSmallAmount, wDescr = Lang.txtBasicInfo, KeyID = 0 });
             __lst.Add(new Option() { Key = "wIOUContractNo", Title = Lang.txtIOUContractNo, wDescr = Lang.txtBasicInfo, KeyID = 1 });
@@ -172,6 +175,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "SMS_GRP_PROMO", Title = Lang.type_SMS_GRP_PROMO, wDescr = "", KeyID = 128 });
             __lst.Add(new Option() { Key = "SMS_GRP_ROLLING", Title = Lang.type_SMS_GRP_ROLLING, wDescr = "", KeyID = 129 });
             __lst.Add(new Option() { Key = "SMS_GRP_STORE", Title = Lang.type_SMS_GRP_STORE, wDescr = "", KeyID = 130 });
+            __lst.Add(new Option() { Key = "SMS_GRP_MTHINT", Title = Lang.type_SMS_GRP_MTHINT, wDescr = "", KeyID = 138 });
             __lst.Add(new Option() { Key = "SMS_GRP_TELEBET", Title = Lang.type_SMS_GRP_TELEBET, wDescr = "", KeyID = 131 });
             __lst.Add(new Option() { Key = "SMS_GRP_AGENTUPD", Title = Lang.type_SMS_GRP_AGENTUPD, wDescr = "", KeyID = 133 });
 

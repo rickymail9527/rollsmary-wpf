@@ -762,6 +762,7 @@
     <Compile Include="Extend\SMS\GetSMSIOUResult.cs" />
     <Compile Include="Extend\SMS\SMSRecoveryBaseModel.cs" />
     <Compile Include="Extend\SMS\SMSWinLossTripRecoveryModel.cs" />
+    <Compile Include="Extend\Store\GetAgentChipsByCageResult.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_ByAgent_FreezeResult.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_ByAgent_GroupMResult.cs" />
     <Compile Include="Extend\Store\GetCapitalTran_Store_RefNoResult.cs" />
@@ -842,6 +843,7 @@
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptGamingCommissionReortV2.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptOperateExternalV2.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReport.cs" />
+    <Compile Include="Infos\Report\BFReport\ExRptTripPoint.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptMembership.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptMonthTotalPoint.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRptAgentRemarkHis.cs" />
@@ -850,6 +852,7 @@
     <Compile Include="Infos\Report\BlackListReport\ExRptBlackListTranLog.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\ExRptRemittanceReportV2_Cage.cs" />
     <Compile Include="Infos\Report\MemberShipReport\ExRptGiftApprovalRecord.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptLatestWinLoss.cs" />
     <Compile Include="Infos\Report\ReportInfo.Part3.cs" />
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptComMarkerCutPenaltyLstReport.cs" />
     <Compile Include="Infos\Report\CutPenaltyReport\ExRptMarkerCutPenaltyLstReport.cs" />
@@ -1535,6 +1538,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.designer.cs">
       <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_TripPointDtl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_TripPointDtl.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_TripPointDtl.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll_ExtraComm.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -1961,6 +1970,7 @@
     <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentAccAppFormVisibilityRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentSummary_TripPointRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListByIDNoInEmployeeBlackListRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListImportDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetBlackListImportLstRt.cs" />
@@ -1998,6 +2008,7 @@
     <Compile Include="RequestModels\Agent\SetProcessManualAgentAccountTypeV4Rt.cs" />
     <Compile Include="RequestModels\Base\CallModifyBenefitsRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthTelByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Base\GeteSettleTranAdditionalFeeRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentReferrerUCRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentBenefitsLstRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentCardRt.cs" />
@@ -2006,6 +2017,7 @@
     <Compile Include="RequestModels\Base\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Base\GetBPlayTranDtl_BaseRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
+    <Compile Include="RequestModels\Base\GetRecentAgentBenefitsListV2Rt.cs" />
     <Compile Include="RequestModels\Base\GetSMSAgentOutstandingRt.cs" />
     <Compile Include="RequestModels\Base\GetUsrSMSTel_CountTelRt.cs" />
     <Compile Include="RequestModels\Base\SetDocumentSUNERPModel.cs" />
@@ -2207,9 +2219,12 @@
     <Compile Include="RequestModels\Rolling\SetRollingCentreRtnLastMthRollingRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreResumeRt.cs" />
     <Compile Include="RequestModels\Rolling\SetTelebetPropsChipTranByRowIdRt.cs" />
+    <Compile Include="RequestModels\Settlement\SetAdditionalFeeExpTranRt.cs" />
     <Compile Include="RequestModels\Settlement\GetAgentByCodeWithStatusRt.cs" />
     <Compile Include="RequestModels\Settlement\GetAgentWynnPointSpecialSetByRowIDRt.cs" />
     <Compile Include="RequestModels\Settlement\GetAgentWynnPointSpecialSetLstRt.cs" />
+    <Compile Include="RequestModels\Settlement\SetProcesseSettleTranAdditionalFeeRt.cs" />
+    <Compile Include="RequestModels\Settlement\GeteSettleTranAdditionalFeeRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstant_ChipTranGuidRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSpecificCommissionApplicationAgentAndAgentFollowDetailRt.cs" />
@@ -5275,6 +5290,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.resx">
       <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_TripPointDtl.resx">
+      <DependentUpon>AtRptSalaryStatement_TripPointDtl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll_ExtraComm.resx">
       <DependentUpon>AtRptSalaryStatement_CommAll_ExtraComm.cs</DependentUpon>

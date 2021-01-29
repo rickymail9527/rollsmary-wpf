@@ -226,6 +226,13 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 行程積分報表(TRIPPOINTRPT)
+                // 2020-01-22 OP#42165 [新會籍] 行程積分  Add 報表:食津累數報表->行程積分報表
+                case "TRIPPOINTRPT":
+                    _rpt = new ExRptTripPoint(__valCollect);
+                    break;
+                #endregion
+
                 #region 會籍部綜合報表(RMEMBERSHIPCOMPLEXRPT)
                 // 會籍部綜合報表        
                 case "RMEMBERSHIPCOMPLEXRPT":
@@ -321,6 +328,12 @@ namespace RollsMary.Data.Infos {
                 case "RBPLAYDRINKINOUTRPT":
                     _rpt = new ExRptBPlaySHRSettleDrinkInOut(__valCollect);
                     break;
+
+                // 查數易 -> 最近輸贏數
+                case "rLatestWinLoss":
+                    _rpt = new ExRptLatestWinLoss(__valCollect);
+                    break;
+
                 #endregion
 
                 #region 存碼報表
