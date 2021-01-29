@@ -574,6 +574,7 @@
     <Compile Include="Extend\Marketing\GetMDTeamMemberList_MDD_V2Result.cs" />
     <Compile Include="Extend\Master\GetCompVIPMembershipClubResult.cs" />
     <Compile Include="Extend\Master\GetCurrencyRateResult.cs" />
+    <Compile Include="Extend\Master\GetExcludeUserResult.cs" />
     <Compile Include="Extend\Master\GetGiftResult.cs" />
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />
     <Compile Include="Extend\Master\GetCompanyGPSLstResult.cs" />
@@ -2075,6 +2076,8 @@
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMemAgentFollowMovementDtl_ImportRt.cs" />
     <Compile Include="RequestModels\Master\GetEditableLookUpItemRt.cs" />
+    <Compile Include="RequestModels\Master\GetUserDept.cs" />
+    <Compile Include="RequestModels\Master\GetExcludeUserRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />
     <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />
     <Compile Include="RequestModels\Marker\GetIVRActionVerifyRequestDtlByRidRt.cs" />
@@ -2098,6 +2101,7 @@
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetRollingCentreSpecialSetLstRt.cs" />
     <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
+    <Compile Include="RequestModels\Master\SetExcludeUserRt.cs" />
     <Compile Include="RequestModels\Master\SetLookUpItemRt.cs" />
     <Compile Include="RequestModels\Master\SetProcessRollingCentreSpecialSetRt.cs" />
     <Compile Include="RequestModels\Master\SetSunpplActionCodeFailLogRt.cs" />

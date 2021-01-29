@@ -34942,5 +34942,17 @@
 	<data name="txtDefinedPeriod" xml:space="preserve">
     <value>限定</value>
   </data>
+	<data name="typeEXCLUDEUSER_Core" xml:space="preserve">
+    <value>轄免名單用戶</value>
+  </data>
+	<data name="txtExcludeUser_Add" xml:space="preserve">
+    <value>新增轄免名單用戶</value>
+  </data>
+	<data name="txtEnquiry" xml:space="preserve">
+    <value>查詢</value>
+  </data>
+	<data name="txtLoginUsrId" xml:space="preserve">
+    <value>用戶登入名稱</value>
+  </data>
 
 </root>

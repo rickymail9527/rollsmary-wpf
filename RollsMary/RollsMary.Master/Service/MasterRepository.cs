@@ -1243,5 +1243,34 @@ namespace RollsMary.Master.Service {
             }
             return _rtn;
         }
+
+        #region ExcludeUser
+        public async Task<GetExcludeUserRp> GetExcludeUser(GetExcludeUserRt pRt) {
+            GetExcludeUserRp _rtn = new GetExcludeUserRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetExcludeUserAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public String SetExcludeUser(SetExcludeUserRt pRt) {
+            string _rtn = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetExcludeUser(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion ExcludeUser
+
     }
 }
