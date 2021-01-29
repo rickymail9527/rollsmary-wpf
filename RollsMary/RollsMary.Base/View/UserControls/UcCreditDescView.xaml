@@ -12882,6 +12882,11 @@
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             FontSize="17"
+                                            Text="{x:Static lang:Lang.txtTripPoint}" />
+                                        <TextBlock
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            FontSize="17"
                                             Text="{x:Static lang:Lang.txtOutstandBookingAmt}" />
                                         <TextBlock Text=" : "  FontSize="17" />
                                         <TextBlock
@@ -12893,31 +12898,7 @@
 
                                 </Border>
                             </Border>
-                            <Border
-                                Grid.Row="1"
-                                Grid.Column="1"
-                                BorderBrush="White"
-                                BorderThickness="0,0,0,1">
-                                <Border>
-                                    <StackPanel
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Center"
-                                        Orientation="Horizontal">
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            FontSize="17"
-                                            Text="{x:Static lang:Lang.global_txtCurrCode}" />
-                                        <TextBlock Text=" : "  FontSize="17" />
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            FontSize="17"
-                                            Text="HKD" />
-                                    </StackPanel>
-
-                                </Border>
-                            </Border>
+                           
                             <Border
                                 Grid.Row="1"
                                 Grid.Column="2"
@@ -12933,6 +12914,11 @@
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             FontSize="17"
+                                            Text="{x:Static lang:Lang.txtTripPoint}" />
+                                        <TextBlock
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            FontSize="17"
                                             Text="{x:Static lang:Lang.txtOutstandShopingAmt}" />
                                         <TextBlock Text=" : " FontSize="17"/>
                                         <TextBlock
@@ -12944,31 +12930,7 @@
 
                                 </Border>
                             </Border>
-                            <Border
-                                Grid.Row="1"
-                                Grid.Column="3"
-                                BorderBrush="White"
-                                 BorderThickness="0,0,0,1">
-                                <Border>
-                                    <StackPanel
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Center"
-                                        Orientation="Horizontal">
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            FontSize="17"
-                                           Text="{x:Static lang:Lang.global_txtCurrCode}" />
-                                        <TextBlock FontSize="17" Text=" : " />
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            FontSize="17"
-                                            Text="HKD" />
-                                    </StackPanel>
-
-                                </Border>
-                            </Border>
+                            
                         </Grid>
                     </StackPanel>
                     
