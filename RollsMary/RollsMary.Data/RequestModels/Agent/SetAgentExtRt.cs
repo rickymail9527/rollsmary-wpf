@@ -12,5 +12,8 @@ namespace RollsMary.Data.RequestModels.Agent {
 
 		[DataMember]
 		public List<GetAgentExtByAgentCodeInResult> pData { get; set; }
+
+		[DataMember]
+		public List<GetTranLogDetailResult> pTranLogDetail { get; set; }
 	}
 }

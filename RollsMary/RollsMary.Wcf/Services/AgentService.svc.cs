@@ -4694,5 +4694,23 @@ namespace RollsMary.Wcf.Services {
             }
             return _rtn;
         }
+
+        public GetTranLogDetailRp GetTranLogDetail(GetTranLogDetailRt pRt) {
+            GetTranLogDetailRp _rp = new GetTranLogDetailRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetTranLogDetail(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

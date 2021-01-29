@@ -584,6 +584,7 @@
     <Compile Include="ResponseModels\Agent\GetSunPosExpTranDtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetSunPosExpTranListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetSunPosExpTranSummaryByAgentCageRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetTranLogDetailRp.cs" />
     <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\SendTelbAgentResetWebPasswordSMSRp.cs" />
     <Compile Include="ResponseModels\Agent\SendTelbAgentWebPasswordSMSRp.cs" />
@@ -647,6 +648,7 @@
     <Compile Include="ResponseModels\CreditControl\GetTeamMemberList_CreditControlRp.cs" />
     <Compile Include="ResponseModels\CRMBar\BenefitToListRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentSuggestCompAmountRp.cs" />
+    <Compile Include="ResponseModels\Enquiry\GetTranLogDetailRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
     <Compile Include="ResponseModels\Expense\SetExpTranCardRp.cs" />
     <Compile Include="ResponseModels\Foreign\GetIOU_ForeignRp.cs" />
