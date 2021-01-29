@@ -218,7 +218,7 @@ namespace RollsMary.Share.Models.SMS {
                         //_t.wMessage = _t.wMessage.Replace("<tagGrpCommTtlDtl>",getMessageByItemCode("tagGrpCommTtlDtl", _t.wWrittenLang));
                         _wGrpCommTtlDtl = "";
                         foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
-                            _wGrpCommTtlDtl += Environment.NewLine + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " <wtxt" + _multiStoretotalAmt.wCurrCodeDisplay + ">";
+                            _wGrpCommTtlDtl += Environment.NewLine + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + " " + _multiStoretotalAmt.wCurrCodeDisplay;
                         }
                     }
                 }
