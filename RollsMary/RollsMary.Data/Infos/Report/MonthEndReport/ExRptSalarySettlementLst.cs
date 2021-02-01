@@ -143,9 +143,9 @@ namespace RollsMary.Data.Infos.Report {
                             int currBfExpireSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Count();
 
                             //_sheet.Columns[40].InsertCopy(currCommCount, _sheet.Columns[40]);
-                            int _reCord = 42;
+                            int _reCord = 44;
                             for (int i = 0; i < currCommCount; i++) {
-                                _sheet.Cells[3, _reCord].Value = _sheet.Cells["AO4"].Value;
+                                _sheet.Cells[3, _reCord].Value = _sheet.Cells["AQ4"].Value;
                                 _reCord += 1;
                             }
                             int _iStartCol = 44;
