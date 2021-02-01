@@ -11904,6 +11904,9 @@ namespace RollsMary.Store.StoreService {
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wWithdrawAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12286,6 +12289,19 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wLineGrpField, value) != true)) {
                     this.wLineGrpField = value;
                     this.RaisePropertyChanged("wLineGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocationGrp {
+            get {
+                return this.wLocationGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationGrpField, value) != true)) {
+                    this.wLocationGrpField = value;
+                    this.RaisePropertyChanged("wLocationGrp");
                 }
             }
         }
