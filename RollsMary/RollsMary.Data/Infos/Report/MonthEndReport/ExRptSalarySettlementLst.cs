@@ -148,8 +148,8 @@ namespace RollsMary.Data.Infos.Report {
                                 _sheet.Cells[3, _reCord].Value = _sheet.Cells["AO4"].Value;
                                 _reCord += 1;
                             }
-                            int _iStartCol = 42;
-                            int _iCol = 41;
+                            int _iStartCol = 44;
+                            int _iCol = 43;
                             foreach (var _data in _dataCommLst.GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
                                 _sheet.Cells[3, _iCol + 1].Value = Lang.txtCutoffTotal + "(" + _data.wCurrCode + ")";
                                 _sheet.Columns[_iCol + 1].AutoFit();
