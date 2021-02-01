@@ -1205,44 +1205,56 @@ BEGIN
 	END	
 	---------------------------------------------------------------------------------------------------------------
 	-- OP#42212, 存款回贈更改 20201228
-	INSERT INTO #GetAgentLabel_ResultData ( wAgentCodeIn, wLabel, wSeq, wColorA, wColorB, wTitle, wTextColor )
-	SELECT TOP 1 
-	acit.AgentCodeIn AS wAgentCodeIn,
-	acit.ChipIntType AS wLabel,
-	0 AS wSeq ,
-	( CASE
-			WHEN acit.ChipIntType = 'HOLD_INT'
-				THEN '#FBE900'
-			WHEN acit.ChipIntType = 'EXPIRE_INT'
-				THEN '#555555'
-        END 
-	) AS wColorA,
-	( CASE
-			WHEN acit.ChipIntType = 'HOLD_INT'
-				THEN '#FBE900'
-			WHEN acit.ChipIntType = 'EXPIRE_INT'
-				THEN '#555555'
-             END 
-	 ) AS wColorB,
-	 ( CASE
-			WHEN acit.ChipIntType = 'HOLD_INT'
-				THEN N'保留日息'
-			WHEN acit.ChipIntType = 'EXPIRE_INT'
-				THEN N'暫停日息'
-				--WHEN acit.ChipIntType = 'CUR_INT'
-				--THEN N'本月日息'
-			END 
-		) AS  wTitle,
+	;WITH cteAgentChipIntType AS  
+	(
+		SELECT TOP 1 
+		acit.AgentCodeIn AS wAgentCodeIn,
+		acit.ChipIntType AS wLabel,
+		0 AS wSeq ,
 		( CASE
-			WHEN acit.ChipIntType = 'HOLD_INT'
-				THEN '#B63A49'
-			WHEN acit.ChipIntType = 'EXPIRE_INT'
-				THEN '#FFFFFF'
-             END 
-		 )  AS wTextColor
-	FROM SUNERP.dbo.AgentChipIntType acit 
-	WHERE acit.AgentCodeIn = @pAgentCodeIn AND (acit.ChipIntType = 'HOLD_INT' OR acit.ChipIntType = 'EXPIRE_INT')
-	ORDER BY acit.YearMth DESC
+				WHEN acit.ChipIntType = 'HOLD_INT'
+					THEN '#FBE900'
+				WHEN acit.ChipIntType = 'EXPIRE_INT'
+					THEN '#555555'
+			END 
+		) AS wColorA,
+		( CASE
+				WHEN acit.ChipIntType = 'HOLD_INT'
+					THEN '#FBE900'
+				WHEN acit.ChipIntType = 'EXPIRE_INT'
+					THEN '#555555'
+				 END 
+		 ) AS wColorB,
+		 ( CASE
+				WHEN acit.ChipIntType = 'HOLD_INT'
+					THEN N'保留日息'
+				WHEN acit.ChipIntType = 'EXPIRE_INT'
+					THEN N'暫停日息'
+					--WHEN acit.ChipIntType = 'CUR_INT'
+					--THEN N'本月日息'
+				END 
+			) AS  wTitle,
+			( CASE
+				WHEN acit.ChipIntType = 'HOLD_INT'
+					THEN '#B63A49'
+				WHEN acit.ChipIntType = 'EXPIRE_INT'
+					THEN '#FFFFFF'
+				 END 
+			 )  AS wTextColor
+		FROM SUNERP.dbo.AgentChipIntType acit 
+		WHERE acit.AgentCodeIn = @pAgentCodeIn 
+		ORDER BY acit.YearMth DESC
+	)
+	INSERT INTO #GetAgentLabel_ResultData ( wAgentCodeIn, wLabel, wSeq, wColorA, wColorB, wTitle, wTextColor )
+	SELECT caci.wAgentCodeIn,
+           caci.wLabel,
+           caci.wSeq,
+           caci.wColorA,
+           caci.wColorB,
+           caci.wTitle,
+           caci.wTextColor
+	FROM cteAgentChipIntType caci
+	WHERE caci.wLabel = 'HOLD_INT' OR caci.wLabel = 'EXPIRE_INT'
     ------------------------
 
 	--INSERT INTO #GetAgentLabel_ResultData
