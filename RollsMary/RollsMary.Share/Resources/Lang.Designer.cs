@@ -19969,7 +19969,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 額外支出.
+        ///   Looks up a localized string similar to 額外支出(萬).
         /// </summary>
         public static string txtAdditionalFeeAmt {
             get {

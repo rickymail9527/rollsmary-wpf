@@ -5,24 +5,39 @@ GO
 
 CREATE PROCEDURE [spa].[SetProcesseSettleTranAdditionalFee]
 (
-/*
-	/****** Sample  ******/
-	EXEC [spa].[SetProcesseSettleTranAdditionalFee]
-	"SET_RECORD",
-	N'{
-		"wYearMth" : "202101",
-		"wAgentCodeIn" : "1234856",
-		"wCurrCode" : "HKD",
-		"wAmount" : "10",
-		"wTotSetAmt" : "20",
-		"wUpdBy" : "1000000",
-		"wUpdDt" : ""
-	}',
-	0, "error",0
+	/*	
+		-- 2020-01-28 , SUNERP-6508 OP#42456,月結加入額外支出 -- 
+
+		/****** Sample  ******/
+		EXEC [spa].[SetProcesseSettleTranAdditionalFee]
+		"SET_RECORD",
+		N'{
+			"wYearMth" : "202101",
+			"wAgentCodeIn" : "1234856",
+			"wCurrCode" : "HKD",
+			"wAmount" : "10",
+			"wTotSetAmt" : "20",
+			"wUpdBy" : "1000000",
+			"wUpdDt" : ""
+		}',
+		0, "error",0
 
 
+		EXEC [spa].[SetProcesseSettleTranAdditionalFee]
+		"UPDATE_RECORD",
+		N'{
+			"RowID" : 5,
+			"wYearMth" : "202101",
+			"wAgentCodeIn" : "10000000015857",
+			"wCurrCode" : "HKD",
+			"wAmount" : "10",
+			"wTotSetAmt" : "20",
+			"wUpdBy" : "1000000",
+			"wUpdDt" : ""
+		}',
+		0, "error",0
+	*/
 
-*/
 	@pActionType			CHAR(30), --
 	@pJsonData				NVARCHAR(MAX),
 	@pErrCode				INT = 0 OUTPUT,
@@ -97,11 +112,37 @@ BEGIN
 		-------------------------------------------------
 		ELSE IF @pActionType = 'UPDATE_RECORD' 
 		BEGIN
-		
 
+
+			/* Update Record - Checking */
+
+			-- 1. Check Duplicate Record(s) - Update AgentCodein, CurrCode or YearMth
+			IF (SELECT COUNT(*)
+					FROM　RollsMary.dbo.eSettleTranAdditionalFee fasms 
+					INNER JOIN #sDataSet_eSettleTranAdditionalFeeMain sdsestafm 
+						ON fasms.RowID = sdsestafm.RowID AND fasms.wYearMth = sdsestafm.wYearMth AND fasms.wAgentCodeIn = sdsestafm.wAgentCodeIn AND fasms.wCurrCode = sdsestafm.wCurrCode) <> 1
+			BEGIN
+				IF (SELECT COUNT(*)
+					FROM　RollsMary.dbo.eSettleTranAdditionalFee fasms 
+					INNER JOIN #sDataSet_eSettleTranAdditionalFeeMain sdsestafm ON fasms.wYearMth = sdsestafm.wYearMth AND fasms.wAgentCodeIn = sdsestafm.wAgentCodeIn AND fasms.wCurrCode = sdsestafm.wCurrCode) >= 1
+				BEGIN
+					SET @pErrCode = 1;
+					SET @pErrMsg = 'Duplicate Record';
+				END
+			END
+
+			-- Check Record Exists or not
 			IF  (SELECT COUNT(*)
 					FROM　RollsMary.dbo.eSettleTranAdditionalFee fasms 
-					INNER JOIN #sDataSet_eSettleTranAdditionalFeeMain sdsestafm ON fasms.RowID = sdsestafm.RowID) > 0
+					INNER JOIN #sDataSet_eSettleTranAdditionalFeeMain sdsestafm ON fasms.RowID = sdsestafm.RowID) < 1
+			BEGIN
+				SET @pErrCode = 1;
+				SET @pErrMsg = 'Record Not Found';
+			END
+			/* Update Record - Checking End*/
+
+
+			IF  (@pErrCode = 0)
 			BEGIN
 				EXEC RollsMary.spa.SeteSettleTranAdditionalFee	@pActionType = 'U',               -- char(1)
 																@pJsonData = @pJsonData,                -- nvarchar(max)
@@ -109,14 +150,11 @@ BEGIN
 																@pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
 																@pReturnRID = @pReturnRID OUTPUT -- bigint
 				
-				SELECT  sdsestafm.* FROM RollsMary.dbo.eSettleTranAdditionalFee fasms
+				SELECT  sdsestafm.* 
+				FROM RollsMary.dbo.eSettleTranAdditionalFee fasms
 				INNER JOIN #sDataSet_eSettleTranAdditionalFeeMain sdsestafm ON fasms.RowID = sdsestafm.RowID
 			END
-			ELSE
-			BEGIN
-				SET @pErrCode = 1;
-				SET @pErrMsg = 'Record Not Found';
-			END
+		
 
 		END
 		-------------------------------------------------
