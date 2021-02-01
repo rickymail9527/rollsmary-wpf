@@ -6,6 +6,6 @@ namespace RollsMary.Wcf.ResponseModels.Master {
     [DataContract]
     public class GetUserDeptRp : BaseListRp {
         [DataMember]
-        public List<GetUsrResult> wLst { get; set; }
+        public List<GetUserDeptResult> wLst { get; set; }
     }
 }

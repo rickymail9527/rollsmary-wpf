@@ -1785,7 +1785,8 @@
     </ElementType>
   </Function>
   <Function Name="spq.GetUserDept" Method="GetUserDept">
-    <Parameter Name="pUsrRID" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pUserRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(15)" />
     <ElementType Name="GetUserDeptResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />

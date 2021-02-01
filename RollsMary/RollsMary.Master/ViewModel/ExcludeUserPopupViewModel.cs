@@ -29,6 +29,10 @@ namespace RollsMary.Master.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ExcludeUserPopupViewModel>(TypeKey);
         }
 
+
+        private Service.MasterRepository __repository = new Service.MasterRepository();
+
+
         /// <summary>
         /// Initializes a new instance of the PopupRollingConfirmViewMode class.
         /// </summary>
@@ -82,25 +86,84 @@ namespace RollsMary.Master.ViewModel {
         }
 
 
-        private string _usrId = "";
-        public string UsrId {
-            get {
-                return _usrId;
-            }
+        #region getters and setters
+        public bool IsPopupList { get { return (IsFocusText || IsFocusBtn || IsFocusLst) && !__isLockPopup; } }
+
+        private bool __isFocusText = false;
+        public bool IsFocusText {
+            get { return __isFocusText; }
             set {
-                Set(() => UsrId, ref _usrId, value);
+                Set(() => IsFocusText, ref __isFocusText, value);
+                //TextChanged(wDisplayTitle);
+                RaisePropertyChanged("IsPopupList");
             }
         }
 
-        private string _wCName = "";
-        public string wCName {
-            get {
-                return _wCName;
-            }
+        private bool __isFocusBtn = false;
+        public bool IsFocusBtn {
+            get { return __isFocusBtn; }
             set {
-                Set(() => wCName, ref _wCName, value);
+                Set(() => IsFocusBtn, ref __isFocusBtn, value);
+                RaisePropertyChanged("IsPopupList");
             }
         }
+
+        private bool __isFocusLst = false;
+        public bool IsFocusLst {
+            get { return __isFocusLst; }
+            set {
+                Set(() => IsFocusLst, ref __isFocusLst, value);
+                RaisePropertyChanged("IsPopupList");
+            }
+        }
+
+        private bool __isLockPopup = false;
+        public bool IsLockPopup {
+            get { return __isLockPopup; }
+            set { Set(() => IsLockPopup, ref __isLockPopup, value); }
+        }
+
+
+        private long? __wUsrRid = null;
+        public long? wUsrRid {
+            get { return __wUsrRid; }
+            set {
+                Set(() => wUsrRid, ref __wUsrRid, value);
+            }
+        }
+
+
+        private string _wUsrId = "";
+        public string wUsrId {
+            get {
+                return _wUsrId;
+            }
+            set {
+                Set(() => wUsrId, ref _wUsrId, value);
+                //TextChanged(value);
+            }
+        }
+
+        private string _wUsrCName = "";
+        public string wUsrCName {
+            get {
+                return _wUsrCName;
+            }
+            set {
+                Set(() => wUsrCName, ref _wUsrCName, value);
+            }
+        }
+
+        private string _wDeptCd = "";
+        public string wDeptCd {
+            get {
+                return _wDeptCd;
+            }
+            set {
+                Set(() => wDeptCd, ref _wDeptCd, value);
+            }
+        }
+
 
         private string _wDeptDesc = "";
         public string wDeptDesc {
@@ -113,8 +176,102 @@ namespace RollsMary.Master.ViewModel {
         }
 
 
+        //private string _DeptFilter;
+        //public string wDeptFilter {
+        //    get { return _DeptFilter; }
+        //    set {
+        //        Set(() => wDeptFilter, ref _DeptFilter, value);
+
+        //        RaisePropertyChanged("UsrDataLst");
+        //        RaisePropertyChanged("UsrDataFullLst");
+        //    }
+        //}
+
+        private List<GetUserDeptResult> __UsrDataFullLst;
+        public List<GetUserDeptResult> UsrDataFullLst {
+            get {
+                return __UsrDataFullLst;
+            }
+            set {
+                Set(() => UsrDataFullLst, ref __UsrDataFullLst, value);
+
+                if (UsrDataFullLst == null) {
+                    UsrDataLst = null;
+                } else {
+                    //UsrDataLst = new ObservableCollection<GetUserDeptResult>(UsrDataFullLst.Where(m => (m.wDept == wDeptFilter && m.wTeamRID == wTeamFilter) || string.IsNullOrEmpty(wDeptFilter)).ToList());
+                    //UsrDataLst = new ObservableCollection<GetUserDeptResult>(UsrDataLst.GroupBy(i => i.wUsrId).Select(g => g.First()).ToList());
+
+                }
+
+                RaisePropertyChanged("UsrDataLst");
+                //UsrData = null;
+            }
+        }
+
+        private ObservableCollection<GetUserDeptResult> __UsrDataLst;
+        public ObservableCollection<GetUserDeptResult> UsrDataLst {
+            get { return __UsrDataLst; }
+            set { Set(() => UsrDataLst, ref __UsrDataLst, value); }
+        }
+
+        private GetUserDeptResult __UsrData;
+        public GetUserDeptResult UsrData {
+            get { return __UsrData; }
+            set {
+                Set(() => UsrData, ref __UsrData, value);
+            }
+        }
+
+        #endregion getter and setter
+
+
+        #region public functions
+
+        #endregion
+
+
+
+        #region private functions
+
+
+        //private void TextChanged(string pText) {
+        //    pText = pText ?? "";
+        //    if (UsrDataFullLst != null) {
+        //        UsrDataLst = new ObservableCollection<GetUserDeptResult>(UsrDataFullLst.Where(q => (q.wDisplayTitle + q.wUsrCName).ToLower().Contains(pText.ToLower()) && ((q.wDept == wDeptFilter && q.wTeamRID == wTeamFilter) || string.IsNullOrEmpty(wDeptFilter))).ToList());
+        //        UsrDataLst = new ObservableCollection<GetUserDeptResult>(UsrDataLst.GroupBy(i => i.wUsrId).Select(g => g.First()).ToList());
+        //        if (UsrDataLst.Count > 0 && !__isLockPopup && IsPopupList) {
+        //            UsrDataIndex = 0;
+        //            //IsFocusLst = true;
+        //            RaisePropertyChanged("IsPopupList");
+        //        } else {
+        //            RaisePropertyChanged("IsPopupList");
+        //        }
+
+        //        if (string.IsNullOrEmpty(pText)) {
+        //            ResetOnEmpty();
+        //        }
+        //    }
+        //}
+
+        #endregion
 
         #region ICommand
+
+        private RelayCommand<object> __keyCommand;
+        public RelayCommand<object> KeyCommand {
+            get {
+                if (__keyCommand == null) { __keyCommand = new RelayCommand<object>((param) => KeyPress(param as string)); }
+                return __keyCommand;
+            }
+        }
+
+        private RelayCommand<object> __SearchCommand;
+        public RelayCommand<object> SearchCommand {
+            get {
+                if (__SearchCommand == null) { __SearchCommand = new RelayCommand<object>((param) => OnSearch()); }
+                return __SearchCommand;
+            }
+        }
 
         private ICommand _CancelCommand;
         public ICommand CancelCommand {
@@ -126,6 +283,135 @@ namespace RollsMary.Master.ViewModel {
                 return _CancelCommand;
             }
         }
+
+
+        private void KeyPress(string pKey) {
+            //if (string.IsNullOrEmpty(UsrId)) {
+            //    ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+            //} else {
+            //}
+
+            if (UsrDataFullLst != null) {
+                switch (pKey) {
+                    //case "Down":
+                    //    if (!IsPopupList) {
+                    //        wDisplayTitle = "";
+                    //        TextChanged("");
+                    //        UsrDataIndex = -1;
+                    //        IsFocusLst = true;
+                    //    }
+                    //    if (UsrDataIndex >= UsrDataLst.Count) {
+                    //        UsrDataIndex = UsrDataLst.Count;
+                    //    } else {
+                    //        if (IsPopupList)
+                    //            UsrDataIndex++;
+                    //    }
+                    //    break;
+                    //case "Up":
+                    //    if (UsrDataIndex > 0) {
+                    //        UsrDataIndex--;
+                    //    }
+                    //    break;
+                    case "Enter":
+                        if (UsrData != null && IsPopupList) {
+                            SetUsrData();
+
+                            if (UsrData != null) {
+                                IsFocusText = false;
+                                IsFocusBtn = false;
+                                IsFocusLst = false;
+                            }
+                        } else {
+                            wUsrId = "";
+                            IsFocusText = true;
+                        }
+
+                        break;
+                    //case "ShowList":
+                    //    if (IsPopupList) {
+                    //        TextChanged("");
+                    //    } else {
+                    //        wDisplayTitle = "";
+                    //        TextChanged("");
+                    //    }
+                    //    break;
+                    //case "Btn_GotFocus":
+                    //    IsFocusBtn = true;
+                    //    break;
+                    //case "Btn_LostFocus":
+                    //    IsFocusBtn = false;
+                    //    break;
+                    //case "Lst_GotFocus":
+                    //    IsFocusLst = true;
+                    //    break;
+                    //case "Lst_LostFocus":
+                    //    IsFocusLst = false;
+                    //    break;
+
+                    default:
+                        break;
+                }
+            }
+        }
+
+
+        private void OnSearch() {
+            SetUsrData();
+        }
+
+        public async void SetUsrData() {
+
+            GetUserDeptRt _rt = new GetUserDeptRt() {
+                pUserRID = 0,
+                pUsrId = wUsrId,
+            };
+            GetUserDeptRp _rtn = await __repository.GetUserDept(_rt);
+
+            if (_rtn.msg == "OK") {
+                UsrData = _rtn.wLst.ToList().FirstOrDefault();
+                if (UsrData != null) {
+                    wUsrCName = UsrData.wUsrCName;
+                    wDeptCd = UsrData.wDept;
+                    wDeptDesc = UsrData.wDeptDesc;
+                    wUsrRid = UsrData.RowID;
+                } else {
+                    wUsrCName = "";
+                    wDeptDesc = "";
+                    wUsrRid = 0;
+                    wDeptCd = string.Empty;
+                }
+            }
+
+            //if (UsrDataFullLst == null) {
+            //    GetUserDeptRt _rt = new GetUserDeptRt() {
+            //        pUserRID = 0
+            //    };
+            //    GetUserDeptRp _rtn = await __repository.GetUserDept(_rt);
+
+            //    if (_rtn.msg == "OK") {
+            //        UsrDataFullLst = _rtn.wLst.ToList();
+            //        UsrData = UsrDataFullLst.Where(u => u.RowID == UsrRid).FirstOrDefault();
+            //        if (UsrData != null) {
+            //            wUsrCName = UsrData.wUsrCName;
+            //            wDeptCd = UsrData.wDept;
+            //            wDeptDesc = UsrData.wDeptDesc;
+            //            wUsrRid = UsrData.RowID;
+            //        } else {
+            //            wUsrCName = "";
+            //            wDeptDesc = "";
+            //            wUsrRid = 0;
+            //            wDeptCd = string.Empty;
+            //        }
+            //    }
+            //} else {
+            //    UsrData = UsrDataFullLst.Where(u => u.RowID == UsrRid).FirstOrDefault();
+            //    wUsrCName = UsrData == null ? "" : UsrData.wUsrCName;
+            //    wDeptDesc = UsrData == null ? "" : UsrData.wDeptDesc;
+            //    wUsrRid = UsrData == null ? 0 : UsrData.RowID;
+            //    wDeptCd = UsrData == null ? string.Empty : UsrData.wDept;
+            //}
+        }
+
 
         public void Cancel() {
 
@@ -155,22 +441,38 @@ namespace RollsMary.Master.ViewModel {
 
 
         public void Submit() {
-            ///*
-            //            GetExcludeUserResult.OrgBankAccNum = GetExcludeUserResult.BankAccNum;
-            //            ParamOut = new ModelBase() { bData = GetExcludeUserResult, bFunctionCd = ViewModelCode.POPUPADDNEWBANKACCOUNT, bActionType = ParamIn.bActionType };
+            if ((wUsrRid ?? 0) == 0) {
+                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
 
-            //*/
-            //CreatePopup(typeof(PopupAddNewBankConfirmView), ViewModelCode.EXCLUDEUSERPOPUPCONFIRM, GetExcludeUserResult, false, ActionType.INSERT, true);
+            } else {
+                SetUsrData();
 
-            if (!ShowDialogMessage("新增轄免名單用戶\n\n用戶登入名稱:" + UcStaffVM.UsrData.wUsrId + "\n用戶名稱:" + UcStaffVM.UsrData.wUsrCName + " \n部門: " + GetExcludeUserResult.wDeptDesc, DialogType.Confirm)) {
-                return;
+                GetExcludeUserResult.UserRID = wUsrRid ?? 0;
+                GetExcludeUserResult.wUsrId = wUsrId;
+                GetExcludeUserResult.wCName = wUsrCName;
+                GetExcludeUserResult.wDeptCd = wDeptCd;
+                GetExcludeUserResult.wDeptDesc = wDeptDesc;
+                GetExcludeUserResult.UpdBy = base.UpdateUserRid ?? 0;
+                GetExcludeUserResult.UpdDT = DateTime.Now;
+
+
+                ///*
+                //            GetExcludeUserResult.OrgBankAccNum = GetExcludeUserResult.BankAccNum;
+                //            ParamOut = new ModelBase() { bData = GetExcludeUserResult, bFunctionCd = ViewModelCode.POPUPADDNEWBANKACCOUNT, bActionType = ParamIn.bActionType };
+
+                //*/
+                //CreatePopup(typeof(PopupAddNewBankConfirmView), ViewModelCode.EXCLUDEUSERPOPUPCONFIRM, GetExcludeUserResult, false, ActionType.INSERT, true);
+
+                //if (!ShowDialogMessage("新增轄免名單用戶\n\n用戶登入名稱:" + UcStaffVM.UsrData.wUsrId + "\n用戶名稱:" + UcStaffVM.UsrData.wUsrCName + " \n部門: " + GetExcludeUserResult.wDeptDesc, DialogType.Confirm)) {
+                //    return;
+                //}
+
+                if (!ShowDialogMessage("新增轄免名單用戶\n\n用戶登入名稱:" + GetExcludeUserResult.wUsrId + "\n用戶名稱:" + GetExcludeUserResult.wCName + " \n部門: " + GetExcludeUserResult.wDeptDesc, DialogType.Confirm)) {
+                    return;
+                }
+
+                base.Run_CloseCommand(PopupResultType.Success);
             }
-
-            //if (!ShowDialogMessage("新增轄免名單用戶\n\n用戶登入名稱:" + GetExcludeUserResult.UsrId + "\n用戶名稱:" + GetExcludeUserResult.wCName + " \n部門: " + GetExcludeUserResult.wDeptDesc, DialogType.Confirm)) {
-            //    return;
-            //}
-
-            base.Run_CloseCommand(PopupResultType.Success);
         }
         #endregion RelayCommand
     }

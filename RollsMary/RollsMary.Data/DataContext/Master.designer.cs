@@ -822,9 +822,9 @@ namespace RollsMary.Data.DataContext.MasterContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUserDept")]
-		public ISingleResult<GetUserDeptResult> GetUserDept([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pUsrRID)
+		public ISingleResult<GetUserDeptResult> GetUserDept([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUserRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pUsrId)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRID);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUserRID, pUsrId);
 			return ((ISingleResult<GetUserDeptResult>)(result.ReturnValue));
 		}
 	}

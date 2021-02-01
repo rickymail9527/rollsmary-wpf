@@ -1873,6 +1873,22 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
+        public GetUserDeptRp GetUserDept(GetUserDeptRt pRt) {
+            GetUserDeptRp _rp = new GetUserDeptRp();
+            int? _errCode = 0;
+            string _msg = string.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetUserDept(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
         #endregion Excludeuser
 
 

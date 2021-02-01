@@ -2078,7 +2078,7 @@
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMemAgentFollowMovementDtl_ImportRt.cs" />
     <Compile Include="RequestModels\Master\GetEditableLookUpItemRt.cs" />
-    <Compile Include="RequestModels\Master\GetUserDept.cs" />
+    <Compile Include="RequestModels\Master\GetUserDeptRt.cs" />
     <Compile Include="RequestModels\Master\GetExcludeUserRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />
     <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />

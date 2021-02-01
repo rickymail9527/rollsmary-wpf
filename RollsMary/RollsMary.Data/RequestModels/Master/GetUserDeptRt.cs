@@ -7,7 +7,10 @@ namespace RollsMary.Data.RequestModels.Master {
     public class GetUserDeptRt : BaseListRt {
 
         [DataMember]
-        public string pUsrRID { get; set; }
+        public long pUserRID { get; set; }
+
+        [DataMember]
+        public string pUsrId { get; set; }
 
     }
 }
