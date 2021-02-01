@@ -105,16 +105,22 @@ BEGIN
 		AgentTypeStr NVARCHAR(MAX), --基本會籍類別
 		AgentStatus CHAR(1),
 		AgentSex CHAR(1),
-		AgentGiftStatus VARCHAR(20),
+		AgentGiftStatus VARCHAR(30),
 		AgentFollowMD NVARCHAR(MAX),
 		AgentFollowVIP NVARCHAR(MAX),
-		AgentFollowMEM NVARCHAR(MAX)
+		AgentFollowMEM NVARCHAR(MAX),
+		AgentIsCF_INACTIVE CHAR(1),		--OP#42619 合資不活躍,
+		AgentIsCF_NON_STANDARD CHAR(1)  --OP#42619 合資不達標 
 	)
 
-	/*
+	--DBML
+	IF 1 = 0
+	BEGIN
 		SELECT *
 		FROM @sRtn
-	*/
+		RETURN
+	END
+	
 	
 	CREATE TABLE #sTmpRtn(
 		AgentCodeIn VARCHAR(14) NOT NULL,
@@ -186,10 +192,12 @@ BEGIN
 		AgentTypeStr NVARCHAR(MAX), --基本會籍類別
 		AgentStatus CHAR(1),
 		AgentSex CHAR(1),
-		AgentGiftStatus VARCHAR(20),
+		AgentGiftStatus VARCHAR(30),
 		AgentFollowMD NVARCHAR(MAX),
 		AgentFollowVIP NVARCHAR(MAX),
-		AgentFollowMEM NVARCHAR(MAX)
+		AgentFollowMEM NVARCHAR(MAX),
+		AgentIsCF_INACTIVE CHAR(1),		--OP#42619 合資不活躍,
+		AgentIsCF_NON_STANDARD CHAR(1)  --OP#42619 合資不達標 
 	)
 
 	DECLARE @sNow DATETIME2(7) = dbo.fnUTC8Now(),
@@ -745,7 +753,7 @@ BEGIN
 		SELECT ect.wAgentCodeIn
 		FROM RollsMary.dbo.eChipTran ect 
 		INNER JOIN RollsMary.dbo.mSettlePeriod msp ON msp.wPeriodCodeIn = ect.wPeriodCodeIn
-		WHERE ect.wStoreType = 'STORE_C' AND 
+		WHERE ect.wStoreType IN ('STORE_C','STORE_C_N') AND 
 		      ect.wStatus = 'O'  AND
 			  (msp.wYear + msp.wMonth) > = @sYearMthBeforeSixM
 		GROUP BY ect.wAgentCodeIn
@@ -1778,7 +1786,10 @@ BEGIN
 		AgentGiftStatus,
 		AgentFollowMD,
 		AgentFollowVIP,
-		AgentFollowMEM
+		AgentFollowMEM,
+
+		AgentIsCF_INACTIVE,		--OP#42619 合資不活躍,
+		AgentIsCF_NON_STANDARD  --OP#42619 合資不達標 
 	)
 	SELECT stal.wAgentCodeIn AS AgentCodeIn,
 		   ma.wAgentCode_Display AS AgentCode_Display, --戶口
@@ -1853,7 +1864,10 @@ BEGIN
 		   ags.wType AS AgentGiftStatus,
 		   afl.wMdLst AS AgentFollowMD,
 		   afl.wVipLst AS AgentFollowVIP,
-		   afl.wMemLst AS AgentFollowMEM
+		   afl.wMemLst AS AgentFollowMEM,
+
+		   ISNULL(mi1.wValue,'N')  AS AgentIsCF_INACTIVE,		--OP#42619,會籍部報表新增欄位-合資不活躍
+		   ISNULL(mi2.wValue,'N')  AS AgentIsCF_NON_STANDARD	--OP#42619,會籍部報表新增欄位-合資不達標 
 	FROM #sTmpAgentList stal
 	INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = stal.wAgentCodeIn
 	LEFT JOIN RollsMary.dbo.mAgentExt mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
@@ -1878,6 +1892,8 @@ BEGIN
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = ma.wCrtby 
 	LEFT JOIN @sAgentStatus ags ON ags.wAgentCodeIn = stal.wAgentCodeIn
 	LEFT JOIN @sAgentFollowLst afl ON afl.wAgentCodeIn = stal.wAgentCodeIn
+	LEFT JOIN  RollsMary.dbo.mAgentIdentity mi1 ON ma.wAgentCodeIn = mi1.wAgentCodeIn AND mi1.wType = 'CF_INACTIVE'
+	LEFT JOIN  RollsMary.dbo.mAgentIdentity mi2 ON ma.wAgentCodeIn = mi2.wAgentCodeIn AND mi2.wType = 'CF_NON_STANDARD'
 
 	PRINT(CONCAT('iii',CONVERT(VARCHAR(100),dbo.fnUTC8Now())))
 

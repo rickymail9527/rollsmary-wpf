@@ -146,6 +146,10 @@ namespace RollsMary.Data.Infos.Report {
                         _tempWS.Cells["BS" + _sRow].Value = (string.IsNullOrEmpty(_item.AgentFollowVIP)) ? "" : "VIP | " + _item.AgentFollowVIP;//VIP助理(主)
                         _tempWS.Cells["BT" + _sRow].Value = (string.IsNullOrEmpty(_item.AgentFollowMD)) ? "" : "MEM | " + _item.AgentFollowMD;//MEM助理(主)
 
+                        //OP#42619, 會籍部報表新增欄位
+                        _tempWS.Cells["BU" + _sRow].Value = (_item.AgentIsCF_INACTIVE != null && _item.AgentIsCF_INACTIVE == 'Y')? "Y" : "";          //合資不活躍
+                        _tempWS.Cells["BV" + _sRow].Value = (_item.AgentIsCF_NON_STANDARD != null && _item.AgentIsCF_NON_STANDARD == 'Y') ? "Y" : ""; //合資不達標
+
                         _tempStartRow++;
                     }
                 } else {
