@@ -63,7 +63,15 @@
                             <TextBox
                             Width="300"
                             Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding wUsrId}" />
+                            Text="{Binding wUsrId}" >
+                                <!--<TextBox.InputBindings>
+                                    <KeyBinding
+                                    Key="Enter"
+                                    Command="{Binding KeyCommand}"
+                                    CommandParameter="Enter" />
+                                </TextBox.InputBindings>-->
+                            </TextBox>
+
                         </StackPanel>
 
                         <StackPanel
@@ -99,6 +107,7 @@
                                     Orientation="Vertical">
                             <TextBox
                             Width="300"
+                            IsEnabled="False" 
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding wUsrCName}" />
                         </StackPanel>
@@ -117,6 +126,7 @@
                                     Orientation="Vertical">
                             <TextBox
                             Width="300"
+                            IsEnabled="False" 
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding wDeptDesc}" />
                         </StackPanel>
@@ -154,7 +164,6 @@
                 </Border>
             </StackPanel>
         </StackPanel>
-
     </DockPanel>
 </local:BaseCore>
 

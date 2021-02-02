@@ -3,7 +3,6 @@ using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Master.MasterService;
-using RollsMary.Master.Model;
 using RollsMary.Master.Service;
 using RollsMary.Master.View;
 using RollsMary.Share.Global;
@@ -128,8 +127,8 @@ namespace RollsMary.Master.ViewModel {
         private async void LoadData() {
             IsBusy = true;
             try {
-                GetExcludeUserRt _rt = new GetExcludeUserRt() { pExcludeUserRID = _UcStaffVM.wUsrRid ?? 0, bPageNum = _UcPagerVM.PageNum, bPageSize = _UcPagerVM.PageSize };
-                GetExcludeUserRp _u = await __repository.GetExcludeUser(_rt);
+                GetExcludeUserRt _rt = new GetExcludeUserRt() { pExcludeUserRID = _UcStaffVM.wUsrRid ?? 0, pUsrId = "", bPageNum = _UcPagerVM.PageNum, bPageSize = _UcPagerVM.PageSize };
+                GetExcludeUserRp _u = await __repository.GetExcludeUserAsync(_rt);
 
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
@@ -184,18 +183,18 @@ namespace RollsMary.Master.ViewModel {
         private void Save_Data() {
             IsBusy = true;
             try {
-                //DataList<GetExcludeUserResult> UpdateData = ExcludeUserData.GetChange();
-                DataList<GetExcludeUserResult> UpdateData = new DataList<GetExcludeUserResult>();
-                foreach (GetExcludeUserResult model in ExcludeUserData) {
-                    if (model.RowID == null || model.RowID == 0) {
-                        UpdateData.Add(new GetExcludeUserResult() { RowID = 0, CrtBy = UpdateUserRid ?? 0, CrtTimestamp = DateTime.UtcNow.AddHours(8), EffectiveDate = DateTime.UtcNow.AddHours(8), ExpiryDate= model.ExpiryDate, RecStatus = model.RecStatus, RecType = model.RecType, UpdBy= model.UpdBy, UpdDT = model.UpdDT, UserRID = model.UserRID,  RecordState = "I" });
-                    } else {
-                        UpdateData.Add(new GetExcludeUserResult() { RowID = model.RowID, CrtBy = model.CrtBy, CrtTimestamp = model.CrtTimestamp, EffectiveDate = model.EffectiveDate, ExpiryDate = model.ExpiryDate, RecStatus = model.RecStatus, RecType = model.RecType, UpdBy = model.UpdBy, UpdDT = model.UpdDT, UserRID = model.UserRID, RecordState = "U" });
-                    }
-                }
-                foreach (long rid in DelExcludeUser) {
-                    UpdateData.Add(new GetExcludeUserResult() { RowID = rid, RecordState = "D" });
-                }
+                DataList<GetExcludeUserResult> UpdateData = ExcludeUserData.GetChange();
+                //DataList<GetExcludeUserResult> UpdateData = new DataList<GetExcludeUserResult>();
+                //foreach (GetExcludeUserResult model in ExcludeUserData) {
+                //    if (model.RowID == null || model.RowID == 0) {
+                //        UpdateData.Add(new GetExcludeUserResult() { RowID = 0, CrtBy = UpdateUserRid ?? 0, CrtTimestamp = DateTime.UtcNow.AddHours(8), EffectiveDate = DateTime.UtcNow.AddHours(8), ExpiryDate = model.ExpiryDate, RecStatus = model.RecStatus, RecType = model.RecType, UpdBy = model.UpdBy, UpdDT = model.UpdDT, UserRID = model.UserRID, RecordState = "I" });
+                //    } else {
+                //        UpdateData.Add(new GetExcludeUserResult() { RowID = model.RowID, CrtBy = model.CrtBy, CrtTimestamp = model.CrtTimestamp, EffectiveDate = model.EffectiveDate, ExpiryDate = model.ExpiryDate, RecStatus = model.RecStatus, RecType = model.RecType, UpdBy = model.UpdBy, UpdDT = model.UpdDT, UserRID = model.UserRID, RecordState = "U" });
+                //    }
+                //}
+                //foreach (long rid in DelExcludeUser) {
+                //    UpdateData.Add(new GetExcludeUserResult() { RowID = rid, RecordState = "D" });
+                //}
 
                 foreach (var item in UpdateData) {
                     item.UpdBy = UpdateUserRid ?? 0;
@@ -219,22 +218,17 @@ namespace RollsMary.Master.ViewModel {
         }
 
 
-        private ICommand __Call_AddNewUser;
-        public ICommand Call_AddNewUser {
-            get {
-                if (__Call_AddNewUser == null) {
-                    __Call_AddNewUser = new RelayCommand<object>((param) => AddNewUser());
-                }
-                return __Call_AddNewUser;
+        //private ICommand __Call_AddNewUser;
+        //public ICommand Call_AddNewUser {
+        //    get {
+        //        if (__Call_AddNewUser == null) {
+        //            __Call_AddNewUser = new RelayCommand<object>((param) => AddNewUser());
+        //        }
+        //        return __Call_AddNewUser;
 
-            }
-        }
+        //    }
+        //}
 
-        private void AddNewUser() {
-
-            //new BankInfoDataModel() { };
-            CreatePopup(typeof(ExcludeUserPopupView), ViewModelCode.EXCLUDEUSERPOPUP, null, false, ActionType.INSERT, true);
-        }
 
 
         //Grid Command
@@ -256,33 +250,46 @@ namespace RollsMary.Master.ViewModel {
 
 
 
-        //public override void Run_ResetCommand() {
-        //    if (_spvm != null) {
-        //        _spvm.Reset();
-        //    }
-        //    Run_Base_Command(CommandLst.SearchCommand);
-        //    base.Run_ResetCommand();
-        //}
-
         //public override bool Before_SearchCommand() {
         //    SearchStr = _spvm.GetSearchStr();
 
         //    return base.Before_SearchCommand();
         //}
 
-        private ICommand _SearchCommand;
-        public ICommand SearchCommand {
-            get {
-                if (_SearchCommand == null) {
-                    _SearchCommand = new RelayCommand<GetExcludeUserResult>((param) => Run_SearchCommand());
-                }
-                return _SearchCommand;
-            }
+        //private ICommand _SearchCommand;
+        //public ICommand SearchCommand {
+        //    get {
+        //        if (_SearchCommand == null) {
+        //            _SearchCommand = new RelayCommand<GetExcludeUserResult>((param) => Run_SearchCommand());
+        //        }
+        //        return _SearchCommand;
+        //    }
+        //}
+
+
+        public override void Run_AddCommand() {
+
+            //new BankInfoDataModel() { };
+            CreatePopup(typeof(ExcludeUserPopupView), ViewModelCode.EXCLUDEUSERPOPUP, null, false, RollsMary.Share.Global.Constants.ActionType.INSERT, true);
+
+            base.Run_AddCommand();
         }
+
+
+        public override void Run_ResetCommand() {
+            Run_Base_Command(CommandLst.SearchCommand);
+
+            base.Run_ResetCommand();
+        }
+
+
 
         public override void Run_SearchCommand() {
             if (ExcludeUserData.GetChange().Count > 0) {
-                ShowDialogMessage(Lang.msgInfoRecUpdated_ConfirmSearch, DialogType.Confirm);
+                var _confrim = ShowDialogMessage(Lang.msgInfoRecUpdated_ConfirmSearch, DialogType.Confirm);
+                if (_confrim) {
+                    LoadData();
+                }
             } else {
                 LoadData();
             }

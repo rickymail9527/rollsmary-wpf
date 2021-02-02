@@ -34954,5 +34954,8 @@
 	<data name="txtLoginUsrId" xml:space="preserve">
     <value>用戶登入名稱</value>
   </data>
+	<data name="txtMsgInfoRecordExisted" xml:space="preserve">
+    <value>記錄已存在</value>
+  </data>
 
 </root>

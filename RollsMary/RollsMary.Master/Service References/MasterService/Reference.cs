@@ -2518,6 +2518,9 @@ namespace RollsMary.Master.MasterService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pExcludeUserRIDField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pUsrIdField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public long pExcludeUserRID {
             get {
@@ -2527,6 +2530,19 @@ namespace RollsMary.Master.MasterService {
                 if ((this.pExcludeUserRIDField.Equals(value) != true)) {
                     this.pExcludeUserRIDField = value;
                     this.RaisePropertyChanged("pExcludeUserRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pUsrId {
+            get {
+                return this.pUsrIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pUsrIdField, value) != true)) {
+                    this.pUsrIdField = value;
+                    this.RaisePropertyChanged("pUsrId");
                 }
             }
         }

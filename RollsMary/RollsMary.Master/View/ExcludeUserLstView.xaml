@@ -48,7 +48,7 @@
                 <!--<uc:UcStaffV2View DataContext="{Binding UcStaffVMDepositor}" />-->
                 <uc:UcUserView Margin="5,0,0,0" DataContext="{Binding UcStaffVM}" />
 
-                <Button
+                <!--<Button
                             Margin="100,0,1,0"
                             Command="{Binding SearchCommand}"
                             DockPanel.Dock="Right"
@@ -59,7 +59,7 @@
                             Margin="10,0,1,0"
                             Command="{Binding Call_AddNewUser}"
                             DockPanel.Dock="Right"
-                            Style="{StaticResource ButtonStyle_ListView_Add}" />
+                            Style="{StaticResource ButtonStyle_ListView_Add}" />-->
 
             </StackPanel>
 
@@ -72,17 +72,13 @@
         </StackPanel>
 
 
-        <AdornerDecorator>
-            <DockPanel>
-
                 <StackPanel
                 x:Name="LayoutRoot"
                 HorizontalAlignment="Left"
                 Orientation="Horizontal">
 
                     <DockPanel DockPanel.Dock="Left">
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                            <StackPanel>
+                        
                                 <AdornerDecorator>
 
 
@@ -168,8 +164,6 @@
 
                                 </AdornerDecorator>
 
-                            </StackPanel>
-                        </ScrollViewer>
                     </DockPanel>
 
 
@@ -207,9 +201,6 @@
                 </StackPanel>
 
 
-            </DockPanel>
-
-        </AdornerDecorator>
 
     </DockPanel>
 </local:BaseCore>

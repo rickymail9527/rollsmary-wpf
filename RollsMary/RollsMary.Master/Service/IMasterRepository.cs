@@ -176,7 +176,8 @@ namespace RollsMary.Master.Service {
         SetSunpplActionCodeFailLogRp SetSunpplActionCodeFailLog(SetSunpplActionCodeFailLogRt pRt);
 
         #region ExcludeUser
-        Task<GetExcludeUserRp> GetExcludeUser(GetExcludeUserRt pRt);
+        GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt);
+        Task<GetExcludeUserRp> GetExcludeUserAsync(GetExcludeUserRt pRt);
         String SetExcludeUser(SetExcludeUserRt pRt);
         Task<GetUserDeptRp> GetUserDept(GetUserDeptRt pRt);
         #endregion ExcludeUser
