@@ -1,12 +1,10 @@
-﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Enquiry.Service;
-using RollsMary.Enquiry.Model;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Enquiry.EnquiryService;
+using RollsMary.Enquiry.Service;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Enquiry.ViewModel.Popup {
     public class PopupTranLogDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {

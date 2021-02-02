@@ -65,7 +65,6 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Model\TranLogDtlViewModel.cs" />
     <Compile Include="Model\Extend\GetCiscoActionHistoryDtl_EnquiryResult.cs" />
     <Compile Include="Model\Extend\GetCiscoActionHistory_EnquiryResult.cs" />
     <Compile Include="Model\Extend\GetIVRActionVerifyRequestDtl_EnquiryResult.cs" />
