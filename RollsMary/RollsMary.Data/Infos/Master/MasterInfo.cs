@@ -2214,7 +2214,7 @@ namespace RollsMary.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetUserDept(pRt.pUsrRID).ToList();
+                    _rtnList = _dc.GetUserDept(pRt.pUserRID, pRt.pUsrId).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

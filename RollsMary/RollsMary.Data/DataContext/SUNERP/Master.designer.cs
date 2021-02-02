@@ -91,7 +91,7 @@ namespace RollsMary.Data.DataContext.SUNERP.MasterContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetExcludeUser")]
-		public ISingleResult<GetExcludeUserResult> GetExcludeUser([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pExcludeUserRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
+		public ISingleResult<GetExcludeUserResult> GetExcludeUser([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pExcludeUserRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pExcludeUserRID, pPageSize, pPageNum);
 			return ((ISingleResult<GetExcludeUserResult>)(result.ReturnValue));
@@ -369,9 +369,13 @@ namespace RollsMary.Data.DataContext.SUNERP.MasterContext
 		
 		private long _RowID;
 		
-		private string _UsrId;
+		private long _UserRID;
+		
+		private string _wUsrId;
 		
 		private string _wCName;
+		
+		private string _wDeptCd;
 		
 		private string _wDeptDesc;
 		
@@ -415,18 +419,34 @@ namespace RollsMary.Data.DataContext.SUNERP.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string UsrId
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserRID", DbType="BigInt NOT NULL")]
+		public long UserRID
 		{
 			get
 			{
-				return this._UsrId;
+				return this._UserRID;
 			}
 			set
 			{
-				if ((this._UsrId != value))
+				if ((this._UserRID != value))
 				{
-					this._UsrId = value;
+					this._UserRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wUsrId
+		{
+			get
+			{
+				return this._wUsrId;
+			}
+			set
+			{
+				if ((this._wUsrId != value))
+				{
+					this._wUsrId = value;
 				}
 			}
 		}
@@ -443,6 +463,22 @@ namespace RollsMary.Data.DataContext.SUNERP.MasterContext
 				if ((this._wCName != value))
 				{
 					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptCd", DbType="VarChar(30)")]
+		public string wDeptCd
+		{
+			get
+			{
+				return this._wDeptCd;
+			}
+			set
+			{
+				if ((this._wDeptCd != value))
+				{
+					this._wDeptCd = value;
 				}
 			}
 		}

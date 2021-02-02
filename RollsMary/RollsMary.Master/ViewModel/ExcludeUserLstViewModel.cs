@@ -137,9 +137,9 @@ namespace RollsMary.Master.ViewModel {
 
                         ExcludeUserData = new DataList<GetExcludeUserResult>(_lst);
                         _UcPagerVM.RecordCount = ExcludeUserData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                        if (_spvm != null) {
-                            _spvm.ShowShortSearchPanel();
-                        }
+                        //if (_spvm != null) {
+                        //    _spvm.ShowShortSearchPanel();
+                        //}
                     } else {
                         ExcludeUserData = new DataList<GetExcludeUserResult>();
 
@@ -164,7 +164,7 @@ namespace RollsMary.Master.ViewModel {
             }
 
             foreach (var item in ExcludeUserData.GetChange()) {
-                if (string.IsNullOrEmpty(item.UsrId)) {
+                if (string.IsNullOrEmpty(item.wUsrId)) {
                     ShowMessage(DialogType.Caution, string.Concat(Lang.txtMsgInfoPlsInput, Lang.txtLoginUsrId));
                     return false;
                 }
@@ -221,7 +221,7 @@ namespace RollsMary.Master.ViewModel {
         private void AddNewUser() {
 
             //new BankInfoDataModel() { };
-            CreatePopup(typeof(ExcludeUserPopupView), ViewModelCode.EXCLUDEUSERPOPUP, new ExcludeUserModel(), false, ActionType.INSERT, true);
+            CreatePopup(typeof(ExcludeUserPopupView), ViewModelCode.EXCLUDEUSERPOPUP, null, false, ActionType.INSERT, true);
         }
 
 
@@ -308,7 +308,7 @@ namespace RollsMary.Master.ViewModel {
                     //}
 
                     //if (pRtn.bData != null) {
-                    //    ExcludeUserModel paramOut = ((ExcludeUserModel)pRtn.bData);
+                    //    GetExcludeUserResult paramOut = ((GetExcludeUserResult)pRtn.bData);
                     //    Option BankOpt = new Option {
                     //        Key = paramOut.BankAccNum,
                     //        Title = "(" + paramOut.BankCode + ")" + paramOut.BankAccNum
@@ -324,7 +324,7 @@ namespace RollsMary.Master.ViewModel {
                     //    IsAddedNewBank = true;
                     //}
 
-                    //  ((ExcludeUserModel)pRtn.bData).
+                    //  ((GetExcludeUserResult)pRtn.bData).
                     /*
                     if (pRtn.bMsg != null && pRtn.bType == "CAPITAL") {
                         CapitalRemark = pRtn.bMsg;

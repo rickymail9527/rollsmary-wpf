@@ -49,13 +49,15 @@
     </ElementType>
   </Function>
   <Function Name="spq.GetExcludeUser" Method="GetExcludeUser">
-    <Parameter Name="pExcludeUserRID" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pExcludeUserRID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
     <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
     <ElementType Name="GetExcludeUserResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="UsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="UserRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
       <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDeptCd" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wDeptDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="RecType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="RecStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />

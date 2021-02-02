@@ -113,7 +113,7 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn DisplayMemberBinding="{Binding UsrId}" Header="{x:Static lang:Lang.txtLoginUsrId}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wUsrId}" Header="{x:Static lang:Lang.txtLoginUsrId}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wUsrName}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding wDeptDesc}" Header="{x:Static lang:Lang.global_txtDept}" />
                                             <GridViewColumn DisplayMemberBinding="{Binding UpdDT, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wModifiedDate}" />

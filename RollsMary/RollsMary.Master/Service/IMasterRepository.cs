@@ -178,6 +178,7 @@ namespace RollsMary.Master.Service {
         #region ExcludeUser
         Task<GetExcludeUserRp> GetExcludeUser(GetExcludeUserRt pRt);
         String SetExcludeUser(SetExcludeUserRt pRt);
+        Task<GetUserDeptRp> GetUserDept(GetUserDeptRt pRt);
         #endregion ExcludeUser
 
     }

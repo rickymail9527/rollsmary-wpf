@@ -1270,6 +1270,21 @@ namespace RollsMary.Master.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetUserDeptRp> GetUserDept(GetUserDeptRt pRt) {
+            GetUserDeptRp _rtn = new GetUserDeptRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetUserDeptAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         #endregion ExcludeUser
 
     }

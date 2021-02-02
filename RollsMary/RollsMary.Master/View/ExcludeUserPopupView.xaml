@@ -59,11 +59,31 @@
                                     Grid.Column="2"
                                     Margin="-0,0,0,0"
                                     Orientation="Vertical">
+
                             <TextBox
                             Width="300"
                             Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding ExcludeUserModel.UsrId}" />
+                            Text="{Binding wUsrId}" />
                         </StackPanel>
+
+                        <StackPanel
+                                    Grid.Row="0"
+                                    Grid.Column="4"
+                                    Orientation="Vertical" Grid.ColumnSpan="2">
+                            <Button
+                                    x:Name="btnSearch"
+                                    Height="25"
+                                    MinWidth="24"
+                                    Margin="5,-3,0,0"
+                                    Padding="2"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Command="{Binding SearchCommand}"
+                                    >
+                                <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
+                            </Button>
+                        </StackPanel>
+
 
 
                         <StackPanel
@@ -80,7 +100,7 @@
                             <TextBox
                             Width="300"
                             Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding ExcludeUserModel.wCName}" />
+                            Text="{Binding wUsrCName}" />
                         </StackPanel>
 
 
@@ -98,7 +118,7 @@
                             <TextBox
                             Width="300"
                             Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding ExcludeUserModel.wDeptDesc}" />
+                            Text="{Binding wDeptDesc}" />
                         </StackPanel>
 
 
@@ -114,7 +134,7 @@
                                     Margin="0,0,0,0"
                                     Orientation="Vertical">
 
-                            <uc:UcUserView Margin="5,0,0,0" DataContext="{Binding UcStaffVM}" />
+                            <!--<uc:UcUserView Margin="5,0,0,0" DataContext="{Binding UcStaffVM}" />-->
 
                         </StackPanel>
 

@@ -7,7 +7,7 @@ namespace RollsMary.Data.RequestModels.Master {
     public class GetExcludeUserRt : BaseListRt {
 
         [DataMember]
-        public string pExcludeUserRID { get; set; }
+        public long pExcludeUserRID { get; set; }
 
     }
 }
