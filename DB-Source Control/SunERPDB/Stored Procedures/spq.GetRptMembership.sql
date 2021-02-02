@@ -12,7 +12,7 @@ CREATE PROCEDURE [spq].[GetRptMembership] (
 	  2020-04-28 OP#34841 修改開戶經手人員工號碼    
 	  2020-05-21 OP#35292 加特批日期&特批次數
 
-	  Remark：公司戶口，外團戶口。。等是參考sp：[RollsMary].[spq].[GetAgentTypeLabelElite]
+	  Remark：公司戶口，外團戶口。。等是參考sp：[RollsMary].[spq].[GetAgenDtTypeLabelElite]
 
 	*/
     -- exec  spq.GetRptMembership '', '', 'Y','Y','Y','Y','Y','Y','','2019-01-01','2019-05-01',''
@@ -106,6 +106,7 @@ BEGIN
 		AgentStatus CHAR(1),
 		AgentSex CHAR(1),
 		AgentGiftStatus VARCHAR(30),
+		AgentServiceStatus VARCHAR(30),
 		AgentFollowMD NVARCHAR(MAX),
 		AgentFollowVIP NVARCHAR(MAX),
 		AgentFollowMEM NVARCHAR(MAX),
@@ -193,6 +194,7 @@ BEGIN
 		AgentStatus CHAR(1),
 		AgentSex CHAR(1),
 		AgentGiftStatus VARCHAR(30),
+		AgentServiceStatus VARCHAR(30),
 		AgentFollowMD NVARCHAR(MAX),
 		AgentFollowVIP NVARCHAR(MAX),
 		AgentFollowMEM NVARCHAR(MAX),
@@ -1642,7 +1644,8 @@ BEGIN
 	--Handle AgentStatus
 	DECLARE @sAgentStatus TABLE(
 		wAgentCodeIn VARCHAR(14),
-		wType VARCHAR(30)
+		wGiftStatus VARCHAR(30),
+		wServiceStatus VARCHAR(30)
 	)
 	----Get IOU 100 Over and Baddept
 	;WITH cteAgent100DayLst AS (
@@ -1656,17 +1659,23 @@ BEGIN
 				  AND  ISNULL(mae.wStopM,'') = 'Y'   
 			WHERE (ma.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = 'ALL')	
 	)
-	 INSERT INTO @sAgentStatus(wAgentCodeIn, wType)
-	 SELECT DISTINCT wAgentCodeIn, 'sys_FREEZE' AS wType FROM cteAgent100DayLst
+	 INSERT INTO @sAgentStatus(wAgentCodeIn, wGiftStatus, wServiceStatus)
+	 SELECT DISTINCT wAgentCodeIn, 'sys_FREEZE' AS wGiftStatus, 'sys_FREEZE' AS wServiceStatus FROM cteAgent100DayLst
 	--Gift, Service DE/Freeze
 	;WITH cteAgentStatus AS (
-		SELECT mai.wAgentCodeIn, mai.wType 
+		SELECT mai.wAgentCodeIn, 
+		MIN((CASE WHEN mai.wType IN ('FREEZE_GIFT','DE_FREEZE_GIFT') THEN 'Y' ELSE 'N' END)) AS wGiftStatus, 
+		MIN((CASE WHEN mai.wType IN ('FREEZE_SERVICE','DE_FREEZE_SERVICE') THEN 'Y' ELSE 'N' END)) AS wServiceStatus
 		FROM RollsMary.dbo.mAgentIdentity mai
 		INNER JOIN #sTmpAgentList stal ON stal.wAgentCodeIn = mai.wAgentCodeIn
+		INNER JOIN @sAgentStatus ags ON ags.wAgentCodeIn <> stal.wAgentCodeIn
 		WHERE mai.wValue = 'Y'
+		AND mai.wType IN ('FREEZE_GIFT', 'FREEZE_SERVICE', 'DE_FREEZE_GIFT', 'DE_FREEZE_SERVICE')
+		GROUP BY mai.wAgentCodeIn
 	)
-	INSERT INTO @sAgentStatus(wAgentCodeIn, wType)
-	SELECT wAgentCodeIn, wType FROM cteAgentStatus
+	INSERT INTO @sAgentStatus(wAgentCodeIn, wGiftStatus, wServiceStatus)
+	SELECT wAgentCodeIn, wGiftStatus, wServiceStatus FROM cteAgentStatus
+
 	-- MD, VIP, MEM助理(主)
 	DECLARE @sAgentFollow TABLE(
 		wAgentCodeIn VARCHAR(14),
@@ -1695,7 +1704,6 @@ BEGIN
 	AND mafd.wYearMth = ''
 	AND mdept.wCode IN ('MEMBER', 'DEVELOP', 'HOUSEKEEPER')
 	GROUP BY maf.wAgentCodeIn, mdept.wCode
-
 	--Process Agent Follow Lst
 	;WITH cteAgentFollowLst AS (
 		SELECT wAgentCodeIn, 
@@ -1784,6 +1792,7 @@ BEGIN
 		AgentStatus,
 		AgentSex,
 		AgentGiftStatus,
+		AgentServiceStatus,
 		AgentFollowMD,
 		AgentFollowVIP,
 		AgentFollowMEM,
@@ -1861,7 +1870,8 @@ BEGIN
 
 		   ma.wStatus AS AgentStatus,
 		   ma.wSex AS AgentSex,
-		   ags.wType AS AgentGiftStatus,
+		   ags.wGiftStatus AS AgentGiftStatus,
+		   ags.wServiceStatus AS AgentServiceStatus,
 		   afl.wMdLst AS AgentFollowMD,
 		   afl.wVipLst AS AgentFollowVIP,
 		   afl.wMemLst AS AgentFollowMEM,

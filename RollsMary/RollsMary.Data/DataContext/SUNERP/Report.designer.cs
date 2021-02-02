@@ -9950,6 +9950,8 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 		
 		private string _AgentGiftStatus;
 		
+		private string _AgentServiceStatus;
+		
 		private string _AgentFollowMD;
 		
 		private string _AgentFollowVIP;
@@ -11080,6 +11082,22 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._AgentGiftStatus != value))
 				{
 					this._AgentGiftStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentServiceStatus", DbType="VarChar(30)")]
+		public string AgentServiceStatus
+		{
+			get
+			{
+				return this._AgentServiceStatus;
+			}
+			set
+			{
+				if ((this._AgentServiceStatus != value))
+				{
+					this._AgentServiceStatus = value;
 				}
 			}
 		}
