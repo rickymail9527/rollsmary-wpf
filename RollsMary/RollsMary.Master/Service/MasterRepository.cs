@@ -1245,7 +1245,21 @@ namespace RollsMary.Master.Service {
         }
 
         #region ExcludeUser
-        public async Task<GetExcludeUserRp> GetExcludeUser(GetExcludeUserRt pRt) {
+        public GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt) {
+            GetExcludeUserRp _rtn = new GetExcludeUserRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetExcludeUser(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetExcludeUserRp> GetExcludeUserAsync(GetExcludeUserRt pRt) {
             GetExcludeUserRp _rtn = new GetExcludeUserRp();
             using (var _client = CreateClient()) {
                 try {

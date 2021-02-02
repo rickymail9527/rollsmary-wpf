@@ -2,7 +2,6 @@
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Master.MasterService;
-using RollsMary.Master.Model;
 using RollsMary.Master.Service;
 using RollsMary.Master.View;
 using RollsMary.Share.Global;
@@ -31,7 +30,7 @@ namespace RollsMary.Master.ViewModel {
 
 
         private Service.MasterRepository __repository = new Service.MasterRepository();
-
+        private bool _validated = false;
 
         /// <summary>
         /// Initializes a new instance of the PopupRollingConfirmViewMode class.
@@ -288,70 +287,72 @@ namespace RollsMary.Master.ViewModel {
         private void KeyPress(string pKey) {
             //if (string.IsNullOrEmpty(UsrId)) {
             //    ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+
             //} else {
+
+            switch (pKey) {
+                //case "Down":
+                //    if (!IsPopupList) {
+                //        wDisplayTitle = "";
+                //        TextChanged("");
+                //        UsrDataIndex = -1;
+                //        IsFocusLst = true;
+                //    }
+                //    if (UsrDataIndex >= UsrDataLst.Count) {
+                //        UsrDataIndex = UsrDataLst.Count;
+                //    } else {
+                //        if (IsPopupList)
+                //            UsrDataIndex++;
+                //    }
+                //    break;
+                //case "Up":
+                //    if (UsrDataIndex > 0) {
+                //        UsrDataIndex--;
+                //    }
+                //    break;
+                case "Enter":
+                    SetUsrData();
+
+                    //if (UsrData != null && IsPopupList) {
+                    //    SetUsrData();
+
+                    //    if (UsrData != null) {
+                    //        IsFocusText = false;
+                    //        IsFocusBtn = false;
+                    //        IsFocusLst = false;
+                    //    }
+                    //} else {
+                    //    wUsrId = "";
+                    //    IsFocusText = true;
+                    //}
+
+                    break;
+                //case "ShowList":
+                //    if (IsPopupList) {
+                //        TextChanged("");
+                //    } else {
+                //        wDisplayTitle = "";
+                //        TextChanged("");
+                //    }
+                //    break;
+                //case "Btn_GotFocus":
+                //    IsFocusBtn = true;
+                //    break;
+                //case "Btn_LostFocus":
+                //    IsFocusBtn = false;
+                //    break;
+                //case "Lst_GotFocus":
+                //    IsFocusLst = true;
+                //    break;
+                //case "Lst_LostFocus":
+                //    IsFocusLst = false;
+                //    break;
+
+                default:
+                    break;
+            }
             //}
 
-            if (UsrDataFullLst != null) {
-                switch (pKey) {
-                    //case "Down":
-                    //    if (!IsPopupList) {
-                    //        wDisplayTitle = "";
-                    //        TextChanged("");
-                    //        UsrDataIndex = -1;
-                    //        IsFocusLst = true;
-                    //    }
-                    //    if (UsrDataIndex >= UsrDataLst.Count) {
-                    //        UsrDataIndex = UsrDataLst.Count;
-                    //    } else {
-                    //        if (IsPopupList)
-                    //            UsrDataIndex++;
-                    //    }
-                    //    break;
-                    //case "Up":
-                    //    if (UsrDataIndex > 0) {
-                    //        UsrDataIndex--;
-                    //    }
-                    //    break;
-                    case "Enter":
-                        if (UsrData != null && IsPopupList) {
-                            SetUsrData();
-
-                            if (UsrData != null) {
-                                IsFocusText = false;
-                                IsFocusBtn = false;
-                                IsFocusLst = false;
-                            }
-                        } else {
-                            wUsrId = "";
-                            IsFocusText = true;
-                        }
-
-                        break;
-                    //case "ShowList":
-                    //    if (IsPopupList) {
-                    //        TextChanged("");
-                    //    } else {
-                    //        wDisplayTitle = "";
-                    //        TextChanged("");
-                    //    }
-                    //    break;
-                    //case "Btn_GotFocus":
-                    //    IsFocusBtn = true;
-                    //    break;
-                    //case "Btn_LostFocus":
-                    //    IsFocusBtn = false;
-                    //    break;
-                    //case "Lst_GotFocus":
-                    //    IsFocusLst = true;
-                    //    break;
-                    //case "Lst_LostFocus":
-                    //    IsFocusLst = false;
-                    //    break;
-
-                    default:
-                        break;
-                }
-            }
         }
 
 
@@ -379,6 +380,8 @@ namespace RollsMary.Master.ViewModel {
                     wDeptDesc = "";
                     wUsrRid = 0;
                     wDeptCd = string.Empty;
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+
                 }
             }
 
@@ -441,10 +444,17 @@ namespace RollsMary.Master.ViewModel {
 
 
         public void Submit() {
-            if ((wUsrRid ?? 0) == 0) {
+            if (string.IsNullOrEmpty(wUsrId)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
 
             } else {
+
+                // Validation Check
+                if (!CheckDuplication()) {
+                    return;
+                }
+
+                //
                 SetUsrData();
 
                 GetExcludeUserResult.UserRID = wUsrRid ?? 0;
@@ -458,7 +468,7 @@ namespace RollsMary.Master.ViewModel {
                 GetExcludeUserResult.EffectiveDate = DateTime.Now;
                 GetExcludeUserResult.UpdBy = base.UpdateUserRid ?? 0;
                 GetExcludeUserResult.UpdDT = DateTime.Now;
-                GetExcludeUserResult.CrtBy= base.UpdateUserRid ?? 0;
+                GetExcludeUserResult.CrtBy = base.UpdateUserRid ?? 0;
                 GetExcludeUserResult.CrtTimestamp = DateTime.Now;
 
 
@@ -482,6 +492,28 @@ namespace RollsMary.Master.ViewModel {
             }
         }
         #endregion RelayCommand
+
+
+        private bool CheckDuplication() {
+
+            try {
+                GetExcludeUserRt _rt = new GetExcludeUserRt() { pExcludeUserRID = 0, pUsrId = wUsrId, bPageNum = 1, bPageSize = 999 };
+                GetExcludeUserRp _u = __repository.GetExcludeUser(_rt);
+
+                if (_u.msg == "OK") {
+                    if (_u.wRecordCount > 0) {
+                        ShowMessage(DialogType.Information, Lang.txtMsgInfoRecordExisted);
+                        return false;
+                    } else
+                        return true;
+
+                } else
+                    return false;
+            } finally {
+
+            }
+        }
+
     }
 }
 

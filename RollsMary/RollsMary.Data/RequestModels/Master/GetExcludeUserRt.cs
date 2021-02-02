@@ -9,5 +9,8 @@ namespace RollsMary.Data.RequestModels.Master {
         [DataMember]
         public long pExcludeUserRID { get; set; }
 
+        [DataMember]
+        public string pUsrId { get; set; }
+
     }
 }

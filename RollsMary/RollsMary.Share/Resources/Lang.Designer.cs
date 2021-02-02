@@ -46665,6 +46665,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 記錄已存在.
+        /// </summary>
+        public static string txtMsgInfoRecordExisted {
+            get {
+                return ResourceManager.GetString("txtMsgInfoRecordExisted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 單號只接受英文字母和數目字.
         /// </summary>
         public static string txtMsgInfoRefNoOnlyAlphaNumeric {

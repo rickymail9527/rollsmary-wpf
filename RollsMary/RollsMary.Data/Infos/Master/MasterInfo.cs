@@ -2173,7 +2173,7 @@ namespace RollsMary.Data.Infos.Master {
 
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    _rtnList = _dc.GetExcludeUser(pRt.pExcludeUserRID, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetExcludeUser(pRt.pExcludeUserRID, pRt.pUsrId, pRt.bPageSize, pRt.bPageNum).ToList();
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                         pMsg = "OK";
                     }
