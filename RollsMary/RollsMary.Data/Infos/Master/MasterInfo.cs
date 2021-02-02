@@ -2189,12 +2189,12 @@ namespace RollsMary.Data.Infos.Master {
 
         public string SetExcludeUser(SetExcludeUserRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
-                using (MasterDataContext _dc = new MasterDataContext(sunerpconnectionString)) {
+                using (RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext _dc = new RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext(sunerpconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<DataContext.SUNERP.MasterContext.GetExcludeUserResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetGift(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _dc.SetExcludeUser(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

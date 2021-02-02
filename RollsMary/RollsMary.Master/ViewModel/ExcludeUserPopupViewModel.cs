@@ -452,8 +452,14 @@ namespace RollsMary.Master.ViewModel {
                 GetExcludeUserResult.wCName = wUsrCName;
                 GetExcludeUserResult.wDeptCd = wDeptCd;
                 GetExcludeUserResult.wDeptDesc = wDeptDesc;
+                GetExcludeUserResult.RecType = "AgentSummaryUserExculde";
+                GetExcludeUserResult.RecStatus = "A";
+                GetExcludeUserResult.RecordState = "I";
+                GetExcludeUserResult.EffectiveDate = DateTime.Now;
                 GetExcludeUserResult.UpdBy = base.UpdateUserRid ?? 0;
                 GetExcludeUserResult.UpdDT = DateTime.Now;
+                GetExcludeUserResult.CrtBy= base.UpdateUserRid ?? 0;
+                GetExcludeUserResult.CrtTimestamp = DateTime.Now;
 
 
                 ///*
@@ -471,6 +477,7 @@ namespace RollsMary.Master.ViewModel {
                     return;
                 }
 
+                ParamOut = new ModelBase() { bData = GetExcludeUserResult, bFunctionCd = ViewModelCode.EXCLUDEUSERPOPUP };
                 base.Run_CloseCommand(PopupResultType.Success);
             }
         }
