@@ -123,23 +123,6 @@
 
 
                         <StackPanel
-                                    Grid.Row="3"
-                                    Grid.Column="0"
-                                    Orientation="Vertical" Grid.ColumnSpan="2">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtLoginUsrId}" />
-                        </StackPanel>
-                        <StackPanel
-                                    Grid.Row="3"
-                                    Grid.Column="2"
-                                    Margin="0,0,0,0"
-                                    Orientation="Vertical">
-
-                            <!--<uc:UcUserView Margin="5,0,0,0" DataContext="{Binding UcStaffVM}" />-->
-
-                        </StackPanel>
-
-
-                        <StackPanel
                                     Grid.Row="4"
                                     Grid.Column="1"
                                     Margin="0,0,0,0"
