@@ -61,7 +61,7 @@ namespace RollsMary.Master.ViewModel {
 
         private DataList<GetExcludeUserResult> _ExcludeUserData = new DataList<GetExcludeUserResult>();
         public DataList<GetExcludeUserResult> ExcludeUserData { get { return _ExcludeUserData; } set { Set(() => ExcludeUserData, ref _ExcludeUserData, value); } }
-
+        private List<long> DelExcludeUser = new List<long>();
 
         #region UC
 
@@ -182,9 +182,21 @@ namespace RollsMary.Master.ViewModel {
         }
 
         private void Save_Data() {
+            IsBusy = true;
             try {
-                IsBusy = true;
-                DataList<GetExcludeUserResult> UpdateData = ExcludeUserData.GetChange();
+                //DataList<GetExcludeUserResult> UpdateData = ExcludeUserData.GetChange();
+                DataList<GetExcludeUserResult> UpdateData = new DataList<GetExcludeUserResult>();
+                foreach (GetExcludeUserResult model in ExcludeUserData) {
+                    if (model.RowID == null || model.RowID == 0) {
+                        UpdateData.Add(new GetExcludeUserResult() { RowID = 0, CrtBy = UpdateUserRid ?? 0, CrtTimestamp = DateTime.UtcNow.AddHours(8), EffectiveDate = DateTime.UtcNow.AddHours(8), ExpiryDate= model.ExpiryDate, RecStatus = model.RecStatus, RecType = model.RecType, UpdBy= model.UpdBy, UpdDT = model.UpdDT, UserRID = model.UserRID,  RecordState = "I" });
+                    } else {
+                        UpdateData.Add(new GetExcludeUserResult() { RowID = model.RowID, CrtBy = model.CrtBy, CrtTimestamp = model.CrtTimestamp, EffectiveDate = model.EffectiveDate, ExpiryDate = model.ExpiryDate, RecStatus = model.RecStatus, RecType = model.RecType, UpdBy = model.UpdBy, UpdDT = model.UpdDT, UserRID = model.UserRID, RecordState = "U" });
+                    }
+                }
+                foreach (long rid in DelExcludeUser) {
+                    UpdateData.Add(new GetExcludeUserResult() { RowID = rid, RecordState = "D" });
+                }
+
                 foreach (var item in UpdateData) {
                     item.UpdBy = UpdateUserRid ?? 0;
                 }
@@ -238,6 +250,8 @@ namespace RollsMary.Master.ViewModel {
 
         private void Del_Data(GetExcludeUserResult pItem) {
             ExcludeUserData.Remove(pItem);
+            if (pItem.RowID != null)
+                DelExcludeUser.Add(pItem.RowID);
         }
 
 
