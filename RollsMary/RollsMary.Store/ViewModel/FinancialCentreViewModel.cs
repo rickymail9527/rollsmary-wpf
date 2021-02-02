@@ -5373,8 +5373,8 @@ namespace RollsMary.Store.ViewModel {
 
             //Freeze
             if (Vis_Freeze_Detail && Capital_Freeze_Data != null) {
-                if (Capital_Freeze_Data.Where(q => q.wRefNo != null && q.wRefNo.Contains(FilterText)).Any()) {
-                    Capital_Freeze_Data_Item = Capital_Freeze_Data.Where(q => q.wRefNo != null && q.wRefNo.Contains(FilterText)).FirstOrDefault();
+                if (Capital_Freeze_Data.Where(q => (q.wRefNo != null && q.wRefNo.Contains(FilterText)) || (q.wAgentCode_Old != null && q.wAgentCode_Old.Contains(FilterText)) || (q.wAgentCode_Src != null && q.wAgentCode_Src.Contains(FilterText))).Any()) {
+                    Capital_Freeze_Data_Item = Capital_Freeze_Data.Where(q => (q.wRefNo != null && q.wRefNo.Contains(FilterText)) || (q.wAgentCode_Old != null && q.wAgentCode_Old.Contains(FilterText)) || (q.wAgentCode_Src != null && q.wAgentCode_Src.Contains(FilterText))).FirstOrDefault();
                 }
             }
 
