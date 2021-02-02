@@ -69,6 +69,9 @@ namespace RollsMary.Master.ViewModel {
 
             SimpleIoc.Default.Register<PreferenceSettingViewModel>();
             SimpleIoc.Default.Register<EditableLookUpItemLstCefViewModel>();
+
+            SimpleIoc.Default.Register<ExcludeUserLstViewModel>();
+            SimpleIoc.Default.Register<ExcludeUserPopupViewModel>();
         }
 
         public static CompanyDtlViewModel CompanyDtl(string pKey) {
@@ -465,6 +468,20 @@ namespace RollsMary.Master.ViewModel {
             return _vm;
         }
 
+        public static ExcludeUserLstViewModel ExcludeUserLst(string pKey) {
+            string _key = Func.Get_RealKey<ExcludeUserLstViewModel>(pKey);
+            ExcludeUserLstViewModel _vm = ServiceLocator.Current.GetInstance<ExcludeUserLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static ExcludeUserPopupViewModel ExcludeUserPopup(string pKey) {
+            string _key = Func.Get_RealKey<ExcludeUserPopupViewModel>(pKey);
+            ExcludeUserPopupViewModel _vm = ServiceLocator.Current.GetInstance<ExcludeUserPopupViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Master.Service.IMasterRepository>();
             SimpleIoc.Default.Unregister<AgentCategoryDtlViewModel>();
@@ -522,6 +539,10 @@ namespace RollsMary.Master.ViewModel {
 
             SimpleIoc.Default.Unregister<PreferenceSettingViewModel>();
             SimpleIoc.Default.Register<EditableLookUpItemLstCefViewModel>();
+
+            SimpleIoc.Default.Unregister<ExcludeUserLstViewModel>();
+            SimpleIoc.Default.Unregister<ExcludeUserPopupViewModel>();
+
         }
     }
 }

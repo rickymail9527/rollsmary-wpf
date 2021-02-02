@@ -132,6 +132,8 @@
     </Compile>
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
+    <Compile Include="ViewModel\ExcludeUserPopupViewModel.cs" />
+    <Compile Include="ViewModel\ExcludeUserLstViewModel.cs" />
     <Compile Include="ViewModel\PreferenceSettingViewModel.cs" />
     <Compile Include="ViewModel\EditableLookUpItemLstCefViewModel.cs" />
     <Compile Include="ViewModel\EditableLookUpItemDtlViewModel.cs" />
@@ -190,6 +192,12 @@
     <Compile Include="ViewModel\UsrDtlViewModel.cs" />
     <Compile Include="ViewModel\UsrLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\ExcludeUserPopupView.xaml.cs">
+      <DependentUpon>ExcludeUserPopupView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ExcludeUserLstView.xaml.cs">
+      <DependentUpon>ExcludeUserLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\EditableLookUpItemDtlView.xaml.cs">
       <DependentUpon>EditableLookUpItemDtlView.xaml</DependentUpon>
     </Compile>
@@ -362,6 +370,14 @@
     <Compile Include="View\UsrLstView.xaml.cs">
       <DependentUpon>UsrLstView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\ExcludeUserPopupView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ExcludeUserLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\EditableLookUpItemDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -624,9 +640,6 @@
     <None Include="Service References\MasterService\MasterService12.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService121.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -718,6 +731,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetEditableLookUpItemTypesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetExcludeUserRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetFunctionAction_RefNumByRoleRp.datasource">
