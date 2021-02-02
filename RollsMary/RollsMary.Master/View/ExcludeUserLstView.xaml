@@ -78,8 +78,6 @@
                 <StackPanel
                 x:Name="LayoutRoot"
                 HorizontalAlignment="Left"
-                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                 Orientation="Horizontal">
 
                     <DockPanel DockPanel.Dock="Left">
@@ -93,6 +91,8 @@
                                     VerticalAlignment="Stretch"                                 
                                     ItemsSource="{Binding ExcludeUserData}"
                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                     ScrollViewer.VerticalScrollBarVisibility="Visible">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="SelectionChanged">
