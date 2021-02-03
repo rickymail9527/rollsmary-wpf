@@ -6,14 +6,14 @@ using RollsMary.Master.Service;
 using RollsMary.Master.View;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.Master.ViewModel {
@@ -48,31 +48,18 @@ namespace RollsMary.Master.ViewModel {
             //    GetExcludeUserResult = (GetExcludeUserResult)ParamIn;
             //}
 
+
             GetExcludeUserResult = new GetExcludeUserResult();
             GetExcludeUserResult.RecordState = "I";
+
+            UcStaffVM.wUsrRid = "";
+            UcStaffVM.GetStaffInfo();
 
             base.Preload();
         }
         private string _actionType;
 
 
-        private UcUserViewModel _UcStaffVM;
-        public UcUserViewModel UcStaffVM {
-            get {
-                if (_UcStaffVM == null) {
-                    _UcStaffVM = new UcUserViewModel();
-                    // _UcStaffVM.PropertyChanged += _UcStaffVM_PropertyChanged;
-                    //_UcStaffVM.wDeptFilter = "HOUSEKEEPER";
-                    _UcStaffVM.VisNameLabel = Visibility.Collapsed;
-                    //_UcStaffVM.UsrDataLst = _UcStaffVM.UsrDataLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
-                    //_UcStaffVM.UsrDataFullLst = _UcStaffVM.UsrDataFullLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
-                }
-                return _UcStaffVM;
-            }
-            set {
-                Set(() => UcStaffVM, ref _UcStaffVM, value);
-            }
-        }
 
         private GetExcludeUserResult _GetExcludeUserResult;
         public GetExcludeUserResult GetExcludeUserResult {
@@ -132,16 +119,16 @@ namespace RollsMary.Master.ViewModel {
         }
 
 
-        private string _wUsrId = "";
-        public string wUsrId {
-            get {
-                return _wUsrId;
-            }
-            set {
-                Set(() => wUsrId, ref _wUsrId, value);
-                //TextChanged(value);
-            }
-        }
+        //private string _wUsrId = "";
+        //public string wUsrId {
+        //    get {
+        //        return _wUsrId;
+        //    }
+        //    set {
+        //        Set(() => wUsrId, ref _wUsrId, value);
+        //        //TextChanged(value);
+        //    }
+        //}
 
         private string _wUsrCName = "";
         public string wUsrCName {
@@ -221,6 +208,21 @@ namespace RollsMary.Master.ViewModel {
             }
         }
 
+        private UcStaffViewModel _UcStaffVM;
+        public UcStaffViewModel UcStaffVM {
+            get {
+                if (_UcStaffVM == null) {
+                    _UcStaffVM = new UcStaffViewModel();
+                    _UcStaffVM.PropertyChanged += _UcStaffVM_PropertyChanged;
+                }
+                return _UcStaffVM;
+            }
+            set {
+                Set(() => UcStaffVM, ref _UcStaffVM, value);
+            }
+        }
+
+
         #endregion getter and setter
 
 
@@ -232,6 +234,22 @@ namespace RollsMary.Master.ViewModel {
 
         #region private functions
 
+        private void _UcStaffVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "UsrData":
+                    OnUserChanged();
+                    break;
+            }
+        }
+
+        private void OnUserChanged() {
+            SetUsrData();
+
+            //Task.Run(() => {
+            //    wDeptDesc = DepartmentLst.Options.Where(m => m.Key == UcStaffVM.UsrData.wDept).Select(s => s.wDescr).FirstOrDefault() ?? "";
+            //    SetUsrData();
+            //});
+        }
 
         //private void TextChanged(string pText) {
         //    pText = pText ?? "";
@@ -361,10 +379,16 @@ namespace RollsMary.Master.ViewModel {
         }
 
         public async void SetUsrData() {
+            if (UcStaffVM.UsrData == null) {
+                wDeptDesc = "";
+                return;
+            }
 
             GetUserDeptRt _rt = new GetUserDeptRt() {
-                pUserRID = 0,
-                pUsrId = wUsrId,
+                pUserRID = UcStaffVM.UsrData.RowID,
+                pUsrId = ""
+                //pUserRID = 0,
+                //pUsrId = UcStaffVM.UsrData.wUsrId,
             };
             GetUserDeptRp _rtn = await __repository.GetUserDept(_rt);
 
@@ -444,7 +468,8 @@ namespace RollsMary.Master.ViewModel {
 
 
         public void Submit() {
-            if (string.IsNullOrEmpty(wUsrId)) {
+            if (UcStaffVM.UsrData == null) {
+                //if (string.IsNullOrEmpty(UcStaffVM.wUsrRid)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgMissData);
 
             } else {
@@ -457,10 +482,17 @@ namespace RollsMary.Master.ViewModel {
                 //
                 SetUsrData();
 
-                GetExcludeUserResult.UserRID = wUsrRid ?? 0;
-                GetExcludeUserResult.wUsrId = wUsrId;
-                GetExcludeUserResult.wCName = wUsrCName;
-                GetExcludeUserResult.wDeptCd = wDeptCd;
+                if (string.IsNullOrEmpty(wDeptDesc)) {
+                    ShowMessage(DialogType.Caution, Lang.global_msgErrRecordNotFound);
+                    return;
+                }
+
+                GetExcludeUserResult.UserRID = UcStaffVM.UsrData.RowID;
+                GetExcludeUserResult.wUsrId = UcStaffVM.UsrData.wUsrId;
+                //GetExcludeUserResult.UserRID = wUsrRid ?? 0;
+                //GetExcludeUserResult.wUsrId = wUsrId;
+                GetExcludeUserResult.wCName = UcStaffVM.UsrData.wCName;
+                GetExcludeUserResult.wDeptCd = UcStaffVM.UsrData.wDept;
                 GetExcludeUserResult.wDeptDesc = wDeptDesc;
                 GetExcludeUserResult.RecType = "AgentSummaryUserExculde";
                 GetExcludeUserResult.RecStatus = "A";
@@ -471,17 +503,6 @@ namespace RollsMary.Master.ViewModel {
                 GetExcludeUserResult.CrtBy = base.UpdateUserRid ?? 0;
                 GetExcludeUserResult.CrtTimestamp = DateTime.Now;
 
-
-                ///*
-                //            GetExcludeUserResult.OrgBankAccNum = GetExcludeUserResult.BankAccNum;
-                //            ParamOut = new ModelBase() { bData = GetExcludeUserResult, bFunctionCd = ViewModelCode.POPUPADDNEWBANKACCOUNT, bActionType = ParamIn.bActionType };
-
-                //*/
-                //CreatePopup(typeof(PopupAddNewBankConfirmView), ViewModelCode.EXCLUDEUSERPOPUPCONFIRM, GetExcludeUserResult, false, ActionType.INSERT, true);
-
-                //if (!ShowDialogMessage("新增轄免名單用戶\n\n用戶登入名稱:" + UcStaffVM.UsrData.wUsrId + "\n用戶名稱:" + UcStaffVM.UsrData.wUsrCName + " \n部門: " + GetExcludeUserResult.wDeptDesc, DialogType.Confirm)) {
-                //    return;
-                //}
 
                 if (!ShowDialogMessage("新增轄免名單用戶\n\n用戶登入名稱:" + GetExcludeUserResult.wUsrId + "\n用戶名稱:" + GetExcludeUserResult.wCName + " \n部門: " + GetExcludeUserResult.wDeptDesc, DialogType.Confirm)) {
                     return;
@@ -497,7 +518,7 @@ namespace RollsMary.Master.ViewModel {
         private bool CheckDuplication() {
 
             try {
-                GetExcludeUserRt _rt = new GetExcludeUserRt() { pExcludeUserRID = 0, pUsrId = wUsrId, bPageNum = 1, bPageSize = 999 };
+                GetExcludeUserRt _rt = new GetExcludeUserRt() { pExcludeUserRID = 0, pUsrId = UcStaffVM.UsrData.wUsrId, bPageNum = 1, bPageSize = 999 };
                 GetExcludeUserRp _u = __repository.GetExcludeUser(_rt);
 
                 if (_u.msg == "OK") {
