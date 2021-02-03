@@ -108,6 +108,12 @@ BEGIN
 	INSERT INTO #ShowLabel SELECT 'WYNN_POINT_SPECIAL', 'AGENTSUMMARY'  --2019-05-27 查數易加上 "永利特批積分" Label
 
 	INSERT INTO #ShowLabel SELECT 'EXCLUDEPOKERCOMM','AGENTSUMMARY' -- Poker 出碼不抽成
+
+	INSERT INTO #ShowLabel SELECT 'NOTTOSTANDARD','AGENTSUMMARY' -- 不達標 (2019-10-01號至2020-07-01號沒有轉碼超過10萬HK的戶口為不達標戶口)
+	INSERT INTO #ShowLabel SELECT 'FUNDS_NON_STANDARD','AGENTSUMMARY' -- 不達標 (2019-10-01號至2020-07-01號沒有轉碼超過10萬HK的戶口為不達標戶口)
+
+	INSERT INTO #ShowLabel SELECT 'CF_INACTIVE','AGENTSUMMARY' -- 合資不活躍
+	INSERT INTO #ShowLabel SELECT 'CF_NON_STANDARD','AGENTSUMMARY' -- 合資不達標
 	---------------------------------------------------
 
 	--DECLARE @ResultData TABLE
@@ -523,7 +529,7 @@ BEGIN
 	alss.AgentCodeIn ,
     alss.LabelCode  
 	FROM SUNERP.dbo.AgentLabelSnapshot alss
-	WHERE alss.LabelCode IN ('FAILSOLUTION','SUGGESTSTOPM','DISCONNECT','MTHINTRELATE','BLACKLIST','REGULARMEETING','NOAPPOINTMENT', 'MARKERHOLDCOMM')
+	WHERE alss.LabelCode IN ('FAILSOLUTION','SUGGESTSTOPM','DISCONNECT','MTHINTRELATE','BLACKLIST','REGULARMEETING','NOAPPOINTMENT', 'MARKERHOLDCOMM','NOTTOSTANDARD')
     AND (alss.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn, '') = '')
 
 	
@@ -824,6 +830,23 @@ BEGIN
 	ON ll.wLabel = 'COMPANY_ACCT'
 	WHERE ai.wType = 'COMPANY_ACCT' AND wValue = 'Y' AND
 	(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+	
+	-- 資金不達標 | 合資不活躍 | 合資不達標
+	INSERT INTO #GetAgentLabel_ResultData
+	SELECT ai.wAgentCodeIn
+	,ll.wLabel
+	,ll.wSeq
+	,ll.wColorA
+	,ll.wColorB
+	,ll.wTitle
+	,ll.wTextColor
+	FROM dbo.mAgentIdentity ai WITH (nolock) 
+	JOIN #LabelList ll
+	ON ll.wLabel = ai.wType
+	WHERE ai.wType IN ('FUNDS_NON_STANDARD','CF_INACTIVE','CF_NON_STANDARD') 
+	AND wValue = 'Y' AND
+	(ai.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')
+
 
 	--消費特批
 	INSERT INTO #GetAgentLabel_ResultData
@@ -1181,7 +1204,58 @@ BEGIN
            
 	END	
 	---------------------------------------------------------------------------------------------------------------
-
+	-- OP#42212, 存款回贈更改 20201228
+	;WITH cteAgentChipIntType AS  
+	(
+		SELECT TOP 1 
+		acit.AgentCodeIn AS wAgentCodeIn,
+		acit.ChipIntType AS wLabel,
+		0 AS wSeq ,
+		( CASE
+				WHEN acit.ChipIntType = 'HOLD_INT'
+					THEN '#FBE900'
+				WHEN acit.ChipIntType = 'EXPIRE_INT'
+					THEN '#555555'
+			END 
+		) AS wColorA,
+		( CASE
+				WHEN acit.ChipIntType = 'HOLD_INT'
+					THEN '#FBE900'
+				WHEN acit.ChipIntType = 'EXPIRE_INT'
+					THEN '#555555'
+				 END 
+		 ) AS wColorB,
+		 ( CASE
+				WHEN acit.ChipIntType = 'HOLD_INT'
+					THEN N'保留日息'
+				WHEN acit.ChipIntType = 'EXPIRE_INT'
+					THEN N'暫停日息'
+					--WHEN acit.ChipIntType = 'CUR_INT'
+					--THEN N'本月日息'
+				END 
+			) AS  wTitle,
+			( CASE
+				WHEN acit.ChipIntType = 'HOLD_INT'
+					THEN '#B63A49'
+				WHEN acit.ChipIntType = 'EXPIRE_INT'
+					THEN '#FFFFFF'
+				 END 
+			 )  AS wTextColor
+		FROM SUNERP.dbo.AgentChipIntType acit 
+		WHERE acit.AgentCodeIn = @pAgentCodeIn 
+		ORDER BY acit.YearMth DESC
+	)
+	INSERT INTO #GetAgentLabel_ResultData ( wAgentCodeIn, wLabel, wSeq, wColorA, wColorB, wTitle, wTextColor )
+	SELECT caci.wAgentCodeIn,
+           caci.wLabel,
+           caci.wSeq,
+           caci.wColorA,
+           caci.wColorB,
+           caci.wTitle,
+           caci.wTextColor
+	FROM cteAgentChipIntType caci
+	WHERE caci.wLabel = 'HOLD_INT' OR caci.wLabel = 'EXPIRE_INT'
+    ------------------------
 
 	--INSERT INTO #GetAgentLabel_ResultData
 	--SELECT ect.wAgentCodeIn
@@ -1232,7 +1306,7 @@ BEGIN
 		FROM #FinalResultData rd 
 		INNER JOIN #ShowLabel sl 
 		ON rd.wLabel = sl.wLabel
-		AND sl.wShowType = @pType      
+		AND sl.wShowType = @pType  
 		ORDER BY rd.wSeq
 	END
 	ELSE

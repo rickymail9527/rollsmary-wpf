@@ -729,6 +729,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private Visibility _VisCelebrity = Visibility.Collapsed;
         private Visibility _VisSpecialAcct = Visibility.Collapsed;
 
+
         public Visibility VisAgentCodeText {
             get { return _VisAgentCodeText; }
             set { Set(() => VisAgentCodeText, ref _VisAgentCodeText, value); }
@@ -835,6 +836,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         public Visibility VisInActive { get { return AgentData != null && AgentData.wStatus == 'I' ? Visibility.Visible : Visibility.Collapsed; } }
+
+        public Visibility VisCF_INACTIVE { get { return AgentData != null && AgentData.wIsCF_INACTIVE == 'Y' ? Visibility.Visible : Visibility.Collapsed; } }
+        public Visibility VisCF_NON_STANDARD { get { return AgentData != null && AgentData.wIsCF_NON_STANDARD == 'Y' ? Visibility.Visible : Visibility.Collapsed; } }
 
         private bool __Vis_AgentRemark = false;
 

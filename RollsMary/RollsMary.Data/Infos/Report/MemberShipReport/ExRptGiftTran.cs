@@ -29,7 +29,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pAgentCodeIn"] == "") __valCollect["pAgentCodeIn"] = null;
             if (__valCollect["pIssueFDate"] == "") __valCollect["pIssueFDate"] = null;
             if (__valCollect["pIssueTDate"] == "") __valCollect["pIssueTDate"] = null;
-            if (__valCollect["pGiftTicketRID"] != "") {
+            if (!string.IsNullOrEmpty(__valCollect["pGiftTicketRID"])) {
                 pGiftTicketRID = long.Parse(__valCollect["pGiftTicketRID"]);
             }
 

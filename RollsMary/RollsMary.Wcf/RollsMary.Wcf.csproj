@@ -466,6 +466,9 @@
     <Content Include="ExcelTemplate\RptRollingGiftRatingByPeriod.xlsx" />
     <Content Include="ExcelTemplate\RptRollingGiftRatingDtlByPeriod.xlsx" />
     <Content Include="ExcelTemplate\ExRptLatestWinLoss.xlsx" />
+     <Content Include="ExcelTemplate\RptMonthTotalPoint.xlsx" />
+    <Content Include="ExcelTemplate\RptTripPoint.xlsx" />
+    <Content Include="ExcelTemplate\RptTripPoint.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -540,10 +543,12 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
+    <Compile Include="ResponseModels\Agent\CheckAccountInfoApplicationByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\CheckAgentIsCategoryInActiveWhiteListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeLabelRp.cs" />
     <Compile Include="ResponseModels\Agent\CheckAgentAccAppFormVisibilityRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPointExpCreditRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentSummary_TripPointRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListByIDNoInEmployeeBlackListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListImportDtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetBlackListImportLstRp.cs" />
@@ -597,6 +602,8 @@
     <Compile Include="ResponseModels\Agent\SetProcessManualAgentAccountTypeV4Rp.cs" />
     <Compile Include="ResponseModels\Base\CallModifyBenefitsRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Base\GeteSettleTranAdditionalFeeRp.cs" />
+    <Compile Include="ResponseModels\Base\GetRecentAgentBenefitsListV2Rp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSAgentCreditLabelRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentReferrerUCRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentBenefitsLstRp.cs" />
@@ -624,6 +631,7 @@
     <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\BPlay\SetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\Core\GetFinanceAppsLivePitRequestContentRp.cs" />
+    <Compile Include="ResponseModels\Core\GetCFAgentApplicationCountRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeRp.cs" />
     <Compile Include="ResponseModels\Core\SetQRCodeInfoRp.cs" />
     <Compile Include="ResponseModels\Core\GetAgentCNameRp.cs" />
@@ -1656,6 +1664,7 @@
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeInRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeWithStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentCommByDrinkGrpRp.cs" />
+    <Compile Include="ResponseModels\Settlement\SetAdditionalFeeExpTranRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentSummary_IOUStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentWynnPointSpecialSetByRowIDRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentWynnPointSpecialSetLstRp.cs" />
@@ -1667,6 +1676,8 @@
     <Compile Include="ResponseModels\Settlement\GetBFTranTransfer_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetBFTran_ByGuidRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetBFTran_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Settlement\SetProcesseSettleTranAdditionalFeeRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GeteSettleTranAdditionalFeeRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetBonusPointsLogRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetBonusPointsRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetBonusPoints_ByRowIDRp.cs" />
@@ -1743,6 +1754,8 @@
     <Compile Include="ResponseModels\SMS\GetListStringRp.cs" />
     <Compile Include="ResponseModels\SMS\SendBaseSunERPSMSResultRp.cs" />
     <Compile Include="ResponseModels\SMS\SetTransferSMSRp.cs" />
+    <Compile Include="ResponseModels\Store\GetRollingApplicationAgent_ByAPPRIDRp.cs" />
+    <Compile Include="ResponseModels\Store\GetRollingApplication_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentIsCreateQualifiedRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentOverdueMarkerSummaryByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Store\GetAgentProfileHoldChipTranListRp.cs" />

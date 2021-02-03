@@ -42,8 +42,8 @@ BEGIN
     SET NOCOUNT ON;
 
     /*for dbml*/
- --   DECLARE @sRtn TABLE (
- --   [wAgentCodeIn] varchar(14), 
+ --  DECLARE @sRtn TABLE (
+ --  [wAgentCodeIn] varchar(14), 
 	--[wAgentCode] nvarchar(20), 
 	--[wAgentCode_Old] nvarchar(20), 
 	--[wAgentCName] nvarchar(50), 
@@ -71,10 +71,11 @@ BEGIN
 	--wFollowInputType VARCHAR(20),
 	--wContactRemark NVARCHAR(200),
 	--wOnSiteRemark NVARCHAR(200),
-	--wIsValidGPS char(1)
- --   );
- --   SELECT * FROM @sRtn AS sr; RETURN;
-
+	--wIsValidGPS char(1),
+	--wAbsentRemark NVARCHAR(3800)
+	--   );
+	--   SELECT * FROM @sRtn AS sr; RETURN;
+ 
     DECLARE
 	   @sDocHandle INT,
 	   @sNow		DATETIME2 = dbo.fnUTC8Now();
@@ -127,7 +128,9 @@ BEGIN
 	   wUpdDt		 DATETIME2(7)
     );
 
-    INSERT INTO #sMDAgentLst (wAgentCodeIn, wUpdDt) EXEC spq.GetMDAgentLst;
+    INSERT INTO #sMDAgentLst (wAgentCodeIn, wUpdDt) 
+	EXEC spq.GetMDAgentLst @pAgentCodeIn = '',           -- varchar(14)
+						   @pIncludeInactiveAccount = 'Y';
 
     ;WITH cteAllRollTran AS
     (
@@ -197,7 +200,8 @@ BEGIN
 	      vmcn.wFollowInputType,
 	      vmcn.wContactRemark,
 	      vmcn.wOnSiteRemark,
-	      vmcn.wIsValidGPS
+	      vmcn.wIsValidGPS,
+		  CAST(0 AS BIGINT) AS wMDContactNotesRid
 	   FROM arch.vwMDContactNotesHist AS vmcn WITH (NOLOCK)
 	   WHERE @sUseArchRollTran = 'Y'
 	   UNION ALL
@@ -214,7 +218,8 @@ BEGIN
 	      mdcn.wFollowInputType,
 	      mdcn.wContactRemark,
 	      mdcn.wOnSiteRemark,
-	      mdcn.wIsValidGPS
+	      mdcn.wIsValidGPS,
+		  mdcn.wMDContactNotesRid
 	   FROM dbo.eMDContactNotesHist AS mdcn WITH (NOLOCK)
     ),
 	    cteAllMDContactNotesDtl AS
@@ -255,10 +260,12 @@ BEGIN
 	   cn.wFollowInputType,
 	   cn.wContactRemark,
 	   cn.wOnSiteRemark,
-	   cn.wIsValidGPS
+	   cn.wIsValidGPS,
+	   case WHEN ISNULL(emdcn.wAbsentRemark,'') <> '' then wAbsentRemark ELSE '' END wAbsentRemark
     INTO #sTmpAllMDContactNotes
     FROM #sAllRollTran AS sart
     INNER JOIN cteAllMDContactNotes AS cn ON cn.wRollTranNo = sart.wTranNo
+	LEFT JOIN RollsMary.dbo.eMDContactNotes emdcn ON emdcn.RowID=cn.wMDContactNotesRid
     LEFT JOIN cteAllMDContactNotesDtl AS cnd ON cnd.wMDContactNotesHistRid = cn.RowID;
 
     WITH cteAgentFollow AS
@@ -352,7 +359,8 @@ BEGIN
 	   amcn.wFollowInputType,
 	   amcn.wContactRemark,
 	   amcn.wOnSiteRemark,
-	   amcn.wIsValidGPS
+	   amcn.wIsValidGPS,
+	   amcn.wAbsentRemark
     INTO #sMDContactNotes
     FROM cteFilterAllRollTran rt
     LEFT JOIN #sTmpAllMDContactNotes amcn ON amcn.wRollTranNo = rt.wTranNo
@@ -398,8 +406,8 @@ BEGIN
 	   mdt.wIsValidGPS,
 	   CASE WHEN p2.wTitle IS NULL THEN ''
 		    WHEN  charindex('-',p2.wTitle) = 0 AND p2.wTitle IS NOT NULL THEN p2.wTitle ELSE CONCAT((IIF(LEFT(ma.wAccountType,1)='A',N'尊盈卡', 
-			(IIF(LEFT(ma.wAccountType,1)='G',N'尊悅卡',(IIF(LEFT(ma.wAccountType,1)='N',N'尊華會卡',(IIF(LEFT(ma.wAccountType,1)='S',N'尊皇卡','')))))))),'_',right(p2.wTitle, len(p2.wTitle)-charindex('-',p2.wTitle))) end as wAccountTypeName
-
+			(IIF(LEFT(ma.wAccountType,1)='G',N'尊悅卡',(IIF(LEFT(ma.wAccountType,1)='N',N'尊華會卡',(IIF(LEFT(ma.wAccountType,1)='S',N'尊皇卡','')))))))),'_',right(p2.wTitle, len(p2.wTitle)-charindex('-',p2.wTitle))) end as wAccountTypeName,
+	   mdt.wAbsentRemark
     FROM #sMDContactNotes AS mdt
     INNER JOIN #sMDAgentLst AS smal ON smal.wAgentCodeIn = mdt.wAgentCodeIn
     LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = mdt.wAgentCodeIn

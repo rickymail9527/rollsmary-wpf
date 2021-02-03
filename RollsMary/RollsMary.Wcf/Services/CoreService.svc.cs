@@ -1485,6 +1485,23 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetCFAgentApplicationCountRp GetCFAgentApplicationCount(GetCFAgentApplicationCountRt pRt) {
+            GetCFAgentApplicationCountRp _rp = new GetCFAgentApplicationCountRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.Result = _info.GetCFAgentApplicationCount(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.Result = null;
+            }
+
+            return _rp;
+        }
+
         public GetTelebetTranFundInRequestCountRp GetTelebetTranFundInRequestCount(GetTelebetTranFundInRequestCountRt pRt) {
             GetTelebetTranFundInRequestCountRp _rp = new GetTelebetTranFundInRequestCountRp();
 

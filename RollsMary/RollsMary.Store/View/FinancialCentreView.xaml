@@ -159,34 +159,39 @@
                             <RowDefinition Height="*" />
                             <!--  Row 8 證件  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 9 提款類型  -->
-                            <RowDefinition Height="*" />
-                            <!--  Row 10 還款類型  -->
+
+                            <!--  Row 9 核準單號 |  -->
                             <RowDefinition Height="*" />
 
-                            <!--  Row 11 單號碼 | 存入日期  -->
+                            <!--  Row 10 提款類型  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 12 月息日 | 月息率  -->
-                            <RowDefinition Height="*" />
-                            <!--  Row 13 營運 | 海外  -->
-                            <RowDefinition Height="*" />
-                            <!--  Row 14 B數 |  -->
+                            <!--  Row 11 還款類型  -->
                             <RowDefinition Height="*" />
 
-                            <!--  Row 15 UcAmount From  -->
+                            <!--  Row 12 單號碼 | 存入日期  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 16 UcAmount From Penalty  -->
+                            <!--  Row 13 月息日 | 月息率  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 17 Remark  -->
+                            <!--  Row 14 營運 | 海外  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 18 SysRemark  -->
+                            <!--  Row 15 B數 |  -->
                             <RowDefinition Height="*" />
 
-                            <!--  Row 19 Transfer Capital  -->
+
+                            <!--  Row 16 UcAmount From  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 20 Transfer Penalty  -->
+                            <!--  Row 17 UcAmount From Penalty  -->
                             <RowDefinition Height="*" />
-                            <!--  Row 21 UcAmount To  -->
+                            <!--  Row 18 Remark  -->
+                            <RowDefinition Height="*" />
+                            <!--  Row 19 SysRemark  -->
+                            <RowDefinition Height="*" />
+
+                            <!--  Row 20 Transfer Capital  -->
+                            <RowDefinition Height="*" />
+                            <!--  Row 21 Transfer Penalty  -->
+                            <RowDefinition Height="*" />
+                            <!--  Row 22 UcAmount To  -->
                             <RowDefinition Height="*" />
 
 
@@ -304,6 +309,7 @@
                             Margin="5,0"
                             Fill="#CCCCCC" />
 
+                        <!--  右手邊LIST  -->
                         <Border
                             Grid.Row="3"
                             Grid.RowSpan="16"
@@ -570,14 +576,14 @@
                                                                             <Grid.ColumnDefinitions>
                                                                                 <ColumnDefinition Width="60" />
                                                                                 <ColumnDefinition Width="120" />
-                                                                                <ColumnDefinition Width="60" />
+                                                                                <ColumnDefinition Width="70" />
                                                                                 <ColumnDefinition Width="120" />
                                                                                 <ColumnDefinition Width="60" />
                                                                                 <ColumnDefinition Width="120" />
                                                                             </Grid.ColumnDefinitions>
                                                                             <Grid.RowDefinitions>
-                                                                                <RowDefinition Height="30" />
-                                                                                <RowDefinition Height="30" />
+                                                                                <RowDefinition Height="20" />
+                                                                                <RowDefinition Height="28" />
                                                                             </Grid.RowDefinitions>
 
                                                                             <StackPanel
@@ -696,14 +702,14 @@
                                                                             <Grid.ColumnDefinitions>
                                                                                 <ColumnDefinition Width="60" />
                                                                                 <ColumnDefinition Width="120" />
-                                                                                <ColumnDefinition Width="60" />
+                                                                                <ColumnDefinition Width="70" />
                                                                                 <ColumnDefinition Width="120" />
                                                                                 <ColumnDefinition Width="60" />
                                                                                 <ColumnDefinition Width="120" />
                                                                             </Grid.ColumnDefinitions>
                                                                             <Grid.RowDefinitions>
-                                                                                <RowDefinition Height="30" />
-                                                                                <RowDefinition Height="30" />
+                                                                                <RowDefinition Height="20" />
+                                                                                <RowDefinition Height="28" />
                                                                             </Grid.RowDefinitions>
 
                                                                             <StackPanel
@@ -821,110 +827,273 @@
                                                                             </StackPanel>
                                                                         </Grid>
 
+                                                                        <Grid Margin="5,0" Visibility="{Binding DataContext.IsShowWithdrawalChip_Dtl_STORE, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type AdornerDecorator}}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="60" />
+                                                                                <ColumnDefinition Width="120" />
+                                                                                <ColumnDefinition Width="70" />
+                                                                                <ColumnDefinition Width="120" />
+                                                                                <ColumnDefinition Width="60" />
+                                                                                <ColumnDefinition Width="120" />
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <Grid.RowDefinitions>
+                                                                                <RowDefinition Height="20" />
+                                                                                <RowDefinition Height="28" />
+                                                                            </Grid.RowDefinitions>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="0"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock
+                                                                                    Width="60"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{x:Static lang:Lang.txtCash_New}"
+                                                                                    TextAlignment="Right" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="1"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock
+                                                                                    Width="90"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{Binding wBAmount_S_Cash_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                    TextAlignment="Right" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="2"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock
+                                                                                    Width="70"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{x:Static lang:Lang.txtCashTypeCC_New}"
+                                                                                    TextAlignment="Right" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="3"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock
+                                                                                    Width="90"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{Binding wBAmount_S_CashChip_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                    TextAlignment="Right" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="4"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock
+                                                                                    Width="60"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{x:Static lang:Lang.txtCashierCheck_New}"
+                                                                                    TextAlignment="Right" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="5"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock
+                                                                                    Width="90"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{Binding wBAmount_S_Cheque_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                    TextAlignment="Right" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="1"
+                                                                                Grid.Column="1"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal">
+                                                                                <b:TextBoxEx
+                                                                                    Width="90"
+                                                                                    IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}"
+                                                                                    MinTextValue="0"
+                                                                                    Text="{Binding wWithdrawAmt_Store_New, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="1"
+                                                                                Grid.Column="3"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal">
+                                                                                <b:TextBoxEx
+                                                                                    Width="90"
+                                                                                    IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}"
+                                                                                    MinTextValue="0"
+                                                                                    Text="{Binding wWithdrawAmt_Store_CC_New, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="1"
+                                                                                Grid.Column="5"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal">
+                                                                                <b:TextBoxEx
+                                                                                    Width="90"
+                                                                                    IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}"
+                                                                                    MinTextValue="0"
+                                                                                    Text="{Binding wWithdrawAmt_Store_CH_New, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+                                                                        </Grid>
+
+                                                                        <Grid Margin="5,0">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="60" />
+                                                                                <ColumnDefinition Width="120" />
+                                                                                <ColumnDefinition Width="70" />
+                                                                                <ColumnDefinition Width="120" />
+                                                                                <ColumnDefinition Width="60" />
+                                                                                <ColumnDefinition Width="120" />
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <Grid.RowDefinitions>
+                                                                                <RowDefinition Height="20" />
+                                                                                <RowDefinition Height="28" />
+                                                                            </Grid.RowDefinitions>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="0"
+                                                                                Orientation="Horizontal"
+                                                                                Visibility="{Binding DataContext.IsShowWithdrawalChip_Dtl_STORE, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type AdornerDecorator}}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                                <TextBlock
+                                                                                    Width="60"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{x:Static lang:Lang.txtRemittanceTran_New}"
+                                                                                    TextAlignment="Right" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="1"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal"
+                                                                                Visibility="{Binding DataContext.IsShowWithdrawalChip_Dtl_STORE, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type AdornerDecorator}}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                                <TextBlock
+                                                                                    Width="90"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{Binding wBAmount_W_Remittance_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                    TextAlignment="Right" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="2"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock
+                                                                                    Width="60"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{x:Static lang:Lang.txtCommission_New}"
+                                                                                    TextAlignment="Right" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="3"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock
+                                                                                    Width="90"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{Binding wBAmount_W_Comm_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                    TextAlignment="Right" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="4"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock
+                                                                                    Width="60"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{x:Static lang:Lang.typeChip_Win_New}"
+                                                                                    TextAlignment="Right" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="0"
+                                                                                Grid.Column="5"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock
+                                                                                    Width="90"
+                                                                                    Style="{StaticResource DataTextBlock}"
+                                                                                    Text="{Binding wBAmount_W_Win_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                    TextAlignment="Right" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="1"
+                                                                                Grid.Column="1"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal"
+                                                                                Visibility="{Binding DataContext.IsShowWithdrawalChip_Dtl_STORE, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type AdornerDecorator}}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                                <b:TextBoxEx
+                                                                                    Width="90"
+                                                                                    IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}"
+                                                                                    MinTextValue="0"
+                                                                                    Text="{Binding wWithdrawAmt_Win_R_New, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="1"
+                                                                                Grid.Column="3"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal">
+                                                                                <b:TextBoxEx
+                                                                                    Width="90"
+                                                                                    IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}"
+                                                                                    MinTextValue="0"
+                                                                                    Text="{Binding wWithdrawAmt_Win_C_New, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+
+                                                                            <StackPanel
+                                                                                Grid.Row="1"
+                                                                                Grid.Column="5"
+                                                                                HorizontalAlignment="Right"
+                                                                                Orientation="Horizontal">
+                                                                                <b:TextBoxEx
+                                                                                    Width="90"
+                                                                                    IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}"
+                                                                                    MinTextValue="0"
+                                                                                    Text="{Binding wWithdrawAmt_Win_New, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                                <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.tenk}" />
+                                                                            </StackPanel>
+                                                                        </Grid>
+
                                                                     </StackPanel>
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </b:ListViewEx.ItemTemplate>
                                                     </b:ListViewEx>
 
-                                                    <!--<b:ListViewEx ItemsSource="{Binding AgentChipsByCage_Data}" VerticalAlignment="Stretch"
-                                                      b:AdornerBehaviour.ShowAdorner="{Binding IsBusy1}"
-                                                      b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}"
-                                                      MaxHeight="270" base:ListViewBehavior.HideColumns="{Binding ChipHideColumns}"
-                                                      SelectedItem="{Binding AgentChipsByCage_Data_Item}">
-                                                        <i:Interaction.Behaviors>
-                                                            <base:ScrollIntoViewForListBox />
-                                                        </i:Interaction.Behaviors>
-                                                        <b:ListViewEx.View>
-                                                            <GridView>
-
-                                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtCageCName}" DisplayMemberBinding="{Binding wCageCName}" Width="100" />
-
-                                                    -->
-                                                    <!--<GridViewColumn Header="{x:Static lang:Lang.global_txtCounter}" DisplayMemberBinding="{Binding wCounter}" />-->
-                                                    <!--
-
-                                                                <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
-                                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtChipTranTypeB_10K}" DisplayMemberBinding="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtStore_Cash10K}" DisplayMemberBinding="{Binding wBAmount_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  />
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtStore_Win10K}" DisplayMemberBinding="{Binding wBAmount_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K}">
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <b:TextBoxEx Text="{Binding wWithdrawAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="150"
-                                                                 IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}" MinTextValue="0"/>
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K_Store}">
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <b:TextBoxEx Text="{Binding wWithdrawAmt_Store, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="100"
-                                                                 IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}" MinTextValue="0" />
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K_CashCC}">
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <b:TextBoxEx Text="{Binding wWithdrawAmt_Store_CC, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="100"
-                                                                 IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}" MinTextValue="0" />
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K_Cheque}">
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-
-                                                                            <b:TextBoxEx Text="{Binding wWithdrawAmt_Store_CH, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="100"
-                                                                 IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}" MinTextValue="0" />
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K_RemittanceTran}">
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-
-                                                                            <b:TextBoxEx Text="{Binding wWithdrawAmt_Win_R, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="100"
-                                                                 IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}" MinTextValue="0" />
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K_Commission}">
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-
-                                                                            <b:TextBoxEx Text="{Binding wWithdrawAmt_Win_C, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="100"
-                                                                 IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}" MinTextValue="0" />
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-
-                                                                <GridViewColumn Header="{x:Static lang:Lang.txtWithDrawAmt_10K_Win}">
-                                                                    <GridViewColumn.CellTemplate>
-                                                                        <DataTemplate>
-                                                                            <b:TextBoxEx Text="{Binding wWithdrawAmt_Win, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="100"
-                                                                 IsEnabled="{Binding wHasRight, Converter={StaticResource CheckBoxValConverter}}" MinTextValue="0" />
-                                                                        </DataTemplate>
-                                                                    </GridViewColumn.CellTemplate>
-                                                                </GridViewColumn>
-
-                                                            </GridView>
-                                                        </b:ListViewEx.View>
-                                                    </b:ListViewEx>-->
                                                 </StackPanel>
                                             </AdornerDecorator>
                                         </DockPanel>
                                     </StackPanel>
 
                                     <!--  ======================================================================================================  -->
-
                                     <!--  存單  -->
                                     <StackPanel Visibility="{Binding Vis_AgentChipI, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <DockPanel>
@@ -1005,7 +1174,6 @@
                                     </StackPanel>
 
                                     <!--  ======================================================================================================  -->
-
                                     <!--  存單IOU  -->
                                     <StackPanel Margin="0,5,0,0" Visibility="{Binding Vis_IOURefNo, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <Button
@@ -1045,7 +1213,6 @@
                                     </StackPanel>
 
                                     <!--  ======================================================================================================  -->
-
                                     <!--  月息單  -->
                                     <StackPanel Visibility="{Binding Vis_MthInterest_Detail, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <DockPanel>
@@ -1112,7 +1279,6 @@
                                     </StackPanel>
 
                                     <!--  ======================================================================================================  -->
-
                                     <!--  股本卡  -->
                                     <StackPanel Visibility="{Binding Vis_Store_Detail, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <DockPanel>
@@ -1244,7 +1410,6 @@
                                     </StackPanel>
 
                                     <!--  ======================================================================================================  -->
-
                                     <!--  凍結存款  -->
                                     <StackPanel Visibility="{Binding Vis_Hold_Detail, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <DockPanel>
@@ -1367,6 +1532,7 @@
 
                                         </DockPanel>
                                     </StackPanel>
+
                                     <!--  ======================================================================================================  -->
                                     <!--  團M  -->
                                     <StackPanel Visibility="{Binding Vis_GroupM_Detail, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1564,9 +1730,37 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 9 提款類型  -->
+                        <!--  Row 9 核准單號  -->
                         <Border
                             Grid.Row="9"
+                            Grid.Column="0"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_APPRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtAPPRefNo}" />
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="9"
+                            Grid.Column="1"
+                            Grid.ColumnSpan="3"
+                            Style="{StaticResource BorderStyle_LeftTop}"
+                            Visibility="{Binding Vis_APPRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                <ComboBox
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    DisplayMemberPath="DisplayRefNo"
+                                    ItemsSource="{Binding RollingApplicationLst}"
+                                    SelectedValue="{Binding RollingApplication}" />
+                            </Border>
+                        </Border>
+
+
+                        <!--  Row 10 提款類型  -->
+                        <Border
+                            Grid.Row="10"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_StoreType, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1575,7 +1769,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="9"
+                            Grid.Row="10"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_StoreType, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1591,9 +1785,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 10 還款類型  -->
+                        <!--  Row 11 還款類型  -->
                         <Border
-                            Grid.Row="10"
+                            Grid.Row="11"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_RepaymentType, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1602,7 +1796,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="10"
+                            Grid.Row="11"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Style="{StaticResource BorderStyle_LeftTop}"
@@ -1620,11 +1814,9 @@
                         </Border>
 
 
-
-
-                        <!--  Row 11 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息  注：月息單管理->新增UI 單號碼不顯示  -->
+                        <!--  Row 12 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息  注：月息單管理->新增UI 單號碼不顯示  -->
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_MIType, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1640,11 +1832,11 @@
                                 </StackPanel>
                             </Border>
                         </Border>
-                        <!--  Row 11 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息 END  -->
-                        <!--  Row 11 單號碼 | 存入日期  -->
+                        <!--  Row 12 2019-09-16 月息單管理 ->新增（綜合理財）UI ADD 新月息 END  -->
+                        <!--  Row 12 單號碼 | 存入日期  -->
                         <!--  司警凍結 | 卡錢凍結  -->
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_IsInterest, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1653,7 +1845,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_IsInterest, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1675,7 +1867,7 @@
 
 
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_RefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1684,7 +1876,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_RefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1694,7 +1886,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="2"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_Date_Insert, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1703,7 +1895,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="11"
+                            Grid.Row="12"
                             Grid.Column="3"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_Date_Insert, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1712,9 +1904,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 12 月息日 | 月息率  -->
+                        <!--  Row 13 月息日 | 月息率  -->
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_DayIssueInterest, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1723,7 +1915,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_DayIssueInterest, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1737,7 +1929,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="2"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_InterestRate, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1746,7 +1938,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="3"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_InterestRate, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1759,9 +1951,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 13 營運 | 海外  -->
+                        <!--  Row 14 營運 | 海外  -->
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_OperateRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1770,7 +1962,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_OperateRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1780,7 +1972,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="2"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_ForeignRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1789,7 +1981,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="3"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_ForeignRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1798,9 +1990,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 14 B數 |  -->
+                        <!--  Row 15 B數 |  -->
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="0"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_BPlayRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1809,7 +2001,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_BPlayRefNo, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1819,7 +2011,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="2"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_Program, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1828,7 +2020,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="3"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_Program, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -1843,7 +2035,7 @@
                         </Border>
 
 
-                        <!--  Row 15 UcAmount From  -->
+                        <!--  Row 16 UcAmount From  -->
                         <Border
                             Grid.Row="{Binding UcAmountFm_Row}"
                             Grid.Column="0"
@@ -1879,9 +2071,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 16 UcAmount To Penalty  -->
+                        <!--  Row 17 UcAmount To Penalty  -->
                         <Border
-                            Grid.Row="16"
+                            Grid.Row="17"
                             Grid.Column="0"
                             Height="auto"
                             Style="{StaticResource BorderStyle_LeftTop}"
@@ -1891,7 +2083,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="16"
+                            Grid.Row="17"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="auto"
@@ -1905,9 +2097,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 17 Remark  -->
+                        <!--  Row 18 Remark  -->
                         <Border
-                            Grid.Row="17"
+                            Grid.Row="18"
                             Grid.Column="0"
                             Height="Auto"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -1916,7 +2108,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="17"
+                            Grid.Row="18"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="Auto"
@@ -1929,9 +2121,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 18 SysRemark  -->
+                        <!--  Row 19 SysRemark  -->
                         <Border
-                            Grid.Row="18"
+                            Grid.Row="19"
                             Grid.Column="0"
                             Height="Auto"
                             Style="{StaticResource BorderStyle_LeftTop}">
@@ -1943,7 +2135,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="18"
+                            Grid.Row="19"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="Auto"
@@ -1957,9 +2149,9 @@
                         </Border>
 
 
-                        <!--  Row 19 Transfer Capital  -->
+                        <!--  Row 20 Transfer Capital  -->
                         <Border
-                            Grid.Row="19"
+                            Grid.Row="20"
                             Grid.Column="0"
                             Height="Auto"
                             Style="{StaticResource BorderStyle_LeftTop}"
@@ -1972,7 +2164,7 @@
                             </Border>
                         </Border>
                         <Border
-                            Grid.Row="19"
+                            Grid.Row="20"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="Auto"
@@ -1994,9 +2186,9 @@
                             </Border>
                         </Border>
 
-                        <!--  Row 20 Transfer Penalty  -->
+                        <!--  Row 21 Transfer Penalty  -->
                         <Border
-                            Grid.Row="20"
+                            Grid.Row="21"
                             Grid.Column="0"
                             Height="Auto"
                             Style="{StaticResource BorderStyle_LeftTop}"
@@ -2004,7 +2196,7 @@
                             <Border Style="{StaticResource BorderStyle_Label}" />
                         </Border>
                         <Border
-                            Grid.Row="20"
+                            Grid.Row="21"
                             Grid.Column="1"
                             Grid.ColumnSpan="3"
                             Height="Auto"
@@ -2027,7 +2219,7 @@
                         </Border>
 
 
-                        <!--  Row 21 UcAmount To  -->
+                        <!--  Row 22 UcAmount To  -->
                         <Border
                             Grid.Row="{Binding UcAmountTo_Row}"
                             Grid.Column="0"
@@ -2070,7 +2262,9 @@
                             Style="{StaticResource TextStyle_Header}"
                             Text="{x:Static lang:Lang.typeChipService_TRANSFER}" />
                     </Border>
-                    <uc:UcAgentView DataContext="{Binding UcAgentVM_Transfer}" DockPanel.Dock="Top" />
+                    <Border DockPanel.Dock="Top" Visibility="{Binding Vis_Transfer_Agent, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <uc:UcAgentView DataContext="{Binding UcAgentVM_Transfer}" DockPanel.Dock="Top" />
+                    </Border>
 
                     <AdornerDecorator>
                         <b:ListViewEx
@@ -2088,7 +2282,8 @@
                                                 <Button
                                                     Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                     CommandParameter="{Binding}"
-                                                    Style="{StaticResource GridDelButton}" />
+                                                    Style="{StaticResource GridDelButton}"
+                                                    Visibility="{Binding DataContext.Vis_Transfer_Agent, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type AdornerDecorator}}, Converter={StaticResource BoolToVisibilityConverter}}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
@@ -2173,14 +2368,16 @@
                     <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                         <StackPanel Orientation="Vertical">
                             <StackPanel Orientation="Horizontal">
-                                <b:ListBoxEx
-                                    DisplayMemberPath="Title"
-                                    DockPanel.Dock="Left"
-                                    ItemsSource="{Binding ChipRtnPTypeList}"
-                                    SelectedValue="{Binding ChipRtnPType}"
-                                    SelectedValuePath="Key" />
-                                <StackPanel Visibility="{Binding Vis_UcAgentVM_Repayment, Converter={StaticResource BoolToVisibilityConverter}}">
-                                    <uc:UcAgentView DataContext="{Binding UcAgentVM_Repayment}" DockPanel.Dock="Top" />
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding Vis_Repayment_Ageent, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <b:ListBoxEx
+                                        DisplayMemberPath="Title"
+                                        DockPanel.Dock="Left"
+                                        ItemsSource="{Binding ChipRtnPTypeList}"
+                                        SelectedValue="{Binding ChipRtnPType}"
+                                        SelectedValuePath="Key" />
+                                    <StackPanel Visibility="{Binding Vis_UcAgentVM_Repayment, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <uc:UcAgentView DataContext="{Binding UcAgentVM_Repayment}" DockPanel.Dock="Top" />
+                                    </StackPanel>
                                 </StackPanel>
                                 <b:ListBoxEx
                                     Margin="10,0"

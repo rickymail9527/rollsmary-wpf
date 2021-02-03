@@ -121,9 +121,9 @@ BEGIN
 	),
 	cteAgentLock AS (
 		SELECT  al.wCompNo, mc.wCName AS wCompCName, al.wActionCode, lu.wTitle, al.wUpdDt, al.wAgentCodeIn, ag1.wAgentCode, ag1.wCName, ag1.wLineGrp, ag1.wViewGrp, al.wUpdBy, 
-				usr1.wCName AS wUpdByCName, usr1.wUsrId as wUpdByRid, al.wFinalAuthID, 
-				usr2.wCName AS wAuthCName, usr2.wUsrId as wAuthRid,
-				(CASE WHEN al.wHasIVR = 1 THEN usrskip.wCName ELSE '' END) AS wSkipAuthCName, (CASE WHEN al.wHasIVR = 1 THEN usrskip.wUsrId ELSE '' END) as wSkipAuthRid,
+				usr1.wCName AS wUpdByCName, usr1.wUsrId as wUpdUsrId, al.wFinalAuthID, 
+				usr2.wCName AS wAuthCName, usr2.wUsrId as wAuthUsrId,
+				(CASE WHEN al.wHasIVR = 1 THEN usrskip.wCName ELSE '' END) AS wSkipAuthCName, (CASE WHEN al.wHasIVR = 1 THEN usrskip.wUsrId ELSE '' END) as wSkipAuthUsrId,
 				(CASE WHEN al.wActionCode = 'TRANSFERCENTRE_UPDATE' THEN '' ELSE ISNULL(al.wRemark, '') END) AS wRemark, al.wHasIVR
 		FROM	cteAllAgentLock AS al LEFT OUTER JOIN
 				dbo.mLookUp AS lu ON lu.wType = 'AgentLockType' AND lu.wCode = al.wActionCode LEFT OUTER JOIN
@@ -135,11 +135,43 @@ BEGIN
 		WHERE (@pLineGrp = '' OR ag1.wLineGrp = @pLineGrp OR ag1.wViewGrp = @pLineGrp)	--20170505  R#30577 加上wLineGrp處理			
 	)
 	INSERT INTO #GetRptAgentLock_Result
-	SELECT va.wCompNo, va.wCompCName, va.wActionCode, va.wTitle,
-			va.wUpdDt, va.wAgentCodeIn, va.wAgentCode, va.wCName, va.wUpdBy,
-			ISNULL(va.wFinalAuthID,''), ISNULL(va.wAuthCName,''), ISNULL(va.wSkipAuthCName,''), va.wRemark,	ISNULL(va.wUpdByCName,''), 
-			ISNULL(va.wUpdByRid,''), ISNULL(va.wAuthRid,''), ISNULL(va.wSkipAuthRid,'')
-		FROM cteAgentLock AS va
+		(
+			wCompNo,
+			wCompCName,
+			wActionCode,
+			wTitle,
+			wUpdDt,
+			wAgentCodeIn,
+			wAgentCode,
+			wCName,
+			wUpdBy,
+			wAuthID,
+			wAuthCName,
+			wSkipAuthCName,
+			wRemark,
+			wUpdByCName,
+			wAuthUsrId,
+			wSkipAuthUsrId,
+			wUpdUsrId
+		)
+		SELECT va.wCompNo, 
+				va.wCompCName, 
+				va.wActionCode, 
+				va.wTitle,
+				va.wUpdDt, 
+				va.wAgentCodeIn, 
+				va.wAgentCode, 
+				va.wCName, 
+				va.wUpdBy,
+				ISNULL(va.wFinalAuthID,''), 
+				ISNULL(va.wAuthCName,''), 
+				ISNULL(va.wSkipAuthCName,''), 
+				va.wRemark,	
+				ISNULL(va.wUpdByCName,''), 
+				ISNULL(va.wAuthUsrId,''),
+				ISNULL(va.wSkipAuthUsrId,''),
+				ISNULL(va.wUpdUsrId,'')
+			FROM cteAgentLock AS va
 
 	-------------------------------------------------
 	SELECT * FROM #GetRptAgentLock_Result

@@ -1,4 +1,16 @@
-﻿using DevExpress.Xpf.Grid;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using DevExpress.Xpf.Grid;
 using GalaSoft.MvvmLight.CommandWpf;
 using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
@@ -19,18 +31,6 @@ using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 //using RollsMary.Base.View.Popup;
 
@@ -237,7 +237,8 @@ namespace RollsMary.Agent.ViewModel {
 
         public Visibility IsShowSCC_Bal_after {
             get {
-                if (UcCompAllStatusVM.wLocation == "" && UcCompAllStatusVM.wCompNo == 0 && LoginInfo.wDept == "IT") {
+                if (UcCompAllStatusVM.wLocation == "" && UcCompAllStatusVM.wCompNo == 0 //&& LoginInfo.wDept == "IT"
+                    ) {
                     return Visibility.Visible;
                 } else {
                     return Visibility.Collapsed;
@@ -267,6 +268,7 @@ namespace RollsMary.Agent.ViewModel {
 
             EditAccountTypeCommand = new RelayCommand(OnEditAccountTypeCommand);
             Call_FinancialCentreCommand = new RelayCommand(Call_FinancialCentre);
+            Call_FinancialCentre_InactiveCommand = new RelayCommand(Call_FinancialCentre_Inactive);
             ShowAdvButtonCommand = new RelayCommand(() => ShowAgentSummaryAuthButton_ADV = !ShowAgentSummaryAuthButton_ADV);
             ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
             PopPageCommand = new RelayCommand<object>((param) => Pop_Page(param));
@@ -328,6 +330,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public RelayCommand EditAccountTypeCommand { get; private set; }
         public RelayCommand Call_FinancialCentreCommand { get; private set; }
+        public RelayCommand Call_FinancialCentre_InactiveCommand { get; private set; }
         public RelayCommand ShowAdvButtonCommand { get; private set; }
         public RelayCommand<object> ShowDtl_Command { get; private set; }
         public RelayCommand<object> PopPageCommand { get; private set; }
@@ -769,6 +772,9 @@ namespace RollsMary.Agent.ViewModel {
                     Messenger.Default.Send(new Base.Model.AgentNavigateHistoryRefreshMessage {
                         pAgentCode = GetAgentSummaryRt != null ? GetAgentSummaryRt.pAgentCode : value.wAgentCode
                     });
+
+                    RaisePropertyChanged("VisFinancialCentre_active");
+                    RaisePropertyChanged("VisFinancialCentre_Inactive");
                 }
             }
         }
@@ -2878,6 +2884,39 @@ namespace RollsMary.Agent.ViewModel {
                 LoadBlackListInfoByMatchKey(UcCompanyVM.wCompNo, _blackListCheckAuth, false);
 
 
+
+                //2020-12-10 OP#41856 - 查數易監控訊息
+                if (_updateUserRid != 0) {
+                    AgentMonitorRequest _jsonRequest = new AgentMonitorRequest();
+                    _jsonRequest.pSMSType = "AGENT_SUMMARY_MONITOR";
+                    _jsonRequest.pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                    _jsonRequest.pUpdBy = _updateUserRid;
+                    _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
+                    _jsonRequest.pCompNo = LoginInfo.wCompNo;
+                    _jsonRequest.pMachineName = LoginInfo.wMachineName;
+
+                    Share.Models.SMS.SetSunERPSMSModel sunERPSMSModel = new Share.Models.SMS.SetSunERPSMSModel();
+                    sunERPSMSModel.RowID = 0;
+                    sunERPSMSModel.CompNo = LoginInfo.wCompNo;
+                    sunERPSMSModel.SMSType = "AGENT_SUMMARY_MONITOR";
+                    sunERPSMSModel.ReferRID = Int64.Parse(GetAgentSummaryRt.pAgentCodeIn);
+                    sunERPSMSModel.UUID = "";
+                    sunERPSMSModel.JsonRequest = JsonConvert.SerializeObject(_jsonRequest);
+                    sunERPSMSModel.JsonContent = "";
+                    sunERPSMSModel.RecStatus = "O";
+                    sunERPSMSModel.CrtDT = DateTime.UtcNow.AddHours(8);
+                    sunERPSMSModel.CrtBy = _updateUserRid;
+                    sunERPSMSModel.UpdDT = DateTime.UtcNow.AddHours(8);
+                    sunERPSMSModel.UpdBy = _updateUserRid;
+                    sunERPSMSModel.Response = "";
+                    sunERPSMSModel.Priority = 5;
+                    sunERPSMSModel.ActionDT = DateTime.UtcNow.AddHours(8).AddMinutes(10);
+
+
+                    SendBaseSunERPSMSResultAsync(sunERPSMSModel);
+                }
+
+
             } finally {
                 this.IsBusy = false;
             }
@@ -4252,6 +4291,13 @@ namespace RollsMary.Agent.ViewModel {
             }, true, ActionType.NONE, false);
         }
 
+        private void Call_FinancialCentre_Inactive() {
+            CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView_Inactive", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                pDisplayType = FinancialDisplayType.ALL
+            }, true, ActionType.NONE, false);
+        }
+
         private void Call_GroupMarkerInfo() {
             CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.GroupMarkerInfoView", "GROUP_MARKER_INFO", new ModelBase {
                 bFlowCd = "GroupMarker",
@@ -4708,27 +4754,32 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnNewAuthorizeCommand() {
-            var _data = AgentSummaryData;
-            Check_ActionCodeProcess(ActionType.INSERT.ToString(), new EditAgentMessage() {
-                RowId = _data.RowID,
-                pActionType = 'I',
-                bActionType = ActionType.INSERT,
-                Key = "NewAuthorize",
-                Agent = new GetAgent_ByKeyResult() {
-                    RowID = _data.RowID,
-                    wAgentCode = _data.wAgentCode,
-                    wGroupNo = _data.wGroupNo,
-                    wAgentNo = _data.wAgentNo,
-                    wAgentCode_Src = _data.wAgentCode_Src,
-                    wAgentCode_Old = _data.wAgentCode_Old,
-                    wAgentCode_Display = _data.wAgentCode_Display,
-                    wAgentCodeIn = _data.wAgentCodeIn,
-                    wCName = _data.wCName,
-                    wAgentLevel = _data.wAgentLevel,
-                    wShareGrp = _data.wShareGrp,
-                    wLineGrp = _data.wLineGrp
-                }
-            }, ViewModelCode.AGENTLST);
+            if (AgentSummaryData.wStatus == 'A') {
+                var _data = AgentSummaryData;
+                Check_ActionCodeProcess(ActionType.INSERT.ToString(), new EditAgentMessage() {
+                    RowId = _data.RowID,
+                    pActionType = 'I',
+                    bActionType = ActionType.INSERT,
+                    Key = "NewAuthorize",
+                    Agent = new GetAgent_ByKeyResult() {
+                        RowID = _data.RowID,
+                        wAgentCode = _data.wAgentCode,
+                        wGroupNo = _data.wGroupNo,
+                        wAgentNo = _data.wAgentNo,
+                        wAgentCode_Src = _data.wAgentCode_Src,
+                        wAgentCode_Old = _data.wAgentCode_Old,
+                        wAgentCode_Display = _data.wAgentCode_Display,
+                        wAgentCodeIn = _data.wAgentCodeIn,
+                        wCName = _data.wCName,
+                        wAgentLevel = _data.wAgentLevel,
+                        wShareGrp = _data.wShareGrp,
+                        wLineGrp = _data.wLineGrp
+                    }
+                }, ViewModelCode.AGENTLST);
+
+            } else {
+                ShowMessage(DialogType.Warning, "戶口不活躍不能新增授權人");
+            }
         }
 
         private void OnAddNewIOUCommand() {
@@ -5558,7 +5609,29 @@ namespace RollsMary.Agent.ViewModel {
         public Visibility VisNewAuthorize { get { return _VisNewAuthorize; } set { Set(() => VisNewAuthorize, ref _VisNewAuthorize, value); } }
 
         private Visibility _VisWithdrawChipBook = Visibility.Collapsed;
-        public Visibility VisWithdrawChipBook { get { return _VisWithdrawChipBook; } set { Set(() => VisWithdrawChipBook, ref _VisWithdrawChipBook, value); } }
+        public Visibility VisWithdrawChipBook {
+            get { return _VisWithdrawChipBook; }
+            set {
+                Set(() => VisWithdrawChipBook, ref _VisWithdrawChipBook, value);
+                RaisePropertyChanged("VisFinancialCentre_active");
+                RaisePropertyChanged("VisFinancialCentre_Inactive");
+            }
+        }
+        
+        public Visibility VisFinancialCentre_active {
+            get {
+                bool _rtn = VisWithdrawChipBook == Visibility.Visible && AgentSummaryData != null && AgentSummaryData.wStatus == 'A';
+                return _rtn ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
+        public Visibility VisFinancialCentre_Inactive {
+            get {
+                bool _rtn = VisWithdrawChipBook == Visibility.Visible && AgentSummaryData != null && AgentSummaryData.wStatus == 'I';
+                return _rtn ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
 
         private Visibility _VisGroupMarkerInfo = Visibility.Collapsed;
         public Visibility VisGroupMarkerInfo { get { return _VisGroupMarkerInfo; } set { Set(() => VisGroupMarkerInfo, ref _VisGroupMarkerInfo, value); } }
@@ -6089,6 +6162,7 @@ namespace RollsMary.Agent.ViewModel {
 
             // R#48167，資料來源
             GridViewColumn _Col_wExpGroup = new GridViewColumn { Header = Lang.wExpGroup, DisplayMemberBinding = new Binding("wExpGroup") };
+
             #endregion Define GridViewColumn
 
             #region Grid Template
@@ -6675,6 +6749,19 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wTopAmt);
                     _GridView.Columns.Add(_Col_wUpdByCName);
                     _GridView.Columns.Add(_Col_wUpdDt);
+                    break;
+                case "PopTripPointView":
+                    /* 2021-01-13 OP#42165, [新會籍] 行程積分 */
+                    _GridView.Columns.Add(_Col_wYearMth);
+                    _GridView.Columns.Add(_Col_wCompCName);
+                    _GridView.Columns.Add(_Col_txtAmount);
+
+                    _GridView.Columns.Add(_Col_wSettleAmt_CurMthEnd_Inst);
+                    _GridView.Columns.Add(_Col_txtOutstandAmt);
+                    _GridView.Columns.Add(_Col_wExpirePeriod);
+                    _GridView.Columns.Add(_Col_wRemark_Instant);
+                    /*  2021-01-13 OP#42165, [新會籍] 行程積分   END  */
+
                     break;
             }
 
@@ -8861,6 +8948,59 @@ namespace RollsMary.Agent.ViewModel {
                     },
                     true, ActionType.NONE);
                     break;
+
+                case "PopTripPointView":
+                    #region "PopTripPointView"
+                    /* 2021 - 01 - 13 OP#42165, [新會籍] 行程積分 - PopUP */
+
+                    GetExpenseDtl_BFRp _getAgentSummary_TripPoint = __repository.GetExpenseDtl_BF(
+                        new GetExpenseDtl_BFRt() {
+                            pYearMth = UcCreditDescVM.UcDateVM.wYearMth,
+                            pAgentCodeIn = AgentCodeIn,
+                            pPointType = "TRIP_POINT",
+                            pItemGrp = "DRINK",
+                            pExpGroup = "",
+                            pDrinkGrp = 0,
+                            pCurrCode = "",
+                            pLocationGrp = ""
+                        }
+                    );
+
+                    if (_getAgentSummary_TripPoint.msg == "OK") {
+                        //if (_getAgentSummary_TripPoint.wLst.Count() > 0) {
+                        //    CreatePopup(typeof(View.Popup.PopupAgentListView), "",
+                        //        new PopupAgentListModel() {
+                        //            pView = _GridView,
+                        //            pDataSet = new List<object>(_getAgentSummary_TripPoint.wLst),
+                        //            pTitle = Lang.txtDetailInfo
+                        //        },
+                        //    true, ActionType.NONE);
+                        //} else {
+                        //    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        //}
+
+                        if (_getAgentSummary_TripPoint != null) {
+                            CreatePopup(typeof(View.Popup.PopupAgentListView), "",
+                               new PopupAgentListModel() {
+                                   pView = _GridView,
+                                   pDataSet = new List<object>(_getAgentSummary_TripPoint.wLst),
+                                   pTitle = Lang.txtDetailInfo
+                               },
+                           true, ActionType.NONE);
+
+                            if (_getAgentSummary_TripPoint.wLst.Count() == 0) {
+                                ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                            }
+                        }
+           
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _getAgentSummary_TripPoint.msg);
+                    }
+
+                    /* 2021 - 01 - 13 OP#42165, [新會籍] 行程積分 - PopUP End */
+                    #endregion 
+
+                    break;
             }
             #endregion Call Popup
 
@@ -10727,6 +10867,16 @@ namespace RollsMary.Agent.ViewModel {
         public string pAgentCodeIn { get; set; }
         public long? pUpdBy { get; set; }
         public DateTime pUpdDT { get; set; }
+    }
+
+    public class AgentMonitorRequest {
+        public string pSMSType { get; set; }
+        public string pAgentCodeIn { get; set; }
+        public long? pUpdBy { get; set; }
+        public DateTime pUpdDT { get; set; }
+        public string pMachineName { get; set; }
+        public int pCompNo { get; set; }
+
     }
 
 

@@ -1,10 +1,11 @@
-﻿using RollsMary.Agent.AgentService;
-using RollsMary.Share.Class;
-using RollsMary.Share.Global;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
+using RollsMary.Agent.AgentService;
+using RollsMary.Share.Class;
+using RollsMary.Share.Global;
 
 namespace RollsMary.Agent.Service {
 
@@ -986,6 +987,81 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public async Task<SetBaseRp> SetProcessAccountInfoApplication(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType,
+                                                                      string pAgentCodeIn, string pAlteredAgentCodeIn, string pAllAlteredStr, string pAllAlteredManageStr, string pAppliedReason,
+                                                                      string pAgentExtDataJson, string pAgentAuthAccessJson, string pDataChangedFieldJson, long? pUpdBy, long? pAuthBy) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string _agentDataJson = "";
+
+                    SetAgentRt _agentRt = new SetAgentRt();
+                    _agentRt = new SetAgentRt() {
+                        bIsOperateNewDbFlow = LoginInfo.wIsOperateNewDbFlow,
+                        pAgentLstData = pCustomerData.ToArray(),
+                        pUsrSMSTelData = pUsrSMSTelData.ToArray(),
+                        pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
+                        pAgentAccountTypeLogData = pAgentAccountTypeLogData.ToArray(),
+                        bActionType = pActionType,
+                        bMainCompNo = LoginInfo.wCompMainNo
+                    };
+
+                    _agentDataJson = JsonConvert.SerializeObject(_agentRt);
+
+                    SetProcessAccountInfoApplicationRt _rt = new SetProcessAccountInfoApplicationRt();
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    _rt.pAgentDataJson = _agentDataJson;
+                    _rt.pAgentExtDataJson = pAgentExtDataJson;
+                    _rt.pAgentAuthAccessJson = pAgentAuthAccessJson;
+                    _rt.pAgentCodeIn = pAgentCodeIn;
+                    _rt.pAlteredAgentCodeIn = pAlteredAgentCodeIn;
+                    _rt.pAllAlteredStr = pAllAlteredStr;
+                    _rt.pAllAlteredManageStr = pAllAlteredManageStr;
+                    _rt.pAppliedReason = pAppliedReason;
+                    _rt.pDataChangedFieldJson = pDataChangedFieldJson;
+                    _rt.pUpdBy = pUpdBy ?? 0;
+                    _rt.pAuthBy = pAuthBy ?? 0;
+
+                    _rtn = await _client.SetProcessAccountInfoApplicationAsync(_rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetProcessAccountInfoApplication_AgentExt(SetAgentExtRt pRt, string pAgentCodeIn, string pAppliedReason, long? pUpdBy, long? pAuthBy) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    string _agentExtDataJson = "";
+                    _agentExtDataJson = JsonConvert.SerializeObject(pRt);
+
+                    SetProcessAccountInfoApplicationRt _rt = new SetProcessAccountInfoApplicationRt();
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    _rt.pAgentDataJson = "";
+                    _rt.pAgentExtDataJson = _agentExtDataJson;
+                    _rt.pAgentCodeIn = pAgentCodeIn;
+                    _rt.pAlteredAgentCodeIn = pAgentCodeIn;
+                    _rt.pAllAlteredStr = "";
+                    _rt.pAllAlteredManageStr = "";
+                    _rt.pAppliedReason = pAppliedReason;
+                    _rt.pDataChangedFieldJson = "";
+                    _rt.pUpdBy = pUpdBy ?? 0;
+                    _rt.pAuthBy = pAuthBy ?? 0;
+
+                    _rtn = await _client.SetProcessAccountInfoApplicationAsync(_rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
         #endregion AgentLst
 
         #region AgentRoveLst
@@ -1490,6 +1566,18 @@ namespace RollsMary.Agent.Service {
                 try {
                     pRt.bUserLineGrp = LoginInfo.wLineGrp;
                     _rtn = _client.GetAgentSummary_PaymentSolutionDtl(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAgentSummary_TripPointRp GetAgentSummary_TripPoint(GetAgentSummary_TripPointRt pRt) {
+            GetAgentSummary_TripPointRp _rtn = new GetAgentSummary_TripPointRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentSummary_TripPoint(pRt);
                 } catch (Exception) {
                     throw;
                 }
@@ -3595,5 +3683,19 @@ namespace RollsMary.Agent.Service {
                 return _rtn;
             }
         }
+
+        public CheckAccountInfoApplicationByAgentCodeInRp CheckAccountInfoApplicationByAgentCodeIn(CheckAccountInfoApplicationByAgentCodeInRt pRt) {
+            CheckAccountInfoApplicationByAgentCodeInRp _rtn = new CheckAccountInfoApplicationByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.CheckAccountInfoApplicationByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

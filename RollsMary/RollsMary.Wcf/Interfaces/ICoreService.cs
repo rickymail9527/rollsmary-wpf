@@ -351,6 +351,12 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetPitRequestCount")]
         GetPitRequestCountRp GetPitRequestCount(GetPitRequestCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCFAgentApplicationCount")]
+        GetCFAgentApplicationCountRp GetCFAgentApplicationCount(GetCFAgentApplicationCountRt pRt);
+
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranFundInRequestCount")]

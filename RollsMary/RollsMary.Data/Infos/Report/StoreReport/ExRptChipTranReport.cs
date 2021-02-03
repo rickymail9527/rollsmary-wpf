@@ -187,6 +187,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                             _ws.Cells["M" + _rowNumStr].Value = item.wSysRemark;
                             _ws.Cells["N" + _rowNumStr].Value = item.wDate.ToString(ConstantString.STR_DATE);
                             _ws.Cells["O" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUserName;
+                            _ws.Cells["P" + _rowNumStr].Value = item.wAuthByCName;
 
                             foreach (char _c in _ALChars) {
                                 _ws.Cells[_c + _rowNumStr].Style.NumberFormat = "#,##0.0###;#,##0.0###";

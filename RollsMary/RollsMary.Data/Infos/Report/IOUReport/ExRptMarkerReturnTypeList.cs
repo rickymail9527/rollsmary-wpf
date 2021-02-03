@@ -95,7 +95,7 @@ namespace RollsMary.Data.Infos.Report {
             AddLangDict("txtHallName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtHallName", Lang.global_txtCageCName, "rMarkerReturnTypeList"));        //廳名
             AddLangDict("txtAccount", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAccount", Lang.mAgent, "rMarkerReturnTypeList"));                      //戶口
             AddLangDict("txtAccName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAccName", Lang.txtAgentCName, "rMarkerReturnTypeList"));                //戶口名稱
-            AddLangDict("txtBorrower", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtBorrower", Lang.wRptBorrower, "rMarkerReturnTypeList"));                //貸款人
+            AddLangDict("txtBorrower", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtBorrower", Lang.wRptBorrower, "rMarkerReturnTypeList"));                //貸款人     
             AddLangDict("txtRealCustName", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRealCustName", Lang.txtHasRealCustName, "rMarkerReturnTypeList")); //有實名登記客人名稱
             AddLangDict("txtRefNo", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRefNo", Lang.wVoucherNo, "rMarkerReturnTypeList"));                //單編號
             AddLangDict("txtReturnCurrency", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtReturnCurrency", Lang.txtReturnCurrency, "rMarkerReturnTypeList"));  //還款貨幣
@@ -123,6 +123,8 @@ namespace RollsMary.Data.Infos.Report {
             AddLangDict("txtGrandTotal", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtGrandTotal", Lang.txtTotal, "rMarkerReturnTypeList"));
             AddLangDict("txtIOURtnDays", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtIOURtnDays", Lang.txtIOURtnDays, "rMarkerReturnTypeList"));                //借貸單還款日數
             AddLangDict("txtIOUNoOfOverDue", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtIOUNoOfOverDue", Lang.txtIOUNoOfOverDue, "rMarkerReturnTypeList"));    //借貸單過期次數
+            AddLangDict("txtRepayMan", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRepayMan", Lang.txtRepayMan, "rMarkerReturnTypeList"));                //歸還人
+ 
 
             if (pLangCode == "en-GB") {
                 if (pLocation == "")   // Select All
@@ -213,6 +215,7 @@ namespace RollsMary.Data.Infos.Report {
                 _tempWS.Cells["X" + _headerRowStr].Value = langDict["txtUpdBy"];
                 _tempWS.Cells["Y" + _headerRowStr].Value = langDict["txtIOURtnDays"];
                 _tempWS.Cells["Z" + _headerRowStr].Value = langDict["txtIOUNoOfOverDue"];
+                _tempWS.Cells["AA" + _headerRowStr].Value = langDict["txtRepayMan"];
 
                 foreach (KeyValuePair<string, List<GetRptMarkerReturnTypeLstResult>> _itemLst in _dict) {
                     ExcelWorksheet _ws = __excel.Worksheets.AddCopy(string.IsNullOrWhiteSpace(_itemLst.Key) ? "NIL" : _itemLst.Key, _tempWS);
@@ -250,9 +253,10 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["X" + _rowId].Value = pShowUsrId ? item.wUsrId : item.wUpdByName;
                         _ws.Cells["Y" + _rowId].Value = item.wRtnDays;
                         _ws.Cells["Z" + _rowId].Value = item.wNoOfOverDue;
+                        _ws.Cells["AA" + _rowId].Value = item.wRepayMan;
 
-                        _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 25, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                        for (int i = 0; i < 25; i++) {
+                        _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 27, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        for (int i = 0; i < 27; i++) {
                             ExcelCell _cell = _ws.Cells[startRow - 1, i];
                             _cell.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);
                         }
@@ -272,8 +276,8 @@ namespace RollsMary.Data.Infos.Report {
                                      wRemittance_toM = _lst.Sum(s => s.wRemittance_toM)
                                  }).FirstOrDefault();
 
-                    _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 25, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                    for (int i = 0; i < 25; i++) {
+                    _ws.Cells.GetSubrangeRelative(startRow - 1, 0, 27, 1).SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                    for (int i = 0; i < 27; i++) {
                         ExcelCell _cell = _ws.Cells[startRow - 1, i];
                         _cell.Style.FillPattern.SetSolid(Color.LightGray);
                         _cell.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.Thin);

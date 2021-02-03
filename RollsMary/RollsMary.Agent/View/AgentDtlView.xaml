@@ -1494,7 +1494,7 @@
                                     </TextBox>
                                 </StackPanel>
 
-                                <StackPanel
+                                <!--<StackPanel
                                     Margin="0,0,0,5"
                                     IsEnabled="{Binding IsEnabledOtherC}"
                                     Orientation="Horizontal">
@@ -1521,6 +1521,85 @@
                                                 Mode="TwoWay"
                                                 NotifyOnValidationError="True"
                                                 Path="AgentDtlResult.wPost"
+                                                ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                </StackPanel>-->
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    IsEnabled="{Binding IsEnabledOtherC}"
+                                    Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wOccupation}" />
+                                    <ComboBox
+                                            x:Name="cbProfessionCode"
+                                            MinWidth="120"
+                                            DisplayMemberPath="wTitle"
+                                            ItemsSource="{Binding ProfessionList}"
+                                            SelectedValuePath="wCode">
+                                        <ComboBox.SelectedValue>
+                                            <Binding
+                                                    Mode="TwoWay"
+                                                    NotifyOnValidationError="True"
+                                                    Path="AgentExtResult.wProfessionCode"
+                                                    ValidatesOnExceptions="True" />
+                                        </ComboBox.SelectedValue>
+                                    </ComboBox>
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRemark}" />
+                                    <TextBox
+                                        x:Name="tbProfessionRemark"
+                                        MaxLength="50"
+                                        Style="{StaticResource TextBoxStyle}">
+                                        <TextBox.Text>
+                                            <Binding
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wProfessionRemark"
+                                                ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wPost}" />
+                                    <TextBox
+                                        x:Name="tbPost"
+                                        MaxLength="50"
+                                        Style="{StaticResource TextBoxStyle}">
+                                        <TextBox.Text>
+                                            <Binding
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wProfessionPosition"
+                                                ValidatesOnExceptions="True" />
+                                        </TextBox.Text>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel
+                                    Margin="0,0,0,5"
+                                    IsEnabled="{Binding IsEnabledOtherC}"
+                                    Orientation="Horizontal">
+                                    <TextBlock FontSize="10.5" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSourceOfFund_Roli}" />
+                                    <ComboBox
+                                            x:Name="cbSourceOfFundCode"
+                                            MinWidth="120"
+                                            DisplayMemberPath="wTitle"
+                                            ItemsSource="{Binding SourceOfFundList}"
+                                            SelectedValuePath="wCode">
+                                        <ComboBox.SelectedValue>
+                                            <Binding
+                                                    Mode="TwoWay"
+                                                    NotifyOnValidationError="True"
+                                                    Path="AgentExtResult.wSourceOfFundCode"
+                                                    ValidatesOnExceptions="True" />
+                                        </ComboBox.SelectedValue>
+                                    </ComboBox>
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRemark}" />
+                                    <TextBox
+                                        x:Name="tbSourceOfFundRemark"
+                                        MaxLength="50"
+                                        Style="{StaticResource TextBoxStyle}">
+                                        <TextBox.Text>
+                                            <Binding
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wSourceOfFundRemark"
                                                 ValidatesOnExceptions="True" />
                                         </TextBox.Text>
                                     </TextBox>

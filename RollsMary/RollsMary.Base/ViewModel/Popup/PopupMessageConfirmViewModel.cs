@@ -104,6 +104,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         #endregion
 
         public void OnSubmitCommand() {
+            PopupAuthorized(null);
             Check_ActionCodeProcess("SMSNOTICE", new Share.Models.ModelBase() { }, "FINANCIAL_CENTRE");
            
         }

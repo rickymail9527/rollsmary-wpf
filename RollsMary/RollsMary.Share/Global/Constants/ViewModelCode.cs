@@ -390,6 +390,7 @@
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
+        public const string SUNERP_AGENTAPPLICATIONTOKEN = "SUNERP_AGENTAPPLICATIONTOKEN";
 
         //B數 CounterBal
         public const string COUNTERBAL_B = "COUNTERBAL_B";
@@ -598,6 +599,10 @@
         public const string SETTLEITEMSETDTL = "SETTLEITEMSETDTL";
         public const string SETTLEITEMDRINKSETLST = "SETTLEITEMDRINKSETLST";
         public const string SETTLEITEMDRINKSETDTL = "SETTLEITEMDRINKSETDTL";
+
+        public const string SETTLEADDFEESETLST = "SETTLEADDFEESETLST";
+        public const string SETTLEADDFEESETDTLT = "SETTLEADDFEESETDTLT";
+
 
         public const string SETTLEITEMSETDRINKLST = "SETTLEITEMSETDRINKLST";
         public const string SETTLEITEMSETOTHERLST = "SETTLEITEMSETOTHERLST";

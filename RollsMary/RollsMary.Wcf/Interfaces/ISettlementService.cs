@@ -176,6 +176,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAdditionalFeeExpTran")]
+        SetAdditionalFeeExpTranRp SetAdditionalFeeExpTran(SetAdditionalFeeExpTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetIOUPenalyteSet")]
         string SetIOUPenalyteSet(SetIOUPenalyteSetRt pRt);
 
@@ -504,6 +509,16 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetComplexCommSummary")]
         GetComplexCommSummaryRp GetComplexCommSummary(GetComplexCommSummaryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GeteSettleTranAdditionalFee")]
+        GeteSettleTranAdditionalFeeRp GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcesseSettleTranAdditionalFee")]
+        SetProcesseSettleTranAdditionalFeeRp SetProcesseSettleTranAdditionalFee(SetProcesseSettleTranAdditionalFeeRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

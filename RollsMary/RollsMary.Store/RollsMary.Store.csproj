@@ -76,6 +76,7 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Model\Extend\GetRollingApplication_ByAgentCodeInResult.cs" />
     <Compile Include="Model\Extend\GetAgentChipsByCageResult.cs" />
     <Compile Include="Model\Extend\GetAgentProfileHoldChipTranListResult.cs" />
     <Compile Include="Model\GetChipIIOURefNo_ByAgentAllResult.cs" />
@@ -101,6 +102,7 @@
     <Compile Include="Service\StoreRepository.cs" />
     <Compile Include="ViewModel\AgentProfileHoldChipTranLstViewModel.cs" />
     <Compile Include="ViewModel\ChipTranLst_DICJViewModel.cs" />
+    <Compile Include="ViewModel\FinancialCentreViewModel_Inactive.cs" />
     <Compile Include="ViewModel\GroupMarkerInfoViewModel.cs" />
     <Compile Include="ViewModel\CapitalTranIOURefLstViewModel.cs" />
     <Compile Include="ViewModel\CapitalTranDtlViewModel.cs" />
@@ -129,6 +131,9 @@
     </Compile>
     <Compile Include="View\ChipTranILst_DICJView.xaml.cs">
       <DependentUpon>ChipTranILst_DICJView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\FinancialCentreView_Inactive.xaml.cs">
+      <DependentUpon>FinancialCentreView_Inactive.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\GroupMarkerInfoView.xaml.cs">
       <DependentUpon>GroupMarkerInfoView.xaml</DependentUpon>
@@ -356,6 +361,12 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetProgramCentreAgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetRollingApplicationAgent_ByAPPRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetRollingApplication_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetRollTranForGroupMarkerInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -494,6 +505,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\ChipTranILst_DICJView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\FinancialCentreView_Inactive.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
