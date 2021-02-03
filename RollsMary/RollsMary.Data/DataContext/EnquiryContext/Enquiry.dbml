@@ -472,19 +472,4 @@
       <Column Name="record_count" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetTranLogDetail" Method="GetTranLogDetail">
-    <Parameter Name="pTranLogRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetTranLogDetailResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wType" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wObjectName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wAction" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Column Name="wOldValue" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="wNewValue" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wTranLogRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wUpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
 </Database>

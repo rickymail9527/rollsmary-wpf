@@ -1572,9 +1572,6 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetTeamMemberList_AgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetTranLogDetailRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetUsrSMSGroupSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

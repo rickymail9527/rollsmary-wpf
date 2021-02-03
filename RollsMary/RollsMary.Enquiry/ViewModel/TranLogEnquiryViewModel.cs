@@ -1,6 +1,5 @@
 ﻿
 using RollsMary.Base.Model;
-using RollsMary.Share.Models;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Enquiry.EnquiryService;
@@ -13,8 +12,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Controls;
-using GalaSoft.MvvmLight.Command;
-using System.Windows.Input;
 
 namespace RollsMary.Enquiry.ViewModel {
     public class TranLogEnquiryViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -91,18 +88,6 @@ namespace RollsMary.Enquiry.ViewModel {
         public ObservableCollection<GetEnquiryTranLogResult> EnquiryTranLogResult {
             get { return _EnquiryTranLogResult; }
             set { Set(() => EnquiryTranLogResult, ref _EnquiryTranLogResult, value); }
-        }
-
-        //detail button
-        private ICommand _PopDetail;
-
-        public ICommand PopDetail {
-            get {
-                if (_PopDetail == null) {
-                    _PopDetail = new RelayCommand<GetEnquiryTranLogResult>((param) => OnShowDetail(param.RowID));
-                }
-                return _PopDetail;
-            }
         }
         #endregion
 
@@ -255,26 +240,6 @@ namespace RollsMary.Enquiry.ViewModel {
             _spvm.UcCompanyVM.wCompNo = LoginInfo.wCompNo;
             _spvm.UcDateTimePeriodVM.wFmDate = LoginInfo.wDateStartTime;
             _spvm.UcDateTimePeriodVM.wToDate = (DateTime.UtcNow.AddHours(8) > LoginInfo.wDateEndTime) ? DateTime.UtcNow.AddHours(8) : LoginInfo.wDateEndTime;
-        }
-
-        private async void OnShowDetail(long tranLogRid) {
-            List<GetTranLogDetailResult> _tranLogDetailList = new List<GetTranLogDetailResult>();
-            IsBusy = true;
-            try {
-                GetTranLogDetailRt _rt = new GetTranLogDetailRt() {
-                    pTranLogRowID = tranLogRid
-                };
-
-                GetTranLogDetailRp _a = await _repository.GetTranLogDetail(_rt);
-                if (_a.msg == "OK" && _a.wRecordCount > 0) {
-                    _tranLogDetailList = _a.wLst.ToList();
-                    CreatePopup(typeof(View.Popup.PopupTranLogDtlView), ViewModelCode.AGENTLOGCHANGEDTL, new ModelBase() { bData = _tranLogDetailList.OrderBy(q => q.RowID).ToList() }, true);
-                } else {
-                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                }
-            } finally {
-                IsBusy = false;
-            }
         }
         #endregion
     }

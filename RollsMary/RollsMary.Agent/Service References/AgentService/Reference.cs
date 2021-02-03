@@ -78,7 +78,6 @@ namespace RollsMary.Agent.AgentService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Agent.AgentService.GetSunPosExpTranListRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Agent.AgentService.GetSunPosExpTranSummaryByAgentCageRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Agent.AgentService.GetSunPosExpTranDtlRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Agent.AgentService.SetTranLogDetailRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Agent.AgentService.GetCustWinLossTranListRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Agent.AgentService.GetPokerCustWinLossTranListRt))]
@@ -3457,29 +3456,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pYearMthField, value) != true)) {
                     this.pYearMthField = value;
                     this.RaisePropertyChanged("pYearMth");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetTranLogDetailRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class SetTranLogDetailRt : RollsMary.Agent.AgentService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.GetTranLogDetailResult[] pDataField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.GetTranLogDetailResult[] pData {
-            get {
-                return this.pDataField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pDataField, value) != true)) {
-                    this.pDataField = value;
-                    this.RaisePropertyChanged("pData");
                 }
             }
         }
@@ -7687,9 +7663,6 @@ namespace RollsMary.Agent.AgentService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Agent.AgentService.GetAgentExtByAgentCodeInResult[] pDataField;
         
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.GetTranLogDetailResult[] pTranLogDetailField;
-        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Agent.AgentService.GetAgentExtByAgentCodeInResult[] pData {
             get {
@@ -7699,19 +7672,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pDataField, value) != true)) {
                     this.pDataField = value;
                     this.RaisePropertyChanged("pData");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.GetTranLogDetailResult[] pTranLogDetail {
-            get {
-                return this.pTranLogDetailField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pTranLogDetailField, value) != true)) {
-                    this.pTranLogDetailField = value;
-                    this.RaisePropertyChanged("pTranLogDetail");
                 }
             }
         }
@@ -14783,51 +14743,6 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTranLogDetailRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class GetTranLogDetailRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pTranLogRowIDField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pTranLogRowID {
-            get {
-                return this.pTranLogRowIDField;
-            }
-            set {
-                if ((this.pTranLogRowIDField.Equals(value) != true)) {
-                    this.pTranLogRowIDField = value;
-                    this.RaisePropertyChanged("pTranLogRowID");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CheckAccountInfoApplicationByAgentCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class CheckAccountInfoApplicationByAgentCodeInRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -17998,9 +17913,6 @@ namespace RollsMary.Agent.AgentService {
         private RollsMary.Agent.AgentService.GetAgent_ByKeyResult[] pAgentLstDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.GetTranLogDetailResult[] pTranLogDetailField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Agent.AgentService.GetUsrSMSGroupSetResult[] pUsrSMSGroupSetDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -18038,19 +17950,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pAgentLstDataField, value) != true)) {
                     this.pAgentLstDataField = value;
                     this.RaisePropertyChanged("pAgentLstData");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.GetTranLogDetailResult[] pTranLogDetail {
-            get {
-                return this.pTranLogDetailField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pTranLogDetailField, value) != true)) {
-                    this.pTranLogDetailField = value;
-                    this.RaisePropertyChanged("pTranLogDetail");
                 }
             }
         }
@@ -21143,195 +21042,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wWrittenLangField, value) != true)) {
                     this.wWrittenLangField = value;
                     this.RaisePropertyChanged("wWrittenLang");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTranLogDetailResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.AgentContext")]
-    [System.SerializableAttribute()]
-    public partial class GetTranLogDetailResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wActionField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wCurDateTimeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wNewValueField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wObjectNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wOldValueField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wTranLogRowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wUpdDTField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
-            get {
-                return this.RowIDField;
-            }
-            set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAction {
-            get {
-                return this.wActionField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wActionField, value) != true)) {
-                    this.wActionField = value;
-                    this.RaisePropertyChanged("wAction");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wCurDateTime {
-            get {
-                return this.wCurDateTimeField;
-            }
-            set {
-                if ((this.wCurDateTimeField.Equals(value) != true)) {
-                    this.wCurDateTimeField = value;
-                    this.RaisePropertyChanged("wCurDateTime");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wNewValue {
-            get {
-                return this.wNewValueField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wNewValueField, value) != true)) {
-                    this.wNewValueField = value;
-                    this.RaisePropertyChanged("wNewValue");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wObjectName {
-            get {
-                return this.wObjectNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wObjectNameField, value) != true)) {
-                    this.wObjectNameField = value;
-                    this.RaisePropertyChanged("wObjectName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wOldValue {
-            get {
-                return this.wOldValueField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wOldValueField, value) != true)) {
-                    this.wOldValueField = value;
-                    this.RaisePropertyChanged("wOldValue");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStatus {
-            get {
-                return this.wStatusField;
-            }
-            set {
-                if ((this.wStatusField.Equals(value) != true)) {
-                    this.wStatusField = value;
-                    this.RaisePropertyChanged("wStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wTranLogRowID {
-            get {
-                return this.wTranLogRowIDField;
-            }
-            set {
-                if ((this.wTranLogRowIDField.Equals(value) != true)) {
-                    this.wTranLogRowIDField = value;
-                    this.RaisePropertyChanged("wTranLogRowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wType {
-            get {
-                return this.wTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
-                    this.wTypeField = value;
-                    this.RaisePropertyChanged("wType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wUpdDT {
-            get {
-                return this.wUpdDTField;
-            }
-            set {
-                if ((this.wUpdDTField.Equals(value) != true)) {
-                    this.wUpdDTField = value;
-                    this.RaisePropertyChanged("wUpdDT");
                 }
             }
         }
@@ -64354,26 +64064,6 @@ namespace RollsMary.Agent.AgentService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetTranLogDetailRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class GetTranLogDetailRp : RollsMary.Base.BaseService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.GetTranLogDetailResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.GetTranLogDetailResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
             }
         }
     }
@@ -108755,18 +108445,6 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetSunPosExpTranDtl", ReplyAction="http://tempuri.org/IAgentService/GetSunPosExpTranDtlResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetSunPosExpTranDtlRp> GetSunPosExpTranDtlAsync(RollsMary.Agent.AgentService.GetSunPosExpTranDtlRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetTranLogDetail", ReplyAction="http://tempuri.org/IAgentService/SetTranLogDetailResponse")]
-        string SetTranLogDetail(RollsMary.Agent.AgentService.SetTranLogDetailRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetTranLogDetail", ReplyAction="http://tempuri.org/IAgentService/SetTranLogDetailResponse")]
-        System.Threading.Tasks.Task<string> SetTranLogDetailAsync(RollsMary.Agent.AgentService.SetTranLogDetailRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetTranLogDetail", ReplyAction="http://tempuri.org/IAgentService/GetTranLogDetailResponse")]
-        RollsMary.Agent.AgentService.GetTranLogDetailRp GetTranLogDetail(RollsMary.Agent.AgentService.GetTranLogDetailRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetTranLogDetail", ReplyAction="http://tempuri.org/IAgentService/GetTranLogDetailResponse")]
-        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetTranLogDetailRp> GetTranLogDetailAsync(RollsMary.Agent.AgentService.GetTranLogDetailRt pRt);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/CheckAccountInfoApplicationByAgentCodeIn", ReplyAction="http://tempuri.org/IAgentService/CheckAccountInfoApplicationByAgentCodeInResponse" +
             "")]
         RollsMary.Agent.AgentService.CheckAccountInfoApplicationByAgentCodeInRp CheckAccountInfoApplicationByAgentCodeIn(RollsMary.Agent.AgentService.CheckAccountInfoApplicationByAgentCodeInRt pRt);
@@ -110573,22 +110251,6 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetSunPosExpTranDtlRp> GetSunPosExpTranDtlAsync(RollsMary.Agent.AgentService.GetSunPosExpTranDtlRt pRt) {
             return base.Channel.GetSunPosExpTranDtlAsync(pRt);
-        }
-        
-        public string SetTranLogDetail(RollsMary.Agent.AgentService.SetTranLogDetailRt pRt) {
-            return base.Channel.SetTranLogDetail(pRt);
-        }
-        
-        public System.Threading.Tasks.Task<string> SetTranLogDetailAsync(RollsMary.Agent.AgentService.SetTranLogDetailRt pRt) {
-            return base.Channel.SetTranLogDetailAsync(pRt);
-        }
-        
-        public RollsMary.Agent.AgentService.GetTranLogDetailRp GetTranLogDetail(RollsMary.Agent.AgentService.GetTranLogDetailRt pRt) {
-            return base.Channel.GetTranLogDetail(pRt);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetTranLogDetailRp> GetTranLogDetailAsync(RollsMary.Agent.AgentService.GetTranLogDetailRt pRt) {
-            return base.Channel.GetTranLogDetailAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.CheckAccountInfoApplicationByAgentCodeInRp CheckAccountInfoApplicationByAgentCodeIn(RollsMary.Agent.AgentService.CheckAccountInfoApplicationByAgentCodeInRt pRt) {

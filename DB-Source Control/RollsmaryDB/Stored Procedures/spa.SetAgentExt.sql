@@ -21,7 +21,6 @@ CREATE PROCEDURE [spa].[SetAgentExt]
 	  @pMainCompNo INT,
 	  @pRtnTable		CHAR(1),		-- Y | N
 	  @pNonceToken VARCHAR(64),
-	  @pLogDetail		XML = NULL,
 	  @pErrCode INT = 0 OUTPUT,
 	  @pErrMsg NVARCHAR(200) OUTPUT
 	)
@@ -720,8 +719,7 @@ AS
 					SELECT
 						@sAgentExtNewXML = (
 											 SELECT
-												*,
-												@pLogDetail AS LogDetail
+												*
 											 FROM
 												#sDataSet_SetAgentExt
 										   FOR

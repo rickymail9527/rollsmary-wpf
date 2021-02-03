@@ -917,44 +917,6 @@ BEGIN TRY
 				@sUpdDt ,
 				@sAuthBy);
 
-		-- insert Log Detail
-		DECLARE	@sLogDetailXML			XML,
-				@sDocHandle				INT,
-				@sFnUpdDt		DATETIME2 = dbo.fnUTC8Now();
-
-		EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pDataXmlNew
-
-		SELECT 
-			wRowNum = ROW_NUMBER() OVER(ORDER BY RowID), 
-			*
-		INTO #sDataSet
-		FROM OPENXML (@sDocHandle, 'DataSet/Record/LogDetail/DataSet/Record', 1)
-		WITH (RowID BIGINT,
-			  wType	NVARCHAR(50),
-			  wObjectName	NVARCHAR(50),
-			  wAction		VARCHAR(10),
-			  wOldValue		NVARCHAR(max),
-			  wNewValue		NVARCHAR(max),
-			  wStatus		CHAR(1),
-			  wTranLogRowID	BIGINT,
-			  wCurDateTime	DATETIME2(7),
-			  wUpdDT		DATETIME2(7))
-
-		UPDATE #sDataSet SET wTranLogRowID = @sLogRowID WHERE wTranLogRowID = 0
-		UPDATE #sDataSet SET wCurDateTime = @sFnUpdDt, wUpdDT = @sFnUpdDt 
-
-		IF EXISTS (
-			SELECT 1
-			FROM #sDataSet
-		) BEGIN 
-			SELECT @sLogDetailXML= (
-				SELECT *
-				FROM #sDataSet
-				FOR XML RAW('Record'), ROOT('DataSet')
-			)
-			EXEC [spa].[SetTranLogDetail] @sLogDetailXML, 'I', 0, '', @pErrCode OUTPUT, @pErrMsg OUTPUT
-		END 
-
 		DECLARE @vXML XML
 		IF ISNULL((SELECT mu.wLineGrp FROM dbo.mUsr mu
 					WHERE mu.RowID = @sUpdBy),'') <> '' 

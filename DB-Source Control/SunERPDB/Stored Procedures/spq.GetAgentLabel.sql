@@ -61,7 +61,6 @@ BEGIN
 		CapitalAmt			NUMERIC(22, 4),
 		MthInterestAmt		NUMERIC(22, 4),
 		CreateDate			DATETIME2(7),
-		AgentStatus			CHAR(1)
 	)
 
 	CREATE TABLE #sAgentLabel (
@@ -74,17 +73,14 @@ BEGIN
 		IsCapitalCode			VARCHAR(20),
 		IsStoreCashChipCode		VARCHAR(20),
 		FreezeGiftCode			VARCHAR(20), -- added on 13/01/2020
-		IsCFInactive			VARCHAR(20), -- added on 26/01/2021
-		IsInactive				VARCHAR(20),-- added on 26/01/2021
-		AccountTitleCode		VARCHAR(50),
+		AccountTitleCode		VARCHAR(50)
+		
 	)
 
 	CREATE TABLE #sAgentRollLabelLst (
 		AgentCodeIn			VARCHAR(14),
 		IsHighlyValued		CHAR(1),
-		IsStar				CHAR(1),
-		IsCFInactive		CHAR(1),
-		IsInactive			CHAR(1),
+		IsStar				CHAR(1)
 	)
 
 	CREATE TABLE #sHighDepositAgentList (
@@ -115,8 +111,7 @@ BEGIN
 	    StoreCashChip,
 	    CapitalAmt,
 	    MthInterestAmt,
-		CreateDate,
-		AgentStatus
+		CreateDate
 	)
 	SELECT 
 		ma.wAgentCodeIn,
@@ -125,8 +120,7 @@ BEGIN
 		SUM(ISNULL(mab.wStoreCashChip, 0)) AS wStoreCashChip,
 		SUM(ISNULL(mab.wCapitalAmt, 0)) AS wCapitalAmt,
 		SUM(ISNULL(mab.wMthInterestAmt, 0)) AS wMthInterestAmt,
-		ma.wCreateDate,
-		ma.wStatus
+		ma.wCreateDate
 	FROM RollsMary.dbo.mAgent ma WITH (NOLOCK)	
 	INNER JOIN @vDataSet_XML vdsx ON vdsx.AgentCodeIn = ma.wAgentCodeIn
 	LEFT JOIN RollsMary.dbo.mAgentBal mab WITH (NOLOCK)
@@ -135,8 +129,7 @@ BEGIN
 		ma.wAgentCodeIn,
         ma.wAccountType,
         -- ma.wAgentType, ----removed on 13/01/2020
-		ma.wCreateDate,
-		ma.wStatus
+		ma.wCreateDate
 
 	DECLARE @pOutputRsultJson NVARCHAR(max)
 	IF (SELECT COUNT(*) FROM @vDataSet_XML vdsx) = 1
@@ -178,14 +171,12 @@ BEGIN
 	(
 		AgentCodeIn,
 		IsHighlyValued,
-		IsStar,
-		IsCFInactive
+		IsStar
 	)
 	SELECT 
 		vdsx.AgentCodeIn,
 		ISNULL(mai.wValue, 'N'),
-		ISNULL(mai2.wValue, 'N'),
-		ISNULL(mai3.wValue, 'N')
+		ISNULL(mai2.wValue, 'N')
 	FROM @vDataSet_XML vdsx
 	LEFT JOIN RollsMary.dbo.mAgentIdentity mai
 		ON mai.wAgentCodeIn = vdsx.AgentCodeIn
@@ -193,9 +184,6 @@ BEGIN
 	LEFT JOIN RollsMary.dbo.mAgentIdentity mai2
 		ON mai2.wAgentCodeIn = vdsx.AgentCodeIn
 		AND mai2.wType = 'STAR'
-	LEFT JOIN RollsMary.dbo.mAgentIdentity mai3
-		ON mai3.wAgentCodeIn = vdsx.AgentCodeIn
-		AND mai3.wType = 'CF_INACTIVE'
        
 
 	-- 加一個 "凍" 來顯示特批凍結禮遇這個是用查數易內的 "凍結禮遇", "特批凍結" 的 label.
@@ -229,9 +217,8 @@ BEGIN
 	    IsCapitalCode,
 	    IsStoreCashChipCode,
 		FreezeGiftCode, -- added on 13/01/2020
-		IsCFInactive, -- added on 26/01/2021
-		IsInactive, -- added on 26/01/2021
-		AccountTitleCode
+	    AccountTitleCode
+		
 	)
 	SELECT 
 		sarl.AgentCodeIn,
@@ -243,9 +230,7 @@ BEGIN
 		CASE WHEN salst.CapitalAmt > 0 THEN 'CAPITAL,' ELSE '' END,
 		ISNULL(shdal.HighDepositLvl + ',', ''),
 		CASE WHEN sfgl.AgentCodeIn IS NOT NULL THEN 'FREEZEGIFT,' ELSE '' END, -- added on 13/01/2020
-		CASE WHEN sarl.IsCFInactive = 'Y' THEN 'CF_INACTIVE,' ELSE '' END, -- added on 26/01/2021
-		CASE WHEN salst.AgentStatus = 'I' THEN 'INACTIVE,' ELSE '' END,
-		'ACCTYPE' + mlu.wCode
+		'ACCTYPE' + mlu.wCode 
 	FROM #sAgentLst salst
 	INNER JOIN #sAgentRollLabelLst sarl 
 		ON sarl.AgentCodeIn = salst.AgentCodeIn
@@ -264,7 +249,7 @@ BEGIN
 	    AgentCodeIn,
 	    LabelCodeDisplay
 	)
-	SELECT AgentCodeIn, IsNewAgentCode + IsStarCode + IsHighlyValuedCode + IsMthInterestCode + IsCapitalCode + IsStoreCashChipCode + FreezeGiftCode + IsCFInactive + IsInactive + AccountTitleCode FROM #sAgentLabel
+	SELECT AgentCodeIn, IsNewAgentCode + IsStarCode + IsHighlyValuedCode + IsMthInterestCode + IsCapitalCode + IsStoreCashChipCode + FreezeGiftCode + AccountTitleCode  FROM #sAgentLabel
 
 
 	INSERT INTO #sDataLabelList

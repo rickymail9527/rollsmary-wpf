@@ -18,7 +18,6 @@ namespace RollsMary.Enquiry.ViewModel {
             SimpleIoc.Default.Register<CiscoActionHisEnquiryDtlViewModel>();
             SimpleIoc.Default.Register<CiscoActionHisEnquiryViewModel>();
             SimpleIoc.Default.Register<ApiAuthTranEnquiryViewModel>();
-            SimpleIoc.Default.Register<Popup.PopupTranLogDtlViewModel>();
         }
 
 
@@ -83,13 +82,6 @@ namespace RollsMary.Enquiry.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-        public static Popup.PopupTranLogDtlViewModel PopupTranLogDtlView(string pKey) {
-            string _key = Func.Get_RealKey<Popup.PopupTranLogDtlViewModel>(pKey);
-            Popup.PopupTranLogDtlViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupTranLogDtlViewModel>(_key);
-            _vm.TypeKey = _key;
-            return _vm;
-        }
-
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Enquiry.Service.IEnquiryRepository>();
             SimpleIoc.Default.Unregister<IOU_IOEnquiryViewModel>();
@@ -101,7 +93,6 @@ namespace RollsMary.Enquiry.ViewModel {
             SimpleIoc.Default.Unregister<CiscoActionHisEnquiryViewModel>();
             SimpleIoc.Default.Unregister<CiscoActionHisEnquiryDtlViewModel>();
             SimpleIoc.Default.Unregister<ApiAuthTranEnquiryViewModel>();
-            SimpleIoc.Default.Unregister<Popup.PopupTranLogDtlViewModel>();
         }
     }
 }

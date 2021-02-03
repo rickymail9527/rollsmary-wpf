@@ -262,18 +262,5 @@ namespace RollsMary.Enquiry.Service {
             }
             return _rtn;
         }
-
-        public async Task<GetTranLogDetailRp> GetTranLogDetail(GetTranLogDetailRt pRt) {
-            GetTranLogDetailRp _rtn = new GetTranLogDetailRp();
-            using (var _client = CreateClient()) {
-                try {
-                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
-                    _rtn = await _client.GetTranLogDetailAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
     }
 }

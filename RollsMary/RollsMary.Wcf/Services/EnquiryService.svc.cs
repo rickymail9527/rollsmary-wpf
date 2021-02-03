@@ -314,24 +314,5 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-        public GetTranLogDetailRp GetTranLogDetail(GetTranLogDetailRt pRt) {
-            GetTranLogDetailRp _rp = new GetTranLogDetailRp();
-
-            string _msg = String.Empty;
-
-            try {
-                EnquiryInfo _info = new EnquiryInfo();
-                _rp.wLst = _info.GetTranLogDetail(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
-            }
-
-            return _rp;
-        }
-
     }
 }

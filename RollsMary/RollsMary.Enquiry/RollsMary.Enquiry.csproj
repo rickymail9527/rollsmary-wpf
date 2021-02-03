@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -79,7 +79,6 @@
     <Compile Include="Service\IEnquiryRepository.cs" />
     <Compile Include="ViewModel\ApiAuthTranEnquiryViewModel.cs" />
     <Compile Include="ViewModel\CiscoActionHisEnquiryDtlViewModel.cs" />
-    <Compile Include="ViewModel\Popup\PopupTranLogDtlViewModel.cs" />
     <Compile Include="ViewModel\SettleCommisionEnquiryViewModel.cs" />
     <Compile Include="ViewModel\IOU_IOEnquiryViewModel.cs" />
     <Compile Include="ViewModel\PoteRollingAgenEnquiryViewModel.cs" />
@@ -93,9 +92,6 @@
     </Compile>
     <Compile Include="View\CiscoActionHisEnquiryDtlView.xaml.cs">
       <DependentUpon>CiscoActionHisEnquiryDtlView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\Popup\PopupTranLogDtlView.xaml.cs">
-      <DependentUpon>PopupTranLogDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SettleCommisionEnquiryView.xaml.cs">
       <DependentUpon>SettleCommisionEnquiryView.xaml</DependentUpon>
@@ -130,10 +126,6 @@
     <Page Include="View\CiscoActionHisEnquiryDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\Popup\PopupTranLogDtlView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\SettleCommisionEnquiryView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -251,9 +243,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\EnquiryService\RollsMary.Enquiry.EnquiryService.GetSMSRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\EnquiryService\RollsMary.Enquiry.EnquiryService.GetTranLogDetailRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>
