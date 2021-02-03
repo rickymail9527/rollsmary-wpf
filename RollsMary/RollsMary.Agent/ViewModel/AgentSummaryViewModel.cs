@@ -2887,33 +2887,36 @@ namespace RollsMary.Agent.ViewModel {
 
                 //2020-12-10 OP#41856 - 查數易監控訊息
                 if (_updateUserRid != 0) {
-                    AgentMonitorRequest _jsonRequest = new AgentMonitorRequest();
-                    _jsonRequest.pSMSType = "AGENT_SUMMARY_MONITOR";
-                    _jsonRequest.pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
-                    _jsonRequest.pUpdBy = _updateUserRid;
-                    _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
-                    _jsonRequest.pCompNo = LoginInfo.wCompNo;
-                    _jsonRequest.pMachineName = LoginInfo.wMachineName;
+                    GetUsr_ByRowIDForAgentRp rp = __repository.GetUsr_ByRowId(_updateUserRid);
+                    if (rp.wLst.wDept == "CAGE") {
+                        AgentMonitorRequest _jsonRequest = new AgentMonitorRequest();
+                        _jsonRequest.pSMSType = "AGENT_SUMMARY_MONITOR";
+                        _jsonRequest.pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                        _jsonRequest.pUpdBy = _updateUserRid;
+                        _jsonRequest.pUpdDT = DateTime.UtcNow.AddHours(8);
+                        _jsonRequest.pCompNo = LoginInfo.wCompNo;
+                        _jsonRequest.pMachineName = LoginInfo.wMachineName;
 
-                    Share.Models.SMS.SetSunERPSMSModel sunERPSMSModel = new Share.Models.SMS.SetSunERPSMSModel();
-                    sunERPSMSModel.RowID = 0;
-                    sunERPSMSModel.CompNo = LoginInfo.wCompNo;
-                    sunERPSMSModel.SMSType = "AGENT_SUMMARY_MONITOR";
-                    sunERPSMSModel.ReferRID = Int64.Parse(GetAgentSummaryRt.pAgentCodeIn);
-                    sunERPSMSModel.UUID = "";
-                    sunERPSMSModel.JsonRequest = JsonConvert.SerializeObject(_jsonRequest);
-                    sunERPSMSModel.JsonContent = "";
-                    sunERPSMSModel.RecStatus = "O";
-                    sunERPSMSModel.CrtDT = DateTime.UtcNow.AddHours(8);
-                    sunERPSMSModel.CrtBy = _updateUserRid;
-                    sunERPSMSModel.UpdDT = DateTime.UtcNow.AddHours(8);
-                    sunERPSMSModel.UpdBy = _updateUserRid;
-                    sunERPSMSModel.Response = "";
-                    sunERPSMSModel.Priority = 5;
-                    sunERPSMSModel.ActionDT = DateTime.UtcNow.AddHours(8).AddMinutes(10);
+                        Share.Models.SMS.SetSunERPSMSModel sunERPSMSModel = new Share.Models.SMS.SetSunERPSMSModel();
+                        sunERPSMSModel.RowID = 0;
+                        sunERPSMSModel.CompNo = LoginInfo.wCompNo;
+                        sunERPSMSModel.SMSType = "AGENT_SUMMARY_MONITOR";
+                        sunERPSMSModel.ReferRID = Int64.Parse(GetAgentSummaryRt.pAgentCodeIn);
+                        sunERPSMSModel.UUID = "";
+                        sunERPSMSModel.JsonRequest = JsonConvert.SerializeObject(_jsonRequest);
+                        sunERPSMSModel.JsonContent = "";
+                        sunERPSMSModel.RecStatus = "O";
+                        sunERPSMSModel.CrtDT = DateTime.UtcNow.AddHours(8);
+                        sunERPSMSModel.CrtBy = _updateUserRid;
+                        sunERPSMSModel.UpdDT = DateTime.UtcNow.AddHours(8);
+                        sunERPSMSModel.UpdBy = _updateUserRid;
+                        sunERPSMSModel.Response = "";
+                        sunERPSMSModel.Priority = 5;
+                        sunERPSMSModel.ActionDT = DateTime.UtcNow.AddHours(8).AddMinutes(10);
 
 
-                    SendBaseSunERPSMSResultAsync(sunERPSMSModel);
+                        SendBaseSunERPSMSResultAsync(sunERPSMSModel);
+                    }
                 }
 
 
@@ -5617,7 +5620,7 @@ namespace RollsMary.Agent.ViewModel {
                 RaisePropertyChanged("VisFinancialCentre_Inactive");
             }
         }
-        
+
         public Visibility VisFinancialCentre_active {
             get {
                 bool _rtn = VisWithdrawChipBook == Visibility.Visible && AgentSummaryData != null && AgentSummaryData.wStatus == 'A';
@@ -8992,7 +8995,7 @@ namespace RollsMary.Agent.ViewModel {
                                 ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                             }
                         }
-           
+
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _getAgentSummary_TripPoint.msg);
                     }
