@@ -734,7 +734,7 @@ namespace RollsMary.Agent.ViewModel {
                          new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
                          //new List<GetAgentAccountTypeTranV2LstResult>() { _AgentAccountTypeLog },
                          new List<GetAgentAccountTypeTranV2LstResult>() { },
-                         'U');
+                     'U', new List<GetTranLogDetailResult> { });
                         if (_rtn.msg == "OK") {
 
                             ShowMessage(DialogType.Information, Lang.global_msgSuccess);

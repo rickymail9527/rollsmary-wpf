@@ -1,11 +1,11 @@
-﻿using Newtonsoft.Json;
-using RollsMary.Agent.AgentService;
-using RollsMary.Share.Class;
-using RollsMary.Share.Global;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
+using RollsMary.Agent.AgentService;
+using RollsMary.Share.Class;
+using RollsMary.Share.Global;
 
 namespace RollsMary.Agent.Service {
 
@@ -965,7 +965,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType) {
+        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType, List<GetTranLogDetailResult> pTranLogDetail) {
             SetAgentRp _rtn = new SetAgentRp();
             using (var _client = CreateClient()) {
                 try {
@@ -976,7 +976,8 @@ namespace RollsMary.Agent.Service {
                         pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
                         pAgentAccountTypeLogData = pAgentAccountTypeLogData.ToArray(),
                         bActionType = pActionType,
-                        bMainCompNo = LoginInfo.wCompMainNo
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        pTranLogDetail = pTranLogDetail.ToArray()
                     });
                 } catch (Exception ex) {
                     throw ex;
