@@ -632,33 +632,45 @@ BEGIN
 
 
 	-- OP#42212, 存款回贈更改 20201228
+	;WITH cteAgentChipIntType AS  
+	(
+		SELECT TOP 1
+		acit.AgentCodeIn AS wAgentCodeIn,
+		acit.ChipIntType AS wLabel,
+		0 AS wSeq ,
+		( CASE
+				WHEN acit.ChipIntType = 'HOLD_INT'
+					THEN '#B63A49'
+				WHEN acit.ChipIntType = 'EXPIRE_INT'
+					THEN '#FFFFFF'
+			END ) AS wTextColor,
+		( CASE
+				WHEN acit.ChipIntType = 'HOLD_INT'
+					THEN '#FBE900'
+				WHEN acit.ChipIntType = 'EXPIRE_INT'
+					THEN '#555555'
+			END ) AS wBGColor,
+		 (
+			CASE
+				WHEN acit.ChipIntType = 'HOLD_INT'
+					THEN N'保留日息'
+				WHEN acit.ChipIntType = 'EXPIRE_INT'
+					THEN N'暫停日息'
+				 END ) AS  wTitle
+		FROM SUNERP.dbo.AgentChipIntType acit 
+		WHERE acit.AgentCodeIn = @pAgentCodeIn
+		ORDER BY acit.YearMth desc
+	)
 	INSERT INTO #GetAgentLabel_ResultData ( wAgentCodeIn, wLabel, wSeq, wTextColor, wBGColor, wTitle )
-	SELECT TOP 1 
-	acit.AgentCodeIn AS wAgentCodeIn,
-	acit.ChipIntType AS wLabel,
-	0 AS wSeq ,
-	( CASE
-			WHEN acit.ChipIntType = 'HOLD_INT'
-				THEN '#B63A49'
-			WHEN acit.ChipIntType = 'EXPIRE_INT'
-				THEN '#FFFFFF'
-		END ) AS wTextColor,
-	( CASE
-			WHEN acit.ChipIntType = 'HOLD_INT'
-				THEN '#FBE900'
-			WHEN acit.ChipIntType = 'EXPIRE_INT'
-				THEN '#555555'
-        END ) AS wBGColor,
-	 (
-		CASE
-			WHEN acit.ChipIntType = 'HOLD_INT'
-				THEN N'保留日息'
-			WHEN acit.ChipIntType = 'EXPIRE_INT'
-				THEN N'暫停日息'
-             END ) AS  wTitle
-	FROM SUNERP.dbo.AgentChipIntType acit 
-	WHERE acit.AgentCodeIn = @pAgentCodeIn AND (acit.ChipIntType = 'HOLD_INT' OR acit.ChipIntType = 'EXPIRE_INT')
-	ORDER BY acit.YearMth desc
+	SELECT caci.wAgentCodeIn,
+           caci.wLabel,
+           caci.wSeq,
+           caci.wTextColor,
+           caci.wBGColor,
+           caci.wTitle
+	FROM cteAgentChipIntType caci
+	WHERE caci.wLabel = 'HOLD_INT' OR caci.wLabel = 'EXPIRE_INT'
+
 
 	--Convert Lang
 	UPDATE rd

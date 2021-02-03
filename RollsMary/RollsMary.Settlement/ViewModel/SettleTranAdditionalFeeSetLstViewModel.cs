@@ -73,14 +73,6 @@ namespace RollsMary.Settlement.ViewModel {
                     });
 
                     //貨幣
-                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { 
-                    //    pControl = SearchControl.CurrCode, 
-                    //    pSeq = 3, 
-                    //    pVisibility = true, 
-                    //    pCompIsShowCurrCode = false,
-                    //    pParentPanel = ParentPanel.NormalPanel 
-                    //});;
-
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList2,
                         pVisibility = true,
@@ -90,7 +82,6 @@ namespace RollsMary.Settlement.ViewModel {
                         pUcList_ShowType = UcListShowType.ComboBox,
                         pParentPanel = ParentPanel.NormalPanel,
                     });
-
 
                 }
                 return _spvm;

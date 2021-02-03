@@ -3,6 +3,9 @@ GO
 SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [spa].[SetAdditionalFeeExpTran] (
+
+	/* 2020-01-28 , OP#42165 [新會籍] 行程積分 - 扣減行程積分生成負消費 */
+
 	/*
 		exec  [spa].[SetAdditionalFeeExpTran] 10, '10000000015857', N'陳大明', '2021-01-20 16:26:57',
 												'2021-01-20 16:26:57','HKD','',1.00,1000000124,'', N'陳大明',0,''
