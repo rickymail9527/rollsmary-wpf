@@ -1133,7 +1133,7 @@
             this.chartControl1.ChartBorder = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(System.Drawing.Color.Transparent, 0, DataDynamics.ActiveReports.Chart.Graphics.LineStyle.None), 0, System.Drawing.Color.Black);
             this.chartControl1.ColorPalette = DataDynamics.ActiveReports.Chart.ColorPalette.Greens;
             this.chartControl1.Height = 4.05F;
-            this.chartControl1.Left = 11.049F;
+            this.chartControl1.Left = 10.684F;
             legend4.Alignment = DataDynamics.ActiveReports.Chart.Alignment.Right;
             legend4.Backdrop = new DataDynamics.ActiveReports.Chart.BackdropItem(System.Drawing.Color.White, ((byte)(128)));
             legend4.Border = new DataDynamics.ActiveReports.Chart.Border(new DataDynamics.ActiveReports.Chart.Graphics.Line(), 0, System.Drawing.Color.Black);
@@ -1194,7 +1194,7 @@
             this.chartControl1.Titles.AddRange(new DataDynamics.ActiveReports.Chart.Title[] {
             title15,
             title16});
-            this.chartControl1.Top = 3.8F;
+            this.chartControl1.Top = 3.823F;
             this.chartControl1.UIOptions = DataDynamics.ActiveReports.Chart.UIOptions.ForceHitTesting;
             this.chartControl1.Width = 4.829001F;
             // 
@@ -2279,19 +2279,19 @@
             // txtStarRefOne
             // 
             this.txtStarRefOne.Height = 0.2F;
-            this.txtStarRefOne.Left = 8.398001F;
+            this.txtStarRefOne.Left = 8.066F;
             this.txtStarRefOne.Name = "txtStarRefOne";
             this.txtStarRefOne.OutputFormat = "";
             this.txtStarRefOne.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-style: italic; text-align: right; ver" +
     "tical-align: middle; ddo-char-set: 136";
             this.txtStarRefOne.Text = "*以月結滙率折合港幣計算以供参考\r\n";
-            this.txtStarRefOne.Top = 2.034F;
+            this.txtStarRefOne.Top = 2.044F;
             this.txtStarRefOne.Width = 7.48F;
             // 
             // txtStarRefTwo
             // 
             this.txtStarRefTwo.Height = 0.2F;
-            this.txtStarRefTwo.Left = 8.56F;
+            this.txtStarRefTwo.Left = 8.22F;
             this.txtStarRefTwo.Name = "txtStarRefTwo";
             this.txtStarRefTwo.OutputFormat = "";
             this.txtStarRefTwo.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-style: italic; text-align: right; ver" +
@@ -2322,18 +2322,18 @@
             this.srBFPointSummary.Name = "srBFPointSummary";
             this.srBFPointSummary.Report = null;
             this.srBFPointSummary.ReportName = "BFPointSummary";
-            this.srBFPointSummary.Top = 2.141F;
+            this.srBFPointSummary.Top = 2.151F;
             this.srBFPointSummary.Width = 8F;
             // 
             // subReport1
             // 
             this.subReport1.CloseBorder = false;
             this.subReport1.Height = 1.482F;
-            this.subReport1.Left = 11.02F;
+            this.subReport1.Left = 10.684F;
             this.subReport1.Name = "subReport1";
             this.subReport1.Report = null;
             this.subReport1.ReportName = "RollingSummart";
-            this.subReport1.Top = 2.224F;
+            this.subReport1.Top = 2.244F;
             this.subReport1.Width = 4.865999F;
             // 
             // tbComm_TWD
@@ -2596,7 +2596,7 @@
             // txtStarRefThree
             // 
             this.txtStarRefThree.Height = 0.2F;
-            this.txtStarRefThree.Left = 7.995F;
+            this.txtStarRefThree.Left = 7.791F;
             this.txtStarRefThree.Name = "txtStarRefThree";
             this.txtStarRefThree.OutputFormat = "";
             this.txtStarRefThree.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-style: italic; text-align: right; ver" +
@@ -2973,7 +2973,7 @@
             this.tbThailand,
             this.tbJapanese,
             this.txtJapanese});
-            this.reportHeader1.Height = 1.340417F;
+            this.reportHeader1.Height = 1.309167F;
             this.reportHeader1.Name = "reportHeader1";
             this.reportHeader1.Format += new System.EventHandler(this.reportHeader1_Format);
             // 
@@ -3612,7 +3612,7 @@
             this.PageSettings.Orientation = DataDynamics.ActiveReports.Document.PageOrientation.Landscape;
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 15.95583F;
+            this.PrintWidth = 15.58083F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);

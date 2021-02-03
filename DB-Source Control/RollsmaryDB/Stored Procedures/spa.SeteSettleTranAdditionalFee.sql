@@ -6,8 +6,9 @@ GO
 CREATE PROCEDURE [spa].[SeteSettleTranAdditionalFee]
 (
 /*
-   Table: eSettleTranAdditionalFee (Insert/Update/Delete)
+	-- 2020-01-28 , SUNERP-6508 OP#42456,月結加入額外支出 -- 
 
+	Table: eSettleTranAdditionalFee (Insert/Update/Delete)
 
 	EXEC [spa].[SeteSettleTranAdditionalFee]
 	"I",

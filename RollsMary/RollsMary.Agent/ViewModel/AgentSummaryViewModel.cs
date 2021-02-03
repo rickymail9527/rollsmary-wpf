@@ -8968,16 +8968,31 @@ namespace RollsMary.Agent.ViewModel {
 
                     if (_getAgentSummary_TripPoint.msg == "OK") {
                         //if (_getAgentSummary_TripPoint.wLst.Count() > 0) {
-                            CreatePopup(typeof(View.Popup.PopupAgentListView), "",
-                                new PopupAgentListModel() {
-                                    pView = _GridView,
-                                    pDataSet = new List<object>(_getAgentSummary_TripPoint.wLst),
-                                    pTitle = Lang.txtDetailInfo
-                                },
-                            true, ActionType.NONE);
+                        //    CreatePopup(typeof(View.Popup.PopupAgentListView), "",
+                        //        new PopupAgentListModel() {
+                        //            pView = _GridView,
+                        //            pDataSet = new List<object>(_getAgentSummary_TripPoint.wLst),
+                        //            pTitle = Lang.txtDetailInfo
+                        //        },
+                        //    true, ActionType.NONE);
                         //} else {
                         //    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         //}
+
+                        if (_getAgentSummary_TripPoint != null) {
+                            CreatePopup(typeof(View.Popup.PopupAgentListView), "",
+                               new PopupAgentListModel() {
+                                   pView = _GridView,
+                                   pDataSet = new List<object>(_getAgentSummary_TripPoint.wLst),
+                                   pTitle = Lang.txtDetailInfo
+                               },
+                           true, ActionType.NONE);
+
+                            if (_getAgentSummary_TripPoint.wLst.Count() == 0) {
+                                ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                            }
+                        }
+           
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _getAgentSummary_TripPoint.msg);
                     }

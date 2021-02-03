@@ -12559,8 +12559,8 @@
 	<data name="typeAGENTCATEGORYLST_Core" xml:space="preserve">
     <value>代理類別管理</value>
   </data>
-		<data name="txtAdditionalFeeAmt" xml:space="preserve">
-    <value>額外支出</value>
+  <data name="txtAdditionalFeeAmt" xml:space="preserve">
+    <value>額外支出(萬)</value>
   </data>
   <data name="typeSETTLEADDFEESETDTLT_Core" xml:space="preserve">
     <value>額外支出記錄</value>
