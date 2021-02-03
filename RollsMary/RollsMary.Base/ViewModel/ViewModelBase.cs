@@ -397,7 +397,7 @@ namespace RollsMary.Base.ViewModel {
             pFunctionCd = pFunctionCd == "" ? FunctionCd : pFunctionCd;
             if (pCheckType == Action_CheckingType.ActionCode) {
                 UpdateUserRid = null;
-                UpdateUserActionCd = null;
+                UpdateUserActionCd = null; 
             }
             if (pCheckType == Action_CheckingType.AuthCode) {
                 UpdateAuthRid = null;

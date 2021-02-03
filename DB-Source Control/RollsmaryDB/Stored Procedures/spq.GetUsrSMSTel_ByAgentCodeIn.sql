@@ -9,7 +9,7 @@ AS
         SET NOCOUNT ON;
 	
 		;WITH cteAllUsrSMSTel AS (
-			SELECT RowID, wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wManageLvlAgentCodeIn, wSeq, wCountryCode, eust.wSunBinding,eust.wStatus, eust.wReferrerRid
+			SELECT RowID, wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wManageLvlAgentCodeIn, wSeq, wCountryCode, eust.wSunBinding,eust.wStatus--, eust.wReferrerProfileRID
 			FROM dbo.eUsrSMSTel AS eust WITH (nolock)
 			WHERE eust.wStatus <> 'T'
 			-- UNION ALL
@@ -25,11 +25,11 @@ AS
                 ust.wTel,
                 ust.wSMSGrp,
                 ust.wManageLvlAgentCodeIn,
-                ust.wSeq,
+                IIF(ust.wSeq=0,1,ust.wSeq) AS wSeq,
 				ust.wCountryCode,
 				ust.wSunBinding,
 				ust.wStatus
-				, ust.wReferrerRid
+				--, ust.wReferrerProfileRID
         FROM    cteAllUsrSMSTel ust
         WHERE   ust.wAgentCodeIn = @pAgentCodeIn
 		;

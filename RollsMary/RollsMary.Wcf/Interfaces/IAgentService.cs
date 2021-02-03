@@ -619,6 +619,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "../GetAgentSummary_TripPoint")]
+        GetAgentSummary_TripPointRp GetAgentSummary_TripPoint(GetAgentSummary_TripPointRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "../GetAgentCompanyStoreCard")]
         GetAgentCompanyStoreCardRp GetAgentCompanyStoreCard(GetAgentCompanyStoreCardRt pRt);
 
@@ -1368,5 +1373,17 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTranLogDetail")]
         GetTranLogDetailRp GetTranLogDetail(GetTranLogDetailRt pRt);
+        
+        
+         [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CheckAccountInfoApplicationByAgentCodeIn")]
+        CheckAccountInfoApplicationByAgentCodeInRp CheckAccountInfoApplicationByAgentCodeIn(CheckAccountInfoApplicationByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessAccountInfoApplication")]
+        ResponseModels.SetBaseRp SetProcessAccountInfoApplication(SetProcessAccountInfoApplicationRt pRt);
+   
     }
 }

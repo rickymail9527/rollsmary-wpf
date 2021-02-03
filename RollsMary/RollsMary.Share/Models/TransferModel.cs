@@ -229,6 +229,23 @@ namespace RollsMary.Share.Models {
         /// </summary>
         public char wIsFreeHandlingFee { get { return _wIsFreeHandlingFee; } set { _wIsFreeHandlingFee = value; } }
 
+        private long _wAppRID;
+        /// <summary>
+        /// 核准ID
+        /// </summary>
+        public long wAppRID  { get { return _wAppRID; } set { _wAppRID = value; } }
+
+
+        private char _wBypassInactive = 'N';
+        /// <summary>
+        /// 不活躍戶口可以做某D 動作
+        /// FinancialCentreViewModel_Inactive
+        /// 凍結 解凍 存款 消費
+        /// </summary>
+        public char wBypassInactive { get { return _wBypassInactive; } set { _wBypassInactive = value; } }
+
+
+
 
         /// <summary>
         /// Transfer Detail

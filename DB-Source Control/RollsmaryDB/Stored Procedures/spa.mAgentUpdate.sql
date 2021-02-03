@@ -55,7 +55,7 @@ BEGIN TRY
 	@wRelativeName NVARCHAR(30), @wRelativeDepartment NVARCHAR(50), @wAgentCreateAmt NVARCHAR(20), @wOperateBidPwd VARCHAR(64), @wPercentAgent NVARCHAR(20), 
 	@wPercentPlayer NVARCHAR(20), @wIsDirectCreditAcc CHAR(1), @wNoIVR CHAR(10), @wImportRid BIGINT, @wFormNumber VARCHAR(20), @wViewGrp VARCHAR(50), @wWeChat NVARCHAR(30), 
 	@wIDExpireDate DATE, @wExpTerminate CHAR(1), @wExpAutoTransfer CHAR(1), @wSMS_Remark NVARCHAR(50), @wWhatsapp VARCHAR(50), @wLine VARCHAR(50), @wExpireDatetime DATETIME2, 
-	@wEliteMember VARCHAR(15), @wOthersIDType NVARCHAR(50), @wLvl2CreditContractNo NVARCHAR(50), @wReferrerRid BIGINT
+	@wEliteMember VARCHAR(15), @wOthersIDType NVARCHAR(50), @wLvl2CreditContractNo NVARCHAR(50), @wReferrerProfileRID BIGINT
 	DECLARE @wTelebetCurrCode varchar(3)
 
     DECLARE @vCurrYearMth NVARCHAR(6), @vAgentLevelRowID BIGINT, @vAgentLevelRowTot INT, @vAgentLevelRowReserved INT
@@ -101,7 +101,7 @@ BEGIN TRY
 		wOperateBidPwd VARCHAR(64), wPercentAgent NVARCHAR(20), wPercentPlayer NVARCHAR(20), wIsDirectCreditAcc CHAR(1), wNoIVR CHAR(10), wImportRid BIGINT, wFormNumber VARCHAR(20), 
 		wViewGrp VARCHAR(50), wWeChat NVARCHAR(30), wIDExpireDate DATE, wExpTerminate CHAR(1), wExpAutoTransfer CHAR(1), wSMS_Remark NVARCHAR(50), wWhatsapp VARCHAR(50), wLine VARCHAR(50), 
 		wExpireDatetime DATETIME2, wEliteMember VARCHAR(15), wOthersIDType NVARCHAR(50), wTelebetCurrCode varchar(3), wIsSysTelbPw char(1), wTelbCashType varchar(10),
-		wLvl2CreditContractNo NVARCHAR(50), wReferrerRid BIGINT
+		wLvl2CreditContractNo NVARCHAR(50), wReferrerProfileRID BIGINT
 		)
 
 	SELECT
@@ -140,7 +140,7 @@ BEGIN TRY
 		@wViewGrp = wViewGrp, @wWeChat = wWeChat, @wIDExpireDate = wIDExpireDate, @wExpTerminate = wExpTerminate, @wExpAutoTransfer = wExpAutoTransfer, 
 		@wSMS_Remark = wSMS_Remark, @wWhatsapp = wWhatsapp, @wLine = wLine, @wExpireDatetime = wExpireDatetime, @wEliteMember = wEliteMember, 
 		@wOthersIDType = wOthersIDType, @wTelebetCurrCode = wTelebetCurrCode, @wIsSysTelbPw = wIsSysTelbPw, @wTelbCashType = wTelbCashType,
-		@wLvl2CreditContractNo =wLvl2CreditContractNo, @wReferrerRid = wReferrerRid
+		@wLvl2CreditContractNo =wLvl2CreditContractNo, @wReferrerProfileRID = wReferrerProfileRID
 		
     FROM
     	#DataSet_Agent
@@ -382,7 +382,7 @@ BEGIN TRY
 					wDailCode INT DEFAULT 0,
 					wTel VARCHAR(200),
 					wCountryCode CHAR(3)
-					, wReferrerRid BIGINT
+					, wReferrerProfileRID BIGINT
 
 				)
 
@@ -525,10 +525,10 @@ BEGIN TRY
 					,wSMSGrp
 					,wManageLvlAgentCodeIn
 					,wCountryCode
-					,wReferrerRid
+				--	,wReferrerProfileRID
 				)
 				SELECT 
-					@SMSTelRowID + ROW_NUMBER() OVER (ORDER BY RowID),wAgentCodeIn,NULL AS wCustomerRid, 'AGENT' AS wType, NULL AS wUserLineGrp,wDailCode,tel.wTel,Map.wSMSGrp, NULL, tel.wCountryCode, @wReferrerRid
+					@SMSTelRowID + ROW_NUMBER() OVER (ORDER BY RowID),wAgentCodeIn,NULL AS wCustomerRid, 'AGENT' AS wType, NULL AS wUserLineGrp,wDailCode,tel.wTel,Map.wSMSGrp, NULL, tel.wCountryCode--, @wReferrerProfileRID
 				FROM 
 					#TmpmAgent a 
 				INNER JOIN

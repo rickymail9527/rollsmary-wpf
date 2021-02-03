@@ -67,6 +67,7 @@ namespace RollsMary.Data.Infos.Report {
             string pIsIncludeExpenseBF = "Y";
             string pIsIncludeMthEndExpense = "Y";
             string pIsIncludeRewards = "Y";
+            string pIsIncludeTripPoint = "Y";
             string pLocationGrpDtl = "";
             string pIsExtraComm = "N";
 
@@ -87,6 +88,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pIsIncludeExpenseBF"] is string) pIsIncludeExpenseBF = __valCollect["pIsIncludeExpenseBF"].ToString();
             if (__valCollect["pIsIncludeMthEndExpense"] is string) pIsIncludeMthEndExpense = __valCollect["pIsIncludeMthEndExpense"].ToString();
             if (__valCollect["pIsIncludeRewards"] is string) pIsIncludeRewards = __valCollect["pIsIncludeRewards"].ToString();
+            //if (__valCollect["pIsIncludeTripPoint"] is string) pIsIncludeTripPoint = __valCollect["pIsIncludeTripPoint"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pLocationGrpDtl"] is string) pLocationGrpDtl = __valCollect["pLocationGrpDtl"].ToString();
             if (__valCollect["pIsExtraComm"] is string) pIsExtraComm = __valCollect["pIsExtraComm"].ToString();
@@ -1034,6 +1036,48 @@ namespace RollsMary.Data.Infos.Report {
                 #endregion
             }
 
+            if (pIsIncludeTripPoint == "Y") {
+                #region 行程津貼到期日
+
+                //OP#42165, [新會籍] 行程積分
+
+                List<GetTripPointSummary_ReportResult> _TripPointLst = __info.GetTripPointSummary_Report(pAgentCodeIns, __year, __month);
+                //List<GetTripPointSummary_ReportResult> _TripPointLst = __info.GetTripPointSummary_Report("10000000015857", "2020", "09");   //for debug
+
+
+                if (_TripPointLst.Any()) {
+                    AtRptSalaryStatement_TripPointDtl rptSalaryStatement_TripPointDtl = new AtRptSalaryStatement_TripPointDtl();
+
+                    // Get lang list record --dbo.mRptLang
+                    __langList = __info.GetRptLang(__langCode, "AtRptSalaryStatement_TripPointDtl");
+
+                    rptSalaryStatement_TripPointDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pYear", Value = __rptYear, PromptUser = false });
+                    rptSalaryStatement_TripPointDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pMonth", Value = __rptMonth, PromptUser = false });
+                    rptSalaryStatement_TripPointDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCName", Value = __rptAgentName, PromptUser = false });
+                    rptSalaryStatement_TripPointDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCode", Value = __AgentCode, PromptUser = false });
+                    rptSalaryStatement_TripPointDtl.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
+
+                    rptSalaryStatement_TripPointDtl.SetParam(_TripPointLst, __langList, __langCode);
+                    rptSalaryStatement_TripPointDtl.DataSource = _TripPointLst;
+
+
+                    //if (!string.IsNullOrEmpty(pWatermark)) 
+                    //    rptSalaryStatement_TripPointDtl.Watermark = _watermark;
+
+                    rptSalaryStatement_TripPointDtl.Run(false);
+
+                    if (pIsExtraComm == "Y") {
+                        rptSalaryStatementSummary_ExtraComm.Document.Pages.AddRange(rptSalaryStatement_TripPointDtl.Document.Pages);
+                    } else {
+                        rptSalaryStatementSummary.Document.Pages.AddRange(rptSalaryStatement_TripPointDtl.Document.Pages);
+                    }
+
+                  
+                }
+                #endregion
+            }
+    
+
             if (pIsExtraComm == "Y") {
                 return ExportPDF(rptSalaryStatementSummary_ExtraComm.Document);
             } else {
@@ -1115,6 +1159,7 @@ namespace RollsMary.Data.Infos.Report {
             }
 
 
+     
 
             // New Salary statement active report template
             AtRptSalaryStatement_UE_Summary rptSalaryStatementSummary = new AtRptSalaryStatement_UE_Summary();

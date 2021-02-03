@@ -762,6 +762,35 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => Points, ref __Points, value); }
         }
 
+        //OP#42165行程積分-可訂務額
+        private decimal __ReqBookingAmt;
+        public decimal ReqBookingAmt {
+            get { return __ReqBookingAmt; }
+            set { Set(() => ReqBookingAmt, ref __ReqBookingAmt, value); }
+        }
+
+        //OP#42165行程積分-可購物額
+        private decimal __AuShoppingAmt;
+        public decimal AuShoppingAmt {
+            get { return __AuShoppingAmt; }
+            set { Set(() => AuShoppingAmt, ref __AuShoppingAmt, value); }
+        }
+
+        //OP#42456,月結加入額外支出
+        private decimal __AdditionalFeeAmt;
+        public decimal AdditionalFeeAmt {
+            get { return __AdditionalFeeAmt; }
+            set { Set(() => AdditionalFeeAmt, ref __AdditionalFeeAmt, value); }
+        }
+
+        private List<GeteSettleTranAdditionalFeeResult> _GeteSettleTranAdditionalFeeResult;
+        public List<GeteSettleTranAdditionalFeeResult> GeteSettleTranAdditionalFeeResult {
+            get { return _GeteSettleTranAdditionalFeeResult; }
+            set {
+                Set(() => GeteSettleTranAdditionalFeeResult, ref _GeteSettleTranAdditionalFeeResult, value);
+            }
+        }
+
         private string __pCurrCode;
         public string pCurrCode {
             get { return __pCurrCode; }
@@ -919,7 +948,26 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     });
                     GetMthEndCurrListResult = _mthCurrRp.wLst.ToList();
                     SetMthEndCurrFxRate();
+                    GetTripPointAmt();
                 }
+
+                /* OP#42456,月結加入額外支出 */
+                GeteSettleTranAdditionalFeeRp _adRp = new GeteSettleTranAdditionalFeeRp();
+                _adRp = await __repository.GeteSettleTranAdditionalFee(new GeteSettleTranAdditionalFeeRt () {
+                    pRowID = 0,
+                    pYearMth = UcDateVM.wYearMth,
+                    pCurrCode = "", 
+                    pAgentCodeIn = AgentCodeIn,
+                    pTop = 1,
+                    bPageNum = 1,
+                    bPageSize = 1
+                });
+
+                if (_adRp != null && _adRp.wLst != null && _adRp.wLst.ToList().Count > 0) {
+                    AdditionalFeeAmt = (decimal)_adRp.wLst.ToList().FirstOrDefault().wTotAdditionalFee / (decimal)10000;
+                }
+                /* OP#42456,月結加入額外支出 End */
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message ?? "");
             } finally {
@@ -1292,6 +1340,126 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private void GetTripPointAmt(string pCurrCode = "HKD") {
+            if (AgentPointExp_V2Result != null) {
+                /* OP#42165, [新會籍] 行程積分 */
+
+                decimal pFxRate_HKD = 0;
+                decimal pFxRate_CNY = 0;
+                decimal pFxRate_PHP = 0;
+                decimal pFxRate_AUD = 0;
+                decimal pFxRate_KRW = 0;
+                decimal pFxRate_USD = 0;
+                decimal pFxRate_TWD = 0;
+
+                if (GetMthEndCurrListResult != null) {
+                    pFxRate_HKD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    pFxRate_CNY = GetMthEndCurrListResult.Where(x => x.wCurrCode == "CNY" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    pFxRate_PHP = GetMthEndCurrListResult.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    pFxRate_AUD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "AUD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    pFxRate_KRW = GetMthEndCurrListResult.Where(x => x.wCurrCode == "KRW" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    pFxRate_USD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    pFxRate_TWD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "TWD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                }
+                
+
+
+                //行程
+                decimal _totalTripAmt = AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                                        AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                                        AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                                        AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                                        AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                                        AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD) +
+                                        AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "TRIP_POINT").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
+
+
+                //前累欠費
+                decimal _totalBFEXPAmt = AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "BF_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "BF_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "BF_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "BF_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "BF_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "BF_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "BF_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
+
+                //消費
+                decimal _totalCUREXPAmt = AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "CUR_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "CUR_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "CUR_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "CUR_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "CUR_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "CUR_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD) +
+                                       AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "CUR_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
+
+                //支付積分(B)
+                decimal _totalBPOINTEXPAmt = AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "BPOINT_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "BPOINT_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "BPOINT_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "BPOINT_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "BPOINT_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "BPOINT_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "BPOINT_EXP").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
+
+                //通用積分
+                decimal _totalSHAREPOINTAmt =
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD);
+
+
+                //卡消費
+                decimal _totalCUREXPCARDAmt =
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "CUR_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "CUR_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "CUR_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "CUR_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "CUR_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "CUR_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "CUR_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD);
+
+                //前累卡欠費
+                decimal _totalBFEXPCARDAmt =
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "BF_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "CNY" && x.wType == "BF_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_CNY == 0) ? 1 : pFxRate_CNY) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "BF_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "BF_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "BF_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "BF_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD) +
+                                            AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "BF_EXP_CARD").Sum(s => s.wAmount_NonShare + s.wAmount_Share + s.wAmount_WynnShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD);
+
+
+                //可訂務額 
+                //(行程積分 - ( [負的]前累欠費 + 消費 + 支付積分(B)) + (通用積分 - (卡消費 +  前累卡欠費 )* 1.25)
+                //如果,   (通用積分 - 卡消費 * 1.25) <= 0 , 就 = 0
+
+                decimal _totalReqBookingAmt = (_totalTripAmt - (_totalBFEXPAmt + _totalCUREXPAmt + _totalBPOINTEXPAmt)) +
+                    ((_totalSHAREPOINTAmt - ((_totalCUREXPCARDAmt + _totalBFEXPCARDAmt) * (decimal)1.25)) <= 0 ? 0 : (_totalSHAREPOINTAmt - ((_totalCUREXPCARDAmt + _totalBFEXPCARDAmt) * (decimal)1.25)));
+
+                ReqBookingAmt = _totalReqBookingAmt <= 0 ? 0 : _totalReqBookingAmt;
+
+
+                //可購物額
+                //((行程積分 - ( [負的]前累欠費 +  消費 + 支付積分(B)) + (通用積分 - (卡消費 +  前累卡欠費 ) * 1.25))) * 0.8
+                // 如果, (行程積分 - ( [負的]前累欠費 + 前累卡欠費 + 消費 + 支付積分(B))  >= 0 , = 0
+
+                decimal _totalAuShoppingAmt =
+                   (((_totalTripAmt - (_totalBFEXPAmt + _totalBPOINTEXPAmt)) >= 0 ? 0 : (_totalTripAmt - (_totalBFEXPAmt + _totalCUREXPAmt + _totalBPOINTEXPAmt))) +
+                   (_totalSHAREPOINTAmt - ((_totalCUREXPCARDAmt + _totalBFEXPCARDAmt) * (decimal)1.25))) * (decimal)0.8;
+
+                AuShoppingAmt = _totalAuShoppingAmt <= 0 ? 0 : _totalAuShoppingAmt;
+
+                /* OP#42165, [新會籍] 行程積分 END */
+
+            }
+        }
+
+
+
         public void OnCalculate() {
             if (string.IsNullOrEmpty(pCurrCode)) {
                 ShowMessage(DialogType.Information, Lang.global_msgMissSearchData);
@@ -1303,6 +1471,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     decimal pFxRate_AUD;
                     decimal pFxRate_KRW;
                     decimal pFxRate_USD;
+                    decimal pFxRate_TWD;
 
                     pFxRate_HKD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "HKD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                     pFxRate_CNY = GetMthEndCurrListResult.Where(x => x.wCurrCode == "CNY" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
@@ -1310,6 +1479,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     pFxRate_AUD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "AUD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                     pFxRate_KRW = GetMthEndCurrListResult.Where(x => x.wCurrCode == "KRW" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                     pFxRate_USD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                    pFxRate_TWD = GetMthEndCurrListResult.Where(x => x.wCurrCode == "TWD" && x.wToCurrCode == pCurrCode).Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+
 
                     OutstandingPoints =
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "HKD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_HKD == 0) ? 1 : pFxRate_HKD) +
@@ -1317,7 +1488,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
-                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD)
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD) +
                     -
                     (Points)
                     ;
@@ -1328,7 +1500,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "PHP" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_PHP == 0) ? 1 : pFxRate_PHP) +
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "AUD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_AUD == 0) ? 1 : pFxRate_AUD) +
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
-                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD);
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD) +
+                    AgentPointExp_V2Result.Where(x => x.wCurrCode == "TWD" && x.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).GetValueOrDefault() / ((pFxRate_TWD == 0) ? 1 : pFxRate_TWD);
 
                     //OP#23539,消費計算機的問題，如果永利分Column的總數為負數，才需要加到餘額，否則不需要加
                     if (_totalNonSharePoint < 0) {
@@ -1350,8 +1523,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     }
 
                 }
+
+                //OP#42165, [新會籍] 行程積分
+                GetTripPointAmt(pCurrCode);
             }
         }
+
 
         public void OnShowDtl() {
             VisFoodDrinkV2Dtl = VisFoodDrinkV2Dtl == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;

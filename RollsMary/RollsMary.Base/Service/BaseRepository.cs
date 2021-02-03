@@ -1,9 +1,9 @@
-﻿using RollsMary.Base.BaseService;
-using RollsMary.Share.Global;
-using System;
+﻿using System;
 using System.Data.Linq;
 using System.Linq;
 using System.Threading.Tasks;
+using RollsMary.Base.BaseService;
+using RollsMary.Share.Global;
 
 namespace RollsMary.Base.Service {
 
@@ -28,6 +28,19 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<GeteSettleTranAdditionalFeeRp> GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt) {
+            GeteSettleTranAdditionalFeeRp _rtn = new GeteSettleTranAdditionalFeeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GeteSettleTranAdditionalFeeAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
         public async Task<GetCheckActionAuthorityRp> GetCheckActionAuthorityAsync(GetCheckActionAuthorityRt pRt) {
             GetCheckActionAuthorityRp _rtn = new GetCheckActionAuthorityRp();
             using (var _client = CreateClient()) {
@@ -40,6 +53,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+
+        public async Task<GetRecentAgentBenefitsListV2Rp> GetRecentAgentBenefitsListV2(GetRecentAgentBenefitsListV2Rt pRt) {
+            GetRecentAgentBenefitsListV2Rp _rtn = new GetRecentAgentBenefitsListV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRecentAgentBenefitsListV2Async(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
         public GetAgentByAgentCodeUCRp GetAgentByAgentCodeUC(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt) {
             GetAgentByAgentCodeUCRp _rtn = new GetAgentByAgentCodeUCRp();
             using (var _client = CreateClient()) {

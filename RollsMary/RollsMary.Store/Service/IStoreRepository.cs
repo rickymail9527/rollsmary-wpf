@@ -95,7 +95,7 @@ namespace RollsMary.Store.Service {
 
         GetAgentDailyCashOutRp GetAgentDailyCashOut(GetAgentDailyCashOutRt pRt);
 
-        Task<GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(GetUsrSMSTel_CountTelRt pRt);
+        //Task<GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(GetUsrSMSTel_CountTelRt pRt);
         #region "SUNERP"
 
         Task<SendOpTeleBetMonitoringSMSRp> SendOpTeleBetMonitoringSMSAsync(SendOpTeleBetMonitoringSMSRt pRt);
@@ -112,6 +112,9 @@ namespace RollsMary.Store.Service {
 
         Task<SendSunERPSMSResultRp> SendSunERPSMSResultAsync(SendSunERPSMSResultRt pRt);
 
+        Task<GetRollingApplication_ByAgentCodeInRp> GetRollingApplication_ByAgentCodeInAsync(GetRollingApplication_ByAgentCodeInRt pRt);
+
+        Task<GetRollingApplicationAgent_ByAPPRIDRp> GetRollingApplicationAgent_ByAPPRIDAsync(GetRollingApplicationAgent_ByAPPRIDRt pRt);
         #endregion "SUNERP"
     }
 }

@@ -9974,11 +9974,17 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 		
 		private string _AgentGiftStatus;
 		
+		private string _AgentServiceStatus;
+		
 		private string _AgentFollowMD;
 		
 		private string _AgentFollowVIP;
 		
 		private string _AgentFollowMEM;
+		
+		private System.Nullable<char> _AgentIsCF_INACTIVE;
+		
+		private System.Nullable<char> _AgentIsCF_NON_STANDARD;
 		
 		public GetRptMembershipResult()
 		{
@@ -11088,7 +11094,7 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentGiftStatus", DbType="VarChar(20)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentGiftStatus", DbType="VarChar(30)")]
 		public string AgentGiftStatus
 		{
 			get
@@ -11100,6 +11106,22 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._AgentGiftStatus != value))
 				{
 					this._AgentGiftStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentServiceStatus", DbType="VarChar(30)")]
+		public string AgentServiceStatus
+		{
+			get
+			{
+				return this._AgentServiceStatus;
+			}
+			set
+			{
+				if ((this._AgentServiceStatus != value))
+				{
+					this._AgentServiceStatus = value;
 				}
 			}
 		}
@@ -11148,6 +11170,38 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._AgentFollowMEM != value))
 				{
 					this._AgentFollowMEM = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentIsCF_INACTIVE", DbType="Char(1)")]
+		public System.Nullable<char> AgentIsCF_INACTIVE
+		{
+			get
+			{
+				return this._AgentIsCF_INACTIVE;
+			}
+			set
+			{
+				if ((this._AgentIsCF_INACTIVE != value))
+				{
+					this._AgentIsCF_INACTIVE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentIsCF_NON_STANDARD", DbType="Char(1)")]
+		public System.Nullable<char> AgentIsCF_NON_STANDARD
+		{
+			get
+			{
+				return this._AgentIsCF_NON_STANDARD;
+			}
+			set
+			{
+				if ((this._AgentIsCF_NON_STANDARD != value))
+				{
+					this._AgentIsCF_NON_STANDARD = value;
 				}
 			}
 		}

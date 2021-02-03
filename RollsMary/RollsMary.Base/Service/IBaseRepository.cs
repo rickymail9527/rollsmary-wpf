@@ -1,5 +1,5 @@
-﻿using RollsMary.Base.BaseService;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
+using RollsMary.Base.BaseService;
 
 namespace RollsMary.Base.Service {
 
@@ -22,6 +22,8 @@ namespace RollsMary.Base.Service {
         GetUserRp GetUser_Base(GetUserRt pRt);
 
         GetExpTranCard_ByRowIDRp GetExpTranCard_ByRowId(long RowID);
+
+        Task<GeteSettleTranAdditionalFeeRp> GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt);
 
         GetSMSLang_ByAgentCodeInRp GetSMSLang_ByAgentCodeIn(GetSMSLang_ByAgentCodeInRt pRt);
         Task<GetDocumentByCategoryTypeRp> GetDocumentByCategoryTypeAsync(GetDocumentByCategoryTypeRt pGetDocumentByCategoryTypeRt);
@@ -344,6 +346,9 @@ namespace RollsMary.Base.Service {
         Task<GetUsrSMSTel_CountTelRp> GetUsrSMSTel_CountTelAsync(GetUsrSMSTel_CountTelRt pRt);
 
         #region "SUNERP"
+
+
+        Task<GetRecentAgentBenefitsListV2Rp> GetRecentAgentBenefitsListV2(GetRecentAgentBenefitsListV2Rt pRt);
         Task<GetDocumentByCategoryDocTypeRp> GetDocumentByCategoryDocTypeAsync(GetDocumentByCategoryDocTypeRt pRt);
 
         GetDocumentByCategoryDocTypeRp GetDocumentByCategoryDocType(GetDocumentByCategoryDocTypeRt pRt);

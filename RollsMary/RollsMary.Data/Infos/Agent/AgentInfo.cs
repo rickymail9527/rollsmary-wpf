@@ -1,4 +1,14 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Transactions;
+using System.Web;
+using System.Xml.Linq;
+using System.Xml.Serialization;
+using AcsFabric.Data.Helper;
 using Microsoft.International.Converters.TraditionalChineseToSimplifiedConverter;
 using Newtonsoft.Json;
 using RollsMary.Data.DataContext.AgentContext;
@@ -9,16 +19,6 @@ using RollsMary.Share.Helper.GoogleTranslate;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using StackExchange.Redis;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Transactions;
-using System.Web;
-using System.Xml.Linq;
-using System.Xml.Serialization;
 
 namespace RollsMary.Data.Infos.Agent {
 
@@ -27,7 +27,6 @@ namespace RollsMary.Data.Infos.Agent {
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string SUNERPConnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
-        private string SUNERPconnectionString = RollsMary.Data.Properties.Settings.Default.SUNERPConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
 
@@ -276,7 +275,7 @@ namespace RollsMary.Data.Infos.Agent {
 
             try {
 
-                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPconnectionString)) {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
                     _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, "", pLocation, pCompNo, pCurrCode, pStartDT, pEndDT, pSort, pPageSize, pPageNum, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
@@ -293,7 +292,7 @@ namespace RollsMary.Data.Infos.Agent {
 
             try {
 
-                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPConnectionString)) {
                     _rtnList = _dc.GetPokerCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pSort, pPageSize, pPageNum, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
@@ -2741,6 +2740,24 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        public List<GetAgentSummary_TripPointResult> GetAgentSummary_TripPoint(GetAgentSummary_TripPointRt pRt, ref string pMsg) {
+            List<GetAgentSummary_TripPointResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentSummary_TripPoint(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.bPageNum, pRt.bPageSize).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         public List<GetAgentCompanyStoreCardResult> GetAgentCompanyStoreCard(GetAgentCompanyStoreCardRt pRt, ref string pMsg) {
             List<GetAgentCompanyStoreCardResult> _rtnList = null;
             try {
@@ -3983,7 +4000,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 List<SUNCRM_GetAgentLastActivityResult> _rtnList = new List<SUNCRM_GetAgentLastActivityResult>();
 
-                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.SUNCRM_GetAgentLastActivity(pRt.pAgentCodeIn).ToList();
 
@@ -4527,7 +4544,7 @@ namespace RollsMary.Data.Infos.Agent {
         public List<GetCustWinLossTranLogResult> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt) {
             List<GetCustWinLossTranLogResult> _result = null;
             try {
-                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _result = _dc.GetCustWinLossTranLog(pRt.pCustWinLossTranRID).ToList();
                 }
@@ -4541,7 +4558,7 @@ namespace RollsMary.Data.Infos.Agent {
         public List<GetCustWinLossTranEditLogResult> GetCustWinLossTranEditLog(GetCustWinLossTranEditLogRt pRt) {
             List<GetCustWinLossTranEditLogResult> _result = null;
             try {
-                using (AgentDataContext _dc = new AgentDataContext(SUNERPconnectionString)) {
+                using (AgentDataContext _dc = new AgentDataContext(SUNERPConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _result = _dc.GetCustWinLossTranEditLog(pRt.pCustWinLossTranRID).ToList();
                 }
@@ -5615,5 +5632,45 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<DataContext.SUNERP.AgentContext.CheckAccountInfoApplicationByAgentCodeInResult> CheckAccountInfoApplicationByAgentCodeIn(CheckAccountInfoApplicationByAgentCodeInRt pRt, ref string pMsg) {
+            try {
+                List<DataContext.SUNERP.AgentContext.CheckAccountInfoApplicationByAgentCodeInResult> _rtnList = new List<DataContext.SUNERP.AgentContext.CheckAccountInfoApplicationByAgentCodeInResult>();
+
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.CheckAccountInfoApplicationByAgentCodeIn(pRt.pAgentCodeIn, pRt.pAlteredAgentCodeIn).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CheckAccountInfoApplicationByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetProcessAccountInfoApplication(SetProcessAccountInfoApplicationRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _dc.SetProcessAccountInfoApplication(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.pAgentCodeIn, pRt.pAlteredAgentCodeIn,
+                                                         pRt.pAgentDataJson ?? "", pRt.pAgentExtDataJson ?? "", pRt.pAgentAuthAccessJson ?? "",
+                                                         pRt.pAllAlteredStr, pRt.pAllAlteredManageStr, pRt.pAppliedReason,
+                                                         pRt.pDataChangedFieldJson, pRt.pUpdBy, pRt.pAuthBy, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcessAccountInfoApplication", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
+
+
 }

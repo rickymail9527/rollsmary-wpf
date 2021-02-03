@@ -557,6 +557,22 @@ namespace RollsMary.Data.Infos.Settlement {
             }
         }
 
+        public List<SetAdditionalFeeExpTranResult> SetAdditionalFeeExpTran(SetAdditionalFeeExpTranRt pRt, ref int? pErrCode, ref string pMsg) {
+            List <SetAdditionalFeeExpTranResult> _rtnList = null;
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.SetAdditionalFeeExpTran(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pCustName, pRt.pExpenseDateTime, pRt.pInvoiceDatetime, pRt.pCurrency, pRt.pExpDesc, pRt.pAmount, pRt.pExtUpdBy, pRt.pRemark, pRt.pAuthorizerName, ref pErrCode, ref pMsg).ToList();
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         public string SetBFTran(SetBFTranRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
@@ -2007,6 +2023,36 @@ namespace RollsMary.Data.Infos.Settlement {
             }
             return _result;
         }
+
+        public List<GeteSettleTranAdditionalFeeResult> GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt, ref string pMsg) {
+            List<GeteSettleTranAdditionalFeeResult> _result = new List<GeteSettleTranAdditionalFeeResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _result = _dc.GeteSettleTranAdditionalFee(pRt.pRowID, pRt.pYearMth, pRt.pCurrCode, pRt.pAgentCodeIn, pRt.pTop, pRt.bPageNum, pRt.bPageSize).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GeteSettleTranAdditionalFee", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
+        public List<SetProcesseSettleTranAdditionalFeeResult> SetProcesseSettleTranAdditionalFee(SetProcesseSettleTranAdditionalFeeRt pRt, ref int? pErrCode, ref string pMsg, ref long? pReturnRID) {
+            List<SetProcesseSettleTranAdditionalFeeResult> _result = new List<SetProcesseSettleTranAdditionalFeeResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _result = _dc.SetProcesseSettleTranAdditionalFee(pRt.pActionType, pRt.pJsonData, ref pErrCode, ref pMsg, ref pReturnRID).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcesseSettleTranAdditionalFee", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
 
         public List<GetSettleTranComplexLstResult> GetSettleTranComplexLst(GetSettleTranComplexRt pRt, ref string pMsg) {
             List<GetSettleTranComplexLstResult> _result = new List<GetSettleTranComplexLstResult>();

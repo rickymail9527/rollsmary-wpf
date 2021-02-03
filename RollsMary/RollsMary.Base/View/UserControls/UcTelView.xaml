@@ -235,7 +235,8 @@
                     <b:ListViewEx
                         Height="300"
                         ItemsSource="{Binding SMSCRMData}"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible">
+                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                        IsEnabled="{Binding IsEnabledCRMSMS}">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn
@@ -246,7 +247,7 @@
                                     <GridViewColumn.HeaderTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <CheckBox Name="chkCheckedAll" IsEnabled="False">
+                                                <CheckBox Name="chkCheckedAll">
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="Checked">
                                                             <i:InvokeCommandAction Command="{Binding DataContext.CheckAllCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
@@ -274,7 +275,8 @@
                     <b:ListViewEx
                         Height="300"
                         ItemsSource="{Binding SMSEXPData}"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible">
+                        ScrollViewer.VerticalScrollBarVisibility="Visible"
+                        IsEnabled="{Binding IsEnabledCRMSMS}">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn
@@ -285,7 +287,7 @@
                                     <GridViewColumn.HeaderTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <CheckBox IsEnabled="False">
+                                                <CheckBox>
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="Checked">
                                                             <i:InvokeCommandAction Command="{Binding DataContext.CheckAllCommand2, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" />

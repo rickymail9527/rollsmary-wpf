@@ -83,7 +83,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (__ucAgentVM == null) {
                     __ucAgentVM = new UcAgentViewModel(this.FunctionCd) {
                         wAgentCodeText = Lang.wAccount,
-                        IsShowAgentRemark = false
+                        IsShowAgentRemark = false,
+                        IncludeTerminate = "I",
                     };
                     __ucAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
                 }
@@ -1936,9 +1937,9 @@ namespace CRM.Booking.ViewModel.UserControls {
                 if (BookingType == BookingType.HOTEL)
                     this.LoadCasinoLstCallback(await LoadCasinoLst(pPersonRid));
 
-                LoadPersonTravelDocData();
-
                 SelectedPerson = PersonOptionLst.FirstOrDefault(item => item.KeyID == pPersonRid);
+
+                LoadPersonTravelDocData();
 
             }
         }

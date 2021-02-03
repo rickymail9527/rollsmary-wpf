@@ -29,6 +29,7 @@ BEGIN TRY
 		item NVARCHAR(100),
 		wDailCode INT DEFAULT 0,
 		wTel VARCHAR(200)
+		, wReferrerProfileRID BIGINT
 	)
 
 	DECLARE @TmpmCustomer TABLE (
@@ -205,7 +206,7 @@ BEGIN TRY
 			SELECT 1, REPLACE(REPLACE(@pthirdPartyUserTelSms,'-',''), ' ', '')
 
 			UPDATE tel
-			SET wDailCode = c.wDialCode ,wTel = REPLACE(tel.item,CONCAT('+' , c.wDialCode),'')
+			SET wDailCode = c.wDialCode ,wTel = REPLACE(tel.item,CONCAT('+' , c.wDialCode),''), wReferrerProfileRID = tel.wReferrerProfileRID
 			FROM @sTmpTel tel
 			LEFT JOIN dbo.mCountry c ON RIGHT(LEFT(item, LEN(c.wdialCode)+1), LEN(c.wdialCode)) = CAST(c.wDialCode AS VARCHAR(10))
 			WHERE c.wCountryCode IS NOT NULL AND ITEM NOT LIKE '%[^0-9/+]%'
@@ -226,7 +227,7 @@ BEGIN TRY
 			    wDialCode,
 			    wTel,
 			    wSMSGrp,
-			    wManageLvlAgentCodeIn
+			    wManageLvlAgentCodeIn  				
 			)
 			SELECT @UsrSMSRowID,
 				NULL AS wAgentCodeIn,

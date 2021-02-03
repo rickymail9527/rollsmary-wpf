@@ -1,12 +1,12 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿using System;
+using System.Collections.Generic;
+using System.Windows.Input;
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Windows.Input;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
     public class UcCRMBarAgentBenefitToListViewModel : ViewModelBase {
@@ -88,8 +88,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
 
 
-        private List<GetAgentBenefitsLstResult> __AgentBenefitToList;
-        public List<GetAgentBenefitsLstResult> AgentBenefitToList {
+        private List<GetRecentAgentBenefitsListV2Result> __AgentBenefitToList;
+        public List<GetRecentAgentBenefitsListV2Result> AgentBenefitToList {
             get { return __AgentBenefitToList; }
             set {
                 Set(() => AgentBenefitToList, ref __AgentBenefitToList, value);
@@ -133,13 +133,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
             if (IsShowTab) {
                 IsBusy = true;
-                GetAgentBenefitsLstRt _rt = new GetAgentBenefitsLstRt() {
+                GetRecentAgentBenefitsListV2Rt _rt = new GetRecentAgentBenefitsListV2Rt() {
                     pAgentCodeIn = pAgentCodeIn
                 };
                 try {
-                    GetAgentBenefitsLstRp _rtn = await __repository.GetAgentBenefitsLst(_rt);
+                    GetRecentAgentBenefitsListV2Rp _rtn = await __repository.GetRecentAgentBenefitsListV2(_rt);
                     if (_rtn != null) {
-                        AgentBenefitToList = new List<GetAgentBenefitsLstResult>(_rtn.wLst);
+                        AgentBenefitToList = new List<GetRecentAgentBenefitsListV2Result>(_rtn.wLst);
                     }
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);

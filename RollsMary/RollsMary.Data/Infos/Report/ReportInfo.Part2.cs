@@ -259,6 +259,21 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+
+        //2020-01-22 OP#42165 [新會籍] 行程積分  Add 報表:食津累數報表->行程積分報表 ExRptTripPoint
+        public List<GetRptTripPointResult> GetRptTripPoint(string pAgentCodeIn, string pYear, string pMonth, string pCurrCode) {
+            try {
+                List<GetRptTripPointResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptTripPoint(pAgentCodeIn, pYear, pMonth, pCurrCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
         //GetRptMembershipComplexResult 會籍部綜合報表        
         public List<GetRptMembershipComplexResult> GetRptMembershipComplex(string pYearMth, string pAgentCodeIn, string pLineGrp, string pIncludeInactiveAccount = "Y") {
             try {

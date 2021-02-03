@@ -11,6 +11,22 @@ SELECT *
 --UPDATE musg SET musg.wSMSGrp ='SMS_GRP_MTHINT'
 FROM dbo.mUsrSMSGroup AS musg WHERE musg.wType = 'AGENT' AND musg.wSMSType = 'SMS_MONTHLYINT'
 
+INSERT INTO dbo.mUsrSMSGroup
+(
+    wCompNo,
+    wSMSGrp,
+    wSMSType,
+    wType,
+    wDesc,
+    wSeq
+)
+SELECT wCompNo,
+    wSMSGrp,
+    'SMS_MTH_INTER_WORK',
+    wType,
+    wDesc,
+    wSeq
+FROM dbo.mUsrSMSGroup AS musg WHERE musg.wType = 'AGENT' AND musg.wSMSType = 'SMS_MONTHLYINT'
 
 --------------------------------
 /* 2 Rearrange Seq */

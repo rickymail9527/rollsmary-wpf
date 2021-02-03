@@ -308,6 +308,30 @@
                     </Button>
 
                     <Button
+                        x:Name="btnCFAPP"
+                        Width="Auto"
+                        MaxWidth="280"
+                        Margin="0,0,3,0"
+                        Background="{Binding CFAPPBtnBackgroundColor}"
+                        Command="{Binding CFAPPCommand}"
+                        Foreground="{Binding CFAPPBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ConverterParameter=SUNERP_AGENTAPPLICATIONTOKEN, Converter={StaticResource RoleFunctionToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static lang:Lang.global_txtCFAPP}" />
+                            <Border
+                                x:Name="brdCFAPPCnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
+                                <TextBlock Text="{Binding CFAPPCnt}" />
+                            </Border>
+                        </StackPanel>
+                    </Button>
+
+                    <Button
                         x:Name="btnPitV2"
                         Width="Auto"
                         MaxWidth="280"
