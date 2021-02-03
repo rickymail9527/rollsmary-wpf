@@ -7199,7 +7199,7 @@
       <Column Name="wViewGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetAgentUpdate" Method="SetAgentUpdate" IsComposable="true">
+  <Function Name="spa.SetAgentUpdate" Method="SetAgentUpdate">
     <Parameter Name="pSessionInfo" Type="System.String" DbType="VarChar(255)" />
     <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
