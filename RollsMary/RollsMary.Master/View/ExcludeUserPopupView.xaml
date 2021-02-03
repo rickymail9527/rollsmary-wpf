@@ -37,12 +37,12 @@
                             <RowDefinition Height="35" />
                             <RowDefinition Height="35" />
                             <RowDefinition Height="35" />
-                            <RowDefinition Height="35" />
+
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="60.911" />
-                            <ColumnDefinition Width="89.089"/>
-                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="60" />
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="350" />
                             <ColumnDefinition Width="150" />
                         </Grid.ColumnDefinitions>
 
@@ -50,31 +50,29 @@
 
                         <StackPanel
                                     Grid.Row="0"
-                                    Grid.Column="0"
-                                    Orientation="Vertical" Grid.ColumnSpan="2">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtLoginUsrId}" />
+                                    Grid.Column="1"
+                                    Orientation="Vertical" Grid.ColumnSpan="4">
+                            <!--<TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtLoginUsrId}" />-->
+                            <uc:UcStaffView Margin="0,0,0,0" DataContext="{Binding UcStaffVM}" />
                         </StackPanel>
-                        <StackPanel
+                        <!--<StackPanel
                                     Grid.Row="0"
                                     Grid.Column="2"
                                     Margin="-0,0,0,0"
                                     Orientation="Vertical">
 
-                            <TextBox
+                            <uc:UcStaffView Margin="5,0,0,0" DataContext="{Binding UcStaffVM}" />
+                            -->
+                        <!--<TextBox
                             Width="300"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding wUsrId}" >
-                                <!--<TextBox.InputBindings>
-                                    <KeyBinding
-                                    Key="Enter"
-                                    Command="{Binding KeyCommand}"
-                                    CommandParameter="Enter" />
-                                </TextBox.InputBindings>-->
-                            </TextBox>
+                            </TextBox>-->
+                        <!--
 
-                        </StackPanel>
+                        </StackPanel>-->
 
-                        <StackPanel
+                        <!--<StackPanel
                                     Grid.Row="0"
                                     Grid.Column="4"
                                     Orientation="Vertical" Grid.ColumnSpan="2">
@@ -110,30 +108,48 @@
                             IsEnabled="False" 
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding wUsrCName}" />
-                        </StackPanel>
+                        </StackPanel>-->
 
 
                         <StackPanel
-                                    Grid.Row="2"
+                                    Grid.Row="1"
                                     Grid.Column="0"
                                     Orientation="Vertical" Grid.ColumnSpan="2">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtDept}" />
                         </StackPanel>
                         <StackPanel
-                                    Grid.Row="2"
+                                    Grid.Row="1"
                                     Grid.Column="2"
                                     Margin="0,0,0,0"
-                                    Orientation="Vertical">
+                                    Orientation="Vertical" >
                             <TextBox
-                            Width="300"
+                            Width="315"
+                            HorizontalAlignment="Left" 
                             IsEnabled="False" 
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding wDeptDesc}" />
                         </StackPanel>
 
 
+                        <!--<StackPanel
+                                    Grid.Row="3"
+                                    Grid.Column="0"
+                                    Orientation="Vertical" Grid.ColumnSpan="2">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtLoginUsrId}" />
+                        </StackPanel>
                         <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="3"
+                                    Grid.Column="2"
+                                    Margin="-0,0,0,0"
+                                    Orientation="Vertical">
+
+                            <uc:UcStaffView Margin="5,0,0,0" DataContext="{Binding UcStaffVM}" />
+                        </StackPanel>-->
+
+
+
+                        <StackPanel
+                                    Grid.Row="3"
                                     Grid.Column="1"
                                     Margin="0,0,0,0"
                                     Orientation="Vertical" Grid.ColumnSpan="2">
@@ -147,7 +163,7 @@
 
                         </StackPanel>
                         <StackPanel
-                                    Grid.Row="4"
+                                    Grid.Row="3"
                                     Grid.Column="2"
                                     Margin="0,0,0,0"
                                     Orientation="Vertical" Grid.ColumnSpan="2">
