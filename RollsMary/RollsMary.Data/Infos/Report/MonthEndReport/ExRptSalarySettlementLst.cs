@@ -143,13 +143,13 @@ namespace RollsMary.Data.Infos.Report {
                             int currBfExpireSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Count();
 
                             //_sheet.Columns[40].InsertCopy(currCommCount, _sheet.Columns[40]);
-                            int _reCord = 42;
+                            int _reCord = 44;
                             for (int i = 0; i < currCommCount; i++) {
-                                _sheet.Cells[3, _reCord].Value = _sheet.Cells["AO4"].Value;
+                                _sheet.Cells[3, _reCord].Value = _sheet.Cells["AQ4"].Value;
                                 _reCord += 1;
                             }
-                            int _iStartCol = 42;
-                            int _iCol = 41;
+                            int _iStartCol = 44;
+                            int _iCol = 43;
                             foreach (var _data in _dataCommLst.GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
                                 _sheet.Cells[3, _iCol + 1].Value = Lang.txtCutoffTotal + "(" + _data.wCurrCode + ")";
                                 _sheet.Columns[_iCol + 1].AutoFit();
