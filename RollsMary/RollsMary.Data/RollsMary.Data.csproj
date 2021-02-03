@@ -2018,10 +2018,12 @@
     <Compile Include="RequestModels\Base\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\Base\GetBPlayTranDtl_BaseRt.cs" />
     <Compile Include="RequestModels\Base\GetDocumentByCategoryDocTypeRt.cs" />
+    <Compile Include="RequestModels\Base\GetIVRSuccessRt.cs" />
     <Compile Include="RequestModels\Base\GetRecentAgentBenefitsListV2Rt.cs" />
     <Compile Include="RequestModels\Base\GetSMSAgentOutstandingRt.cs" />
     <Compile Include="RequestModels\Base\GetUsrSMSTel_CountTelRt.cs" />
     <Compile Include="RequestModels\Base\SetDocumentSUNERPModel.cs" />
+    <Compile Include="RequestModels\Base\SetIVRSuccessRt.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityCountRt.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentActivityListRt.cs" />
     <Compile Include="RequestModels\Base\SUNCRM_GetAgentCalendarRt.cs" />

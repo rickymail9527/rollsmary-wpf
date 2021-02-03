@@ -5127,7 +5127,8 @@ namespace RollsMary.Agent.ViewModel {
                                     IVRType = IVRType.CHECKING_PWD,
                                     pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                                     pUpLvlAgentCodeIn = AgentSummaryData.wUpLvlAgentCodeIn,
-                                    pType = AgentSummaryData.wType
+                                    pType = AgentSummaryData.wType,
+                                    pUpdBy = base.UpdateUserRid ?? 0
                                 });
                             }
 
@@ -5617,7 +5618,7 @@ namespace RollsMary.Agent.ViewModel {
                 RaisePropertyChanged("VisFinancialCentre_Inactive");
             }
         }
-        
+
         public Visibility VisFinancialCentre_active {
             get {
                 bool _rtn = VisWithdrawChipBook == Visibility.Visible && AgentSummaryData != null && AgentSummaryData.wStatus == 'A';
@@ -8968,13 +8969,13 @@ namespace RollsMary.Agent.ViewModel {
 
                     if (_getAgentSummary_TripPoint.msg == "OK") {
                         //if (_getAgentSummary_TripPoint.wLst.Count() > 0) {
-                            CreatePopup(typeof(View.Popup.PopupAgentListView), "",
-                                new PopupAgentListModel() {
-                                    pView = _GridView,
-                                    pDataSet = new List<object>(_getAgentSummary_TripPoint.wLst),
-                                    pTitle = Lang.txtDetailInfo
-                                },
-                            true, ActionType.NONE);
+                        CreatePopup(typeof(View.Popup.PopupAgentListView), "",
+                            new PopupAgentListModel() {
+                                pView = _GridView,
+                                pDataSet = new List<object>(_getAgentSummary_TripPoint.wLst),
+                                pTitle = Lang.txtDetailInfo
+                            },
+                        true, ActionType.NONE);
                         //} else {
                         //    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         //}
