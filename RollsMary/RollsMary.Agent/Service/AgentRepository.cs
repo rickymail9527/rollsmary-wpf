@@ -1572,6 +1572,18 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public GetAgentSummary_TripPointRp GetAgentSummary_TripPoint(GetAgentSummary_TripPointRt pRt) {
+            GetAgentSummary_TripPointRp _rtn = new GetAgentSummary_TripPointRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentSummary_TripPoint(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetExpTranByAgentCageRp> GetExpTranByAgentCageTask(GetExpTranByAgentCageRt pRt) {
             GetExpTranByAgentCageRp _rtn = new GetExpTranByAgentCageRp();
             using (var _client = CreateClient()) {

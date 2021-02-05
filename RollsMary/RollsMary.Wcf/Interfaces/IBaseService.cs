@@ -1,12 +1,12 @@
 ﻿
+using System.ServiceModel;
+using System.ServiceModel.Web;
 using RollsMary.Data.DataContext.BaseContext;
 using RollsMary.Data.RequestModels.Base;
 using RollsMary.Data.RequestModels.CRMBar;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.Base;
 using RollsMary.Wcf.ResponseModels.CRMBar;
-using System.ServiceModel;
-using System.ServiceModel.Web;
 
 namespace RollsMary.Wcf.Interfaces {
 
@@ -25,7 +25,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetExpTranCard_ByRowId")]
         GetExpTranCard_ByRowIDRp GetExpTranCard_ByRowId(GetByRowIdRt_Base pRt);
 
-
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GeteSettleTranAdditionalFee")]
+        GeteSettleTranAdditionalFeeRp GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt);
 
 
         [OperationInspectorBehavior]
@@ -670,6 +673,16 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIVRSuccess")]
+        GetIVRSuccessRp GetIVRSuccess(GetIVRSuccessRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetIVRSuccess")]
+        SetIVRSuccessRp SetIVRSuccess(SetIVRSuccessRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerRemark")]
         GetCustomerRemarkRp GetCustomerRemark(GetCustomerRemarkRt pRt);
 
@@ -864,6 +877,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Meeting")]
         GetMD_AgentDataAnalysis_V2_Manage_MeetingRp GetMD_AgentDataAnalysis_V2_Manage_Meeting(GetMD_AgentDataAnalysis_V2Rt rt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRecentAgentBenefitsListV2")]
+
+        GetRecentAgentBenefitsListV2Rp GetRecentAgentBenefitsListV2(GetRecentAgentBenefitsListV2Rt pRt);
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Dinner")]

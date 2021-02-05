@@ -1839,5 +1839,58 @@ namespace RollsMary.Wcf.Services {
             }
             return _rtn;
         }
+
+        #region ExcludeUser
+        public GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt) {
+            GetExcludeUserRp _rp = new GetExcludeUserRp();
+            int? _errCode = 0;
+            string _msg = string.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetExcludeUser(pRt, ref _errCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public string SetExcludeUser(SetExcludeUserRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            string _rtn = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn = _info.SetExcludeUser(pRt, ref _ErrCode, ref _msg);
+            } catch (Exception _ex) {
+                _rtn = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rtn;
+        }
+
+        public GetUserDeptRp GetUserDept(GetUserDeptRt pRt) {
+            GetUserDeptRp _rp = new GetUserDeptRp();
+            int? _errCode = 0;
+            string _msg = string.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetUserDept(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        #endregion Excludeuser
+
+
     }
 }

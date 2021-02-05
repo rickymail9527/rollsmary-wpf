@@ -15,7 +15,7 @@
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     d:DesignHeight="500"
-    d:DesignWidth="660"
+    d:DesignWidth="700"
     mc:Ignorable="d ignore">
 
     <local:BaseCore.Resources>
@@ -338,85 +338,149 @@
                             Style="{StaticResource TextStyle_Header_Sub}"
                             Text="{x:Static lang:Lang.txtAgentSummaryDetail}"
                             Visibility="{Binding VisSubHeader}" />
-                        <StackPanel Orientation="Horizontal" Visibility="{Binding VisDepositType}">
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{x:Static lang:Lang.txtCash}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{Binding wChip_S_Cash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <!--<TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="Blue"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="("
-                                Visibility="{Binding ViswChip_S_Cash_After}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="Blue"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{Binding wChip_S_Cash_After, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                Visibility="{Binding ViswChip_S_Cash_After}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="Blue"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text=")"
-                                Visibility="{Binding ViswChip_S_Cash_After}" />-->
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{x:Static lang:Lang.txtCashTypeCC}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{Binding wChip_S_CashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{x:Static lang:Lang.txtCashierCheck}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{Binding wChip_S_Cheque, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{x:Static lang:Lang.txtRemittanceTran}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{Binding wChip_W_Remittance, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{x:Static lang:Lang.global_txtCommission}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{Binding wChip_W_Comm, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{x:Static lang:Lang.typeChip_Win}" />
-                            <TextBlock
-                                Margin="5,0,0,0"
-                                Foreground="red"
-                                Style="{StaticResource TextStyle_Header_Sub}"
-                                Text="{Binding wChip_W_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        <StackPanel Orientation="Vertical" Visibility="{Binding VisDepositType}">
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding VisDepositType}">
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.txtCash}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_S_Cash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <!--<TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="Blue"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="("
+                                    Visibility="{Binding ViswChip_S_Cash_After}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="Blue"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_S_Cash_After, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    Visibility="{Binding ViswChip_S_Cash_After}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="Blue"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text=")"
+                                    Visibility="{Binding ViswChip_S_Cash_After}" />-->
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.txtCashTypeCC}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_S_CashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.txtCashierCheck}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_S_Cheque, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.txtRemittanceTran}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_W_Remittance, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.global_txtCommission}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_W_Comm, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.typeChip_Win}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_W_Win, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding VisDepositType}">
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.txtCash_New}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_S_Cash_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.txtCashTypeCC_New}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_S_CashChip_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.txtCashierCheck_New}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_S_Cheque_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.txtRemittanceTran_New}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_W_Remittance_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.txtCommission_New}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_W_Comm_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{x:Static lang:Lang.typeChip_Win_New}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Foreground="red"
+                                    Style="{StaticResource TextStyle_Header_Sub}"
+                                    Text="{Binding wChip_W_Win_New, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
                         </StackPanel>
                     </StackPanel>
                     <ScrollViewer

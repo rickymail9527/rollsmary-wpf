@@ -1,7 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using RollsMary.Share.Global;
+﻿using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using System;
+using System.Collections.Generic;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -260,7 +260,7 @@ namespace RollsMary.Share.Models.SMS {
 
                             _msgStoretttl += _locationStr + Environment.NewLine;
                             _msgStoretttl += Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
-                            _msgStoretttl += " <wtxt" + _multiStoretotalAmt.wCurrCodeDisplay + ">";
+                            _msgStoretttl += " " + _multiStoretotalAmt.wCurrCodeDisplay;
                         }
                         _wGrpCommTtlDtl += _msgStoretttl;
                     }
@@ -293,7 +293,7 @@ namespace RollsMary.Share.Models.SMS {
                         string _msgStoretttl = "";
                         foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
                             _msgStoretttl += Environment.NewLine;
-                            _msgStoretttl += "<wtxt" + _multiStoretotalAmt.wCurrCodeDisplay + "> :";
+                            _msgStoretttl += _multiStoretotalAmt.wCurrCodeDisplay + "：";
                             _msgStoretttl += Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                         }
                         _wGrpTtl += _msgStoretttl;
@@ -334,7 +334,7 @@ namespace RollsMary.Share.Models.SMS {
                                 _msgStoretttl += Environment.NewLine;
 
                             _msgStoretttl += Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
-                            _msgStoretttl += " <wtxt" + _multiStoretotalAmt.wCurrCodeDisplay + ">";
+                            _msgStoretttl += " " + _multiStoretotalAmt.wCurrCodeDisplay;
                             count++;
                         }
                         _wGrpCommTtlDtl += _msgStoretttl;

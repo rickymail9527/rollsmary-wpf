@@ -1,17 +1,4 @@
-﻿using AcsFabric.Data.Helper;
-using Newtonsoft.Json;
-using RollsMary.Data.Api.RequestModels;
-using RollsMary.Data.Api.ResponseModels;
-using RollsMary.Data.DataContext.BaseContext;
-using RollsMary.Data.RequestModels.Base;
-using RollsMary.Data.ResultModels.Base;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Helper;
-using RollsMary.Share.Helper.GoogleTranslate;
-using RollsMary.Share.Models;
-using StackExchange.Redis;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
@@ -25,6 +12,19 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Transactions;
 using System.Xml.Linq;
+using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using RollsMary.Data.Api.RequestModels;
+using RollsMary.Data.Api.ResponseModels;
+using RollsMary.Data.DataContext.BaseContext;
+using RollsMary.Data.RequestModels.Base;
+using RollsMary.Data.ResultModels.Base;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Helper.GoogleTranslate;
+using RollsMary.Share.Models;
+using StackExchange.Redis;
 
 namespace RollsMary.Data.Infos.Base {
 
@@ -124,6 +124,21 @@ namespace RollsMary.Data.Infos.Base {
                 AcsUtils.WriteEvtLog("BaseInfo.GetCustomer_UserControl", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GeteSettleTranAdditionalFeeResult> GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt, ref string pMsg) {
+            List<GeteSettleTranAdditionalFeeResult> _result = new List<GeteSettleTranAdditionalFeeResult>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _result = _dc.GeteSettleTranAdditionalFee(pRt.pRowID, pRt.pYearMth, pRt.pCurrCode, pRt.pAgentCodeIn, pRt.pTop, pRt.bPageNum, pRt.bPageSize).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GeteSettleTranAdditionalFee", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
         }
 
         public List<GetSettlePeriodListResult> GetSettlePeriodList(GetSettlePeriodListRt pRt, ref string pMsg) {
@@ -3717,6 +3732,24 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
+
+        public List<DataContext.SUNERP.BaseContext.GetRecentAgentBenefitsListV2Result> GetRecentAgentBenefitsListV2(GetRecentAgentBenefitsListV2Rt pRt, ref string pMsg) {
+
+            List<DataContext.SUNERP.BaseContext.GetRecentAgentBenefitsListV2Result> _rtnList = null;
+            try {
+                using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerp)) {
+                    _rtnList = _dc.GetRecentAgentBenefitsListV2(pRt.pAgentCodeIn).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRecentAgentBenefitsListV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetBPlayTranDtl_BaseResult> GetBPlayTranDtl_Base(GetBPlayTranDtl_BaseRt pRt, ref string pMsg) {
             List<GetBPlayTranDtl_BaseResult> _rtn = null;
 
@@ -3807,8 +3840,8 @@ namespace RollsMary.Data.Infos.Base {
         public string GetIsSkipAgentRelatedOutstandingAuthRight(long pUserRid, string pViewModelCode) {
             string _result = string.Empty;
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {                    
-                    _result = _dc.GetIsSkipAgentRelatedOutstandingAuthRight(pUserRid, pViewModelCode).Select(s => s.wIsSkip).FirstOrDefault();                    
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                    _result = _dc.GetIsSkipAgentRelatedOutstandingAuthRight(pUserRid, pViewModelCode).Select(s => s.wIsSkip).FirstOrDefault();
                 }
             } catch (Exception ex) {
                 _result = ex.Message;
@@ -3837,6 +3870,47 @@ namespace RollsMary.Data.Infos.Base {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAgentDailyCashOut", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetIVRSuccessResult> GetIVRSuccess(GetIVRSuccessRt pRt, ref string pMsg) {
+            try {
+                List<GetIVRSuccessResult> _rtnList = null;
+
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetIVRSuccess(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIVRSuccess", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetIVRSuccessResult> SetIVRSuccess(SetIVRSuccessRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                List<SetIVRSuccessResult> _rtnList = null;
+
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetIVRSuccessResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetIVRSuccess(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetIVRSuccess", _ex);
                 throw new Exception(_ex.Message);
             }
         }

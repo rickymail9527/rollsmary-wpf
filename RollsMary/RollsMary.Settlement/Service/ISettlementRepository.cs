@@ -206,6 +206,11 @@ namespace RollsMary.Settlement.Service {
 
         Task<GetComplexCommSummaryRp> GetComplexCommSummary(GetComplexCommSummaryRt pRt);
 
+
+        Task<GeteSettleTranAdditionalFeeRp> GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt);
+
+        Task<SetProcesseSettleTranAdditionalFeeRp> SetProcesseSettleTranAdditionalFee(SetProcesseSettleTranAdditionalFeeRt pRt);
+
         Task<GetSettleTranComplexRp> GetSettleTranComplexLst(GetSettleTranComplexRt pRt);
 
         Task<GetSettleTranMgmDtlRp> GetSettleTranMgmDtlAsync(GetSettleTranMgmDtlRt pRt);
@@ -235,6 +240,8 @@ namespace RollsMary.Settlement.Service {
         Task<OnlyMsgRp> SetProcessBFTranTransfer(List<GetBFTranTransfer_ByRowIDResult> pSetBFTranData, char pActionType);
 
         Task<GetBFTranTransferLstRp> GetBFTranTransferLst(GetBFTranTransferLstRt pRt);
+
+        Task<SetAdditionalFeeExpTranRp> SetAdditionalFeeExpTran(SetAdditionalFeeExpTranRt pRt);
 
         Task<GetBFTranLstRp> GetBFTranLst(GetBFTranLstRt pRt);
 

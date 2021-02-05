@@ -174,5 +174,13 @@ namespace RollsMary.Master.Service {
         Task<String> SetLookUpItem(List<GetLookUpItemByRowIDResult> pLookUpItemData, ActionType pActionType);
 
         SetSunpplActionCodeFailLogRp SetSunpplActionCodeFailLog(SetSunpplActionCodeFailLogRt pRt);
+
+        #region ExcludeUser
+        GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt);
+        Task<GetExcludeUserRp> GetExcludeUserAsync(GetExcludeUserRt pRt);
+        String SetExcludeUser(SetExcludeUserRt pRt);
+        Task<GetUserDeptRp> GetUserDept(GetUserDeptRt pRt);
+        #endregion ExcludeUser
+
     }
 }

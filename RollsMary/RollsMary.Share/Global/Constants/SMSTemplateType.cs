@@ -456,5 +456,8 @@
         public const string CREDIT_CONTROL_NOTICE = "CREDIT_CONTROL_NOTICE";
 
         public const string CREDIT_APPLICATION = "CREDIT_APPLICATION";
+
+        //月息 由存卡分拆
+        public const string SMS_MTH_INTER_WORK = "SMS_MTH_INTER_WORK";
     }
 }

@@ -113,6 +113,15 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbComm_TWD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
             tbComm_USD.Value = __DataList.Where(w => w.wDataType == "COMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
+            //OP#42456,額外支出
+            tbAddFee_HKD.Value = __DataList.Where(w => w.wDataType == "ADDITIONALFEE" && w.wCurrCode == "HKD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbAddFee_CNY.Value = __DataList.Where(w => w.wDataType == "ADDITIONALFEE" && w.wCurrCode == "CNY").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbAddFee_PHP.Value = __DataList.Where(w => w.wDataType == "ADDITIONALFEE" && w.wCurrCode == "PHP").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbAddFee_AUD.Value = __DataList.Where(w => w.wDataType == "ADDITIONALFEE" && w.wCurrCode == "AUD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbAddFee_KRW.Value = __DataList.Where(w => w.wDataType == "ADDITIONALFEE" && w.wCurrCode == "KRW").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbAddFee_TWD.Value = __DataList.Where(w => w.wDataType == "ADDITIONALFEE" && w.wCurrCode == "TWD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+            tbAddFee_USD.Value = __DataList.Where(w => w.wDataType == "ADDITIONALFEE" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
+
             if (__DataList.Where(w => w.wDataType == "DrinkToCash" && w.wAmount > 0).Any()) {
                 if (__LangCode == "en-GB") {
                     txtExpOrPointToCash.Text = "Point to Cash this month";
@@ -168,6 +177,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             tbPaidComm_USD.Value = __DataList.Where(w => w.wDataType == "PAIDCOMM" && w.wCurrCode == "USD").Select(s => s.wAmount ?? 0).FirstOrDefault();
 
             tbTotalCommHKD.Value = __DataList.Where(w => w.wDataType == "COMM").Sum(s => s.wAmountHKD ?? 0);
+
+            //OP#42456,額外支出
+            tbTotalAddFeeHKD.Value = __DataList.Where(w => w.wDataType == "ADDITIONALFEE").Sum(s => s.wAmountHKD ?? 0);
+
             if (__DataList.Where(w => w.wDataType == "DrinkToCash" && w.wAmount > 0).Any()) {
                 tbTotalExpHKD.Value = __DataList.Where(w => w.wDataType == "DrinkToCash").Sum(s => s.wAmountHKD ?? 0);
             } else {

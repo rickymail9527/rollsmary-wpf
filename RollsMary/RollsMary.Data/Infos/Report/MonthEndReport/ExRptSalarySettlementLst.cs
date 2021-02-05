@@ -137,19 +137,19 @@ namespace RollsMary.Data.Infos.Report {
                             int currExpCommCount = _dtlSumLst.Where(q => q.wComm > 0 && q.wTranType == "H_ExpComm").GroupBy(p => new { p.wCurrCode, p.wRelateLocationGrp }).Count();
 
                             List<GetRptSalary_SettleTranIOUSpecialCommResult> _dtlSpecialCommLst = _info.GetRptSalary_SettleTranIOUSpecialComm(pYearMth, pAgentCodeIns, pLineGrp, _locationGrp, (pTryRunMode == "1" ? "Y" : "")).ToList();
-                            int currHoldSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "HOLD_COMM").GroupBy(p => new { p.wCurrCode}).Count();
+                            int currHoldSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "HOLD_COMM").GroupBy(p => new { p.wCurrCode }).Count();
                             int currBfSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_COMM").GroupBy(p => new { p.wCurrCode }).Count();
                             int currExpireSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Count();
                             int currBfExpireSpecialCommCount = _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "BF_EXPIRE_COMM").GroupBy(p => new { p.wCurrCode }).Count();
 
                             //_sheet.Columns[40].InsertCopy(currCommCount, _sheet.Columns[40]);
-                            int _reCord = 42;
+                            int _reCord = 44;
                             for (int i = 0; i < currCommCount; i++) {
-                                _sheet.Cells[3, _reCord].Value = _sheet.Cells["AO4"].Value;
+                                _sheet.Cells[3, _reCord].Value = _sheet.Cells["AQ4"].Value;
                                 _reCord += 1;
                             }
-                            int _iStartCol = 42;
-                            int _iCol = 41;
+                            int _iStartCol = 44;
+                            int _iCol = 43;
                             foreach (var _data in _dataCommLst.GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
                                 _sheet.Cells[3, _iCol + 1].Value = Lang.txtCutoffTotal + "(" + _data.wCurrCode + ")";
                                 _sheet.Columns[_iCol + 1].AutoFit();
@@ -158,7 +158,7 @@ namespace RollsMary.Data.Infos.Report {
                             }
 
                             // 保留佣金差額
-                            foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "HOLD_COMM").GroupBy(p => new { p.wCurrCode}).Select(a => a.First())) {
+                            foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "HOLD_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
                                 _sheet.Cells[3, _iCol + 1].Value = Lang.txtHoldSpecialComm + "(" + _data.wCurrCode + ")";
                                 _sheet.Columns[_iCol + 1].AutoFit();
                                 _sheet.Columns[_iCol + 1].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
@@ -257,15 +257,17 @@ namespace RollsMary.Data.Infos.Report {
                                 cr["AI"].Value = _rec.wDrinkToCashPoint;
                                 cr["AJ"].Value = _rec.wDrinkToCashComm;
                                 cr["AK"].Value = _rec.wDrinkToCashRate;
-                                cr["AL"].Value = _rec.wBFPenalty;
-                                cr["AM"].Value = _rec.wPenaltyDeduct;
-                                cr["AN"].Value = _rec.wCurTotDrinkRemain_Share;
-                                cr["AO"].Value = _rec.wCurTotDrinkRemain_NonShare;
+                                cr["AL"].Value = _rec.wAdditionalFeeOrg;
+                                cr["AM"].Value = _rec.wAdditionalFeeDeduct;
+                                cr["AN"].Value = _rec.wBFPenalty;
+                                cr["AO"].Value = _rec.wPenaltyDeduct;
+                                cr["AP"].Value = _rec.wCurTotDrinkRemain_Share;
+                                cr["AQ"].Value = _rec.wCurTotDrinkRemain_NonShare;
 
                                 if (_locationGrp == "mac01") {
-                                    _sheet.Columns["AP"].Hidden = true;
+                                    _sheet.Columns["AR"].Hidden = true;
                                 }
-                                cr["AP"].Value = (_rec.wCommissionCutoffHKD == null) ? "" : "Y";
+                                cr["AR"].Value = (_rec.wCommissionCutoffHKD == null) ? "" : "Y";
 
                                 for (int i = 0; i <= currCommCount - 1; i++) {
                                     foreach (var _data in _dataCommLst.GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
@@ -281,7 +283,7 @@ namespace RollsMary.Data.Infos.Report {
                                 for (int i = 0; i <= currHoldSpecialCommCount - 1; i++) {
                                     foreach (var _data in _dtlSpecialCommLst.Where(q => q.wSpecialComm > 0 && q.wRecType == "HOLD_COMM").GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
                                         if (_sheet.Cells[3, i + _iCol].Value.ToString() == Lang.txtHoldSpecialComm + "(" + _data.wCurrCode + ")") {
-                                            _sheet.Cells[_endRow - 1, i + _iCol].Value = _dtlSpecialCommLst.Where(q => q.wAgentCodeIn == _rec.wAgentCodeIn && q.wLocationGrp == _rec.wLocationGrp && q.wRecType == "HOLD_COMM" && q.wCurrCode == _data.wCurrCode).Sum(q => q.wSpecialComm??0);
+                                            _sheet.Cells[_endRow - 1, i + _iCol].Value = _dtlSpecialCommLst.Where(q => q.wAgentCodeIn == _rec.wAgentCodeIn && q.wLocationGrp == _rec.wLocationGrp && q.wRecType == "HOLD_COMM" && q.wCurrCode == _data.wCurrCode).Sum(q => q.wSpecialComm ?? 0);
                                         }
                                     }
                                 }

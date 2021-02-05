@@ -78,7 +78,7 @@ namespace RollsMary.Agent.ViewModel {
                         && _stm.SMS_GRP_BOOKING == 'T'
                         && _stm.SMS_GRP_EXPENSE == 'T' && _stm.SMS_GRP_IOU == 'T'
                         && _stm.SMS_GRP_OTHER == 'T' && _stm.SMS_GRP_PROMO == 'T'
-                        && _stm.SMS_GRP_ROLLING == 'T' && _stm.SMS_GRP_STORE == 'T'
+                        && _stm.SMS_GRP_ROLLING == 'T' && _stm.SMS_GRP_STORE == 'T' && _stm.SMS_GRP_MTHINT == 'T'
                         && _stm.SMS_GRP_TELEBET == 'T'
                         ) {
                         (item as SMSTelModel).SMS_GRP_ACCOUNT = 'A';
@@ -122,6 +122,7 @@ namespace RollsMary.Agent.ViewModel {
             //            !__TelData[i].SMS_GRP_PROMO.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_PROMO) ||
             //            !__TelData[i].SMS_GRP_ROLLING.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_ROLLING) ||
             //            !__TelData[i].SMS_GRP_STORE.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_STORE) ||
+            //            !__TelData[i].SMS_GRP_MTHINT.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_MTHINT) ||
             //            !__TelData[i].SMS_GRP_TELEBET.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_TELEBET) ||
             //            !__TelData[i].wCountryCode.Equals((UcTelVM.TelData[i] as SMSTelModel).wCountryCode)
             //            ) {
@@ -345,6 +346,7 @@ namespace RollsMary.Agent.ViewModel {
             //            SMS_GRP_PROMO = model.SMS_GRP_PROMO,
             //            SMS_GRP_ROLLING = model.SMS_GRP_ROLLING,
             //            SMS_GRP_STORE = model.SMS_GRP_STORE,
+            //            SMS_GRP_MTHINT = model.SMS_GRP_MTHINT,
             //            SMS_GRP_TELEBET = model.SMS_GRP_TELEBET,
             //            wCountryCode = model.wCountryCode
             //        });
@@ -453,6 +455,7 @@ namespace RollsMary.Agent.ViewModel {
                         SMS_GRP_PROMO = model.SMS_GRP_PROMO,
                         SMS_GRP_ROLLING = model.SMS_GRP_ROLLING,
                         SMS_GRP_STORE = model.SMS_GRP_STORE,
+                        SMS_GRP_MTHINT = model.SMS_GRP_MTHINT,
                         SMS_GRP_TELEBET = model.SMS_GRP_TELEBET,
                         wCountryCode = model.wCountryCode
                     });
@@ -514,6 +517,7 @@ namespace RollsMary.Agent.ViewModel {
                             SMS_GRP_PROMO = model.SMS_GRP_PROMO,
                             SMS_GRP_ROLLING = model.SMS_GRP_ROLLING,
                             SMS_GRP_STORE = model.SMS_GRP_STORE,
+                            SMS_GRP_MTHINT = model.SMS_GRP_MTHINT,
                             SMS_GRP_TELEBET = model.SMS_GRP_TELEBET,
                             wCountryCode = model.wCountryCode
                         });
@@ -634,6 +638,9 @@ namespace RollsMary.Agent.ViewModel {
                                 if (model.SMS_GRP_STORE == 'A') {
                                     oldTelNoModel.wTelSMS_STORE += (oldTelNoModel.wTelSMS_STORE.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
+                                if (model.SMS_GRP_MTHINT == 'A') {
+                                    oldTelNoModel.wTelSMS_MTHINT += (oldTelNoModel.wTelSMS_MTHINT.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                }
                                 if (model.SMS_GRP_BOOKING == 'A') {
                                     oldTelNoModel.wTelSMS_BOOKING += (oldTelNoModel.wTelSMS_BOOKING.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
@@ -670,6 +677,9 @@ namespace RollsMary.Agent.ViewModel {
                                 }
                                 if (model.SMS_GRP_STORE == 'A') {
                                     newTelNoModel.wTelSMS_STORE += (newTelNoModel.wTelSMS_STORE.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
+                                }
+                                if (model.SMS_GRP_MTHINT == 'A') {
+                                    newTelNoModel.wTelSMS_MTHINT += (newTelNoModel.wTelSMS_MTHINT.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
                                 }
                                 if (model.SMS_GRP_BOOKING == 'A') {
                                     newTelNoModel.wTelSMS_BOOKING += (newTelNoModel.wTelSMS_BOOKING.Length > 0 ? "," : "") + "+" + model.wDialCode + model.wTel;
@@ -847,6 +857,7 @@ namespace RollsMary.Agent.ViewModel {
                         SMS_GRP_OTHER = item.SMS_GRP_OTHER,
                         SMS_GRP_ROLLING = item.SMS_GRP_ROLLING,
                         SMS_GRP_STORE = item.SMS_GRP_STORE,
+                        SMS_GRP_MTHINT = item.SMS_GRP_MTHINT,
                         SMS_GRP_TELEBET = item.SMS_GRP_TELEBET,
                         SMS_GRP_PROMO = item.SMS_GRP_PROMO
                     });
@@ -891,6 +902,7 @@ namespace RollsMary.Agent.ViewModel {
                         case "SMS_GRP_OTHER":
                         case "SMS_GRP_PROMO":
                         case "SMS_GRP_STORE":
+                        case "SMS_GRP_MTHINT":
                         case "SMS_GRP_TELEBET":
                             if (!AgentDtlResult.wTelSMS.Contains(item.wDialCode + item.wTel)) {
                                 AgentDtlResult.wTelSMS = AgentDtlResult.wTelSMS + (AgentDtlResult.wTelSMS.Length > 0 ? "," : "") + "+" + item.wDialCode + item.wTel;

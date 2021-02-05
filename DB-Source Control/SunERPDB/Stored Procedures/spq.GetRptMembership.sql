@@ -12,7 +12,7 @@ CREATE PROCEDURE [spq].[GetRptMembership] (
 	  2020-04-28 OP#34841 修改開戶經手人員工號碼    
 	  2020-05-21 OP#35292 加特批日期&特批次數
 
-	  Remark：公司戶口，外團戶口。。等是參考sp：[RollsMary].[spq].[GetAgentTypeLabelElite]
+	  Remark：公司戶口，外團戶口。。等是參考sp：[RollsMary].[spq].[GetAgenDtTypeLabelElite]
 
 	*/
     -- exec  spq.GetRptMembership '', '', 'Y','Y','Y','Y','Y','Y','','2019-01-01','2019-05-01',''
@@ -105,16 +105,23 @@ BEGIN
 		AgentTypeStr NVARCHAR(MAX), --基本會籍類別
 		AgentStatus CHAR(1),
 		AgentSex CHAR(1),
-		AgentGiftStatus VARCHAR(20),
+		AgentGiftStatus VARCHAR(30),
+		AgentServiceStatus VARCHAR(30),
 		AgentFollowMD NVARCHAR(MAX),
 		AgentFollowVIP NVARCHAR(MAX),
-		AgentFollowMEM NVARCHAR(MAX)
+		AgentFollowMEM NVARCHAR(MAX),
+		AgentIsCF_INACTIVE CHAR(1),		--OP#42619 合資不活躍,
+		AgentIsCF_NON_STANDARD CHAR(1)  --OP#42619 合資不達標 
 	)
 
-	/*
+	--DBML
+	IF 1 = 0
+	BEGIN
 		SELECT *
 		FROM @sRtn
-	*/
+		RETURN
+	END
+	
 	
 	CREATE TABLE #sTmpRtn(
 		AgentCodeIn VARCHAR(14) NOT NULL,
@@ -186,10 +193,13 @@ BEGIN
 		AgentTypeStr NVARCHAR(MAX), --基本會籍類別
 		AgentStatus CHAR(1),
 		AgentSex CHAR(1),
-		AgentGiftStatus VARCHAR(20),
+		AgentGiftStatus VARCHAR(30),
+		AgentServiceStatus VARCHAR(30),
 		AgentFollowMD NVARCHAR(MAX),
 		AgentFollowVIP NVARCHAR(MAX),
-		AgentFollowMEM NVARCHAR(MAX)
+		AgentFollowMEM NVARCHAR(MAX),
+		AgentIsCF_INACTIVE CHAR(1),		--OP#42619 合資不活躍,
+		AgentIsCF_NON_STANDARD CHAR(1)  --OP#42619 合資不達標 
 	)
 
 	DECLARE @sNow DATETIME2(7) = dbo.fnUTC8Now(),
@@ -745,7 +755,7 @@ BEGIN
 		SELECT ect.wAgentCodeIn
 		FROM RollsMary.dbo.eChipTran ect 
 		INNER JOIN RollsMary.dbo.mSettlePeriod msp ON msp.wPeriodCodeIn = ect.wPeriodCodeIn
-		WHERE ect.wStoreType = 'STORE_C' AND 
+		WHERE ect.wStoreType IN ('STORE_C','STORE_C_N') AND 
 		      ect.wStatus = 'O'  AND
 			  (msp.wYear + msp.wMonth) > = @sYearMthBeforeSixM
 		GROUP BY ect.wAgentCodeIn
@@ -1634,7 +1644,8 @@ BEGIN
 	--Handle AgentStatus
 	DECLARE @sAgentStatus TABLE(
 		wAgentCodeIn VARCHAR(14),
-		wType VARCHAR(30)
+		wGiftStatus VARCHAR(30),
+		wServiceStatus VARCHAR(30)
 	)
 	----Get IOU 100 Over and Baddept
 	;WITH cteAgent100DayLst AS (
@@ -1648,17 +1659,23 @@ BEGIN
 				  AND  ISNULL(mae.wStopM,'') = 'Y'   
 			WHERE (ma.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = 'ALL')	
 	)
-	 INSERT INTO @sAgentStatus(wAgentCodeIn, wType)
-	 SELECT DISTINCT wAgentCodeIn, 'sys_FREEZE' AS wType FROM cteAgent100DayLst
+	 INSERT INTO @sAgentStatus(wAgentCodeIn, wGiftStatus, wServiceStatus)
+	 SELECT DISTINCT wAgentCodeIn, 'sys_FREEZE' AS wGiftStatus, 'sys_FREEZE' AS wServiceStatus FROM cteAgent100DayLst
 	--Gift, Service DE/Freeze
 	;WITH cteAgentStatus AS (
-		SELECT mai.wAgentCodeIn, mai.wType 
+		SELECT mai.wAgentCodeIn, 
+		MIN((CASE WHEN mai.wType IN ('FREEZE_GIFT','DE_FREEZE_GIFT') THEN 'Y' ELSE 'N' END)) AS wGiftStatus, 
+		MIN((CASE WHEN mai.wType IN ('FREEZE_SERVICE','DE_FREEZE_SERVICE') THEN 'Y' ELSE 'N' END)) AS wServiceStatus
 		FROM RollsMary.dbo.mAgentIdentity mai
 		INNER JOIN #sTmpAgentList stal ON stal.wAgentCodeIn = mai.wAgentCodeIn
+		INNER JOIN @sAgentStatus ags ON ags.wAgentCodeIn <> stal.wAgentCodeIn
 		WHERE mai.wValue = 'Y'
+		AND mai.wType IN ('FREEZE_GIFT', 'FREEZE_SERVICE', 'DE_FREEZE_GIFT', 'DE_FREEZE_SERVICE')
+		GROUP BY mai.wAgentCodeIn
 	)
-	INSERT INTO @sAgentStatus(wAgentCodeIn, wType)
-	SELECT wAgentCodeIn, wType FROM cteAgentStatus
+	INSERT INTO @sAgentStatus(wAgentCodeIn, wGiftStatus, wServiceStatus)
+	SELECT wAgentCodeIn, wGiftStatus, wServiceStatus FROM cteAgentStatus
+
 	-- MD, VIP, MEM助理(主)
 	DECLARE @sAgentFollow TABLE(
 		wAgentCodeIn VARCHAR(14),
@@ -1687,7 +1704,6 @@ BEGIN
 	AND mafd.wYearMth = ''
 	AND mdept.wCode IN ('MEMBER', 'DEVELOP', 'HOUSEKEEPER')
 	GROUP BY maf.wAgentCodeIn, mdept.wCode
-
 	--Process Agent Follow Lst
 	;WITH cteAgentFollowLst AS (
 		SELECT wAgentCodeIn, 
@@ -1776,9 +1792,13 @@ BEGIN
 		AgentStatus,
 		AgentSex,
 		AgentGiftStatus,
+		AgentServiceStatus,
 		AgentFollowMD,
 		AgentFollowVIP,
-		AgentFollowMEM
+		AgentFollowMEM,
+
+		AgentIsCF_INACTIVE,		--OP#42619 合資不活躍,
+		AgentIsCF_NON_STANDARD  --OP#42619 合資不達標 
 	)
 	SELECT stal.wAgentCodeIn AS AgentCodeIn,
 		   ma.wAgentCode_Display AS AgentCode_Display, --戶口
@@ -1850,10 +1870,14 @@ BEGIN
 
 		   ma.wStatus AS AgentStatus,
 		   ma.wSex AS AgentSex,
-		   ags.wType AS AgentGiftStatus,
+		   ags.wGiftStatus AS AgentGiftStatus,
+		   ags.wServiceStatus AS AgentServiceStatus,
 		   afl.wMdLst AS AgentFollowMD,
 		   afl.wVipLst AS AgentFollowVIP,
-		   afl.wMemLst AS AgentFollowMEM
+		   afl.wMemLst AS AgentFollowMEM,
+
+		   ISNULL(mi1.wValue,'N')  AS AgentIsCF_INACTIVE,		--OP#42619,會籍部報表新增欄位-合資不活躍
+		   ISNULL(mi2.wValue,'N')  AS AgentIsCF_NON_STANDARD	--OP#42619,會籍部報表新增欄位-合資不達標 
 	FROM #sTmpAgentList stal
 	INNER JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = stal.wAgentCodeIn
 	LEFT JOIN RollsMary.dbo.mAgentExt mae ON mae.wAgentCodeIn = ma.wAgentCodeIn
@@ -1878,6 +1902,8 @@ BEGIN
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = ma.wCrtby 
 	LEFT JOIN @sAgentStatus ags ON ags.wAgentCodeIn = stal.wAgentCodeIn
 	LEFT JOIN @sAgentFollowLst afl ON afl.wAgentCodeIn = stal.wAgentCodeIn
+	LEFT JOIN  RollsMary.dbo.mAgentIdentity mi1 ON ma.wAgentCodeIn = mi1.wAgentCodeIn AND mi1.wType = 'CF_INACTIVE'
+	LEFT JOIN  RollsMary.dbo.mAgentIdentity mi2 ON ma.wAgentCodeIn = mi2.wAgentCodeIn AND mi2.wType = 'CF_NON_STANDARD'
 
 	PRINT(CONCAT('iii',CONVERT(VARCHAR(100),dbo.fnUTC8Now())))
 

@@ -82,6 +82,13 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_MTHINT}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding SMS_GRP_MTHINT, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <!--  <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_BOOKING}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>

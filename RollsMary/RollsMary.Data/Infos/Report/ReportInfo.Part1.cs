@@ -1,4 +1,8 @@
-﻿using AcsFabric.Data.Helper;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml.Linq;
+using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
@@ -6,10 +10,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos {
 
@@ -28,11 +28,11 @@ namespace RollsMary.Data.Infos {
         }
 
         public List<GetRptBPlayWinLossCustResult> GetRptBPlayWinLossCustList(int? pCompNo, string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pShowCompWinLoss, string pShowType,
-                int? pIntroduceModel, long pBPlayCompRID, string pShowCustWinLoss, string pIsCompSummary, string pRollTranYearMth, string pLineGrp, string pShowEasyBetBOnly, string pShowSCMv3BOnly = "N", string pIncludeInactiveAccount = "Y") {
+                int? pIntroduceModel, long pBPlayCompRID, string pShowCustWinLoss, string pIsCompSummary, string pRollTranYearMth, string pLineGrp, string pShowEasyBetBOnly, string pShowSCMv3BOnly = "N", string pIncludeInactiveAccount = "Y", string pShowIsSecretPlayOnly = "N") {
             try {
                 List<GetRptBPlayWinLossCustResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _return = _spDbCtx.GetRptBPlayWinLossCust(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceModel, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly, pShowSCMv3BOnly, pIncludeInactiveAccount).ToList();
+                    _return = _spDbCtx.GetRptBPlayWinLossCust(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceModel, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly, pShowSCMv3BOnly, pIncludeInactiveAccount, pShowIsSecretPlayOnly).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

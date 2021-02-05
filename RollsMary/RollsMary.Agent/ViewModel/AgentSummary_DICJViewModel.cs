@@ -283,6 +283,7 @@ namespace RollsMary.Agent.ViewModel {
             Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             ShowECommunicationCommand = new RelayCommand(OnShowECommunicationCommand);
             ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
+            ExportCustWinLossCommand = new RelayCommand(OnExportCustWinLossCommand);
 
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
@@ -345,6 +346,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public RelayCommand ShowAgentFollowHistoryCommand { get; private set; }
 
+        public RelayCommand ExportCustWinLossCommand { get; private set; }
 
         private ICommand __RemarkHisListCommand;
 
@@ -1923,6 +1925,15 @@ namespace RollsMary.Agent.ViewModel {
         private string __custWinLossPlayType = "";
         public string CustWinLossPlayType { get { return __custWinLossPlayType; } set { __custWinLossPlayType = value; /*Load_CustWinLossTran();*/ _LastWinLoss_UcPagerVM.PageNum = 1; } }
 
+        private string __custWinLossLocation = "";
+        public string CustWinLossLocation { get { return __custWinLossLocation; } set { __custWinLossLocation = value; /*Load_CustWinLossTran();*/ _LastWinLoss_UcPagerVM.PageNum = 1; } }
+
+        private int __custWinLossCompany = 0;
+        public int CustWinLossCompany { get { return __custWinLossCompany; } set { __custWinLossCompany = value; /*Load_CustWinLossTran();*/ LastWinLoss_UcPagerVM.PageNum = 1; } }
+
+        private string __custWinLossCurrency = "";
+        public string CustWinLossCurrency { get { return __custWinLossCurrency; } set { __custWinLossCurrency = value; /*Load_CustWinLossTran();*/ _LastWinLoss_UcPagerVM.PageNum = 1; } }
+
         private string __wTotalWinLoss;
         public string wTotalWinLoss { get { return __wTotalWinLoss; } set { Set(() => wTotalWinLoss, ref __wTotalWinLoss, value); } }
 
@@ -2726,6 +2737,10 @@ namespace RollsMary.Agent.ViewModel {
                     return;
 
                 DateTime? _startDate = DateTime.Today;
+                DateTime? _endDate = null;
+                DateTime? _startDT = null;
+                DateTime? _endDT = null;
+
                 if (CustWinLossPeriodType == "ALL") {
                     _startDate = null;
                 } else if (CustWinLossPeriodType == "WEEK" || string.IsNullOrEmpty(CustWinLossPeriodType)) {
@@ -2734,6 +2749,11 @@ namespace RollsMary.Agent.ViewModel {
                     _startDate = DateTime.Today.AddMonths(-1).Date;
                 } else if (CustWinLossPeriodType == "YEAR") {
                     _startDate = DateTime.Today.AddYears(-1).Date;
+                } else if (CustWinLossPeriodType == "48HRS") {
+                    _startDate = DateTime.Today.AddDays(-2).Date;
+                } else if (CustWinLossPeriodType == "DEFINED") {
+                    _startDT = LastWinLoss_UcDateTimePeriodVM.wFmDateTime;
+                    _endDT = LastWinLoss_UcDateTimePeriodVM.wToDateTime;
                 } else {
                     _startDate = null;
                 }
@@ -2741,14 +2761,19 @@ namespace RollsMary.Agent.ViewModel {
                 GetCustWinLossTranListRp _custWinLossTranRp = await __repository.GetCustWinLossTranList(new GetCustWinLossTranListRt() {
                     pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                     pStartDate = _startDate,
-                    pEndDate = null,
+                    pEndDate = _endDate,
                     pPlayType = CustWinLossPlayType,
                     pChipType = CustWinLossChipType,
                     pLineGrp = Share.Global.LoginInfo.wLineGrp,
+                    pLocation = CustWinLossLocation,
+                    pCompNo = CustWinLossCompany,
+                    pStartDT = _startDT,
+                    pEndDT = _endDT,
+                    pCurrCode = CustWinLossCurrency,
                     bSort = _LastWinLoss_UcPagerVM.SortParam,
                     bPageNum = _LastWinLoss_UcPagerVM.PageNum,
                     bPageSize = _LastWinLoss_UcPagerVM.PageSize
-                });
+                }); ;
 
                 if (_custWinLossTranRp != null && _custWinLossTranRp.wLst != null && _custWinLossTranRp.wLst.Count() > 0) {
                     _LastWinLoss_UcPagerVM.RecordCount = _custWinLossTranRp.wLst.Select(s => s.wCnt).FirstOrDefault() ?? 0;
@@ -4559,6 +4584,89 @@ namespace RollsMary.Agent.ViewModel {
         #endregion private functions
 
 
+
+        #region CustWinLoss : 最近輸贏數
+
+        private UcDateTimePeriodViewModel _LastWinLoss_UcDateTimePeriodVM;
+        public UcDateTimePeriodViewModel LastWinLoss_UcDateTimePeriodVM {
+            get {
+                if (_LastWinLoss_UcDateTimePeriodVM == null) {
+
+                    _LastWinLoss_UcDateTimePeriodVM = new UcDateTimePeriodViewModel();
+                    //_LastWinLoss_UcDateTimePeriodVM.IsShowTime = false;
+                    _LastWinLoss_UcDateTimePeriodVM.IsShowDateShift = false;
+                    LastWinLoss_UcDateTimePeriodVM.wFmDateTime = LastWinLoss_UcDateTimePeriodVM.wToDateTime = DateTime.Now;
+                    LastWinLoss_UcDateTimePeriodVM.VisTxtDate = Visibility.Collapsed;
+                    LastWinLoss_UcDateTimePeriodVM.txtDate = Lang.txtDateOption + ":";
+                }
+                return _LastWinLoss_UcDateTimePeriodVM;
+            }
+            set { Set(() => LastWinLoss_UcDateTimePeriodVM, ref _LastWinLoss_UcDateTimePeriodVM, value); }
+        }
+
+
+        private async void OnExportCustWinLossCommand() {
+            // IsBusy = true;
+
+            try {
+                if (AgentSummaryData == null)
+                    return;
+
+                DateTime? _startDate = DateTime.Today;
+                DateTime? _endDate = null;
+                DateTime? _startDT = null;
+                DateTime? _endDT = null;
+
+                if (CustWinLossPeriodType == "ALL") {
+                    _startDate = null;
+                } else if (CustWinLossPeriodType == "WEEK" || string.IsNullOrEmpty(CustWinLossPeriodType)) {
+                    _startDate = DateTime.Today.AddDays(-7).Date;
+                } else if (CustWinLossPeriodType == "MONTH") {
+                    _startDate = DateTime.Today.AddMonths(-1).Date;
+                } else if (CustWinLossPeriodType == "YEAR") {
+                    _startDate = DateTime.Today.AddYears(-1).Date;
+                } else if (CustWinLossPeriodType == "48HRS") {
+                    _startDate = DateTime.Today.AddDays(-2).Date;
+                } else if (CustWinLossPeriodType == "DEFINED") {
+                    _startDT = LastWinLoss_UcDateTimePeriodVM.wFmDateTime;
+                    _endDT = LastWinLoss_UcDateTimePeriodVM.wToDateTime;
+                } else {
+                    _startDate = null;
+                }
+
+                String strExtend = string.Format("pReport={0}&pAgentCodeIn={1}&pStartDate={2}&pEndDate={3}&pPlayType={4}&pChipType={5}&pLineGrp={6}&pLocation={7}&pCompNo={8}&pCurrCode={9}&pStartDT={10}&pEndDT={11}&bSort={12}&bPageSize={13}&bPageNum={14}"
+                                            , "rLatestWinLoss", AgentSummaryData.wAgentCodeIn, Utils.DateTimeToString(_startDate, ConstantString.STR_DATETIME), Utils.DateTimeToString(_endDate, ConstantString.STR_DATETIME)
+                                            , CustWinLossPlayType, CustWinLossChipType, Share.Global.LoginInfo.wLineGrp, CustWinLossLocation, CustWinLossCompany, CustWinLossCurrency
+                                            , Utils.DateTimeToString(_startDT, ConstantString.STR_DATETIME), Utils.DateTimeToString(_endDT, ConstantString.STR_DATETIME)
+                                            , _LastWinLoss_UcPagerVM.SortParam, 999999, 1);
+
+                string pFunctionCd = "LASTESTWINLOSS";
+
+                GenAccessTokenRp _rp = await __repository.GenAccessToken(strExtend);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _gRp = await __repository.GetExcelExport(_rp.bToken);
+                    if (_gRp.msg == "OK") {
+                        if (_gRp.pData == null || _gRp.pData.Length == 0)
+                            throw new Share.Helper.CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_gRp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _gRp.msg);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (Share.Helper.CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                //  IsBusy = false;
+            }
+        }
+
+
+        #endregion CustWinLoss : 最近輸贏數
 
         //======================= Version 2============================
 

@@ -270,13 +270,13 @@ namespace RollsMary.Data.Infos.Agent {
             return _rtnList;
         }
 
-        public List<DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult> GetCustWinLossTranList(string pAgentCodeIn, string pLineGrp, DateTime? pStartDate, DateTime? pEndDate, string pPlayType, string pChipType, string pSort, int pPageSize, int pPageNum, ref string pMsg) {
+        public List<DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult> GetCustWinLossTranList(string pAgentCodeIn, string pLineGrp, DateTime? pStartDate, DateTime? pEndDate, string pPlayType, string pChipType, string pLocation, int pCompNo, string pCurrCode, DateTime? pStartDT, DateTime? pEndDT, string pSort, int pPageSize, int pPageNum, ref string pMsg) {
             List<DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult> _rtnList = new List<DataContext.SUNERP.AgentContext.GetCustWinLossTranListResult>();
 
             try {
 
                 using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
-                    _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, "", pSort, pPageSize, pPageNum, ref pMsg).ToList();
+                    _rtnList = _dc.GetCustWinLossTranList(pAgentCodeIn, pLineGrp, pStartDate, pEndDate, pPlayType, pChipType, "", pLocation, pCompNo, pCurrCode, pStartDT, pEndDT, pSort, pPageSize, pPageNum, ref pMsg).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -2731,6 +2731,24 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetAgentSummary_TripPointResult> GetAgentSummary_TripPoint(GetAgentSummary_TripPointRt pRt, ref string pMsg) {
+            List<GetAgentSummary_TripPointResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentSummary_TripPoint(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.bPageNum, pRt.bPageSize).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         public List<GetAgentCompanyStoreCardResult> GetAgentCompanyStoreCard(GetAgentCompanyStoreCardRt pRt, ref string pMsg) {
             List<GetAgentCompanyStoreCardResult> _rtnList = null;

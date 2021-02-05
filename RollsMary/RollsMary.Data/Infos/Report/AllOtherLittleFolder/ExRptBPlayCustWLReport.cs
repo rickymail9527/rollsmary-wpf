@@ -1,13 +1,13 @@
-﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Resources;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
 using System.Linq;
+using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
 
 namespace RollsMary.Data.Infos.Report {
     /// <summary>
@@ -35,6 +35,7 @@ namespace RollsMary.Data.Infos.Report {
             string pRollTranYearMth = "";
             string pShowEasyBetBOnly = "";
             string pShowSCMv3BOnly = "";
+            string pShowIsSecretPlayOnly = "N";
 
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
@@ -52,6 +53,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pShowEasyBetBOnly"] is string) pShowEasyBetBOnly = __valCollect["pShowEasyBetBOnly"].ToString();
             if (__valCollect["pShowSCMv3BOnly"] is string) pShowSCMv3BOnly = __valCollect["pShowSCMv3BOnly"].ToString();
             if (__valCollect["pIncludeInactiveAccount"] is string) pIncludeInactiveAccount = __valCollect["pIncludeInactiveAccount"].ToString();
+            if (__valCollect["pShowIsSecretPlayOnly"] is string) pShowIsSecretPlayOnly = __valCollect["pShowIsSecretPlayOnly"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptBPlayCustWinLossTemp.xlsx";// Server.MapPath("~/ExcelTemplate/RptBPlayCustWinLossTemp.xlsx");
             try {
@@ -63,7 +65,7 @@ namespace RollsMary.Data.Infos.Report {
                 else {
                     pCompaniesStr = rptInfo.GetRptFnCompaniesStr(String.Empty, String.Empty, pCompNo, StatusType.ALL);
                 }
-                List<GetRptBPlayWinLossCustResult> _lst = rptInfo.GetRptBPlayWinLossCustList(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly, pShowSCMv3BOnly, pIncludeInactiveAccount).ToList();//2017-05-22 R#30577 加上wLineGrp處理
+                List<GetRptBPlayWinLossCustResult> _lst = rptInfo.GetRptBPlayWinLossCustList(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly, pShowSCMv3BOnly, pIncludeInactiveAccount, pShowIsSecretPlayOnly).ToList();//2017-05-22 R#30577 加上wLineGrp處理
                 if (!__isMacauTime && _lst.Count() > 0) {
                     foreach (GetRptBPlayWinLossCustResult _rec in _lst) {
                         if (_rec.wStartDateTime != null) {

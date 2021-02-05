@@ -33,7 +33,8 @@ CREATE PROCEDURE [spq].[GetRptBPlayWinLossCust]
 	@pLineGrp       AS      NVARCHAR(10), --2017-05-22 R#30577 加上wLineGrp處理
 	@pShowEasyBetBOnly AS	VARCHAR(1) = 'N', -- OP#8377 , B數上下數報表要Exclude 好易投B， --2019-03-29 Exclude E城B
 	@pShowSCMv3BOnly AS		VARCHAR(1) = 'N', -- OP#8377 , B數上下數報表要Exclude 好易投B，--2019-03-29 Exclude E城B
-	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N'
+	@pIncludeInactiveAccount AS			VARCHAR(1) = 'N',
+	@pShowIsSecretPlayOnly 	 AS			VARCHAR(1) = 'N'
 )
 AS
 BEGIN
@@ -274,9 +275,9 @@ BEGIN
 		END
 
 		;With cteAllBPlayTran AS (
-		  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus FROM dbo.eBPlayTran AS ebpt --因為
+		  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus,wIsSecretPlay FROM dbo.eBPlayTran AS ebpt --因為
 		  UNION ALL
-		  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus FROM arch.vwBPlayTran AS vbpt
+		  SELECT RowID, wStartDate, wEndDate, wCurDateTime, wRefNo, wLastSeqNo, wAgentCodeIn, wCompNo, wStatus,wIsSecretPlay FROM arch.vwBPlayTran AS vbpt
 	     )	
 		, cteAllBPlayTranDtl AS (
 			 SELECT wExternalAgentCodeName, wCapitalCurrCode,wCapitalFxRate, wCapitalFxRateDiv, wCustFxRate, wCustFxRateDiv, 
@@ -307,6 +308,7 @@ BEGIN
 						 OR
 						 (sbprn.wBPlayRefNo IS NULL AND ISNULL(@pShowEasyBetBOnly,'N') = 'N') --不包括好E投B數和E城B數
 						)
+					AND (p.wIsSecretPlay='Y' OR ISNULL(@pShowIsSecretPlayOnly,'N')='N')
 		)
 		,cteBPlay_TranNeed as (
 			Select distinct c.wBPlayTranRID 

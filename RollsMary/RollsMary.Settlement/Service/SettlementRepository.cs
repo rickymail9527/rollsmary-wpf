@@ -451,6 +451,18 @@ namespace RollsMary.Settlement.Service {
             return _rtn;
         }
 
+        public async Task<SetAdditionalFeeExpTranRp> SetAdditionalFeeExpTran(SetAdditionalFeeExpTranRt pRt) {
+            SetAdditionalFeeExpTranRp _rtnList = new SetAdditionalFeeExpTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.SetAdditionalFeeExpTranAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
         public async Task<GetBFTran_ByRowIDRp> GetBFTran_ByRowId(long RowID) {
             GetBFTran_ByRowIDRp _rtn = new GetBFTran_ByRowIDRp();
             using (var _client = CreateClient()) {
@@ -1321,6 +1333,30 @@ namespace RollsMary.Settlement.Service {
                     _rtn = await _client.GetComplexCommSummaryAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GeteSettleTranAdditionalFeeRp> GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt) {
+            GeteSettleTranAdditionalFeeRp _rtn = new GeteSettleTranAdditionalFeeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GeteSettleTranAdditionalFeeAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcesseSettleTranAdditionalFeeRp> SetProcesseSettleTranAdditionalFee(SetProcesseSettleTranAdditionalFeeRt pRt) {
+            SetProcesseSettleTranAdditionalFeeRp _rtn = new SetProcesseSettleTranAdditionalFeeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcesseSettleTranAdditionalFeeAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
                 }
             }
             return _rtn;
