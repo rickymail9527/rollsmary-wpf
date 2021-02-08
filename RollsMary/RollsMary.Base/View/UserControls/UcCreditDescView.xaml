@@ -12855,35 +12855,40 @@
                         </Grid>
 
                         <!-- OP#42165 行程積分 -->
-                        <Grid Margin="0,10,0,0">
+                        <Grid Margin="0,15,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="50" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
 
+                            <!-- OP#42165行程積分-可訂務額-->
                             <Border
                                 Grid.Row="1"
                                 Grid.Column="0"
                                 BorderBrush="White"
                                  BorderThickness="0,0,1,1">
                                 <Border>
-                                    <!-- OP#42165行程積分-可訂務額-->
                                     <StackPanel
-                                        HorizontalAlignment="Center"
+                                        HorizontalAlignment="Right"
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal">
                                         <TextBlock
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             FontSize="17"
+                                            Text="{x:Static lang:Lang.txtTripPoint}" />
+                                        <TextBlock
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            FontSize="17"
                                             Text="{x:Static lang:Lang.txtOutstandBookingAmt}" />
-                                        <TextBlock Text=" : "  FontSize="17" />
+                                        <TextBlock 
+                                            Text=" : "  
+                                            FontSize="17" />
                                         <TextBlock
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
@@ -12893,11 +12898,31 @@
 
                                 </Border>
                             </Border>
+                            <!-- OP#42165行程積分-可訂務額 END-->
                             <Border
                                 Grid.Row="1"
                                 Grid.Column="1"
                                 BorderBrush="White"
-                                BorderThickness="0,0,0,1">
+                                 BorderThickness="0,0,1,1">
+                                <Border>
+                                    <StackPanel
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal">
+                                        <TextBlock 
+                                            Text=" | " 
+                                            FontSize="17"/>
+                                    </StackPanel>
+
+                                </Border>
+                            </Border>
+                            
+                            <!-- OP#42165行程積分-可購物額 -->
+                            <Border
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                BorderBrush="White"
+                                 BorderThickness="0,0,1,1">
                                 <Border>
                                     <StackPanel
                                         HorizontalAlignment="Left"
@@ -12907,34 +12932,15 @@
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             FontSize="17"
-                                            Text="{x:Static lang:Lang.global_txtCurrCode}" />
-                                        <TextBlock Text=" : "  FontSize="17" />
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            FontSize="17"
-                                            Text="HKD" />
-                                    </StackPanel>
-
-                                </Border>
-                            </Border>
-                            <Border
-                                Grid.Row="1"
-                                Grid.Column="2"
-                                BorderBrush="White"
-                                 BorderThickness="0,0,1,1">
-                                <Border>
-                                    <!-- OP#42165行程積分-可購物額-->
-                                    <StackPanel
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center"
-                                        Orientation="Horizontal">
+                                            Text="{x:Static lang:Lang.txtTripPoint}" />
                                         <TextBlock
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             FontSize="17"
                                             Text="{x:Static lang:Lang.txtOutstandShopingAmt}" />
-                                        <TextBlock Text=" : " FontSize="17"/>
+                                        <TextBlock 
+                                            Text=" : " 
+                                            FontSize="17"/>
                                         <TextBlock
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
@@ -12944,35 +12950,13 @@
 
                                 </Border>
                             </Border>
-                            <Border
-                                Grid.Row="1"
-                                Grid.Column="3"
-                                BorderBrush="White"
-                                 BorderThickness="0,0,0,1">
-                                <Border>
-                                    <StackPanel
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Center"
-                                        Orientation="Horizontal">
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            FontSize="17"
-                                           Text="{x:Static lang:Lang.global_txtCurrCode}" />
-                                        <TextBlock FontSize="17" Text=" : " />
-                                        <TextBlock
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            FontSize="17"
-                                            Text="HKD" />
-                                    </StackPanel>
+                            <!-- OP#42165行程積分-可購物額 END -->
 
-                                </Border>
-                            </Border>
                         </Grid>
+                        <!-- OP#42165 行程積分 END -->
+
                     </StackPanel>
-                    
-                    
+
                     <Grid Margin="320,0,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="90" />
@@ -13267,6 +13251,7 @@
                             </Border>
                         </Border>
                     </Grid>
+                    
                 </StackPanel>
                 
    

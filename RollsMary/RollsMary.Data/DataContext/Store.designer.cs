@@ -30262,6 +30262,8 @@ namespace RollsMary.Data.DataContext.StoreContext
 		
 		private string _wCounter;
 		
+		private string _wLocationGrp;
+		
 		public GetAgentChipsByCageResult()
 		{
 		}
@@ -30694,6 +30696,22 @@ namespace RollsMary.Data.DataContext.StoreContext
 				if ((this._wCounter != value))
 				{
 					this._wCounter = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationGrp", DbType="VarChar(15)")]
+		public string wLocationGrp
+		{
+			get
+			{
+				return this._wLocationGrp;
+			}
+			set
+			{
+				if ((this._wLocationGrp != value))
+				{
+					this._wLocationGrp = value;
 				}
 			}
 		}

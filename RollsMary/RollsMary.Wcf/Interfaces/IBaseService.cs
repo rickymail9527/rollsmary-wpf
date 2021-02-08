@@ -673,6 +673,16 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIVRSuccess")]
+        GetIVRSuccessRp GetIVRSuccess(GetIVRSuccessRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetIVRSuccess")]
+        SetIVRSuccessRp SetIVRSuccess(SetIVRSuccessRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerRemark")]
         GetCustomerRemarkRp GetCustomerRemark(GetCustomerRemarkRt pRt);
 

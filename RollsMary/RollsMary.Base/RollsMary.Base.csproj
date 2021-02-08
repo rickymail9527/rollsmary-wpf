@@ -2457,6 +2457,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIVRAuthPersonRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIVRSuccessRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetLookUpItemListByTypesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2617,6 +2620,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetIOUDialRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetIVRSuccessRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.SetMthEndFxRateRp.datasource">

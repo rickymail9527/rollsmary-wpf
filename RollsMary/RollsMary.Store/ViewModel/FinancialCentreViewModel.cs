@@ -5826,9 +5826,16 @@ namespace RollsMary.Store.ViewModel {
                 RaisePropertyChanged("wTotalWithDraw");
 
                 if (!IsStoreCard && !IsStoreNegative) {
-                    if (_data.wWithdrawAmt > _data.wBAmount) {
-                        _data.wWithdrawAmt = _data.wBAmount;
+                    if (AreaType == "O" && !IsWithStore && _data.wLocationGrp != LoginInfo.wCompLocationGrp) {
+                        if (_data.wWithdrawAmt > _data.wBAmount_Win) {
+                            _data.wWithdrawAmt = _data.wBAmount_Win;
+                        }
+                    } else {
+                        if (_data.wWithdrawAmt > _data.wBAmount) {
+                            _data.wWithdrawAmt = _data.wBAmount;
+                        }
                     }
+                    
                 }
 
                 //如果只係提CASH 先做互動

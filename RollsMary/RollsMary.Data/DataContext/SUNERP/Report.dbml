@@ -908,10 +908,13 @@
       <Column Name="AgentTypeStr" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="AgentStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="AgentSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="AgentGiftStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgentGiftStatus" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="AgentServiceStatus" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="AgentFollowMD" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="AgentFollowVIP" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="AgentFollowMEM" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AgentIsCF_INACTIVE" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="AgentIsCF_NON_STANDARD" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetCustWinLossTranList" Method="GetCustWinLossTranList">

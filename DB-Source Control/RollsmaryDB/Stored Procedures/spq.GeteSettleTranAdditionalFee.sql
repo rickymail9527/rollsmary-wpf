@@ -5,6 +5,8 @@ GO
 CREATE PROCEDURE [spq].[GeteSettleTranAdditionalFee]
 (
 /*
+	-- 2020-01-28 , SUNERP-6508 OP#42456,月結加入額外支出 -- 
+
 	/****** Sample  ******/
 	EXEC [spq].[GeteSettleTranAdditionalFee] 0, '' ,'' ,'' ,99999,1,99999
 	EXEC [spq].[GeteSettleTranAdditionalFee] 0, '202101' ,'' ,'10000000015857' ,1,1,1

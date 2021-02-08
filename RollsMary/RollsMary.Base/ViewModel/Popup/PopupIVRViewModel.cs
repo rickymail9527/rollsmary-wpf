@@ -1364,6 +1364,19 @@ namespace RollsMary.Base.ViewModel.Popup {
                         SysInfo.IVR.wIVRpw = _symCrpt.Encrypt(_ivrPwd);
                         SysInfo.IVR.wAgentCode_Display = IVRAuthPerson.wAgentCode_Display;
 
+                        GetIVRSuccessResult IVRSuccessData = new GetIVRSuccessResult();
+                        IVRSuccessData.wAgentCodeIn = __PageAgentCodeIn;
+                        IVRSuccessData.wUpdBy = ((Model.ActionByModel)ParamIn).pUpdBy;
+                        IVRSuccessData.wUpdDt = DateTime.UtcNow.AddHours(8);
+
+                        SetIVRSuccessRt _rt = new SetIVRSuccessRt();
+                        GetIVRSuccessResult[] _lst = new GetIVRSuccessResult[1];
+                        _lst[0] = IVRSuccessData;
+                        _rt.pLst = _lst;
+                        _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                        _rt.bActionType = 'I';
+                        SetIVESuccess(_rt);
+
                         AlertWrongPWDMsg(_ivrPwd);
 
                         PopupClose(true);
@@ -1372,6 +1385,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                     }
                     break;
             }
+        }
+
+        private async void SetIVESuccess(SetIVRSuccessRt pRt) {
+            SetIVRSuccessRp _rp = await __repository.SetIVRSuccessAsync(pRt);
         }
 
         private void CheckTelPWD() {
@@ -1448,6 +1465,19 @@ namespace RollsMary.Base.ViewModel.Popup {
                                     SysInfo.IVR.wCheckAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
                                     SysInfo.IVR.wIVRpw = _symCrpt.Encrypt(_rp.wLst.FirstOrDefault().pwd);
                                     SysInfo.IVR.wAgentCode_Display = IVRAuthPerson.wAgentCode_Display;
+
+                                    GetIVRSuccessResult IVRSuccessData = new GetIVRSuccessResult();
+                                    IVRSuccessData.wAgentCodeIn = __PageAgentCodeIn;
+                                    IVRSuccessData.wUpdBy = ((Model.ActionByModel)ParamIn).pUpdBy;
+                                    IVRSuccessData.wUpdDt = DateTime.UtcNow.AddHours(8);
+
+                                    SetIVRSuccessRt _rt = new SetIVRSuccessRt();
+                                    GetIVRSuccessResult[] _lst = new GetIVRSuccessResult[1];
+                                    _lst[0] = IVRSuccessData;
+                                    _rt.pLst = _lst;
+                                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                                    _rt.bActionType = 'I';
+                                    SetIVESuccess(_rt);
 
                                     PopupClose(true);
                                 }
@@ -1562,6 +1592,19 @@ namespace RollsMary.Base.ViewModel.Popup {
                                     SysInfo.IVR.wCheckAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
                                     SysInfo.IVR.wIVRpw = _symCrpt.Encrypt(_rp.wLst.FirstOrDefault().pwd);
                                     SysInfo.IVR.wAgentCode_Display = IVRAuthPerson.wAgentCode_Display;
+
+                                    GetIVRSuccessResult IVRSuccessData = new GetIVRSuccessResult();
+                                    IVRSuccessData.wAgentCodeIn = __PageAgentCodeIn;
+                                    IVRSuccessData.wUpdBy = ((Model.ActionByModel)ParamIn).pUpdBy;
+                                    IVRSuccessData.wUpdDt = DateTime.UtcNow.AddHours(8);
+
+                                    SetIVRSuccessRt _rt = new SetIVRSuccessRt();
+                                    GetIVRSuccessResult[] _lst = new GetIVRSuccessResult[1];
+                                    _lst[0] = IVRSuccessData;
+                                    _rt.pLst = _lst;
+                                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                                    _rt.bActionType = 'I';
+                                    SetIVESuccess(_rt);
 
                                     PopupClose(true);
                                 }
@@ -3375,6 +3418,19 @@ namespace RollsMary.Base.ViewModel.Popup {
                 SysInfo.IVR.wCheckAgentCodeIn = IVRAuthPerson.wAgentCodeIn;
                 SysInfo.IVR.wIVRpw = _symCrpt.Encrypt(_decryptedPIN);
                 SysInfo.IVR.wAgentCode_Display = IVRAuthPerson.wAgentCode_Display;
+
+                GetIVRSuccessResult IVRSuccessData = new GetIVRSuccessResult();
+                IVRSuccessData.wAgentCodeIn = __PageAgentCodeIn;
+                IVRSuccessData.wUpdBy = ((Model.ActionByModel)ParamIn).pUpdBy;
+                IVRSuccessData.wUpdDt = DateTime.UtcNow.AddHours(8);
+
+                SetIVRSuccessRt _rt = new SetIVRSuccessRt();
+                GetIVRSuccessResult[] _lst = new GetIVRSuccessResult[1];
+                _lst[0] = IVRSuccessData;
+                _rt.pLst = _lst;
+                _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bActionType = 'I';
+                SetIVESuccess(_rt);
 
                 ShowMessage(DialogType.Information, Lang.txtInfoIVRAuthSuccess);
 

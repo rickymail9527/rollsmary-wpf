@@ -12,7 +12,7 @@ namespace RollsMary.Share.Global.OptionLst {
         永利不通用分 = WYNN_NONSHARE_POINT
         月息積分 = MTHINT_POINT
         電投積分 = TELEBET_POINT
-        行程積分 = 
+        行程積分 = TRIP_POINT
  
         */
 
