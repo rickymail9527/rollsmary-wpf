@@ -440,6 +440,7 @@
       <Column Name="wRequest_Guid" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
       <Column Name="wHasIVR" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wRequest_Data" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+	  <Column Name="wVerificationDT" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
       <Column Name="record_count" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>

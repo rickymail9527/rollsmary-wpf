@@ -35060,4 +35060,7 @@
 	<data name="txtMsgInfoRecordExisted" xml:space="preserve">
     <value>記錄已存在</value>
   </data>
+  <data name="txtVerificationDT" xml:space="preserve">
+    <value>認證時間</value>
+  </data>
 </root>

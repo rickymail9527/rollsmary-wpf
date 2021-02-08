@@ -5307,6 +5307,9 @@ namespace RollsMary.Enquiry.EnquiryService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
+
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wVerificationDTField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -5574,6 +5577,19 @@ namespace RollsMary.Enquiry.EnquiryService {
                 if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
                     this.wTypeField = value;
                     this.RaisePropertyChanged("wType");
+                }
+            }
+        }
+
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wVerificationDT {
+            get {
+                return this.wVerificationDTField;
+            }
+            set {
+                if ((this.wVerificationDTField.Equals(value) != true)) {
+                    this.wVerificationDTField = value;
+                    this.RaisePropertyChanged("wVerificationDT");
                 }
             }
         }

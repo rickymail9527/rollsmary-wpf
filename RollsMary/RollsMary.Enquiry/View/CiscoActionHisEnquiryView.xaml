@@ -110,7 +110,7 @@
                             </GridViewColumn.CellTemplate>
 
                         </GridViewColumn>
-
+                        <GridViewColumn DisplayMemberBinding="{Binding wVerificationDT, StringFormat={x:Static const:ConstantString.STR_DATE_HOURMIN}}" Header="{x:Static lang:Lang.txtVerificationDT}" />
                     </GridView>
 
                 </b:ListViewEx.View>
