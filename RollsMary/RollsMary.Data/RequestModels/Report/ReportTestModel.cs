@@ -470,5 +470,7 @@ namespace RollsMary.Data.RequestModels.Report {
         public string pFilterJson { get; set; }
         public DateTime? pSettleFDate { get; set; }
         public DateTime? pSettleTDate { get; set; }
+        public DateTime? pStartDT { get; set; }
+        public DateTime? pEndDT { get; set; }
     }
 }
