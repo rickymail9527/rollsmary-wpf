@@ -2488,7 +2488,10 @@ namespace RollsMary.Agent.ViewModel {
                             IsMatchBirthDate = item.IsMatchBirthDate,
                             IsMatchIDNo = item.IsMatchIDNo,
                             IsMatchName = item.IsMatchName,
-                            Remark = item.Remark + (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(" " + _hitBlackListTitle, item.CheckName, _blackListType) : ""),
+                            //Remark = item.Remark + (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(" " + _hitBlackListTitle, item.CheckName, _blackListType) : ""),
+                            Remark = item.Remark,                                                                                                               //OP#40521, [黑名單] 黑名單優化 2021-02-03
+                            RemarkTitle = (!string.IsNullOrWhiteSpace(item.CheckName) ? string.Format(_hitBlackListTitle, item.CheckName, _blackListType) : ""), //OP#40521, [黑名單] 黑名單優化 2021-02-03
+                            IsDisplayRemarkTitle = !string.IsNullOrWhiteSpace(item.CheckName),                                                                    //OP#40521, [黑名單] 黑名單優化 2021-02-03
                             //Photo = _image,
                             PhotoByte = pbyte,
                             PhotoGuid = item.PhotoUUID

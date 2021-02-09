@@ -179,6 +179,9 @@
     <None Include="Service References\BPlayService\BPlayService1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BPlayService\BPlayService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BPlayService\BPlayService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -219,6 +222,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetAgentByCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBlackListInfoByMatchKeyV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBPlayCommRp.datasource">

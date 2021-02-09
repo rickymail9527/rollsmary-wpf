@@ -403,6 +403,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Base.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\SUNERP\BPlay.cs">
+      <DependentUpon>BPlay.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\SUNERP\BPlay.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -2036,6 +2039,7 @@
     <Compile Include="RequestModels\Base\SetProcessTelebetTranDtlFundInRefRt.cs" />
     <Compile Include="RequestModels\Base\SetProcessTelebetWalletTranCompleteRt.cs" />
     <Compile Include="RequestModels\BPlay\CheckCanBPlayMaxRatioRt.cs" />
+    <Compile Include="RequestModels\BPlay\GetBlackListInfoByMatchKeyV2Rt.cs" />
     <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryLstRt.cs" />
     <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryRt.cs" />
     <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />

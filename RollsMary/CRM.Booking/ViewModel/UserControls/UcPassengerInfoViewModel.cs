@@ -1515,7 +1515,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             var _rp = __repository.GetPerson(_rt);
             if (_rp.wLst?.Length > 0) {
                 PersonLst = new ObservableCollection<GetPerson_BookingResult>(_rp.wLst);
-                PersonOptionLst = new ObservableCollection<Option>(_rp.wLst.Select(client => new Option { KeyID = client.RowID, Key = client.RowID.ToString(), Title = client.wCName }));
+                PersonOptionLst = new ObservableCollection<Option>(_rp.wLst.Select(client => new Option { KeyID = client.RowID, Key = client.RowID.ToString(), Title = client.wCName, Birthdate = client.wBirthdate }));
             }
 
             if (ParamIn.bRowID != 0) {
@@ -1729,7 +1729,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         private void LoadBlackCheck() {
             // 2020-07-22 16:30 OP#39426 黑名單增加提示條件  訂務內加入客戶資料時 所選的客人 hit中需要有黑名單提示 CUST_TRAVEL &  
             List<BlackListCheckModel> _blackListCheck = new List<BlackListCheckModel>() {
-                            new BlackListCheckModel { LogType = "CUST_TRAVEL", CustFromDB = "CRM", AgentCodeIn = UCAgentVM.wAgentCodeIn , CustName =  SelectedPerson.Title  } };
+                            new BlackListCheckModel { LogType = "CUST_TRAVEL", CustFromDB = "CRM", AgentCodeIn = UCAgentVM.wAgentCodeIn , CustName =  SelectedPerson.Title, CustBirthDate = SelectedPerson.Birthdate  } };
             foreach (var _doc in PersonTravelDocLst) {
                 _blackListCheck.Add(new BlackListCheckModel() { LogType = "CUST_TRAVEL_ID", CustFromDB = "CRM", AgentCodeIn = UCAgentVM.wAgentCodeIn, CustIDNo = _doc.wIDNo });
             }

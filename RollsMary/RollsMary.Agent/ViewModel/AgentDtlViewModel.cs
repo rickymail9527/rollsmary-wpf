@@ -7525,6 +7525,7 @@ namespace RollsMary.Agent.ViewModel {
                                 }
                             }
                             _BlackListItem.Add(new BlackListItem() {
+                                BlackListRID = item.BlackListRID,
                                 BlackListName = item.BlackListName,
                                 BlackListType = _blackListType,
                                 BlackListCompName = item.BlackListCompName,
