@@ -112,8 +112,9 @@ namespace RollsMary.BPlay.ViewModel {
         public UcAgentViewModel UcAgentVM {
             get {
                 if (__UcAgentVM == null) {
-                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd);
+                    __UcAgentVM = new UcAgentViewModel(this.FunctionCd) { IncludeTerminate = "I"};
                     __UcAgentVM.VisAgentCodeText = System.Windows.Visibility.Collapsed;
+                    __UcAgentVM.IncludeTerminate = "I";   // OP#42411
                     __UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
                 }
                 return __UcAgentVM;

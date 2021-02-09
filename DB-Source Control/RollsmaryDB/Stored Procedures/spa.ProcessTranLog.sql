@@ -241,19 +241,31 @@ BEGIN TRY
 		END
 		ELSE IF @pTableName = 'mAgentExt'
 		BEGIN
+
+			DECLARE @sSunAppTransferLimit_Org NUMERIC(18,4),
+					@sSunAppTransferLimit_New NUMERIC(18,4);
+
+			SELECT @sSunAppTransferLimit_Org = @pDataXmlOrg.value ('(/*/*[local-name()=''Record''][sql:variable("@sIndex")]/@*[local-name()=''wSunAppTransferLimit''])[1]' , 'NUMERIC(18,4)');
+			SELECT @sSunAppTransferLimit_New = @pDataXmlNew.value ('(/*/*[local-name()=''Record''][sql:variable("@sIndex")]/@*[local-name()=''wSunAppTransferLimit''])[1]' , 'NUMERIC(18,4)');
+
 			SELECT @sUpdDt = GETDATE();
-		    SELECT @sUpdBy = wUpdBy,
+		    SELECT @sUpdBy = ae.wUpdBy,
 				   @sDataCode = 'mAgentExt',
-				   @sAgentCodeIn = wAgentCodeIn,
-				   @sRecRid = (CASE WHEN (isnumeric(wAgentCodeIn) = 1) THEN CAST( wAgentCodeIn AS bigint ) ELSE 0 END),
-				   @sAuthBy = NULL
-				FROM [dbo].[mAgentExt]
-				WHERE wAgentCodeIn = @sKey;
+				   @sAgentCodeIn = ae.wAgentCodeIn,
+				   @sRecRid = (CASE WHEN (isnumeric(ae.wAgentCodeIn) = 1) THEN CAST( ae.wAgentCodeIn AS bigint ) ELSE 0 END),
+				   @sAuthBy = NULL,
+				   @sCompNo = a.wCompNo,
+				   @sCageCodeIn = a.wCageCodeIn
+				FROM [dbo].[mAgentExt] ae
+				INNER JOIN dbo.mAgent a ON a.wAgentCodeIn = ae.wAgentCodeIn
+				WHERE ae.wAgentCodeIn = @sKey;
 			--新增或更新時必要的LogDesc(注,mAgentExt暫時沒有看到有Delete的操作)
 			IF @pActionType IN('I','U')
 			BEGIN
 				SELECT @sLogDesc = CONCAT('<_wAgentCode_>' , ':' , ISNULL(ma.wAgentCode,'') , '(' , ISNULL(ma.wCName,'') , ')' , ', ' ,
-								'<_wExpCreditAmt_>' , ':',  FORMAT(a.wExpCreditAmt, 'F2') , ', ' ,char(13) + char(10))
+								'<_wExpCreditAmt_>' , ':',  FORMAT(a.wExpCreditAmt, 'F2') , ', ', 
+								IIF(@sSunAppTransferLimit_Org <>　@sSunAppTransferLimit_New, CONCAT('<_wSunAppTransferLimit_>:', @sSunAppTransferLimit_Org, ' => ', @sSunAppTransferLimit_New, ', '), ''),
+								CHAR(13) + char(10))
 
 				FROM [dbo].[mAgentExt] AS a  LEFT OUTER JOIN
 						[dbo].[mAgent] AS ma WITH (NOLOCK) ON ma.wAgentCodeIn = a.wAgentCodeIn AND ma.wType = 'AGENT'

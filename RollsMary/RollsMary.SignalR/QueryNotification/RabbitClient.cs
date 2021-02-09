@@ -180,8 +180,8 @@ namespace RollsMary.SignalR.QueryNotification {
             }
             catch (Exception _ex) {
                 Console.WriteLine(_ex.Message);
-                EventLog.WriteEntry("RollsMarySignalRService", "OnQueryNotificationDataReceived failed:" + _ex.Message, EventLogEntryType.Error);
-                Utils.LogError(LogManager.GetCurrentClassLogger(), "OnQueryNotificationDataReceived failed: " + _ex.Message)
+                EventLog.WriteEntry("RollsMarySignalRService", $"OnQueryNotificationDataReceived failed (queryName={_queryName}): {_ex.Message}", EventLogEntryType.Error);
+                Utils.LogError(LogManager.GetCurrentClassLogger(), $"OnQueryNotificationDataReceived failed: {_ex.Message}")
                      .LogField("query_name", _queryName)
                      .Log();
                 throw;

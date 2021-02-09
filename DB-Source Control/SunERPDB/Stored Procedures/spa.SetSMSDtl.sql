@@ -54,7 +54,8 @@ BEGIN
 			@smsid nvarchar(100), @smspw nvarchar(500), @smsFrom nvarchar(500),
 			@dRowId		  bigint, @dSendDateTime datetime2, @dType varchar(50), @dRoomId smallint, @dMessage nvarchar(MAX), @dReferRid bigint, 
 			@dCompNo int,  @dCompCName nvarchar(30), @dActionDt datetime2,
-			@cRegId		  varchar(500), @cAgentCodeIn varchar(14), @articleV2SunPeopleUrl varchar(500);
+			@cRegId		  varchar(500), @cAgentCodeIn varchar(14), @articleV2SunPeopleUrl varchar(500),
+			@sBubbleColor	VARCHAR(7) = NULL;
 
 	DECLARE @sSunPeopleSender varchar(50) = ''
 
@@ -295,6 +296,28 @@ BEGIN
 							SET @pStatus = 'O';
 							SET @lJson = ''
 
+							---------------- OP#39492 客人入場/加彩/離場SMS按條件加入底色 ----------------
+							IF @dType IN ('PITTRAN_CHECKIN', 'PITTRAN_CHECKOUT') AND EXISTS (
+								SELECT 1
+								FROM dbo.UsrSMSTel t
+								INNER JOIN dbo.UsrSMSGroup g ON t.SMSGrp = g.SMSGrp
+								WHERE g.SMSType = 'PITTRAN' 
+									AND g.CompNo IN (21, 80, 90, 61, 23, 50, 29, 26, 70, 16, 27, 40, 10, 86, 25, 85)
+									AND @pTel LIKE CONCAT('%', t.Tel, '%'))
+							BEGIN
+								IF NOT EXISTS (
+									SELECT f.*, a.wAgentCodeIn 
+									FROM RollsMary.dbo.mAgentFollow f
+									INNER JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = f.wAgentCodeIn
+									INNER JOIN RollsMary.dbo.mTeam mt ON mt.RowID = f.wTeamRid
+									WHERE f.wStatus <> 'T' AND a.wAgentCodeIn = @pAgentCodeIn AND mt.wName <> N'客戶推廣-C'
+								)
+								BEGIN 
+									SET @sBubbleColor = '#FEF6E6'
+								END
+							END
+							--------------------------------------------------------------------------------
+
 							IF (@sUseJsonForSunppl = 'Y')
 							BEGIN
 								SET @lJson = (
@@ -304,7 +327,7 @@ BEGIN
 											'4f022cc8c8b0cb221f4082b7cb2d750a' AS token,
 											'rollsmary_message' AS subtype,
 											IIF(ISNULL(@sSunPeopleSender, '') <> '', @sSunPeopleSender, NULL) AS sender,
-											IIF(ISNULL(@pIsExpiredSMS, 'N') = 'Y', '#FFE9E9', NULL) AS bubble_color,
+											IIF(ISNULL(@pIsExpiredSMS, 'N') = 'Y', '#FFE9E9', @sBubbleColor) AS bubble_color,
 											IIF(ISNULL(@pIsExpiredSMS, 'N') = 'Y', '#D55C5C', NULL) AS text_color,
 											IIF(ISNULL(@pIsExpiredSMS, 'N') = 'Y', '#D55C5C', NULL) AS ts_color
 									FOR JSON PATH, WITHOUT_ARRAY_WRAPPER
@@ -324,7 +347,7 @@ BEGIN
 
 								IF (ISNULL(@pIsExpiredSMS, 'N') = 'Y')
 								BEGIN
-									SET @lJson = @lJson + '&bubble_color=#FFE9E9&text_color=#D55C5C&ts_color=#D55C5C';
+									SET @lJson = @lJson + '&bubble_color=' + @sBubbleColor + '&text_color=#D55C5C&ts_color=#D55C5C';
 								END
 							END
 							

@@ -28,6 +28,19 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<GeteSettleTranAdditionalFeeRp> GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt) {
+            GeteSettleTranAdditionalFeeRp _rtn = new GeteSettleTranAdditionalFeeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GeteSettleTranAdditionalFeeAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
         public async Task<GetCheckActionAuthorityRp> GetCheckActionAuthorityAsync(GetCheckActionAuthorityRt pRt) {
             GetCheckActionAuthorityRp _rtn = new GetCheckActionAuthorityRp();
             using (var _client = CreateClient()) {
@@ -1987,6 +2000,30 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetNameCardAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIVRSuccessRp> GetIVRSuccessAsync(GetIVRSuccessRt pRt) {
+            GetIVRSuccessRp _rtn = new GetIVRSuccessRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIVRSuccessAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetIVRSuccessRp> SetIVRSuccessAsync(SetIVRSuccessRt pRt) {
+            SetIVRSuccessRp _rtn = new SetIVRSuccessRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetIVRSuccessAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

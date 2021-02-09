@@ -126,6 +126,21 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public List<GeteSettleTranAdditionalFeeResult> GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt, ref string pMsg) {
+            List<GeteSettleTranAdditionalFeeResult> _result = new List<GeteSettleTranAdditionalFeeResult>();
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _result = _dc.GeteSettleTranAdditionalFee(pRt.pRowID, pRt.pYearMth, pRt.pCurrCode, pRt.pAgentCodeIn, pRt.pTop, pRt.bPageNum, pRt.bPageSize).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GeteSettleTranAdditionalFee", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
         public List<GetSettlePeriodListResult> GetSettlePeriodList(GetSettlePeriodListRt pRt, ref string pMsg) {
             List<GetSettlePeriodListResult> _rtnList = new List<GetSettlePeriodListResult>();
             try {
@@ -3855,6 +3870,47 @@ namespace RollsMary.Data.Infos.Base {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetAgentDailyCashOut", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetIVRSuccessResult> GetIVRSuccess(GetIVRSuccessRt pRt, ref string pMsg) {
+            try {
+                List<GetIVRSuccessResult> _rtnList = null;
+
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetIVRSuccess(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIVRSuccess", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetIVRSuccessResult> SetIVRSuccess(SetIVRSuccessRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                List<SetIVRSuccessResult> _rtnList = null;
+
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetIVRSuccessResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetIVRSuccess(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetIVRSuccess", _ex);
                 throw new Exception(_ex.Message);
             }
         }

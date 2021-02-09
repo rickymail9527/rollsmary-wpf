@@ -1142,6 +1142,7 @@ namespace RollsMary.Queue.Infos {
 
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_STORE:
+                            case SMSTemplateType.SMS_MTH_INTER_WORK:
                             case SMSTemplateType.SMS_MONTHLYINT:
                             case SMSTemplateType.SMS_CHIPI:
                             case SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER://OP#19874

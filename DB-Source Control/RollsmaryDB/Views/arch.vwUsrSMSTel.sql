@@ -5,7 +5,7 @@ GO
 CREATE VIEW [arch].[vwUsrSMSTel]
 AS
 SELECT   RowID, wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wManageLvlAgentCodeIn, 
-                wSeq, wCountryCode, wReferrerRid
+                wSeq, wCountryCode
 FROM      dbo.eUsrSMSTel AS ust
 WHERE   (1 = 0)
 GO

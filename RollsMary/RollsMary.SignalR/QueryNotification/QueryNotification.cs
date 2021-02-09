@@ -9,7 +9,7 @@ using RollsMary.SignalR.QueryNotification;
 
 namespace RollsMary.QueryNotification {
     public class Core {
-        private const bool IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY = false;
+        private const bool IS_USE_RABBITMQ_INSTEAD_OF_SQL_DEPENDENCY = true;
         private const string RM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.RollsMaryConnectionString";
         private const string CRM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.CRMConnectionString";
         private const string SUNERP_CONNECTION_STR = "RollsMary.Data.Properties.Settings.SUNERPConnectionString";
@@ -113,7 +113,8 @@ namespace RollsMary.QueryNotification {
                             }
                         }
 
-                        __nameToQueryListener[_qn.QueryName] = new QueryListenerModel(_dbConnStr, _qn.QueryName, _qn.RecType, _qn.ObserveCmd, _qn.AnalyseCmd, _qn.LastestUpdateTime ?? DateTime.Now, _qn.TableName, _qn.ExtraCondition, _qn.DBName);
+                        var _lowerQueryName = _qn.QueryName.ToLowerInvariant(); // Use lowercase since we're using lowercase bindingKey/routingKey as the queryName.
+                        __nameToQueryListener.Add(_lowerQueryName, new QueryListenerModel(_dbConnStr, _qn.QueryName, _qn.RecType, _qn.ObserveCmd, _qn.AnalyseCmd, _qn.LastestUpdateTime ?? DateTime.Now, _qn.TableName, _qn.ExtraCondition, _qn.DBName));
                     }
                 }
             }
@@ -126,7 +127,8 @@ namespace RollsMary.QueryNotification {
                         return;
                     }
 
-                    __nameToQueryListener[data.QueryName].ProcessDataChanged(data.DataTable);
+                    var _lowerQueryName = data.QueryName.ToLowerInvariant(); // Use lowercase since we're using lowercase bindingKey/routingKey as the queryName.
+                    __nameToQueryListener[_lowerQueryName].ProcessDataChanged(data.DataTable);
                 };
             }
             else {

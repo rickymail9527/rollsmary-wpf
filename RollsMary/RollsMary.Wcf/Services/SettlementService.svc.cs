@@ -550,6 +550,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetAdditionalFeeExpTranRp SetAdditionalFeeExpTran(SetAdditionalFeeExpTranRt pRt) {
+            SetAdditionalFeeExpTranRp _rp = new SetAdditionalFeeExpTranRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.SetAdditionalFeeExpTran(pRt, ref _ErrCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
         public string SetBFTran(SetBFTranRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;
@@ -1542,6 +1559,43 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GeteSettleTranAdditionalFeeRp GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt) {
+            GeteSettleTranAdditionalFeeRp _rp = new GeteSettleTranAdditionalFeeRp();
+            string _msg = String.Empty;
+
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.GeteSettleTranAdditionalFee(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetProcesseSettleTranAdditionalFeeRp SetProcesseSettleTranAdditionalFee(SetProcesseSettleTranAdditionalFeeRt pRt) {
+            SetProcesseSettleTranAdditionalFeeRp _rp = new SetProcesseSettleTranAdditionalFeeRp();
+            int? _code = 0;
+            string _msg = String.Empty;
+            long? _returnRID = 0;
+
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.SetProcesseSettleTranAdditionalFee(pRt, ref _code, ref _msg, ref _returnRID);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
 
         public GetSettleTranComplexRp GetSettleTranComplexLst(GetSettleTranComplexRt pRt) {
             GetSettleTranComplexRp _rp = new GetSettleTranComplexRp();

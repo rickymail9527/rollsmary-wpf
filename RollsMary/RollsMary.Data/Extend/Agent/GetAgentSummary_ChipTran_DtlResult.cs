@@ -11,7 +11,7 @@ namespace RollsMary.Data.DataContext.AgentContext {
         [DataMember]
         public string wChipStoreType {
             get {
-                if (new string[] { "WIN", "WIN_C" }.Contains(wStoreType))
+                if (new string[] { "WIN", "WIN_C", "WIN_N", "WIN_C_N" }.Contains(wStoreType))
                     _wChipStoreType = Lang.txtBChipWin;
                 else
                     _wChipStoreType = Lang.txtBChipStore;

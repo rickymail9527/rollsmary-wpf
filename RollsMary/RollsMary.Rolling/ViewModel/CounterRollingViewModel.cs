@@ -466,7 +466,7 @@ namespace RollsMary.Rolling.ViewModel {
             get {
                 //Load when using control
                 if (_UcAgentVM == null) {
-                    _UcAgentVM = new UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM = new UcAgentViewModel(this.FunctionCd) { IncludeTerminate = "I" };
                     _UcAgentVM.isUseCardCode = true;
                     _UcAgentVM.IsShowAgentRemark = false;
                     _UcAgentVM.PropertyChanged += UcAgentVM_PropertyChanged;
@@ -1933,6 +1933,7 @@ namespace RollsMary.Rolling.ViewModel {
                         wRollCombo = _chipCode + "|" + _currCode;
 
                         if (((Model.RollingModel)ParamIn).wCapitalType == "C" ||
+                            ((Model.RollingModel)ParamIn).wCapitalType == "CC" ||
                             ((Model.RollingModel)ParamIn).wCapitalType == "CM") {
                             wCashAmount = ((Model.RollingModel)ParamIn).wAmount;
                             if (((Model.RollingModel)ParamIn).wCapitalType == "CM")

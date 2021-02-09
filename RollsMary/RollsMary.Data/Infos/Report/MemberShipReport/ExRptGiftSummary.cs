@@ -69,14 +69,12 @@ namespace RollsMary.Data.Infos.Report {
                 int _startColNum = 0;
                 bool _GoNextRow = false;
                 string _LastAgentCodeIn = "";
-                List<long> _ticketRIDLst = new List<long>();
                 if (_allLst.Count > 0) {
                     foreach (var item in _allLst) {
                         // Settle
                         if (item.AgentCodeIn != _LastAgentCodeIn) {
                             if (_GoNextRow == true) {
                                 _startRowNum++;
-                                _ticketRIDLst.Clear();
                             }
                             _ws.Cells[GenExcelCol(_startColNum) + (_startRowNum).ToString()].Value = item.AgentCode;
                             _ws.Cells[GenExcelCol(_startColNum + 1) + (_startRowNum).ToString()].Value = item.GiftStatus;
@@ -91,19 +89,15 @@ namespace RollsMary.Data.Infos.Report {
                             }
                         }
                         foreach (var gift in _GiftLst) {
-                            _ws.Cells[GenExcelCol(gift.Col) + _startRowNum.ToString()].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells[GenExcelCol(gift.Col + 1) + _startRowNum.ToString()].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells[GenExcelCol(gift.Col + 2) + _startRowNum.ToString()].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
-                            _ws.Cells[GenExcelCol(gift.Col + 3) + _startRowNum.ToString()].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
+                            string _currentCell = (string)_ws.Cells[GenExcelCol(gift.Col) + _startRowNum.ToString()].Value;
                             if (gift.GiftTicketRID == item.GiftTicketRID) {
                                 _ws.Cells[GenExcelCol(gift.Col) + _startRowNum.ToString()].Value = "Y";
                                 _ws.Cells[GenExcelCol(gift.Col + 1) + _startRowNum.ToString()].Value = item.Qty;
                                 _ws.Cells[GenExcelCol(gift.Col + 2) + _startRowNum.ToString()].Value = item.UsedQty;
                                 _ws.Cells[GenExcelCol(gift.Col + 3) + _startRowNum.ToString()].Value = item.RemainingQty;
-                                _ticketRIDLst.Add((long)item.GiftTicketRID);
                             } else {
-                                if (_ticketRIDLst.Contains(gift.GiftTicketRID)) {
-                                    continue;
+                                if (_currentCell == "Y") {
+                                    break;
                                 }
                                 _ws.Cells[GenExcelCol(gift.Col) + _startRowNum.ToString()].Value = "N";
                                 _ws.Cells[GenExcelCol(gift.Col + 1) + _startRowNum.ToString()].Value = 0;

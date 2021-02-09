@@ -29,10 +29,9 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pAgentCodeIn"] == "") __valCollect["pAgentCodeIn"] = null;
             if (__valCollect["pIssueFDate"] == "") __valCollect["pIssueFDate"] = null;
             if (__valCollect["pIssueTDate"] == "") __valCollect["pIssueTDate"] = null;
-
-            //if (__valCollect["pGiftTicketRID"] != "") {
-            //    pGiftTicketRID = long.Parse(__valCollect["pGiftTicketRID"]);
-            //}
+            if (!string.IsNullOrEmpty(__valCollect["pGiftTicketRID"])) {
+                pGiftTicketRID = long.Parse(__valCollect["pGiftTicketRID"]);
+            }
 
             string _templatePath = __currDirectory + "ExcelTemplate\\ExRptGiftTran.xlsx"; //  Server.MapPath("~/ExcelTemplate/AtRptCustWinLossTemp2.xlsx");
             ReportInfo _info = new ReportInfo();

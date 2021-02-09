@@ -65,8 +65,7 @@ GO
 			    wUpdBy BIGINT,
 				wUpdDt DATETIME2(7),
 				wStatus CHAR(1),
-				RecordState VARCHAR(1)								
-				, wReferrerRid BIGINT
+				RecordState VARCHAR(1)			
 			)
 					    
 			-- Validation format
@@ -114,11 +113,10 @@ GO
 			    wUpdBy,
 			    wUpdDt,
 			    wStatus,
-				wReferrerRid,
 			    RecordState
 			)
 			SELECT NULL, 
-				ISNULL(eust.RowID,0), cds.wAgentCodeIn, NULL, 'AGENT', NULL, cds.wDialCode, cds.wTel, 'TEL_GRP_APP', 0, NULL, '', 'Y'/*SunBinding*/, cds.wUpdBy, @sUpdDt, 'A', eust.wReferrerRid, IIF(ISNULL(eust.RowID,0) = 0, 'I', 'U')
+				ISNULL(eust.RowID,0), cds.wAgentCodeIn, NULL, 'AGENT', NULL, cds.wDialCode, cds.wTel, 'TEL_GRP_APP', 0, NULL, '', 'Y'/*SunBinding*/, cds.wUpdBy, @sUpdDt, 'A',  IIF(ISNULL(eust.RowID,0) = 0, 'I', 'U')
 			FROM cteDataSMS cds
 			LEFT JOIN dbo.eUsrSMSTel AS eust ON eust.wAgentCodeIn = cds.wAgentCodeIn AND eust.wDialCode = cds.wDialCode AND eust.wTel = cds.wTel AND eust.wSMSGrp = 'TEL_GRP_APP'
 			WHERE (eust.RowID IS NULL OR ISNULL(eust.wSunBinding,'N') = 'N')
@@ -152,7 +150,6 @@ GO
 			      wUpdBy,
 			      wUpdDt,
 			      wStatus,
-				  wReferrerRid,
 			      RecordState
 				  FROM #sDataSet_SetUsrSMSTel dssust
 				  WHERE dssust.wSMSGrp = 'SMS_GRP_ACCOUNT'
@@ -183,7 +180,6 @@ GO
 			custa.wUpdBy,
 			custa.wUpdDt,
 			custa.wStatus,
-			custa.wReferrerRid,
 			'I' AS RecordState
 			FROM cteUsrSMSTel_ACCOUNT custa
 			LEFT JOIN cteUsrSMSTel_AGENTUPD custau ON custa.wDialCode = custau.wDialCode AND custa.wTel = custau.wTel 
@@ -209,7 +205,6 @@ GO
 			    wUpdBy,
 			    wUpdDt,
 			    wStatus,
-				 wReferrerRid,
 			    RecordState
 		
 			)
@@ -231,7 +226,6 @@ GO
 			csust.wUpdBy,
 			csust.wUpdDt,
 			csust.wStatus,
-			csust.wReferrerRid,
 			'I'
 			FROM cteSetUsrSMSTel csust
 			LEFT JOIN dbo.eUsrSMSTel AS eust 
@@ -263,10 +257,10 @@ GO
 							INNER JOIN dbo.mCountry mc ON mc.RowID = ct.RowID
 						)
 						INSERT INTO 
-							[dbo].[eUsrSMSTel](RowID,wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wSeq, wManageLvlAgentCodeIn, wCountryCode, wSunBinding,wUpdBy,wUpdDt,wStatus,wReferrerRid)
+							[dbo].[eUsrSMSTel](RowID,wAgentCodeIn, wCustomerRid, wType, wUserLineGrp, wDialCode, wTel, wSMSGrp, wSeq, wManageLvlAgentCodeIn, wCountryCode, wSunBinding,wUpdBy,wUpdDt,wStatus)
 						SELECT
 								@sRowID,dss.wAgentCodeIn, dss.wCustomerRid, dss.wType, dss.wUserLineGrp, dss.wDialCode, dss.wTel, dss.wSMSGrp, ISNULL(dss.wSeq, 0), dss.wManageLvlAgentCodeIn, 
-								IIF(ISNULL(dss.wCountryCode,'') = '', c.wCountryCode, dss.wCountryCode), dss.wSunBinding, dss.wUpdBy,@sUpdDt, 'A', dss.wReferrerRid
+								IIF(ISNULL(dss.wCountryCode,'') = '', c.wCountryCode, dss.wCountryCode), dss.wSunBinding, dss.wUpdBy,@sUpdDt, 'A'
 						FROM
 							#sDataSet_SetUsrSMSTel dss
 						LEFT JOIN dbo.mAgent ma ON ma.wAgentCodeIn = dss.wAgentCodeIn
@@ -295,7 +289,6 @@ GO
 							wDialCode = tmp.wDialCode, wTel = tmp.wTel, wSMSGrp = tmp.wSMSGrp	, ct.wSeq = ISNULL(tmp.wSeq, ct.wSeq), ct.wManageLvlAgentCodeIn = tmp.wManageLvlAgentCodeIn,
 							wCountryCode = IIF(ISNULL(tmp.wCountryCode,'') = '', c.wCountryCode, tmp.wCountryCode),
 							wSunBinding =  ISNULL(tmp.wSunBinding, ct.wSunBinding),
-							ct.wReferrerRid = ISNULL(tmp.wReferrerRid, ct.wReferrerRid),
 							wUpdBy = tmp.wUpdBy,
 							ct.wUpdDt = @sUpdDt
 						FROM

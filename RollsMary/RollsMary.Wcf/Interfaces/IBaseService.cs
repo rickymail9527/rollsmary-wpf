@@ -25,7 +25,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetExpTranCard_ByRowId")]
         GetExpTranCard_ByRowIDRp GetExpTranCard_ByRowId(GetByRowIdRt_Base pRt);
 
-
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GeteSettleTranAdditionalFee")]
+        GeteSettleTranAdditionalFeeRp GeteSettleTranAdditionalFee(GeteSettleTranAdditionalFeeRt pRt);
 
 
         [OperationInspectorBehavior]
@@ -667,6 +670,16 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetNameCard")]
         SetNameCardRp SetNameCard(SetNameCardRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIVRSuccess")]
+        GetIVRSuccessRp GetIVRSuccess(GetIVRSuccessRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetIVRSuccess")]
+        SetIVRSuccessRp SetIVRSuccess(SetIVRSuccessRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

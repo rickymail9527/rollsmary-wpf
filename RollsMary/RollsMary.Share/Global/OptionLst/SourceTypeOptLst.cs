@@ -8,14 +8,24 @@ namespace RollsMary.Share.Global.OptionLst {
 
         static SourceTypeOptLst() {
 
-            __lst.Add(new Option() { Key = "CASH", Title = Lang.txtCash });
-            __lst.Add(new Option() { Key = "CASH_CHIP", Title = Lang.txtCashTypeCC });
+            __lst.Add(new Option() { Key = "CASH", Title = Lang.txtCash_New });
+            __lst.Add(new Option() { Key = "CASH_CHIP", Title = Lang.txtCashTypeCC_New });
+
+
             __lst.Add(new Option() { Key = "STORE_C", Title = Lang.txtCash });
             __lst.Add(new Option() { Key = "STORE_CC", Title = Lang.txtCashTypeCC });
             __lst.Add(new Option() { Key = "STORE_CH", Title = Lang.txtCashierCheck });
             __lst.Add(new Option() { Key = "WIN", Title = Lang.typeChip_Win });
             __lst.Add(new Option() { Key = "WIN_R", Title = Lang.txtRemittanceTran });
             __lst.Add(new Option() { Key = "WIN_C", Title = Lang.txtCommission });
+
+            __lst.Add(new Option() { Key = "STORE_C_N", Title = Lang.txtCash_New });
+            __lst.Add(new Option() { Key = "STORE_CC_N", Title = Lang.txtCashTypeCC_New });
+            __lst.Add(new Option() { Key = "STORE_CH_N", Title = Lang.txtCashierCheck_New });
+            __lst.Add(new Option() { Key = "WIN_N", Title = Lang.typeChip_Win_New });
+            __lst.Add(new Option() { Key = "WIN_R_N", Title = Lang.txtRemittanceTran_New });
+            __lst.Add(new Option() { Key = "WIN_C_N", Title = Lang.txtCommission_New });
+
             __lst.Add(new Option() { Key = "CAPITAL", Title = Lang.RollSourceType_CAPITAL });
             __lst.Add(new Option() { Key = "CAPITAL_M", Title = Lang.RollSourceType_CAPITAL_M });
             __lst.Add(new Option() { Key = "MTHINT", Title = Lang.RollSourceType_MTHINT });

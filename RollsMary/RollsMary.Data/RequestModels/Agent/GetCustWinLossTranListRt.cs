@@ -22,5 +22,20 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public string pChipType { get; set; }
+
+        [DataMember]
+        public string pLocation { get; set; }
+
+        [DataMember]
+        public int pCompNo { get; set; }
+
+        [DataMember]
+        public string pCurrCode { get; set; }
+
+        [DataMember]
+        public System.DateTime? pStartDT { get; set; }
+
+        [DataMember]
+        public System.DateTime? pEndDT { get; set; }
     }
 }

@@ -147,6 +147,13 @@ namespace RollsMary.Store.ViewModel {
                 _Rtn.Add(new Option() { Key = "CO", Title = Lang.txtCommission, wDescr = "WIN_C" });
                 _Rtn.Add(new Option() { Key = "W", Title = Lang.typeChip_Win, wDescr = "WIN" });
 
+                _Rtn.Add(new Option() { Key = "C_N", Title = Lang.txtCash_New, wDescr = "STORE_C_N" });
+                _Rtn.Add(new Option() { Key = "CC_N", Title = Lang.txtCashTypeCC_New, wDescr = "STORE_CC_N" });
+                _Rtn.Add(new Option() { Key = "CH_N", Title = Lang.txtCashierCheck_New, wDescr = "STORE_CH_N" });
+                _Rtn.Add(new Option() { Key = "R_N", Title = Lang.txtRemittanceTran_New, wDescr = "WIN_R_N" });
+                _Rtn.Add(new Option() { Key = "CO_N", Title = Lang.txtCommission_New, wDescr = "WIN_C_N" });
+                _Rtn.Add(new Option() { Key = "W_N", Title = Lang.typeChip_Win_New, wDescr = "WIN_N" });
+
 
 
                 return _Rtn;
@@ -273,6 +280,25 @@ namespace RollsMary.Store.ViewModel {
                         _tmpDrawAmt = _data.wBAmount_W_Win;
                         break;
 
+                    case "C_N":
+                        _tmpDrawAmt = _data.wBAmount_S_Cash_New;
+                        break;
+                    case "CC_N":
+                        _tmpDrawAmt = _data.wBAmount_S_CashChip_New;
+                        break;
+                    case "CH_N":
+                        _tmpDrawAmt = _data.wBAmount_S_Cheque_New;
+                        break;
+                    case "R_N":
+                        _tmpDrawAmt = _data.wBAmount_W_Remittance_New;
+                        break;
+                    case "CO_N":
+                        _tmpDrawAmt = _data.wBAmount_W_Comm_New;
+                        break;
+                    case "W_N":
+                        _tmpDrawAmt = _data.wBAmount_W_Win_New;
+                        break;
+
                 }
                 
 
@@ -288,7 +314,7 @@ namespace RollsMary.Store.ViewModel {
 
         private void Save() {
 
-            wSysRemark = string.Concat(wCurrCode, " ", (wTotalWithDraw / 10000).ToString(), Lang.tenk, " ", ConvertTypeList.Where(q => q.Key == ConvertTypeFm).FirstOrDefault().Title , " 轉換成  " , ConvertTypeList.Where(q => q.Key == ConvertTypeTo).FirstOrDefault().Title);
+            wSysRemark = string.Concat(wCurrCode, " ", (wTotalWithDraw / 10000).ToString(Share.Global.Constants.ConstantString.STR_AMT_FORMAT), Lang.tenk, " ", ConvertTypeList.Where(q => q.Key == ConvertTypeFm).FirstOrDefault().Title , " 轉換成  " , ConvertTypeList.Where(q => q.Key == ConvertTypeTo).FirstOrDefault().Title);
 
             TransferCentreModel pTCM = new Base.Model.TransferCentreModel();
             pTCM.pGUID = TransferGuid;
@@ -304,7 +330,9 @@ namespace RollsMary.Store.ViewModel {
             pTM.wSMSRemark = wSysRemark;
             pTM.wRateBase = 'D';
             pTM.wType = ConvertType;
+            pTM.wBypassInactive = 'Y';
             pTM.pSendSMS = false;
+
 
             int _tmpTran = 1;
 
