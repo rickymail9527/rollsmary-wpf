@@ -1,0 +1,26 @@
+﻿CREATE TABLE [dbo].[GlHistd] (
+    [RowID]        INT             IDENTITY (1, 1) NOT NULL,
+    [ghdAcctCode]  NVARCHAR (7)    NULL,
+    [ghdSailCode]  NVARCHAR (20)   NULL,
+    [ghdDeptCode]  NVARCHAR (3)    NULL,
+    [ghdVouPrefix] NVARCHAR (3)    NULL,
+    [ghdVouYear]   NVARCHAR (4)    NULL,
+    [ghdVouNoMm]   NVARCHAR (2)    NULL,
+    [ghdVouNo]     NVARCHAR (4)    NULL,
+    [ghdVouDate]   DATETIME        NULL,
+    [ghdVouTime]   NVARCHAR (8)    NULL,
+    [ghdVouSrc]    NVARCHAR (2)    NULL,
+    [ghdRefNo]     NVARCHAR (9)    NULL,
+    [ghdVouDesc]   NVARCHAR (50)   NULL,
+    [ghdVouCDesc]  NVARCHAR (50)   NULL,
+    [ghdDrAmt]     DECIMAL (18, 6) NULL,
+    [ghdCrAmt]     DECIMAL (18, 6) NULL,
+    [ghdVouPer]    INT             NULL,
+    [ghdOthCur]    NVARCHAR (3)    NULL,
+    [ghdOcDrAmt]   DECIMAL (18, 6) NULL,
+    [ghdOcCrAmt]   DECIMAL (18, 6) NULL,
+    [ghdFxRate]    DECIMAL (18, 6) NULL,
+    [ghdReg]       NVARCHAR (2)    NULL,
+    CONSTRAINT [PK_GlHistd] PRIMARY KEY CLUSTERED ([RowID] ASC) WITH (FILLFACTOR = 90)
+);
+

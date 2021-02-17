@@ -1,0 +1,569 @@
+﻿1.[RollsMary].[spa].[SetQueProcs]
+2.[SUNERP].[apiSet].[SCM_SendTelebetSMS]
+3.insert data into mUsrSMSGroup
+IF NOT EXISTS(SELECT 1 FROM dbo.mUsrSMSGroup WHERE wSMSType = 'SMS_SCMV3_TELB_RESENDPW')
+BEGIN
+ INSERT INTO RollsMary.dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_TELEBET' , 'SMS_SCMV3_TELB_RESENDPW' ,'CUST' ,N'重發密碼(E城)' ,1)
+END
+
+4.insert data into mSMSLexL1,mSMSLexL2
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_SCMV3_TELB_RESENDPW')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL1
+	(
+	    wSMSLex1Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateDesc,
+	    wTemplateValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    N'SMS Template -SCMv3 Telebet Resend Password', -- wTemplateDesc - nvarchar(100)
+	    N'聯盟E城
+重發密碼
+客人姓名: <wCustCName>
+登入名稱: <wTelbNumLoginID>
+登入密碼: <wTelbPassword>
+
+發送日期: <wDateTimeEng2>
+登入網址: <wWebsite>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    N'SMS Template -SCMv3 Telebet Resend Password', -- wTemplateDesc - nvarchar(100)
+	    N'Reset password
+Customer''s name: <wCustCName>
+Login name: <wTelbNumLoginID>
+Login password: <wTelbPassword>
+
+Sending date: <wDateTimeEng2>
+Login website:  <wWebsite>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    N'SMS Template -SCMv3 Telebet Resend Password', -- wTemplateDesc - nvarchar(100)
+	    N'パスワード再設定
+カスタマー氏名： <wCustCName>
+ログインネーム： <wTelbNumLoginID>
+ログインパスワード： <wTelbPassword>
+
+送信日： <wDateTimeEng2>
+ログインURL： <wWebsite>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    N'SMS Template -SCMv3 Telebet Resend Password', -- wTemplateDesc - nvarchar(100)
+	    N'비밀번호 재설정
+고객 성명: <wCustCName>
+로그인  ID: <wTelbNumLoginID>
+로그인 비밀번호: <wTelbPassword>
+
+전송 날짜: <wDateTimeEng2>
+로그인 사이트: <wWebsite>'  -- wTemplateValue - nvarchar(4000)
+	    ),
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    N'SMS Template -SCMv3 Telebet Resend Password', -- wTemplateDesc - nvarchar(100)
+	    N'ตั้งรหัสผ่านใหม่
+ชื่อลูกค้า : <wCustCName>
+ชื่อล็อกอิน : <wTelbNumLoginID>
+รหัสผ่านล็อกอิน : <wTelbPassword>
+
+วันส่ง : <wDateTimeEng2>
+ล็อกอิน<wWebsite>'  -- wTemplateValue - nvarchar(4000)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_SCMV3_TELB_RESENDPW')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL2
+	(
+	    wSMSLex2Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wPreCondition,
+	    wIfCondition,
+	    wIfTrueTemplateValue,
+	    wIfFalseTemplateValue,
+	    wL2FunctionCall,
+	    wL3FormatCode,
+	    wPostPrependText,
+	    wPostAppendText,
+	    wRemarks,
+	    wIfTrueTemplateFunctionCall,
+	    wIfFalseTemplateFunctionCall,
+	    wFinalTemplateFunctionCall
+	)
+	VALUES
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wCustCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wCustCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wTelbNumLoginID',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wTelbCustomerNumID', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wTelbPassword',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wTelbPassword', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wDateTimeEng2',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'DateTime.UtcNow.AddHours(8)', -- wL2FunctionCall - nvarchar(500)
+	    N'yyyy-MM-dd HH:mm', -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wWebsite',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wWebsite', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wCustCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wCustCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wTelbNumLoginID',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wTelbCustomerNumID', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wTelbPassword',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wTelbPassword', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wDateTimeEng2',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'DateTime.UtcNow.AddHours(8)', -- wL2FunctionCall - nvarchar(500)
+	    N'yyyy-MM-dd HH:mm', -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'en-US',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wWebsite',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wWebsite', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wCustCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wCustCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wTelbNumLoginID',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wTelbCustomerNumID', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wTelbPassword',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wTelbPassword', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wDateTimeEng2',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'DateTime.UtcNow.AddHours(8)', -- wL2FunctionCall - nvarchar(500)
+	    N'yyyy-MM-dd HH:mm', -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'jp-JP',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wWebsite',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wWebsite', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wCustCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wCustCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wTelbNumLoginID',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wTelbCustomerNumID', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wTelbPassword',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wTelbPassword', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wDateTimeEng2',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'DateTime.UtcNow.AddHours(8)', -- wL2FunctionCall - nvarchar(500)
+	    N'yyyy-MM-dd HH:mm', -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'ko-KO',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wWebsite',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wWebsite', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wCustCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wCustCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wTelbNumLoginID',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wTelbCustomerNumID', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wTelbPassword',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wTelbPassword', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wDateTimeEng2',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'DateTime.UtcNow.AddHours(8)', -- wL2FunctionCall - nvarchar(500)
+	    N'yyyy-MM-dd HH:mm', -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_TELB_RESENDPW',  -- wTemplateType - varchar(50)
+	    'th-TH',  -- wLang - varchar(10)
+	    7,   -- wRecipientType - int
+	    'wWebsite',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'vwCustomer.wWebsite', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    )
+
+END

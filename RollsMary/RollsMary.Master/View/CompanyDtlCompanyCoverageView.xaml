@@ -1,0 +1,32 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Master.View.CompanyDtlCompanyCoverageView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:localview="clr-namespace:RollsMary.Master.View">
+    <local:BaseCore.Resources>
+        <buc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <StackPanel Width="Auto" Height="850">
+            <StackPanel
+                x:Name="PanelForLoading"
+                Height="850"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" />
+
+            <DockPanel Height="850" Margin="10">
+
+                <WebBrowser
+                    localview:WebBrowserUtility.BindableSource="{Binding WebAddress}"
+                    LoadCompleted="WebBrowser_LoadCompleted"
+                    ScrollViewer.CanContentScroll="False"
+                    ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                    ScrollViewer.VerticalScrollBarVisibility="Hidden" />
+            </DockPanel>
+
+        </StackPanel>
+    </AdornerDecorator>
+</local:BaseCore>

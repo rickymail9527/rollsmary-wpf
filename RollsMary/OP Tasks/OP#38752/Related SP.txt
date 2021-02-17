@@ -1,0 +1,13 @@
+﻿[spq].[GetIOUWarnListCH]
+
+
+IF NOT EXISTS(SELECT 1 FROM mFunction WHERE wFunctionCd = 'IOUWARNLST_CH') BEGIN
+	INSERT INTO mFunction(wFunctionCd,wParentCd,wNamespace,wActionType,wStatus,wDllName,wSort,wChkStaffCard,wChkActionCode,wChkAuthStaffCard,wChkAuthActionCode,wChkIVR,wIsKeepLog,wReqAgentLock,wDesc)
+	SELECT 'IOUWARNLST_CH','CREDITCONTROL_ROOT','RollsMary.Others.View.IOUWarnLstView','EXPORT','A','RollsMary.Others.dll',3,'Y','N','N','N','N','Y','N',N'' UNION ALL
+	SELECT 'IOUWARNLST_CH','CREDITCONTROL_ROOT','RollsMary.Others.View.IOUWarnLstView','INSERT','A','RollsMary.Others.dll',3,'N','N','N','N','N','N','N',N'' UNION ALL
+	SELECT 'IOUWARNLST_CH','CREDITCONTROL_ROOT','RollsMary.Others.View.IOUWarnLstView','MENU','A','RollsMary.Others.dll',3,'N','N','N','N','N','N','N',N'' UNION ALL
+	SELECT 'IOUWARNLST_CH','CREDITCONTROL_ROOT','RollsMary.Others.View.IOUWarnLstView','RESET','A','RollsMary.Others.dll',3,'N','N','N','N','N','N','N',N'' UNION ALL
+	SELECT 'IOUWARNLST_CH','CREDITCONTROL_ROOT','RollsMary.Others.View.IOUWarnLstView','SEARCH','A','RollsMary.Others.dll',3,'Y','N','N','N','N','Y','N',N'' UNION ALL
+	SELECT 'IOUWARNLST_CH','CREDITCONTROL_ROOT','RollsMary.Others.View.IOUWarnLstView','SMS','A','RollsMary.Others.dll',3,'Y','N','N','N','N','N','N',N'' UNION ALL
+	SELECT 'IOUWARNLST_CH','CREDITCONTROL_ROOT','RollsMary.Others.View.IOUWarnLstView','UPDATE','A','RollsMary.Others.dll',3,'Y','N','N','N','N','N','N',N'' 
+END

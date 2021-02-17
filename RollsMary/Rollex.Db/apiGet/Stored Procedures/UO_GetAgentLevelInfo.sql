@@ -1,0 +1,43 @@
+﻿CREATE PROCEDURE [apiGet].[UO_GetAgentLevelInfo]
+(	
+	/*
+	Uo Apps 2015, 
+	8.3.1   Get Sub Agent Level Info (上線列表)
+	*/
+	/*
+		exec [apiGet].[UO_GetAgentLevelInfo] '6100021487'
+		exec [apiGet].[UO_GetAgentLevelInfo] '1000010180'
+		
+	*/
+	@pAgentCodeIn			VARCHAR(14)
+			
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+    declare @sYearMth varchar(6)
+	set @sYearMth =convert(varchar(6), getdate(),112)
+	
+    -- FOR DBML
+    /*
+    SELECT
+	  	wAgentCode		= CAST('' AS NVARCHAR(20)), 
+        wAgentCodeIn	= CAST('' AS VARCHAR(14)), 
+        wAgentCName		= CAST('' AS NVARCHAR(30)),     
+		wAgentLevel		= CAST(0 AS INT)		
+	RETURN;
+    */
+	select  m.wAgentCode,
+			m.wAgentCodeIn,
+			m.wCName as wAgentCName,
+			m.wAgentLevel 
+	from mAgentLevel lvl with (nolock)
+	inner join mAgent m with (nolock) on m.wAgentCodeIn=lvl.wLvlAgentCodeIn 
+	where 
+		lvl.wAgentCodeIn =@pAgentCodeIn and lvl.wAgentLevel >=3
+		and m.wType='AGENT' 
+		and isnull(lvl.wExpireYearMth,'') =''
+		and (lvl.wEffectYearMth <= @sYearMth and (lvl.wExpireYearMth='' or lvl.wExpireYearMth>=  @sYearMth))
+	order by wAgentLevel
+
+END

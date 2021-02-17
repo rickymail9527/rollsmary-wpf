@@ -1,0 +1,2 @@
+INSERT INTO RollsMary.dbo.eUsrSMSTel( wAgentCodeIn,wCustomerRid,wType,wUserLineGrp,wDialCode,wTel,wSMSGrp,wManageLvlAgentCodeIn,wSeq,wCountryCode) 
+Values (NULL, NULL,'MANAGE','','','=bw5I3','SMS_CRM_GRP_MDFOLLOW_SP',NULL,0,NULL)

@@ -1,0 +1,48 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.SearchPanelV2View"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    mc:Ignorable="d ignore">
+    <StackPanel>
+        <StackPanel>
+            <ItemsControl ItemsSource="{Binding FilterControl}" AlternationCount="2">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel >
+                            <StackPanel DockPanel.Dock="Left">
+                                <local:SearchPanelV2ControlView DataContext="{Binding SPV2CtlVM}"/>
+                            </StackPanel>
+                            <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
+                                <Button Background="Transparent" BorderThickness="0" Command="{Binding DataContext.DelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}" 
+                                    CommandParameter="{Binding}"
+                                    Visibility="{Binding VisDelBtn, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                                    <Image Source="/RollsMary.Share;Component/Resources/images/icoCross.png" Width="20" Height="20" Cursor="Hand"/>
+
+
+                                </Button>
+
+                            </StackPanel>
+                        </DockPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Visibility="{Binding VisPendingControl, Converter={StaticResource BoolToVisibilityConverter}}">
+            <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtExtFilter}" TextAlignment="Right" MinWidth="100"/>
+
+            <ComboBox
+                DisplayMemberPath="Title"
+                ItemsSource="{Binding PendingControlLst}"
+                SelectedValue="{Binding PendingControlID}"
+                SelectedValuePath="KeyID" 
+            />
+        </StackPanel>
+    </StackPanel>
+</local:BaseCore>

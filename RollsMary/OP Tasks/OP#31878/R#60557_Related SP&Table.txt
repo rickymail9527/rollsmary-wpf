@@ -1,0 +1,491 @@
+1.[RollsMary].[spq].[GetSMSAgentProfileCreditSet]
+2.[RollsMary].[spa].[SetQueProcs]
+3.[SUNERP].[spa].[SetProcecssAgentProfileCreditSet]
+4. Insert data to mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
+
+DECLARE @sThisTableName VARCHAR(50),
+	    @sRowID BIGINT
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mUsrSMSGroup WHERE wSMSGrp = 'SMS_GRP_AGENTPROFILECREDITSET')
+BEGIN
+ INSERT INTO RollsMary.dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_AGENTPROFILECREDITSET' , 'SMS_AGENTPROFILECREDITSET' ,'MANAGE' ,N'股東下線設定批額SMS' ,1)
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.eUsrSMSGroupSet WHERE wSMSGrp = 'SMS_GRP_AGENTPROFILECREDITSET')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSGroupSet'
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSGroupSet(RowID,wSMSGrp,wAgentCodeIn,wCustomerRid,wOutputType,wStatus)
+ VALUES  ( @sRowID, 'SMS_GRP_AGENTPROFILECREDITSET',NULL,NULL,'SUNPEOPLE','A')
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.eUsrSMSTel WHERE wSMSGrp = 'SMS_GRP_AGENTPROFILECREDITSET')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSTel'
+ EXEC RollsMary.spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO RollsMary.dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw53w','SMS_GRP_AGENTPROFILECREDITSET',NULL,0,NULL)
+END
+
+5.insert data into mSMSLexL1,mSMSLexL2,mSMSLexL3
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_AGENTPROFILECREDITSET')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL1
+	(
+	    wSMSLex1Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateDesc,
+	    wTemplateValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'SMS Template - 股東下線設定批額SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'<w2Header>
+<wtxtShare>:<wShareAgentCode_Display> <wShareAgentCName>
+<wtxtDownLvl>:<wDownLvlAgentCode_Display> <wDownLvlAgentCName>
+<wtxtAgentFollow>:<wAgentFollowStr>
+
+<wtxtModifyContent>:
+<wtxtCurrCode>:<wCurrCode>
+<wtxtCreditAmt10k>:<wtxtFrom> <wFromCreditAmt10kStr> <wtxtTo> <wToCreditAmt10kStr>
+<wtxtCreditStatus>:<wCreditStatus>
+<wtxtDate>:<wCrtTimestamp>
+<wEnding>'  -- wTemplateValue - nvarchar(4000)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_AGENTPROFILECREDITSET')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL2
+	(
+	    wSMSLex2Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wPreCondition,
+	    wIfCondition,
+	    wIfTrueTemplateValue,
+	    wIfFalseTemplateValue,
+	    wL2FunctionCall,
+	    wL3FormatCode,
+	    wPostPrependText,
+	    wPostAppendText,
+	    wRemarks,
+	    wIfTrueTemplateFunctionCall,
+	    wIfFalseTemplateFunctionCall,
+	    wFinalTemplateFunctionCall
+	)
+	VALUES
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'w2Header',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'AgentProfile.wCreditStatus == "R"', -- wIfCondition - nvarchar(1000)
+	    N'<wtxtCancelHeader>', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'<w2IRHeader>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'w2IRHeader',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'AgentProfile.wFromCreditAmt < AgentProfile.wToCreditAmt', -- wIfCondition - nvarchar(1000)
+	    N'<wtxtIncreaseHeader>', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'<wtxtReduceHeader>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wShareAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wShareAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wShareAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wDownLvlAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wDownLvlAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wDownLvlAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentFollowStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wAgentFollowStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wFromCreditAmt10kStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wFromCreditAmt10kStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wToCreditAmt10kStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wToCreditAmt10kStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wCurrCode',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentProfile.wCurrCode', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wCreditStatus',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'"<wtxtCreditStatus_"+AgentProfile.wCreditStatus+">"', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wCrtTimestamp',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'ConvertDateFormat(AgentProfile.wCrtTimestamp,"yyyy-MM-dd HH:mm","Y")', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wEnding',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'"<wtxtEnding_"+AgentProfile.wCreditStatus+">"', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_AGENTPROFILECREDITSET')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL3
+	(
+	    wSMSLex3Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wTemplateDesc,
+	    wValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtIncreaseHeader', -- wTemplateName - nvarchar(40)
+	    N'股東下線設定 - 調升批額提示 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'股東下線設定 - 調升批額提示'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtReduceHeader', -- wTemplateName - nvarchar(40)
+	    N'股東下線設定 - 調低批額提示- 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'股東下線設定 - 調低批額提示'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCancelHeader', -- wTemplateName - nvarchar(40)
+	    N'股東下線設定 - 取消修改批額提示 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'股東下線設定 - 取消修改批額提示'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtShare', -- wTemplateName - nvarchar(40)
+	    N'股東 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'股東'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtDownLvl', -- wTemplateName - nvarchar(40)
+	    N'下線 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'下線'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAgentFollow', -- wTemplateName - nvarchar(40)
+	    N'跟進人 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'跟進人'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtModifyContent', -- wTemplateName - nvarchar(40)
+	    N'修改內容 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'修改內容'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCurrCode', -- wTemplateName - nvarchar(40)
+	    N'貨幣 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'貨幣'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCreditAmt10k', -- wTemplateName - nvarchar(40)
+	    N'批額(萬) - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'批額(萬)'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtFrom', -- wTemplateName - nvarchar(40)
+	    N'由 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'由'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtTo', -- wTemplateName - nvarchar(40)
+	    N'改為 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'改為'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCreditStatus', -- wTemplateName - nvarchar(40)
+	    N'狀態 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'狀態'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCreditStatus_O', -- wTemplateName - nvarchar(40)
+	    N'待審批 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'待審批'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCreditStatus_C', -- wTemplateName - nvarchar(40)
+	    N'已完成 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'已完成'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCreditStatus_R', -- wTemplateName - nvarchar(40)
+	    N'已取消 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'已取消'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtDate', -- wTemplateName - nvarchar(40)
+	    N'日期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'日期'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtEnding_O', -- wTemplateName - nvarchar(40)
+	    N'(修改內容需要部門審批) - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'(修改內容需要部門審批)
+MD/VIP跟進人請聯絡戶主 (下線) 安排時間簽署二級信貸合同等所需的文件資料'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtEnding_C', -- wTemplateName - nvarchar(40)
+	    N'(修改內容已生效) - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'(修改內容已生效)
+MD/VIP跟進人請聯絡戶主 (下線) 安排時間簽署二級信貸合同等所需的文件資料'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_AGENTPROFILECREDITSET',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtEnding_R', -- wTemplateName - nvarchar(40)
+	    N'(修改內容已生效) - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'(修改內容已生效)'  -- wValue - nvarchar(3000)
+	    )
+END

@@ -1,0 +1,4 @@
+﻿1.[SUNERP].[spa].[SetProcessTeleBetApprovalFundInComplete]
+2.[SUNERP].[spa].[SetProcessEasyBetApprovalFundInComplete_End]
+3.[SUNERP].[spa].[RetryTeleBetApprovalFundInComplete]
+4.[SUNERP].[spq].[GetTelebetTranList]

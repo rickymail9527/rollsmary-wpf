@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Hosting</name>
+	</assembly>
+	<members>
+		<member name="N:System.ServiceModel.DomainServices.Hosting">
+			<summary>Представляет классы, облегчающие взаимодействие между клиентским и серверным приложениями.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory">
+			<summary>Служит в качестве базового класса для фабрик конечных точек служб доменов.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.CreateEndpoints(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.ServiceModel.DomainServices.Hosting.DomainServiceHost)">
+			<summary>Создает конечные точки на основе указанного описания.</summary>
+			<returns>Созданные конечные точки.</returns>
+			<param name="description">Описание <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> службы <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>, для которой необходимо создать конечные точки.</param>
+			<param name="serviceHost">Узел службы, для которой создаются конечные точки.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.Name">
+			<summary>Возвращает или задает имя конечной точки.</summary>
+			<returns>Имя конечной точки. Значение по умолчанию — пустая строка.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceEndpointFactory.Parameters">
+			<summary>Возвращает или задает коллекцию параметров в виде пар «ключ-значение».</summary>
+			<returns>Коллекция параметров в виде пар «ключ-значение».</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceFault">
+			<summary>Представляет тип сообщения для передачи результатов исключения между сервером и клиентом.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceFault"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.GetValidationErrors">
+			<summary>Извлекает ошибки проверки.</summary>
+			<returns>Коллекция ошибок проверки.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.ErrorCode">
+			<summary>Возвращает или задает пользовательский код ошибки.</summary>
+			<returns>Пользовательский код ошибки.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.ErrorMessage">
+			<summary>Возвращает или задает сообщение, содержащее сведения об ошибке.</summary>
+			<returns>Сообщение об ошибке.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.IsDomainException">
+			<summary>Возвращает или задает значение, указывающее, была ли ошибка вызвана исключением <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see>.</summary>
+			<returns>Значение true, если ошибка была вызвана исключением <see cref="T:System.ServiceModel.DomainServices.Server.DomainException"></see>. В противном случае — значение false.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.OperationErrors">
+			<summary>Возвращает или задает ошибки операции, возникшие во время запроса.</summary>
+			<returns>Коллекция ошибок операции.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServiceFault.StackTrace">
+			<summary>Возвращает или задает трассировку стека для ошибки.</summary>
+			<returns>Трассировка стека для ошибки.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHost">
+			<summary>Предоставляет узел для размещения служб домена.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.#ctor(System.Type,System.Uri[])">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHost"></see>. </summary>
+			<param name="baseAddresses">Массив типа Uri, содержащий базовые адреса размещенной службы.</param>
+			<param name="domainServiceType">Тип <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> для размещения.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.AddDefaultBehaviors">
+			<summary>Добавляет службу по умолчанию и режимы работы контракта для службы домена.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.ApplyConfiguration">
+			<summary>Загружает данные с описанием службы из файла конфигурации и применяет их к создаваемой среде выполнения.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.CreateDescription(System.Collections.Generic.IDictionary{System.String,System.ServiceModel.Description.ContractDescription}@)">
+			<summary>Создает описание размещенной службы.</summary>
+			<returns>Описание службы.</returns>
+			<param name="implementedContracts">Словарь, содержащий пары «ключ-значение», состоящие из строки значения и значения ContractDescription.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHost.GetService(System.Type)">
+			<summary>Возвращает службу.</summary>
+			<returns>Служба.</returns>
+			<param name="serviceType">Тип службы для возврата.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory">
+			<summary>Представляет класс фабрики для экземпляров <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHost"></see> в управляемых средах размещения, где экземпляр среды размещения создается динамически при обработке выходящих сообщений.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHostFactory.CreateServiceHost(System.Type,System.Uri[])">
+			<summary>Создает объект <see cref="T:System.ServiceModel.ServiceHost"></see> для указанного типа службы с заданным базовым адресом.</summary>
+			<returns>Узел размещения службы для типа службы, указываемой базовым адресом.</returns>
+			<param name="baseAddresses">Массив типа Uri, содержащий базовые адреса размещаемой службы.</param>
+			<param name="serviceType">Указывает тип размещаемой службы.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHttpModule">
+			<summary>Представляет модуль, отвечающий за регистрацию поставщиков виртуального пути.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServiceHttpModule.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServiceHttpModule"></see>. </summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.DomainServicesSection">
+			<summary>Настраивает экземпляры <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> в данном приложении.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServicesSection.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.DomainServicesSection"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.DomainServicesSection.InitializeDefault">
+			<summary>Служит для инициализации набора параметров по умолчанию для объекта ConfigurationElement.</summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.DomainServicesSection.Endpoints">
+			<summary>Возвращает коллекцию конечных точек, которые должны использоваться всеми службами доменов в данном приложении.</summary>
+			<returns>Коллекция конечных точек, которые должны использоваться всеми службами доменов в данном приложении.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute">
+			<summary>Помечает службу <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> как доступную для клиентов.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute"></see>. </summary>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.EnableClientAccessAttribute.RequiresSecureEndpoint">
+			<summary>Возвращает или задает значение, указывающее, что доступ к службе <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> может производиться только через защищенную конечную точку.</summary>
+			<returns>Значение true указывает, что доступ к <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> может производиться только через защищенную конечную точку; в противном случае — значение false.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory">
+			<summary>Представляет REST с двоичной кодировкой фабрики конечных точек для экземпляров <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.PoxBinaryEndpointFactory.CreateEndpoints(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.ServiceModel.DomainServices.Hosting.DomainServiceHost)">
+			<summary>Создает конечные точки на основе указанного описания.</summary>
+			<returns>Созданные конечные точки.</returns>
+			<param name="description">Описание <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> службы домена, для которой создаются конечные точки.</param>
+			<param name="serviceHost">Узел службы, для которой создаются конечные точки.</param>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.QueryResult">
+			<summary>Предоставляет тип сообщений, используемый для обмена результатами запроса между сервером и клиентом.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult.GetIncludedResults">
+			<summary>Возвращает включенные результаты.</summary>
+			<returns>Включенные результаты.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult.GetRootResults">
+			<summary>Возвращает корневые результаты.</summary>
+			<returns>Корневые результаты.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.QueryResult.TotalCount">
+			<summary>Возвращает или задает общее количество строк для исходного запроса без применения к нему какого-либо разбиения на страницы.</summary>
+			<returns>Общее количество строк для исходного запроса без разбиения на страницы.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1">
+			<summary>Предоставляет тип сообщений, используемый для обмена результатами запроса между сервером и клиентом.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1"></see> со значениями по умолчанию. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.#ctor(System.Collections.Generic.IEnumerable{`0})">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1"></see> указанной коллекцией элементов результата.</summary>
+			<param name="results">Результаты запроса.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.#ctor(System.Collections.Generic.IEnumerable{`0},System.Int32)">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.QueryResult`1"></see> указанной коллекцией элементов результатов запроса.</summary>
+			<param name="results">Результаты запроса.</param>
+			<param name="totalCount">Общее число строк на основе входного запроса без разбиения на страницы.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.GetIncludedResults">
+			<summary>Извлекает включенные результаты.</summary>
+			<returns>Включенные результаты.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.QueryResult`1.GetRootResults">
+			<summary>Извлекает корневые результаты.</summary>
+			<returns>Корневые результаты.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.QueryResult`1.IncludedResults">
+			<summary>Возвращает или задает включенные результаты запроса.</summary>
+			<returns>Включенные результаты запроса.</returns>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.Hosting.QueryResult`1.RootResults">
+			<summary>Возвращает или задает результаты запроса верхнего уровня.</summary>
+			<returns>Результаты запроса верхнего уровня.</returns>
+		</member>
+	</members>
+</doc>

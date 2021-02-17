@@ -1,0 +1,82 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Agent.View.Popup.PopupAgentAccountTypeConfirmPreviewView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:helper="clr-namespace:RollsMary.Share.Helper;assembly=RollsMary.Share"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+
+
+
+    <StackPanel
+        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+        Background="White">
+        <StackPanel Margin="20,0,0,0" Orientation="Horizontal">
+            <TextBlock  Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.typePOPUPAGENTACCOUNTTYPECONFIRMPREVIEW_Core}" />
+                </StackPanel>
+        
+                <StackPanel Margin="0,20,20,0" Orientation="Horizontal">
+                    <uc:UcAgentView DataContext="{Binding UcAgentCodeVM}" IsEnabled="False" />
+                </StackPanel>
+        
+                <StackPanel  Margin="50,20,0,0"  Orientation="Horizontal">
+                     <TextBlock Style="{StaticResource LabelStyle}" MinWidth="100" Text="{x:Static lang:Lang.txtAccountTypeOrg}" />
+                     <TextBlock Style="{StaticResource LabelStyle}"  MinWidth="100" Text="{Binding AccountType_Org}" />
+
+                     <TextBlock Margin="50,0,0,0" Style="{StaticResource LabelStyle}" MinWidth="100" Text="{x:Static lang:Lang.txtAccountTypeNew}" />
+                    <TextBlock Style="{StaticResource LabelStyle}"  MinWidth="100" Text="{Binding AccountType_New}" />
+
+                </StackPanel>
+        
+                <StackPanel Margin="50,0,0,0"   Orientation="Horizontal">   
+                     <TextBlock Style="{StaticResource LabelStyle}" MinWidth="100" Text="{x:Static lang:Lang.txtLevelDateOrg}" />
+                     <TextBlock Style="{StaticResource LabelStyle}"  Width="100" Text="{Binding LevelDate_Org}" />
+                     <TextBlock Margin="50,0,0,0" Style="{StaticResource LabelStyle}" MinWidth="100" Text="{x:Static lang:Lang.txtLevelDateNew}" />
+                     <TextBlock Style="{StaticResource LabelStyle}"  MinWidth="100" Text="{Binding RsLevelDate_New}" />
+                </StackPanel>
+
+                 <StackPanel Margin="50,0,0,0"  Orientation="Horizontal">
+                     <TextBlock Style="{StaticResource LabelStyle}" MinWidth="100" Text="{x:Static lang:Lang.txtMemberDateOrg}" />
+                     <TextBlock Style="{StaticResource LabelStyle}"  Width="100" Text="{Binding MemberDate_Org}" />
+                     <TextBlock Margin="50,0,0,0" Style="{StaticResource LabelStyle}" MinWidth="100" Text="{x:Static lang:Lang.txtMemberDateNew}" />
+                     <TextBlock Style="{StaticResource LabelStyle}"  MinWidth="100" Text="{Binding RsMemberData_New}" />
+                </StackPanel>
+        
+                <StackPanel Margin="50,0,0,0"  Orientation="Horizontal">
+                     <TextBlock Style="{StaticResource LabelStyle}" MinWidth="100" Text="{x:Static lang:Lang.txtSpecApprovalType}" />
+                     <TextBlock Style="{StaticResource LabelStyle}"  MinWidth="100" TextAlignment="Left" Text="{Binding SpecApprovalType}" />
+                 </StackPanel>
+
+                <StackPanel Margin="50,0,0,20"  Orientation="Horizontal">
+                     <TextBlock Style="{StaticResource LabelStyle}" MinWidth="100" Text="{x:Static lang:Lang.global_txtRemark}" />
+                     <TextBlock Style="{StaticResource LabelStyle}"  MinWidth="100" TextAlignment="Left" VerticalAlignment="Stretch" Text="{Binding AgentAccountTypeData.Remark}" />
+                </StackPanel>
+
+
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <Button
+                        Width="100"
+                        Margin="0,0,20,20"
+                        Command="{Binding ConfirmCommand}"
+                        Content="{x:Static lang:Lang.btnConfirm}" />
+                    <Button
+                        Width="100"
+                        Margin="20,0,0,20"
+                        Command="{Binding CancelCommand}"
+                        Content="{x:Static lang:Lang.global_btnCancel}" />
+                </StackPanel>
+                
+ 
+    </StackPanel>
+</local:BaseCore>
