@@ -282,6 +282,16 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            //Check Agent CName
+            if (!string.IsNullOrEmpty(AgentDtlResult.wCName)) {
+                for (int i = 0; i < AgentDtlResult.wCName.Length; i++) {
+                    if (char.IsDigit(AgentDtlResult.wCName[i])) {
+                        ShowMessage(DialogType.Error, Lang.global_txtCName + Lang.global_txtInvalid);
+                        return false;
+                    }
+                }
+            }
+
             // Check wAuthIdentity
             if (AgentDtlResult.wType == "AUTH" && string.IsNullOrEmpty(AgentDtlResult.wAuthIdentity)) {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing + " - " + Lang.wAuthIdentity);
