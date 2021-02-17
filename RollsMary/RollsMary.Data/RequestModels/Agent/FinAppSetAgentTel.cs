@@ -64,4 +64,10 @@ namespace RollsMary.Data.RequestModels.Agent {
         [DataMember]
         public char SunBinding { get; set; }
     }
+    public class FinAppSetRocketChatLogoutRt : BaseRt {
+
+        [DataMember]
+        public List<UpdateTelList> data { get; set; }
+    }
+
 }

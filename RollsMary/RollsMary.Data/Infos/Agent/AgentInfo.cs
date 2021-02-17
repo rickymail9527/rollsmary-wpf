@@ -5672,5 +5672,33 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        public void SetRocketChatLogout(FinAppSetRocketChatLogoutRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = 45;
+
+                    //logout rocketchat
+                    string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                    foreach (var item in pRt.data) {
+                        if (item.SunBinding == 'N') {
+                            AgentLogoutChatRt _rt = new AgentLogoutChatRt() {
+                                CountryDialingCd = item.DialCode,
+                                PhoneNo = item.Tel
+                            };
+                            AgentLogoutChatRp _chatRp = RollsMary.Share.Utils.CallApi<AgentLogoutChatRp>(_SFBOEndPoint, "/api/mary/agent/chat/logout", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                            //should not affect errCode return even if have error when calling logout rocketchat
+                        }
+                    }
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRocketChatLogout", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

@@ -1966,6 +1966,7 @@
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
     <Compile Include="RequestModels\Agent\ActionGetAgentAppsAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\ActionSetAgentAppsAuthAccessRt.cs" />
+    <Compile Include="RequestModels\Agent\AgentLogoutChatRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAccountInfoApplicationByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCategoryInActiveWhiteListRt.cs" />
     <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />

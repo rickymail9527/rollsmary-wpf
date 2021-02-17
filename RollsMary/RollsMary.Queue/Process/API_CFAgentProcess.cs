@@ -178,6 +178,11 @@ namespace RollsMary.Queue {
                     pRt.UpdBy = _uptBy;
                     //Update Agent Tel
                     _agentInfo.SetAgentTel(pRt, ref pErrCode, ref pErrMsg);
+                    if (pErrMsg == "OK") {
+                        FinAppSetRocketChatLogoutRt rclogoutpRt = new FinAppSetRocketChatLogoutRt();
+                        rclogoutpRt.data = _agentTelList;
+                        _agentInfo.SetRocketChatLogout(rclogoutpRt, ref pErrCode, ref pErrMsg);
+                    }
 
                 }
                 if (!string.IsNullOrEmpty(_data.AgentExtUpdateJson)) {
