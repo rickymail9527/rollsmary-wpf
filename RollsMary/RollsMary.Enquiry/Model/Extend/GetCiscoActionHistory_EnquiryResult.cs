@@ -31,7 +31,7 @@ namespace RollsMary.Enquiry.EnquiryService {
         {
             get
             {          
-                if (wDeviceField == "PITPAD")
+                if (wDeviceField == "PITPAD" || string.IsNullOrEmpty(wRequest_GuidField) == true)
                 {
                     __IsDtlBtnVisible = false;
                 }
