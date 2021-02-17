@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "7f4d4e3b-f452-4496-9988-d10b8c7410aa",
+		"_postman_id": "08cfc3ea-4103-40b7-b2dd-a7bfc7a4e5fc",
 		"name": "Finance V2",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -148,6 +148,46 @@
 						"api",
 						"FinanceV2",
 						"getLoginTelAgentList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "1.6 [BO] Get User Info By Action Code",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Device-Type",
+						"value": "{{device_type}}",
+						"type": "text"
+					},
+					{
+						"key": "Device-Tag",
+						"value": "{{device_tag}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userRid\": 1000000124,\n    \"userId\": \"admin10\",\n    \"userName\": \"ACS.IT Admin\",\n    \"isSCGunner\": \"N\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceV2/getUserInfoByActionCode",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceV2",
+						"getUserInfoByActionCode"
 					]
 				}
 			},
@@ -1532,7 +1572,7 @@
 				],
 				"body": {
 					"mode": "raw",
-				"raw": "{\r\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"dialCode\":\"853\",\r\n    \"tel\":\"66663300\",\r\n    \"agentCodeIn\":\"1000010016\",\r\n    \"actionType\":\"PINVERIFY\",\r\n    \"bAppsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"bDialCode\":\"853\",\r\n    \"bTel\":\"66663300\"\r\n}",
+					"raw": "{\r\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"dialCode\":\"853\",\r\n    \"tel\":\"66663300\",\r\n    \"agentCodeIn\":\"1000010016\",\r\n    \"actionType\":\"PINVERIFY\",\r\n    \"bAppsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"bDialCode\":\"853\",\r\n    \"bTel\":\"66663300\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -2788,11 +2828,13 @@
 					}
 				},
 				"url": {
-					"raw": "{{sf_mary_domain}}/api/FinanceInternal/logoutAgentTel",
+					"raw": "http://{{api_domain}}//api/FinanceInternal/logoutAgentTel",
+					"protocol": "http",
 					"host": [
-						"{{sf_mary_domain}}"
+						"{{api_domain}}"
 					],
 					"path": [
+						"",
 						"api",
 						"FinanceInternal",
 						"logoutAgentTel"
@@ -3096,6 +3138,15 @@
 			"request": {
 				"method": "POST",
 				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
 				"url": {
 					"raw": "http://{{api_domain}}/api/FinanceInternal/getAgentTypeList",
 					"protocol": "http",
@@ -3106,6 +3157,35 @@
 						"api",
 						"FinanceInternal",
 						"getAgentTypeList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15.18 Cage Login with encrypted password",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"loginId\": \"lily\",\r\n    \"loginPw\": \"NbhFEP2flnPKjC2hrlDTdwaQqlU=\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/FinanceInternal/cageLoginEncrypted",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"FinanceInternal",
+						"cageLoginEncrypted"
 					]
 				}
 			},

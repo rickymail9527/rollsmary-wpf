@@ -345,7 +345,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 1.32 設置交易密碼輸入提示短訊
-        // 1.32 Set SMS IVR Input 設置交易密碼輸入提示短訊
+        //1.32 Set SMS IVR Input 設置交易密碼輸入提示短訊
         [ActionName("checkIVRPwd")]
         [HttpPost]
         [SystemMaintenanceFilter]
@@ -1271,6 +1271,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 21.1 系統維護-獲取維護詳情
+        //21.1 Get System Maintenance 系統維護-獲取維護詳情
         [ActionName("getSysMaintenance")]
         [HttpPost]
         public IHttpActionResult GetSystemMaintenance([FromBody] GetSystemMaintenanceRt pRt) {

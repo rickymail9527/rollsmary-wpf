@@ -72,7 +72,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.1 [BO] 獲取戶口的電話列表
-        //15.1 Get Agent Tel List [BO] 獲取戶口的電話列表
+        //15.1 [BO] Get Agent Tel List 獲取戶口的電話列表
         [ActionName("getAgentTelList")]
         [HttpPost]
         public IHttpActionResult GetAgentTelList([FromBody] GetAgentTelListRt pRt) {
@@ -83,7 +83,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.2 [BO] 新增或修改戶口電話綁定手機
-        //15.2 Set Agent Tel [BO] 新增或修改戶口電話綁定手機
+        //15.2 [BO] Set Agent Tel 新增或修改戶口電話綁定手機
         [ActionName("setAgentTel")]
         [HttpPost]
         public IHttpActionResult SetAgentTel([FromBody] SetAgentTelRt pRt) {
@@ -94,7 +94,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.3 [BO] 獲取戶口搜索結果
-        // 15.3 Get Agent Search [BO] 獲取戶口搜索結果
+        //15.3 [BO] Get Agent Search 獲取戶口搜索結果
         [ActionName("getAgentSearch")]
         [HttpPost]
         public IHttpActionResult GetAgentSearch([FromBody] GetAgentSearchRt pRt) {
@@ -105,7 +105,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.4 [BO] 獲取電話區號列表
-        // 15.4 Get DialCode List [BO] 獲取電話區號列表
+        //15.4 [BO] Get DialCode List 獲取電話區號列表
         [ActionName("getDialCodeList")]
         [HttpPost]
         public IHttpActionResult GetDialCodeList([FromBody] GetDialCodeListRt pRt) {
@@ -116,7 +116,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.5 [BO] 停用/啟用戶口電話號碼
-        //15.5 Set Agent Tel SysStatus [BO] 停用/啟用戶口電話號碼
+        //15.5 [BO] Set Agent Tel SysStatus 停用/啟用戶口電話號碼
         [ActionName("setAgentTelSysStatus")]
         [HttpPost]
         public IHttpActionResult SetAgentTelSysStatus([FromBody] SetAgentTelSysStatusRt pRt) {
@@ -127,7 +127,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.6 [BO] 登出戶口電話號碼
-        // 15.6 Logout Agent Tel [BO] 登出戶口電話號碼
+        //15.6 [BO] Logout Agent Tel 登出戶口電話號碼
         [ActionName("logoutAgentTel")]
         [HttpPost]
         public IHttpActionResult LogoutAgentTel([FromBody] LogoutAgentTelRt pRt) {
@@ -138,7 +138,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.7 [BO] 獲取電話登入設備列表
-        // 15.7 Get Tel Login Device List [BO] 獲取戶口的電話登入設備列表
+        //15.7 [BO] Get Tel Login Device List 獲取戶口的電話登入設備列表
         [ActionName("getTelLoginDeviceList")]
         [HttpPost]
         public IHttpActionResult GetTelLoginDeviceList([FromBody] GetTelLoginDeviceListRt pRt) {
@@ -149,7 +149,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.8 [BO] 獲取戶口的電話詳情
-        // 15.8 Get Agent Tel Detail [BO] 獲取戶口的電話詳情
+        //15.8 [BO] Get Agent Tel Detail 獲取戶口的電話詳情
         [ActionName("getAgentTelDetail")]
         [HttpPost]
         public IHttpActionResult GetAgentTelDetail([FromBody] GetAgentTelDetailRt pRt) {
@@ -160,7 +160,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.9 [BO] 設置戶口登錄需要兩步驗證 
-        //15.9 Set Login Need Special OTP [BO] 設置戶口登錄需要兩步驗證
+        //15.9 [BO] Set Login Need Special OTP 設置戶口登錄需要兩步驗證
         [ActionName("setLoginNeedSpecialOTP")]
         [HttpPost]
         public IHttpActionResult BoSetLoginNeedSpecialOTP([FromBody] SetLoginNeedSpecialOTPRt pRt) {
@@ -171,7 +171,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.10 [BO] 獲取戶口查數易賬戶記錄 
-        //15.10 Get Account Info Setting [BO] 獲取戶口查數易賬戶記錄
+        //15.10 [BO] Get Account Info Setting  獲取戶口查數易賬戶記錄
         [ActionName("getAccountInfoSetting")]
         [HttpPost]
         public IHttpActionResult GetAccountInfoSetting([FromBody] GetAccountInfoSettingRt pRt) {
@@ -182,7 +182,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.11 [BO] 設置戶口查數易賬戶記錄 
-        //15.11 Set Account Info Setting [BO] 設置戶口查數易賬戶記錄
+        //15.11 [BO] Set Account Info Setting 設置戶口查數易賬戶記錄
         [ActionName("setAccountInfoSetting")]
         [HttpPost]
         public IHttpActionResult SetAccountInfoSetting([FromBody] SetAccountInfoSettingRt pRt) {
@@ -193,7 +193,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.12 [BO]  獲取戶口電話鎖定狀態
-        //15.12 Get Agent Tel Lock Status [BO]  獲取戶口電話鎖定狀態
+        //15.12 [BO] Get Agent Tel Lock Status 獲取戶口電話鎖定狀態
         [ActionName("getAgentTelLockStatus")]
         [HttpPost]
         public IHttpActionResult GetAgentTelLockStatus([FromBody] GetAgentTelLockStatusRt pRt) {
@@ -204,7 +204,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.13 [BO] 帳房員工資料
-        //15.13 Get Cage Details [BO] 帳房員工資料
+        //15.13 [BO] Get Cage Details 帳房員工資料
         [ActionName("getCageDetails")]
         [HttpPost]
         public IHttpActionResult GetCageDetails([FromBody] GetCageDetailsRt pRt) {
@@ -215,7 +215,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.14 [BO] 帳房登入
-        //15.14 Cage Login [BO] 帳房登入
+        //15.14 [BO] Cage Login 帳房登入
         [ActionName("cageLogin")]
         [HttpPost]
         public IHttpActionResult CageLogin([FromBody] CageLoginRt pRt) {
@@ -226,7 +226,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.15 [BO] 電話操作 - 解鎖
-        //15.15 Unlock Agent Tel [BO] 電話操作 - 解鎖
+        //15.15 [BO] Unlock Agent Tel 電話操作 - 解鎖
         [ActionName("unlockAgentTel")]
         [HttpPost]
         public IHttpActionResult UnlockAgentTel([FromBody] UnlockAgentTelRt pRt) {
@@ -237,7 +237,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.16 [BO] 電話操作 - 臨時驗證碼
-        //15.16 Temp One Time Password [BO] 電話操作 - 臨時驗證碼
+        //15.16 [BO] Temp One Time Password 電話操作 - 臨時驗證碼
         [ActionName("tempOneTimePassword")]
         [HttpPost]
         public IHttpActionResult TempOneTimePassword([FromBody] TempOneTimePasswordRt pRt) {
@@ -248,7 +248,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.17 [BO] 獲取戶口的電話列表 - 授權身份列表
-        //15.17 Get Agent Type List [BO] 獲取戶口的電話列表 - 授權身份列表
+        //15.17 [BO] Get Agent Type List 獲取戶口的電話列表 - 授權身份列表
         [ActionName("getAgentTypeList")]
         [HttpPost]
         public IHttpActionResult GetAgentTypeList([FromBody] GetAgentTypeListRt pRt) {
@@ -259,7 +259,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 15.18 [BO] 帳房登入密碼加密版
-        //15.18 Cage Login with encrypted password [BO] 帳房登入密碼加密版
+        //15.18 [BO] Cage Login with encrypted password 帳房登入密碼加密版
         [ActionName("cageLoginEncrypted")]
         [HttpPost]
         public IHttpActionResult CageLoginEncrypted([FromBody] CageLoginRt pRt) {
@@ -270,6 +270,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 21.2 系統維護-維護設定
+        //21.2 Set System Maintenance 系統維護-維護設定
         [ActionName("setSysMaintenance")]
         [HttpPost]
         public IHttpActionResult SetSystemMaintenance([FromBody] SetSystemMaintenanceRt pRt) {

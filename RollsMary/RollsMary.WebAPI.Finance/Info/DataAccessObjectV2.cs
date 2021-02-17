@@ -187,22 +187,23 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
 
         private int PdfPageCount(byte[] _rtnArr) {
+            /*
+            * Find the total number of pages in a pdf file 
+            * @2020-02-05- Fix Empty page issue @SUNERP-6754
+            * PrintKioskNotRecord ISSUE
+            * Ref: https://stackoverflow.com/questions/21158067/how-to-get-page-count-of-pdf-byte-array-generated-through-ssrs
+            */
+
             int pageCount = 0;
 
             MemoryStream stream = new MemoryStream(_rtnArr);
             using (var r = new StreamReader(stream)) {
                 string pdfText = r.ReadToEnd();
-                /*
-                 * Find the total number of pages in a pdf file 
-                 * @2020-02-05- Fix Empty page issue @SUNERP-6754
-                 * PrintKioskNotRecord ISSUE
-                 * Ref: https://stackoverflow.com/questions/21158067/how-to-get-page-count-of-pdf-byte-array-generated-through-ssrs
-                 */
                 System.Text.RegularExpressions.Regex regx = new Regex(@"/Type\s*/Page[^s]");
                 System.Text.RegularExpressions.MatchCollection matches = regx.Matches(pdfText);
                 pageCount = matches.Count;
             }
-
+          
             return pageCount;
         }
 
@@ -5693,11 +5694,12 @@ namespace RollsMary.WebAPI.Finance.Info {
                             __valCollect = HttpUtility.ParseQueryString(_strExtend);
                         }
 
-                        if (_salaryRtn == null) {
+                        if (_salaryRtn == null || _salaryRtn.wFileData == null) {
                             string _token = _webApiInfo.GenToken(_strExtend);
 
                             byte[] _rtnArr = _reportInfo.GetActiveReport(_token);
                             _rp.RtnArr = (_rtnArr == null || PdfPageCount(_rtnArr) == 0) ? new byte[0] : _rtnArr;
+
                         } else {
                             _rp.RtnArr = _salaryRtn.wFileData.ToArray();
                         }
