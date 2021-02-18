@@ -203,7 +203,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 System.Text.RegularExpressions.MatchCollection matches = regx.Matches(pdfText);
                 pageCount = matches.Count;
             }
-          
+
             return pageCount;
         }
 
@@ -5971,10 +5971,10 @@ namespace RollsMary.WebAPI.Finance.Info {
                             }
                             //Bind or UnBind tel list
                             foreach (var item in _newTelLst) {
-                                if (_isBind && !_curTelLst.Contains(item.Replace("-", ""))) {
+                                if (_isBind && !_curTelLst.Contains(item)) {
                                     _updateTelLst.Add(item);
                                 }
-                                if (_isUnBind && _curTelLst.Contains(item.Replace("-", ""))) {
+                                if (_isUnBind && _curTelLst.Contains(item)) {
                                     _updateTelLst.Remove(item);
                                 }
                             }
@@ -5998,7 +5998,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             }
                             _updTelLst = String.Join(", ", _updateTelLst.ToArray());
                             if (string.IsNullOrEmpty(_curTel)) {
-                                _appliedReason += "APP電話：" + _curTel + Environment.NewLine;
+                                _appliedReason += "APP電話：" + _updTelLst + Environment.NewLine;
                             } else {
                                 _appliedReason += "APP電話 " + Environment.NewLine + "由" + _curTel + " 改為 " + _updTelLst + Environment.NewLine;
                             }
@@ -6142,6 +6142,20 @@ namespace RollsMary.WebAPI.Finance.Info {
                         if (_lst.Any() && _errCode == (int)FinanceErrorCode.NoError) {
                             _updBy = _lst.FirstOrDefault().UserRID;
                             _dc.FinApp_SetAgentTelSysStatus(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pSysStatus, _updBy, ref _errCode, ref _errMsg);
+                        }
+                        //logout rocketchat
+                        if (_errCode == (int)FinanceErrorCode.NoError && pRt.pSysStatus == "T") {
+                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                            AgentLogoutChatRt _rt = new AgentLogoutChatRt() {
+                                CountryDialingCd = pRt.pDialCode,
+                                PhoneNo = pRt.pTel,
+                            };
+                            AgentLogoutChatRp _chatRp = RollsMary.Share.Utils.CallApi<AgentLogoutChatRp>(_SFBOEndPoint, "/api/mary/agent/chat/logout", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                            Logging("LogoutAndExpireCurrentJWTToken-AgentLogoutChatRp", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_chatRp), _chatRp.code == 0 ? 200 : 400, 0, "", _chatRp.code, _chatRp.message);
+                            if (_chatRp != null && !string.IsNullOrEmpty(_chatRp.message)) {
+                                _errCode = _chatRp.code;
+                                _errMsg = _chatRp.message;
+                            }
                         }
                     }
                 } catch (Exception _ex) {
