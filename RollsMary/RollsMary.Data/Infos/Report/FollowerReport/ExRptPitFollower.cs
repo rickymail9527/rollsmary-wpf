@@ -118,17 +118,17 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["AB" + _startRowNum].Value = item.IsEnableContact;
                         _ws.Cells["AC" + _startRowNum].Value = item.UdByCName;
 
-                        _ws.Cells["AD" + _startRowNum].Value = (item.PitDate == null) ? "" : item.PitDate.Value.ToString(ConstantString.STR_DATE);
-                        _ws.Cells["AE" + _startRowNum].Value = item.Contact;
-                        _ws.Cells["AF" + _startRowNum].Value = item.CustomerRemark;
-                        _ws.Cells["AG" + _startRowNum].Value = item.MemberClubCode;
-                        _ws.Cells["AH" + _startRowNum].Value = item.ID;
-                        _ws.Cells["AI" + _startRowNum].Value = item.Nationality;
-                        _ws.Cells["AJ" + _startRowNum].Value = item.AdmissionID;
-                        _ws.Cells["AK" + _startRowNum].Value = item.IsNextShiftCheckOut;
-                        _ws.Cells["AL" + _startRowNum].Value =  item.WinLossOld;
-                        _ws.Cells["AM" + _startRowNum].Value =  item.TableAmtOld;
-                        _ws.Cells["AN" + _startRowNum].Value = item.OperateTypeDisplay;
+                        //_ws.Cells["AD" + _startRowNum].Value = (item.PitDate == null) ? "" : item.PitDate.Value.ToString(ConstantString.STR_DATE);
+                        //_ws.Cells["AE" + _startRowNum].Value = item.Contact;
+                        //_ws.Cells["AF" + _startRowNum].Value = item.CustomerRemark;
+                        //_ws.Cells["AG" + _startRowNum].Value = item.MemberClubCode;
+                        //_ws.Cells["AH" + _startRowNum].Value = item.ID;
+                        //_ws.Cells["AI" + _startRowNum].Value = item.Nationality;
+                        //_ws.Cells["AJ" + _startRowNum].Value = item.AdmissionID;
+                        //_ws.Cells["AK" + _startRowNum].Value = item.IsNextShiftCheckOut;
+                        //_ws.Cells["AL" + _startRowNum].Value =  item.WinLossOld;
+                        //_ws.Cells["AM" + _startRowNum].Value =  item.TableAmtOld;
+                        //_ws.Cells["AN" + _startRowNum].Value = item.OperateTypeDisplay;
 
 
 

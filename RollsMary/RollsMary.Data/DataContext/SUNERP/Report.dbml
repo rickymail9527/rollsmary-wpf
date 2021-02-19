@@ -1006,17 +1006,6 @@
       <Column Name="CustType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="CustTypeDisplay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="UpdDT" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="PitDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="Contact" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
-      <Column Name="CustomerRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="MemberClubCode" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="ID" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="Nationality" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="AdmissionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="IsNextShiftCheckOut" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="WinLossOld" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="TableAmtOld" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="OperateTypeDisplay" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
