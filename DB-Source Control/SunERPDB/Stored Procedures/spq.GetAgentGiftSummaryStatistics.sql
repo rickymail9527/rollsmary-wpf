@@ -48,13 +48,12 @@ BEGIN
         INSERT INTO #sTmpAgentGiftSummary
         SELECT
             GiftTicketRID = gt.RowID,
-            GiftTicketName = ISNULL(translation.Name, ''),
+            GiftTicketName = ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
             gs.CategoryCode,
             CategoryCodeDesc = categoryDesc.Title,
             GiftTicketCode = gt.Code, -- Temp
             gt.IssueType,
-            IssueTypeDesc = ticketIssueTypeDesc.Title,
-
+            IssueTypeDesc = ticketIssueTypeDesc.Title,	   
 
             RowID = gs.RowID,
             GiftTranNo = '',
@@ -82,7 +81,8 @@ BEGIN
         LEFT JOIN dbo.LookUpItem ticketIssueTypeDesc ON ticketIssueTypeDesc.RecType = 'GIFT_TICKET_ISSUE_TYPE' AND ticketIssueTypeDesc.RecCode = gt.IssueType AND ticketIssueTypeDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode =  gs.CategoryCode AND categoryDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  gs.IssuedAccountType AND acctType.RecStatus = 'A'
-        LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
+        LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
+   		LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
         OUTER APPLY (
             SELECT TOP 1 * 
             FROM dbo.GiftTicketTranslation gtt
@@ -101,7 +101,7 @@ BEGIN
         INSERT INTO #sTmpAgentGiftSummary
         SELECT
             GiftTicketRID = gt.RowID,
-            GiftTicketName = ISNULL(translation.Name, ''),
+            GiftTicketName =ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
             gs.CategoryCode,
             CategoryCodeDesc = categoryDesc.Title,
             GiftTicketCode = gt.Code, -- Temp
@@ -135,7 +135,8 @@ BEGIN
         LEFT JOIN dbo.LookUpItem ticketIssueTypeDesc ON ticketIssueTypeDesc.RecType = 'GIFT_TICKET_ISSUE_TYPE' AND ticketIssueTypeDesc.RecCode = gt.IssueType AND ticketIssueTypeDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode =  gs.CategoryCode AND categoryDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  gs.IssuedAccountType AND acctType.RecStatus = 'A'
-        LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
+        LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
+   		LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
         OUTER APPLY (
             SELECT TOP 1 * 
             FROM dbo.GiftTicketTranslation gtt
@@ -151,7 +152,7 @@ BEGIN
         INSERT INTO #sTmpAgentGiftSummary
         SELECT
             GiftTicketRID = gt.RowID,
-            GiftTicketName = ISNULL(translation.Name, ''),
+            GiftTicketName = ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
             gs.CategoryCode,
             CategoryCodeDesc = categoryDesc.Title,
             GiftTicketCode = gt.Code, -- Temp
@@ -185,7 +186,8 @@ BEGIN
         LEFT JOIN dbo.LookUpItem ticketIssueTypeDesc ON ticketIssueTypeDesc.RecType = 'GIFT_TICKET_ISSUE_TYPE' AND ticketIssueTypeDesc.RecCode = gt.IssueType AND ticketIssueTypeDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode =  gs.CategoryCode AND categoryDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  gs.IssuedAccountType AND acctType.RecStatus = 'A'
-        LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
+        LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
+   		LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
         OUTER APPLY (
             SELECT TOP 1 * 
             FROM dbo.GiftTicketTranslation gtt
@@ -201,6 +203,58 @@ BEGIN
         ) redeemedHis
         WHERE gtran.GiftStatus = 'REDEEMED'
         AND gs.AgentCodeIn = @pAgentCodeIn
+    
+
+        -- For those record which have no giftTran record
+        INSERT INTO #sTmpAgentGiftSummary
+        SELECT
+            GiftTicketRID = gt.RowID,
+            GiftTicketName =ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
+            gs.CategoryCode,
+            CategoryCodeDesc = categoryDesc.Title,
+            GiftTicketCode = gt.Code, -- Temp
+            gt.IssueType,
+            IssueTypeDesc = ticketIssueTypeDesc.Title,
+
+            RowID = gs.RowID,
+            -- GiftTranNo = gtran.GiftTranNo,
+            GiftTranNo = 'EXCEL GENERATED',
+            IssuedDT = gs.CrtTimestamp,
+            RedeemedDT = gs.CrtTimestamp,
+            CancelledDT = NULL,
+            CancelledRemark = NULL,
+            DeletedDT = NULL,
+            DeletedRemark = NULL,
+            IssuedAccountType = gs.IssuedAccountType,
+            IssuedAccountTypeDesc = ISNULL(acctType.Title, ''),
+            EffectiveDT = NULL,
+            ExpiryDT = NULL,
+            gs.AcquiredSource,
+            AcquiredSourceDesc = ISNULL(acquiredSource.Title, ''),
+
+            gs.IsUnlimited,
+            TotalQty = (
+                CASE WHEN gs.IsUnlimited = 1 THEN 0 ELSE gs.Qty END
+            ),
+            gs.UsedQty
+        FROM dbo.GiftSummary gs
+        INNER JOIN dbo.GiftTicket gt ON gt.RowID = gs.GiftTicketRID
+        LEFT JOIN dbo.GiftTran gtt ON gtt.GiftSummaryRID = gs.RowID
+        LEFT JOIN dbo.LookUpItem ticketIssueTypeDesc ON ticketIssueTypeDesc.RecType = 'GIFT_TICKET_ISSUE_TYPE' AND ticketIssueTypeDesc.RecCode = gt.IssueType AND ticketIssueTypeDesc.RecStatus = 'A'
+        LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode =  gs.CategoryCode AND categoryDesc.RecStatus = 'A'
+        LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  gs.IssuedAccountType AND acctType.RecStatus = 'A'
+        LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
+   	    LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
+        OUTER APPLY (
+            SELECT TOP 1 * 
+            FROM dbo.GiftTicketTranslation gtt
+            WHERE gtt.GiftTicketRID = gs.GiftTicketRID
+            AND gtt.LanguageCode = 'zh-TW'
+        ) translation
+        WHERE gtt.RowID IS NULL
+        AND gs.UsedQty > 0
+        AND gs.AgentCodeIn = @pAgentCodeIn
+
     END
 
     IF @pRequestType = 'CANCELLED'
@@ -208,7 +262,7 @@ BEGIN
         INSERT INTO #sTmpAgentGiftSummary
         SELECT
             GiftTicketRID = gt.RowID,
-            GiftTicketName = ISNULL(translation.Name, ''),
+            GiftTicketName=ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
             gs.CategoryCode,
             CategoryCodeDesc = categoryDesc.Title,
             GiftTicketCode = gt.Code, -- Temp
@@ -242,7 +296,8 @@ BEGIN
         LEFT JOIN dbo.LookUpItem ticketIssueTypeDesc ON ticketIssueTypeDesc.RecType = 'GIFT_TICKET_ISSUE_TYPE' AND ticketIssueTypeDesc.RecCode = gt.IssueType AND ticketIssueTypeDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode =  gs.CategoryCode AND categoryDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  gs.IssuedAccountType AND acctType.RecStatus = 'A'
-        LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
+      	LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
+   		LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
         OUTER APPLY (
             SELECT TOP 1 * 
             FROM dbo.GiftTicketTranslation gtt
@@ -266,7 +321,7 @@ BEGIN
         INSERT INTO #sTmpAgentGiftSummary
         SELECT
             GiftTicketRID = gt.RowID,
-            GiftTicketName = ISNULL(translation.Name, ''),
+            GiftTicketName = ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
             gs.CategoryCode,
             CategoryCodeDesc = categoryDesc.Title,
             GiftTicketCode = gt.Code, -- Temp
@@ -299,7 +354,8 @@ BEGIN
         LEFT JOIN dbo.LookUpItem ticketIssueTypeDesc ON ticketIssueTypeDesc.RecType = 'GIFT_TICKET_ISSUE_TYPE' AND ticketIssueTypeDesc.RecCode = gt.IssueType AND ticketIssueTypeDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode =  gs.CategoryCode AND categoryDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  gs.IssuedAccountType AND acctType.RecStatus = 'A'
-        LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
+      	LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
+   	    LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem freezeSource ON freezeSource.RecType = 'GIFT_SUMMARY_STATUS' AND freezeSource.RecCode =  gs.SummaryStatus AND freezeSource.RecStatus = 'A'
         OUTER APPLY (
             SELECT TOP 1 * 
@@ -326,7 +382,7 @@ BEGIN
             INSERT INTO #sTmpAgentGiftSummary
             SELECT
                 GiftTicketRID = gt.RowID,
-                GiftTicketName = ISNULL(translation.Name, ''),
+                GiftTicketName = ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
                 gs.CategoryCode,
                 CategoryCodeDesc = categoryDesc.Title,
                 GiftTicketCode = gt.Code, -- Temp
@@ -359,7 +415,8 @@ BEGIN
             LEFT JOIN dbo.LookUpItem ticketIssueTypeDesc ON ticketIssueTypeDesc.RecType = 'GIFT_TICKET_ISSUE_TYPE' AND ticketIssueTypeDesc.RecCode = gt.IssueType AND ticketIssueTypeDesc.RecStatus = 'A'
             LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode =  gs.CategoryCode AND categoryDesc.RecStatus = 'A'
             LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  gs.IssuedAccountType AND acctType.RecStatus = 'A'
-            LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
+            LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
+   	   	    LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
             LEFT JOIN dbo.LookUpItem freezeSource ON freezeSource.RecType = 'GIFT_FREEZE_STATUS' AND freezeSource.RecCode = @sCurrentFreezeType AND freezeSource.RecStatus = 'A'
             OUTER APPLY (
                 SELECT TOP 1 * 
@@ -370,6 +427,7 @@ BEGIN
             WHERE gs.SummaryStatus = 'ACTIVE'
             AND gs.RecStatus = 'A'
             AND gs.AgentCodeIn = @pAgentCodeIn
+            AND gs.RemainingQty > 0
         END
     END
 
@@ -378,7 +436,7 @@ BEGIN
         INSERT INTO #sTmpAgentGiftSummary
         SELECT
             GiftTicketRID = gt.RowID,
-            GiftTicketName = ISNULL(translation.Name, ''),
+            GiftTicketName =ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
             gs.CategoryCode,
             CategoryCodeDesc = categoryDesc.Title,
             GiftTicketCode = gt.Code, -- Temp
@@ -411,7 +469,8 @@ BEGIN
         LEFT JOIN dbo.LookUpItem ticketIssueTypeDesc ON ticketIssueTypeDesc.RecType = 'GIFT_TICKET_ISSUE_TYPE' AND ticketIssueTypeDesc.RecCode = gt.IssueType AND ticketIssueTypeDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode =  gs.CategoryCode AND categoryDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  gs.IssuedAccountType AND acctType.RecStatus = 'A'
-        LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
+       	LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
+   	    LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
         OUTER APPLY (
             SELECT TOP 1 * 
             FROM dbo.GiftTicketTranslation gtt
@@ -427,7 +486,7 @@ BEGIN
         INSERT INTO #sTmpAgentGiftSummary
         SELECT
             GiftTicketRID = gt.RowID,
-            GiftTicketName = ISNULL(translation.Name, ''),
+            GiftTicketName = ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
             gs.CategoryCode,
             CategoryCodeDesc = categoryDesc.Title,
             GiftTicketCode = gt.Code, -- Temp
@@ -460,7 +519,8 @@ BEGIN
         LEFT JOIN dbo.LookUpItem ticketIssueTypeDesc ON ticketIssueTypeDesc.RecType = 'GIFT_TICKET_ISSUE_TYPE' AND ticketIssueTypeDesc.RecCode = gt.IssueType AND ticketIssueTypeDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode =  gs.CategoryCode AND categoryDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  gs.IssuedAccountType AND acctType.RecStatus = 'A'
-        LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
+       	LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
+   	    LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
         OUTER APPLY (
             SELECT TOP 1 * 
             FROM dbo.GiftTicketTranslation gtt
@@ -476,7 +536,7 @@ BEGIN
         INSERT INTO #sTmpAgentGiftSummary
         SELECT
             GiftTicketRID = gt.RowID,
-            GiftTicketName = ISNULL(translation.Name, ''),
+            GiftTicketName = ISNULL(CONCAT(translation.Name, '-', acctType2.Title), ''),
             gs.CategoryCode,
             CategoryCodeDesc = categoryDesc.Title,
             GiftTicketCode = gt.Code, -- Temp
@@ -508,7 +568,8 @@ BEGIN
         LEFT JOIN dbo.LookUpItem ticketIssueTypeDesc ON ticketIssueTypeDesc.RecType = 'GIFT_TICKET_ISSUE_TYPE' AND ticketIssueTypeDesc.RecCode = gt.IssueType AND ticketIssueTypeDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem categoryDesc ON categoryDesc.RecType = 'GIFT_TICKET_CATEGORY_CODE' AND categoryDesc.RecCode =  gs.CategoryCode AND categoryDesc.RecStatus = 'A'
         LEFT JOIN dbo.LookUpItem acctType ON acctType.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType.RecCode =  gs.IssuedAccountType AND acctType.RecStatus = 'A'
-        LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
+        LEFT JOIN dbo.LookUpItem acctType2 ON acctType2.RecType = 'AGENT_ACCOUNT_TYPE_LST_ALL' AND acctType2.RecCode = gs.GiftTicketAcctType AND acctType2.RecStatus = 'A'
+   	    LEFT JOIN dbo.LookUpItem acquiredSource ON acquiredSource.RecType = 'GIFT_ACQUIRING_SOURCE' AND acquiredSource.RecCode =  gs.AcquiredSource AND acquiredSource.RecStatus = 'A'
         OUTER APPLY (
             SELECT TOP 1 * 
             FROM dbo.GiftTicketTranslation gtt
