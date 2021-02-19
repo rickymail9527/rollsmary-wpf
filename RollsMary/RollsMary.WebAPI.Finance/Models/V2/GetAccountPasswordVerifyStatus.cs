@@ -23,6 +23,9 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "keyTimeToLive")]
         public System.TimeSpan? pKeyTimeToLive { get; set; }
 
+        [JsonProperty(PropertyName = "keyDeadline")]
+        public System.DateTime? pKeyDeadline { get; set; }
+
     }
 
 }
