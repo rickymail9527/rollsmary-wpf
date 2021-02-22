@@ -5826,7 +5826,8 @@ namespace RollsMary.Store.ViewModel {
                 RaisePropertyChanged("wTotalWithDraw");
 
                 if (!IsStoreCard && !IsStoreNegative) {
-                    if (AreaType == "O" && !IsWithStore && _data.wLocationGrp != LoginInfo.wCompLocationGrp) {
+                    //if (AreaType == "O" && !IsWithStore && _data.wLocationGrp != LoginInfo.wCompLocationGrp) {
+                    if (AreaType == "O" && !IsWithStore && _data.wLocationGrp != UcAmountVM_To.wLocationGrp) {
                         if (_data.wWithdrawAmt > _data.wBAmount_Win) {
                             _data.wWithdrawAmt = _data.wBAmount_Win;
                         }
@@ -7845,7 +7846,8 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        public bool Vis_WithStore { get { return new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType) && FinancialActionType != "REPAYMENT" && AreaType == "O"; } }
+        public bool Vis_WithStore { get { return new string[] { "TRANSFER", "WITHDRAWAL" }.Contains(FinancialServiceType) //&& FinancialActionType != "REPAYMENT" 
+                    && AreaType == "O"; } }
 
         //Capital Field------------------------------------------------------------------------------------------------------------------------------------
         public bool Vis_RefNo {
