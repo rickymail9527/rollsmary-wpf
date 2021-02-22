@@ -31,7 +31,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
             if (ParamIn.bData is GetPitRequestListResult) {
                 GetPitRequestItem = (GetPitRequestListResult)Share.Utils.CloneObject((ParamIn.bData));
-                UcAgentCdVM.wAgentCodeIn = GetPitRequestItem.AgentCodeIn;
+                UcAgentCdVM.wAgentCodeIn = GetPitRequestItem.ToAgentCodeIn;
                 //   GetPitRequestItem.ShowType
                 //TranType == "CHECKIN" || q.TranType == "ADDCAPITAL"
                 //TranTypeOptLst = Share.Global.OptionLst.Pit.RequestTranTypeLst.CageOptions;
@@ -186,7 +186,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         private void __ucAgentCdVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wAgentCodeIn":
-
+                    GetPitRequestItem.ToAgentCodeIn = UcAgentCdVM.wAgentCodeIn;
                     break;
             }
         }

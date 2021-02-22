@@ -164,6 +164,7 @@
       <Column Name="ToAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="ToAgentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="PitTranRequestDtlRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="IsEdited" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spa.SetProcessEditPitReuestDtl" Method="SetProcessEditPitReuestDtl">

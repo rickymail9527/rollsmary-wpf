@@ -11,5 +11,9 @@ namespace RollsMary.Data.RequestModels.Rolling {
         public List<GetPitRequestListResult> wLst { get; set; }
 
 
+        [DataMember]
+        public long UpdBy { get; set; }
+
+
     }
 }

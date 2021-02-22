@@ -400,7 +400,16 @@
                                                                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                                                         Tag="GetPitRequestLstResult">
-
+                                                                        <b:ListViewEx.ItemContainerStyle>
+                                                                            <Style TargetType="ListViewItem">
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                        <Setter Property="Background" Value="Red" />
+                                                                                    </DataTrigger>
+                                                                                
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </b:ListViewEx.ItemContainerStyle>
                                                                         <b:ListViewEx.View>
                                                                             <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
                                                                                 <GridViewColumn Width="120" Header="">
@@ -415,11 +424,14 @@
                                                                                                 Content="{x:Static lang:Lang.txtARolling_RollingCenter}">
                                                                                                 <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
-                                                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                                                  
                                                                                                         <Style.Triggers>
                                                                                                             <!--<DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>-->
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="C">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
@@ -456,8 +468,7 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.BRollingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtBRolling_Management}"
-                                                                                                IsEnabled="{Binding IsBPlayCompany, Converter={converter:BoolYNConverter}}">
+                                                                                                Content="{x:Static lang:Lang.txtBRolling_Management}">
                                                                                                 <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="Visibility" Value="Visible" />
@@ -465,8 +476,14 @@
                                                                                                             <!--<DataTrigger Binding="{Binding IsSecretPlay}" Value="N">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>-->
+                                                                                                            <DataTrigger Binding="{Binding IsBPlayCompany}" Value="Y">
+                                                                                                                <Setter Property="IsEnabled" Value="True" />
+                                                                                                            </DataTrigger>
                                                                                                             <DataTrigger Binding="{Binding IsBPlayCompany}" Value="N">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="C">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
@@ -489,6 +506,7 @@
                                                                                                             <DataTrigger Binding="{Binding IsExistedRefNo}" Value="Y">
                                                                                                                 <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
+                                                                                                     
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
                                                                                                 </Button.Style>
@@ -504,12 +522,32 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.FinishCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.global_txtComplete}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}">
-                                                                                                <Button.Style>
+                                                                                                Content="{x:Static lang:Lang.global_txtComplete}">
+                                                                                                <Button.Style>                                                                                                    
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
                                                                                                         <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>                                                                                                    
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="W">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
                                                                                                             <DataTrigger Binding="{Binding ATARefNoWithCardCode}" Value="">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
                                                                                                             </DataTrigger>
@@ -582,6 +620,12 @@
                                                                                                                 <DataTrigger Binding="{Binding IsEnableFollowUpTogether}" Value="N">
                                                                                                                     <Setter Property="IsEnabled" Value="False" />
                                                                                                                 </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding IsEnableFollowUpTogether}" Value="Y">
+                                                                                                                    <Setter Property="IsEnabled" Value="True" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
                                                                                                             </Style.Triggers>
                                                                                                         </Style>
                                                                                                     </Button.Style>
@@ -598,12 +642,29 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtReject}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                Content="{x:Static lang:Lang.txtReject}">
                                                                                                 <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
                                                                                                         <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="W">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
                                                                                                             </DataTrigger>
@@ -626,6 +687,9 @@
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
                                                                                                         <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="W">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
                                                                                                             </DataTrigger>
@@ -646,12 +710,29 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.ConfirmIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtConfirmIVR}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                Content="{x:Static lang:Lang.txtConfirmIVR}">
                                                                                                 <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
                                                                                                         <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
                                                                                                             <DataTrigger Binding="{Binding IsIVR}" Value="N">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
                                                                                                             </DataTrigger>
@@ -688,12 +769,32 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RedoIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtRedoIVR}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                Content="{x:Static lang:Lang.txtRedoIVR}">
                                                                                                 <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
                                                                                                         <Style.Triggers>
+
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            
+                                                                                                            
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="W">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
                                                                                                             </DataTrigger>
@@ -715,16 +816,27 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.EditHistoryCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtEditHistory}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                Content="{x:Static lang:Lang.txtEditHistory}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                    <Setter Property="IsEnabled" Value="True" />
+                                                                                                    <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                                </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                </Style>
+                                                                                                </Button.Style>
                                                                                             </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
                                                                                 <GridViewColumn
-                                                                                    Width="auto"
+                                                                                    Width="auto"                                                                                    
                                                                                     DisplayMemberBinding="{Binding ShowType}"
-                                                                                    Header="{x:Static lang:Lang.txtRollingType}" />
+                                                                                    Header="{x:Static lang:Lang.txtRollingType}">                                                                                   
+                                                                                
+                                                                                </GridViewColumn>
                                                                                 <GridViewColumn
                                                                                     Width="auto"
                                                                                     DisplayMemberBinding="{Binding TranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optPit:RequestTranTypeLst.Options}}"
@@ -1152,7 +1264,16 @@
                                                                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                                                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                                                                         Tag="GetPitRequestLstResult">
+                                                                        <b:ListViewEx.ItemContainerStyle>
+                                                                            <Style TargetType="ListViewItem">
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                        <Setter Property="Background" Value="Red" />
+                                                                                    </DataTrigger>
 
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </b:ListViewEx.ItemContainerStyle>
                                                                         <b:ListViewEx.View>
                                                                             <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
                                                                                 <!--<GridViewColumn>
@@ -1203,9 +1324,36 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.FinishCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.global_txtComplete}"
-                                                                                                Style="{StaticResource ButtonStyle_Global}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                                Content="{x:Static lang:Lang.global_txtComplete}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="W">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
+                                                                                            </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -1239,8 +1387,7 @@
                                                                                                     Content="{Binding StatusStr}">
                                                                                                     <Button.Style>
                                                                                                         <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
-                                                                                                            <Setter Property="Visibility" Value="Visible" />
-                                                                                                            <Style.Triggers>
+                                                                                                          <Style.Triggers>
                                                                                                                 <DataTrigger Binding="{Binding RecStatus}" Value="C">
                                                                                                                     <Setter Property="Visibility" Value="Hidden" />
                                                                                                                 </DataTrigger>
@@ -1261,6 +1408,9 @@
                                                                                                                 </DataTrigger>
                                                                                                                 <DataTrigger Binding="{Binding IsTransferCentre}" Value="Y">
                                                                                                                     <Setter Property="IsEnabled" Value="False" />
+                                                                                                                </DataTrigger>
+                                                                                                                <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                    <Setter Property="Visibility" Value="Hidden" />
                                                                                                                 </DataTrigger>
                                                                                                             </Style.Triggers>
                                                                                                         </Style>
@@ -1291,14 +1441,34 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtReject}"                                                                                             
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='I', Converter={converter:ComparisonConverter CompareType=Equals}}">
+                                                                                                Content="{x:Static lang:Lang.txtReject}">
                                                                                                 <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <!--<Setter Property="Visibility" Value="Visible" />-->
                                                                                                         <Style.Triggers>
                                                                                                             <DataTrigger Binding="{Binding IsTransferCentre}" Value="Y">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="W">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
@@ -1325,8 +1495,18 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RemarkCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.global_txtRemark}"
-                                                                                                Style="{StaticResource ButtonStyle_Global}">
+                                                                                                Content="{x:Static lang:Lang.global_txtRemark}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                       
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>                                                                                                              
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>                                                                                                
+                                                                                                
                                                                                                 <!--  <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
@@ -1348,14 +1528,31 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.ConfirmIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtConfirmIVR}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                Content="{x:Static lang:Lang.txtConfirmIVR}">
                                                                                                 <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
                                                                                                         <Style.Triggers>
                                                                                                             <DataTrigger Binding="{Binding IsIVR}" Value="N">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
@@ -1371,8 +1568,7 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.RedoIVRCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtRedoIVR}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                Content="{x:Static lang:Lang.txtRedoIVR}">
                                                                                                 <Button.Style>
                                                                                                     <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
                                                                                                         <Setter Property="IsEnabled" Value="True" />
@@ -1382,6 +1578,24 @@
                                                                                                             </DataTrigger>
                                                                                                             <DataTrigger Binding="{Binding RecStatus}" Value="R">
                                                                                                                 <Setter Property="IsEnabled" Value="False" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="C">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="P">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="T">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="R">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding RecStatus}" Value="M">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
                                                                                                             </DataTrigger>
                                                                                                         </Style.Triggers>
                                                                                                     </Style>
@@ -1398,9 +1612,22 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.ShowTransferAllTranCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.global_txtDetails}"
-                                                                                                Style="{StaticResource ButtonStyle_Global}"
-                                                                                                Visibility="{Binding IsTransferCentre, ConverterParameter='Y', Converter={converter:ComparisonConverter CompareType=Equals}}" />
+                                                                                                Content="{x:Static lang:Lang.global_txtDetails}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                    
+                                                                                                        <Style.Triggers>
+                                                                                                            <DataTrigger Binding="{Binding IsTransferCentre}" Value="N">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                      
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
+                                                                                            </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>
                                                                                 </GridViewColumn>
@@ -1412,8 +1639,17 @@
                                                                                                 HorizontalAlignment="Center"
                                                                                                 Command="{Binding Path=DataContext.EditHistoryCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                                 CommandParameter="{Binding}"
-                                                                                                Content="{x:Static lang:Lang.txtEditHistory}"
-                                                                                                Visibility="{Binding RecStatus, ConverterParameter='W|I', Converter={converter:ComparisonConverter CompareType=Contains}}">
+                                                                                                Content="{x:Static lang:Lang.txtEditHistory}">
+                                                                                                <Button.Style>
+                                                                                                    <Style BasedOn="{StaticResource ButtonStyle_Global}" TargetType="Button">
+                                                                                                    
+                                                                                                        <Style.Triggers>                                                                                                           
+                                                                                                            <DataTrigger Binding="{Binding IsEdited}" Value="Y">
+                                                                                                                <Setter Property="Visibility" Value="Hidden" />
+                                                                                                            </DataTrigger>
+                                                                                                        </Style.Triggers>
+                                                                                                    </Style>
+                                                                                                </Button.Style>
                                                                                             </Button>
                                                                                         </DataTemplate>
                                                                                     </GridViewColumn.CellTemplate>

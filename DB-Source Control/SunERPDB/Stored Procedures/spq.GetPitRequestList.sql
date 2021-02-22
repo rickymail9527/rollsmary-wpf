@@ -35,7 +35,7 @@ BEGIN
 	@sReferNo			VARCHAR(30) = @pReferNo,
 	@sSourceType		VARCHAR(15) = @pSourceType
 
-			/*
+		/*	
 	DECLARE @sResult TABLE
 	(
 		RowID					BIGINT,	
@@ -90,11 +90,11 @@ BEGIN
 		TransferCentreGUID      VARCHAR(30),
 		ToAgentCode             NVARCHAR(20),
 		ToAgentCName            NVARCHAR(50),
-		PitTranRequestDtlRID BIGINT
-
+		PitTranRequestDtlRID BIGINT,
+		IsEdited VARCHAR(1)
 	)
 	select * from @sResult return
-		   */
+		--   */
 
 	
 
@@ -154,7 +154,8 @@ BEGIN
 		ToAgentCodeIn  VARCHAR(14),
 		ToAgentCodeInDisplay  NVARCHAR(30),
 	    ToAgentCode  NVARCHAR(20),
-		ToAgentCName  NVARCHAR(50)
+		ToAgentCName  NVARCHAR(50),
+		IsEdited varchar(1)
 	)
 
 	CREATE TABLE #sStatusSort
@@ -409,7 +410,8 @@ BEGIN
 		ToAgentCodeIn,
 		ToAgentCodeInDisplay,
 		ToAgentCode,
-		ToAgentCName
+		ToAgentCName,
+		IsEdited
 	)
 	SELECT 
 	    ptrd.RowID,
@@ -426,7 +428,8 @@ BEGIN
 		ptrd.ToAgentCodeIn,
 		ISNULL(ma.wAgentCode_Display,'') AS ToAgentCodeInDisplay,
 		ISNULL(ma.wAgentCode,'') AS ToAgentCode,							   
-		ISNULL(ma.wCName,'') AS ToAgentCName
+		ISNULL(ma.wCName,'') AS ToAgentCName,
+		ptrd.IsEdited
 	FROM SUNERP.dbo.PitTranRequestDtl ptrd
 	INNER JOIN #sPitTranRequest ptr ON ptr.RowID = ptrd.PitTranRequestRID
 	LEFT JOIN RollsMary.dbo.mUsr mu ON mu.RowID = ptrd.UpdBy
@@ -614,14 +617,17 @@ BEGIN
 		CASE WHEN citc.CountGUID=1 THEN citc.ReferNo ELSE '' END AS TransferCentreGUID,
 		ptrd.ToAgentCode,
 		ptrd.ToAgentCName,
-		ptrd.RowID AS 	PitTranRequestDtlRID
+		ptrd.RowID AS 	PitTranRequestDtlRID ,
+		ptrd.IsEdited
 	FROM #sPitTranRequest ptr
 	INNER JOIN #sPitTranRequestDtl ptrd ON ptrd.PitTranRequestRID = ptr.RowID
 	LEFT JOIN cteATARefNo carn ON carn.RollTranNo = ptrd.RollTranNo AND carn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = carn.RowID
 	LEFT JOIN Rollsmary.dbo.eRollTran ert ON ert.wTranNo = carn.RollingCenterDtlRefNo
 	LEFT JOIN cteBTARefNo cbrn ON cbrn.RollTranNo = ptrd.RollTranNo AND cbrn.PitTranRequestRID = ptrd.PitTranRequestRID AND ptrd.RowID = cbrn.RowID
 	LEFT JOIN cteIsTransferCentre citc ON citc.PitTranRequestRID = ptrd.PitTranRequestRID
-	ORDER BY case when (ptr.TickType = 'B') then 1 else 2 END,  ptr.TicketNumber,ptr.SeqNo 
+	ORDER BY case when (ptrd.IsEdited = 'N') then 1 else 2 END, 
+			 CASE when (ptr.TickType = 'B') then 1 else 2 END,  
+			 ptr.TicketNumber,ptr.SeqNo 
 
 
    	IF OBJECT_ID('tempdb..#sPitTranRequestDtl') IS NOT NULL 

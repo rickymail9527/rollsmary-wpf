@@ -2738,7 +2738,8 @@ namespace RollsMary.Data.Infos.Rolling {
                 using (Rolling_SUNERPDataContext _dc = new Rolling_SUNERPDataContext(SUNERPConnectionString)) {
                     BaseJsonModel _baseJsonModel = new BaseJsonModel() {
                         TestMode = "0",
-                        NonceToken = ""
+                        NonceToken = "",
+                        UpdBy = pRt.UpdBy
                     };
                     string _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
                     string _pJson = JsonConvert.SerializeObject(pRt.wLst);

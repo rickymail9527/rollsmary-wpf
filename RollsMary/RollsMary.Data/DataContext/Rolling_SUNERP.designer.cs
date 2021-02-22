@@ -1197,6 +1197,8 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 		
 		private System.Nullable<long> _PitTranRequestDtlRID;
 		
+		private string _IsEdited;
+		
 		public GetPitRequestListResult()
 		{
 		}
@@ -2045,6 +2047,22 @@ namespace RollsMary.Data.DataContext.Rolling_SUNERPContext
 				if ((this._PitTranRequestDtlRID != value))
 				{
 					this._PitTranRequestDtlRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsEdited", DbType="VarChar(1)")]
+		public string IsEdited
+		{
+			get
+			{
+				return this._IsEdited;
+			}
+			set
+			{
+				if ((this._IsEdited != value))
+				{
+					this._IsEdited = value;
 				}
 			}
 		}

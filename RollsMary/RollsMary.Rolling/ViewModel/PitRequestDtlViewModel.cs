@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using GalaSoft.MvvmLight.Command;
@@ -135,8 +136,16 @@ namespace RollsMary.Rolling.ViewModel {
 
 
             try {
+                List<GetPitRequestListResult> InsertList = EditGetPitRequestLst.ToList();
+
+                if (GetPitRequestLst.FirstOrDefault().Equals(InsertList[0])) {
+                    InsertList.Remove(InsertList[0]);
+                }
+
                 SetProcessEditPitReuestDtlRt pRt = new SetProcessEditPitReuestDtlRt();
-                pRt.wLst = EditGetPitRequestLst.ToArray();
+
+                pRt.wLst = InsertList.ToArray();
+                pRt.UpdBy = base.UpdateUserRid ?? 0;
                 //  var _rp = await _repository.GetBlackListInfoByMatchKeyV2(new GetBlackListInfoByMatchKeyV2Rt { pCompNo = pCompNo, pCheckLst = pChecklist });
                 SetProcessEditPitReuestDtlRp _rp = _repository.SetProcessEditPitReuestDtl(pRt);
 
@@ -243,7 +252,14 @@ namespace RollsMary.Rolling.ViewModel {
                     } else {
 
                         if (pRtn.bData is GetPitRequestListResult) {
-                            EditGetPitRequestLst.Add((GetPitRequestListResult)pRtn.bData);
+                            GetPitRequestListResult GetPitRequestListData = GetPitRequestLst.FirstOrDefault();
+
+                            GetPitRequestListResult newPitRequestDtl = (GetPitRequestListResult)pRtn.bData;
+                            newPitRequestDtl.RowID = GetPitRequestListData.RowID;
+                            newPitRequestDtl.RollTranNo = "";
+                            newPitRequestDtl.ReferNo = "";
+                            newPitRequestDtl.SettleUUID = "";
+                            EditGetPitRequestLst.Add(newPitRequestDtl);
                         }
                     }
                 }

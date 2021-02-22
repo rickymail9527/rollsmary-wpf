@@ -5072,7 +5072,23 @@ namespace RollsMary.Rolling.RollingService {
     public partial class SetProcessEditPitReuestDtlRt : RollsMary.Rolling.RollingService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long UpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Rolling.RollingService.GetPitRequestListResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long UpdBy {
+            get {
+                return this.UpdByField;
+            }
+            set {
+                if ((this.UpdByField.Equals(value) != true)) {
+                    this.UpdByField = value;
+                    this.RaisePropertyChanged("UpdBy");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Rolling.RollingService.GetPitRequestListResult[] wLst {
@@ -6697,6 +6713,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Nullable<char> IsCreditSecretPlayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IsEditedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char IsEnableFollowUpTogetherField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7228,6 +7247,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.IsCreditSecretPlayField.Equals(value) != true)) {
                     this.IsCreditSecretPlayField = value;
                     this.RaisePropertyChanged("IsCreditSecretPlay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IsEdited {
+            get {
+                return this.IsEditedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IsEditedField, value) != true)) {
+                    this.IsEditedField = value;
+                    this.RaisePropertyChanged("IsEdited");
                 }
             }
         }
