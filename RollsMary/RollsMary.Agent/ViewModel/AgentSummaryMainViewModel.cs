@@ -363,8 +363,10 @@ namespace RollsMary.Agent.ViewModel {
         }
         public override void Run_SaveCommand() {
             if (ShowAgentSummary && LoginInfo.wIsDICJ) {
+                this.AgentSummary_DICJViewModel.BaseUpdateUserRID = base.UpdateUserRid ?? 0;
                 this.AgentSummary_DICJViewModel.Run_SaveCommand();
             } else if (ShowAgentSummary) {
+                this.AgentSummaryViewModel.BaseUpdateUserRID = base.UpdateUserRid ?? 0;
                 this.AgentSummaryViewModel.Run_SaveCommand();
             }
         }
