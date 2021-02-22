@@ -16,6 +16,7 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
     }
 
     public class ExtendTimeSpanOfVerifiedAcPwdRp {
-
+        [JsonProperty(PropertyName = "keyDeadline")]
+        public System.DateTime? pKeyDeadline { get; set; }
     }
 }

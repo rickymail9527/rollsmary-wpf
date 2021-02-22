@@ -24,8 +24,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         }
         #endregion
 
-        #region 1.8 一次性密碼認證請求
-        //1.8 Set RequestId 一次性密碼認證請求
+        #region 1.8 [BO] 一次性密碼認證請求
+        //1.8 [BO] Set RequestId 一次性密碼認證請求
         [ActionName("setRequestId")]
         [HttpPost]
         [SystemMaintenanceFilter]
@@ -36,8 +36,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         }
         #endregion
 
-        #region 1.10 重設一次性密碼
-        //1.10 Reset One Time Password 重設一次性密碼
+        #region 1.10 [BO] 重設一次性密碼
+        //1.10 [BO] Reset One Time Password 重設一次性密碼
         [ActionName("resetOneTimePassword")]
         [HttpPost]
         [SystemMaintenanceFilter]
@@ -48,8 +48,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         }
         #endregion
 
-        #region 1.18 獲取戶口帳戶資料 (按搜索戶口)
-        //1.18 Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
+        #region 1.18 [BO] 獲取戶口帳戶資料 (按搜索戶口)
+        //1.18 [BO] Get Agent Info By AgentCodeIn 獲取戶口帳戶資料 (按搜索戶口)
         [ActionName("getAgentInfoByAgentCodeIn")]
         [HttpPost]
         [SystemMaintenanceFilter]
@@ -60,8 +60,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         }
         #endregion
 
-        #region 1.28 核對戶口JWT Token
-        //1.28 Validate JWT Tokwn 核對戶口JWT Token
+        #region 1.28 [BO] 核對戶口JWT Token
+        //1.28 [BO] Validate JWT Tokwn 核對戶口JWT Token
         [ActionName("validateJwtToken")]
         [HttpPost]
         [SystemMaintenanceFilter]
@@ -269,8 +269,8 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         }
         #endregion
 
-        #region 21.2 系統維護-維護設定
-        //21.2 Set System Maintenance 系統維護-維護設定
+        #region 21.2 [BO] 系統維護-維護設定
+        //21.2 [BO] Set System Maintenance 系統維護-維護設定
         [ActionName("setSysMaintenance")]
         [HttpPost]
         public IHttpActionResult SetSystemMaintenance([FromBody] SetSystemMaintenanceRt pRt) {

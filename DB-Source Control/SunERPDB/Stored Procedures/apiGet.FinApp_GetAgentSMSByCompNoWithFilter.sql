@@ -22,6 +22,12 @@ CREATE PROCEDURE [apiGet].[FinApp_GetAgentSMSByCompNoWithFilter]
 		EXEC [apiGet].[FinApp_GetAgentSMSByCompNoWithFilter]  '["1000010016"]', '+853-66663300', 90, NULL, NULL,N'[]', N'[]', 1, 9999
 		EXEC [apiGet].[FinApp_GetAgentSMSByCompNoWithFilter]  '["1000010016"]', '+853-62290222', 10, NULL, NULL,N'[]', N'[]', 1, 9999
 
+		EXEC [apiGet].[FinApp_GetAgentSMSByCompNoWithFilter]  '', '+853-66660000', 10, NULL, NULL,N'[]', N'[{"smsGrp":"SMS_GRP_AGENTUPD"},{"smsGrp":"SMS_GRP_ACCOUNT"},
+								{"smsGrp":"SMS_GRP_IOU"},{"smsGrp":"SMS_GRP_OTHER"},{"smsGrp":"SMS_GRP_PROMO"},{"smsGrp":"SMS_GRP_EXPENSE"},{"smsGrp":"SMS_GRP_COMMISSION"},
+								{"smsGrp":"SMS_GRP_STORE"},{"smsGrp":"SMS_GRP_ROLLING"}]', 1, 10
+
+		EXEC [apiGet].[FinApp_GetAgentSMSByCompNoWithFilter]  '', '+853-66660000', 10, NULL, NULL,N'[]', N'[]', 1, 10
+
 	*/
 )
 AS
@@ -51,14 +57,34 @@ BEGIN
 	/* dbml */
 	 
 	--------------------------------------------------------------------------------------------------------------------------------
-	SELECT DISTINCT smsGrp
-	INTO
-	    #sDataSet_FiterSMSGrp
+
+	SELECT DISTINCT
+		mUSG.wSMSType, mUSG.wSMSGrp
+	INTO #sDataSet_FilterSMSType
+	FROM RollsMary.dbo.mUsrSMSGroup mUSG WITH (NOLOCK) 
+	WHERE mUSG.wSMSGrp <> 'SMS_GRP_TELEBET'  -- NOT Display TELEBET @20200112
+	--mUSG.wDesc NOT LIKE '%?%'
+	AND mUSG.wSMSGrp IN (
+		SELECT wCode FROM RollsMary.dbo.mLookUp mLU WHERE mLU.wType = 'ACCT_SMSTELTYPE'
+	)
+	AND mUSG.wType = 'AGENT'
+
+	SELECT DISTINCT 
+		smsGrp
+	INTO #sDataSet_FilterSMSGrp
 	FROM OPENJSON(@pFilterJson) 
 	WITH (
 		smsGrp	varchar(50)
 	)
+	IF @@ROWCOUNT > 0 BEGIN
+		DELETE FROM #sDataSet_FilterSMSType 
+		WHERE wSMSGrp NOT IN (
+			SELECT DISTINCT smsGrp FROM #sDataSet_FilterSMSGrp
+		)
+	END
+
 	--------------------------------------------------------------------------------------------------------------------------------
+
 	DECLARE @sDateTime VARCHAR(20),
 			@sUseArchSMS VARCHAR(1);							
 
@@ -84,19 +110,6 @@ BEGIN
 		INSERT INTO @sFilter (Keyword)
 		VALUES               ('')
 	END 
-
-	--------------------------------------------------------------------------------------------------------------------------------
-	
-	SELECT DISTINCT
-		mUSG.wSMSType, mUSG.wSMSGrp
-	INTO #sDataSet_FilterSMSType
-	FROM RollsMary.dbo.mUsrSMSGroup mUSG WITH (NOLOCK) 
-	WHERE mUSG.wSMSGrp <> 'SMS_GRP_TELEBET'  -- NOT Display TELEBET @20200112
-	AND mUSG.wType = 'AGENT'
-	--mUSG.wDesc NOT LIKE '%?%'
-	AND mUSG.wSMSGrp IN (
-		SELECT wCode FROM RollsMary.dbo.mLookUp mLU WHERE mLU.wType = 'ACCT_SMSTELTYPE'
-	)
 
 	--------------------------------------------------------------------------------------------------------------------------------
 	
@@ -223,21 +236,33 @@ BEGIN
 			AND (ISNULL(@pToDate, '') = '' OR @pToDate > es.wSendDateTime)
 			AND es.KeywordId IN (SELECT MAX(KeywordId) FROM @sFilter)
 
---------------------------------------------------------------------------------------------------------------------------------
+	--------------------------------------------------------------------------------------------------------------------------------
 
-	IF ((SELECT COUNT(smsGrp) FROM #sDataSet_FiterSMSGrp) > 0)
-	BEGIN
-		SELECT * FROM (
-			SELECT * FROM @sRtnLst r
-				INNER JOIN #sDataSet_FiterSMSGrp sfsg ON r.wType = sfsg.smsGrp
-			ORDER BY r.wSendDateTime DESC
-				OFFSET @pPageSize * (@pPageNum - 1) ROWS
-			FETCH NEXT @pPageSize ROWS ONLY    
-		) AS Result
-		ORDER BY Result.wSendDateTime
-		OPTION (RECOMPILE);
-	END
-	ELSE BEGIN
+	--IF ((SELECT COUNT(smsGrp) FROM #sDataSet_FiterSMSGrp) > 0)
+	--BEGIN
+	--	SELECT * FROM (
+	--		SELECT * FROM @sRtnLst r
+	--			INNER JOIN #sDataSet_FiterSMSGrp sfsg ON r.wType = sfsg.smsGrp
+	--		ORDER BY r.wSendDateTime DESC
+	--			OFFSET @pPageSize * (@pPageNum - 1) ROWS
+	--		FETCH NEXT @pPageSize ROWS ONLY    
+	--	) AS Result
+	--	ORDER BY Result.wSendDateTime
+	--	OPTION (RECOMPILE);
+	--END
+	--IF ((SELECT COUNT(wSMSType) FROM #sDataSet_FilterSMSType) > 0)
+	--BEGIN
+	--	SELECT * FROM (
+	--		SELECT * FROM @sRtnLst r
+	--			INNER JOIN #sDataSet_FilterSMSType sfsg ON r.wType = sfsg.wSMSType
+	--		ORDER BY r.wSendDateTime DESC
+	--			OFFSET @pPageSize * (@pPageNum - 1) ROWS
+	--		FETCH NEXT @pPageSize ROWS ONLY    
+	--	) AS Result
+	--	ORDER BY Result.wSendDateTime
+	--	OPTION (RECOMPILE);
+	--END
+	--ELSE BEGIN
 		SELECT * FROM (
 			SELECT * FROM @sRtnLst r
 			ORDER BY r.wSendDateTime DESC
@@ -246,12 +271,14 @@ BEGIN
 		) AS Result
 		ORDER BY Result.wSendDateTime
 		OPTION (RECOMPILE);
-	END
+	--END
 
-	IF object_id('tempdb..#sDataSet_FiterSMSGrp') IS NOT NULL
-		DROP TABLE #sDataSet_FiterSMSGrp
+	--IF object_id('tempdb..#sDataSet_FiterSMSGrp') IS NOT NULL
+	--	DROP TABLE #sDataSet_FiterSMSGrp
 	IF object_id('tempdb..#sDataSet_FilterSMSType') IS NOT NULL
 		DROP TABLE IF EXISTS #sDataSet_FilterSMSType
+
+	--------------------------------------------------------------------------------------------------------------------------------
 
 END
 GO

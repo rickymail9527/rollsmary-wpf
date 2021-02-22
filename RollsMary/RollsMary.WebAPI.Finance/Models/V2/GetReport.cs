@@ -6,5 +6,8 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "rtnArr")]
         public byte[] RtnArr { get; set; }
 
+        [JsonProperty(PropertyName = "pageCount")]
+        public int? PageCount { get; set; }
+
     }
 }

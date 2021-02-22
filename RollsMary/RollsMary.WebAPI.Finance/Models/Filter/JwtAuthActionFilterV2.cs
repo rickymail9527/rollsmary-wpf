@@ -38,7 +38,7 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
                     Authorization = System.Web.HttpContext.Current?.Request?.Headers["Authorization"] ?? string.Empty,
                     DeviceTag = System.Web.HttpContext.Current?.Request?.Headers["Device-Tag"] ?? string.Empty,
                     DeviceType = System.Web.HttpContext.Current?.Request?.Headers["Device-Type"] ?? string.Empty,
-                    RequestBody = pRequestBody,
+                    RequestBody = (pRequestBody.Length < 5000) ? pRequestBody : pRequestBody.Substring(0, 5000),
                     ResponseStatus = pResponseStatus,
                     ResponseBody = (pResponseBody.Length < 5000) ? pResponseBody : pResponseBody.Substring(0, 5000), //1000000
                     UserRID = pUserRid,

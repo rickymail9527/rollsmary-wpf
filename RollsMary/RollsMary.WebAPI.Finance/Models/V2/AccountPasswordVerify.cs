@@ -17,7 +17,6 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
     }
 
     public class AccountPasswordVerifyRp {
-
     }
 
 }
