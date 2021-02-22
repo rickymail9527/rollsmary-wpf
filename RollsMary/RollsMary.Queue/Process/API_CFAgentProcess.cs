@@ -15,11 +15,11 @@ namespace RollsMary.Queue {
         public void ProcessCFAgent(long pAccountInfoApplicationRid, ref int? pErrCode, ref string pErrMsg) {
             long? _RecRowID = 0;
             GetAccountInfoApplicationByRowIDResult _data = __info.GetAccountInfoApplicationByRowID(pAccountInfoApplicationRid);
-            //RollsMary.Data.DataContext.AgentContext.GetAgent_ByKeyResult _agentData = new Data.DataContext.AgentContext.GetAgent_ByKeyResult();
-            var _agentData = new Data.DataContext.AgentContext.GetAgent_ByKeyResult() ;
-
+            
             if (_data != null) {
                 AgentInfo _agentInfo = new AgentInfo();
+                var _agentData = new Data.DataContext.AgentContext.GetAgent_ByKeyResult();
+                
                 if (!string.IsNullOrEmpty(_data.AgentUpdateJson)) {
                     //Data Update 
                     SetAgentRt _setAgentRt = new SetAgentRt();
@@ -169,27 +169,30 @@ namespace RollsMary.Queue {
                     //__info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref pErrCode, ref pErrMsg);
 
                 }
-                if (pErrMsg == "OK") {
+                if (pErrMsg == "OK" ) {
                     if (!string.IsNullOrEmpty(_data.AgentAuthAccessJson)) {
+                        if (_agentData != null && !string.IsNullOrEmpty(_agentData.wAgentCodeIn)) {
+                            //Data Update 
+                            SetAgentAuthAccessRt _setAgentAuthAccessRt = new SetAgentAuthAccessRt();
+                            _setAgentAuthAccessRt = JsonConvert.DeserializeObject<SetAgentAuthAccessRt>(_data.AgentAuthAccessJson);
 
-                        //Data Update 
-                        SetAgentAuthAccessRt _setAgentAuthAccessRt = new SetAgentAuthAccessRt();
-                        _setAgentAuthAccessRt = JsonConvert.DeserializeObject<SetAgentAuthAccessRt>(_data.AgentAuthAccessJson);
+                            if (_setAgentAuthAccessRt != null && _setAgentAuthAccessRt.pData != null && _setAgentAuthAccessRt.pData.Count > 0) {
 
-                        /* OP#52830 R#7043,客戶業務申請 */
-                        //Handle New Auth
-                        if (_setAgentAuthAccessRt != null && _setAgentAuthAccessRt.pData != null) {
-                            foreach (var _authData in _setAgentAuthAccessRt.pData) {
-                                if (string.IsNullOrEmpty(_authData.wAgentCodeIn) || _authData.wAgentCodeIn == ".") {
-                                    _authData.wAgentCodeIn = _agentData?.wAgentCodeIn ?? ""; //relplace "." as new auth agentcodein
+                                /* OP#42830 R#7043,客戶業務申請 - Handle New Auth */
+                                foreach (var _authData in _setAgentAuthAccessRt.pData) {
+                                    if (_authData.wAgentCodeIn != _agentData.wAgentCodeIn) {
+                                        _authData.wAgentCodeIn = _agentData.wAgentCodeIn; //relplace "." as new auth agentcodein
+                                    }
                                 }
+                                /* OP#42830 R#7043,客戶業務申請 - Handle New Auth END */
+
+                                _agentInfo.SetAgentAuthAccess(_setAgentAuthAccessRt, ref pErrCode, ref pErrMsg);
                             }
+
                         }
-                        /* OP#52830 R#7043,客戶業務申請 END */
-
-                        _agentInfo.SetAgentAuthAccess(_setAgentAuthAccessRt, ref pErrCode, ref pErrMsg);
-
+                        
                     }
+
                 }
                 if (pErrMsg == "OK") {
                     __info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref pErrCode, ref pErrMsg);
