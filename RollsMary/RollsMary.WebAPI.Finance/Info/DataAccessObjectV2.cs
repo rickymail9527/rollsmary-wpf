@@ -1771,7 +1771,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "OTP_LOGIN" && (string.IsNullOrEmpty(pRt.pAppsId))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_TRANSFER_CENTRE" && (string.IsNullOrEmpty(pRt.pAppsId))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "TEL_FORGOT_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) ||
-                (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "RESET_PRIVATE_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pAppsPrivatePassword) || string.IsNullOrEmpty(pRt.pNewAppsPrivatePassword))) ||
+                (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "RESET_PRIVATE_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pNewAppsPrivatePassword))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_PRIVATE_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pNewAppsPrivatePassword))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "RESET_AGENT_LOGIN_PW" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pActionType) || string.IsNullOrEmpty(pRt.pNewAppsPassword))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "BO_RESET_AGENT_PW" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) ||
@@ -2431,7 +2431,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 break;
                                             case "RESET_PRIVATE_PASSWORD":
                                                 #region RESET_PRIVATE_PASSWORD
-                                                string _oldAppsPrivatePassword = string.Empty;
                                                 string _newAppsPrivatePassword = pRt.pNewAppsPrivatePassword;
                                                 if (!_passwordChk.IsMatch(pRt.pNewAppsPrivatePassword)) {
                                                     _errCode = (int)FinanceErrorCode.ERR_PASSWORD_FORMAT_NOT_ACCEPTED;
@@ -2443,28 +2442,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                             _isSameAppsPassword = FinanceAppsLoginPasswordVerify(_newAppsPrivatePassword, _getTelAgent.AppsPassword);
                                                             if (!_isSameAppsPassword) {
-
-                                                                _isSameAppsPassword = FinanceAppsLoginPasswordVerify(_newAppsPrivatePassword, _getTelAgent.AppsPrivatePassword);
-                                                                if (!_isSameAppsPassword) {
-                                                                    if (!string.IsNullOrEmpty(_getTelAgent.AppsPrivatePassword)) {
-                                                                        _oldAppsPrivatePassword = pRt.pAppsPrivatePassword;
-                                                                        _isSamePassword = FinanceAppsLoginPasswordVerify(_oldAppsPrivatePassword, _getTelAgent.AppsPrivatePassword);
-
-                                                                        if (_isSamePassword) {
-                                                                            _dbAppsPassword = FinanceAppsLoginPasswordHash(_newAppsPrivatePassword);
-                                                                            _dc.FinApp_SetUserPrivateLoginPassword(pRt.pDialCode, pRt.pTel, _dbAppsPassword, ref _errCode, ref _errMsg);
-                                                                        } else {
-                                                                            _errCode = (int)FinanceErrorCode.ERR_INCORRECT_OLD_PRIVATE_PASSWORD;
-                                                                            _errMsg = FinanceErrorCode.ERR_INCORRECT_OLD_PRIVATE_PASSWORD.ToString();
-                                                                        }
-                                                                    } else {
-                                                                        _errCode = (int)FinanceErrorCode.ERR_NO_PRIVATE_PASSWORD;
-                                                                        _errMsg = FinanceErrorCode.ERR_NO_PRIVATE_PASSWORD.ToString();
-                                                                    }
-                                                                } else {
-                                                                    _errCode = (int)FinanceErrorCode.ERR_OLD_PW_AND_NEW_PW_CAN_NOT_BE_THE_SAME;
-                                                                    _errMsg = FinanceErrorCode.ERR_OLD_PW_AND_NEW_PW_CAN_NOT_BE_THE_SAME.ToString();
-                                                                }
+                                                                _dc.FinApp_SetUserPrivateLoginPassword(pRt.pDialCode, pRt.pTel, _dbAppsPassword, ref _errCode, ref _errMsg);
                                                             } else {
                                                                 _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD;
                                                                 _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD.ToString();
