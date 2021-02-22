@@ -37,7 +37,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 //TranTypeOptLst = Share.Global.OptionLst.Pit.RequestTranTypeLst.CageOptions;
                 // TranTypeOptLst = Share.Global.OptionLst.Pit.RequestTranTypeLst.CheckInOptions;
             }
-
+            FlowType = ParamIn.bFlowCd;
             if (ParamIn.bFlowCd == "CHECKIN") {
                 //    RequestTranTypeLst RequestTranLst = new RequestTranTypeLst();
                 TranTypeOptLst = RequestTranTypeLst.CheckInOptions;
@@ -49,6 +49,16 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
 
             base.Preload();
+        }
+
+        private string _flowType;
+        public string FlowType {
+            get { return _flowType; }
+            set {
+                Set(() => FlowType, ref _flowType, value);
+
+
+            }
         }
 
 

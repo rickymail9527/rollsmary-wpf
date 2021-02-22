@@ -30,197 +30,107 @@
         </DockPanel.Resources>
 
         <StackPanel>
+            <StackPanel   Margin="20,10,0,10" Orientation="Horizontal" >
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding FlowType}" Value="CAGE" >
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
 
-            <StackPanel  Orientation="Vertical">
-                <Border>
-                    <Grid Margin="20">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="35" />
-                            <RowDefinition Height="35" />
-                            <RowDefinition Height="35" />
-                            <RowDefinition Height="35" />
-                            <RowDefinition Height="35" />
-                            <RowDefinition Height="35" />
-                            <RowDefinition Height="35" />
-                            <RowDefinition Height="35" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="60.911" />
-                            <ColumnDefinition Width="89.089"/>
-                            <ColumnDefinition Width="300" />
-                            <ColumnDefinition Width="150" />
-                        </Grid.ColumnDefinitions>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRollingType}" />
 
-
-                        <StackPanel
-                                    Grid.Row="0"
-                                    Grid.Column="0"
-                                    Orientation="Vertical" Grid.ColumnSpan="2" HorizontalAlignment="Right" Width="150">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRollingType}" />
-                        </StackPanel>
-                        <StackPanel
-                                    Grid.Row="0"
-                                    Grid.Column="2"
-                                    Margin="0,0,0,0"
-                                    Orientation="Vertical">
-                            <ComboBox
+                <ComboBox Margin="20,0,0,0"
+                          
                                         Width="300"
                                         DisplayMemberPath="Title"        
                                         ItemsSource="{x:Static opt:RollingTypeOptLst.Options}"
                                         SelectedValue="{Binding Path=GetPitRequestItem.ShowType, Mode=TwoWay}"
                                         SelectedValuePath="Key" />
-                        </StackPanel>
-
-
-                        <StackPanel
-                                    Grid.Row="1"
-                                    Grid.Column="0"
-                                    Orientation="Vertical" Grid.ColumnSpan="2">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCardControl}" />
-                        </StackPanel>
-                        <StackPanel
-                                    Grid.Row="1"
-                                    Grid.Column="2"
-                                    Margin="-0,0,0,0"
-                                    Orientation="Vertical">
-                            <ComboBox
+            </StackPanel>
+            <StackPanel   Margin="20,10,0,10" Orientation="Horizontal" >
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCardControl}" />
+                <ComboBox Margin="25,0,0,0"
                                         Width="300"
                                         DisplayMemberPath="Title"                                        
                                         ItemsSource="{Binding TranTypeOptLst}"                                      
-                                        SelectedValue="{Binding Path=GetPitRequestItem.TranType, Mode=TwoWay}"
-                                        SelectedValuePath="Key" />
-
-
-                        </StackPanel>
-
-
-                        <StackPanel
-                                    Grid.Row="2"
-                                    Grid.Column="0"
-                                    Orientation="Vertical" Grid.ColumnSpan="2">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCurrCode}" />
-                        </StackPanel>
-                        <StackPanel
-                                    Grid.Row="2"
-                                    Grid.Column="2"
-                                    Margin="0,0,0,0"
-                                    Orientation="Vertical">
-                            <ComboBox
-                                        DisplayMemberPath="Title" 
-                                      
+                                        SelectedValue="{Binding GetPitRequestItem.TranType, Mode=TwoWay}"
+                                        SelectedValuePath="Key" SelectionChanged="ComboBox_SelectionChanged" />
+            </StackPanel>
+            <StackPanel   Margin="20,10,0,10" Orientation="Horizontal" >
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtCurrCode}" />
+                <ComboBox Margin="25,0,0,0"
+                                        DisplayMemberPath="Title"                                       
                                         ItemsSource="{x:Static opt:CurrCodeLst.Options}"
                                         SelectedValue="{Binding Path=GetPitRequestItem.CurrCode, Mode=TwoWay}"
                                         SelectedValuePath="Key" />
+            </StackPanel>
 
-                        </StackPanel>
+            <StackPanel   Margin="20,10,0,10" Orientation="Horizontal" >
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding GetPitRequestItem.TranType}" Value="TRANSFER" >
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
 
 
+                <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" />
 
-                        <!--    <StackPanel
-                                    Grid.Row="3"
-                                    Grid.Column="0"
-                                    Orientation="Vertical" Grid.ColumnSpan="2">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtTransferAgentCodeIn}" />
-                        </StackPanel>-->
-                        <StackPanel
-                                    Grid.Row="3"
-                                    Grid.Column="2"
-                                    Margin="-100,0,0,0"
-                                    Orientation="Vertical">
+            </StackPanel>
 
-                            <uc:UcAgentView DataContext="{Binding UcAgentCdVM}"/>
-                            <!--  <TextBox
-                            Width="300"
-                            Style="{StaticResource TextBoxStyle}"
-                            Text="{Binding BankInfoDataModel.BankAccName}" />-->
-                        </StackPanel>
-
-                        <StackPanel
-                                    Grid.Row="4"
-                                    Grid.Column="0"
-                                    Orientation="Vertical" Grid.ColumnSpan="2">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRollType}" />
-                        </StackPanel>
-                        <StackPanel
-                                    Grid.Row="4"
-                                    Grid.Column="2"
-                                    Margin="0,0,0,0"
-                                    Orientation="Vertical">
-
-                            <ComboBox
+            <StackPanel   Margin="20,10,0,10" Orientation="Horizontal" >
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRollType}" />
+                <ComboBox Margin="25,0,0,0"
                                         DisplayMemberPath="Title"   
-                                     
+                                     Width="300"
                                         ItemsSource="{x:Static opt:RollTypeOptLst.Options}"
                                         SelectedValue="{Binding Path=GetPitRequestItem.RollType, Mode=TwoWay}"
                                         SelectedValuePath="Key" />
-                        </StackPanel>
+            </StackPanel>
 
-
-                        <StackPanel
-                                    Grid.Row="5"
-                                    Grid.Column="0"
-                                    Orientation="Vertical" Grid.ColumnSpan="2">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtAmount10k}" />
-                        </StackPanel>
-                        <StackPanel
-                                    Grid.Row="5"
-                                    Grid.Column="2"
-                                    Margin="0,0,0,0"
-                                    Orientation="Vertical">
-                            <TextBox
+            <StackPanel   Margin="20,10,0,10" Orientation="Horizontal" >
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtAmount10k}" />
+                <TextBox Margin="30,0,0,0"
                             Width="300"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding GetPitRequestItem.Amt, Converter={StaticResource Amount10kConvertor}, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                        </StackPanel>
+            </StackPanel>
 
-                        <StackPanel
-                                    Grid.Row="6"
-                                    Grid.Column="0"
-                                    Orientation="Vertical" Grid.ColumnSpan="2">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCageRemark}" />
-                        </StackPanel>
-                        <StackPanel
-                                    Grid.Row="6"
-                                    Grid.Column="2"
-                                    Margin="0,0,0,0"
-                                    Orientation="Vertical">
-                            <TextBox
+            <StackPanel   Margin="20,10,0,10" Orientation="Horizontal" >
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCageRemark}" />
+
+                <TextBox Margin="25,0,0,0"
                             Width="300"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding GetPitRequestItem.ResponseRemark}" />
-                        </StackPanel>
+            </StackPanel>
 
-
-                        <StackPanel
-                                    Grid.Row="7"
-                                    Grid.Column="1"
-                                    Margin="0,0,0,0"
-                                    Orientation="Vertical" Grid.ColumnSpan="2">
-                            <Button
+            <StackPanel   Margin="20,10,0,10" Orientation="Horizontal" >
+                <Button
                                 Width="50"
-                                Margin="0,0,0,0"
+                                Margin="180,0,0,0"
                                 Command="{Binding SubmitCommand}"
                                 CommandParameter="{Binding}"
                                 Content="{x:Static lang:Lang.txtPokerSaveChange}">
-                            </Button>
+                </Button>
 
-                        </StackPanel>
-                        <StackPanel
-                                    Grid.Row="7"
-                                    Grid.Column="2"
-                                    Margin="0,0,0,0"
-                                    Orientation="Vertical" Grid.ColumnSpan="2">
 
-                            <Button
+                <Button
                                 Width="50"
-                                Margin="0,0,70,0"
+                                Margin="30,0,70,0"
                                 Command="{Binding CancelCommand}"
                                 CommandParameter="{Binding}"
                                 Content="{x:Static lang:Lang.action_CANCLE_type}">
-                            </Button>
-                        </StackPanel>
-                    </Grid>
-                </Border>
+                </Button>
             </StackPanel>
         </StackPanel>
     </DockPanel>
