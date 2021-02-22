@@ -35060,4 +35060,7 @@
 	<data name="txtMsgInfoRecordExisted" xml:space="preserve">
     <value>記錄已存在</value>
   </data>
+  <data name="wEstUnHoldDate" xml:space="preserve">
+    <value>解凍日期</value>
+  </data>
 </root>
