@@ -2907,6 +2907,7 @@
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pLang" Type="System.String" DbType="VarChar(10)" />
+	<Parameter Name="pDept" Type="System.String" DbType="VarChar(30)" />
     <ElementType Name="GetAgentLabelResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wLabel" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
