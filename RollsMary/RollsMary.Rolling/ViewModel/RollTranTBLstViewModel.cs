@@ -148,8 +148,8 @@ namespace RollsMary.Rolling.ViewModel {
                 return;
 
             //Load新頁
-            List<GetCustomerTelbRollingResult> _temp = __RollTranTBListTot.Skip(UcPagerVM.PageSize * (UcPagerVM.PageNum - 1)).Take(UcPagerVM.PageSize).ToList();
-            RollTranTBList = new ObservableCollection<GetCustomerTelbRollingResult>(_temp);
+            //List<GetCustomerTelbRollingResult> _temp = __RollTranTBListTot.Skip(UcPagerVM.PageSize * (UcPagerVM.PageNum - 1)).Take(UcPagerVM.PageSize).ToList();
+            //RollTranTBList = new ObservableCollection<GetCustomerTelbRollingResult>(_temp);
         }
         #endregion
     }

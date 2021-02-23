@@ -771,16 +771,16 @@ namespace RollsMary.Rolling.ViewModel {
                                 bActionType = pParam.bActionType
                             }, true, ActionType.EDIT);
                     break;
-                case CounterBalActionType.CustChipTranBShift:
-                    //CreatePage(typeof(CustChipTranTBShiftView).Module.Name, typeof(CustChipTranTBShiftView).FullName, ViewModelCode.CUSTCHIPTRANTBSHIFT, pParam, pParam.bActionType);
-                    CreatePopup(typeof(CustChipTranTBShiftView), "",
-                                new ModelBase() {
-                                    bRowID = -1,
-                                    bData = pParam,
-                                    bFunctionCd = ViewModelCode.CUSTCHIPTRANTBSHIFT,
-                                    bActionType = pParam.bActionType
-                                }, true, ActionType.EDIT);
-                    break;
+                //case CounterBalActionType.CustChipTranBShift:
+                //    //CreatePage(typeof(CustChipTranTBShiftView).Module.Name, typeof(CustChipTranTBShiftView).FullName, ViewModelCode.CUSTCHIPTRANTBSHIFT, pParam, pParam.bActionType);
+                //    CreatePopup(typeof(CustChipTranTBShiftView), "",
+                //                new ModelBase() {
+                //                    bRowID = -1,
+                //                    bData = pParam,
+                //                    bFunctionCd = ViewModelCode.CUSTCHIPTRANTBSHIFT,
+                //                    bActionType = pParam.bActionType
+                //                }, true, ActionType.EDIT);
+                //    break;
                 case CounterBalActionType.PrintAllSettle:
                     // CreatePage(typeof(CounterBalSettleView).Module.Name, typeof(CounterBalSettleView).FullName, ViewModelCode.COUNTERBALSETTLE, pParam, pParam.bActionType);
                     CreatePopup(typeof(CounterBalSettleView), "",

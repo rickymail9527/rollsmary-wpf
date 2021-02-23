@@ -782,11 +782,11 @@ namespace RollsMary.BPlay.ViewModel {
                     break;
                 case "wTableCheckOutAmt":
                     Cal_WinLoss();
-                    if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST" || ((BPlayModel)ParamIn).wFmFunctionCd == "SCMV3TELBTRANLST") {
-                        BPlayTranDtlData.wStoreLocal = 0;
-                    } else {
+                    //if (((BPlayModel)ParamIn).wFmFunctionCd == "TELEBETTRANLST" || ((BPlayModel)ParamIn).wFmFunctionCd == "SCMV3TELBTRANLST") {
+                    //    BPlayTranDtlData.wStoreLocal = 0;
+                    //} else {
                         BPlayTranDtlData.wStoreLocal = BPlayTranDtlData.wTableCheckOutAmt ?? 0;
-                    }
+                    //}
                     break;
                 case "wMaxIOUHoldAmt":
                     BPlayTranDtlData.wIsMaxIOU = BPlayTranDtlData.wMaxIOUHoldAmt > 0 ? 'Y' : 'N';
@@ -972,15 +972,15 @@ namespace RollsMary.BPlay.ViewModel {
                             wRollCombo = BPlayTranDtlData.wChipCode + "|" + BPlayTranDtlData.wCustCurrCode;
                             wExchangeStatus = BPlayTranDtlData.wExchangeStatus ?? 'N';
 
-                            wTelebetTranDtlRowID = BPlayTranDtlData.wTelebetTranDtlRowID ?? 0;
+                            //wTelebetTranDtlRowID = BPlayTranDtlData.wTelebetTranDtlRowID ?? 0;
                             //電投V2 再存入做B數加彩自動跳
-                            if (IsFlow && (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2" || ((((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") && (((BPlayModel)ParamIn).wIsAddCapital == "Y")))) {//E城出碼電投部分加彩自動跳
-                                BPlayTranDtlData.wStatusBPlay = "5";
-                                wTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID;
-                                BPlayTranDtlData.wCapitalTemp = ((BPlayModel)ParamIn).wAmount;
-                                if (BPlayTranDtlData.wIsMaxIOU == 'Y')
-                                    Cal_MaxIOU_Add_ByCapital();
-                            }
+                            //if (IsFlow && (((BPlayModel)ParamIn).bFlowCd == "TelebetB_V2" || ((((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") && (((BPlayModel)ParamIn).wIsAddCapital == "Y")))) {//E城出碼電投部分加彩自動跳
+                            //    BPlayTranDtlData.wStatusBPlay = "5";
+                            //    wTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID;
+                            //    BPlayTranDtlData.wCapitalTemp = ((BPlayModel)ParamIn).wAmount;
+                            //    if (BPlayTranDtlData.wIsMaxIOU == 'Y')
+                            //        Cal_MaxIOU_Add_ByCapital();
+                            //}
 
                             RaisePropertyChanged("IsSourceCurrCodeEnable");
 
@@ -1087,34 +1087,34 @@ namespace RollsMary.BPlay.ViewModel {
 
             if (ParamIn is BPlayModel) {
                 //Input from Flow, Set default value
-                switch (((BPlayModel)ParamIn).bFlowCd) {
-                    case "TelebetB":
-                        BPlayTranDtlData.wPlayType = "TEL";
-                        BPlayTranDtlData.wTelbSessionID = ((BPlayModel)ParamIn).wSessionIDStr + "_" + ((BPlayModel)ParamIn).wTelebetRowID;
-                        BPlayTranDtlData.wTelebetRid = ((BPlayModel)ParamIn).wTelebetRowID;
-                        BPlayTranDtlData.wTelebetSessionID = ((BPlayModel)ParamIn).wSessionID;
-                        BPlayTranDtlData.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
-                        BPlayTranDtlData.wCapitalType = "C";
-                        UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
-                        UcCustomerVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
-                        UcCustomerVM.wCustomerRID = ((BPlayModel)ParamIn).wCustomerRID;
-                        BPlayTranDtlData.wCapital = ((BPlayModel)ParamIn).wAmount;
+                //switch (((BPlayModel)ParamIn).bFlowCd) {
+                //    case "TelebetB":
+                //        BPlayTranDtlData.wPlayType = "TEL";
+                //        BPlayTranDtlData.wTelbSessionID = ((BPlayModel)ParamIn).wSessionIDStr + "_" + ((BPlayModel)ParamIn).wTelebetRowID;
+                //        BPlayTranDtlData.wTelebetRid = ((BPlayModel)ParamIn).wTelebetRowID;
+                //        BPlayTranDtlData.wTelebetSessionID = ((BPlayModel)ParamIn).wSessionID;
+                //        BPlayTranDtlData.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                //        BPlayTranDtlData.wCapitalType = "C";
+                //        UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                //        UcCustomerVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                //        UcCustomerVM.wCustomerRID = ((BPlayModel)ParamIn).wCustomerRID;
+                //        BPlayTranDtlData.wCapital = ((BPlayModel)ParamIn).wAmount;
 
-                        break;
-                    case "TelebetB_V2":
-                    case "SCMv3_BPlay":
-                        BPlayTranDtlData.wPlayType = "TEL";
-                        BPlayTranDtlData.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
-                        BPlayTranDtlData.wCapitalType = "C";
-                        BPlayTranDtlData.wCurrCode = ((BPlayModel)ParamIn).wCurrCode;
-                        UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
-                        UcCustomerVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
-                        UcCustomerVM.wCustomerRID = ((BPlayModel)ParamIn).wCustomerRID;
-                        BPlayTranDtlData.wCapital = ((BPlayModel)ParamIn).wAmount;
-                        wTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID;
+                //        break;
+                //    case "TelebetB_V2":
+                //    case "SCMv3_BPlay":
+                //        BPlayTranDtlData.wPlayType = "TEL";
+                //        BPlayTranDtlData.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                //        BPlayTranDtlData.wCapitalType = "C";
+                //        BPlayTranDtlData.wCurrCode = ((BPlayModel)ParamIn).wCurrCode;
+                //        UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                //        UcCustomerVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                //        UcCustomerVM.wCustomerRID = ((BPlayModel)ParamIn).wCustomerRID;
+                //        BPlayTranDtlData.wCapital = ((BPlayModel)ParamIn).wAmount;
+                //        wTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID;
 
-                        break;
-                }
+                //        break;
+                //}
 
                 if (ParamIn.bData is SUNAppQRCodeDtlModel) {
                     BPlayTranDtlData.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
@@ -1477,14 +1477,14 @@ namespace RollsMary.BPlay.ViewModel {
             }
 
             BPlayModelExtend bExt = null;
-            if (IsFlow) {
-                if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") { //&& PageActionType == ActionType.INSERT) {   //2019-03-18 後面有判斷，update也要處理
-                    bExt = new BPlayModelExtend() {
-                        pTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID,
-                        pFlowCd = "SCMv3_BPlay"
-                    };
-                }
-            }
+            //if (IsFlow) {
+            //    if (((BPlayModel)ParamIn).bFlowCd == "SCMv3_BPlay") { //&& PageActionType == ActionType.INSERT) {   //2019-03-18 後面有判斷，update也要處理
+            //        bExt = new BPlayModelExtend() {
+            //            pTelebetTranDtlRowID = ((BPlayModel)ParamIn).wTelebetTranDtlRowID,
+            //            pFlowCd = "SCMv3_BPlay"
+            //        };
+            //    }
+            //}
 
             SetBPlayRp _u = __repository.SetBPlay(new SetBPlayRt() {
                 bMainCompNo = LoginInfo.wCompMainNo,
@@ -1499,11 +1499,11 @@ namespace RollsMary.BPlay.ViewModel {
                 BPlayTranDtlData.wRefNo = _u.wLst.FirstOrDefault().BPlayRefNo;
 
                 // SCM V2 Update RefNo to TranDtl record
-                if (IsFlow) {
-                    if ((((BPlayModel)ParamIn).bFlowCd) == "TelebetB_V2") {
-                        UpdateTelebetTranDtl(_u.wLst.FirstOrDefault().BPlayRefNo);
-                    }
-                }
+                //if (IsFlow) {
+                //    if ((((BPlayModel)ParamIn).bFlowCd) == "TelebetB_V2") {
+                //        UpdateTelebetTranDtl(_u.wLst.FirstOrDefault().BPlayRefNo);
+                //    }
+                //}
 
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 Run_CloseCommand(PopupResultType.Success);
@@ -2061,16 +2061,16 @@ namespace RollsMary.BPlay.ViewModel {
 
 
 
-        private void UpdateTelebetTranDtl(string pRefNo) {
-            GetTelebetTranDtlRp _u = __repository.GetTelebetTranDtl(new GetTelebetTranDtlRt() { pRowID = wTelebetTranDtlRowID });
+        //private void UpdateTelebetTranDtl(string pRefNo) {
+        //    GetTelebetTranDtlRp _u = __repository.GetTelebetTranDtl(new GetTelebetTranDtlRt() { pRowID = wTelebetTranDtlRowID });
 
-            if (_u.wRecordCount > 0) {
-                GetTelebetTranDtlResult _tranDtldata = _u.wLst.FirstOrDefault();
-                _tranDtldata.wBPlayRefNo = pRefNo;
+        //    if (_u.wRecordCount > 0) {
+        //        GetTelebetTranDtlResult _tranDtldata = _u.wLst.FirstOrDefault();
+        //        _tranDtldata.wBPlayRefNo = pRefNo;
 
-                SetTelebetTranDtlRp _setTranDtlRp = __repository.SetTelebetTranDtl(_tranDtldata, 'U');
-            }
-        }
+        //        SetTelebetTranDtlRp _setTranDtlRp = __repository.SetTelebetTranDtl(_tranDtldata, 'U');
+        //    }
+        //}
     }
 
     public enum BPlayStatusType {

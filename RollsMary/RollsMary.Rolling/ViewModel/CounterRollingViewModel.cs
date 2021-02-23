@@ -1183,7 +1183,7 @@ namespace RollsMary.Rolling.ViewModel {
             get { return __wShowType; }
             set {
                 if (ParamIn is Model.RollingModel) {
-                    if (((Model.RollingModel)ParamIn).bFlowCd == "GroupMarker" || ((Model.RollingModel)ParamIn).bFlowCd == "TelbGroupMarker") {
+                    if (((Model.RollingModel)ParamIn).bFlowCd == "GroupMarker" /*|| ((Model.RollingModel)ParamIn).bFlowCd == "TelbGroupMarker"*/) {
                         value = "BG";
                     } else if (((Model.RollingModel)ParamIn).bFlowCd == "PropsChip") {
                         //2019-02-23 OP#25666 加上EC， NEB兩個籌碼處理
@@ -1878,15 +1878,15 @@ namespace RollsMary.Rolling.ViewModel {
                         //RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wPlayType == wPlayType && q.wShowType == _showType && q.wCurrCode == _currCode).ToList();
                         RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && (q.wPlayType == (string.IsNullOrEmpty(wPlayType) ? "" : wPlayType) || string.IsNullOrEmpty(q.wPlayType)) && q.wShowType == _showType).ToList();
                         wRollCombo = RollComboLst.FirstOrDefault().wRollCombo;
-                    } else if (((Model.RollingModel)ParamIn).bFlowCd == "TelbGroupMarker") {
-                        _showType = "BG";
-                        wShowType = "BG";
-                        if (VisPlayType == Visibility.Visible)
-                            wPlayType = "LIVE";
-                        //RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wPlayType == wPlayType && q.wShowType == _showType && q.wCurrCode == _currCode).ToList();
-                        RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && (q.wPlayType == (string.IsNullOrEmpty(wPlayType) ? "" : wPlayType) || string.IsNullOrEmpty(q.wPlayType)) && q.wShowType == _showType).ToList();
-                        wRollCombo = RollComboLst.FirstOrDefault().wRollCombo;
-                        wCashAmount = ((Model.RollingModel)ParamIn).wAmount;
+                    //} else if (((Model.RollingModel)ParamIn).bFlowCd == "TelbGroupMarker") {
+                    //    _showType = "BG";
+                    //    wShowType = "BG";
+                    //    if (VisPlayType == Visibility.Visible)
+                    //        wPlayType = "LIVE";
+                    //    //RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wPlayType == wPlayType && q.wShowType == _showType && q.wCurrCode == _currCode).ToList();
+                    //    RollComboLst = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && (q.wPlayType == (string.IsNullOrEmpty(wPlayType) ? "" : wPlayType) || string.IsNullOrEmpty(q.wPlayType)) && q.wShowType == _showType).ToList();
+                    //    wRollCombo = RollComboLst.FirstOrDefault().wRollCombo;
+                    //    wCashAmount = ((Model.RollingModel)ParamIn).wAmount;
                     } else if (((Model.RollingModel)ParamIn).bFlowCd == "PropsChip") {
                         if (((Model.RollingModel)ParamIn).wCardCode != null) {
                             UcAgentVM.wCardCode = ((Model.RollingModel)ParamIn).wCardCode;
@@ -1954,11 +1954,11 @@ namespace RollsMary.Rolling.ViewModel {
                             wIOURefNo = ((Model.RollingModel)ParamIn).wIOURefNo;
                         }
                     }
-                    wTelbSessionID = ((Model.RollingModel)ParamIn).wTelebetSessionID;
-                    wTelebetRid = ((Model.RollingModel)ParamIn).wTelebetRid;
+                    //wTelbSessionID = ((Model.RollingModel)ParamIn).wTelebetSessionID;
+                    //wTelebetRid = ((Model.RollingModel)ParamIn).wTelebetRid;
                     wCustomerRID = ((Model.RollingModel)ParamIn).wCustomerRID;
-                    wTelbType = ((Model.RollingModel)ParamIn).wTelbType;
-                    wTelbCustomerID = ((Model.RollingModel)ParamIn).wTelbCustomerID;
+                    //wTelbType = ((Model.RollingModel)ParamIn).wTelbType;
+                    //wTelbCustomerID = ((Model.RollingModel)ParamIn).wTelbCustomerID;
                     wExtNo = ((Model.RollingModel)ParamIn).wExtNo;
                     wCreditType = ((Model.RollingModel)ParamIn).wCreditType;
                     __skipCheckAddCapital = true;
@@ -1966,7 +1966,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                 } else if (ParamIn is TelebetRollingRequestModel) {
 
-                    wTelbCustomerID = ((TelebetRollingRequestModel)ParamIn).wTelbCustomerID;
+                    //wTelbCustomerID = ((TelebetRollingRequestModel)ParamIn).wTelbCustomerID;
                     UcAgentVM.wCardCode = ((TelebetRollingRequestModel)ParamIn).wCardCode;
                     UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                     UcAgentVM.wIsEnabled = true;
@@ -2756,7 +2756,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 pRefNoOperate = wOperateRefNo == null ? "" : wOperateRefNo.ToUpper()
                             };
 
-                            UpdateTelbStatus(_utsRt);
+                            //UpdateTelbStatus(_utsRt);
                             //UpdateTelbStatusRp _rtn_TelbStatus = await __repository.UpdateTelbStatus(_utsRt);
                         }
 
@@ -2812,7 +2812,7 @@ namespace RollsMary.Rolling.ViewModel {
                             _smsModel.pRolling = _RollTranDtl.wRolling;
                             _smsModel.pExtNo = wExtNo;
 
-                            SendTelbSMS(wTelbType, _smsModel);
+                            //SendTelbSMS(wTelbType, _smsModel);
                         }
 
 
@@ -3327,7 +3327,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 pRefNoOperate = wOperateRefNo == null ? "" : wOperateRefNo.ToUpper()
                             };
 
-                            UpdateTelbStatus(_utsRt);
+                            //UpdateTelbStatus(_utsRt);
                             //UpdateTelbStatusRp _rtn_TelbStatus = await __repository.UpdateTelbStatus(_utsRt);
                         }
 
@@ -3382,15 +3382,15 @@ namespace RollsMary.Rolling.ViewModel {
                             }
                         }
 
-                        if (!string.IsNullOrEmpty(wTelbType)) {
-                            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-                            _smsModel.RowID = wCustomerRID;
-                            _smsModel.pRollTranID = _rtn_wRollTranRID ?? -1;
-                            _smsModel.pRolling = _RollTranDtl.wRolling;
-                            _smsModel.pExtNo = wExtNo;
+                        //if (!string.IsNullOrEmpty(wTelbType)) {
+                        //    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                        //    _smsModel.RowID = wCustomerRID;
+                        //    _smsModel.pRollTranID = _rtn_wRollTranRID ?? -1;
+                        //    _smsModel.pRolling = _RollTranDtl.wRolling;
+                        //    _smsModel.pExtNo = wExtNo;
 
-                            SendTelbSMS(wTelbType, _smsModel);
-                        }
+                        //    SendTelbSMS(wTelbType, _smsModel);
+                        //}
                         wOperateRefNo = "";
                         wForeignRefNo = "";
                         wBPlayRefNo = "";
@@ -3450,9 +3450,9 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private async void UpdateTelbStatus(UpdateTelbStatusRt pRt) {
-            await __repository.UpdateTelbStatus(pRt);
-        }
+        //private async void UpdateTelbStatus(UpdateTelbStatusRt pRt) {
+        //    await __repository.UpdateTelbStatus(pRt);
+        //}
 
         private async void CallSCMPropsChipFundIn(PropsChipFundInRt pRt) {
             await __repository.PropsChipFundIn(pRt);
@@ -3477,34 +3477,34 @@ namespace RollsMary.Rolling.ViewModel {
             BaseSetSMS(smsModelList);
         }
 
-        private void SendTelbSMS(string pTelebetType, Share.Models.SMS.SetSMSModel pSetSMSModel) {
-            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
-            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            if (pTelebetType == "BUYCHIP" || pTelebetType == "ADDCAPITAL") {
-                _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
-                _smsModel.SMSType = SMSTemplateType.SMS_TELB_BUYCHIP;
-                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-                _smsModel.ActionType = 'I';
-                _smsModel.RowID = pSetSMSModel.RowID;
-                _smsModel.pRollTranID = pSetSMSModel.pRollTranID;
-                _smsModel.pUpdBy = _CageUpdateBy ?? 0;
-                _smsModel.pRolling = ((Model.RollingModel)ParamIn).wAmount;
-                _smsModel.pExtNo = pSetSMSModel.pExtNo;
-                smsModelList.Add(_smsModel);
-                BaseSetSMS(smsModelList);
-            } else if (pTelebetType == "BUYCHIPONCE") {
-                _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
-                _smsModel.SMSType = SMSTemplateType.SMS_TELB_OTBUYCHIP;
-                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
-                _smsModel.ActionType = 'I';
-                _smsModel.RowID = pSetSMSModel.RowID;
-                _smsModel.pRollTranID = pSetSMSModel.pRollTranID;
-                _smsModel.pUpdBy = _CageUpdateBy ?? 0;
-                _smsModel.pRolling = ((Model.RollingModel)ParamIn).wAmount;
-                smsModelList.Add(_smsModel);
-                BaseSetSMS(smsModelList);
-            }
-        }
+        //private void SendTelbSMS(string pTelebetType, Share.Models.SMS.SetSMSModel pSetSMSModel) {
+        //    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+        //    Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+        //    if (pTelebetType == "BUYCHIP" || pTelebetType == "ADDCAPITAL") {
+        //        _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+        //        _smsModel.SMSType = SMSTemplateType.SMS_TELB_BUYCHIP;
+        //        _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+        //        _smsModel.ActionType = 'I';
+        //        _smsModel.RowID = pSetSMSModel.RowID;
+        //        _smsModel.pRollTranID = pSetSMSModel.pRollTranID;
+        //        _smsModel.pUpdBy = _CageUpdateBy ?? 0;
+        //        _smsModel.pRolling = ((Model.RollingModel)ParamIn).wAmount;
+        //        _smsModel.pExtNo = pSetSMSModel.pExtNo;
+        //        smsModelList.Add(_smsModel);
+        //        BaseSetSMS(smsModelList);
+        //    } else if (pTelebetType == "BUYCHIPONCE") {
+        //        _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+        //        _smsModel.SMSType = SMSTemplateType.SMS_TELB_OTBUYCHIP;
+        //        _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+        //        _smsModel.ActionType = 'I';
+        //        _smsModel.RowID = pSetSMSModel.RowID;
+        //        _smsModel.pRollTranID = pSetSMSModel.pRollTranID;
+        //        _smsModel.pUpdBy = _CageUpdateBy ?? 0;
+        //        _smsModel.pRolling = ((Model.RollingModel)ParamIn).wAmount;
+        //        smsModelList.Add(_smsModel);
+        //        BaseSetSMS(smsModelList);
+        //    }
+        //}
 
         private void SendFirstRollFollowSMS(SetAgentFollowForMDClientResult _firstRoll) {
             if (_firstRoll != null) {

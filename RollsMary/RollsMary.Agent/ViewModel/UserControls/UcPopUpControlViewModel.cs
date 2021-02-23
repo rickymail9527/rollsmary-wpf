@@ -247,8 +247,8 @@ namespace RollsMary.Agent.ViewModel.UserControls {
 
             //SCM客人概況
            // GridViewColumn _Col_wTelbCustomerID = new GridViewColumn { Header = Lang.wTelbLoginID, DisplayMemberBinding = new Binding("wTelbCustomerID") }; //SCMReview
-            GridViewColumn _Col_wTelBChip = new GridViewColumn { Header = Lang.txtTotCustCashChip, DisplayMemberBinding = new Binding("wTelBChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wCustWallet = new GridViewColumn { Header = Lang.txtTotCustWallet, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            //GridViewColumn _Col_wTelBChip = new GridViewColumn { Header = Lang.txtTotCustCashChip, DisplayMemberBinding = new Binding("wTelBChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            //GridViewColumn _Col_wCustWallet = new GridViewColumn { Header = Lang.txtTotCustWallet, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
 
             GridViewColumn _Col_wAmount_Exp = new GridViewColumn { Header = Lang.wAmount, DisplayMemberBinding = new Binding("wAmount") { Converter = __decConverter, ConverterParameter = "N2" } };

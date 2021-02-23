@@ -23,39 +23,39 @@ namespace RollsMary.Data.Infos.Report {
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptReTelebtDailyRpt.xlsx";
 
-            try {
-                ReportInfo _info = new ReportInfo();
+            //try {
+            //    ReportInfo _info = new ReportInfo();
 
-                __excel = ExcelFile.Load(_templatePath);
-                ExcelFile __excel2 = ExcelFile.Load(_templatePath);
-                ExcelFile __excel3 = ExcelFile.Load(_templatePath);
+            //    __excel = ExcelFile.Load(_templatePath);
+            //    ExcelFile __excel2 = ExcelFile.Load(_templatePath);
+            //    ExcelFile __excel3 = ExcelFile.Load(_templatePath);
 
-                var _Task_Date = Task.Run(() => _info.GetRptEasyBetDailyInfo(pDate, 'N', 'N').ToList());
-                var _Task_Month = Task.Run(() => _info.GetRptEasyBetDailyInfo(pDate, 'Y', 'N').ToList());
-                var _Task_All = Task.Run(() => _info.GetRptEasyBetDailyInfo(pDate, 'N', 'Y').ToList());
+            //    var _Task_Date = Task.Run(() => _info.GetRptEasyBetDailyInfo(pDate, 'N', 'N').ToList());
+            //    var _Task_Month = Task.Run(() => _info.GetRptEasyBetDailyInfo(pDate, 'Y', 'N').ToList());
+            //    var _Task_All = Task.Run(() => _info.GetRptEasyBetDailyInfo(pDate, 'N', 'Y').ToList());
 
-                Task.WaitAll(_Task_Date, _Task_Month, _Task_All);
+            //    Task.WaitAll(_Task_Date, _Task_Month, _Task_All);
 
-                List<GetRptEasyBetDailyInfoResult> LstDateInfo = _Task_Date.Result;
-                List<GetRptEasyBetDailyInfoResult> LstMonthInfo = _Task_Month.Result;
-                List<GetRptEasyBetDailyInfoResult> LstAllInfo = _Task_All.Result;
+            //    List<GetRptEasyBetDailyInfoResult> LstDateInfo = _Task_Date.Result;
+            //    List<GetRptEasyBetDailyInfoResult> LstMonthInfo = _Task_Month.Result;
+            //    List<GetRptEasyBetDailyInfoResult> LstAllInfo = _Task_All.Result;
 
-                string _printCompStr = _info.GetRptFnCompaniesStr(String.Empty, String.Empty, __compMainNo, StatusType.ALL);
+            //    string _printCompStr = _info.GetRptFnCompaniesStr(String.Empty, String.Empty, __compMainNo, StatusType.ALL);
 
-                var _Task_Sheet1 = Task.Run(() => GenData(LstDateInfo, __excel.Worksheets[0], _printCompStr));
-                var _Task_Sheet2 = Task.Run(() => GenData(LstMonthInfo, __excel.Worksheets[1], _printCompStr));
-                var _Task_Sheet3 = Task.Run(() => GenData(LstAllInfo, __excel.Worksheets[2], _printCompStr));
+            //    var _Task_Sheet1 = Task.Run(() => GenData(LstDateInfo, __excel.Worksheets[0], _printCompStr));
+            //    var _Task_Sheet2 = Task.Run(() => GenData(LstMonthInfo, __excel.Worksheets[1], _printCompStr));
+            //    var _Task_Sheet3 = Task.Run(() => GenData(LstAllInfo, __excel.Worksheets[2], _printCompStr));
 
-                __excel.Worksheets[0].Name = pDate.ToString(ConstantString.STR_DATE);
-                __excel.Worksheets[1].Name = Lang.txtCurrentMonth + Lang.txtCutoff + pDate.ToString(ConstantString.STR_DATE);
-                __excel.Worksheets[2].Name = Lang.txtAccumulate;
+            //    __excel.Worksheets[0].Name = pDate.ToString(ConstantString.STR_DATE);
+            //    __excel.Worksheets[1].Name = Lang.txtCurrentMonth + Lang.txtCutoff + pDate.ToString(ConstantString.STR_DATE);
+            //    __excel.Worksheets[2].Name = Lang.txtAccumulate;
 
-                Task.WaitAll(_Task_Sheet1, _Task_Sheet2, _Task_Sheet3);
+            //    Task.WaitAll(_Task_Sheet1, _Task_Sheet2, _Task_Sheet3);
 
-                return ExportExcelStream(__excel);
-            } catch (Exception ex) {
-                AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
-            }
+            //    return ExportExcelStream(__excel);
+            //} catch (Exception ex) {
+            //    AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
+            //}
             return __streamArr;
         }
 

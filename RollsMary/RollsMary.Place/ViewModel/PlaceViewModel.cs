@@ -237,15 +237,15 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private RelayCommand __telebetDetailPlaceCommand;
+        //private RelayCommand __telebetDetailPlaceCommand;
 
-        public RelayCommand TelebetDetailPlaceCommand {
-            get {
-                if (__telebetDetailPlaceCommand == null)
-                    __telebetDetailPlaceCommand = new RelayCommand(OnTelebetDetailPlaceCommand);
-                return __telebetDetailPlaceCommand;
-            }
-        }
+        //public RelayCommand TelebetDetailPlaceCommand {
+        //    get {
+        //        if (__telebetDetailPlaceCommand == null)
+        //            __telebetDetailPlaceCommand = new RelayCommand(OnTelebetDetailPlaceCommand);
+        //        return __telebetDetailPlaceCommand;
+        //    }
+        //}
 
         private RelayCommand __operateCommand;
 
@@ -504,12 +504,12 @@ namespace RollsMary.Place.ViewModel {
             set { Set(() => PotentialAgentCount, ref __potentialAgentCount, value); }
         }
 
-        private int __telBCount = 0;
+        //private int __telBCount = 0;
 
-        public int TelBCount {
-            get { return __telBCount; }
-            set { Set(() => TelBCount, ref __telBCount, value); }
-        }
+        //public int TelBCount {
+        //    get { return __telBCount; }
+        //    set { Set(() => TelBCount, ref __telBCount, value); }
+        //}
 
         private int __operateCount = 0;
 
@@ -547,23 +547,23 @@ namespace RollsMary.Place.ViewModel {
             set { Set(() => txtNumberOfCustomerOut, ref __txtNumberOfCustomerOut, value); }
         }
 
-        private string _txtNumberOfTelbet = "0";
-        public string txtNumberOfTelbet {
-            get { return _txtNumberOfTelbet; }
-            set { Set(() => txtNumberOfTelbet, ref _txtNumberOfTelbet, value); }
-        }
+        //private string _txtNumberOfTelbet = "0";
+        //public string txtNumberOfTelbet {
+        //    get { return _txtNumberOfTelbet; }
+        //    set { Set(() => txtNumberOfTelbet, ref _txtNumberOfTelbet, value); }
+        //}
 
-        private string _txtNumberOfTelbetIn = "0";
-        public string txtNumberOfTelbetIn {
-            get { return _txtNumberOfTelbetIn; }
-            set { Set(() => txtNumberOfTelbetIn, ref _txtNumberOfTelbetIn, value); }
-        }
+        //private string _txtNumberOfTelbetIn = "0";
+        //public string txtNumberOfTelbetIn {
+        //    get { return _txtNumberOfTelbetIn; }
+        //    set { Set(() => txtNumberOfTelbetIn, ref _txtNumberOfTelbetIn, value); }
+        //}
 
-        private string _txtNumberOfTelbetOut = "0";
-        public string txtNumberOfTelbetOut {
-            get { return _txtNumberOfTelbetOut; }
-            set { Set(() => txtNumberOfTelbetOut, ref _txtNumberOfTelbetOut, value); }
-        }
+        //private string _txtNumberOfTelbetOut = "0";
+        //public string txtNumberOfTelbetOut {
+        //    get { return _txtNumberOfTelbetOut; }
+        //    set { Set(() => txtNumberOfTelbetOut, ref _txtNumberOfTelbetOut, value); }
+        //}
 
         private string _txtNumberOfLive = "0";
         public string txtNumberOfLive {
@@ -602,13 +602,13 @@ namespace RollsMary.Place.ViewModel {
         }
 
 
-        private bool __showTelbDet;
-        public bool ShowTelbDet {
-            get {
-                return __showTelbDet && LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "CUSTOMERTELBLST" && q.wActionType != "MENU").Any();
-            }
-            set { Set(() => ShowTelbDet, ref __showTelbDet, value); }
-        }
+        //private bool __showTelbDet;
+        //public bool ShowTelbDet {
+        //    get {
+        //        return __showTelbDet && LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == "CUSTOMERTELBLST" && q.wActionType != "MENU").Any();
+        //    }
+        //    set { Set(() => ShowTelbDet, ref __showTelbDet, value); }
+        //}
 
 
         private Visibility __VisAgentMeetUp;
@@ -637,13 +637,13 @@ namespace RollsMary.Place.ViewModel {
         }
 
         public override void Preload() {
-            ShowTelbDet = false;
-            if (LoginInfo.wLineGrp == "") {
-                ShowTelbDet = true;
-            }
-            if (!SysInfo.isTelbComp()) {
-                ShowTelbDet = false;
-            }
+            //ShowTelbDet = false;
+            //if (LoginInfo.wLineGrp == "") {
+            //    ShowTelbDet = true;
+            //}
+            //if (!SysInfo.isTelbComp()) {
+            //    ShowTelbDet = false;
+            //}
 
             if (LoginInfo.wIsPlaceNotifyTranMD) {
                 VisAgentMeetUp = Visibility.Visible;
@@ -871,7 +871,7 @@ namespace RollsMary.Place.ViewModel {
             Set_CommandEnable(CommandLst.SMSCommand, false);
             HideColumns = __ucCompanyVM.SelectedCompany.wCompNo == 0 ? "" : "2";
             LoadDataAll();
-            GetCustomerCountTelebetTran();
+            //GetCustomerCountTelebetTran();
             LoadOperateNotifyCount();
             LoadPlaceNotifyCount();
             LoadCustWinLossTran();
@@ -880,12 +880,12 @@ namespace RollsMary.Place.ViewModel {
         private void RegisterMessage() {
             Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
             Messenger.Default.Unregister<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
-            Messenger.Default.Unregister<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
+            //Messenger.Default.Unregister<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
             Messenger.Default.Unregister<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
 
             Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
             Messenger.Default.Register<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
-            Messenger.Default.Register<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
+            //Messenger.Default.Register<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
             Messenger.Default.Register<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
         }
 
@@ -893,8 +893,8 @@ namespace RollsMary.Place.ViewModel {
             if (pMsg.Type == Share.Global.Constants.SignalRCode.AgentRollTran_PLACE) {
                 //PotentialAgentCount = pMsg.Count;
                 LoadPlaceNotifyCount();
-            } else if (pMsg.Type == Share.Global.Constants.SignalRCode.CustomerTelebetLog_PLACE) {
-                TelBCount = pMsg.Count;
+            //} else if (pMsg.Type == Share.Global.Constants.SignalRCode.CustomerTelebetLog_PLACE) {
+            //    TelBCount = pMsg.Count;
             } else if (pMsg.Type == Share.Global.Constants.SignalRCode.OperateTran_PLACE) {
                 OperateCount = pMsg.Count;
             } else if (pMsg.Type == Share.Global.Constants.SignalRCode.RollTran_PLACE) {
@@ -916,26 +916,26 @@ namespace RollsMary.Place.ViewModel {
                 OnTodayCommand();
         }
 
-        private void OnUpdateCustomerTelebetLogMessage(UpdateCustomerTelebetLogMessage pMessage) {
-            GetCustomerCountTelebetTran();
-        }
+        //private void OnUpdateCustomerTelebetLogMessage(UpdateCustomerTelebetLogMessage pMessage) {
+        //    GetCustomerCountTelebetTran();
+        //}
 
-        private async void GetCustomerCountTelebetTran(bool pIsChangeComp = false) {
-            try {
-                GetCustomerCountTelebetTranRt _rt = new GetCustomerCountTelebetTranRt() { pCompNo = LoginInfo.wCompNo, pOperateType = "PLACE" };
-                GetCustomerCountTelebetTranRp _u = await __repository.GetCustomerCountTelebetTran(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wLst == null) {
-                        ShowMessage(DialogType.Information, Lang.txtNoData);
-                    } else {
-                        GetCustomerCountTelebetTranResult _data = _u.wLst.FirstOrDefault();
-                        TelBCount = _data.cnt ?? 0;
-                    }
-                }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, _ex.Message);
-            }
-        }
+        //private async void GetCustomerCountTelebetTran(bool pIsChangeComp = false) {
+        //    try {
+        //        GetCustomerCountTelebetTranRt _rt = new GetCustomerCountTelebetTranRt() { pCompNo = LoginInfo.wCompNo, pOperateType = "PLACE" };
+        //        GetCustomerCountTelebetTranRp _u = await __repository.GetCustomerCountTelebetTran(_rt);
+        //        if (_u.msg == "OK") {
+        //            if (_u.wLst == null) {
+        //                ShowMessage(DialogType.Information, Lang.txtNoData);
+        //            } else {
+        //                GetCustomerCountTelebetTranResult _data = _u.wLst.FirstOrDefault();
+        //                TelBCount = _data.cnt ?? 0;
+        //            }
+        //        }
+        //    } catch (Exception _ex) {
+        //        ShowMessage(DialogType.Error, _ex.Message);
+        //    }
+        //}
 
         private async void LoadDataAll() {
             if (!__InLoading) {
@@ -1092,9 +1092,9 @@ namespace RollsMary.Place.ViewModel {
                     IEnumerable<GetCustWinLossTranByCompResult> _easyBetLst = _wlRp.wLst.Where(q => q.wPlayType == "EASYBET");
 
 
-                    txtNumberOfTelbet = _teleBetlst.Count().ToString();
-                    txtNumberOfTelbetIn = _teleBetlst.Where(q => q.wStatus == 'O').Count().ToString();
-                    txtNumberOfTelbetOut = _teleBetlst.Where(q => q.wStatus == 'C').Count().ToString();
+                    //txtNumberOfTelbet = _teleBetlst.Count().ToString();
+                    //txtNumberOfTelbetIn = _teleBetlst.Where(q => q.wStatus == 'O').Count().ToString();
+                    //txtNumberOfTelbetOut = _teleBetlst.Where(q => q.wStatus == 'C').Count().ToString();
                     txtNumberOfLive = _liveLst.Count().ToString();
                     txtNumberOfLiveIn = _liveLst.Where(q => q.wStatus == 'O').Count().ToString();
                     txtNumberOfliveOut = _liveLst.Where(q => q.wStatus == 'C').Count().ToString();
@@ -1499,12 +1499,12 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private void OnTelebetDetailPlaceCommand() {
-            try {
-                CreatePage("RollsMary.TeleBet.dll", "RollsMary.TeleBet.View.TelbApprovalDtlView", ViewModelCode.TELBAPPROVALDTL, new ModelBase() { bRefNo = "PLACE" });//這裡的bRefNo當pOperateType用
-            } catch (Exception) {
-            }
-        }
+        //private void OnTelebetDetailPlaceCommand() {
+        //    try {
+        //        CreatePage("RollsMary.TeleBet.dll", "RollsMary.TeleBet.View.TelbApprovalDtlView", ViewModelCode.TELBAPPROVALDTL, new ModelBase() { bRefNo = "PLACE" });//這裡的bRefNo當pOperateType用
+        //    } catch (Exception) {
+        //    }
+        //}
 
         private void OnOperateCommand() {
             try {

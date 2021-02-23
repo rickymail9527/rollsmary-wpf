@@ -2512,8 +2512,8 @@ namespace RollsMary.Agent.ViewModel {
                     return RollsMary.Share.Resources.Lang.txtAu_Yacht;
                 case "AU_SUN_TRIP":
                     return RollsMary.Share.Resources.Lang.txtAu_Sun_Trip;
-                case "AU_WALLET":
-                    return RollsMary.Share.Resources.Lang.txtAu_Wallet;
+                //case "AU_WALLET":
+                //    return RollsMary.Share.Resources.Lang.txtAu_Wallet;
                 case "AU_CHECK_POINT":
                     return RollsMary.Share.Resources.Lang.txtAu_Check_Point;
                 default:
@@ -5162,8 +5162,8 @@ namespace RollsMary.Agent.ViewModel {
 
             //SCM客人概況
             //GridViewColumn _Col_wTelbCustomerID = new GridViewColumn { Header = Lang.wTelbLoginID, DisplayMemberBinding = new Binding("wTelbCustomerID") };
-            GridViewColumn _Col_wTelBChip = new GridViewColumn { Header = Lang.txtTotCustCashChip, DisplayMemberBinding = new Binding("wTelBChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wCustWallet = new GridViewColumn { Header = Lang.txtTotCustWallet, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            //GridViewColumn _Col_wTelBChip = new GridViewColumn { Header = Lang.txtTotCustCashChip, DisplayMemberBinding = new Binding("wTelBChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            //GridViewColumn _Col_wCustWallet = new GridViewColumn { Header = Lang.txtTotCustWallet, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
             //修改明細
             GridViewColumn _Col_AgentCode_Display = new GridViewColumn { Header = Lang.mAgentCode, DisplayMemberBinding = new Binding("wAgentCode_Display") };
@@ -5222,18 +5222,18 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wUpdBy);
                     break;
 
-                case "PopTotCustCashChip":
-                    _GridView.Columns.Add(_Col_wCompCName);
-                    //_GridView.Columns.Add(_Col_wTelbCustomerID); //SCMReview
-                    _GridView.Columns.Add(_Col_wCurrCode);
-                    _GridView.Columns.Add(_Col_wTelBChip);
-                    break;
+                //case "PopTotCustCashChip":
+                //    _GridView.Columns.Add(_Col_wCompCName);
+                //    //_GridView.Columns.Add(_Col_wTelbCustomerID); //SCMReview
+                //    _GridView.Columns.Add(_Col_wCurrCode);
+                //    _GridView.Columns.Add(_Col_wTelBChip);
+                //    break;
 
-                case "PopTotCustWallet":
-                    //_GridView.Columns.Add(_Col_wTelbCustomerID); //SCMReview
-                    _GridView.Columns.Add(_Col_wCurrCode);
-                    _GridView.Columns.Add(_Col_wCustWallet);
-                    break;
+                //case "PopTotCustWallet":
+                //    //_GridView.Columns.Add(_Col_wTelbCustomerID); //SCMReview
+                //    _GridView.Columns.Add(_Col_wCurrCode);
+                //    _GridView.Columns.Add(_Col_wCustWallet);
+                //    break;
 
                 case "PopCS_TtlSettleStatusOutstanding":
                     _GridView.Columns.Add(_Col_wCompName);

@@ -1694,8 +1694,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     return RollsMary.Share.Resources.Lang.txtAu_Yacht;
                 case "AU_SUN_TRIP":
                     return RollsMary.Share.Resources.Lang.txtAu_Sun_Trip;
-                case "AU_WALLET":
-                    return RollsMary.Share.Resources.Lang.txtAu_Wallet;
+                //case "AU_WALLET":
+                //    return RollsMary.Share.Resources.Lang.txtAu_Wallet;
                 case "AU_CHECK_POINT":
                     return RollsMary.Share.Resources.Lang.txtAu_Check_Point;
                 default:

@@ -392,13 +392,13 @@ namespace RollsMary.Base.ViewModel.Popup {
             IsNotMeetTargetOperateAgentCnt = (TopAccountData.TargetOperateAgentCnt != 0 && TopAccountData.TargetOperateAgentCnt > TopAccountData.TotalRollingOperateCnt);
             IsNotMeetTargetCNYAgentCnt = (TopAccountData.TargetCNYAgentCnt != 0 && TopAccountData.TargetCNYAgentCnt > TopAccountData.TotalRollingCNYCnt);
             IsNotMeetTargetAandBAgentCnt = (TopAccountData.TargetAandBAgentCnt != 0 && TopAccountData.TargetAandBAgentCnt > TopAccountData.TotalRolling_AandBAgentCnt);
-            IsNotMeetTargetTotalRollingTelAgentCnt = (TopAccountData.TargetTotalRollingTelAgentCnt != 0 && TopAccountData.TargetTotalRollingTelAgentCnt > TopAccountData.Product_Rolling_TelCnt);
-            IsNotMeetTargetTotalTelebetAgentCnt = (TopAccountData.TargetTotalTelebetAgentCnt != 0 && TopAccountData.TargetTotalTelebetAgentCnt > TopAccountData.TotalRolling_TelebetCnt);
+            //IsNotMeetTargetTotalRollingTelAgentCnt = (TopAccountData.TargetTotalRollingTelAgentCnt != 0 && TopAccountData.TargetTotalRollingTelAgentCnt > TopAccountData.Product_Rolling_TelCnt);
+            //IsNotMeetTargetTotalTelebetAgentCnt = (TopAccountData.TargetTotalTelebetAgentCnt != 0 && TopAccountData.TargetTotalTelebetAgentCnt > TopAccountData.TotalRolling_TelebetCnt);
 
 
             IsNotMeetTargetTotalRolling = (TopAccountData.TargetTotalRolling != 0 && TopAccountData.TargetTotalRolling > TopAccountData.GroupTotalRolling);
-            IsNotMeetTargetTotalRollingTel = (TopAccountData.TargetTotalRollingTel != 0 && TopAccountData.TargetTotalRollingTel > TopAccountData.Product_Rolling_Tel);
-            IsNotMeetTargetTotalRollingTelebet = (TopAccountData.TargetTotalRollingTelebet != 0 && TopAccountData.TargetTotalRollingTelebet > TopAccountData.TotalRolling_Telebet);
+            //IsNotMeetTargetTotalRollingTel = (TopAccountData.TargetTotalRollingTel != 0 && TopAccountData.TargetTotalRollingTel > TopAccountData.Product_Rolling_Tel);
+            //IsNotMeetTargetTotalRollingTelebet = (TopAccountData.TargetTotalRollingTelebet != 0 && TopAccountData.TargetTotalRollingTelebet > TopAccountData.TotalRolling_Telebet);
 
             IsNotMeetTargetAreaMacau = (TopAccountData.TargetAreaMacau != 0 && TopAccountData.TargetAreaMacau > TopAccountData.Area_MacauCnt);
             IsNotMeetTargetAreaPhilippines = (TopAccountData.TargetAreaPhilippines != 0 && TopAccountData.TargetAreaPhilippines > TopAccountData.Area_PhilippinesCnt);

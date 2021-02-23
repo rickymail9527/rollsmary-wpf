@@ -106,7 +106,7 @@ namespace RollsMary.Data.Infos.Report {
 
             foreach (GetRptChipTranDtl_WithoutLineGrpResult _r in _TranDataLstMain) {
                 _r.wUpUserName = (_r.wRptType == "D" ? _r.wUpUserName : Lang.txtSystem);
-                                
+
                 _r.wTranTypeDesc = (_r.wRptType == "B") ? Lang.txtBFAmount + ":" : (_r.wRptType == "D") ? "" : (_r.wRptType == "S") ? Lang.global_txtBalance + ":" : "";
 
                 /* Disabled for OP#21374 Bug: 存卡細數報表顯示
@@ -195,9 +195,9 @@ namespace RollsMary.Data.Infos.Report {
                         }
                     }
 
-                    if (pSearchType == "TB")
-                        rpt_cs1.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgent", Value = _TranDataLst.FirstOrDefault().wDepositor + "(" + _TranDataLst.FirstOrDefault().wTelbCustomerID + ")", PromptUser = false });
-                    else
+                    //if (pSearchType == "TB")
+                    //    rpt_cs1.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgent", Value = _TranDataLst.FirstOrDefault().wDepositor + "(" + _TranDataLst.FirstOrDefault().wTelbCustomerID + ")", PromptUser = false });
+                    //else
                         ((pSearchType == "B") ? (DataDynamics.ActiveReports.ActiveReport)rpt_cs1 : (DataDynamics.ActiveReports.ActiveReport)_rptChipTran2Invoice).Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgent", Value = _TranDataLst.FirstOrDefault().wAgentName + "(" + _TranDataLst.FirstOrDefault().wAgentCode + ")", PromptUser = false });
 
                     ((pSearchType == "B" || pSearchType == "TB") ? (DataDynamics.ActiveReports.ActiveReport)rpt_cs1 : (DataDynamics.ActiveReports.ActiveReport)_rptChipTran2Invoice).Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompGroupName", Value = (_lookupLangList.Where(q => q.wType == "TT_COMPANY_GRP").FirstOrDefault().wTitle ?? __compGroupName) + " " + langDict["txtTitle"], PromptUser = false });

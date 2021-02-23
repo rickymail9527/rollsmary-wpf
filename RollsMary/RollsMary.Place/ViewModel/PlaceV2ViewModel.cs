@@ -746,7 +746,7 @@ namespace RollsMary.Place.ViewModel {
             //LoadCustWinLoss();
             GetDefaultPhoto();
             LoadCustomer();
-            GetCustomerCountTelebetTran();
+            //GetCustomerCountTelebetTran();
             LoadOperateNotifyCount();
             LoadPlaceNotifyCount();
             //LoadCustomerPhoto();
@@ -1717,12 +1717,12 @@ namespace RollsMary.Place.ViewModel {
         private void RegisterMessage() {
             Messenger.Default.Unregister<UpdateCountMessage>(this, OnUpdateCountMessage);
             Messenger.Default.Unregister<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
-            Messenger.Default.Unregister<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
+            //Messenger.Default.Unregister<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
             Messenger.Default.Unregister<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
 
             Messenger.Default.Register<UpdateCountMessage>(this, OnUpdateCountMessage);
             Messenger.Default.Register<PlaceShiftCutMessage>(this, OnPlaceShiftCutMessage);
-            Messenger.Default.Register<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
+            //Messenger.Default.Register<UpdateCustomerTelebetLogMessage>(this, OnUpdateCustomerTelebetLogMessage);
             Messenger.Default.Register<UpdateRowIDMessage>(this, OnUpdateRowIDMessage);
         }
 
@@ -1730,8 +1730,8 @@ namespace RollsMary.Place.ViewModel {
             if (pMsg.Type == Share.Global.Constants.SignalRCode.AgentRollTran_PLACE) {
 
                 LoadPlaceNotifyCount();
-            } else if (pMsg.Type == Share.Global.Constants.SignalRCode.CustomerTelebetLog_PLACE) {
-                TelBCount = pMsg.Count;
+            //} else if (pMsg.Type == Share.Global.Constants.SignalRCode.CustomerTelebetLog_PLACE) {
+            //    TelBCount = pMsg.Count;
             } else if (pMsg.Type == Share.Global.Constants.SignalRCode.OperateTran_PLACE) {
                 OperateCount = pMsg.Count;
             }
@@ -1810,25 +1810,25 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private void OnUpdateCustomerTelebetLogMessage(UpdateCustomerTelebetLogMessage pMessage) {
-            GetCustomerCountTelebetTran();
-        }
+        //private void OnUpdateCustomerTelebetLogMessage(UpdateCustomerTelebetLogMessage pMessage) {
+        //    GetCustomerCountTelebetTran();
+        //}
 
-        private async void GetCustomerCountTelebetTran(bool pIsChangeComp = false) {
-            try {
-                GetCustomerCountTelebetTranRt _rt = new GetCustomerCountTelebetTranRt() { pCompNo = LoginInfo.wCompNo, pOperateType = "PLACE" };
-                GetCustomerCountTelebetTranRp _u = await __repository.GetCustomerCountTelebetTran(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wLst != null) {
+        //private async void GetCustomerCountTelebetTran(bool pIsChangeComp = false) {
+        //    try {
+        //        GetCustomerCountTelebetTranRt _rt = new GetCustomerCountTelebetTranRt() { pCompNo = LoginInfo.wCompNo, pOperateType = "PLACE" };
+        //        GetCustomerCountTelebetTranRp _u = await __repository.GetCustomerCountTelebetTran(_rt);
+        //        if (_u.msg == "OK") {
+        //            if (_u.wLst != null) {
 
-                        GetCustomerCountTelebetTranResult _data = _u.wLst.FirstOrDefault();
-                        TelBCount = _data.cnt ?? 0;
-                    }
-                }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, _ex.Message);
-            }
-        }
+        //                GetCustomerCountTelebetTranResult _data = _u.wLst.FirstOrDefault();
+        //                TelBCount = _data.cnt ?? 0;
+        //            }
+        //        }
+        //    } catch (Exception _ex) {
+        //        ShowMessage(DialogType.Error, _ex.Message);
+        //    }
+        //}
 
         private void OnExportCommand() {
             String strExtend = string.Format("pReport={0}&pCompNo={1}&pDate={2}&pLineGrp={3}&pLocation={4}&pLocationName={5}&pCurrCode={6}&pCageCodeIn={7}",

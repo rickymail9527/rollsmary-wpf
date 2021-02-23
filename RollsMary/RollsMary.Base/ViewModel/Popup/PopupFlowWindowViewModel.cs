@@ -38,7 +38,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public override void Cleanup() {
             Messenger.Default.Unregister<FlowMessage>(this, OnFlowMessage);
-            Messenger.Default.Unregister<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
+            //Messenger.Default.Unregister<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
             Variable.StaticPropertyChanged -= Variable_GlobalPropertyChanged;
             base.Cleanup();
 
@@ -512,8 +512,8 @@ namespace RollsMary.Base.ViewModel.Popup {
         /// </summary>
         public PopupFlowWindowViewModel() {
 
-            Messenger.Default.Unregister<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
-            Messenger.Default.Register<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
+            //Messenger.Default.Unregister<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
+            //Messenger.Default.Register<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
 
             Messenger.Default.Register<FlowMessage>(this, OnFlowMessage);
 
@@ -678,7 +678,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             GridViewColumn _Col_CustCName = new GridViewColumn { Header = Lang.global_txtCustName, DisplayMemberBinding = new Binding("CustCName") };
             GridViewColumn _Col_CurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("CurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
             GridViewColumn _Col_Amount = new GridViewColumn { Header = Lang.global_txtAmount10k, DisplayMemberBinding = new Binding("Amount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
-            GridViewColumn _Col_TelbBPlayRatio = new GridViewColumn { Header = Lang.txtBPlayRatio, DisplayMemberBinding = new Binding("TelbBPlayRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
+            //GridViewColumn _Col_TelbBPlayRatio = new GridViewColumn { Header = Lang.txtBPlayRatio, DisplayMemberBinding = new Binding("TelbBPlayRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
             GridViewColumn _col_RealAmount = new GridViewColumn { Header = Lang.txtAmountActual, DisplayMemberBinding = new Binding("RealAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
 
             switch (pFunctionCd) {
@@ -708,9 +708,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _GridView.Columns.Add(_Col_wChipCode);
                     _GridView.Columns.Add(_Col_wRolling);
                     break;
-                case "TELBEMPTYPAGE":
-                    //_GridView.Columns.Add(_Col_wCustomerID);
-                    break;
+                //case "TELBEMPTYPAGE":
+                //    //_GridView.Columns.Add(_Col_wCustomerID);
+                //    break;
                 case "CUSTEXTERNALROLLAPPROVAL":
                     _GridView.Columns.Add(_Col_wCustomerCName);
                     break;
@@ -739,25 +739,25 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _GridView.Columns.Add(_Col_wChipCode);
                     _GridView.Columns.Add(_Col_wAmount);
                     break;
-                case "TELBAGENTWALLETTRANDTL":
-                case "TELEBETWALLETTRANDTL"://2018-11-14 R#52752  SCM V3 
-                    _GridView.Columns.Add(_Col_wCurrCode);
-                    //fix bug 要像資金存入那樣... 如果點了金額 可以跳回去 20180412
-                    // _GridView.Columns.Add(_Col_wAmount);
-                    _GridView.Columns.Add(_Col_wEasyBetWalletAmount);
-                    //原來的"金額(萬)" 要改為 "點數(萬)",加上佔比例 20180509
-                    _GridView.Columns.Add(_Col_wEasyBetWalletRatioAmount);
-                    _GridView.Columns.Add(_Col_wEasyBetWalletRatio);
-                    break;
-                case "SCMV3TELBAPPROVALINFO":
-                    _GridView.Columns.Add(_Col_CustCName);
-                    _GridView.Columns.Add(_Col_CurrCode);
-                    _GridView.Columns.Add(_Col_Amount);
-                    //2019-03-19 電投去掉佔成
-                    //_GridView.Columns.Add(_Col_TelbBPlayRatio);
-                    ////2019-03-19  Mary問題PART8.docx->3.左上角出碼確認想有埋實際金額(包括電投&好E投確認)
-                    _GridView.Columns.Add(_col_RealAmount);
-                    break;
+                //case "TELBAGENTWALLETTRANDTL":
+                //case "TELEBETWALLETTRANDTL"://2018-11-14 R#52752  SCM V3 
+                //    _GridView.Columns.Add(_Col_wCurrCode);
+                //    //fix bug 要像資金存入那樣... 如果點了金額 可以跳回去 20180412
+                //    // _GridView.Columns.Add(_Col_wAmount);
+                //    _GridView.Columns.Add(_Col_wEasyBetWalletAmount);
+                //    //原來的"金額(萬)" 要改為 "點數(萬)",加上佔比例 20180509
+                //    _GridView.Columns.Add(_Col_wEasyBetWalletRatioAmount);
+                //    _GridView.Columns.Add(_Col_wEasyBetWalletRatio);
+                //    break;
+                //case "SCMV3TELBAPPROVALINFO":
+                //    _GridView.Columns.Add(_Col_CustCName);
+                //    _GridView.Columns.Add(_Col_CurrCode);
+                //    _GridView.Columns.Add(_Col_Amount);
+                //    //2019-03-19 電投去掉佔成
+                //    //_GridView.Columns.Add(_Col_TelbBPlayRatio);
+                //    ////2019-03-19  Mary問題PART8.docx->3.左上角出碼確認想有埋實際金額(包括電投&好E投確認)
+                //    _GridView.Columns.Add(_col_RealAmount);
+                //    break;
             }
 
             return _GridView;
@@ -875,14 +875,14 @@ namespace RollsMary.Base.ViewModel.Popup {
                     UcFlowVM.FlowSetData = new ObservableCollection<GetFlowSetResult>(_u.wLst.Where(q => q.IsDisplay == true));
 
                     // Telebet Flow auto jump to some page.
-                    Messenger.Default.Send(new TelebetDataMessage {
-                        FlowCd = fm.bFlowCd,
-                        TelbCreditType = fm.pTelbCreditType,
-                        TelbNotifyAgent = fm.pTelbNotifyAgent,
-                        TelebetRowID = fm.pTelebetRowID,
-                        SessionID = fm.pSessionID,
-                        TelbSessionID = fm.pTelbSessionID
-                    });
+                    //Messenger.Default.Send(new TelebetDataMessage {
+                    //    FlowCd = fm.bFlowCd,
+                    //    TelbCreditType = fm.pTelbCreditType,
+                    //    TelbNotifyAgent = fm.pTelbNotifyAgent,
+                    //    TelebetRowID = fm.pTelebetRowID,
+                    //    SessionID = fm.pSessionID,
+                    //    TelbSessionID = fm.pTelbSessionID
+                    //});
 
                 }
             } catch (Exception _ex) {
@@ -1100,10 +1100,10 @@ namespace RollsMary.Base.ViewModel.Popup {
             Messenger.Default.Unregister<FlowMessage>(this, OnFlowMessage);
         }
 
-        private void OnTelbWalletTranToFlowModelMessage(TelbWalletTranToFlowModelMessage message) {
-            FlowModel _fm = message.pFlowModel;
-            LoadData(_fm);
-        }
+        //private void OnTelbWalletTranToFlowModelMessage(TelbWalletTranToFlowModelMessage message) {
+        //    FlowModel _fm = message.pFlowModel;
+        //    LoadData(_fm);
+        //}
 
         #endregion private functions
 

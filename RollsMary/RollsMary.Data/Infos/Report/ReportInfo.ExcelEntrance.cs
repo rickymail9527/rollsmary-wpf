@@ -951,53 +951,53 @@ namespace RollsMary.Data.Infos {
                 #endregion
 
                 #region 好E投報表
-                case "RETELEBTRPT":
-                    _rpt = new ExRptEasyBet(__valCollect);
-                    break;
-                case "RETELEBTMTHRPT":
-                    _rpt = new ExRptEasyBetMth(__valCollect);
-                    break;
-                case "TELEBWALLETTRAN_SCMRPT":
-                    _rpt = new ExRptTelebWalletTran_SCM(__valCollect);
-                    break;
-                case "RETELEBTDAILYRPT":
-                    _rpt = new ExRptEasyBetDaily(__valCollect);
-                    break;
-                case "RTELEBWALLETTRAN_REMAINAMOUNT_RPT":
-                    _rpt = new ExRtpTelebWalletTranRemainAmount(__valCollect);
-                    break;
+                //case "RETELEBTRPT":
+                //    _rpt = new ExRptEasyBet(__valCollect);
+                //    break;
+                //case "RETELEBTMTHRPT":
+                //    _rpt = new ExRptEasyBetMth(__valCollect);
+                //    break;
+                //case "TELEBWALLETTRAN_SCMRPT":
+                //    _rpt = new ExRptTelebWalletTran_SCM(__valCollect);
+                //    break;
+                //case "RETELEBTDAILYRPT":
+                //    _rpt = new ExRptEasyBetDaily(__valCollect);
+                //    break;
+                //case "RTELEBWALLETTRAN_REMAINAMOUNT_RPT":
+                //    _rpt = new ExRtpTelebWalletTranRemainAmount(__valCollect);
+                //    break;
                 #endregion
 
                 #region e城
                 //日結報表(e城)
-                case "RETELEBTDAILYRPTSCMV3":
-                    _rpt = new ExRptTelebetDailySCMv3(__valCollect);
-                    break;
-                //太陽城錢包出入數 (e城) 報表
-                case "TELEBWALLETTRAN_SCMV3_RPT":
-                    _rpt = new ExRptTelebWalletTran_SCMv3(__valCollect);
-                    break;
+                //case "RETELEBTDAILYRPTSCMV3":
+                //    _rpt = new ExRptTelebetDailySCMv3(__valCollect);
+                //    break;
+                ////太陽城錢包出入數 (e城) 報表
+                //case "TELEBWALLETTRAN_SCMV3_RPT":
+                //    _rpt = new ExRptTelebWalletTran_SCMv3(__valCollect);
+                //    break;
 
-                //e城點數轉移 報表
-                case "TELEBETTRANTRANSFERFUND_SCMV3_RPT":
-                    _rpt = new ExRptTelebetTranTransferFundSCMV3(__valCollect);
-                    break;
-                //E城報表
-                case "RETELEBTSCMV3RPT":
-                    _rpt = new ExRptTelebetSCMv3(__valCollect);
-                    break;
-                //E城轉碼月結報表
-                case "RETELEBETROLLINGSUMSCMV3RPT":
-                    _rpt = new ExRptTelebetRollingSumSCMv3(__valCollect);
-                    break;
-                //E城好E投結餘點報表
-                case "RTELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT":
-                    _rpt = new ExRTelebWalletTranRemainAmountSCMv3(__valCollect);
-                    break;
-                //水錢(e城) 報表
-                case "RTELEBETTIPSSCMV3RPT":
-                    _rpt = new ExRptTelebetTipsSCMv3(__valCollect);
-                    break;
+                ////e城點數轉移 報表
+                //case "TELEBETTRANTRANSFERFUND_SCMV3_RPT":
+                //    _rpt = new ExRptTelebetTranTransferFundSCMV3(__valCollect);
+                //    break;
+                ////E城報表
+                //case "RETELEBTSCMV3RPT":
+                //    _rpt = new ExRptTelebetSCMv3(__valCollect);
+                //    break;
+                ////E城轉碼月結報表
+                //case "RETELEBETROLLINGSUMSCMV3RPT":
+                //    _rpt = new ExRptTelebetRollingSumSCMv3(__valCollect);
+                //    break;
+                ////E城好E投結餘點報表
+                //case "RTELEBWALLETTRAN_REMAINAMOUNT_SCMV3_RPT":
+                //    _rpt = new ExRTelebWalletTranRemainAmountSCMv3(__valCollect);
+                //    break;
+                ////水錢(e城) 報表
+                //case "RTELEBETTIPSSCMV3RPT":
+                //    _rpt = new ExRptTelebetTipsSCMv3(__valCollect);
+                //    break;
 
                 #endregion
                 case "RAGENTPOINTDTL":

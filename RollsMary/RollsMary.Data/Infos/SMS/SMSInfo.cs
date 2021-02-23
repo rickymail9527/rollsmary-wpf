@@ -514,27 +514,27 @@ namespace RollsMary.Data.Infos.SMS {
                         string _SpecialEnquiryTel = "";
 
 
-                        switch (pRt.pSMSType) {
-                            case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
-                            case SMSTemplateType.SMS_TELB_RESENDPW:
-                            case SMSTemplateType.SMS_TELB_RESET_SH_PW:
-                            case SMSTemplateType.SMS_TELB_OTBUYCHIP:
-                            case SMSTemplateType.SMS_TELB_BUYCHIP:
-                            case SMSTemplateType.SMS_TELB_EXIT:
-                            case SMSTemplateType.SMS_TELB_STARTBET:
-                            case SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP:
-                                _telb_LuckyStar_AgentCode = _dc.GetSysTable_ByItemCode_SMS("TELEBET_LUCKYSTAR_AGENTCODE").Select(s => s.wValue).FirstOrDefault() ?? "ELS888";
-                                _telb_Elite_AgentCode = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELITE_AGENTCODE").Select(s => s.wValue).FirstOrDefault() ?? "EO388888";
-                                _telb_JD_AgentCode = _dc.GetSysTable_ByItemCode_SMS("TELEBET_JD_AGENTCODE").Select(s => s.wValue).FirstOrDefault() ?? "JD666";
+                        //switch (pRt.pSMSType) {
+                        //    case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
+                        //    case SMSTemplateType.SMS_TELB_RESENDPW:
+                        //    case SMSTemplateType.SMS_TELB_RESET_SH_PW:
+                        //    case SMSTemplateType.SMS_TELB_OTBUYCHIP:
+                        //    case SMSTemplateType.SMS_TELB_BUYCHIP:
+                        //    case SMSTemplateType.SMS_TELB_EXIT:
+                        //    case SMSTemplateType.SMS_TELB_STARTBET:
+                        //    case SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP:
+                        //        _telb_LuckyStar_AgentCode = _dc.GetSysTable_ByItemCode_SMS("TELEBET_LUCKYSTAR_AGENTCODE").Select(s => s.wValue).FirstOrDefault() ?? "ELS888";
+                        //        _telb_Elite_AgentCode = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELITE_AGENTCODE").Select(s => s.wValue).FirstOrDefault() ?? "EO388888";
+                        //        _telb_JD_AgentCode = _dc.GetSysTable_ByItemCode_SMS("TELEBET_JD_AGENTCODE").Select(s => s.wValue).FirstOrDefault() ?? "JD666";
 
-                                _magWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_MAG_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.mag818.com";
-                                _JDWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_JD_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jianda88.com";
-                                _ELTWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELT_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jyvip666.com";
-                                _SCMWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCM_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.Univ888.com";
-                                _SCDNWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCDN_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scdn888.com";
-                                _SCPPWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCPP_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scpp888.com";
-                                break;
-                        }
+                        //        _magWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_MAG_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.mag818.com";
+                        //        _JDWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_JD_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jianda88.com";
+                        //        _ELTWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_ELT_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.jyvip666.com";
+                        //        _SCMWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCM_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.Univ888.com";
+                        //        _SCDNWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCDN_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scdn888.com";
+                        //        _SCPPWebSite = _dc.GetSysTable_ByItemCode_SMS("TELEBET_SCPP_WEBSITE").Select(s => s.wValue).FirstOrDefault() ?? "www.scpp888.com";
+                        //        break;
+                        //}
 
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_BECOMESHAREHOLDER:
@@ -861,577 +861,577 @@ namespace RollsMary.Data.Infos.SMS {
                                 _globalModel.wGlobalAuthBy = _displayUserIdOnly ? _CustChipTranStore.wAuthByUsrId : (_CustChipTranStore.wAuthByUsrId + " " + _CustChipTranStore.wAuthByCName);
                                 break;
                             #endregion
-                            case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
-                                #region SMS_TELB_NEWCUSTOMER
-                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_NEWCUSTOMER.ToString()) {
-                                GetTelbCustomer_ByRowIDResult _upLvCust = new GetTelbCustomer_ByRowIDResult();
-                                _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
-                                if (_telbCust.wUpLvlCustomerRid != 0) {
-                                    _upLvCust = _dc.GetTelbCustomer_ByRowID(_telbCust.wUpLvlCustomerRid).FirstOrDefault();
-                                    _telbCust.wAgentCode = _upLvCust.wTelbCustomerID;
-                                    _telbCust.wAgentCode_Display = _upLvCust.wTelbCustomerID;
-                                    _telbCust.wAgentCName = _upLvCust.wCustCName;
-                                    _telbCust.wAgentEName = _upLvCust.wCustEName;
-                                    _lang = LanguageUtils.CountryCodeToLangCode(_upLvCust.wTelbWrittenLang);
-                                    _upLvCustWrittenLang = _upLvCust.wTelbWrittenLang;
-                                    _isUpLvCust = true;
-                                } else {
-                                    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                }
-                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
-                                _custWrittenLang = _telbCust.wTelbWrittenLang;
-                                _smsEbolaKey = "vwCustomer";
-                                _smsEbolaTemplateType = TemplateType.SMS_TELB_NEWCUSTOMER;
-                                //if (pRt.)
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_TELB_NEWCUSTOMER;
-                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                                _symCrpt.Salt = Lang.wSalt;
-                                _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
-                                _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
+                            //case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
+                            //    #region SMS_TELB_NEWCUSTOMER
+                            //    //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_NEWCUSTOMER.ToString()) {
+                            //    GetTelbCustomer_ByRowIDResult _upLvCust = new GetTelbCustomer_ByRowIDResult();
+                            //    _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
+                            //    if (_telbCust.wUpLvlCustomerRid != 0) {
+                            //        _upLvCust = _dc.GetTelbCustomer_ByRowID(_telbCust.wUpLvlCustomerRid).FirstOrDefault();
+                            //        _telbCust.wAgentCode = _upLvCust.wTelbCustomerID;
+                            //        _telbCust.wAgentCode_Display = _upLvCust.wTelbCustomerID;
+                            //        _telbCust.wAgentCName = _upLvCust.wCustCName;
+                            //        _telbCust.wAgentEName = _upLvCust.wCustEName;
+                            //        _lang = LanguageUtils.CountryCodeToLangCode(_upLvCust.wTelbWrittenLang);
+                            //        _upLvCustWrittenLang = _upLvCust.wTelbWrittenLang;
+                            //        _isUpLvCust = true;
+                            //    } else {
+                            //        _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    }
+                            //    _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                            //    _custWrittenLang = _telbCust.wTelbWrittenLang;
+                            //    _smsEbolaKey = "vwCustomer";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_TELB_NEWCUSTOMER;
+                            //    //if (pRt.)
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_TELB_NEWCUSTOMER;
+                            //    _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                            //    _symCrpt.Salt = Lang.wSalt;
+                            //    _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
+                            //    _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
 
-                                //_telbCust.wSMSTitle_CName = "SCM電投專家";
-                                //_telbCust.wSMSTitle_EName = "SCM";
-                                //_telbCust.wWebsite = _SCMWebSite;
-                                switch (_telbCust.wPlatform) {
-                                    case "SCM":
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                    case "SCDN":
-                                        _telbCust.wWebsite = _SCDNWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCDN";
-                                        _telbCust.wSMSTitle_EName = "SCDN";
-                                        break;
-                                    case "SCPP":
-                                        _telbCust.wWebsite = _SCPPWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCPP";
-                                        _telbCust.wSMSTitle_EName = "SCPP";
-                                        break;
-                                    default:
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                }
+                            //    //_telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //    //_telbCust.wSMSTitle_EName = "SCM";
+                            //    //_telbCust.wWebsite = _SCMWebSite;
+                            //    switch (_telbCust.wPlatform) {
+                            //        case "SCM":
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //        case "SCDN":
+                            //            _telbCust.wWebsite = _SCDNWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCDN";
+                            //            _telbCust.wSMSTitle_EName = "SCDN";
+                            //            break;
+                            //        case "SCPP":
+                            //            _telbCust.wWebsite = _SCPPWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCPP";
+                            //            _telbCust.wSMSTitle_EName = "SCPP";
+                            //            break;
+                            //        default:
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //    }
 
-                                _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
-                                _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
-                                _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
+                            //    _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
+                            //    _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
+                            //    _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
 
-                                //Special handle game operator sms customer id show game operator id 
-                                if (!string.IsNullOrEmpty(_telbCust.wGameOpUserId)) {
-                                    _telbCust.wTelbCustomerNumID = _telbCust.wGameOpUserId;
-                                    if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
-                                        _telbCust.wSMSTitle_CName = "MAG";
-                                        _telbCust.wSMSTitle_EName = "MAG";
-                                        _telbCust.wWebsite = _magWebSite;
-                                    } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
-                                        _telbCust.wSMSTitle_CName = "ELT";
-                                        _telbCust.wSMSTitle_EName = "ELT";
-                                        _telbCust.wWebsite = _ELTWebSite;
-                                    } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
-                                        _telbCust.wSMSTitle_CName = "JD";
-                                        _telbCust.wSMSTitle_EName = "JD";
-                                        _telbCust.wWebsite = _JDWebSite;
-                                    }
-                                }
-                                _smsDataObj = _telbCust;
-                                AcsUtils.WriteEvtLog("SMS_TELB_NEWCUSTOMER", new Exception(pRt.pRowID + ""));
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_TELB_RESENDPW:
-                                #region SMS_TELB_RESENDPW
-                                _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
-                                _custWrittenLang = _telbCust.wTelbWrittenLang;
-                                _smsEbolaKey = "vwCustomer";
-                                _smsEbolaTemplateType = TemplateType.SMS_TELB_RESENDPW;
-                                //if (pRt.ps)
-                                _smsRecipientType = RecipientType.CUSTOMER;
-                                _smsTemplateType = SMSTemplateType.SMS_TELB_RESENDPW;
-                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                                _symCrpt.Salt = Lang.wSalt;
-                                _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
-                                _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
+                            //    //Special handle game operator sms customer id show game operator id 
+                            //    if (!string.IsNullOrEmpty(_telbCust.wGameOpUserId)) {
+                            //        _telbCust.wTelbCustomerNumID = _telbCust.wGameOpUserId;
+                            //        if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
+                            //            _telbCust.wSMSTitle_CName = "MAG";
+                            //            _telbCust.wSMSTitle_EName = "MAG";
+                            //            _telbCust.wWebsite = _magWebSite;
+                            //        } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
+                            //            _telbCust.wSMSTitle_CName = "ELT";
+                            //            _telbCust.wSMSTitle_EName = "ELT";
+                            //            _telbCust.wWebsite = _ELTWebSite;
+                            //        } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
+                            //            _telbCust.wSMSTitle_CName = "JD";
+                            //            _telbCust.wSMSTitle_EName = "JD";
+                            //            _telbCust.wWebsite = _JDWebSite;
+                            //        }
+                            //    }
+                            //    _smsDataObj = _telbCust;
+                            //    AcsUtils.WriteEvtLog("SMS_TELB_NEWCUSTOMER", new Exception(pRt.pRowID + ""));
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_TELB_RESENDPW:
+                            //    #region SMS_TELB_RESENDPW
+                            //    _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                            //    _custWrittenLang = _telbCust.wTelbWrittenLang;
+                            //    _smsEbolaKey = "vwCustomer";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_TELB_RESENDPW;
+                            //    //if (pRt.ps)
+                            //    _smsRecipientType = RecipientType.CUSTOMER;
+                            //    _smsTemplateType = SMSTemplateType.SMS_TELB_RESENDPW;
+                            //    _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                            //    _symCrpt.Salt = Lang.wSalt;
+                            //    _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
+                            //    _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
 
-                                _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
-                                _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
-                                _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
+                            //    _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
+                            //    _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
+                            //    _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
 
-                                switch (_telbCust.wPlatform) {
-                                    case "SCM":
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                    case "SCDN":
-                                        _telbCust.wWebsite = _SCDNWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCDN";
-                                        _telbCust.wSMSTitle_EName = "SCDN";
-                                        break;
-                                    case "SCPP":
-                                        _telbCust.wWebsite = _SCPPWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCPP";
-                                        _telbCust.wSMSTitle_EName = "SCPP";
-                                        break;
-                                    default:
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                }
+                            //    switch (_telbCust.wPlatform) {
+                            //        case "SCM":
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //        case "SCDN":
+                            //            _telbCust.wWebsite = _SCDNWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCDN";
+                            //            _telbCust.wSMSTitle_EName = "SCDN";
+                            //            break;
+                            //        case "SCPP":
+                            //            _telbCust.wWebsite = _SCPPWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCPP";
+                            //            _telbCust.wSMSTitle_EName = "SCPP";
+                            //            break;
+                            //        default:
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //    }
 
-                                //Special handle game operator sms customer id show game operator id 
-                                if (!string.IsNullOrEmpty(_telbCust.wGameOpUserId)) {
-                                    _telbCust.wTelbCustomerNumID = _telbCust.wGameOpUserId;
-                                }
+                            //    //Special handle game operator sms customer id show game operator id 
+                            //    if (!string.IsNullOrEmpty(_telbCust.wGameOpUserId)) {
+                            //        _telbCust.wTelbCustomerNumID = _telbCust.wGameOpUserId;
+                            //    }
 
-                                _smsDataObj = _telbCust;
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_TELB_RESETPW:
-                                #region SMS_TELB_RESETPW
-                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_RESETPW.ToString()) {
+                            //    _smsDataObj = _telbCust;
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_TELB_RESETPW:
+                            //    #region SMS_TELB_RESETPW
+                            //    //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_RESETPW.ToString()) {
 
-                                _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
-                                _custWrittenLang = _telbCust.wTelbWrittenLang;
-                                _smsEbolaKey = "vwCustomer";
-                                _smsEbolaTemplateType = TemplateType.SMS_TELB_RESETPW;
-                                //if (pRt.ps)
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_TELB_RESETPW;
-                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                                _symCrpt.Salt = Lang.wSalt;
-                                _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
-                                _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
+                            //    _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                            //    _custWrittenLang = _telbCust.wTelbWrittenLang;
+                            //    _smsEbolaKey = "vwCustomer";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_TELB_RESETPW;
+                            //    //if (pRt.ps)
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_TELB_RESETPW;
+                            //    _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                            //    _symCrpt.Salt = Lang.wSalt;
+                            //    _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
+                            //    _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
 
-                                _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
-                                _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
-                                _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
+                            //    _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
+                            //    _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
+                            //    _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
 
-                                switch (_telbCust.wPlatform) {
-                                    case "SCM":
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                    case "SCDN":
-                                        _telbCust.wWebsite = _SCDNWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCDN";
-                                        _telbCust.wSMSTitle_EName = "SCDN";
-                                        break;
-                                    case "SCPP":
-                                        _telbCust.wWebsite = _SCPPWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCPP";
-                                        _telbCust.wSMSTitle_EName = "SCPP";
-                                        break;
-                                    default:
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                }
+                            //    switch (_telbCust.wPlatform) {
+                            //        case "SCM":
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //        case "SCDN":
+                            //            _telbCust.wWebsite = _SCDNWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCDN";
+                            //            _telbCust.wSMSTitle_EName = "SCDN";
+                            //            break;
+                            //        case "SCPP":
+                            //            _telbCust.wWebsite = _SCPPWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCPP";
+                            //            _telbCust.wSMSTitle_EName = "SCPP";
+                            //            break;
+                            //        default:
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //    }
 
-                                if (!string.IsNullOrEmpty(_telbCust.wGameOpUserId)) {
-                                    _telbCust.wTelbCustomerNumID = _telbCust.wGameOpUserId;
-                                    if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
-                                        _telbCust.wSMSTitle_CName = "MAG";
-                                        _telbCust.wSMSTitle_EName = "MAG";
-                                        _telbCust.wWebsite = _magWebSite;
-                                    } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
-                                        _telbCust.wSMSTitle_CName = "ELT";
-                                        _telbCust.wSMSTitle_EName = "ELT";
-                                        _telbCust.wWebsite = _ELTWebSite;
-                                    } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
-                                        _telbCust.wSMSTitle_CName = "JD";
-                                        _telbCust.wSMSTitle_EName = "JD";
-                                        _telbCust.wWebsite = _JDWebSite;
-                                    }
-                                }
-                                _smsDataObj = _telbCust;
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_TELB_AGENT_WEBPW:
-                                #region SMS_TELB_AGENT_WEBPW
-                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
-                                AgentModel _agentModel = _agent.CastWithPropertyNames<Share.Models.SMS.AgentModel>();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _smsEbolaKey = "vwAgent";
-                                _smsEbolaTemplateType = TemplateType.SMS_TELB_AGENT_WEBPW;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_TELB_AGENT_WEBPW;
-                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                                _symCrpt.Salt = Lang.wSaltAgentWebPassword;
-                                _agentModel.wAgentLoginPW = _symCrpt.Decrypt(_agentModel.wWebPassword ?? "");
-                                _smsDataObj = _agentModel;
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_TELB_RESET_SH_PW:
-                                #region SMS_TELB_RESET_SH_PW
-                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_RESET_SH_PW.ToString()) {
-                                _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
-                                _custWrittenLang = _telbCust.wTelbWrittenLang;
-                                _smsEbolaKey = "vwCustomer";
-                                _smsEbolaTemplateType = TemplateType.SMS_TELB_RESET_SH_PW;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_TELB_RESET_SH_PW;
-                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                                _symCrpt.Salt = Lang.wSalt;
-                                _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
-                                _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
+                            //    if (!string.IsNullOrEmpty(_telbCust.wGameOpUserId)) {
+                            //        _telbCust.wTelbCustomerNumID = _telbCust.wGameOpUserId;
+                            //        if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
+                            //            _telbCust.wSMSTitle_CName = "MAG";
+                            //            _telbCust.wSMSTitle_EName = "MAG";
+                            //            _telbCust.wWebsite = _magWebSite;
+                            //        } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
+                            //            _telbCust.wSMSTitle_CName = "ELT";
+                            //            _telbCust.wSMSTitle_EName = "ELT";
+                            //            _telbCust.wWebsite = _ELTWebSite;
+                            //        } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
+                            //            _telbCust.wSMSTitle_CName = "JD";
+                            //            _telbCust.wSMSTitle_EName = "JD";
+                            //            _telbCust.wWebsite = _JDWebSite;
+                            //        }
+                            //    }
+                            //    _smsDataObj = _telbCust;
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_TELB_AGENT_WEBPW:
+                            //    #region SMS_TELB_AGENT_WEBPW
+                            //    _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                            //    AgentModel _agentModel = _agent.CastWithPropertyNames<Share.Models.SMS.AgentModel>();
+                            //    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _smsEbolaKey = "vwAgent";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_TELB_AGENT_WEBPW;
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_TELB_AGENT_WEBPW;
+                            //    _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                            //    _symCrpt.Salt = Lang.wSaltAgentWebPassword;
+                            //    _agentModel.wAgentLoginPW = _symCrpt.Decrypt(_agentModel.wWebPassword ?? "");
+                            //    _smsDataObj = _agentModel;
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_TELB_RESET_SH_PW:
+                            //    #region SMS_TELB_RESET_SH_PW
+                            //    //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_RESET_SH_PW.ToString()) {
+                            //    _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                            //    _custWrittenLang = _telbCust.wTelbWrittenLang;
+                            //    _smsEbolaKey = "vwCustomer";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_TELB_RESET_SH_PW;
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_TELB_RESET_SH_PW;
+                            //    _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                            //    _symCrpt.Salt = Lang.wSalt;
+                            //    _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
+                            //    _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
 
-                                _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
-                                _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
-                                _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
+                            //    _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
+                            //    _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
+                            //    _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
 
-                                switch (_telbCust.wPlatform) {
-                                    case "SCM":
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                    case "SCDN":
-                                        _telbCust.wWebsite = _SCDNWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCDN";
-                                        _telbCust.wSMSTitle_EName = "SCDN";
-                                        break;
-                                    case "SCPP":
-                                        _telbCust.wWebsite = _SCPPWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCPP";
-                                        _telbCust.wSMSTitle_EName = "SCPP";
-                                        break;
-                                    default:
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                }
+                            //    switch (_telbCust.wPlatform) {
+                            //        case "SCM":
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //        case "SCDN":
+                            //            _telbCust.wWebsite = _SCDNWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCDN";
+                            //            _telbCust.wSMSTitle_EName = "SCDN";
+                            //            break;
+                            //        case "SCPP":
+                            //            _telbCust.wWebsite = _SCPPWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCPP";
+                            //            _telbCust.wSMSTitle_EName = "SCPP";
+                            //            break;
+                            //        default:
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //    }
 
-                                _smsDataObj = _telbCust;
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_TELB_OTBUYCHIP:
-                                #region SMS_TELB_OTBUYCHIP
-                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_OTBUYCHIP.ToString()) {
-                                _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
-                                //_SMSTelDtl.Add(new eSMSTelDtl { wLang = _telbCust.wTelbWrittenLang, wTelNo = _telbCust.wTelbSMS });
-                                _custWrittenLang = _telbCust.wTelbWrittenLang;
-                                _smsEbolaKey = "vwCustomer";
-                                _smsEbolaTemplateType = TemplateType.SMS_TELB_OTBUYCHIP;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_TELB_OTBUYCHIP;
-                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                                _symCrpt.Salt = Lang.wSalt;
-                                _rollTran = _dc.GetRollTranDtl(pRt.pRollTranID.ToString()).FirstOrDefault();
-                                _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
-                                _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
+                            //    _smsDataObj = _telbCust;
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_TELB_OTBUYCHIP:
+                            //    #region SMS_TELB_OTBUYCHIP
+                            //    //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_OTBUYCHIP.ToString()) {
+                            //    _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                            //    //_SMSTelDtl.Add(new eSMSTelDtl { wLang = _telbCust.wTelbWrittenLang, wTelNo = _telbCust.wTelbSMS });
+                            //    _custWrittenLang = _telbCust.wTelbWrittenLang;
+                            //    _smsEbolaKey = "vwCustomer";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_TELB_OTBUYCHIP;
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_TELB_OTBUYCHIP;
+                            //    _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                            //    _symCrpt.Salt = Lang.wSalt;
+                            //    _rollTran = _dc.GetRollTranDtl(pRt.pRollTranID.ToString()).FirstOrDefault();
+                            //    _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
+                            //    _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
 
-                                _telbCust.wTelbRolling = pRt.pRolling;
-                                _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
-                                _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
-                                //_cust.wTelbCreditAvaliable = ObjectContext.spqGetTelbCustCredit(_data.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
+                            //    _telbCust.wTelbRolling = pRt.pRolling;
+                            //    _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
+                            //    _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
+                            //    //_cust.wTelbCreditAvaliable = ObjectContext.spqGetTelbCustCredit(_data.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
 
-                                switch (_telbCust.wPlatform) {
-                                    case "SCM":
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                    case "SCDN":
-                                        _telbCust.wWebsite = _SCDNWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCDN";
-                                        _telbCust.wSMSTitle_EName = "SCDN";
-                                        break;
-                                    case "SCPP":
-                                        _telbCust.wWebsite = _SCPPWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCPP";
-                                        _telbCust.wSMSTitle_EName = "SCPP";
-                                        break;
-                                    default:
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                }
-                                _smsDataObj = _telbCust;
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_TELB_BUYCHIP:
-                                #region SMS_TELB_BUYCHIP
-                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_BUYCHIP.ToString()) {
-                                _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
-                                _telbCustCredit = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
-                                //_SMSTelDtl.Add(new eSMSTelDtl { wLang = _telbCust.wTelbWrittenLang, wTelNo = _telbCust.wTelbSMS });
-                                _custWrittenLang = _telbCust.wTelbWrittenLang;
-                                _smsEbolaKey = "vwCustomer";
-                                _smsEbolaTemplateType = TemplateType.SMS_TELB_BUYCHIP;
-                                _smsRecipientType = RecipientType.CUSTOMER;
-                                _smsTemplateType = SMSTemplateType.SMS_TELB_BUYCHIP;
-                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                                _symCrpt.Salt = Lang.wSalt;
-                                _rollTran = _dc.GetRollTranDtl(pRt.pRollTranID.ToString()).FirstOrDefault();
-                                _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
-                                _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
+                            //    switch (_telbCust.wPlatform) {
+                            //        case "SCM":
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //        case "SCDN":
+                            //            _telbCust.wWebsite = _SCDNWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCDN";
+                            //            _telbCust.wSMSTitle_EName = "SCDN";
+                            //            break;
+                            //        case "SCPP":
+                            //            _telbCust.wWebsite = _SCPPWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCPP";
+                            //            _telbCust.wSMSTitle_EName = "SCPP";
+                            //            break;
+                            //        default:
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //    }
+                            //    _smsDataObj = _telbCust;
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_TELB_BUYCHIP:
+                            //    #region SMS_TELB_BUYCHIP
+                            //    //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_BUYCHIP.ToString()) {
+                            //    _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
+                            //    _telbCustCredit = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                            //    //_SMSTelDtl.Add(new eSMSTelDtl { wLang = _telbCust.wTelbWrittenLang, wTelNo = _telbCust.wTelbSMS });
+                            //    _custWrittenLang = _telbCust.wTelbWrittenLang;
+                            //    _smsEbolaKey = "vwCustomer";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_TELB_BUYCHIP;
+                            //    _smsRecipientType = RecipientType.CUSTOMER;
+                            //    _smsTemplateType = SMSTemplateType.SMS_TELB_BUYCHIP;
+                            //    _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                            //    _symCrpt.Salt = Lang.wSalt;
+                            //    _rollTran = _dc.GetRollTranDtl(pRt.pRollTranID.ToString()).FirstOrDefault();
+                            //    _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
+                            //    _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
 
 
-                                switch (_telbCust.wPlatform) {
-                                    case "SCM":
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                    case "SCDN":
-                                        _telbCust.wWebsite = _SCDNWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCDN";
-                                        _telbCust.wSMSTitle_EName = "SCDN";
-                                        break;
-                                    case "SCPP":
-                                        _telbCust.wWebsite = _SCPPWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCPP";
-                                        _telbCust.wSMSTitle_EName = "SCPP";
-                                        break;
-                                    default:
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                }
+                            //    switch (_telbCust.wPlatform) {
+                            //        case "SCM":
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //        case "SCDN":
+                            //            _telbCust.wWebsite = _SCDNWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCDN";
+                            //            _telbCust.wSMSTitle_EName = "SCDN";
+                            //            break;
+                            //        case "SCPP":
+                            //            _telbCust.wWebsite = _SCPPWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCPP";
+                            //            _telbCust.wSMSTitle_EName = "SCPP";
+                            //            break;
+                            //        default:
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //    }
 
-                                if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
-                                    _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
-                                    _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
-                                    _telbCust.wSMSTitle_CName = "MAG";
-                                    _telbCust.wSMSTitle_EName = "MAG";
-                                    _telbCust.wWebsite = _magWebSite;
-                                } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
-                                    _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
-                                    _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
-                                    _telbCust.wSMSTitle_CName = "ELT";
-                                    _telbCust.wSMSTitle_EName = "ELT";
-                                    _telbCust.wWebsite = _ELTWebSite;
-                                } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
-                                    _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
-                                    _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
-                                    _telbCust.wSMSTitle_CName = "JD";
-                                    _telbCust.wSMSTitle_EName = "JD";
-                                    _telbCust.wWebsite = _JDWebSite;
-                                }
+                            //    if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
+                            //        _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                            //        _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                            //        _telbCust.wSMSTitle_CName = "MAG";
+                            //        _telbCust.wSMSTitle_EName = "MAG";
+                            //        _telbCust.wWebsite = _magWebSite;
+                            //    } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
+                            //        _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                            //        _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                            //        _telbCust.wSMSTitle_CName = "ELT";
+                            //        _telbCust.wSMSTitle_EName = "ELT";
+                            //        _telbCust.wWebsite = _ELTWebSite;
+                            //    } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
+                            //        _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                            //        _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                            //        _telbCust.wSMSTitle_CName = "JD";
+                            //        _telbCust.wSMSTitle_EName = "JD";
+                            //        _telbCust.wWebsite = _JDWebSite;
+                            //    }
 
-                                _telbCust.wExtNo = pRt.pExtNo;
-                                _telbCust.wTelbCreditAvaliable = _telbCustCredit.wTelbAvailCredit ?? 0;
-                                _telbCust.wTelbRolling = pRt.pRolling;
-                                _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
-                                _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
-                                if (_agent.wAgentCode_Old == "JJK9" && _telbCust.wIsTelbPremiumAcc == 'Y') {
-                                    _telbCust.wShowRollingAmt = true;
-                                } else {
-                                    _telbCust.wShowRollingAmt = false;
-                                }
-                                //_cust.wTelbCreditAvaliable = ObjectContext.spqGetTelbCustCredit(_data.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
-                                _smsDataObj = _telbCust;
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_TELB_EXIT:
-                                #region SMS_TELB_EXIT
-                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_EXIT.ToString()) {
-                                _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
-                                _custWrittenLang = _telbCust.wTelbWrittenLang;
-                                _smsEbolaKey = "vwCustomer";
-                                _smsEbolaTemplateType = TemplateType.SMS_TELB_EXIT;
-                                _smsRecipientType = RecipientType.CUSTOMER;
-                                _smsTemplateType = SMSTemplateType.SMS_TELB_EXIT;
-                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                                _symCrpt.Salt = Lang.wSalt;
-                                _rollTran = _dc.GetRollTranDtl(pRt.pRollTranID.ToString()).FirstOrDefault();
-                                _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
-                                _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
+                            //    _telbCust.wExtNo = pRt.pExtNo;
+                            //    _telbCust.wTelbCreditAvaliable = _telbCustCredit.wTelbAvailCredit ?? 0;
+                            //    _telbCust.wTelbRolling = pRt.pRolling;
+                            //    _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
+                            //    _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
+                            //    if (_agent.wAgentCode_Old == "JJK9" && _telbCust.wIsTelbPremiumAcc == 'Y') {
+                            //        _telbCust.wShowRollingAmt = true;
+                            //    } else {
+                            //        _telbCust.wShowRollingAmt = false;
+                            //    }
+                            //    //_cust.wTelbCreditAvaliable = ObjectContext.spqGetTelbCustCredit(_data.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
+                            //    _smsDataObj = _telbCust;
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_TELB_EXIT:
+                            //    #region SMS_TELB_EXIT
+                            //    //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_EXIT.ToString()) {
+                            //    _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                            //    _custWrittenLang = _telbCust.wTelbWrittenLang;
+                            //    _smsEbolaKey = "vwCustomer";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_TELB_EXIT;
+                            //    _smsRecipientType = RecipientType.CUSTOMER;
+                            //    _smsTemplateType = SMSTemplateType.SMS_TELB_EXIT;
+                            //    _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                            //    _symCrpt.Salt = Lang.wSalt;
+                            //    _rollTran = _dc.GetRollTranDtl(pRt.pRollTranID.ToString()).FirstOrDefault();
+                            //    _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
+                            //    _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _rollTran.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
 
-                                _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
-                                _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
-                                _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
+                            //    _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
+                            //    _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
+                            //    _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
 
-                                //_telbCust.wSMSTitle_CName = "SCM電投專家";
-                                //_telbCust.wSMSTitle_EName = "SCM";
-                                //_telbCust.wWebsite = _SCMWebSite;
+                            //    //_telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //    //_telbCust.wSMSTitle_EName = "SCM";
+                            //    //_telbCust.wWebsite = _SCMWebSite;
 
-                                //Special handle game operator sms customer id show game operator id 
+                            //    //Special handle game operator sms customer id show game operator id 
 
-                                switch (_telbCust.wPlatform) {
-                                    case "SCM":
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                    case "SCDN":
-                                        _telbCust.wWebsite = _SCDNWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCDN";
-                                        _telbCust.wSMSTitle_EName = "SCDN";
-                                        break;
-                                    case "SCPP":
-                                        _telbCust.wWebsite = _SCPPWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCPP";
-                                        _telbCust.wSMSTitle_EName = "SCPP";
-                                        break;
-                                    default:
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                }
+                            //    switch (_telbCust.wPlatform) {
+                            //        case "SCM":
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //        case "SCDN":
+                            //            _telbCust.wWebsite = _SCDNWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCDN";
+                            //            _telbCust.wSMSTitle_EName = "SCDN";
+                            //            break;
+                            //        case "SCPP":
+                            //            _telbCust.wWebsite = _SCPPWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCPP";
+                            //            _telbCust.wSMSTitle_EName = "SCPP";
+                            //            break;
+                            //        default:
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //    }
 
-                                if (!string.IsNullOrEmpty(_telbCust.wGameOpUserId)) {
-                                    _telbCust.wTelbCustomerNumID = _telbCust.wGameOpUserId;
-                                    if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
-                                        _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
-                                        _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
-                                        _telbCust.wSMSTitle_CName = "MAG";
-                                        _telbCust.wSMSTitle_EName = "MAG";
-                                        _telbCust.wWebsite = _magWebSite;
-                                    } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
-                                        _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
-                                        _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
-                                        _telbCust.wSMSTitle_CName = "ELT";
-                                        _telbCust.wSMSTitle_EName = "ELT";
-                                        _telbCust.wWebsite = _ELTWebSite;
-                                    } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
-                                        _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
-                                        _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
-                                        _telbCust.wSMSTitle_CName = "JD";
-                                        _telbCust.wSMSTitle_EName = "JD";
-                                        _telbCust.wWebsite = _JDWebSite;
-                                    }
-                                }
+                            //    if (!string.IsNullOrEmpty(_telbCust.wGameOpUserId)) {
+                            //        _telbCust.wTelbCustomerNumID = _telbCust.wGameOpUserId;
+                            //        if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
+                            //            _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                            //            _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                            //            _telbCust.wSMSTitle_CName = "MAG";
+                            //            _telbCust.wSMSTitle_EName = "MAG";
+                            //            _telbCust.wWebsite = _magWebSite;
+                            //        } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
+                            //            _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                            //            _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                            //            _telbCust.wSMSTitle_CName = "ELT";
+                            //            _telbCust.wSMSTitle_EName = "ELT";
+                            //            _telbCust.wWebsite = _ELTWebSite;
+                            //        } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
+                            //            _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                            //            _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                            //            _telbCust.wSMSTitle_CName = "JD";
+                            //            _telbCust.wSMSTitle_EName = "JD";
+                            //            _telbCust.wWebsite = _JDWebSite;
+                            //        }
+                            //    }
 
-                                _SMSTelBStart = _telbCust.CastWithPropertyNames<Share.Models.SMS.SMSTelBetStartModel>();
-                                _SMSTelBStart.wCapitalAmt = pRt.wCapitalAmt;
-                                _SMSTelBStart.wTableCheckOutAmt = pRt.wTableCheckOutAmt;
-                                _SMSTelBStart.wWinLossAmt = pRt.wWinLossAmt;
-                                _SMSTelBStart.wTelbRolling = _rollTran.wRolling ?? 0;
-                                if (_agent.wAgentCode_Old == "JJK9" && _telbCust.wIsTelbPremiumAcc == 'Y') {
-                                    _SMSTelBStart.wShowRollingAmt = true;
-                                } else {
-                                    _SMSTelBStart.wShowRollingAmt = false;
-                                }
-                                _smsDataObj = _SMSTelBStart;
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_TELB_STARTBET:
-                                #region SMS_TELB_STARTBET
-                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_STARTBET.ToString()) {
-                                _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
-                                //_SMSTelDtl.Add(new eSMSTelDtl { wLang = _telbCust.wTelbWrittenLang, wTelNo = _telbCust.wTelbSMS });
-                                _smsEbolaKey = "vwCustomer";
-                                _smsEbolaTemplateType = TemplateType.SMS_TELB_STARTBET;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_TELB_STARTBET;
-                                _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                                _symCrpt.Salt = Lang.wSalt;
-                                _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
-                                _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
+                            //    _SMSTelBStart = _telbCust.CastWithPropertyNames<Share.Models.SMS.SMSTelBetStartModel>();
+                            //    _SMSTelBStart.wCapitalAmt = pRt.wCapitalAmt;
+                            //    _SMSTelBStart.wTableCheckOutAmt = pRt.wTableCheckOutAmt;
+                            //    _SMSTelBStart.wWinLossAmt = pRt.wWinLossAmt;
+                            //    _SMSTelBStart.wTelbRolling = _rollTran.wRolling ?? 0;
+                            //    if (_agent.wAgentCode_Old == "JJK9" && _telbCust.wIsTelbPremiumAcc == 'Y') {
+                            //        _SMSTelBStart.wShowRollingAmt = true;
+                            //    } else {
+                            //        _SMSTelBStart.wShowRollingAmt = false;
+                            //    }
+                            //    _smsDataObj = _SMSTelBStart;
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_TELB_STARTBET:
+                            //    #region SMS_TELB_STARTBET
+                            //    //} else if (pRt.pSMSType == SMSTemplateType.SMS_TELB_STARTBET.ToString()) {
+                            //    _telbCust = _dc.GetTelbCustomer_ByRowID(pRt.pRowID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                            //    //_SMSTelDtl.Add(new eSMSTelDtl { wLang = _telbCust.wTelbWrittenLang, wTelNo = _telbCust.wTelbSMS });
+                            //    _smsEbolaKey = "vwCustomer";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_TELB_STARTBET;
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_TELB_STARTBET;
+                            //    _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                            //    _symCrpt.Salt = Lang.wSalt;
+                            //    _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
+                            //    _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _telbCust.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
 
-                                _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
-                                _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
-                                _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
+                            //    _telbCust.wTelbPassword = _symCrpt.Decrypt(_telbCust.wTelbPw ?? "");
+                            //    _telbCust.wTelbShadowPassword = _symCrpt.Decrypt(_telbCust.wTelbShadowLoginPw ?? "");
+                            //    _telbCust.wTelbCreditAvaliable = _dc.GetTelbCustCredit(_telbCust.wTelbCustomerID).Select(q => q.wTelbAvailCredit ?? 0).FirstOrDefault();
 
-                                switch (_telbCust.wPlatform) {
-                                    case "SCM":
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                    case "SCDN":
-                                        _telbCust.wWebsite = _SCDNWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCDN";
-                                        _telbCust.wSMSTitle_EName = "SCDN";
-                                        break;
-                                    case "SCPP":
-                                        _telbCust.wWebsite = _SCPPWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCPP";
-                                        _telbCust.wSMSTitle_EName = "SCPP";
-                                        break;
-                                    default:
-                                        _telbCust.wWebsite = _SCMWebSite;
-                                        _telbCust.wSMSTitle_CName = "SCM電投專家";
-                                        _telbCust.wSMSTitle_EName = "SCM";
-                                        break;
-                                }
+                            //    switch (_telbCust.wPlatform) {
+                            //        case "SCM":
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //        case "SCDN":
+                            //            _telbCust.wWebsite = _SCDNWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCDN";
+                            //            _telbCust.wSMSTitle_EName = "SCDN";
+                            //            break;
+                            //        case "SCPP":
+                            //            _telbCust.wWebsite = _SCPPWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCPP";
+                            //            _telbCust.wSMSTitle_EName = "SCPP";
+                            //            break;
+                            //        default:
+                            //            _telbCust.wWebsite = _SCMWebSite;
+                            //            _telbCust.wSMSTitle_CName = "SCM電投專家";
+                            //            _telbCust.wSMSTitle_EName = "SCM";
+                            //            break;
+                            //    }
 
-                                _SMSTelBStart = _telbCust.CastWithPropertyNames<Share.Models.SMS.SMSTelBetStartModel>();
-                                _SMSTelBStart.wCustName = pRt.wCustName;
-                                _SMSTelBStart.wCapitalAmt = pRt.wCapitalAmt;
-                                _SMSTelBStart.wGunner = pRt.wGunner;
-                                _SMSTelBStart.wBettingTime = pRt.wBettingTime;
-                                _smsDataObj = _SMSTelBStart;
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_EASYBET_FUNDIN:
-                                #region SMS_EASYBET_FUNDIN
-                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
-                                _SMSTelebetFundIn = _dc.GetEasyBetFundInOutSMSInfo(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetFundInModel>()).FirstOrDefault();
+                            //    _SMSTelBStart = _telbCust.CastWithPropertyNames<Share.Models.SMS.SMSTelBetStartModel>();
+                            //    _SMSTelBStart.wCustName = pRt.wCustName;
+                            //    _SMSTelBStart.wCapitalAmt = pRt.wCapitalAmt;
+                            //    _SMSTelBStart.wGunner = pRt.wGunner;
+                            //    _SMSTelBStart.wBettingTime = pRt.wBettingTime;
+                            //    _smsDataObj = _SMSTelBStart;
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_EASYBET_FUNDIN:
+                            //    #region SMS_EASYBET_FUNDIN
+                            //    //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
+                            //    _SMSTelebetFundIn = _dc.GetEasyBetFundInOutSMSInfo(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetFundInModel>()).FirstOrDefault();
 
-                                _agent = _dc.GetAgent_ByKey(_SMSTelebetFundIn.wAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _smsEbolaKey = "fund";
-                                _smsEbolaTemplateType = TemplateType.SMS_EASYBET_FUNDIN;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_EASYBET_FUNDIN;
-                                _SMSTelebetFundIn.wWrittenLang = _agent.wWrittenLang;
-                                _smsDataObj = _SMSTelebetFundIn;
-                                _easyBetComp = _SMSTelebetFundIn.wCompNo;
-                                _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _SMSTelebetFundIn.wUsrId : (_SMSTelebetFundIn.wUsrId + " " + _SMSTelebetFundIn.wUpdByCName);
-                                _globalModel.wGlobalAuthBy = _displayUserIdOnly ? _SMSTelebetFundIn.wAuthByUsrId : (_SMSTelebetFundIn.wAuthByUsrId + " " + _SMSTelebetFundIn.wAuthByCName);
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_TELB_AGENT_WALLET:
-                                #region SMS_TELB_AGENT_WALLET
-                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
-                                _SMSTelebetAgentWallet = _dc.GetSMSTelebetAgentWallet(pRt.pCompNo, pRt.pCageCodeIn, pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_SMSTelebetFundIn.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _smsEbolaKey = "fund";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_EASYBET_FUNDIN;
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_EASYBET_FUNDIN;
+                            //    _SMSTelebetFundIn.wWrittenLang = _agent.wWrittenLang;
+                            //    _smsDataObj = _SMSTelebetFundIn;
+                            //    _easyBetComp = _SMSTelebetFundIn.wCompNo;
+                            //    _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _SMSTelebetFundIn.wUsrId : (_SMSTelebetFundIn.wUsrId + " " + _SMSTelebetFundIn.wUpdByCName);
+                            //    _globalModel.wGlobalAuthBy = _displayUserIdOnly ? _SMSTelebetFundIn.wAuthByUsrId : (_SMSTelebetFundIn.wAuthByUsrId + " " + _SMSTelebetFundIn.wAuthByCName);
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_TELB_AGENT_WALLET:
+                            //    #region SMS_TELB_AGENT_WALLET
+                            //    //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
+                            //    _SMSTelebetAgentWallet = _dc.GetSMSTelebetAgentWallet(pRt.pCompNo, pRt.pCageCodeIn, pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
 
-                                _agent = _dc.GetAgent_ByKey(_SMSTelebetAgentWallet.wAgentCodeIn).FirstOrDefault();
-                                //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
-                                _smsEbolaKey = "AgentWallet";
-                                _smsEbolaTemplateType = TemplateType.SMS_TELB_AGENT_WALLET;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_TELB_AGENT_WALLET;
-                                _smsDataObj = _SMSTelebetAgentWallet;
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_SCMV3_TELB_WALLET:
-                                #region SMS_SCMV3_TELB_WALLET
-                                _SMSTelebetAgentWallet = _dc.SCMv3_GetSMSTelebetWallet(pRt.pCompNo, pRt.pCageCodeIn, pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_SMSTelebetAgentWallet.wAgentCodeIn).FirstOrDefault();
-                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
-                                _smsEbolaKey = "TelbWallet";
-                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_WALLET;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_WALLET;
-                                _smsDataObj = _SMSTelebetAgentWallet;
-                                break;
-                            #endregion
+                            //    _agent = _dc.GetAgent_ByKey(_SMSTelebetAgentWallet.wAgentCodeIn).FirstOrDefault();
+                            //    //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                            //    _smsEbolaKey = "AgentWallet";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_TELB_AGENT_WALLET;
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_TELB_AGENT_WALLET;
+                            //    _smsDataObj = _SMSTelebetAgentWallet;
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_SCMV3_TELB_WALLET:
+                            //    #region SMS_SCMV3_TELB_WALLET
+                            //    _SMSTelebetAgentWallet = _dc.SCMv3_GetSMSTelebetWallet(pRt.pCompNo, pRt.pCageCodeIn, pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_SMSTelebetAgentWallet.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                            //    _smsEbolaKey = "TelbWallet";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_WALLET;
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_WALLET;
+                            //    _smsDataObj = _SMSTelebetAgentWallet;
+                            //    break;
+                            //#endregion
                             case SMSTemplateType.SMS_CAPITAL:
                                 #region SMS_CAPITAL
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
@@ -2040,7 +2040,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 break;
                             #endregion
                             case SMSTemplateType.SMS_CUSTWINLOSS_OPEN:
-                            case SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN:
+                            //case SMSTemplateType.SMS_SCMV3_CUSTWINLOSS_OPEN:
                                 #region SMS_CUSTWINLOSS_OPEN || SMS_CUSTWINLOSS_EXIT || SMS_SCMV3_CUSTWINLOSS_OPEN
                                 _CustWinLossLst = _dc.GetSMSCustWinLoss(pRt.pRowID).ToList();
                                 if (_CustWinLossLst.Count > 0) {
@@ -2934,68 +2934,68 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsDataObj = __changePwdModel;
                                 #endregion
                                 break;
-                            case SMSTemplateType.SMS_SCMV3_CUSTSTORE:
-                                #region SMS_SCMV3_CUSTSTORE
-                                _CustChipTranStore = _dc.GetSMSCustChip(pRt.pRowID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_CustChipTranStore.wAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _telbCust = _dc.GetTelbCustomer_ByRowID(_CustChipTranStore.wCustomerRid).FirstOrDefault();
-                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
-                                _custWrittenLang = _telbCust.wTelbWrittenLang;
-                                _smsEbolaKey = "custstore";
-                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_CUSTSTORE;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
-                                _smsDataObj = _CustChipTranStore;
+                            //case SMSTemplateType.SMS_SCMV3_CUSTSTORE:
+                            //    #region SMS_SCMV3_CUSTSTORE
+                            //    _CustChipTranStore = _dc.GetSMSCustChip(pRt.pRowID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_CustChipTranStore.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _telbCust = _dc.GetTelbCustomer_ByRowID(_CustChipTranStore.wCustomerRid).FirstOrDefault();
+                            //    _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                            //    _custWrittenLang = _telbCust.wTelbWrittenLang;
+                            //    _smsEbolaKey = "custstore";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_SCMV3_CUSTSTORE;
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_SCMV3_CUSTSTORE;
+                            //    _smsDataObj = _CustChipTranStore;
 
-                                _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _CustChipTranStore.wUsrID : (_CustChipTranStore.wUsrID + " " + _CustChipTranStore.wUpdByCName);
-                                _globalModel.wGlobalAuthBy = _displayUserIdOnly ? _CustChipTranStore.wAuthByUsrId : (_CustChipTranStore.wAuthByUsrId + " " + _CustChipTranStore.wAuthByCName);
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP:
-                                #region SMS_SCMV3_TELB_BUYCHIP
-                                SCMv3_GetSMSBuyChipResult _buyChipResult = _dc.SCMv3_GetSMSBuyChip(pRt.pRowID).FirstOrDefault();
-                                _telbCust = _dc.GetTelbCustomer_ByRowID(_buyChipResult.wCustomerRID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
-                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
-                                _custWrittenLang = _telbCust.wTelbWrittenLang;
-                                _smsEbolaKey = "vwCustomer";
-                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_BUYCHIP;
-                                _smsRecipientType = RecipientType.CUSTOMER;
-                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP;
+                            //    _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _CustChipTranStore.wUsrID : (_CustChipTranStore.wUsrID + " " + _CustChipTranStore.wUpdByCName);
+                            //    _globalModel.wGlobalAuthBy = _displayUserIdOnly ? _CustChipTranStore.wAuthByUsrId : (_CustChipTranStore.wAuthByUsrId + " " + _CustChipTranStore.wAuthByCName);
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP:
+                            //    #region SMS_SCMV3_TELB_BUYCHIP
+                            //    SCMv3_GetSMSBuyChipResult _buyChipResult = _dc.SCMv3_GetSMSBuyChip(pRt.pRowID).FirstOrDefault();
+                            //    _telbCust = _dc.GetTelbCustomer_ByRowID(_buyChipResult.wCustomerRID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_telbCust.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                            //    _custlang = LanguageUtils.CountryCodeToLangCode(_telbCust.wTelbWrittenLang);
+                            //    _custWrittenLang = _telbCust.wTelbWrittenLang;
+                            //    _smsEbolaKey = "vwCustomer";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_BUYCHIP;
+                            //    _smsRecipientType = RecipientType.CUSTOMER;
+                            //    _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_BUYCHIP;
 
-                                _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _buyChipResult.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
-                                _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _buyChipResult.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
+                            //    _telbCust.wCageCName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _buyChipResult.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompCName ?? "").FirstOrDefault();
+                            //    _telbCust.wCageEName = _dc.GetCompanyLineGrp().Where(q => q.wCompNo == _buyChipResult.wCompNo && q.wExpireYearMth == "" && q.wLineGrp == "").Select(p => p.wLineGrpCompEName ?? "").FirstOrDefault();
 
-                                if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
-                                    _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
-                                    _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
-                                } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
-                                    _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
-                                    _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
-                                } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
-                                    _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
-                                    _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
-                                }
+                            //    if (_telbCust.wAgentCode_Old == _telb_LuckyStar_AgentCode || _telbCust.wAgentCode == _telb_LuckyStar_AgentCode) {
+                            //        _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                            //        _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                            //    } else if (_telbCust.wAgentCode_Old == _telb_Elite_AgentCode || _telbCust.wAgentCode == _telb_Elite_AgentCode) {
+                            //        _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                            //        _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                            //    } else if (_telbCust.wAgentCode_Old == _telb_JD_AgentCode || _telbCust.wAgentCode == _telb_JD_AgentCode) {
+                            //        _telbCust.wCageCName = _telbCust.wCageCName.Replace("太陽城", "");
+                            //        _telbCust.wCageEName = _telbCust.wCageEName.Replace("Suncity", "");
+                            //    }
 
-                                _telbCust.wAmount = _buyChipResult.wAmount;
-                                _telbCust.wTelbCreditAvaliable = _buyChipResult.wTelbCreditAvaliable ?? 0;
-                                _smsDataObj = _telbCust;
-                                break;
-                            #endregion
-                            case SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET://R#54745, OP#23490, [API+SP] 電投賬戶至好E投錢包（E城）
-                                #region SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET
-                                SCMv3_GetSMSTelebetFundOutToEasyBetResult _SCMv3_SMSTelebetFundOutToEasyBetResult = _dc.SCMv3_GetSMSTelebetFundOutToEasyBet(pRt.pRowID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_SCMv3_SMSTelebetFundOutToEasyBetResult.wAgentCodeIn).FirstOrDefault();
-                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
-                                _smsEbolaKey = "fund";
-                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET;
-                                _smsDataObj = _SCMv3_SMSTelebetFundOutToEasyBetResult;
-                                break;
-                            #endregion
+                            //    _telbCust.wAmount = _buyChipResult.wAmount;
+                            //    _telbCust.wTelbCreditAvaliable = _buyChipResult.wTelbCreditAvaliable ?? 0;
+                            //    _smsDataObj = _telbCust;
+                            //    break;
+                            //#endregion
+                            //case SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET://R#54745, OP#23490, [API+SP] 電投賬戶至好E投錢包（E城）
+                            //    #region SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET
+                            //    SCMv3_GetSMSTelebetFundOutToEasyBetResult _SCMv3_SMSTelebetFundOutToEasyBetResult = _dc.SCMv3_GetSMSTelebetFundOutToEasyBet(pRt.pRowID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_SCMv3_SMSTelebetFundOutToEasyBetResult.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                            //    _smsEbolaKey = "fund";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET;
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_FUND_OUT_TO_EASYBET;
+                            //    _smsDataObj = _SCMv3_SMSTelebetFundOutToEasyBetResult;
+                            //    break;
+                            //#endregion
                             case SMSTemplateType.SMS_AGENT_TIERS:
                                 #region SMS_AGENT_TIERS
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
@@ -3027,18 +3027,18 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsDataObj = _SMSAgentTiers;
                                 break;
                             #endregion
-                            case SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT://電投買點（E城）
-                                #region SMS_SCMV3_TELB_AGENT_BUYPOINT
-                                SCMv3_GetSMSTelebeAgentBuyPointResult _SCMv3_GetSMSTelebeAgentBuyPointResult = _dc.SCMv3_GetSMSTelebeAgentBuyPoint(pRt.pRowID).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_SCMv3_GetSMSTelebeAgentBuyPointResult.wAgentCodeIn).FirstOrDefault();
-                                _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
-                                _smsEbolaKey = "TelbAgentBuyChip";
-                                _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
-                                _smsDataObj = _SCMv3_GetSMSTelebeAgentBuyPointResult;
-                                break;
-                            #endregion
+                            //case SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT://電投買點（E城）
+                            //    #region SMS_SCMV3_TELB_AGENT_BUYPOINT
+                            //    SCMv3_GetSMSTelebeAgentBuyPointResult _SCMv3_GetSMSTelebeAgentBuyPointResult = _dc.SCMv3_GetSMSTelebeAgentBuyPoint(pRt.pRowID).FirstOrDefault();
+                            //    _agent = _dc.GetAgent_ByKey(_SCMv3_GetSMSTelebeAgentBuyPointResult.wAgentCodeIn).FirstOrDefault();
+                            //    _lang = "zh-TW";//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                            //    _smsEbolaKey = "TelbAgentBuyChip";
+                            //    _smsEbolaTemplateType = TemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
+                            //    _smsRecipientType = RecipientType.AGENT;
+                            //    _smsTemplateType = SMSTemplateType.SMS_SCMV3_TELB_AGENT_BUYPOINT;
+                            //    _smsDataObj = _SCMv3_GetSMSTelebeAgentBuyPointResult;
+                            //    break;
+                            //#endregion
                             case SMSTemplateType.SMS_EXPENSE://OP#30626 卡消費管理增加發送信息功能
                                 #region SMS_EXPENSE
 
@@ -4278,13 +4278,13 @@ namespace RollsMary.Data.Infos.SMS {
                                     _ChipTranStore = _dc.GetSMSChip(transferResult.RowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
 
                                     decimal? _ratio = null;
-                                    if (pRt.pFlowCd == "EasyBetWallet_V3" || pRt.pFlowCd == "SCMv3_EasyBet") {
-                                        var _u = _dc.SCMv3_GetTelebetWalletTranByRowID(pRt.pTelebetWalletRowID).FirstOrDefault();
-                                        _ratio = _u?.Ratio;
-                                    } else {
-                                        var _u = _dc.GetTelebetAgentWalletTranByRowID(pRt.pTelebetWalletRowID).FirstOrDefault();
-                                        _ratio = _u?.wRatio;
-                                    }
+                                    //if (pRt.pFlowCd == "EasyBetWallet_V3" || pRt.pFlowCd == "SCMv3_EasyBet") {
+                                    //    var _u = _dc.SCMv3_GetTelebetWalletTranByRowID(pRt.pTelebetWalletRowID).FirstOrDefault();
+                                    //    _ratio = _u?.Ratio;
+                                    //} else {
+                                    //    var _u = _dc.GetTelebetAgentWalletTranByRowID(pRt.pTelebetWalletRowID).FirstOrDefault();
+                                    //    _ratio = _u?.wRatio;
+                                    //}
 
                                     if (string.IsNullOrEmpty(smsCentreModel.wAgentCode)) {
                                         smsCentreModel.wAgentCode = _ChipTranStore.wAgentCode;
@@ -4861,11 +4861,11 @@ namespace RollsMary.Data.Infos.SMS {
                     _SMSCapitalTranModel.wWrittenLang = lang;
                     dataModel = _SMSCapitalTranModel;
                     break;
-                case SMSTemplateType.SMS_EASYBET_FUNDIN:
-                    Share.Models.SMS.SMSTelebetFundInModel _SMSTelebetFundInModel = dataModel.CastWithPropertyNames<Share.Models.SMS.SMSTelebetFundInModel>();
-                    _SMSTelebetFundInModel.wWrittenLang = lang;
-                    dataModel = _SMSTelebetFundInModel;
-                    break;
+                //case SMSTemplateType.SMS_EASYBET_FUNDIN:
+                //    Share.Models.SMS.SMSTelebetFundInModel _SMSTelebetFundInModel = dataModel.CastWithPropertyNames<Share.Models.SMS.SMSTelebetFundInModel>();
+                //    _SMSTelebetFundInModel.wWrittenLang = lang;
+                //    dataModel = _SMSTelebetFundInModel;
+                //    break;
                 //case SMSTemplateType.SMS_IOU:
                 //case SMSTemplateType.SMS_IOURTN:
                 //case SMSTemplateType.SMS_IOURTN_FOREIGN:

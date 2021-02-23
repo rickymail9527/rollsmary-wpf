@@ -11665,9 +11665,9 @@
   <!--<data name="txtTelbCust" xml:space="preserve">
     <value>電投客人</value>
   </data>-->
-  <data name="txtTelbCustWallet" xml:space="preserve">
+  <!--<data name="txtTelbCustWallet" xml:space="preserve">
     <value>客人錢包(萬)</value>
-  </data>
+  </data>-->
   <!--<data name="txtTelbDetail" xml:space="preserve">
     <value>電投</value>
   </data>-->
@@ -11941,9 +11941,9 @@
   <data name="txtTotCustCashChip" xml:space="preserve">
     <value>總客人存卡</value>
   </data>
-  <data name="txtTotCustWallet" xml:space="preserve">
+  <!--<data name="txtTotCustWallet" xml:space="preserve">
     <value>總錢包</value>
-  </data>
+  </data>-->
   <data name="txtTotInsSave" xml:space="preserve">
     <value>總暫存</value>
   </data>
@@ -27499,9 +27499,9 @@
   <data name="wIOURefNo" xml:space="preserve">
     <value>IOU單號</value>
   </data>
-  <data name="txtTelbAgentWallet" xml:space="preserve">
+  <!--<data name="txtTelbAgentWallet" xml:space="preserve">
     <value>好E投錢包</value>
-  </data>
+  </data>-->
   <data name="action_BASICINFO_type" xml:space="preserve">
     <value>資本資料</value>
   </data>
@@ -27745,9 +27745,9 @@
   <!--<data name="typeTELEBWALLETTRAN_SCMRPT_Core" xml:space="preserve">
     <value>錢包出入數(SCM)報表</value>
   </data>-->
-  <data name="typeTELEBWALLETTRAN_SCMRPT_Report" xml:space="preserve">
+  <!--<data name="typeTELEBWALLETTRAN_SCMRPT_Report" xml:space="preserve">
     <value>錢包出入數(SCM)報表</value>
-  </data>
+  </data>-->
   <data name="msgRepeatCardCode" xml:space="preserve">
     <value>不能使用重複的卡號碼</value>
   </data>
@@ -27853,7 +27853,7 @@
   <data name="txtRole" xml:space="preserve">
     <value>權限</value>
   </data>
-  <data name="wOutAmountPoint" xml:space="preserve">
+  <!--<data name="wOutAmountPoint" xml:space="preserve">
     <value>客人錢包點數(萬)</value>
   </data>
   <data name="wRemainAmountPoint" xml:space="preserve">
@@ -27861,7 +27861,7 @@
   </data>
   <data name="txtWalletBalAmount" xml:space="preserve">
     <value>錢包金額</value>
-  </data>
+  </data>-->
   <data name="txtTelbBPlayRatio_0_10k" xml:space="preserve">
     <value>零佔(萬)</value>
   </data>
@@ -28778,12 +28778,12 @@
   <data name="wTtlChip" xml:space="preserve">
     <value>存卡月結的總額度</value>
   </data>
-  <data name="txtTelbWalletAgentAssignPoint" xml:space="preserve">
+  <!--<data name="txtTelbWalletAgentAssignPoint" xml:space="preserve">
     <value>電投戶口錢包(好E投買點)</value>
   </data>
   <data name="txtTelbWalletCustFundOut" xml:space="preserve">
     <value>電投戶口錢包(好E投客人退點)</value>
-  </data>
+  </data>-->
   <data name="typeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report" xml:space="preserve">
     <value>好E投結餘點報表</value>
   </data>
@@ -29750,9 +29750,9 @@
   <data name="txtDefaultPointSet_S" xml:space="preserve">
     <value>(股東)積分預設值</value>
   </data>
-  <data name="txtTelebetWalletReset" xml:space="preserve">
+  <!--<data name="txtTelebetWalletReset" xml:space="preserve">
     <value>清空錢包</value>
-  </data>
+  </data>-->
   <data name="txtBfExpireSpecialComm" xml:space="preserve">
     <value>前過期佣金差額</value>
   </data>
@@ -30440,9 +30440,9 @@
   <data name="txtAppsAuth" xml:space="preserve">
     <value>Apps授權</value>
   </data>
-  <data name="txtAu_Wallet" xml:space="preserve">
+  <!--<data name="txtAu_Wallet" xml:space="preserve">
     <value>錢包消費</value>
-  </data>
+  </data>-->
   <data name="typeAGENTPROFILE_Core" xml:space="preserve">
     <value>股東下線設定</value>
   </data>
@@ -30494,24 +30494,24 @@
   <data name="wBPlayCashAmt" xml:space="preserve">
     <value>取現</value>
   </data>
-  <data name="txtTelbWallet" xml:space="preserve">
+  <!--<data name="txtTelbWallet" xml:space="preserve">
     <value>好E投錢包v3</value>
-  </data>
+  </data>-->
   <data name="txtAmountActual" xml:space="preserve">
     <value>實際金額(萬)</value>
   </data>
-  <data name="wRemainAmountActual" xml:space="preserve">
+  <!--<data name="wRemainAmountActual" xml:space="preserve">
     <value>錢包餘點實際金額(萬)</value>
-  </data>
+  </data>-->
   <data name="txtSMSSCMv3BuyChip" xml:space="preserve">
     <value>買碼</value>
   </data>
   <data name="txtSMSSCMv3TelbExit" xml:space="preserve">
     <value>離場</value>
   </data>
-  <data name="txtSMSSCMv3TelbWalletAgentAssignPoint" xml:space="preserve">
+  <!--<data name="txtSMSSCMv3TelbWalletAgentAssignPoint" xml:space="preserve">
     <value>電投戶口錢包(好E投買點)</value>
-  </data>
+  </data>-->
   <data name="txtLeaveRemarkAction_S" xml:space="preserve">
     <value>轉</value>
   </data>
@@ -30548,9 +30548,9 @@
   <data name="wDeptRequestRoomEventType" xml:space="preserve">
     <value>特別事件</value>
   </data>
-  <data name="txtSMSSCMv3TelbWalletCustFundOut" xml:space="preserve">
+  <!--<data name="txtSMSSCMv3TelbWalletCustFundOut" xml:space="preserve">
     <value>電投戶口錢包(好E投客人退點)</value>
-  </data>
+  </data>-->
   <data name="global_msgAvailableFundInLimit" xml:space="preserve">
     <value>金額超過上限</value>
   </data>
@@ -30575,15 +30575,15 @@
   <data name="txtTeleBetGameHistTranTypeCd_MFO" xml:space="preserve">
     <value>客人提取</value>
   </data>
-  <data name="txtSMSSCMv3TelbFundInFromEasyBet" xml:space="preserve">
+  <!--<data name="txtSMSSCMv3TelbFundInFromEasyBet" xml:space="preserve">
     <value>好E投錢包至電投賬戶</value>
-  </data>
+  </data>-->
   <data name="msgErrorNotice" xml:space="preserve">
     <value>錯誤提示</value>
   </data>
-  <data name="txtSMSSCMv3TelbFundOutToEasyBet" xml:space="preserve">
+  <!--<data name="txtSMSSCMv3TelbFundOutToEasyBet" xml:space="preserve">
     <value>電投賬戶至好E投錢包</value>
-  </data>
+  </data>-->
   <data name="txtSMSSCMv3TelbAgentDailySum" xml:space="preserve">
     <value>每日電投總結</value>
   </data>
@@ -30593,9 +30593,9 @@
   <!--<data name="typeRETELEBTDAILYRPTSCMV3_REPORT" xml:space="preserve">
     <value>日結報表(E城)</value>
   </data>-->
-  <data name="typeTELEBWALLETTRAN_SCMV3_RPT_REPORT" xml:space="preserve">
+  <!--<data name="typeTELEBWALLETTRAN_SCMV3_RPT_REPORT" xml:space="preserve">
     <value>錢包出入數(E城)報表</value>
-  </data>
+  </data>-->
   <!--<data name="typeTELEBETTRANTRANSFERFUND_SCMV3_RPT_REPORT" xml:space="preserve">
     <value>E城點數轉移報表</value>
   </data>-->
@@ -30857,12 +30857,12 @@
   <data name="txtTeleBetGameHistTranTypeCd_PSC" xml:space="preserve">
     <value>道具碼賣碼(泥碼-&gt;現金碼)</value>
   </data>
-  <data name="txtTeleBetGameHistTranTypeCd_TFI" xml:space="preserve">
+  <!--<data name="txtTeleBetGameHistTranTypeCd_TFI" xml:space="preserve">
     <value>客人在V1 錢包存入, 錢是來自V2錢包</value>
   </data>
   <data name="txtTeleBetGameHistTranTypeCd_TFO" xml:space="preserve">
     <value>客人在V2 錢包提取, 搬去V1 錢包</value>
-  </data>
+  </data>-->
   <data name="txtTeleBetGameHistTranTypeCd_PT" xml:space="preserve">
     <value>小費</value>
   </data>

@@ -35,236 +35,236 @@ namespace RollsMary.Data.Infos.Report {
             //    //ShowMsg global_msgErrDateRange
 
             //}
-            try {
-                if (string.IsNullOrEmpty(pYearMth)) {
-                    string _templatePath = __currDirectory + "ExcelTemplate\\RptRETELEBTRPT.xlsx";
+            //try {
+            //    if (string.IsNullOrEmpty(pYearMth)) {
+            //        string _templatePath = __currDirectory + "ExcelTemplate\\RptRETELEBTRPT.xlsx";
 
-                    ReportInfo rptInfo = new ReportInfo();
+            //        ReportInfo rptInfo = new ReportInfo();
 
-                    List<GetRptEasyBetResult> _lst = rptInfo.GetRptEasyBet(pAgentCodeIn, pFDate, pTDate, pAlreadyExit, pIsSysTran);
+            //        List<GetRptEasyBetResult> _lst = rptInfo.GetRptEasyBet(pAgentCodeIn, pFDate, pTDate, pAlreadyExit, pIsSysTran);
 
-                    __excel = ExcelFile.Load(_templatePath);
-                    ExcelWorksheet _ws = __excel.Worksheets[0];
+            //        __excel = ExcelFile.Load(_templatePath);
+            //        ExcelWorksheet _ws = __excel.Worksheets[0];
 
-                    _ws.Cells["A1"].Value = pAlreadyExit == "O" ? Lang.txtEasyBet_O : Lang.txtEasyBet_C;
-                    _ws.Cells["C2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
-                    string _date = "";
-                    if (pFDate != null) _date = Lang.txtFr + " " + pFDate.Value.ToString("yyyy/MM/dd");
-                    if (pTDate != null) _date = _date + " " + Lang.txtTo + " " + pTDate.Value.ToString("yyyy/MM/dd");
-                    _ws.Cells["C3"].Value = _date;
-                    _ws.Cells["T3"].Value = Lang.global_txtIsSystemProcess;
+            //        _ws.Cells["A1"].Value = pAlreadyExit == "O" ? Lang.txtEasyBet_O : Lang.txtEasyBet_C;
+            //        _ws.Cells["C2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
+            //        string _date = "";
+            //        if (pFDate != null) _date = Lang.txtFr + " " + pFDate.Value.ToString("yyyy/MM/dd");
+            //        if (pTDate != null) _date = _date + " " + Lang.txtTo + " " + pTDate.Value.ToString("yyyy/MM/dd");
+            //        _ws.Cells["C3"].Value = _date;
+            //        _ws.Cells["T3"].Value = Lang.global_txtIsSystemProcess;
 
-                    if (_lst.Count > 0) {
-                        long? _curSesstionID = -1;
+            //        if (_lst.Count > 0) {
+            //            long? _curSesstionID = -1;
 
-                        int _StartRow = 5;
+            //            int _StartRow = 5;
 
-                        var SaveCageList = _lst.Select(x => new { x.wSessionID, x.wSavingCageCodeIn, x.wSavingCageCName, x.wCapital }).Distinct();
-                        var BetCageList = _lst.Select(x => new { x.wSessionID, x.wBetCageCodeIn, x.wBetCageCName, x.wRolling, x.wWinLoss }).Distinct();
-                        var WithdrawList = _lst.Select(x => new { x.wSessionID, x.wWithdrawCageCodeIn, x.wWithdrawCageCName, x.wPartialWithdraw, x.wOutWithdraw }).Distinct();
-                        List<SessionStartRow> RowList = new List<SessionStartRow>();
+            //            var SaveCageList = _lst.Select(x => new { x.wSessionID, x.wSavingCageCodeIn, x.wSavingCageCName, x.wCapital }).Distinct();
+            //            var BetCageList = _lst.Select(x => new { x.wSessionID, x.wBetCageCodeIn, x.wBetCageCName, x.wRolling, x.wWinLoss }).Distinct();
+            //            var WithdrawList = _lst.Select(x => new { x.wSessionID, x.wWithdrawCageCodeIn, x.wWithdrawCageCName, x.wPartialWithdraw, x.wOutWithdraw }).Distinct();
+            //            List<SessionStartRow> RowList = new List<SessionStartRow>();
 
-                        foreach (GetRptEasyBetResult item in _lst.OrderBy(x => x.wSessionID)) {
+            //            foreach (GetRptEasyBetResult item in _lst.OrderBy(x => x.wSessionID)) {
 
-                            if (item.wSessionID != _curSesstionID) {
-                                RowList.Add(new SessionStartRow {
-                                    wSessionID = item.wSessionID,
-                                    wStartRow = _StartRow
-                                });
+            //                if (item.wSessionID != _curSesstionID) {
+            //                    RowList.Add(new SessionStartRow {
+            //                        wSessionID = item.wSessionID,
+            //                        wStartRow = _StartRow
+            //                    });
 
-                                //int EmptyRow = 0;
+            //                    //int EmptyRow = 0;
 
-                                _ws.Cells["A" + _StartRow].Value = item.wSessionID;
-                                _ws.Cells["B" + _StartRow].Value = item.wInDateTime.ToString();
-                                _ws.Cells["C" + _StartRow].Value = item.wOutDateTime == Convert.ToDateTime("1900-01-01") ? "" : item.wOutDateTime.ToString();
-                                _ws.Cells["D" + _StartRow].Value = item.wCurrCode;
-                                _ws.Cells["E" + _StartRow].Value = item.wBPlayTranRefNo;
-                                _ws.Cells["F" + _StartRow].Value = (item.wBplayRaito ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
-                                _ws.Cells["G" + _StartRow].Value = item.wTelbCustomerID;
-                                _ws.Cells["H" + _StartRow].Value = item.wCustCName;
-                                _ws.Cells["I" + _StartRow].Value = item.wOpenCageCName;
+            //                    _ws.Cells["A" + _StartRow].Value = item.wSessionID;
+            //                    _ws.Cells["B" + _StartRow].Value = item.wInDateTime.ToString();
+            //                    _ws.Cells["C" + _StartRow].Value = item.wOutDateTime == Convert.ToDateTime("1900-01-01") ? "" : item.wOutDateTime.ToString();
+            //                    _ws.Cells["D" + _StartRow].Value = item.wCurrCode;
+            //                    _ws.Cells["E" + _StartRow].Value = item.wBPlayTranRefNo;
+            //                    _ws.Cells["F" + _StartRow].Value = (item.wBplayRaito ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+            //                    _ws.Cells["G" + _StartRow].Value = item.wTelbCustomerID;
+            //                    _ws.Cells["H" + _StartRow].Value = item.wCustCName;
+            //                    _ws.Cells["I" + _StartRow].Value = item.wOpenCageCName;
 
-                                _ws.Cells["P" + _StartRow].Value = 0;
-                                _ws.Cells["Q" + _StartRow].Value = 0;
-                                _ws.Cells["R" + _StartRow].Value = item.wStatus;
-                                _ws.Cells["S" + _StartRow].Value = item.wExchangeStatus;
-                                if (item.wIsSysTran == "Y")
-                                    _ws.Cells["T" + _StartRow].Value = Lang.txtStatusYes;
-                                else
-                                    _ws.Cells["T" + _StartRow].Value = Lang.global_txtNo;
+            //                    _ws.Cells["P" + _StartRow].Value = 0;
+            //                    _ws.Cells["Q" + _StartRow].Value = 0;
+            //                    _ws.Cells["R" + _StartRow].Value = item.wStatus;
+            //                    _ws.Cells["S" + _StartRow].Value = item.wExchangeStatus;
+            //                    if (item.wIsSysTran == "Y")
+            //                        _ws.Cells["T" + _StartRow].Value = Lang.txtStatusYes;
+            //                    else
+            //                        _ws.Cells["T" + _StartRow].Value = Lang.global_txtNo;
 
-                                _curSesstionID = item.wSessionID;
+            //                    _curSesstionID = item.wSessionID;
 
-                                SetRowStyle(_ws, _StartRow, false, 18);
+            //                    SetRowStyle(_ws, _StartRow, false, 18);
 
-                                _StartRow = SaveCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() > BetCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count()
-                                        ? SaveCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() > WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() ? _StartRow + SaveCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() : _StartRow + WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count()
-                                        : BetCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() > WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() ? _StartRow + BetCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() : _StartRow + WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count();
+            //                    _StartRow = SaveCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() > BetCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count()
+            //                            ? SaveCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() > WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() ? _StartRow + SaveCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() : _StartRow + WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count()
+            //                            : BetCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() > WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() ? _StartRow + BetCageList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count() : _StartRow + WithdrawList.Where(x => x.wSessionID.Equals(item.wSessionID)).Count();
 
-                                //_StartRow = _StartRow - 1;
-                            }
-                        }
+            //                    //_StartRow = _StartRow - 1;
+            //                }
+            //            }
 
-                        SetRowStyle(_ws, _StartRow - 1, true, 18);
+            //            SetRowStyle(_ws, _StartRow - 1, true, 18);
 
 
-                        _StartRow = 4;
+            //            _StartRow = 4;
 
-                        long? _lastSaveCageSessionID = 0;
+            //            long? _lastSaveCageSessionID = 0;
 
-                        foreach (var item in SaveCageList.OrderBy(x => x.wSessionID)) {
-                            if (_StartRow == 4) _lastSaveCageSessionID = item.wSessionID;
-                            _StartRow = _lastSaveCageSessionID == item.wSessionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.wSessionID)).Select(x => x.wStartRow).FirstOrDefault();
-                            _ws.Cells["J" + _StartRow].Value = item.wSavingCageCName;
-                            _ws.Cells["K" + _StartRow].Value = FormatAmount(item.wCapital);
-                            SetRowStyle(_ws, _StartRow, false, 18);
+            //            foreach (var item in SaveCageList.OrderBy(x => x.wSessionID)) {
+            //                if (_StartRow == 4) _lastSaveCageSessionID = item.wSessionID;
+            //                _StartRow = _lastSaveCageSessionID == item.wSessionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.wSessionID)).Select(x => x.wStartRow).FirstOrDefault();
+            //                _ws.Cells["J" + _StartRow].Value = item.wSavingCageCName;
+            //                _ws.Cells["K" + _StartRow].Value = FormatAmount(item.wCapital);
+            //                SetRowStyle(_ws, _StartRow, false, 18);
 
-                            _lastSaveCageSessionID = item.wSessionID;
+            //                _lastSaveCageSessionID = item.wSessionID;
 
 
 
-                        }
+            //            }
 
-                        _StartRow = 4;
-                        long? _curSaveBetSessionID = 0;
+            //            _StartRow = 4;
+            //            long? _curSaveBetSessionID = 0;
 
-                        foreach (var item in BetCageList.OrderBy(x => x.wSessionID)) {
-                            if (_StartRow == 4) _curSaveBetSessionID = item.wSessionID;
+            //            foreach (var item in BetCageList.OrderBy(x => x.wSessionID)) {
+            //                if (_StartRow == 4) _curSaveBetSessionID = item.wSessionID;
 
-                            _StartRow = _curSaveBetSessionID == item.wSessionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.wSessionID)).Select(x => x.wStartRow).FirstOrDefault();
-                            _ws.Cells["L" + _StartRow].Value = item.wBetCageCName;
-                            _ws.Cells["M" + _StartRow].Value = FormatAmount(item.wRolling);
-                            _ws.Cells["N" + _StartRow].Value = FormatAmount(item.wWinLoss);
+            //                _StartRow = _curSaveBetSessionID == item.wSessionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.wSessionID)).Select(x => x.wStartRow).FirstOrDefault();
+            //                _ws.Cells["L" + _StartRow].Value = item.wBetCageCName;
+            //                _ws.Cells["M" + _StartRow].Value = FormatAmount(item.wRolling);
+            //                _ws.Cells["N" + _StartRow].Value = FormatAmount(item.wWinLoss);
 
-                            SetRowStyle(_ws, _StartRow, false, 18);
-                            _curSaveBetSessionID = item.wSessionID;
-                        }
+            //                SetRowStyle(_ws, _StartRow, false, 18);
+            //                _curSaveBetSessionID = item.wSessionID;
+            //            }
 
-                        _StartRow = 4;
-                        long? _curWithdrawSessionID = 0;
+            //            _StartRow = 4;
+            //            long? _curWithdrawSessionID = 0;
 
-                        foreach (var item in WithdrawList.OrderBy(x => x.wSessionID)) {
-                            if (_StartRow == 4) _curWithdrawSessionID = item.wSessionID;
+            //            foreach (var item in WithdrawList.OrderBy(x => x.wSessionID)) {
+            //                if (_StartRow == 4) _curWithdrawSessionID = item.wSessionID;
 
-                            _StartRow = _curWithdrawSessionID == item.wSessionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.wSessionID)).Select(x => x.wStartRow).FirstOrDefault();
-                            _ws.Cells["O" + _StartRow].Value = item.wWithdrawCageCName;
-                            _ws.Cells["P" + _StartRow].Value = FormatAmount(item.wPartialWithdraw);
-                            _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.wOutWithdraw);
+            //                _StartRow = _curWithdrawSessionID == item.wSessionID ? _StartRow + 1 : RowList.Where(x => x.wSessionID.Equals(item.wSessionID)).Select(x => x.wStartRow).FirstOrDefault();
+            //                _ws.Cells["O" + _StartRow].Value = item.wWithdrawCageCName;
+            //                _ws.Cells["P" + _StartRow].Value = FormatAmount(item.wPartialWithdraw);
+            //                _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.wOutWithdraw);
 
-                            SetRowStyle(_ws, _StartRow, false, 18);
-                            _curWithdrawSessionID = item.wSessionID;
-                        }
-                    }
-                } else {
-                    string _templatePath = __currDirectory + "ExcelTemplate\\RptRETELEBTROLLINGRPT.xlsx";
+            //                SetRowStyle(_ws, _StartRow, false, 18);
+            //                _curWithdrawSessionID = item.wSessionID;
+            //            }
+            //        }
+            //    } else {
+            //        string _templatePath = __currDirectory + "ExcelTemplate\\RptRETELEBTROLLINGRPT.xlsx";
 
-                    ReportInfo rptInfo = new ReportInfo();
+            //        ReportInfo rptInfo = new ReportInfo();
 
-                    List<GetRptEasyBetRollingResult> _lst = rptInfo.GetRptEasyBetRolling(pAgentCodeIn, pYearMth);
+            //        List<GetRptEasyBetRollingResult> _lst = rptInfo.GetRptEasyBetRolling(pAgentCodeIn, pYearMth);
 
-                    __excel = ExcelFile.Load(_templatePath);
-                    ExcelWorksheet _ws = __excel.Worksheets[0];
+            //        __excel = ExcelFile.Load(_templatePath);
+            //        ExcelWorksheet _ws = __excel.Worksheets[0];
 
-                    _ws.Cells["C2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
-                    _ws.Cells["C3"].Value = pYearMth;
+            //        _ws.Cells["C2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
+            //        _ws.Cells["C3"].Value = pYearMth;
 
-                    if (_lst.Count > 0) {
+            //        if (_lst.Count > 0) {
 
-                        long? _curSesstionID = -1;
+            //            long? _curSesstionID = -1;
 
-                        int _StartRow = 5;
+            //            int _StartRow = 5;
 
-                        foreach (GetRptEasyBetRollingResult item in _lst.OrderBy(x => x.wSessionID).ThenBy(x => x.wStatus)) {
+            //            foreach (GetRptEasyBetRollingResult item in _lst.OrderBy(x => x.wSessionID).ThenBy(x => x.wStatus)) {
 
-                            if (item.wSessionID != _curSesstionID) {
-                                _ws.Cells["A" + _StartRow].Value = item.wSessionID;
-                                _ws.Cells["B" + _StartRow].Value = item.wCurrCode;
-                                _ws.Cells["C" + _StartRow].Value = item.wBPlayTranRefNo;
-                                _ws.Cells["D" + _StartRow].Value = (item.wBplayRaito ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
-                                _ws.Cells["E" + _StartRow].Value = item.wTelbCustomerID;
-                                _ws.Cells["F" + _StartRow].Value = item.wCustCName;
-                                _ws.Cells["O" + _StartRow].Value = item.wStatus;
-                            }
+            //                if (item.wSessionID != _curSesstionID) {
+            //                    _ws.Cells["A" + _StartRow].Value = item.wSessionID;
+            //                    _ws.Cells["B" + _StartRow].Value = item.wCurrCode;
+            //                    _ws.Cells["C" + _StartRow].Value = item.wBPlayTranRefNo;
+            //                    _ws.Cells["D" + _StartRow].Value = (item.wBplayRaito ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+            //                    _ws.Cells["E" + _StartRow].Value = item.wTelbCustomerID;
+            //                    _ws.Cells["F" + _StartRow].Value = item.wCustCName;
+            //                    _ws.Cells["O" + _StartRow].Value = item.wStatus;
+            //                }
 
-                            _ws.Cells["G" + _StartRow].Value = item.wCageCName;
-                            _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wWinLossSum);
-                            _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wCashRoll);
-                            _ws.Cells["J" + _StartRow].Value = FormatAmount(item.wCapitalRoll);
-                            _ws.Cells["K" + _StartRow].Value = FormatAmount(item.wMIRoll);
-                            _ws.Cells["L" + _StartRow].Value = FormatAmount(item.wMCashRoll);
-                            _ws.Cells["M" + _StartRow].Value = FormatAmount(item.wIOURoll);
-                            _ws.Cells["N" + _StartRow].Value = FormatAmount(item.wCIOURoll);
-                            _ws.Cells["P" + _StartRow].Value = FormatAmount(item.wRollSum);
-                            _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.wSettleCommission);
-                            _ws.Cells["R" + _StartRow].Value = item.wSettleInstantAgentCode;
+            //                _ws.Cells["G" + _StartRow].Value = item.wCageCName;
+            //                _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wWinLossSum);
+            //                _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wCashRoll);
+            //                _ws.Cells["J" + _StartRow].Value = FormatAmount(item.wCapitalRoll);
+            //                _ws.Cells["K" + _StartRow].Value = FormatAmount(item.wMIRoll);
+            //                _ws.Cells["L" + _StartRow].Value = FormatAmount(item.wMCashRoll);
+            //                _ws.Cells["M" + _StartRow].Value = FormatAmount(item.wIOURoll);
+            //                _ws.Cells["N" + _StartRow].Value = FormatAmount(item.wCIOURoll);
+            //                _ws.Cells["P" + _StartRow].Value = FormatAmount(item.wRollSum);
+            //                _ws.Cells["Q" + _StartRow].Value = FormatAmount(item.wSettleCommission);
+            //                _ws.Cells["R" + _StartRow].Value = item.wSettleInstantAgentCode;
 
-                            SetRowStyle(_ws, _StartRow, false, 17);
+            //                SetRowStyle(_ws, _StartRow, false, 17);
 
-                            _curSesstionID = item.wSessionID;
+            //                _curSesstionID = item.wSessionID;
 
-                            _StartRow++;
+            //                _StartRow++;
 
-                        }
+            //            }
 
-                        SetRowStyle(_ws, _StartRow - 1, true, 17);
-                    }
+            //            SetRowStyle(_ws, _StartRow - 1, true, 17);
+            //        }
 
-                    _ws = __excel.Worksheets[1];
+            //        _ws = __excel.Worksheets[1];
 
-                    _ws.Cells["C2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
-                    _ws.Cells["C3"].Value = pYearMth;
+            //        _ws.Cells["C2"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
+            //        _ws.Cells["C3"].Value = pYearMth;
 
-                    List<GetRptEasyBetRollingSumByCageResult> _slst = rptInfo.GetRptEasyBetRollingSumByCage(pAgentCodeIn, pYearMth);
+            //        List<GetRptEasyBetRollingSumByCageResult> _slst = rptInfo.GetRptEasyBetRollingSumByCage(pAgentCodeIn, pYearMth);
 
-                    if (_lst.Count > 0) {
+            //        if (_lst.Count > 0) {
 
-                        int _StartRow = 5;
+            //            int _StartRow = 5;
 
-                        foreach (GetRptEasyBetRollingSumByCageResult item in _slst.OrderBy(x => x.wCageCName)) {
+            //            foreach (GetRptEasyBetRollingSumByCageResult item in _slst.OrderBy(x => x.wCageCName)) {
 
-                            _ws.Cells["A" + _StartRow].Value = item.wCageCName;
-                            _ws.Cells["B" + _StartRow].Value = item.wCurrCode;
-                            _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wWinLossSum);
-                            _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wCashRoll);
-                            _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wCapitalRoll);
-                            _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wMIRoll);
-                            _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wMCashRoll);
-                            _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wIOURoll);
-                            _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wCIOURoll);
-                            _ws.Cells["J" + _StartRow].Value = FormatAmount(item.wRollSum);
+            //                _ws.Cells["A" + _StartRow].Value = item.wCageCName;
+            //                _ws.Cells["B" + _StartRow].Value = item.wCurrCode;
+            //                _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wWinLossSum);
+            //                _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wCashRoll);
+            //                _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wCapitalRoll);
+            //                _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wMIRoll);
+            //                _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wMCashRoll);
+            //                _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wIOURoll);
+            //                _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wCIOURoll);
+            //                _ws.Cells["J" + _StartRow].Value = FormatAmount(item.wRollSum);
 
-                            SetRowStyle(_ws, _StartRow, false, 9);
+            //                SetRowStyle(_ws, _StartRow, false, 9);
 
-                            _StartRow++;
+            //                _StartRow++;
 
-                            if (FormatAmount(item.wCapitalRollBE) != 0 || FormatAmount(item.wCashRollBE) != 0 || FormatAmount(item.wCIOURollBE) != 0 || FormatAmount(item.wMCashRollBE) != 0 ||
-                                FormatAmount(item.wIOURollBE) != 0 || FormatAmount(item.wMIRollBE) != 0) {
+            //                if (FormatAmount(item.wCapitalRollBE) != 0 || FormatAmount(item.wCashRollBE) != 0 || FormatAmount(item.wCIOURollBE) != 0 || FormatAmount(item.wMCashRollBE) != 0 ||
+            //                    FormatAmount(item.wIOURollBE) != 0 || FormatAmount(item.wMIRollBE) != 0) {
 
-                                _ws.Cells["A" + _StartRow].Value = item.wCageCName + "BE";
-                                _ws.Cells["B" + _StartRow].Value = item.wCurrCode;
-                                _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wWinLossSumBE);
-                                _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wCashRollBE);
-                                _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wCapitalRollBE);
-                                _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wMIRollBE);
-                                _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wMCashRollBE);
-                                _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wIOURollBE);
-                                _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wCIOURollBE);
-                                _ws.Cells["J" + _StartRow].Value = FormatAmount(item.wRollSumBE);
+            //                    _ws.Cells["A" + _StartRow].Value = item.wCageCName + "BE";
+            //                    _ws.Cells["B" + _StartRow].Value = item.wCurrCode;
+            //                    _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wWinLossSumBE);
+            //                    _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wCashRollBE);
+            //                    _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wCapitalRollBE);
+            //                    _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wMIRollBE);
+            //                    _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wMCashRollBE);
+            //                    _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wIOURollBE);
+            //                    _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wCIOURollBE);
+            //                    _ws.Cells["J" + _StartRow].Value = FormatAmount(item.wRollSumBE);
 
-                                _StartRow++;
-                            }
+            //                    _StartRow++;
+            //                }
 
-                        }
+            //            }
 
-                        SetRowStyle(_ws, _StartRow - 1, true, 9);
-                    }
-                }
+            //            SetRowStyle(_ws, _StartRow - 1, true, 9);
+            //        }
+            //    }
 
-                return ExportExcelStream(__excel);
+            //    return ExportExcelStream(__excel);
 
-            } catch (Exception ex) {
-                AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
-            }
+            //} catch (Exception ex) {
+            //    AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
+            //}
 
             return __streamArr;
         }

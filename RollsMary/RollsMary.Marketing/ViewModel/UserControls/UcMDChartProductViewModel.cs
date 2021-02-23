@@ -184,8 +184,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     case "TotalRollingOperate":
                         LoadChartPieData(ResultList.Where(p => p.wGroupCode.Contains(MDChartProductSpreadType.Operate.ToString())).ToList(), MDChartGroupType.TotalRollingOperate, Lang.txtOperate);
                         break;
-                    case "TotalRollingTelebet":
-                    case "TotalRollingTel":
+                    //case "TotalRollingTelebet":
+                    //case "TotalRollingTel":
                         //LoadChartPieData(ResultList.Where(p => p.wGroupCode.Contains(MDChartProductSpreadType.Telebet.ToString())).ToList(), MDChartGroupType.TotalRollingTelebet, Lang.txtTelebet);
                         //break;
                     default:

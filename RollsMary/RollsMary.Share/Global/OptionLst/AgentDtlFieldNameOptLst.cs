@@ -123,7 +123,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "wAu_Shopping", Title = Lang.wAuShopping, wDescr = Lang.AuthIdentityAUTH, KeyID = 91 });
             __lst.Add(new Option() { Key = "wAu_Yacht", Title = Lang.txtAu_Yacht, wDescr = Lang.AuthIdentityAUTH, KeyID = 92 });
             __lst.Add(new Option() { Key = "wAu_Sun_Trip", Title = Lang.txtAu_Sun_Trip, wDescr = Lang.AuthIdentityAUTH, KeyID = 93 });
-            __lst.Add(new Option() { Key = "wAu_Wallet", Title = Lang.txtAu_Wallet, wDescr = Lang.AuthIdentityAUTH, KeyID = 94 });
+            //__lst.Add(new Option() { Key = "wAu_Wallet", Title = Lang.txtAu_Wallet, wDescr = Lang.AuthIdentityAUTH, KeyID = 94 });
             __lst.Add(new Option() { Key = "wAu_Check_Point", Title = Lang.txtAu_Check_Point, wDescr = Lang.AuthIdentityAUTH, KeyID = 95 });
 
             __lst.Add(new Option() { Key = "wAuRemark", Title = Lang.txtRemarkTitle, wDescr = Lang.AuthIdentityAUTH, KeyID = 96 });
@@ -172,7 +172,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "SMS_GRP_PROMO", Title = Lang.type_SMS_GRP_PROMO, wDescr = "", KeyID = 128 });
             __lst.Add(new Option() { Key = "SMS_GRP_ROLLING", Title = Lang.type_SMS_GRP_ROLLING, wDescr = "", KeyID = 129 });
             __lst.Add(new Option() { Key = "SMS_GRP_STORE", Title = Lang.type_SMS_GRP_STORE, wDescr = "", KeyID = 130 });
-            __lst.Add(new Option() { Key = "SMS_GRP_TELEBET", Title = Lang.type_SMS_GRP_TELEBET, wDescr = "", KeyID = 131 });
+            //__lst.Add(new Option() { Key = "SMS_GRP_TELEBET", Title = Lang.type_SMS_GRP_TELEBET, wDescr = "", KeyID = 131 });
             __lst.Add(new Option() { Key = "SMS_GRP_AGENTUPD", Title = Lang.type_SMS_GRP_AGENTUPD, wDescr = "", KeyID = 133 });
 
 

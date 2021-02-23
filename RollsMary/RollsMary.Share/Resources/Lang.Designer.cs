@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -22836,15 +22836,6 @@ namespace RollsMary.Share.Resources {
         public static string txtAu_Sun_Trip {
             get {
                 return ResourceManager.GetString("txtAu_Sun_Trip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 錢包消費.
-        /// </summary>
-        public static string txtAu_Wallet {
-            get {
-                return ResourceManager.GetString("txtAu_Wallet", resourceCulture);
             }
         }
         
@@ -62086,24 +62077,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 好E投錢包至電投賬戶.
-        /// </summary>
-        public static string txtSMSSCMv3TelbFundInFromEasyBet {
-            get {
-                return ResourceManager.GetString("txtSMSSCMv3TelbFundInFromEasyBet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投賬戶至好E投錢包.
-        /// </summary>
-        public static string txtSMSSCMv3TelbFundOutToEasyBet {
-            get {
-                return ResourceManager.GetString("txtSMSSCMv3TelbFundOutToEasyBet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 重發密碼.
         /// </summary>
         public static string txtSMSSCMv3TelbResendPw {
@@ -62127,24 +62100,6 @@ namespace RollsMary.Share.Resources {
         public static string txtSMSSCMv3TelbStartBet {
             get {
                 return ResourceManager.GetString("txtSMSSCMv3TelbStartBet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投戶口錢包(好E投買點).
-        /// </summary>
-        public static string txtSMSSCMv3TelbWalletAgentAssignPoint {
-            get {
-                return ResourceManager.GetString("txtSMSSCMv3TelbWalletAgentAssignPoint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投戶口錢包(好E投客人退點).
-        /// </summary>
-        public static string txtSMSSCMv3TelbWalletCustFundOut {
-            get {
-                return ResourceManager.GetString("txtSMSSCMv3TelbWalletCustFundOut", resourceCulture);
             }
         }
         
@@ -64876,15 +64831,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 好E投錢包.
-        /// </summary>
-        public static string txtTelbAgentWallet {
-            get {
-                return ResourceManager.GetString("txtTelbAgentWallet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 零佔.
         /// </summary>
         public static string txtTelbBPlayRatio_0 {
@@ -64944,15 +64890,6 @@ namespace RollsMary.Share.Resources {
         public static string txtTelbCName {
             get {
                 return ResourceManager.GetString("txtTelbCName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 客人錢包(萬).
-        /// </summary>
-        public static string txtTelbCustWallet {
-            get {
-                return ResourceManager.GetString("txtTelbCustWallet", resourceCulture);
             }
         }
         
@@ -65182,33 +65119,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 好E投錢包v3.
-        /// </summary>
-        public static string txtTelbWallet {
-            get {
-                return ResourceManager.GetString("txtTelbWallet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投戶口錢包(好E投買點).
-        /// </summary>
-        public static string txtTelbWalletAgentAssignPoint {
-            get {
-                return ResourceManager.GetString("txtTelbWalletAgentAssignPoint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 電投戶口錢包(好E投客人退點).
-        /// </summary>
-        public static string txtTelbWalletCustFundOut {
-            get {
-                return ResourceManager.GetString("txtTelbWalletCustFundOut", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to E城已結算報表.
         /// </summary>
         public static string txtTelebBet_C {
@@ -65430,33 +65340,6 @@ namespace RollsMary.Share.Resources {
         public static string txtTeleBetGameHistTranTypeCd_SFO {
             get {
                 return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_SFO", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 客人在V1 錢包存入, 錢是來自V2錢包.
-        /// </summary>
-        public static string txtTeleBetGameHistTranTypeCd_TFI {
-            get {
-                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_TFI", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 客人在V2 錢包提取, 搬去V1 錢包.
-        /// </summary>
-        public static string txtTeleBetGameHistTranTypeCd_TFO {
-            get {
-                return ResourceManager.GetString("txtTeleBetGameHistTranTypeCd_TFO", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 清空錢包.
-        /// </summary>
-        public static string txtTelebetWalletReset {
-            get {
-                return ResourceManager.GetString("txtTelebetWalletReset", resourceCulture);
             }
         }
         
@@ -66871,15 +66754,6 @@ namespace RollsMary.Share.Resources {
         public static string txtTotCustCashChip {
             get {
                 return ResourceManager.GetString("txtTotCustCashChip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 總錢包.
-        /// </summary>
-        public static string txtTotCustWallet {
-            get {
-                return ResourceManager.GetString("txtTotCustWallet", resourceCulture);
             }
         }
         
@@ -69051,15 +68925,6 @@ namespace RollsMary.Share.Resources {
         public static string txtWalk {
             get {
                 return ResourceManager.GetString("txtWalk", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 錢包金額.
-        /// </summary>
-        public static string txtWalletBalAmount {
-            get {
-                return ResourceManager.GetString("txtWalletBalAmount", resourceCulture);
             }
         }
         
@@ -85102,24 +84967,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 錢包出入數(SCM)報表.
-        /// </summary>
-        public static string typeTELEBWALLETTRAN_SCMRPT_Report {
-            get {
-                return ResourceManager.GetString("typeTELEBWALLETTRAN_SCMRPT_Report", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 錢包出入數(E城)報表.
-        /// </summary>
-        public static string typeTELEBWALLETTRAN_SCMV3_RPT_REPORT {
-            get {
-                return ResourceManager.GetString("typeTELEBWALLETTRAN_SCMV3_RPT_REPORT", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 船票預訂.
         /// </summary>
         public static string typeTICKETBOOKING_Core {
@@ -96669,15 +96516,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 客人錢包點數(萬).
-        /// </summary>
-        public static string wOutAmountPoint {
-            get {
-                return ResourceManager.GetString("wOutAmountPoint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 離場日期.
         /// </summary>
         public static string wOutDate {
@@ -98375,24 +98213,6 @@ namespace RollsMary.Share.Resources {
         public static string wRelName {
             get {
                 return ResourceManager.GetString("wRelName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 錢包餘點實際金額(萬).
-        /// </summary>
-        public static string wRemainAmountActual {
-            get {
-                return ResourceManager.GetString("wRemainAmountActual", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 錢包餘點(萬).
-        /// </summary>
-        public static string wRemainAmountPoint {
-            get {
-                return ResourceManager.GetString("wRemainAmountPoint", resourceCulture);
             }
         }
         

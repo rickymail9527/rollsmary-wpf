@@ -929,7 +929,7 @@ namespace RollsMary.Place.ViewModel {
             decimal _capitalCashAmt = decimal.Zero;
             GetCapitalLeaveAmt(ref _capitalRemarkAmt, ref _leaveRemarkAmt, ref _capitalCashAmt);
             PreCapitalAmt = _capitalRemarkAmt;
-            GetTelebetCompSet();
+            //GetTelebetCompSet();
             LoadData();
 
             GameCName = CustWinLossData.wGameCName;
@@ -1217,24 +1217,24 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        public void GetTelebetCompSet() {
-            try {
-                GetTelebetCompSetRt _getRt = new GetTelebetCompSetRt() {
-                    pCompNo = LoginInfo.wCompNo,
-                    pCageCodeIn = LoginInfo.wCageCodeIn
-                };
-                GetTelebetCompSetRp _getRp = __repository.GetTelebetCompSet(_getRt);
-                if (_getRp.msg == "OK") {
-                    if (_getRp.wResult != null) {
-                        __telebetCompSetResult = _getRp.wResult;
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _getRp.msg);
-                }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, _ex.Message);
-            }
-        }
+        //public void GetTelebetCompSet() {
+        //    try {
+        //        GetTelebetCompSetRt _getRt = new GetTelebetCompSetRt() {
+        //            pCompNo = LoginInfo.wCompNo,
+        //            pCageCodeIn = LoginInfo.wCageCodeIn
+        //        };
+        //        GetTelebetCompSetRp _getRp = __repository.GetTelebetCompSet(_getRt);
+        //        if (_getRp.msg == "OK") {
+        //            if (_getRp.wResult != null) {
+        //                __telebetCompSetResult = _getRp.wResult;
+        //            }
+        //        } else {
+        //            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _getRp.msg);
+        //        }
+        //    } catch (Exception _ex) {
+        //        ShowMessage(DialogType.Error, _ex.Message);
+        //    }
+        //}
 
         // Change to RollsMary\RollsMary.Wcf\Helpers\CalWinLoss by Nick at 2016-07-25
         //public List<GetCustWinLossTranByCustomerResult> GetCustWinLossTranByCustomer() {
