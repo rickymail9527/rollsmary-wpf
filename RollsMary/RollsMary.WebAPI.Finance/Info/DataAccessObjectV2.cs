@@ -2442,6 +2442,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                             _isSameAppsPassword = FinanceAppsLoginPasswordVerify(_newAppsPrivatePassword, _getTelAgent.AppsPassword);
                                                             if (!_isSameAppsPassword) {
+                                                                _dbAppsPassword = FinanceAppsLoginPasswordHash(_newAppsPrivatePassword);
                                                                 _dc.FinApp_SetUserPrivateLoginPassword(pRt.pDialCode, pRt.pTel, _dbAppsPassword, ref _errCode, ref _errMsg);
                                                             } else {
                                                                 _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD;
