@@ -60,7 +60,7 @@
                                             Content="{x:Static lang:Lang.txtDetailInfo}"
                                             DataContext="{Binding}"
                                             ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
-                                            Visibility="{Binding IsDtlBtnVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                            IsEnabled="{Binding IsDtlBtnVisible}" />
                                         <!-- PITPAD唔出詳情-->
                                     </StackPanel>
                                 </DataTemplate>
