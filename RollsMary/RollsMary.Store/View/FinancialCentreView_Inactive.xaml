@@ -1883,7 +1883,7 @@
                             Grid.Column="1"
                             Style="{StaticResource BorderStyle_LeftTop}"
                             Visibility="{Binding Vis_CRM_HOLD, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                            <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <StackPanel Orientation="Horizontal">
                                     <uc:UcDateView Margin="0,5,0,0" DataContext="{Binding UcDateVM_wEstUnHoldDate}" />
                                 </StackPanel>

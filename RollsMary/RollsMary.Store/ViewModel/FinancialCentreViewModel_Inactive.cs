@@ -157,7 +157,7 @@ namespace RollsMary.Store.ViewModel {
                     UcAmountVM.IsShowDollar = true;
                 }
 
-                RaisePropertyChanged("Vis_CRM_HOLD");
+                
 
 
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
@@ -1252,6 +1252,7 @@ namespace RollsMary.Store.ViewModel {
                     RaisePropertyChanged("Vis_WithStore");
                     RaisePropertyChanged("Vis_IsInterest");
                     RaisePropertyChanged("Vis_APPRefNo");
+                    RaisePropertyChanged("Vis_CRM_HOLD");
                     SetRollingApplicationMainType();
 
 
