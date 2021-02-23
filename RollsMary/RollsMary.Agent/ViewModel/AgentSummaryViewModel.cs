@@ -549,6 +549,10 @@ namespace RollsMary.Agent.ViewModel {
         #endregion commands
 
         #region getters and setters
+        private long? __BaseUpdateUserRID;
+        public long? BaseUpdateUserRID { get { return __BaseUpdateUserRID; } set { Set(() => BaseUpdateUserRID, ref __BaseUpdateUserRID, value); } }
+
+
         private bool __IsReturnIOUNotify = false;
         public bool IsReturnIOUNotify {
             get {
@@ -2433,23 +2437,50 @@ namespace RollsMary.Agent.ViewModel {
         public override void Run_SaveCommand() {
             bool _ucApplicationSaveSuccess = true;
             if (UcAgentApplicationVM.NewPhoto)
-                _ucApplicationSaveSuccess = UcAgentApplicationVM.SaveFile(UcAgentApplicationVM.wRefRID.ToString(), base.UpdateUserRid);
+                _ucApplicationSaveSuccess = UcAgentApplicationVM.SaveFile(UcAgentApplicationVM.wRefRID.ToString(), base.UpdateUserRid?? (BaseUpdateUserRID??0));
 
             bool _ucAgentIDSaveSuccess = true;
             if (UcAgentIDVM.NewPhoto)
-                _ucAgentIDSaveSuccess = UcAgentIDVM.SaveFile(UcAgentIDVM.wRefRID.ToString(), base.UpdateUserRid);
+                _ucAgentIDSaveSuccess = UcAgentIDVM.SaveFile(UcAgentIDVM.wRefRID.ToString(), base.UpdateUserRid ?? (BaseUpdateUserRID ?? 0));
 
             bool _ucAgentPassportSaveSuccess = true;
             if (UcAgentPassportVM.NewPhoto)
-                _ucAgentPassportSaveSuccess = UcAgentPassportVM.SaveFile(UcAgentPassportVM.wRefRID.ToString(), base.UpdateUserRid);
+                _ucAgentPassportSaveSuccess = UcAgentPassportVM.SaveFile(UcAgentPassportVM.wRefRID.ToString(), base.UpdateUserRid ?? (BaseUpdateUserRID ?? 0));
 
             bool _ucAgentPhotoSaveSuccess = true;
             if (UcAgentPhotoVM.NewPhoto)
-                _ucAgentPhotoSaveSuccess = UcAgentPhotoVM.SaveFile(UcAgentPhotoVM.wRefRID.ToString(), base.UpdateUserRid);
+                _ucAgentPhotoSaveSuccess = UcAgentPhotoVM.SaveFile(UcAgentPhotoVM.wRefRID.ToString(), base.UpdateUserRid ?? (BaseUpdateUserRID ?? 0));
 
             bool _ucAgentSignatureSaveSuccess = true;
             if (UcAgentSignatureVM.NewPhoto)
-                _ucAgentSignatureSaveSuccess = UcAgentSignatureVM.SaveFile(UcAgentSignatureVM.wRefRID.ToString(), base.UpdateUserRid);
+                _ucAgentSignatureSaveSuccess = UcAgentSignatureVM.SaveFile(UcAgentSignatureVM.wRefRID.ToString(), base.UpdateUserRid ?? (BaseUpdateUserRID ?? 0));
+
+            if (_ucApplicationSaveSuccess && _ucAgentIDSaveSuccess && _ucAgentPassportSaveSuccess && _ucAgentPhotoSaveSuccess && _ucAgentSignatureSaveSuccess) {
+                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+            }
+            base.Run_SaveCommand();
+        }
+
+        public void SavePhoto(long pUpdateUserRid) {
+            bool _ucApplicationSaveSuccess = true;
+            if (UcAgentApplicationVM.NewPhoto)
+                _ucApplicationSaveSuccess = UcAgentApplicationVM.SaveFile(UcAgentApplicationVM.wRefRID.ToString(), pUpdateUserRid);
+
+            bool _ucAgentIDSaveSuccess = true;
+            if (UcAgentIDVM.NewPhoto)
+                _ucAgentIDSaveSuccess = UcAgentIDVM.SaveFile(UcAgentIDVM.wRefRID.ToString(), pUpdateUserRid);
+
+            bool _ucAgentPassportSaveSuccess = true;
+            if (UcAgentPassportVM.NewPhoto)
+                _ucAgentPassportSaveSuccess = UcAgentPassportVM.SaveFile(UcAgentPassportVM.wRefRID.ToString(), pUpdateUserRid);
+
+            bool _ucAgentPhotoSaveSuccess = true;
+            if (UcAgentPhotoVM.NewPhoto)
+                _ucAgentPhotoSaveSuccess = UcAgentPhotoVM.SaveFile(UcAgentPhotoVM.wRefRID.ToString(), pUpdateUserRid);
+
+            bool _ucAgentSignatureSaveSuccess = true;
+            if (UcAgentSignatureVM.NewPhoto)
+                _ucAgentSignatureSaveSuccess = UcAgentSignatureVM.SaveFile(UcAgentSignatureVM.wRefRID.ToString(), pUpdateUserRid);
 
             if (_ucApplicationSaveSuccess && _ucAgentIDSaveSuccess && _ucAgentPassportSaveSuccess && _ucAgentPhotoSaveSuccess && _ucAgentSignatureSaveSuccess) {
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);

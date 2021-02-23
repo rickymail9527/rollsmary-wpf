@@ -487,6 +487,9 @@ namespace RollsMary.Agent.ViewModel {
         #endregion commands
 
         #region getters and setters
+        private long? __BaseUpdateUserRID;
+        public long? BaseUpdateUserRID { get { return __BaseUpdateUserRID; } set { Set(() => BaseUpdateUserRID, ref __BaseUpdateUserRID, value); } }
+
         private bool __IsReturnIOUNotify = false;
         public bool IsReturnIOUNotify {
             get {
