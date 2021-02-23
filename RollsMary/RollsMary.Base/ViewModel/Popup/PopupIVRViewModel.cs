@@ -2480,12 +2480,12 @@ namespace RollsMary.Base.ViewModel.Popup {
         //}
 
         private void OnSFPwdResetCommand() {
-            if (PinVerify()) {
-                StartedSFPwdReset = true;
-            }
+            StartedSFPwdReset = true;
+            PinVerify();
         }
 
         private void OnPinVerifyCommand() {
+            StartedSFPwdReset = false;
             PinVerify();
         }
 
