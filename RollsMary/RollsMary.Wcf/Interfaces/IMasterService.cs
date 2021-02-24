@@ -563,5 +563,20 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetAgentScInfoRt")]
         string SetAgentScInfo(SetAgentScInfoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetExcludeUser")]
+        GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetExcludeUser")]
+        string SetExcludeUser(SetExcludeUserRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUserDept")]
+        GetUserDeptRp GetUserDept(GetUserDeptRt pRt);
     }
 }

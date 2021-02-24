@@ -18962,8 +18962,8 @@
   <data name="typeAGENTCATEGORYLST_Core" xml:space="preserve">
     <value>Agent category management</value>
   </data>
-	<data name="txtAdditionalFeeAmt" xml:space="preserve">
-    <value>Additional Fee</value>
+  <data name="txtAdditionalFeeAmt" xml:space="preserve">
+    <value>Additional Fee (10K)</value>
   </data>
   <data name="typeSETTLEADDFEESETDTLT_Core" xml:space="preserve">
     <value>Additional fee record</value>

@@ -1255,5 +1255,63 @@ namespace RollsMary.Master.Service {
             }
             return _msg;
         }
+
+        #region ExcludeUser
+        public GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt) {
+            GetExcludeUserRp _rtn = new GetExcludeUserRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetExcludeUser(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetExcludeUserRp> GetExcludeUserAsync(GetExcludeUserRt pRt) {
+            GetExcludeUserRp _rtn = new GetExcludeUserRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetExcludeUserAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public String SetExcludeUser(SetExcludeUserRt pRt) {
+            string _rtn = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetExcludeUser(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetUserDeptRp> GetUserDept(GetUserDeptRt pRt) {
+            GetUserDeptRp _rtn = new GetUserDeptRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetUserDeptAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        #endregion ExcludeUser
+
     }
 }

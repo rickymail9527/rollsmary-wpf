@@ -20005,7 +20005,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 額外支出.
+        ///   Looks up a localized string similar to 額外支出(萬).
         /// </summary>
         public static string txtAdditionalFeeAmt {
             get {
@@ -34312,6 +34312,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 查詢.
+        /// </summary>
+        public static string txtEnquiry {
+            get {
+                return ResourceManager.GetString("txtEnquiry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 應酬.
         /// </summary>
         public static string txtEntertain {
@@ -34776,6 +34785,15 @@ namespace RollsMary.Share.Resources {
         public static string txtExcludeSMSNotice {
             get {
                 return ResourceManager.GetString("txtExcludeSMSNotice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新增轄免名單用戶.
+        /// </summary>
+        public static string txtExcludeUser_Add {
+            get {
+                return ResourceManager.GetString("txtExcludeUser_Add", resourceCulture);
             }
         }
         
@@ -42253,6 +42271,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 用戶登入名稱.
+        /// </summary>
+        public static string txtLoginUsrId {
+            get {
+                return ResourceManager.GetString("txtLoginUsrId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 物流運輸、倉庫.
         /// </summary>
         public static string txtLogisticsIndustry {
@@ -46652,6 +46679,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMsgInfoRecExisted {
             get {
                 return ResourceManager.GetString("txtMsgInfoRecExisted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 記錄已存在.
+        /// </summary>
+        public static string txtMsgInfoRecordExisted {
+            get {
+                return ResourceManager.GetString("txtMsgInfoRecordExisted", resourceCulture);
             }
         }
         
@@ -76387,6 +76423,15 @@ namespace RollsMary.Share.Resources {
         public static string typeEVENTLST_Core {
             get {
                 return ResourceManager.GetString("typeEVENTLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轄免名單用戶.
+        /// </summary>
+        public static string typeEXCLUDEUSER_Core {
+            get {
+                return ResourceManager.GetString("typeEXCLUDEUSER_Core", resourceCulture);
             }
         }
         

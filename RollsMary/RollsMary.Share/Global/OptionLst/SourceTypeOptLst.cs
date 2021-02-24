@@ -8,8 +8,10 @@ namespace RollsMary.Share.Global.OptionLst {
 
         static SourceTypeOptLst() {
 
-            __lst.Add(new Option() { Key = "CASH", Title = Lang.txtCash });
-            __lst.Add(new Option() { Key = "CASH_CHIP", Title = Lang.txtCashTypeCC });
+            __lst.Add(new Option() { Key = "CASH", Title = Lang.txtCash_New });
+            __lst.Add(new Option() { Key = "CASH_CHIP", Title = Lang.txtCashTypeCC_New });
+
+
             __lst.Add(new Option() { Key = "STORE_C", Title = Lang.txtCash });
             __lst.Add(new Option() { Key = "STORE_CC", Title = Lang.txtCashTypeCC });
             __lst.Add(new Option() { Key = "STORE_CH", Title = Lang.txtCashierCheck });

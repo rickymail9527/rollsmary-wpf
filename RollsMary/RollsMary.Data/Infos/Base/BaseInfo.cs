@@ -3873,6 +3873,47 @@ namespace RollsMary.Data.Infos.Base {
                 throw new Exception(_ex.Message);
             }
         }
+
+
+        public List<GetIVRSuccessResult> GetIVRSuccess(GetIVRSuccessRt pRt, ref string pMsg) {
+            try {
+                List<GetIVRSuccessResult> _rtnList = null;
+
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetIVRSuccess(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIVRSuccess", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetIVRSuccessResult> SetIVRSuccess(SetIVRSuccessRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                List<SetIVRSuccessResult> _rtnList = null;
+
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetIVRSuccessResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetIVRSuccess(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetIVRSuccess", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 
 }

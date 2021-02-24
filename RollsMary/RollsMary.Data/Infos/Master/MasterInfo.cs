@@ -2193,6 +2193,69 @@ namespace RollsMary.Data.Infos.Master {
                 throw new Exception(_ex.Message);
             }
         }
+		
+        #region Exclude User
+        public List<DataContext.SUNERP.MasterContext.GetExcludeUserResult> GetExcludeUser(GetExcludeUserRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                List<DataContext.SUNERP.MasterContext.GetExcludeUserResult> _rtnList = new List<DataContext.SUNERP.MasterContext.GetExcludeUserResult>();
+                using (RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext _dc = new RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext(sunerpconnectionString)) {
 
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetExcludeUser(pRt.pExcludeUserRID, pRt.pUsrId, pRt.bPageSize, pRt.bPageNum).ToList();
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetExcludeUser", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public string SetExcludeUser(SetExcludeUserRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext _dc = new RollsMary.Data.DataContext.SUNERP.MasterContext.MasterDataContext(sunerpconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<DataContext.SUNERP.MasterContext.GetExcludeUserResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetExcludeUser(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetUserDeptResult> GetUserDept(GetUserDeptRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<GetUserDeptResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetUserDept(pRt.pUserRID, pRt.pUsrId).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetUserDept", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #endregion Exclude User
     }
 }

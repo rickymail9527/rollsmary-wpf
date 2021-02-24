@@ -330,7 +330,9 @@ namespace RollsMary.Store.ViewModel {
             pTM.wSMSRemark = wSysRemark;
             pTM.wRateBase = 'D';
             pTM.wType = ConvertType;
+            pTM.wBypassInactive = 'Y';
             pTM.pSendSMS = false;
+
 
             int _tmpTran = 1;
 

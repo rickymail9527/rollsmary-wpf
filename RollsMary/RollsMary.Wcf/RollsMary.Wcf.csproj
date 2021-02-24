@@ -471,6 +471,7 @@
     <Content Include="ExcelTemplate\RptRollingGiftRatingDtlByPeriod.xlsx" />
     <Content Include="ExcelTemplate\RptMonthTotalPoint.xlsx" />
     <Content Include="ExcelTemplate\RptTripPoint.xlsx" />
+    <Content Include="ExcelTemplate\ExRptLatestWinLoss.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -606,6 +607,7 @@
     <Compile Include="ResponseModels\Base\CallModifyBenefitsRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthTelByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GeteSettleTranAdditionalFeeRp.cs" />
+    <Compile Include="ResponseModels\Base\GetIVRSuccessRp.cs" />
     <Compile Include="ResponseModels\Base\GetRecentAgentBenefitsListV2Rp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSAgentCreditLabelRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentReferrerUCRp.cs" />
@@ -624,6 +626,7 @@
     <Compile Include="ResponseModels\Base\GetSMSLang_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Base\GetSMSTemplateByTemplatePrefixRp.cs" />
     <Compile Include="ResponseModels\Base\GetUsrSMSTel_CountTelRp.cs" />
+    <Compile Include="ResponseModels\Base\SetIVRSuccessRp.cs" />
     <Compile Include="ResponseModels\Base\SUNCRM_GetAgentActivityCountRp.cs" />
     <Compile Include="ResponseModels\Base\SUNCRM_GetAgentActivityListRp.cs" />
     <Compile Include="ResponseModels\Base\SUNCRM_GetAgentCalendarRp.cs" />
@@ -971,9 +974,12 @@
     <Compile Include="ResponseModels\Core\GetSysTableTypeRp.cs" />
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Master\GetExcludeUserRp.cs" />
     <Compile Include="ResponseModels\Master\GetLookUpItemByRowIDRp.cs" />
     <Compile Include="ResponseModels\Master\GetEditableLookUpItemTypesRp.cs" />
     <Compile Include="ResponseModels\Master\GetEditableLookUpItemRp.cs" />
+    <Compile Include="ResponseModels\Master\GetUserDeptRp.cs" />
+    <Compile Include="ResponseModels\Master\SetExcludeUserRp.cs" />
     <Compile Include="ResponseModels\Master\SetSunpplActionCodeFailLogRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranTripLstRp.cs" />
     <Compile Include="ResponseModels\Place\GetFinanceAppsCageInfoRp.cs" />

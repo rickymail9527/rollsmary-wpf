@@ -2007,6 +2007,30 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<GetIVRSuccessRp> GetIVRSuccessAsync(GetIVRSuccessRt pRt) {
+            GetIVRSuccessRp _rtn = new GetIVRSuccessRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIVRSuccessAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetIVRSuccessRp> SetIVRSuccessAsync(SetIVRSuccessRt pRt) {
+            SetIVRSuccessRp _rtn = new SetIVRSuccessRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetIVRSuccessAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetCustomerRemarkRp> GetCustomerRemarkAsync(GetCustomerRemarkRt pRt) {
             GetCustomerRemarkRp _rtn = new GetCustomerRemarkRp();
             using (var _client = CreateClient()) {
