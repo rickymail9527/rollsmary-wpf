@@ -278,6 +278,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
         private bool FinanceAppsCheckCaptchaValid(string pCaptchaID, string pCaptchaText, ref int? _errCode, ref string _errMsg) {
             bool _isCapPass = false;
+            string _IsAllowSuperCaptcha = "";
 
             try {
                 if (!string.IsNullOrEmpty(pCaptchaID) && !string.IsNullOrEmpty(pCaptchaText)) {
@@ -315,10 +316,11 @@ namespace RollsMary.WebAPI.Finance.Info {
                     }
 
                     string _accessCode = string.Empty;
+                    _IsAllowSuperCaptcha = ConfigurationManager.AppSettings["IsAllowSuperCaptchaUse"].ToString();
                     using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
                         _accessCode = _dc.GetSysTable_ByItemCode("ACCESS_CODE").Select(s => s.wValue).FirstOrDefault();
                     }
-                    if (pCaptchaText == ('#' + _accessCode + '#') || pCaptchaText == "11111") {
+                    if (pCaptchaText == ('#' + _accessCode + '#') || (pCaptchaText == "11111" && _IsAllowSuperCaptcha == "Y")) {
                         _isCapPass = true;
                         _errCode = (int)FinanceErrorCode.NoError;
                         _errMsg = string.Empty;
