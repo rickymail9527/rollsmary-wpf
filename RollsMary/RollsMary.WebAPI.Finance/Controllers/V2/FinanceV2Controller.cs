@@ -346,7 +346,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
 
         #region 1.32 設置交易密碼輸入提示短訊
         //1.32 Set SMS IVR Input 設置交易密碼輸入提示短訊
-        [ActionName("checkIVRPwd")]
+        [ActionName("setSMSIVRInput")]
         [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
