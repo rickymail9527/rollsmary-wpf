@@ -7748,37 +7748,37 @@ namespace RollsMary.Agent.ViewModel {
                     });
                     break;
 
-                case "PopTotCustCashChip":
-                    GetCustomerBalChipTranDtlRp _rp = __repository.GetCustomerBalChipTranDtl(new GetCustomerBalChipTranDtlRt() {
-                        pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
-                        pCurrCode = ((GetCustomerChipTranInfoResult)_pRecord).wCurrCode
-                    });
-                    if (_rp.msg == "OK") {
-                        List<GetCustomerBalChipTranDtlResult> _cbctdList = new List<GetCustomerBalChipTranDtlResult>(_rp.wLst);
-                        _cbctdList = _cbctdList.Where(w => w.wTelBChip != 0).ToList();
-                        CreatePopup_List(new PopupListModel() {
-                            pView = _GridView,
-                            pDataSet = new List<object>(_cbctdList),
-                            pTitle = Lang.txtDetailInfo
-                        });
-                    }
-                    break;
-                case "PopTotCustWallet":
-                    GetCustomerWalletInfoRp _rpCustWallet = __repository.GetCustomerWalletInfo(new GetCustomerWalletInfoRt() {
-                        pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
-                        pCustomerRid = 0,
-                        pCurrCode = ((GetCustomerChipTranInfoResult)_pRecord).wCurrCode,
-                        pType = ""
-                    });
-                    if (_rpCustWallet.msg == "OK") {
-                        List<GetCustomerWalletInfoResult> _cwiList = new List<GetCustomerWalletInfoResult>(_rpCustWallet.wLst);
-                        CreatePopup_List(new PopupListModel() {
-                            pView = _GridView,
-                            pDataSet = new List<object>(_cwiList),
-                            pTitle = Lang.txtDetailInfo
-                        });
-                    }
-                    break;
+                //case "PopTotCustCashChip":
+                //    GetCustomerBalChipTranDtlRp _rp = __repository.GetCustomerBalChipTranDtl(new GetCustomerBalChipTranDtlRt() {
+                //        pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                //        pCurrCode = ((GetCustomerChipTranInfoResult)_pRecord).wCurrCode
+                //    });
+                //    if (_rp.msg == "OK") {
+                //        List<GetCustomerBalChipTranDtlResult> _cbctdList = new List<GetCustomerBalChipTranDtlResult>(_rp.wLst);
+                //        _cbctdList = _cbctdList.Where(w => w.wTelBChip != 0).ToList();
+                //        CreatePopup_List(new PopupListModel() {
+                //            pView = _GridView,
+                //            pDataSet = new List<object>(_cbctdList),
+                //            pTitle = Lang.txtDetailInfo
+                //        });
+                //    }
+                //    break;
+                //case "PopTotCustWallet":
+                //    GetCustomerWalletInfoRp _rpCustWallet = __repository.GetCustomerWalletInfo(new GetCustomerWalletInfoRt() {
+                //        pAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                //        pCustomerRid = 0,
+                //        pCurrCode = ((GetCustomerChipTranInfoResult)_pRecord).wCurrCode,
+                //        pType = ""
+                //    });
+                //    if (_rpCustWallet.msg == "OK") {
+                //        List<GetCustomerWalletInfoResult> _cwiList = new List<GetCustomerWalletInfoResult>(_rpCustWallet.wLst);
+                //        CreatePopup_List(new PopupListModel() {
+                //            pView = _GridView,
+                //            pDataSet = new List<object>(_cwiList),
+                //            pTitle = Lang.txtDetailInfo
+                //        });
+                //    }
+                //    break;
                 case "PopWinLossEditLog":
                     GetCustWinLossTranLogRp _GetCustWinLossTranLogRp = __repository.GetCustWinLossTranLog(new GetCustWinLossTranLogRt() {
 

@@ -944,9 +944,9 @@ namespace RollsMary.Data.Infos {
 
                 #region 電投報表
                 // 客人電投確認報表 TELBCONFIRMRPT
-                case "TELBCONFIRMRPT":
-                    _rpt = new ExRptTelbetConfirm(__valCollect);
-                    break;
+                //case "TELBCONFIRMRPT":
+                //    _rpt = new ExRptTelbetConfirm(__valCollect);
+                //    break;
 
                 #endregion
 
