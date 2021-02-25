@@ -2177,7 +2177,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     if (_permissionRp != null && !string.IsNullOrEmpty(_permissionRp.message)) {
                                                         _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
                                                         _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
-                                                    } else if (_permissionRp.agentExternalIds == null) {
+                                                    }
+                                                    if (_permissionRp.agentExternalIds == null) {
                                                         _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
                                                         _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
                                                     }
@@ -2414,9 +2415,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             _smsInfo.WebSMSCentre(_transferCentreModel);
                                                         }
                                                     }
-                                                } else {
-                                                    _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
-                                                    _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString() + " (Set Transfer Centre Data Sub_Data)";
                                                 }
 
                                                 //一次性密碼認證之後就不可以再用了
