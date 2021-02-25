@@ -1069,7 +1069,6 @@ namespace RollsMary.WebAPI.Finance.Info {
             FinAppSetAgentLoginPasswordRp _rp = new FinAppSetAgentLoginPasswordRp();
             Share.Helper.SymCryptography _symCrptPw = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
             _symCrptPw.Salt = Lang.wSaltAppPassword;
-            Regex _passwordChk = new Regex("^[A-Za-z0-9]+$");
             DateTime _now = DateTime.UtcNow;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -1088,9 +1087,6 @@ namespace RollsMary.WebAPI.Finance.Info {
             } else if (!string.IsNullOrEmpty(pRt.pSerectStr) && pRt.pDialCode + pRt.pTel != _symCrptPw.Decrypt(pRt.pSerectStr)) {
                 _errCode = (int)FinanceErrorCode.ERR_INVALID_TEL;
                 _errMsg = FinanceErrorCode.ERR_INVALID_TEL.ToString();
-            } else if (!_passwordChk.IsMatch(pRt.pNewAppsPassword)) {
-                _errCode = (int)FinanceErrorCode.ERR_PASSWORD_FORMAT_NOT_ACCEPTED;
-                _errMsg = FinanceErrorCode.ERR_PASSWORD_FORMAT_NOT_ACCEPTED.ToString();
             } else {
                 try {
                     using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
@@ -1731,7 +1727,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         public SetVerifyAllPassRp SetVerifyAllPass(SetVerifyAllPassRt pRt) {
             SetVerifyAllPassRp _rp = new SetVerifyAllPassRp();
             DateTime _now = DateTime.UtcNow;
-            Regex _passwordChk = new Regex("^[A-Za-z0-9]+$");
             int? _errCode = 0;
             string _errMsg = string.Empty;
             int? _apiDone_ErrCode = 0;
@@ -2428,37 +2423,33 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 #region SET_PRIVATE_PASSWORD
 
                                                 string _appsPrivatePwd = pRt.pNewAppsPrivatePassword;
-                                                if (!_passwordChk.IsMatch(pRt.pNewAppsPrivatePassword)) {
-                                                    _errCode = (int)FinanceErrorCode.ERR_PASSWORD_FORMAT_NOT_ACCEPTED;
-                                                    _errMsg = FinanceErrorCode.ERR_PASSWORD_FORMAT_NOT_ACCEPTED.ToString();
-                                                } else {
-                                                    _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).FirstOrDefault();
-                                                    if (_getTelAgent != null) {
-                                                        if (_getTelAgent.AppsStatus == "A") {
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).FirstOrDefault();
+                                                if (_getTelAgent != null) {
+                                                    if (_getTelAgent.AppsStatus == "A") {
 
-                                                            _isSameAppsPassword = FinanceAppsLoginPasswordVerify(_appsPrivatePwd, _getTelAgent.AppsPassword);
-                                                            if (!_isSameAppsPassword) {
+                                                        _isSameAppsPassword = FinanceAppsLoginPasswordVerify(_appsPrivatePwd, _getTelAgent.AppsPassword);
+                                                        if (!_isSameAppsPassword) {
 
-                                                                _appsPrivatePwd = FinanceAppsLoginPasswordHash(_appsPrivatePwd);
+                                                            _appsPrivatePwd = FinanceAppsLoginPasswordHash(_appsPrivatePwd);
 
-                                                                _dc.FinApp_SetUserPrivateLoginPassword(pRt.pDialCode, pRt.pTel, _appsPrivatePwd, ref _errCode, ref _errMsg);
+                                                            _dc.FinApp_SetUserPrivateLoginPassword(pRt.pDialCode, pRt.pTel, _appsPrivatePwd, ref _errCode, ref _errMsg);
 
-                                                                if (_errCode == (int)FinanceErrorCode.NoError) {
-                                                                    SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
-                                                                }
-                                                            } else {
-                                                                _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD;
-                                                                _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD.ToString();
+                                                            if (_errCode == (int)FinanceErrorCode.NoError) {
+                                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                             }
                                                         } else {
-                                                            _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
-                                                            _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
+                                                            _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD;
+                                                            _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD.ToString();
                                                         }
                                                     } else {
-                                                        _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
-                                                        _errMsg = FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT.ToString();
+                                                        _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                                        _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
                                                     }
+                                                } else {
+                                                    _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
+                                                    _errMsg = FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT.ToString();
                                                 }
+
                                                 //一次性密碼認證之後就不可以再用了
                                                 SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
 
@@ -2467,30 +2458,26 @@ namespace RollsMary.WebAPI.Finance.Info {
                                             case "RESET_PRIVATE_PASSWORD":
                                                 #region RESET_PRIVATE_PASSWORD
                                                 string _newAppsPrivatePassword = pRt.pNewAppsPrivatePassword;
-                                                if (!_passwordChk.IsMatch(pRt.pNewAppsPrivatePassword)) {
-                                                    _errCode = (int)FinanceErrorCode.ERR_PASSWORD_FORMAT_NOT_ACCEPTED;
-                                                    _errMsg = FinanceErrorCode.ERR_PASSWORD_FORMAT_NOT_ACCEPTED.ToString();
-                                                } else {
-                                                    _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).FirstOrDefault();
-                                                    if (_getTelAgent != null) {
-                                                        if (_getTelAgent.AppsStatus == "A") {
-                                                            _isSameAppsPassword = FinanceAppsLoginPasswordVerify(_newAppsPrivatePassword, _getTelAgent.AppsPassword);
-                                                            if (!_isSameAppsPassword) {
-                                                                _dbAppsPassword = FinanceAppsLoginPasswordHash(_newAppsPrivatePassword);
-                                                                _dc.FinApp_SetUserPrivateLoginPassword(pRt.pDialCode, pRt.pTel, _dbAppsPassword, ref _errCode, ref _errMsg);
-                                                            } else {
-                                                                _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD;
-                                                                _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD.ToString();
-                                                            }
+                                                _getTelAgent = _dc.FinApp_GetLoginTelUser(pRt.pDialCode, pRt.pTel, pRt.pAppsId).FirstOrDefault();
+                                                if (_getTelAgent != null) {
+                                                    if (_getTelAgent.AppsStatus == "A") {
+                                                        _isSameAppsPassword = FinanceAppsLoginPasswordVerify(_newAppsPrivatePassword, _getTelAgent.AppsPassword);
+                                                        if (!_isSameAppsPassword) {
+                                                            _dbAppsPassword = FinanceAppsLoginPasswordHash(_newAppsPrivatePassword);
+                                                            _dc.FinApp_SetUserPrivateLoginPassword(pRt.pDialCode, pRt.pTel, _dbAppsPassword, ref _errCode, ref _errMsg);
                                                         } else {
-                                                            _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
-                                                            _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
+                                                            _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD;
+                                                            _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD.ToString();
                                                         }
                                                     } else {
-                                                        _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
-                                                        _errMsg = FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT.ToString();
+                                                        _errCode = (int)FinanceErrorCode.ERR_AGENT_DISABLED;
+                                                        _errMsg = FinanceErrorCode.ERR_AGENT_DISABLED.ToString();
                                                     }
+                                                } else {
+                                                    _errCode = (int)FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT;
+                                                    _errMsg = FinanceErrorCode.ERR_NO_RELATION_BETWEEN_TEL_AND_AGENT.ToString();
                                                 }
+
 
                                                 //一次性密碼認證之後就不可以再用了
                                                 SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
@@ -2507,9 +2494,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 } else if (pRt.pActionType == "RESET" && !string.IsNullOrEmpty(pRt.pNewAppsPassword) && !string.IsNullOrEmpty(pRt.pOldAppsPassword) && (pRt.pNewAppsPassword == pRt.pOldAppsPassword)) {
                                                     _errCode = (int)FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD;
                                                     _errMsg = FinanceErrorCode.ERR_SAME_AS_APPS_PASSWORD.ToString();
-                                                } else if (!_passwordChk.IsMatch(pRt.pNewAppsPassword)) {
-                                                    _errCode = (int)FinanceErrorCode.ERR_PASSWORD_FORMAT_NOT_ACCEPTED;
-                                                    _errMsg = FinanceErrorCode.ERR_PASSWORD_FORMAT_NOT_ACCEPTED.ToString();
                                                 } else {
 
                                                     string _oldAppsPassword = string.Empty;
