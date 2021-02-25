@@ -99,6 +99,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Register<AgentProfileViewModel>();
             SimpleIoc.Default.Register<Popup.PopupAgentAccountTypeDtlViewModel>();
             SimpleIoc.Default.Register<Popup.PopupAgentAccountTypeConfirmPreviewViewModel>();
+            SimpleIoc.Default.Register<Popup.PopupAgentAccountTypeLogConfirmViewModel>();
             SimpleIoc.Default.Register<Popup.PopUpAgentAccTypeImportPreviewViewModel>();
 
             SimpleIoc.Default.Register<AgentSMSMessageViewModel>();
@@ -510,6 +511,13 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopupAgentAccountTypeLogConfirmViewModel PopupAgentAccountTypeLogConfirm(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupAgentAccountTypeLogConfirmViewModel>(pKey);
+            Popup.PopupAgentAccountTypeLogConfirmViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupAgentAccountTypeLogConfirmViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static Popup.PopUpAgentAccTypeImportPreviewViewModel PopUpAgentAccTypeImportPreview(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopUpAgentAccTypeImportPreviewViewModel>(pKey);
             Popup.PopUpAgentAccTypeImportPreviewViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopUpAgentAccTypeImportPreviewViewModel>(_key);
@@ -629,6 +637,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<AgentProfileViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupAgentAccountTypeDtlViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupAgentAccountTypeConfirmPreviewViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupAgentAccountTypeLogConfirmViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopUpAgentAccTypeImportPreviewViewModel>();
             SimpleIoc.Default.Unregister<AgentSMSMessageViewModel>();
             SimpleIoc.Default.Unregister<AgentSMSMessageWithTelViewModel>();

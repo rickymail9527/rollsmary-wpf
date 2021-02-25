@@ -64,6 +64,8 @@
         public const string POPUPAGENTACCTYPEIMPORTPREVIEW = "POPUPAGENTACCTYPEIMPORTPREVIEW";
         public const string POPUPAGENTPRINTCARD = "POPUPMEMBERCARD_PRINT";
 
+        public const string POPUPAGENTACCOUNTTYPELOG = "POPUPAGENTACCOUNTTYPELOG";
+
         //Place
         public const string PLACE = "PLACE";
         public const string PLACE_CUST = "PLACE_CUST";

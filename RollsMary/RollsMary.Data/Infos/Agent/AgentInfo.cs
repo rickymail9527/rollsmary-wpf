@@ -5463,6 +5463,25 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+
+        public List<DataContext.SUNERP.AgentContext.GetAgentAccTypeLogResult> GetAgentAccTypeLog(GetAgentAccTypeLogRt pRt, ref string pMsg) {
+            List<DataContext.SUNERP.AgentContext.GetAgentAccTypeLogResult> _rtn = null;
+
+            try {
+                using (DataContext.SUNERP.AgentContext.AgentDataContext _dc = new DataContext.SUNERP.AgentContext.AgentDataContext(SUNERPConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    string strOut = string.Empty;
+                    _rtn = _dc.GetAgentAccTypeLog(pRt.pAgentCodeIn, pRt.pTop, pRt.pHasUpdate, pRt.pUpdDataAction, pRt.pFromDT, pRt.pToDT, pRt.pYearMth).ToList();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentAccTypeLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<DataContext.SUNERP.AgentContext.GetDocumentByCategoryTypeResult> GetDocumentByCategoryType(GetDocumentByCategoryTypeRt pRt, ref string pMsg) {
             List<DataContext.SUNERP.AgentContext.GetDocumentByCategoryTypeResult> _rtnList = null;
             try {

@@ -246,7 +246,9 @@ BEGIN
 			 SELECT @qSpJson = (
 				SELECT pDate = NULL, TestModel = 0, UpdDataSource = 'spa.ProcessAgentTypeImport',
 					   UpdDataAction = 'MANUAL_RECAL', UpdDataTableName = 'eAgentTypeImport', UpdDataTableRid = @qRiD,
-					   Remark = N'戶口身份批量管理',SysRemark = CONCAT(N'#RF107 身份批量管理 Ref#', @qRiD) ,UpdBy = @pUpdBy,
+					   --Remark = N'戶口身份批量管理',
+					   Remark = N'因改變身份而更新了會籍級別', --OP#35351
+					   SysRemark = CONCAT(N'#RF107 身份批量管理 Ref#', @qRiD) ,UpdBy = @pUpdBy,
 					   ReturnResultSet = 'Y'
 					   FOR JSON PATH, WITHOUT_ARRAY_WRAPPER
 				);
