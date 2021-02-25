@@ -2414,6 +2414,9 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                             Data.Infos.SMS.SMSInfo _smsInfo = new RollsMary.Data.Infos.SMS.SMSInfo();
                                                             _smsInfo.WebSMSCentre(_transferCentreModel);
                                                         }
+                                                    } else {
+                                                        _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                                        _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString() + "Set Transfer Centre Data Sub_Data";
                                                     }
                                                 }
 
