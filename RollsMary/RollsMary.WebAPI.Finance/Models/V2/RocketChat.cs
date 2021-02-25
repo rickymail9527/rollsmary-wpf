@@ -147,12 +147,16 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
     public class GetRocketChatUserListRp : BaseReponseModel {
         private List<RocketChatUserInfo> _agentLst = new List<RocketChatUserInfo>();
         private List<RocketChatUserInfo> _csManagerLst = new List<RocketChatUserInfo>();
+        private List<RocketChatUserInfo> _clubManagerLst = new List<RocketChatUserInfo>();
 
         [JsonProperty(PropertyName = "agents")]
         public List<RocketChatUserInfo> Agents { get { return _agentLst; } set { _agentLst = value; } }
 
         [JsonProperty(PropertyName = "csManagers")]
         public List<RocketChatUserInfo> CsManagers { get { return _csManagerLst; } set { _csManagerLst = value; } }
+
+        [JsonProperty(PropertyName = "clubManagers")]
+        public List<RocketChatUserInfo> ClubManagers { get { return _clubManagerLst; } set { _clubManagerLst = value; } }
 
         [JsonProperty(PropertyName = "agentFollows")]
         public Dictionary<string, List<RocketChatUserInfo>> AgentFollows { get; set; }
