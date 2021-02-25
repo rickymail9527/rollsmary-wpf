@@ -2156,254 +2156,267 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 string _agentCodeInTo = string.Empty;
                                                 string _agnetCNameTo = string.Empty;
 
-                                                CheckAgentPermissionRt _rts = new CheckAgentPermissionRt() {
-                                                    agentExternalIds = pRt.pAgentCodeIn,
-                                                    permission = "Transfer"
-                                                };
+                                                List<FinApp_GetLoginTelAgentListResult> _getLoginTelAgentlst = _dc.FinApp_GetLoginTelAgentList(pRt.pDialCode, pRt.pTel).ToList();
+                                                if (_getLoginTelAgentlst.Count > 0) {
+                                                    List<string> _agentCodeInList = new List<string>();
+                                                    foreach (var item in _getLoginTelAgentlst) {
+                                                        _agentCodeInList.Add(item.AgentCodeIn);
+                                                    }
 
-                                                string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
-                                                CheckAgentPermissionRp _permissionRp = RollsMary.Share.Utils.CallApi<CheckAgentPermissionRp>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rts, 5000, Share.Utils.CallApiMethod.POST);
-                                                Logging("GetAgentSMSByTelWithFilter (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rts), JsonConvert.SerializeObject(_permissionRp), _permissionRp.code == 0 ? 200 : 400, 0, "", _permissionRp.code, _permissionRp.message);
+                                                    string _agentCodeIns = JsonConvert.SerializeObject(_agentCodeInList);
 
-                                                if (_permissionRp != null && !string.IsNullOrEmpty(_permissionRp.message)) {
-                                                    _errCode = _permissionRp.code;
-                                                    _errMsg = _permissionRp.message;
-                                                } else if (_permissionRp.agentExternalIds == null) {
-                                                    _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
-                                                    _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
+                                                    CheckAgentPermissionRt _rts = new CheckAgentPermissionRt() {
+                                                        agentExternalIds = _agentCodeIns,
+                                                        permission = "Transfer"
+                                                    };
+
+                                                    string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                                                    CheckAgentPermissionRp _permissionRp = RollsMary.Share.Utils.CallApi<CheckAgentPermissionRp>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rts, 5000, Share.Utils.CallApiMethod.POST);
+                                                    Logging("GetAgentSMSByTelWithFilter (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rts), JsonConvert.SerializeObject(_permissionRp), _permissionRp.code == 0 ? 200 : 400, 0, "", _permissionRp.code, _permissionRp.message);
+
+                                                    if (_permissionRp != null && !string.IsNullOrEmpty(_permissionRp.message)) {
+                                                        _errCode = _permissionRp.code;
+                                                        _errMsg = _permissionRp.message;
+                                                    } else if (_permissionRp.agentExternalIds == null) {
+                                                        _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
+                                                        _errMsg = FinanceErrorCode.ERR_PERMISSION_DENIED.ToString();
+                                                    }
                                                 } else {
-                                                    if (_requestQueryData != null && _requestQueryData.pSFAppsSetTransferCentreData != null && _requestQueryData.pSFAppsSetTransferCentreData.Count > 0) {
+                                                    _errCode = (int)FinanceErrorCode.ERR_AGENT_NOT_FOUND;
+                                                    _errMsg = FinanceErrorCode.ERR_AGENT_NOT_FOUND.ToString();
+                                                }
+                                                if (_requestQueryData != null && _requestQueryData.pSFAppsSetTransferCentreData != null && _requestQueryData.pSFAppsSetTransferCentreData.Count > 0 && _errCode == (int)FinanceErrorCode.NoError) {
 
-                                                        // Get Agent & Auth Data By AgentCodeIn
-                                                        List<Finance_GetAgentAuthByAgentCodeInResult> _rtnFAgentAuthList = _dc.Finance_GetAgentAuthByAgentCodeIn(_agentCodeInFrom, ref _errCode, ref _errMsg).ToList();
-                                                        if (_rtnFAgentAuthList != null && _rtnFAgentAuthList.Any()) {
+                                                    // Get Agent & Auth Data By AgentCodeIn
+                                                    List<Finance_GetAgentAuthByAgentCodeInResult> _rtnFAgentAuthList = _dc.Finance_GetAgentAuthByAgentCodeIn(_agentCodeInFrom, ref _errCode, ref _errMsg).ToList();
+                                                    if (_rtnFAgentAuthList != null && _rtnFAgentAuthList.Any()) {
 
-                                                            foreach (var item in _rtnFAgentAuthList) {
-                                                                if (item.wType == "AUTH") {
-                                                                    _agentCodeInFromAuth = item.wAgentCodeIn;
-                                                                    _agnetCNameFromAuth = item.wAgentCName;
-                                                                } else if (item.wType == "AGENT") {
-                                                                    _agentCodeInFrom = item.wAgentCodeIn;
-                                                                    _agnetCNameFrom = item.wAgentCName;
-                                                                }
-                                                            }
-                                                        } else {
-                                                            // Get Agent Data By AgentCodeIn
-                                                            List<Finance_GetAgentByAgentCodeInResult> _rtnFAgentList = _dc.Finance_GetAgentByAgentCodeIn(_agentCodeInFrom, ref _errCode, ref _errMsg).ToList();
-                                                            if (_rtnFAgentList != null && _rtnFAgentList.Any()) {
-                                                                _agentCodeInFrom = _rtnFAgentList.FirstOrDefault()?.AgentCodeIn;
-                                                                _agnetCNameFrom = _rtnFAgentList.FirstOrDefault()?.CName;
-                                                            }
-                                                        }
-
-                                                        // Prepare Transfer Centre Data
-                                                        foreach (var item in _requestQueryData.pSFAppsSetTransferCentreData) {
-                                                            //Transfer From Data
-                                                            _fromData.Add(new SetTransferModel() {
-                                                                wAgentCodeIn = _agentCodeInFrom ?? string.Empty,
-                                                                wAgentCodeIn_Auth = string.IsNullOrEmpty(_agentCodeInFromAuth) ? _agentCodeInFrom : _agentCodeInFromAuth,
-                                                                wCName = _agnetCNameFrom ?? string.Empty,
-                                                                wCName_Auth = string.IsNullOrEmpty(_agnetCNameFromAuth) ? _agnetCNameFrom : _agnetCNameFromAuth,
-                                                                wAmount = item.wAmount,
-                                                                wCurrCode = item.wCurrCode ?? string.Empty,
-                                                                wUpdBy = long.Parse(_FinAppsUpdateBy),
-                                                                wAuthBy = long.Parse(_FinAppsUpdateBy)
-                                                            });
-
-                                                            //Transfer To Data
-                                                            if (item != null && item.Sub_Data != null && item.Sub_Data.Count > 0) {
-                                                                foreach (var Subitem in item.Sub_Data) {
-                                                                    // Get Agent Data By AgentCodeIn
-                                                                    _agentCodeInTo = !string.IsNullOrEmpty(Subitem.wAgentCodeIn) ? Subitem.wAgentCodeIn : "0";
-
-
-                                                                    List<Finance_GetAgentByAgentCodeInResult> _rtnTAgentList = _dc.Finance_GetAgentByAgentCodeIn(_agentCodeInTo, ref _errCode, ref _errMsg).ToList();
-                                                                    if (_rtnTAgentList != null && _rtnTAgentList.Any()) {
-                                                                        _agentCodeInTo = _rtnTAgentList.FirstOrDefault()?.AgentCodeIn;
-                                                                        _agnetCNameTo = _rtnTAgentList.FirstOrDefault()?.CName;
-                                                                    }
-
-                                                                    _toData.Add(new SetTransferModel() {
-                                                                        wAgentCodeIn = _agentCodeInTo ?? string.Empty,
-                                                                        wCName = _agnetCNameTo ?? string.Empty,
-                                                                        wAmount = Subitem.wAmount,
-                                                                        wCurrCode = Subitem.wCurrCode ?? string.Empty,
-                                                                        wLocation = Subitem.wLocation ?? string.Empty
-                                                                    });
-
-                                                                    _previewData.Add(new SetTransferModel() {
-                                                                        wAgentCodeIn = _agentCodeInTo ?? string.Empty,
-                                                                        wAmount = Subitem.wAmount,
-                                                                        wCurrCode = Subitem.wCurrCode ?? string.Empty,
-                                                                        wLocation = Subitem.wLocation ?? string.Empty
-                                                                    });
-
-                                                                    _receiverData.Add(new TransferReceiverModel() {
-                                                                        wAgentCodeDisplay = _rtnTAgentList.FirstOrDefault()?.AgentCodeDisplay
-                                                                    });
-
-
-                                                                }
-
-                                                            } else {
-                                                                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
-                                                                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString() + "Set Transfer Centre Data Sub_Data";
-                                                            }
-
-                                                        }
-
-                                                        List<FinApp_SetTransferCentreResult> _transferCentreResultLst = new List<FinApp_SetTransferCentreResult>();
-                                                        List<Share.Models.SMS.SMSTransferCentreModel> _transferCentreModel = new List<Share.Models.SMS.SMSTransferCentreModel>();
-
-                                                        string _pJSON_fm = JsonConvert.SerializeObject(_fromData);
-                                                        string _pJSON_to = JsonConvert.SerializeObject(_toData);
-                                                        string _pJSON_preview = JsonConvert.SerializeObject(_previewData);
-                                                        string _tel = !string.IsNullOrEmpty(_requestQueryData.pTel) ? _requestQueryData.pTel : "0";
-                                                        string _dialCode = !string.IsNullOrEmpty(_requestQueryData.pDialCode) ? _requestQueryData.pDialCode : "0";
-
-
-                                                        if (_errCode == (int)FinanceErrorCode.NoError) {
-                                                            long? _historyID = 0;
-                                                            _transferCentreResultLst = _dc.FinApp_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, ref _historyID, ref _errCode, ref _errMsg).ToList();
-
-                                                            var _requestItem = _requestQueryData?.pSFAppsSetTransferCentreData?.FirstOrDefault();
-
-                                                            #region Push Notification
-                                                            try {
-                                                                var _msg = "";
-                                                                if (_requestQueryData != null && !string.IsNullOrEmpty(_requestItem.rclanguageCd)) {
-                                                                    string _targetResiver = _receiverData?.FirstOrDefault()?.wAgentCodeDisplay.ToString() ?? "";
-                                                                    var _fromVal = _fromData?.FirstOrDefault();
-
-                                                                    var _amt = _fromVal.wAmount != null && _fromVal.wAmount > 0 ? (_fromVal.wAmount / 10000) : 0;
-
-                                                                    if (_transferCentreResultLst != null && _transferCentreResultLst.Count > 0 && !string.IsNullOrEmpty(_transferCentreResultLst.FirstOrDefault().wGuid)) {
-                                                                        switch (_requestItem?.rclanguageCd) {
-                                                                            case "TH":
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = "คุณโอนเงิน " + _fromVal.wCurrCode + _amt + "เป็น" + _targetResiver + "สำเร็จแล้ว";
-                                                                                } else {
-                                                                                    _msg = "คุณมี" + _receiverData.Count + "โอนสำเร็จ";
-                                                                                }
-                                                                                break;
-                                                                            case "ENG":
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = "You have successfully transferred " + _fromVal.wCurrCode + _fromVal.wAmount + " to account " + _targetResiver;
-                                                                                } else {
-                                                                                    _msg = "You have " + _receiverData.Count + " successful transfers";
-                                                                                }
-                                                                                break;
-                                                                            case "JPN":
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = _fromVal.wCurrCode + _fromVal.wAmount + "の送金に成功しました" + _targetResiver;
-                                                                                } else {
-                                                                                    _msg = _receiverData.Count + "つの送金に成功しました";
-                                                                                }
-                                                                                break;
-                                                                            case "CHN":
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = "您已成功转账" + _fromVal.wCurrCode + _amt + "万至户口" + _targetResiver;
-                                                                                } else {
-                                                                                    _msg = "你有" + _receiverData.Count + "笔成功转账";
-                                                                                }
-                                                                                break;
-                                                                            case "KOR":
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = _fromVal.wCurrCode + _amt + "을 " + _targetResiver + " 계정으로 이체했습니다.";
-                                                                                } else {
-                                                                                    _msg = _receiverData.Count + "성공적인 전송이 있습니다.";
-                                                                                }
-                                                                                break;
-                                                                            default:
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = "你已成功轉賬" + _fromVal.wCurrCode + _amt + "萬至戶口" + _targetResiver;
-                                                                                } else {
-                                                                                    _msg = "你有" + _receiverData.Count + "筆成功轉賬";
-                                                                                }
-                                                                                break;
-                                                                        }
-                                                                    } else {
-                                                                        switch (_requestItem?.rclanguageCd) {
-                                                                            case "TH":
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = "การโอนเงิน " + _fromVal.wCurrCode + _fromVal.wAmount + " ของคุณล้มเหลว";
-                                                                                } else {
-                                                                                    _msg = "คุณมี" + _receiverData.Count + "การโอนล้มเหลว";
-                                                                                }
-                                                                                break;
-                                                                            case "ENG":
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = "Unable to transfer " + _fromVal.wCurrCode + _fromVal.wAmount + "to  " + _targetResiver;
-                                                                                } else {
-                                                                                    _msg = "You have " + _receiverData.Count + " failed transfers";
-                                                                                }
-                                                                                break;
-                                                                            case "JPN":
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = _fromVal.wCurrCode + _fromVal.wAmount + "の送金に失敗しました";
-                                                                                } else {
-                                                                                    _msg = _receiverData.Count + "つの送金に失敗しました";
-                                                                                }
-                                                                                break;
-                                                                            case "CHN":
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = "你转账至" + _targetResiver + _fromVal.wCurrCode + _amt + "萬已失败....";
-                                                                                } else {
-                                                                                    _msg = "你有" + _receiverData.Count + "笔失败转账";
-                                                                                }
-                                                                                break;
-                                                                            case "KOR":
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = _fromVal.wCurrCode + _fromVal.wAmount + " 이체 실패";
-                                                                                } else {
-                                                                                    _msg = _receiverData.Count + "실패한 전송이 있습니다.";
-                                                                                }
-                                                                                break;
-                                                                            default:
-                                                                                if (_receiverData.Count == 1) {
-                                                                                    _msg = "你轉賬至" + _targetResiver + _fromVal.wCurrCode + _amt + "萬已失敗....";
-                                                                                } else {
-                                                                                    _msg = "你有" + _receiverData.Count + "筆失敗轉賬";
-                                                                                }
-                                                                                break;
-                                                                        }
-                                                                    }
-                                                                }
-                                                                var _rt = new AgentRocketChatMessageRt() {
-                                                                    appsId = pRt.pAppsId,
-                                                                    chatRoomId = _requestItem?.rcChatRoomId ?? "0",
-                                                                    messageId = _historyID?.ToString(),
-                                                                    languageCd = _requestItem?.rclanguageCd ?? "HKG",
-                                                                    message = _msg,
-                                                                    type = "transfer",
-                                                                    maryKey = _historyID?.ToString()
-                                                                };
-
-                                                                AgentRocketChatMessageRp __arcmRp = RollsMary.Share.Utils.CallApi<AgentRocketChatMessageRp>(_SFBOEndPoint, "/api/mary/agent/chat/message", _rt, 5000, Share.Utils.CallApiMethod.POST);
-                                                                Logging("SetVerifyAllPass (AgentRocketChatMessage)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(__arcmRp), __arcmRp.code == 0 ? 200 : 400, 0, "", __arcmRp.code, __arcmRp.message);
-
-                                                            } catch (Exception _ex) {
-                                                                _errCode = (int)FinanceErrorCode.SystemFailed;
-                                                                _errMsg = _ex.Message;
-                                                            }
-                                                            #endregion
-
-                                                            if (_errCode == (int)FinanceErrorCode.NoError && _transferCentreResultLst != null && _transferCentreResultLst.Count > 0 && _transferCentreResultLst.LastOrDefault() != null) {
-                                                                //return Data
-                                                                _rp.Data = JsonConvert.SerializeObject(_transferCentreResultLst);
-
-                                                                //Handle Web SMS Centre
-                                                                _transferCentreModel = _transferCentreResultLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTransferCentreModel>()).ToList();
-
-                                                                Data.Infos.SMS.SMSInfo _smsInfo = new RollsMary.Data.Infos.SMS.SMSInfo();
-                                                                _smsInfo.WebSMSCentre(_transferCentreModel);
+                                                        foreach (var item in _rtnFAgentAuthList) {
+                                                            if (item.wType == "AUTH") {
+                                                                _agentCodeInFromAuth = item.wAgentCodeIn;
+                                                                _agnetCNameFromAuth = item.wAgentCName;
+                                                            } else if (item.wType == "AGENT") {
+                                                                _agentCodeInFrom = item.wAgentCodeIn;
+                                                                _agnetCNameFrom = item.wAgentCName;
                                                             }
                                                         }
                                                     } else {
-                                                        _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
-                                                        _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString() + " (Set Transfer Centre Data Sub_Data)";
+                                                        // Get Agent Data By AgentCodeIn
+                                                        List<Finance_GetAgentByAgentCodeInResult> _rtnFAgentList = _dc.Finance_GetAgentByAgentCodeIn(_agentCodeInFrom, ref _errCode, ref _errMsg).ToList();
+                                                        if (_rtnFAgentList != null && _rtnFAgentList.Any()) {
+                                                            _agentCodeInFrom = _rtnFAgentList.FirstOrDefault()?.AgentCodeIn;
+                                                            _agnetCNameFrom = _rtnFAgentList.FirstOrDefault()?.CName;
+                                                        }
                                                     }
+
+                                                    // Prepare Transfer Centre Data
+                                                    foreach (var item in _requestQueryData.pSFAppsSetTransferCentreData) {
+                                                        //Transfer From Data
+                                                        _fromData.Add(new SetTransferModel() {
+                                                            wAgentCodeIn = _agentCodeInFrom ?? string.Empty,
+                                                            wAgentCodeIn_Auth = string.IsNullOrEmpty(_agentCodeInFromAuth) ? _agentCodeInFrom : _agentCodeInFromAuth,
+                                                            wCName = _agnetCNameFrom ?? string.Empty,
+                                                            wCName_Auth = string.IsNullOrEmpty(_agnetCNameFromAuth) ? _agnetCNameFrom : _agnetCNameFromAuth,
+                                                            wAmount = item.wAmount,
+                                                            wCurrCode = item.wCurrCode ?? string.Empty,
+                                                            wUpdBy = long.Parse(_FinAppsUpdateBy),
+                                                            wAuthBy = long.Parse(_FinAppsUpdateBy)
+                                                        });
+
+                                                        //Transfer To Data
+                                                        if (item != null && item.Sub_Data != null && item.Sub_Data.Count > 0) {
+                                                            foreach (var Subitem in item.Sub_Data) {
+                                                                // Get Agent Data By AgentCodeIn
+                                                                _agentCodeInTo = !string.IsNullOrEmpty(Subitem.wAgentCodeIn) ? Subitem.wAgentCodeIn : "0";
+
+
+                                                                List<Finance_GetAgentByAgentCodeInResult> _rtnTAgentList = _dc.Finance_GetAgentByAgentCodeIn(_agentCodeInTo, ref _errCode, ref _errMsg).ToList();
+                                                                if (_rtnTAgentList != null && _rtnTAgentList.Any()) {
+                                                                    _agentCodeInTo = _rtnTAgentList.FirstOrDefault()?.AgentCodeIn;
+                                                                    _agnetCNameTo = _rtnTAgentList.FirstOrDefault()?.CName;
+                                                                }
+
+                                                                _toData.Add(new SetTransferModel() {
+                                                                    wAgentCodeIn = _agentCodeInTo ?? string.Empty,
+                                                                    wCName = _agnetCNameTo ?? string.Empty,
+                                                                    wAmount = Subitem.wAmount,
+                                                                    wCurrCode = Subitem.wCurrCode ?? string.Empty,
+                                                                    wLocation = Subitem.wLocation ?? string.Empty
+                                                                });
+
+                                                                _previewData.Add(new SetTransferModel() {
+                                                                    wAgentCodeIn = _agentCodeInTo ?? string.Empty,
+                                                                    wAmount = Subitem.wAmount,
+                                                                    wCurrCode = Subitem.wCurrCode ?? string.Empty,
+                                                                    wLocation = Subitem.wLocation ?? string.Empty
+                                                                });
+
+                                                                _receiverData.Add(new TransferReceiverModel() {
+                                                                    wAgentCodeDisplay = _rtnTAgentList.FirstOrDefault()?.AgentCodeDisplay
+                                                                });
+
+
+                                                            }
+
+                                                        } else {
+                                                            _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                                            _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString() + "Set Transfer Centre Data Sub_Data";
+                                                        }
+
+                                                    }
+
+                                                    List<FinApp_SetTransferCentreResult> _transferCentreResultLst = new List<FinApp_SetTransferCentreResult>();
+                                                    List<Share.Models.SMS.SMSTransferCentreModel> _transferCentreModel = new List<Share.Models.SMS.SMSTransferCentreModel>();
+
+                                                    string _pJSON_fm = JsonConvert.SerializeObject(_fromData);
+                                                    string _pJSON_to = JsonConvert.SerializeObject(_toData);
+                                                    string _pJSON_preview = JsonConvert.SerializeObject(_previewData);
+                                                    string _tel = !string.IsNullOrEmpty(_requestQueryData.pTel) ? _requestQueryData.pTel : "0";
+                                                    string _dialCode = !string.IsNullOrEmpty(_requestQueryData.pDialCode) ? _requestQueryData.pDialCode : "0";
+
+
+                                                    if (_errCode == (int)FinanceErrorCode.NoError) {
+                                                        long? _historyID = 0;
+                                                        _transferCentreResultLst = _dc.FinApp_SetTransferCentre(pRt.pLicenseKey, _pJSON_fm, _pJSON_to, _pJSON_preview, pRt.pRequestId, _dialCode, _tel, ref _historyID, ref _errCode, ref _errMsg).ToList();
+
+                                                        var _requestItem = _requestQueryData?.pSFAppsSetTransferCentreData?.FirstOrDefault();
+
+                                                        #region Push Notification
+                                                        try {
+                                                            var _msg = "";
+                                                            if (_requestQueryData != null && !string.IsNullOrEmpty(_requestItem.rclanguageCd)) {
+                                                                string _targetResiver = _receiverData?.FirstOrDefault()?.wAgentCodeDisplay.ToString() ?? "";
+                                                                var _fromVal = _fromData?.FirstOrDefault();
+
+                                                                var _amt = _fromVal.wAmount != null && _fromVal.wAmount > 0 ? (_fromVal.wAmount / 10000) : 0;
+
+                                                                if (_transferCentreResultLst != null && _transferCentreResultLst.Count > 0 && !string.IsNullOrEmpty(_transferCentreResultLst.FirstOrDefault().wGuid)) {
+                                                                    switch (_requestItem?.rclanguageCd) {
+                                                                        case "TH":
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = "คุณโอนเงิน " + _fromVal.wCurrCode + _amt + "เป็น" + _targetResiver + "สำเร็จแล้ว";
+                                                                            } else {
+                                                                                _msg = "คุณมี" + _receiverData.Count + "โอนสำเร็จ";
+                                                                            }
+                                                                            break;
+                                                                        case "ENG":
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = "You have successfully transferred " + _fromVal.wCurrCode + _fromVal.wAmount + " to account " + _targetResiver;
+                                                                            } else {
+                                                                                _msg = "You have " + _receiverData.Count + " successful transfers";
+                                                                            }
+                                                                            break;
+                                                                        case "JPN":
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = _fromVal.wCurrCode + _fromVal.wAmount + "の送金に成功しました" + _targetResiver;
+                                                                            } else {
+                                                                                _msg = _receiverData.Count + "つの送金に成功しました";
+                                                                            }
+                                                                            break;
+                                                                        case "CHN":
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = "您已成功转账" + _fromVal.wCurrCode + _amt + "万至户口" + _targetResiver;
+                                                                            } else {
+                                                                                _msg = "你有" + _receiverData.Count + "笔成功转账";
+                                                                            }
+                                                                            break;
+                                                                        case "KOR":
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = _fromVal.wCurrCode + _amt + "을 " + _targetResiver + " 계정으로 이체했습니다.";
+                                                                            } else {
+                                                                                _msg = _receiverData.Count + "성공적인 전송이 있습니다.";
+                                                                            }
+                                                                            break;
+                                                                        default:
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = "你已成功轉賬" + _fromVal.wCurrCode + _amt + "萬至戶口" + _targetResiver;
+                                                                            } else {
+                                                                                _msg = "你有" + _receiverData.Count + "筆成功轉賬";
+                                                                            }
+                                                                            break;
+                                                                    }
+                                                                } else {
+                                                                    switch (_requestItem?.rclanguageCd) {
+                                                                        case "TH":
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = "การโอนเงิน " + _fromVal.wCurrCode + _fromVal.wAmount + " ของคุณล้มเหลว";
+                                                                            } else {
+                                                                                _msg = "คุณมี" + _receiverData.Count + "การโอนล้มเหลว";
+                                                                            }
+                                                                            break;
+                                                                        case "ENG":
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = "Unable to transfer " + _fromVal.wCurrCode + _fromVal.wAmount + "to  " + _targetResiver;
+                                                                            } else {
+                                                                                _msg = "You have " + _receiverData.Count + " failed transfers";
+                                                                            }
+                                                                            break;
+                                                                        case "JPN":
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = _fromVal.wCurrCode + _fromVal.wAmount + "の送金に失敗しました";
+                                                                            } else {
+                                                                                _msg = _receiverData.Count + "つの送金に失敗しました";
+                                                                            }
+                                                                            break;
+                                                                        case "CHN":
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = "你转账至" + _targetResiver + _fromVal.wCurrCode + _amt + "萬已失败....";
+                                                                            } else {
+                                                                                _msg = "你有" + _receiverData.Count + "笔失败转账";
+                                                                            }
+                                                                            break;
+                                                                        case "KOR":
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = _fromVal.wCurrCode + _fromVal.wAmount + " 이체 실패";
+                                                                            } else {
+                                                                                _msg = _receiverData.Count + "실패한 전송이 있습니다.";
+                                                                            }
+                                                                            break;
+                                                                        default:
+                                                                            if (_receiverData.Count == 1) {
+                                                                                _msg = "你轉賬至" + _targetResiver + _fromVal.wCurrCode + _amt + "萬已失敗....";
+                                                                            } else {
+                                                                                _msg = "你有" + _receiverData.Count + "筆失敗轉賬";
+                                                                            }
+                                                                            break;
+                                                                    }
+                                                                }
+                                                            }
+                                                            var _rt = new AgentRocketChatMessageRt() {
+                                                                appsId = pRt.pAppsId,
+                                                                chatRoomId = _requestItem?.rcChatRoomId ?? "0",
+                                                                messageId = _historyID?.ToString(),
+                                                                languageCd = _requestItem?.rclanguageCd ?? "HKG",
+                                                                message = _msg,
+                                                                type = "transfer",
+                                                                maryKey = _historyID?.ToString()
+                                                            };
+                                                            string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+                                                            AgentRocketChatMessageRp __arcmRp = RollsMary.Share.Utils.CallApi<AgentRocketChatMessageRp>(_SFBOEndPoint, "/api/mary/agent/chat/message", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                                                            Logging("SetVerifyAllPass (AgentRocketChatMessage)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(__arcmRp), __arcmRp.code == 0 ? 200 : 400, 0, "", __arcmRp.code, __arcmRp.message);
+
+                                                        } catch (Exception _ex) {
+                                                            _errCode = (int)FinanceErrorCode.SystemFailed;
+                                                            _errMsg = _ex.Message;
+                                                        }
+                                                        #endregion
+
+                                                        if (_errCode == (int)FinanceErrorCode.NoError && _transferCentreResultLst != null && _transferCentreResultLst.Count > 0 && _transferCentreResultLst.LastOrDefault() != null) {
+                                                            //return Data
+                                                            _rp.Data = JsonConvert.SerializeObject(_transferCentreResultLst);
+
+                                                            //Handle Web SMS Centre
+                                                            _transferCentreModel = _transferCentreResultLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTransferCentreModel>()).ToList();
+
+                                                            Data.Infos.SMS.SMSInfo _smsInfo = new RollsMary.Data.Infos.SMS.SMSInfo();
+                                                            _smsInfo.WebSMSCentre(_transferCentreModel);
+                                                        }
+                                                    }
+                                                } else {
+                                                    _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                                    _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString() + " (Set Transfer Centre Data Sub_Data)";
                                                 }
+
                                                 //一次性密碼認證之後就不可以再用了
                                                 SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
