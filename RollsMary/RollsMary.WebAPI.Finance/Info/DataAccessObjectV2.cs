@@ -2172,7 +2172,7 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                                     string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
                                                     CheckAgentPermissionRp _permissionRp = RollsMary.Share.Utils.CallApi<CheckAgentPermissionRp>(_SFBOEndPoint, "/api/mary/agent/permission/check", _rts, 5000, Share.Utils.CallApiMethod.POST);
-                                                    Logging("GetAgentSMSByTelWithFilter (CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rts), JsonConvert.SerializeObject(_permissionRp), _permissionRp.code == 0 ? 200 : 400, 0, "", _permissionRp.code, _permissionRp.message);
+                                                    Logging("SetVerifyAllPass Transfer(CheckAgentPermission)", _now, JsonConvert.SerializeObject(_rts), JsonConvert.SerializeObject(_permissionRp), _permissionRp.code == 0 ? 200 : 400, 0, "", _permissionRp.code, _permissionRp.message);
 
                                                     if (_permissionRp != null && !string.IsNullOrEmpty(_permissionRp.message)) {
                                                         _errCode = (int)FinanceErrorCode.ERR_PERMISSION_DENIED;
@@ -2185,82 +2185,84 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                     _errCode = (int)FinanceErrorCode.ERR_AGENT_NOT_FOUND;
                                                     _errMsg = FinanceErrorCode.ERR_AGENT_NOT_FOUND.ToString();
                                                 }
-                                                if (_requestQueryData != null && _requestQueryData.pSFAppsSetTransferCentreData != null && _requestQueryData.pSFAppsSetTransferCentreData.Count > 0 && _errCode == (int)FinanceErrorCode.NoError) {
+                                                if (_errCode == (int)FinanceErrorCode.NoError) {
+                                                    if (_requestQueryData != null && _requestQueryData.pSFAppsSetTransferCentreData != null && _requestQueryData.pSFAppsSetTransferCentreData.Count > 0) {
 
-                                                    // Get Agent & Auth Data By AgentCodeIn
-                                                    List<Finance_GetAgentAuthByAgentCodeInResult> _rtnFAgentAuthList = _dc.Finance_GetAgentAuthByAgentCodeIn(_agentCodeInFrom, ref _errCode, ref _errMsg).ToList();
-                                                    if (_rtnFAgentAuthList != null && _rtnFAgentAuthList.Any()) {
+                                                        // Get Agent & Auth Data By AgentCodeIn
+                                                        List<Finance_GetAgentAuthByAgentCodeInResult> _rtnFAgentAuthList = _dc.Finance_GetAgentAuthByAgentCodeIn(_agentCodeInFrom, ref _errCode, ref _errMsg).ToList();
+                                                        if (_rtnFAgentAuthList != null && _rtnFAgentAuthList.Any()) {
 
-                                                        foreach (var item in _rtnFAgentAuthList) {
-                                                            if (item.wType == "AUTH") {
-                                                                _agentCodeInFromAuth = item.wAgentCodeIn;
-                                                                _agnetCNameFromAuth = item.wAgentCName;
-                                                            } else if (item.wType == "AGENT") {
-                                                                _agentCodeInFrom = item.wAgentCodeIn;
-                                                                _agnetCNameFrom = item.wAgentCName;
+                                                            foreach (var item in _rtnFAgentAuthList) {
+                                                                if (item.wType == "AUTH") {
+                                                                    _agentCodeInFromAuth = item.wAgentCodeIn;
+                                                                    _agnetCNameFromAuth = item.wAgentCName;
+                                                                } else if (item.wType == "AGENT") {
+                                                                    _agentCodeInFrom = item.wAgentCodeIn;
+                                                                    _agnetCNameFrom = item.wAgentCName;
+                                                                }
+                                                            }
+                                                        } else {
+                                                            // Get Agent Data By AgentCodeIn
+                                                            List<Finance_GetAgentByAgentCodeInResult> _rtnFAgentList = _dc.Finance_GetAgentByAgentCodeIn(_agentCodeInFrom, ref _errCode, ref _errMsg).ToList();
+                                                            if (_rtnFAgentList != null && _rtnFAgentList.Any()) {
+                                                                _agentCodeInFrom = _rtnFAgentList.FirstOrDefault()?.AgentCodeIn;
+                                                                _agnetCNameFrom = _rtnFAgentList.FirstOrDefault()?.CName;
                                                             }
                                                         }
-                                                    } else {
-                                                        // Get Agent Data By AgentCodeIn
-                                                        List<Finance_GetAgentByAgentCodeInResult> _rtnFAgentList = _dc.Finance_GetAgentByAgentCodeIn(_agentCodeInFrom, ref _errCode, ref _errMsg).ToList();
-                                                        if (_rtnFAgentList != null && _rtnFAgentList.Any()) {
-                                                            _agentCodeInFrom = _rtnFAgentList.FirstOrDefault()?.AgentCodeIn;
-                                                            _agnetCNameFrom = _rtnFAgentList.FirstOrDefault()?.CName;
-                                                        }
-                                                    }
 
-                                                    // Prepare Transfer Centre Data
-                                                    foreach (var item in _requestQueryData.pSFAppsSetTransferCentreData) {
-                                                        //Transfer From Data
-                                                        _fromData.Add(new SetTransferModel() {
-                                                            wAgentCodeIn = _agentCodeInFrom ?? string.Empty,
-                                                            wAgentCodeIn_Auth = string.IsNullOrEmpty(_agentCodeInFromAuth) ? _agentCodeInFrom : _agentCodeInFromAuth,
-                                                            wCName = _agnetCNameFrom ?? string.Empty,
-                                                            wCName_Auth = string.IsNullOrEmpty(_agnetCNameFromAuth) ? _agnetCNameFrom : _agnetCNameFromAuth,
-                                                            wAmount = item.wAmount,
-                                                            wCurrCode = item.wCurrCode ?? string.Empty,
-                                                            wUpdBy = long.Parse(_FinAppsUpdateBy),
-                                                            wAuthBy = long.Parse(_FinAppsUpdateBy)
-                                                        });
+                                                        // Prepare Transfer Centre Data
+                                                        foreach (var item in _requestQueryData.pSFAppsSetTransferCentreData) {
+                                                            //Transfer From Data
+                                                            _fromData.Add(new SetTransferModel() {
+                                                                wAgentCodeIn = _agentCodeInFrom ?? string.Empty,
+                                                                wAgentCodeIn_Auth = string.IsNullOrEmpty(_agentCodeInFromAuth) ? _agentCodeInFrom : _agentCodeInFromAuth,
+                                                                wCName = _agnetCNameFrom ?? string.Empty,
+                                                                wCName_Auth = string.IsNullOrEmpty(_agnetCNameFromAuth) ? _agnetCNameFrom : _agnetCNameFromAuth,
+                                                                wAmount = item.wAmount,
+                                                                wCurrCode = item.wCurrCode ?? string.Empty,
+                                                                wUpdBy = long.Parse(_FinAppsUpdateBy),
+                                                                wAuthBy = long.Parse(_FinAppsUpdateBy)
+                                                            });
 
-                                                        //Transfer To Data
-                                                        if (item != null && item.Sub_Data != null && item.Sub_Data.Count > 0) {
-                                                            foreach (var Subitem in item.Sub_Data) {
-                                                                // Get Agent Data By AgentCodeIn
-                                                                _agentCodeInTo = !string.IsNullOrEmpty(Subitem.wAgentCodeIn) ? Subitem.wAgentCodeIn : "0";
+                                                            //Transfer To Data
+                                                            if (item != null && item.Sub_Data != null && item.Sub_Data.Count > 0) {
+                                                                foreach (var Subitem in item.Sub_Data) {
+                                                                    // Get Agent Data By AgentCodeIn
+                                                                    _agentCodeInTo = !string.IsNullOrEmpty(Subitem.wAgentCodeIn) ? Subitem.wAgentCodeIn : "0";
 
 
-                                                                List<Finance_GetAgentByAgentCodeInResult> _rtnTAgentList = _dc.Finance_GetAgentByAgentCodeIn(_agentCodeInTo, ref _errCode, ref _errMsg).ToList();
-                                                                if (_rtnTAgentList != null && _rtnTAgentList.Any()) {
-                                                                    _agentCodeInTo = _rtnTAgentList.FirstOrDefault()?.AgentCodeIn;
-                                                                    _agnetCNameTo = _rtnTAgentList.FirstOrDefault()?.CName;
+                                                                    List<Finance_GetAgentByAgentCodeInResult> _rtnTAgentList = _dc.Finance_GetAgentByAgentCodeIn(_agentCodeInTo, ref _errCode, ref _errMsg).ToList();
+                                                                    if (_rtnTAgentList != null && _rtnTAgentList.Any()) {
+                                                                        _agentCodeInTo = _rtnTAgentList.FirstOrDefault()?.AgentCodeIn;
+                                                                        _agnetCNameTo = _rtnTAgentList.FirstOrDefault()?.CName;
+                                                                    }
+
+                                                                    _toData.Add(new SetTransferModel() {
+                                                                        wAgentCodeIn = _agentCodeInTo ?? string.Empty,
+                                                                        wCName = _agnetCNameTo ?? string.Empty,
+                                                                        wAmount = Subitem.wAmount,
+                                                                        wCurrCode = Subitem.wCurrCode ?? string.Empty,
+                                                                        wLocation = Subitem.wLocation ?? string.Empty
+                                                                    });
+
+                                                                    _previewData.Add(new SetTransferModel() {
+                                                                        wAgentCodeIn = _agentCodeInTo ?? string.Empty,
+                                                                        wAmount = Subitem.wAmount,
+                                                                        wCurrCode = Subitem.wCurrCode ?? string.Empty,
+                                                                        wLocation = Subitem.wLocation ?? string.Empty
+                                                                    });
+
+                                                                    _receiverData.Add(new TransferReceiverModel() {
+                                                                        wAgentCodeDisplay = _rtnTAgentList.FirstOrDefault()?.AgentCodeDisplay
+                                                                    });
+
+
                                                                 }
 
-                                                                _toData.Add(new SetTransferModel() {
-                                                                    wAgentCodeIn = _agentCodeInTo ?? string.Empty,
-                                                                    wCName = _agnetCNameTo ?? string.Empty,
-                                                                    wAmount = Subitem.wAmount,
-                                                                    wCurrCode = Subitem.wCurrCode ?? string.Empty,
-                                                                    wLocation = Subitem.wLocation ?? string.Empty
-                                                                });
-
-                                                                _previewData.Add(new SetTransferModel() {
-                                                                    wAgentCodeIn = _agentCodeInTo ?? string.Empty,
-                                                                    wAmount = Subitem.wAmount,
-                                                                    wCurrCode = Subitem.wCurrCode ?? string.Empty,
-                                                                    wLocation = Subitem.wLocation ?? string.Empty
-                                                                });
-
-                                                                _receiverData.Add(new TransferReceiverModel() {
-                                                                    wAgentCodeDisplay = _rtnTAgentList.FirstOrDefault()?.AgentCodeDisplay
-                                                                });
-
-
+                                                            } else {
+                                                                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                                                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString() + "Set Transfer Centre Data Sub_Data";
                                                             }
-
-                                                        } else {
-                                                            _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
-                                                            _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString() + "Set Transfer Centre Data Sub_Data";
                                                         }
 
                                                     }
