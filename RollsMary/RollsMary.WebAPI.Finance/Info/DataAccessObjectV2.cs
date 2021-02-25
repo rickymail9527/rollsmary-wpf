@@ -3828,28 +3828,23 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
-                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
-                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else {
-                try {
-                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
-                        _dc.CommandTimeout = 45;
-                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
-                        if (_request == null) {
-                            _errCode = (int)FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS;
-                            _errMsg = FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS.ToString();
-                        } else {
-                            _dc.FinApp_SetSMSIVRInputRemind(pRt.pAgentCodeIn, pRt.pRequestId, ref _errCode, ref _errMsg);
-                        }
-
+            try {
+                using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
+                    if (_request == null) {
+                        _errCode = (int)FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS;
+                        _errMsg = FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS.ToString();
+                    } else {
+                        _dc.FinApp_SetSMSIVRInputRemind(pRt.pRequestId, ref _errCode, ref _errMsg);
                     }
-                } catch (Exception _ex) {
-                    _errCode = (int)FinanceErrorCode.SystemFailed;
-                    _errMsg = _ex.Message;
-                }
 
+                }
+            } catch (Exception _ex) {
+                _errCode = (int)FinanceErrorCode.SystemFailed;
+                _errMsg = _ex.Message;
             }
+
             Logging("SetSMSIVRInput", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
