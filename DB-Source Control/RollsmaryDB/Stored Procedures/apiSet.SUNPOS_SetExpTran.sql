@@ -23,6 +23,7 @@ CREATE PROCEDURE [apiSet].[SUNPOS_SetExpTran]
 		SELECT @sErrCode_In, @sErrMsg_In
 
 		--2020-08-10 OP#39218, 新會籍SunPos API修改
+		--2021-02-26 OP#42671, 戶口卡消費及部門功能解除不活躍限制 
 	*/
     @pAgentCodeIn VARCHAR(14),
     @pRequestAgentCodeIn VARCHAR(14),
@@ -99,7 +100,9 @@ BEGIN
         FROM dbo.mAgent
         WHERE wAgentCodeIn = @pAgentCodeIn
               AND wType IN ( 'AGENT' )
-              AND wStatus = 'A'
+			  --2021-02-26 OP#42671, 戶口卡消費及部門功能解除不活躍限制 
+              --AND wStatus = 'A'
+			  AND (wStatus = 'A' OR wStatus = 'I')
     ) = 0
     BEGIN
         SET @pErrCode_In = 10019001;
