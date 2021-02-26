@@ -542,12 +542,13 @@ namespace RollsMary.Data.DataContext.StoreContext
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="SmallInt")] System.Nullable<short> pDayIssueInterest, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pIOUType, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pIOURefNo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pDept, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pSort, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pDept,
+                    [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "DateTime2")] System.Nullable<System.DateTime> pEstUnHoldDate,
+                    [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pSort, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pAgentCName, pLineGrp, pType, pStatus, pTranType, pRefNo, pCompNo, pCageCodeIn, pCurrCode, pLocation, pLocationGrp, pFmDate, pToDate, pShowStoreOutstanding, pDayIssueInterest, pIOUType, pIOURefNo, pDept, pSort, pPageNum, pPageSize);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pAgentCName, pLineGrp, pType, pStatus, pTranType, pRefNo, pCompNo, pCageCodeIn, pCurrCode, pLocation, pLocationGrp, pFmDate, pToDate, pShowStoreOutstanding, pDayIssueInterest, pIOUType, pIOURefNo, pDept, pEstUnHoldDate, pSort, pPageNum, pPageSize);
 			return ((ISingleResult<GetCapitalTran_StoreResult>)(result.ReturnValue));
 		}
 		
@@ -25523,8 +25524,10 @@ namespace RollsMary.Data.DataContext.StoreContext
 		private string _wDeptCode;
 		
 		private string _wDeptCName;
-		
-		private System.Nullable<int> _wRecordCount;
+
+        private System.Nullable<System.DateTime> _wEstUnHoldDate;
+
+        private System.Nullable<int> _wRecordCount;
 		
 		public GetCapitalTran_StoreResult()
 		{
@@ -26953,8 +26956,24 @@ namespace RollsMary.Data.DataContext.StoreContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wEstUnHoldDate", DbType = "Date")]
+        public System.Nullable<System.DateTime> wEstUnHoldDate
+        {
+            get
+            {
+                return this._wEstUnHoldDate;
+            }
+            set
+            {
+                if ((this._wEstUnHoldDate != value))
+                {
+                    this._wEstUnHoldDate = value;
+                }
+            }
+        }
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
 		public System.Nullable<int> wRecordCount
 		{
 			get
@@ -27105,8 +27124,10 @@ namespace RollsMary.Data.DataContext.StoreContext
 		private string _ProgramName;
 		
 		private string _ProgramRefNo;
-		
-		public GetCapitalTran_Store_RefNoResult()
+
+        private System.Nullable<System.DateTime> _wEstUnHoldDate;
+
+        public GetCapitalTran_Store_RefNoResult()
 		{
 		}
 		
@@ -28165,7 +28186,23 @@ namespace RollsMary.Data.DataContext.StoreContext
 				}
 			}
 		}
-	}
+
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wEstUnHoldDate", DbType = "Date")]
+        public System.Nullable<System.DateTime> wEstUnHoldDate
+        {
+            get
+            {
+                return this._wEstUnHoldDate;
+            }
+            set
+            {
+                if ((this._wEstUnHoldDate != value))
+                {
+                    this._wEstUnHoldDate = value;
+                }
+            }
+        }
+    }
 	
 	public partial class GetCapitalTran_ByAgent_FreezeResult
 	{
