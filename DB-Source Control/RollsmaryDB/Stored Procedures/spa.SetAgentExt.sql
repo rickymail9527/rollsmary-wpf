@@ -21,6 +21,7 @@ CREATE PROCEDURE [spa].[SetAgentExt]
 	  @pMainCompNo INT,
 	  @pRtnTable		CHAR(1),		-- Y | N
 	  @pNonceToken VARCHAR(64),
+	  @pLogDetail		XML = NULL,
 	  @pErrCode INT = 0 OUTPUT,
 	  @pErrMsg NVARCHAR(200) OUTPUT
 	)
@@ -55,7 +56,7 @@ AS
 		)
 
 		--For VS DBML/EDMX
-		--SELECT * FROM @sReturnRowID; RETURN;
+		-- SELECT * FROM @sReturnRowID; RETURN;
 
 		
 		DECLARE @sBindingTel TABLE (
@@ -143,6 +144,13 @@ AS
 				) = 'N' BEGIN
 				SET @pErrCode = 1;
 				RAISERROR (N'省份不正確', 16, 1);
+			END
+			
+			--Check CF_INACTIVE Label
+			IF (SELECT COUNT(1) FROM dbo.mAgentIdentity mai WHERE mai.wAgentCodeIn = @wAgentCodeIn AND mai.wType = 'CF_INACTIVE' AND mai.wValue = 'Y') > 0
+			BEGIN
+				SET @pErrCode = 1;
+				RAISERROR (N'合資不活躍不能修改', 16, 1);		
 			END
 
 		IF @pActionType = 'I'
@@ -719,7 +727,8 @@ AS
 					SELECT
 						@sAgentExtNewXML = (
 											 SELECT
-												*
+												*,
+												@pLogDetail AS LogDetail
 											 FROM
 												#sDataSet_SetAgentExt
 										   FOR
@@ -775,74 +784,6 @@ AS
 			IF @pRtnTable = 'Y' BEGIN
 				SELECT
 					wAgentCodeIn = wAgentCodeIn
-				FROM
-					#sDataSet_SetAgentExt;
-			END
-	
-			IF @sBeginTranCount = 0
-				AND @@trancount > 0
-				BEGIN
-					COMMIT;
-				END;
-			
-		END TRY
-		BEGIN CATCH
-			DECLARE
-				@sErrorNum INT,
-				@sCatchErrorMessage NVARCHAR(4000),
-				@xstate INT,
-				@sProcedureName VARCHAR(100),
-				@sRtnCodeLog INT,
-				@sErrMessageLog NVARCHAR(4000);
-	        
-			SELECT
-				@sErrorNum = ERROR_NUMBER(),
-				@sCatchErrorMessage = ERROR_MESSAGE(),
-				@xstate = XACT_STATE(),
-				@sProcedureName = OBJECT_NAME(@@PROCID);
-			
-			IF ISNULL(@pErrCode, 0) = 0
-				BEGIN
-					SET @pErrCode = 999;
-				END;
-			SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
-			
-			IF @sBeginTranCount = 0
-				AND ( @xstate = 1
-					  OR @xstate = -1 )
-				BEGIN
-				-- transaction created within this sp
-					ROLLBACK;
-				END;
-	        
-	        -- Write Log
-			EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
-		END CATCH;
-	
-		EXEC sp_xml_removedocument @sDocHandle;
-
-		IF OBJECT_ID('tempdb..#sTmpSettleItemSetLevel') IS NOT NULL
-			DROP TABLE #sTmpSettleItemSetLevel 
-		IF OBJECT_ID('tempdb..#sSetAgentExt_RoveIdentity') IS NOT NULL
-			DROP TABLE #sSetAgentExt_RoveIdentity 	
-		IF OBJECT_ID('tempdb..#SetAgentExt_AgentProfileConditionSetTemp') IS NOT NULL
-			DROP TABLE #SetAgentExt_AgentProfileConditionSetTemp 					
-	END;
-
-
-
-
-
-
-
-
-
-
-
-
-
-GO
-				wAgentCodeIn = wAgentCodeIn
 				FROM
 					#sDataSet_SetAgentExt;
 			END
