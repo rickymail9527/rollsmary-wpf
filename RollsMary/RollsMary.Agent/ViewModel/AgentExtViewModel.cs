@@ -905,7 +905,7 @@ namespace RollsMary.Agent.ViewModel {
                         UpdDataTableName = "",
                         UpdDataTableRid = 0,
                         //Remark = Lang.txtUpdateAccountType,
-                        Remark = "因改變身份而更新了會籍級別", //2021-02-24 OP#35351 因為延伸了級別時間而新增記錄
+                        Remark = "因改變身份而更新了會籍級別", //2021-02-24 OP#35351
                         SysRemark = "#RF106 手動計算會籍",
                         UpdBy = base.UpdateUserRid ?? 0,
                         ReturnResultSet = "Y"

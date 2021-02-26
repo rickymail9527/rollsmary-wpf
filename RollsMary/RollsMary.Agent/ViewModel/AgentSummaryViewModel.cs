@@ -6023,6 +6023,9 @@ namespace RollsMary.Agent.ViewModel {
             // R#48167，資料來源
             GridViewColumn _Col_wExpGroup = new GridViewColumn { Header = Lang.wExpGroup, DisplayMemberBinding = new Binding("wExpGroup") };
 
+            //OP#40412,R#7033, 積分概況優化-消費來源 @2021-02-19
+            GridViewColumn _Col_wExpGroup_eExpTran = new GridViewColumn { Header = (Lang.mExpense + Lang.wChannel), DisplayMemberBinding = new Binding("wExpGroup") };
+
             #endregion Define GridViewColumn
 
             #region Grid Template
@@ -6454,7 +6457,6 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wRemark);
                     _GridView.Columns.Add(_Col_wExpirePeriod);
                     _GridView.Columns.Add(_Col_wRemark_Instant);
-
                     break;
                 case "PopEXPDrink":
 
