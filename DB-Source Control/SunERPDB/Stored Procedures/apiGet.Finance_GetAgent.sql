@@ -450,7 +450,7 @@ BEGIN
 		--LEFT JOIN cteAgentFollower  af ON af.wAgentCodeIn = a.wAgentCodeIn  --2019-11-25 OP#34700, FEATURE [新會籍] apiSUN/V1 API 去掉MD和VIP 主-跟進人,因為跟進人一個Agent戶口可能對應多個跟進人,獲取跟進人sp轉[apiGet].[SUN_GetAgentFollower]
 		--OUTER APPLY (SELECT TOP 1 * FROM #sAgentMembership_level_dueDateTime AS ams WHERE ams.wAgentCodeIn = a.wAgentCodeIn ORDER BY ams.wUpdDt DESC) AS amsp
 		LEFT JOIN SUNERP.dbo.AgentAccType aat ON aat.AgentCodeIn = a.wAgentCodeIn  --2019-11-28 取最後等級用新錶SUNERP.dbo.AgentAccType
-		OUTER APPLY (SELECT TOP 1 * FROM RollsMary.dbo.mAgentCard AS ac WHERE ac.wAgentCodeIn = a.wAgentCodeIn AND ac.wStatus = 'A' AND ac.wType = '3' ORDER BY ac.wUpdDt DESC) AS mac
+		OUTER APPLY (SELECT TOP 1 * FROM RollsMary.dbo.mAgentCard AS ac WHERE ac.wAgentCodeIn = a.wAgentCodeIn AND ac.wStatus = 'A' AND ac.wType = '3' AND a.wType = 'AGENT' ORDER BY ac.wUpdDt DESC) AS mac
 	ORDER BY wAgentCode;	 
 
 

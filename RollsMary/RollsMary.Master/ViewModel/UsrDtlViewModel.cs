@@ -229,6 +229,10 @@ namespace RollsMary.Master.ViewModel {
                 if (_rtn.IsGenActionCode) {
                     MessageBox.Show(Lang.wActionCode + ":" + _rtn.NewActionCode);
                 }
+                string _rtnmsg = __repository.SetAgentScInfo(new SetAgentScInfoRt() { pRowID = UsrResult.RowID });
+                if (_rtnmsg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                }
                 base.Run_CloseCommand();
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
@@ -349,7 +353,7 @@ namespace RollsMary.Master.ViewModel {
                 SetSunpplActionCodeFailLogRp _u = __repository.SetSunpplActionCodeFailLog(
                     new SetSunpplActionCodeFailLogRt() {
                         pBaseJsonData = new ParamBaseJsonDataModel() {
-                            
+
                         },
                         pJsonData = new ParamJsonDataModel() {
                             CrtTimestamp = DateTime.Now,

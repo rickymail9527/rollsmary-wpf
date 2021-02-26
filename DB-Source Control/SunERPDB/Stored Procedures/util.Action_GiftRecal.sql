@@ -53,12 +53,7 @@ BEGIN
 		RowNumber
 	)
 	SELECT wAgentCodeIn, ROW_NUMBER() OVER (ORDER BY wAgentCodeIn)
-	FROM (
-		SELECT DISTINCT eaatt.wAgentCodeIn
-		FROM RollsMary.dbo.eAgentAccountTypeTranV2 eaatt
-		INNER JOIN cteAgent ca ON ca.wAgentCodeIn = eaatt.wAgentCodeIn
-		--WHERE wAgentCodeIn = '3700023471'
-	) tmp
+	FROM cteAgent
 
 
 	BEGIN TRY
@@ -71,71 +66,63 @@ BEGIN
 		--log
 		--SELECT * FROM #tmpAgent
 
-		WHILE @CurrentIndex <= @TotalCount
+		INSERT INTO #tmpAgentAccountTypeTranV2
+		(
+			RowID,
+			wDate,
+			wAgentCodeIn,
+			wAccountTypeFm,
+			wAccountTypeTo,
+			wStatus,
+			wUpdBy,
+			wUpdDt,
+			RowNumber
+		)
+		SELECT eaatt.RowID,
+			eaatt.wDate,
+			eaatt.wAgentCodeIn,
+			eaatt.wAccountTypeFm,
+			eaatt.wAccountTypeTo,
+			eaatt.wStatus,
+			eaatt.wUpdBy,
+			eaatt.wUpdDt,
+			ROW_NUMBER() OVER (ORDER BY eaatt.RowID)
+		FROM RollsMary.DBO.eAgentAccountTypeTranV2 eaatt
+		INNER JOIN #tmpAgent tmp ON tmp.AgentCodeIn = eaatt.wAgentCodeIn
+		ORDER BY tmp.AgentCodeIn, eaatt.wBatchNo
+		--log
+		--SELECT * FROM #tmpAgentAccountTypeTranV2
+	
+		DECLARE @CurrentIndexTran bigint,
+				@TotalCountTran BIGINT;
+
+	
+		SELECT @CurrentIndexTran = 1, @TotalCountTran = COUNT(1) FROM #tmpAgentAccountTypeTranV2
+
+		WHILE @CurrentIndexTran <= @TotalCountTran
 		BEGIN
-			TRUNCATE TABLE #tmpAgentAccountTypeTranV2
-
-			INSERT INTO #tmpAgentAccountTypeTranV2
-			(
-				RowID,
-				wDate,
-				wAgentCodeIn,
-				wAccountTypeFm,
-				wAccountTypeTo,
-				wStatus,
-				wUpdBy,
-				wUpdDt,
-				RowNumber
+			--calculate gift
+			SET @AcctTypeTranJSON = (
+				SELECT * FROM
+				#tmpAgentAccountTypeTranV2 WHERE RowNumber = @CurrentIndexTran
+				FOR JSON PATH
 			)
-			SELECT eaatt.RowID,
-				eaatt.wDate,
-				eaatt.wAgentCodeIn,
-				eaatt.wAccountTypeFm,
-				eaatt.wAccountTypeTo,
-				eaatt.wStatus,
-				eaatt.wUpdBy,
-				eaatt.wUpdDt,
-				ROW_NUMBER() OVER (ORDER BY eaatt.RowID)
-			FROM RollsMary.DBO.eAgentAccountTypeTranV2 eaatt
-			INNER JOIN #tmpAgent tmp ON tmp.AgentCodeIn = eaatt.wAgentCodeIn
-			WHERE tmp.RowNumber = @CurrentIndex
 			--log
-			--SELECT * FROM #tmpAgentAccountTypeTranV2
-	
-			DECLARE @CurrentIndexTran bigint,
-					@TotalCountTran BIGINT;
-
-	
-			SELECT @CurrentIndexTran = 1, @TotalCountTran = COUNT(1) FROM #tmpAgentAccountTypeTranV2
-
-			WHILE @CurrentIndexTran <= @TotalCountTran
-			BEGIN
-				--calculate gift
-				SET @AcctTypeTranJSON = (
-					SELECT * FROM
-					#tmpAgentAccountTypeTranV2 WHERE RowNumber = @CurrentIndexTran
-					FOR JSON PATH
-				)
-				--log
-				--SELECT @CurrentIndexTran, @AcctTypeTranJSON
+			--SELECT @CurrentIndexTran, @AcctTypeTranJSON
 				
-				EXEC spa.Action_GiftAccountTypeUpgradeIssuance @pBaseJson = NULL,                 -- nvarchar(max)
-															   @pAgentAccountTypeTranJson = @AcctTypeTranJSON, -- nvarchar(max)
-															   @pReturnResultSet = 'N',           -- char(1)
-															   @pErrCode = @pErrCode OUTPUT,     -- int
-															   @pErrMsg = @pErrMsg OUTPUT        -- nvarchar(200)
+			EXEC spa.Action_GiftAccountTypeUpgradeIssuance @pBaseJson = NULL,                 -- nvarchar(max)
+															@pAgentAccountTypeTranJson = @AcctTypeTranJSON, -- nvarchar(max)
+															@pReturnResultSet = 'N',           -- char(1)
+															@pErrCode = @pErrCode OUTPUT,     -- int
+															@pErrMsg = @pErrMsg OUTPUT        -- nvarchar(200)
 			
-				IF @pErrCode > 0
-				BEGIN
-					;THROW @pErrCode, @pErrMsg, 1;
-				END
-
-				SET @CurrentIndexTran = @CurrentIndexTran + 1
+			IF @pErrCode > 0
+			BEGIN
+				;THROW @pErrCode, @pErrMsg, 1;
 			END
 
-			SET @CurrentIndex = @CurrentIndex + 1
+			SET @CurrentIndexTran = @CurrentIndexTran + 1
 		END
-
 	END TRY
 	BEGIN CATCH
         DECLARE @sErrorNum INT,

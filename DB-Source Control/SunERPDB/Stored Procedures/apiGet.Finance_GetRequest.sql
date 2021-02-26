@@ -16,7 +16,9 @@ BEGIN
 	SET NOCOUNT ON;
 	
 	SELECT aatd.QueryStr,
-		ma.wIVRPwd
+		ma.wIVRPwd,
+		aat.RecStatus,
+		aat.ProcessType
 	FROM dbo.FinanceAppsApiAuthTran aat
 	INNER JOIN dbo.FinanceAppsApiAuthTranDtl aatd ON aat.RowID = aatd.RefRowID
 	LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = CASE WHEN ISNULL(aat.AgentCodeIn_Auth, '') = '' 

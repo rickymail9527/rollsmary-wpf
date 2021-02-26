@@ -41,5 +41,7 @@ namespace RollsMary.Base.Service {
 
         Task<GetApiLookUpRp> GetApiLookUp(GetApiLookUpRt pRt);
 
+        GetUsrSMSTel_ByTelRp GetUsrSMSTel_ByTel(GetUsrSMSTel_ByTelRt pRt);
+
     }
 }

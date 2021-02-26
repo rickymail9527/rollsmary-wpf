@@ -21,8 +21,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentSMSByTelWithFilter]
 
 	*/
 	@pAgentCodeIn	    VARCHAR(14),
-	@pDialCode 		    VARCHAR(5),								-- Dial Code
-	@pTel	  		    VARCHAR(20),						    -- Telephone No.
+	@pDialCode 		    VARCHAR(5),						        -- Dial Code
+	@pTel	  		    VARCHAR(20),					        -- Telephone No. 
 	@pFromDate		    DATETIME2(7) = '1900-01-01',			-- 發送時間 由
 	@pToDate		    DATETIME2(7) = '9999-12-31',			-- 發送時間 至
 	@pTop			    INT = 50,
@@ -140,6 +140,9 @@ BEGIN
 	IF ISNULL(@pToDate, '') = '' BEGIN
 		SET @pToDate = '2100-01-01'
 	END
+	ELSE IF @pToDate < '9999-12-31' BEGIN
+		SET @pToDate = DATEADD(DAY, 1, @pToDate)
+	END
 
 	/* pUseArch NOT used
 	DECLARE @sTable VARCHAR(50),
@@ -161,9 +164,11 @@ BEGIN
 			eSM.wLang, eSM.wMessage
 			*/
 			eSD.wAgentCodeIn, eSD.wSendDateTime, eS.wType AS wSMSType, sFST.wSMSGrp,
-			(CASE WHEN eS.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(eS.wCompNo,0) = 0 THEN 95 ELSE eS.wCompNo END) END) AS wCompNo,
+			--(CASE WHEN eS.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(eS.wCompNo,0) = 0 THEN 95 ELSE eS.wCompNo END) END) AS wCompNo,
+			(CASE WHEN ISNULL(eS.wCompNo,0) = 0 THEN 95 ELSE eS.wCompNo END) AS wCompNo,
 			eS.RowID AS wMessageId,
-			(CASE WHEN eS.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE mC.wCName END) AS wCompCName,
+			--(CASE WHEN eS.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE mC.wCName END) AS wCompCName,
+			mC.wCName AS wCompCName,
 			eSM.wMessage
 		FROM RollsMary.dbo.eSMSDtl eSD WITH (NOLOCK)
 		INNER JOIN RollsMary.dbo.eSMS eS WITH (NOLOCK) ON eSD.wRefRowID = eS.RowID
@@ -175,7 +180,7 @@ BEGIN
 		AND eSD.wSendSMS = 'Y' 
 		AND (eSD.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '') 
 		AND (eSD.wSendDateTime >= @pFromDate) 
-		AND (eSD.wSendDateTime <= @pToDate)
+		AND (eSD.wSendDateTime < @pToDate)
 		AND eS.wType <> 'SMS_ONETIME_PW' --AND wLineGrp = '' 
 		AND (ISNULL(eS.wSendType, '') <> 'MANAGE')
 		GROUP BY 
@@ -189,9 +194,11 @@ BEGIN
 			eSM.wLang, eSM.wMessage
 			*/
 			SD.AgentCodeIn AS wAgentCodeIn, SD.SendDateTime AS wSendDateTime, S.[Type] AS wSMSType, sFST.wSMSGrp,
-			(CASE WHEN S.[Type] IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(S.CompNo,0) = 0 THEN 95 ELSE S.CompNo END) END) AS wCompNo,
+			--(CASE WHEN S.[Type] IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(S.CompNo,0) = 0 THEN 95 ELSE S.CompNo END) END) AS wCompNo,
+			(CASE WHEN ISNULL(S.CompNo,0) = 0 THEN 95 ELSE S.CompNo END) AS wCompNo,
 			S.RowID AS wMessageId,
-			(CASE WHEN S.[Type] IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE mC.wCName END) AS wCompCName,
+			--(CASE WHEN S.[Type] IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE mC.wCName END) AS wCompCName,
+			mC.wCName AS wCompCName,
 			SM.Message AS wMessage
 		FROM SUNERP.dbo.SMSDtl SD WITH (NOLOCK)
 		INNER JOIN SUNERP.dbo.SMS S WITH (NOLOCK) ON SD.RefRowID = S.RowID
@@ -203,7 +210,7 @@ BEGIN
 		AND SD.SendSMS = 'Y' 
 		AND (SD.AgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '') 
 		AND (SD.SendDateTime >= @pFromDate) 
-		AND (SD.SendDateTime <= @pToDate)
+		AND (SD.SendDateTime < @pToDate)
 		AND S.[Type] <> 'SMS_ONETIME_PW' --AND wLineGrp = '' 
 		AND (ISNULL(S.SendType, '') <> 'MANAGE')
 		GROUP BY 

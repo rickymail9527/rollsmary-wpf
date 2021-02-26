@@ -16,10 +16,7 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "appsPassword")]
         public string pAppsPassword { get; set; }
-
-        [JsonProperty(PropertyName = "token")]
-        public string pToken { get; set; }
-
+        
         [JsonProperty(PropertyName = "isPrivate")]
         public bool pIsPrivate { get; set; }
 
@@ -28,6 +25,12 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
 
         [JsonProperty(PropertyName = "deviceType")]
         public string pDeviceType { get; set; }
+
+        [JsonProperty(PropertyName = "hashKey")]
+        public string pHashKey { get; set; }
+
+        [JsonProperty(PropertyName = "token")]
+        public string pToken { get; set; }
     }
 
     public class AgentTelLoginRp {
@@ -44,6 +47,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         public string loginType { get; set; }
 
         [JsonProperty(PropertyName = "rocketChat")]
-        public AgentLoginChatRoomRp rocketChat { get; set; }
+        public LoginChatRoomRp rocketChat { get; set; }
     }
 }

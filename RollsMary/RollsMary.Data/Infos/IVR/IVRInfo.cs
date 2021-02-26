@@ -183,6 +183,18 @@ namespace RollsMary.Data.Infos.IVR {
             return _response;
         }
 
+        public bool GetUsrSMSTel_ByTel(string AgentCodeIn, string Tel) {
+            using (IVRDataContext _dc = new IVRDataContext(_connectionString)) {
+                GetUsrSMSTel_ByTelResult _result = _dc.GetUsrSMSTel_ByTel(AgentCodeIn, Tel).FirstOrDefault();
+                if (_result != null) {
+                    if (_result.wStatus.ToString() == "A") {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+
         public string SetAPIRedial(SetAPIRedialRt pRt, ref string pGuid, ref string pErrMsg) {
             string _response = "";
             string _url = "";
@@ -383,7 +395,7 @@ namespace RollsMary.Data.Infos.IVR {
                         QueryStr = JsonConvert.SerializeObject(pRt),
                     };
 
-                    List<Finance_SetRequestIdResult> _lst = _dc.Finance_SetRequestId(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, 'Y', ref _errCode, ref _errMsg).ToList();
+                    List<FinApp_SetRequestIdResult> _lst = _dc.FinApp_SetRequestId(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, 'Y', ref _errCode, ref _errMsg).ToList();
 
                     if (_lst != null && _lst.Any() && _errCode == 0) {
                         long _requestId = _lst.Select(s => s.RequestId ?? 0).FirstOrDefault();
@@ -439,7 +451,6 @@ namespace RollsMary.Data.Infos.IVR {
 
             string _url = "";
             string _apiKey = "";
-
             bool _newGuid = false;
             string _guid = "";
 
@@ -583,54 +594,21 @@ namespace RollsMary.Data.Infos.IVR {
                 AcsUtils.WriteEvtLog("", _ex);
                 pErrMsg = _ex.Message;
             }
+            //Insert record to store Current PINVERIFY for app checking
 
-            try {
-                int? _errCode = 0;
-                string _errMsg = string.Empty;
-                string _otp = "";
-
+            /*try {
                 using (IVR_SunERPDataContext _dc = new IVR_SunERPDataContext(_sunERPConnectionString)) {
-                    _dc.CommandTimeout = 15;
 
                     DateTime _now = DateTime.UtcNow;
-
-
                     _dc.CommandTimeout = 45;
+                    _dc.FinApp_SetIVRInfo(pRt.pTel, pRt.pCountryCode, pRt.pAgentCodeIn, "PINVERIFY", _guid);
 
-                    RequestModels.IVR.BaseJsonModel _baseJsonModel = new RequestModels.IVR.BaseJsonModel() {
-                        TestMode = 0,
-                        NonceToken = "",
-                        LastUpdDT = DateTime.UtcNow
-                    };
-
-                    SetRequestIdModel _setRequestIdModel = new SetRequestIdModel() {
-                        LicenseKey = "2AF5A105-84B9-4669-BD5E-8961DD623586", // license key for called started from PBX Api
-                        RecType = "SFAPPS",
-                        ProcessType = "IVR_APP",
-                        AppsId = "",
-                        DialCode = pRt.pCountryCode,
-                        Tel = pRt.pTel,
-                        AgentCodeIn = pRt.pAgentCodeIn,
-                        AgentCodeIn_Auth = "",
-                        ReferGuid = _guid,
-                        PasswordType = "",
-                        QueryStr = JsonConvert.SerializeObject(pRt),
-                    };
-
-                    List<Finance_SetRequestIdResult> _lst = _dc.Finance_SetRequestId(JsonConvert.SerializeObject(_baseJsonModel), JsonConvert.SerializeObject(_setRequestIdModel), 0, 'Y', ref _errCode, ref _errMsg).ToList();
-
-                    if (_lst != null && _lst.Any() && _errCode == 0) {
-                        long _requestId = _lst.Select(s => s.RequestId ?? 0).FirstOrDefault();
-
-                        if (_requestId > 0) {
-                            _otp = _dc.CISCO_GetOTP(_requestId).Select(s => s.OneTimePassword)?.FirstOrDefault() ?? "";
-                        }
-                    }
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
-                pErrMsg = _ex.Message;
-            }
+                throw new Exception(_ex.Message);
+            }*/
+
 
             return _response;
         }
@@ -783,6 +761,22 @@ namespace RollsMary.Data.Infos.IVR {
                 AcsUtils.WriteEvtLog("", _ex);
                 pErrMsg = _ex.Message;
             }
+
+            //Insert record to store Current PINRESET for app checking
+            /*if (_appIVR) {
+                try {
+                    using (IVR_SunERPDataContext _dc = new IVR_SunERPDataContext(_sunERPConnectionString)) {
+
+                        DateTime _now = DateTime.UtcNow;
+                        _dc.CommandTimeout = 45;
+                        _dc.FinApp_SetIVRInfo(pRt.pTel, pRt.pCountryCode, pRt.pAgentCodeIn, "PINRESET", _guid);
+
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("", _ex);
+                    throw new Exception(_ex.Message);
+                }
+            }*/
 
             return _response;
         }

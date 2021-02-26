@@ -14,6 +14,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "compNo")]
         public int pCompNo { get; set; }
 
+        [JsonProperty(PropertyName = "appsId")]
+        public string pAppsId { get; set; }
+
         public SetSMSReadByCompNoRt() {
             this.pDialCode = string.Empty;
             this.pTel = string.Empty;

@@ -192,7 +192,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         break;
                 }
             }
-
+            AllowSFPwdReset = CheckSFPwdReset(IVRAuthPerson.wAgentCodeIn, IVRAuthPerson.wTel);
             base.Preload();
         }
 
@@ -340,6 +340,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
                 return _rtn && (!StartedPINVerify && !StartedPINReset && !StartedDial);
             }
+
         }
 
         public bool AllowAppIVRAction {
@@ -367,6 +368,23 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
 
                 return _rtn;
+            }
+        }
+
+        public bool AllowSFPwdResetAction {
+            get {
+                return (AllowIVRAction && AllowSFPwdReset);
+            }
+        }
+
+        private bool __AllowSFPwdReset = false;
+        public bool AllowSFPwdReset {
+            get {
+                return __AllowSFPwdReset;
+            }
+            set {
+                Set(() => AllowSFPwdReset, ref __AllowSFPwdReset, value);
+                RaisePropertyChanged("AllowSFPwdResetAction");
             }
         }
 
@@ -1733,6 +1751,16 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+        private bool CheckSFPwdReset(string AgentCodeIn, string Tel) {
+            GetUsrSMSTel_ByTelRp _telrp = null;
+            string _checkTel = IVRAuthPerson.wTel.Substring(IVRAuthPerson.wTel.IndexOf('-'), IVRAuthPerson.wTel.Length - IVRAuthPerson.wTel.IndexOf('-')).Replace("-", "");
+            _telrp = __IVRrepository.GetUsrSMSTel_ByTel(new GetUsrSMSTel_ByTelRt() { pAgentCodeIn = AgentCodeIn, pTel = _checkTel });
+            if (_telrp.wStatus) {
+                return true;
+            }
+            return false;
+        }
+
         private async void OnDialCommand(object pRecord, bool pIsAPPS = false) {
             if (string.IsNullOrEmpty(wExt) || wExt == "0") {
                 Edit();
@@ -1842,6 +1870,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                             RaisePropertyChanged("CurrentProcessingCiscoInfo");
                             RaisePropertyChanged("AllowIVRAction");
+                            RaisePropertyChanged("AllowSFPwdResetAction");
                             RaisePropertyChanged("AllowRestartIVRAction");
 
                             if (IVRAuthPerson != null) {
@@ -1955,6 +1984,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                             RaisePropertyChanged("CurrentProcessingCiscoInfo");
                             RaisePropertyChanged("AllowIVRAction");
+                            RaisePropertyChanged("AllowSFPwdResetAction");
                             RaisePropertyChanged("AllowRestartIVRAction");
 
                             if (IVRAuthPerson != null) {
@@ -1980,7 +2010,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                         #endregion
                     }
-
+                    AllowSFPwdReset = CheckSFPwdReset(IVRAuthPerson.wAgentCodeIn, IVRAuthPerson.wTel);
                 } catch (Exception ex) {
                     MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
                 } finally {
@@ -2493,12 +2523,12 @@ namespace RollsMary.Base.ViewModel.Popup {
         //}
 
         private void OnSFPwdResetCommand() {
-            if (PinVerify()) {
-                StartedSFPwdReset = true;
-            }
+            StartedSFPwdReset = true;
+            PinVerify();
         }
 
         private void OnPinVerifyCommand() {
+            StartedSFPwdReset = false;
             PinVerify();
         }
 
@@ -3492,7 +3522,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         if (!string.IsNullOrEmpty(_tel) && !string.IsNullOrEmpty(_countryCode)) {
                             _rp = __IVRrepository.SetAPIOtp(new SetAPIOtpRt() { bMainCompNo = LoginInfo.wCompMainNo, pGuid = _curGuid, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pLang = _lang, pDialCode = _countryCode, pTel = _tel });
 
-                            if (_rp != null && _rp.data != null && _rp.data.status != null && _rp.data.status.ToUpper() == "OK") {
+                            if (_rp != null && !string.IsNullOrEmpty(_rp.msg) && _rp.msg == "OK") {
                                 MessageBox.Show($"OTP {Lang.txtAlready + Lang.txtSend}");
                             } else {
                                 string _errMsg = "";
@@ -3546,6 +3576,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 CiscoCurrTelExt = "";
 
             RaisePropertyChanged("AllowIVRAction");
+            RaisePropertyChanged("AllowSFPwdResetAction");
             RaisePropertyChanged("AllowRestartIVRAction");
             RaisePropertyChanged("AllowAppIVRAction");
         }
@@ -3554,6 +3585,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             if (pMessage.IsHandled) {
                 RaisePropertyChanged("CurrentProcessingCiscoInfo");
                 RaisePropertyChanged("AllowIVRAction");
+                RaisePropertyChanged("AllowSFPwdResetAction");
                 RaisePropertyChanged("AllowRestartIVRAction");
             }
         }

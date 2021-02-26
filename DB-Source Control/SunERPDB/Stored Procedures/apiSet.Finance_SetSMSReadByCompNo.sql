@@ -75,52 +75,6 @@ BEGIN
 	                                          @pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
 	                                          @pReturnRID = @pReturnRID OUTPUT -- bigint
 
-	
-	--------Undate Total Unread----------
-	SET @pTotalUnread = (SELECT COUNT(fasms.RowID) FROM FinanceAppsSMS fasms WHERE fasms.DialCode = @pDialCode AND fasms.Tel = @pTel AND fasms.CompNo = @pCompNo AND fasms.IsReaded ='N');
-
-	IF ((SELECT COUNT(fasmscb.RowID) FROM FinanceAppsSMSCntBal fasmscb WHERE fasmscb.DialCode = @pDialCode AND fasmscb.Tel = @pTel AND fasmscb.CompNo = @pCompNo)> 0)
-	BEGIN
-
-		SET @pUnreadRowID = (SELECT TOP 1 fasmscb.RowID FROM FinanceAppsSMSCntBal fasmscb WHERE fasmscb.DialCode = @pDialCode AND fasmscb.Tel = @pTel AND fasmscb.CompNo = @pCompNo )
-		--Update
-
-		SET @pJsonData =  (
-		SELECT
-			wRowID = @pUnreadRowID,
-			wTotUnreadCnt = @pTotalUnread
-			FOR JSON PATH
-		);
-
-		EXEC SUNERP.spa.SetFinanceAppsSMSCntBal @pActionType = 'R',                -- char(1)
-		                                        @pJsonData = @pJsonData,                 -- nvarchar(max)
-		                                        @pErrCode = @pErrCode OUTPUT,    -- int
-		                                        @pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
-		                                        @pReturnRID = @pReturnRID OUTPUT -- bigint
-
-
-			
-	END
-	ELSE
-	BEGIN
-		--Create 
-
-		SET @pJsonData =  (
-			SELECT
-				wDialCode = @pDialCode,
-				wTel = @pTel,
-				wCompNo = @pCompNo,
-				wTotUnreadCnt = @pTotalUnread
-				FOR JSON PATH
-		);
-
-		EXEC SUNERP.spa.SetFinanceAppsSMSCntBal @pActionType = 'I',                -- char(1)
-												@pJsonData = @pJsonData,                 -- nvarchar(max)
-												@pErrCode = @pErrCode OUTPUT,    -- int
-												@pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
-												@pReturnRID = @pReturnRID OUTPUT -- bigint
-	END
-
 	------------------
 	SELECT TOP 1 RowID,
            DialCode,

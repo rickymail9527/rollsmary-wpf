@@ -9,9 +9,9 @@ CREATE PROCEDURE [apiGet].[Finance_GetAccountActionHistWithFilter]
 	11.1 Get Account Info With Filter  帳戶紀錄-獲取帳戶行動紀錄
 
 	EXEC [apiGet].[Finance_GetAccountActionHistWithFilter]  '1000010856', '853', '66660000',  'ALL'
-	EXEC [apiGet].[Finance_GetAccountActionHistWithFilter]  '1000049328', '86', '88888888',  'ALL'
+	EXEC [apiGet].[Finance_GetAccountActionHistWithFilter]  '1000049328', '86', '88888888',  'ALL' , NULL, NULL
 
-	EXEC [apiGet].[Finance_GetAccountActionHistWithFilter]  '1000049328', '86', '88888888',  'ALL', NULL, NULL, 10, N'["密碼","成功"]'
+	EXEC [apiGet].[Finance_GetAccountActionHistWithFilter]  '1000049328', '86', '88888888',  'ALL', NULL, '9999-12-31', 10, N'["密碼","成功"]'
 */
 	@pAgentCodeIn	VARCHAR(14) = '',
 	@pDialCode 		VARCHAR(5) = '',						-- Dial Code
@@ -33,6 +33,13 @@ BEGIN
 	WHERE AgentCodeIn = @pAgentCodeIn
 	IF @sActionTypes IS NULL BEGIN
 		SET @sActionTypes = N'["ALL"]'	--Found no record -> default ALL
+	END
+
+	IF @pToDate IS NULL BEGIN
+		SET @pToDate = '9999-12-31'
+	END
+	ELSE IF @pToDate < '9999-12-31' BEGIN
+		SET @pToDate = DATEADD(DAY, 1, @pToDate)
 	END
 
 	DECLARE @sFilter TABLE (
@@ -107,7 +114,7 @@ BEGIN
 			AND (faai.Tel = @pTel OR ISNULL(@pTel,'') = '')
 			AND (faai.DialCode = @pDialCode OR ISNULL(@pDialCode,'') = '')
 			AND (ISNULL(@pFromDate,'') = ''  OR  @pFromDate <= faai.CrtTimestamp) 
-			AND (ISNULL(@pToDate,'') = '' OR  @pToDate >= faai.CrtTimestamp)
+			AND (ISNULL(@pToDate,'') = '' OR @pToDate > faai.CrtTimestamp)
 			AND (faai.ActionStatus = @pActionStatus OR @pActionStatus = 'ALL')
 		ORDER BY CrtTimestamp DESC
 	END 
@@ -173,7 +180,7 @@ BEGIN
 				AND (faai.Tel = @pTel OR ISNULL(@pTel,'') = '')
 				AND (faai.DialCode = @pDialCode OR ISNULL(@pDialCode,'') = '')
 				AND (ISNULL(@pFromDate,'') = ''  OR  @pFromDate <= faai.CrtTimestamp) 
-				AND (ISNULL(@pToDate,'') = '' OR  @pToDate >= faai.CrtTimestamp)
+				AND (ISNULL(@pToDate,'') = '' OR @pToDate > faai.CrtTimestamp)
 				AND (faai.ActionStatus = @pActionStatus OR @pActionStatus = 'ALL')
 		),
 		cte AS (

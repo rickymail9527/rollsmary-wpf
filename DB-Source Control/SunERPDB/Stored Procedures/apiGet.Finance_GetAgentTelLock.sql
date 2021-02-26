@@ -53,7 +53,7 @@ BEGIN
 		FROM [dbo].[FinanceAppsApiAuthTran] aat
 		INNER JOIN [dbo].[FinanceAppsApiAuthTranDtl] aatd ON aatd.RefRowID = aat.RowID AND aat.RecStatus <> 'C'
 		LEFT JOIN [dbo].[FinanceAppsApiAuthTranDtl] unlockinfo ON unlockinfo.RefRowID = aat.RowID AND unlockinfo.StartDateTime >= aatd.StartDateTime AND 'FREE_'+aatd.ProcessID LIKE unlockinfo.ProcessID+'%'
-		WHERE aat.AgentCodeIn = ISNULL(@pAgentCodeIn, '') AND
+		WHERE (aat.AgentCodeIn = ISNULL(@pAgentCodeIn, '') OR aat.AgentCodeIn = '') AND
 		      aat.DialCode = ISNULL(@pDialCode, '') AND
 		      aat.Tel = ISNULL(@pTel, '') AND
 		      aatd.ProcessID LIKE '%LOCK%' AND aatd.ProcessID NOT LIKE 'FREE_%_LOCK' AND 

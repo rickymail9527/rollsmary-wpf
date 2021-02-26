@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "fc30aaac-86da-49c6-b753-8fe8a0b26bdf",
+		"_postman_id": "625f376c-5b13-41eb-9b39-8aba20931b9a",
 		"name": "Finance",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -1607,7 +1607,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"86\",\n    \"tel\":\"77777777\",\n    \"agentCodeIn\":\"1000031235\",\n    \"appsPassword\":\"123456\"\n}",
+					"raw": "{\n    \"appsId\":\"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\":\"86\",\n    \"tel\":\"77777777\",\n    \"agentCodeIn\":\"1000031235\",\n    \"appsPassword\":\"123456\",\n    \"deviceName\" : \"ACS iPHone\",\n    \"deviceType\" :\"IOS\",\n    \"hashKey\": \"4545\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -5188,6 +5188,93 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "20.1 GetRocketChatUserList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"token\": \"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJTdW5GaW5hbmNlIiwianRpIjoiZWVhNDA4YzctMTMwYy00OTVkLWFmMGYtOTVhMDU2YzkxNDhhfDE2OTI2Njk1OTYiLCJleHAiOiIxNjkyNjY5NTk2In0.lCIsh5BgODCOJMqyH4AXIpfqR1azq0wY0tAu3K4mbze8jlngJXGReqqtKl_hkMmndgQ0ckReLon-em62GCshX4chEATJ4exRDy_XYa5O3iBDhJ2Mb9Y-_teemPM2kHGX3AVqIDfz6ngNOYrFMy0M1TwOacI50rRqbwyJDTJO2H6xjMpb0SIQyEmcQXdIF5kqmwEw7_98tmRnecCcGeufJAXc7A-oWZkYFycflyYPKHpyOsyHBLwNnaxUd2osMuGXqLFKtoU6OfmtQgz9ZsYA5q9-hpxASLRUM1Gm1ajphT-wjdMF3eBIJVa7iM37XLmKFFYytEt-UNIzZdVm3VMp-Q\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getRocketChatUserList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getRocketChatUserList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "20.2 [Sunpeople] GetRocketChatAgentList",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"rowID\": 34000000010004\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/getRocketChatAgentList",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"getRocketChatAgentList"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "20.3 [Sunpeople] AgentFollowChatLogin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"rowID\": 34000000010004,\r\n    \"appsId\": \"testAppId-android\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://{{api_domain}}/api/Finance/agentFollowChatLogin",
+					"protocol": "http",
+					"host": [
+						"{{api_domain}}"
+					],
+					"path": [
+						"api",
+						"Finance",
+						"agentFollowChatLogin"
+					]
+				}
+			},
+			"response": []
 		}
 	],
 	"auth": {
@@ -5204,7 +5291,7 @@
 		{
 			"listen": "prerequest",
 			"script": {
-				"id": "dce6b4f1-05fc-4b3c-b25e-8b886fa0a789",
+				"id": "e4f75a58-06aa-4e9e-aa26-fceb45d19b97",
 				"type": "text/javascript",
 				"exec": [
 					""
@@ -5214,7 +5301,7 @@
 		{
 			"listen": "test",
 			"script": {
-				"id": "8759a53e-5f3a-445c-b9c6-0a494d0f2812",
+				"id": "61889b56-916e-41fc-9332-59859b3495b0",
 				"type": "text/javascript",
 				"exec": [
 					""

@@ -1,6 +1,5 @@
 ﻿using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V1 {
     public class GetAgentSMSByMessageIdRt {
@@ -8,6 +7,8 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "messageId")]
         public string pMessageID { get; set; }
 
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string pAgentCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "dialCode")]
         public string pDialCode { get; set; }

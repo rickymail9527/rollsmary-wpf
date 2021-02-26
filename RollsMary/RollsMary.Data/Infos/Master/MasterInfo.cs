@@ -2165,6 +2165,35 @@ namespace RollsMary.Data.Infos.Master {
 
         #endregion
 
+        public string SetAgentScInfo(SetAgentScInfoRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(sunerpconnectionString)) {
+                    _dc.CommandTimeout = 45;
+                    FinApp_AgentFollowLoginResult _agentFollow = _dc.FinApp_AgentFollowLogin(pRt.pRowID, ref pErrCode, ref pMsg).FirstOrDefault();
+                    if (pErrCode == 0) {
+                        string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                        var _rt = new UpdateRocketChatUserInfoRt() {
+                            userExternalId = pRt.pRowID,
+                            deptCode = _agentFollow.wDeptCode_Display,
+                        };
+                        GetRocketChatUserInfoRp _rcUserInfo = RollsMary.Share.Utils.CallApi<GetRocketChatUserInfoRp>(_SFBOEndPoint, "/api/mary/agent/follow/chat/info", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                        if (_rcUserInfo != null && !string.IsNullOrEmpty(_rcUserInfo.message)) {
+                            pErrCode = _rcUserInfo.code;
+                            pMsg = _rcUserInfo.message;
+                        } else {
+                            pMsg = "OK";
+                        }
+                    }
+                }
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+		
         #region Exclude User
         public List<DataContext.SUNERP.MasterContext.GetExcludeUserResult> GetExcludeUser(GetExcludeUserRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
@@ -2228,6 +2257,5 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         #endregion Exclude User
-
     }
 }

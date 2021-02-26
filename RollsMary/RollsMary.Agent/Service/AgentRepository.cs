@@ -3683,6 +3683,30 @@ namespace RollsMary.Agent.Service {
             }
         }
 
+        public SetUnlockFinanceAppAgentTelRp SetUnlockFinanceAppAgentTel(SetUnlockFinanceAppAgentTelRt pRt) {
+            SetUnlockFinanceAppAgentTelRp _rtn = new SetUnlockFinanceAppAgentTelRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetUnlockFinanceAppAgentTel(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
+        public GetFinanceAppsAgentTelLockRp GetFinanceAppsAgentTelLock(GetFinanceAppsAgentTelLockRt pRt) {
+            GetFinanceAppsAgentTelLockRp _rtn = new GetFinanceAppsAgentTelLockRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetFinanceAppsAgentTelLock(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+                return _rtn;
+            }
+        }
+
         public CheckAccountInfoApplicationByAgentCodeInRp CheckAccountInfoApplicationByAgentCodeIn(CheckAccountInfoApplicationByAgentCodeInRt pRt) {
             CheckAccountInfoApplicationByAgentCodeInRp _rtn = new CheckAccountInfoApplicationByAgentCodeInRp();
             using (var _client = CreateClient()) {
@@ -3694,7 +3718,5 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
-
-
     }
 }

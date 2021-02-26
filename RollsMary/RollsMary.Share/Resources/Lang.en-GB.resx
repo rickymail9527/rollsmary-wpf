@@ -777,6 +777,12 @@
   <data name="btnVIPPerson" xml:space="preserve">
     <value>VIP customer</value>
   </data>
+  <data name="btnIVRUnlock" xml:space="preserve">
+    <value>IVR Unlcok</value>
+  </data>
+  <data name="btnAppLoginUnlock" xml:space="preserve">
+    <value>App Login UnLock</value>
+  </data>
   <data name="btnWriteTempCard" xml:space="preserve">
     <value>Write temporary card</value>
   </data>
@@ -18889,6 +18895,9 @@
   </data>
   <data name="typeACCOUNTING_Core" xml:space="preserve">
     <value>Accounting</value>
+  </data>
+  <data name="typeAGENTACCOUNTLOCK_Core" xml:space="preserve">
+    <value>Agent Account Lock</value>
   </data>
   <data name="typeACCOUNTING_DEPARTMENTDTL_Core" xml:space="preserve">
     <value>Department setting</value>

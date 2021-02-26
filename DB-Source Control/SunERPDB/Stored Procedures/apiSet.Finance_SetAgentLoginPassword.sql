@@ -57,7 +57,7 @@ BEGIN
 
 	BEGIN TRY
 
-		IF ISNULL(@pAgentCodeIn,'') = '' OR ISNULL(@pDialCode,'') = '' OR ISNULL(@pTel,'') = '' OR ISNULL(@pNewAppsPassword,'') = ''
+		IF ISNULL(@pDialCode,'') = '' OR ISNULL(@pTel,'') = '' OR ISNULL(@pNewAppsPassword,'') = ''
 		BEGIN
 			SET @pErrCode = 1000;
 			SET @pErrMsg = 'ERR_REQUIRED_ATTR_MISSING';
@@ -70,7 +70,7 @@ BEGIN
 					   WHERE eust.wSMSGrp = 'TEL_GRP_APP' AND
 							 eust.wDialCode = @pDialCode AND
 							 eust.wTel = @pTel AND
-							 eust.wAgentCodeIn = @pAgentCodeIn AND
+							 (eust.wAgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') AND
 							 eust.wType IN ('AGENT','AUTH') AND
 							 ma.wStatus = 'A' AND
 							 ma.wType IN ('AGENT','AUTH') AND
@@ -81,11 +81,11 @@ BEGIN
 			RAISERROR(@pErrMsg,16,1);
 		END
 
-		IF (SELECT ali.IsActive 
+		IF (SELECT TOP 1 ali.IsActive 
 			FROM  dbo.FinanceAppsLoginInfo ali   
 			WHERE ali.DialCode = @pDialCode AND
 				  ali.Tel = @pTel AND
-				  ali.AgentCodeIn = @pAgentCodeIn) = 'N' 
+				  (ali.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '')) = 'N' 
         BEGIN
 			SET @pErrCode = 8014;
 			SET @pErrMsg = N'ERR_AGENT_IS_TERMINATE';
@@ -100,11 +100,11 @@ BEGIN
 		BEGIN
 			DECLARE @sFinanceAppsLoginInfo_Json NVARCHAR(MAX);
 
-			IF EXISTS (SELECT 1 
+			IF EXISTS (SELECT TOP 1 1 
 					   FROM dbo.FinanceAppsLoginInfo ali  
 					   WHERE ali.DialCode = @pDialCode AND
 						     ali.Tel = @pTel AND
-							 ali.AgentCodeIn = @pAgentCodeIn)
+							 (ali.AgentCodeIn = @pAgentCodeIn OR ISNULL(@pAgentCodeIn,'') = '') )
 			BEGIN
 				-- 密碼跟電話號碼 不跟電話+AGENT
 				SET @sFinanceAppsLoginInfo_Json =	(

@@ -4,6 +4,7 @@ using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.RequestModels.Agent;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
+using RollsMary.Queue.Model;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using System;
@@ -15,9 +16,11 @@ namespace RollsMary.Queue {
         public void ProcessCFAgent(long pAccountInfoApplicationRid, ref int? pErrCode, ref string pErrMsg) {
             long? _RecRowID = 0;
             GetAccountInfoApplicationByRowIDResult _data = __info.GetAccountInfoApplicationByRowID(pAccountInfoApplicationRid);
-
+            
             if (_data != null) {
                 AgentInfo _agentInfo = new AgentInfo();
+                var _agentData = new Data.DataContext.AgentContext.GetAgent_ByKeyResult();
+                
                 if (!string.IsNullOrEmpty(_data.AgentUpdateJson)) {
                     //Data Update 
                     SetAgentRt _setAgentRt = new SetAgentRt();
@@ -31,7 +34,9 @@ namespace RollsMary.Queue {
 
                     _agentOld = _agentInfo.GetAgent_ByKey(_agentByKeyRt, ref pErrMsg);
 
-                    _agentInfo.SetAgent(_setAgentRt, ref pErrCode, ref pErrMsg);
+                    //_agentInfo.SetAgent(_setAgentRt, ref pErrCode, ref pErrMsg);
+                    _agentData = _agentInfo.SetAgent(_setAgentRt, ref pErrCode, ref pErrMsg);
+
 
                     if (pErrMsg == "OK") {
                         //__info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref pErrCode, ref pErrMsg);
@@ -69,7 +74,7 @@ namespace RollsMary.Queue {
 
                                 List<RollsMary.Data.DataContext.AgentContext.GetUsrSMSTel_ByUserResult> OrgUsrSMSTel_ByUser = new List<RollsMary.Data.DataContext.AgentContext.GetUsrSMSTel_ByUserResult>(_usrSMSList.Where(w => w.wSMSGrp.StartsWith("SMS_")).ToList());
 
-                                    pRt = new SetTransferSMSRt();
+                                pRt = new SetTransferSMSRt();
                                 pRt.pAgentCodeIn = _agent.wAgentCodeIn;
                                 pRt.pSMSType = SMSTemplateType.SMS_AGENTUPD;
                                 pRt.bMainCompNo = _data.CompNo;
@@ -154,7 +159,36 @@ namespace RollsMary.Queue {
                         }
                     }
                 }
+                if (!string.IsNullOrEmpty(_data.AgentTelUpdateJson)) {
+                    //Data Update
+                    long? _uptBy = 0;
+                    BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                        TestMode = 0,
+                        NonceToken = "",
+                        LastUpdDT = DateTime.UtcNow
+                    };
+                    //Get UpdBy
+                    AgentUpdateTelList _agentTelUpdList = new AgentUpdateTelList();
+                    _agentTelUpdList = JsonConvert.DeserializeObject<AgentUpdateTelList>(_data.AgentTelUpdateJson);
+                    _uptBy = _agentTelUpdList.data.FirstOrDefault().UpdBy;
+                    //Refine Agent Tel List
+                    List<UpdateTelList> _agentTelList = new List<UpdateTelList>();
+                    _agentTelUpdList.data.ForEach(s => _agentTelList.Add(s.CastWithPropertyNames<UpdateTelList>()));
+                    string _updateAgentTel = _agentTelList == null ? "[]" : JsonConvert.SerializeObject(_agentTelList);
+                    //Set request body
+                    FinAppSetAgentTelRt pRt = new FinAppSetAgentTelRt();
+                    pRt.BaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                    pRt.AgenttelList = _updateAgentTel;
+                    pRt.UpdBy = _uptBy;
+                    //Update Agent Tel
+                    _agentInfo.SetAgentTel(pRt, ref pErrCode, ref pErrMsg);
+                    if (pErrMsg == "OK") {
+                        FinAppSetRocketChatLogoutRt rclogoutpRt = new FinAppSetRocketChatLogoutRt();
+                        rclogoutpRt.data = _agentTelList;
+                        _agentInfo.SetRocketChatLogout(rclogoutpRt, ref pErrCode, ref pErrMsg);
+                    }
 
+                }
                 if (!string.IsNullOrEmpty(_data.AgentExtUpdateJson)) {
                     //Data Update 
                     SetAgentExtRt _setAgentExtRt = new SetAgentExtRt();
@@ -165,14 +199,30 @@ namespace RollsMary.Queue {
                     //__info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref pErrCode, ref pErrMsg);
 
                 }
-                if (pErrMsg == "OK") {
+                if (pErrMsg == "OK" ) {
                     if (!string.IsNullOrEmpty(_data.AgentAuthAccessJson)) {
-                        //Data Update 
-                        SetAgentAuthAccessRt _setAgentAuthAccessRt = new SetAgentAuthAccessRt();
-                        _setAgentAuthAccessRt = JsonConvert.DeserializeObject<SetAgentAuthAccessRt>(_data.AgentAuthAccessJson);
-                        _agentInfo.SetAgentAuthAccess(_setAgentAuthAccessRt, ref pErrCode, ref pErrMsg);
+                        if (_agentData != null && !string.IsNullOrEmpty(_agentData.wAgentCodeIn)) {
+                            //Data Update 
+                            SetAgentAuthAccessRt _setAgentAuthAccessRt = new SetAgentAuthAccessRt();
+                            _setAgentAuthAccessRt = JsonConvert.DeserializeObject<SetAgentAuthAccessRt>(_data.AgentAuthAccessJson);
 
+                            if (_setAgentAuthAccessRt != null && _setAgentAuthAccessRt.pData != null && _setAgentAuthAccessRt.pData.Count > 0) {
+
+                                /* OP#42830 R#7043,客戶業務申請 - Handle New Auth */
+                                foreach (var _authData in _setAgentAuthAccessRt.pData) {
+                                    if (_authData.wAgentCodeIn != _agentData.wAgentCodeIn) {
+                                        _authData.wAgentCodeIn = _agentData.wAgentCodeIn; //relplace "." as new auth agentcodein
+                                    }
+                                }
+                                /* OP#42830 R#7043,客戶業務申請 - Handle New Auth END */
+
+                                _agentInfo.SetAgentAuthAccess(_setAgentAuthAccessRt, ref pErrCode, ref pErrMsg);
+                            }
+
+                        }
+                        
                     }
+
                 }
                 if (pErrMsg == "OK") {
                     __info.SUN_SetAgentApplication(_data.AgentAppRowID, "ACCTINFO_APP", "ACCTINFO_APP", _data.ExaminedBy, _data.AgentCodeIn, 'M', null, null, "", 'U', false, 95, null, null, false, 0, ref pErrCode, ref pErrMsg);

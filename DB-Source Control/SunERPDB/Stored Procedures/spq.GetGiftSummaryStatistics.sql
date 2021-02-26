@@ -127,7 +127,7 @@ BEGIN
         rs.DeletedQty, 
         rs.InactiveQty,
         rs.PendingActiveQty, 
-        rs.RemainingQty,
+        RemainingQty = IIF(giftState.RecCode = '', rs.RemainingQty, 0),
         TotalCnt = ISNULL(@pTotalCnt, 0)
     INTO #tmp_Dataset
     FROM (
@@ -162,9 +162,9 @@ BEGIN
                             ELSE 0
                     END
                 ), 
-                RemainingQty = SUM(
+                RemainingQty =  SUM(
                     CASE 
-                        WHEN IsUnlimited = 1 AND gs.SummaryStatus = 'ACTIVE' THEN 1 
+                        WHEN IsUnlimited = 1 AND gs.SummaryStatus = 'ACTIVE' THEN 1  
                         WHEN IsUnlimited = 0 AND gs.SummaryStatus = 'ACTIVE' THEN gs.RemainingQty
                         ELSE 0 
                     END
@@ -178,7 +178,7 @@ BEGIN
         LEFT JOIN (
             SELECT 
                 gs.AgentCodeIn,
-                Cnt = COUNT(gs.RowID)
+                Cnt = SUM(IIF(gs.IsUnlimited = 1, 1, gs.RemainingQty))
             FROM dbo.GiftSummary gs 
             WHERE gs.SummaryStatus IN ('EXPIRED', 'UPGRADE_CANNCEL', 'DOWNGRADE_CANCEL', 'HOLD_SHARES_CANCEL', 'WITHDRAW_SHARES_CANCEL', 'MONTHLY_GIFT_CANCEL', 'LINE_CHANGE_CANCEL')
             AND gs.RecStatus = 'A'
@@ -187,7 +187,7 @@ BEGIN
         LEFT JOIN (
             SELECT 
                 gs.AgentCodeIn, 
-                Cnt = COUNT(gs.RowID) 
+                Cnt = SUM(IIF(gs.IsUnlimited = 1, 1, gs.RemainingQty))
             FROM dbo.GiftSummary gs 
             INNER JOIN (
                 SELECT *, ROW_NUMBER() OVER (PARTITION BY gfls.AgentCodeIn ORDER BY gfls.RowID DESC) AS RowNum
@@ -242,7 +242,6 @@ BEGIN
         ) s 
         LEFT JOIN dbo.LookUpItem li ON li.RecCode = s.CurrentFreezeType AND li.RecType  = 'GIFT_FREEZE_STATUS'
         ORDER BY s.Seq
-
     ) giftState
     OUTER APPLY (
         SELECT TOP 1 * FROM (

@@ -232,7 +232,7 @@ BEGIN
 			SELECT * INTO #sApiAuthTranDtl FROM dbo.FinanceAppsApiAuthTranDtl WHERE RefRowID = @sRequestID
 
 			SELECT 
-				   @sTimeOut_LimitKey = CASE WHEN PasswordType = 'TEMP' THEN 'TEMP_PWD_TIMEOUT' --臨時密碼的有效時間為24h
+				   @sTimeOut_LimitKey = CASE WHEN ProcessType IN ('BO_TEMP_AGENT_PW', 'BO_RESET_AGENT_PW') THEN 'TEMP_PWD_TIMEOUT' --臨時密碼的有效時間為24h
 											 WHEN RecType = 'SFAPPS' AND ProcessType IN ('TEL_ONETIME_LOGIN','SET_AGENT_LOGIN_PW','APPS_TEL_FIRST_LOGIN','TEL_FORGOT_PASSWORD','AGENT_FORGOT_PASSWORD') THEN 'LOGIN_ONE_TIME_PWD_TIMEOUT' --登錄相關的有效時間為120s
 											 ELSE 'ONE_TIME_PWD_TIMEOUT' END, --正常一次性密碼的有效時間是300s
 				   @sOneTimePassword_ByRequest = OneTimePassword, 

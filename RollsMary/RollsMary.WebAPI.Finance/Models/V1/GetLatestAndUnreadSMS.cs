@@ -4,7 +4,9 @@ using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V1 {
     public class GetLatestAndUnreadSMSRt {
-     
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string pAgentCodeIn { get; set; }
 
         [JsonProperty(PropertyName = "dialCode")]
         public string pDialCode { get; set; }
@@ -15,21 +17,24 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "compNo")]
         public int pCompNo { get; set; }
 
-        [JsonProperty(PropertyName = "startDate")]
-        public DateTime pStartDate { get; set; }
+        [JsonProperty(PropertyName = "appsId")]
+        public string pAppsId { get; set; }
 
-        [JsonProperty(PropertyName = "endDate")]
-        public DateTime pEndDate { get; set; }
+        //[JsonProperty(PropertyName = "startDate")]
+        //public DateTime pStartDate { get; set; }
 
-        [JsonProperty(PropertyName = "top")]
-        public int pTop { get; set; }
+        //[JsonProperty(PropertyName = "endDate")]
+        //public DateTime pEndDate { get; set; }
+
+        //[JsonProperty(PropertyName = "top")]
+        //public int pTop { get; set; }
 
 
-        public GetLatestAndUnreadSMSRt() {
-            this.pStartDate = DateTime.MinValue;
-            this.pEndDate = DateTime.MaxValue;
-            this.pTop = 50;
-        }
+        //public GetLatestAndUnreadSMSRt() {
+        //    this.pStartDate = DateTime.MinValue;
+        //    this.pEndDate = DateTime.MaxValue;
+        //    this.pTop = 50;
+        //}
     }
 
 

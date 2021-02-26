@@ -88,7 +88,7 @@ BEGIN
 		BEGIN
 			SELECT TOP 1 @smsProvider = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_PROVIDER';
 			SELECT TOP 1 @smsProviderUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_PROVIDER_URL';
-			SELECT TOP 1 @smsSunPeopleUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SUNPEOPLE_URL';
+			SELECT TOP 1 @smsSunPeopleUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SUNPEOPLE_JSON_URL';
 			SELECT TOP 1 @smsSunSMSUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'SMS_SUNSMS_URL';
 			SELECT TOP 1 @articleV2SunPeopleUrl = wValue FROM RollsMary.dbo.mSysTable WHERE wType IN ('SYS','COMP_CTRL') AND wItemCode = 'ARTICLE_V2_SUNPEOPLE_URL';
 			SELECT TOP 1 @smsSFAppsUrl = ItemValue FROM SUNERP.dbo.SysTable WHERE ItemType IN ('SYS','COMP_CTRL') AND ItemCode = 'SFBO_API_URL';
@@ -588,10 +588,30 @@ BEGIN
 									@pRtnCode = @pErrCode OUTPUT,
 									@pErrMsg = @pErrMsg OUTPUT;
 								--)
+								
+								-----------------------------------
+								-- SunFinance V2 Insert Unread Messge Record 
+								DECLARE @SMSJson nvarchar(max) = '';
+								
+								SELECT @SMSJson = (
+									SELECT
+											ISNULL(@sDial, '') AS wDialCode,
+											ISNULL(@sPhoneNo, '') AS wTel,
+											ISNULL(@pAgentCodeIn, '') AS wAgentCodeIn, 
+											ISNULL(@pMainCompNo, 95) AS wCompNo,
+											CAST(@pRefRowID AS VARCHAR(30)) AS wMessageId,
+											--@sMessageID AS wMessageId,
+											ISNULL(@dType,'') AS wSMSType
+									FOR JSON PATH, WITHOUT_ARRAY_WRAPPER 
+								);
 
+								EXEC [SUNERP].[spa].[SetProcessFinanceAppsSMS] 'SET_SMS_RECORD', @SMSJson, @pErrCode, @pErrMsg, 0
+								-----------------------------------
+
+								-- SunFinance V2 Push notification
 								DECLARE @sRunIndex INT = 1, @sRunCnt INT = 0
 								IF	(SELECT COUNT(*) 
-									 FROM SUNERP.dbo.FinanceAppsRefreshToken fart 
+									 FROM SUNERP.dbo.FinAppRefreshToken fart 
 									 WHERE (RIGHT(fart.AppsId, 4) = '|ios' OR RIGHT(fart.AppsId, 8) = '|android')
 										AND fart.RecStatus = 'A'
 										AND fart.DialCode = @sDial
@@ -601,7 +621,7 @@ BEGIN
 									SELECT ROW_NUMBER() OVER (ORDER BY fart.AppsId) AS RunID,
 										fart.AppsId
 									INTO #sTokenList
-									FROM SUNERP.dbo.FinanceAppsRefreshToken fart 
+									FROM SUNERP.dbo.FinAppRefreshToken fart 
 									WHERE (RIGHT(fart.AppsId, 4) = '|ios' OR RIGHT(fart.AppsId, 8) = '|android')
 										AND fart.RecStatus = 'A'
 										AND fart.DialCode = @sDial
@@ -619,11 +639,19 @@ BEGIN
 										SELECT @sAppsID = AppsId
 										FROM #sTokenList
 										WHERE RunID = @sRunIndex
+
+										-- 20201229,setsmsdtl push 果下用sms type, get 一get 呢個table 如果係存在就先需要pass messageId
+										DECLARE @sMessageID VARCHAR(30) = 0;
+										IF (SELECT COUNT(*) FROM SUNERP.dbo.FinAppSMSPushNotification faspn WHERE wSMStype = @dType) > 0
+										BEGIN
+											SET @sMessageID = CAST(@pRefRowID AS VARCHAR(30))
+										END
+
 										
-										-- SunFinance V2 Push notification
 										SELECT @lJson = (
 											SELECT @sAppsID AS appsId,
-													CAST(@pRefRowID AS VARCHAR(30)) AS messageId,
+													--CAST(@pRefRowID AS VARCHAR(30)) AS messageId,
+													@sMessageID AS messageId,
 													ISNULL(@pLang, 'HKG') AS languageCd,
 													@pAgentCodeIn AS agentExternalId,
 													ISNULL(@sDial, '') AS countryDialingCd,
@@ -652,25 +680,7 @@ BEGIN
 											@pErrMsg = @pErrMsg OUTPUT;
 										--)
 
-										-----------------------------------
-										-- SunFinance V2 Unread Settings
-										DECLARE @SMSJson nvarchar(max) = '';
-
-										SELECT @SMSJson = (
-											SELECT
-													ISNULL(@sDial, '') AS wDialCode,
-													ISNULL(@sPhoneNo, '') AS wTel,
-													'' AS wAgentCodeIn, 
-													@pMainCompNo AS wCompNo,
-													CAST(@pRefRowID AS VARCHAR(30)) AS wMessageId,
-													ISNULL(@dType,'') AS wSMSType
-
-	
-											FOR JSON PATH, WITHOUT_ARRAY_WRAPPER 
-										);
-
-										EXEC [SUNERP].[spa].[SetProcessFinanceAppsSMS] 'SET_SMS_RECORD', @SMSJson, @pErrCode, @pErrMsg, 0
-										-----------------------------------
+										
 
 										SET @sRunIndex = @sRunIndex + 1
 									END
