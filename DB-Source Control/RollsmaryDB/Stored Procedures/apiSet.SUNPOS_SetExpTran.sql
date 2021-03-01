@@ -90,8 +90,13 @@ BEGIN
     (
         RowID BIGINT
     );
-    -- dbml
-    -- SELECT * FROM @sReturn; RETURN 
+
+    /* dbml */
+	IF 1 = 0
+	BEGIN
+		SELECT * FROM @sReturn; RETURN 
+	END;
+    /* dbml end */
 
     --check if agent exists
     IF
@@ -114,13 +119,30 @@ BEGIN
 	   NOT EXISTS (SELECT RowID 
 				   FROM dbo.mAgent ma WITH (NOLOCK) 
 				   WHERE ma.wAgentCodeIn = @pAgentCodeIn_Auth AND 
-					     ma.wStatus = 'A' AND 
+						 --2021-02-26 OP#42671, 戶口卡消費及部門功能解除不活躍限制 
+					     --ma.wStatus = 'A' AND 
+						 (wStatus = 'A' OR wStatus = 'I') AND
 						 ma.wType = 'AUTH')
 	BEGIN
 		SET @pErrCode_In = 10017003;
 		SET @pErrMsg_In = N'Authorized Agent Not Found';
 		GOTO ERRHANDLE;    
 	END
+
+	--check if agent cf inactive (合資不活躍)
+	--IF
+	--(
+	--	SELECT COUNT(*)
+	--	FROM RollsMary.dbo.mAgentIdentity mai 
+	--	WHERE mai.wType =  'CF_INACTIVE' AND 
+	--		mai.wValue = 'Y' AND
+	--		(mai.wAgentCodeIn = @pAgentCodeIn_Auth OR mai.wAgentCodeIn = @pAgentCodeIn)
+	--) = 0
+	--BEGIN
+	--	SET @pErrCode_In = 10019001;
+	--	SET @pErrMsg_In = 'Agent or Auth inactive';
+	--	GOTO ERRHANDLE;
+	--END;
 
 	IF ISNULL(@pAgentCodeIn_Auth,'') <> '' AND 
 	   NOT EXISTS (SELECT ag.RowID 
