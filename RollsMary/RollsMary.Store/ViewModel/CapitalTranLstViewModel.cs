@@ -107,20 +107,26 @@ namespace RollsMary.Store.ViewModel {
                         __spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
                     }
                     else {
-                        __spvm.SearchPanelModel.Add(new SearchPanelModel
-                        {
-                            pSeq = 10,
-                            pControl = SearchControl.CheckBox1,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.AdvPanel,
-                            pCheckBox_Text = Lang.txtShowStoreOutstanding
-                        });
+                        
                         __spvm.UcList1VM.SelectedItem = __spvm.UcList1VM.ItemList.FirstOrDefault(m => m.Key == LoginInfo.wDept);
                     }
                     
                         
                         
                 }
+
+                if (((ModelBase)ParamIn).bFunctionCd.ToString() != ViewModelCode.CAPITALTRAN_H_LST_BOOKING) {
+                    // 預訂>凍結存款單管理 PAGE 以外的 '只顯示未取' 冇搬位置
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel
+                    {
+                        pSeq = 10,
+                        pControl = SearchControl.CheckBox1,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.AdvPanel,
+                        pCheckBox_Text = Lang.txtShowStoreOutstanding
+                    });
+                }
+               
             }
             foreach (CommandLst command in Enum.GetValues(typeof(CommandLst))) {
                 Set_CommandEnable(command, true, false);
