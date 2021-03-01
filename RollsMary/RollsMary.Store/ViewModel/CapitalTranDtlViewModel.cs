@@ -88,6 +88,7 @@ namespace RollsMary.Store.ViewModel {
                     IsEditMode = true;
                 }
                 VisCapitalF = Visibility.Collapsed;
+                VisCapitalHBooking = Visibility.Collapsed;
                 if (((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_M_DTL) {
                     // TitleName = Lang.txtCapitalTranM;
                     this.SetDtlTitleName(Lang.txtCapitalTranM);
@@ -104,7 +105,7 @@ namespace RollsMary.Store.ViewModel {
                     this.capitalType = 'H';
                     VisCapitalH = Visibility.Visible;
                     VisCapitalM = Visibility.Collapsed;
-                    VisCapitalHBooking = Visibility.Collapsed;
+                   
                 }
                 else if (((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_H_LST_BOOKING)
                 {
@@ -115,6 +116,7 @@ namespace RollsMary.Store.ViewModel {
                     this.capitalType = 'H';
                     VisCapitalH = Visibility.Visible;
                     VisCapitalM = Visibility.Collapsed;
+                    VisCapitalHBooking = Visibility.Visible;
                 }
                 else if (((ModelBase)ParamIn).bFunctionCd.ToString() == ViewModelCode.CAPITALTRAN_M_DTL_WD) {
                     //TitleName = Lang.txtCapitalTranM;
