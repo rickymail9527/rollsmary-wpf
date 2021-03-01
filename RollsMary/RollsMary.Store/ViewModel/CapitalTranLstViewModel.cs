@@ -86,11 +86,10 @@ namespace RollsMary.Store.ViewModel {
                         __spvm.SearchPanelModel.Add(new SearchPanelModel
                         {
                             pSeq = 4,
-                            pControl = SearchControl.CheckBox2,
+                            pControl = SearchControl.CheckBox1,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
-                            pCheckBox_Text = Lang.txtShowStoreOutstanding,
-                            pName = "StoreOutstandingNorm"
+                            pCheckBox_Text = Lang.txtShowStoreOutstanding
                         });
                         __spvm.SearchPanelModel.Add(new SearchPanelModel
                         {
@@ -105,12 +104,20 @@ namespace RollsMary.Store.ViewModel {
                             pName = "wEstUnHoldDate"
                         });
 
-                        // 
-                        __spvm.SearchPanelModel[__spvm.SearchPanelModel.FindIndex(p=>p.pName == "StoreOutstandingAdv")].pVisibility = false;
                         __spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
                     }
-                    else
+                    else {
+                        __spvm.SearchPanelModel.Add(new SearchPanelModel
+                        {
+                            pSeq = 10,
+                            pControl = SearchControl.CheckBox1,
+                            pVisibility = true,
+                            pParentPanel = ParentPanel.AdvPanel,
+                            pCheckBox_Text = Lang.txtShowStoreOutstanding
+                        });
                         __spvm.UcList1VM.SelectedItem = __spvm.UcList1VM.ItemList.FirstOrDefault(m => m.Key == LoginInfo.wDept);
+                    }
+                    
                         
                         
                 }
@@ -178,14 +185,7 @@ namespace RollsMary.Store.ViewModel {
                         pParentPanel = ParentPanel.AdvPanel,
                         pText_Text = Lang.global_txtRefNo
                     });
-                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pSeq = 10,
-                        pControl = SearchControl.CheckBox1,
-                        pVisibility = true,
-                        pParentPanel = ParentPanel.AdvPanel,
-                        pCheckBox_Text = Lang.txtShowStoreOutstanding,
-                        pName = "StoreOutstandingAdv"
-                    });
+                    
                 }
                 
 
@@ -199,14 +199,10 @@ namespace RollsMary.Store.ViewModel {
         {
             if (__spvm.UcList1VM?.SelectedItem?.Key == "ROOM")
             {
-                __spvm.SearchPanelModel[__spvm.SearchPanelModel.FindIndex(p => p.pName == "StoreOutstandingNorm")].pVisibility = true;
-                __spvm.SearchPanelModel[__spvm.SearchPanelModel.FindIndex(p => p.pName == "StoreOutstandingAdv")].pVisibility = false;
                 __spvm.SearchPanelModel[__spvm.SearchPanelModel.FindIndex(p => p.pName == "wEstUnHoldDate")].pVisibility = true;
             }
             else
             {
-                __spvm.SearchPanelModel[__spvm.SearchPanelModel.FindIndex(p => p.pName == "StoreOutstandingNorm")].pVisibility = false;
-                __spvm.SearchPanelModel[__spvm.SearchPanelModel.FindIndex(p => p.pName == "StoreOutstandingAdv")].pVisibility = true;
                 __spvm.SearchPanelModel[__spvm.SearchPanelModel.FindIndex(p => p.pName == "wEstUnHoldDate")].pVisibility = false;
             }
 
@@ -335,7 +331,7 @@ namespace RollsMary.Store.ViewModel {
                     pCurrCode = __spvm.UcCompanyVM.wCurrCode,
                     pFmDate = __spvm.UcDateTimePeriodVM.wFmDateTime,
                     pToDate = __spvm.UcDateTimePeriodVM.wToDateTime,
-                    pShowStoreOutstanding = (__spvm.UcList1VM?.SelectedItem?.Key == "ROOM" ) ? (__spvm.wCheckBox2 ?? "").FirstOrDefault() : (__spvm.wCheckBox1 ?? "").FirstOrDefault(),
+                    pShowStoreOutstanding =  (__spvm.wCheckBox1 ?? "").FirstOrDefault(),
                     pDayIssueInterest = _dayIssueInterest,
                     pDept = __spvm.UcList1VM?.SelectedItem?.Key ?? "",
                     pEstUnHoldDate = (__spvm.UcList1VM?.SelectedItem?.Key == "ROOM") ?  __spvm.UcDateVM?.wDate ?? null : null,
