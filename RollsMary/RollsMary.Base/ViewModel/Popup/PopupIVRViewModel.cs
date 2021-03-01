@@ -192,7 +192,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                         break;
                 }
             }
-            AllowSFPwdReset = CheckSFPwdReset(IVRAuthPerson.wAgentCodeIn, IVRAuthPerson.wTel);
+            if (!string.IsNullOrEmpty(IVRAuthPerson.wTel)) {
+                AllowSFPwdReset = CheckSFPwdReset(IVRAuthPerson.wAgentCodeIn, IVRAuthPerson.wTel);
+            }
             base.Preload();
         }
 
@@ -1752,11 +1754,13 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private bool CheckSFPwdReset(string AgentCodeIn, string Tel) {
-            GetUsrSMSTel_ByTelRp _telrp = null;
-            string _checkTel = IVRAuthPerson.wTel.Substring(IVRAuthPerson.wTel.IndexOf('-'), IVRAuthPerson.wTel.Length - IVRAuthPerson.wTel.IndexOf('-')).Replace("-", "");
-            _telrp = __IVRrepository.GetUsrSMSTel_ByTel(new GetUsrSMSTel_ByTelRt() { pAgentCodeIn = AgentCodeIn, pTel = _checkTel });
-            if (_telrp.wStatus) {
-                return true;
+            if (!string.IsNullOrEmpty(Tel)) {
+                GetUsrSMSTel_ByTelRp _telrp = null;
+                string _checkTel = IVRAuthPerson.wTel.Substring(IVRAuthPerson.wTel.IndexOf('-'), IVRAuthPerson.wTel.Length - IVRAuthPerson.wTel.IndexOf('-')).Replace("-", "");
+                _telrp = __IVRrepository.GetUsrSMSTel_ByTel(new GetUsrSMSTel_ByTelRt() { pAgentCodeIn = AgentCodeIn, pTel = _checkTel });
+                if (_telrp.wStatus) {
+                    return true;
+                }
             }
             return false;
         }
@@ -2010,7 +2014,9 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                         #endregion
                     }
-                    AllowSFPwdReset = CheckSFPwdReset(IVRAuthPerson.wAgentCodeIn, IVRAuthPerson.wTel);
+                    if (!string.IsNullOrEmpty(IVRAuthPerson.wTel)) {
+                        AllowSFPwdReset = CheckSFPwdReset(IVRAuthPerson.wAgentCodeIn, IVRAuthPerson.wTel);
+                    }
                 } catch (Exception ex) {
                     MessageBox.Show(string.Concat(Lang.global_msgError, ex.Message));
                 } finally {
