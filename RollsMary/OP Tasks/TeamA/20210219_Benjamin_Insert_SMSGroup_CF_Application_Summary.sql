@@ -51,7 +51,7 @@ EXEC spa.SetSMSFlowSet @pXML = @sUsrSMSFlowSetXml,                 -- xml
      'SMS_GRP_CF_APPLICATION_SUMMARY', -- wSMSGrp - varchar
      'CF_APPLICATION_SUMMARY', -- wSMSType - varchar
      'MANAGE', -- wType - varchar
-     N'ºÊ±±°T®§ - ¬d¼Æ©ö¤á¤f¬d¸ß¾Ş§@', -- wDesc - nvarchar
+     N'ç›£æ§è¨Šæ¯ - æŸ¥æ•¸æ˜“æˆ¶å£æŸ¥è©¢æ“ä½œ', -- wDesc - nvarchar
      1, -- wSeq - int
 	 ''
  )
