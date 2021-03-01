@@ -2011,9 +2011,9 @@ namespace RollsMary.Marketing.ViewModel {
                 case "Product_PRODUCT_ROLLING_CNY":
                     _rtn = Lang.txtProductSpread + "-" + Lang.txtCNY;
                     break;
-                case "Product_PRODUCT_ROLLING_TEL":
-                    _rtn = Lang.txtProductSpread + "-" + Lang.global_txtCustTelB;
-                    break;
+                //case "Product_PRODUCT_ROLLING_TEL":
+                //    _rtn = Lang.txtProductSpread + "-" + Lang.global_txtCustTelB;
+                //    break;
                 case "Product_PRODUCT_ROLLING_B":
                     _rtn = Lang.txtProductSpread + "-" + Lang.txtBRolling;
                     break;
@@ -2029,9 +2029,9 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AreaMacauProduct_AREAMACAUPRODUCT_ROLLING_A":
                     _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.txtChipTypeA;
                     break;
-                case "AreaMacauProduct_AREAMACAUPRODUCT_TEL":
-                    _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.global_txtCustTelB;
-                    break;
+                //case "AreaMacauProduct_AREAMACAUPRODUCT_TEL":
+                //    _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.global_txtCustTelB;
+                //    break;
                 case "AreaMacauProduct_AREAMACAUPRODUCT_ROLLING_CNY":
                     _rtn = Lang.txtMDChartGroupType_AreaMacauProduct + "-" + Lang.txtCNY;
                     break;
@@ -2047,10 +2047,10 @@ namespace RollsMary.Marketing.ViewModel {
                 case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_B":
                     _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtBRolling;
                     break;
-                case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TELEBET":
-                case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TEL":
-                    _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.global_txtCustTelB;
-                    break;
+                //case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TELEBET":
+                //case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_TEL":
+                //    _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.global_txtCustTelB;
+                //    break;
                 case "AreaManilaProduct_AREAMANILAPRODUCT_ROLLING_OPERATE":
                     _rtn = Lang.txtMDChartGroupType_AreaManilaProduct + "-" + Lang.txtOperate;
                     break;
