@@ -2713,7 +2713,7 @@ namespace RollsMary.Data.Infos {
                 List<GetRollingCenterLstResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRollingCenterLst(pAgentCodeIn, pLocation, pCompNo, pStartDate, pEndDate, pRefNo, pStatus,
-                                                      pShowOutStanding, pPageSize, pPageNum, pCurrCode, pRefTranNo, pSort).ToList();
+                                                      pShowOutStanding, pPageSize, pPageNum, pCurrCode, pRefTranNo, 0, "", pSort).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
