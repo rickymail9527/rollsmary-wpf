@@ -670,7 +670,7 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER:
                             case SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER_REFUND:
                             case SMSTemplateType.SMS_MTH_INTER_WORK:
-                            #region SMS_STORE||SMS_MONTHLYINT||SMS_CHIPI
+                                #region SMS_STORE||SMS_MONTHLYINT||SMS_CHIPI
                                 //if (pRt.pSMSType SMSTemplateType.SMS_STORE== SMSTemplateType.SMS_STORE.ToString()) {
                                 //_ChipTranStore = _dc.GetSMSChip(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
                                 _ttlAmt = 0;
@@ -5051,7 +5051,9 @@ namespace RollsMary.Data.Infos.SMS {
                     pNonceToken = pRt.bNonceToken
                 };
                 int? pErrCode = null;
-                SetProcessSMS(_setRt, ref pErrCode, ref pMsg);
+                if (!string.IsNullOrEmpty(smsMsg)) {
+                    SetProcessSMS(_setRt, ref pErrCode, ref pMsg);
+                }
                 if (pErrCode == 0) {
                     pMsg = "OK";
                 }
@@ -5186,6 +5188,22 @@ namespace RollsMary.Data.Infos.SMS {
                                     _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _smsDataSet.wAssBookerTel });
                                     _smsTemplateType = pRt.pSMSType;
                                     _smsRecipientType = RecipientType.AGENT;
+
+                                    char[] telStrList = _smsDataSet.wReservePhoneNo.ToCharArray();
+                                    string encodedTel = "";
+                                    bool isDial = false;
+                                    for (int i = telStrList.Length - 1; i >= 0; i--) {
+                                        if (telStrList[i] == '-') {
+                                            isDial = true;
+                                        }
+                                        if (i < telStrList.Length - 4 && isDial == false) {
+                                            encodedTel = "X" + encodedTel;
+                                        } else {
+                                            encodedTel = telStrList[i] + encodedTel;
+                                        }
+                                    }
+
+                                    _smsDataSet.wReservePhoneNo = encodedTel;
                                     _smsDataObj = _smsDataSet;
                                 }
                                 break;
