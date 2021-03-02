@@ -2405,6 +2405,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (DataContext.SUNERP.BaseContext.BaseDataContext _dc = new DataContext.SUNERP.BaseContext.BaseDataContext(connectionString_sunerpRpt)) {
                     GetAgentMobileStatus _json = new GetAgentMobileStatus();
+                    _json.data = new List<CheckAgentIVRResultDtlModel>();
                     _dc.CommandTimeout = 45;
                     List<DataContext.SUNERP.BaseContext.GetAgentMobileStatusResult> _rp = _dc.GetAgentMobileStatus(pAgentCodeIn).ToList();
                     if (_rp.Any()) {
