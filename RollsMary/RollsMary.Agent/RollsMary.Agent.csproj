@@ -1127,6 +1127,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentMeetUpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentMobileStatusV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentPerferenceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
