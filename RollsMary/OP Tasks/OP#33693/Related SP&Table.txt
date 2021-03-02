@@ -1,0 +1,60 @@
+﻿--1.[SUNERP_SyncLog].[dbo].[AgentAccTypeSMSDone]
+--2.[SUNERP_SyncLog].[dbo].[spaUpdateApiLog]
+--3.[SUNERP].[spq].[GetRptMembership]
+
+--4.Insert data into RollsMary.dbo.mFunction
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'RMEMBERSHIPRPT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mFunction
+	(
+		wFunctionCd,
+		wParentCd,
+		wNamespace,
+		wActionType,
+		wStatus,
+		wDllName,
+		wSort,
+		wChkStaffCard,
+		wChkActionCode,
+		wChkAuthStaffCard,
+		wChkAuthActionCode,
+		wChkIVR,
+		wIsKeepLog,
+		wReqAgentLock,
+		wDesc
+	)
+	VALUES
+	( 'RMEMBERSHIPRPT', 'FOODDRINKBFRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 2, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', N'' ), 
+	( 'RMEMBERSHIPRPT', 'FOODDRINKBFRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 2, 'N', 'N', 'N', 'N', 'N', 'Y', 'N', N'' )
+END
+
+--5.insert data into RollsMary.dbo.mParam
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mParam WHERE wFunctionCd = 'RMEMBERSHIPRPT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mParam
+	(
+	    wFunctionCd,
+	    wParamName,
+	    wLabelName,
+	    wParamType,
+	    wDesc,
+	    wSourceType,
+	    wSource,
+	    wInputValidation,
+	    wIsNull,
+	    wInternalRemark,
+	    wHasAllOption,
+	    wSort
+	)
+	VALUES
+	('RMEMBERSHIPRPT', 'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}', 'global_txtAgent', 'UC_AGENT', N'', NULL, NULL, NULL, 'Y', N'戶口', 'N', 1 ), 
+	('RMEMBERSHIPRPT', 'pMembershipCard={0}', 'txtMemberShipCard', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.MemberShipCardLst', NULL, 'N', N'會籍卡', 'N', 2 ), 
+	('RMEMBERSHIPRPT', 'pInlucdeAgentType_Company={0}', 'txtQueryIsCompAcc', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'公司戶口', 'N', 3 ), 
+	('RMEMBERSHIPRPT', 'pInlucdeAgentType_Oversea={0}', 'wExtGrpProfitAcc', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'外團戶口', 'N', 3 ), 
+	('RMEMBERSHIPRPT', 'pInlucdeAgentType_Sleep_A={0}', 'txtInlucdeAgentType_Sleep_A', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'尊盈卡休息戶口', 'N', 3 ), 
+	('RMEMBERSHIPRPT', 'pInlucdeAgentType_Sleep_G={0}', 'txtInlucdeAgentType_Sleep_G', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'尊悅卡休息戶口', 'N', 3 ), 
+	('RMEMBERSHIPRPT', 'pInlucdeAgentType_Notype={0}', 'txtInlucdeAgentType_Notype', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'未分類戶口', 'N', 3 ), 
+	('RMEMBERSHIPRPT', 'pInlucdeAgentType_Expense={0}', 'txtInlucdeAgentType_Expense', 'CHECKBOX', N'', NULL, NULL, NULL, 'N', N'消費戶口', 'N', 3 ), 
+	('RMEMBERSHIPRPT', 'pHighDeposit={0}', 'txtHighDeposit', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.HighDepositLst', NULL, 'N', N'大額', 'N', 5 ), 
+	('RMEMBERSHIPRPT', 'pFDate={0}&pTDate={1}', 'wAgentCreateDate', 'UC_DATE_PT', N'', NULL, NULL, NULL, 'N', N'開戶日期/至', 'N', NULL )
+END

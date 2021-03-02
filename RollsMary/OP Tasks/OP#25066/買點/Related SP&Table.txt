@@ -1,0 +1,633 @@
+﻿1.[RollsMary].[spa].[SetQueProcs]
+2.[RollsMary].[telb].[SCMv3_GetSMSSunPeopleEasyBetAssignPoint] 
+3.[SUNERP].[apiSet].[SCM_ActionTelebetAssignPoint]
+4.insert data into mSMSLexL1,mSMSLexL2,mSMSLexL3
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL1
+	(
+	    wSMSLex1Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateDesc,
+	    wTemplateValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex1Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'SMS Template - SCMv3 SunPeople好E投訊息（買點） - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'<wtxtSCMv3>
+<wtxtEasyBetBuyPoint>
+<wLineGrpCompCName>
+<wAgentCode_Display> 
+<wAgentCName><w2AgentNickName>
+<wtxtIdentityLevel>: [<wAccountType>] [<wCRMAgentIdentity>] <w2AgentIdentityLst>
+<wtxtCRAmount>: <wCRAmount> <wCRCurrCode>
+<wtxtBuyPoint>: <wPoint>
+<wtxtWalletTotalBal>: <wWalletTotalBalStr>
+<wtxtStartDt>: <wStartDt>
+<wtxtAgentFollow>:
+<wAgentFollowStr>'
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL2
+	(
+	    wSMSLex2Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wPreCondition,
+	    wIfCondition,
+	    wIfTrueTemplateValue,
+	    wIfFalseTemplateValue,
+	    wL2FunctionCall,
+	    wL3FormatCode,
+	    wPostPrependText,
+	    wPostAppendText,
+	    wRemarks,
+	    wIfTrueTemplateFunctionCall,
+	    wIfFalseTemplateFunctionCall,
+	    wFinalTemplateFunctionCall
+	)
+	VALUES
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wLineGrpCompCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentWallet.wLineGrpCompCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentCode_Display',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentWallet.wAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentCName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentWallet.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'w2AgentNickName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'string.IsNullOrEmpty(AgentWallet.wAgentNickName)', -- wIfCondition - nvarchar(1000)
+	    N'', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N' - <wAgentNickName>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentNickName',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentWallet.wAgentNickName', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAccountType',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'"<wtxtAccountType"+AgentWallet.wAccountType+">"', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wCRMAgentIdentity',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'"<wtxtCRMAgentIdentity_"+AgentWallet.wCRMAgentIdentity+">"', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'w2AgentIdentityLst',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    N'string.IsNullOrEmpty(AgentWallet.wAgentIdentityLstStr)', -- wIfCondition - nvarchar(1000)
+	    N'\r\n客戶分類: 無', -- wIfTrueTemplateValue - nvarchar(1000)
+	    N'\r\n客戶分類: <wAgentIdentityLst>', -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentIdentityLst',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentWallet.wAgentIdentityLstStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wCRAmount',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'formatHKGAmtWithString(AgentWallet.wCRAmount)', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wCRCurrCode',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentWallet.wCRCurrCode', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    'wPoint',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'formatHKGAmtWithString(AgentWallet.wPoint)', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wWalletTotalBalStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentWallet.wWalletTotalBalStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wStartDt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentWallet.wStartDtStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    ),
+	    'wStartDt',  -- wTemplateName - varchar(50)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	(   NULL,   -- wSMSLex2Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    'wAgentFollowStr',  -- wTemplateName - varchar(50)
+	    NULL, -- wPreCondition - nvarchar(1000)
+	    NULL, -- wIfCondition - nvarchar(1000)
+	    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	    N'AgentWallet.wAgentFollowStr', -- wL2FunctionCall - nvarchar(500)
+	    NULL, -- wL3FormatCode - nvarchar(100)
+	    NULL, -- wPostPrependText - nvarchar(50)
+	    NULL, -- wPostAppendText - nvarchar(50)
+	    NULL, -- wRemarks - nvarchar(200)
+	    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	    )
+END
+
+IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT')
+BEGIN
+	INSERT INTO RollsMary.dbo.mSMSLexL3
+	(
+	    wSMSLex3Id,
+	    wTemplateType,
+	    wLang,
+	    wRecipientType,
+	    wTemplateName,
+	    wTemplateDesc,
+	    wValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtSCMv3', -- wTemplateName - nvarchar(40)
+	    N'聯盟E城 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'聯盟E城'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtEasyBetBuyPoint', -- wTemplateName - nvarchar(40)
+	    N'好E投買點 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'好E投買點'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtIdentityLevel', -- wTemplateName - nvarchar(40)
+	    N'身份級別 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'身份級別'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountType', -- wTemplateName - nvarchar(40)
+	    N'繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N''  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountType1', -- wTemplateName - nvarchar(40)
+	    N'太陽戶口 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'太陽戶口'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountType2', -- wTemplateName - nvarchar(40)
+	    N'金太陽 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'金太陽'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountType3', -- wTemplateName - nvarchar(40)
+	    N'卓越 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'卓越'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountType4', -- wTemplateName - nvarchar(40)
+	    N'非凡 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'非凡'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountType5', -- wTemplateName - nvarchar(40)
+	    N'奇蹟 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'奇蹟'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountType6', -- wTemplateName - nvarchar(40)
+	    N'傳奇 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'傳奇'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountType7', -- wTemplateName - nvarchar(40)
+	    N'至尊 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'至尊'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountTypeS01', -- wTemplateName - nvarchar(40)
+	    N'尊皇-股東 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊皇-股東'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountTypeS02', -- wTemplateName - nvarchar(40)
+	    N'尊皇-非凡股東 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊皇-非凡股東'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountTypeA01', -- wTemplateName - nvarchar(40)
+	    N'尊盈-太陽 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊盈-太陽'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountTypeA02', -- wTemplateName - nvarchar(40)
+	    N'尊盈-卓越 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊盈-卓越'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountTypeA03', -- wTemplateName - nvarchar(40)
+	    N'尊盈-至尊 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊盈-至尊'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountTypeN01', -- wTemplateName - nvarchar(40)
+	    N'尊華-尊華會 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊華-尊華會'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountTypeG01', -- wTemplateName - nvarchar(40)
+	    N'尊悅-基本 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊悅-基本'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountTypeG02', -- wTemplateName - nvarchar(40)
+	    N'尊悅-星級 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊悅-星級'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAccountTypeG03', -- wTemplateName - nvarchar(40)
+	    N'尊悅-王者 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'尊悅-王者'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		5,   -- wRecipientType - int
+		N'txtCRMAgentIdentity_', -- wTemplateName - nvarchar(40)
+		N'繁體中文', -- wTemplateDesc - nvarchar(100)
+		N''  -- wValue - nvarchar(3000)
+	),
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		5,   -- wRecipientType - int
+		N'txtCRMAgentIdentity_AGENT', -- wTemplateName - nvarchar(40)
+		N'代理 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+		N'代理'  -- wValue - nvarchar(3000)
+		),
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		5,   -- wRecipientType - int
+		N'txtCRMAgentIdentity_CREDIT_AGENT', -- wTemplateName - nvarchar(40)
+		N'批額代理 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+		N'批額代理'  -- wValue - nvarchar(3000)
+		),
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		5,   -- wRecipientType - int
+		N'txtCRMAgentIdentity_CREDIT_GAMBLERS', -- wTemplateName - nvarchar(40)
+		N'批額玩家 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+		N'批額玩家'  -- wValue - nvarchar(3000)
+		),
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		5,   -- wRecipientType - int
+		N'txtCRMAgentIdentity_GAMBLERS', -- wTemplateName - nvarchar(40)
+		N'玩家 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+		N'玩家'  -- wValue - nvarchar(3000)
+		),
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		5,   -- wRecipientType - int
+		N'txtCRMAgentIdentity_SEC_AGENT', -- wTemplateName - nvarchar(40)
+		N'二線代理 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+		N'二線代理'  -- wValue - nvarchar(3000)
+		),
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		5,   -- wRecipientType - int
+		N'txtCRMAgentIdentity_SEC_CREDIT_AGENT', -- wTemplateName - nvarchar(40)
+		N'二線批額代理 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+		N'二線批額代理'  -- wValue - nvarchar(3000)
+		),
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		5,   -- wRecipientType - int
+		N'txtCRMAgentIdentity_SEC_CREDIT_GAMBLERS', -- wTemplateName - nvarchar(40)
+		N'二線批額玩家 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+		N'二線批額玩家'  -- wValue - nvarchar(3000)
+		),
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		5,   -- wRecipientType - int
+		N'txtCRMAgentIdentity_SEC_GAMBLERS', -- wTemplateName - nvarchar(40)
+		N'二線玩家 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+		N'二線玩家'  -- wValue - nvarchar(3000)
+		),
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		5,   -- wRecipientType - int
+		N'txtCRMAgentIdentity_SEC_SHARE', -- wTemplateName - nvarchar(40)
+		N'二線股東 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+		N'二線股東'  -- wValue - nvarchar(3000)
+		),
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		5,   -- wRecipientType - int
+		N'txtCRMAgentIdentity_SHARE', -- wTemplateName - nvarchar(40)
+		N'股東 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+		N'股東'  -- wValue - nvarchar(3000)
+		),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtCRAmount', -- wTemplateName - nvarchar(40)
+	    N'買入金額 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'買入金額'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtBuyPoint', -- wTemplateName - nvarchar(40)
+	    N'買入點數 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'買入點數'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtWalletTotalBal', -- wTemplateName - nvarchar(40)
+	    N'累計點數 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'累計點數'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtStartDt', -- wTemplateName - nvarchar(40)
+	    N'開始時間 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'開始時間'  -- wValue - nvarchar(3000)
+	    ),
+	(   NULL,   -- wSMSLex3Id - int
+	    'SMS_SCMV3_SUNPEOPLE_EASYBET_ASSIGN_POINT',  -- wTemplateType - varchar(50)
+	    'zh-TW',  -- wLang - varchar(10)
+	    5,   -- wRecipientType - int
+	    N'txtAgentFollow', -- wTemplateName - nvarchar(40)
+	    N'跟進組別/人員 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	    N'跟進組別/人員'  -- wValue - nvarchar(3000)
+	    )
+END

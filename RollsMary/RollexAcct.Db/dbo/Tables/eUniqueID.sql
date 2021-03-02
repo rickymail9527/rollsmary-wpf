@@ -1,0 +1,8 @@
+﻿CREATE TABLE [dbo].[eUniqueID] (
+    [RowID]      BIGINT        IDENTITY (1, 1) NOT FOR REPLICATION NOT NULL,
+    [wCompNo]    INT           CONSTRAINT [DF__mSeqNo__wCompNo__0CBAE877] DEFAULT ((0)) NOT NULL,
+    [wTableCode] NVARCHAR (50) CONSTRAINT [DF__mSeqNo__wTableCo__0DAF0CB0] DEFAULT ('') NULL,
+    [wSeqNo]     BIGINT        CONSTRAINT [DF__mSeqNo__wSeqNo__0EA330E9] DEFAULT ((0)) NOT NULL,
+    CONSTRAINT [PK__mSeqNo__0BC6C43E] PRIMARY KEY CLUSTERED ([RowID] ASC)
+);
+

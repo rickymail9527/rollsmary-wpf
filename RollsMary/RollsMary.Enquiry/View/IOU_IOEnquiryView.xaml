@@ -1,0 +1,154 @@
+﻿<local:BaseCore x:Class="RollsMary.Enquiry.View.IOU_IOEnquiryView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:cmd="clr-namespace:GalaSoft.MvvmLight.Command;assembly=GalaSoft.MvvmLight.Platform"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        mc:Ignorable="d">
+    <DockPanel>
+        <DockPanel.Resources>
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <Style x:Key="RightAlignStyle" TargetType="TextBlock">
+                <Setter Property="TextAlignment" Value="Right" />
+            </Style>
+        </DockPanel.Resources>
+        <!--戶口資料->巨额报表交易记录-->
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static lang:Lang.typeIOU_IOENQUIRY_Core}" Style="{StaticResource Header1Style}"></TextBlock>
+
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <local:SearchPanelView   DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+        </StackPanel>
+        <!--<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                <StackPanel Orientation="Vertical">-->
+        <AdornerDecorator>
+            <DataGrid x:Name="lvAgentRove" ItemsSource="{Binding IOEnquiryResult}"
+                            SelectionMode="Single"
+                            ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            AutoGenerateColumns="False"
+                            IsReadOnly="True" MinWidth="550"
+                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                            ContextMenu="{StaticResource Template_ContextMenu}"
+                            HorizontalAlignment="Stretch" 
+                            VerticalAlignment="Stretch">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvAgentRove}" />
+                    </i:EventTrigger>
+                    <i:EventTrigger EventName="Sorting">
+                        <cmd:EventToCommand  Command="{Binding DataGridSortingCommand}"  PassEventArgsToCommand="True" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Binding="{Binding  RowID}" Visibility="Collapsed"
+                                                Header="" />
+
+                    <DataGridTemplateColumn  Header="{x:Static lang:Lang.global_txtAgent}" SortMemberPath="rAgentCode">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border Padding="3" >
+                                    <TextBlock Text="{Binding rAgentCode}" Style="{StaticResource TextStyle_Path}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.Base_PopPageCommand , RelativeSource={RelativeSource AncestorType=DataGrid}}" >
+                                                <MouseBinding.CommandParameter>
+                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                        <Binding Source="PopPaymentMethodDtl" />
+                                                        <Binding Path="rAgentCodeIn"/>
+                                                    </MultiBinding>
+                                                </MouseBinding.CommandParameter>
+                                            </MouseBinding>
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Binding="{Binding rCName}" 
+                                                Header="{x:Static lang:Lang.wName}" SortMemberPath="rCName"/>
+                    <DataGridTextColumn Binding="{Binding rEName}" 
+                                                Header="" SortMemberPath="rEName"/>
+                    <DataGridTextColumn Binding="{Binding rOutBefAmt,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}"
+                                                Header="{x:Static lang:Lang.txtOutAmt}" SortMemberPath="rOutBefAmt"/>
+
+                    <DataGridTemplateColumn Header="{x:Static lang:Lang.txtInAmt}" SortMemberPath="rInBefAmt">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding rInBefAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Style="{StaticResource RightAlignStyle}"></TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="{x:Static lang:Lang.wAmount}" SortMemberPath="rSumAmt">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding rSumAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Style="{StaticResource RightAlignStyle}"></TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn  Width="*"
+                                                Header=""/>
+                </DataGrid.Columns>
+
+                <DataGrid.RowDetailsTemplate>
+                    <DataTemplate>
+                        <DataGrid x:Name="dgIOUDtlList" Width="610"  HorizontalAlignment="Left" IsReadOnly="True" Grid.Row="1" ItemsSource="{Binding  Path=DataContext.IOEnquiryDtlResult, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
+                                                    AutoGenerateColumns="False" >
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Binding="{Binding rDate,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}"
+                                                Header="{x:Static lang:Lang.wDate}"/>
+
+                                <!--<DataGridTextColumn Binding="{Binding rCompCName}"-->
+                                <DataGridTextColumn Binding="{Binding rCName}"
+                                                Header="{x:Static lang:Lang.wLocation}"/>
+
+                                <DataGridTextColumn Binding="{Binding rRefNo}"
+                                                Header="{x:Static lang:Lang.wRefNo}"/>
+
+                                <DataGridTextColumn Binding="{Binding rRtnRefNo}"
+                                                Header="{x:Static lang:Lang.wRtnRefNo}"/>
+
+                                <DataGridTemplateColumn Header="{x:Static lang:Lang.txtMarkerAmount}">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding rOutAmt, Converter={StaticResource Amount10kConvertor},StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Style="{StaticResource RightAlignStyle}"></TextBlock>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn Header="{x:Static lang:Lang.txtReturnAmount}">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding rInAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Style="{StaticResource RightAlignStyle}"></TextBlock>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DataTemplate>
+                </DataGrid.RowDetailsTemplate>
+            </DataGrid>
+        </AdornerDecorator>
+        <!--</StackPanel>
+            </StackPanel>
+        </ScrollViewer>-->
+    </DockPanel>
+</local:BaseCore>

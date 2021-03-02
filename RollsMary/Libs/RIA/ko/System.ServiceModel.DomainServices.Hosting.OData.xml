@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Hosting.OData</name>
+	</assembly>
+	<members>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see> 인스턴스에 대한 도메인 데이터 서비스 끝점 팩터리를 나타냅니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory.#ctor">
+			<summary><see cref="T:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory"></see> 클래스의 새 인스턴스를 초기화합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory.CreateEndpoints(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.ServiceModel.DomainServices.Hosting.DomainServiceHost)">
+			<summary>지정된 설명에 따라 끝점을 만듭니다.</summary>
+			<returns>만들어진 끝점입니다.</returns>
+			<param name="description">끝점을 만들 도메인 서비스의 <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>입니다.</param>
+			<param name="serviceHost">끝점을 만들 서비스 호스트입니다.</param>
+		</member>
+		<member name="N:System.ServiceModel.DomainServices.Hosting.OData">
+			<summary>데이터 서비스 작업을 수행하는 클래스를 제공합니다.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService">
+			<summary>도메인 서비스를 기반으로 데이터 서비스를 제공합니다.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService.GetService(System.Type)">
+			<summary>지정된 형식의 데이터 서비스 개체를 가져옵니다.</summary>
+			<returns>serviceType에 지정된 형식의 데이터 서비스 개체입니다.</returns>
+			<param name="serviceType">가져올 데이터 서비스 개체의 형식을 지정하는 개체입니다.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService.InitializeService(System.Data.Services.DataServiceConfiguration)">
+			<summary>서비스 인스턴스의 구성을 초기화합니다.</summary>
+			<param name="config">서비스에 대한 구성 설정입니다.</param>
+		</member>
+	</members>
+</doc>

@@ -1,0 +1,206 @@
+﻿
+[dbo].[ePropsChipTran]
+[arch].[vwPropsChipTran]
+[arch].[ExecuteArchRollTran]
+[spq].[GetPropsChipTran]
+[spq].[GetPropsChipTran_Store]
+[spa].[SetPropsChipTran]
+
+
+[spq].[GetCounterBalDetails]
+[spq].[GetCounterBalV3_RollingAmt] 
+[spq].[GetCounterChipCompNo]
+[spq].[GetCounterRollInfoV2] 
+[spq].[GetRollingListDtlV2]
+[spq].[GetRptCounterBalRollInfoV2]
+[spq].[GetRptCounterBalV2]
+[spa].[SetCounterBalV3] 
+
+
+--Insert data to table:
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mRollCombo WHERE wChipCode = 'TB')
+BEGIN
+	INSERT dbo.mRollCombo (wLocationGrp,wPlayType,wChipCode,wCurrCode,wShowType,wCounterChipCode,wIOUCurrCode,wRollComboCName,wRollComboEName,wRollCombo,wCompNoAvailable,wSettleCurrCode)  VALUES ( 'philip02','TEL','TB','CNY','B','TB','CNY',N'電投碼賭人民幣','TeleBet Chip Play RMB','TB|CNY','30,34,43','CNY')
+	SELECT 'philip02','TEL','TB','CNY','BE','TB','CNY',N'電投碼賭人民幣','TeleBet Chip Play RMB','TB|CNY','30,34,43','CNY' UNION ALL
+	SELECT 'philip02','TEL','TB','CNY','E','TB','CNY',N'電投碼賭人民幣','TeleBet Chip Play RMB','TB|CNY','30,34,43','CNY' UNION ALL
+	SELECT 'philip02','TEL','TB','HKD','B','TB','HKD',N'電投碼賭港幣','TeleBet Chip Play HKD','TB|HKD','34,43','HKD' UNION ALL
+	SELECT 'philip02','TEL','TB','HKD','BE','TB','HKD',N'電投碼賭港幣','TeleBet Chip Play HKD','TB|HKD','34,43','HKD' UNION ALL
+	SELECT 'philip02','TEL','TB','HKD','E','TB','HKD',N'電投碼賭港幣','TeleBet Chip Play HKD','TB|HKD','34,43','HKD' 
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mChip WHERE wChipCode = 'TB')
+BEGIN
+	INSERT dbo.mChip (RowID,wCompNo,wCageCodeIn,wChipCode,wCName,wEName,wStatus,wTerminateDate,wUpdBy,wUpdDt,wCurrCodeRelate,wSecretPlayGrpChip,wChipType)  
+	SELECT 30000000001,30,'3000000001','TB',N'電投碼','TeleBet Chip','A ','2019-01-14',0,'2019-01-14','HKD,CNY','HKD,CNY','AB' UNION  ALL
+	SELECT 33000000002,33,'3300000001','TB',N'電投碼','TeleBet Chip','A ','2019-01-14',0,'2019-01-14','HKD,CNY','HKD,CNY','AB' UNION  ALL
+	SELECT 34000000003,34,'3400000001','TB',N'電投碼','TeleBet Chip','A ','2019-01-14',0,'2019-01-14','HKD,CNY','HKD,CNY','AB' UNION  ALL
+	SELECT 43000000004,43,'4300000001','TB',N'電投碼','TeleBet Chip','A ','2019-01-14',0,'2019-01-14','HKD,CNY','HKD,CNY','AB' UNION  ALL
+        SELECT 36000000005,36,'3600000001','TB',N'電投碼','TeleBet Chip','A ','2019-01-21',0,'2019-01-21','HKD,CNY','HKD,CNY','AB' UNION  ALL
+	SELECT 41000000006,41,'4100000001','TB',N'電投碼','TeleBet Chip','A ','2019-01-21',0,'2019-01-21','HKD,CNY','HKD,CNY','AB' UNION  ALL
+	SELECT 51000000007,51,'5100000001','TB',N'電投碼','TeleBet Chip','A ','2019-01-21',0,'2019-01-21','HKD,CNY','HKD,CNY','AB' UNION  ALL
+	SELECT 52000000008,52,'5200000001','TB',N'電投碼','TeleBet Chip','A ','2019-01-21',0,'2019-01-21','HKD,CNY','HKD,CNY','AB' UNION  ALL
+        SELECT 34000000009,34,'3400000002','TB',N'電投碼','TeleBet Chip','A ','2019-01-14',0,'2019-01-14','HKD,CNY','HKD,CNY','AB'  
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mChipCurrencyPeriod WHERE wChipCode = 'TB')
+BEGIN
+	INSERT dbo.mChipCurrencyPeriod (RowID,wCompNo,wCageCodeIn,wChipCode,wPeriodCodeIn,wFxRate,wToCurrCode,wYearMth,wUpdBy,wUpdDt)  
+	SELECT 100000010001,10,'1000000001','TB','',1.000000,'HKD','',0,'2019-01-14' UNION ALL
+	SELECT 100000010002,10,'1000000001','TB','',1.000000,'CNY','',0,'2019-01-14' 
+END
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'PROPS_CHIP_ACCT_SCMV3')
+BEGIN
+        --設定TB柴戶口
+	INSERT INTO dbo.mSysTable(wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	SELECT 'PROPS_CHIP_ACCT_SCMV3',N'柴戶口SCMv3','1000049328','SYS',0,0,''
+END
+
+--更新Flow
+UPDATE dbo.mFlowSet SET wQueryForNew = 
+N'DECLARE @sAgentCodeIn VARCHAR(14)
+
+IF EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = ''IS_ENABLE_SCMV3'' AND wValue = ''Y'')
+   AND EXISTS(SELECT 1 FROM dbo.ePropsChipTran WHERE wChipCode = ''TB'' AND wType = ''TELEBET_CHIP'' AND RowID = @pPropsChipRowID)
+BEGIN
+	SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+    WHERE mst.wItemCode = ''PROPS_CHIP_ACCT_SCMV3''
+END
+ELSE 
+BEGIN
+	SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+	WHERE mst.wItemCode = ''PROPS_CHIP_ACCT''
+END
+
+SELECT wFunctionCd = ''FINANCIAL_CENTRE'',
+	@sAgentCodeIn AS bAgentCodeIn,
+	wAmount = epct.wAmount,
+	wChipCode = epct.wChipCode,
+	wCurrCode = epct.wCurrCode,
+	wPlayType = ''LIVE'',
+	wCompNo = epct.wCompNo,
+	wTranType = epct.wTranType,
+	wPropsChipRowID = epct.RowID
+FROM dbo.ePropsChipTran epct
+WHERE epct.RowID = @pPropsChipRowID'
+WHERE wFlowCd = 'PropsChip' AND wSeq = 2
+
+UPDATE dbo.mFlowSet SET wQueryForNew = 
+N'DECLARE @sAgentCodeIn VARCHAR(14),
+	@sCurrCode VARCHAR(3),
+	@sChipCode VARCHAR(10),
+	@sCompNo INT,
+	@sCageCodeIn VARCHAR(14),
+	@sCardCode VARCHAR(5)
+
+IF EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = ''IS_ENABLE_SCMV3'' AND wValue = ''Y'')
+   AND EXISTS(SELECT 1 FROM dbo.ePropsChipTran WHERE wChipCode = ''TB'' AND wType = ''TELEBET_CHIP'' AND RowID = @pPropsChipRowID)
+BEGIN
+	SELECT @sAgentCodeIn = mst.wValue 
+	FROM dbo.mSysTable mst
+	WHERE mst.wItemCode = ''PROPS_CHIP_ACCT_SCMV3''
+END
+ELSE 
+BEGIN
+	SELECT @sAgentCodeIn = mst.wValue 
+	FROM dbo.mSysTable mst
+	WHERE mst.wItemCode = ''PROPS_CHIP_ACCT''
+END
+
+SELECT @sCompNo = epct.wCompNo,
+@sCageCodeIn = epct.wCageCodeIn,
+@sCurrCode = epct.wCurrCode,
+@sChipCode = epct.wChipCode
+FROM dbo.ePropsChipTran epct
+WHERE epct.RowID = @pPropsChipRowID
+
+SELECT TOP 1 @sCardCode = ert.wCardCode 
+FROM dbo.eRollTran ert
+WHERE ert.wCompNo = @sCompNo
+AND ert.wCageCodeIn = @sCageCodeIn
+AND ert.wCurrCode = @sCurrCode
+AND ert.wChipCode = @sChipCode
+AND ert.wAgentCodeIn = @sAgentCodeIn
+AND ert.wStatus = ''O''
+ORDER BY ert.wInDateTime DESC 
+
+SELECT wFunctionCd = ''COUNTERROLLING'',
+	@sAgentCodeIn AS bAgentCodeIn,
+	wAmount = epct.wAmount,
+	wChipCode = epct.wChipCode,
+	wCurrCode = epct.wCurrCode,
+	wPlayType = ''TEL'',
+	wCompNo = epct.wCompNo,
+	wTranType = epct.wTranType,
+	wPropsChipRowID = epct.RowID,
+	@sCardCode AS wCardCode
+FROM dbo.ePropsChipTran epct
+WHERE epct.RowID = @pPropsChipRowID'
+WHERE wFlowCd = 'PropsChip' AND wSeq = 3
+
+
+
+
+--Insert ChipCode data :
+
+ 
+--E城碼
+IF NOT EXISTS(SELECT 1 FROM dbo.mRollCombo WHERE wChipCode = 'EC')
+BEGIN
+	INSERT dbo.mRollCombo (wLocationGrp,wPlayType,wChipCode,wCurrCode,wShowType,wCounterChipCode,wIOUCurrCode,wRollComboCName,wRollComboEName,wRollCombo,wCompNoAvailable,wSettleCurrCode) 
+    SELECT 'philip02','TEL','EC','CNY','B','TB','CNY',N'E城碼賭人民幣','E Chip Play RMB','EC|CNY','33,34','CNY' UNION ALL
+	SELECT 'philip02','TEL','EC','CNY','BE','EC','CNY',N'E城碼賭人民幣','E Chip Play RMB','EC|CNY','33,34','CNY' UNION ALL
+	SELECT 'philip02','TEL','EC','CNY','E','EC','CNY',N'E城碼賭人民幣','E Chip Play RMB','EC|CNY','33,34','CNY' UNION ALL
+	SELECT 'philip02','TEL','EC','HKD','B','EC','HKD',N'E城碼賭港幣','E Chip Play HKD','EC|HKD','33,34','HKD' UNION ALL
+	SELECT 'philip02','TEL','EC','HKD','BE','EC','HKD',N'E城碼賭港幣','E Chip Play HKD','EC|HKD','33,34','HKD' UNION ALL
+	SELECT 'philip02','TEL','EC','HKD','E','EC','HKD',N'E城碼賭港幣','E Chip Play HKD','EC|HKD','33,34','HKD' 
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mChip WHERE wChipCode = 'EC')
+BEGIN
+	INSERT dbo.mChip (RowID,wCompNo,wCageCodeIn,wChipCode,wCName,wEName,wStatus,wTerminateDate,wUpdBy,wUpdDt,wCurrCodeRelate,wSecretPlayGrpChip,wChipType)  
+	SELECT 33000100002,33,'3300000001','EC',N'E城碼','E Chip','A ','2019-02-23',0,'2019-02-23','HKD,CNY','HKD,CNY','AB' UNION  ALL
+	SELECT 34000100003,34,'3400000001','EC',N'E城碼','E Chip','A ','2019-02-23',0,'2019-02-23','HKD,CNY','HKD,CNY','AB' UNION  ALL
+    SELECT 34000100009,34,'3400000002','EC',N'E城碼','E Chip','A ','2019-02-23',0,'2019-02-23','HKD,CNY','HKD,CNY','AB'  
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mChipCurrencyPeriod WHERE wChipCode = 'EC')
+BEGIN
+	INSERT dbo.mChipCurrencyPeriod (RowID,wCompNo,wCageCodeIn,wChipCode,wPeriodCodeIn,wFxRate,wToCurrCode,wYearMth,wUpdBy,wUpdDt)  
+	SELECT 100000011001,10,'1000000001','EC','',1.000000,'HKD','',0,'2019-02-23' UNION ALL
+	SELECT 100000011002,10,'1000000001','EC','',1.000000,'CNY','',0,'2019-02-23' 
+END
+
+--新好E投碼
+IF NOT EXISTS(SELECT 1 FROM dbo.mRollCombo WHERE wChipCode = 'NEB')
+BEGIN
+	INSERT dbo.mRollCombo (wLocationGrp,wPlayType,wChipCode,wCurrCode,wShowType,wCounterChipCode,wIOUCurrCode,wRollComboCName,wRollComboEName,wRollCombo,wCompNoAvailable,wSettleCurrCode)  
+	SELECT 'philip02','TEL','NEB','CNY','B','NEB','CNY',N'新好E投碼賭人民幣','New EasyBet Chip Play RMB','NEB|CNY','30,43','CNY' UNION ALL
+	SELECT 'philip02','TEL','NEB','CNY','BE','NEB','CNY',N'新好E投碼賭人民幣','New EasyBet Chip Play RMB','NEB|CNY','30,43','CNY' UNION ALL
+	SELECT 'philip02','TEL','NEB','CNY','E','NEB','CNY',N'新好E投碼賭人民幣','New EasyBet Chip Play RMB','NEB|CNY','30,43','CNY' UNION ALL
+	SELECT 'philip02','TEL','NEB','HKD','B','NEB','HKD',N'新好E投碼賭港幣','New EasyBet Chip Play HKD','NEB|HKD','30,43','HKD' UNION ALL
+	SELECT 'philip02','TEL','NEB','HKD','BE','NEB','HKD',N'新好E投碼賭港幣','New EasyBet Chip Play HKD','NEB|HKD','30,43','HKD' UNION ALL
+	SELECT 'philip02','TEL','NEB','HKD','E','NEB','HKD',N'新好E投碼賭港幣','New EasyBet Chip Play HKD','NEB|HKD','30,43','HKD' 
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mChip WHERE wChipCode = 'NEB')
+BEGIN
+	INSERT dbo.mChip (RowID,wCompNo,wCageCodeIn,wChipCode,wCName,wEName,wStatus,wTerminateDate,wUpdBy,wUpdDt,wCurrCodeRelate,wSecretPlayGrpChip,wChipType)  
+	SELECT 30000010001,30,'3000000001','NEB',N'新好E投碼','New EasyBet Chip','A ','2019-02-23',0,'2019-02-23','HKD,CNY','HKD,CNY','AB' UNION  ALL
+	SELECT 43000010002,43,'3300000001','NEB',N'新好E投碼','New EasyBet Chip','A ','2019-02-23',0,'2019-02-23','HKD,CNY','HKD,CNY','AB'
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mChipCurrencyPeriod WHERE wChipCode = 'NEB')
+BEGIN
+	INSERT dbo.mChipCurrencyPeriod (RowID,wCompNo,wCageCodeIn,wChipCode,wPeriodCodeIn,wFxRate,wToCurrCode,wYearMth,wUpdBy,wUpdDt)  
+	SELECT 100000110001,10,'1000000001','NEB','',1.000000,'HKD','',0,'2019-02-23' UNION ALL
+	SELECT 100000110002,10,'1000000001','NEB','',1.000000,'CNY','',0,'2019-02-23' 
+END
+
+--電投碼
+UPDATE dbo.mRollCombo SET wCompNoAvailable = '30,33,34,36,41,43,51,52' WHERE wChipCode = 'TB'
+
+--好E投碼
+UPDATE dbo.mRollCombo SET wCompNoAvailable = '30,43' WHERE wChipCode = 'EB'

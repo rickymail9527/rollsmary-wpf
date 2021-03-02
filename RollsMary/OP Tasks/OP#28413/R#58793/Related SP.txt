@@ -1,0 +1,2 @@
+﻿[spq].[GetAgentLabel] 
+[spq].[GetAgentAccountTypeLabel]

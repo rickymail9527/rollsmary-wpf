@@ -1,0 +1,5 @@
+2018-1024 2151
+spq.GetPreviewPrintOutInfo
+
+2018-1015 1207
+spa.SetTransferCentre

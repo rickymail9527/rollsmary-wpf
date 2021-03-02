@@ -1,0 +1,13 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spq].[GetAgentCardByCardNo]
+(
+	@pCardNo	VARCHAR(50)
+)
+AS
+BEGIN
+	SELECT * FROM mAgentCard WHERE wStatus = 'A' AND wCardNo = @pCardNo
+END
+GO

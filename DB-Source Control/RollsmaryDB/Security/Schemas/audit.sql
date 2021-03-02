@@ -1,0 +1,7 @@
+CREATE SCHEMA [audit]
+AUTHORIZATION [dbo]
+GO
+GRANT EXECUTE ON SCHEMA:: [audit] TO [scaudit]
+GO
+GRANT SELECT ON SCHEMA:: [audit] TO [scaudit]
+GO

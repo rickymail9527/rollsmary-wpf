@@ -1,0 +1,71 @@
+{
+	"variables": [],
+	"info": {
+		"name": "EMI",
+		"_postman_id": "0e00279c-5559-f2c5-5352-19560819b5ed",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1.1 GetAvailableBalByCardNo",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.EMI/ApiEMI/v1/GetAvailableBalByCardNo",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"pCardNo\":\"123456\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.2 PerformExpense",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.EMI/apiemi/v1/PerformExpense",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"pCardNo\":\"123456\",\r\n    \"pAmount\":\"10\",\r\n    \"pCurrCode\":\"HKD\",\r\n    \"pTxToken\":\"123456\",\r\n    \"pCompany\":\"123456\",\r\n    \"pShop\":\"123456\"\r\n}"
+				},
+				"description": null
+			},
+			"response": []
+		},
+		{
+			"name": "1.3 ReverseExpense",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.EMI/apiemi/v1/ReverseExpense",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"pTxToken\":\"123456\"\r\n}"
+				},
+				"description": null
+			},
+			"response": []
+		}
+	]
+}

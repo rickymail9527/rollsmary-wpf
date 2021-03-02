@@ -1,0 +1,7 @@
+﻿1.Insert data to mFunction:
+
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mFunction] WHERE wFunctionCd = 'AGENTRELATED_OTHERDATA')
+BEGIN
+INSERT INTO [dbo].[mFunction](wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard, wChkAuthActionCode, wChkIVR, wIsKeepLog, wReqAgentLock, wDesc)
+SELECT 'AGENTRELATED_OTHERDATA','AGENT_SUMMARY','RollsMary.Agent.View.AgentSummaryView','VIEW','A','RollsMary.Agent.dll',1,'Y','N','N','N','N','Y','N',N'查數易快捷按鍵'
+END

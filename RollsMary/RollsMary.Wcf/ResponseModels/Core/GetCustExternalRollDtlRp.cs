@@ -1,0 +1,14 @@
+﻿using RollsMary.Data.DataContext.CoreContext;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Web;
+
+namespace RollsMary.Wcf.ResponseModels.Core {
+	[DataContract]
+	public class GetCustExternalRollDtlRp : BaseListRp {
+		[DataMember]
+		public List<GetCustExternalRollDtlResult> wLst { get; set; }
+	}
+}

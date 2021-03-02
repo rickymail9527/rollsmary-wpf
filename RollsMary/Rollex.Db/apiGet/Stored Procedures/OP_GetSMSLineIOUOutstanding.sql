@@ -1,0 +1,903 @@
+﻿
+CREATE PROCEDURE [apiGet].[OP_GetSMSLineIOUOutstanding] (
+	/*
+	sp 沒有用到, 准備Delete 
+
+		exec spq.GetSMSLineIOUOutstanding '10','IOU','', '1000010209','HKD','BTA00354','dfsd'	-- AA1
+		exec spq.GetSMSLineIOUOutstanding '10','IOU','', '1000010209','HKD','BTA00354','dfsd'	-- AA1
+	*/
+	@pIOUCompNo AS INT,
+	@pIOUType AS VARCHAR(10),
+	@pType AS VARCHAR(10),
+	@pAgentCodeIn varchar(14),
+	@pCurrCode varchar(3),
+	@pBPlayRefNo varchar(15) = '',
+	@pRemark AS NVARCHAR(500)
+	)
+AS
+BEGIN
+	SET NOCOUNT ON
+	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
+
+	
+	-- EDMX --
+    /*
+	DECLARE @stmpIOU TABLE(
+		wAgentCode NVARCHAR(20), 
+		wGroupNo NVARCHAR(15), 
+		wAgentNo NVARCHAR(20), 
+		wAgentCName NVARCHAR(30),
+        wAgentEName NVARCHAR(40), 
+		wIsShareGrp CHAR(1), 
+		wSmsSingleRoom  CHAR(1),
+		wLineGrp NVARCHAR(10),
+		wAgentCodeIn VARCHAR(14), 
+		wGroupType VARCHAR(2) NOT NULL DEFAULT '', 
+		wAgentLevel INT NOT NULL DEFAULT 0, 
+		wAgentCode_Display nvarchar(30),
+		wRollSMSUnderAgent char(1),
+		wWrittenLang VARCHAR(50),
+		wCurrCode VARCHAR(3),
+		wLocationGrp VARCHAR(15),
+		wLocationCName NVARCHAR(15),
+		wLocationEName NVARCHAR(15),
+		wIOUType VARCHAR(10),
+		wType VARCHAR(10),
+		wIOUPenalty  NUMERIC(18, 4),
+        -- IOU
+		wIOULocalOutstandingSole  NUMERIC(18, 4),
+		wIOULocalOutstandingSoleLine  NUMERIC(18, 4),
+		wIOULocalOutstandingAgent  NUMERIC(18, 4),
+		wIOUGlobalOutstandingHKDSole  NUMERIC(18, 4),
+		wIOUMacauOutstandingHKDSole  NUMERIC(18, 4),
+		wIOUMacauOutstandingHKDSoleLine NUMERIC(18, 4),
+		wIOUMacauOutstandingHKDAgent NUMERIC(18, 4),
+		wIOUForeignOutstandingHKDSole NUMERIC(18, 4),
+		wIOUForeignOutstandingHKDSoleLine NUMERIC(18, 4),
+		wIOUForeignOutstandingHKDAgent NUMERIC(18, 4),
+		wIOULocalOutstanding NUMERIC(18, 4),
+		wIOUGlobalOutstandingHKD NUMERIC(18, 4),
+		wIOUMacauOutstandingHKD NUMERIC(18, 4),
+		wIOUForeignOutstandingHKD NUMERIC(18, 4),
+		-- Cash Loan
+        wIOULocalOutstandingCashSole NUMERIC(18, 4),
+        wIOUGlobalOutstandingCashHKDSole NUMERIC(18, 4),
+		wIOUGlobalOutstandingCashHKDSoleLine NUMERIC(18, 4),
+		wIOUGlobalOutstandingCashHKDAgent NUMERIC(18, 4),
+        wIOULocalOutstandingCash NUMERIC(18, 4),
+        wIOUGlobalOutstandingCashHKD NUMERIC(18, 4),
+        -- Operate
+		wSIOULocalOutstandingYellowSole NUMERIC(18, 4),
+		wSIOUGlobalOutstandingYellowHKDSole NUMERIC(18, 4),
+		wSIOUGlobalOutstandingYellowHKDSoleLine NUMERIC(18, 4),
+		wSIOUGlobalOutstandingYellowHKDAgent NUMERIC(18, 4),
+		wSIOULocalOutstandingYellow NUMERIC(18, 4),
+		wSIOUGlobalOutstandingYellowHKD NUMERIC(18, 4),
+		-- Foreign
+        wSIOULocalOutstandingForeignSole NUMERIC(18, 4),
+		wSIOUGlobalOutstandingForeignHKDSole NUMERIC(18, 4),
+		wSIOUGlobalOutstandingForeignHKDSoleLine NUMERIC(18, 4),
+		wSIOUGlobalOutstandingForeignHKDAgent NUMERIC(18, 4),
+        wSIOULocalOutstandingForeign NUMERIC(18, 4),
+		wSIOUGlobalOutstandingForeignHKD NUMERIC(18, 4),
+        -- Freeze
+        wFreezeAmtSole NUMERIC(18, 4),
+        wFreezeGlobalAmtSole NUMERIC(18, 4),
+        wFreezeAmtHKDSole NUMERIC(18, 4),
+        wFreezeGlobalAmtHKDSole NUMERIC(18, 4),
+		wFreezeAmt NUMERIC(18, 4),
+        wFreezeGlobalAmt NUMERIC(18, 4),
+        wFreezeAmtHKD NUMERIC(18, 4),
+        wFreezeGlobalAmtHKD NUMERIC(18, 4),
+		wFreezeAmtAgent NUMERIC(18, 4),
+        wFreezeGlobalAmtAgent NUMERIC(18, 4),
+        wFreezeAmtHKDAgent NUMERIC(18, 4),
+        wFreezeGlobalAmtHKDAgent NUMERIC(18, 4),
+		wFreezeAmtSoleLine NUMERIC(18, 4),
+		wFreezeGlobalAmtSoleLine NUMERIC(18, 4),
+        wFreezeAmtHKDSoleLine NUMERIC(18, 4),
+        wFreezeGlobalAmtHKDSoleLine NUMERIC(18, 4),
+		wIOULocalOutstandingSoleStr  NVARCHAR(500),
+		wIOULocalOutstandingAgentStr NVARCHAR(500),
+		wIOULocalOutstandingStr NVARCHAR(500),
+		wBPlayRefNo NVARCHAR(20),
+		wBPlayAgentPortionStr NVARCHAR(300),
+		wBPlayCompAgentPortionStr  NVARCHAR(300),
+		wBPlayIsSecretPlay CHAR(1) ,
+		wRemark NVARCHAR(500),
+		wBPlayRatio numeric(18,4)
+	);
+	select * from @stmpIOU
+    RETURN; 
+    */
+	-- END EDMX --
+	DECLARE @sIOULocationGrp VARCHAR(15)
+	SELECT @sIOULocationGrp = wLocationGrp FROM mCompany WHERE wCompNo = @pIOUCompNo;
+	--DECLARE @sCurrCode NVARCHAR(5) ='HKD'
+	DECLARE @sLocationGrp	VARCHAR(15) ='mac01'
+	DECLARE @sLocationCName		AS NVARCHAR(30)
+	DECLARE @sLocationEName		AS NVARCHAR(30)
+	SELECT @sLocationCName = wTitle FROM mLookUpLang WHERE wLang = 'CHN_T' and wCode = @sIOULocationGrp and wType = 'LOCATIONGRP'
+	SELECT @sLocationEName = wTitle FROM mLookUpLang WHERE wLang = 'ENG' and wCode = @sIOULocationGrp and wType = 'LOCATIONGRP'
+	--SELECT @sCurrCode = wCurrCode FROM mCompany WHERE wCompNo = @pIOUCompNo
+    CREATE TABLE #sAgentUpLv
+    (
+    	wUpAgentCodeIn  		VARCHAR(14) NOT NULL DEFAULT '',
+    	wGroupType  			VARCHAR(2) NOT NULL DEFAULT '',
+        wAgentLevel				INT NOT NULL DEFAULT 0,
+        wAgentCodeIn			VARCHAR(14) NOT NULL DEFAULT '',
+        wUpAgentShareLevel		INT DEFAULT 0,
+        wShareLevel				INT DEFAULT 0
+        , PRIMARY KEY (wUpAgentCodeIn, wGroupType, wAgentCodeIn)
+    );
+	CREATE Table #sBPlayShareTelList (
+	   rowID bigint,
+	   wBPlayTranRID bigint,
+	   wAgentCName nvarchar(50),
+	   wType varchar(5),  -- A-Agent, U-Upper Agent, S is Share (佔成)
+	   wAgentCodeIn varchar(14),
+	   wShareCName nvarchar(50),
+	   wTelSMS nvarchar(1000),
+	   wIsSMSShowAllRatio varchar(1),
+	   wIsSMSShowAgent varchar(1),
+	   wIsManagement varchar(1),
+	   wAgentPortionStr nvarchar(100),
+	   wBPlayAgent nvarchar(100),
+	   wCustomerCName nvarchar(30)
+	);
+
+	CREATE TABLE #tmpIOU (
+		wAgentCode NVARCHAR(20), 
+		wGroupNo NVARCHAR(15), 
+		wAgentNo NVARCHAR(20), 
+		wAgentCName NVARCHAR(30),
+        wAgentEName NVARCHAR(40), 
+		wIsShareGrp CHAR(1), 
+		wSmsSingleRoom  CHAR(1),
+		wLineGrp NVARCHAR(10),
+		wAgentCodeIn VARCHAR(14), 
+		wGroupType VARCHAR(2) NOT NULL DEFAULT '', 
+		wAgentLevel INT NOT NULL DEFAULT 0, 
+		wAgentCode_Display nvarchar(30),
+		wRollSMSUnderAgent char(1),
+		wWrittenLang VARCHAR(50),
+		wCurrCode VARCHAR(3),
+		wLocationGrp VARCHAR(15),
+		wLocationCName NVARCHAR(15),
+		wLocationEName NVARCHAR(15),
+		wIOUType VARCHAR(10),
+		wType VARCHAR(10),
+		wIOUPenalty  NUMERIC(18, 4),
+        -- IOU
+		wIOULocalOutstandingSole  NUMERIC(18, 4),
+		wIOULocalOutstandingSoleLine  NUMERIC(18, 4),
+		wIOULocalOutstandingAgent  NUMERIC(18, 4),
+		wIOUGlobalOutstandingHKDSole  NUMERIC(18, 4),
+		wIOUMacauOutstandingHKDSole  NUMERIC(18, 4),
+		wIOUMacauOutstandingHKDSoleLine NUMERIC(18, 4),
+		wIOUMacauOutstandingHKDAgent NUMERIC(18, 4),
+		wIOUForeignOutstandingHKDSole NUMERIC(18, 4),
+		wIOUForeignOutstandingHKDSoleLine NUMERIC(18, 4),
+		wIOUForeignOutstandingHKDAgent NUMERIC(18, 4),
+		wIOULocalOutstanding NUMERIC(18, 4),
+		wIOUGlobalOutstandingHKD NUMERIC(18, 4),
+		wIOUMacauOutstandingHKD NUMERIC(18, 4),
+		wIOUForeignOutstandingHKD NUMERIC(18, 4),
+		-- Cash Loan
+        wIOULocalOutstandingCashSole NUMERIC(18, 4),
+        wIOUGlobalOutstandingCashHKDSole NUMERIC(18, 4),
+		wIOUGlobalOutstandingCashHKDSoleLine NUMERIC(18, 4),
+		wIOUGlobalOutstandingCashHKDAgent NUMERIC(18, 4),
+        wIOULocalOutstandingCash NUMERIC(18, 4),
+        wIOUGlobalOutstandingCashHKD NUMERIC(18, 4),
+        -- Operate
+		wSIOULocalOutstandingYellowSole NUMERIC(18, 4),
+		wSIOUGlobalOutstandingYellowHKDSole NUMERIC(18, 4),
+		wSIOUGlobalOutstandingYellowHKDSoleLine NUMERIC(18, 4),
+		wSIOUGlobalOutstandingYellowHKDAgent NUMERIC(18, 4),
+		wSIOULocalOutstandingYellow NUMERIC(18, 4),
+		wSIOUGlobalOutstandingYellowHKD NUMERIC(18, 4),
+		-- Foreign
+        wSIOULocalOutstandingForeignSole NUMERIC(18, 4),
+		wSIOUGlobalOutstandingForeignHKDSole NUMERIC(18, 4),
+		wSIOUGlobalOutstandingForeignHKDSoleLine NUMERIC(18, 4),
+		wSIOUGlobalOutstandingForeignHKDAgent NUMERIC(18, 4),
+        wSIOULocalOutstandingForeign NUMERIC(18, 4),
+		wSIOUGlobalOutstandingForeignHKD NUMERIC(18, 4),
+        -- Freeze
+        wFreezeAmtSole NUMERIC(18, 4),
+        wFreezeGlobalAmtSole NUMERIC(18, 4),
+        wFreezeAmtHKDSole NUMERIC(18, 4),
+        wFreezeGlobalAmtHKDSole NUMERIC(18, 4),
+		wFreezeAmt NUMERIC(18, 4),
+        wFreezeGlobalAmt NUMERIC(18, 4),
+        wFreezeAmtHKD NUMERIC(18, 4),
+        wFreezeGlobalAmtHKD NUMERIC(18, 4),
+		wFreezeAmtAgent NUMERIC(18, 4),
+        wFreezeGlobalAmtAgent NUMERIC(18, 4),
+        wFreezeAmtHKDAgent NUMERIC(18, 4),
+        wFreezeGlobalAmtHKDAgent NUMERIC(18, 4),
+		wFreezeAmtSoleLine NUMERIC(18, 4),
+		wFreezeGlobalAmtSoleLine NUMERIC(18, 4),
+        wFreezeAmtHKDSoleLine NUMERIC(18, 4),
+        wFreezeGlobalAmtHKDSoleLine NUMERIC(18, 4),
+		wIOULocalOutstandingSoleStr  NVARCHAR(500),
+		wIOULocalOutstandingAgentStr NVARCHAR(500),
+		wIOULocalOutstandingStr NVARCHAR(500),
+		wBPlayRefNo NVARCHAR(20),
+		wBPlayAgentPortionStr NVARCHAR(300),
+		wBPlayCompAgentPortionStr  NVARCHAR(300),
+		wBPlayIsSecretPlay CHAR(1) ,
+		wRemark NVARCHAR(500),
+		wBPlayRatio numeric(18,4)
+	);
+	CREATE CLUSTERED INDEX idx_tmp_tatmpIOU ON #tmpIOU(wAgentCodeIn)
+
+	DECLARE @sBPlayRowID			AS BIGINT,
+			@sBPlayDtlRowID			AS BIGINT,
+			@sBPlayIsSecretPlay			AS CHAR(1) ='N'
+
+	-- AgentLevel Set
+	----------------------------------------------------------------------------------------------------
+	-- 各層全線AgentLevel, 下面再按各層做Grouping
+	INSERT INTO #sAgentUpLv (wUpAgentCodeIn, wGroupType, wAgentLevel, wAgentCodeIn, wUpAgentShareLevel, wShareLevel)
+		SELECT 
+    		a.wLvlAgentCodeIn, 'UP', MAX(a.wAgentLevel), b.wAgentCodeIn, MAX(b.wShareLevel), MAX(ax.wShareLevel)
+		FROM 
+    		mAgentLevel a
+		INNER JOIN
+    		mAgentLevel b ON a.wLvlAgentCodeIn = b.wLvlAgentCodeIn
+        LEFT JOIN
+        	mAgent ax ON b.wAgentCodeIn = ax.wAgentCodeIn
+		WHERE 
+    		a.wAgentCodeIn = @pAgentCodeIn
+        AND
+        	a.wType = 'AGENT' And a.wExpireYearMth =''
+		AND
+        	b.wType = 'AGENT' And b.wExpireYearMth =''
+        GROUP BY
+        	a.wLvlAgentCodeIn, b.wAgentCodeIn
+		ORDER BY
+    		MAX(a.wAgentLevel)
+    --------------------------------------------------------------------------------------------------------------------------------
+
+	IF (@pBPlayRefNo != '') BEGIN
+			SELECT @sBPlayRowID = RowID,@sBPlayIsSecretPlay = ISNULL(wIsSecretPlay,'N') FROM dbo.eBPlayTran ebt WHERE ebt.wRefNo = @pBPlayRefNo
+			SELECT TOP 1 @sBPlayDtlRowID = ISNULL(RowID,-1) FROM dbo.eBPlayTranDtl ebtd WHERE ebtd.wBPlayTranRID = @sBPlayRowID AND (ebtd.wStatusPlace != '1' AND ebtd.wStatusPlace != '9') ORDER BY ebtd.wSeqNo DESC
+			IF (@sBPlayDtlRowID != -1) BEGIN 
+				INSERT INTO #sBPlayShareTelList
+				EXEC spq.GetSMSBPlayShareTelLst @sBPlayDtlRowID;
+			END 
+
+		END 
+
+
+	-- 自己單一 (自己個人既M 大數)
+    INSERT INTO #sAgentUpLv 
+		SELECT 
+        	wUpAgentCodeIn, '', wAgentLevel, wAgentCodeIn, wUpAgentShareLevel, wShareLevel
+		FROM 
+        	#sAgentUpLv 
+        WHERE 
+        	wUpAgentCodeIn=@pAgentCodeIn 
+        AND
+        	wAgentCodeIn=@pAgentCodeIn;
+	----------------------------------------------------------------------------------------------------
+
+	DECLARE @sIOUPenalty AS NUMERIC(18,4) = 0
+
+		Select 
+			@sIOUPenalty = SUM(ISNULL(ip.wCurPenaltyHKD,0)- ISNULL(ip.wTotSettleAmtHKD,0))
+		From 
+			eIOUPenalty ip
+		Where 
+			ip.wActionType = '' 
+		AND 
+			ip.wDisable_Current != 1 
+		AND
+			ip.wDisable_Permanent != 1 
+		AND 
+			ip.wStatus = 'O'
+		AND
+			wAgentCodeIn = @pAgentCodeIn
+
+	
+	DECLARE @sIOULocalOutstandingSoleLine AS NUMERIC(18,4) = 0,
+			@sIOUMacauOutstandingHKDSoleLine AS NUMERIC(18,4) = 0,
+			@sIOUForeignOutstandingHKDSoleLine AS NUMERIC(18,4) = 0,
+			@sIOUGlobalOutstandingCashHKDSoleLine AS NUMERIC(18,4) = 0,
+			@sSIOUGlobalOutstandingYellowHKDSoleLine AS NUMERIC(18,4) = 0,
+			@sSIOUGlobalOutstandingForeignHKDSoleLine AS NUMERIC(18,4) = 0,
+			@sFreezeAmtSoleLine AS NUMERIC(18,4) = 0,
+            @sFreezeGlobalAmtSoleLine AS NUMERIC(18,4) = 0,
+            @sFreezeAmtHKDSoleLine AS NUMERIC(18,4) = 0,
+            @sFreezeGlobalAmtHKDSoleLine AS NUMERIC(18,4) = 0
+		SELECT 
+            -- 全線 地區M大數
+            @sIOULocalOutstandingSoleLine = 
+            	SUM(CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wCurrCode = @pCurrCode AND wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
+			--澳門M大數
+			@sIOUMacauOutstandingHKDSoleLine = 
+            	SUM(CASE WHEN c.wLocationGrp = @sLocationGrp  AND  wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+			--海外廳M大數
+			@sIOUForeignOutstandingHKDSoleLine = 
+            	SUM(CASE WHEN c.wLocationGrp != @sLocationGrp AND wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+            @sIOUGlobalOutstandingCashHKDSoleLine =
+	            SUM(CASE WHEN wMType = 'CH' AND (v.wAgentLevel <=2 Or (v.wAgentLevel > 2 AND v.wAgentCodeIn = v.wUpAgentCodeIn))
+    	             THEN siou.wAmountHKD - wTotSetAmtHKD ELSE 0 END)
+		FROM
+			#sAgentUpLv v 
+        LEFT JOIN
+        	dbo.mAgentIOU siou ON siou.wAgentCodeIn = v.wAgentCodeIn AND RIGHT(siou.wTranType, 1) = 'O'
+        LEFT JOIN
+        	mCompany c ON siou.wCompNo = c.wCompNo
+		WHERE 
+			v.wUpAgentCodeIn = @pAgentCodeIn
+		And
+			v.wGroupType = 'UP'
+		
+		
+		SELECT 
+            @sSIOUGlobalOutstandingYellowHKDSoleLine = 
+	            SUM(CASE WHEN wMType = 'Y' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+            @sSIOUGlobalOutstandingForeignHKDSoleLine = 
+	            SUM(CASE WHEN wMType = 'F' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END)
+		FROM
+			#sAgentUpLv v 
+        LEFT JOIN
+        	mAgentIOU siou ON  siou.wAgentCodeIn = v.wAgentCodeIn AND RIGHT(wTranType, 1) = 'O'
+        LEFT JOIN
+        	mCompany c ON siou.wCompNo = c.wCompNo
+		WHERE 
+			v.wUpAgentCodeIn = @pAgentCodeIn
+		And
+			v.wGroupType = 'UP'
+	
+		SELECT
+            @sFreezeAmtSoleLine = SUM(CASE WHEN c.wLocationGrp = @sIOULocationGrp AND cap.wCurrCode = @pCurrCode THEN CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmount ELSE 0 END), 
+            @sFreezeGlobalAmtSoleLine = SUM(CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmount), 
+            @sFreezeAmtHKDSoleLine = SUM(CASE WHEN c.wLocationGrp = @sIOULocationGrp THEN CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmountHKD ELSE 0 END), 
+            @sFreezeGlobalAmtHKDSoleLine = SUM(CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmountHKD)
+        FROM
+			#sAgentUpLv v 
+		INNER JOIN
+        	eCapitalTran cap ON cap.wAgentCodeIn = v.wAgentCodeIn
+        LEFT JOIN
+        	mCompany c ON cap.wCompNo = c.wCompNo
+        WHERE
+        	wType = 'F'
+		And
+			v.wUpAgentCodeIn = @pAgentCodeIn
+		And
+			v.wGroupType = 'UP'
+
+	;WITH cteIOU AS (
+		SELECT 
+			v.wUpAgentCodeIn AS wAgentCodeIn, v.wGroupType, v.wAgentLevel,
+            -- 個人 地區M大數
+            wIOULocalOutstandingSole = 
+            	SUM(
+                	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
+                    CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wCurrCode = @pCurrCode AND wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
+			-- Agent 地區M大數
+            wIOULocalOutstandingAgent = 
+            	SUM(
+                	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
+                    CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wCurrCode = @pCurrCode AND wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
+			--　澳門M大數
+			 wIOUMacauOutstandingHKDSole = 
+            	SUM(
+                	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
+                    CASE WHEN c.wLocationGrp = @sLocationGrp AND wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+				--　澳門M大數(包下線)
+			-- Agent　澳門M大數
+			 wIOUMacauOutstandingHKDAgent = 
+            	SUM(
+                	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
+                    CASE WHEN c.wLocationGrp = @sLocationGrp AND wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+			--　海外廳M大數
+			wIOUForeignOutstandingHKDSole = 
+            	SUM(
+                	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
+                    CASE WHEN c.wLocationGrp != @sLocationGrp AND wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+			--　Agent 海外廳M大數
+			wIOUForeignOutstandingHKDAgent = 
+            	SUM(
+                	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
+                    CASE WHEN c.wLocationGrp != @sLocationGrp AND wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+            wIOULocalOutstandingCashSole =
+	            SUM(
+                	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
+                	CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wCurrCode = @pCurrCode AND wMType = 'CH' AND (v.wAgentLevel <=2 Or (v.wAgentLevel > 2 AND v.wAgentCodeIn = v.wUpAgentCodeIn)
+                ) THEN siou.wAmount - wTotSetAmt ELSE 0 END),
+            wIOUGlobalOutstandingHKDSole = 
+            	SUM(
+                	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
+                    CASE WHEN wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO')
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+			wIOUGlobalOutstandingCashHKDSole =
+	            SUM(
+                	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
+                	CASE WHEN wMType = 'CH' AND (v.wAgentLevel <=2 Or (v.wAgentLevel > 2 AND v.wAgentCodeIn = v.wUpAgentCodeIn)
+                ) THEN siou.wAmountHKD - wTotSetAmtHKD ELSE 0 END),
+			wIOUGlobalOutstandingCashHKDAgent =
+	            SUM(
+                	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
+                	CASE WHEN wMType = 'CH' AND (v.wAgentLevel <=2 Or (v.wAgentLevel > 2 AND v.wAgentCodeIn = v.wUpAgentCodeIn)
+                ) THEN siou.wAmountHKD - wTotSetAmtHKD ELSE 0 END),
+            -- 全線 地區M大數
+            wIOULocalOutstanding = 
+            	SUM(CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wCurrCode = @pCurrCode AND wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
+			--澳門M大數
+			wIOUMacauOutstandingHKD = 
+            	SUM(CASE WHEN c.wLocationGrp = @sLocationGrp AND wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+			--海外廳M大數
+			wIOUForeignOutstandingHKD = 
+            	SUM(CASE WHEN c.wLocationGrp != @sLocationGrp AND wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+            wIOULocalOutstandingCash =
+	            SUM(CASE WHEN c.wLocationGrp = @sIOULocationGrp AND siou.wCurrCode = @pCurrCode AND wMType = 'CH' AND (v.wAgentLevel <=2 Or (v.wAgentLevel > 2 AND v.wAgentCodeIn = v.wUpAgentCodeIn))
+    	             THEN siou.wAmount - wTotSetAmt ELSE 0 END),
+            wIOUGlobalOutstandingHKD = 
+            	SUM(CASE WHEN wMType = 'IOU' AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO')
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+            wIOUGlobalOutstandingCashHKD =
+	            SUM(CASE WHEN wMType = 'CH' AND (v.wAgentLevel <=2 Or (v.wAgentLevel > 2 AND v.wAgentCodeIn = v.wUpAgentCodeIn))
+    	             THEN siou.wAmountHKD - wTotSetAmtHKD ELSE 0 END),
+	
+            wSIOULocalOutstandingYellowSole = 
+	            SUM(
+                	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
+                	CASE WHEN c.wLocationGrp = @sIOULocationGrp AND wMType = 'Y' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
+            wSIOULocalOutstandingForeignSole = 
+	            SUM(
+                	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
+                	CASE WHEN c.wLocationGrp = @sIOULocationGrp AND wMType = 'F' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
+            wSIOUGlobalOutstandingYellowHKDSole = 
+	            SUM(
+                	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
+                	CASE WHEN wMType = 'Y' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+			wSIOUGlobalOutstandingYellowHKDAgent = 
+	            SUM(
+                	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
+                	CASE WHEN wMType = 'Y' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+            wSIOUGlobalOutstandingForeignHKDSole = 
+	            SUM(
+                	CASE WHEN siou.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END *
+                	CASE WHEN wMType = 'F' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+			 wSIOUGlobalOutstandingForeignHKDAgent = 
+	            SUM(
+                	CASE WHEN siou.wAgentCodeIn = v.wUpAgentCodeIn THEN 1 ELSE 0 END *
+                	CASE WHEN wMType = 'F' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+            -- 全線
+            wSIOULocalOutstandingYellow = 
+	            SUM(CASE WHEN  wMType = 'Y' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
+            wSIOULocalOutstandingForeign = 
+	            SUM(CASE WHEN  wMType = 'F' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END),
+            wSIOUGlobalOutstandingYellowHKD = 
+	            SUM(CASE WHEN wMType = 'Y' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END),
+            wSIOUGlobalOutstandingForeignHKD = 
+	            SUM(CASE WHEN wMType = 'F' AND siou.wCheckOutDateTime IS NOT NULL AND (
+                	v.wUpAgentShareLevel IS NULL OR
+                	v.wUpAgentShareLevel=v.wShareLevel OR 
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType Not In ('SO','TSO','CWO'))
+                ) THEN siou.wAmountHKD - siou.wTotSetAmtHKD ELSE 0 END)
+		FROM
+			#sAgentUpLv v 
+        LEFT JOIN
+        	mAgentIOU siou ON  siou.wAgentCodeIn = v.wAgentCodeIn AND RIGHT(wTranType, 1) = 'O'
+        LEFT JOIN
+        	mCompany c ON siou.wCompNo = c.wCompNo
+--        WHERE
+--        	siou.wStatus = 'O'
+		GROUP BY
+			v.wUpAgentCodeIn, v.wGroupType, v.wAgentLevel
+	)
+    , cteFreeze AS (
+    	SELECT
+        	wAgentCodeIn = v.wUpAgentCodeIn ,
+			wFreezeAmtSole = SUM((CASE WHEN c.wLocationGrp = @sIOULocationGrp AND cap.wCurrCode = @pCurrCode THEN CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmount ELSE 0 END) * CASE WHEN cap.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END ), 
+            wFreezeGlobalAmtSole = SUM((CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmount) *  CASE WHEN cap.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END), 
+            wFreezeAmtHKDSole = SUM((CASE WHEN c.wLocationGrp = @sIOULocationGrp THEN CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmountHKD ELSE 0 END) * CASE WHEN cap.wAgentCodeIn = @pAgentCodeIn THEN 1 ELSE 0 END), 
+            wFreezeGlobalAmtHKDSole = SUM(CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmountHKD),
+            wFreezeAmt = SUM(CASE WHEN c.wLocationGrp = @sIOULocationGrp AND cap.wCurrCode = @pCurrCode THEN CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmount ELSE 0 END), 
+            wFreezeGlobalAmt = SUM(CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmount), 
+            wFreezeAmtHKD = SUM(CASE WHEN c.wLocationGrp = @sIOULocationGrp THEN CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmountHKD ELSE 0 END), 
+            wFreezeGlobalAmtHKD = SUM(CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmountHKD),
+			wFreezeAmtAgent = SUM((CASE WHEN c.wLocationGrp = @sIOULocationGrp THEN CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmount ELSE 0 END) *  CASE WHEN v.wUpAgentCodeIn = cap.wAgentCodeIn THEN 1 ELSE 0 END) , 
+            wFreezeGlobalAmtAgent = SUM((CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmount) *  CASE WHEN v.wUpAgentCodeIn = cap.wAgentCodeIn THEN 1 ELSE 0 END), 
+            wFreezeAmtHKDAgent = SUM((CASE WHEN c.wLocationGrp = @sIOULocationGrp THEN CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmountHKD ELSE 0 END) *  CASE WHEN v.wUpAgentCodeIn = cap.wAgentCodeIn THEN 1 ELSE 0 END), 
+            wFreezeGlobalAmtHKDAgent = SUM((CASE WHEN cap.wTranType = 'CS' THEN 1 ELSE -1 END * cap.wAmountHKD *  CASE WHEN v.wUpAgentCodeIn = cap.wAgentCodeIn THEN 1 ELSE 0 END ))
+
+        FROM
+			#sAgentUpLv v 
+		LEFT JOIN
+        	eCapitalTran cap ON cap.wAgentCodeIn = v.wAgentCodeIn
+        LEFT JOIN
+        	mCompany c ON cap.wCompNo = c.wCompNo
+        WHERE
+        	wType = 'F'
+		And
+			v.wGroupType = 'UP'
+		GROUP BY v.wUpAgentCodeIn 
+    )
+	INSERT INTO 
+	#tmpIOU (
+		wAgentCode, wGroupNo,wAgentNo,wAgentCName,wAgentEName, 
+		wIsShareGrp, wSmsSingleRoom,wLineGrp,
+		wAgentCodeIn,wGroupType, wAgentLevel ,wAgentCode_Display ,
+		wRollSMSUnderAgent, wWrittenLang,
+		wCurrCode,wLocationGrp ,wLocationCName ,wLocationEName ,
+		wIOUType,wType,	wIOUPenalty,
+		wIOULocalOutstandingSole,
+		wIOULocalOutstandingSoleLine,
+		wIOULocalOutstandingAgent,
+		wIOUGlobalOutstandingHKDSole,
+		wIOUMacauOutstandingHKDSole,
+		wIOUMacauOutstandingHKDSoleLine,
+		wIOUMacauOutstandingHKDAgent,
+		wIOUForeignOutstandingHKDSole,
+		wIOUForeignOutstandingHKDSoleLine,
+		wIOUForeignOutstandingHKDAgent,
+		wIOULocalOutstanding,
+		wIOUGlobalOutstandingHKD,
+		wIOUMacauOutstandingHKD,
+		wIOUForeignOutstandingHKD,
+		wIOULocalOutstandingCashSole,
+        wIOUGlobalOutstandingCashHKDSole,
+		wIOUGlobalOutstandingCashHKDSoleLine,
+		wIOUGlobalOutstandingCashHKDAgent,
+        wIOULocalOutstandingCash,
+        wIOUGlobalOutstandingCashHKD,
+        wSIOULocalOutstandingYellowSole,
+		wSIOUGlobalOutstandingYellowHKDSole,
+		wSIOUGlobalOutstandingYellowHKDSoleLine,
+		wSIOUGlobalOutstandingYellowHKDAgent,
+		wSIOULocalOutstandingYellow,
+		wSIOUGlobalOutstandingYellowHKD,
+		wSIOULocalOutstandingForeignSole,
+		wSIOUGlobalOutstandingForeignHKDSole,
+		wSIOUGlobalOutstandingForeignHKDSoleLine,
+		wSIOUGlobalOutstandingForeignHKDAgent,
+        wSIOULocalOutstandingForeign,
+		wSIOUGlobalOutstandingForeignHKD,
+        wFreezeAmtSole ,
+        wFreezeGlobalAmtSole,
+        wFreezeAmtHKDSole,
+        wFreezeGlobalAmtHKDSole,
+		wFreezeAmt,
+        wFreezeGlobalAmt,
+        wFreezeAmtHKD,
+        wFreezeGlobalAmtHKD,
+		wFreezeAmtAgent,
+        wFreezeGlobalAmtAgent,
+        wFreezeAmtHKDAgent,
+        wFreezeGlobalAmtHKDAgent,
+		wFreezeAmtSoleLine,
+		wFreezeGlobalAmtSoleLine,
+        wFreezeAmtHKDSoleLine,
+        wFreezeGlobalAmtHKDSoleLine,
+		wIOULocalOutstandingSoleStr,
+		wIOULocalOutstandingAgentStr,
+		wIOULocalOutstandingStr,
+		wBPlayRefNo,
+		wBPlayAgentPortionStr,
+		wBPlayCompAgentPortionStr,
+		wBPlayIsSecretPlay,
+		wRemark,
+		wBPlayRatio
+	)
+	SELECT
+    	a.wAgentCode, a.wGroupNo, a.wAgentNo, wAgentCName = a.wCName,
+        wAgentEName = a.wEName, a.wIsShareGrp, a.wSmsSingleRoom,
+		a.wLineGrp,
+		iou.wAgentCodeIn, iou.wGroupType, iou.wAgentLevel, a.wAgentCode_Display, ISNULL(mae.wRollSMSUnderAgent,'N'),
+		a.wWrittenLang,wCurrCode = @pCurrCode,wLocationGrp = @sIOULocationGrp,
+		wLocationCName =  @sLocationCName,
+		wLocationEName = @sLocationEName,
+		wIOUType = @pIOUType,
+		wType =	 @pType,
+		wIOUPenalty = (Select 
+			ISNULL(SUM(ISNULL(ip.wCurPenaltyHKD,0)- ISNULL(ip.wTotSettleAmtHKD,0)),0)
+		From 
+			eIOUPenalty ip
+		Where 
+			ip.wActionType = '' 
+		AND 
+			ip.wDisable_Current != 1 
+		AND
+			ip.wDisable_Permanent != 1 
+		AND 
+			ip.wStatus = 'O'
+		AND
+			wAgentCodeIn = iou.wAgentCodeIn), 
+		--wIOUPenalty = ISNULL(@sIOUPenalty,0),
+        -- IOU
+		wIOULocalOutstandingSole = ISNULL(iou.wIOULocalOutstandingSole, 0),
+		wIOULocalOutstandingSoleLine = ISNULL(@sIOULocalOutstandingSoleLine,0),
+		wIOULocalOutstandingAgent = ISNULL(iou.wIOULocalOutstandingAgent, 0),
+		wIOUGlobalOutstandingHKDSole = ISNULL(iou.wIOUGlobalOutstandingHKDSole, 0),
+		wIOUMacauOutstandingHKDSole = ISNULL(iou.wIOUMacauOutstandingHKDSole,0),
+		wIOUMacauOutstandingHKDSoleLine = ISNULL(@sIOUMacauOutstandingHKDSoleLine,0),
+		wIOUMacauOutstandingHKDAgent = ISNULL(iou.wIOUMacauOutstandingHKDAgent,0),
+		wIOUForeignOutstandingHKDSole = ISNULL(iou.wIOUForeignOutstandingHKDSole,0),
+		wIOUForeignOutstandingHKDSoleLine = @sIOUForeignOutstandingHKDSoleLine,
+		wIOUForeignOutstandingHKDAgent = ISNULL(iou.wIOUForeignOutstandingHKDAgent,0),
+		wIOULocalOutstanding = ISNULL(iou.wIOULocalOutstanding, 0),
+		wIOUGlobalOutstandingHKD = ISNULL(iou.wIOUGlobalOutstandingHKD, 0),
+		wIOUMacauOutstandingHKD = ISNULL(iou.wIOUMacauOutstandingHKD,0),
+		wIOUForeignOutstandingHKD = ISNULL(iou.wIOUForeignOutstandingHKD,0),
+		-- Cash Loan
+        wIOULocalOutstandingCashSole = ISNULL(iou.wIOULocalOutstandingCashSole, 0),
+        wIOUGlobalOutstandingCashHKDSole = ISNULL(iou.wIOUGlobalOutstandingCashHKDSole, 0),  
+		wIOUGlobalOutstandingCashHKDSoleLine = @sIOUGlobalOutstandingCashHKDSoleLine,  
+		wIOUGlobalOutstandingCashHKDAgent = ISNULL(iou.wIOUGlobalOutstandingCashHKDAgent, 0),  
+        wIOULocalOutstandingCash = ISNULL(iou.wIOULocalOutstandingCash, 0),
+        wIOUGlobalOutstandingCashHKD = ISNULL(iou.wIOUGlobalOutstandingCashHKD, 0),  
+        -- Operate
+		wSIOULocalOutstandingYellowSole = ISNULL(iou.wSIOULocalOutstandingYellowSole, 0),
+		wSIOUGlobalOutstandingYellowHKDSole = ISNULL(iou.wSIOUGlobalOutstandingYellowHKDSole, 0),
+		wSIOUGlobalOutstandingYellowHKDSoleLine = @sSIOUGlobalOutstandingYellowHKDSoleLine,
+		wSIOUGlobalOutstandingYellowHKDAgent = ISNULL(iou.wSIOUGlobalOutstandingYellowHKDAgent, 0),
+		wSIOULocalOutstandingYellow = ISNULL(iou.wSIOULocalOutstandingYellow, 0),
+		wSIOUGlobalOutstandingYellowHKD = ISNULL(iou.wSIOUGlobalOutstandingYellowHKD, 0),
+		-- Foreign
+        wSIOULocalOutstandingForeignSole = ISNULL(iou.wSIOULocalOutstandingForeignSole, 0),
+		wSIOUGlobalOutstandingForeignHKDSole = ISNULL(iou.wSIOUGlobalOutstandingForeignHKDSole, 0),
+		wSIOUGlobalOutstandingForeignHKDSoleLine = @sSIOUGlobalOutstandingForeignHKDSoleLine,
+		wSIOUGlobalOutstandingForeignHKDAgent = ISNULL(iou.wSIOUGlobalOutstandingForeignHKDAgent, 0),
+        wSIOULocalOutstandingForeign = ISNULL(iou.wSIOULocalOutstandingForeign, 0),
+		wSIOUGlobalOutstandingForeignHKD = ISNULL(iou.wSIOUGlobalOutstandingForeignHKD, 0),
+        -- Freeze
+        wFreezeAmtSole = ISNULL(fd.wFreezeAmtSole, 0), 
+        wFreezeGlobalAmtSole = ISNULL(fd.wFreezeGlobalAmtSole, 0), 
+        wFreezeAmtHKDSole = ISNULL(fd.wFreezeAmtHKDSole, 0),
+        wFreezeGlobalAmtHKDSole = ISNULL(fd.wFreezeGlobalAmtHKDSole, 0),
+		wFreezeAmt = ISNULL(fd.wFreezeAmt, 0), 
+        wFreezeGlobalAmt = ISNULL(fd.wFreezeGlobalAmt, 0), 
+        wFreezeAmtHKD = ISNULL(fd.wFreezeAmtHKD, 0),
+        wFreezeGlobalAmtHKD = ISNULL(fd.wFreezeGlobalAmtHKD, 0),
+		wFreezeAmtAgent = ISNULL(fd.wFreezeAmtAgent, 0), 
+        wFreezeGlobalAmtAgent = ISNULL(fd.wFreezeGlobalAmtAgent, 0), 
+        wFreezeAmtHKDAgent = ISNULL(fd.wFreezeAmtHKDAgent, 0),
+        wFreezeGlobalAmtHKDAgent = ISNULL(fd.wFreezeGlobalAmtHKDAgent, 0),
+		wFreezeAmtSoleLine = ISNULL(@sFreezeAmtSoleLine, 0),
+		wFreezeGlobalAmtSoleLine = ISNULL(@sFreezeGlobalAmtSoleLine, 0),
+        wFreezeAmtHKDSoleLine = ISNULL(@sFreezeAmtHKDSoleLine, 0),
+        wFreezeGlobalAmtHKDSoleLine = ISNULL(@sFreezeGlobalAmtHKDSoleLine, 0),
+		wIOULocalOutstandingSoleStr = CAST('' AS NVARCHAR(500)),
+		wIOULocalOutstandingAgentStr = CAST('' AS NVARCHAR(500)),
+		wIOULocalOutstandingStr = CAST('' AS NVARCHAR(500)),
+		wBPlayRefNo = CAST(@pBPlayRefNo AS NVARCHAR(20)),
+		wBPlayAgentPortionStr = CAST('' AS NVARCHAR(300)),
+		wBPlayCompAgentPortionStr = CAST('' AS NVARCHAR(300)),
+		wBPlayIsSecretPlay = CASE WHEN iou.wAgentCodeIn = @pAgentCodeIn THEN @sBPlayIsSecretPlay ELSE 'N' END,
+		wRemark = @pRemark,
+		wBPlayRatio = ISNULL(ebta.wRatio,0)
+
+   FROM
+        cteIOU AS iou
+    
+    LEFT JOIN
+    	cteFreeze AS fd ON iou.wAgentCodeIn = fd.wAgentCodeIn
+    LEFT JOIN
+    	mAgent a ON a.wAgentCodeIn = iou.wAgentCodeIn
+	LEFT JOIN dbo.mAgentExt mae ON mae.wAgentCodeIn = a.wAgentCodeIn
+	LEFT JOIN dbo.eBPlayTran ebt ON ebt.wRefNo = @pBPlayRefNo
+	LEFT JOIN dbo.eBPlayTranAgent ebta ON ebta.wBPlayTranRID = ebt.RowID AND ebta.wAgentCodeIn = iou.wAgentCodeIn
+	PRINT SYSDATETIME()
+
+	UPDATE #tmpIOU
+	SET
+	    wIOULocalOutstandingSoleStr = ISNULL((SELECT wAmt + '||' FROM (
+			SELECT siou.wCurrCode + ',' + CAST(SUM(
+                    siou.wAmount - siou.wTotSetAmt ) AS NVARCHAR(50)) AS wAmt
+			FROM
+        	mAgentIOU siou
+        LEFT JOIN
+        	mCompany c ON siou.wCompNo = c.wCompNo
+		WHERE 
+			wMType = 'IOU' AND siou.wAgentCodeIn = @pAgentCodeIn
+		AND	
+			c.wLocationGrp = @sIOULocationGrp
+		
+		AND	
+			 RIGHT(siou.wTranType, 1) = 'O'
+		GROUP BY
+			siou.wCurrCode
+			) iou GROUP BY wAmt ORDER BY wAmt FOR XML PATH('')), '')
+	   
+	   PRINT SYSDATETIME()
+	--SELECT * FROM #tmpIOU ti
+	DECLARE @wAgentCodeIn varchar(14),@wAgentLevel INT
+	DECLARE 
+			@sIOULocalOutstandingAgentStr NVARCHAR(50),
+			@sIOULocalOutstandingStr NVARCHAR(50)
+	DECLARE cuIOU CURSOR FORWARD_ONLY FOR		
+		SELECT wAgentCodeIn,wAgentLevel FROM #tmpIOU WHERE wGroupType = 'UP'
+		ORDER BY wAgentLevel DESC
+
+	OPEN cuIOU
+	FETCH NEXT FROM cuIOU INTO @wAgentCodeIn,@wAgentLevel
+	WHILE (@@FETCH_STATUS = 0) BEGIN
+		--PRINT @wAgentLevel
+		SET @sIOULocalOutstandingAgentStr = ISNULL((SELECT wAmt + '||' FROM (
+		SELECT siou.wCurrCode + ',' + CAST(SUM(siou.wAmount - siou.wTotSetAmt) AS NVARCHAR(50)) AS wAmt
+		FROM
+        	mAgentIOU siou 
+        LEFT JOIN
+        	mCompany c ON siou.wCompNo = c.wCompNo
+		WHERE 
+			wMType = 'IOU' AND siou.wAgentCodeIn = @wAgentCodeIn
+		AND	
+			c.wLocationGrp = @sIOULocationGrp
+		AND	
+			RIGHT(siou.wTranType, 1) = 'O'
+		
+		GROUP BY
+			siou.wCurrCode
+			) iou GROUP BY wAmt ORDER BY wAmt FOR XML PATH('')), '')
+
+		UPDATE #tmpIOU
+		SET
+	    wIOULocalOutstandingAgentStr = @sIOULocalOutstandingAgentStr
+		WHERE wAgentCodeIn = @wAgentCodeIn
+
+		SET @sIOULocalOutstandingStr = ISNULL((SELECT wAmt + '||' FROM (
+			SELECT siou.wCurrCode + ',' + CAST(SUM(
+                    CASE WHEN  (
+                	v.wUpAgentShareLevel IS NULL OR -- 大股東層要包哂全線
+                	v.wUpAgentShareLevel=v.wShareLevel OR -- 同一條股東線
+                    (v.wUpAgentShareLevel!=v.wShareLevel AND siou.wTranType!='SO') --不同股東線, 又唔包2線股本, 就唔計
+                ) THEN siou.wAmount - siou.wTotSetAmt ELSE 0 END) AS NVARCHAR(50)) AS wAmt
+			FROM
+			#sAgentUpLv v 
+        LEFT JOIN
+        	mAgentIOU siou ON siou.wAgentCodeIn = v.wAgentCodeIn AND RIGHT(siou.wTranType, 1) = 'O' AND v.wGroupType ='UP'
+        LEFT JOIN
+        	mCompany c ON siou.wCompNo = c.wCompNo
+		WHERE 
+			wMType = 'IOU' 
+		AND	
+			c.wLocationGrp = @sIOULocationGrp
+		AND 
+			v.wUpAgentCodeIn = @wAgentCodeIn
+		GROUP BY
+			siou.wCurrCode
+			) iou GROUP BY wAmt ORDER BY wAmt FOR XML PATH('')), '')
+
+		--PRINT @sIOULocalOutstandingStr
+		UPDATE #tmpIOU
+		SET
+	    wIOULocalOutstandingStr = @sIOULocalOutstandingStr
+		WHERE wAgentCodeIn = @wAgentCodeIn
+
+		DECLARE @sBPlayCount AS INT = 0
+		DECLARE @sBPlayAgentPortionStr AS NVARCHAR(300) = ''
+		SELECT @sBPlayCount = COUNT(*) FROM #sBPlayShareTelList WHERE wAgentCodeIn = @wAgentCodeIn
+
+		SELECT @sBPlayAgentPortionStr = wAgentPortionStr FROM #sBPlayShareTelList WHERE wAgentCodeIn = @wAgentCodeIn
+		--((@wAgentCodeIn = @pAgentCodeIn AND @sBPlayIsSecretPlay != 'Y') OR (@wAgentCodeIn != @pAgentCodeIn)) AND
+		IF  @sBPlayCount > 0 AND  @sBPlayAgentPortionStr != '' BEGIN
+			UPDATE a SET wBPlayAgentPortionStr = CASE WHEN wAgentCodeIn = @pAgentCodeIn AND @sBPlayIsSecretPlay = 'Y' THEN '' ELSE CASE WHEN a.wBPlayRatio = 0 AND a.wAgentLevel <> 3 THEN '' ELSE @sBPlayAgentPortionStr + wBPlayAgentPortionStr END END
+			FROM #tmpIOU a 
+			WHERE a.wAgentCodeIn = @wAgentCodeIn OR a.wAgentLevel < @wAgentLevel
+		END
+
+	FETCH NEXT FROM cuIOU INTO @wAgentCodeIn,@wAgentLevel
+	END
+	CLOSE cuIOU
+	DEALLOCATE cuIOU
+	--Request AgentLevel 1 收全部佔成
+	DECLARE @sCompAgentPortionStr  AS NVARCHAR(300) =''
+	SELECT @sCompAgentPortionStr = ISNULL(wAgentPortionStr,'') FROM #sBPlayShareTelList WHERE rowID = -1
+	UPDATE a SET wBPlayCompAgentPortionStr = @sCompAgentPortionStr ,wBPlayAgentPortionStr = CASE WHEN wAgentLevel = 1 THEN @sCompAgentPortionStr ELSE wBPlayAgentPortionStr END
+			FROM #tmpIOU a 
+
+
+
+	SELECT * FROM #tmpIOU
+
+	IF OBJECT_ID('tempdb..#sAgentUpLv') IS NOT NULL
+		DROP TABLE #sAgentUpLv
+
+	IF OBJECT_ID('tempdb..#tmpIOU') IS NOT NULL
+		DROP TABLE #tmpIOU
+END

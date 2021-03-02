@@ -1,0 +1,173 @@
+﻿<local:BaseCore
+    x:Class="CRM.Inventory.View.ItemDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:fa="http://schemas.fontawesome.io/icons/"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:uc1="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <ResourceDictionary>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <DataTemplate x:Key="AutoTemplate">
+                <Grid>
+                    <TextBlock Text="{Binding Path=Title}" />
+                </Grid>
+            </DataTemplate>
+            <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
+        </ResourceDictionary>
+    </local:BaseCore.Resources>
+       
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" IsEnabled="{Binding IsActive}">
+            <TextBlock 
+                Style="{StaticResource TextStyle_ModuleHeader}" 
+                Text="{x:Static lang:Lang.typeITEMDTL_Core}"
+                DockPanel.Dock="Top"/>
+            <StackPanel DockPanel.Dock="Bottom" Visibility="{Binding IsVisEditMode}">
+                <uc:UcPagerView
+                x:Name="pv"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                <TextBlock
+                    IsEnabled="True"
+                    Style="{StaticResource LabelStyle}"
+                    Text="{x:Static lang:Lang.txtChinsesName}" />
+                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding ItemResult.wCName, Mode=TwoWay}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                <TextBlock
+                    IsEnabled="True"
+                    Style="{StaticResource LabelStyle}"
+                    Text="{x:Static lang:Lang.txtEnglishName}" />
+                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding ItemResult.wEName, Mode=TwoWay}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCategory}" />
+                <editors:AutoCompleteTextBox
+                    MinWidth="210"
+                    Height="26"
+                    HorizontalAlignment="Left"
+                    CharacterCasing="Upper"
+                    DisplayMember="Title"
+                    IsEnabled="{Binding IsEnable}"
+                    ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
+                    MaxLength="50"
+                    Provider="{Binding ItemCategoryProvider, Mode=OneWay, IsAsync=True}"
+                    Text="{Binding ItemCategoryName, Mode=TwoWay}"
+                    Watermark="">
+                    <editors:AutoCompleteTextBox.SelectedItem>
+                        <Binding
+                            Mode="TwoWay"
+                            Path="SelectedCategory"
+                            UpdateSourceTrigger="PropertyChanged"
+                            ValidatesOnDataErrors="True" />
+                    </editors:AutoCompleteTextBox.SelectedItem>
+                </editors:AutoCompleteTextBox>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}" />
+                <ComboBox
+                    DisplayMemberPath="Title"
+                    IsEnabled="False"
+                    ItemsSource="{Binding CurrencyLst}"
+                    SelectedValue="{Binding SelectedCurrency, Mode=TwoWay}"
+                    SelectedValuePath="Key" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSellingPrice}" />
+                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding ItemResult.wPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                <TextBlock
+                    IsEnabled="True"
+                    Style="{StaticResource LabelStyle}"
+                    Text="{x:Static lang:Lang.wBarcode}" />
+                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding ItemResult.wBarcode, Mode=TwoWay}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                <CheckBox
+                    Margin="100,5,0,5"
+                    Content="{x:Static lang:Lang.wIsSerialItem}"
+                    IsChecked="{Binding IsSerialItem, Mode=TwoWay}"
+                    IsEnabled="{Binding IsEnableSerialItem}"
+                    Style="{StaticResource CheckBoxTextStyle}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
+                <ComboBox
+                        DisplayMemberPath="Title"
+                        IsEnabled="{Binding IsEnable}"
+                        ItemsSource="{Binding StatusLst}"
+                        SelectedValue="{Binding SelectedStatus, Mode=TwoWay}"
+                        SelectedValuePath="Key" />
+            </StackPanel>
+            <StackPanel Orientation="Vertical" Visibility="{Binding IsVisEditMode}" DockPanel.Dock="Top">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Width="500"
+                        Height="31"
+                        MinWidth="100"
+                        Style="{StaticResource LabelStyle}"
+                        TextAlignment="Left">
+                        <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtItemSerialNo}" />
+                    </TextBlock>
+                    <Button
+                        Margin="0,0,0,0"
+                        HorizontalAlignment="Right"
+                        Background="Transparent"
+                        BorderBrush="Transparent"
+                        Command="{Binding NewDtlCmd}"
+                        ToolTip="{x:Static lang:Lang.global_btnAdd}"
+                        Visibility="Collapsed">
+                        <Button.Content>
+                            <fa:ImageAwesome
+                                Height="20"
+                                Foreground="Gray"
+                                Icon="PlusCircle" />
+                        </Button.Content>
+                    </Button>
+                </StackPanel>
+                <b:ListViewEx
+                    x:Name="lvCompleted"
+                    MinHeight="150"
+                    MaxHeight="200"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"                                           
+                    ContextMenu="{StaticResource Template_ContextMenu_All}"
+                    ItemsSource="{Binding ItemSerialLstByItem}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectedItem="{Binding ItemSerialLstByItemResult, Mode=TwoWay}"
+                    SelectionMode="Single"
+                    Tag="ItemSerialLstByItemData">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn DisplayMemberBinding="{Binding wLotNo}" Header="{x:Static lang:Lang.wLotNo}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wSerialNo}" Header="{x:Static lang:Lang.wSerialNo}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wCrtDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wUpdDate}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </StackPanel>
+        </DockPanel>
+    </AdornerDecorator>
+</local:BaseCore>

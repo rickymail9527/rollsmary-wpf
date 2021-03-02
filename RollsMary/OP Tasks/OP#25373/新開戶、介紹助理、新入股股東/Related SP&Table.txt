@@ -1,0 +1,316 @@
+﻿1.[RollsMary].[spq].[GetSMSIntroduceFollowStaff]
+
+
+2.Insert and update sms template:
+
+---------新開戶-------------------
+--mSMSLexL1
+BEGIN
+UPDATE mSMSLexL1 SET wTemplateValue = N'歡迎<wAgentCName><w2Title>(<wAgentCode>)成為太陽城集團尊貴的客戶。本集團在澳門及世界各地為您提供多選擇的貴賓會娛樂設施。您也可享受到本集團帶給您的全球多元化優質服務，包括海陸空交通預訂、酒店預訂、各類活動門票代訂、各國簽證服務、多國行程安排、消費及積分管理、戶口賬目管理等。本集團開發的資訊科技產品也方便您隨時查詢戶口資訊及集團動態。
+詳情請致電 :
+太陽城集團總機 +853-8891 1000 / +86-153 4488 6600
+太陽城查數易/訂務易: http://apps.suncity-group.com/public
+太陽城集團微信訂閱號: Suncity_Group_wechat' WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'zh-TW' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'Welcome, <w2Title> <wAgentCName> (<wAgentCode_Old>). You have become a valued customer of Suncity Group. Our Group offers you a wide range of VIP entertainment in Macau and around the world. What’s more, you can also enjoy the global and diversified services we bring to you, including hotel booking, land, sea and air transport booking, ticket booking for all sorts of events, visa services for all countries, travel arrangements for different destinations, consumption and reward point management, account management, and more. Our Group has also developed a range of IT products to help you check your account information and stay abreast of all the happenings at any time.
+
+For details, please call: 
+Suncity Group 24-Hour Hotline +853-8891 1000 / +86-153 4488 6600
+SunFinance App/SunTrip App: http://apps.suncity-group.com/public
+Subscribe to Suncity Group WeChat: Suncity_Group_wechat' WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'en-US' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'ようこそ、<wAgentCName><w2Title> (<wAgentCode_Old>) あなた様はサンシティ・グループのお得意様になられました。当グループは、幅広いVIPエンターテイメント施設をマカオをはじめ世界中に展開しております。また、ホテルの予約、鉄道・船・飛行機の予約、各種イベントチケットの予約、各国のビザ取得サービス、さまざまな目的地への旅行の手配、消費およびリワードポイント管理、アカウント管理などを含む、グローバルで多様な当社のサービスをご利用いただけます。また当グループは、お客様のアカウント情報の確認や、全ての状況を常に把握できるよう、一連のIT製品の開発も行っております。
+
+詳しくはこちらまで： 
+サンシティ・グループ24時間対応ホットライン +853-8891 1000 / +86-153 4488 6600
+SunFinancアプリ/SunTripアプリ：http://apps.suncity-group.com/public
+サンシティ・グループWeChat（微信）登録：Suncity_Group_wechat' WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'jp-JP' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'欢迎<wAgentCName><w2Title>(<wAgentCode>)成为太阳城集团尊贵的客户。本集团在澳门及世界各地为您提供多选择的贵宾会娱乐设施。您也可享受到本集团带给您的全球多元化优质服务，包括海陆空交通预订、酒店预订、各类活动门票代订、各国签证服务、多国行程安排、消费及积分管理、户口账目管理等。本集团开发的资讯科技产品也方便您随时查询户口资讯及集团动态。
+详情请致电 :
+太阳城集团总机 +853-8891 1000 / +86-153 4488 6600
+太阳城查数易/订务易: http://apps.suncity-group.com/public
+太阳城集团微信订阅号: Suncity_Group_wechat' WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'zh-CN' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'<wAgentCName> <w2Title>(<wAgentCode_Old>) 썬시티그룹의 고객이 되신 것을 환영합니다.  당 그룹은 마카오 및 세계 각지에서 여러분이 다채로운 선택을 할 수 있도록 VIP 게임시설을 제공하고 있습니다. 고객님은 당 그룹이 제공하는 다양한 고품질 서비스를 향유할 수 있습니다. 저희가 제공하는 서비스는 육해공 교통수단 예약, 호텔 예약, 각종 이벤트 입장권 예약 대행, 각국 비자서비스, 각국 일정 어레인지, 소비 및 포인트 관리, 계좌관리 등을 포함합니다.  당 그룹이 개발한 정보통신 소프트웨어를 통해 귀하는 언제든지 계좌정보와 그룹의 동태를 파악할 수 있습니다.
+상세한 내용은 아래 연락처로 문의 바랍니다.
+썬시티그룹 핫라인: +853-8891 1000/+86-153 4488 6600
+썬파이낸스/썬트립: http://apps.suncity-group.com/public
+썬시티그룹 위쳇 공식계정: Suncity_Group_wechat' WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'ko-KO' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'<w2Title> <wAgentCName> (<wAgentCode_Old>) ท่านถือเป็นลูกค้าผู้ทรงเกียรติของ Suncity Group ทางกลุ่มบริษัทของเรามีความยินดีที่จะมอบความบันเทิงระดับวีไอพีให้แก่ท่าน ทั้งในมาเก๊าและประเทศอื่น ๆ ทั่วโลก นอกจากนี้เรายังได้จัดเตรียมบริการระดับโลกอันหลากหลายให้แก่ท่าน ทั้งการจองห้องพัก การจองรถยนต์ ตั๋วเครื่องบิน และเรือสำราญ การจองบัตรเข้าชมงานแสดงทุกประเภท บริการขอวีซ่าสำหรับทุกประเทศ การจัดเตรียมแผนเดินทางไปยังประเทศต่างๆ การจัดการและแลกคะแนนสะสม การบริหารบัญชี และอื่นๆ อีกมากมาย นอกจากนี้กลุ่มบริษัทของเรายังมีบริการด้านไอทีเพื่อให้ท่านสามารถตรวจสอบข้อมูลบัญชีของท่าน และรับทราบความเคลื่อนไหวได้ตลอดเวลา
+
+สำหรับข้อมูลเพิ่มเติม กรุณาติดต่อ: 
+สายด่วนที่เปิดให้บริการ 24 ชั่วโมงของ Suncity Group +853-8891 1000 / +86-153 4488 6600
+แอป SunFinance/แอป SunTrip: http://apps.suncity-group.com/public
+สมัครรับข้อมูลใน WeChat ของ Suncity Group: Suncity_Group_wechat' WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'th-TH' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'歡迎<wAgentCName><w2Title>(<wAgentCode>)成為太陽城集團尊貴的客戶。本集團在澳門及世界各地為您提供多選擇的貴賓會娛樂設施。您也可享受到本集團帶給您的全球多元化優質服務，包括海陸空交通預訂、酒店預訂、各類活動門票代訂、各國簽證服務、多國行程安排、消費及積分管理、戶口賬目管理等。本集團開發的資訊科技產品也方便您隨時查詢戶口資訊及集團動態。
+詳情請致電 :
+太陽城集團總機 +853-8891 1000 / +86-153 4488 6600
+太陽城查數易/訂務易: http://apps.suncity-group.com/public
+太陽城集團微信訂閱號: Suncity_Group_wechat' WHERE wTemplateType = 'SMS_WELCOME_V2' AND wLang = 'zh-TW' AND wRecipientType = 5
+END
+
+
+---------介紹助理SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3--------------------
+--mSMSLexL1
+BEGIN
+UPDATE mSMSLexL1 SET wTemplateValue = N'歡迎<wAgentCName><w2Sex>(<wAgentCode>)<w2CardType>。貴賓服務及客戶關係發展部及市場拓展部已為您安排兩位專屬員工為您提供服務及業務所需。我們會配合您及您的客人需求，提供全球優質服務及介紹多元化產品，促進您業績上的發展。
+如有服務需要，可24小時致電貴賓服務及客戶關係發展部 <wVIPFollowStaffCName>(<wVIPFollowStaffTel>)
+如有業務查詢，可24小時致電市場拓展部 <wMDFollowStaffCName> (<wMDFollowStaffTel>)' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3' AND wLang = 'zh-TW' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'Welcome, <w2Sex> <wAgentCName> (<wAgentCode_Old>). You have become <w2CardType> member of Suncity Group. The VIP Services and Guest Relations Development Department and Market Development Department have arranged two exclusive staff for you to cater to your service and business needs. We will cooperate with you and your guests to provide global quality services and diversified products to promote your business development.
+For service needs, please call <wVIPFollowStaffCName>, VIP Services and Guest Relations Development (<wVIPFollowStaffTel>) anytime around the clock.
+For business inquiries, please call <wMDFollowStaffCName>, Market Development Department (<wMDFollowStaffTel>) anytime around the clock.' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3' AND wLang = 'en-US' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'ようこそ、<wAgentCName><w2Sex> (<wAgentCode_Old>) あなた様は、サンシティ・グループの<w2CardType>メンバーとなられました。当社VIPサービス、ゲスト・リレーションズ開発部門、マーケット開発部門では、お客様へのサービスやビジネスのニーズにお応えできるよう、2名の専属スタッフを手配いたしました。当社は、お客様やゲストの方々に、お客様の事業展開を促進する世界中の質の高いサービス、多様な商品をお届けすることに協力いたします。
+サービスに関するお問い合わせは、<wVIPFollowStaffCName>、VIP サービスおよびゲスト・リレーション開発 (<wVIPFollowStaffTel>) まで、いつでもご連絡ください。
+ビジネスに関するお問い合わせは、<wMDFollowStaffCName>、マーケット開発部門 (<wMDFollowStaffTel>) まで、いつでもご連絡ください。' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3' AND wLang = 'jp-JP' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'欢迎<wAgentCName><w2Sex>(<wAgentCode>)<w2CardType>。贵宾服务及客户关系发展部及市场拓展部已为您安排两位专属员工为您提供服务及业务所需。我们会配合您及您的客人需求，提供全球优质服务及介绍多元化产品，促进您业绩上的发展。
+如有服务需要，可24小时致电贵宾服务及客户关系发展部 <wVIPFollowStaffCName>(<wVIPFollowStaffTel>)
+如有业务查询，可24小时致电市场拓展部 <wMDFollowStaffCName> (<wMDFollowStaffTel>)' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3' AND wLang = 'zh-CN' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'<wAgentCName> <w2Sex> (<wAgentCode_Old>) <w2CardType>이 되신 것을 환영합니다.  VIP 서비스 및 고객관계 개발부와 마케팅 개발부는 귀하의 서비스와 비즈니스 요건들을 충족해드리기 위해 귀하를 위한 전담직원 2명을 배정하였습니다. 저희 회사는 귀하의 사업 발전을 뒷받침하도록 귀하 및 귀하의 손님들의 수요를 맟춰  전세계적인 고급 서비스와 다양한 상품을 제공합니다 .
+서비스가 필요한 경우에는, 24시간 내내 언제든지 VIP 서비스 및 고객관계개발부의 <wVIPFollowStaffCName>(<wVIPFollowStaffTel>)에게 전화하십시오.
+비즈니스에 관한 문의를 하려면, 24시간 내내 언제든지 마케팅개발부(<wMDFollowStaffTel>)의 <wMDFollowStaffCName>에게 전화하십시오.' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3' AND wLang = 'ko-KO' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'เรียนคุณ <wAgentCName> (<wAgentCode_Old>)! ท่านเป็นสมาชิกบัตรระ<w2CardType> Suncity Group ทางแผนกบริการวีไอพี แผนกพัฒนาลูกค้าสัมพันธ์ และแผนกพัฒนาตลาด ได้จัดเตรียมผู้ช่วยส่วนตัวสองคนเพื่อคอยให้บริการท่านตามความต้องการในด้านต่างๆ เราพร้อมดูแลท่านและแขกคนพิเศษของท่าน เพื่อให้บริการในด้านต่างๆ อย่างมีคุณภาพระดับโลก เพื่อส่งเสริมธุรกิจของท่าน
+หากท่านประสงค์จะใช้บริการดังกล่าว กรุณาติดต่อ <wVIPFollowStaffCName> แผนกบริการวีไอพี และแผนกพัฒนาลูกค้าสัมพันธ์ (<wVIPFollowStaffTel>) ได้ตลอดเวลา
+หากท่านมีข้อสงสัย กรุณาติดต่อ <wMDFollowStaffCName> แผนกพัฒนาตลาด (<wMDFollowStaffTel>) ได้ตลอดเวลา' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3' AND wLang = 'th-TH' AND wRecipientType = 6
+END
+
+--mSMSLexL2
+--delete from mSMSLexL2 WHERE wTemplateType = 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3' AND (wTemplateName = 'w2CardType' OR wTemplateName = 'wCardTypeName')
+IF NOT EXISTS(SELECT 1 FROM mSMSLexL2 WHERE wTemplateType = 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3' AND wTemplateName = 'w2CardType')
+BEGIN
+	INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','zh-TW',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'成為<wCardTypeName>會員',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','en-US',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'a <wCardTypeName> Card',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','jp-JP',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'<wCardTypeName>の',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','zh-CN',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'成为<wCardTypeName>会员',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','ko-KO',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'<wCardTypeName>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','th-TH',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'<wCardTypeName>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','zh-TW',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','en-US',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','jp-JP',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','zh-CN',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','ko-KO',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','th-TH',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL 
+END
+
+--mSMSLexL3
+IF NOT EXISTS(SELECT 1 FROM mSMSLexL3 WHERE wTemplateType = 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3' AND wTemplateName = 'txtCardTypeNameInfinity')
+BEGIN
+	INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','zh-TW',1,'txtCardTypeNameInfinity',N'尊悅卡 - 繁體中文',N'尊悅卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','en-US',1,'txtCardTypeNameInfinity',N'尊悅卡 - 英文',N'Infinity' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','jp-JP',1,'txtCardTypeNameInfinity',N'尊悅卡 - 日文',N'インフィニティカード' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','zh-CN',1,'txtCardTypeNameInfinity',N'尊悅卡 - 簡體中文',N'尊悦卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','ko-KO',1,'txtCardTypeNameInfinity',N'尊悅卡 - 韓文',N'인피니티 카드' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','th-TH',1,'txtCardTypeNameInfinity',N'尊悅卡 - 泰文',N'บัตร Infinity' UNION ALL
+
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','zh-TW',1,'txtCardTypeNamePremier',N'尊盈卡 - 繁體中文',N'尊盈卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','en-US',1,'txtCardTypeNamePremier',N'尊盈卡 - 英文',N'Premier' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','jp-JP',1,'txtCardTypeNamePremier',N'尊盈卡 - 日文',N'プレミアカード' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','zh-CN',1,'txtCardTypeNamePremier',N'尊盈卡 - 簡體中文',N'尊盈卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','ko-KO',1,'txtCardTypeNamePremier',N'尊盈卡 - 韓文',N'프리미어 카드' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','th-TH',1,'txtCardTypeNamePremier',N'尊盈卡 - 泰文',N'บัตร Premier' UNION ALL
+
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','zh-TW',1,'txtCardTypeNameRoyal',N'尊皇卡 - 繁體中文',N'尊皇卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','en-US',1,'txtCardTypeNameRoyal',N'尊皇卡 - 英文',N'Royal' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','jp-JP',1,'txtCardTypeNameRoyal',N'尊皇卡 - 日文',N'ロイヤルカード' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','zh-CN',1,'txtCardTypeNameRoyal',N'尊皇卡 - 簡體中文',N'尊皇卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','ko-KO',1,'txtCardTypeNameRoyal',N'尊皇卡 - 韓文',N'로얄 카드' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3','th-TH',1,'txtCardTypeNameRoyal',N'尊皇卡 - 泰文',N'บัตร Royal' 
+END
+
+
+
+---------介紹助理內部SMS(SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9)-------------------------
+--mSMSLexL1
+BEGIN
+UPDATE mSMSLexL1 SET wTemplateValue = N'歡迎<wAgentCName><w2Sex>(<wAgentCode>)<w2CardType>。貴賓服務及客戶關係發展部會按照您的需求提供最優質服務，令您及您的客人在太陽城集團全球貴賓會娛樂時，可感受更舒適及愉快的體驗。如有任何服務需要，可24小時致電<wVIPFollowStaffCName>(<wVIPFollowStaffTel>)。' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9' AND wLang = 'zh-TW' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'Welcome, <w2Sex> <wAgentCName> (<wAgentCode_Old>)! You have become <w2CardType> member of Suncity Group. The VIP Services and Guest Relations Development Department will provide you with the highest quality services to meet your needs so that you and your guests can have a more comfortable and enjoyable experience when enjoying Suncity Group’s global VIP entertainment. For service needs, please call <wVIPFollowStaffCName> (<wVIPFollowStaffTel>) anytime around the clock.' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9' AND wLang = 'en-US' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'ようこそ、<wAgentCName> <w2Sex>(<wAgentCode_Old>)！あなた様は、サンシティ・グループの<w2CardType>メンバーとなられました。VIPサービスおよびゲスト・リレーションズ開発部門は、サンシティ・グループのグローバルVIPエンターテイメントをお楽しみいただく際に、お客様やゲストの方々により心地よく楽しい体験を提供できるように、お客様のニーズに合った最高級のサービスをご用意しております。サービスに関するお問い合わせは、<wVIPFollowStaffCName> (<wVIPFollowStaffTel>) まで、いつでもご連絡ください。' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9' AND wLang = 'jp-JP' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'欢迎<wAgentCName><w2Sex>(<wAgentCode>)<w2CardType>。贵宾服务及客户关系发展部会按照您的需求提供最优质服务，令您及您的客人在太阳城集团全球贵宾会娱乐时，可感受更舒适及愉快的体验。如有任何服务需要，可24小时致电<wVIPFollowStaffCName>(<wVIPFollowStaffTel>)。' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9' AND wLang = 'zh-CN' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'<wAgentCName> <w2Sex> (<wAgentCode_Old>) <w2CardType>이 되신 것을 환영합니다. VIP 서비스 및 고객관계 개발부는 귀하의 수요에 따라 귀하와 귀하의 손님들이 선시티 그룹의 글로벌 VIP  엔터테인먼트를 즐기면서  최고의 서비스를 제공하며 편안하고 재미있는 경험을 할 수 있게 해 드립니다.   서비스가 필요한 경우에는, 24시간 내내 언제든지<wVIPFollowStaffCName> (<wVIPFollowStaffTel>)에게  전화하십시오.' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9' AND wLang = 'ko-KO' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'เรียนคุณ <wAgentCName> (<wAgentCode_Old>)! ท่านเป็นสมาชิกบัตรระ<w2CardType> Suncity Group แผนกบริการวีไอพีและแผนกพัฒนาลูกค้าสัมพันธ์ได้จัดเตรียมบริการอันเหนือระดับเพื่อคอยให้บริการท่านและแขกคนพิเศษของท่าน เพื่อมอบความสะดวกสบายและความเพลิดเพลินไปกับความบันเทิงระดับวีไอพีที่ Suncity Group หากท่านประสงค์จะใช้บริการดังกล่าว กรุณาติดต่อ <wVIPFollowStaffCName> (<wVIPFollowStaffTel>) ได้ตลอดเวลา' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9' AND wLang = 'th-TH' AND wRecipientType = 6
+END
+
+--mSMSLexL2
+--delete from mSMSLexL2 WHERE wTemplateType = 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9' AND (wTemplateName = 'w2CardType' OR wTemplateName = 'wCardTypeName')
+IF NOT EXISTS(SELECT 1 FROM mSMSLexL2 WHERE wTemplateType = 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9' AND wTemplateName = 'w2CardType')
+BEGIN
+	INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','zh-TW',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'成為<wCardTypeName>會員',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','en-US',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'a <wCardTypeName> Card',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','jp-JP',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'<wCardTypeName>の',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','zh-CN',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'成为<wCardTypeName>会员',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','ko-KO',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'<wCardTypeName>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','th-TH',6,'w2CardType',NULL,'IntroduceFollowStaff.wCardTypeName == ""','',N'<wCardTypeName>',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','zh-TW',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','en-US',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','jp-JP',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','zh-CN',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','ko-KO',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','th-TH',6,'wCardTypeName',NULL,NULL,NULL,NULL,'"<wtxtCardTypeName"+IntroduceFollowStaff.wCardTypeName+">"',NULL,NULL,NULL,NULL,NULL,NULL,NULL 
+END
+
+--mSMSLexL3
+IF NOT EXISTS(SELECT 1 FROM mSMSLexL3 WHERE wTemplateType = 'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9' AND wTemplateName = 'txtCardTypeNameInfinity')
+BEGIN
+	INSERT mSMSLexL3 (wSMSLex3Id,wTemplateType,wLang,wRecipientType,wTemplateName,wTemplateDesc,wValue)  
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','zh-TW',1,'txtCardTypeNameInfinity',N'尊悅卡 - 繁體中文',N'尊悅卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','en-US',1,'txtCardTypeNameInfinity',N'尊悅卡 - 英文',N'Infinity' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','jp-JP',1,'txtCardTypeNameInfinity',N'尊悅卡 - 日文',N'無期限ド' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','zh-CN',1,'txtCardTypeNameInfinity',N'尊悅卡 - 簡體中文',N'尊悦卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','ko-KO',1,'txtCardTypeNameInfinity',N'尊悅卡 - 韓文',N'인피니티' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','th-TH',1,'txtCardTypeNameInfinity',N'尊悅卡 - 泰文',N'ดับอินฟินิตี้' UNION ALL
+
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','zh-TW',1,'txtCardTypeNamePremier',N'尊盈卡 - 繁體中文',N'尊盈卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','en-US',1,'txtCardTypeNamePremier',N'尊盈卡 - 英文',N'Premier' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','jp-JP',1,'txtCardTypeNamePremier',N'尊盈卡 - 日文',N'プレミアド' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','zh-CN',1,'txtCardTypeNamePremier',N'尊盈卡 - 簡體中文',N'尊盈卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','ko-KO',1,'txtCardTypeNamePremier',N'尊盈卡 - 韓文',N'프리미어' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','th-TH',1,'txtCardTypeNamePremier',N'尊盈卡 - 泰文',N'พรีเมียร์' UNION ALL
+
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','zh-TW',1,'txtCardTypeNameRoyal',N'尊皇卡 - 繁體中文',N'尊皇卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','en-US',1,'txtCardTypeNameRoyal',N'尊皇卡 - 英文',N'Royal' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','jp-JP',1,'txtCardTypeNameRoyal',N'尊皇卡 - 日文',N'プレミアド' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','zh-CN',1,'txtCardTypeNameRoyal',N'尊皇卡 - 簡體中文',N'尊皇卡' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','ko-KO',1,'txtCardTypeNameRoyal',N'尊皇卡 - 韓文',N'로얄회원' UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9','th-TH',1,'txtCardTypeNameRoyal',N'尊皇卡 - 泰文',N'รอยัลของ' 
+END
+
+
+---------介紹助理-新開戶直對公司玩家(上線第三層)SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3-----------------
+--mSMSLexL1
+BEGIN
+UPDATE mSMSLexL1 SET wTemplateValue = N'Dear <w2Sex> <wAgentCName> (<wAgentCode_Old>): We have arranged a Dedicated Assistant for you to provide global quality services and diversified products of Suncity Group. Your Dedicated Assistant will be in contact with you shortly. For inquiries, please call <wMDFollowStaffCName>, Market Development Department (<wMDFollowStaffTel>) anytime around the clock.' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3' AND wLang = 'en-US' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'<wAgentCName><w2Sex> (<wAgentCode_Old>)、サンシティ・グループの世界規模の質の高いサービス、多様な商品をお客様にお届けするために専属アシスタントを手配いたしました。お客様の専属アシスタントが近日中にご連絡いたします。お問い合わせは、<wMDFollowStaffCName>、市場開発部門（<wMDFollowStaffTel>）まで、いつでもご連絡ください。' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3' AND wLang = 'jp-JP' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'존경하는 <wAgentCName> <w2Sex> (<wAgentCode_Old>): 저희가 이미 전속 도우미를 어레인지하여 밀착 서비스를 제공하고 있사오니 전세계에서 최고 서비스와 썬시티그룹의 다양한 프로그램을 향유하시기 바랍니다. 전속 도우미가 잠시 후 직접 귀하를 접촉할 예정이며, 문의사항이 있을 경우 시장개척부 24시 핫라인 <wMDFollowStaffCName>(<wMDFollowStaffTel>)로 연락 바랍니다.' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3' AND wLang = 'ko-KO' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'เรียนคุณ <wAgentCName> (<wAgentCode_Old>) เราได้จัดเตรียมผู้ช่วยส่วนบุคคลเพื่อมอบบริการคุณภาพระดับโลกและผลิตภัณฑ์ที่หลากหลายของ Suncity Group ให้แก่ท่าน ผู้ช่วยส่วนบุคคลของท่านจะติดต่อกลับไปในอีกไม่ช้า หากท่านมีข้อสงสัย กรุณาติดต่อ <wMDFollowStaffCName> แผนกพัฒนาการตลาด (<wMDFollowStaffTel>) ได้ตลอดเวลา' WHERE wTemplateType= 'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3' AND wLang = 'th-TH' AND wRecipientType = 6
+END
+
+--mSMSLexL2
+IF NOT EXISTS(SELECT 1 FROM mSMSLexL2 WHERE wTemplateType = 'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3' AND wTemplateName = 'wAgentCode_Old')
+BEGIN
+	INSERT mSMSLexL2 (wSMSLex2Id,wTemplateType,wLang,wRecipientType,wTemplateName,wPreCondition,wIfCondition,wIfTrueTemplateValue,wIfFalseTemplateValue,wL2FunctionCall,wL3FormatCode,wPostPrependText,wPostAppendText,wRemarks,wIfTrueTemplateFunctionCall,wIfFalseTemplateFunctionCall,wFinalTemplateFunctionCall)  
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3','zh-TW',6,'wAgentCode_Old',NULL,NULL,NULL,NULL,'IntroduceFollowStaff.wAgentCode_Old',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3','en-US',6,'wAgentCode_Old',NULL,NULL,NULL,NULL,'IntroduceFollowStaff.wAgentCode_Old',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3','jp-JP',6,'wAgentCode_Old',NULL,NULL,NULL,NULL,'IntroduceFollowStaff.wAgentCode_Old',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3','zh-CN',6,'wAgentCode_Old',NULL,NULL,NULL,NULL,'IntroduceFollowStaff.wAgentCode_Old',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3','ko-KO',6,'wAgentCode_Old',NULL,NULL,NULL,NULL,'IntroduceFollowStaff.wAgentCode_Old',NULL,NULL,NULL,NULL,NULL,NULL,NULL UNION ALL
+	SELECT NULL,'SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3','th-TH',6,'wAgentCode_Old',NULL,NULL,NULL,NULL,'IntroduceFollowStaff.wAgentCode_Old',NULL,NULL,NULL,NULL,NULL,NULL,NULL 
+END
+
+---------成為股東SMS_BECOMESHAREHOLDER_V2-------------
+--mSMSLexL1
+BEGIN
+UPDATE mSMSLexL1 SET wTemplateValue = N'<wAgentName>様、おめでとうございます。あなた様は、サンシティ・グループの株主になりました！毎月の株主配当に加えて、パフォーマンスやハウスエッジの目標を上回っていれば、追加配当をお受け取りいただくことも可能です。当社は、マカオおよび世界中におけるサンシティ・グループのVIPクラブで、事業を発展させていただけることを心から願っております。またVIPサービス&ゲスト・リレーション開発部門の専属アシスタントは、株主レポートと株主用名刺の印刷、株主直通電話の手配、世界中の予約の管理、ロールスロイス車のシャトルサービス、イベントへのご招待を含む、幅広い専用サービスを提供しておりますので、この最も便利なサービスを常にお楽しみいただけます。お問い合わせは、専属アシスタント、 <wContectName>、電話番号<wContectTel>までご連絡ください。' WHERE wTemplateType= 'SMS_BECOMESHAREHOLDER_V2' AND wLang = 'jp-JP' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'존경하는 <wAgentName> 사장님, 썬시티그룹의 주주가 되신 것을 축하드립니다! 귀하께서는 매월 이익금 배당과 함께 목표를 달성하였을 경우 별도의 보너스를 받게됩니다. 마카오 및 세계 각국의 썬시티그룹 VIP클럽에서 귀하의 사업이 번창하시기를 기원합니다. 귀하의 VIP서비스 및 고객관계 개선부 전속 도우미 역시 아래의 전문 서비스를 지원합니다.
+아래: 주주보고서 출력, 주주명함 인쇄, 주주 전용전화 지급, 세계 각국 각종 예약 서비스, 롤스로이스 픽업, 이벤트 초청 등.
+문의사항이 있을 경우 전담 도우미 <wContectName>, 전화<wContectTel>로 연락 바랍니다.' WHERE wTemplateType= 'SMS_BECOMESHAREHOLDER_V2' AND wLang = 'ko-KO' AND wRecipientType = 6
+UPDATE mSMSLexL1 SET wTemplateValue = N'เรียนคุณ <wAgentName> ขอแสดงความยินดีอย่างยิ่งที่ท่านได้เข้าร่วมเป็นผู้ถือหุ้นของ Suncity Group นอกจากท่านจะได้รับเงินปันผลรายเดือนแล้ว ท่านยังจะได้รับเงินปันผลเพิ่มเติมหากท่านมียอดสะสมเกินเป้าที่กำหนด เราหวังเป็นอย่างยิ่งว่า ท่านจะได้ใช้บริการคลับวีไอพีของ Suncity Group ทั้งในมาเก๊าและในประเทศอื่นๆ ทั่วโลก เพื่อต่อยอดธุรกิจให้เจริญก้าวหน้ายิ่งขึ้น แผนกบริการวีไอพีและแผนกพัฒนาลูกค้าสัมพันธ์ได้จัดเตรียมผู้ช่วยส่วนตัวให้แก่ท่าน เพื่อคอยดูแลและให้บริการอันสุดพิเศษ เช่น การจัดพิมพ์รายงานผู้ถือหุ้นและนามบัตรผู้ถือหุ้น บริการโทรและรับสายสำหรับผู้ถือหุ้น รวมถึงการจองบริการต่างๆ ทั่วโลก บริการรับส่งด้วย Rolls Royce และการเชิญเข้าร่วมกิจกรรมต่างๆ เพื่อให้ท่านได้เพลิดเพลินกับบริการอันแสนสะดวกสบายที่สุด หากมีข้อสงสัย กรุณาติดต่อผู้ช่วยส่วนตัวของท่าน คือ <wContectName> ได้ที่โทร <wContectTel>' WHERE wTemplateType= 'SMS_BECOMESHAREHOLDER_V2' AND wLang = 'th-TH' AND wRecipientType = 6
+END
+
+
+
+
+UPDATE dbo.mSMSLexL1
+SET wTemplateValue = N'太陽城集團轉碼/消費數據:
+<wtxtUp><wDate>，<wtxtAgent><wAgentCode>
+全月轉碼數 : 
+<wRollAmt_Str>
+<wMthPoint> 
+<wMthExp>
+<wTotalPoint>
+
+(如有錯漏,以會籍部數據為準)
+<wtxtBTMPromotion>'
+WHERE wTemplateType = 'SMS_EXPDAILY_COMPLEX' AND
+	  wLang = 'zh-TW' AND
+	  wRecipientType = 6
+
+
+UPDATE dbo.mSMSLexL1
+SET wTemplateValue = N'Suncity Group Statistics for Rolling / Expenditure:
+<wtxtUp> <wDate>, <wtxtAgent> <wAgentCode>
+Rolling of the month: 
+<wRollAmt_Str>
+<wMthPoint> 
+<wMthExp>
+<wTotalPoint>
+
+(Should there be any discrepancy, the records of Membership Department shall prevail)
+<wtxtBTMPromotion>'
+WHERE wTemplateType = 'SMS_EXPDAILY_COMPLEX' AND
+	  wLang = 'en-US' AND
+	  wRecipientType = 6
+
+
+UPDATE dbo.mSMSLexL3
+SET wValue = N'As of'
+WHERE wTemplateType = 'SMS_EXPDAILY_COMPLEX' AND
+	  wTemplateName = 'txtUp' AND 
+	  wLang = 'en-US'
+
+UPDATE dbo.mSMSLexL3
+SET wValue = N'for your account'
+WHERE wTemplateType = 'SMS_EXPDAILY_COMPLEX' AND
+	  wTemplateName = 'txtAgent' AND 
+	  wLang = 'en-US'
+
+UPDATE dbo.mSMSLexL3
+SET wValue = N'Accumulated Points of the month'
+WHERE wTemplateType = 'SMS_EXPDAILY_COMPLEX' AND
+	  wTemplateName = 'txtMonthPoint' AND 
+	  wLang = 'en-US'
+
+UPDATE dbo.mSMSLexL3
+SET wValue = N'Balance Points after settlement worldwide'
+WHERE wTemplateType = 'SMS_EXPDAILY_COMPLEX' AND
+	  wTemplateName = 'txtTotalSettlePoint' AND 
+	  wLang = 'en-US'
+
+UPDATE dbo.mSMSLexL3
+SET wValue = N'Points valid until'
+WHERE wTemplateType = 'SMS_EXPDAILY_COMPLEX' AND
+	  wTemplateName = 'txtPointExpireDate' AND 
+	  wLang = 'en-US'
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_EXPDAILY_COMPLEX' AND wTemplateName = 'txtBTMPromotion')
+BEGIN
+	INSERT INTO dbo.mSMSLexL3
+	(
+		wSMSLex3Id,
+		wTemplateType,
+		wLang,
+		wRecipientType,
+		wTemplateName,
+		wTemplateDesc,
+		wValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_EXPDAILY_COMPLEX',  -- wTemplateType - varchar(50)
+		'zh-TW',  -- wLang - varchar(10)
+		1,   -- wRecipientType - int
+		N'txtBTMPromotion', -- wTemplateName - nvarchar(40)
+		N'最新優惠 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+		N'最新优惠: 太阳城卡尊享餐饮娱乐消费新惊喜，积分返现1兑1！约200间优惠商户详情请联络会籍部24小时服务热线：+853 8891 1818。'  -- wValue - nvarchar(3000)
+		)
+
+	INSERT INTO dbo.mSMSLexL3
+	(
+		wSMSLex3Id,
+		wTemplateType,
+		wLang,
+		wRecipientType,
+		wTemplateName,
+		wTemplateDesc,
+		wValue
+	)
+	VALUES
+	(   NULL,   -- wSMSLex3Id - int
+		'SMS_EXPDAILY_COMPLEX',  -- wTemplateType - varchar(50)
+		'en-US',  -- wLang - varchar(10)
+		1,   -- wRecipientType - int
+		N'txtBTMPromotion', -- wTemplateName - nvarchar(40)
+		N'最新優惠 - 英文', -- wTemplateDesc - nvarchar(100)
+		N'Latest offer: Exclusive dining and entertainment offers for Suncity membership card, Points can be used to pay, with 1 point equaling to MOP1. For information of the 200 shops included in the offer, please contact Membership Department 24-Hour Service Hotline: +853 8891 1818'  -- wValue - nvarchar(3000)
+		)
+END

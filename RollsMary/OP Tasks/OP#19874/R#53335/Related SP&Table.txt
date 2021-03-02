@@ -1,0 +1,3 @@
+﻿1.[SUNERP].[spq].[GetTelebetTranDtlTransferAllTran]
+2.[SUNERP].[spq].[GetTelebetGameHistByAdmissionID]
+3.[SUNERP].[spq].[GetTeleBetGameRollingHistByAdmissionID]

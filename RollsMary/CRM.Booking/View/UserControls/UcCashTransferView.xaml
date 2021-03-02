@@ -1,0 +1,64 @@
+﻿<local:BaseCore
+    x:Class="CRM.Booking.View.UserControls.UcCashTransferView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <local:BaseCore.Resources>
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+    </local:BaseCore.Resources>
+
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+            <Button
+                Margin="15,0"
+                Command="{Binding AddCashTransferCmd}"
+                DockPanel.Dock="Right"
+                IsEnabled="{Binding IsCashTransferEnable}"
+                Style="{StaticResource GridAddButton}" />
+            <TextBlock
+                FontWeight="Bold"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{x:Static lang:Lang.txtUcCashTransfer}" />
+        </DockPanel>
+        <Rectangle
+            Height="2"
+            Margin="0,4"
+            DockPanel.Dock="Top"
+            Fill="Black" />
+        <b:ListViewEx
+            x:Name="lvCashTransfer"
+            ItemsSource="{Binding CashTransferLst_UserControlData}"
+            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+            ScrollViewer.VerticalScrollBarVisibility="Visible"
+            SelectionMode="Single"
+            Tag="CashTransferLst_UserControlData">
+            <b:ListViewEx.View>
+                <GridView>
+                    <GridViewColumn Header="">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button
+                                    Command="{Binding Path=DataContext.EditCashTransferCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                    CommandParameter="{Binding}"
+                                    Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtCashTransferRefNo}" />
+                    <GridViewColumn CellTemplate="{StaticResource Template_OutAgentCode}" Header="{x:Static lang:Lang.txtOutAgentCodeIn}" />
+                    <GridViewColumn CellTemplate="{StaticResource Template_InAgentCode}" Header="{x:Static lang:Lang.txtInAgentCodeIn}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wCurrCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.wCurrCode}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wCashTransferStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CASH_TRANSFER_STATUS'}" Header="{x:Static lang:Lang.txtStatus}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wRelatedBookingRefNo}" Header="{x:Static lang:Lang.txtRelatedRefNo}" />
+                </GridView>
+            </b:ListViewEx.View>
+        </b:ListViewEx>
+    </DockPanel>
+</local:BaseCore>
