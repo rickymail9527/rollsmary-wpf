@@ -2277,13 +2277,13 @@
                                             VerticalAlignment="Top"
                                             Style="{StaticResource LabelStyle}"
                                             Text="{x:Static lang:Lang.txtExpAuth}" />
-                                        <TextBlock
+                                        <!--<TextBlock
                                             Grid.Row="2"
                                             Grid.Column="0"
                                             Margin="0,0,10,0"
                                             VerticalAlignment="Top"
                                             Style="{StaticResource LabelStyle}"
-                                            Text="{x:Static lang:Lang.txtSunAppAuth}" />
+                                            Text="{x:Static lang:Lang.txtSunAppAuth}" />-->
                                         <StackPanel Grid.Row="0" Grid.Column="1">
                                             <StackPanel
                                                 Margin="0,2,0,5"
@@ -2439,7 +2439,7 @@
                                                     Text="{x:Static lang:Lang.wAuShoppingHint}" />
                                             </StackPanel>-->
                                         </StackPanel>
-                                        <StackPanel Grid.Row="2" Grid.Column="1">
+                                        <!--<StackPanel Grid.Row="2" Grid.Column="1">
                                             <StackPanel
                                                 Margin="0,0,0,0"
                                                 IsEnabled="{Binding IsEnabledCageUpdate}"
@@ -2487,14 +2487,14 @@
                                                     </ListBox.ItemContainerStyle>
 
                                                 </ListBox>
-                                                <!--<StackPanel Margin="0" Orientation="Horizontal">
+                                                --><!--<StackPanel Margin="0" Orientation="Horizontal">
                                                 <TextBlock
                                                     Width="auto"
                                                     Style="{StaticResource LabelStyle}"
                                                     Text="{x:Static lang:Lang.wAuShoppingHint}" />
-                                            </StackPanel>-->
+                                            </StackPanel>--><!--
                                             </StackPanel>
-                                        </StackPanel>
+                                        </StackPanel>-->
                                     </Grid>
                                 </Border>
                             </StackPanel>
