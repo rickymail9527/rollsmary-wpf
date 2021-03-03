@@ -1010,6 +1010,7 @@
     <Compile Include="Models\CISCO\UpdateStatusModel.cs" />
     <Compile Include="Models\CISCO\UpdateStatusResultModel.cs" />
     <Compile Include="Global\OptionLst\LoyaltyRatingOptLst.cs" />
+    <Compile Include="Models\GetAgentMobileStatus.cs" />
     <Compile Include="Models\PopupAgentPrintCardModel.cs" />
     <Compile Include="Models\CounterRollingCheckOutModel.cs" />
     <Compile Include="Models\AgentAcTypeUDSubmitJobModel.cs" />
