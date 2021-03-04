@@ -434,6 +434,7 @@ namespace RollsMary.Settlement.ViewModel {
                     _rt.pExtUpdBy = base.UpdateUserRid.ToString() ?? string.Empty;
                     _rt.pRemark = "行程積分扣減消費";
                     _rt.pAuthorizerName = UcAgentCodeVM.AgentData.wCName;
+                    _rt.pYearMth = UcDateVM.wYear + UcDateVM.wMonth; //2021-03-04,OP#43072 行程積分生成負消費按選擇週期
                     SetAdditionalFeeExpTranRp _rp = await _repository.SetAdditionalFeeExpTran(_rt);
                 }
                 /* OP#42165 [新會籍] 行程積分 - 扣減行程積分生成負消費 end */
