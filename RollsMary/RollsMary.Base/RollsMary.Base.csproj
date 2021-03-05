@@ -2707,6 +2707,9 @@
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetQueueMessageByTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetUsrSMSTel_ByTelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.PostAgentPasswordActionRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

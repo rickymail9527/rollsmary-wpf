@@ -142,8 +142,7 @@ BEGIN
 					       'U' AS  RecordState
 				FROM dbo.FinanceAppsLoginInfo ali 
 				WHERE ali.DialCode = @pDialCode AND
-					  ali.Tel = @pTel AND
-					  ali.AgentCodeIn = @pAgentCodeIn          
+					  ali.Tel = @pTel    
 				FOR JSON PATH
 				)
 			END

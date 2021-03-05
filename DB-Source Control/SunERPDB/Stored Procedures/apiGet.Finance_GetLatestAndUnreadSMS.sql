@@ -88,10 +88,12 @@ BEGIN
 			sd.wAgentCodeIn,
 			sd.wSendDateTime AS wSendDateTime,
 			sh.wType AS wSMSType,
-			us.wSMSGrp AS wSMSGrp,
-			(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) END) AS wCompNo,
+			--us.wSMSGrp AS wSMSGrp,
+			--(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) END) AS wCompNo,
+			(CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) AS wCompNo,
 			sh.RowID AS wMessageId,
-			(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE c.wCName END) AS wCompCName,
+			--(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE c.wCName END) AS wCompCName,
+			c.wCName AS wCompCName,
 			esm.RowID AS MsgRowID,
             esm.wRefRowID AS wMsgRefRowID,
             esm.wDB  AS wMsgDB,
@@ -101,14 +103,14 @@ BEGIN
 			INNER JOIN cteAllSMSDtl sd WITH (NOLOCK) ON sh.RowID =sd.wRefRowID AND sd.wDB = sh.wDB
 			INNER JOIN cteSMSMessage esm ON sh.RowID = esm.wRefRowID AND sd.wLang = esm.wLang AND esm.wDB = sd.wDB
 			INNER JOIN RollsMary.dbo.mCompany c WITH (NOLOCK) ON c.wCompNo = (CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END)		
-			LEFT JOIN RollsMary.dbo.mUsrSMSGroup us WITH (NOLOCK) ON us.wSMSType = sh.wType AND us.wType = 'AGENT'
+			--LEFT JOIN RollsMary.dbo.mUsrSMSGroup us WITH (NOLOCK) ON us.wSMSType = sh.wType AND us.wType = 'AGENT'
 		WHERE 
 			sd.wTel = @sSMSTel	
-			AND (@pCompNo = 0 OR @pCompNo = sh.wCompNo)
+			--AND (@pCompNo = 0 OR @pCompNo = sh.wCompNo)
 			AND (isnull(sd.wSMSProvider,'') !='INT')
 			AND (sd.wSendSMS='Y')	  
 			AND (isnull(sh.wSendType,'') !='MANAGE')
-		GROUP BY sd.wAgentCodeIn, sd.wSendDateTime, sh.wType, us.wSMSGrp, sh.wCompNo, sh.RowID, c.wCName, esm.wLang,  esm.RowID,esm.wRefRowID,esm.wDB, sd.wTel
+		GROUP BY sd.wAgentCodeIn, sd.wSendDateTime, sh.wType,  sh.wCompNo, sh.RowID, c.wCName, esm.wLang,  esm.RowID,esm.wRefRowID,esm.wDB, sd.wTel
 		--ORDER BY sd.wSendDateTime DESC
 	) ,cteUsrSMSGroup AS 
 	(

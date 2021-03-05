@@ -28,10 +28,5 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "lastLoginDT")]
         public DateTime LoginDT { get; set; }
 
-        [JsonProperty(PropertyName = "deviceName")]
-        public string DeviceName { get; set; }
-
-        [JsonProperty(PropertyName = "deviceType")]
-        public string DeviceType { get; set; }
     }
 }

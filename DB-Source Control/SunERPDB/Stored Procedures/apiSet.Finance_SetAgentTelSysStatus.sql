@@ -6,12 +6,12 @@ GO
 CREATE PROCEDURE [apiSet].[Finance_SetAgentTelSysStatus]
 (
 /*
-	版面: 15.7 Update Agent Tel SysStatus [BO] 停用/啟用戶口電話號碼
+	版面: 15.7 Set Agent Tel SysStatus [BO] 停用/啟用戶口電話號碼
 
 	DECLARE 	@pErrCode INT = 0,
 				@pErrMsg NVARCHAR(200) = ''
 
-	EXEC [apiSet].[Finance_UpdateAgentTelSysStatus] @pAgentCodeIn = '1000010856', @pDialCode = '86', @pTel = '99990012', @pSysStatus = 'T', @pUpdBy = 3300010001, @pErrCode = @pErrCode OUTPUT, @pErrMsg = @pErrMsg OUTPUT
+	EXEC [apiSet].[Finance_SetAgentTelSysStatus] @pAgentCodeIn = '10000000015857', @pDialCode = '852', @pTel = '98765432', @pSysStatus = 'T', @pUpdBy = 3300010001, @pErrCode = @pErrCode OUTPUT, @pErrMsg = @pErrMsg OUTPUT
 	SELECT @pErrCode, @pErrMsg
 */
 	@pAgentCodeIn		VARCHAR(14),
@@ -81,13 +81,13 @@ BEGIN
 			RAISERROR (@pErrMsg, 16, 1);
 		END
 
-		IF @pSysStatus = 'T' AND NOT EXISTS( SELECT 1 FROM SUNERP.dbo.FinanceAppsLoginInfo  WHERE AgentCodeIn = @pAgentCodeIn AND DialCode = @pDialCode AND Tel = @pTel AND SysStatus IN ('A', 'I') AND IsActive = 'Y') BEGIN
+		IF @pSysStatus = 'T' AND NOT EXISTS( SELECT 1 FROM SUNERP.dbo.FinanceAppsLoginInfo WHERE AgentCodeIn = @pAgentCodeIn AND DialCode = @pDialCode AND Tel = @pTel AND SysStatus IN ('A', 'I') AND IsActive = 'Y') BEGIN
 			SET @pErrCode = 8014
 			SET @pErrMsg = 'ERR_AGENT_IS_TERMINATE'
 			RAISERROR (@pErrMsg, 16, 1);
 		END 
 
-		IF @pSysStatus = 'A' AND NOT EXISTS( SELECT 1 FROM SUNERP.dbo.FinanceAppsLoginInfo  WHERE AgentCodeIn = @pAgentCodeIn AND DialCode = @pDialCode AND Tel = @pTel AND SysStatus = 'T' AND IsActive = 'Y') BEGIN
+		IF @pSysStatus = 'A' AND NOT EXISTS( SELECT 1 FROM SUNERP.dbo.FinanceAppsLoginInfo WHERE AgentCodeIn = @pAgentCodeIn AND DialCode = @pDialCode AND Tel = @pTel AND SysStatus = 'T' AND IsActive = 'Y') BEGIN
 			SET @pErrCode = 8020
 			SET @pErrMsg = 'ERR_RECORDS_NOT_EXISTS'
 			RAISERROR (@pErrMsg, 16, 1);
@@ -114,8 +114,8 @@ BEGIN
 							UpdDT = @sNow,
 							'U' AS  RecordState
 				FROM SUNERP.dbo.FinanceAppsLoginInfo fali 
-				WHERE AgentCodeIn = @pAgentCodeIn
-				AND DialCode = @pDialCode 
+				WHERE /*AgentCodeIn = @pAgentCodeIn
+				AND */ DialCode = @pDialCode 
 				AND Tel = @pTel
 				AND SysStatus IN ('A', 'I')
 				AND IsActive = 'Y'
@@ -143,13 +143,15 @@ BEGIN
 						   fart.AgentCodeIn,
 						   fart.DialCode,
 						   fart.Tel,
+						   fart.DeviceType,
+						   fart.DeviceName,
 						   fart.TokenUID,
 						   UpdDT = @sLastUpdDT,
 						   RecStatus = 'T',
 						   RecordState = 'U'
 					FROM dbo.FinanceAppsRefreshToken fart 
-					WHERE AgentCodeIn = @pAgentCodeIn
-					AND   DialCode = @pDialCode 
+					WHERE /*AgentCodeIn = @pAgentCodeIn
+					AND */  DialCode = @pDialCode 
 					AND   Tel = @pTel
 					AND   RecStatus = 'A'
 					FOR JSON PATH
@@ -181,8 +183,8 @@ BEGIN
 							UpdDT = @sNow,
 							'U' AS  RecordState
 				FROM SUNERP.dbo.FinanceAppsLoginInfo fali 
-				WHERE AgentCodeIn = @pAgentCodeIn
-				AND DialCode = @pDialCode 
+				WHERE /* AgentCodeIn = @pAgentCodeIn
+				AND */ DialCode = @pDialCode 
 				AND Tel = @pTel
 				AND SysStatus = 'T'
 				AND IsActive = 'Y'

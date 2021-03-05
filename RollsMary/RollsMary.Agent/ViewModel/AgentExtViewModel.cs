@@ -538,6 +538,11 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            if (UcNationVM.EnteredCountry.wCountryCode == "CHN" && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
+                return false;
+            }
+
             if ((((string.IsNullOrEmpty(prevMDBossCName) ? "" : prevMDBossCName) != (string.IsNullOrEmpty(AgentExtByAgentCodeIn.wMDBossCName) ? "" : AgentExtByAgentCodeIn.wMDBossCName) ||
                 prevMDBossBirthDate != AgentExtByAgentCodeIn.wMDBossBirthDate) && AgentExtByAgentCodeIn.wIsPatron == 'Y') || AgentExtByAgentCodeIn.wIsPatron != prevIsPatron) {
                 if (prevAgentType != AgentSummaryData.wAgentType || prevNickName != AgentSummaryData.wNickName) {
@@ -548,7 +553,7 @@ namespace RollsMary.Agent.ViewModel {
             } else {
                 __isSensitiveAltered = false;
             }
-
+			
             return base.Before_SaveCommand();
         }
 

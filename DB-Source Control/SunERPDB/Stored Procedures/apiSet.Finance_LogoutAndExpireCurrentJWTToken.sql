@@ -8,15 +8,15 @@ CREATE PROCEDURE [apiSet].[Finance_LogoutAndExpireCurrentJWTToken]
 /*
 	版面: 1.23 Logout and expire current JWT Token 登出電話戶口及取消JWT Token
 
-	EXEC [apiSet].[Finance_LogoutAndExpireCurrentJWTToken] '86', '63636633', '1000031235', 'XXXXXXXX', 0,''
+	EXEC [apiSet].[Finance_LogoutAndExpireCurrentJWTToken] '86', '63636633', '1000031235', 'XXXXXXXX', 0, ''
 */
     @pDialCode		VARCHAR(5),
 	@pTel			VARCHAR(20),
 	@pAgentCodeIn	VARCHAR(14),
 	@pAppsId		VARCHAR(80),
 
-	@pErrCode			INT				OUTPUT,
-    @pErrMsg			NVARCHAR(200)	OUTPUT
+	@pErrCode		INT				OUTPUT,
+    @pErrMsg		NVARCHAR(200)	OUTPUT
 )
 AS
 BEGIN
@@ -31,7 +31,7 @@ BEGIN
 	SET @pErrMsg = '';
 
 	--DBML
-	IF 1 = 1 BEGIN
+	IF 1 = 0 BEGIN
 		SELECT @pErrCode AS ErrCode
 	END
 
@@ -56,6 +56,8 @@ BEGIN
 					AgentCodeIn,
 					DialCode,
 					Tel,
+					DeviceType, 
+					DeviceName,
 					TokenUID,
 					'T' AS RecStatus,   --Terminate
 					@sNow AS UpdDt, 
@@ -73,32 +75,6 @@ BEGIN
 			                                        @pIsReturnRID = 'N',
 			                                        @pErrCode = @pErrCode OUTPUT, 
 			                                        @pErrMsg = @pErrMsg OUTPUT
-			IF @pErrCode > 0 BEGIN
-				RAISERROR(@pErrMsg, 16, 1);
-			END
-
-			-- update account info logoutTimestamp
-			DECLARE @pRowID BIGINT;
-
-			SET @pRowID = (SELECT TOP 1 faai.RowID 
-							FROM dbo.FinanceAppsAccountInfo faai 
-							WHERE faai.AgentCodeIn = @pAgentCodeIn 
-								AND faai.DialCode = @pDialCode 
-								AND faai.Tel = @pTel 
-								AND faai.ActionType = 'APPS_LOGIN' 
-								AND faai.ActionStatus = 'S'
-							ORDER BY faai.RowID DESC)
-
-			DECLARE @sJsonData NVARCHAR(max) = (
-				SELECT @pRowID AS wRowID,
-				       @sNow AS wLogoutTimestamp
-				FOR JSON PATH
-			)
-			EXEC [spa].[SetFinanceAppsAccountInfo] 	@pActionType = 'U',              
-		                                            @pJsonData = @sJsonData,         
-		                                            @pErrCode = @pErrCode OUTPUT,    
-		                                            @pErrMsg = @pErrMsg OUTPUT,      
-		                                            @pReturnRID = @sReturnRID OUTPUT
 			IF @pErrCode > 0 BEGIN
 				RAISERROR(@pErrMsg, 16, 1);
 			END

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Formatting;
@@ -18,12 +17,6 @@ namespace RollsMary.WebAPI.Finance {
                     var negotiationResult = new ContentNegotiationResult(cryptMediaTypeFormatter, new MediaTypeHeaderValue(CryptMediaTypeFormatter.MediaType));
                     return negotiationResult;
                 }
-            }
-
-            // Reject any other request content types if needed.
-            var isRejectNonCryptHttpRequest = ConfigurationManager.AppSettings["IsRejectNonCryptHttpRequest"] != "0";
-            if (isRejectNonCryptHttpRequest) {
-                return null;
             }
 
             // Negotiate as usual.

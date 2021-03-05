@@ -103,7 +103,7 @@ BEGIN
 	BEGIN
 		-- PRINT @sAgentCode;		
 		SELECT TOP 1 @sAgentCodeIn = wAgentCodeIn FROM RollsMary.dbo.mAgent 
-				WHERE ((@sIncludeTerminate != '' AND wStatus = 'I') OR wStatus='A') AND (wAgentCode=@sAgentCode Or wAgentCode_Old=@sAgentCode Or wAgentCode_Src=@sAgentCode) 
+				WHERE ((@sIncludeTerminate = '' AND wStatus = 'I') OR wStatus='A') AND (wAgentCode=@sAgentCode Or wAgentCode_Old=@sAgentCode Or wAgentCode_Src=@sAgentCode) 
 						And wType Not In ('AUTH')
 	END
 
@@ -235,11 +235,11 @@ BEGIN
     LEFT JOIN cteLineGrp cc
         ON cc.wLineGrp = a.wShareGrp
     WHERE a.wType = 'AGENT'
-    AND a.wStatus IN ('A')
+    AND a.wStatus IN ('A','I')
     AND c.wLineGrp IS NULL
     AND cc.wLineGrp IS NULL
     AND a.wAgentLevel >= 3 
-	AND a.wAgentCode_Old = @sAgentCode 
+	AND a.wAgentCodeIn = @sAgentCodeIn
 
 	IF object_id('tempdb..#sLabel') IS NOT NULL
 		DROP TABLE #sLabel

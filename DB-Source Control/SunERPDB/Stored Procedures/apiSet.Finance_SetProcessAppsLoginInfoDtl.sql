@@ -54,7 +54,6 @@ BEGIN
 	CREATE TABLE #sTmpAppsLoginStatus(
 		DialCode VARCHAR(5),
 		Tel VARCHAR(20),
-		AgentCodeIn VARCHAR(14),
 		CrtTimestamp DATETIME2(7),
         AppsLoginContinueFailCnt INT,
 		AppsLastLoginSuccess DATETIME2(7),
@@ -172,7 +171,6 @@ BEGIN
 		(
 		    DialCode,
 		    Tel,
-			AgentCodeIn,
 		    CrtTimestamp,
 		    AppsLoginContinueFailCnt,
 		    AppsLastLoginSuccess,
@@ -187,7 +185,6 @@ BEGIN
 		)
 		SELECT als.DialCode,
 		       als.Tel,
-			   als.AgentCodeIn,
 		       als.CrtTimestamp,
 		       als.AppsLoginContinueFailCnt,
 		       als.AppsLastLoginSuccess,
@@ -199,8 +196,8 @@ BEGIN
 			   als.UpdBy,
 		       als.UpdDT,
 		       'U' AS RecordState
-		FROM dbo.FinanceAppsLoginStatus als
-		INNER JOIN #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds ON ds.DialCode = als.DialCode AND ds.Tel = als.Tel AND ds.AgentCodeIn = als.AgentCodeIn
+		FROM dbo.FinAppLoginStatus als
+		INNER JOIN #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds ON ds.DialCode = als.DialCode AND ds.Tel = als.Tel 
 
 		--AppsLoginStatus不存在記錄，需要Insert一條
 		IF NOT EXISTS(SELECT 1 FROM #sTmpAppsLoginStatus)
@@ -209,7 +206,6 @@ BEGIN
 			(
 			    DialCode,
 			    Tel,
-				AgentCodeIn,
 			    CrtTimestamp,
 			    AppsLoginContinueFailCnt,
 			    AppsLastLoginSuccess,
@@ -224,7 +220,6 @@ BEGIN
 			)
 			SELECT ds.DialCode,
 				   ds.Tel,
-				   ds.AgentCodeIn,
 				   CrtTimestamp = @sNow,
 				   0,
 				   NULL,
@@ -239,42 +234,53 @@ BEGIN
 			FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
 		END
 
-		IF EXISTS(SELECT 1
-				  FROM #sTmpAppsLoginStatus tals
-				  WHERE tals.AppsLoginContinueFailCnt >= 5 AND
-					    tals.AppsLastLockContinueFailCnt >= 5 AND
-					    (tals.AppsLastLock >= tals.AppsLastFreeLock OR tals.AppsLastFreeLock IS NULL) AND
-					    (	
-							/* UE - OLD VERSION */
-							--如果存在密碼錯誤的情況下，需要判斷是否需要LOCK，LOCK的情況如下：
-							--1.入錯密碼5次，  鎖15分鐘
-							--2.再入錯密碼3次，鎖30分鐘
-							--3.再入錯密碼2次，鎖45分鐘
-							--4.再入錯密碼1次，鎖60分鐘
-							--5.再入錯密碼1次，鎖75分鐘
-							--6.再入錯密碼1次，鎖90分鐘
-							--7.其後再入錯密發1次，上次之時間再加15分鐘
-							-- (tals.AppsLastLock >= DATEADD(MINUTE,-15,@sNow) AND tals.AppsLastLockContinueFailCnt = 5) OR
-							--  (tals.AppsLastLock >= DATEADD(MINUTE,-30,@sNow) AND tals.AppsLastLockContinueFailCnt = 8) OR
-							--  (tals.AppsLastLock >= DATEADD(MINUTE,-45,@sNow) AND tals.AppsLastLockContinueFailCnt = 10) OR
-							--  (tals.AppsLastLock >= DATEADD(MINUTE,((AppsLoginContinueFailCnt - 10) * 15 + 45) * (-1),@sNow) AND tals.AppsLastLockContinueFailCnt > 10) 
+		DECLARE @sLastLockTime DATETIME2(7), 
+			    @sFailCount INT,
+				@sLockTime INT
+		SELECT TOP(1)
+			@sLastLockTime = tals.AppsLastLock,
+			@sFailCount = tals.AppsLastLockContinueFailCnt
+		FROM #sTmpAppsLoginStatus tals
+		WHERE tals.AppsLoginContinueFailCnt >= 5 AND
+			tals.AppsLastLockContinueFailCnt >= 5 AND
+			(tals.AppsLastLock >= tals.AppsLastFreeLock OR tals.AppsLastFreeLock IS NULL) AND
+			(	
+				/* UE - OLD VERSION */
+				--如果存在密碼錯誤的情況下，需要判斷是否需要LOCK，LOCK的情況如下：
+				--1.入錯密碼5次，  鎖15分鐘
+				--2.再入錯密碼3次，鎖30分鐘
+				--3.再入錯密碼2次，鎖45分鐘
+				--4.再入錯密碼1次，鎖60分鐘
+				--5.再入錯密碼1次，鎖75分鐘
+				--6.再入錯密碼1次，鎖90分鐘
+				--7.其後再入錯密發1次，上次之時間再加15分鐘
+				-- (tals.AppsLastLock >= DATEADD(MINUTE,-15,@sNow) AND tals.AppsLastLockContinueFailCnt = 5) OR
+				--  (tals.AppsLastLock >= DATEADD(MINUTE,-30,@sNow) AND tals.AppsLastLockContinueFailCnt = 8) OR
+				--  (tals.AppsLastLock >= DATEADD(MINUTE,-45,@sNow) AND tals.AppsLastLockContinueFailCnt = 10) OR
+				--  (tals.AppsLastLock >= DATEADD(MINUTE,((AppsLoginContinueFailCnt - 10) * 15 + 45) * (-1),@sNow) AND tals.AppsLastLockContinueFailCnt > 10) 
 						 
-							/* SunFinanceApps @08-OCTOBER-2020 */ 
-							--輸入登陸密碼錯誤5次 (Total 5次)，鎖15分鐘，
-							--再入錯密碼3次 (Total 8次)，鎖30分鐘
-							--再入錯密碼2次 (Total 10次)，鎖45分鐘
-							--再入錯密碼1次 (Total 11次)，鎖60分鐘
-							--再入錯密碼1次 就鎖了賬號，需要客人致電賬房進行IVR認證才能修改
-							(tals.AppsLastLock >= DATEADD(MINUTE,-15,@sNow) AND tals.AppsLastLockContinueFailCnt = 5) OR  --鎖15分鐘，
-							(tals.AppsLastLock >= DATEADD(MINUTE,-30,@sNow) AND tals.AppsLastLockContinueFailCnt = 8) OR  --鎖30分鐘，
-							(tals.AppsLastLock >= DATEADD(MINUTE,-45,@sNow) AND tals.AppsLastLockContinueFailCnt = 10) OR --鎖45分鐘，
-							(tals.AppsLastLock >= DATEADD(MINUTE,-60,@sNow) AND tals.AppsLastLockContinueFailCnt = 11) OR 
-							(tals.AppsLastLock >= DATEADD(YEAR,-999,@sNow) AND tals.AppsLastLockContinueFailCnt = 12)
-					    )
-				  )
-		BEGIN
+				/* SunFinanceApps @08-OCTOBER-2020 */ 
+				--輸入登陸密碼錯誤5次 (Total 5次)，鎖15分鐘，
+				--再入錯密碼3次 (Total 8次)，鎖30分鐘
+				--再入錯密碼2次 (Total 10次)，鎖45分鐘
+				--再入錯密碼1次 (Total 11次)，鎖60分鐘
+				--再入錯密碼1次 就鎖了賬號，需要客人致電賬房進行IVR認證才能修改
+				(tals.AppsLastLock >= DATEADD(MINUTE,-15,@sNow) AND tals.AppsLastLockContinueFailCnt = 5) OR  --鎖15分鐘，
+				(tals.AppsLastLock >= DATEADD(MINUTE,-30,@sNow) AND tals.AppsLastLockContinueFailCnt = 8) OR  --鎖30分鐘，
+				(tals.AppsLastLock >= DATEADD(MINUTE,-45,@sNow) AND tals.AppsLastLockContinueFailCnt = 10) OR --鎖45分鐘，
+				(tals.AppsLastLock >= DATEADD(MINUTE,-60,@sNow) AND tals.AppsLastLockContinueFailCnt = 11) OR 
+				(tals.AppsLastLock >= DATEADD(YEAR,-999,@sNow) AND tals.AppsLastLockContinueFailCnt = 12)
+			)
+		ORDER BY tals.AppsLastLock DESC
+		
+		IF @sLastLockTime IS NOT NULL BEGIN
+			SET @sLockTime = CASE WHEN @sFailCount = 5  THEN 15
+								  WHEN @sFailCount = 8  THEN 30
+								  WHEN @sFailCount = 10 THEN 45
+				                  WHEN @sFailCount = 11 THEN 60 END
 			SET @pErrCode = 8012;
-			SET @pErrMsg = N'ERR_LOGIN_ACCOUNT_LOCK';
+			SET @pErrMsg = CASE WHEN @sFailCount <= 11 THEN CONVERT(VARCHAR(6), DATEDIFF(SECOND, @sNow, DATEADD(MINUTE, @sLockTime, @sLastLockTime)))
+			                    ELSE CONVERT(VARCHAR(6), 999999) END;
 
 			INSERT INTO dbo.FinanceAppsLoginInfoDtl(
 				CrtTimestamp, 
@@ -385,16 +391,19 @@ BEGIN
 							   0 AS ErrCode,
 							   '' AS ErrMsg
 						FROM #sDataSet_FinanceApps_SetProcessAppsLoginInfoDtl ds
-
+						SET @sLockTime = CASE WHEN @sAppsLoginContinueFailCnt = 5  THEN 15
+								              WHEN @sAppsLoginContinueFailCnt = 8  THEN 30
+								              WHEN @sAppsLoginContinueFailCnt = 10 THEN 45
+				                              WHEN @sAppsLoginContinueFailCnt = 11 THEN 60 END
 						SET @pErrCode = 8013;
-						SET @pErrMsg = N'ERR_FAIL_AND_LOGIN_ACCOUNT_LOCK';
+						SET @pErrMsg = CASE WHEN @sAppsLoginContinueFailCnt <= 11 THEN CONVERT(VARCHAR(6), DATEDIFF(SECOND, @sNow, DATEADD(MINUTE, @sLockTime, @sNow)))
+						                    ELSE CONVERT(VARCHAR(6), 999999) END;
 					END
 				END
 				
 				SET @sSetAppsLoginStatusJson = (
 					SELECT tals.DialCode ,
 						   tals.Tel,
-						   tals.AgentCodeIn,
 						   tals.CrtTimestamp,
 						   AppsLoginContinueFailCnt = tals.AppsLoginContinueFailCnt + 1,
 						   tals.AppsLastLoginSuccess,
@@ -410,11 +419,11 @@ BEGIN
 					FOR JSON PATH
 				);
 
-				EXEC spa.SetFinanceAppsLoginStatus @pBaseJson = @pBaseJson,      -- nvarchar(max)
-										    @pJson = @sSetAppsLoginStatusJson,   -- nvarchar(max)
-										    @pMainCompNo = @pMainCompNo,             -- int
-										    @pErrCode = @sExecErrcode OUTPUT, -- int
-										    @pErrMsg = @sExecErrMsg OUTPUT    -- nvarchar(200) 
+				EXEC spa.SetFinAppLoginStatus @pBaseJson = @pBaseJson,      -- nvarchar(max)
+										      @pJson = @sSetAppsLoginStatusJson,   -- nvarchar(max)
+										      @pMainCompNo = @pMainCompNo,             -- int
+										      @pErrCode = @sExecErrcode OUTPUT, -- int
+										      @pErrMsg = @sExecErrMsg OUTPUT    -- nvarchar(200) 
 
 				IF @sExecErrcode <> 0
 				BEGIN
@@ -430,7 +439,6 @@ BEGIN
 				SET @sSetAppsLoginStatusJson = (
 					SELECT tals.DialCode ,
 						   tals.Tel,
-						   tals.AgentCodeIn,
 						   tals.CrtTimestamp,
 						   AppsLoginContinueFailCnt = 0,
 						   AppsLastLoginSuccess = @sNow,
@@ -446,11 +454,11 @@ BEGIN
 					FOR JSON PATH
 				);
 
-				EXEC spa.SetFinanceAppsLoginStatus @pBaseJson = @pBaseJson,      -- nvarchar(max)
-										    @pJson = @sSetAppsLoginStatusJson,   -- nvarchar(max)
-										    @pMainCompNo = @pMainCompNo,             -- int
-										    @pErrCode = @sExecErrcode OUTPUT, -- int
-										    @pErrMsg = @sExecErrMsg OUTPUT    -- nvarchar(200) 
+				EXEC spa.SetFinAppLoginStatus @pBaseJson = @pBaseJson,      -- nvarchar(max)
+										      @pJson = @sSetAppsLoginStatusJson,   -- nvarchar(max)
+										      @pMainCompNo = @pMainCompNo,             -- int
+										      @pErrCode = @sExecErrcode OUTPUT, -- int
+										      @pErrMsg = @sExecErrMsg OUTPUT    -- nvarchar(200) 
 
 				IF @sExecErrcode <> 0
 				BEGIN

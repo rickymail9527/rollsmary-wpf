@@ -11,8 +11,6 @@ CREATE PROCEDURE [apiSet].[Finance_SetTransferCentre] (
 	@pRequestID		bigint=0,
 	@pDialCode		VARCHAR(50),
 	@pTel			VARCHAR(50),
-	@pDeviceType	NVARCHAR(50),
-	@pDeviceName	NVARCHAR(50),
 
 	@pErrCode		INT = 0	 OUTPUT,
 	@pErrMsg		NVARCHAR(1000) OUTPUT
@@ -65,55 +63,58 @@ BEGIN
 			"wAmount":"1.0",
 			"wLocation":"macau"
 		}]',
-		27, '86', '88888888' ,'IOS', 'ACSiPhone' , 0, 'a'
+		42, '86', '88888888' ,0, ''
 
 	*/
 	SET NOCOUNT ON;
 
 	----dbml
-	DECLARE @RtnResult AS TABLE(
-		TranID					INT,
-		DtlID					INT,
-		wTranSeq				INT,
-		wTranSubSeq				INT,
-		wTransferTranType		VARCHAR(6),
-		wTranType				VARCHAR(6),
-		wTransferType			VARCHAR(20),
-		wType					VARCHAR(10)	,
-		wStoreType				VARCHAR(10)	,
-		wRefNo					VARCHAR(20),
-		RowID					BIGINT,
-		wTranAgentCodeIn		VARCHAR(14),
-		wTranAgentCode			NVARCHAR(20),
-		wTranAgentCode_Display	NVARCHAR(30),
-		wRelateAgentCodeIn		VARCHAR(14) ,
-		wRelateAgentCode		NVARCHAR(20),
-		wCompNo					INT,
-		wCompCName				NVARCHAR(20),
-		wLocationGrp			VARCHAR(15)	,
-		wCageCodeIn				VARCHAR(14),
-		wCageCName				NVARCHAR(30),
-		wCounter				VARCHAR(2),
-		wCurrCode				VARCHAR(3),
-		wCurDateTime			DATETIME2,
-		wRemark					NVARCHAR(1500),
-		wSysRemark				NVARCHAR(1500),
-		wIsInternalTran			CHAR(1),
-		wAmount					NUMERIC(18,4),
-		wAmountHKD				NUMERIC(18,4),
-		wFxRate					NUMERIC(12,6),
-		wFxRateToHKD			NUMERIC(12,6),
-		wPenalty				NUMERIC(18,4),
-		wPenaltyHKD				NUMERIC(18,4),
-		wAction					CHAR(1),
-		wCustomerRID			BIGINT,
-		wCustomer				NVARCHAR(50),
-		wGuid					VARCHAR(30)
-	)
+	IF 1 = 0 BEGIN
+		DECLARE @RtnResult AS TABLE(
+			TranID					INT,
+			DtlID					INT,
+			wTranSeq				INT,
+			wTranSubSeq				INT,
+			wTransferTranType		VARCHAR(6),
+			wTranType				VARCHAR(6),
+			wTransferType			VARCHAR(20),
+			wType					VARCHAR(10)	,
+			wStoreType				VARCHAR(10)	,
+			wRefNo					VARCHAR(20),
+			RowID					BIGINT,
+			wTranAgentCodeIn		VARCHAR(14),
+			wTranAgentCode			NVARCHAR(20),
+			wTranAgentCode_Display	NVARCHAR(30),
+			wRelateAgentCodeIn		VARCHAR(14) ,
+			wRelateAgentCode		NVARCHAR(20),
+			wCompNo					INT,
+			wCompCName				NVARCHAR(20),
+			wLocationGrp			VARCHAR(15)	,
+			wCageCodeIn				VARCHAR(14),
+			wCageCName				NVARCHAR(30),
+			wCounter				VARCHAR(2),
+			wCurrCode				VARCHAR(3),
+			wCurDateTime			DATETIME2,
+			wRemark					NVARCHAR(1500),
+			wSysRemark				NVARCHAR(1500),
+			wIsInternalTran			CHAR(1),
+			wAmount					NUMERIC(18,4),
+			wAmountHKD				NUMERIC(18,4),
+			wFxRate					NUMERIC(12,6),
+			wFxRateToHKD			NUMERIC(12,6),
+			wPenalty				NUMERIC(18,4),
+			wPenaltyHKD				NUMERIC(18,4),
+			wAction					CHAR(1),
+			wCustomerRID			BIGINT,
+			wCustomer				NVARCHAR(50),
+			wGuid					VARCHAR(30),
+			wHistoryID				BIGINT
+		)
 
-	--SELECT *
-	--FROM @RtnResult;
-	--RETURN;
+		SELECT *
+		FROM @RtnResult;
+		RETURN;
+	END
 
 	DECLARE 
 		@sMainCompNo			INT = 10,
@@ -183,7 +184,7 @@ BEGIN
 		 waction                CHAR(1), 
 		 wcustomerrid           BIGINT, 
 		 wcustomer              NVARCHAR(50), 
-		 wguid                  VARCHAR(30) 
+		 wguid                  VARCHAR(30)
 	) 
 
 	Create TABLE #Api_ReturnRowID (
@@ -367,14 +368,16 @@ BEGIN
 				ToAgentCodeIn,
 				CurrCode,
 				Amount,
-				DisplayStatus
+				DisplayStatus, -- For Del History
+				Location
 			)
 			SELECT  @pTempRID AS AppsTransferHistRid,
 					(SELECT TOP 1 td.wAgentCodeIn FROM #sDataSet_SUN_SetTransferCentre_FM td) AS AgentCodeIn,
 					tdt.wAgentCodeIn AS ToAgentCodeIn,
 					TRIM(tdt.wCurrCode) AS CurrCode,
 					Abs(tdt.wAmount) AS Amount,
-					'A'
+					'A',
+					ISNULL(tdt.wLocation,'') AS Location
 			FROM   #sDataSet_SUN_SetTransferCentre_TO tdt
 			WHERE tdt.wRowNum = @sDataRunIndex 
 			SET @pTempRIDSub = (SELECT SCOPE_IDENTITY() AS RowID);
@@ -393,9 +396,7 @@ BEGIN
 						wAgentCodeIn = (SELECT TOP 1 td.wAgentCodeIn FROM #sDataSet_SUN_SetTransferCentre_FM td),
 						wActionType =  'APPS_TRANSFER',
 						wActionStatus = 'F',
-						wRefRid = @pTempRIDSub,
-						wDeviceName = @pDeviceName,
-						wDeviceType = @pDeviceType
+						wRefRid = @pTempRIDSub
 				FOR JSON PATH
 			);
 
@@ -1345,6 +1346,8 @@ BEGIN
 					INSERT INTO #RtnResult
 					EXEC [Rollsmary].[spa].[SetTransferCentre] @sXMLStr, 'N', '', 'Y', @sGuid OUTPUT, @pSTCErrCode OUTPUT, @pSTCErrMsg OUTPUT;
 
+				
+
 					IF (@pSTCErrCode <> 0)
 					BEGIN
 						SET @pErrCode = 9024;
@@ -1400,8 +1403,9 @@ BEGIN
 			BEGIN
 				RAISERROR (@pErrMsg, 16, 1);     
 			END
+
 								
-		SELECT *, @sGuid AS wGuid FROM #RtnResult
+		SELECT *, @sGuid AS wGuid,@pTempRID AS wHistoryID  FROM #RtnResult
 		
 
 		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN

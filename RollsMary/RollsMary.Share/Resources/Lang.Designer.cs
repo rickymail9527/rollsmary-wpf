@@ -2077,6 +2077,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to App 登入解鎖.
+        /// </summary>
+        public static string btnAppLoginUnlock {
+            get {
+                return ResourceManager.GetString("btnAppLoginUnlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認.
         /// </summary>
         public static string btnApprove {
@@ -2397,6 +2406,15 @@ namespace RollsMary.Share.Resources {
         public static string btnIVRProcess {
             get {
                 return ResourceManager.GetString("btnIVRProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IVR 解鎖.
+        /// </summary>
+        public static string btnIVRUnlock {
+            get {
+                return ResourceManager.GetString("btnIVRUnlock", resourceCulture);
             }
         }
         
@@ -71734,6 +71752,15 @@ namespace RollsMary.Share.Resources {
         public static string typeAGENT_SUMMARY_DICJ_Core {
             get {
                 return ResourceManager.GetString("typeAGENT_SUMMARY_DICJ_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口帳戶鎖.
+        /// </summary>
+        public static string typeAGENTACCOUNTLOCK_Core {
+            get {
+                return ResourceManager.GetString("typeAGENTACCOUNTLOCK_Core", resourceCulture);
             }
         }
         

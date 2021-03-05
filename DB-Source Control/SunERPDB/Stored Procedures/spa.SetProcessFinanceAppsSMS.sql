@@ -111,33 +111,20 @@ BEGIN
 
 		---------------------------------------
 
-		/* AgentBankTransferLst - (SET_SMS_RECORD) */ 
-
 		IF @pActionType = 'SET_SMS_RECORD' 
 		BEGIN
 
 			/* Checking Parm */
-			IF ISNULL(@sDialCode,'') = '' OR ISNULL(@sTel,'') = '' OR ISNULL(@sCompNo,'') = '' 
+			IF (SELECT COUNT(fasms.RowID) FROM SUNERP.dbo.FinanceAppsSMS fasms WHERE fasms.DialCode = @sDialCode AND fasms.Tel = @sTel AND fasms.CompNo = @sCompNo AND fasms.MessageId = @sMessageId AND fasms.SMSType = @sSMSType) = 0
 			BEGIN
-				SET @pErrCode = 1000;
-				SET @pErrMsg = 'ERR_REQUIRED_ATTR_MISSING';
-				RAISERROR(@pErrMsg,16,1);
-			END	
-			ELSE IF (SELECT COUNT(fasms.RowID) FROM SUNERP.dbo.FinanceAppsSMS fasms WHERE fasms.DialCode = @sDialCode AND fasms.Tel = @sTel AND fasms.CompNo = @sCompNo AND fasms.MessageId = @sMessageId AND fasms.SMSType = @sSMSType) > 0
-			BEGIN
-				SET @pErrCode = 8023;
-				SET @pErrMsg = 'ERR_RECORDS_ALREADY_EXISTS';
-				RAISERROR(@pErrMsg,16,1);
-			END	
+				EXEC SUNERP.spa.SetFinanceAppsSMS @pActionType = 'I',               -- char(1)
+													  @pJsonData = @pJsonData,                -- nvarchar(max)
+													  @pErrCode = @pErrCode OUTPUT,    -- int
+													  @pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
+													  @pReturnRID = @pReturnRID OUTPUT -- bigint
 
+			END
 
-			EXEC SUNERP.spa.SetFinanceAppsSMS @pActionType = 'I',               -- char(1)
-			                                  @pJsonData = @pJsonData,                -- nvarchar(max)
-			                                  @pErrCode = @pErrCode OUTPUT,    -- int
-			                                  @pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
-			                                  @pReturnRID = @pReturnRID OUTPUT -- bigint
-		
-		
 
 		END
 		---------------------------------------
@@ -176,12 +163,6 @@ BEGIN
 				SET @pErrMsg = 'ERR_REQUIRED_ATTR_MISSING';
 				RAISERROR(@pErrMsg,16,1);
 			END	
-			ELSE IF (SELECT COUNT(fasms.RowID) FROM SUNERP.dbo.FinanceAppsSMS fasms WHERE fasms.DialCode = @sDialCode AND fasms.Tel = @sTel AND fasms.CompNo = @sCompNo AND fasms.IsReaded = 'N') <= 0
-			BEGIN
-				SET @pErrCode = 1006;
-				SET @pErrMsg = 'ERR_RECORD_NOT_EXIST';
-				RAISERROR(@pErrMsg,16,1);
-			END	
 
 			EXEC SUNERP.spa.SetFinanceAppsSMS @pActionType = 'R',               -- char(1)
 			                                  @pJsonData = @pJsonData,                -- nvarchar(max)
@@ -191,56 +172,7 @@ BEGIN
 		END
 
 		-------------------------------------------------
-		DECLARE @pTotalUnread			BIGINT,
-				@pUnreadRowID			BIGINT;
-
-
-		--------Undate Total Unread----------
-		SET @pTotalUnread = (SELECT COUNT(fasms.RowID) FROM FinanceAppsSMS fasms WHERE fasms.DialCode = @sDialCode AND fasms.Tel = @sTel AND fasms.CompNo = @sCompNo AND fasms.IsReaded ='N');
-
-		IF ((SELECT COUNT(fasmscb.RowID) FROM FinanceAppsSMSCntBal fasmscb WHERE fasmscb.DialCode = @sDialCode AND fasmscb.Tel = @sTel AND fasmscb.CompNo = @sCompNo)> 0)
-		BEGIN
-
-			SET @pUnreadRowID = (SELECT TOP 1 fasmscb.RowID FROM FinanceAppsSMSCntBal fasmscb WHERE fasmscb.DialCode = @sDialCode AND fasmscb.Tel = @sTel AND fasmscb.CompNo = @sCompNo )
-			--Update
-
-			SET @pJsonData =  (
-			SELECT
-				wRowID = @pUnreadRowID,
-				wTotUnreadCnt = @pTotalUnread
-				FOR JSON PATH
-			);
-
-			EXEC SUNERP.spa.SetFinanceAppsSMSCntBal @pActionType = 'R',                -- char(1)
-													@pJsonData = @pJsonData,                 -- nvarchar(max)
-													@pErrCode = @pErrCode OUTPUT,    -- int
-													@pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
-													@pReturnRID = @pReturnRID OUTPUT -- bigint
-
-
-			
-		END
-		ELSE
-		BEGIN
-			--Create 
-
-			SET @pJsonData =  (
-				SELECT
-					wDialCode = @sDialCode,
-					wTel = @sTel,
-					wCompNo = @sCompNo,
-					wTotUnreadCnt = @pTotalUnread
-					FOR JSON PATH
-			);
-
-			EXEC SUNERP.spa.SetFinanceAppsSMSCntBal @pActionType = 'I',                -- char(1)
-													@pJsonData = @pJsonData,                 -- nvarchar(max)
-													@pErrCode = @pErrCode OUTPUT,    -- int
-													@pErrMsg = @pErrMsg OUTPUT,      -- nvarchar(200)
-													@pReturnRID = @pReturnRID OUTPUT -- bigint
-		END
-
-		------------------
+	
 	
     END TRY
 	BEGIN CATCH

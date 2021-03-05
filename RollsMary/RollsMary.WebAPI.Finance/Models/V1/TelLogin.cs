@@ -26,6 +26,10 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
     }
 
     public class TelLoginRp {
+
+        [JsonProperty(PropertyName = "isPrivate")]
+        public bool isPrivate { get; set; }
+
         private List<TelLoginModel> _Lst = new List<TelLoginModel>();
         [JsonProperty(PropertyName = "dataList")]
         public List<TelLoginModel> Lst { get { return _Lst; } set { _Lst = value; } }
@@ -90,6 +94,6 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "needSpecialOTP")]
         public string NeedSpecialOTP { get; set; }
 
-
     }
+
 }

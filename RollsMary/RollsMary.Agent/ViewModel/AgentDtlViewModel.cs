@@ -3628,9 +3628,9 @@ namespace RollsMary.Agent.ViewModel {
                 LoadCRMAgentSMSPreference("");
                 UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
                 SetAgentCreateState();
-                if (__agentType == "AUTH") {
-                    GetAgentSunAppsAuth("0");
-                }
+                //if (__agentType == "AUTH") {
+                //    GetAgentSunAppsAuth("0");
+                //}
 
 
             } else {
@@ -4008,9 +4008,9 @@ namespace RollsMary.Agent.ViewModel {
 
                         LoadAgentExt(AgentDtlResult.wAgentCodeIn);
                         LoadAgentAuthAccess(AgentDtlResult.wAgentCodeIn);
-                        if (AgentDtlResult.wType == "AUTH") {
-                            GetAgentSunAppsAuth(AgentDtlResult.wAgentCodeIn);
-                        }
+                        //if (AgentDtlResult.wType == "AUTH") {
+                        //    GetAgentSunAppsAuth(AgentDtlResult.wAgentCodeIn);
+                        //}
                         AgentDtlResult_ORG = (GetAgent_ByKeyResult)Share.Utils.CloneObject(AgentDtlResult);
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
@@ -4871,9 +4871,9 @@ namespace RollsMary.Agent.ViewModel {
                             }
 
                             //Post Agent SunApps New Auth Right to WebAPI
-                            if (AgentDtlResult.wType == "AUTH") {
-                                SetAgentAppsNewAuthAccess(((EditAgentMessage)ParamIn).pActionType == 'I' ? _rtn.wResult.RowID.ToString() : AgentDtlResult.wAgentCodeIn);
-                            }
+                            //if (AgentDtlResult.wType == "AUTH") {
+                            //    SetAgentAppsNewAuthAccess(((EditAgentMessage)ParamIn).pActionType == 'I' ? _rtn.wResult.RowID.ToString() : AgentDtlResult.wAgentCodeIn);
+                            //}
                             // Update CRM SMS Template Setting
                             if (AgentDtlResult.wType == "AGENT") {
                                 __SMSCRMData.ForEach(s => s.wAgentCodeIn = (((EditAgentMessage)ParamIn).pActionType == 'I' ? _rtn.wResult.RowID.ToString() : AgentDtlResult.wAgentCodeIn));
@@ -7505,64 +7505,64 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private async void GetAgentSunAppsAuth(string pAgentCodeIn) {
-            try {
-                GetAgentAppsAuthAccessRp _rp = await _repository.GetAgentAppsAuthAccessAsync(new GetAgentAppsAuthAccessRt() { pAgentCodeIn = pAgentCodeIn });
-                if (_rp.msg == "OK" && _rp.wResult.IndexOf("\"status_code\":", StringComparison.CurrentCultureIgnoreCase) < 0) {
-                    SunAppAuthRight = new ObservableCollection<SunAppAuthRightItem>(JsonConvert.DeserializeObject<List<SunAppAuthRightItem>>(_rp.wResult));
-                    if (pAgentCodeIn == "0") {
-                        SunAppAuthRight.ToList().ForEach(p => p.IsSelected = false);
-                    }
-                }
-            } catch (System.Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //private async void GetAgentSunAppsAuth(string pAgentCodeIn) {
+        //    try {
+        //        GetAgentAppsAuthAccessRp _rp = await _repository.GetAgentAppsAuthAccessAsync(new GetAgentAppsAuthAccessRt() { pAgentCodeIn = pAgentCodeIn });
+        //        if (_rp.msg == "OK" && _rp.wResult.IndexOf("\"status_code\":", StringComparison.CurrentCultureIgnoreCase) < 0) {
+        //            SunAppAuthRight = new ObservableCollection<SunAppAuthRightItem>(JsonConvert.DeserializeObject<List<SunAppAuthRightItem>>(_rp.wResult));
+        //            if (pAgentCodeIn == "0") {
+        //                SunAppAuthRight.ToList().ForEach(p => p.IsSelected = false);
+        //            }
+        //        }
+        //    } catch (System.Exception _ex) {
+        //        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
 
-        private async void SetAgentAppsNewAuthAccess(string pAgentCodeIn) {
-            try {
-                string _updatedPermissionNames = "[";
-                SetAgentAppsAuthAccessRt _pRt = new SetAgentAppsAuthAccessRt();
-                _pRt.pAgentCodeIn = pAgentCodeIn;
-                if (SunAppAuthRight != null) {
-                    foreach (SunAppAuthRightItem item in SunAppAuthRight) {
-                        if (item.IsSelected) {
-                            _updatedPermissionNames += "\"";
-                            _updatedPermissionNames += item.Code;
-                            _updatedPermissionNames += "\",";
-                        } else {
-                            continue;
-                        }
-                    }
+        //private async void SetAgentAppsNewAuthAccess(string pAgentCodeIn) {
+        //    try {
+        //        string _updatedPermissionNames = "[";
+        //        SetAgentAppsAuthAccessRt _pRt = new SetAgentAppsAuthAccessRt();
+        //        _pRt.pAgentCodeIn = pAgentCodeIn;
+        //        if (SunAppAuthRight != null) {
+        //            foreach (SunAppAuthRightItem item in SunAppAuthRight) {
+        //                if (item.IsSelected) {
+        //                    _updatedPermissionNames += "\"";
+        //                    _updatedPermissionNames += item.Code;
+        //                    _updatedPermissionNames += "\",";
+        //                } else {
+        //                    continue;
+        //                }
+        //            }
 
-                    _updatedPermissionNames = _updatedPermissionNames.Remove(_updatedPermissionNames.Length - 1, 1) + "]";
-                }
-                _pRt.pPermissionNames = _updatedPermissionNames;
+        //            _updatedPermissionNames = _updatedPermissionNames.Remove(_updatedPermissionNames.Length - 1, 1) + "]";
+        //        }
+        //        _pRt.pPermissionNames = _updatedPermissionNames;
 
-                SetAgentAppsAuthAccessRp _rp = await _repository.SetAgentAppsAuthAccessAsync(_pRt);
+        //        SetAgentAppsAuthAccessRp _rp = await _repository.SetAgentAppsAuthAccessAsync(_pRt);
 
-                //if (_rp.msg == "OK" && _rp.wResult.IndexOf("\"status_code\":", StringComparison.CurrentCultureIgnoreCase) > 0) {
-                //    SunAppAuthRightResult _sunAppAuthRightResult = JsonConvert.DeserializeObject<SunAppAuthRightResult>(_rp.wResult);
-                //    if (_sunAppAuthRightResult != null) {
-                //        int _statusCode = _sunAppAuthRightResult.wStatusCode;
-                //        string _message = _sunAppAuthRightResult.wMessage;
-                //        if (_statusCode == 200) {
-                //            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                //        } else {
-                //            ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _message);
-                //        }
-                //    }
-                //} else {
-                //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
-                //}
-            } catch (System.Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
-                throw new Exception(_ex.Message);
-            }
+        //        //if (_rp.msg == "OK" && _rp.wResult.IndexOf("\"status_code\":", StringComparison.CurrentCultureIgnoreCase) > 0) {
+        //        //    SunAppAuthRightResult _sunAppAuthRightResult = JsonConvert.DeserializeObject<SunAppAuthRightResult>(_rp.wResult);
+        //        //    if (_sunAppAuthRightResult != null) {
+        //        //        int _statusCode = _sunAppAuthRightResult.wStatusCode;
+        //        //        string _message = _sunAppAuthRightResult.wMessage;
+        //        //        if (_statusCode == 200) {
+        //        //            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+        //        //        } else {
+        //        //            ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _message);
+        //        //        }
+        //        //    }
+        //        //} else {
+        //        //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+        //        //}
+        //    } catch (System.Exception _ex) {
+        //        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+        //        throw new Exception(_ex.Message);
+        //    }
 
-        }
+        //}
         //2020-03-10 OP#37134，新增黑名單提示
         private bool LoadBlackListInfoByMatchKey(int pCompNo, string pLogType, string pAgentFromDB, long? pCustomerRID, string pAgentName, string pAgentIDNo, DateTime? pAgentBirthDate) {
             _IsMatchBlackList = false;

@@ -751,7 +751,25 @@
                     Content="{x:Static lang:Lang.txtMDAGENTINFO}"
                     Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding VisEditMDAgentCommand}" />
-                <!--  , Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=EditMDAgent}" />  -->
+                <!--, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=EditMDAgent}" />-->
+
+                <Button
+                    Margin="2,0,0,2"
+                    Padding="5"
+                     Width="100"
+                    Command="{Binding UnlockAgentAccLockCommand}"
+                    Content="{x:Static lang:Lang.btnAppLoginUnlock}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisUnlockAgentAccLockButton, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTACCOUNTLOCK}" />
+
+                <Button
+                    Margin="2,0,0,2"
+                    Padding="5"
+                    Command="{Binding UnlockAgentIVRLockCommand}"
+                    Content="{x:Static lang:Lang.btnIVRUnlock}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisUnlockAgentIVRLockButton, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTACCOUNTLOCK}" />
+                
             </WrapPanel>
 
             <!--  scroll method  -->

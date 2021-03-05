@@ -22,5 +22,9 @@ namespace RollsMary.WebAPI.Finance.Models.V1 {
         [JsonProperty(PropertyName = "qrCodeStr")]
         public string qrCodeStr { get; set; }
 
+
+        [JsonProperty(PropertyName = "cardNo")]
+        public string wCardNo { get; set; }
+
     }
 }

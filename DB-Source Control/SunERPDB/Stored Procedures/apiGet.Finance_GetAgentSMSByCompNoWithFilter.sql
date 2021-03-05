@@ -10,8 +10,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentSMSByCompNoWithFilter]
 
 		@pFromDate		    DATETIME2(7) = '1900-01-01',	-- 發送時間 由
 		@pToDate		    DATETIME2(7) = '9999-12-31',	-- 發送時間 至
-		@pMsgKeywords       NVARCHAR(max) = '',
-		@pFilterJson	    NVARCHAR(max),
+		@pMsgKeywords       NVARCHAR(max) = '[]',
+		@pFilterJson	    NVARCHAR(max) = '[]',
 
 		@pPageNum			INT = 1,
 		@pPageSize			INT = 50
@@ -34,8 +34,8 @@ CREATE PROCEDURE [apiGet].[Finance_GetAgentSMSByCompNoWithFilter]
 		EXEC [apiGet].[Finance_GetAgentSMSByCompNoWithFilter]  '', '+853-62290222', 90, '2019-10-01', '9999-12-31',N'[]', N'[]', 1, 9999
 		EXEC [apiGet].[Finance_GetAgentSMSByCompNoWithFilter]  '', '+853-66663300', 10, '2020-10-01', '9999-12-31',N'[]', N'[]', 1, 9999
 
-		EXEC [apiGet].[Finance_GetAgentSMSByCompNoWithFilter]  '1000010016', '+853-66663300', 90, '', '',N'', N'[]', 1, 9999
-		EXEC [apiGet].[Finance_GetAgentSMSByCompNoWithFilter]  '1000010016', '+853-62290222', 10, '', '',N'', N'[]', 1, 9999
+		EXEC [apiGet].[Finance_GetAgentSMSByCompNoWithFilter]  '1000010016', '+853-66663300', 90, '', '',N'[]', N'[]', 1, 9999
+		EXEC [apiGet].[Finance_GetAgentSMSByCompNoWithFilter]  '1000010016', '+853-62290222', 10, '', '',N'[]', N'[]', 1, 9999
 
 	*/
 )
@@ -95,12 +95,19 @@ BEGIN
 	)
 	SELECT Keywords.value
 	FROM OPENJSON(@pMsgKeywords) AS Keywords
-	IF @@rowcount = 0 BEGIN
+	IF @@ROWCOUNT = 0 BEGIN
 		INSERT INTO @sFilter (Keyword)
 		VALUES               ('')
 	END 
 
 	--------------------------------------------------------------------------------------------------------------------------------
+	
+	IF @pToDate IS NULL BEGIN
+		SET @pToDate = '9999-12-31'
+	END
+	ELSE IF @pToDate < '9999-12-31' BEGIN
+		SET @pToDate = DATEADD(DAY, 1, @pToDate)
+	END
 
 	;WITH cteAllSMS AS
 	(
@@ -127,9 +134,9 @@ BEGIN
 	),
 	cteSMSMessage AS 
 	(
-		SELECT esm.RowID,esm.wRefRowID,esm.wLang,esm.wMessage, 'ROLLSMARY' AS wDB FROM RollsMary.dbo.eSMSMessage esm
+		SELECT esm.RowID, esm.wRefRowID, esm.wLang, esm.wMessage, 'ROLLSMARY' AS wDB FROM RollsMary.dbo.eSMSMessage esm
 		UNION ALL
-		SELECT sm.RowID,sm.RefRowID AS wRefRowID,sm.Lang AS wLang,sm.[Message] AS wMessage, 'SUNERP' AS wDB FROM SUNERP.dbo.SMSMessage sm
+		SELECT sm.RowID, sm.RefRowID AS wRefRowID, sm.Lang AS wLang, sm.[Message] AS wMessage, 'SUNERP' AS wDB FROM SUNERP.dbo.SMSMessage sm
 	),
 	cteAllSMSMessages AS 
 	(
@@ -137,10 +144,11 @@ BEGIN
 			sd.wAgentCodeIn,
 			sd.wSendDateTime AS wSendDateTime,
 			sh.wType AS wSMSType,
-			us.wSMSGrp AS wSMSGrp,
-			(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) END) AS wCompNo,
+			--(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN 9990 ELSE (CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) END) AS wCompNo,
+			(CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END) AS wCompNo,
 			sh.RowID AS wMessageId,
-			(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE c.wCName END) AS wCompCName,
+			--(CASE WHEN sh.wType IN ('SMS_MONTHLYINT','SMS_STORE','SMS_TRANSFER_CENTRE') THEN N'戶口理財' ELSE c.wCName END) AS wCompCName,
+			c.wCName AS wCompCName,
 			esm.wMessage AS wMessage,
 			sd.wTel
 		FROM 
@@ -148,17 +156,18 @@ BEGIN
 			INNER JOIN cteAllSMSDtl sd WITH (NOLOCK) ON sh.RowID =sd.wRefRowID AND sd.wDB = sh.wDB
 			INNER JOIN cteSMSMessage esm ON sh.RowID = esm.wRefRowID AND sd.wLang = esm.wLang AND esm.wDB = sd.wDB
 			INNER JOIN RollsMary.dbo.mCompany c WITH (NOLOCK) ON c.wCompNo = (CASE WHEN ISNULL(sh.wCompNo,0) = 0 THEN 95 ELSE sh.wCompNo END)		
-			LEFT JOIN RollsMary.dbo.mUsrSMSGroup us WITH (NOLOCK) ON us.wSMSType = sh.wType AND us.wType = 'AGENT'
+		--	LEFT JOIN RollsMary.dbo.mUsrSMSGroup us WITH (NOLOCK) ON us.wSMSType = sh.wType AND us.wType = 'AGENT'
 		WHERE 
 			sd.wTel = @pTel	
-			AND (@pCompNo = 0 OR @pCompNo = sh.wCompNo)
-			AND (isnull(sd.wSMSProvider,'') !='INT')
-			AND (sd.wSendSMS='Y')	  
-			AND (isnull(sh.wSendType,'') !='MANAGE')
-		GROUP BY sd.wAgentCodeIn, sd.wSendDateTime, sh.wType, us.wSMSGrp, sh.wCompNo, sh.RowID, c.wCName, esm.wLang, esm.wMessage, sd.wTel
+			--AND (@pCompNo = 0 OR @pCompNo = sh.wCompNo)
+			AND (ISNULL(sd.wSMSProvider,'') <> 'INT')
+			AND (sd.wSendSMS = 'Y')	  
+			AND (ISNULL(sh.wSendType,'') <> 'MANAGE')
+		GROUP BY sd.wAgentCodeIn, sd.wSendDateTime, sh.wType,  sh.wCompNo, sh.RowID, c.wCName, esm.wLang, esm.wMessage, sd.wTel
 	), 
 	cteUsrSMSGroup AS (
-		SELECT DISTINCT sdt.DisplayType AS wSMSType, sdt.Title AS wDesc
+		SELECT DISTINCT 
+			sdt.DisplayType AS wSMSType, sdt.Title AS wDesc
 		FROM SUNERP.dbo.SMSDisplayType sdt
 	), 
 	cteFilteredSMSMessages AS (
@@ -172,7 +181,6 @@ BEGIN
 			CTE.wAgentCodeIn,
 			CTE.wSendDateTime,
 			CTE.wSMSType,
-			CTE.wSMSGrp,
 			CTE.wCompNo,
 			CTE.wMessageId,
 			CTE.wCompCName,
@@ -215,10 +223,10 @@ BEGIN
 	WHERE (es.wAgentCodeIn = @pAgentCodeIn OR @pAgentCodeIn = '')
 			AND (es.wTel = @pTel OR @pTel IS NULL)
 			AND (es.wCompNo = @pCompNo OR @pCompNo IS NULL)
-			AND	(ISNULL(@pFromDate,'') = ''  OR  @pFromDate <= es.wSendDateTime) 
-			AND (ISNULL(@pToDate,'') = '' OR  @pToDate >= es.wSendDateTime)
+			AND	(ISNULL(@pFromDate, '') = ''  OR  @pFromDate <= es.wSendDateTime) 
+			AND (ISNULL(@pToDate, '') = '' OR @pToDate > es.wSendDateTime)
 			AND es.KeywordId IN (SELECT MAX(KeywordId) FROM @sFilter)
-			
+
 --------------------------------------------------------------------------------------------------------------------------------
 
 	IF ((SELECT COUNT(smsGrp) FROM #sDataSet_FiterSMSGrp) > 0)

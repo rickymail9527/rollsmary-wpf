@@ -319,8 +319,9 @@ namespace RollsMary.Agent.ViewModel {
             EditAgentSMSTypeCommand = new RelayCommand(EditAgentSMSType);
             ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             ShowMemberIDTelNoCommand = new RelayCommand<object>((param) => OnShowMemberIDTelNoCommand(param));
-            ExportCustWinLossCommand = new RelayCommand(OnExportCustWinLossCommand);
-
+            UnlockAgentIVRLockCommand = new RelayCommand(OnUnlockAgentIVRLockCommand);
+            UnlockAgentAccLockCommand = new RelayCommand(OnUnlockAgentAccLockCommand);
+			ExportCustWinLossCommand = new RelayCommand(OnExportCustWinLossCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
             Messenger.Default.Register<MessengerAction>(this, OnReladData);
@@ -394,6 +395,10 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand EditMDAgentCommand { get; private set; }
 
         public RelayCommand EditAgentSMSTypeCommand { get; private set; }
+
+        public RelayCommand UnlockAgentIVRLockCommand { get; private set; }
+
+        public RelayCommand UnlockAgentAccLockCommand { get; private set; }
 
         public RelayCommand<object> ShowMemberIDTelNoCommand { get; private set; }
 
@@ -2827,6 +2832,10 @@ namespace RollsMary.Agent.ViewModel {
                             VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = VisRollingCentre = VisEditAgentSMSType = Visibility.Visible;
 
                             VisAuthentication = Visibility.Visible;
+
+                            VisUnlockAgentAccLockButton = Visibility.Visible;
+                            VisUnlockAgentIVRLockButton = Visibility.Visible;
+
                             //wDisplay = "N";
 
                             if ((AgentSummaryData.wShareLevel ?? 1).Equals(1) && !AgentSummaryData.wIsShareGrp.Equals("Y")) {
@@ -2865,7 +2874,6 @@ namespace RollsMary.Agent.ViewModel {
                         VisGroupMarkerInfo = AgentSummaryData.wIsExtGrp == 'Y' && !base.IsPopup ? Visibility.Visible : Visibility.Collapsed;
 
                         VisChipTranCurrExchange = SysInfo.mSysTable.Where(w => w.wItemCode == "RATE_CARD").Select(m => m.wValue).FirstOrDefault() == AgentCodeIn ? Visibility.Visible : Visibility.Collapsed;
-
 
                         if (AgentSummaryData.wType != "AGENT") {
                             //IsShowPointsStatus = IsShowCreditStatus = IsShowCreditControl = IsShowLastestWinLoss = IsShowMemberCard = false;
@@ -4901,6 +4909,26 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        private void OnUnlockAgentIVRLockCommand() {
+            CreatePopup(typeof(AgentAccountLockLstView), "", new ModelBase() {
+                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                bData = AgentSummaryData,
+                bType = "IVR_LOCK",
+                bFunctionCd = ViewModelCode.AGENTACCOUNTLOCK,
+            }, true, ActionType.SEARCH);
+        }
+
+        private void OnUnlockAgentAccLockCommand() {
+            CreatePopup(typeof(AgentAccountLockLstView), "", new ModelBase() {
+                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                bData = AgentSummaryData,
+                bType = "ACCOUNT_LOCK",
+                bFunctionCd = ViewModelCode.AGENTACCOUNTLOCK,
+            }, true, ActionType.SEARCH);
+        }
+
+
+
         private void OnNextAgentPhotoCommand() {
             if (__curAgentPhotoIndex + 1 == UcPhotoVMLst.Count)
                 __curAgentPhotoIndex = 0;
@@ -5725,6 +5753,14 @@ namespace RollsMary.Agent.ViewModel {
 
         private Visibility _VisEditAgentSMSType = Visibility.Collapsed;
         public Visibility VisEditAgentSMSType { get { return _VisEditAgentSMSType; } set { Set(() => VisEditAgentSMSType, ref _VisEditAgentSMSType, value); } }
+
+
+        //Unlock
+        private Visibility __visUnlockAgentAccLockButton = Visibility.Collapsed;
+        public Visibility VisUnlockAgentAccLockButton { get { return __visUnlockAgentAccLockButton; } set { Set(() => VisUnlockAgentAccLockButton, ref __visUnlockAgentAccLockButton, value); } }
+
+        private Visibility __visUnlockAgentIVRLockButton = Visibility.Collapsed;
+        public Visibility VisUnlockAgentIVRLockButton { get { return __visUnlockAgentIVRLockButton; } set { Set(() => VisUnlockAgentIVRLockButton, ref __visUnlockAgentIVRLockButton, value); } }
 
 
         #endregion Button Visibilty

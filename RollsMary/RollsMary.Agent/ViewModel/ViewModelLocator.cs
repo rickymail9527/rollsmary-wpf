@@ -105,6 +105,8 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Register<AgentSMSMessageWithTelViewModel>();
             SimpleIoc.Default.Register<Popup.PopupAgentDtlLogChangeViewModel>();
             SimpleIoc.Default.Register<CustomerManagementCefViewModel>();
+
+            SimpleIoc.Default.Register<AgentAccountLockLstViewModel>();
             SimpleIoc.Default.Register<Popup.PopupAgentPrintCardViewModel>();
         }
 
@@ -552,6 +554,13 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static AgentAccountLockLstViewModel AgentAccountLockLst(string pKey) {
+            string _key = Func.Get_OrgTypeKey(typeof(AgentAccountLockLstViewModel));
+            AgentAccountLockLstViewModel _vm = ServiceLocator.Current.GetInstance<AgentAccountLockLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IAgentRepository>();
             SimpleIoc.Default.Unregister<AgentDtlViewModel>();
@@ -635,6 +644,8 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupAgentDtlLogChangeViewModel>();
             SimpleIoc.Default.Unregister<CustomerManagementCefViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupAgentPrintCardViewModel>();
+
+            SimpleIoc.Default.Unregister<AgentContactLstViewModel>();
         }
     }
 }

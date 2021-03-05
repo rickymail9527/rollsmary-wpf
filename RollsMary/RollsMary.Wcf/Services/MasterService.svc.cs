@@ -1840,6 +1840,21 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
+        public string SetAgentScInfo(SetAgentScInfoRt pRt) {
+            int? _errCode = 0;
+            string _msg = String.Empty;
+            string _rtn;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn = _info.SetAgentScInfo(pRt, ref _errCode, ref _msg);
+            } catch (Exception _ex) {
+                _rtn = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rtn;
+        }
+
+
         #region ExcludeUser
         public GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt) {
             GetExcludeUserRp _rp = new GetExcludeUserRp();
@@ -1890,7 +1905,6 @@ namespace RollsMary.Wcf.Services {
         }
 
         #endregion Excludeuser
-
 
     }
 }

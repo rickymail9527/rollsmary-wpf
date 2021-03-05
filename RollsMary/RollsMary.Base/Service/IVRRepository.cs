@@ -240,7 +240,20 @@ namespace RollsMary.Base.Service {
 
             using (var _client = CreateClient()) {
                 try {
-                    _rtn =await _client.GetApiLookUpAsync(pRt);
+                    _rtn = await _client.GetApiLookUpAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetUsrSMSTel_ByTelRp GetUsrSMSTel_ByTel(GetUsrSMSTel_ByTelRt pRt) {
+            GetUsrSMSTel_ByTelRp _rtn = new GetUsrSMSTel_ByTelRp();
+
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUsrSMSTel_ByTel(pRt);
                 } catch (Exception) {
                     throw;
                 }

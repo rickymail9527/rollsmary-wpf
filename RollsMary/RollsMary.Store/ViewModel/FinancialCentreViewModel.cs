@@ -1359,6 +1359,12 @@ namespace RollsMary.Store.ViewModel {
                 FilterText_AC = "";
                 FilterText_RefNo = "";
 
+                if (FinancialActionType == "REPAYMENT" || !string.IsNullOrEmpty(wRollingBatchGuid)) {
+                    IsWithStore = true;
+                } else {
+                    IsWithStore = false;
+                }
+
             }
         }
 
