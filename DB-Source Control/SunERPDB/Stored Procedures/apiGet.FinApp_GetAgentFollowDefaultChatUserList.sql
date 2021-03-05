@@ -196,7 +196,7 @@ BEGIN
 		eust.wDialCode,
 		eust.wTel,
 		eust.wAgentCodeIn
-	FROM Rollsmary.dbo.eUsrSMSTel eust
+	FROM RollsMary.dbo.eUsrSMSTel eust
 	INNER JOIN cteFollowPhoneNoRelatedAgent cfpnra ON cfpnra.wAgentCodeIn = eust.wAgentCodeIn
 	INNER JOIN SUNERP.dbo.FinAppLoginInfo ali ON ali.DialCode = eust.wDialCode AND ali.Tel = eust.wTel AND ali.IsActive = 'Y'
 	WHERE eust.wSMSGrp = 'TEL_GRP_APP' 
@@ -206,63 +206,64 @@ BEGIN
 	---------------------------------------------------------------
 	-- #sTempTable_Result
 
-	;WITH cteTmpFollowPhoneNo AS (
-		SELECT
-			wDialCode,
-			wTel,
-			MIN(wAgentCodeIn) AS wAgentCodeInForCName
-		FROM #sTempTable_FollowPhoneNo 
-		GROUP BY
-			wDialCode,
-			wTel
-	)
-	INSERT INTO #sTempTable_Result (
-		wAgentCode,
-		wAgentCode_Old,
-		wUserCodeIn,
-		wDialCode,
-		wTel,
-		wCName,
-		wEName,
-		wAgentCode_Src,
-		wDeptCode_Display,
-		wType
-	)
-	SELECT 
-		STUFF((
-			SELECT 
-				',' + ma2.wAgentCode_Display + N' | ' + (
-					SELECT TOP(1)
-						wTitle
-					FROM RollsMary.dbo.mLookUp pmlu 
-					WHERE pmlu.wType = 'AUTH_IDENT'
-					AND ISNULL(pmlu.wCode, '') <> ''
-					AND CASE WHEN wCode = 'AGENT' THEN wCode ELSE 'AUTH' END = ma2.wType AND CASE WHEN wCode = 'AGENT' THEN '' ELSE wCode END = ISNULL(ma2.wAuthIdentity, '')
-				)
-			FROM #sTempTable_FollowPhoneNoRelatedAgentPhoneNo ttfp
-			INNER JOIN Rollsmary.dbo.mAgent ma2 ON ma2.wAgentCodeIn = ttfp.wAgentCodeIn AND ma2.wStatus = 'A'
-			WHERE ttfp.wDialCode = ttfp_d.wDialCode AND ttfp.wTel = ttfp_d.wTel
-			FOR XML PATH('')
-		), 1, 1, '') AS wAgentCode,
-		STUFF((
-			SELECT DISTINCT
-				',' + ma2.wAgentCode_Old
-			FROM #sTempTable_FollowPhoneNoRelatedAgentPhoneNo ttfp
-			INNER JOIN Rollsmary.dbo.mAgent ma2 ON ma2.wAgentCodeIn = ttfp.wAgentCodeIn AND ma2.wStatus = 'A'
-			WHERE ttfp.wDialCode = ttfp_d.wDialCode AND ttfp.wTel = ttfp_d.wTel
-			FOR XML PATH('')
-		), 1, 1, '') AS wAgentCode_Old,
-		'' AS wUserCodeIn,
-		ttfp_d.wDialCode,
-		ttfp_d.wTel,
-		ma.wCName,
-		ma.wEName,
-		ma.wAgentCode_Src,
-		'' AS wDeptCode_Display,
-		'AGENT' AS wType
-	FROM cteTmpFollowPhoneNo ttfp_d
-	INNER JOIN Rollsmary.dbo.mAgent ma ON ttfp_d.wAgentCodeInForCName = ma.wAgentCodeIn AND ma.wStatus = 'A'
-
+	;WITH cteTmpFollowPhoneNo
+		 AS (SELECT wDialCode,
+					wTel,
+					Min(wAgentCodeIn) AS wAgentCodeInForCName
+			 FROM   #sTempTable_FollowPhoneNo
+			 GROUP  BY wDialCode,
+					   wTel)
+	INSERT INTO #sTempTable_Result
+				(wAgentCode,
+				 wAgentCode_Old,
+				 wUserCodeIn,
+				 wDialCode,
+				 wTel,
+				 wCName,
+				 wEName,
+				 wAgentCode_Src,
+				 wDeptCode_Display,
+				 wType)
+	SELECT Stuff((SELECT ',' + ma2.wAgentCode_Display + N' | '
+						 + (SELECT TOP(1) wTitle
+							FROM   RollsMary.dbo.mLookUp pmlu
+							WHERE  pmlu.wType = 'AUTH_IDENT'
+								   AND ISNULL(pmlu.wCode, '') <> ''
+								   AND CASE
+										 WHEN wCode = 'AGENT' THEN wCode
+										 ELSE 'AUTH'
+									   END = ma2.wType
+								   AND CASE
+										 WHEN wCode = 'AGENT' THEN ''
+										 ELSE wCode
+									   END = ISNULL(ma2.wAuthIdentity, ''))
+				  FROM   #sTempTable_FollowPhoneNoRelatedAgentPhoneNo ttfp
+						 INNER JOIN Rollsmary.dbo.mAgent ma2
+								 ON ma2.wAgentCodeIn = ttfp.wAgentCodeIn
+									AND ma2.wStatus = 'A'
+				  WHERE  ttfp.wDialCode = ttfp_d.wDialCode
+						 AND ttfp.wTel = ttfp_d.wTel
+				  FOR XML PATH('')), 1, 1, '') AS wAgentCode,
+		   Stuff((SELECT DISTINCT ',' + ma2.wAgentCode_Old
+				  FROM   #sTempTable_FollowPhoneNoRelatedAgentPhoneNo ttfp
+						 INNER JOIN Rollsmary.dbo.mAgent ma2
+								 ON ma2.wAgentCodeIn = ttfp.wAgentCodeIn
+									AND ma2.wStatus = 'A'
+				  WHERE  ttfp.wDialCode = ttfp_d.wDialCode
+						 AND ttfp.wTel = ttfp_d.wTel
+				  FOR XML PATH('')), 1, 1, '') AS wAgentCode_Old,
+		   ''                                  AS wUserCodeIn,
+		   ttfp_d.wDialCode,
+		   ttfp_d.wTel,
+		   ma.wCName,
+		   ma.wEName,
+		   ma.wAgentCode_Src,
+		   ''                                  AS wDeptCode_Display,
+		   'AGENT'                             AS wType
+	FROM   cteTmpFollowPhoneNo ttfp_d
+		   INNER JOIN Rollsmary.dbo.mAgent ma
+				   ON ttfp_d.wAgentCodeInForCName = ma.wAgentCodeIn
+					  AND ma.wStatus = 'A' 
 
 	INSERT INTO #sTempTable_Result (
 		wAgentCode,
@@ -283,7 +284,7 @@ BEGIN
 		'' AS wDialCode,
 		'' AS wTel,
 		usr.wCName AS wCName, 
-		'' AS wEName,
+		usr.wName AS wEName,
 		'' AS wAgentCode_Src,
 		CASE WHEN mD.wDeptCode_Display = '' THEN mD.wCName ELSE mD.wDeptCode_Display END AS wDeptCode_Display,
 		'AGENTFOLLOW' AS wType
@@ -294,6 +295,8 @@ BEGIN
 	INNER JOIN RollsMary.dbo.mFunction AS mf ON mf.wFunctionCd = 'SUNPPL_SUNCHAT' AND mrf.wFunctionCd = mf.wFunctionCd AND mf.wActionType = 'MENU' AND mrf.wActionType = mf.wActionType AND mf.wStatus = 'A'
 	WHERE usr.wStatus = 'ACTIVE'
 	AND usr.RowID <> @pRowID
+
+	---------------------------------------------------------------
 
 	SELECT * FROM #sTempTable_Result
 

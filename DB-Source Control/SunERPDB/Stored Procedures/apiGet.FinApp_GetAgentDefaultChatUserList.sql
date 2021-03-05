@@ -7,6 +7,8 @@ CREATE PROCEDURE [apiGet].[FinApp_GetAgentDefaultChatUserList]
 (
 /*
 	EXEC [apiGet].[FinApp_GetAgentDefaultChatUserList] @pDialCode = '86', @pTel = '88660001234'
+
+	-- 2021-03-05, remove sub query
 */
 	@pDialCode VARCHAR(5),
 	@pTel      VARCHAR(20)
@@ -31,6 +33,7 @@ BEGIN
 	-- DBML
 	IF 1 = 0 BEGIN
 		SELECT * FROM @sTempTable_Result
+		RETURN;
 	END
 
 	DECLARE @sTempTable_RelatedAgent TABLE (
@@ -44,6 +47,8 @@ BEGIN
 		wTel			  VARCHAR(20),
 		wAgentCodeIn      VARCHAR(50)
 	)
+
+	---------------------------------------------
 
 	INSERT INTO @sTempTable_RelatedAgent (
 		wAgentCodeIn,
@@ -64,6 +69,27 @@ BEGIN
 	AND eust.wSMSGrp = 'TEL_GRP_APP' 
 	AND eust.wStatus <> 'T'
 	
+	---------------------------------------------
+
+	;WITH cteTempAgentCodeIn AS (
+		SELECT 
+			wAgentCodeIn  AS wAgentCodeIn
+		FROM @sTempTable_RelatedAgent
+		UNION
+		SELECT 
+			ma.wAgentCodeIn  AS wAgentCodeIn
+		FROM RollsMary.dbo.mAgent ma 
+		WHERE ma.wAgentCodeIn IN (
+			SELECT wUpLvlAgentCodeIn AS wAgentCodeIn FROM @sTempTable_RelatedAgent WHERE wType = 'AUTH'
+		) AND ma.wStatus = 'A'
+		UNION
+		SELECT 
+			ma.wAgentCodeIn  AS wAgentCodeIn
+		FROM RollsMary.dbo.mAgent ma 
+		WHERE ma.wUpLvlAgentCodeIn IN (
+			SELECT wAgentCodeIn FROM @sTempTable_RelatedAgent WHERE wType = 'AGENT'
+		) AND ma.wStatus = 'A'
+	)
 	INSERT INTO @sTempTable_RelatedAgentPhoneNo (
 		wDialCode,
 		wTel,
@@ -75,28 +101,22 @@ BEGIN
 		eust.wAgentCodeIn
 	FROM Rollsmary.dbo.eUsrSMSTel eust
 	INNER JOIN SUNERP.dbo.FinAppLoginInfo ali ON ali.DialCode = eust.wDialCode AND ali.Tel = eust.wTel AND ali.IsActive = 'Y'
+	INNER JOIN cteTempAgentCodeIn cta ON cta.wAgentCodeIn = eust.wAgentCodeIn
 	WHERE eust.wSMSGrp = 'TEL_GRP_APP' 
 	AND eust.wStatus <> 'T'
-	AND eust.wAgentCodeIn IN (
-		SELECT 
-			wAgentCodeIn 
-		FROM @sTempTable_RelatedAgent
-		UNION
-		SELECT 
-			ma.wAgentCodeIn 
-		FROM RollsMary.dbo.mAgent ma 
-		WHERE ma.wAgentCodeIn IN (
-			SELECT wUpLvlAgentCodeIn AS wAgentCodeIn FROM @sTempTable_RelatedAgent WHERE wType = 'AUTH'
-		) AND ma.wStatus = 'A'
-		UNION
-		SELECT 
-			ma.wAgentCodeIn
-		FROM RollsMary.dbo.mAgent ma 
-		WHERE ma.wUpLvlAgentCodeIn IN (
-			SELECT wAgentCodeIn FROM @sTempTable_RelatedAgent WHERE wType = 'AGENT'
-		) AND ma.wStatus = 'A'
+
+	---------------------------------------------
+
+	;WITH cteTtrapn_d AS (
+		SELECT
+			wDialCode,
+			wTel,
+			MIN(wAgentCodeIn) AS wAgentCodeInForCName
+		FROM @sTempTable_RelatedAgentPhoneNo 
+		GROUP BY
+			wDialCode,
+			wTel
 	)
-	
 	INSERT INTO @sTempTable_Result (
 		wAgentCode,
 		wAgentCode_Old,
@@ -141,19 +161,41 @@ BEGIN
 		'N' AS wIsMainInCharge,
 		'AGENT' AS wType,
 		'' AS wADAccount
-	FROM (
-		SELECT
-			wDialCode,
-			wTel,
-			MIN(wAgentCodeIn) AS wAgentCodeInForCName
-		FROM @sTempTable_RelatedAgentPhoneNo 
-		GROUP BY
-			wDialCode,
-			wTel
-	) ttrapn_d
+	FROM cteTtrapn_d ttrapn_d 
 	INNER JOIN Rollsmary.dbo.mAgent ma ON ttrapn_d.wAgentCodeInForCName = ma.wAgentCodeIn AND ma.wStatus = 'A'
 	WHERE NOT (ttrapn_d.wDialCode = @pDialCode AND ttrapn_d.wTel = @pTel)
 
+	---------------------------------------------
+
+	;WITH cteTempAgentDT AS (
+		SELECT wAgentCodeIn FROM @sTempTable_RelatedAgent WHERE wType = 'AGENT' OR (wType = 'AUTH' AND wAuthIdentity = 'OWNER') 
+		UNION
+		SELECT wUpLvlAgentCodeIn AS wAgentCodeIn FROM @sTempTable_RelatedAgent WHERE wType = 'AUTH' AND wAuthIdentity <> 'OWNER'
+	), ctetempAgentFollow AS (
+		SELECT
+			usr.RowID,
+			usr.wCName,
+			mD.wDeptCode_Display,
+			MAX(afd.wIsMainInCharge) AS wIsMainInCharge, -- use MAX() to choose Y instead of N
+			usr.wADAccount
+		FROM Rollsmary.dbo.mAgentFollow af
+		INNER JOIN Rollsmary.dbo.mAgentFollowDtl afd ON af.RowID = afd.wAgentFollowRid AND afd.wYearMth = '' -- Empty = current following
+		INNER JOIN Rollsmary.dbo.mUsr usr ON afd.wUsrRid = usr.RowID
+		INNER JOIN Rollsmary.dbo.mDepartment mD ON usr.wDept = mD.wCode AND usr.wLineGrp = md.wUserLineGrp AND mD.wActive = 'A'
+		INNER JOIN RollsMary.dbo.mRole AS mr ON usr.wRoleCd = mr.wRoleCd
+		INNER JOIN RollsMary.dbo.mRoleFunction AS mrf ON mr.RowID = mrf.wRoleRid AND mrf.wStatus = 'A'
+		INNER JOIN RollsMary.dbo.mFunction AS mf ON mf.wFunctionCd = 'SUNPPL_SUNCHAT' AND mrf.wFunctionCd = mf.wFunctionCd AND mf.wActionType = 'MENU' AND mrf.wActionType = mf.wActionType AND mf.wStatus = 'A'
+		INNER JOIN cteTempAgentDT ctd  ON ctd.wAgentCodeIn = af.wAgentCodeIn
+		WHERE af.wStatus = 'A' 
+			AND afd.wStatus = 'A' 
+			AND usr.wStatus = 'ACTIVE'
+			AND afd.wYearMth = '' -- Empty = current following
+		GROUP BY
+			usr.RowID,
+			usr.wCName,
+			mD.wDeptCode_Display,
+			usr.wADAccount
+	)
 	INSERT INTO @sTempTable_Result (
 		wAgentCode_Old,
 		wUserCodeIn,
@@ -175,34 +217,10 @@ BEGIN
 		wIsMainInCharge,
 		'AGENTFOLLOW' AS wType,
 		wADAccount
-	FROM (
-		SELECT
-			usr.RowID,
-			usr.wCName,
-			mD.wDeptCode_Display,
-			MAX(afd.wIsMainInCharge) AS wIsMainInCharge, -- use MAX() to choose Y instead of N
-			usr.wADAccount
-		FROM Rollsmary.dbo.mAgentFollow af
-		INNER JOIN Rollsmary.dbo.mAgentFollowDtl afd ON af.RowID = afd.wAgentFollowRid AND afd.wYearMth = '' -- Empty = current following
-		INNER JOIN Rollsmary.dbo.mUsr usr ON afd.wUsrRid = usr.RowID
-		INNER JOIN Rollsmary.dbo.mDepartment mD ON usr.wDept = mD.wCode AND usr.wLineGrp = md.wUserLineGrp AND mD.wActive = 'A'
-		INNER JOIN RollsMary.dbo.mRole AS mr ON usr.wRoleCd = mr.wRoleCd
-		INNER JOIN RollsMary.dbo.mRoleFunction AS mrf ON mr.RowID = mrf.wRoleRid AND mrf.wStatus = 'A'
-		INNER JOIN RollsMary.dbo.mFunction AS mf ON mf.wFunctionCd = 'SUNPPL_SUNCHAT' AND mrf.wFunctionCd = mf.wFunctionCd AND mf.wActionType = 'MENU' AND mrf.wActionType = mf.wActionType AND mf.wStatus = 'A'
-		WHERE af.wAgentCodeIn IN (
-			SELECT wAgentCodeIn FROM @sTempTable_RelatedAgent WHERE wType = 'AGENT' OR (wType = 'AUTH' AND wAuthIdentity = 'OWNER') 
-			UNION
-			SELECT wUpLvlAgentCodeIn AS wAgentCodeIn FROM @sTempTable_RelatedAgent WHERE wType = 'AUTH' AND wAuthIdentity <> 'OWNER'
-		)
-		AND af.wStatus = 'A' AND afd.wStatus = 'A' AND usr.wStatus = 'ACTIVE'
-		AND afd.wYearMth = '' -- Empty = current following
-		GROUP BY
-			usr.RowID,
-			usr.wCName,
-			mD.wDeptCode_Display,
-			usr.wADAccount
-	) A
+	FROM ctetempAgentFollow
 	ORDER BY wDeptCode_Display 
+
+	---------------------------------------------
 
 	SELECT * FROM @sTempTable_Result
 END
