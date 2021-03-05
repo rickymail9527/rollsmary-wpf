@@ -36,6 +36,11 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         public long pRowID { get; set; }
     }
 
+    public class AgentFollowGetTeamChatUserListRt {
+        [JsonProperty(PropertyName = "rowID")]
+        public long pRowID { get; set; }
+    }
+
     public class AgentFollowGetChatUserInfoRt {
         [JsonProperty(PropertyName = "username")]
         public string pUsername { get; set; }

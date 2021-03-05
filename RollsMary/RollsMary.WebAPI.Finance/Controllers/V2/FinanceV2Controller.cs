@@ -444,9 +444,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         //2.6 Get Agent SMS By MessageId  訊息功能-訊息內容
         [ActionName("getAgentSMSByMessageId")]
         [HttpPost]
-        [SystemMaintenanceFilter]
-        //[DeviceHashActionFilter]
-        //[JwtAuthActionFilterV2]  --For Push Message 
+        //[SystemMaintenanceFilter]
         public IHttpActionResult GetAgentSMSByMessageId([FromBody] GetAgentSMSByMessageIdRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetAgentSMSByMessageId(pRt);
@@ -1286,6 +1284,17 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         public IHttpActionResult AgentFollowGetUserAgentList([FromBody] AgentFollowGetChatUserInfoRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.AgentFollowGetUserAgentList(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 20.8 客服-獲取隊伍跟進用戶列表
+        //20.8 Agent Follow Get Chat User List 客服-獲取隊伍跟進用戶列表
+        [ActionName("agentFollowGetTeamChatUserList")]
+        [HttpPost]
+        public IHttpActionResult AgentFollowGetTeamChatUserList([FromBody] AgentFollowGetTeamChatUserListRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.AgentFollowGetTeamChatUserList(pRt);
             return Ok(_rp);
         }
         #endregion

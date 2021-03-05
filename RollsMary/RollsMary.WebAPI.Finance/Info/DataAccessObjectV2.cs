@@ -6943,6 +6943,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             var __rp = new GetAgentPostRp();
                             __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPostRp>(_SFBOEndPoint, "/api/mary/agent/post", _rt, 5000, Share.Utils.CallApiMethod.GET);
+                            Logging("GetPost (GetAgentPost)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(__rp), __rp.code == 0 ? 200 : 400, 0, "", __rp.code, __rp.message);
+
                             if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
                                 _errCode = __rp.code;
                                 _errMsg = __rp.message;
@@ -7011,6 +7013,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             var __rp = new GetAgentPopupPostRp();
                             __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPopupPostRp>(_SFBOEndPoint, "/api/mary/agent/post/popup", _rt, 5000, Share.Utils.CallApiMethod.GET);
+                            Logging("GetPopupPost (GetAgentPopupPost)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(__rp), __rp.code == 0 ? 200 : 400, 0, "", __rp.code, __rp.message);
+
                             if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
                                 _errCode = __rp.code;
                                 _errMsg = __rp.message;
@@ -7079,6 +7083,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             var __rp = new GetAgentPostDetailRp();
                             __rp = RollsMary.Share.Utils.CallApi_JsonStr<GetAgentPostDetailRp>(_SFBOEndPoint, "/api/mary/agent/post/detail", _rt, 5000, Share.Utils.CallApiMethod.GET);
+                            Logging("GetPostDetail (GetAgentPostDetail)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(__rp), __rp.code == 0 ? 200 : 400, 0, "", __rp.code, __rp.message);
+
                             if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
                                 _errCode = __rp.code;
                                 _errMsg = __rp.message;
@@ -7148,6 +7154,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                             };
                             var __rp = new ShareAgentPostRp();
                             __rp = RollsMary.Share.Utils.CallApi<ShareAgentPostRp>(_SFBOEndPoint, "/api/mary/agent/post/share", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                            Logging("SharePost (ShareAgentPost)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(__rp), __rp.code == 0 ? 200 : 400, 0, "", __rp.code, __rp.message);
+
                             if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
                                 _errCode = __rp.code;
                                 _errMsg = __rp.message;
@@ -7174,7 +7182,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         public LikePostRp LikePost(LikePostRt pRt, string token) {
             LikePostRp _rp = new LikePostRp();
             DateTime _now = DateTime.UtcNow;
-            string _tokenUID = "";
             int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -7200,6 +7207,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                         };
                         var __rp = new LikeAgentPostRp();
                         __rp = RollsMary.Share.Utils.CallApi<LikeAgentPostRp>(_SFBOEndPoint, "/api/mary/agent/post/like", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                        Logging("LikePost (LikeAgentPost)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(__rp), __rp.code == 0 ? 200 : 400, 0, "", __rp.code, __rp.message);
+
                         if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
                             _errCode = __rp.code;
                             _errMsg = __rp.message;
@@ -7231,7 +7240,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         public LikePostRp UnlikePost(LikePostRt pRt, string token) {
             LikePostRp _rp = new LikePostRp();
             DateTime _now = DateTime.UtcNow;
-            string _tokenUID = "";
             int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -7257,6 +7265,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                         };
                         var __rp = new LikeAgentPostRp();
                         __rp = RollsMary.Share.Utils.CallApi<LikeAgentPostRp>(_SFBOEndPoint, "/api/mary/agent/post/unlike", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                        Logging("UnlikePost (LikeAgentPost)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(__rp), __rp.code == 0 ? 200 : 400, 0, "", __rp.code, __rp.message);
+
                         if (__rp != null && !string.IsNullOrEmpty(__rp.message)) {
                             _errCode = __rp.code;
                             _errMsg = __rp.message;
@@ -7286,7 +7296,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         public GetRocketChatUserListRp AgentGetChatUserList(AgentGetChatUserListRt pRt) {
             GetRocketChatUserListRp _rp = new GetRocketChatUserListRp();
             DateTime _now = DateTime.UtcNow;
-            string _tokenUID = "";
             int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
             int? _errCode = 0;
             string _errMsg = string.Empty;
@@ -7323,6 +7332,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _rt.IsIncludeCSManagers = true;
 
                         _rp = RollsMary.Share.Utils.CallApi<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                        Logging("AgentGetChatUserList (GetRocketChatUserList)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp), _rp.code == 0 ? 200 : 400, 0, "", _rp.code, _rp.message);
+
                         if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
                             _errCode = _rp.code;
                             _errMsg = _rp.message;
@@ -7384,6 +7395,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                         _rt.IsIncludeCSManagers = false;
 
                         _rp = RollsMary.Share.Utils.CallApi<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                        Logging("AgentFollowGetChatUserList (GetRocketChatUserList)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp), _rp.code == 0 ? 200 : 400, 0, "", _rp.code, _rp.message);
+
                         if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
                             _errCode = _rp.code;
                             _errMsg = _rp.message;
@@ -7453,6 +7466,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _loginRt.chatUsers = JsonConvert.SerializeObject(_Lst);
 
                             _rp.RocketChat = RollsMary.Share.Utils.CallApi<LoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/follow/chat/login", _loginRt, 15000, Share.Utils.CallApiMethod.POST);
+                            Logging("AgentFollowChatLogin (LoginChatRoom)", _now, JsonConvert.SerializeObject(_loginRt), JsonConvert.SerializeObject(_rp), _rp.RocketChat.code == 0 ? 200 : 400, 0, "", _rp.RocketChat.code, _rp.RocketChat.message);
+
                             if (_rp.RocketChat != null && !string.IsNullOrEmpty(_rp.RocketChat.message)) {
                                 _errCode = _rp.RocketChat.code;
                                 _errMsg = _rp.RocketChat.message;
@@ -7521,6 +7536,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                             List<FinApp_GetAgentDefaultChatUserListResult> _Lst = _dc.FinApp_GetAgentDefaultChatUserList(pRt.pBaseDialCode, pRt.pBaseTel).ToList();
                             _loginRt.chatUsers = JsonConvert.SerializeObject(_Lst);
                             _rp.RocketChat = RollsMary.Share.Utils.CallApi<LoginChatRoomRp>(_SFBOEndPoint, "/api/mary/agent/chat/login", _loginRt, 15000, Share.Utils.CallApiMethod.POST);
+                            Logging("AgentChatLogin (LoginChatRoom)", _now, JsonConvert.SerializeObject(_loginRt), JsonConvert.SerializeObject(_rp.RocketChat), _rp.RocketChat.code == 0 ? 200 : 400, 0, "", _rp.RocketChat.code, _rp.RocketChat.message);
+
                         }
                     }
                 } catch (Exception _ex) {
@@ -7563,6 +7580,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                             Username = pRt.pUsername
                         };
                         GetRocketChatUserInfoRp _rcUserInfo = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatUserInfoRp>(_SFBOEndPoint, "/api/mary/agent/chat/info", _rt, 5000, Share.Utils.CallApiMethod.GET);
+                        Logging("AgentFollowGetChatUserInfo (GetRocketChatUserInfo)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rcUserInfo), _rcUserInfo.code == 0 ? 200 : 400, 0, "", _rcUserInfo.code, _rcUserInfo.message);
+
                         if (_rcUserInfo != null && !string.IsNullOrEmpty(_rcUserInfo.message)) {
                             _errCode = _rcUserInfo.code;
                             _errMsg = _rcUserInfo.message;
@@ -7629,6 +7648,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 deptCode = _agentFollow.wDeptCode_Display,
                             };
                             GetRocketChatUserInfoRp _rcUserInfo = RollsMary.Share.Utils.CallApi<GetRocketChatUserInfoRp>(_SFBOEndPoint, "/api/mary/agent/follow/chat/info", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                            Logging("AgentFollowGetSelfInfo (GetRocketChatUserInfo)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rcUserInfo), _rcUserInfo.code == 0 ? 200 : 400, 0, "", _rcUserInfo.code, _rcUserInfo.message);
+
                             if (_rcUserInfo != null && !string.IsNullOrEmpty(_rcUserInfo.message)) {
                                 _errCode = _rcUserInfo.code;
                                 _errMsg = _rcUserInfo.message;
@@ -7680,6 +7701,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                             Username = pRt.pUsername
                         };
                         GetRocketChatUserInfoRp _rcUserInfo = RollsMary.Share.Utils.CallApi_JsonStr<GetRocketChatUserInfoRp>(_SFBOEndPoint, "/api/mary/agent/chat/info", _rt, 5000, Share.Utils.CallApiMethod.GET);
+                        Logging("AgentFollowGetUserAgentList (GetRocketChatUserInfo)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rcUserInfo), _rcUserInfo.code == 0 ? 200 : 400, 0, "", _rcUserInfo.code, _rcUserInfo.message);
+
                         if (_rcUserInfo != null && !string.IsNullOrEmpty(_rcUserInfo.message)) {
                             _errCode = _rcUserInfo.code;
                             _errMsg = _rcUserInfo.message;
@@ -7712,6 +7735,78 @@ namespace RollsMary.WebAPI.Finance.Info {
             return _rp;
         }
         #endregion
+
+
+        #region 20.8 客服-獲取隊伍跟進用戶列表
+        /// <summary>
+        /// 20.8 [Sunpeople] Agent Follow Get Team Chat User List 客服-獲取隊伍跟進用戶列表
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetRocketChatUserListRp AgentFollowGetTeamChatUserList(AgentFollowGetTeamChatUserListRt pRt) {
+            GetRocketChatUserListRp _rp = new GetRocketChatUserListRp();
+            DateTime _now = DateTime.UtcNow;
+            int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt.pRowID <= 0) {
+                _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        //Call SF API Get RocketChat User List
+                        string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
+
+                        var _rt = new GetChatUserListRt();
+                        var _agentFollows = new List<string>();
+                        var _agentAuths = new List<string>();
+                        List<FinApp_GetAgentFollowTeamChatUserListResult> _Lst = _dc.FinApp_GetAgentFollowTeamChatUserList(pRt.pRowID).ToList();
+                        if (_Lst.Any()) {
+                            _Lst.ForEach(s => {
+                                if (s.wType == "AGENTFOLLOW") {
+                                    _agentFollows.Add(s.wUserCodeIn);
+                                }
+                            });
+                        }
+                        _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);
+                        _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
+                        _rt.IsIncludeCSManagers = false;
+
+                        _rp = RollsMary.Share.Utils.CallApi<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                        Logging("AgentFollowGetTeamChatUserList (GetRocketChatUserList)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp), _rp.code == 0 ? 200 : 400, 0, "", _rp.code, _rp.message);
+
+                        if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
+                            _errCode = _rp.code;
+                            _errMsg = _rp.message;
+                        } else if (_rp != null) {
+                            _rp.Agents.ForEach(s => {
+                                string _agentLogin = "";
+                                bool ok = s.CustomFields.TryGetValue("agentLogin", out _agentLogin);
+                                if (ok) {
+                                    s.AgentLogin = _agentLogin;
+                                }
+                            });
+                            if (_rp.AgentFollows == null) {
+                                _rp.AgentFollows = new Dictionary<string, List<RocketChatUserInfo>>();
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("AgentFollowGetTeamChatUserList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
 
         #region 21.1 系統維護-獲取維護詳情
         /// <summary>

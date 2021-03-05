@@ -34981,6 +34981,9 @@
   <data name="typeSUNPPL_SUNCHAT_Core" xml:space="preserve">
     <value>SunChat</value>
   </data>
+  <data name="typeSUNPPL_SUNCHATTEAM_Core" xml:space="preserve">
+    <value>SunChat Team</value>
+  </data>
   <data name="global_MsgErrSaveSensitiveData" xml:space="preserve">
     <value>敏感資料不能與戶口資料同時儲存</value>
   </data>
