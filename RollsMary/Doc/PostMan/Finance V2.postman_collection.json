@@ -34,14 +34,14 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/FinanceV2/getUserInfoByActionCode",
+							"raw": "http://{{api_domain}}/api/FinanceInternal/getUserInfoByActionCode",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
 							],
 							"path": [
 								"api",
-								"FinanceV2",
+								"FinanceInternal",
 								"getUserInfoByActionCode"
 							]
 						}
@@ -63,14 +63,14 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/FinanceV2/setRequestId",
+							"raw": "http://{{api_domain}}/api/FinanceInternal/setRequestId",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
 							],
 							"path": [
 								"api",
-								"FinanceV2",
+								"FinanceInternal",
 								"setRequestId"
 							]
 						}
@@ -92,14 +92,14 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/FinanceV2/setRequestId",
+							"raw": "http://{{api_domain}}/api/FinanceInternal/setRequestId",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
 							],
 							"path": [
 								"api",
-								"FinanceV2",
+								"FinanceInternal",
 								"setRequestId"
 							]
 						}
@@ -121,14 +121,14 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+							"raw": "http://{{api_domain}}/api/FinanceInternal/SetVerifyAllPass",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
 							],
 							"path": [
 								"api",
-								"FinanceV2",
+								"FinanceInternal",
 								"SetVerifyAllPass"
 							]
 						}
@@ -150,14 +150,14 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/FinanceV2/SetVerifyAllPass",
+							"raw": "http://{{api_domain}}/api/FinanceInternal/SetVerifyAllPass",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
 							],
 							"path": [
 								"api",
-								"FinanceV2",
+								"FinanceInternal",
 								"SetVerifyAllPass"
 							]
 						}
@@ -640,14 +640,14 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/Finance/setAccountInfoSetting",
+							"raw": "http://{{api_domain}}/api/FinanceInternal/setAccountInfoSetting",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
 							],
 							"path": [
 								"api",
-								"Finance",
+								"FinanceInternal",
 								"setAccountInfoSetting"
 							]
 						}
@@ -698,14 +698,14 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/Finance/CageLogin",
+							"raw": "http://{{api_domain}}/api/FinanceInternal/CageLogin",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
 							],
 							"path": [
 								"api",
-								"Finance",
+								"FinanceInternal",
 								"CageLogin"
 							]
 						}
@@ -1080,7 +1080,7 @@
 					"response": []
 				},
 				{
-					"name": "1.8.1 SetRequestId for TEL_ONETIME_LOGIN",
+					"name": "1.8.1 Set Request Id for TEL_ONETIME_LOGIN",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1109,7 +1109,7 @@
 					"response": []
 				},
 				{
-					"name": "1.8.2 SetRequestId for APPS_TEL_FIRST_LOGIN",
+					"name": "1.8.2 Set Request Id for APPS_TEL_FIRST_LOGIN",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1138,7 +1138,7 @@
 					"response": []
 				},
 				{
-					"name": "1.8.8 SetRequest for SET_TRANSFER_CENTRE",
+					"name": "1.8.8 Set Request Id for SET_TRANSFER_CENTRE",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1167,7 +1167,7 @@
 					"response": []
 				},
 				{
-					"name": "1.8.13 SetRequestId for RESET_PRIVATE_PASSWORD",
+					"name": "1.8.13 Set Request Id for RESET_PRIVATE_PASSWORD",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1196,7 +1196,7 @@
 					"response": []
 				},
 				{
-					"name": "1.8.14 SetRequestId for SET_PRIVATE_PASSWORD",
+					"name": "1.8.14 Set Request Id for SET_PRIVATE_PASSWORD",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1225,7 +1225,7 @@
 					"response": []
 				},
 				{
-					"name": "1.8.16 SetRequestId for RESET_AGENT_LOGIN_PW",
+					"name": "1.8.16 Set Request Id for RESET_AGENT_LOGIN_PW",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1254,7 +1254,7 @@
 					"response": []
 				},
 				{
-					"name": "1.8.17 SetRequestId for IVR_PIN_VERIFY",
+					"name": "1.8.17 Set Request Id for IVR_PIN_VERIFY",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1283,7 +1283,7 @@
 					"response": []
 				},
 				{
-					"name": "1.8.19 SetRequestId for IVR_PIN_RESET",
+					"name": "1.8.19 Set Request Id for IVR_PIN_RESET",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1312,7 +1312,7 @@
 					"response": []
 				},
 				{
-					"name": "1.9.1 SetVerifyAllPass for TEL_ONETIME_LOGIN",
+					"name": "1.9.1 Set Verify All Pass for TEL_ONETIME_LOGIN",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1341,7 +1341,7 @@
 					"response": []
 				},
 				{
-					"name": "1.9.2 SetVerifyAllPass for APPS_TEL_FIRST_LOGIN",
+					"name": "1.9.2 Set Verify All Pass for APPS_TEL_FIRST_LOGIN",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1399,7 +1399,7 @@
 					"response": []
 				},
 				{
-					"name": "1.9.13 SetVerifyAllPass for RESET_PRIVATE_PASSWORD",
+					"name": "1.9.13 Set Verify All Pass for RESET_PRIVATE_PASSWORD",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1428,7 +1428,7 @@
 					"response": []
 				},
 				{
-					"name": "1.9.14 SetVerifyAllPass for SET_PRIVATE_PASSWORD",
+					"name": "1.9.14 Set Verify All Pass for SET_PRIVATE_PASSWORD",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1457,7 +1457,7 @@
 					"response": []
 				},
 				{
-					"name": "1.9.16 SetVerifyAllPass for RESET_AGENT_LOGIN_PW",
+					"name": "1.9.16 Set Verify All Pass for RESET_AGENT_LOGIN_PW",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1486,7 +1486,7 @@
 					"response": []
 				},
 				{
-					"name": "1.9.17 SetVerifyAllPass for IVR_PIN_VERIFY",
+					"name": "1.9.17 Set Verify All Pass for IVR_PIN_VERIFY",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1515,7 +1515,7 @@
 					"response": []
 				},
 				{
-					"name": "1.9.19 SetVerifyAllPass for IVR_PIN_RESET",
+					"name": "1.9.19 Set Verify All Pass for IVR_PIN_RESET",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1544,7 +1544,7 @@
 					"response": []
 				},
 				{
-					"name": "1.9.24 SetVerifyAllPass for APPS_FORGOT_PASSWORD",
+					"name": "1.9.24 Set Verify All Pass for APPS_FORGOT_PASSWORD",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1573,7 +1573,7 @@
 					"response": []
 				},
 				{
-					"name": "1.9.26 SetVerifyAllPass for IVR_PIN_RESET",
+					"name": "1.9.26 Set Verify All Pass for IVR_PIN_RESET",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -1728,7 +1728,7 @@
 					"response": []
 				},
 				{
-					"name": "1.15 UserTelLogin",
+					"name": "1.15 User Tel Login",
 					"event": [
 						{
 							"listen": "test",
@@ -1798,7 +1798,7 @@
 					"response": []
 				},
 				{
-					"name": "1.16 GetCompanyList",
+					"name": "1.16 Get Company List",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -1988,7 +1988,7 @@
 					"response": []
 				},
 				{
-					"name": "1.22 UserActiveAccountByQRCode",
+					"name": "1.22 User Active Account By QR Code",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -4211,6 +4211,45 @@
 								"api",
 								"FinanceV2",
 								"agentFollowGetUserAgentList"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "20.8 [Sunpeople] Agent Follow Get Team Chat User List",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{maryToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"rowID\": 10000000010060\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{api_domain}}/api/FinanceV2/agentFollowGetTeamChatUserList",
+							"protocol": "http",
+							"host": [
+								"{{api_domain}}"
+							],
+							"path": [
+								"api",
+								"FinanceV2",
+								"agentFollowGetTeamChatUserList"
 							]
 						}
 					},
