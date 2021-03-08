@@ -74,6 +74,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.DirectoryServices" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Windows" />
@@ -638,9 +639,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService121.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService2.xsd">

@@ -9,9 +9,13 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Data.Linq;
+using System.DirectoryServices;
+using System.DirectoryServices.ActiveDirectory;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
@@ -2193,7 +2197,117 @@ namespace RollsMary.Data.Infos.Master {
                 throw new Exception(_ex.Message);
             }
         }
-		
+
+        public string GetLDAP(GetLDAPRt pRt, ref string pMsg) {
+            string msg = "";
+            List<LdapUserModel> LdapUserLst = new List<LdapUserModel>();
+            LdapUserLst = GetUserBySamAccountName(pRt.pUsrLst, ref msg);
+            int _term = 2;
+            int result;
+            if (LdapUserLst != null) {
+                foreach (LdapUserModel ldapUser in LdapUserLst) {
+                    //if (ldapUser.wUserAccountControl != "512") {
+                    result = ldapUser.wUserAccountControl & _term;
+                    
+                    msg += ldapUser.wSamAccountName + " : " + ldapUser.wUserAccountControl + " \r\n";
+                    //}
+                }
+            } 
+            return msg;
+        }
+
+        public static List<LdapUserModel> GetUserBySamAccountName(List<string> pSamAccountNameArray, ref string pMsg) {
+            string filter = "";
+            pMsg = "";
+            foreach (string samAccountName in pSamAccountNameArray) {
+                filter += "(samAccountName=" + escapeSearch(samAccountName) + ")";
+            }
+
+            List<LdapUserModel> ldapUserList = new List<LdapUserModel>();
+            string LDAP_URL = "";
+            string LDAP_USERNAME = "rollsmary.ldap";
+            string LDAP_PASSWORD = "";
+
+            DirectoryEntry rootDirectoryEntry = new DirectoryEntry("LDAP://"+LDAP_URL, LDAP_USERNAME, LDAP_PASSWORD);
+            DirectorySearcher directorySearcher = new DirectorySearcher(rootDirectoryEntry);
+            directorySearcher.Filter = "(&(objectClass=user)(|" + filter + "))";
+
+            try {
+                SearchResultCollection resultCollection = directorySearcher.FindAll();
+
+                if (resultCollection != null) {
+
+                    foreach (SearchResult result in resultCollection) {
+                        LdapUserModel ldapUser = new LdapUserModel();
+
+                        //department
+                        if (result.Properties["department"].Count > 0) {
+                            ldapUser.wDepartment = result.Properties["department"][0].ToString();
+                        }
+
+                        //chinese surname
+                        if (result.Properties["sn"].Count > 0) {
+                            ldapUser.wCSurname = result.Properties["sn"][0].ToString();
+                        }
+
+                        //chinese firstname
+                        if (result.Properties["givenName"].Count > 0) {
+                            ldapUser.wCFirstname = result.Properties["givenName"][0].ToString();
+                        }
+                        ldapUser.wCFullname = ldapUser.wCSurname + ldapUser.wCFirstname;
+
+                        //employee id
+                        if (result.Properties["employeeID"].Count > 0) {
+                            ldapUser.wEmployeeID = result.Properties["employeeID"][0].ToString();
+                        }
+
+                        //english fullname
+                        if (result.Properties["name"].Count > 0) {
+                            ldapUser.wEFullname = result.Properties["name"][0].ToString();
+                        }
+
+                        //title, position
+                        if (result.Properties["title"].Count > 0) {
+                            ldapUser.wPosition = result.Properties["title"][0].ToString();
+                        }
+
+                        if (result.Properties["samAccountName"].Count > 0) {
+                            ldapUser.wSamAccountName = result.Properties["samAccountName"][0].ToString();
+                        }
+
+                        if (result.Properties["objectGuid"].Count > 0) {
+                            Guid guid = new Guid((byte[])result.Properties["objectGuid"][0]);
+                            ldapUser.wGuid = guid.ToString();
+                        }
+
+                        if (result.Properties["userAccountControl"].Count > 0) {
+                            ldapUser.wUserAccountControl = (int)result.Properties["userAccountControl"][0];
+                        }
+
+
+                        //ldapUser.wDepartment = getDepartmentFromSpecialEmployeeId(ldapUser.wDepartment, ldapUser.wEmployeeID);
+                        ldapUserList.Add(ldapUser);
+                    }
+
+
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+            }
+
+            return ldapUserList;
+        }
+
+        private static string escapeSearch(string src) {
+            src = src.Replace(@"*", @"\2a");
+            src = src.Replace(@"(", @"\28");
+            src = src.Replace(@")", @"\29");
+            src = src.Replace(@"\", @"\5c");
+            src = src.Replace(@"\0", @"\00");
+            src = src.Replace(@"/", @"\2f");
+            return src;
+        }
+
         #region Exclude User
         public List<DataContext.SUNERP.MasterContext.GetExcludeUserResult> GetExcludeUser(GetExcludeUserRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
