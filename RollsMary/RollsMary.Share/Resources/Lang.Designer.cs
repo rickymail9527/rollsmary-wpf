@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -40646,6 +40646,24 @@ namespace RollsMary.Share.Resources {
         public static string txtIsNotBindingMobileSunApps {
             get {
                 return ResourceManager.GetString("txtIsNotBindingMobileSunApps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 配碼開工本金比例不正確.
+        /// </summary>
+        public static string txtIsOneToOneProgramWarning {
+            get {
+                return ResourceManager.GetString("txtIsOneToOneProgramWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 配碼開工沒有配對PROGRAM.
+        /// </summary>
+        public static string txtIsOneToOneProgramWarning_MissingProgram {
+            get {
+                return ResourceManager.GetString("txtIsOneToOneProgramWarning_MissingProgram", resourceCulture);
             }
         }
         
@@ -95784,6 +95802,15 @@ namespace RollsMary.Share.Resources {
         public static string wIsOnDontDisturbList {
             get {
                 return ResourceManager.GetString("wIsOnDontDisturbList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 配碼開工.
+        /// </summary>
+        public static string wIsOneToOneProgram {
+            get {
+                return ResourceManager.GetString("wIsOneToOneProgram", resourceCulture);
             }
         }
         
