@@ -303,8 +303,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 _isCapPass = true;
                             }
                         } else {
-                            _errCode = (int)FinanceErrorCode.ERR_CAPTCHA_FAILED;
-                            _errMsg = FinanceErrorCode.ERR_CAPTCHA_FAILED.ToString();
+                            _errCode = (int)FinanceErrorCode.ERR_CAPTCHA_TIMEOUT;
+                            _errMsg = FinanceErrorCode.ERR_CAPTCHA_TIMEOUT.ToString();
                         }
 
                         redisDB.KeyDelete(pCaptchaID);
@@ -3913,7 +3913,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             if (_rp.agentPermission != null && !string.IsNullOrEmpty(_rp.agentPermission.message)) {
                                 _errCode = _rp.agentPermission.code;
                                 _errMsg = _rp.agentPermission.message;
-                            } 
+                            }
 
                         }
                     }
@@ -3921,7 +3921,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
                     _errMsg = _ex.Message;
                 }
-                
+
             }
 
 
