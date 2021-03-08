@@ -1256,6 +1256,18 @@ namespace RollsMary.Master.Service {
             return _msg;
         }
 
+        public string GetLDAP(GetLDAPRt pRt) {
+            string _msg = "";
+            using (var _client = CreateClient()) {
+                try {
+                    _msg = _client.GetLDAP(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _msg;
+        }
+
         #region ExcludeUser
         public GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt) {
             GetExcludeUserRp _rtn = new GetExcludeUserRp();

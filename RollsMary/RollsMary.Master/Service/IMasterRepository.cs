@@ -177,6 +177,8 @@ namespace RollsMary.Master.Service {
 
         string SetAgentScInfo(SetAgentScInfoRt pRt);
 
+        string GetLDAP(GetLDAPRt pRt);
+
         #region ExcludeUser
         GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt);
         Task<GetExcludeUserRp> GetExcludeUserAsync(GetExcludeUserRt pRt);

@@ -2096,6 +2096,7 @@
     <Compile Include="RequestModels\Marketing\GetEAgentMDCompInfoRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMemAgentFollowMovementDtl_ImportRt.cs" />
     <Compile Include="RequestModels\Master\GetEditableLookUpItemRt.cs" />
+    <Compile Include="RequestModels\Master\GetLDAPRt.cs" />
     <Compile Include="RequestModels\Master\GetUserDeptRt.cs" />
     <Compile Include="RequestModels\Master\GetExcludeUserRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamTelByRidRt.cs" />

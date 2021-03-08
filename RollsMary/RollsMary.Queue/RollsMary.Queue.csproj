@@ -96,6 +96,7 @@
     <Reference Include="System.Configuration.Install" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.DirectoryServices" />
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.Management" />
     <Reference Include="System.Runtime.Serialization" />
@@ -247,6 +248,7 @@
     <Compile Include="Model\OpsCurrencyPeriodParamModel.cs" />
     <Compile Include="Model\OpsTotalWinLossRollingDateParamModel.cs" />
     <Compile Include="Model\MDAgentFollowUpdModel.cs" />
+    <Compile Include="Process\API_LDAP_AD_Check.cs" />
     <Compile Include="Process\API_CFAgentChipIntProcess.cs" />
     <Compile Include="Process\API_CFAgentProcess.cs" />
     <Compile Include="Process\API_MaryOther_Process.cs" />
