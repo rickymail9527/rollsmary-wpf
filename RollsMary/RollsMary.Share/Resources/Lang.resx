@@ -35069,4 +35069,13 @@
 	<data name="txtMsgInfoRecordExisted" xml:space="preserve">
     <value>記錄已存在</value>
   </data>
+  <data name="wIsOneToOneProgram" xml:space="preserve">
+    <value>配碼開工</value>
+  </data>
+  <data name="txtIsOneToOneProgramWarning" xml:space="preserve">
+    <value>配碼開工本金比例不正確</value>
+  </data>
+  <data name="txtIsOneToOneProgramWarning_MissingProgram" xml:space="preserve">
+    <value>配碼開工沒有配對PROGRAM</value>
+  </data>
 </root>

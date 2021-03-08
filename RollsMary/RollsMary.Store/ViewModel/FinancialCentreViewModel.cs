@@ -2180,7 +2180,13 @@ namespace RollsMary.Store.ViewModel {
                                 UcAmountVM.wAmount = RollingApplication.AppliedAmt;
                             }
                             break;
-
+                        case "ONETOONE_CH_PROGRAM":
+                            if (AreaType == "O") {
+                                UcAmountVM.wAmount_Win = RollingApplication.AppliedAmt / 2;
+                            } else {
+                                UcAmountVM.wAmount = RollingApplication.AppliedAmt / 2;
+                            }
+                            break;
                         case "PERIOD_ROLLING":
                             break;
                         case "ONETIME_WITHDRAW":
@@ -3113,17 +3119,32 @@ namespace RollsMary.Store.ViewModel {
             //* 14. ONETIME_ROLLING - 金額必需一樣
             if (RollingApplication != null && RollingApplication.MainType != null && RollingApplication.MainType != "PERIOD_ROLLING") {
 
-                if (AreaType == "O") {
-                    if (Math.Round(UcAmountVM.wAmount_Win) != RollingApplication.AppliedAmt) {
-                        ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.txRollingApplicationAmt));
-                        return false;
+                if (RollingApplication.MainType != "ONETOONE_CH_PROGRAM") {
+                    if (AreaType == "O") {
+                        if (Math.Round(UcAmountVM.wAmount_Win) != RollingApplication.AppliedAmt) {
+                            ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.txRollingApplicationAmt));
+                            return false;
+                        }
+                    } else {
+                        if (Math.Round(UcAmountVM.wAmount) != RollingApplication.AppliedAmt) {
+                            ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.txRollingApplicationAmt));
+                            return false;
+                        }
                     }
                 } else {
-                    if (Math.Round(UcAmountVM.wAmount) != RollingApplication.AppliedAmt) {
-                        ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.txRollingApplicationAmt));
-                        return false;
+                    if (AreaType == "O") {
+                        if (Math.Round(UcAmountVM.wAmount_Win) > RollingApplication.AppliedAmt / 2) {
+                            ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.txRollingApplicationAmt));
+                            return false;
+                        }
+                    } else {
+                        if (Math.Round(UcAmountVM.wAmount) > RollingApplication.AppliedAmt / 2) {
+                            ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.txRollingApplicationAmt));
+                            return false;
+                        }
                     }
                 }
+
             }
 
             //* 66. ZZS1 不能用綜合提存月息

@@ -189,7 +189,7 @@
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRollBy}" />
 
                                         <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
-                                       
+
                                     </StackPanel>
                                     <StackPanel
                                         Grid.Row="4"
@@ -197,9 +197,7 @@
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtIDNo}" />
-                                        <TextBox        
-                                            Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding wIDNo}" />
+                                        <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wIDNo}" />
                                     </StackPanel>
                                     <!--<StackPanel
                                         Grid.Row="3"
@@ -221,8 +219,11 @@
                                         Margin="0,0,0,5"
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOwnerNotInPlace}" />
-                                        <CheckBox Margin="5,0,0,0" IsChecked="{Binding Path=wIsSkipNation, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIsOneToOneProgram}" />
+                                        <CheckBox
+                                            Margin="5,0,0,0"
+                                            IsChecked="{Binding Path=wIsOneToOneProgram, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}"
+                                            IsEnabled="False" />
                                     </StackPanel>
 
                                     <!--  Column 1  -->
@@ -264,6 +265,16 @@
                                         Grid.Column="1"
                                         VerticalAlignment="Center"
                                         DataContext="{Binding UcNationVM}" />
+
+                                    <StackPanel
+                                        Grid.Row="5"
+                                        Grid.Column="1"
+                                        Margin="0,0,0,5"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOwnerNotInPlace}" />
+                                        <CheckBox Margin="5,0,0,0" IsChecked="{Binding Path=wIsSkipNation, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
+                                    </StackPanel>
 
                                     <!--  Column 2  -->
 

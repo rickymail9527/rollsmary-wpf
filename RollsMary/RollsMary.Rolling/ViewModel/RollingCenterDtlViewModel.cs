@@ -894,6 +894,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private char _wIsOneToOneProgram = 'N';
+        public char wIsOneToOneProgram {
+            get { return _wIsOneToOneProgram; }
+            set {
+                Set(() => wIsOneToOneProgram, ref _wIsOneToOneProgram, value);
+            }
+        }
+
         public string _wRemark = "";
         public string wRemark {
             get { return _wRemark; }
@@ -2348,6 +2356,22 @@ namespace RollsMary.Rolling.ViewModel {
                 return false;
             }
 
+            //一配一
+            if (wIsOneToOneProgram == 'Y') {
+                if (GetRollingCenterLst_CR.Sum(s => s.wOldAmt) > GetRollingCenterLst_CR.Sum(s => s.wNewAmt) + wDrawCashAmount + wDrawChipAmount) {
+                    if (!ShowDialogMessage(Lang.txtIsOneToOneProgramWarning, DialogType.WarningConfirm)) {
+                        return false;
+                    }
+                }
+
+                if (CardListData.Where(q => q.wProgramCentreRID > 0).Count() == 0) {
+                    if (!ShowDialogMessage(Lang.txtIsOneToOneProgramWarning_MissingProgram, DialogType.WarningConfirm)) {
+                        return false;
+                    }
+                }
+
+            }
+
             return true;
         }
 
@@ -2667,6 +2691,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wMthRate = _info.wFxRate;
                     wRemark = _info.wRemark;
                     wIDNo = _info.wIDNo;
+                    wIsOneToOneProgram = _info.wIsOneToOneProgram;
                     UcCustomerVM.wAgentCodeIn = _info.wAgentCodeIn;
                     UcCustomerVM.wCustomerRID = _info.wCustomerRid;
                     UcCustomerVM.wCustCName = _info.wDepositor;
@@ -2781,7 +2806,9 @@ namespace RollsMary.Rolling.ViewModel {
                                 wCurrCode = cl.First().wCurrCode,
                                 wAmount = cl.Sum(c => c.wAmount),
                                 wStatus = cl.First().wStatus,
-                                wTotSetAmt = cl.Sum(c => c.wTotSetAmt)
+                                wTotSetAmt = cl.Sum(c => c.wTotSetAmt),
+                                wNewAmt = cl.Where(q => new string[] { "STORE_C_N", "STORE_CC_N", "STORE_CH_N", "WIN_R_N", "WIN_C_N", "WIN_N", "CASH", "CASH_CHIP" }.Contains(q.wSourceType)).Sum(c => c.wAmount),
+                                wOldAmt = cl.Where(q => new string[] { "STORE_C", "STORE_CC", "STORE_CH", "WIN_R", "WIN_C", "WIN" }.Contains(q.wSourceType)).Sum(c => c.wAmount)
                             }).ToList();
 
                     foreach (var item in _Rst) {
@@ -2799,6 +2826,8 @@ namespace RollsMary.Rolling.ViewModel {
                             wType = GetChipSourceTypeString(item.wGuid),
                             wTotSetAmt = item.wTotSetAmt,
                             wStatus = item.wStatus,
+                            wNewAmt = item.wNewAmt,
+                            wOldAmt = item.wOldAmt,
                             wHasPrint = GetRollingCenterSourceHistoryRst.Where(q => q.wGuid == item.wGuid && q.wType == "ECHIP_B").Count() > 0
 
                         });
@@ -2845,7 +2874,9 @@ namespace RollsMary.Rolling.ViewModel {
                                     wCurrCode = cl.First().wCurrCode,
                                     wAmount = cl.Sum(c => c.wAmount),
                                     wCurDateTime = cl.First().wCurDateTime
+                                   
                                 }).ToList();
+
 
                         foreach (var item in _RstChip) {
                             _Lst.Add(new GetRollingCenterSourceHistoryModel() {
