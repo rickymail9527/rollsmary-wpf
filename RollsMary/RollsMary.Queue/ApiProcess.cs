@@ -1878,12 +1878,20 @@ namespace RollsMary.Queue {
                     case "LDAP_AD_CHECK":
                         try {
                             int? _errCode = 0;
-                            string _errMsg = ""; 
+                            string _errMsg = "";
                             ProcessLDAP_ADCheck(ref _errCode, ref _errMsg);
-                            ProcessLimoLDAP_ADCheck(ref _errCode, ref _errMsg);
-                            __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                            if (_errMsg == "" || _errMsg == "OK") {
+                                ProcessLimoLDAP_ADCheck(ref _errCode, ref _errMsg);
+                                if (_errMsg == "" || _errMsg == "OK") {
+                                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                                } else {
+                                    __info.UpdateQueProcs(pData.RowID, _errMsg, "F");
+                                }
+                            } else {
+                                __info.UpdateQueProcs(pData.RowID, _errMsg, "F");
+                            }
                         } catch (Exception _ex) {
-                            __info.UpdateQueProcs(0, LogUtil.GetExceptionMsg(_ex), "F");
+                            __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex), "F");
                         }
                         break;
                 }

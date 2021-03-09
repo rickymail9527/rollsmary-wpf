@@ -58,6 +58,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             wRateType = (((RollingTranModel)ParamIn).wRateType) ?? 'D';
             wRemark = (((RollingTranModel)ParamIn).wAPlayRefNo);
 
+
             if (string.IsNullOrEmpty(((RollingTranModel)ParamIn).wAPlayRefNo)) {
                 VisRtnPokerChip = false;
             } else {

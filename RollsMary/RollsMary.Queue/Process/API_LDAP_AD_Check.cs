@@ -25,23 +25,28 @@ namespace RollsMary.Queue {
             LdapUserLst = GetUserBySamAccountName(UsrLst, null, "Rollsmary", ref pMsg);
             int _term = 2;
             int result;
-            if (LdapUserLst != null) {
-                foreach (GetUsr_QueueResult Usr in UsrLst) {
-                    LdapUserModel ldapUser = LdapUserLst.Where(s => s.wSamAccountName == Usr.wADAccount).FirstOrDefault();
-                    if (ldapUser != null) {
-                        result = ldapUser.wUserAccountControl & _term;
-                        if (result == 2) {
+            if (pMsg == "") {
+                if (LdapUserLst != null) {
+                    foreach (GetUsr_QueueResult Usr in UsrLst) {
+                        LdapUserModel ldapUser = LdapUserLst.Where(s => s.wSamAccountName == Usr.wADAccount).FirstOrDefault();
+                        if (ldapUser != null) {
+                            result = ldapUser.wUserAccountControl & _term;
+                            if (result == 2) {
+                                Usr.wStatus = "SUSPEND";
+                                TermUsrLst.Add(Usr);
+                            }
+                        } else {
                             Usr.wStatus = "SUSPEND";
                             TermUsrLst.Add(Usr);
                         }
-                    } else {
-                        Usr.wStatus = "SUSPEND";
-                        TermUsrLst.Add(Usr);
                     }
                 }
-            }
 
-            __info.SetUsr(TermUsrLst, ref pErrCode, ref pErrMsg);
+                __info.SetUsr(TermUsrLst, ref pErrCode, ref pErrMsg);
+                __info.SetUsrDisableMail(TermUsrLst, ref pErrCode, ref pMsg);
+            } else {
+                pErrMsg = pMsg;
+            }
         }
 
         public void ProcessLimoLDAP_ADCheck(ref int? pErrCode, ref string pErrMsg) {
@@ -55,23 +60,27 @@ namespace RollsMary.Queue {
             LdapUserLst = GetUserBySamAccountName(null, UsrLst, "Limo", ref pMsg);
             int _term = 2;
             int result;
-            if (LdapUserLst != null) {
-                foreach (GetLimoUser_QueueResult Usr in UsrLst) {
-                    LdapUserModel ldapUser = LdapUserLst.Where(s => s.wSamAccountName == Usr.adAccount).FirstOrDefault();
-                    if (ldapUser != null) {
-                        result = ldapUser.wUserAccountControl & _term;
-                        if (result == 2) {
+            if (pMsg == "") {
+                if (LdapUserLst != null) {
+                    foreach (GetLimoUser_QueueResult Usr in UsrLst) {
+                        LdapUserModel ldapUser = LdapUserLst.Where(s => s.wSamAccountName == Usr.adAccount).FirstOrDefault();
+                        if (ldapUser != null) {
+                            result = ldapUser.wUserAccountControl & _term;
+                            if (result == 2) {
+                                Usr.status = "SUSPEND";
+                                TermUsrLst.Add(Usr);
+                            }
+                        } else {
                             Usr.status = "SUSPEND";
                             TermUsrLst.Add(Usr);
                         }
-                    } else {
-                        Usr.status = "SUSPEND";
-                        TermUsrLst.Add(Usr);
                     }
                 }
-            }
 
-            __info.UpdateLimoUsr(TermUsrLst, ref pErrCode, ref pErrMsg);
+                __info.UpdateLimoUsr(TermUsrLst, ref pErrCode, ref pErrMsg);
+            } else {
+                pErrMsg = pMsg;
+            }
         }
 
         public List<LdapUserModel> GetUserBySamAccountName(List<GetUsr_QueueResult> pUsrLst, List<GetLimoUser_QueueResult> pLimoUsrLst, string DBName, ref string pMsg) {

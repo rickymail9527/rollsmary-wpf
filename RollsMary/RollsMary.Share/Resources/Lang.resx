@@ -12562,13 +12562,13 @@
 	<data name="typeAGENTCATEGORYLST_Core" xml:space="preserve">
     <value>代理類別管理</value>
   </data>
-  <data name="txtAdditionalFeeAmt" xml:space="preserve">
+	<data name="txtAdditionalFeeAmt" xml:space="preserve">
     <value>額外支出(萬)</value>
   </data>
-  <data name="typeSETTLEADDFEESETDTLT_Core" xml:space="preserve">
+	<data name="typeSETTLEADDFEESETDTLT_Core" xml:space="preserve">
     <value>額外支出記錄</value>
   </data>
-  <data name="typeSETTLEADDFEESETLST_Core" xml:space="preserve">
+	<data name="typeSETTLEADDFEESETLST_Core" xml:space="preserve">
     <value>額外支出管理</value>
   </data>
 	<data name="typeAGENTCONTACTDTL_CORE" xml:space="preserve">
@@ -12904,7 +12904,7 @@
 	<data name="typeBPlayCapital_CAPITAL" xml:space="preserve">
     <value>股本</value>
   </data>
-  <data name="typeBPlayCapital_CHIP" xml:space="preserve">
+	<data name="typeBPlayCapital_CHIP" xml:space="preserve">
     <value>卡錢</value>
   </data>
 	<data name="typeBPlayCapital_CASH" xml:space="preserve">
@@ -24014,7 +24014,7 @@
 	<data name="typeRMDWINLOSSRPTV2_REPORT" xml:space="preserve">
     <value>MD殺數報表V2</value>
   </data>
-  <data name="typeTRIPPOINTRPT_REPORT" xml:space="preserve">
+	<data name="typeTRIPPOINTRPT_REPORT" xml:space="preserve">
     <value>行程積分報表</value>
   </data>
 	<data name="txtPerson" xml:space="preserve">
@@ -29195,10 +29195,10 @@
 	<data name="txtOutstandShoping" xml:space="preserve">
     <value>購物餘額</value>
   </data>
-  <data name="txtOutstandBookingAmt" xml:space="preserve">
+	<data name="txtOutstandBookingAmt" xml:space="preserve">
     <value>可訂務額</value>
   </data>
-  <data name="txtOutstandShopingAmt" xml:space="preserve">
+	<data name="txtOutstandShopingAmt" xml:space="preserve">
     <value>可購物額</value>
   </data>
 	<data name="msgIVRNotAllowIVRAction" xml:space="preserve">
@@ -30734,7 +30734,7 @@
 	<data name="txtWynnPoint" xml:space="preserve">
     <value>永利通用分</value>
   </data>
-  <data name="txtTripPoint" xml:space="preserve">
+	<data name="txtTripPoint" xml:space="preserve">
     <value>行程積分</value>
   </data>
 	<data name="txtWynnCommon" xml:space="preserve">
@@ -33683,7 +33683,7 @@
 	<data name="typeSUNERP_PREFERENCEPROFILE_CORE" xml:space="preserve">
     <value>喜好調查表V2</value>
   </data>
-  <data name="typeSUNERP_AGENTAPPLICATIONTOKEN_CORE" xml:space="preserve">
+	<data name="typeSUNERP_AGENTAPPLICATIONTOKEN_CORE" xml:space="preserve">
     <value>轉碼本金提卡申請</value>
   </data>
 	<data name="typeSUNERP_PREFERENCERELATION_CORE" xml:space="preserve">
@@ -34903,10 +34903,10 @@
 	<data name="msgBPlayCommStr" xml:space="preserve">
     <value>代理佣金只能數字組成</value>
   </data>
-  <data name="global_txtCF_INACTIVE" xml:space="preserve">
+	<data name="global_txtCF_INACTIVE" xml:space="preserve">
     <value>合資不活躍</value>
   </data>
-  <data name="global_txtCF_NON_STANDARD" xml:space="preserve">
+	<data name="global_txtCF_NON_STANDARD" xml:space="preserve">
     <value>合資不達標</value>
   </data>
 	<data name="global_msgSMSNotice" xml:space="preserve">
@@ -34978,67 +34978,67 @@
 	<data name="action_SMSNOTICE_Type" xml:space="preserve">
     <value>電話訊息提示</value>
   </data>
-  <data name="typeSUNPPL_SUNCHAT_Core" xml:space="preserve">
+	<data name="typeSUNPPL_SUNCHAT_Core" xml:space="preserve">
     <value>SunChat</value>
   </data>
-  <data name="global_MsgErrSaveSensitiveData" xml:space="preserve">
+	<data name="global_MsgErrSaveSensitiveData" xml:space="preserve">
     <value>敏感資料不能與戶口資料同時儲存</value>
   </data>
-  <data name="global_MsgErrAccountApplicationInProgress" xml:space="preserve">
+	<data name="global_MsgErrAccountApplicationInProgress" xml:space="preserve">
     <value>該戶口資料正在審批中</value>
   </data>
-  <data name="txtAPPRefNo" xml:space="preserve">
+	<data name="txtAPPRefNo" xml:space="preserve">
     <value>核准單號</value>
   </data>
-  <data name="txRollingApplicationAmt" xml:space="preserve">
+	<data name="txRollingApplicationAmt" xml:space="preserve">
     <value>核准金額</value>
   </data>
-  <data name="global_txtCFAPP" xml:space="preserve">
+	<data name="global_txtCFAPP" xml:space="preserve">
     <value>合資</value>
   </data>
-  <data name="typeSUNPPL_MARKERRPT_Core" xml:space="preserve">
+	<data name="typeSUNPPL_MARKERRPT_Core" xml:space="preserve">
     <value>借貸現況表</value>
   </data>
-  <data name="typeSUNPPL_MARKERTRANRPT_Core" xml:space="preserve">
+	<data name="typeSUNPPL_MARKERTRANRPT_Core" xml:space="preserve">
     <value>借貸提存表</value>
   </data>
-  <data name="typeSUNPPL_ROLLINGSUMRPT_Core" xml:space="preserve">
+	<data name="typeSUNPPL_ROLLINGSUMRPT_Core" xml:space="preserve">
     <value>轉碼總數表</value>
   </data>
-  <data name="typeSUNPPL_ROLLINGDETAILRPT_Core" xml:space="preserve">
+	<data name="typeSUNPPL_ROLLINGDETAILRPT_Core" xml:space="preserve">
     <value>轉碼細數表</value>
   </data>
-  <data name="typeSUNPPL_STORERPT_Core" xml:space="preserve">
+	<data name="typeSUNPPL_STORERPT_Core" xml:space="preserve">
     <value>存碼細數表</value>
   </data>
-  <data name="typeSUNPPL_COMMRPT_Core" xml:space="preserve">
+	<data name="typeSUNPPL_COMMRPT_Core" xml:space="preserve">
     <value>出糧報表</value>
   </data>
-  <data name="typeSUNPPL_EXPRPT_Core" xml:space="preserve">
+	<data name="typeSUNPPL_EXPRPT_Core" xml:space="preserve">
     <value>消費報表</value>
   </data>
-  <data name="global_FinancialCentre_Inactive" xml:space="preserve">
+	<data name="global_FinancialCentre_Inactive" xml:space="preserve">
     <value>綜合理財(不活躍)</value>
   </data>
-  <data name="txtRepayMan" xml:space="preserve">
+	<data name="txtRepayMan" xml:space="preserve">
     <value>歸還人</value>
   </data>
-  <data name="txtCash_New" xml:space="preserve">
+	<data name="txtCash_New" xml:space="preserve">
     <value>新現金</value>
   </data>
-  <data name="txtCashTypeCC_New" xml:space="preserve">
+	<data name="txtCashTypeCC_New" xml:space="preserve">
     <value>新現金碼</value>
   </data>
-  <data name="txtCashierCheck_New" xml:space="preserve">
+	<data name="txtCashierCheck_New" xml:space="preserve">
     <value>新本票</value>
   </data>
-  <data name="typeChip_Win_New" xml:space="preserve">
+	<data name="typeChip_Win_New" xml:space="preserve">
     <value>新贏錢</value>
   </data>
-  <data name="txtRemittanceTran_New" xml:space="preserve">
+	<data name="txtRemittanceTran_New" xml:space="preserve">
     <value>新匯款</value>
   </data>
-  <data name="txtCommission_New" xml:space="preserve">
+	<data name="txtCommission_New" xml:space="preserve">
     <value>新佣金</value>
   </data>
 	<data name="txt48hrs" xml:space="preserve">
@@ -35051,7 +35051,7 @@
     <value>只顯示偷食數</value>
   </data>
 
-  <data name="action_STOREOLD_Type" xml:space="preserve">
+	<data name="action_STOREOLD_Type" xml:space="preserve">
     <value>存入舊存款</value>
   </data>
 	<data name="typeEXCLUDEUSER_Core" xml:space="preserve">
@@ -35068,5 +35068,17 @@
   </data>
 	<data name="txtMsgInfoRecordExisted" xml:space="preserve">
     <value>記錄已存在</value>
+  </data>
+	<data name="txtIsOneToOneProgram" xml:space="preserve">
+    <value>配碼開工</value>
+  </data>
+  <data name="wIsOneToOneProgram" xml:space="preserve">
+    <value>配碼開工</value>
+  </data>
+  <data name="txtIsOneToOneProgramWarning" xml:space="preserve">
+    <value>配碼開工本金比例不正確</value>
+  </data>
+  <data name="txtIsOneToOneProgramWarning_MissingProgram" xml:space="preserve">
+    <value>配碼開工沒有配對PROGRAM</value>
   </data>
 </root>

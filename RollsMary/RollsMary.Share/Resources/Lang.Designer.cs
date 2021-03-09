@@ -40650,6 +40650,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 配碼開工.
+        /// </summary>
+        public static string txtIsOneToOneProgram {
+            get {
+                return ResourceManager.GetString("txtIsOneToOneProgram", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 配碼開工本金比例不正確.
+        /// </summary>
+        public static string txtIsOneToOneProgramWarning {
+            get {
+                return ResourceManager.GetString("txtIsOneToOneProgramWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 配碼開工沒有配對PROGRAM.
+        /// </summary>
+        public static string txtIsOneToOneProgramWarning_MissingProgram {
+            get {
+                return ResourceManager.GetString("txtIsOneToOneProgramWarning_MissingProgram", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 此選項為其他選項.
         /// </summary>
         public static string txtIsOthers {
@@ -95784,6 +95811,15 @@ namespace RollsMary.Share.Resources {
         public static string wIsOnDontDisturbList {
             get {
                 return ResourceManager.GetString("wIsOnDontDisturbList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 配碼開工.
+        /// </summary>
+        public static string wIsOneToOneProgram {
+            get {
+                return ResourceManager.GetString("wIsOneToOneProgram", resourceCulture);
             }
         }
         

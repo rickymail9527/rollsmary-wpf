@@ -1770,7 +1770,7 @@
                             </StackPanel>
 
 
-                            <StackPanel IsEnabled="{Binding IsEnabledOtherG}">
+                            <!--<StackPanel IsEnabled="{Binding IsEnabledOtherG}">
                                 <StackPanel
                                     Name="spWebPassword"
                                     Margin="0,0,0,5"
@@ -1824,7 +1824,7 @@
                                         </ComboBox.SelectedValue>
                                     </ComboBox>
                                 </StackPanel>
-                            </StackPanel>
+                            </StackPanel>-->
 
                             <StackPanel
                                 Margin="0,0,0,5"
@@ -2223,11 +2223,11 @@
                                                     VerticalAlignment="Center"
                                                     Content="{x:Static lang:Lang.txtAu_Sun_Trip}"
                                                     IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Sun_Trip, Mode=TwoWay}" />
-                                                <CheckBox
+                                                <!--<CheckBox
                                                     Width="100"
                                                     VerticalAlignment="Center"
                                                     Content="{x:Static lang:Lang.txtAu_Wallet}"
-                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Wallet, Mode=TwoWay}" />
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Wallet, Mode=TwoWay}" />-->
                                                 <CheckBox
                                                     Width="100"
                                                     VerticalAlignment="Center"
