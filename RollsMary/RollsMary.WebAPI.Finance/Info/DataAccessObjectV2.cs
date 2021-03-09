@@ -5718,61 +5718,61 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
         #endregion
 
-        #region 4.1 戶口概況-獲取戶口(會員卡)二維碼
-        /// <summary>
-        /// 4.1 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
-        /// </summary>
-        /// <param name="pRt"></param>
-        /// <returns></returns>
-        public GetAgentQRCodeRp GetAgentQRCode(GetAgentQRCodeRt pRt) {
-            GetAgentQRCodeRp _rp = new GetAgentQRCodeRp();
-            DateTime _now = DateTime.UtcNow;
-            int? _errCode = 0;
-            string _errMsg = string.Empty;
+        //#region 4.1 戶口概況-獲取戶口(會員卡)二維碼
+        ///// <summary>
+        ///// 4.1 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
+        ///// </summary>
+        ///// <param name="pRt"></param>
+        ///// <returns></returns>
+        //public GetAgentQRCodeRp GetAgentQRCode(GetAgentQRCodeRt pRt) {
+        //    GetAgentQRCodeRp _rp = new GetAgentQRCodeRp();
+        //    DateTime _now = DateTime.UtcNow;
+        //    int? _errCode = 0;
+        //    string _errMsg = string.Empty;
 
-            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
-                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
-                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
-            } else {
-                try {
-                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
-                        _dc.CommandTimeout = 45;
+        //    if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+        //        _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+        //        _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+        //    } else {
+        //        try {
+        //            using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+        //                _dc.CommandTimeout = 45;
 
-                        Finance_GetAgentResult _resultLst = _dc.Finance_GetAgent(pRt.pAgentCodeIn, "", null)?.FirstOrDefault();
+        //                Finance_GetAgentResult _resultLst = _dc.Finance_GetAgent(pRt.pAgentCodeIn, "", null)?.FirstOrDefault();
 
-                        if (_resultLst != null) {
-                            var createdDateTime = DateTime.Now;
-                            var _str =
-                                _resultLst.wAgentCode + "|" + string.Empty + "|" +
-                                _resultLst.wCName + "|" + string.Empty + "|" +
-                                _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
-                                createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
-                                pRt.pAgentCodeIn + "|" + string.Empty + "|" +
-                                pRt.pDeviceId + "|" + string.Empty + "|" +
-                                pRt.pSysSource;
+        //                if (_resultLst != null) {
+        //                    var createdDateTime = DateTime.Now;
+        //                    var _str =
+        //                        _resultLst.wAgentCode + "|" + string.Empty + "|" +
+        //                        _resultLst.wCName + "|" + string.Empty + "|" +
+        //                        _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
+        //                        createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
+        //                        pRt.pAgentCodeIn + "|" + string.Empty + "|" +
+        //                        pRt.pDeviceId + "|" + string.Empty + "|" +
+        //                        pRt.pSysSource;
 
-                            Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-                            _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
-                            string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+        //                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+        //                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+        //                    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
 
-                            string qrCodeStr = "``a" + Share.Global.Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z";
+        //                    string qrCodeStr = "``a" + Share.Global.Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z";
 
-                            _rp.qrCodeStr = qrCodeStr;
-                            _rp.wCardNo = _resultLst.wCardNo;
-                        }
-                    }
+        //                    _rp.qrCodeStr = qrCodeStr;
+        //                    _rp.wCardNo = _resultLst.wCardNo;
+        //                }
+        //            }
 
-                } catch (Exception _ex) {
-                    _errCode = (int)FinanceErrorCode.SystemFailed;
-                    _errMsg = _ex.Message;
-                }
-            }
+        //        } catch (Exception _ex) {
+        //            _errCode = (int)FinanceErrorCode.SystemFailed;
+        //            _errMsg = _ex.Message;
+        //        }
+        //    }
 
-            Logging("GetAgentQRCode", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
-            InspectError(_errCode, _errMsg);
-            return _rp;
-        }
-        #endregion
+        //    Logging("GetAgentQRCode", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+        //    InspectError(_errCode, _errMsg);
+        //    return _rp;
+        //}
+        //#endregion
 
         #region  6.1 報表-借貸現況表
         /// <summary>
@@ -6441,6 +6441,1069 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             LoggingTask("SendReport", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 7.1 戶口概況 [折算成HKD]
+        /// <summary>
+        /// 7.1 Get Agent Summary In HKD 戶口概況 [折算成HKD]
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentSummaryInHKDRp GetAgentSummaryInHKD(GetAgentSummaryInHKDRt pRt) {
+            GetAgentSummaryInHKDRp _rp = new GetAgentSummaryInHKDRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    if (string.IsNullOrEmpty(pRt.pYearMth)) pRt.pYearMth = "";
+
+                    string pOutYearMth = "";
+                    string pMsg = "";
+                    if (!CheckActiveYearMth(pRt.pYearMth, ref pOutYearMth, ref _errMsg) && pRt.pType != "IOU") {
+                        _errCode = (int)FinanceErrorCode.ERR_ALLOW_DISPLAY_CURR_N_LASTTWO_MTHS_ONLY;
+                        pRt.pYearMth = pOutYearMth;
+                    } else {
+                        using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                            _dc.CommandTimeout = 180;
+
+                            if (string.IsNullOrEmpty(pRt.pYearMth)) {
+                                GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1)?.OrderByDescending(q => q.wYear)?.ThenByDescending(q => q.wMonth)?.FirstOrDefault();
+                                pRt.pYearMth = _compShift.wYear + _compShift.wMonth;
+                            }
+
+                            List<Finance_GetAgentSummaryInHKDResult> _resultLst = _dc.Finance_GetAgentSummaryInHKD(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pType).ToList();
+
+                            if (_resultLst != null && _resultLst.Any()) {
+                                _resultLst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentSummaryInHKDModel>()));
+                            }
+                        }
+                    }
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentSummaryInHKD", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 7.2 戶口概況-戶口總貸款 [折算成HKD]
+        /// <summary>
+        /// 7.2 Get Agent Marker In HKD  戶口概況-戶口總貸款 [折算成HKD]
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentMarkerInHKDRp GetAgentMarkerInHKD(GetAgentMarkerInHKDRt pRt) {
+            GetAgentMarkerInHKDRp _rp = new GetAgentMarkerInHKDRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    if (string.IsNullOrEmpty(pRt.pYearMth)) pRt.pYearMth = "";
+
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 180;
+
+                        if (string.IsNullOrEmpty(pRt.pYearMth)) {
+                            GetCompShiftResult _compShift = _dc.GetCompShift(10, "", "", 20, 1)?.OrderByDescending(q => q.wYear)?.ThenByDescending(q => q.wMonth)?.FirstOrDefault();
+                            pRt.pYearMth = _compShift.wYear + _compShift.wMonth;
+                        }
+
+                        List<Finance_GetAgentMarkerInHKDResult> _resultLst = _dc.Finance_GetAgentMarkerInHKD(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+                        if (_resultLst != null && _resultLst.Any()) {
+                            _resultLst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentMarkerInHKDModel>()));
+                        }
+                    }
+
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentMarkerInHKD", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 7.3 戶口概況-戶口轉碼/戶口上下數
+        /// <summary>
+        /// 7.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentSummaryListRp GetAgentSummaryList(GetAgentSummaryListRt pRt) {
+            GetAgentSummaryListRp _rp = new GetAgentSummaryListRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pType)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAgentSummaryListResult> _lst = _dc.Finance_GetAgentSummaryList(pRt.pAgentCodeIn, pRt.pType).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            _rp.TotalAmountHKDCurMth = _lst.Select(s => s.TotalAmountHKDCurMth).FirstOrDefault();
+                            _rp.TotalAmountHKDLastMth = _lst.Select(s => s.TotalAmountHKDLastMth).FirstOrDefault();
+
+                            List<string> _currCodeLst = _lst.Select(s => s.CurrCode).Distinct().ToList();
+                            foreach (string _currCode in _currCodeLst) {
+                                AgentSummaryListDataLstModel _data = new AgentSummaryListDataLstModel();
+                                _data.CurrCode = _currCode;
+                                _data.AmountCurMth = _lst.Where(s => s.CurrCode == _currCode).Select(p => p.AmountCurMth).FirstOrDefault();
+                                _data.AmountLastMth = _lst.Where(s => s.CurrCode == _currCode).Select(p => p.AmountLastMth).FirstOrDefault();
+                                _data.AmountAPlayCurMth = _lst.Where(s => s.CurrCode == _currCode).Select(p => p.AmountAPlayCurMth).FirstOrDefault();
+                                _data.AmountAPlayLastMth = _lst.Where(s => s.CurrCode == _currCode).Select(p => p.AmountAPlayLastMth).FirstOrDefault();
+                                _data.AmountBPlayCurMth = _lst.Where(s => s.CurrCode == _currCode).Select(p => p.AmountBPlayCurMth).FirstOrDefault();
+                                _data.AmountBPlayLastMth = _lst.Where(s => s.CurrCode == _currCode).Select(p => p.AmountBPlayLastMth).FirstOrDefault();
+                                _lst.Where(s => s.CurrCode == _currCode).ToList().ForEach(s => _data.DetailLst.Add(s.CastWithPropertyNames<AgentSummaryListDetailLstModel>()));
+                                _rp.DataLst.Add(_data);
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed; ;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentSummaryList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 7.4 戶口概況(概覽) [折算成HKD]
+        /// <summary>
+        /// 7.4 Get Agent Summary Total in HKD 戶口概況(概覽) [折算成HKD]
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentSummaryTotalInHKDRp GetAgentSummaryTotalInHKD(GetAgentSummaryTotalInHKDRt pRt) {
+            GetAgentSummaryTotalInHKDRp _rp = new GetAgentSummaryTotalInHKDRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        List<Finance_GetAgentSummaryTotInHKDResult> _lst = new List<Finance_GetAgentSummaryTotInHKDResult>();
+                        _lst = _dc.Finance_GetAgentSummaryTotInHKD(pRt.pAgentCodeIn).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            _rp = _lst.FirstOrDefault()?.CastWithPropertyNames<GetAgentSummaryTotalInHKDRp>();
+                        }
+                    }
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentSummaryTotalInHKD", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 7.5 戶口概況-戶口轉碼/戶口上下數(詳情)
+        /// <summary>
+        /// 7.5 Get Agent Summary Detail 戶口概況-戶口轉碼/戶口上下數(詳情)
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentSummaryDetailRp GetAgentSummaryDetail(GetAgentSummaryDetailRt pRt) {
+            GetAgentSummaryDetailRp _rp = new GetAgentSummaryDetailRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pShowType) || string.IsNullOrEmpty(pRt.pMthType) || string.IsNullOrEmpty(pRt.pPlayType) || string.IsNullOrEmpty(pRt.pCurrCode) || string.IsNullOrEmpty(pRt.pIncludeDown)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAgentSummaryDetailResult> _lst = _dc.Finance_GetAgentSummaryDetail(pRt.pAgentCodeIn, pRt.pShowType, pRt.pMthType, pRt.pPlayType, pRt.pCurrCode, pRt.pIncludeDown).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            _rp.TotalAmount = _lst.Select(s => s.TotalAmount).FirstOrDefault();
+                            _lst.ForEach(s => _rp.DataLst.Add(s.CastWithPropertyNames<AgentSummaryDetailDataLstModel>()));
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentSummaryDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 7.6 戶口概況-獲取戶口(會員卡)二維碼
+        /// <summary>
+        /// 7.6 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentQRCodeRp GetAgentQRCode(GetAgentQRCodeRt pRt) {
+            GetAgentQRCodeRp _rp = new GetAgentQRCodeRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        Finance_GetAgentResult _resultLst = _dc.Finance_GetAgent(pRt.pAgentCodeIn, "", null)?.FirstOrDefault();
+
+                        if (_resultLst != null) {
+                            var createdDateTime = DateTime.Now;
+                            var _str =
+                                _resultLst.wAgentCode + "|" + string.Empty + "|" +
+                                _resultLst.wCName + "|" + string.Empty + "|" +
+                                _resultLst.wMemberCardNo + "|" + string.Empty + "|" +
+                                createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" +
+                                pRt.pAgentCodeIn + "|" + string.Empty + "|" +
+                                pRt.pDeviceId + "|" + string.Empty + "|" +
+                                pRt.pSysSource;
+
+                            Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                            _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                            string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+
+                            string qrCodeStr = "``a" + Share.Global.Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z";
+
+                            // var _qrCode = Share.Utils.StringToQRCode(qrCodeStr);
+                            //System.Drawing.ImageConverter converter = new System.Drawing.ImageConverter();
+                            //_rp.qrCode = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+
+                            _rp.qrCodeStr = qrCodeStr;
+                            _rp.wCardNo = _resultLst.wCardNo;
+                        }
+                    }
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentQRCode", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 7.7 戶口概況-戶口消費明細
+        /// <summary>
+        /// 7.7 Get Agent Expense Detail 戶口概況-戶口消費明細
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentExpenseDetailRp GetAgentExpenseDetail(GetAgentExpenseDetailRt pRt) {
+            GetAgentExpenseDetailRp _rp = new GetAgentExpenseDetailRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAgentExpenseDetailResult> _lst = _dc.Finance_GetAgentExpenseDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pYearMth, pRt.pExpType).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            _rp.wTotalAmt = _lst.FirstOrDefault()?.wTotalAmt ?? 0;
+                            _rp.wTotalExpAmt = _lst.FirstOrDefault()?.wTotalExpAmt ?? 0;
+                            _rp.wTotalCardExpAmt = _lst.FirstOrDefault()?.wTotalCardExpAmt ?? 0;
+                            _lst.Where(s => s.wExpType == "Exp").ToList().ForEach(s => _rp.expList.Add(s.CastWithPropertyNames<AgentExpenseDetailModel>()));
+                            _lst.Where(s => s.wExpType == "CardExp").ToList().ForEach(s => _rp.cardExpList.Add(s.CastWithPropertyNames<AgentExpenseDetailModel>()));
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentExpenseDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 7.8 戶口概況-戶口積分/消費概況
+        /// <summary>
+        /// 7.8 Get Agent Point 戶口概況-戶口積分/消費概況
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentPointRp GetAgentPoint(GetAgentPointRt pRt) {
+            GetAgentPointRp _rp = new GetAgentPointRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
+                        _dcMary.CommandTimeout = 45;
+                        using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                            _dc.CommandTimeout = 45;
+
+                            int? _rmErrCode = 0;
+                            string _rmErrMsg = string.Empty;
+                            List<GetAgentPointExp_V2Result> _agentPointLst = _dcMary.GetAgentPointExp_V2(pRt.pYearMth, pRt.pAgentCodeIn, "", ref _rmErrCode, ref _rmErrMsg).ToList();
+                            if (_errCode != (int)FinanceErrorCode.NoError) {
+                                _errCode = _rmErrCode;
+                                _errMsg = _rmErrMsg;
+                            }
+
+                            if (_agentPointLst != null && _agentPointLst.Any() && _agentPointLst.FirstOrDefault() != null) {
+                                List<Finance_GetAgentPointResult> _lst = _dc.Finance_GetAgentPoint(pRt.pAgentCodeIn, pRt.pYearMth, JsonConvert.SerializeObject(_agentPointLst)).ToList();
+                                if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
+                                    _rp.wTotalExpenseinHKD = _lst.FirstOrDefault()?.wTotalExpenseinHKD ?? 0;
+                                    _rp.wTotalSharePointinHKD = _lst.FirstOrDefault()?.wTotalSharePointinHKD ?? 0;
+                                    _rp.wTotalNonSharePointinHKD = _lst.FirstOrDefault()?.wTotalNonSharePointinHKD ?? 0;
+                                    _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<GetAgentPointModel>()));
+                                }
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentPoint", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 7.9 戶口概況-戶口(本月)積分明細
+        /// <summary>
+        /// 7.9 Get Agent Current Month Detail Summary 戶口概況-戶口(本月)積分明細
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentPointDtlByMthRp GetAgentPointDtlByMth(GetAgentPointDtlByMthRt pRt) {
+            GetAgentPointDtlByMthRp _rp = new GetAgentPointDtlByMthRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else if (pRt.pPointsType != 1 && pRt.pPointsType != 0) {
+                _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+            } else {
+                try {
+                    if (string.IsNullOrEmpty(pRt.pYearMth)) {
+                        using (FinanceDataContext _dcMary = new FinanceDataContext(__csMary)) {
+                            _dcMary.CommandTimeout = 180;
+                            GetCompShiftResult _compShift = _dcMary.GetCompShift(10, "", "", 20, 1)?.OrderByDescending(q => q.wYear)?.ThenByDescending(q => q.wMonth)?.FirstOrDefault();
+                            pRt.pYearMth = _compShift?.wYear + _compShift?.wMonth;
+                        }
+                    }
+
+                    int? _mthErrCode = 0;
+                    string _mthErrMsg = string.Empty;
+
+                    //MthEndInfoGenerate(pRt.pYearMth, pRt.pAgentCodeIn, 1000000000, ref _mthErrCode, ref _mthErrMsg);
+
+                    if (_mthErrCode == (int)FinanceErrorCode.NoError) {
+                        using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                            _dc.CommandTimeout = 45;
+                            List<Finance_GetAgentPointDtlByMthResult> _lst = _dc.Finance_GetAgentPointDtlByMth(pRt.pAgentCodeIn, pRt.pYearMth, pRt.pCurrCode, pRt.pPointsType).ToList();
+                            if (_lst != null && _lst.Any()) {
+                                _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentPointDtlByMthModel>()));
+                            }
+                        }
+                    } else {
+                        _errCode = _mthErrCode;
+                        _errMsg = _mthErrMsg;
+                    }
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentPointDtlByMth", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 7.10 戶口概況-戶口(累計)積分狀況明細
+        /// <summary>
+        /// 7.10 Get Agent B/F Point Detail Summary  戶口概況-戶口(累計)積分狀況明細
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentBFPointSummaryRp GetAgentBFPointSummary(GetAgentBFPointSummaryRt pRt) {
+            GetAgentBFPointSummaryRp _rp = new GetAgentBFPointSummaryRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pPointsType > 1 || string.IsNullOrEmpty(pRt.pExpiryType)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "DRINK", pRt.pCurrCode, pRt.pPointsType, pRt.pExpiryType, pRt.pYearMth, "").ToList();
+
+                        if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
+                            _rp.wTotalExp = _lst.FirstOrDefault()?.wTotalExp;
+                            _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentBFPointSummaryModel>()));
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentBFPointSummary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 7.11 戶口概況-戶口欠前消費明細
+        /// <summary>
+        /// 7.11 Get Agent B/F Expense Detail Summary  戶口概況-戶口欠前消費明細
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentBFExpenseSummaryRp GetAgentBFExpenseSummary(GetAgentBFExpenseSummaryRt pRt) {
+            GetAgentBFExpenseSummaryRp _rp = new GetAgentBFExpenseSummaryRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || pRt.pPointsType > 1) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAgentBFSummaryResult> _lst = _dc.Finance_GetAgentBFSummary(pRt.pAgentCodeIn, "BFEXP", pRt.pCurrCode, pRt.pPointsType, "", pRt.pYearMth, "").ToList();
+
+                        if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
+                            _rp.wTotalExp = _lst.FirstOrDefault()?.wTotalExp;
+                            _rp.wTotalBFExp = _lst.FirstOrDefault()?.wTotalBFExp;
+                            _rp.wTotalBFCardExp = _lst.FirstOrDefault()?.wTotalBFCardExp;
+
+                            _lst.Where(s => s.wExpType == "BFExp").ToList().ForEach(s => _rp.BFExpList.Add(s.CastWithPropertyNames<AgentBFExpenseSummaryModel>()));
+                            _lst.Where(s => s.wExpType == "BFCardExp").ToList().ForEach(s => _rp.BFCardExpList.Add(s.CastWithPropertyNames<AgentBFExpenseSummaryModel>()));
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentBFExpenseSummary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region  8.1 戶口股本
+        /// <summary>
+        /// 8.1 Get Agent Capital 戶口股本
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt) {
+            GetAgentCapitalRp _rp = new GetAgentCapitalRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 180;
+
+                        List<Finance_GetAgentCapitalResult> _resultLst = _dc.Finance_GetAgentCapital(pRt.pAgentCodeIn).ToList();
+                        if (_resultLst != null && _resultLst.Any()) {
+
+                            Finance_GetAgentCapitalResult _getAgentInfo = _resultLst.Where(s => s.JsonType == "TOTAL").FirstOrDefault();
+
+                            if (_getAgentInfo != null) {
+                                List<AgentCapitalModel> _dataList = new List<AgentCapitalModel>();
+
+                                _resultLst.Where(s => s.JsonType == "CURRLST").ToList().ForEach(
+                                    s => _dataList.Add(new AgentCapitalModel() {
+                                        CurrCode = s.CurrCode ?? string.Empty,
+                                        Amount = s.Amount
+                                    }
+                                ));
+
+                                _rp.AgentCodeIn = _getAgentInfo.AgentCodeIn;
+                                _rp.TotalAmountHKD = _getAgentInfo.TotalAmountHKD;
+                                _rp.Lst = _dataList;
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentCapital", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 9.1 戶口動態
+        /// <summary>
+        /// 9.1 Get Agent In House Summary  戶口動態
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentInHouseSummaryRp GetAgentInHouseSummary(GetAgentInHouseSummaryRt pRt) {
+            GetAgentInHouseSummaryRp _rp = new GetAgentInHouseSummaryRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || pRt.pCompNo == null) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        bool _firstOrDefault = false;
+                        List<RollingCageTotalLstModel> _rollingCageTotalInHKD = new List<RollingCageTotalLstModel>();
+                        List<RollingCageTotalLstModel> _rollingCageTotal = new List<RollingCageTotalLstModel>();
+                        List<Finance_GetAgentInHouseSummaryResult> _resultLst = _dc.Finance_GetAgentInHouseSummary(pRt.pAgentCodeIn, pRt.pCrtTimestamp, pRt.pCompNo, pRt.pCageCodeIn, 0, 10000, pRt.pType).ToList();
+
+                        if (_resultLst != null && _resultLst.Any()) {
+                            if (_firstOrDefault == false) {
+                                _firstOrDefault = true;
+                                _rp.wCustomer_In = _resultLst.Where(q => q.wCompNo > 0).FirstOrDefault()?.wCustomer_In ?? 0;
+                                _rp.wCustomer_Out = _resultLst.Where(q => q.wCompNo > 0).FirstOrDefault()?.wCustomer_Out ?? 0;
+                                _rp.wCustomer_Total = _resultLst.Where(q => q.wCompNo > 0).FirstOrDefault()?.wCustomer_Total ?? 0;
+                            }
+
+                            foreach (Finance_GetAgentInHouseSummaryResult _m in _resultLst.Where(q => q.wCompNo == 0 && q.RowID == 0)) {
+                                _rollingCageTotal.Add(new RollingCageTotalLstModel() {
+                                    wCurrCode = _m.wCurrCode ?? string.Empty,
+                                    wRoll = (decimal)_m.wRoll,
+                                    wRollA = (decimal)_m.wRollA,
+                                    wRollB = (decimal)_m.wRollB,
+                                    wType = _m.wType ?? string.Empty
+                                });
+                            }
+                            _rp.RollCageTotLst = _rollingCageTotal;
+
+
+                            foreach (Finance_GetAgentInHouseSummaryResult _m in _resultLst.Where(q => q.wCompNo == 0 && q.RowID == -1)) {
+                                _rollingCageTotalInHKD.Add(new RollingCageTotalLstModel() {
+                                    wCurrCode = _m.wCurrCode ?? string.Empty,
+                                    wRoll = (decimal)_m.wRoll,
+                                    wRollA = (decimal)_m.wRollA,
+                                    wRollB = (decimal)_m.wRollB,
+                                    wType = _m.wType ?? string.Empty
+                                });
+                            }
+                            _rp.RollCageTotLstInHKD = _rollingCageTotalInHKD;
+
+
+                            List<AgentSummaryPlaceModel> _list = new List<AgentSummaryPlaceModel>();
+
+                            foreach (Finance_GetAgentInHouseSummaryResult _m in _resultLst.Where(q => q.wCompNo > 0 && q.wTranType == "")) {
+                                List<CustWinLossRemarkLstModel> _remarklist = new List<CustWinLossRemarkLstModel>();
+                                foreach (Finance_GetAgentInHouseSummaryResult _r in _resultLst.Where(q => q.wTranType == "D" && q.wRollTranNo == _m.wRollTranNo).OrderByDescending(q => q.wDateTime)) {
+                                    _remarklist.Add(new CustWinLossRemarkLstModel() {
+                                        wDatetime = _r.wDateTime,
+                                        wType = _r.wActionType ?? string.Empty,
+                                        wRemark = _r.wRemark ?? string.Empty
+                                    });
+                                }
+
+                                _list.Add(new AgentSummaryPlaceModel() {
+                                    wAgentCode = _m.wAgentCode ?? string.Empty,
+                                    wAgentCode_Display = _m.wAgentCode_Display ?? string.Empty,
+                                    wAgentCodeIn = _m.wAgentCodeIn ?? string.Empty,
+                                    wAgentCName = _m.wAgentCName ?? string.Empty,
+                                    wCompNo = _m.wCompNo ?? 0,
+                                    wCompCName = _m.wCompCName ?? string.Empty,
+                                    wCustCName = _m.wCustCName ?? string.Empty,
+                                    wCurrCode = _m.wCurrCode ?? string.Empty,
+                                    wCurrCName = _m.wCurrCName ?? string.Empty,
+                                    wWinLoss = (_m.wOutDateTime != null) ? (_m.wWinLoss ?? 0) : 0, //未離場的不顯示輸贏數
+                                    wRoll = _m.wRoll ?? 0,
+                                    wRollA = _m.wRollA ?? 0,
+                                    wRollB = _m.wRollB ?? 0,
+                                    wInDateTime = _m.wInDateTime,
+                                    wOutDateTime = _m.wOutDateTime,
+                                    wIsBPlay = _m.wIsBPlay ?? string.Empty,
+                                    wIsTelebet = _m.wIsTelebet ?? string.Empty,
+                                    wIsOperate = _m.wIsOperate ?? string.Empty,
+                                    CapitalRemarkLst = _remarklist,
+                                    wCustomerCount = _m.wCustomerCount ?? 0,
+                                    wCageCodeIn = _m.wCageCodeIn ?? string.Empty,
+                                    wCageCName = _m.wCageCName ?? string.Empty,
+                                    wType = _m.wType ?? string.Empty
+                                });
+                            }
+
+                            _rp.AgentSumPlace = _list;
+                        }
+
+                    }
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentInHouseSummary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 9.2 戶口動態-貴賓廳
+        /// <summary>
+        /// 9.2 Get Agent In House Summary By Cage  戶口動態-貴賓廳
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentInHouseSummaryByCageRp GetAgentInHouseSummaryByCage(GetAgentInHouseSummaryByCageRt pRt) {
+            GetAgentInHouseSummaryByCageRp _rp = new GetAgentInHouseSummaryByCageRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAgentInHouseSummaryByCageResult> _resultLst = _dc.Finance_GetAgentInHouseSummaryByCage(pRt.pAgentCodeIn, "", "", pRt.pYearMth).ToList();
+
+                        if (_resultLst != null && _resultLst.Any()) {
+                            List<AgentInHouseSummaryByCageModel> _dataList = new List<AgentInHouseSummaryByCageModel>();
+                            _resultLst.ForEach(s => _dataList.Add(s.CastWithPropertyNames<AgentInHouseSummaryByCageModel>()));
+                            _rp.Lst = _dataList;
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentInHouseSummaryByCage", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 10.1 戶口貸款
+        /// <summary>
+        /// 10.1 Get Agent Marker Summary  戶口貸款
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentMarkerSummaryRp GetAgentMarkerSummary(GetAgentMarkerSummaryRt pRt) {
+            GetAgentMarkerSummaryRp _rp = new GetAgentMarkerSummaryRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 180;
+
+                        List<AgentSummaryIOUModel> _list = new List<AgentSummaryIOUModel>();
+
+                        List<Finance_GetAgentMarkerSummaryResult> _resultLst = _dc.Finance_GetAgentMarkerSummary(pRt.pAgentCodeIn).ToList();
+
+                        if (_resultLst != null && _resultLst.Any()) {
+                            _rp.wTotalMarkerinHKD = _resultLst.FirstOrDefault()?.wTotalMarkerinHKD;
+
+                            foreach (Finance_GetAgentMarkerSummaryResult _m in _resultLst) {
+                                _list.Add(new AgentSummaryIOUModel() {
+                                    currency_code = _m.wCurrCode,
+                                    credit_total = (_m.wCreditTotal ?? 0),
+                                    credit = _m.wCredit ?? 0,
+                                    credit_operate = _m.wCreditO ?? 0,
+                                    credit_foreign = _m.wCreditF ?? 0,
+                                    credit_capital = _m.wCapital ?? 0,
+                                    credit_mthinterest = _m.wMthInterest ?? 0,
+                                    credit_mastercasino = _m.wMasterCasinoCredit ?? 0,
+                                    credit_cashloan = _m.wCreditC ?? 0,
+                                    marker_total = (_m.wIOU ?? 0) + (_m.wIOUDnLvl ?? 0),
+                                    marker = _m.wIOU ?? 0,
+                                    marker_under = _m.wIOUDnLvl ?? 0,
+                                    marker_overdue_total = (_m.wIOUOverdue ?? 0) + (_m.wIOUOverdueDnLvl ?? 0),
+                                    marker_overdue = _m.wIOUOverdue ?? 0,
+                                    marker_overdue_under = _m.wIOUOverdueDnLvl ?? 0,
+                                    penalty_interest_total = (_m.wIOUPenalty ?? 0) + (_m.wIOUPenaltyDnLvl ?? 0),
+                                    penalty_interest = _m.wIOUPenalty ?? 0,
+                                    penalty_interest_under = _m.wIOUPenaltyDnLvl ?? 0,
+                                    freeze_marker_total = _m.wFreezeAmtTotal ?? 0,
+                                    freeze_marker_self = _m.wFreezeAmt ?? 0,
+                                    freeze_marker_sub = _m.wFreezeAmtUnderLine ?? 0,
+                                    freeze_penalty_total = _m.wFreezePenaltyTotal ?? 0,
+                                    freeze_penalty = _m.wFreezePenalty ?? 0,
+                                    freeze_penalty_sub = _m.wFreezePenaltyUnderLine ?? 0
+                                });
+                            }
+                        }
+                        _rp.Lst = _list;
+                    }
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentMarkerSummary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 10.2 戶口貸款-貸款/過期貸款明細
+        /// <summary>
+        /// 10.2 Get Agent Marker Detail by Type  戶口貸款-貸款/過期貸款明細
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentMarkerDetailByTypeRp GetAgentMarkerDetailByType(GetAgentMarkerDetailByTypeRt pRt) {
+            GetAgentMarkerDetailByTypeRp _rp = new GetAgentMarkerDetailByTypeRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pShowType) || string.IsNullOrEmpty(pRt.pIncludeDown)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAgentMarkerDetailByTypeResult> _lst = _dc.Finance_GetAgentMarkerDetailByType(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pShowType, pRt.pIncludeDown).ToList();
+
+                        if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
+                            _rp.TotalIouAmount = _lst.Select(s => s.TotalIouAmount).FirstOrDefault();
+
+                            List<string> _markerTypeLst = _lst.Select(s => s.MarkerType).Distinct().ToList();
+                            foreach (string _markerType in _markerTypeLst) {
+                                AgentMarkerDetailDataLstModel _data = new AgentMarkerDetailDataLstModel();
+                                _data.MarkerType = _markerType;
+                                _data.MarkerTypeTotalIouAmt = _lst.Where(s => s.MarkerType == _markerType).Select(p => p.MarkerTypeTotalIouAmt).FirstOrDefault();
+                                _lst.Where(s => s.MarkerType == _markerType).ToList().ForEach(s => _data.DetailLst.Add(s.CastWithPropertyNames<AgentMarkerDetailDetailLstModel>()));
+
+                                _rp.DataLst.Add(_data);
+                            }
+                        }
+                    }
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentMarkerDetailByType", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 10.3 戶口貸款-凍結貸款明細
+        /// <summary>
+        /// 10.3 Get Freeze Marker Detail  戶口貸款-凍結貸款明細
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetFreezeMarkerDtlRp GetFreezeMarkerDtl(GetFreezeMarkerDtlRt pRt) {
+            GetFreezeMarkerDtlRp _rp = new GetFreezeMarkerDtlRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || string.IsNullOrEmpty(pRt.pIncludeDown)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 180;
+
+                        List<Finance_GetFreezeMarkerDtlResult> _lst = _dc.Finance_GetFreezeMarkerDtl(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pIncludeDown).ToList();
+
+                        if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
+                            _rp.TotalFreezeAmount = _lst.Select(s => s.TotalFreezeAmount).FirstOrDefault();
+
+                            List<string> _markerTypeLst = _lst.Select(s => s.MarkerType).Distinct().ToList();
+                            foreach (string _markerType in _markerTypeLst) {
+                                FreezeMarkerDetailDataLstModel _data = new FreezeMarkerDetailDataLstModel();
+                                _data.MarkerType = _markerType;
+                                _data.MarkerTypeTotalFreezeAmt = _lst.Where(s => s.MarkerType == _markerType).Select(p => p.MarkerTypeTotalFreezeAmt).FirstOrDefault();
+                                _lst.Where(s => s.MarkerType == _markerType).ToList().ForEach(s => _data.DetailLst.Add(s.CastWithPropertyNames<FreezeMarkerDetailDetailLstModel>()));
+
+                                _rp.DataLst.Add(_data);
+                            }
+                        }
+                    }
+
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetFreezeMarkerDtl", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 10.4 戶口貸款-罰息明細
+        /// <summary>
+        /// 10.4 Get Agent Penalty Detail  戶口貸款-罰息明細
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetPenaltyDetailRp GetPenaltyDetail(GetPenaltyDetailRt pRt) {
+            GetPenaltyDetailRp _rp = new GetPenaltyDetailRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pShowType)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 180;
+
+                        List<Finance_GetPenaltySummaryResult> _resultLst = _dc.Finance_GetPenaltySummary(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pShowType).ToList();
+
+                        if (_resultLst != null && _resultLst.Any()) {
+                            _rp.wTotalAmount = _resultLst.FirstOrDefault()?.wTotalAmount;
+                            _rp.wTotalPenaltyAmt = _resultLst.FirstOrDefault()?.wTotalPenaltyAmt;
+
+                            _resultLst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<PenaltySummaryModel>()));
+                        }
+
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetPenaltyDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 11.1 戶口存款
+        /// <summary>
+        /// 11.1 Get Agent Bal 戶口存款
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentBalRp GetAgentBal(GetAgentBalRt pRt) {
+            GetAgentBalRp _rp = new GetAgentBalRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAgentBalResult> _lst = _dc.Finance_GetAgentBal(pRt.pAgentCodeIn, pRt.pLocation, pRt.pCurrCode).ToList();
+
+                        if (_lst.Any()) {
+
+                            Finance_GetAgentBalResult _getAgentInfo = _lst.Where(s => s.JsonType == "TOTAL").FirstOrDefault();
+
+                            if (_getAgentInfo != null) {
+                                List<AgentBalModel> _dataList = new List<AgentBalModel>();
+
+                                _lst.Where(s => s.JsonType == "CURRLST").ToList().ForEach(
+                                    s => _dataList.Add(new AgentBalModel() {
+                                        CurrCode = s.CurrCode ?? string.Empty,
+                                        Amount = s.Amount,
+                                        ChipIAmt = s.ChipIAmt,
+                                        ChipBAmt = s.ChipBAmt,
+                                        MthInterestAmt = s.MthInterestAmt,
+                                        CapitalAmt = s.CapitalAmt,
+                                        CommissionAmt = s.CommissionAmt
+                                    })
+                                );
+
+                                _rp.AgentCodeIn = _getAgentInfo.AgentCodeIn ?? string.Empty;
+                                _rp.TotalAmountHKD = _getAgentInfo.TotalAmountHKD;
+                                _rp.Lst = _dataList;
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentBal", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 11.2 戶口存款-存款結餘
+        /// <summary>
+        /// 11.2 Get Agent Chip Tran Detail 戶口存款-存款結餘
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentChipTranDetailRp GetAgentChipTranDetail(GetAgentChipTranDetailRt pRt) {
+            GetAgentChipTranDetailRp _rp = new GetAgentChipTranDetailRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAgentChipTranDetailResult> _lst = _dc.Finance_GetAgentChipTranDetail(pRt.pAgentCodeIn, pRt.pCurrCode).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+
+                            Finance_GetAgentChipTranDetailResult _getAgentInfo = _lst.Where(s => s.JsonType == "TOTAL").FirstOrDefault();
+
+                            if (_getAgentInfo != null) {
+                                List<AgentChipTranDetailModel> _dataList = new List<AgentChipTranDetailModel>();
+
+                                _lst.Where(s => s.JsonType == "DATALIST").ToList().ForEach(
+                                    s => _dataList.Add(new AgentChipTranDetailModel() {
+                                        CurDateTime = s.CurDateTime,
+                                        TranType = s.TranType ?? string.Empty,
+                                        CustCName = s.CustCName ?? string.Empty,
+                                        StoreType = s.StoreType ?? string.Empty,
+                                        CashChipAmt = s.CashChipAmt,
+                                        Balance = s.Balance,
+                                        CompCName = s.CompCName ?? string.Empty,
+                                        UpdByCName = s.UpdByCName ?? string.Empty,
+                                        Remark = s.Remark ?? string.Empty
+                                    })
+                                 );
+
+                                _rp.AgentCName = _getAgentInfo.AgentCName ?? string.Empty;
+                                _rp.TotalBalance = _getAgentInfo.TotalBalance;
+                                _rp.Lst = _dataList;
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAgentChipTranDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }

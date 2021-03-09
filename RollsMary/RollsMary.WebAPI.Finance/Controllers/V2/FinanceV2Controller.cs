@@ -663,19 +663,19 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         }
         #endregion
 
-        #region 4.1 戶口概況-獲取戶口(會員卡)二維碼
-        //4.1 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
-        [ActionName("getAgentQRCode")]
-        [HttpPost]
-        [SystemMaintenanceFilter]
-        [DeviceHashActionFilter]
-        [JwtAuthActionFilterV2]
-        public IHttpActionResult GetAgentQRCode([FromBody] GetAgentQRCodeRt pRt) {
-            DataAccessObjectV2 _dao = new DataAccessObjectV2();
-            var _rp = _dao.GetAgentQRCode(pRt);
-            return Ok(_rp);
-        }
-        #endregion
+        //#region 4.1 戶口概況-獲取戶口(會員卡)二維碼
+        ////4.1 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
+        //[ActionName("getAgentQRCode")]
+        //[HttpPost]
+        //[SystemMaintenanceFilter]
+        //[DeviceHashActionFilter]
+        //[JwtAuthActionFilterV2]
+        //public IHttpActionResult GetAgentQRCode([FromBody] GetAgentQRCodeRt pRt) {
+        //    DataAccessObjectV2 _dao = new DataAccessObjectV2();
+        //    var _rp = _dao.GetAgentQRCode(pRt);
+        //    return Ok(_rp);
+        //}
+        //#endregion
 
         #region 6.1 報表-借貸現況表
         //6.1 Get Marker Report  報表-借貸現況表
@@ -1014,10 +1014,292 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         }
         #endregion
 
+        #region 7.1 戶口概況 [折算成HKD]
+        //7.1 Get Agent Summary In HKD 戶口概況 [折算成HKD]
+        [ActionName("getAgentSummaryInHKD")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentSummaryInHKD([FromBody] GetAgentSummaryInHKDRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentSummaryInHKD(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 7.2 戶口概況-戶口總貸款 [折算成HKD]
+        //7.2 Get Agent Marker In HKD  戶口概況-戶口總貸款 [折算成HKD]
+        [ActionName("getAgentMarkerInHKD")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentMarkerInHKD([FromBody] GetAgentMarkerInHKDRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentMarkerInHKD(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 7.3 戶口概況-戶口轉碼/戶口上下數
+        //7.3 Get Agent Summary List 戶口概況-戶口轉碼/戶口上下數
+        [ActionName("getAgentSummaryList")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentSummaryList([FromBody] GetAgentSummaryListRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentSummaryList(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 7.4 戶口概況(概覽) [折算成HKD]
+        //7.4 Get Agent Summary Total in HKD 戶口概況(概覽) [折算成HKD]
+        [ActionName("getAgentSummaryTotalInHKD")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentSummaryTotalInHKD([FromBody] GetAgentSummaryTotalInHKDRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentSummaryTotalInHKD(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 7.5 戶口概況-戶口轉碼/戶口上下數(詳情)
+        //7.5 Get Agent Summary Detail 戶口概況-戶口轉碼/戶口上下數(詳情)
+        [ActionName("getAgentSummaryDetail")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentSummaryDetail([FromBody] GetAgentSummaryDetailRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentSummaryDetail(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 7.6 戶口概況-獲取戶口(會員卡)二維碼
+        //7.6 Get Agent QR Code 戶口概況-獲取戶口(會員卡)二維碼
+        [ActionName("getAgentQRCode")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentQRCode([FromBody] GetAgentQRCodeRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentQRCode(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 7.7 戶口概況-戶口消費明細
+        //7.7 Get Agent Expense Detail 戶口概況-戶口消費明細
+        [ActionName("getAgentExpenseDetail")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentExpenseDetail([FromBody] GetAgentExpenseDetailRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentExpenseDetail(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 7.8 戶口概況-戶口積分/消費概況
+        //7.8 Get Agent Point 戶口概況-戶口積分/消費概況
+        [ActionName("getAgentPoint")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentPoint([FromBody] GetAgentPointRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentPoint(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 7.9 戶口概況-戶口(本月)積分明細
+        //7.9 Get Agent Current Month Detail Summary 戶口概況-戶口(本月)積分明細
+        [ActionName("getAgentPointDtlByMth")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentPointDtlByMth([FromBody] GetAgentPointDtlByMthRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentPointDtlByMth(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 7.10 戶口概況-戶口(累計)積分狀況明細
+        //7.10 Get Agent B/F Point Detail Summary  戶口概況-戶口(累計)積分狀況明細
+        [ActionName("getAgentBFPointSummary")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentBFPointSummary([FromBody] GetAgentBFPointSummaryRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentBFPointSummary(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 7.11 戶口概況-戶口欠前消費明細 
+        //7.11 Get Agent B/F Expense Detail Summary  戶口概況-戶口欠前消費明細 
+        [ActionName("getAgentBFExpenseSummary")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentBFExpenseSummary([FromBody] GetAgentBFExpenseSummaryRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentBFExpenseSummary(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 8.1 戶口股本
+        //8.1 Get Agent Capital 戶口股本
+        [ActionName("getAgentCapital")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentCapital([FromBody] GetAgentCapitalRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentCapital(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 9.1 戶口動態
+        //9.1 Get Agent In House Summary  戶口動態
+        [ActionName("getAgentInHouseSummary")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentInHouseSummary([FromBody] GetAgentInHouseSummaryRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentInHouseSummary(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 9.2 戶口動態-貴賓廳
+        //9.2 Get Agent In House Summary By Cage  戶口動態-貴賓廳
+        [ActionName("getAgentInHouseSummaryByCage")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentInHouseSummaryByCage([FromBody] GetAgentInHouseSummaryByCageRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentInHouseSummaryByCage(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 10.1 戶口貸款
+        //10.1 Get Agent Marker Summary  戶口貸款
+        [ActionName("getAgentMarkerSummary")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentMarkerSummary([FromBody] GetAgentMarkerSummaryRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentMarkerSummary(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 10.2 戶口貸款-貸款/過期貸款明細
+        //10.2 Get Agent Marker Detail by Type  戶口貸款-貸款/過期貸款明細
+        [ActionName("getAgentMarkerDetailByType")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentMarkerDetailByType([FromBody] GetAgentMarkerDetailByTypeRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentMarkerDetailByType(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 10.3 戶口貸款-凍結貸款明細
+        //10.3 Get Freeze Marker Detail  戶口貸款-凍結貸款明細
+        [ActionName("getFreezeMarkerDtl")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetFreezeMarkerDtl([FromBody] GetFreezeMarkerDtlRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetFreezeMarkerDtl(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 10.4 戶口貸款-罰息明細
+        //10.4 Get Agent Penalty Detail  戶口貸款-罰息明細
+        [ActionName("getPenaltyDetail")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetPenaltyDetail([FromBody] GetPenaltyDetailRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetPenaltyDetail(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 11.1 戶口存款
+        //11.1 Get Agent Bal 戶口存款
+        [ActionName("getAgentBal")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentBal([FromBody] GetAgentBalRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentBal(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
+        #region 11.2 戶口存款-存款結餘
+        //11.2 Get Agent Chip Tran Detail 戶口存款-存款結餘
+        [ActionName("getAgentChipTranDetail")]
+        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
+        public IHttpActionResult GetAgentChipTranDetail([FromBody] GetAgentChipTranDetailRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.GetAgentChipTranDetail(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
         #region 13.1 戶口交易-設置戶口交易服務
         //13.1 Set Live Pit Request  戶口交易-設置戶口交易服務
         [ActionName("setLivePitRequest")]
-        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult SetLivePitRequest([FromBody] SetLivePitRequestRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.SetLivePitRequest(pRt);
@@ -1028,7 +1310,9 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.2 戶口交易-取消戶口交易服務
         //13.2 Cancel Live Pit Request  戶口交易-取消戶口交易服務
         [ActionName("cancelLivePitRequest")]
-        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult CancelLivePitRequest([FromBody] CancelLivePitRequestRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.CancelLivePitRequest(pRt);
@@ -1039,7 +1323,9 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.3 戶口交易-獲取戶口交易服務列表
         //13.3 Get Live Pit Request List  戶口交易-獲取戶口交易服務列表
         [ActionName("getLivePitRequestList")]
-        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetLivePitRequestList([FromBody] GetLivePitRequestListRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetLivePitRequestList(pRt);
@@ -1050,7 +1336,9 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.4 戶口交易-獲取戶口交易服務詳情
         //13.4 Get Live Pit Request Detail  戶口交易-獲取戶口交易服務詳情
         [ActionName("getLivePitRequestDtl")]
-        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetLivePitRequestDtl([FromBody] GetLivePitRequestDtlRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetLivePitRequestDtl(pRt);
@@ -1061,7 +1349,9 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.5 戶口交易-獲取戶口預約服務列表
         //13.5 Get Appointment Pit Request Service List 戶口交易-獲取戶口預約服務列表
         [ActionName("getAppointmentPitRequestList")]
-        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetAppointmentPitRequestList([FromBody] GetAppointmentPitRequestListRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetAppointmentPitRequestList(pRt);
@@ -1072,7 +1362,9 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.6 戶口交易-獲取戶口預約服務詳情
         //13.6 Get Appointment Pit Request Detail 戶口交易-獲取戶口預約服務詳情
         [ActionName("getAppointmentPitRequestDtl")]
-        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetAppointmentPitRequestDtl([FromBody] GetAppointmentPitRequestDtlRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetAppointmentPitRequestDtl(pRt);
@@ -1083,7 +1375,9 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.7 戶口交易-取消戶口預約服務
         //13.7 Set Cancel Appointment Pit Request  戶口交易-取消戶口預約服務
         [ActionName("setCancelAppointmentPitRequest")]
-        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult SetCancelAppointmentPitRequest([FromBody] SetCancelAppointmentPitRequestRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.SetCancelAppointmentPitRequest(pRt);
@@ -1094,7 +1388,9 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.8 戶口交易-獲取生效中戶口預約服務列表
         //13.8 Get Active Appointment Pit Request Service List 戶口交易-獲取生效中戶口預約服務列表
         [ActionName("getActiveAppointmentPitRequestList")]
-        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetActiveAppointmentPitRequestList([FromBody] GetActiveAppointmentPitRequestListRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetActiveAppointmentPitRequestList(pRt);
@@ -1116,7 +1412,9 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 14.2 實時包房-獲取貴賓廳列表
         //14.2 Get Table Summary 實時包房-獲取貴賓廳列表
         [ActionName("getTableSummary")]
-        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetTableSummary([FromBody] GetTableSummaryRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetTableSummary(pRt);
@@ -1127,7 +1425,9 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 14.3 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
         //14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
         [ActionName("GetImageByKey")]
-        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetImageByKey([FromBody] GetImageByKeyRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetImageByKey(pRt);
@@ -1209,10 +1509,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.1 下線管理-下線貸款
-        //4.1 Get Sub Agent Marker 下線管理-下線貸款
+        //17.1 Get Sub Agent Marker 下線管理-下線貸款
         [ActionName("getSubAgentMarkerDetail")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentMarkerDetail([FromBody] GetSubAgentMarkerDetailRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentMarkerDetail(pRt);
@@ -1221,10 +1523,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.2 下線管理-下線轉碼
-        //4.2 Get Sub Agent Rolling 下線管理-下線轉碼
+        //17.2 Get Sub Agent Rolling 下線管理-下線轉碼
         [ActionName("getSubAgentRollingDetail")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentRollingDetail([FromBody] GetSubAgentRollingDetailRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentRollingDetail(pRt);
@@ -1233,10 +1537,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.3 下線管理-下線收益/共通積分/永利積分
-        //4.3 Get Sub Agent Commission 下線管理-下線收益/共通積分/永利積分
+        //17.3 Get Sub Agent Commission 下線管理-下線收益/共通積分/永利積分
         [ActionName("getSubAgentCommission")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentCommission([FromBody] GetSubAgentCommissionRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentCommission(pRt);
@@ -1245,10 +1551,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.4 下線管理-管理列表 [依類型]
-        //4.4 Get Sub Agent Latest List 下線管理-下線管理列表 [依類型]
+        //17.4 Get Sub Agent Latest List 下線管理-下線管理列表 [依類型]
         [ActionName("getSubAgentLatestList")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentLatestList([FromBody] GetSubAgentLatestListRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentLatestList(pRt);
@@ -1257,10 +1565,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.5 下線管理-下線戶口資料
-        //4.5 Get Sub Agent Info 下線管理-下線戶口資料
+        //17.5 Get Sub Agent Info 下線管理-下線戶口資料
         [ActionName("getSubAgentInfo")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentInfo([FromBody] GetSubAgentInfoRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentInfo(pRt);
@@ -1269,10 +1579,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.6 下線管理-下線戶口資料-批額資料
-        //4.6 Get Sub Agent Credit 下線管理-下線戶口資料-批額資料
+        //17.6 Get Sub Agent Credit 下線管理-下線戶口資料-批額資料
         [ActionName("getSubAgentCredit")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentCredit([FromBody] GetSubAgentCreditRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentCredit(pRt);
@@ -1281,10 +1593,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.7 下線管理–下線戶口資料–最近3個月轉碼
-        //4.7 Get Sub Agent Rolling By Months 下線管理–下線戶口資料–最近3個月轉碼
+        //17.7 Get Sub Agent Rolling By Months 下線管理–下線戶口資料–最近3個月轉碼
         [ActionName("getSubAgentRollingByMonths")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentRollingByMonths([FromBody] GetSubAgentRollingByMonthsRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentRollingByMonths(pRt);
@@ -1293,10 +1607,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.8 下線管理-下線列表
-        //4.8 Get Sub Agent Level Info 下線管理-下線列表
+        //17.8 Get Sub Agent Level Info 下線管理-下線列表
         [ActionName("getSubAgentLevelInfo")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentLevelInfo([FromBody] GetSubAgentLevelInfoRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentLevelInfo(pRt);
@@ -1305,10 +1621,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.9 下線管理-下線收益(詳情)
-        //4.9 Get Sub Agent Comm Detail 下線管理-下線收益(詳情)
+        //17.9 Get Sub Agent Comm Detail 下線管理-下線收益(詳情)
         [ActionName("getSubAgentCommDetail")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentCommDetail([FromBody] GetSubAgentCommDetailRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentCommDetail(pRt);
@@ -1317,10 +1635,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.10 下線管理-總批額
-        //4.10 Get Sub Agent Credit Total 下線管理-總批額
+        //17.10 Get Sub Agent Credit Total 下線管理-總批額
         [ActionName("getSubAgentCreditTotal")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentCreditTotal([FromBody] GetSubAgentCreditTotalRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentCreditTotal(pRt);
@@ -1329,10 +1649,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.11 下線管理-下線最新記錄
-        //4.11 Get Sub Agent Latest Records 下線管理-下線最新記錄
+        //17.11 Get Sub Agent Latest Records 下線管理-下線最新記錄
         [ActionName("getSubAgentLatestRecords")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentLatstRecords([FromBody] GetSubAgentLatestRecordsRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentLatestRecords(pRt);
@@ -1341,10 +1663,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.12 下線管理-下線貸款/下線轉碼/下線收益(詳情)
-        //4.12 Get Sub Agent Info Dtl By Type 下線管理-下線貸款/下線轉碼/下線收益(詳情)
+        //17.12 Get Sub Agent Info Dtl By Type 下線管理-下線貸款/下線轉碼/下線收益(詳情)
         [ActionName("getSubAgentInfoDtlByType")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentInfoDtlByType([FromBody] GetSubAgentInfoDtlByTypeRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentInfoDtlByType(pRt);
@@ -1353,10 +1677,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.13 下線管理-下線貸款/下線轉碼/下線收益(總數)
-        //4.13 Get Sub Agent Info By Type 下線管理-下線貸款/下線轉碼/下線收益(總數)
+        //17.13 Get Sub Agent Info By Type 下線管理-下線貸款/下線轉碼/下線收益(總數)
         [ActionName("getSubAgentInfoByType")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentInfoByType([FromBody] GetSubAgentInfoByTypeRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentInfoByType(pRt);
@@ -1365,10 +1691,12 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #endregion
 
         #region 17.14 下線管理-概覽
-        //4.14 Get Sub Agent Summary 下線管理-概覽
+        //17.14 Get Sub Agent Summary 下線管理-概覽
         [ActionName("getSubAgentSummary")]
         [HttpPost]
-        [JwtAuthActionFilter]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetSubAgentSummary([FromBody] GetSubAgentSummaryRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetSubAgentSummary(pRt);
