@@ -43,6 +43,7 @@ namespace RollsMary.Queue {
                 }
 
                 __info.SetUsr(TermUsrLst, ref pErrCode, ref pErrMsg);
+                __info.SetUsrDisableMail(TermUsrLst, ref pErrCode, ref pMsg);
             } else {
                 pErrMsg = pMsg;
             }

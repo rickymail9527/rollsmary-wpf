@@ -33,7 +33,7 @@ namespace RollsMary.Queue.DataContext
     #endregion
 		
 		public RollsMaryDataContext() : 
-				base(global::RollsMary.Queue.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::RollsMary.Queue.Properties.Settings.Default.RollsMaryConnectionString1, mappingSource)
 		{
 			OnCreated();
 		}
@@ -1113,6 +1113,15 @@ namespace RollsMary.Queue.DataContext
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			pReturnRID = ((System.Nullable<long>)(result.GetParameterValue(6)));
 			return ((ISingleResult<UpdateLimoUsrResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetUsrDisableMail")]
+		public ISingleResult<SetUsrDisableMailResult> SetUsrDisableMail([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SetUsrDisableMailResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -64013,6 +64022,32 @@ namespace RollsMary.Queue.DataContext
 				if ((this._userId != value))
 				{
 					this._userId = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetUsrDisableMailResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetUsrDisableMailResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

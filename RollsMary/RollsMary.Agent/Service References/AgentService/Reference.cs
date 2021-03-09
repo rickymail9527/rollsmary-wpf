@@ -71407,6 +71407,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> wHaveEditLogField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsOneToOneProgramField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsOperateTranField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -71935,6 +71938,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wHaveEditLogField.Equals(value) != true)) {
                     this.wHaveEditLogField = value;
                     this.RaisePropertyChanged("wHaveEditLog");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsOneToOneProgram {
+            get {
+                return this.wIsOneToOneProgramField;
+            }
+            set {
+                if ((this.wIsOneToOneProgramField.Equals(value) != true)) {
+                    this.wIsOneToOneProgramField = value;
+                    this.RaisePropertyChanged("wIsOneToOneProgram");
                 }
             }
         }
