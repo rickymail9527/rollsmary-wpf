@@ -3892,18 +3892,18 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<CalcChipTranInterestResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTripPointSummary_Report")]
-		public ISingleResult<GetTripPointSummary_ReportResult> GetTripPointSummary_Report([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pMonth)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYear, pMonth);
-			return ((ISingleResult<GetTripPointSummary_ReportResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptTripPoint")]
 		public ISingleResult<GetRptTripPointResult> GetRptTripPoint([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pMonth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYear, pMonth, pCurrCode);
 			return ((ISingleResult<GetRptTripPointResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTripPointSummary_Report")]
+		public ISingleResult<GetTripPointSummary_ReportResult> GetTripPointSummary_Report([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pMonth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYear, pMonth);
+			return ((ISingleResult<GetTripPointSummary_ReportResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -212479,212 +212479,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class GetTripPointSummary_ReportResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wYearMth;
-		
-		private string _wExpirePeriod;
-		
-		private System.Nullable<decimal> _wHKD_SharePoint;
-		
-		private System.Nullable<decimal> _wCNY_SharePoint;
-		
-		private System.Nullable<decimal> _wPHP_SharePoint;
-		
-		private System.Nullable<decimal> _wAUD_SharePoint;
-		
-		private System.Nullable<decimal> _wTWD_SharePoint;
-		
-		private System.Nullable<decimal> _wUSD_SharePoint;
-		
-		private System.Nullable<decimal> _wHKD_NonSharePoint;
-		
-		private System.Nullable<decimal> _wCNY_NonSharePoint;
-		
-		public GetTripPointSummary_ReportResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
-		public string wYearMth
-		{
-			get
-			{
-				return this._wYearMth;
-			}
-			set
-			{
-				if ((this._wYearMth != value))
-				{
-					this._wYearMth = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpirePeriod", DbType="VarChar(6)")]
-		public string wExpirePeriod
-		{
-			get
-			{
-				return this._wExpirePeriod;
-			}
-			set
-			{
-				if ((this._wExpirePeriod != value))
-				{
-					this._wExpirePeriod = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHKD_SharePoint", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wHKD_SharePoint
-		{
-			get
-			{
-				return this._wHKD_SharePoint;
-			}
-			set
-			{
-				if ((this._wHKD_SharePoint != value))
-				{
-					this._wHKD_SharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNY_SharePoint", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCNY_SharePoint
-		{
-			get
-			{
-				return this._wCNY_SharePoint;
-			}
-			set
-			{
-				if ((this._wCNY_SharePoint != value))
-				{
-					this._wCNY_SharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPHP_SharePoint", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wPHP_SharePoint
-		{
-			get
-			{
-				return this._wPHP_SharePoint;
-			}
-			set
-			{
-				if ((this._wPHP_SharePoint != value))
-				{
-					this._wPHP_SharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAUD_SharePoint", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAUD_SharePoint
-		{
-			get
-			{
-				return this._wAUD_SharePoint;
-			}
-			set
-			{
-				if ((this._wAUD_SharePoint != value))
-				{
-					this._wAUD_SharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTWD_SharePoint", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wTWD_SharePoint
-		{
-			get
-			{
-				return this._wTWD_SharePoint;
-			}
-			set
-			{
-				if ((this._wTWD_SharePoint != value))
-				{
-					this._wTWD_SharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUSD_SharePoint", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wUSD_SharePoint
-		{
-			get
-			{
-				return this._wUSD_SharePoint;
-			}
-			set
-			{
-				if ((this._wUSD_SharePoint != value))
-				{
-					this._wUSD_SharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHKD_NonSharePoint", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wHKD_NonSharePoint
-		{
-			get
-			{
-				return this._wHKD_NonSharePoint;
-			}
-			set
-			{
-				if ((this._wHKD_NonSharePoint != value))
-				{
-					this._wHKD_NonSharePoint = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNY_NonSharePoint", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCNY_NonSharePoint
-		{
-			get
-			{
-				return this._wCNY_NonSharePoint;
-			}
-			set
-			{
-				if ((this._wCNY_NonSharePoint != value))
-				{
-					this._wCNY_NonSharePoint = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetRptTripPointResult
 	{
 		
@@ -212904,6 +212698,194 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetTripPointSummary_ReportResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wYearMth;
+		
+		private string _wExpirePeriod;
+		
+		private System.Nullable<decimal> _wHKD_TripPoint;
+		
+		private System.Nullable<decimal> _wCNY_TripPoint;
+		
+		private System.Nullable<decimal> _wPHP_TripPoint;
+		
+		private System.Nullable<decimal> _wAUD_TripPoint;
+		
+		private System.Nullable<decimal> _wTWD_TripPoint;
+		
+		private System.Nullable<decimal> _wUSD_TripPoint;
+		
+		private System.Nullable<decimal> _wKRW_TripPoint;
+		
+		public GetTripPointSummary_ReportResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpirePeriod", DbType="VarChar(6)")]
+		public string wExpirePeriod
+		{
+			get
+			{
+				return this._wExpirePeriod;
+			}
+			set
+			{
+				if ((this._wExpirePeriod != value))
+				{
+					this._wExpirePeriod = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHKD_TripPoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wHKD_TripPoint
+		{
+			get
+			{
+				return this._wHKD_TripPoint;
+			}
+			set
+			{
+				if ((this._wHKD_TripPoint != value))
+				{
+					this._wHKD_TripPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCNY_TripPoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCNY_TripPoint
+		{
+			get
+			{
+				return this._wCNY_TripPoint;
+			}
+			set
+			{
+				if ((this._wCNY_TripPoint != value))
+				{
+					this._wCNY_TripPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPHP_TripPoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wPHP_TripPoint
+		{
+			get
+			{
+				return this._wPHP_TripPoint;
+			}
+			set
+			{
+				if ((this._wPHP_TripPoint != value))
+				{
+					this._wPHP_TripPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAUD_TripPoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAUD_TripPoint
+		{
+			get
+			{
+				return this._wAUD_TripPoint;
+			}
+			set
+			{
+				if ((this._wAUD_TripPoint != value))
+				{
+					this._wAUD_TripPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTWD_TripPoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTWD_TripPoint
+		{
+			get
+			{
+				return this._wTWD_TripPoint;
+			}
+			set
+			{
+				if ((this._wTWD_TripPoint != value))
+				{
+					this._wTWD_TripPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUSD_TripPoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wUSD_TripPoint
+		{
+			get
+			{
+				return this._wUSD_TripPoint;
+			}
+			set
+			{
+				if ((this._wUSD_TripPoint != value))
+				{
+					this._wUSD_TripPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wKRW_TripPoint", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wKRW_TripPoint
+		{
+			get
+			{
+				return this._wKRW_TripPoint;
+			}
+			set
+			{
+				if ((this._wKRW_TripPoint != value))
+				{
+					this._wKRW_TripPoint = value;
 				}
 			}
 		}

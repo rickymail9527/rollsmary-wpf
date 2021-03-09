@@ -73,10 +73,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
             //txtPointsExpirationDate.Text = __PointLangList.Where(w => w.wFieldName == "txtPointsExpirationDate").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtCycle.Text = __LangList.Where(w => w.wFieldName == "txtCycle").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtExpirationDate.Text = __LangList.Where(w => w.wFieldName == "txtExpirationDate").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtExpirationDate.Text = __LangList.Where(w => w.wFieldName == "txtExpirationDate").Select(s => s.wValue).FirstOrDefault() ?? ""; --到期日
             txtBalance.Text = __LangList.Where(w => w.wFieldName == "txtBalance").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtUniversal.Text = __LangList.Where(w => w.wFieldName == "txtUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtNotUniversal.Text = __LangList.Where(w => w.wFieldName == "txtNotUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtUniversal.Text = __LangList.Where(w => w.wFieldName == "txtUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtNotUniversal.Text = __LangList.Where(w => w.wFieldName == "txtNotUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";
 
             //txtTitle.Text = __LangList.Where(w => w.wFieldName == "txtTitle").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtUnLvlAgent.Text = __LangList.Where(w => w.wFieldName == "txtUnLvlAgent").Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -108,9 +108,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         }
 
         private void detail_Format(object sender, EventArgs e) {
-            CheckField(wCNY_SharePoint);
-            CheckField(wHKD_SharePoint);
-            CheckField(wHKD_NonSharePoint);
+            CheckField(wCNY_TripPoint);
+            CheckField(wHKD_TripPoint);
+            //CheckField(wHKD_NonSharePoint);
         }
 
         private void reportFooter1_Format(object sender, EventArgs e) {
