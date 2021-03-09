@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class GetLivePitRequestDtlRt {
+    public class GetLivePitRequestDtlRt : BaseRt {
         [JsonProperty(PropertyName = "uuid")]
         public string pUUID { get; set; }
     }

@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class GetSubAgentMarkerDetailRt {
+    public class GetSubAgentMarkerDetailRt : BaseRt {
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string pAgentCodeIn { get; set; }
 

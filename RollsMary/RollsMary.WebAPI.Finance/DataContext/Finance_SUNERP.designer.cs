@@ -1471,18 +1471,18 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentFollowTeamChatUserList")]
-		public ISingleResult<FinApp_GetAgentFollowTeamChatUserListResult> FinApp_GetAgentFollowTeamChatUserList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<FinApp_GetAgentFollowTeamChatUserListResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentFollowDefaultChatUserList")]
 		public ISingleResult<FinApp_GetAgentFollowDefaultChatUserListResult> FinApp_GetAgentFollowDefaultChatUserList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<FinApp_GetAgentFollowDefaultChatUserListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.FinApp_GetAgentFollowTeamChatUserList")]
+		public ISingleResult<FinApp_GetAgentFollowTeamChatUserListResult> FinApp_GetAgentFollowTeamChatUserList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<FinApp_GetAgentFollowTeamChatUserListResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -34270,14 +34270,14 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
-	public partial class FinApp_GetAgentFollowTeamChatUserListResult
+	public partial class FinApp_GetAgentFollowDefaultChatUserListResult
 	{
 		
 		private string _wAgentCode;
 		
 		private string _wAgentCode_Old;
 		
-		private string _wUserCodeIn;
+		private System.Nullable<long> _wUserRid;
 		
 		private string _wDialCode;
 		
@@ -34293,7 +34293,7 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		
 		private string _wType;
 		
-		public FinApp_GetAgentFollowTeamChatUserListResult()
+		public FinApp_GetAgentFollowDefaultChatUserListResult()
 		{
 		}
 		
@@ -34329,18 +34329,18 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserCodeIn", DbType="VarChar(50)")]
-		public string wUserCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserRid", DbType="BigInt")]
+		public System.Nullable<long> wUserRid
 		{
 			get
 			{
-				return this._wUserCodeIn;
+				return this._wUserRid;
 			}
 			set
 			{
-				if ((this._wUserCodeIn != value))
+				if ((this._wUserRid != value))
 				{
-					this._wUserCodeIn = value;
+					this._wUserRid = value;
 				}
 			}
 		}
@@ -34458,14 +34458,14 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		}
 	}
 	
-	public partial class FinApp_GetAgentFollowDefaultChatUserListResult
+	public partial class FinApp_GetAgentFollowTeamChatUserListResult
 	{
 		
 		private string _wAgentCode;
 		
 		private string _wAgentCode_Old;
 		
-		private string _wUserCodeIn;
+		private System.Nullable<long> _wUserRid;
 		
 		private string _wDialCode;
 		
@@ -34481,7 +34481,7 @@ namespace RollsMary.WebAPI.Finance.DataContext
 		
 		private string _wType;
 		
-		public FinApp_GetAgentFollowDefaultChatUserListResult()
+		public FinApp_GetAgentFollowTeamChatUserListResult()
 		{
 		}
 		
@@ -34517,18 +34517,18 @@ namespace RollsMary.WebAPI.Finance.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserCodeIn", DbType="VarChar(50)")]
-		public string wUserCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserRid", DbType="BigInt")]
+		public System.Nullable<long> wUserRid
 		{
 			get
 			{
-				return this._wUserCodeIn;
+				return this._wUserRid;
 			}
 			set
 			{
-				if ((this._wUserCodeIn != value))
+				if ((this._wUserRid != value))
 				{
-					this._wUserCodeIn = value;
+					this._wUserRid = value;
 				}
 			}
 		}

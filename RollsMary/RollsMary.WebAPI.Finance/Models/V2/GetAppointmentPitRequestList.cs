@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class GetAppointmentPitRequestListRt {
+    public class GetAppointmentPitRequestListRt : BaseRt {
 
 
         [JsonProperty(PropertyName = "createAgentCodeIn")]

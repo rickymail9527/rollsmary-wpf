@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class GetSubAgentLatestRecordsRt {
+    public class GetSubAgentLatestRecordsRt : BaseRt {
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string pAgentCodeIn { get; set; }
     }

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
 
-    public class SetLivePitRequestRt {
+    public class SetLivePitRequestRt : BaseRt {
         [JsonProperty(PropertyName = "createAgentCodeIn")]
         public string pCreateAgentCodeIn { get; set; }
 

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class SetCancelAppointmentPitRequestRt {
+    public class SetCancelAppointmentPitRequestRt : BaseRt {
         private List<CancelAppointmentPitModel> _DataLst = new List<CancelAppointmentPitModel>();
 
         [JsonProperty(PropertyName = "sfAppsCancelAppointmentPitList")]

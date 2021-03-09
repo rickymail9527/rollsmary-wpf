@@ -3147,12 +3147,12 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
-  <Function Name="apiGet.FinApp_GetAgentFollowTeamChatUserList" Method="FinApp_GetAgentFollowTeamChatUserList">
+  <Function Name="apiGet.FinApp_GetAgentFollowDefaultChatUserList" Method="FinApp_GetAgentFollowDefaultChatUserList">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="FinApp_GetAgentFollowTeamChatUserListResult">
+    <ElementType Name="FinApp_GetAgentFollowDefaultChatUserListResult">
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wUserCodeIn" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUserRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
       <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
@@ -3162,12 +3162,12 @@
       <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.FinApp_GetAgentFollowDefaultChatUserList" Method="FinApp_GetAgentFollowDefaultChatUserList">
+  <Function Name="apiGet.FinApp_GetAgentFollowTeamChatUserList" Method="FinApp_GetAgentFollowTeamChatUserList">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="FinApp_GetAgentFollowDefaultChatUserListResult">
+    <ElementType Name="FinApp_GetAgentFollowTeamChatUserListResult">
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wUserCodeIn" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUserRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
       <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />

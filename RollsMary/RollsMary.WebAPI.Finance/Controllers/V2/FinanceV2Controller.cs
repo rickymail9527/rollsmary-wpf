@@ -1401,7 +1401,9 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 14.1 實時包房-獲取貴賓廳賭枱列表
         //14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
         [ActionName("getTableTranList")]
-        [HttpPost]
+        [SystemMaintenanceFilter]
+        [DeviceHashActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetTableTranList([FromBody] GetTableTranListRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetTableTranList(pRt);

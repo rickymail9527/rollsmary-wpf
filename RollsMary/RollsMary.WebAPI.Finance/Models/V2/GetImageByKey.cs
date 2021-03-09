@@ -1,7 +1,7 @@
 ﻿using Newtonsoft.Json;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class GetImageByKeyRt {
+    public class GetImageByKeyRt : BaseRt {
         [JsonProperty(PropertyName = "imageKey")]
         public long pImageKey { get; set; }
 

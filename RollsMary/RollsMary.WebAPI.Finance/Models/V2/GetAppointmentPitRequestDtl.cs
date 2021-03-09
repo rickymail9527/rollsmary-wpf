@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class GetAppointmentPitRequestDtlRt {
+    public class GetAppointmentPitRequestDtlRt : BaseRt {
         [JsonProperty(PropertyName = "uuid")]
         public string pUUID { get; set; }
     }

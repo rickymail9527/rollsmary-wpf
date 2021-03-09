@@ -10320,7 +10320,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 if (s.wType == "AGENT") {
                                     _agentAuths.Add(s.wDialCode + "-" + s.wTel);
                                 } else if (s.wType == "AGENTFOLLOW") {
-                                    _agentFollows.Add(s.wUserCodeIn);
+                                    string wUserRid = s.wUserRid != null && s.wUserRid != 0 ? s.wUserRid.ToString() : string.Empty;
+                                    _agentFollows.Add(wUserRid);
                                 }
                             });
                         }
@@ -10352,7 +10353,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 s.AgentEName = _tmpLst.wEName;
                                 s.AgentCode_Old = _tmpLst.wAgentCode_Old;
                                 s.AgentCode_Src = _tmpLst.wAgentCode_Src;
-                                s.UserCodeIn = _tmpLst.wUserCodeIn;
+                                s.UserRid = _tmpLst.wUserRid?? 0;
                             });
 
 
@@ -10362,13 +10363,15 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     string _userCodeIn = subItem.Username;
                                     if (!string.IsNullOrEmpty(subItem.Username) && subItem.Username.Length > 1) {
                                         _userCodeIn = _userCodeIn.Substring(1);
-
-                                        var _tmpLst = _Lst.Where(u => u.wUserCodeIn == _userCodeIn).ToList().FirstOrDefault();
-                                        subItem.AgentCName = _tmpLst.wCName;
-                                        subItem.AgentEName = _tmpLst.wEName;
-                                        subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
-                                        subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
-                                        subItem.UserCodeIn = _tmpLst.wUserCodeIn;
+                      
+                                       if (!string.IsNullOrEmpty(_userCodeIn)) {
+                                            var _tmpLst = _Lst.Where(u => u.wUserRid.ToString() == _userCodeIn).ToList().FirstOrDefault();
+                                            subItem.AgentCName = _tmpLst.wCName;
+                                            subItem.AgentEName = _tmpLst.wEName;
+                                            subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                            subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                            subItem.UserRid = _tmpLst.wUserRid ?? 0;
+                                       }   
                                     }
                                 }
                             }
@@ -10732,7 +10735,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                         if (_Lst.Any()) {
                             _Lst.ForEach(s => {
                                 if (s.wType == "AGENTFOLLOW") {
-                                    _agentFollows.Add(s.wUserCodeIn);
+                                    string wUserRid = s.wUserRid != null && s.wUserRid != 0 ? s.wUserRid.ToString() : string.Empty;
+                                    _agentFollows.Add(wUserRid);
                                 }
                             });
                         }
@@ -10764,7 +10768,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                                 s.AgentEName = _tmpLst.wEName;
                                 s.AgentCode_Old = _tmpLst.wAgentCode_Old;
                                 s.AgentCode_Src = _tmpLst.wAgentCode_Src;
-                                s.UserCodeIn = _tmpLst.wUserCodeIn;
+                                s.UserRid = _tmpLst.wUserRid ?? 0;
                             });
 
                             //OP#42926,R#7186, 客人查詢的地方要能做查詢
@@ -10774,12 +10778,15 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     if (!string.IsNullOrEmpty(subItem.Username) && subItem.Username.Length > 1) {
                                         _userCodeIn = _userCodeIn.Substring(1);
 
-                                        var _tmpLst = _Lst.Where(u => u.wUserCodeIn == _userCodeIn).ToList().FirstOrDefault();
-                                        subItem.AgentCName = _tmpLst.wCName;
-                                        subItem.AgentEName = _tmpLst.wEName;
-                                        subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
-                                        subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
-                                        subItem.UserCodeIn = _tmpLst.wUserCodeIn;
+                                        if (!string.IsNullOrEmpty(_userCodeIn)) {
+                                            var _tmpLst = _Lst.Where(u => u.wUserRid.ToString() == _userCodeIn).ToList().FirstOrDefault();
+                                            subItem.AgentCName = _tmpLst.wCName;
+                                            subItem.AgentEName = _tmpLst.wEName;
+                                            subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                            subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                            subItem.UserRid = _tmpLst.wUserRid ?? 0;
+                                        }
+                                     
                                     }
                                 }
                             }

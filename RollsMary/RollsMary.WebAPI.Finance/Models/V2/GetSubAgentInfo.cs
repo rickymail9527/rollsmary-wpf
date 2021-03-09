@@ -2,7 +2,7 @@
 using System;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class GetSubAgentInfoRt {
+    public class GetSubAgentInfoRt : BaseRt {
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string pAgentCodeIn { get; set; }
     }

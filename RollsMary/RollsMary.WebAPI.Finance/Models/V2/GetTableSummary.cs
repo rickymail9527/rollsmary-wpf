@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class GetTableSummaryRt {
+    public class GetTableSummaryRt : BaseRt {
         [JsonProperty(PropertyName = "compNo")]
         public int pCompNo { get; set; }
 

@@ -195,8 +195,8 @@ namespace RollsMary.WebAPI.Finance.Models.V2 {
         [JsonProperty(PropertyName = "agentCodeSrc")]
         public string AgentCode_Src { get; set; }
 
-        [JsonProperty(PropertyName = "userCodeIn")]
-        public string UserCodeIn { get; set; }
+        [JsonProperty(PropertyName = "userRid")]
+        public long UserRid { get; set; }
 
 
         [JsonIgnore]
