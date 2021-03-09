@@ -2212,6 +2212,8 @@ namespace RollsMary.Store.ViewModel {
 
                 RaisePropertyChanged("Vis_Transfer_Agent");
                 RaisePropertyChanged("Vis_Repayment_Ageent");
+
+                Gen_Remark();
             }
         }
 
@@ -5741,6 +5743,11 @@ namespace RollsMary.Store.ViewModel {
             if (!string.IsNullOrEmpty(_exchangeRateRemark)) {
                 //wSysRemark = string.Concat(wSysRemark, _exchangeRateRemark);
                 wSysRemark_Org = string.Concat(wSysRemark_Org, _exchangeRateRemark);
+            }
+
+            //一配一開工
+            if (RollingApplication != null && RollingApplication.MainType == "ONETOONE_CH_PROGRAM") {
+                wSysRemark_Org = string.Concat(Lang.wIsOneToOneProgram, " ", wSysRemark_Org, " ", Lang.txtProgramNameTitle, " : ", RollingApplication.ProgramName);
             }
 
         }

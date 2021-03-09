@@ -4262,7 +4262,7 @@ namespace RollsMary.Rolling.ViewModel {
                 wBatchGuid = curBatchGuid,
                 wExchangeType = "CHECKOUT",
                 wChipCode = wChipCode,
-                wAPlayRefNo = wRefNo
+                wAPlayRefNo = wRefNo,
 
             }, true);
 
