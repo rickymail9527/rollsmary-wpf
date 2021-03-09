@@ -1432,11 +1432,11 @@ namespace RollsMary.WebAPI.Finance.Info {
             int? _errCode = 0;
             string _errMsg = string.Empty;
 
-            string[] _FinanceApps_SysFunction_Lst = { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "OTP_LOGIN", "SET_AGENT_PRIVATE_PERM", "SET_TRANSFER_CENTRE", "SET_PRIVATE_PASSWORD", "RESET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "IVR_PIN_VERIFY", "IVR_PIN_RESET", "FIRST_LOGIN_RESET_PW" };
+            string[] _FinanceApps_SysFunction_Lst = { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "OTP_LOGIN", "SET_AGENT_PRIVATE_PERM", "SET_TRANSFER_CENTRE", "SET_PRIVATE_PASSWORD", "RESET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "IVR_PIN_VERIFY", "IVR_PIN_RESET", "FIRST_LOGIN_RESET_PW", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN" };
 
             if (pRt == null || string.IsNullOrEmpty(pRt.pLicenseKey) || string.IsNullOrEmpty(pRt.pSysSource) || string.IsNullOrEmpty(pRt.pSysFunction) ||
                 (pRt.pSysSource == "SFAPPS" && (new string[] { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "SET_TRANSFER_CENTRE", "SET_PRIVATE_PASSWORD", "RESET_AGENT_LOGIN_PW", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "FIRST_LOGIN_RESET_PW" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel)))) ||
-                (pRt.pSysSource == "SFAPPS" && (new string[] { "OTP_LOGIN", "RESET_AGENT_LOGIN_PW" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId))))
+                (pRt.pSysSource == "SFAPPS" && (new string[] { "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN", "OTP_LOGIN", "RESET_AGENT_LOGIN_PW" }.Contains(pRt.pSysFunction) && (string.IsNullOrEmpty(pRt.pAppsId))))
             ) {
                 _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
                 _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
@@ -1616,6 +1616,113 @@ namespace RollsMary.WebAPI.Finance.Info {
                         }
                         #endregion
                         break;
+                    case "SET_PIT_REQUEST":
+                        #region SET_PIT_REQUEST
+                        if (pRt.pSFAppsSetPitRequestData != null && pRt.pSFAppsSetPitRequestData.Any()) {
+                            if (pRt.pSFAppsSetPitRequestData.Count > 5) {
+                                _errCode = (int)FinanceErrorCode.ERR_OVER_LIMIT_RECORDS;
+                                _errMsg = FinanceErrorCode.ERR_OVER_LIMIT_RECORDS.ToString();
+                            }
+
+                            // check tel
+                            bool _cDCdContainsInt = !string.IsNullOrEmpty(pRt.pDialCode) ? pRt.pDialCode.All(char.IsDigit) : false;
+                            bool _cTelContainsInt = !string.IsNullOrEmpty(pRt.pTel) ? pRt.pTel.All(char.IsDigit) : false;
+
+                            if ((!_cDCdContainsInt && !string.IsNullOrEmpty(pRt.pDialCode)) || (!_cTelContainsInt && !string.IsNullOrEmpty(pRt.pTel))) {
+                                _errCode = (int)FinanceErrorCode.ERR_INVALID_TEL;
+                                _errMsg = FinanceErrorCode.ERR_INVALID_TEL.ToString();
+                            }
+
+                            bool isCreate = false;
+
+                            List<Finance_GetAppointmentPitRequestDtlResult> _appointmentDtl = new List<Finance_GetAppointmentPitRequestDtlResult>();
+
+                            foreach (var item in pRt.pSFAppsSetPitRequestData) {
+                                if (string.IsNullOrEmpty(item.Title) || string.IsNullOrEmpty(item.TranType) || string.IsNullOrEmpty(item.AgentCodeIn) || string.IsNullOrEmpty(item.AgentName)) {
+                                    _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                    _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                                } else if (item.TranType != "PAYCOMM" && !(new string[] { "HKD", "CNY", "PHP", "KRW", "AUD", "TWD", "USD", "VND" }.Contains(item.CurrCode))) {
+                                    _errCode = (int)FinanceErrorCode.ERR_INVALID_CURR_CODE;
+                                    _errMsg = FinanceErrorCode.ERR_INVALID_CURR_CODE.ToString();
+                                } else if (!(new string[] { "PAYCOMM", "DEPOSIT", "CASHCHECKIN", "MARKERCHECKIN", "WITHDRAWAL" }.Contains(item.TranType))) {
+                                    _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                                    _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+                                } else if ((new string[] { "CASHCHECKIN", "MARKERCHECKIN" }.Contains(item.TranType)) && (pRt.pSFAppsSetPitRequestData.Count > 1)) {
+                                    _errCode = (int)FinanceErrorCode.ERR_PIT_REQUEST_PROGRESS_FAIL;
+                                    _errMsg = FinanceErrorCode.ERR_PIT_REQUEST_PROGRESS_FAIL.ToString();
+                                } else if (!item.CustTel.Any(char.IsDigit) && !string.IsNullOrEmpty(item.CustTel)) {
+                                    _errCode = (int)FinanceErrorCode.ERR_INVALID_TEL;
+                                    _errMsg = FinanceErrorCode.ERR_INVALID_TEL.ToString();
+                                }
+
+                                if (item.RowID == 0) {
+                                    isCreate = true;
+                                } else {
+                                    _appointmentDtl = _dc.Finance_GetAppointmentPitRequestDtl("", item.RowID).ToList();
+
+                                    if (_appointmentDtl == null || !_appointmentDtl.Any() || _appointmentDtl.FirstOrDefault() == null || _appointmentDtl.FirstOrDefault()?.RowID != item.RowID) {
+                                        _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                                        _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                                    }
+                                }
+                            }
+
+                            // create mode
+                            if (isCreate) {
+                                List<Finance_GetActiveAppointmentPitRequestListResult> _lst = _dc.Finance_GetActiveAppointmentPitRequestList(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
+                                if (_lst != null && _lst.Any() && _lst.Count > 0 && _lst.FirstOrDefault()?.TotalActive > 0) {
+                                    _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS;
+                                    _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS.ToString();
+                                }
+                            }
+
+
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                            _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                        }
+                        #endregion
+                        break;
+                    case "SET_PIT_REQUEST_NON_CHECKIN":
+                        #region SET_PIT_REQUEST_NON_CHECKIN
+                        if (pRt.pSFAppsSetPitRequestNonCheckInData != null && pRt.pSFAppsSetPitRequestNonCheckInData.Any()) {
+
+                            // Limit each agent request one active record only
+                            List<Finance_GetActiveAppointmentPitRequestListResult> _lst = _dc.Finance_GetActiveAppointmentPitRequestList(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
+                            if (_lst != null && _lst.Any() && _lst.Count > 0 && _lst.FirstOrDefault()?.TotalActive > 0) {
+                                _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS;
+                                _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS.ToString();
+                            }
+
+                            int _recordCount = 0;
+                            foreach (var item in pRt.pSFAppsSetPitRequestNonCheckInData) {
+                                if (item == null || string.IsNullOrEmpty(item.UUID) || string.IsNullOrEmpty(item.Title) || item.AppointmentDT == null || item.AppointmentDT == DateTime.MinValue || item.CompNo == null || string.IsNullOrEmpty(item.CageCodeIn)) {
+                                    _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                    _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                                } else {
+                                    List<Finance_GetLivePitRequestDtlResult> _livePitLst = _dc.Finance_GetLivePitRequestDtl(item.UUID).ToList();
+                                    if (_livePitLst == null || !_livePitLst.Any() || _livePitLst.FirstOrDefault() == null || _livePitLst.FirstOrDefault()?.UUID != item.UUID) {
+                                        _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                                        _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                                    } else if (_livePitLst.Where(s => s.TranType == "CASHCHECKIN" || s.TranType == "MARKERCHECKIN").Any() && (_livePitLst.Count > 1 || pRt.pSFAppsSetPitRequestNonCheckInData.Count > 1)) {
+                                        _errCode = (int)FinanceErrorCode.ERR_PIT_REQUEST_PROGRESS_FAIL;
+                                        _errMsg = FinanceErrorCode.ERR_PIT_REQUEST_PROGRESS_FAIL.ToString();
+                                    }
+
+                                    _recordCount += _livePitLst.Count;
+                                }
+                            }
+
+                            if (_recordCount > 5) {
+                                _errCode = (int)FinanceErrorCode.ERR_OVER_LIMIT_RECORDS;
+                                _errMsg = FinanceErrorCode.ERR_OVER_LIMIT_RECORDS.ToString();
+                            }
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                            _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                        }
+                        #endregion
+                        break;
                     case "BO_RESET_AGENT_PW":
                         #region BO_RESET_AGENT_PW
                         List<FinApp_CheckResetAgentPasswordStatusResult> _resetlst = _dc.FinApp_CheckResetAgentPasswordStatus(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, ref _errCode, ref _errMsg).ToList();
@@ -1757,7 +1864,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            string[] _FinacneAPPS_SysFunction_Lst = { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "OTP_LOGIN", "SET_TRANSFER_CENTRE", "RESET_AGENT_LOGIN_PW", "SET_PRIVATE_PASSWORD", "RESET_PRIVATE_PASSWORD", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "IVR_PIN_VERIFY", "IVR_PIN_RESET", "FIRST_LOGIN_RESET_PW" };
+            string[] _FinacneAPPS_SysFunction_Lst = { "TEL_ONETIME_LOGIN", "APPS_TEL_FIRST_LOGIN", "TEL_FORGOT_PASSWORD", "OTP_LOGIN", "SET_TRANSFER_CENTRE", "RESET_AGENT_LOGIN_PW", "SET_PRIVATE_PASSWORD", "RESET_PRIVATE_PASSWORD", "BO_RESET_AGENT_PW", "BO_TEMP_AGENT_PW", "IVR_PIN_VERIFY", "IVR_PIN_RESET", "FIRST_LOGIN_RESET_PW", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN" };
             string[] _PBXApiFunctionLst = { "APPS_FORGOT_PASSWORD" };
             if (string.IsNullOrEmpty(pRt.pLicenseKey)
                 || string.IsNullOrEmpty(pRt.pSysSource)
@@ -1771,6 +1878,8 @@ namespace RollsMary.WebAPI.Finance.Info {
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_TRANSFER_CENTRE" && (string.IsNullOrEmpty(pRt.pAppsId))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "TEL_FORGOT_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "RESET_PRIVATE_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pNewAppsPrivatePassword))) ||
+                (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_PIT_REQUEST" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAgentCodeIn))) ||
+                (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_PIT_REQUEST_NON_CHECKIN" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAgentCodeIn))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_PRIVATE_PASSWORD" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pNewAppsPrivatePassword))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "RESET_AGENT_LOGIN_PW" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pActionType) || string.IsNullOrEmpty(pRt.pNewAppsPassword))) ||
                 (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "BO_RESET_AGENT_PW" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) ||
@@ -1817,7 +1926,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                             if (_request != null
                                 && !string.IsNullOrEmpty(_request.wIVRPwd)
                                 && pRt.pSysSource == "SFAPPS"
-                                && new string[] { "SET_TRANSFER_CENTRE", "SET_PRIVATE_PASSWORD", "RESET_PRIVATE_PASSWORD" }.Contains(pRt.pSysFunction)) {
+                                && new string[] { "SET_TRANSFER_CENTRE", "SET_PRIVATE_PASSWORD", "RESET_PRIVATE_PASSWORD", "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN" }.Contains(pRt.pSysFunction)) {
                                 Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                                 _symCrpt.Salt = Lang.wSalt;
 
@@ -2116,6 +2225,359 @@ namespace RollsMary.WebAPI.Finance.Info {
                                                 }
 
                                                 //一次性密碼認證之後就不可以再用了
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                #endregion
+                                                break;
+                                            case "SET_PIT_REQUEST":
+                                                #region SET_PIT_REQUEST
+
+                                                if (_requestQueryData.pSFAppsSetPitRequestData != null && _requestQueryData.pSFAppsSetPitRequestData.Any() && _requestQueryData.pSFAppsSetPitRequestData.Count > 0) {
+
+                                                    List<GetSysTableValue_ByItemCodeResult> _sysCompLst = _dc.GetSysTableValue_ByItemCode("SF_API_DEFAULT_COMP").ToList();
+                                                    string _defaultComp = _sysCompLst.Select(s => s.ItemValue).FirstOrDefault();
+
+                                                    int _defaultMainCompNo = !string.IsNullOrEmpty(_defaultComp) ? Int32.Parse(_defaultComp) : 97;
+
+                                                    /* Start - Insert Appointment Records into  FinanceAppsPitRequest */
+
+                                                    List<DataLivePitRequestModel> _dataList = new List<DataLivePitRequestModel>();
+
+                                                    bool isCreate = false;
+
+                                                    string _appCode = "";
+                                                    bool _checkAppCode = false;
+
+                                                    foreach (var item in _requestQueryData.pSFAppsSetPitRequestData) {
+                                                        /* Handle Appointment Code */
+                                                        List<GetFinanceAppsAppointmentCodeResult> _appCodeList = new List<GetFinanceAppsAppointmentCodeResult>();
+                                                        var end = DateTimeOffset.UtcNow.Add(TimeSpan.FromSeconds(45));
+
+                                                        while ((string.IsNullOrEmpty(_appCode) || _checkAppCode) && DateTimeOffset.UtcNow < end) {
+                                                            _appCodeList = _dc.GetFinanceAppsAppointmentCode("").ToList();
+                                                            _appCode = _appCodeList.FirstOrDefault()?.AppointmentCode;
+
+                                                            _checkAppCode = _dataList.Where(s => s.wAppointmentCode == _appCode).Any();
+                                                            if (_checkAppCode) {
+                                                                _appCode = string.Empty;
+                                                            }
+                                                        }
+
+                                                        /* Checking */
+                                                        if (string.IsNullOrEmpty(item.TranType) || string.IsNullOrEmpty(item.AgentCodeIn) || string.IsNullOrEmpty(item.AgentName)) {
+                                                            _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                                            _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                                                        }
+
+
+                                                        bool _telContainsInt = item.CustTel.Any(char.IsDigit);
+                                                        if (!_telContainsInt && !string.IsNullOrEmpty(item.CustTel)) {
+                                                            _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                                                            _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+                                                        }
+
+                                                        if (item.RowID == 0) {
+                                                            isCreate = true;
+                                                        }
+
+                                                        _dataList.Add(new DataLivePitRequestModel() {
+                                                            wRowID = item.RowID >= 0 ? item.RowID : 0,
+                                                            //wQRCodeID = string.Empty,
+                                                            wRequestType = "APPOINTMENT",
+                                                            wCreateAgentCodeIn = pRt.pAgentCodeIn ?? string.Empty,
+                                                            wCreateDialCode = pRt.pDialCode ?? string.Empty,
+                                                            wCreateTel = pRt.pTel ?? string.Empty,
+                                                            wTitle = item.Title ?? string.Empty,
+                                                            wCompNo = item.CompNo >= 0 ? item.CompNo : 0,
+                                                            wCageCodeIn = item.CageCodeIn ?? string.Empty,
+                                                            wAgentCodeIn = item.AgentCodeIn ?? string.Empty,
+                                                            wAgentName = item.AgentName ?? string.Empty,
+                                                            wCustReferRID = item.CustReferRID >= 0 ? item.CustReferRID : 0,
+                                                            wCustName = item.CustName ?? string.Empty,
+                                                            wCustTel = item.CustTel ?? string.Empty,
+                                                            wLoginAppAgentCodeIn = item.LoginAgentCodeIn,
+                                                            wTranType = item.TranType ?? string.Empty,
+                                                            wSeqNo = item.SeqNo >= 1 ? item.SeqNo : 1,
+                                                            wTableTranRID = item.TableTranRID >= 0 ? item.TableTranRID : 0,
+                                                            wShowType = "A",
+                                                            wCurrCode = item.CurrCode ?? string.Empty,
+                                                            wAmt = item.Amt,
+                                                            wResponseRemark = item.ResponseRemark ?? string.Empty,
+                                                            wAppointmentCode = _appCode ?? string.Empty,
+                                                            wAppointmentDT = item.AppointmentDT != null ? item.AppointmentDT : DateTime.MinValue,
+                                                            wRequestID = pRt.pRequestId >= 0 ? pRt.pRequestId : 0,
+                                                            wAuthAgentCodeIn = !string.IsNullOrEmpty(item.AuthAgentCodeIn) ? item.AuthAgentCodeIn : (pRt.pAgentCodeIn ?? string.Empty),
+                                                            wIVRType = "MARY",
+                                                            wIVRPwd = _IVRPassword ?? string.Empty,
+                                                            wUUID = string.Empty,
+                                                            //wTicketNumber = string.Empty,
+                                                            wUpdBy = item.UpdBy != null && item.UpdBy >= 1 ? item.UpdBy : 100000001
+                                                        });
+
+                                                        _appCode = "";
+                                                        _checkAppCode = false;
+                                                    }
+
+                                                    string _pXML_dataList = JsonConvert.SerializeObject(_dataList);
+                                                    List<Finance_SetPitRequestResult> _lst = new List<Finance_SetPitRequestResult>();
+
+                                                    /* Checking */
+                                                    if (isCreate) {
+                                                        List<Finance_GetActiveAppointmentPitRequestListResult> _appPitReqLst = _dc.Finance_GetActiveAppointmentPitRequestList(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
+                                                        if (_appPitReqLst != null && _appPitReqLst.Any() && _appPitReqLst.Count > 0 && _appPitReqLst.FirstOrDefault().TotalActive > 0) {
+                                                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS;
+                                                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS.ToString();
+                                                        }
+                                                    }
+
+                                                    if (_errCode == (int)FinanceErrorCode.NoError) {
+                                                        _lst = _dc.Finance_SetPitRequest(_pXML_dataList, ref _errCode, ref _errMsg).ToList();
+                                                    }
+                                                    /* End - Insert Appointment Records into  FinanceAppsPitRequest */
+
+
+                                                    /* Start - Set SetPitRequestApiAction */
+                                                    if (_lst != null && _lst.Any() && _errCode == (int)FinanceErrorCode.NoError && _lst.FirstOrDefault() != null && _lst.FirstOrDefault()?.RowID != null) {
+
+                                                        List<SFAppsSetPitRequestBaseModel> _baseData = new List<SFAppsSetPitRequestBaseModel>();
+                                                        _baseData.Add(new SFAppsSetPitRequestBaseModel() {
+                                                            TestMode = 0,
+                                                            NonceToken = ""
+                                                        });
+
+                                                        List<SetPitRequestApiActionModel> _subData = new List<SetPitRequestApiActionModel>();
+                                                        List<SetPitRequestApiActionReturnModel> _rt = new List<SetPitRequestApiActionReturnModel>();
+
+                                                        foreach (var _pitRequestItem in _lst) {
+
+                                                            _subData.Add(new SetPitRequestApiActionModel() {
+                                                                RowID = _pitRequestItem.PitTranApiRid != null && _pitRequestItem.PitTranApiRid >= 0 ? (long)_pitRequestItem.PitTranApiRid : 0,
+                                                                CompNo = _pitRequestItem.CompNo != null && _pitRequestItem.CompNo >= 0 ? (int)_pitRequestItem.CompNo : 0,
+                                                                CageCodeIn = _pitRequestItem.CageCodeIn ?? string.Empty,
+                                                                AgentCodeIn = _pitRequestItem.AgentCodeIn ?? string.Empty,
+                                                                AuthAgentCodeIn = _pitRequestItem.AuthAgentCodeIn ?? string.Empty,
+                                                                CustReferRID = _pitRequestItem.CustReferRID != null && _pitRequestItem.CustReferRID >= 0 ? (long)_pitRequestItem.CustReferRID : 0,
+                                                                CustName = _pitRequestItem.CustName ?? string.Empty,
+                                                                CustTel = _pitRequestItem.CustTel ?? string.Empty,
+                                                                TranType = _pitRequestItem.TranType ?? string.Empty,
+                                                                RecStatus = _pitRequestItem.RecStatus != null ? _pitRequestItem.RecStatus.ToString() : string.Empty,
+                                                                ResponseRemark = _pitRequestItem.ResponseRemark ?? string.Empty,
+                                                                IVRPwd = _IVRPassword ?? string.Empty,
+                                                                SeqNo = _pitRequestItem.SeqNo != null && _pitRequestItem.SeqNo >= 1 ? (int)_pitRequestItem.SeqNo : 1,
+                                                                ImportRID = _pitRequestItem.RowID,
+                                                                IVRType = _pitRequestItem.IVRType ?? string.Empty,
+                                                                AppointmentDT = _pitRequestItem.AppointmentDT != null ? (DateTime)_pitRequestItem.AppointmentDT : DateTime.MinValue,
+                                                                RequestID = pRt.pRequestId >= 0 ? pRt.pRequestId : 0,
+                                                                TableTranRID = _pitRequestItem.TableTranRID != null && _pitRequestItem.TableTranRID >= 0 ? (long)_pitRequestItem.TableTranRID : 0,
+                                                                AppointmentCode = _pitRequestItem.AppointmentCode ?? string.Empty,
+                                                                Title = _pitRequestItem.Title ?? string.Empty,
+                                                                AppointmentContent = string.Empty,
+                                                                CurrCode = _pitRequestItem.CurrCode ?? string.Empty,
+                                                                Amt = _pitRequestItem.Amt != null ? (decimal)_pitRequestItem.Amt : 0,
+                                                                LoginAppAgentCodeIn = _pitRequestItem.LoginAppAgentCodeIn ?? string.Empty,
+                                                                UpdBy = _pitRequestItem.UpdBy != null && _pitRequestItem.UpdBy >= 1 ? (long)_pitRequestItem.UpdBy : 100000001,
+                                                                UpdDT = DateTime.Now,
+                                                                AgentName = _pitRequestItem.AgentName ?? string.Empty
+                                                            });
+
+                                                            _rt.Add(new SetPitRequestApiActionReturnModel() {
+                                                                UUID = _pitRequestItem.UUID,
+                                                                RowID = _pitRequestItem.RowID
+                                                            });
+
+                                                        }
+
+                                                        string _baseJSON = JsonConvert.SerializeObject(_baseData);
+                                                        string _subDataJSON = JsonConvert.SerializeObject(_subData);
+
+                                                        List<Finance_SetPitRequestApiActionResult> _rtn = _dc.Finance_SetPitRequestApiAction(_baseJSON, _subDataJSON, _defaultMainCompNo, 'Y', ref _errCode, ref _errMsg).ToList();
+
+                                                        if (_rt != null && _rt.Any() && _errCode == (int)FinanceErrorCode.NoError) {
+                                                            _rp.Data = JsonConvert.SerializeObject(_rt);
+                                                        }
+
+                                                    }
+
+                                                    /* End - Set SetPitRequestApiAction */
+                                                }
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                                #endregion
+                                                break;
+                                            case "SET_PIT_REQUEST_NON_CHECKIN":
+                                                #region SET_PIT_REQUEST_NON_CHECKIN
+                                                List<GetSysTableValue_ByItemCodeResult> _sysCompList = _dc.GetSysTableValue_ByItemCode("SF_API_DEFAULT_COMP").ToList();
+                                                string _sysDefaultComp = _sysCompList.Select(s => s.ItemValue).FirstOrDefault();
+
+                                                int _mainCompNoNCheckIn = !string.IsNullOrEmpty(_sysDefaultComp) ? Int32.Parse(_sysDefaultComp) : 97;
+
+                                                List<SFAppsSetPitRequestBaseModel> _baseDataNonCheckIn = new List<SFAppsSetPitRequestBaseModel>();
+                                                _baseDataNonCheckIn.Add(new SFAppsSetPitRequestBaseModel() {
+                                                    TestMode = 0,
+                                                    NonceToken = ""
+                                                });
+
+
+                                                List<DataLivePitRequestModel> _pitRequestDataList = new List<DataLivePitRequestModel>();
+                                                if (_requestQueryData.pSFAppsSetPitRequestNonCheckInData != null && _requestQueryData.pSFAppsSetPitRequestNonCheckInData.Any() && _requestQueryData.pSFAppsSetPitRequestNonCheckInData.Count > 0) {
+
+                                                    /* Checking */
+                                                    // Limit each agent request one active record only
+                                                    List<Finance_GetActiveAppointmentPitRequestListResult> _appPitReqLst = _dc.Finance_GetActiveAppointmentPitRequestList(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
+                                                    if (_appPitReqLst != null && _appPitReqLst.Any() && _appPitReqLst.Count > 0 && _appPitReqLst.FirstOrDefault().TotalActive > 0) {
+                                                        _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS;
+                                                        _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS.ToString();
+                                                    }
+
+
+                                                    foreach (var _nonCheckinData in _requestQueryData.pSFAppsSetPitRequestNonCheckInData) {
+
+                                                        if (!string.IsNullOrEmpty(_nonCheckinData.UUID)) {
+                                                            string _tmpUUID = _nonCheckinData.UUID;
+
+                                                            /* Get Current Live Pit Request List */
+                                                            List<Finance_GetLivePitRequestDtlResult> _livePitLst = _dc.Finance_GetLivePitRequestDtl(_tmpUUID).ToList();
+
+                                                            if (_livePitLst != null && _livePitLst.Any()) {
+                                                                string _appCode = "";
+                                                                bool _checkAppCode = false;
+
+                                                                foreach (var _liveLstItem in _livePitLst) {
+
+                                                                    /* Handle Appointment Code */
+                                                                    List<GetFinanceAppsAppointmentCodeResult> _appCodeList = new List<GetFinanceAppsAppointmentCodeResult>();
+
+                                                                    var end = DateTimeOffset.UtcNow.Add(TimeSpan.FromSeconds(45));
+                                                                    while ((string.IsNullOrEmpty(_appCode) || _checkAppCode) && DateTimeOffset.UtcNow < end) {
+                                                                        _appCodeList = _dc.GetFinanceAppsAppointmentCode("").ToList();
+                                                                        _appCode = _appCodeList.FirstOrDefault()?.AppointmentCode;
+
+                                                                        _checkAppCode = _pitRequestDataList.Where(s => s.wAppointmentCode == _appCode).Any();
+                                                                        if (_checkAppCode) {
+                                                                            _appCode = string.Empty;
+                                                                        }
+                                                                    }
+
+
+                                                                    _pitRequestDataList.Add(new DataLivePitRequestModel() {
+                                                                        wRowID = 0,
+                                                                        //wQRCodeID = string.Empty,
+                                                                        wRequestType = "APPOINTMENT",
+                                                                        wCreateAgentCodeIn = pRt.pAgentCodeIn ?? string.Empty,
+                                                                        wCreateDialCode = pRt.pDialCode ?? string.Empty,
+                                                                        wCreateTel = pRt.pTel ?? string.Empty,
+                                                                        wTitle = _nonCheckinData.Title ?? string.Empty,
+                                                                        wCompNo = _nonCheckinData.CompNo,
+                                                                        wCageCodeIn = _nonCheckinData.CageCodeIn ?? string.Empty,
+                                                                        wAgentCodeIn = _liveLstItem.AgentCodeIn ?? string.Empty,
+                                                                        wAgentName = _liveLstItem.AgentName ?? string.Empty,
+                                                                        wCustReferRID = _liveLstItem.CustReferRID != null && _liveLstItem.CustReferRID >= 0 ? (long)_liveLstItem.CustReferRID : 0,
+                                                                        wCustName = _liveLstItem.CustName ?? string.Empty,
+                                                                        wCustTel = _liveLstItem.CustTel ?? string.Empty,
+                                                                        wLoginAppAgentCodeIn = !string.IsNullOrEmpty(_liveLstItem.LoginAppAgentCodeIn) ? long.Parse(_liveLstItem.LoginAppAgentCodeIn) : 0,
+                                                                        wTranType = _liveLstItem.TranType ?? string.Empty,
+                                                                        wSeqNo = _liveLstItem.SeqNo != null && _liveLstItem.SeqNo >= 1 ? (int)_liveLstItem.SeqNo : 1,
+                                                                        wTableTranRID = _liveLstItem.TableTranRID != null && _liveLstItem.TableTranRID >= 0 ? (long)_liveLstItem.TableTranRID : 0,
+                                                                        wShowType = "A",
+                                                                        wCurrCode = _liveLstItem.CurrCode ?? string.Empty,
+                                                                        wAmt = _liveLstItem.Amt != null ? (decimal)_liveLstItem.Amt : 0,
+                                                                        wResponseRemark = _liveLstItem.ResponseRemark ?? string.Empty,
+                                                                        wAppointmentCode = _appCode ?? string.Empty,
+                                                                        wAppointmentDT = _nonCheckinData.AppointmentDT,
+                                                                        wRequestID = pRt.pRequestId >= 0 ? pRt.pRequestId : 0,
+                                                                        wAuthAgentCodeIn = pRt.pAgentCodeIn ?? string.Empty,
+                                                                        wIVRType = "MARY",
+                                                                        wIVRPwd = _IVRPassword ?? string.Empty,
+                                                                        wUUID = string.Empty,
+                                                                        wImportUUID = _liveLstItem.UUID,
+                                                                        //wTicketNumber = string.Empty,
+                                                                        wUpdBy = 100000001
+                                                                    });
+
+                                                                    _appCode = "";
+                                                                    _checkAppCode = false;
+
+                                                                }
+
+                                                            } else {
+                                                                _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                                                                _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                                                            }
+
+                                                        } else {
+                                                            _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                                            _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                                                        }
+                                                    }
+
+                                                    /* Insert Appointment Pit Request Data  */
+                                                    if (_errCode == (int)FinanceErrorCode.NoError) {
+                                                        if (_pitRequestDataList != null && _pitRequestDataList.Any() && _pitRequestDataList.Count > 5) {
+                                                            _errCode = (int)FinanceErrorCode.ERR_OVER_LIMIT_RECORDS;
+                                                            _errMsg = FinanceErrorCode.ERR_OVER_LIMIT_RECORDS.ToString();
+                                                        } else {
+                                                            string _pXML_dataList = JsonConvert.SerializeObject(_pitRequestDataList);
+                                                            //Insert into SF Pit Request DB
+                                                            List<Finance_SetPitRequestResult> _pitRequestRtnLst = _dc.Finance_SetPitRequest(_pXML_dataList, ref _errCode, ref _errMsg).ToList();
+
+                                                            /* Start - Set SetPitRequestApiAction */
+                                                            if (_pitRequestRtnLst != null && _pitRequestRtnLst.Any() && _errCode == (int)FinanceErrorCode.NoError && _pitRequestRtnLst.FirstOrDefault() != null && _pitRequestRtnLst.FirstOrDefault()?.RowID != null) {
+
+                                                                List<SFAppsSetPitRequestBaseModel> _baseData = new List<SFAppsSetPitRequestBaseModel>();
+                                                                _baseData.Add(new SFAppsSetPitRequestBaseModel() {
+                                                                    TestMode = 0,
+                                                                    NonceToken = ""
+                                                                });
+
+                                                                List<SetPitRequestApiActionModel> _subData = new List<SetPitRequestApiActionModel>();
+                                                                List<SetPitRequestApiActionReturnModel> _rt = new List<SetPitRequestApiActionReturnModel>();
+                                                                foreach (var _pitRequestItem in _pitRequestRtnLst) {
+                                                                    _subData.Add(new SetPitRequestApiActionModel() {
+                                                                        RowID = 0,
+                                                                        CompNo = _pitRequestItem.CompNo != null && _pitRequestItem.CompNo >= 0 ? (int)_pitRequestItem.CompNo : 0,
+                                                                        CageCodeIn = _pitRequestItem.CageCodeIn ?? string.Empty,
+                                                                        AgentCodeIn = _pitRequestItem.AgentCodeIn ?? string.Empty,
+                                                                        AuthAgentCodeIn = pRt.pAgentCodeIn ?? string.Empty,
+                                                                        CustReferRID = _pitRequestItem.CustReferRID != null && _pitRequestItem.CustReferRID >= 0 ? (long)_pitRequestItem.CustReferRID : 0,
+                                                                        CustName = _pitRequestItem.CustName ?? string.Empty,
+                                                                        CustTel = _pitRequestItem.CustTel ?? string.Empty,
+                                                                        TranType = _pitRequestItem.TranType ?? string.Empty,
+                                                                        RecStatus = _pitRequestItem.RecStatus != null ? _pitRequestItem.RecStatus.ToString() : string.Empty,
+                                                                        ResponseRemark = _pitRequestItem.ResponseRemark ?? string.Empty,
+                                                                        IVRPwd = _IVRPassword ?? string.Empty,
+                                                                        SeqNo = _pitRequestItem.SeqNo != null && _pitRequestItem.SeqNo >= 1 ? (int)_pitRequestItem.SeqNo : 1,
+                                                                        ImportRID = _pitRequestItem.RowID,
+                                                                        IVRType = _pitRequestItem.IVRType ?? string.Empty,
+                                                                        AppointmentDT = _pitRequestItem.AppointmentDT != null ? (DateTime)_pitRequestItem.AppointmentDT : DateTime.MinValue,
+                                                                        RequestID = pRt.pRequestId >= 0 ? pRt.pRequestId : 0,
+                                                                        TableTranRID = _pitRequestItem.TableTranRID != null && _pitRequestItem.TableTranRID >= 0 ? (long)_pitRequestItem.TableTranRID : 0,
+                                                                        AppointmentCode = _pitRequestItem.AppointmentCode ?? string.Empty,
+                                                                        Title = _pitRequestItem.Title ?? string.Empty,
+                                                                        AppointmentContent = string.Empty,
+                                                                        CurrCode = _pitRequestItem.CurrCode ?? string.Empty,
+                                                                        Amt = _pitRequestItem.Amt != null ? (decimal)_pitRequestItem.Amt : 0,
+                                                                        LoginAppAgentCodeIn = _pitRequestItem.LoginAppAgentCodeIn ?? string.Empty,
+                                                                        UpdBy = _pitRequestItem.UpdBy != null ? (long)_pitRequestItem.UpdBy : 100000001,
+                                                                        UpdDT = DateTime.Now,
+                                                                        AgentName = _pitRequestItem.AgentName ?? string.Empty
+                                                                    });
+
+                                                                    _rt.Add(new SetPitRequestApiActionReturnModel() {
+                                                                        UUID = _pitRequestItem.UUID,
+                                                                        RowID = _pitRequestItem.RowID
+                                                                    });
+                                                                }
+
+                                                                string _baseJSON = JsonConvert.SerializeObject(_baseData);
+                                                                string _subDataJSON = JsonConvert.SerializeObject(_subData);
+
+                                                                List<Finance_SetPitRequestApiActionResult> _setPitActionRtnLst = _dc.Finance_SetPitRequestApiAction(_baseJSON, _subDataJSON, _mainCompNoNCheckIn, 'Y', ref _errCode, ref _errMsg).ToList();
+
+                                                                if (_rt != null && _rt.Any() && _errCode == (int)FinanceErrorCode.NoError) {
+                                                                    _rp.Data = JsonConvert.SerializeObject(_rt);
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
                                                 SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                                 #endregion
                                                 break;
@@ -5984,6 +6446,721 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
         #endregion
 
+        #region 13.1 戶口交易-設置戶口交易服務
+        /// <summary>
+        /// 13.1 Set Live Pit Request  戶口交易-設置戶口交易服務
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public SetLivePitRequestRp SetLivePitRequest(SetLivePitRequestRt pRt) {
+            SetLivePitRequestRp _rp = new SetLivePitRequestRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            bool _isCapPass = false;
+
+            bool _cDCdContainsInt = !string.IsNullOrEmpty(pRt.pCreateDialCode) ? pRt.pCreateDialCode.All(char.IsDigit) : false;
+            bool _cTelContainsInt = !string.IsNullOrEmpty(pRt.pCreateTel) ? pRt.pCreateTel.All(char.IsDigit) : false;
+
+            if ((!_cDCdContainsInt && !string.IsNullOrEmpty(pRt.pCreateDialCode)) || (!_cTelContainsInt && !string.IsNullOrEmpty(pRt.pCreateTel))) {
+                _errCode = (int)FinanceErrorCode.ERR_INVALID_TEL;
+                _errMsg = FinanceErrorCode.ERR_INVALID_TEL.ToString();
+            } else if (string.IsNullOrEmpty(pRt.pTitle)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else if (string.IsNullOrEmpty(pRt.pCaptchaID) || string.IsNullOrEmpty(pRt.pCaptchaText)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+
+                    _isCapPass = FinanceAppsCheckCaptchaValid(pRt.pCaptchaID, pRt.pCaptchaText, ref _errCode, ref _errMsg);
+
+                    if (_isCapPass) {
+                        using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                            _dc.CommandTimeout = 45;
+
+                            /* Handle QRCodeID (Gen QrCodeId for first time only)*/
+                            string _qrCodeID = string.Empty;
+
+                            List<GetFinanceAppsAppointmentCodeResult> _QRCodeList = _dc.GetFinanceAppsAppointmentCode("QR").ToList();
+                            if (_QRCodeList != null && _QRCodeList.Any()) {
+                                _qrCodeID = _QRCodeList.FirstOrDefault()?.AppointmentCode;
+                            }
+
+                            List<DataLivePitRequestModel> _dataList = new List<DataLivePitRequestModel>();
+                            if (pRt != null && pRt.pLivePitRequestList != null && pRt.pLivePitRequestList.Any()) {
+
+                                if (pRt.pLivePitRequestList.Count <= 5) {
+
+                                    string _appCode = "";
+                                    bool _checkAppCode = false;
+
+                                    foreach (var item in pRt.pLivePitRequestList) {
+                                        /* Handle Appointment Code */
+                                        List<GetFinanceAppsAppointmentCodeResult> _appCodeList = new List<GetFinanceAppsAppointmentCodeResult>();
+
+                                        var end = DateTimeOffset.UtcNow.Add(TimeSpan.FromSeconds(45));
+                                        while ((string.IsNullOrEmpty(_appCode) || _checkAppCode) && DateTimeOffset.UtcNow < end) {
+                                            _appCodeList = _dc.GetFinanceAppsAppointmentCode("").ToList();
+                                            _appCode = _appCodeList.FirstOrDefault()?.AppointmentCode;
+
+                                            _checkAppCode = _dataList.Where(s => s.wAppointmentCode == _appCode).Any();
+                                            if (_checkAppCode) {
+                                                _appCode = string.Empty;
+                                            }
+                                        }
+
+                                        if (string.IsNullOrEmpty(_appCode) || string.IsNullOrEmpty(_qrCodeID)) {
+                                            _errCode = (int)FinanceErrorCode.SystemFailed;
+                                            _errMsg = FinanceErrorCode.SystemFailed.ToString();
+                                        } else {
+
+                                            /* checking */
+
+                                            if (string.IsNullOrEmpty(item.wTranType) || string.IsNullOrEmpty(item.wAgentCodeIn) || string.IsNullOrEmpty(item.wAgentName)) {
+                                                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                                            } else if (!(new string[] { "PAYCOMM", "DEPOSIT", "CASHCHECKIN", "MARKERCHECKIN", "WITHDRAWAL" }.Contains(item.wTranType))) {
+                                                _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                                                _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+                                            } else if (item.wTranType != "PAYCOMM" && !(new string[] { "HKD", "CNY", "PHP", "KRW", "AUD", "TWD", "USD", "VND" }.Contains(item.wCurrCode))) {
+                                                _errCode = (int)FinanceErrorCode.ERR_INVALID_CURR_CODE;
+                                                _errMsg = FinanceErrorCode.ERR_INVALID_CURR_CODE.ToString();
+                                            } else if ((new string[] { "CASHCHECKIN", "MARKERCHECKIN" }.Contains(item.wTranType)) && (pRt.pLivePitRequestList.Count > 1)) {
+                                                _errCode = (int)FinanceErrorCode.ERR_PIT_REQUEST_PROGRESS_FAIL;
+                                                _errMsg = FinanceErrorCode.ERR_PIT_REQUEST_PROGRESS_FAIL.ToString();
+                                            }
+
+                                            bool _telContainsInt = item.wCustTel.Any(char.IsDigit);
+                                            if (!_telContainsInt && !string.IsNullOrEmpty(item.wCustTel)) {
+                                                _errCode = (int)FinanceErrorCode.ERR_INVALID_TEL;
+                                                _errMsg = FinanceErrorCode.ERR_INVALID_TEL.ToString();
+                                            }
+
+                                            _dataList.Add(new DataLivePitRequestModel() {
+                                                wRowID = item.wRowID >= 0 ? item.wRowID : 0,
+                                                wQRCodeID = _qrCodeID ?? string.Empty,
+                                                wRequestType = "LIVE",
+                                                wCreateAgentCodeIn = pRt.pCreateAgentCodeIn ?? string.Empty,
+                                                wCreateDialCode = pRt.pCreateDialCode ?? string.Empty,
+                                                wCreateTel = pRt.pCreateTel ?? string.Empty,
+                                                wTitle = pRt.pTitle ?? string.Empty,
+                                                wCompNo = item.wCompNo >= 0 ? item.wCompNo : 0,
+                                                wCageCodeIn = item.wCageCodeIn ?? string.Empty,
+                                                wAgentCodeIn = item.wAgentCodeIn ?? string.Empty,
+                                                wAgentName = item.wAgentName ?? string.Empty,
+                                                wCustReferRID = item.wCustReferRID >= 0 ? item.wCustReferRID : 0,
+                                                wCustName = item.wCustName ?? string.Empty,
+                                                wCustTel = item.wCustTel ?? string.Empty,
+                                                wLoginAppAgentCodeIn = item.wLoginAgentCodeIn >= 0 ? item.wLoginAgentCodeIn : 0,
+                                                wTranType = item.wTranType ?? string.Empty,
+                                                wSeqNo = item.wSeqNo >= 1 ? item.wSeqNo : 1,
+                                                wTableTranRID = 0,
+                                                wShowType = "A",
+                                                wCurrCode = item.wCurrCode ?? string.Empty,
+                                                wAmt = item.wAmt >= 0 ? item.wAmt : 0,
+                                                wResponseRemark = item.wResponseRemark ?? string.Empty,
+                                                wAppointmentCode = _appCode,
+                                                wAppointmentDT = DateTime.MinValue,
+                                                //wRequestID = 0,
+                                                wAuthAgentCodeIn = item.wAuthAgentCodeIn ?? string.Empty,
+                                                //wIVRType = "MARY",
+                                                //wIVRPwd = string.Empty,
+                                                wUUID = string.Empty,
+                                                //wTicketNumber = string.Empty,
+                                                wUpdBy = item.wUpdBy >= 1 ? item.wUpdBy : 1000000001
+                                            });
+                                        }
+
+                                        _appCode = "";
+                                        _checkAppCode = false;
+                                    }
+                                } else {
+                                    _errCode = (int)FinanceErrorCode.ERR_OVER_LIMIT_RECORDS;
+                                    _errMsg = FinanceErrorCode.ERR_OVER_LIMIT_RECORDS.ToString();
+                                }
+
+
+                                if (_errCode == (int)FinanceErrorCode.NoError) {
+                                    string _pXML_dataList = JsonConvert.SerializeObject(_dataList);
+                                    List<Finance_SetPitRequestResult> _lst = _dc.Finance_SetPitRequest(_pXML_dataList, ref _errCode, ref _errMsg).ToList();
+
+                                    if (_lst != null && _lst.Any()) {
+                                        Finance_SetPitRequestResult _item = _lst.FirstOrDefault();
+
+                                        List<LivePitRequestRecordsModel> _rpDataList = new List<LivePitRequestRecordsModel>();
+                                        _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<LivePitRequestRecordsModel>()));
+                                        _rp.Lst = _rpDataList;
+
+                                        if (!string.IsNullOrEmpty(_item?.QRCodeID)) {
+                                            _rp.qrCodeStr = FinanceAppsGenQRCodeStr(_item.QRCodeID);
+                                        }
+                                    }
+                                }
+                            }
+
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("SetLivePitRequest", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 13.2 戶口交易-取消戶口交易服務
+        /// <summary>
+        /// 13.2 Cancel Live Pit Request  戶口交易-取消戶口交易服務
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public CancelLivePitRequestRp CancelLivePitRequest(CancelLivePitRequestRt pRt) {
+            CancelLivePitRequestRp _rp = new CancelLivePitRequestRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+
+            if (string.IsNullOrEmpty(pRt.pUUID)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        _dc.Finance_UpdateLivePitRequest(pRt.pUUID, "CANCEL_PIT_RECORD", ref _errCode, ref _errMsg);
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("CancelLivePitRequest", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 13.3 戶口交易-獲取戶口交易服務列表
+        /// <summary>
+        /// 13.3 Get Live Pit Request List  戶口交易-獲取戶口交易服務列表
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetLivePitRequestListRp GetLivePitRequestList(GetLivePitRequestListRt pRt) {
+            GetLivePitRequestListRp _rp = new GetLivePitRequestListRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pCreateAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        char _pStartDateMin = 'N', _pEndDateMax = 'N';
+
+                        if (pRt.pStartDate == DateTime.MinValue) {
+                            _pStartDateMin = 'Y';
+                        }
+
+                        if (pRt.pEndDate == DateTime.MaxValue) {
+                            _pEndDateMax = 'Y';
+                        }
+
+                        List<Finance_GetLivePitRequestListResult> _lst = _dc.Finance_GetLivePitRequestList(pRt.pCreateAgentCodeIn, pRt.pCreateDialCode, pRt.pCreateTel, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
+
+                        string _tempUUID = string.Empty;
+                        if (_lst != null && _lst.Any()) {
+                            List<LivePitRequestListModel> _dataList = new List<LivePitRequestListModel>();
+
+                            foreach (var item in _lst) {
+                                if (_tempUUID == string.Empty || _tempUUID != item.UUID) {
+
+                                    List<LivePitRequest_ServiceLstModel> _AppointmentCodeList = new List<LivePitRequest_ServiceLstModel>();
+                                    _lst.Where(s => s.UUID == item.UUID).ToList().ForEach(s => _AppointmentCodeList.Add(s.CastWithPropertyNames<LivePitRequest_ServiceLstModel>()));
+
+                                    _dataList.Add(new LivePitRequestListModel() {
+                                        AgentCodeIn = item.AgentCodeIn ?? string.Empty,
+                                        Title = item.Title ?? string.Empty,
+                                        CustReferRID = item.CustReferRID,
+                                        ResponseRemark = item.ResponseRemark ?? string.Empty,
+                                        UpdDT = item.UpdDT,
+                                        UUID = item.UUID ?? string.Empty,
+                                        ServiceLst = _AppointmentCodeList
+                                    });
+
+                                }
+                                _tempUUID = item.UUID;
+                            }
+                            _rp.DataLst = _dataList;
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetLivePitRequestList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 13.4 戶口交易-獲取戶口交易服務詳情
+        /// <summary>
+        /// 13.4 Get Live Pit Request Detail  戶口交易-獲取戶口交易服務詳情
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetLivePitRequestDtlRp GetLivePitRequestDtl(GetLivePitRequestDtlRt pRt) {
+            GetLivePitRequestDtlRp _rp = new GetLivePitRequestDtlRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pUUID)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+
+                        List<Finance_GetLivePitRequestDtlResult> _lst = _dc.Finance_GetLivePitRequestDtl(pRt.pUUID).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+
+                            _lst.ForEach(s => _rp.DataLst.Add(s.CastWithPropertyNames<LivePitRequestDtlModel>()));
+
+                            Finance_GetLivePitRequestDtlResult _item = _lst.FirstOrDefault();
+                            if (!string.IsNullOrEmpty(_item.QRCodeID)) {
+                                _rp.qrCodeStr = FinanceAppsGenQRCodeStr(_item.QRCodeID);
+                            }
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetLivePitRequestDtl", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 13.5 戶口交易-獲取戶口預約服務列表
+        /// <summary>
+        /// 13.5 Get Appointment Pit Request Service List 戶口交易-獲取戶口預約服務列表
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAppointmentPitRequestListRp GetAppointmentPitRequestList(GetAppointmentPitRequestListRt pRt) {
+            GetAppointmentPitRequestListRp _rp = new GetAppointmentPitRequestListRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pCreateAgentCodeIn) || string.IsNullOrEmpty(pRt.pCreateDialCode) || string.IsNullOrEmpty(pRt.pCreateTel)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        char _pStartDateMin = 'N', _pEndDateMax = 'N';
+
+                        if (pRt.pStartDate == DateTime.MinValue) {
+                            _pStartDateMin = 'Y';
+                        }
+
+                        if (pRt.pEndDate == DateTime.MaxValue) {
+                            _pEndDateMax = 'Y';
+                        }
+
+                        List<Finance_GetAppointmentPitRequestListResult> _lst = _dc.Finance_GetAppointmentPitRequestList(pRt.pCreateAgentCodeIn, pRt.pCreateDialCode, pRt.pCreateTel, pRt.pTop, pRt.pStartDate, pRt.pEndDate, _pStartDateMin, _pEndDateMax).ToList();
+                        string _tempUUID = string.Empty;
+                        if (_lst != null && _lst.Any()) {
+
+                            List<AppointmentPitRequestListModel> _dataList = new List<AppointmentPitRequestListModel>();
+
+                            foreach (var item in _lst) {
+                                if (_tempUUID == string.Empty || _tempUUID != item.UUID) {
+
+                                    List<AppPitRequest_ServiceListModel> _ServiceList = new List<AppPitRequest_ServiceListModel>();
+                                    _lst.Where(s => s.UUID == item.UUID).ToList().ForEach(s => _ServiceList.Add(s.CastWithPropertyNames<AppPitRequest_ServiceListModel>()));
+
+                                    _dataList.Add(new AppointmentPitRequestListModel() {
+                                        CompCName = item.CompCName ?? string.Empty,
+                                        TicketNumber = item.TicketNumber ?? string.Empty,
+                                        AppointmentDT = (DateTime)item.AppointmentDT,
+                                        AgentCodeIn = item.AgentCodeIn ?? string.Empty,
+                                        Title = item.Title ?? string.Empty,
+                                        CustReferRID = (long)item.CustReferRID,
+                                        RequestStatus = item.RequestStatus ?? string.Empty,
+                                        UpdDT = (DateTime)item.UpdDT,
+                                        UUID = item.UUID ?? string.Empty,
+                                        ServiceList = _ServiceList
+                                    });
+
+                                }
+                                _tempUUID = item.UUID;
+                            }
+                            _rp.DataLst = _dataList;
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAppointmentPitRequestList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 13.6 戶口交易-獲取戶口預約服務詳情
+        /// <summary>
+        /// 13.6 Get Appointment Pit Request Detail 戶口交易-獲取戶口預約服務詳情
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAppointmentPitRequestDtlRp GetAppointmentPitRequestDtl(GetAppointmentPitRequestDtlRt pRt) {
+            GetAppointmentPitRequestDtlRp _rp = new GetAppointmentPitRequestDtlRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pUUID)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetAppointmentPitRequestDtlResult> _lst = _dc.Finance_GetAppointmentPitRequestDtl(pRt.pUUID, 0).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            _lst.ForEach(s => _rp.DataLst.Add(s.CastWithPropertyNames<AppointmentPitRequestDtlModel>()));
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAppointmentPitRequestDtl", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region  13.7 戶口交易-取消戶口預約服務
+        /// <summary>
+        /// 13.7 Set Cancel Appointment Pit Request  戶口交易-取消戶口預約服務
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public SetCancelAppointmentPitRequestRp SetCancelAppointmentPitRequest(SetCancelAppointmentPitRequestRt pRt) {
+            SetCancelAppointmentPitRequestRp _rp = new SetCancelAppointmentPitRequestRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+
+            if (pRt == null || pRt.Lst == null || !pRt.Lst.Any()) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        string _subDataJSON = JsonConvert.SerializeObject(pRt.Lst);
+
+                        _dc.Finance_SetCancelAppointmentPitRequest(_subDataJSON, ref _errCode, ref _errMsg);
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("SetCancelAppointmentPitRequest", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 13.8 戶口交易-獲取生效中戶口預約服務列表
+        /// <summary>
+        /// 13.8 Get Active Appointment Pit Request Service List 戶口交易-獲取生效中戶口預約服務列表
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetActiveAppointmentPitRequestListRp GetActiveAppointmentPitRequestList(GetActiveAppointmentPitRequestListRt pRt) {
+            GetActiveAppointmentPitRequestListRp _rp = new GetActiveAppointmentPitRequestListRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pCreateAgentCodeIn) || string.IsNullOrEmpty(pRt.pCreateDialCode) || string.IsNullOrEmpty(pRt.pCreateTel)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetActiveAppointmentPitRequestListResult> _lst = _dc.Finance_GetActiveAppointmentPitRequestList(pRt.pCreateAgentCodeIn, pRt.pCreateDialCode, pRt.pCreateTel).ToList();
+                        List<ActiveAppointmentPitRequestListModel> _dataList = new List<ActiveAppointmentPitRequestListModel>();
+
+                        string _tempUUID = string.Empty;
+                        int? _totolActive = 0;
+
+                        if (_lst != null && _lst.Any()) {
+                            foreach (var item in _lst) {
+                                if (_tempUUID == string.Empty || _tempUUID != item.UUID) {
+                                    _dataList.Add(new ActiveAppointmentPitRequestListModel() {
+                                        Title = item.Title ?? string.Empty,
+                                        UUID = item.UUID ?? string.Empty,
+                                    });
+                                }
+                                _tempUUID = item.UUID;
+                            }
+                            _totolActive = _lst.FirstOrDefault()?.TotalActive;
+
+                        }
+                        _rp.DataLst = _dataList;
+                        _rp.TotalActive = _totolActive;
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetActiveAppointmentPitRequestList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 14.1 實時包房-獲取貴賓廳賭枱列表
+        /// <summary>
+        /// 14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetTableTranListRp GetTableTranList(GetTableTranListRt pRt) {
+            GetTableTranListRp _rp = new GetTableTranListRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt.pCompNo <= 0) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 60;
+
+                        if (string.IsNullOrEmpty(pRt.pSizeType)) {
+                            pRt.pSizeType = "M";
+                        } else {
+                            pRt.pSizeType = pRt.pSizeType.ToUpper();
+                        }
+
+                        if (!(new string[] { "O", "M", "S" }.Contains(pRt.pSizeType))) {
+                            _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                            _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+                        }
+
+                        List<Finance_GetTableTranListResult> _lst = _dc.Finance_GetTableTranList(pRt.pCompNo, pRt.pSizeType).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            _lst.ForEach(s => _rp.DataLst.Add(s.CastWithPropertyNames<TableTranListModel>()));
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetTableTranList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 14.2 實時包房-獲取貴賓廳列表
+        /// <summary>
+        /// 14.2 Get Table Summary 實時包房-獲取貴賓廳列表
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetTableSummaryRp GetTableSummary(GetTableSummaryRt pRt) {
+            GetTableSummaryRp _rp = new GetTableSummaryRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt.pCompNo < 0) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 60;
+
+                        string _lang = pRt.pLang ?? pRt.pLang.ToLower();
+                        switch (_lang) {
+                            case "zh-tw":
+                                _lang = "zh-TW";
+                                break;
+                            case "th-th":
+                                _lang = "th-TH";
+                                break;
+                            case "ja-jp":
+                                _lang = "ja-JP";
+                                break;
+                            case "en-gb":
+                                _lang = "en-GB";
+                                break;
+                            case "ko-kr":
+                                _lang = "ko-KR";
+                                break;
+                            default:
+                                _lang = "zh-TW";
+                                break;
+                        }
+
+
+                        if (string.IsNullOrEmpty(pRt.pSizeType)) {
+                            pRt.pSizeType = "M";
+                        } else {
+                            pRt.pSizeType = pRt.pSizeType.ToUpper();
+                        }
+
+                        if (!(new string[] { "O", "M", "S" }.Contains(pRt.pSizeType))) {
+                            _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                            _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+                        }
+
+                        List<Finance_GetTableSummaryResult> _lst = _dc.Finance_GetTableSummary(pRt.pCompNo, pRt.pLocation, pRt.pLang, pRt.pSizeType).ToList();
+                        List<TableSummaryModel> _list = new List<TableSummaryModel>();
+
+                        if (_lst != null && _lst.Any()) {
+                            foreach (Finance_GetTableSummaryResult item in _lst) {
+                                _list.Add(new TableSummaryModel() {
+                                    wImageKey = item.wImageKey,
+                                    wCageCodeIn = item.wCageCodeIn ?? string.Empty,
+                                    wCompNo = item.wCompNo,
+                                    wCurrCodeAvailable = item.wCurrCodeAvailable ?? string.Empty,
+                                    wCompCName = item.wCompCName ?? string.Empty,
+                                    wCageCName = item.wCageCName ?? string.Empty,
+                                    //wOccupied = item.wOccupied?? (int)item.wOccupied,
+                                    //wBooked = item.wBooked?? (int)item.wBooked,
+                                    wUnAvailable = ((int)item.wOccupied + (int)item.wBooked),
+                                    wAvailable = item.wAvailable ?? 0,
+                                    wTotal = ((int)item.wOccupied + (int)item.wBooked + (int)item.wAvailable),
+                                    CageAddress = item.CageAddress ?? string.Empty,
+                                    CageDesc = item.CageDesc ?? string.Empty,
+                                    CageUpdDt = item.CageUpdDt
+                                });
+                            }
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                        }
+
+                        _rp.DataLst = _list;
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetTableSummary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 14.3 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
+        /// <summary>
+        /// 14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetImageByKeyRp GetImageByKey(GetImageByKeyRt pRt) {
+            GetImageByKeyRp _rp = new GetImageByKeyRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (pRt.pImageKey <= 0) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 60;
+
+                        List<Finance_GetImageByKeyResult> _lst = _dc.Finance_GetImageByKey(pRt.pImageKey).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            foreach (var item in _lst) {
+                                _rp.FileData = item.wFileData;
+                            }
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetImageByKey", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
         #region 15.1 [BO] 獲取戶口的電話列表
         /// <summary>
         /// 15.1 Get Agent Tel List [BO] 獲取戶口的電話列表
@@ -6829,6 +8006,700 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             Logging("CageLoginEncrypted", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 17.1 下線管理-下線貸款
+        /// <summary>
+        /// 17.1 Get Sub Agent Marker 下線管理-下線貸款
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentMarkerDetailRp GetSubAgentMarkerDetail(GetSubAgentMarkerDetailRt pRt) {
+            GetSubAgentMarkerDetailRp _rp = new GetSubAgentMarkerDetailRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || string.IsNullOrEmpty(pRt.pIncludeDown)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 180;
+
+                        List<Finance_GetSubAgentMarkerDetailResult> _lst = _dc.Finance_GetSubAgentMarkerDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pIncludeDown).ToList();
+
+                        if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
+                            _rp.TotalIouAmount = _lst.Select(s => s.TotalIouAmount).FirstOrDefault();
+
+                            List<string> _markerTypeLst = _lst.Select(s => s.MarkerType).Distinct().ToList();
+                            foreach (string _markerType in _markerTypeLst) {
+                                SubAgentMarkerDetailDataLstModel _data = new SubAgentMarkerDetailDataLstModel();
+                                _data.MarkerType = _markerType;
+                                _data.MarkerTypeTotalIouAmt = _lst.Where(s => s.MarkerType == _markerType).Select(p => p.MarkerTypeTotalIouAmt).FirstOrDefault();
+                                _data.MarkerTypeTotalPenalty = _lst.Where(s => s.MarkerType == _markerType).Select(p => p.MarkerTypeTotalPenalty).FirstOrDefault();
+                                _lst.Where(s => s.MarkerType == _markerType).ToList().ForEach(s => _data.DetailLst.Add(s.CastWithPropertyNames<SubAgentMarkerDetailDetailLstModel>()));
+
+                                _rp.DataLst.Add(_data);
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentMarkerDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region  17.2 下線管理-下線轉碼
+        /// <summary>
+        /// 17.2 Get Sub Agent Rolling 下線管理-下線轉碼
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentRollingDetailRp GetSubAgentRollingDetail(GetSubAgentRollingDetailRt pRt) {
+            GetSubAgentRollingDetailRp _rp = new GetSubAgentRollingDetailRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pType) || string.IsNullOrEmpty(pRt.pIncludeDown)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 350;
+
+                        List<Finance_GetSubAgentRollingDetailResult> _lst = _dc.Finance_GetSubAgentRollingDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pType, pRt.pIncludeDown).ToList();
+
+                        if (_lst != null && _lst.Any() && _lst.FirstOrDefault() != null) {
+                            _rp.TotalRolling = _lst.Select(s => s.TotalRolling).FirstOrDefault();
+                            _rp.DataLst = new List<SubAgentRollingDetailModel>();
+                            _lst.ForEach(s =>
+                               _rp.DataLst.Add(new SubAgentRollingDetailModel() {
+                                   Type = s.Type,
+                                   AgentCodeIn = s.AgentCodeIn,
+                                   AgentCode_Display = s.AgentCode_Display,
+                                   AgentCName = s.AgentCName,
+                                   CheckInDateTime = s.CheckInDateTime,
+                                   CheckOutDateTime = s.CheckOutDateTime,
+                                   CurrCode = s.CurrCode,
+                                   Rolling = s.Rolling,
+                                   WinLoss = s.WinLoss,
+                                   CustCName = s.CustCName
+                               })
+                            );
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentRollingDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region  17.3 下線管理-下線收益/共通積分/永利積分
+        /// <summary>
+        /// 17.3 Get Sub Agent Commission 下線管理-下線收益/共通積分/永利積分
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentCommissionRp GetSubAgentCommission(GetSubAgentCommissionRt pRt) {
+            GetSubAgentCommissionRp _rp = new GetSubAgentCommissionRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 180;
+
+                        List<SubAgentCommissionDtlModel> _list = new List<SubAgentCommissionDtlModel>();
+                        List<Finance_GetSubAgentInfoByTypeDtlResult> _resultLst = _dc.Finance_GetSubAgentInfoByTypeDtl(pRt.pAgentCodeIn, pRt.pDnAgentCodeIn, pRt.pYearmth, pRt.pCompNo, pRt.pSelectType, pRt.pCurrCode, pRt.pLocationGrp).ToList();
+
+                        if (_resultLst != null && _resultLst.Any()) {
+                            _rp.wTotDrinkShare = _resultLst.FirstOrDefault().wTotDrinkShare;
+                            _rp.wTotDrinkNonShare = _resultLst.FirstOrDefault().wTotDrinkNonShare;
+
+                            foreach (Finance_GetSubAgentInfoByTypeDtlResult _m in _resultLst.ToList()) {
+                                _list.Add(new SubAgentCommissionDtlModel() {
+                                    agent_name = _m.wAgentCName,
+                                    agent_code = _m.wAgentCode,
+                                    agent_code_display = _m.wAgentCode_Display,
+                                    agent_codein = _m.wAgentCodeIn,
+                                    company_no = _m.wCompNo ?? 0,
+                                    company_name = _m.wCompCName,
+                                    currency_code = _m.wCurrCode,
+                                    rolling_amount = (_m.wRolling) ?? 0,
+                                    commission_amount = _m.wComm ?? 0,
+                                    drink_share = _m.wDrinkShare ?? 0,
+                                    drink_wynn = _m.wDrinkNonShare ?? 0
+                                });
+                            }
+                        }
+
+                        _rp.Lst = _list;
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentCommission", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region  17.4 下線管理-管理列表 [依類型]
+        /// <summary>
+        /// 17.4 Get Sub Agent Latest List 下線管理-下線管理列表 [依類型]
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentLatestListRp GetSubAgentLatestList(GetSubAgentLatestListRt pRt) {
+            GetSubAgentLatestListRp _rp = new GetSubAgentLatestListRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pShowType)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 180;
+
+                        _rp.wAgentCodeIn_up = pRt.pAgentCodeIn;
+
+                        GetAgentByCodeInResult _agent = _dc.GetAgentByCodeIn(pRt.pAgentCodeIn)?.FirstOrDefault();
+                        if (_agent != null) {
+                            _rp.wAgentCode_up = _agent.wAgentCode;
+                            _rp.wAgentCName_up = _agent.wCName;
+                            _rp.wAgentCode_Display_up = _agent.wAgentCode_Display;
+                        }
+
+                        List<Finance_GetSubAgentLatestListResult> _resultLst = _dc.Finance_GetSubAgentLatestList(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pShowType, "", pRt.pAgentCName, pRt.pType).ToList();
+
+                        if (_resultLst != null && _resultLst.Any()) {
+                            Finance_GetSubAgentLatestListResult _agent_up = _resultLst.FirstOrDefault();
+                            _rp.wAgentCodeIn_up = _agent_up.wAgentCodeIn_up;
+                            _rp.wAgentCode_up = _agent_up.wAgentCode_up;
+                            _rp.wAgentCName_up = _agent_up.wAgentCName_up;
+                            _rp.wAgentLevel_up = _agent_up.wAgentLevel_up;
+
+                            _resultLst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<SubAgentLatestListModel>()));
+                        }
+
+
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentLatestList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region  17.5 下線管理-下線戶口資料
+        /// <summary>
+        /// 17.5 Get Sub Agent Info 下線管理-下線戶口資料
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentInfoRp GetSubAgentInfo(GetSubAgentInfoRt pRt) {
+            GetSubAgentInfoRp _rp = new GetSubAgentInfoRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 180;
+
+                        Finance_GetAgentInfoResult _result = _dc.Finance_GetAgentInfo(pRt.pAgentCodeIn)?.FirstOrDefault();
+
+                        if (_result != null) {
+                            _rp.wAgentCode = _result.wAgentCode ?? string.Empty;
+                            _rp.wAgentCode_Display = _result?.wAgentCode_Display ?? string.Empty;
+                            _rp.wAgentCodeIn = _result?.wAgentCodeIn ?? string.Empty;
+                            _rp.wCName = _result.wCName ?? string.Empty;
+                            _rp.wNationalityCode = _result.wNationalityCode ?? string.Empty;
+                            _rp.wNationality = _result.wNationality ?? string.Empty;
+                            _rp.wSex = _result.wSex != null ? _result.wSex.ToString() : "";
+                            _rp.wAccountTypeCode = _result.wAccountTypeCode ?? string.Empty;
+                            _rp.wAccountType = _result.wAccountType ?? string.Empty;
+                            _rp.wCreateDate = _result.wCreateDate;
+                            _rp.wTel = _result.wTel ?? string.Empty;
+                            _rp.wTelSMS = _result.wTelSMS ?? string.Empty;
+                            _rp.wTelSMSRoll = _result.wTelSMS_Roll ?? string.Empty;
+                            _rp.wIDNo = _result.wIDNo ?? string.Empty;
+                        }
+
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentInfo", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region  17.6 下線管理-下線戶口資料-批額資料
+        /// <summary>
+        /// 17.6 Get Sub Agent Credit 下線管理-下線戶口資料-批額資料
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentCreditRp GetSubAgentCredit(GetSubAgentCreditRt pRt) {
+            GetSubAgentCreditRp _rp = new GetSubAgentCreditRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 180;
+
+                        List<Finance_GetSubAgentCreditResult> _resultLst = _dc.Finance_GetSubAgentCredit(pRt.pAgentCodeIn, pRt.pCurrCode, "").ToList();
+
+                        List<SubAgentCreditModel> _list = new List<SubAgentCreditModel>();
+                        if (_resultLst != null && _resultLst.Any()) {
+                            foreach (Finance_GetSubAgentCreditResult _m in _resultLst) {
+                                _list.Add(new SubAgentCreditModel() {
+                                    wAgentCode = _m.wAgentCode ?? string.Empty,
+                                    wAgentCode_Display = _m.wAgentCode_Display ?? string.Empty,
+                                    wAgentCodeIn = _m.wAgentCodeIn ?? string.Empty,
+                                    wAgentCName = _m.wAgentCName ?? string.Empty,
+                                    currency_code = _m.wCurrCode,
+                                    credit = _m.wCredit ?? 0,
+                                    credit_operate = _m.wCredit_Y.GetValueOrDefault(),
+                                    credit_foreign = _m.wCredit_F.GetValueOrDefault(),
+                                    credit_capital = _m.wCapital ?? 0,
+                                    month_interest = _m.wMthInterest.GetValueOrDefault(),
+                                    marker = _m.wIOU.GetValueOrDefault(),
+                                    credit_balace = ((_m.wCredit ?? 0) + _m.wCredit_F + _m.wCredit_Y + (_m.wCapital ?? 0) + _m.wMthInterest - _m.wIOU).GetValueOrDefault()
+                                });
+                            }
+                        }
+                        _rp.Lst = _list;
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentCredit", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region  17.7 下線管理–下線戶口資料–最近3個月轉碼
+        /// <summary>
+        /// 17.7 Get Sub Agent Rolling By Months 下線管理–下線戶口資料–最近3個月轉碼
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentRollingByMonthsRp GetSubAgentRollingByMonths(GetSubAgentRollingByMonthsRt pRt) {
+            GetSubAgentRollingByMonthsRp _rp = new GetSubAgentRollingByMonthsRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 180;
+
+                        if (pRt.pShowMth == null || pRt.pShowMth == 0) {
+                            pRt.pShowMth = 3;
+                        }
+
+                        List<Finance_GetAgentRollingByMonthsResult> _resultLst = _dc.Finance_GetAgentRollingByMonths(pRt.pAgentCodeIn, pRt.pShowMth, pRt.pType).ToList();
+
+                        List<AgentRollingByMonthsModel> _list = new List<AgentRollingByMonthsModel>();
+                        if (_resultLst != null && _resultLst.Any()) {
+                            _resultLst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentRollingByMonthsModel>()));
+                        }
+
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentRollingByMonths", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region  17.8 下線管理-下線列表
+        /// <summary>
+        /// 17.8 Get Sub Agent Level Info 下線管理-下線列表
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentLevelInfoRp GetSubAgentLevelInfo(GetSubAgentLevelInfoRt pRt) {
+            GetSubAgentLevelInfoRp _rp = new GetSubAgentLevelInfoRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (FinanceDataContext _dc = new FinanceDataContext(__csMary)) {
+                        _dc.CommandTimeout = 180;
+
+                        List<GetAgentByCodeInResult> _agentInfo = _dc.GetAgentByCodeIn(pRt.pAgentCodeIn).ToList();
+                        if (_agentInfo != null && _agentInfo.Any()) {
+                            List<Finance_GetSubAgentLevelInfoResult> _resultLst = _dc.Finance_GetSubAgentLevelInfo(pRt.pAgentCodeIn, 0, 200).ToList();
+                            if (_resultLst != null || _resultLst.Any()) {
+
+                                Finance_GetSubAgentLevelInfoResult _hdr = _resultLst.Where(q => q.wLevel == 0)?.FirstOrDefault();
+                                _rp.wAgentCode = _hdr.wAgentCode;
+                                _rp.wAgentCode_Display = _hdr.wAgentCode_Display;
+                                _rp.wAgentCodeIn = _hdr.wAgentCodeIn;
+                                _rp.wAgentCName = _hdr.wAgentCName;
+                                _rp.wAgentLevel = _hdr.wAgentLevel ?? 0;
+                                _rp.wLevel = _hdr.wLevel ?? 0;
+                                _rp.wDirectDownLine = _hdr.wDirectDownLine ?? 0;
+                                _rp.wTotalDownLine = _hdr.wTotalDownLine ?? 0;
+
+                                List<SubAgentLevelInfoModel> _list = new List<SubAgentLevelInfoModel>();
+                                foreach (Finance_GetSubAgentLevelInfoResult _m in _resultLst.Where(q => q.wLevel > 0)) {
+                                    _list.Add(new SubAgentLevelInfoModel() {
+                                        wAgentCode_Up = _m.wAgentCode_Up,
+                                        wAgentCode_Display_Up = _m.wAgentCode_Display_Up,
+                                        wAgentCodeIn_Up = _m.wAgentCodeIn_Up,
+                                        wAgentCName_Up = _m.wAgentCName_Up,
+                                        wAgentLevel_Up = _m.wAgentLevel_Up ?? 0,
+                                        wAgentCode = _m.wAgentCode,
+                                        wAgentCodeIn = _m.wAgentCodeIn,
+                                        wAgentCName = _m.wAgentCName,
+                                        wAgentLevel = _m.wAgentLevel ?? 0,
+                                        wLevel = _m.wLevel ?? 0,
+                                        wDirectDownLine = _m.wDirectDownLine ?? 0,
+                                        wTotalDownLine = _m.wTotalDownLine ?? 0,
+                                        wCreateDate = _m.wCreateDate
+                                    });
+                                }
+
+                                _rp.Lst = _list;
+                            }
+
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentLevelInfo", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region  17.9 下線管理-下線收益(詳情)
+        /// <summary>
+        /// 17.9 Get Sub Agent Comm Detail 下線管理-下線收益(詳情)
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentCommDetailRp GetSubAgentCommDetail(GetSubAgentCommDetailRt pRt) {
+            GetSubAgentCommDetailRp _rp = new GetSubAgentCommDetailRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn) || string.IsNullOrEmpty(pRt.pCurrCode) || string.IsNullOrEmpty(pRt.pIncludeDown)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetSubAgentCommDetailResult> _lst = _dc.Finance_GetSubAgentCommDetail(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pIncludeDown).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            _rp.TotalComm = _lst.Select(s => s.TotalComm).FirstOrDefault();
+                            _rp.DataLst = new List<SubAgentCommDetailModel>();
+                            _lst.ForEach(s =>
+                               _rp.DataLst.Add(new SubAgentCommDetailModel() {
+                                   AgentCodeIn = s.AgentCodeIn,
+                                   AgentCode_Display = s.AgentCode_Display,
+                                   AgentCName = s.AgentCName,
+                                   RollingCurMth = s.RollingCurMth,
+                                   CommCurMth = s.CommCurMth,
+                                   CompNo = s.CompNo,
+                                   CompCName = s.CompCName
+                               }));
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentCommDetail", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 17.10 下線管理-總批額
+        /// <summary>
+        /// 17.10 Get Sub Agent Credit Total 下線管理-總批額
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentCreditTotalRp GetSubAgentCreditTotal(GetSubAgentCreditTotalRt pRt) {
+            GetSubAgentCreditTotalRp _rp = new GetSubAgentCreditTotalRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetSubAgentCreditTotalResult> _lst = _dc.Finance_GetSubAgentCreditTotal(pRt.pAgentCodeIn).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            _lst.ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<AgentCreditTotalModel>()));
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentCreditTotal", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 17.11 下線管理-下線最新記錄
+        /// <summary>
+        /// 17.11 Get Sub Agent Latest Records 下線管理-下線最新記錄
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentLatestRecordsRp GetSubAgentLatestRecords(GetSubAgentLatestRecordsRt pRt) {
+            GetSubAgentLatestRecordsRp _rp = new GetSubAgentLatestRecordsRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        List<Finance_GetSubAgentLatestRecordsResult> _lst = _dc.Finance_GetSubAgentLatestRecords(pRt.pAgentCodeIn).ToList();
+                        if (_lst != null && _lst.Any()) {
+                            _rp.Lst = _lst.Select(s => s.CastWithPropertyNames<SubAgentLatestRecordsModel>()).ToList();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentLatestRecords", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 17.12 下線管理-下線貸款/下線轉碼/下線收益(詳情)
+        /// <summary>
+        /// 17.12 Get Sub Agent Info Dtl By Type 下線管理-下線貸款/下線轉碼/下線收益(詳情)
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentInfoDtlByTypeRp GetSubAgentInfoDtlByType(GetSubAgentInfoDtlByTypeRt pRt) {
+            GetSubAgentInfoDtlByTypeRp _rp = new GetSubAgentInfoDtlByTypeRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetSubAgentInfoDtlByTypeResult> _lst = _dc.Finance_GetSubAgentInfoDtlByType(pRt.pAgentCodeIn, pRt.pShowType, pRt.pCurrCode).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            Finance_GetSubAgentInfoDtlByTypeResult _healder = _lst.Where(s => s.AgentCodeIn == pRt.pAgentCodeIn).FirstOrDefault();
+                            if (_healder != null) {
+                                _rp.AgentCodeIn = _healder.AgentCodeIn;
+                                _rp.AgentCode_Display = _healder.AgentCode_Display;
+                                _rp.AgentCName = _healder.AgentCName;
+                                _rp.TotalAmount = _healder.TotalAmount;
+                                _rp.SelfAmount = _healder.SelfAmount;
+                                _rp.SubDirectDownCount = _healder.SubDirectDownCount;
+                                _rp.SubAmount = _healder.SubAmount;
+                                _rp.AmountAPlay = _healder.AmountAPlay;
+                                _rp.AmountBPlay = _healder.AmountBPlay;
+                            }
+                            _lst.Where(s => s.AgentCodeIn != pRt.pAgentCodeIn).ToList().ForEach(s => _rp.Lst.Add(s.CastWithPropertyNames<SubAgentInfoDtlByTypeModel>()));
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentInfoDtlByType", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 17.13 下線管理-下線貸款/下線轉碼/下線收益(總數)
+        /// <summary>
+        /// 17.13 Get Sub Agent Info By Type 下線管理-下線貸款/下線轉碼/下線收益(總數)
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentInfoByTypeRp GetSubAgentInfoByType(GetSubAgentInfoByTypeRt pRt) {
+            GetSubAgentInfoByTypeRp _rp = new GetSubAgentInfoByTypeRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        List<Finance_GetSubAgentInfoByTypeResult> _lst = _dc.Finance_GetSubAgentInfoByType(pRt.pAgentCodeIn, pRt.pShowType).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            _rp.AmountHKD = _lst.Select(s => s.AmountHKD).FirstOrDefault();
+
+                            List<string> _currCodeLst = _lst.Select(s => s.CurrCode).Distinct().ToList();
+                            foreach (string _currCode in _currCodeLst) {
+                                SubAgentInfoByTypeDataListModel _data = new SubAgentInfoByTypeDataListModel();
+                                _data.CurrCode = _currCode ?? string.Empty;
+                                _data.Amount = _lst.Where(s => s.CurrCode == _currCode).Select(p => p.Amount).FirstOrDefault();
+                                _lst.Where(s => s.CurrCode == _currCode).ToList().ForEach(s => _data.DetailLst.Add(s.CastWithPropertyNames<SubAgentInfoByTypeDetailListModel>()));
+
+                                _rp.DataLst.Add(_data);
+                            }
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentInfoByType", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 17.14 下線管理-概覽
+        /// <summary>
+        /// 17.14 Get Sub Agent Summary 下線管理-概覽
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetSubAgentSummaryRp GetSubAgentSummary(GetSubAgentSummaryRt pRt) {
+            GetSubAgentSummaryRp _rp = new GetSubAgentSummaryRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if (string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+                        Finance_GetSubAgentSummaryResult _result = _dc.Finance_GetSubAgentSummary(pRt.pAgentCodeIn).FirstOrDefault();
+                        if (_result != null) {
+                            _rp = _result.CastWithPropertyNames<GetSubAgentSummaryRp>();
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetSubAgentSummary", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -7736,7 +9607,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
         #endregion
 
-
         #region 20.8 客服-獲取隊伍跟進用戶列表
         /// <summary>
         /// 20.8 [Sunpeople] Agent Follow Get Team Chat User List 客服-獲取隊伍跟進用戶列表
@@ -7807,7 +9677,6 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
         #endregion
 
-
         #region 21.1 系統維護-獲取維護詳情
         /// <summary>
         /// 21.1 Get System Maintenance 系統維護-獲取維護詳情
@@ -7866,6 +9735,55 @@ namespace RollsMary.WebAPI.Finance.Info {
             }
 
             Logging("SetSystemMaintenance", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+        #endregion
+
+        #region 22.1 帳戶紀錄-獲取帳戶行動紀錄
+        /// <summary>
+        /// 22.1 Get Account Action History With Filter  帳戶紀錄-獲取帳戶行動紀錄
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAccountActionHistWithFilterRp GetAccountActionHistWithFilter(GetAccountActionHistWithFilterRt pRt) {
+            GetAccountActionHistWithFilterRp _rp = new GetAccountActionHistWithFilterRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            if ((string.IsNullOrEmpty(pRt.pAgentCodeIn) && (string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel))) || string.IsNullOrEmpty(pRt.pActionStatus)) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else {
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        if (pRt.pTop == null || pRt.pTop <= 0) {
+                            pRt.pTop = 50;
+                        }
+
+                        if (pRt.pActionStatus.ToUpper() != "F" && pRt.pActionStatus.ToUpper() != "S") {
+                            pRt.pActionStatus = "ALL";
+                        }
+
+                        List<Finance_GetAccountActionHistWithFilterResult> _lst = _dc.Finance_GetAccountActionHistWithFilter(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, pRt.pActionStatus, pRt.pFromDate, pRt.pToDate, pRt.pTop, JsonConvert.SerializeObject(pRt.pMsgKeywords)).ToList();
+
+                        if (_lst != null && _lst.Any()) {
+                            List<AccountActionHistListModel> _rpDataList = new List<AccountActionHistListModel>();
+                            _lst.ForEach(s => _rpDataList.Add(s.CastWithPropertyNames<AccountActionHistListModel>()));
+                            _rp.Lst = _rpDataList;
+                            _rp.AgentCodeIn = _lst.FirstOrDefault()?.AgentCodeIn;
+                        }
+                    }
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                }
+            }
+
+            Logging("GetAccountActionHistWithFilter", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
