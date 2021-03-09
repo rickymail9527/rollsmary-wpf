@@ -11352,6 +11352,8 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 		
 		private System.Nullable<decimal> _wTtlWinLossHKD;
 		
+		private System.Nullable<char> _wIsOneToOneProgram;
+		
 		public GetCustWinLossTranListResult()
 		{
 		}
@@ -12488,6 +12490,22 @@ namespace RollsMary.Data.DataContext.SUNERP.ReportContext
 				if ((this._wTtlWinLossHKD != value))
 				{
 					this._wTtlWinLossHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsOneToOneProgram", DbType="Char(1)")]
+		public System.Nullable<char> wIsOneToOneProgram
+		{
+			get
+			{
+				return this._wIsOneToOneProgram;
+			}
+			set
+			{
+				if ((this._wIsOneToOneProgram != value))
+				{
+					this._wIsOneToOneProgram = value;
 				}
 			}
 		}
