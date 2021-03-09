@@ -6861,6 +6861,22 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
+        public void SetUsrDisableMail(List<GetUsr_QueueResult> pUsrLst, ref int? pErrCode, ref string pErrMsg) {
+            long? _rtnRowId = -1;
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetUsr_QueueResult>(pUsrLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetUsrDisableMail(pXML, "", ref pErrCode, ref pErrMsg);
+                }
+                pErrMsg = string.IsNullOrEmpty(pErrMsg) ? "OK" : pErrMsg;
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex); ;
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetLimoUser_QueueResult> GetLimoUser_Queue(string pStatus) {
             List<GetLimoUser_QueueResult> _rtn = null;
             try {

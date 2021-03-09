@@ -2198,25 +2198,53 @@ namespace RollsMary.Data.Infos.Master {
             }
         }
 
-        public string GetLDAP(GetLDAPRt pRt, ref string pMsg) {
-            string msg = "";
+        public string GetLDAP(GetLDAPRt pRt) {
+            string resultMsg = "";
             List<LdapUserModel> LdapUserLst = new List<LdapUserModel>();
-            LdapUserLst = GetUserBySamAccountName(pRt.pUsrLst, ref msg);
-            int _term = 2;
-            int result;
-            if (LdapUserLst != null) {
-                foreach (LdapUserModel ldapUser in LdapUserLst) {
-                    //if (ldapUser.wUserAccountControl != "512") {
-                    result = ldapUser.wUserAccountControl & _term;
-                    
-                    msg += ldapUser.wSamAccountName + " : " + ldapUser.wUserAccountControl + " \r\n";
-                    //}
+            string LDAP_URL = "";
+            string LDAP_USERNAME = "rollsmary.ldap";
+            string LDAP_PASSWORD = "";
+
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    LDAP_URL = _dc.GetSysTable_ByItemCode_Edit("LDAP_IP").FirstOrDefault().wValue;
+                    LDAP_USERNAME = _dc.GetSysTable_ByItemCode_Edit("LDAP_USER").FirstOrDefault().wValue;
+                    LDAP_PASSWORD = _dc.GetSysTable_ByItemCode_Edit("LDAP_PW").FirstOrDefault().wValue;
+
                 }
-            } 
-            return msg;
+
+
+                LdapUserLst = GetUserBySamAccountName(pRt.pUsrLst, LDAP_URL, LDAP_USERNAME, LDAP_PASSWORD, ref resultMsg);
+                int _term = 2;
+                int result;
+                if (string.IsNullOrEmpty(resultMsg)) {
+                    if (LdapUserLst.Count > 0) {
+                        foreach (LdapUserModel ldapUser in LdapUserLst) {
+                            //if (ldapUser.wUserAccountControl != "512") {
+                            result = ldapUser.wUserAccountControl & _term;
+
+                            if (result == 2) {
+                                resultMsg = "DISABLE";
+                            } else {
+                                resultMsg = "ACTIVE";
+                            }
+                            //msg += ldapUser.wSamAccountName + " : " + ldapUser.wUserAccountControl + " \r\n";
+                            //}
+                        }
+                    } else {
+                        resultMsg = "LDAP not found";
+                    }
+                }
+            } catch (Exception _ex) {
+                resultMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return resultMsg;
         }
 
-        public static List<LdapUserModel> GetUserBySamAccountName(List<string> pSamAccountNameArray, ref string pMsg) {
+        public static List<LdapUserModel> GetUserBySamAccountName(List<string> pSamAccountNameArray, string LDAP_URL, string LDAP_USERNAME, string LDAP_PASSWORD, ref string pMsg) {
             string filter = "";
             pMsg = "";
             foreach (string samAccountName in pSamAccountNameArray) {
@@ -2224,11 +2252,8 @@ namespace RollsMary.Data.Infos.Master {
             }
 
             List<LdapUserModel> ldapUserList = new List<LdapUserModel>();
-            string LDAP_URL = "";
-            string LDAP_USERNAME = "rollsmary.ldap";
-            string LDAP_PASSWORD = "";
 
-            DirectoryEntry rootDirectoryEntry = new DirectoryEntry("LDAP://"+LDAP_URL, LDAP_USERNAME, LDAP_PASSWORD);
+            DirectoryEntry rootDirectoryEntry = new DirectoryEntry("LDAP://" + LDAP_URL, LDAP_USERNAME, LDAP_PASSWORD);
             DirectorySearcher directorySearcher = new DirectorySearcher(rootDirectoryEntry);
             directorySearcher.Filter = "(&(objectClass=user)(|" + filter + "))";
 
@@ -2292,7 +2317,7 @@ namespace RollsMary.Data.Infos.Master {
 
                 }
             } catch (Exception e) {
-                pMsg = e.Message;
+                pMsg = "LDAP : " + e.Message;
             }
 
             return ldapUserList;

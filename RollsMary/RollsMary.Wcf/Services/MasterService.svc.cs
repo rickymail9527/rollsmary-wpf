@@ -1859,7 +1859,7 @@ namespace RollsMary.Wcf.Services {
 
             try {
                 MasterInfo _info = new MasterInfo();
-                _msg = _info.GetLDAP(pRt, ref _msg);
+                _msg = _info.GetLDAP(pRt);
                 _msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _msg = (_ex.Message ?? "") + (_msg ?? "");
