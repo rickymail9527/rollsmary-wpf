@@ -40632,6 +40632,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 配碼開工.
+        /// </summary>
+        public static string txtIsOneToOneProgram {
+            get {
+                return ResourceManager.GetString("txtIsOneToOneProgram", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 此選項為其他選項.
         /// </summary>
         public static string txtIsOthers {

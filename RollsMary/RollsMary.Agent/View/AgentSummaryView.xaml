@@ -6131,6 +6131,7 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
 
+                                        <GridViewColumn DisplayMemberBinding="{Binding wIsOneToOneProgram, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:YesNoOptLst.Options_AllNoEmptyList}}" Header="{x:Static lang:Lang.txtIsOneToOneProgram}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wOperateTranNo}" Header="{x:Static lang:Lang.txtOperateTranNo}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wSecretPlay}" Header="{x:Static lang:Lang.txtIsSecretPlay}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrency}" />

@@ -108,7 +108,8 @@ AS
 		wSecretPlay varchar(1),
 		wOperateTranNo varchar(20),
 		wCnt	int,
-		wTtlWinLossHKD	NUMERIC(22,4)
+		wTtlWinLossHKD	NUMERIC(22,4),
+		wIsOneToOneProgram CHAR(1)
 		)
 		SELECT * FROM @rtn sr;
 		RETURN;
@@ -469,6 +470,7 @@ AS
 								--2020-05-15 OP#38401,[查數易] 查數易最近輸贏數介面新增內容
 								wRefNoATA = rc.wRefNo,   
 								wBatchGuid = rc.wBatchGuid,
+								rc.wIsOneToOneProgram,
 								wSecretPlay = CASE WHEN ISNULL(rt.wShowType,'') = 'BX' THEN 'Y' ELSE 'N' END,
 								wOperateTranNo = ot.wRefNo 
                        FROM     #sCustWinLossTran AS cwt
@@ -601,7 +603,8 @@ AS
 					cd.wSecretPlay,
 					cd.wOperateTranNo,
 					cc.wCnt,
-					cc.wTtlWinLossHKD
+					cc.wTtlWinLossHKD,
+					wIsOneToOneProgram = ISNULL(cd.wIsOneToOneProgram, 'N')
             FROM    cteData cd,
                     cteCnt cc
             ORDER BY  CASE WHEN CHARINDEX('|wStartTime_DESC|', @pSort) = 1
