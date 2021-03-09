@@ -10336,12 +10336,43 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _errMsg = _rp.message;
                         } else if (_rp != null) {
                             _rp.Agents.ForEach(s => {
-                                string _agentLogin = "";
+                                string _agentLogin = "", _phoneNo = "" , countryDialingCd = "";
                                 bool ok = s.CustomFields.TryGetValue("agentLogin", out _agentLogin);
                                 if (ok) {
                                     s.AgentLogin = _agentLogin;
                                 }
+
+                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
+                                s.CustomFields.TryGetValue("countryDialingCd", out countryDialingCd);
+                                s.CustomFields.TryGetValue("phoneNo", out _phoneNo);
+
+                                var _tmpLst = _Lst.Where(u => u.wDialCode == countryDialingCd && u.wTel == _phoneNo).ToList().FirstOrDefault();
+
+                                s.AgentCName = _tmpLst.wCName;
+                                s.AgentEName = _tmpLst.wEName;
+                                s.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                s.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                s.UserCodeIn = _tmpLst.wUserCodeIn;
                             });
+
+
+                            //OP#42926,R#7186, 客人查詢的地方要能做查詢
+                            foreach (var item in _rp.AgentFollows) {
+                                foreach (var subItem in item.Value) {
+                                    string _userCodeIn = subItem.Username;
+                                    if (!string.IsNullOrEmpty(subItem.Username) && subItem.Username.Length > 1) {
+                                        _userCodeIn = _userCodeIn.Substring(1);
+
+                                        var _tmpLst = _Lst.Where(u => u.wUserCodeIn == _userCodeIn).ToList().FirstOrDefault();
+                                        subItem.AgentCName = _tmpLst.wCName;
+                                        subItem.AgentEName = _tmpLst.wEName;
+                                        subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                        subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                        subItem.UserCodeIn = _tmpLst.wUserCodeIn;
+                                    }
+                                }
+                            }
+
                             if (_rp.AgentFollows == null) {
                                 _rp.AgentFollows = new Dictionary<string, List<RocketChatUserInfo>>();
                             }
@@ -10717,12 +10748,43 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _errMsg = _rp.message;
                         } else if (_rp != null) {
                             _rp.Agents.ForEach(s => {
-                                string _agentLogin = "";
+                                string _agentLogin = "", _phoneNo = "", countryDialingCd = "";
                                 bool ok = s.CustomFields.TryGetValue("agentLogin", out _agentLogin);
                                 if (ok) {
                                     s.AgentLogin = _agentLogin;
                                 }
+
+                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
+                                s.CustomFields.TryGetValue("countryDialingCd", out countryDialingCd);
+                                s.CustomFields.TryGetValue("phoneNo", out _phoneNo);
+
+                                var _tmpLst = _Lst.Where(u => u.wDialCode == countryDialingCd && u.wTel == _phoneNo).ToList().FirstOrDefault();
+
+                                s.AgentCName = _tmpLst.wCName;
+                                s.AgentEName = _tmpLst.wEName;
+                                s.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                s.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                s.UserCodeIn = _tmpLst.wUserCodeIn;
                             });
+
+                            //OP#42926,R#7186, 客人查詢的地方要能做查詢
+                            foreach (var item in _rp.AgentFollows) {
+                                foreach (var subItem in item.Value) {
+                                    string _userCodeIn = subItem.Username;
+                                    if (!string.IsNullOrEmpty(subItem.Username) && subItem.Username.Length > 1) {
+                                        _userCodeIn = _userCodeIn.Substring(1);
+
+                                        var _tmpLst = _Lst.Where(u => u.wUserCodeIn == _userCodeIn).ToList().FirstOrDefault();
+                                        subItem.AgentCName = _tmpLst.wCName;
+                                        subItem.AgentEName = _tmpLst.wEName;
+                                        subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                        subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                        subItem.UserCodeIn = _tmpLst.wUserCodeIn;
+                                    }
+                                }
+                            }
+
+
                             if (_rp.AgentFollows == null) {
                                 _rp.AgentFollows = new Dictionary<string, List<RocketChatUserInfo>>();
                             }
