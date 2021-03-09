@@ -7,6 +7,7 @@ CREATE PROCEDURE [apiGet].[FinApp_GetAgentFollowDefaultChatUserList]
 (
 /*
 	EXEC [apiGet].[FinApp_GetAgentFollowDefaultChatUserList] @pRowID = 1000002284
+	EXEC [apiGet].[FinApp_GetAgentFollowDefaultChatUserList] @pRowID = 10000000019793
 
 	SELECT * FROM [Rollsmary].[dbo].[mUsr] WHERE wUsrId = '92060001'
 	SELECT * FROM [Rollsmary].[dbo].[mUsr] WHERE wUsrId = '01030157'
@@ -21,6 +22,26 @@ BEGIN
 	SET NOCOUNT ON;
 
 	DECLARE @sIsGetAllAgent BIT = 0
+
+	
+	DECLARE @sTable AS TABLE (
+		wAgentCode        NVARCHAR(MAX),
+		wAgentCode_Old    NVARCHAR(MAX),
+		wUserRid			BIGINT,
+		wDialCode         VARCHAR(5),
+		wTel              VARCHAR(20),
+		wCName            NVARCHAR(50),
+		wEName            NVARCHAR(40),
+		wAgentCode_Src	  NVARCHAR(20),
+		wDeptCode_Display NVARCHAR(50),
+		wType             VARCHAR(50)
+	)
+
+	IF 1 = 0
+	BEGIN 
+		SELECT * FROM @sTable
+		RETURN
+	END
 
 	/* SUNERP-7154 想老闆ACC(Alvin)可以係SP既通訊錄度見到哂所有客(戶口, 戶主) */
 	-- different environment may be different
@@ -61,7 +82,7 @@ BEGIN
 	CREATE TABLE #sTempTable_Result (
 		wAgentCode        NVARCHAR(MAX),
 		wAgentCode_Old    NVARCHAR(MAX),
-		wUserCodeIn       VARCHAR(50),
+		wUserRid		  BIGINT,
 		wDialCode         VARCHAR(5),
 		wTel              VARCHAR(20),
 		wCName            NVARCHAR(50),
@@ -216,7 +237,7 @@ BEGIN
 	INSERT INTO #sTempTable_Result
 				(wAgentCode,
 				 wAgentCode_Old,
-				 wUserCodeIn,
+				 wUserRid,
 				 wDialCode,
 				 wTel,
 				 wCName,
@@ -252,7 +273,7 @@ BEGIN
 				  WHERE  ttfp.wDialCode = ttfp_d.wDialCode
 						 AND ttfp.wTel = ttfp_d.wTel
 				  FOR XML PATH('')), 1, 1, '') AS wAgentCode_Old,
-		   ''                                  AS wUserCodeIn,
+		   0                                  AS wUserRid,
 		   ttfp_d.wDialCode,
 		   ttfp_d.wTel,
 		   ma.wCName,
@@ -268,7 +289,7 @@ BEGIN
 	INSERT INTO #sTempTable_Result (
 		wAgentCode,
 		wAgentCode_Old,
-		wUserCodeIn,
+		wUserRid,
 		wDialCode,
 		wTel,
 		wCName,
@@ -280,7 +301,7 @@ BEGIN
 	SELECT DISTINCT
 		'' AS wAgentCode,
 		'' AS wAgentCode_Old,
-		CONVERT(varchar(50), usr.RowID) AS wUserCodeIn, 
+		usr.RowID AS wUserRid, 
 		'' AS wDialCode,
 		'' AS wTel,
 		usr.wCName AS wCName, 

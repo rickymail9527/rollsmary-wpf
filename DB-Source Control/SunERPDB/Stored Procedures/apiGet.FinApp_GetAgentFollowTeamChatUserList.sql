@@ -50,7 +50,7 @@ BEGIN
 	DECLARE @sTable AS TABLE (
 		wAgentCode        NVARCHAR(MAX),
 		wAgentCode_Old    NVARCHAR(MAX),
-		wUserCodeIn       VARCHAR(50),
+		wUserRid		  BIGINT,
 		wDialCode         VARCHAR(5),
 		wTel              VARCHAR(20),
 		wCName            NVARCHAR(50),
@@ -114,7 +114,7 @@ BEGIN
 		SELECT DISTINCT
 			'' AS wAgentCode,
 			'' AS wAgentCode_Old,
-			CONVERT(varchar(50), mu.RowID) AS wUserCodeIn,  
+			mu.RowID AS wUserRid,  
 			'' AS wDialCode,
 			'' AS wTel,
 			ISNULL(mu.wCName,'') AS wCName, 
@@ -142,7 +142,7 @@ BEGIN
 	)
 	INSERT INTO @sTable
 	SELECT * FROM cteTempResult ctr
-	WHERE ctr.wUserCodeIn <> @pRowID
+	WHERE ctr.wUserRid <> @pRowID
 
 
 
