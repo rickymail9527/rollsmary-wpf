@@ -1308,6 +1308,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.1 戶口交易-設置戶口交易服務
         //13.1 Set Live Pit Request  戶口交易-設置戶口交易服務
         [ActionName("setLivePitRequest")]
+        [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
@@ -1321,6 +1322,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.2 戶口交易-取消戶口交易服務
         //13.2 Cancel Live Pit Request  戶口交易-取消戶口交易服務
         [ActionName("cancelLivePitRequest")]
+        [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
@@ -1334,6 +1336,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.3 戶口交易-獲取戶口交易服務列表
         //13.3 Get Live Pit Request List  戶口交易-獲取戶口交易服務列表
         [ActionName("getLivePitRequestList")]
+        [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
@@ -1347,6 +1350,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.4 戶口交易-獲取戶口交易服務詳情
         //13.4 Get Live Pit Request Detail  戶口交易-獲取戶口交易服務詳情
         [ActionName("getLivePitRequestDtl")]
+        [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
@@ -1360,6 +1364,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.5 戶口交易-獲取戶口預約服務列表
         //13.5 Get Appointment Pit Request Service List 戶口交易-獲取戶口預約服務列表
         [ActionName("getAppointmentPitRequestList")]
+        [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
@@ -1373,6 +1378,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.6 戶口交易-獲取戶口預約服務詳情
         //13.6 Get Appointment Pit Request Detail 戶口交易-獲取戶口預約服務詳情
         [ActionName("getAppointmentPitRequestDtl")]
+        [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
@@ -1386,6 +1392,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.7 戶口交易-取消戶口預約服務
         //13.7 Set Cancel Appointment Pit Request  戶口交易-取消戶口預約服務
         [ActionName("setCancelAppointmentPitRequest")]
+        [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
@@ -1399,6 +1406,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 13.8 戶口交易-獲取生效中戶口預約服務列表
         //13.8 Get Active Appointment Pit Request Service List 戶口交易-獲取生效中戶口預約服務列表
         [ActionName("getActiveAppointmentPitRequestList")]
+        [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
@@ -1412,6 +1420,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 14.1 實時包房-獲取貴賓廳賭枱列表
         //14.1 Get Table Tran List 實時包房-獲取貴賓廳賭枱列表
         [ActionName("getTableTranList")]
+        [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
@@ -1425,6 +1434,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 14.2 實時包房-獲取貴賓廳列表
         //14.2 Get Table Summary 實時包房-獲取貴賓廳列表
         [ActionName("getTableSummary")]
+        [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
@@ -1438,6 +1448,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         #region 14.3 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
         //14.3 Get Table Image By Key 實時包房-獲取貴賓廳列表/貴賓廳賭枱列表 圖
         [ActionName("GetImageByKey")]
+        [HttpPost]
         [SystemMaintenanceFilter]
         [DeviceHashActionFilter]
         [JwtAuthActionFilterV2]
