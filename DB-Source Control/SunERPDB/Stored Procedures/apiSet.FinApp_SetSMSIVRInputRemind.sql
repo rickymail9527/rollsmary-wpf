@@ -4,7 +4,6 @@ SET ANSI_NULLS ON
 GO
 CREATE PROCEDURE [apiSet].[FinApp_SetSMSIVRInputRemind]
 (
-	@pAgentCodeIn	  VARCHAR(14)='',
     @pRequestID	      BIGINT,
     @pErrCode         INT = 0 OUTPUT ,
     @pErrMsg          NVARCHAR(200) OUTPUT
@@ -13,15 +12,14 @@ AS
 BEGIN
         DECLARE        
 			@sNow		DATETIME2 = dbo.fnUTC8Now(),
-            @sSMSXML    XML,
-			@sHashKey   VARCHAR(50)
+            @sSMSXML    XML
 
 			SELECT @sSMSXML= (SELECT RowID = 0,
 										CompNo = 97,
 										SMSType = 'SFV2_IVR_INPUT',
 										ReferRID = 0,
 										UUID = '',
-										JsonRequest = CONCAT(N'{"pSMSType":"SFV2_IVR_INPUT","pRequestId":"', @pRequestID, '","pAgentCodeIn":"', @pAgentCodeIn, '","pOTPHashKey":"', ISNULL(@sHashKey, ''), '"}'),
+										JsonRequest = CONCAT(N'{"pSMSType":"SFV2_IVR_INPUT","pRequestId":"', @pRequestID,'"}'),
 										JsonContent = '',
 										RecStatus= 'O',
 										CrtDT = @sNow,

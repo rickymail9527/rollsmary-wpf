@@ -52,7 +52,7 @@ BEGIN
 			RETURN
 		END	
 
-		IF EXISTS (SELECT TOP(1) 1 FROM SUNERP.dbo.FinAppLoginInfo ali 
+		IF NOT EXISTS (SELECT TOP(1) 1 FROM SUNERP.dbo.FinAppLoginInfo ali 
 					WHERE ali.DialCode = @pDialCode 
 					AND ali.Tel = @pTel 
 					AND	ali.IsActive = 'Y')
