@@ -1,5 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.SettlementContext" ContextNamespace="RollsMary.Data.DataContext.SettlementContext" Class="SettlementDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=ACS-SQL17-Svr01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=RollsmaryUser" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SUNERP" EntityNamespace="RollsMary.Data.DataContext.SettlementContext" ContextNamespace="RollsMary.Data.DataContext.SettlementContext" Class="SettlementDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Function Name="spq.GetIOUPenaltyRtn" Method="GetIOUPenaltyRtn">
     <Parameter Name="pPenaltyRID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetIOUPenaltyRtnResult">
@@ -5039,20 +5038,6 @@
       <Column Name="wRewardsDrinkRate01" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSpecificCommissionApplicationAgentAndAgentFollowDetail" Method="GetSpecificCommissionApplicationAgentAndAgentFollowDetail">
-    <Parameter Name="pAppRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult">
-      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgntCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="UsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="DeptCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="TeamName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
-      <Column Name="TeamRole" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="PrivateTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetIOUTran_ByRefNo" Method="GetIOUTran_ByRefNo">
     <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(15)" />
     <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
@@ -5259,6 +5244,22 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wAdditionalFee" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wTotAdditionalFee" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSpecificCommissionApplicationAgentAndAgentFollowDetail" Method="GetSpecificCommissionApplicationAgentAndAgentFollowDetail">
+    <Parameter Name="pAppRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult">
+      <Column Name="AgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgntCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AppliedReason" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SubType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="RollSourceType" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="UsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DeptCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="TeamRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="PrivateTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

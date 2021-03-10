@@ -22,7 +22,7 @@ namespace RollsMary.Data.DataContext.SettlementContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SUNERP")]
 	public partial class SettlementDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -31,12 +31,6 @@ namespace RollsMary.Data.DataContext.SettlementContext
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
-		
-		public SettlementDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
-		{
-			OnCreated();
-		}
 		
 		public SettlementDataContext(string connection) : 
 				base(connection, mappingSource)
@@ -1479,13 +1473,6 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			return ((ISingleResult<SetSettleItemSetResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSpecificCommissionApplicationAgentAndAgentFollowDetail")]
-		public ISingleResult<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult> GetSpecificCommissionApplicationAgentAndAgentFollowDetail([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAppRID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAppRID);
-			return ((ISingleResult<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetIOUTran_ByRefNo")]
 		public ISingleResult<GetIOUTran_ByRefNoResult> GetIOUTran_ByRefNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp)
 		{
@@ -1533,6 +1520,13 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pYearMth, pCurrCode, pAgentCodeIn, pTop, pPageNum, pPageSize);
 			return ((ISingleResult<GeteSettleTranAdditionalFeeResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSpecificCommissionApplicationAgentAndAgentFollowDetail")]
+		public ISingleResult<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult> GetSpecificCommissionApplicationAgentAndAgentFollowDetail([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAppRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAppRID);
+			return ((ISingleResult<GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -65688,176 +65682,6 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		}
 	}
 	
-	public partial class GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult
-	{
-		
-		private string _AgentCodeIn;
-		
-		private string _AgentCode_Old;
-		
-		private string _AgntCName;
-		
-		private string _AppliedReason;
-		
-		private string _UsrCName;
-		
-		private string _DeptCode;
-		
-		private string _TeamName;
-		
-		private string _TeamRole;
-		
-		private string _PrivateTel;
-		
-		public GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string AgentCodeIn
-		{
-			get
-			{
-				return this._AgentCodeIn;
-			}
-			set
-			{
-				if ((this._AgentCodeIn != value))
-				{
-					this._AgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Old", DbType="NVarChar(20)")]
-		public string AgentCode_Old
-		{
-			get
-			{
-				return this._AgentCode_Old;
-			}
-			set
-			{
-				if ((this._AgentCode_Old != value))
-				{
-					this._AgentCode_Old = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgntCName", DbType="NVarChar(50)")]
-		public string AgntCName
-		{
-			get
-			{
-				return this._AgntCName;
-			}
-			set
-			{
-				if ((this._AgntCName != value))
-				{
-					this._AgntCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedReason", DbType="NVarChar(MAX)")]
-		public string AppliedReason
-		{
-			get
-			{
-				return this._AppliedReason;
-			}
-			set
-			{
-				if ((this._AppliedReason != value))
-				{
-					this._AppliedReason = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsrCName", DbType="NVarChar(30)")]
-		public string UsrCName
-		{
-			get
-			{
-				return this._UsrCName;
-			}
-			set
-			{
-				if ((this._UsrCName != value))
-				{
-					this._UsrCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeptCode", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string DeptCode
-		{
-			get
-			{
-				return this._DeptCode;
-			}
-			set
-			{
-				if ((this._DeptCode != value))
-				{
-					this._DeptCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TeamName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
-		public string TeamName
-		{
-			get
-			{
-				return this._TeamName;
-			}
-			set
-			{
-				if ((this._TeamName != value))
-				{
-					this._TeamName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TeamRole", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string TeamRole
-		{
-			get
-			{
-				return this._TeamRole;
-			}
-			set
-			{
-				if ((this._TeamRole != value))
-				{
-					this._TeamRole = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PrivateTel", DbType="VarChar(20)")]
-		public string PrivateTel
-		{
-			get
-			{
-				return this._PrivateTel;
-			}
-			set
-			{
-				if ((this._PrivateTel != value))
-				{
-					this._PrivateTel = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetIOUTran_ByRefNoResult
 	{
 		
@@ -68503,6 +68327,212 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wTotAdditionalFee != value))
 				{
 					this._wTotAdditionalFee = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult
+	{
+		
+		private string _AgentCodeIn;
+		
+		private string _AgentCode_Old;
+		
+		private string _AgntCName;
+		
+		private string _AppliedReason;
+		
+		private string _SubType;
+		
+		private string _RollSourceType;
+		
+		private string _UsrCName;
+		
+		private string _DeptCode;
+		
+		private string _TeamName;
+		
+		private string _TeamRole;
+		
+		private string _PrivateTel;
+		
+		public GetSpecificCommissionApplicationAgentAndAgentFollowDetailResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string AgentCodeIn
+		{
+			get
+			{
+				return this._AgentCodeIn;
+			}
+			set
+			{
+				if ((this._AgentCodeIn != value))
+				{
+					this._AgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgentCode_Old", DbType="NVarChar(20)")]
+		public string AgentCode_Old
+		{
+			get
+			{
+				return this._AgentCode_Old;
+			}
+			set
+			{
+				if ((this._AgentCode_Old != value))
+				{
+					this._AgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AgntCName", DbType="NVarChar(50)")]
+		public string AgntCName
+		{
+			get
+			{
+				return this._AgntCName;
+			}
+			set
+			{
+				if ((this._AgntCName != value))
+				{
+					this._AgntCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AppliedReason", DbType="NVarChar(MAX)")]
+		public string AppliedReason
+		{
+			get
+			{
+				return this._AppliedReason;
+			}
+			set
+			{
+				if ((this._AppliedReason != value))
+				{
+					this._AppliedReason = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SubType", DbType="VarChar(30)")]
+		public string SubType
+		{
+			get
+			{
+				return this._SubType;
+			}
+			set
+			{
+				if ((this._SubType != value))
+				{
+					this._SubType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RollSourceType", DbType="NVarChar(500)")]
+		public string RollSourceType
+		{
+			get
+			{
+				return this._RollSourceType;
+			}
+			set
+			{
+				if ((this._RollSourceType != value))
+				{
+					this._RollSourceType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UsrCName", DbType="NVarChar(30)")]
+		public string UsrCName
+		{
+			get
+			{
+				return this._UsrCName;
+			}
+			set
+			{
+				if ((this._UsrCName != value))
+				{
+					this._UsrCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeptCode", DbType="NVarChar(50)")]
+		public string DeptCode
+		{
+			get
+			{
+				return this._DeptCode;
+			}
+			set
+			{
+				if ((this._DeptCode != value))
+				{
+					this._DeptCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TeamName", DbType="NVarChar(40)")]
+		public string TeamName
+		{
+			get
+			{
+				return this._TeamName;
+			}
+			set
+			{
+				if ((this._TeamName != value))
+				{
+					this._TeamName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TeamRole", DbType="VarChar(30)")]
+		public string TeamRole
+		{
+			get
+			{
+				return this._TeamRole;
+			}
+			set
+			{
+				if ((this._TeamRole != value))
+				{
+					this._TeamRole = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PrivateTel", DbType="VarChar(20)")]
+		public string PrivateTel
+		{
+			get
+			{
+				return this._PrivateTel;
+			}
+			set
+			{
+				if ((this._PrivateTel != value))
+				{
+					this._PrivateTel = value;
 				}
 			}
 		}

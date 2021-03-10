@@ -36521,6 +36521,12 @@ namespace RollsMary.Settlement.SettlementService {
         private string PrivateTelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RollSourceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SubTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TeamNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -36613,6 +36619,32 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.PrivateTelField, value) != true)) {
                     this.PrivateTelField = value;
                     this.RaisePropertyChanged("PrivateTel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RollSourceType {
+            get {
+                return this.RollSourceTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RollSourceTypeField, value) != true)) {
+                    this.RollSourceTypeField = value;
+                    this.RaisePropertyChanged("RollSourceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SubType {
+            get {
+                return this.SubTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SubTypeField, value) != true)) {
+                    this.SubTypeField = value;
+                    this.RaisePropertyChanged("SubType");
                 }
             }
         }
