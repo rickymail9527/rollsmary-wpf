@@ -3,7 +3,7 @@
     public class TestCaseModel {
         public long RowID { get; set; }
         public string wVersion { get; set; }
-        public string wFunctionName { get; set; }        
+        public string wFunctionName { get; set; }
         public string wInputJson { get; set; }
         public string wResultJson { get; set; }
         public string wResultCode { get; set; }
@@ -24,5 +24,6 @@
         public string wTableName { get; set; }
         public string wSqlBody { get; set; }
         public string wMappingID { get; set; }
+        public string wStatus { get; set; }
     }
 }

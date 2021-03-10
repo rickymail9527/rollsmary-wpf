@@ -62,6 +62,7 @@
     <Compile Include="Models\BTMApiResponseObj.cs" />
     <Compile Include="Models\FlowchartModel.cs" />
     <Compile Include="Models\TestCaseRp.cs" />
+    <Compile Include="Models\TestCaseTerminateInfo.cs" />
     <Compile Include="Models\TestFlowTranModel.cs" />
     <Compile Include="Models\TestFlowCaseModel.cs" />
     <Compile Include="Models\TestCaseRt.cs" />
