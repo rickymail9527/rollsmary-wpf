@@ -1325,5 +1325,20 @@ namespace RollsMary.Master.Service {
 
         #endregion ExcludeUser
 
+        public GetUsrCheck_ADAccountRp GetUsrCheck_ADAccount(GetUsrCheck_ADAccountRt rt) {
+            GetUsrCheck_ADAccountRp _rtn = new GetUsrCheck_ADAccountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetUsrCheck_ADAccount(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+
     }
 }

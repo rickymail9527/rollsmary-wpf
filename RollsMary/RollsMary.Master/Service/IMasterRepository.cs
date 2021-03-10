@@ -186,5 +186,8 @@ namespace RollsMary.Master.Service {
         Task<GetUserDeptRp> GetUserDept(GetUserDeptRt pRt);
         #endregion ExcludeUser
 
+        GetUsrCheck_ADAccountRp GetUsrCheck_ADAccount(GetUsrCheck_ADAccountRt rt);
+
+
     }
 }

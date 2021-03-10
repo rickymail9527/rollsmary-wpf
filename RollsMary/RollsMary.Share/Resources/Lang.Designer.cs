@@ -40614,6 +40614,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 是 LDAP.
+        /// </summary>
+        public static string txtIsLDAP {
+            get {
+                return ResourceManager.GetString("txtIsLDAP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 提供卡片.
         /// </summary>
         public static string txtIsNameCardProvided {
@@ -46400,6 +46409,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMRollingCurrMonth {
             get {
                 return ResourceManager.GetString("txtMRollingCurrMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AD Account 不是活躍.
+        /// </summary>
+        public static string txtMsgADAccountNotActive {
+            get {
+                return ResourceManager.GetString("txtMsgADAccountNotActive", resourceCulture);
             }
         }
         
