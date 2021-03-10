@@ -2,6 +2,7 @@
 using RollsMary.Share.WebAPI.Models.Constants;
 using RollsMary.WebAPI.Finance.DataContext;
 using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Linq;
@@ -62,12 +63,14 @@ namespace RollsMary.WebAPI.Finance.Models.Filter {
                         }
                         string _deviceTag = headerValues.FirstOrDefault();
 
-                        FinApp_GetDeviceHashResult _result = _dc.FinApp_GetDeviceHash(_deviceType).ToList().FirstOrDefault(); ;
-                        if (_result == null) {
+                        List<FinApp_GetDeviceHashResult> _result = _dc.FinApp_GetDeviceHash(_deviceType).ToList();
+                        if (!_result.Any()) {
                             setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString() + "device not found");
-                        } else if (!string.IsNullOrEmpty(_result.Hash) && _result.Hash != _deviceTag) {
-                            //bypass device tag checking if db returned empty _result.Hash
-                            setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString() + "incorrect device");
+                        } else {
+                            if (!_result.Where(w => w.Hash == _deviceTag).Any()) {
+                                //bypass device tag checking if db returned empty _result.Hash
+                                setErrorResponse(actionContext, (int)FinanceErrorCode.SystemFailed, FinanceErrorCode.SystemFailed.ToString() + "incorrect device");
+                            }
                         }
                     }
                 } catch (Exception ex) {

@@ -12,6 +12,8 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.DirectoryServices;
+using System.DirectoryServices.ActiveDirectory;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -69,6 +71,11 @@ namespace RollsMary.Master.ViewModel {
         private RelayCommand __writeUserIDCommand;
         public RelayCommand WriteUserIDCommand {
             get { return __writeUserIDCommand ?? (__writeUserIDCommand = new RelayCommand(WriteUserID)); }
+        }
+
+        private RelayCommand __testADAccountCommand;
+        public RelayCommand TestADAccountCommand {
+            get { return __testADAccountCommand ?? (__testADAccountCommand = new RelayCommand(TestAD)); }
         }
 
         private RelayCommand __genCardActCodeCommand;
@@ -237,6 +244,13 @@ namespace RollsMary.Master.ViewModel {
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
             }
+        }
+
+        private void TestAD() {
+            List<string> pSamAccountNameLst = new List<string>();
+            pSamAccountNameLst.Add(UsrResult.wADAccount);
+            string _lDapMsg = __repository.GetLDAP(new GetLDAPRt() { pUsrLst = pSamAccountNameLst.ToArray() });
+            ShowMessage(DialogType.Error, _lDapMsg);
         }
 
         private void WriteUserID() {

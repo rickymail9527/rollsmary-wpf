@@ -1854,6 +1854,21 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
+        public string GetLDAP(GetLDAPRt pRt) {
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _msg = _info.GetLDAP(pRt);
+                _msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _msg;
+
+        }
+
 
         #region ExcludeUser
         public GetExcludeUserRp GetExcludeUser(GetExcludeUserRt pRt) {

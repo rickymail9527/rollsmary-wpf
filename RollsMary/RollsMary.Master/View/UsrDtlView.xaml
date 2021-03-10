@@ -279,6 +279,13 @@
                             MaxLength="40"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding wADAccount, Mode=TwoWay}" />
+
+                        <!--<Button
+                            MinWidth="120"
+                            Margin="5,0,0,0"
+                            Padding="5"
+                            Command="{Binding Path=DataContext.TestADAccountCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                            Content="Test AD" />-->
                         <!--  枱頭電話  DeskTel  -->
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDeskTel}" />
                         <TextBox

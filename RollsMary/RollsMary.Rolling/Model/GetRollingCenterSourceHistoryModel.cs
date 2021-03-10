@@ -308,6 +308,24 @@ namespace RollsMary.Rolling.Model {
             }
         }
 
+        private decimal _wNewAmt;
+        public decimal wNewAmt {
+            get { return _wNewAmt; }
+            set {
+                _wNewAmt = value;
+                OnPropertyChanged("wNewAmt");
+            }
+        }
+
+        private decimal _wOldAmt;
+        public decimal wOldAmt {
+            get { return _wOldAmt; }
+            set {
+                _wOldAmt = value;
+                OnPropertyChanged("wOldAmt");
+            }
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         private void OnPropertyChanged(string propertyName) {

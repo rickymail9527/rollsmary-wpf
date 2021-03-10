@@ -38396,6 +38396,9 @@ namespace RollsMary.Rolling.RollingService {
         private string wInTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsOneToOneProgramField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wOutTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -38548,6 +38551,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wInTimeField, value) != true)) {
                     this.wInTimeField = value;
                     this.RaisePropertyChanged("wInTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsOneToOneProgram {
+            get {
+                return this.wIsOneToOneProgramField;
+            }
+            set {
+                if ((this.wIsOneToOneProgramField.Equals(value) != true)) {
+                    this.wIsOneToOneProgramField = value;
+                    this.RaisePropertyChanged("wIsOneToOneProgram");
                 }
             }
         }
@@ -40607,6 +40623,9 @@ namespace RollsMary.Rolling.RollingService {
         private string wIDNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsOneToOneProgramField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsSkipNationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -40789,6 +40808,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wIDNoField, value) != true)) {
                     this.wIDNoField = value;
                     this.RaisePropertyChanged("wIDNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsOneToOneProgram {
+            get {
+                return this.wIsOneToOneProgramField;
+            }
+            set {
+                if ((this.wIsOneToOneProgramField.Equals(value) != true)) {
+                    this.wIsOneToOneProgramField = value;
+                    this.RaisePropertyChanged("wIsOneToOneProgram");
                 }
             }
         }
