@@ -3282,6 +3282,496 @@ namespace RollsMary.WebAPI.Finance.Info {
         }
         #endregion
 
+        #region 1.12 跳過一次性密碼認證的確認
+        /// <summary>
+        /// 1.12 Set Skip Verify All Pass 跳過一次性密碼認證的確認
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public SetVerifyAllPassRp SetSkipVerifyAllPass(SetVerifyAllPassRt pRt) {
+            SetVerifyAllPassRp _rp = new SetVerifyAllPassRp();
+            DateTime _now = DateTime.UtcNow;
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            int? _apiDone_ErrCode = 0;
+            string _apiDone_ErrMsg = "";
+            string _guid = string.Empty;
+
+            string[] _FinacneAPPS_SysFunction_Lst = { "SET_PIT_REQUEST", "SET_PIT_REQUEST_NON_CHECKIN" };
+            if (string.IsNullOrEmpty(pRt.pLicenseKey) || string.IsNullOrEmpty(pRt.pSysSource) || string.IsNullOrEmpty(pRt.pSysFunction) ||
+                (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_PIT_REQUEST" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAgentCodeIn))) ||
+                (pRt.pSysSource == "SFAPPS" && pRt.pSysFunction == "SET_PIT_REQUEST_NON_CHECKIN" && (string.IsNullOrEmpty(pRt.pAppsId) || string.IsNullOrEmpty(pRt.pDialCode) || string.IsNullOrEmpty(pRt.pTel) || string.IsNullOrEmpty(pRt.pAgentCodeIn)))
+            ) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+            } else if (pRt.pRequestId <= 0) {
+                _errCode = (int)FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS;
+                _errMsg = FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS.ToString() + " (RequestID: " + pRt.pRequestId + ")";
+            } else if (!(pRt.pSysSource == "SFAPPS" && _FinacneAPPS_SysFunction_Lst.Contains(pRt.pSysFunction))) {
+                _errCode = (int)FinanceErrorCode.ERR_SYSSOURCE_AND_SYSFUNCTION_NOT_MATCH;
+                _errMsg = FinanceErrorCode.ERR_SYSSOURCE_AND_SYSFUNCTION_NOT_MATCH.ToString();
+            }
+
+            if (pRt.pRequestId > 0 && _errCode == (int)FinanceErrorCode.NoError) {//因為有case,參數錯誤的情況下還要做相關的處理，例如有關IVR部分，如果有wGuid的話，參數錯誤要Close
+                try {
+                    using (Finance_SUNERPDataContext _dc = new Finance_SUNERPDataContext(__cs)) {
+                        _dc.CommandTimeout = 45;
+
+                        Finance_GetRequestResult _request = _dc.Finance_GetRequest(pRt.pRequestId).FirstOrDefault();
+                        SetRequestIdRt _requestQueryData = null;
+
+                        if (_request != null) {
+                            _requestQueryData = JsonConvert.DeserializeObject<SetRequestIdRt>(_request.QueryStr);
+                            _guid = _requestQueryData.pRefGuid;
+                        } else {
+                            _errCode = (int)FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS;
+                            _errMsg = FinanceErrorCode.ERR_REQUESTID_NOT_EXISTS.ToString();
+                        }
+
+
+                        //Check Request
+                        if (_errCode == (int)FinanceErrorCode.NoError) {
+                            BaseJsonModel _baseJsonModel = new BaseJsonModel() {
+                                TestMode = 0,
+                                NonceToken = "",
+                                LastUpdDT = DateTime.UtcNow
+                            };
+
+
+                            SetVerifyAllPassModel _setVerifyAllPassJsonModel = new SetVerifyAllPassModel() {
+                                LicenseKey = pRt.pLicenseKey,
+                                RecType = pRt.pSysSource,
+                                ProcessType = pRt.pSysFunction,
+                                AppsId = pRt.pAppsId,
+                                DialCode = pRt.pDialCode,
+                                Tel = pRt.pTel,
+                                AgentCodeIn = pRt.pAgentCodeIn,
+                                AgentCodeIn_Auth = pRt.pAgentCodeIn_Auth,
+                                RequestID = pRt.pRequestId,
+                                QueryStr = JsonConvert.SerializeObject(pRt)
+                            };
+
+                            string _pBaseJson = JsonConvert.SerializeObject(_baseJsonModel);
+                            string _pJson = JsonConvert.SerializeObject(_setVerifyAllPassJsonModel);
+                            _dc.Finance_SetSkipVerifyAllPass(_pBaseJson, _pJson, 99, ref _errCode, ref _errMsg);
+                        }
+
+                        if (_request != null && _requestQueryData != null && _errCode == (int)FinanceErrorCode.NoError) {
+                            switch (pRt.pSysSource) {
+                                case "SFAPPS":
+                                    FinAppSetProcessAppsLoginInfoDtlModel _setRequestIdModel = new FinAppSetProcessAppsLoginInfoDtlModel();
+
+                                    switch (pRt.pSysFunction) {
+                                        case "SET_PIT_REQUEST":
+                                            #region SET_PIT_REQUEST
+
+                                            if (_requestQueryData.pSFAppsSetPitRequestData != null && _requestQueryData.pSFAppsSetPitRequestData.Any() && _requestQueryData.pSFAppsSetPitRequestData.Count > 0) {
+
+                                                List<GetSysTableValue_ByItemCodeResult> _sysCompLst = _dc.GetSysTableValue_ByItemCode("SF_API_DEFAULT_COMP").ToList();
+                                                string _defaultComp = _sysCompLst.Select(s => s.ItemValue).FirstOrDefault();
+
+                                                int _defaultMainCompNo = !string.IsNullOrEmpty(_defaultComp) ? Int32.Parse(_defaultComp) : 97;
+
+                                                /* Start - Insert Appointment Records into  FinanceAppsPitRequest */
+
+                                                List<DataLivePitRequestModel> _dataList = new List<DataLivePitRequestModel>();
+
+                                                bool isCreate = false;
+
+                                                string _appCode = "";
+                                                bool _checkAppCode = false;
+
+                                                foreach (var item in _requestQueryData.pSFAppsSetPitRequestData) {
+                                                    /* Handle Appointment Code */
+                                                    List<GetFinanceAppsAppointmentCodeResult> _appCodeList = new List<GetFinanceAppsAppointmentCodeResult>();
+                                                    var end = DateTimeOffset.UtcNow.Add(TimeSpan.FromSeconds(45));
+
+                                                    while ((string.IsNullOrEmpty(_appCode) || _checkAppCode) && DateTimeOffset.UtcNow < end) {
+                                                        _appCodeList = _dc.GetFinanceAppsAppointmentCode("").ToList();
+                                                        _appCode = _appCodeList.FirstOrDefault()?.AppointmentCode;
+
+                                                        _checkAppCode = _dataList.Where(s => s.wAppointmentCode == _appCode).Any();
+                                                        if (_checkAppCode) {
+                                                            _appCode = string.Empty;
+                                                        }
+                                                    }
+
+                                                    /* Checking */
+                                                    if (string.IsNullOrEmpty(item.TranType) || string.IsNullOrEmpty(item.CurrCode) || string.IsNullOrEmpty(item.AgentCodeIn) || string.IsNullOrEmpty(item.AgentName)) {
+                                                        _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                                        _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                                                    }
+
+
+                                                    bool _telContainsInt = item.CustTel.Any(char.IsDigit);
+                                                    if (!_telContainsInt && !string.IsNullOrEmpty(item.CustTel)) {
+                                                        _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
+                                                        _errMsg = FinanceErrorCode.ERR_INVALID_INPUT.ToString();
+                                                    }
+
+                                                    if (item.RowID == 0) {
+                                                        isCreate = true;
+                                                    }
+
+                                                    _dataList.Add(new DataLivePitRequestModel() {
+                                                        wRowID = item.RowID >= 0 ? item.RowID : 0,
+                                                        wRequestType = "APPOINTMENT",
+                                                        wCreateAgentCodeIn = pRt.pAgentCodeIn ?? string.Empty,
+                                                        wCreateDialCode = pRt.pDialCode ?? string.Empty,
+                                                        wCreateTel = pRt.pTel ?? string.Empty,
+                                                        wTitle = item.Title ?? string.Empty,
+                                                        wCompNo = item.CompNo >= 0 ? item.CompNo : 0,
+                                                        wCageCodeIn = item.CageCodeIn ?? string.Empty,
+                                                        wAgentCodeIn = item.AgentCodeIn ?? string.Empty,
+                                                        wAgentName = item.AgentName ?? string.Empty,
+                                                        wCustReferRID = item.CustReferRID >= 0 ? item.CustReferRID : 0,
+                                                        wCustName = item.CustName ?? string.Empty,
+                                                        wCustTel = item.CustTel ?? string.Empty,
+                                                        wLoginAppAgentCodeIn = item.LoginAgentCodeIn,
+                                                        wTranType = item.TranType ?? string.Empty,
+                                                        wSeqNo = item.SeqNo >= 1 ? item.SeqNo : 1,
+                                                        wTableTranRID = item.TableTranRID >= 0 ? item.TableTranRID : 0,
+                                                        wShowType = "A",
+                                                        wCurrCode = item.CurrCode ?? string.Empty,
+                                                        wAmt = item.Amt,
+                                                        wResponseRemark = item.ResponseRemark ?? string.Empty,
+                                                        wAppointmentCode = _appCode ?? string.Empty,
+                                                        wAppointmentDT = item.AppointmentDT != null ? item.AppointmentDT : DateTime.MinValue,
+                                                        wRequestID = pRt.pRequestId >= 0 ? pRt.pRequestId : 0,
+                                                        wAuthAgentCodeIn = !string.IsNullOrEmpty(item.AuthAgentCodeIn) ? item.AuthAgentCodeIn : (pRt.pAgentCodeIn ?? string.Empty),
+                                                        wIVRType = string.Empty,
+                                                        wIVRPwd = string.Empty,
+                                                        wUUID = string.Empty,
+                                                        wUpdBy = item.UpdBy != null && item.UpdBy >= 1 ? item.UpdBy : 100000001
+                                                    });
+
+                                                    _appCode = "";
+                                                    _checkAppCode = false;
+                                                }
+
+                                                string _pXML_dataList = JsonConvert.SerializeObject(_dataList);
+                                                List<Finance_SetPitRequestResult> _lst = new List<Finance_SetPitRequestResult>();
+
+                                                /* Checking */
+                                                if (isCreate) {
+                                                    List<Finance_GetActiveAppointmentPitRequestListResult> _appPitReqLst = _dc.Finance_GetActiveAppointmentPitRequestList(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
+                                                    if (_appPitReqLst != null && _appPitReqLst.Any() && _appPitReqLst.Count > 0 && _appPitReqLst.FirstOrDefault().TotalActive > 0) {
+                                                        _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS;
+                                                        _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS.ToString();
+                                                    }
+                                                }
+
+
+                                                if (_errCode == (int)FinanceErrorCode.NoError) {
+                                                    _lst = _dc.Finance_SetPitRequest(_pXML_dataList, ref _errCode, ref _errMsg).ToList();
+                                                }
+                                                /* End - Insert Appointment Records into  FinanceAppsPitRequest */
+
+
+                                                /* Start - Set SetPitRequestApiAction */
+                                                if (_lst != null && _lst.Any() && _errCode == (int)FinanceErrorCode.NoError && _lst.FirstOrDefault() != null && _lst.FirstOrDefault()?.RowID != null) {
+
+                                                    List<SFAppsSetPitRequestBaseModel> _baseData = new List<SFAppsSetPitRequestBaseModel>();
+                                                    _baseData.Add(new SFAppsSetPitRequestBaseModel() {
+                                                        TestMode = 0,
+                                                        NonceToken = ""
+                                                    });
+
+
+                                                    List<SetPitRequestApiActionModel> _subData = new List<SetPitRequestApiActionModel>();
+                                                    List<SetPitRequestApiActionReturnModel> _rt = new List<SetPitRequestApiActionReturnModel>();
+
+                                                    foreach (var _pitRequestItem in _lst) {
+
+                                                        _subData.Add(new SetPitRequestApiActionModel() {
+                                                            RowID = _pitRequestItem.PitTranApiRid != null && _pitRequestItem.PitTranApiRid >= 0 ? (long)_pitRequestItem.PitTranApiRid : 0,
+                                                            CompNo = _pitRequestItem.CompNo != null && _pitRequestItem.CompNo >= 0 ? (int)_pitRequestItem.CompNo : 0,
+                                                            CageCodeIn = _pitRequestItem.CageCodeIn ?? string.Empty,
+                                                            AgentCodeIn = _pitRequestItem.AgentCodeIn ?? string.Empty,
+                                                            AuthAgentCodeIn = _pitRequestItem.AuthAgentCodeIn ?? string.Empty,
+                                                            CustReferRID = _pitRequestItem.CustReferRID != null && _pitRequestItem.CustReferRID >= 0 ? (long)_pitRequestItem.CustReferRID : 0,
+                                                            CustName = _pitRequestItem.CustName ?? string.Empty,
+                                                            CustTel = _pitRequestItem.CustTel ?? string.Empty,
+                                                            TranType = _pitRequestItem.TranType ?? string.Empty,
+                                                            RecStatus = _pitRequestItem.RecStatus != null ? _pitRequestItem.RecStatus.ToString() : string.Empty,
+                                                            ResponseRemark = _pitRequestItem.ResponseRemark ?? string.Empty,
+                                                            IVRPwd = string.Empty,
+                                                            SeqNo = _pitRequestItem.SeqNo != null && _pitRequestItem.SeqNo >= 1 ? (int)_pitRequestItem.SeqNo : 1,
+                                                            ImportRID = _pitRequestItem.RowID,
+                                                            IVRType = _pitRequestItem.IVRType ?? string.Empty,
+                                                            AppointmentDT = _pitRequestItem.AppointmentDT != null ? (DateTime)_pitRequestItem.AppointmentDT : DateTime.MinValue,
+                                                            RequestID = pRt.pRequestId >= 0 ? pRt.pRequestId : 0,
+                                                            TableTranRID = _pitRequestItem.TableTranRID != null && _pitRequestItem.TableTranRID >= 0 ? (long)_pitRequestItem.TableTranRID : 0,
+                                                            AppointmentCode = _pitRequestItem.AppointmentCode ?? string.Empty,
+                                                            Title = _pitRequestItem.Title ?? string.Empty,
+                                                            AppointmentContent = string.Empty,
+                                                            CurrCode = _pitRequestItem.CurrCode ?? string.Empty,
+                                                            Amt = _pitRequestItem.Amt != null ? (decimal)_pitRequestItem.Amt : 0,
+                                                            LoginAppAgentCodeIn = _pitRequestItem.LoginAppAgentCodeIn ?? string.Empty,
+                                                            UpdBy = _pitRequestItem.UpdBy != null && _pitRequestItem.UpdBy >= 1 ? (long)_pitRequestItem.UpdBy : 100000001,
+                                                            UpdDT = DateTime.Now,
+                                                            AgentName = _pitRequestItem.AgentName ?? string.Empty
+                                                        });
+
+                                                        _rt.Add(new SetPitRequestApiActionReturnModel() {
+                                                            UUID = _pitRequestItem.UUID,
+                                                            RowID = _pitRequestItem.RowID
+                                                        });
+
+                                                    }
+
+                                                    string _baseJSON = JsonConvert.SerializeObject(_baseData);
+                                                    string _subDataJSON = JsonConvert.SerializeObject(_subData);
+
+                                                    List<Finance_SetPitRequestApiActionResult> _rtn = _dc.Finance_SetPitRequestApiAction(_baseJSON, _subDataJSON, _defaultMainCompNo, 'Y', ref _errCode, ref _errMsg).ToList();
+
+                                                    if (_rt != null && _rt.Any() && _errCode == (int)FinanceErrorCode.NoError) {
+                                                        _rp.Data = JsonConvert.SerializeObject(_rt);
+                                                    }
+
+                                                }
+
+                                                /* End - Set SetPitRequestApiAction */
+                                            }
+                                            SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            #endregion
+                                            break;
+                                        case "SET_PIT_REQUEST_NON_CHECKIN":
+                                            #region SET_PIT_REQUEST_NON_CHECKIN
+                                            List<GetSysTableValue_ByItemCodeResult> _sysCompList = _dc.GetSysTableValue_ByItemCode("SF_API_DEFAULT_COMP").ToList();
+                                            string _sysDefaultComp = _sysCompList.Select(s => s.ItemValue).FirstOrDefault();
+
+                                            int _mainCompNoNCheckIn = !string.IsNullOrEmpty(_sysDefaultComp) ? Int32.Parse(_sysDefaultComp) : 97;
+
+                                            List<SFAppsSetPitRequestBaseModel> _baseDataNonCheckIn = new List<SFAppsSetPitRequestBaseModel>();
+                                            _baseDataNonCheckIn.Add(new SFAppsSetPitRequestBaseModel() {
+                                                TestMode = 0,
+                                                NonceToken = ""
+                                            });
+
+
+                                            List<DataLivePitRequestModel> _pitRequestDataList = new List<DataLivePitRequestModel>();
+                                            if (_requestQueryData.pSFAppsSetPitRequestNonCheckInData != null && _requestQueryData.pSFAppsSetPitRequestNonCheckInData.Any() && _requestQueryData.pSFAppsSetPitRequestNonCheckInData.Count > 0) {
+
+                                                /* Checking */
+                                                // Limit each agent request one active record only
+                                                List<Finance_GetActiveAppointmentPitRequestListResult> _appPitReqLst = _dc.Finance_GetActiveAppointmentPitRequestList(pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
+                                                if (_appPitReqLst != null && _appPitReqLst.Any() && _appPitReqLst.Count > 0 && _appPitReqLst.FirstOrDefault().TotalActive > 0) {
+                                                    _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS;
+                                                    _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORD_ALREADY_EXISTS.ToString();
+                                                }
+
+
+                                                foreach (var _nonCheckinData in _requestQueryData.pSFAppsSetPitRequestNonCheckInData) {
+
+                                                    if (!string.IsNullOrEmpty(_nonCheckinData.UUID)) {
+                                                        string _tmpUUID = _nonCheckinData.UUID;
+
+                                                        /* Get Current Live Pit Request List */
+                                                        List<Finance_GetLivePitRequestDtlResult> _livePitLst = _dc.Finance_GetLivePitRequestDtl(_tmpUUID).ToList();
+
+                                                        if (_livePitLst != null && _livePitLst.Any()) {
+                                                            string _appCode = "";
+                                                            bool _checkAppCode = false;
+
+                                                            foreach (var _liveLstItem in _livePitLst) {
+
+                                                                /* Handle Appointment Code */
+                                                                List<GetFinanceAppsAppointmentCodeResult> _appCodeList = new List<GetFinanceAppsAppointmentCodeResult>();
+
+                                                                var end = DateTimeOffset.UtcNow.Add(TimeSpan.FromSeconds(45));
+                                                                while ((string.IsNullOrEmpty(_appCode) || _checkAppCode) && DateTimeOffset.UtcNow < end) {
+                                                                    _appCodeList = _dc.GetFinanceAppsAppointmentCode("").ToList();
+                                                                    _appCode = _appCodeList.FirstOrDefault()?.AppointmentCode;
+
+                                                                    _checkAppCode = _pitRequestDataList.Where(s => s.wAppointmentCode == _appCode).Any();
+                                                                    if (_checkAppCode) {
+                                                                        _appCode = string.Empty;
+                                                                    }
+                                                                }
+
+
+                                                                _pitRequestDataList.Add(new DataLivePitRequestModel() {
+                                                                    wRowID = 0,
+                                                                    //wQRCodeID = string.Empty,
+                                                                    wRequestType = "APPOINTMENT",
+                                                                    wCreateAgentCodeIn = pRt.pAgentCodeIn ?? string.Empty,
+                                                                    wCreateDialCode = pRt.pDialCode ?? string.Empty,
+                                                                    wCreateTel = pRt.pTel ?? string.Empty,
+                                                                    wTitle = _nonCheckinData.Title ?? string.Empty,
+                                                                    wCompNo = _nonCheckinData.CompNo,
+                                                                    wCageCodeIn = _nonCheckinData.CageCodeIn ?? string.Empty,
+                                                                    wAgentCodeIn = _liveLstItem.AgentCodeIn ?? string.Empty,
+                                                                    wAgentName = _liveLstItem.AgentName ?? string.Empty,
+                                                                    wCustReferRID = _liveLstItem.CustReferRID != null && _liveLstItem.CustReferRID >= 0 ? (long)_liveLstItem.CustReferRID : 0,
+                                                                    wCustName = _liveLstItem.CustName ?? string.Empty,
+                                                                    wCustTel = _liveLstItem.CustTel ?? string.Empty,
+                                                                    wLoginAppAgentCodeIn = !string.IsNullOrEmpty(_liveLstItem.LoginAppAgentCodeIn) ? long.Parse(_liveLstItem.LoginAppAgentCodeIn) : 0,
+                                                                    wTranType = _liveLstItem.TranType ?? string.Empty,
+                                                                    wSeqNo = _liveLstItem.SeqNo != null && _liveLstItem.SeqNo >= 1 ? (int)_liveLstItem.SeqNo : 1,
+                                                                    wTableTranRID = _liveLstItem.TableTranRID != null && _liveLstItem.TableTranRID >= 0 ? (long)_liveLstItem.TableTranRID : 0,
+                                                                    wShowType = "A",
+                                                                    wCurrCode = _liveLstItem.CurrCode ?? string.Empty,
+                                                                    wAmt = _liveLstItem.Amt != null ? (decimal)_liveLstItem.Amt : 0,
+                                                                    wResponseRemark = _liveLstItem.ResponseRemark ?? string.Empty,
+                                                                    wAppointmentCode = _appCode ?? string.Empty,
+                                                                    wAppointmentDT = _nonCheckinData.AppointmentDT,
+                                                                    wRequestID = pRt.pRequestId >= 0 ? pRt.pRequestId : 0,
+                                                                    wAuthAgentCodeIn = pRt.pAgentCodeIn ?? string.Empty,
+                                                                    wIVRType = string.Empty,
+                                                                    wIVRPwd = string.Empty,
+                                                                    wUUID = string.Empty,
+                                                                    wImportUUID = _liveLstItem.UUID,
+                                                                    //wTicketNumber = string.Empty,
+                                                                    wUpdBy = 100000001
+                                                                });
+
+                                                                _appCode = "";
+                                                                _checkAppCode = false;
+
+                                                            }
+
+                                                        } else {
+                                                            _errCode = (int)FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND;
+                                                            _errMsg = FinanceErrorCode.ERR_ACTIVE_RECORDS_NOT_FOUND.ToString();
+                                                        }
+
+                                                    } else {
+                                                        _errCode = (int)FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING;
+                                                        _errMsg = FinanceErrorCode.ERR_REQUIRED_ATTR_MISSING.ToString();
+                                                    }
+                                                }
+
+                                                /* Insert Appointment Pit Request Data  */
+                                                if (_errCode == (int)FinanceErrorCode.NoError) {
+                                                    if (_pitRequestDataList != null && _pitRequestDataList.Any() && _pitRequestDataList.Count > 5) {
+                                                        _errCode = (int)FinanceErrorCode.ERR_OVER_LIMIT_RECORDS;
+                                                        _errMsg = FinanceErrorCode.ERR_OVER_LIMIT_RECORDS.ToString();
+                                                    } else {
+                                                        string _pXML_dataList = JsonConvert.SerializeObject(_pitRequestDataList);
+                                                        //Insert into SF Pit Request DB
+                                                        List<Finance_SetPitRequestResult> _pitRequestRtnLst = _dc.Finance_SetPitRequest(_pXML_dataList, ref _errCode, ref _errMsg).ToList();
+
+                                                        /* Start - Set SetPitRequestApiAction */
+                                                        if (_pitRequestRtnLst != null && _pitRequestRtnLst.Any() && _errCode == (int)FinanceErrorCode.NoError && _pitRequestRtnLst.FirstOrDefault() != null && _pitRequestRtnLst.FirstOrDefault()?.RowID != null) {
+
+                                                            List<SFAppsSetPitRequestBaseModel> _baseData = new List<SFAppsSetPitRequestBaseModel>();
+                                                            _baseData.Add(new SFAppsSetPitRequestBaseModel() {
+                                                                TestMode = 0,
+                                                                NonceToken = ""
+                                                            });
+
+                                                            List<SetPitRequestApiActionModel> _subData = new List<SetPitRequestApiActionModel>();
+                                                            List<SetPitRequestApiActionReturnModel> _rt = new List<SetPitRequestApiActionReturnModel>();
+                                                            foreach (var _pitRequestItem in _pitRequestRtnLst) {
+                                                                _subData.Add(new SetPitRequestApiActionModel() {
+                                                                    RowID = 0,
+                                                                    CompNo = _pitRequestItem.CompNo != null && _pitRequestItem.CompNo >= 0 ? (int)_pitRequestItem.CompNo : 0,
+                                                                    CageCodeIn = _pitRequestItem.CageCodeIn ?? string.Empty,
+                                                                    AgentCodeIn = _pitRequestItem.AgentCodeIn ?? string.Empty,
+                                                                    AuthAgentCodeIn = pRt.pAgentCodeIn ?? string.Empty,
+                                                                    CustReferRID = _pitRequestItem.CustReferRID != null && _pitRequestItem.CustReferRID >= 0 ? (long)_pitRequestItem.CustReferRID : 0,
+                                                                    CustName = _pitRequestItem.CustName ?? string.Empty,
+                                                                    CustTel = _pitRequestItem.CustTel ?? string.Empty,
+                                                                    TranType = _pitRequestItem.TranType ?? string.Empty,
+                                                                    RecStatus = _pitRequestItem.RecStatus != null ? _pitRequestItem.RecStatus.ToString() : string.Empty,
+                                                                    ResponseRemark = _pitRequestItem.ResponseRemark ?? string.Empty,
+                                                                    IVRPwd = string.Empty,
+                                                                    SeqNo = _pitRequestItem.SeqNo != null && _pitRequestItem.SeqNo >= 1 ? (int)_pitRequestItem.SeqNo : 1,
+                                                                    ImportRID = _pitRequestItem.RowID,
+                                                                    IVRType = string.Empty,
+                                                                    AppointmentDT = _pitRequestItem.AppointmentDT != null ? (DateTime)_pitRequestItem.AppointmentDT : DateTime.MinValue,
+                                                                    RequestID = pRt.pRequestId >= 0 ? pRt.pRequestId : 0,
+                                                                    TableTranRID = _pitRequestItem.TableTranRID != null && _pitRequestItem.TableTranRID >= 0 ? (long)_pitRequestItem.TableTranRID : 0,
+                                                                    AppointmentCode = _pitRequestItem.AppointmentCode ?? string.Empty,
+                                                                    Title = _pitRequestItem.Title ?? string.Empty,
+                                                                    AppointmentContent = string.Empty,
+                                                                    CurrCode = _pitRequestItem.CurrCode ?? string.Empty,
+                                                                    Amt = _pitRequestItem.Amt != null ? (decimal)_pitRequestItem.Amt : 0,
+                                                                    LoginAppAgentCodeIn = _pitRequestItem.LoginAppAgentCodeIn ?? string.Empty,
+                                                                    UpdBy = _pitRequestItem.UpdBy != null ? (long)_pitRequestItem.UpdBy : 100000001,
+                                                                    UpdDT = DateTime.Now,
+                                                                    AgentName = _pitRequestItem.AgentName ?? string.Empty
+                                                                });
+
+                                                                _rt.Add(new SetPitRequestApiActionReturnModel() {
+                                                                    UUID = _pitRequestItem.UUID,
+                                                                    RowID = _pitRequestItem.RowID
+                                                                });
+                                                            }
+
+                                                            string _baseJSON = JsonConvert.SerializeObject(_baseData);
+                                                            string _subDataJSON = JsonConvert.SerializeObject(_subData);
+
+                                                            List<Finance_SetPitRequestApiActionResult> _setPitActionRtnLst = _dc.Finance_SetPitRequestApiAction(_baseJSON, _subDataJSON, _mainCompNoNCheckIn, 'Y', ref _errCode, ref _errMsg).ToList();
+
+                                                            if (_rt != null && _rt.Any() && _errCode == (int)FinanceErrorCode.NoError) {
+                                                                _rp.Data = JsonConvert.SerializeObject(_rt);
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                SetApiAuthDone(pRt.pRequestId, "", _errCode == (int)FinanceErrorCode.NoError ? 'Y' : 'N', JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            }
+
+                                            #endregion
+                                            break;
+                                    }
+
+                                    break;
+                            }
+                        } else {
+                            //這裡暫時不需要處理，因為如果失敗了，Finance_SetVerifyAllPass的sp已經有改變ApiAuthTran的狀態，不會rollback
+                            if (!string.IsNullOrEmpty(_guid)) {
+                                Finance_GetTelRequestResult _tr = _dc.Finance_GetTelRequest(_guid).FirstOrDefault();
+
+                                if (_tr != null) {
+                                    Share.Models.UpdateStatusModel _model = new Share.Models.UpdateStatusModel() {
+                                        guid = _guid,
+                                        type = "CISCO",
+                                        tel_ext = _tr.TelExt_In,
+                                        datetime = DateTime.Now,
+                                        status = "1200"
+                                    };
+
+                                    switch (_errCode) {
+                                        case 9012:
+                                        case 9014:
+                                            _model.status = "0006";
+                                            break;
+                                        case 99999: // IVR Fail 3 Times.
+                                            _errCode = 9014;
+                                            _model.status = "1000";
+                                            break;
+                                        default:
+                                            _model.status = "1200";
+                                            break;
+                                    }
+
+                                    SetPushData_APICall(_model, _tr, _errMsg);
+                                }
+                            }
+
+                        }
+
+
+                    }
+
+                } catch (Exception _ex) {
+                    _errCode = (int)FinanceErrorCode.SystemFailed;
+                    _errMsg = _ex.Message;
+                    SetApiAuthDone(pRt.pRequestId, "", 'N', "pErrCode:" + _errCode.ToString() + ",pErrMsg:" + _errMsg + ",pRequest:" + JsonConvert.SerializeObject(pRt), ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                }
+            }
+
+
+            Logging("setSkipVerifyAllPass", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            InspectError(_errCode, _errMsg);
+            return _rp;
+        }
+
+        #endregion
+
         #region 1.15 登入拿取Token及權限
         /// <summary>
         /// 1.15 User Tel Login 登入拿取Token及權限
@@ -9537,15 +10027,16 @@ namespace RollsMary.WebAPI.Finance.Info {
                             _rp.TotalComm = _lst.Select(s => s.TotalComm).FirstOrDefault();
                             _rp.DataLst = new List<SubAgentCommDetailModel>();
                             _lst.ForEach(s =>
-                               _rp.DataLst.Add(new SubAgentCommDetailModel() {
-                                   AgentCodeIn = s.AgentCodeIn,
-                                   AgentCode_Display = s.AgentCode_Display,
-                                   AgentCName = s.AgentCName,
-                                   RollingCurMth = s.RollingCurMth,
-                                   CommCurMth = s.CommCurMth,
-                                   CompNo = s.CompNo,
-                                   CompCName = s.CompCName
-                               }));
+                                _rp.DataLst.Add(new SubAgentCommDetailModel() {
+                                    AgentCodeIn = s.AgentCodeIn,
+                                    AgentCode_Display = s.AgentCode_Display,
+                                    AgentCName = s.AgentCName,
+                                    RollingCurMth = s.RollingCurMth,
+                                    CommCurMth = s.CommCurMth,
+                                    CompNo = s.CompNo,
+                                    CompCName = s.CompCName
+                                })
+                            );
                         }
                     }
                 } catch (Exception _ex) {
@@ -10790,7 +11281,6 @@ namespace RollsMary.WebAPI.Finance.Info {
                                     }
                                 }
                             }
-
 
                             if (_rp.AgentFollows == null) {
                                 _rp.AgentFollows = new Dictionary<string, List<RocketChatUserInfo>>();

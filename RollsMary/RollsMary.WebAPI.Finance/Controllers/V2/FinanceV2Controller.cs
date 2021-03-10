@@ -136,6 +136,17 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         }
         #endregion
 
+        #region 1.12 跳過一次性密碼認證的確認
+        //1.12 Set Skip Verify All Pass 跳過一次性密碼認證的確認
+        [ActionName("setSkipVerifyAllPass")]
+        [HttpPost]
+        public IHttpActionResult SetSkipVerifyAllPass([FromBody] SetVerifyAllPassRt pRt) {
+            DataAccessObjectV2 _dao = new DataAccessObjectV2();
+            var _rp = _dao.SetSkipVerifyAllPass(pRt);
+            return Ok(_rp);
+        }
+        #endregion
+
         #region 1.15 登入拿取Token及權限
         //1.15 User Tel Login 登入拿取Token及權限
         [ActionName("userTelLogin")]
