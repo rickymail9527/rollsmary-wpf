@@ -187,6 +187,25 @@ namespace RollsMary.Data.Infos.Master {
             }
         }
 
+        public List<GetUsrCheck_ADAccountResult> GetUsrCheck_ADAccount(GetUsrCheck_ADAccountRt pRt, ref string pMsg) {
+            List<GetUsrCheck_ADAccountResult> _rtn = new List<GetUsrCheck_ADAccountResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtn = _dc.GetUsrCheck_ADAccount(pRt.pADAccount).ToList();
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+
+
         #region Role
 
         public List<GetRoleListResult> GetRoleLst(GetRoleRt pRt, ref string pMsg) {
@@ -2204,6 +2223,10 @@ namespace RollsMary.Data.Infos.Master {
             string LDAP_URL = "";
             string LDAP_USERNAME = "rollsmary.ldap";
             string LDAP_PASSWORD = "";
+
+            // Debug : Test
+            //resultMsg = "ACTIVE";
+            //return resultMsg;
 
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {

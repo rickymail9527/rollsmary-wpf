@@ -2122,6 +2122,7 @@
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetRollingCentreSpecialSetLstRt.cs" />
     <Compile Include="RequestModels\Master\GetSMSRecoveryRt.cs" />
+    <Compile Include="RequestModels\Master\GetUsrCheck_ADAccountRt.cs" />
     <Compile Include="RequestModels\Master\SetAgentScInfoRt.cs" />
     <Compile Include="RequestModels\Master\SetExcludeUserRt.cs" />
     <Compile Include="RequestModels\Master\SetLookUpItemRt.cs" />

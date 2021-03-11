@@ -33,6 +33,10 @@ namespace RollsMary.Master.ViewModel {
         private BaseRepository __cardRepository = new BaseRepository();
         private bool __isUpdateActionCode = false;
         private string __roleCodeOrg = "";
+        private GetUsr_ByRowIDResult __orgData = new GetUsr_ByRowIDResult();
+        private bool __validated = false;
+
+
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.USRDTL;
@@ -159,9 +163,99 @@ namespace RollsMary.Master.ViewModel {
             //    return false;
             //}
 
+            // Check LDAP
+            if (UsrResult.wIsLDAP == 'Y') {
+                if (string.IsNullOrEmpty(UsrResult.wADAccount)) {
+                    ShowMessage(DialogType.Caution, String.Format("{0} ({1})", Lang.global_msgMissData, Lang.txtADAccount));
+                    //ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+                    return false;
+                }
+
+                // Check if ADAccount is duplicated
+                if (!CheckADAccount()) {
+                    return false;
+                }
+
+                // Check LDAP status
+                List<string> _list = new List<string>();
+
+                _list.Add(UsrResult.wADAccount);
+
+                GetLDAPRt _rt = new GetLDAPRt() {
+                    pUsrLst = _list.ToArray()
+                };
+
+                string result_LDAP = __repository.GetLDAP(_rt);
+
+                switch (result_LDAP) {
+                    case "ACTIVE":
+                        break;
+
+                    case "DISABLE":
+                        ShowMessage(DialogType.Caution, Lang.txtMsgADAccountNotActive);
+                        return false;
+
+                    default:
+                        ShowMessage(DialogType.Caution, result_LDAP);
+                        return false;
+                }
+                // (-) 
+
+
+                //if (!IsADAccountActive()) {
+                //    ShowMessage(DialogType.Caution, Lang.txtMsgADAccountNotActive);
+                //    return false;
+                //}
+
+            }
+
+
             SetChkAuthStaffCard(); //2020-03-05 OP#36757,權限修改加二次授權
             return base.Before_SaveCommand();
         }
+
+        private bool CheckADAccount() {
+
+            try {
+                GetUsrCheck_ADAccountRt _rt = new GetUsrCheck_ADAccountRt() { pADAccount = UsrResult.wADAccount };
+                GetUsrCheck_ADAccountRp _u = __repository.GetUsrCheck_ADAccount(_rt);
+
+                if (_u.msg == "OK") {
+                    if (ParamIn == null) {
+                        if (_u.wRecordCount > 0) {
+                            ShowMessage(DialogType.Information, String.Format("{0} ({1})", Lang.txtMsgInfoRecordExisted, Lang.txtADAccount));
+                            return false;
+                        } else
+                            return true;
+                    } else {
+                        if (_u.wRecordCount > 0) {
+                            List<GetUsrCheck_ADAccountResult> _myLst = _u.wLst.Where(r => r.RowID != UsrResult.RowID).ToList();
+                            if (_myLst.Count > 0) {
+                                ShowMessage(DialogType.Information, String.Format("{0} ({1})", Lang.txtMsgInfoRecordExisted, Lang.txtADAccount));
+                                return false;
+                            } else
+                                return true;
+                        } else
+                            return true;
+                    }
+                } else
+                    return false;
+            } finally {
+
+            }
+        }
+
+        //private bool IsADAccountActive() {
+        //MessageBoxResult result = MessageBox.Show("Test Active (Yes) / Disable (No) ?", "AD Account Status", MessageBoxButton.YesNo);
+        //switch (result) {
+        //    case MessageBoxResult.Yes:
+        //        return true;
+
+        //    default:
+        //        return false;
+        //}
+        //}
+
         public override void Run_SaveCommand() {
             SaveData();
             base.Run_SaveCommand();
