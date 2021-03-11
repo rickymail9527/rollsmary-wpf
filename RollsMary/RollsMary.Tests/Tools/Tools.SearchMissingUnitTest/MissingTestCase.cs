@@ -377,12 +377,14 @@ namespace MissingUnitTestCases {
             clsStoreInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(StoreInfoTests) });
             lstClasses.Add(clsStoreInfo);
 
+            /* remove telebet test, telebet move to UE Project
             CompareModel clsTelebetInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsTelebetInfo.Project = "RollsMary";
             clsTelebetInfo.ClassName = "TelebetInfo";
             clsTelebetInfo.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(TelebetInfo) });
             clsTelebetInfo.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(TelebetInfoTests) });
             lstClasses.Add(clsTelebetInfo);
+            */
 
             CompareModel clsUpdateClientInfo = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             clsUpdateClientInfo.Project = "RollsMary";
@@ -430,7 +432,7 @@ namespace MissingUnitTestCases {
             lstClasses.Add(cls_Test);
 
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
-            cls_Test.Project = "IM";
+            cls_Test.Project = "CRM";
             cls_Test.ClassName = "IMInfo";
             cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(IMInfo) });
             cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(IMInfoTests) });
@@ -664,12 +666,14 @@ namespace MissingUnitTestCases {
             */
 
             // SMS (V1)
+            /* no need to test
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;
             cls_Test.Project = "RollsMary";
             cls_Test.ClassName = "WebAPI_SMS";
             cls_Test.SourceClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SMSInfo.V1.ApiSMSController) });
             cls_Test.TestingClass.Add(new CompareDtlModel() { ClassInfo = typeof(WebApi_SMSInfoTests.SMSTests) });
             lstClasses.Add(cls_Test);
+            */
 
             // SUN (V1) - AccountApp
             cls_Test = new CompareModel() { SourceClass = new List<CompareDtlModel>(), TestingClass = new List<CompareDtlModel>() }; ;

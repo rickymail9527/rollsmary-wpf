@@ -1392,7 +1392,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                             _rtnLst = __info.GetRptRollingSum(JsonConvert.DeserializeObject<GetRptRollingSumRt>(_t.wInputJson));
 
                         if (_rtnLst != null) {
-                            if (_rtnLst.Content.wCode == 0) {                                
+                            if (_rtnLst.Content.wCode == 0) {
                                 _t.wRtnMsg = "OK";
                                 _rtnMsg = "OK";
                                 _rtnList = _rtnLst.Content.wLst;
@@ -2477,6 +2477,11 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
             }
+        }
+
+        [Test()]
+        public void SetUserEnquiryLogTest() {
+            // no need to test
         }
 
         [OneTimeTearDown]

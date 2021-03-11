@@ -792,9 +792,11 @@ namespace RollsMary.UnitTest {
             DateTime dtStart = DateTime.Now.AddMilliseconds(_elapsedMilliseconds * -1); // include sp get result time
             bool _recordCountPass = true;
 
-            if (isTerminateCase_Existed(TestContext.CurrentContext.Test.ClassName, TestContext.CurrentContext.Test.MethodName) == true) {
-                _testResultDtlModel = null;
-                goto SaveDB;
+            if (pTestCase == null) {
+                if (isTerminateCase_Existed(TestContext.CurrentContext.Test.ClassName, TestContext.CurrentContext.Test.MethodName) == true) {
+                    _testResultDtlModel = null;
+                    goto SaveDB;
+                }
             }
 
             try {
@@ -1312,20 +1314,33 @@ namespace RollsMary.UnitTest {
 
             using (SqlConnection _sqlConn = new SqlConnection(sConnectionString)) {
                 using (SqlCommand _sqlCmd = new SqlCommand()) {
+                    // Open Connection
                     _sqlCmd.Connection = _sqlConn;
 
                     if (_sqlCmd.Connection.State != ConnectionState.Open)
                         _sqlCmd.Connection.Open();
 
+                    // Set Command
+                    string _srcModule = UnitTest.Data.Repository.GetClassModuleDict(_className);
+                    /****** For Rollsmary.Data, Crm.Data 
+                        1. Cut the 'Module' value from _className
+                            eg. RollsMary.Data.Infos.Accounting.Tests.AccountingInfoTests -> Accounting  
+                                CRM.Data.Infos.Booking.Tests.BookingInfoTests -> Booking
+                        2. Cut the 'FunctionName' value From _methodName
+                            eg. SetRoveTest -> SetRove, 
+                                SetCashTransferRefundTest -> SetCashTransferRefund
+                    *******/
                     _sqlCmd.CommandType = CommandType.Text;
-                    _sqlCmd.CommandText = @"SELECT ISNULL(COUNT(*), 0) as wCount FROM Rollsmary.UnitTest_Rm r" +
-                        @" WHERE r.wModule= SUBSTRING('" + _className + "', CHARINDEX('Infos', '" + _className + "', 0) +6, CHARINDEX('Tests','" + _className + "', 0)- (CHARINDEX('Infos','" + _className + "', 0) +6+1))" +
-                        @" AND r.wFunctionName = SUBSTRING('" + _methodName + "', 0, LEN('" + _methodName + "')-3) AND wStatus = 'T';";
+
+                    if (_className.Contains("RollsMary.Data") || _className.Contains("CRM.Data")) {
+                        _sqlCmd.CommandText = @"SELECT ISNULL(COUNT(*), 0) as wCount FROM Rollsmary.UnitTest_Rm r" +
+                            @" WHERE r.wModule= '" + _srcModule + "'" +
+                            @" AND r.wFunctionName = SUBSTRING('" + _methodName + "', 0, LEN('" + _methodName + "')-3) AND wStatus = 'T';";
+                    }
 
                     _sqlCmd.Notification = null;
 
                     DataTable _tbl = new DataTable();
-
                     using (SqlDataReader _reader = _sqlCmd.ExecuteReader()) {
                         _tbl.Load(_reader);
                         _rsltList = _tbl.DataTableToList<TestCaseTerminateInfo>();

@@ -4361,7 +4361,7 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     Stopwatch _sw = Stopwatch.StartNew();
                     GetCreditControlContactPastSolutionRp _rtnList = null;
                     try {
-                        if (Func.IsUnitTestCase(_t.wType))   
+                        if (Func.IsUnitTestCase(_t.wType))
                             _rtnList = __info.GetCreditControlContactPastSolution(JsonConvert.DeserializeObject<GetCreditControlContactPastSolutionRt>(_t.wInputJson));
 
                         if (_rtnList != null) {
@@ -5010,13 +5010,13 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     bool _flag = false;
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<string> _rtnList = null;
-                    string _yearMth = "";                    
+                    string _yearMth = "";
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
                             ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                             _flag = __info.CheckActiveYearMth(rt.pYearMth, ref _yearMth, ref _rtnMsg);
                         }
-                      
+
                         if (_flag == true) {
                             _t.wRtnMsg = "OK";
                             _rtnMsg = "OK";
@@ -5127,12 +5127,12 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                     string _rtnMsg = "";
                     bool _flag = false;
                     Stopwatch _sw = Stopwatch.StartNew();
-                    List<string> _rtnList = null;                    
+                    List<string> _rtnList = null;
                     DateTime _outToDateTime = System.DateTime.Now;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
                             ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
-                            _flag = __info.CheckDateTime(rt.pFromDate,  ref _outToDateTime, ref _rtnMsg);
+                            _flag = __info.CheckDateTime(rt.pFromDate, ref _outToDateTime, ref _rtnMsg);
                         }
 
                         if (_flag == true) {
@@ -5185,14 +5185,14 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 string errMsg = "";
                 foreach (TestCaseModel _t in _tcl) {
                     string _rtnMsg = "";
-                    bool _flag=false;
+                    bool _flag = false;
                     Stopwatch _sw = Stopwatch.StartNew();
                     List<string> _rtnList = null;
                     DateTime _OutDateTime = System.DateTime.Now;
                     DateTime _OutToDateTime = System.DateTime.Now;
                     try {
                         if (Func.IsUnitTestCase(_t.wType)) {
-                            ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);                          
+                            ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                             _flag = __info.CheckReportDateTime(rt.pFromDate, rt.pToDate, ref _OutToDateTime, ref _OutToDateTime, ref _rtnMsg);
                         }
 
@@ -5356,6 +5356,11 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
                 __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
                 Assert.Fail(msg);
             }
+        }
+
+        [Test()]
+        public void SyncAccountStatusTest() {
+            // no need to test
         }
 
         [OneTimeTearDown]
