@@ -25,14 +25,8 @@ namespace RollsMary.Store.ViewModel {
                 _UcPagerVM.Cleanup();
             }
 
-            if (__spvm != null)
-            {
-                __spvm.UcList1VM.PropertyChanged -= UcList1VM_PropertyChanged;
-                __spvm.Cleanup();
-            }
 
-
-            // __spvm.Cleanup();
+            __spvm.Cleanup();
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<CapitalTranLstViewModel>(TypeKey);
@@ -104,7 +98,7 @@ namespace RollsMary.Store.ViewModel {
                             pName = "wEstUnHoldDate"
                         });
 
-                        __spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
+
                     }
                     else {
                         
@@ -197,22 +191,6 @@ namespace RollsMary.Store.ViewModel {
 
                 return __spvm;
             }
-        }
-
-
-
-        void UcList1VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
-        {
-            if (__spvm.UcList1VM?.SelectedItem?.Key == "ROOM")
-            {
-                __spvm.SearchPanelModel[__spvm.SearchPanelModel.FindIndex(p => p.pName == "wEstUnHoldDate")].pVisibility = true;
-            }
-            else
-            {
-                __spvm.SearchPanelModel[__spvm.SearchPanelModel.FindIndex(p => p.pName == "wEstUnHoldDate")].pVisibility = false;
-            }
-
-            __spvm.RefreshLayout();
         }
 
 
@@ -340,7 +318,7 @@ namespace RollsMary.Store.ViewModel {
                     pShowStoreOutstanding =  (__spvm.wCheckBox1 ?? "").FirstOrDefault(),
                     pDayIssueInterest = _dayIssueInterest,
                     pDept = __spvm.UcList1VM?.SelectedItem?.Key ?? "",
-                    pEstUnHoldDate = (__spvm.UcList1VM?.SelectedItem?.Key == "ROOM") ?  __spvm.UcDateVM?.wDate ?? null : null,
+                    pEstUnHoldDate =  __spvm.UcDateVM?.wDate ?? null,
                     bSort = _UcPagerVM.SortParam,
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize
