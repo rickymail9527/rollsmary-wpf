@@ -65,6 +65,10 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
         }
 
 
+        [Test()]
+        public void SetBlackListTest() {
+            // Skip: Set_Check (Date: 2021-03-11)
+        }
 
         [OneTimeTearDown]
         public void AfterAllTest() {

@@ -6,6 +6,7 @@ using RollsMary.UnitTest.Models;
 using RollsMary.WebAPI.SUN.Controllers.V1;
 using RollsMary.WebAPI.SUN.DomainService.AgentApplication;
 using RollsMary.WebAPI.SUN.DomainService.RollsMaryDoc;
+using RollsMary.WebAPI.SUN.Models.AgentApplication;
 using RollsMary.WebAPI.SUN.Models.AutoMapper;
 using System;
 using System.Collections.Generic;
@@ -52,6 +53,104 @@ namespace RollsMary.WebAPI.SUN.Info.Tests {
             }
         }
 
+        [Test()]
+        public void GetAgentApplicationListTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetAgentApplicationList")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentApplicationList").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    object _rtnList = null;
+                    IHttpActionResult _rtn = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            _rtn = __info.GetAgentApplicationList(JsonConvert.DeserializeObject<GetAgentApplicationListByStatusRt>(_t.wInputJson));
+                        }
+
+                        if (_rtn != null) {
+                            _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
+                            _t.wRtnMsg = "OK";
+                            _rtnMsg = "OK";
+                        }
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(errMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                Assert.Fail(msg);
+            }
+        }
+
+
+        [Test()]
+        public void GetTotalAgentApplicationsTest() {
+            if (__testCaseList.Any(x => x.wFunctionName == "GetTotalAgentApplications")) {
+                List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTotalAgentApplications").ToList();
+                DateTime dtStart = DateTime.Now;
+                int iTestCaseSeqNo = 1;
+                string TestResult = "";
+                string errMsg = "";
+                foreach (TestCaseModel _t in _tcl) {
+                    string _rtnMsg = "";
+                    Stopwatch _sw = Stopwatch.StartNew();
+                    object _rtnList = null;
+                    IHttpActionResult _rtn = null;
+                    try {
+                        if (Func.IsUnitTestCase(_t.wType)) {
+                            _rtn = __info.GetTotalAgentApplications(JsonConvert.DeserializeObject<GetAgentApplicationTotalByStatusRt>(_t.wInputJson));
+                        }
+
+                        if (_rtn != null) {
+                            _rtnList = ((JsonResult<Models.ApiSUNCRM.SUNCRMApiResponseBase>)_rtn).Content;
+                            _t.wRtnMsg = "OK";
+                            _rtnMsg = "OK";
+                        }
+
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _rtnMsg, false, null, __testresultlist);
+                        if (_testResultDtlModel.wTestResult == "Fail") {
+                            TestResult = "Fail";
+                            errMsg = _testResultDtlModel.wTestResultMessage;
+                        }
+                    } catch (Exception _ex) {
+                        TestResultDtlModel _testResultDtlModel = Func.AddToTestResult(_rtnList, __sGUIDForTestBatchNo, _sw, iTestCaseSeqNo, _t, _ex.Message, true, null, __testresultlist);
+                        TestResult = "Fail";
+                        errMsg = _testResultDtlModel.wTestResultMessage;
+                    }
+                    iTestCaseSeqNo++;
+                }
+                if (TestResult == "Fail") {
+                    Assert.Fail(errMsg);
+                } else {
+                    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+                }
+            } else {
+                Stopwatch _sw = Stopwatch.StartNew();
+                string msg = "No insert record into qa.mUnitTest table for testing.";
+                __testresultlist.Add(Func.AddToTestResult(null, __sGUIDForTestBatchNo, _sw, 1, null, msg, true, null, null));
+                Assert.Fail(msg);
+            }
+        }
 
 
         [OneTimeTearDown]
