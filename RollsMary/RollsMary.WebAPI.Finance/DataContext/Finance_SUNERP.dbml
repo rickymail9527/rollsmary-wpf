@@ -2166,17 +2166,6 @@
       <Column Name="wDocExt" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.Finance_GetAgentDefaultChatUserList" Method="Finance_GetAgentDefaultChatUserList">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="Finance_GetAgentDefaultChatUserListResult">
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wUserCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wIsMainInCharge" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.Finance_LogoutAndExpireCurrentJWTToken" Method="Finance_LogoutAndExpireCurrentJWTToken">
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
@@ -3107,22 +3096,6 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
-  <Function Name="apiGet.FinApp_GetAgentDefaultChatUserList" Method="FinApp_GetAgentDefaultChatUserList">
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="FinApp_GetAgentDefaultChatUserListResult">
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wUserCodeIn" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wDeptCode_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.FinApp_SetFirstResetPwdDone" Method="FinApp_SetFirstResetPwdDone">
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
@@ -3175,6 +3148,35 @@
       <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wDeptCode_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.Finance_GetAgentDefaultChatUserList" Method="Finance_GetAgentDefaultChatUserList">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="Finance_GetAgentDefaultChatUserListResult">
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wUserCodeIn" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.FinApp_GetAgentDefaultChatUserList" Method="FinApp_GetAgentDefaultChatUserList">
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="FinApp_GetAgentDefaultChatUserListResult">
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wUserRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wDeptCode_Display" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

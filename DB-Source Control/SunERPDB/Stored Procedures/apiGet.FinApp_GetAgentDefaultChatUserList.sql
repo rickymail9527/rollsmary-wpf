@@ -7,6 +7,7 @@ CREATE PROCEDURE [apiGet].[FinApp_GetAgentDefaultChatUserList]
 (
 /*
 	EXEC [apiGet].[FinApp_GetAgentDefaultChatUserList] @pDialCode = '86', @pTel = '88660001234'
+	EXEC [apiGet].[FinApp_GetAgentDefaultChatUserList] @pDialCode = '852', @pTel = '12345678'
 
 	-- 2021-03-05, remove sub query
 */
@@ -20,10 +21,12 @@ BEGIN
 	DECLARE @sTempTable_Result TABLE (
 		wAgentCode        NVARCHAR(MAX),
 		wAgentCode_Old    NVARCHAR(MAX),
-		wUserCodeIn       VARCHAR(50),
+		wUserRid			BIGINT,
 		wDialCode		  VARCHAR(5),
 		wTel			  VARCHAR(20),
 		wCName            NVARCHAR(50),
+		wEName            NVARCHAR(40),
+		wAgentCode_Src	  NVARCHAR(20),
 		wDeptCode_Display NVARCHAR(50),
 		wIsMainInCharge   CHAR(1),
 		wType             VARCHAR(50),
@@ -120,10 +123,12 @@ BEGIN
 	INSERT INTO @sTempTable_Result (
 		wAgentCode,
 		wAgentCode_Old,
-		wUserCodeIn,
+		wUserRid,
 		wDialCode,
 		wTel,
 		wCName,
+		wEName,
+		wAgentCode_Src,
 		wDeptCode_Display,
 		wIsMainInCharge,
 		wType,
@@ -153,10 +158,12 @@ BEGIN
 			WHERE ttrapn.wDialCode = ttrapn_d.wDialCode AND ttrapn.wTel = ttrapn_d.wTel
 			FOR XML PATH('')
 		), 1, 1, '') AS wAgentCode_Old,
-		'' AS wUserCodeIn,
+		0 AS wUserRid,
 		ttrapn_d.wDialCode,
 		ttrapn_d.wTel,
 		ma.wCName,
+		ISNULL(ma.wEName,'') AS wEName,
+		ma.wAgentCode_Src, 
 		'' AS wDeptCode_Display,
 		'N' AS wIsMainInCharge,
 		'AGENT' AS wType,
@@ -175,6 +182,7 @@ BEGIN
 		SELECT
 			usr.RowID,
 			usr.wCName,
+			ISNULL(usr.wName,'') AS wEName,
 			mD.wDeptCode_Display,
 			MAX(afd.wIsMainInCharge) AS wIsMainInCharge, -- use MAX() to choose Y instead of N
 			usr.wADAccount
@@ -194,14 +202,17 @@ BEGIN
 			usr.RowID,
 			usr.wCName,
 			mD.wDeptCode_Display,
-			usr.wADAccount
+			usr.wADAccount,
+			usr.wName
 	)
 	INSERT INTO @sTempTable_Result (
 		wAgentCode_Old,
-		wUserCodeIn,
+		wUserRid,
 		wDialCode,
 		wTel,
 		wCName,
+		wEName,
+		wAgentCode_Src,
 		wDeptCode_Display,
 		wIsMainInCharge,
 		wType,
@@ -209,10 +220,12 @@ BEGIN
 	)
 	SELECT
 		'' AS wAgentCode_Old,
-		CONVERT(varchar(50), RowID) AS wUserCodeIn, 
+		RowID AS wUserRid, 
 		'' AS wDialCode,
 		'' AS wTel,
 		wCName, 
+		wEName,
+		'' AS wAgentCode_Src,
 		wDeptCode_Display,
 		wIsMainInCharge,
 		'AGENTFOLLOW' AS wType,

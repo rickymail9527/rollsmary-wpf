@@ -10726,6 +10726,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             string _errMsg = string.Empty;
             string _dialCode = string.Empty;
             string _tel = string.Empty;
+            Guid _guid = Guid.NewGuid();
 
             if (string.IsNullOrEmpty(pRt.pToken)) {
                 _errCode = (int)FinanceErrorCode.ERR_JWT_INVALID_TOKEN;
@@ -10739,32 +10740,120 @@ namespace RollsMary.WebAPI.Finance.Info {
                         string _SFBOEndPoint = _dc.GetSysTableValue_ByItemCode("SFBO_API_URL").Select(s => s.ItemValue).FirstOrDefault();
 
                         var _rt = new GetChatUserListRt();
-                        List<FinApp_GetAgentDefaultChatUserListResult> _Lst = _dc.FinApp_GetAgentDefaultChatUserList(pRt.pBaseDialCode, pRt.pBaseTel).ToList();
 
                         var _agentFollows = new List<string>();
                         var _agentAuths = new List<string>();
-                        if (_Lst.Any()) {
-                            _Lst.ForEach(s => {
-                                if (s.wType == "AGENT") {
-                                    _agentAuths.Add(s.wDialCode + "-" + s.wTel);
-                                } else if (s.wType == "AGENTFOLLOW") {
-                                    _agentFollows.Add(s.wUserCodeIn);
+
+                        List<FinApp_GetAgentDefaultChatUserListResult> _Lst = _dc.FinApp_GetAgentDefaultChatUserList(pRt.pBaseDialCode, pRt.pBaseTel).ToList();
+
+                        if (_Lst != null && _Lst.Count > 0) {
+                            int _loopCount = 0, _totCount = _Lst.Count(), _maxItem = 100;
+                            GetRocketChatUserListRp _tempLst = new GetRocketChatUserListRp();
+
+                            foreach (var item in _Lst) {
+
+                                if (item.wType == "AGENT") {
+                                    _agentAuths.Add(item.wDialCode + "-" + item.wTel);
+                                    _loopCount++;
+                                } else if (item.wType == "AGENTFOLLOW") {
+                                    string wUserRid = item.wUserRid != null && item.wUserRid != 0 ? item.wUserRid.ToString() : string.Empty;
+                                    _agentFollows.Add(wUserRid);
+                                    _loopCount++;
                                 }
-                            });
-                        }
-                        _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);
-                        _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
-                        _rt.IsIncludeCSManagers = true;
 
-                        _rp = RollsMary.Share.Utils.CallApi<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, Share.Utils.CallApiMethod.POST);
-                        Logging("AgentGetChatUserList (GetRocketChatUserList)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp), _rp.code == 0 ? 200 : 400, 0, "", _rp.code, _rp.message);
+                                if (_loopCount == _maxItem || (_totCount <= _maxItem && _loopCount == _totCount)) {
+                                    _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);
+                                    _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
+                                    _rt.IsIncludeCSManagers = false;
 
-                        if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
-                            _errCode = _rp.code;
-                            _errMsg = _rp.message;
-                        } else if (_rp != null && _rp.AgentFollows == null) {
-                            _rp.AgentFollows = new Dictionary<string, List<RocketChatUserInfo>>();
+                                    try {
+                                        _tempLst = RollsMary.Share.Utils.CallApi<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                                    } catch (Exception _ex) {
+                                        _rp.code = (int)FinanceErrorCode.SystemFailed;
+                                        _rp.message =  _ex.Message + "(Call Out API Err)";
+                                    }
+
+                                    Logging("AgentGetChatUserList (GetRocketChatUserList)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_tempLst), _tempLst.code == 0 ? 200 : 400, 0, "{Request Temp ID: " + _guid + "}", _tempLst.code, _tempLst.message);
+
+                                    if (_tempLst.AgentFollows != null && _tempLst.AgentFollows.Count > 0) {
+                                        if (_rp.AgentFollows == null) {
+                                            _rp.AgentFollows = _tempLst.AgentFollows;
+                                        } else {
+                                            _rp.AgentFollows = _rp.AgentFollows.Concat(_tempLst.AgentFollows).GroupBy(x => x.Key, t => t.Value).ToDictionary(group => group.Key, group => group.SelectMany(y => y).ToList());
+                                        };
+                                    }
+
+                                    if (_tempLst.ClubManagers != null && _tempLst.ClubManagers.Count > 0) {
+                                        _rp.ClubManagers = _rp.ClubManagers.Concat(_tempLst.ClubManagers).ToList();
+                                    }
+
+                                    if (_tempLst.CsManagers != null && _tempLst.CsManagers.Count > 0) {
+                                        _rp.CsManagers = _rp.CsManagers.Concat(_tempLst.CsManagers).ToList();
+                                    }
+
+                                    if (_tempLst.Agents != null && _tempLst.Agents.Count > 0) {
+                                        _rp.Agents = _rp.Agents.Concat(_tempLst.Agents).ToList();
+                                    }
+
+                                    _totCount -= _loopCount;
+                                    _loopCount = 0;
+                                    _agentFollows = new List<string>();
+                                    _agentAuths = new List<string>();
+                                }
+
+                            }
+
+                            if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
+                                _errCode = _rp.code;
+                                _errMsg = _rp.message;
+                            } else if (_rp != null) {
+                                _rp.Agents.ForEach(s => {
+                                    string _agentLogin = "", _phoneNo = "", countryDialingCd = "";
+                                    bool ok = s.CustomFields.TryGetValue("agentLogin", out _agentLogin);
+                                    if (ok) {
+                                        s.AgentLogin = _agentLogin;
+                                    }
+
+                                    //OP#42926,R#7186, 客人查詢的地方要能做查詢
+                                    s.CustomFields.TryGetValue("countryDialingCd", out countryDialingCd);
+                                    s.CustomFields.TryGetValue("phoneNo", out _phoneNo);
+
+                                    var _tmpLst = _Lst.Where(u => u.wDialCode == countryDialingCd && u.wTel == _phoneNo).ToList().FirstOrDefault();
+
+                                    s.AgentCName = _tmpLst.wCName;
+                                    s.AgentEName = _tmpLst.wEName;
+                                    s.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                    s.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                    s.UserRid = _tmpLst.wUserRid ?? 0;
+                                });
+
+
+                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
+                                foreach (var item in _rp.AgentFollows) {
+                                    foreach (var subItem in item.Value) {
+                                        string _userCodeIn = subItem.Username;
+                                        if (!string.IsNullOrEmpty(subItem.Username) && subItem.Username.Length > 1) {
+                                            _userCodeIn = _userCodeIn.Substring(1);
+
+                                            if (!string.IsNullOrEmpty(_userCodeIn)) {
+                                                var _tmpLst = _Lst.Where(u => u.wUserRid.ToString() == _userCodeIn).ToList().FirstOrDefault();
+                                                subItem.AgentCName = _tmpLst.wCName;
+                                                subItem.AgentEName = _tmpLst.wEName;
+                                                subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                                subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                                subItem.UserRid = _tmpLst.wUserRid ?? 0;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                if (_rp.AgentFollows == null) {
+                                    _rp.AgentFollows = new Dictionary<string, List<RocketChatUserInfo>>();
+                                }
+                            }
                         }
+
+                        
                     }
                 } catch (Exception _ex) {
                     _errCode = (int)FinanceErrorCode.SystemFailed;
@@ -10772,7 +10861,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("AgentGetChatUserList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("AgentGetChatUserList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "{Request Temp ID: " + _guid + "}", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -10790,6 +10879,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
             int? _errCode = 0;
             string _errMsg = string.Empty;
+            Guid _guid = Guid.NewGuid();
 
             if (pRt.pRowID <= 0) {
                 _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
@@ -10805,70 +10895,113 @@ namespace RollsMary.WebAPI.Finance.Info {
                         var _rt = new GetChatUserListRt();
                         var _agentFollows = new List<string>();
                         var _agentAuths = new List<string>();
+
                         List<FinApp_GetAgentFollowDefaultChatUserListResult> _Lst = _dc.FinApp_GetAgentFollowDefaultChatUserList(pRt.pRowID).ToList();
-                        if (_Lst.Any()) {
-                            _Lst.ForEach(s => {
-                                if (s.wType == "AGENT") {
-                                    _agentAuths.Add(s.wDialCode + "-" + s.wTel);
-                                } else if (s.wType == "AGENTFOLLOW") {
-                                    string wUserRid = s.wUserRid != null && s.wUserRid != 0 ? s.wUserRid.ToString() : string.Empty;
+
+                        if (_Lst != null && _Lst.Count > 0) {
+                            int _loopCount = 0, _totCount = _Lst.Count(), _maxItem = 100;
+                            GetRocketChatUserListRp _tempLst = new GetRocketChatUserListRp();
+
+                            foreach (var item in _Lst) {
+
+                                if (item.wType == "AGENT") {
+                                    _agentAuths.Add(item.wDialCode + "-" + item.wTel);
+                                    _loopCount++;
+                                } else if (item.wType == "AGENTFOLLOW") {
+                                    string wUserRid = item.wUserRid != null && item.wUserRid != 0 ? item.wUserRid.ToString() : string.Empty;
                                     _agentFollows.Add(wUserRid);
-                                }
-                            });
-                        }
-                        _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);
-                        _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
-                        _rt.IsIncludeCSManagers = false;
-
-                        _rp = RollsMary.Share.Utils.CallApi<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, Share.Utils.CallApiMethod.POST);
-                        Logging("AgentFollowGetChatUserList (GetRocketChatUserList)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp), _rp.code == 0 ? 200 : 400, 0, "", _rp.code, _rp.message);
-
-                        if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
-                            _errCode = _rp.code;
-                            _errMsg = _rp.message;
-                        } else if (_rp != null) {
-                            _rp.Agents.ForEach(s => {
-                                string _agentLogin = "", _phoneNo = "" , countryDialingCd = "";
-                                bool ok = s.CustomFields.TryGetValue("agentLogin", out _agentLogin);
-                                if (ok) {
-                                    s.AgentLogin = _agentLogin;
+                                    _loopCount++;
                                 }
 
-                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
-                                s.CustomFields.TryGetValue("countryDialingCd", out countryDialingCd);
-                                s.CustomFields.TryGetValue("phoneNo", out _phoneNo);
+                                if (_loopCount == _maxItem || (_totCount <= _maxItem && _loopCount == _totCount)) {
+                                    _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);
+                                    _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
+                                    _rt.IsIncludeCSManagers = false;
 
-                                var _tmpLst = _Lst.Where(u => u.wDialCode == countryDialingCd && u.wTel == _phoneNo).ToList().FirstOrDefault();
-
-                                s.AgentCName = _tmpLst.wCName;
-                                s.AgentEName = _tmpLst.wEName;
-                                s.AgentCode_Old = _tmpLst.wAgentCode_Old;
-                                s.AgentCode_Src = _tmpLst.wAgentCode_Src;
-                                s.UserRid = _tmpLst.wUserRid?? 0;
-                            });
-
-
-                            //OP#42926,R#7186, 客人查詢的地方要能做查詢
-                            foreach (var item in _rp.AgentFollows) {
-                                foreach (var subItem in item.Value) {
-                                    string _userCodeIn = subItem.Username;
-                                    if (!string.IsNullOrEmpty(subItem.Username) && subItem.Username.Length > 1) {
-                                        _userCodeIn = _userCodeIn.Substring(1);
-                      
-                                       if (!string.IsNullOrEmpty(_userCodeIn)) {
-                                            var _tmpLst = _Lst.Where(u => u.wUserRid.ToString() == _userCodeIn).ToList().FirstOrDefault();
-                                            subItem.AgentCName = _tmpLst.wCName;
-                                            subItem.AgentEName = _tmpLst.wEName;
-                                            subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
-                                            subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
-                                            subItem.UserRid = _tmpLst.wUserRid ?? 0;
-                                       }   
+                                    try {
+                                        _tempLst = RollsMary.Share.Utils.CallApi<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                                    } catch (Exception _ex) {
+                                        _rp.code = (int)FinanceErrorCode.SystemFailed;
+                                        _rp.message = _ex.Message + "(Call Out API Err)";
                                     }
+
+                                    Logging("AgentFollowGetChatUserList (GetRocketChatUserList)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_tempLst), _tempLst.code == 0 ? 200 : 400, 0, "{Request Temp ID: " + _guid + "}", _tempLst.code, _tempLst.message);
+
+                                    if (_tempLst.AgentFollows != null && _tempLst.AgentFollows.Count > 0) {
+                                        if (_rp.AgentFollows == null) {
+                                            _rp.AgentFollows = _tempLst.AgentFollows;
+                                        } else {
+                                            _rp.AgentFollows = _rp.AgentFollows.Concat(_tempLst.AgentFollows).GroupBy(x => x.Key, t => t.Value).ToDictionary(group => group.Key, group => group.SelectMany(y => y).ToList());
+                                        };
+                                    }
+
+                                    if (_tempLst.ClubManagers != null && _tempLst.ClubManagers.Count > 0) {
+                                        _rp.ClubManagers = _rp.ClubManagers.Concat(_tempLst.ClubManagers).ToList();
+                                    }
+
+                                    if (_tempLst.CsManagers != null && _tempLst.CsManagers.Count > 0) {
+                                        _rp.CsManagers = _rp.CsManagers.Concat(_tempLst.CsManagers).ToList();
+                                    }
+
+                                    if (_tempLst.Agents != null && _tempLst.Agents.Count > 0) {
+                                        _rp.Agents = _rp.Agents.Concat(_tempLst.Agents).ToList();
+                                    }
+
+                                    _totCount -= _loopCount;
+                                    _loopCount = 0;
+                                    _agentFollows = new List<string>();
+                                    _agentAuths = new List<string>();
                                 }
+
                             }
 
-                            if (_rp.AgentFollows == null) {
-                                _rp.AgentFollows = new Dictionary<string, List<RocketChatUserInfo>>();
+                            if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
+                                _errCode = _rp.code;
+                                _errMsg = _rp.message;
+                            } else if (_rp != null) {
+                                _rp.Agents.ForEach(s => {
+                                    string _agentLogin = "", _phoneNo = "", countryDialingCd = "";
+                                    bool ok = s.CustomFields.TryGetValue("agentLogin", out _agentLogin);
+                                    if (ok) {
+                                        s.AgentLogin = _agentLogin;
+                                    }
+
+                                    //OP#42926,R#7186, 客人查詢的地方要能做查詢
+                                    s.CustomFields.TryGetValue("countryDialingCd", out countryDialingCd);
+                                    s.CustomFields.TryGetValue("phoneNo", out _phoneNo);
+
+                                    var _tmpLst = _Lst.Where(u => u.wDialCode == countryDialingCd && u.wTel == _phoneNo).ToList().FirstOrDefault();
+
+                                    s.AgentCName = _tmpLst.wCName;
+                                    s.AgentEName = _tmpLst.wEName;
+                                    s.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                    s.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                    s.UserRid = _tmpLst.wUserRid ?? 0;
+                                });
+
+
+                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
+                                foreach (var item in _rp.AgentFollows) {
+                                    foreach (var subItem in item.Value) {
+                                        string _userCodeIn = subItem.Username;
+                                        if (!string.IsNullOrEmpty(subItem.Username) && subItem.Username.Length > 1) {
+                                            _userCodeIn = _userCodeIn.Substring(1);
+
+                                            if (!string.IsNullOrEmpty(_userCodeIn)) {
+                                                var _tmpLst = _Lst.Where(u => u.wUserRid.ToString() == _userCodeIn).ToList().FirstOrDefault();
+                                                subItem.AgentCName = _tmpLst.wCName;
+                                                subItem.AgentEName = _tmpLst.wEName;
+                                                subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                                subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                                subItem.UserRid = _tmpLst.wUserRid ?? 0;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                if (_rp.AgentFollows == null) {
+                                    _rp.AgentFollows = new Dictionary<string, List<RocketChatUserInfo>>();
+                                }
                             }
                         }
                     }
@@ -10878,7 +11011,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("AgentFollowGetChatUserList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("AgentFollowGetChatUserList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "{Request Temp ID: " + _guid + "}", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }
@@ -11207,6 +11340,7 @@ namespace RollsMary.WebAPI.Finance.Info {
             int _curDateTimeSecond = (Int32)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
             int? _errCode = 0;
             string _errMsg = string.Empty;
+            Guid _guid = Guid.NewGuid();
 
             if (pRt.pRowID <= 0) {
                 _errCode = (int)FinanceErrorCode.ERR_INVALID_INPUT;
@@ -11223,67 +11357,95 @@ namespace RollsMary.WebAPI.Finance.Info {
                         var _agentFollows = new List<string>();
                         var _agentAuths = new List<string>();
                         List<FinApp_GetAgentFollowTeamChatUserListResult> _Lst = _dc.FinApp_GetAgentFollowTeamChatUserList(pRt.pRowID).ToList();
-                        if (_Lst.Any()) {
-                            _Lst.ForEach(s => {
-                                if (s.wType == "AGENTFOLLOW") {
-                                    string wUserRid = s.wUserRid != null && s.wUserRid != 0 ? s.wUserRid.ToString() : string.Empty;
+
+                        if (_Lst != null && _Lst.Count > 0) { 
+
+                            int _loopCount = 0, _totCount = _Lst.Count(), _maxItem = 100;
+                            GetRocketChatUserListRp _tempLst = new GetRocketChatUserListRp();
+
+                            foreach (var item in _Lst) {
+
+                                if (item.wType == "AGENTFOLLOW") {
+                                    string wUserRid = item.wUserRid != null && item.wUserRid != 0 ? item.wUserRid.ToString() : string.Empty;
                                     _agentFollows.Add(wUserRid);
-                                }
-                            });
-                        }
-                        _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);
-                        _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
-                        _rt.IsIncludeCSManagers = false;
+                                    _loopCount++;
 
-                        _rp = RollsMary.Share.Utils.CallApi<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, Share.Utils.CallApiMethod.POST);
-                        Logging("AgentFollowGetTeamChatUserList (GetRocketChatUserList)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_rp), _rp.code == 0 ? 200 : 400, 0, "", _rp.code, _rp.message);
+                                    if (_loopCount == _maxItem || (_totCount <= _maxItem && _loopCount == _totCount)) {
+                                        _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);
+                                        _rt.AgentAuths = JsonConvert.SerializeObject(_agentAuths);
+                                        _rt.IsIncludeCSManagers = false;
 
-                        if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
-                            _errCode = _rp.code;
-                            _errMsg = _rp.message;
-                        } else if (_rp != null) {
-                            _rp.Agents.ForEach(s => {
-                                string _agentLogin = "", _phoneNo = "", countryDialingCd = "";
-                                bool ok = s.CustomFields.TryGetValue("agentLogin", out _agentLogin);
-                                if (ok) {
-                                    s.AgentLogin = _agentLogin;
-                                }
-
-                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
-                                s.CustomFields.TryGetValue("countryDialingCd", out countryDialingCd);
-                                s.CustomFields.TryGetValue("phoneNo", out _phoneNo);
-
-                                var _tmpLst = _Lst.Where(u => u.wDialCode == countryDialingCd && u.wTel == _phoneNo).ToList().FirstOrDefault();
-
-                                s.AgentCName = _tmpLst.wCName;
-                                s.AgentEName = _tmpLst.wEName;
-                                s.AgentCode_Old = _tmpLst.wAgentCode_Old;
-                                s.AgentCode_Src = _tmpLst.wAgentCode_Src;
-                                s.UserRid = _tmpLst.wUserRid ?? 0;
-                            });
-
-                            //OP#42926,R#7186, 客人查詢的地方要能做查詢
-                            foreach (var item in _rp.AgentFollows) {
-                                foreach (var subItem in item.Value) {
-                                    string _userCodeIn = subItem.Username;
-                                    if (!string.IsNullOrEmpty(subItem.Username) && subItem.Username.Length > 1) {
-                                        _userCodeIn = _userCodeIn.Substring(1);
-
-                                        if (!string.IsNullOrEmpty(_userCodeIn)) {
-                                            var _tmpLst = _Lst.Where(u => u.wUserRid.ToString() == _userCodeIn).ToList().FirstOrDefault();
-                                            subItem.AgentCName = _tmpLst.wCName;
-                                            subItem.AgentEName = _tmpLst.wEName;
-                                            subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
-                                            subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
-                                            subItem.UserRid = _tmpLst.wUserRid ?? 0;
+                                        try {
+                                            _tempLst = RollsMary.Share.Utils.CallApi<GetRocketChatUserListRp>(_SFBOEndPoint, "/api/mary/agent/chat/userList", _rt, 5000, Share.Utils.CallApiMethod.POST);
+                                        } catch (Exception _ex) {
+                                            _rp.code = (int)FinanceErrorCode.SystemFailed;
+                                            _rp.message = _ex.Message + "(Call Out API Err)";
                                         }
-                                     
+                                        Logging("AgentFollowGetTeamChatUserList (GetRocketChatUserList)", _now, JsonConvert.SerializeObject(_rt), JsonConvert.SerializeObject(_tempLst), _tempLst.code == 0 ? 200 : 400, 0, "{Request Temp ID: " + _guid + "}", _tempLst.code, _tempLst.message);
+
+                                        if (_rp.AgentFollows == null) {
+                                            _rp.AgentFollows = _tempLst.AgentFollows;
+                                        } else {
+                                            _rp.AgentFollows = _rp.AgentFollows.Concat(_tempLst.AgentFollows).GroupBy(x => x.Key, t => t.Value).ToDictionary(group => group.Key, group => group.SelectMany(y => y).ToList());
+                                        };
+
+                                        _totCount -= _loopCount;
+                                        _loopCount = 0;
+                                        _agentFollows = new List<string>();
+                                        _agentAuths = new List<string>();
+
                                     }
                                 }
                             }
 
-                            if (_rp.AgentFollows == null) {
-                                _rp.AgentFollows = new Dictionary<string, List<RocketChatUserInfo>>();
+
+                            if (_rp != null && !string.IsNullOrEmpty(_rp.message)) {
+                                _errCode = _rp.code;
+                                _errMsg = _rp.message;
+                            } else if (_rp != null) {
+                                _rp.Agents.ForEach(s => {
+                                    string _agentLogin = "", _phoneNo = "", countryDialingCd = "";
+                                    bool ok = s.CustomFields.TryGetValue("agentLogin", out _agentLogin);
+                                    if (ok) {
+                                        s.AgentLogin = _agentLogin;
+                                    }
+
+                                    //OP#42926,R#7186, 客人查詢的地方要能做查詢
+                                    s.CustomFields.TryGetValue("countryDialingCd", out countryDialingCd);
+                                    s.CustomFields.TryGetValue("phoneNo", out _phoneNo);
+
+                                    var _tmpLst = _Lst.Where(u => u.wDialCode == countryDialingCd && u.wTel == _phoneNo).ToList().FirstOrDefault();
+
+                                    s.AgentCName = _tmpLst.wCName;
+                                    s.AgentEName = _tmpLst.wEName;
+                                    s.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                    s.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                    s.UserRid = _tmpLst.wUserRid ?? 0;
+                                });
+
+                                //OP#42926,R#7186, 客人查詢的地方要能做查詢
+                                foreach (var item in _rp.AgentFollows) {
+                                    foreach (var subItem in item.Value) {
+                                        string _userCodeIn = subItem.Username;
+                                        if (!string.IsNullOrEmpty(subItem.Username) && subItem.Username.Length > 1) {
+                                            _userCodeIn = _userCodeIn.Substring(1);
+
+                                            if (!string.IsNullOrEmpty(_userCodeIn)) {
+                                                var _tmpLst = _Lst.Where(u => u.wUserRid.ToString() == _userCodeIn).ToList().FirstOrDefault();
+                                                subItem.AgentCName = _tmpLst.wCName;
+                                                subItem.AgentEName = _tmpLst.wEName;
+                                                subItem.AgentCode_Old = _tmpLst.wAgentCode_Old;
+                                                subItem.AgentCode_Src = _tmpLst.wAgentCode_Src;
+                                                subItem.UserRid = _tmpLst.wUserRid ?? 0;
+                                            }
+
+                                        }
+                                    }
+                                }
+
+                                if (_rp.AgentFollows == null) {
+                                    _rp.AgentFollows = new Dictionary<string, List<RocketChatUserInfo>>();
+                                }
                             }
                         }
                     }
@@ -11293,7 +11455,7 @@ namespace RollsMary.WebAPI.Finance.Info {
                 }
             }
 
-            Logging("AgentFollowGetTeamChatUserList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "", _errCode, _errMsg);
+            Logging("AgentFollowGetTeamChatUserList", _now, JsonConvert.SerializeObject(pRt), JsonConvert.SerializeObject(_rp), _errCode == 0 ? 200 : 400, 0, "{Request Temp ID: " + _guid + "}", _errCode, _errMsg);
             InspectError(_errCode, _errMsg);
             return _rp;
         }

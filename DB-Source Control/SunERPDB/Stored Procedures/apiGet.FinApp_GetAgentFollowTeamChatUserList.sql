@@ -11,6 +11,7 @@ CREATE PROCEDURE [apiGet].[FinApp_GetAgentFollowTeamChatUserList]
 	EXEC [apiGet].[FinApp_GetAgentFollowTeamChatUserList] @pRowID = 1000002284
 	EXEC [apiGet].[FinApp_GetAgentFollowTeamChatUserList] @pRowID = 50000000010000
 	EXEC [apiGet].[FinApp_GetAgentFollowTeamChatUserList] @pRowID = 10000000010060
+	EXEC [apiGet].[FinApp_GetAgentFollowTeamChatUserList] @pRowID = 0
 
 */
 	@pRowID    BIGINT
@@ -62,6 +63,31 @@ BEGIN
 
 	IF 1 = 0
 	BEGIN 
+		--INSERT INTO @sTable
+		--(
+		--    wAgentCode,
+		--    wAgentCode_Old,
+		--    wUserRid,
+		--    wDialCode,
+		--    wTel,
+		--    wCName,
+		--    wEName,
+		--    wAgentCode_Src,
+		--    wDeptCode_Display,
+		--    wType
+		--)
+		--VALUES
+		--( N'', N'', 1, '', '', N'Lily', N'Chan', N'', N'IT', 'AGENTFOLLOW' ), 
+		--( N'', N'', 1000002503, '', '', N'jacky', N'jacky', N'', N'賬房', 'AGENTFOLLOW' ), 
+		--( N'', N'', 1000002506, '', '', N'mark.yau', N'mark.yau', N'', N'賬房', 'AGENTFOLLOW' ), 
+		--( N'', N'', 1000002600, '', '', N'TestUsr', N'TestUsr', N'', N'賬房', 'AGENTFOLLOW' ), 
+		--( N'', N'', 100000010009, '', '', N'Rickson Lo', N'Rickson Lo', N'', N'賬房', 'AGENTFOLLOW' ), 
+		--( N'', N'', 100000010010, '', '', N'lego', N'lego', N'', N'賬房', 'AGENTFOLLOW' ), 
+		--( N'', N'', 10000000019755, '', '', N'bon.lai', N'bon.lai', N'', N'IT', 'AGENTFOLLOW' ), 
+		--( N'', N'', 10000000019795, '', '', N'Benjamin Tang', N'Benjamin Tang', N'', N'IT', 'AGENTFOLLOW' ), 
+		--( N'', N'', 27000000010000, '', '', N'carey op 01', N'', N'', N'MD', 'AGENTFOLLOW' ), 
+		--( N'', N'', 27000000010001, '', '', N'carey op 02', N'', N'', N'MD', 'AGENTFOLLOW' )
+
 		SELECT * FROM @sTable
 		RETURN
 	END

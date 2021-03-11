@@ -140,6 +140,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         //1.12 Set Skip Verify All Pass 跳過一次性密碼認證的確認
         [ActionName("setSkipVerifyAllPass")]
         [HttpPost]
+        [SystemMaintenanceFilter]
         public IHttpActionResult SetSkipVerifyAllPass([FromBody] SetVerifyAllPassRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.SetSkipVerifyAllPass(pRt);
@@ -455,7 +456,6 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         //2.6 Get Agent SMS By MessageId  訊息功能-訊息內容
         [ActionName("getAgentSMSByMessageId")]
         [HttpPost]
-        //[SystemMaintenanceFilter]
         public IHttpActionResult GetAgentSMSByMessageId([FromBody] GetAgentSMSByMessageIdRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetAgentSMSByMessageId(pRt);
@@ -1959,6 +1959,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         //22.1 Get Account Action History With Filter  帳戶紀錄-獲取帳戶行動紀錄
         [ActionName("getAccountActionHistWithFilter")]
         [HttpPost]
+        [SystemMaintenanceFilter]
         [JwtAuthActionFilter]
         public IHttpActionResult GetAccountActionHistWithFilter([FromBody] GetAccountActionHistWithFilterRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();

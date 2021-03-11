@@ -6220,7 +6220,18 @@
 					"name": "1.2 Tel Login",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"appsId\": \"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\": \"853\",\n    \"tel\": \"66660000\",\n    \"appsPassword\": \"123456\"\n}",
@@ -6249,7 +6260,18 @@
 					"name": "1.3 Set Agent Login Password",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"appsId\": \"d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\": \"86\",\n    \"tel\": \"77777777\",\n    \"actionType\": \"RESET\",\n    \"oldAppsPassword\": \"123456\",\n    \"newAppsPassword\": \"123456\",\n    \"requestId\": \"123456\",\n    \"SerectStr\": \"123456\"\n}",
@@ -6358,7 +6380,18 @@
 					"name": "1.8.1 Set Request Id for TEL_ONETIME_LOGIN",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"TEL_ONETIME_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"852\",\n    \"tel\": \"55665566\",\n    \"passwordType\": \"\"\n}",
@@ -6387,7 +6420,18 @@
 					"name": "1.8.2 Set Request Id for APPS_TEL_FIRST_LOGIN",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"APPS_TEL_FIRST_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\"\n}",
@@ -6416,7 +6460,18 @@
 					"name": "1.8.8 Set Request Id for SET_TRANSFER_CENTRE",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\r\n    \"sysSource\": \"SFAPPS\",\r\n    \"sysFunction\": \"SET_TRANSFER_CENTRE\",\r\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"dialCode\": \"853\",\r\n    \"tel\": \"66660000\",\r\n    \"agentCodeIn\": \"1000049328\",\r\n    \"sfAppsSetTransferCentreData\": [\r\n        {\r\n            \"currCode\": \"HKD\",\r\n            \"amt\": \"1.0\",\r\n            \"langCd\": \"HKG\",\r\n            \"chatRoomId\": \"1\",\r\n            \"subData\": [\r\n                {\r\n                    \"agentCodeIn\": \"1000048719\",\r\n                    \"currCode\": \"HKD\",\r\n                    \"amt\": \"1.0\",\r\n                    \"location\": \"cambodia\"\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
@@ -6445,7 +6500,18 @@
 					"name": "1.8.11 Set Request Id for SET_PIT_REQUEST",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\r\n    \"sysSource\": \"SFAPPS\",\r\n    \"sysFunction\": \"SET_PIT_REQUEST\",\r\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\r\n    \"dialCode\": \"853\",\r\n    \"tel\": \"68678\",\r\n    \"agentCodeIn\": \"1000031235\",\r\n    \"sfAppsSetPitRequestData\": [\r\n        {\r\n            \"rowID\": \"0\",\r\n            \"compNo\": \"80\",\r\n            \"cageCodeIn\": \"8000000001\",\r\n            \"agentCodeIn\": \"1000031235\",\r\n            \"agentCName\": \"陳姓口\",\r\n            \"custAgentCodeIn\": \"1000049257\",\r\n            \"custCName\": \"陳姓口\",\r\n            \"custTel\": \"26118000\",\r\n            \"tranType\": \"DEPOSIT\",\r\n            \"remarks\": \"APPMT 1\",\r\n            \"seqNo\": \"1\",\r\n            \"appointmentDt\": \"2020-10-29T02:30:00Z\",\r\n            \"tableTranRID\": 0,\r\n            \"appointmentCode\": \"R2Y7H7\",\r\n            \"title\": \"存款標題\",\r\n            \"appointmentContent\": \"存款\",\r\n            \"loginAgentCodeIn\": \"36000000010000\",\r\n            \"currCode\": \"HKD\",\r\n            \"amt\": \"40000\",\r\n            \"updBy\": \"1000000000\"\r\n        },\r\n        {\r\n            \"rowID\": \"0\",\r\n            \"compNo\": \"80\",\r\n            \"cageCodeIn\": \"8000000001\",\r\n            \"agentCodeIn\": \"1000031235\",\r\n            \"agentCName\": \"陳姓口\",\r\n            \"custAgentCodeIn\": \"1000049257\",\r\n            \"custCName\": \"陳姓口\",\r\n            \"custTel\": \"26118000\",\r\n            \"tranType\": \"DEPOSIT\",\r\n            \"remarks\": \"APPMT 2\",\r\n            \"seqNo\": \"2\",\r\n            \"appointmentDt\": \"2020-02-29T02:30:00Z\",\r\n            \"tableTranRID\": 0,\r\n            \"appointmentCode\": \"R2Y7H7\",\r\n            \"title\": \"存款標題\",\r\n            \"appointmentContent\": \"存款\",\r\n            \"loginAgentCodeIn\": \"36000000010000\",\r\n            \"currCode\": \"CNY\",\r\n            \"amt\": \"40000\",\r\n            \"updBy\": \"1000000000\"\r\n        },\r\n        {\r\n            \"rowID\": \"0\",\r\n            \"compNo\": \"80\",\r\n            \"cageCodeIn\": \"8000000001\",\r\n            \"agentCodeIn\": \"1000031235\",\r\n            \"agentCName\": \"陳姓口\",\r\n            \"custAgentCodeIn\": \"1000049257\",\r\n            \"custCName\": \"陳姓口\",\r\n            \"custTel\": \"26118000\",\r\n            \"tranType\": \"DEPOSIT\",\r\n            \"remarks\": \"APPMT 3\",\r\n            \"seqNo\": \"3\",\r\n            \"appointmentDt\": \"2020-02-29T02:30:00Z\",\r\n            \"tableTranRID\": 0,\r\n            \"appointmentCode\": \"R2Y7H7\",\r\n            \"title\": \"存款標題\",\r\n            \"appointmentContent\": \"存款\",\r\n            \"loginAgentCodeIn\": \"36000000010000\",\r\n            \"currCode\": \"HKD\",\r\n            \"amt\": \"40000\",\r\n            \"updBy\": \"1000000000\"\r\n        },\r\n        {\r\n            \"rowID\": \"0\",\r\n            \"compNo\": \"80\",\r\n            \"cageCodeIn\": \"8000000001\",\r\n            \"agentCodeIn\": \"1000031235\",\r\n            \"agentCName\": \"陳姓口\",\r\n            \"custAgentCodeIn\": \"1000049257\",\r\n            \"custCName\": \"陳姓口\",\r\n            \"custTel\": \"26118000\",\r\n            \"tranType\": \"DEPOSIT\",\r\n            \"remarks\": \"APPMT 4\",\r\n            \"seqNo\": \"1\",\r\n            \"appointmentDt\": \"2020-02-29T02:30:00Z\",\r\n            \"tableTranRID\": 0,\r\n            \"appointmentCode\": \"R2Y7H7\",\r\n            \"title\": \"存款標題\",\r\n            \"appointmentContent\": \"存款\",\r\n            \"loginAgentCodeIn\": \"36000000010000\",\r\n            \"currCode\": \"HKD\",\r\n            \"amt\": \"40000\",\r\n            \"updBy\": \"1000000000\"\r\n        },\r\n        {\r\n            \"rowID\": \"0\",\r\n            \"compNo\": \"80\",\r\n            \"cageCodeIn\": \"8000000001\",\r\n            \"agentCodeIn\": \"1000031235\",\r\n            \"agentCName\": \"陳姓口\",\r\n            \"custAgentCodeIn\": \"1000049257\",\r\n            \"custCName\": \"陳姓口\",\r\n            \"custTel\": \"26118000\",\r\n            \"tranType\": \"DEPOSIT\",\r\n            \"remarks\": \"APPMT 5\",\r\n            \"seqNo\": \"5\",\r\n            \"appointmentDt\": \"2020-02-29T02:30:00Z\",\r\n            \"tableTranRID\": 0,\r\n            \"appointmentCode\": \"R2Y7H7\",\r\n            \"title\": \"存款標題\",\r\n            \"appointmentContent\": \"存款\",\r\n            \"loginAgentCodeIn\": \"36000000010000\",\r\n            \"currCode\": \"HKD\",\r\n            \"amt\": \"40000\",\r\n            \"updBy\": \"1000000000\"\r\n        }\r\n    ]\r\n}",
@@ -6474,7 +6540,18 @@
 					"name": "1.8.13 Set Request Id for RESET_PRIVATE_PASSWORD",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"RESET_PRIVATE_PASSWORD\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\": \"853\",\n    \"tel\": \"66660000\"\n}",
@@ -6503,7 +6580,18 @@
 					"name": "1.8.14 Set Request Id for SET_PRIVATE_PASSWORD",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PRIVATE_PASSWORD\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"852\",\n    \"tel\": \"98761234\"\n}",
@@ -6532,7 +6620,18 @@
 					"name": "1.8.15 Set Request Id for SET_PIT_REQUEST_NON_CHECKIN",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PIT_REQUEST_NON_CHECKIN\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\": \"1\",\n    \"tel\": \"23123123\",\n    \"agentCodeIn\": \"1000010856\",\n    \"sfAppsSetPitRequestNonCheckInData\": [\n        {\n            \"title\": \"ACS1232\",\n            \"compNo\": \"10\",\n            \"cageCodeIn\": \"1000000001\",\n            \"appointmentDt\": \"2020-02-29T02:30:00Z\",\n            \"uuid\": \"20201015162443997_9700_PIT\"\n        },\n        {\n            \"title\": \"ACS1232\",\n            \"compNo\": \"10\",\n            \"cageCodeIn\": \"1000000001\",\n            \"appointmentDt\": \"2020-02-29T02:30:00Z\",\n            \"uuid\": \"20201014120514337_9700_PIT\"\n        }\n    ]\n}",
@@ -6561,7 +6660,18 @@
 					"name": "1.8.16 Set Request Id for RESET_AGENT_LOGIN_PW",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"RESET_AGENT_LOGIN_PW\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"66660000\"\n}",
@@ -6590,7 +6700,18 @@
 					"name": "1.8.17 Set Request Id for IVR_PIN_VERIFY",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"IVR_PIN_VERIFY\",\n    \"dialCode\": \"86\",\n    \"tel\": \"62126530\",\n    \"guid\": \"62126530\",\n    \"agentCodeIn\": \"1000010180\"\n}",
@@ -6619,7 +6740,18 @@
 					"name": "1.8.19 Set Request Id for IVR_PIN_RESET",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"IVR_PIN_RESET\",\n    \"dialCode\": \"86\",\n    \"tel\": \"62126530\",\n    \"guid\": \"62126530\",\n    \"agentCodeIn\": \"1000010180\"\n}",
@@ -6648,7 +6780,18 @@
 					"name": "1.9.1 Set Verify All Pass for TEL_ONETIME_LOGIN",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"TEL_ONETIME_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"66660000\",\n    \"requestId\": \"99000000010048\",\n    \"oneTimePassword\": \"123456\"\n}",
@@ -6677,7 +6820,18 @@
 					"name": "1.9.2 Set Verify All Pass for APPS_TEL_FIRST_LOGIN",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"APPS_TEL_FIRST_LOGIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"62352001\",\n    \"requestId\": \"99000000011088\",\n    \"appsPassword\": \"12321\",\n    \"oneTimePassword\": \"123456\"\n}",
@@ -6706,7 +6860,18 @@
 					"name": "1.9.8 Set Verify All Pass for SET_TRANSFER_CENTRE",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\r\n    \"sysSource\": \"SFAPPS\",\r\n    \"sysFunction\": \"SET_TRANSFER_CENTRE\",\r\n    \"dialCode\": \"853\",\r\n    \"tel\": \"66660000\",\r\n    \"agentCodeIn\": \"1000049328\",\r\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\r\n    \"requestId\": \"99000000015365\",\r\n    \"oneTimePassword\": \"0000000\",\r\n    \"ivrPassword\": \"1246\",\r\n    \"deviceName\": \"ACS iPhone\",\r\n    \"deviceType\": \"ANDROID\"\r\n}",
@@ -6735,7 +6900,18 @@
 					"name": "1.9.11 Set Verify All Pass for SET_PIT_REQUEST",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PIT_REQUEST\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"requestId\": \"99000000010366\",\n    \"oneTimePassword\": \"2342342343\",\n    \"ivrPassword\": \"2342343234\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}",
@@ -6764,7 +6940,18 @@
 					"name": "1.9.13 Set Verify All Pass for RESET_PRIVATE_PASSWORD",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"RESET_PRIVATE_PASSWORD\",\n    \"appsId\": \"3d1886858f3f94b44885476e84924d11509382f14\",\n    \"dialCode\": \"853\",\n    \"tel\": \"66660000\",\n    \"requestId\": \"99000000010166\",\n    \"oneTimePassword\": \"538925\",\n    \"appsPrivatePassword\": \"Abc123\",\n    \"newAppsPrivatePassword\": \"Abc123\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}",
@@ -6793,7 +6980,18 @@
 					"name": "1.9.14 Set Verify All Pass for SET_PRIVATE_PASSWORD",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PRIVATE_PASSWORD\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"852\",\n    \"tel\": \"98761234\",\n    \"requestId\": \"99000000010175\",\n    \"oneTimePassword\": \"0000000\",\n    \"ivrPassword\": \"\",\n    \"newAppsPrivatePassword\": \"123456\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"IOS\"\n}",
@@ -6822,7 +7020,18 @@
 					"name": "1.9.15 Set Verify All Pass for SET_PIT_REQUEST_NON_CHECKIN",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PIT_REQUEST_NON_CHECKIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"requestId\": \"99000000011262\",\n    \"oneTimePassword\": \"123456\",\n    \"ivrPassword\": \"123456\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}",
@@ -6851,7 +7060,18 @@
 					"name": "1.9.16 Set Verify All Pass for RESET_AGENT_LOGIN_PW",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"RESET_AGENT_LOGIN_PW\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"852\",\n    \"tel\": \"96054052\",\n    \"requestId\": \"99000000010967\",\n    \"oneTimePassword\": \"1323132\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\",\n    \"actionType\": \"RESET\",\n    \"oldAppsPassword\": \"123456\",\n    \"newAppsPassword\": \"123456\"\n}",
@@ -6880,7 +7100,18 @@
 					"name": "1.9.17 Set Verify All Pass for IVR_PIN_VERIFY",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"requestId\": \"99000000015637\",\n    \"sysFunction\": \"IVR_PIN_VERIFY\",\n    \"dialCode\": \"853\",\n    \"tel\": \"66660000\",\n    \"agentCodeIn\": \"1000010856\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"ivrPassword\": \"\",\n    \"oneTimePassword\": \"0000000\"\n}",
@@ -6909,7 +7140,18 @@
 					"name": "1.9.19 Set Verify All Pass for IVR_PIN_RESET",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"requestId\": \"99000000015637\",\n    \"sysFunction\": \"IVR_PIN_RESET\",\n    \"dialCode\": \"853\",\n    \"tel\": \"66660000\",\n    \"agentCodeIn\": \"1000010856\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"ivrPassword\": \"\",\n    \"oneTimePassword\": \"0000000\"\n}",
@@ -6938,7 +7180,18 @@
 					"name": "1.9.24 Set Verify All Pass for APPS_FORGOT_PASSWORD",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"PBX_API\",\n    \"sysFunction\": \"APPS_FORGOT_PASSWORD\",\n    \"dialCode\": \"853\",\n    \"tel\": \"66660000\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"oneTimePassword\": \"0000000\"\n}",
@@ -6967,7 +7220,18 @@
 					"name": "1.9.26 Set Verify All Pass for IVR_PIN_RESET",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"IVR_PIN_RESET\",\n    \"dialCode\": \"853\",\n    \"tel\": \"66660000\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"ivrPassword\": \"\",\n    \"newIvrPassword\": \"\",\n    \"oneTimePassword\": \"0000000\"\n}",
@@ -7026,7 +7290,18 @@
 							"type": "noauth"
 						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"requestId\": \"99000000010009\"\n}",
@@ -7113,6 +7388,13 @@
 								"api",
 								"FinanceV2",
 								"GetAgentBySearchStr"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": "{{device_type}}",
+									"disabled": true
+								}
 							]
 						}
 					},
@@ -7192,7 +7474,18 @@
 					"name": "1.12.11 Set Skip Verify All Pass for SET_PIT_REQUEST Copy",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PIT_REQUEST\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"requestId\": \"99000000010366\",\n    \"oneTimePassword\": \"2342342343\",\n    \"ivrPassword\": \"2342343234\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}",
@@ -7221,7 +7514,18 @@
 					"name": "1.12.15 Set Skip Verify All Pass for SET_PIT_REQUEST_NON_CHECKIN Copy",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"licenseKey\": \"2AF5A105-84B9-4669-BD5E-8961DD623586\",\n    \"sysSource\": \"SFAPPS\",\n    \"sysFunction\": \"SET_PIT_REQUEST_NON_CHECKIN\",\n    \"appsId\": \"30DAEE0D-9176-4FFD-8054-1ABD3EE50046\",\n    \"dialCode\": \"853\",\n    \"tel\": \"123456789\",\n    \"agentCodeIn\": \"1000031235\",\n    \"requestId\": \"99000000011262\",\n    \"oneTimePassword\": \"123456\",\n    \"ivrPassword\": \"123456\",\n    \"deviceName\": \"ACS iPhone\",\n    \"deviceType\": \"ANDROID\"\n}",
@@ -7440,7 +7744,18 @@
 					"name": "1.22 User Active Account By QR Code",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"qrCodeStr\": \"Af98nJgVAWJOcm3Kv4NKw5fINAiqw8DvuZf4QDBphDytAFYEh37GTX/RbPFEYjzTCQQqx6xZ0wjAqHTBK9w0flfzf9p7Xgc237A9wOtM7/JGZpxBWDJE/gNHxXak09tWesYI4g7In5yxBXtuT65qP1FIthOKghz3p7OD7qQ5Oto=\",\n    \"appsId\": \"12313\",\n    \"deviceName\": \"12313\",\n    \"deviceType\": \"IOS\",\n    \"dialCode\": \"853\",\n    \"tel\": \"62352001\"\n}",
@@ -7469,7 +7784,18 @@
 					"name": "1.23 Logout and expire current JWT Token",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"appsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\r\n    \"dialCode\": \"852\",\r\n    \"tel\": \"12345678\"\r\n}",
@@ -7578,7 +7904,18 @@
 					"name": "1.26 Set Login App Settings",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"dialCode\": \"852\",\r\n    \"tel\": \"12345678\",\r\n    \"needSpecialOTP\": \"Y\",\r\n    \"inactiveLogout\": \"Y\",\r\n    \"needAuth\": \"Y\"\r\n}",
@@ -8727,7 +9064,18 @@
 					"name": "6.1 Get Marker Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000031235\",\n    \"date\": \"2020-04-16\",\n    \"returnType\": \"O\",\n    \"markerType\": \"Y\",\n    \"showOverdueOnly\": \"M\",\n    \"includeDown\": \"N\",\n    \"compNoStr\": \"33\",\n    \"language\": \"zh-TW\"\n}",
@@ -8756,7 +9104,18 @@
 					"name": "6.2 Get Marker Tran Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000031235\",\n    \"fromDate\": \"2018-04-16\",\n    \"toDate\": \"2020-04-16\",\n    \"markerType\": \"\",\n    \"includeDown\": \"N\",\n    \"compNoStr\": \"33\",\n    \"language\": \"en-GB\"\n}",
@@ -8785,7 +9144,18 @@
 					"name": "6.3 Get Store Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000031235\",\n    \"fromDate\": \"2018-04-12\",\n    \"toDate\": \"2020-04-12\",\n    \"returnType\": \"B\",\n    \"compNo\": 33,\n    \"language\": \"zh-TW\"\n}",
@@ -8814,7 +9184,18 @@
 					"name": "6.4 Get Rolling Summary Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"\",\n    \"period\": \"201912\",\n    \"includeDown\": \"N\",\n    \"compNoStr\": \"33\",\n    \"currCode\": \"HKD\",\n    \"language\": \"zh-TW\"\n}",
@@ -8843,7 +9224,18 @@
 					"name": "6.5 Get Rolling Detail Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000031235\",\n    \"period\": \"201912\",\n    \"compNo\": 33,\n    \"currCode\": \"HKD\",\n    \"language\": \"zh-TW\"\n}",
@@ -8872,7 +9264,18 @@
 					"name": "6.6 Get Expenses Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"compNo\": \"10\",\n    \"fromDate\": \"2015-08-01\",\n    \"toDate\": \"2015-08-30\",\n    \"language\": \"zh-TW\"\n}",
@@ -8901,7 +9304,18 @@
 					"name": "6.7 Get Commission Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000026478\",\n    \"period\": \"201911\",\n    \"language\": \"zh-TW\"\n}",
@@ -8930,7 +9344,18 @@
 					"name": "6.8 Send Marker Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"date\": \"2020-04-16\",\n    \"returnType\": \"O\",\n    \"markerType\": \"Y\",\n    \"showOverdueOnly\": \"Y\",\n    \"includeDown\": \"N\",\n    \"compNoStr\": \"10,15\",\n    \"language\": \"zh-TW\",\n    \"userRid\": \"300004\",\n    \"chatRoomId\": \"D37uYzQMupAHPuPsdFnKmvqQdBDbJfHSMg\"\n}",
@@ -8959,7 +9384,18 @@
 					"name": "6.9 Send Marker Tran Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000031235\",\n    \"fromDate\": \"2018-04-16 00:00:00\",\n    \"toDate\": \"2020-04-16 23:59:59\",\n    \"markerType\": \"Y\",\n    \"includeDown\": \"N\",\n    \"compNoStr\": \"33\",\n    \"language\": \"zh-TW\",\n    \"rowID\": \"300004\",\n    \"chatRoomId\": \"D37uYzQMupAHPuPsdFnKmvqQdBDbJfHSMg\"\n}",
@@ -8988,7 +9424,18 @@
 					"name": "6.10 Send Store Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000031235\",\n    \"fromDate\": \"2018-04-12 00:00:00\",\n    \"toDate\": \"2020-04-12 23:59:59\",\n    \"returnType\": \"B\",\n    \"compNo\": 33,\n    \"language\": \"zh-TW\",\n    \"rowID\": \"300004\",\n    \"chatRoomId\": \"D37uYzQMupAHPuPsdFnKmvqQdBDbJfHSMg\"\n}",
@@ -9017,7 +9464,18 @@
 					"name": "6.11 Send Rolling Summary Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000031235\",\n    \"period\": \"201912\",\n    \"includeDown\": \"N\",\n    \"compNoStr\": \"33\",\n    \"currCode\": \"HKD\",\n    \"language\": \"zh-TW\",\n    \"rowID\": \"300004\",\n    \"chatRoomId\": \"D37uYzQMupAHPuPsdFnKmvqQdBDbJfHSMg\"\n}",
@@ -9046,7 +9504,18 @@
 					"name": "6.12 Send Rolling Detail Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000031235\",\n    \"period\": \"201912\",\n    \"compNo\": 33,\n    \"currCode\": \"HKD\",\n    \"language\": \"zh-TW\",\n    \"rowID\": \"300004\",\n    \"chatRoomId\": \"D37uYzQMupAHPuPsdFnKmvqQdBDbJfHSMg\"\n}",
@@ -9075,7 +9544,18 @@
 					"name": "6.13 Send Expenses Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"compNo\": \"10\",\n    \"fromDate\": \"2015-08-01 00:00:00\",\n    \"toDate\": \"2015-08-30 23:59:59\",\n    \"language\": \"zh-TW\",\n    \"rowID\": \"300004\",\n    \"chatRoomId\": \"D37uYzQMupAHPuPsdFnKmvqQdBDbJfHSMg\"\n}",
@@ -9104,7 +9584,18 @@
 					"name": "6.14 Send Commission Report",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"agentCodeIn\": \"1000026478\",\n    \"period\": \"201911\",\n    \"language\": \"zh-TW\",\n    \"rowID\": \"300004\",\n    \"chatRoomId\": \"D37uYzQMupAHPuPsdFnKmvqQdBDbJfHSMg\"\n}",
@@ -10933,7 +11424,18 @@
 					"name": "18.1 Add App Opinion",
 					"request": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"title\": \"title\",\n    \"content\": \"content\",\n    \"agentCodeIn\": \"1000031235\",\n    \"agentLoginId\": \"AA9999\",\n    \"agentCode\": \"001組 9999\",\n    \"agentCName\": \"AA9999\",\n    \"type\": \"AGENT\",\n    \"authIdentity\": \"\",\n    \"isSendEmail\": false\n}",
@@ -10944,7 +11446,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/FinanceV2/sendReportExpense",
+							"raw": "http://{{api_domain}}/api/FinanceV2/addAppOpinion",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
@@ -10952,7 +11454,7 @@
 							"path": [
 								"api",
 								"FinanceV2",
-								"sendReportExpense"
+								"addAppOpinion"
 							]
 						}
 					},
@@ -10961,18 +11463,19 @@
 				{
 					"name": "19.1 Get Agent Post",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"bAppsId\": {{bAppsId}},\r\n    \"bDialCode\": {{bDialCode}},\r\n    \"bTel\": {{bTel}},\r\n    \"langCd\": \"zh-TW\"\r\n}",
@@ -11000,18 +11503,19 @@
 				{
 					"name": "19.2 Get Agent Popup Post",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"bAppsId\": \"{{bAppsId}}\",\r\n    \"bDialCode\": \"{{bDialCode}}\",\r\n    \"bTel\": \"{{bTel}}\",\r\n    \"langCd\": \"zh-TW\"\r\n}",
@@ -11039,18 +11543,19 @@
 				{
 					"name": "19.3 Get Agent Post Detail",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"bAppsId\": {{bAppsId}},\r\n    \"bDialCode\": {{bDialCode}},\r\n    \"bTel\": {{bTel}},\r\n    \"postId\": 8,\r\n    \"langCd\": \"zh-TW\"\r\n}",
@@ -11078,18 +11583,19 @@
 				{
 					"name": "19.4 Share Agent Post",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"bAppsId\": \"{{bAppsId}}\",\r\n    \"bDialCode\": \"{{bDialCode}}\",\r\n    \"bTel\": \"{{bTel}}\",\r\n    \"postId\": 2\r\n}",
@@ -11117,18 +11623,19 @@
 				{
 					"name": "19.5 Like Agent Post",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"bAppsId\": \"{{bAppsId}}\",\r\n    \"bDialCode\": \"{{bDialCode}}\",\r\n    \"bTel\": \"{{bTel}}\",\r\n    \"postId\": 2\r\n}",
@@ -11156,18 +11663,19 @@
 				{
 					"name": "19.6 Unlike Agent Post",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"bAppsId\": \"{{bAppsId}}\",\r\n    \"bDialCode\": \"{{bDialCode}}\",\r\n    \"bTel\": \"{{bTel}}\",\r\n    \"postId\": 2\r\n}",
@@ -11195,18 +11703,19 @@
 				{
 					"name": "20.1 Agent Get Chat User List",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\r\n    \"bDialCode\": \"852\",\r\n    \"bTel\": \"12345678\"\r\n}",
@@ -11217,7 +11726,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/FinanceV2/getSysMaintenance",
+							"raw": "http://{{api_domain}}/api/FinanceV2/agentGetChatUserList",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
@@ -11225,7 +11734,7 @@
 							"path": [
 								"api",
 								"FinanceV2",
-								"getSysMaintenance"
+								"agentGetChatUserList"
 							]
 						}
 					},
@@ -11234,18 +11743,19 @@
 				{
 					"name": "20.2 [Sunpeople] Agent Follow Get Chat User List",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"rowID\": 10000000019793\r\n}",
@@ -11273,18 +11783,19 @@
 				{
 					"name": "20.3 [Sunpeople] Agent Follow Chat Login",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"rowID\": 34000000010004\r\n}",
@@ -11312,18 +11823,19 @@
 				{
 					"name": "20.4 Agent Chat Login",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\r\n    \"bDialCode\": \"852\",\r\n    \"bTel\": \"12345678\"\r\n}",
@@ -11351,18 +11863,19 @@
 				{
 					"name": "20.5 [Sunpeople] Agent Follow Get Chat User Info",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"username\": \"85212345678\"\r\n}",
@@ -11390,18 +11903,19 @@
 				{
 					"name": "20.6 [Sunpeople] Agent Follow Get Self Info",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"rowID\": 34000000010004\r\n}",
@@ -11429,18 +11943,19 @@
 				{
 					"name": "20.7 [Sunpeople] Agent Follow Get User Agent List",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"username\": \"4c7945456a3265377545705553682b45553763646f673d3d\"\r\n}",
@@ -11468,18 +11983,19 @@
 				{
 					"name": "20.8 [Sunpeople] Agent Follow Get Team Chat User List",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"rowID\": 10000000010060\r\n}",
@@ -11507,18 +12023,19 @@
 				{
 					"name": "21.1 Get System Maintenance",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{maryToken}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"langCd\": \"en-US\"\r\n}",
@@ -11538,6 +12055,46 @@
 								"api",
 								"FinanceV2",
 								"getSysMaintenance"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "22.1 Get Account Action History With Filter",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Device-Type",
+								"value": "{{device_type}}",
+								"type": "text"
+							},
+							{
+								"key": "Device-Tag",
+								"value": "{{device_tag}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"agentCodeIn\": \"1000010016\",\r\n    \"dialCode\": \"853\",\r\n    \"tel\": \"66663300\",\r\n    \"actionStatus\": \"ALL\",\r\n    \"fromDate\": \"2019-01-01\",\r\n    \"toDate\": \"2022-12-01\",\r\n    \"msgKeywords\": \"[]\",\r\n    \"top\": 50\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{api_domain}}/api/FinanceV2/getAccountActionHistWithFilter",
+							"protocol": "http",
+							"host": [
+								"{{api_domain}}"
+							],
+							"path": [
+								"api",
+								"FinanceV2",
+								"getAccountActionHistWithFilter"
 							]
 						}
 					},
