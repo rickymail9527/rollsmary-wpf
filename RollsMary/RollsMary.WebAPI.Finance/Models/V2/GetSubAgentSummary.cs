@@ -1,6 +1,6 @@
 ﻿using Newtonsoft.Json;
 namespace RollsMary.WebAPI.Finance.Models.V2 {
-    public class GetSubAgentSummaryRt {
+    public class GetSubAgentSummaryRt : BaseRt {
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string pAgentCodeIn { get; set; }
     }

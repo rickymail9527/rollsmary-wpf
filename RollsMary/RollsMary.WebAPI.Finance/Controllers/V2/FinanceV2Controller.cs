@@ -1960,7 +1960,7 @@ namespace RollsMary.WebAPI.Finance.Controllers.V2 {
         [ActionName("getAccountActionHistWithFilter")]
         [HttpPost]
         [SystemMaintenanceFilter]
-        [JwtAuthActionFilter]
+        [JwtAuthActionFilterV2]
         public IHttpActionResult GetAccountActionHistWithFilter([FromBody] GetAccountActionHistWithFilterRt pRt) {
             DataAccessObjectV2 _dao = new DataAccessObjectV2();
             var _rp = _dao.GetAccountActionHistWithFilter(pRt);

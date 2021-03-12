@@ -10753,12 +10753,16 @@ namespace RollsMary.WebAPI.Finance.Info {
                             foreach (var item in _Lst) {
 
                                 if (item.wType == "AGENT") {
-                                    _agentAuths.Add(item.wDialCode + "-" + item.wTel);
-                                    _loopCount++;
+                                    if (!string.IsNullOrEmpty(item.wDialCode) && !string.IsNullOrEmpty(item.wTel)) {
+                                        _agentAuths.Add(item.wDialCode + "-" + item.wTel);
+                                        _loopCount++;
+                                    }
                                 } else if (item.wType == "AGENTFOLLOW") {
                                     string wUserRid = item.wUserRid != null && item.wUserRid != 0 ? item.wUserRid.ToString() : string.Empty;
-                                    _agentFollows.Add(wUserRid);
-                                    _loopCount++;
+                                    if (!string.IsNullOrEmpty(wUserRid)) {
+                                        _agentFollows.Add(wUserRid);
+                                        _loopCount++;
+                                    }
                                 }
 
                                 if (_loopCount == _maxItem || (_totCount <= _maxItem && _loopCount == _totCount)) {
@@ -10905,12 +10909,16 @@ namespace RollsMary.WebAPI.Finance.Info {
                             foreach (var item in _Lst) {
 
                                 if (item.wType == "AGENT") {
-                                    _agentAuths.Add(item.wDialCode + "-" + item.wTel);
-                                    _loopCount++;
+                                    if (!string.IsNullOrEmpty(item.wDialCode) && !string.IsNullOrEmpty(item.wTel)) {
+                                        _agentAuths.Add(item.wDialCode + "-" + item.wTel);
+                                        _loopCount++;
+                                    }
                                 } else if (item.wType == "AGENTFOLLOW") {
                                     string wUserRid = item.wUserRid != null && item.wUserRid != 0 ? item.wUserRid.ToString() : string.Empty;
-                                    _agentFollows.Add(wUserRid);
-                                    _loopCount++;
+                                    if (!string.IsNullOrEmpty(wUserRid)) {
+                                        _agentFollows.Add(wUserRid);
+                                        _loopCount++;
+                                    }
                                 }
 
                                 if (_loopCount == _maxItem || (_totCount <= _maxItem && _loopCount == _totCount)) {
@@ -11367,8 +11375,10 @@ namespace RollsMary.WebAPI.Finance.Info {
 
                                 if (item.wType == "AGENTFOLLOW") {
                                     string wUserRid = item.wUserRid != null && item.wUserRid != 0 ? item.wUserRid.ToString() : string.Empty;
-                                    _agentFollows.Add(wUserRid);
-                                    _loopCount++;
+                                    if (!string.IsNullOrEmpty(wUserRid)) {
+                                        _agentFollows.Add(wUserRid);
+                                        _loopCount++;
+                                    }
 
                                     if (_loopCount == _maxItem || (_totCount <= _maxItem && _loopCount == _totCount)) {
                                         _rt.AgentFollows = JsonConvert.SerializeObject(_agentFollows);
