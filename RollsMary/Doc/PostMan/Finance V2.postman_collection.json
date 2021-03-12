@@ -9638,7 +9638,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"yearMth\": \"202007\",\n    \"type\": \"All\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"yearMth\": \"202007\",\n    \"type\": \"All\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -9678,7 +9678,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"yearMth\": \"202008\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"yearMth\": \"202007\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -9718,7 +9718,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"type\": \"ROLLING\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"type\": \"ROLLING\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -9758,7 +9758,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -9798,7 +9798,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"showType\": \"ROLLING\",\n    \"mthType\": \"LASTMTH\",\n    \"playType\": \"A\",\n    \"currCode\": \"HKD\",\n    \"includeDown\": \"S\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"showType\": \"ROLLING\",\n    \"mthType\": \"LASTMTH\",\n    \"playType\": \"A\",\n    \"currCode\": \"HKD\",\n    \"includeDown\": \"S\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -9838,7 +9838,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -9878,7 +9878,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"\",\n    \"yearMth\": \"201510\",\n    \"expType\": \"\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"\",\n    \"yearMth\": \"201510\",\n    \"expType\": \"\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -9918,7 +9918,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"yearMth\": \"201609\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"yearMth\": \"201609\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -9958,7 +9958,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"pointsType\": 0,\n    \"yearMth\": \"202008\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"pointsType\": 0,\n    \"yearMth\": \"202008\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -9998,7 +9998,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"pointsType\": 0,\n    \"expiryType\": \"C\",\n    \"yearMth\": \"201609\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"pointsType\": 0,\n    \"expiryType\": \"C\",\n    \"yearMth\": \"201609\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10038,7 +10038,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"pointsType\": 0,\n    \"yearMth\": \"\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"pointsType\": 0,\n    \"yearMth\": \"\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10078,7 +10078,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"7000034177\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"7000034177\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10118,7 +10118,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010547\",\n    \"date\": \"2019-03-26\",\n    \"compNo\": \"10\",\n    \"cageCodeIn\": \"\",\n    \"type\": \"All\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010547\",\n    \"date\": \"2019-03-26\",\n    \"compNo\": \"10\",\n    \"cageCodeIn\": \"\",\n    \"type\": \"All\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10158,7 +10158,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"yearMth\": \"202008\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"yearMth\": \"202008\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10198,7 +10198,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n\t\"agentCodeIn\":\"10000000015857\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"10000000015857\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10238,7 +10238,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"showType\": \"MARKER\",\n    \"includeDown\": \"S\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"showType\": \"MARKER\",\n    \"includeDown\": \"S\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10278,7 +10278,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n\t\"agentCodeIn\":\"10000000015857\",\n\t\"includeDown\":\"S\",\n\t\"currCode\":\"HKD\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"10000000015857\",\n    \"includeDown\": \"S\",\n    \"currCode\": \"HKD\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10318,7 +10318,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"showType\": \"A\",\n    \"currCode\": \"HKD\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"showType\": \"A\",\n    \"currCode\": \"HKD\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10358,7 +10358,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"showType\": \"A\",\n    \"currCode\": \"HKD\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"showType\": \"A\",\n    \"currCode\": \"HKD\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10398,7 +10398,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"AUD\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"AUD\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10438,7 +10438,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"createAgentCodeIn\" : \"10000000101\",\n    \"createAgentDialCode\" : \"1234536\",\n    \"createAgentTel\" : \"875888\",\n    \"title\" : \"TEST AA\",\n    \"captchaID\": \"7ed56877-4a6c-482c-8fe6-07d7aca7d5a4\",\n    \"captchaText\" : \"#9394#\",\n    \"livePitRequestList\" : [{\n        \"rowID\": 0,\n        \"agentCodeIn\": \"1000031235\",\n        \"authAgentCodeIn\" : \"1000031235\",\n        \"agentCName\" : \"陳姓口\",\n        \"compNo\" : 10,\n        \"cageCodeIn\" : \"1600000001\",\n        \"custAgentCodeIn\" : 1000049257,\n        \"custCName\" : \"陳姓口\",\n        \"custTel\" : \"26118000\",\n        \"tranType\" : \"PAYCOMM\",\n        \"seqNo\" : 1,\n        \"remarks\" : \"LIVEPIT1\",\n        \"currCode\" : \"CNY\",\n        \"amt\" : \"12\",\n        \"updBy\" : 1000000000,\n        \"loginAgentCodeIn\" : \"1000031235\"\n    },{\n        \"rowID\": 0,\n        \"agentCodeIn\" : \"1000031235\",\n        \"authAgentCodeIn\" : \"1000031235\",\n        \"agentCName\" : \"戶口姓名eee AB\",\n        \"compNo\" : 10,\n        \"cageCodeIn\" : \"1600000001\",\n        \"custAgentCodeIn\" : 1000049257,\n        \"custCName\" : \"戶口姓名eee A\",\n        \"custTel\" : \"26118000\",\n        \"tranType\" : \"PAYCOMM\",\n        \"seqNo\" : 2,\n        \"remarks\" : \"LIVEPIT2\",\n        \"currCode\" : \"CNY\",\n        \"amt\" : \"12\",\n        \"updBy\" : 1000000000,\n        \"loginAgentCodeIn\" : \"1000031235\"\n    },{\n        \"rowID\": 0,\n        \"agentCodeIn\": \"1000031235\",\n        \"authAgentCodeIn\" : \"1000031235\",\n        \"agentCName\" : \"陳姓口\",\n        \"compNo\" : 10,\n        \"cageCodeIn\" : \"1600000001\",\n        \"custAgentCodeIn\" : 1000049257,\n        \"custCName\" : \"陳姓口\",\n        \"custTel\" : \"26118000\",\n        \"tranType\" : \"PAYCOMM\",\n        \"seqNo\" : 3,\n        \"remarks\" : \"LIVEPIT3\",\n        \"currCode\" : \"CNY\",\n        \"amt\" : \"12\",\n        \"updBy\" : 1000000000,\n        \"loginAgentCodeIn\" : \"1000031235\"\n    },{\n        \"rowID\": 0,\n        \"agentCodeIn\" : \"1000031235\",\n        \"authAgentCodeIn\" : \"1000031235\",\n        \"agentCName\" : \"戶口姓名eee AB\",\n        \"compNo\" : 10,\n        \"cageCodeIn\" : \"1600000001\",\n        \"custAgentCodeIn\" : 1000049257,\n        \"custCName\" : \"戶口姓名eee A\",\n        \"custTel\" : \"26118000\",\n        \"tranType\" : \"PAYCOMM\",\n        \"seqNo\" : 4,\n        \"remarks\" : \"LIVEPIT4\",\n        \"currCode\" : \"CNY\",\n        \"amt\" : \"12\",\n        \"updBy\" : 1000000000,\n        \"loginAgentCodeIn\" : \"1000031235\"\n    },{\n        \"rowID\": 0,\n        \"agentCodeIn\": \"1000031235\",\n        \"authAgentCodeIn\" : \"1000031235\",\n        \"agentCName\" : \"陳姓口\",\n        \"compNo\" : 10,\n        \"cageCodeIn\" : \"1600000001\",\n        \"custAgentCodeIn\" : 1000049257,\n        \"custCName\" : \"陳姓口\",\n        \"custTel\" : \"26118000\",\n        \"tranType\" : \"PAYCOMM\",\n        \"seqNo\" : 5,\n        \"remarks\" : \"LIVEPIT5\",\n        \"currCode\" : \"CNY\",\n        \"amt\" : \"12\",\n        \"updBy\" : 1000000000,\n        \"loginAgentCodeIn\" : \"1000031235\"\n    }]\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"createAgentCodeIn\": \"10000000101\",\n    \"createAgentDialCode\": \"1234536\",\n    \"createAgentTel\": \"875888\",\n    \"title\": \"TEST AA\",\n    \"captchaID\": \"7ed56877-4a6c-482c-8fe6-07d7aca7d5a4\",\n    \"captchaText\": \"#9394#\",\n    \"livePitRequestList\": [\n        {\n            \"rowID\": 0,\n            \"agentCodeIn\": \"1000031235\",\n            \"authAgentCodeIn\": \"1000031235\",\n            \"agentCName\": \"陳姓口\",\n            \"compNo\": 10,\n            \"cageCodeIn\": \"1600000001\",\n            \"custAgentCodeIn\": 1000049257,\n            \"custCName\": \"陳姓口\",\n            \"custTel\": \"26118000\",\n            \"tranType\": \"PAYCOMM\",\n            \"seqNo\": 1,\n            \"remarks\": \"LIVEPIT1\",\n            \"currCode\": \"CNY\",\n            \"amt\": \"12\",\n            \"updBy\": 1000000000,\n            \"loginAgentCodeIn\": \"1000031235\"\n        },\n        {\n            \"rowID\": 0,\n            \"agentCodeIn\": \"1000031235\",\n            \"authAgentCodeIn\": \"1000031235\",\n            \"agentCName\": \"戶口姓名eee AB\",\n            \"compNo\": 10,\n            \"cageCodeIn\": \"1600000001\",\n            \"custAgentCodeIn\": 1000049257,\n            \"custCName\": \"戶口姓名eee A\",\n            \"custTel\": \"26118000\",\n            \"tranType\": \"PAYCOMM\",\n            \"seqNo\": 2,\n            \"remarks\": \"LIVEPIT2\",\n            \"currCode\": \"CNY\",\n            \"amt\": \"12\",\n            \"updBy\": 1000000000,\n            \"loginAgentCodeIn\": \"1000031235\"\n        },\n        {\n            \"rowID\": 0,\n            \"agentCodeIn\": \"1000031235\",\n            \"authAgentCodeIn\": \"1000031235\",\n            \"agentCName\": \"陳姓口\",\n            \"compNo\": 10,\n            \"cageCodeIn\": \"1600000001\",\n            \"custAgentCodeIn\": 1000049257,\n            \"custCName\": \"陳姓口\",\n            \"custTel\": \"26118000\",\n            \"tranType\": \"PAYCOMM\",\n            \"seqNo\": 3,\n            \"remarks\": \"LIVEPIT3\",\n            \"currCode\": \"CNY\",\n            \"amt\": \"12\",\n            \"updBy\": 1000000000,\n            \"loginAgentCodeIn\": \"1000031235\"\n        },\n        {\n            \"rowID\": 0,\n            \"agentCodeIn\": \"1000031235\",\n            \"authAgentCodeIn\": \"1000031235\",\n            \"agentCName\": \"戶口姓名eee AB\",\n            \"compNo\": 10,\n            \"cageCodeIn\": \"1600000001\",\n            \"custAgentCodeIn\": 1000049257,\n            \"custCName\": \"戶口姓名eee A\",\n            \"custTel\": \"26118000\",\n            \"tranType\": \"PAYCOMM\",\n            \"seqNo\": 4,\n            \"remarks\": \"LIVEPIT4\",\n            \"currCode\": \"CNY\",\n            \"amt\": \"12\",\n            \"updBy\": 1000000000,\n            \"loginAgentCodeIn\": \"1000031235\"\n        },\n        {\n            \"rowID\": 0,\n            \"agentCodeIn\": \"1000031235\",\n            \"authAgentCodeIn\": \"1000031235\",\n            \"agentCName\": \"陳姓口\",\n            \"compNo\": 10,\n            \"cageCodeIn\": \"1600000001\",\n            \"custAgentCodeIn\": 1000049257,\n            \"custCName\": \"陳姓口\",\n            \"custTel\": \"26118000\",\n            \"tranType\": \"PAYCOMM\",\n            \"seqNo\": 5,\n            \"remarks\": \"LIVEPIT5\",\n            \"currCode\": \"CNY\",\n            \"amt\": \"12\",\n            \"updBy\": 1000000000,\n            \"loginAgentCodeIn\": \"1000031235\"\n        }\n    ]\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10478,7 +10478,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"uuid\" : \"20200924102929250_9700_PIT\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"uuid\": \"20200924102929250_9700_PIT\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10518,7 +10518,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"createAgentCodeIn\": 10000000101,\n    \"createAgentDialCode\": 12345,\n    \"createAgentTel\": 875888,\n    \"top\": \"20\",\n    \"startDate\": \"\",\n    \"endDate\": \"\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"createAgentCodeIn\": 10000000101,\n    \"createAgentDialCode\": 12345,\n    \"createAgentTel\": 875888,\n    \"top\": \"20\",\n    \"startDate\": \"\",\n    \"endDate\": \"\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10558,7 +10558,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"uuid\": \"20210310102036840_9700_PIT\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"uuid\": \"20210310102036840_9700_PIT\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10598,7 +10598,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"createAgentCodeIn\" : \"1000031235\",\n    \"createAgentDialCode\" : \"853\",\n    \"createAgentTel\" : \"123456789\",\n    \"top\" : \"20\",\n    \"startDate\" : \"\",\n    \"endDate\" : \"\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"createAgentCodeIn\": \"1000031235\",\n    \"createAgentDialCode\": \"853\",\n    \"createAgentTel\": \"123456789\",\n    \"top\": \"20\",\n    \"startDate\": \"\",\n    \"endDate\": \"\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10638,7 +10638,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"uuid\": \"20200930145338153_9700_PIT\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"uuid\": \"20200930145338153_9700_PIT\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10678,7 +10678,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"sfAppsCancelAppointmentPitList\":  [\n        {\n            \"uuid\" : \"20200908084026087_9700_PIT\",\n            \"cancelReason\" : \"123\"\n        },\n         {\n            \"uuid\" : \"20200514143511660_8000_PIT\",\n            \"cancelReason\" : \"456\"\n        }\n    ]\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"sfAppsCancelAppointmentPitList\": [\n        {\n            \"uuid\": \"20200908084026087_9700_PIT\",\n            \"cancelReason\": \"123\"\n        },\n        {\n            \"uuid\": \"20200514143511660_8000_PIT\",\n            \"cancelReason\": \"456\"\n        }\n    ]\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10718,7 +10718,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"createAgentCodeIn\": \"10000000101\",\n    \"createAgentDialCode\": \"12345\",\n    \"createAgentTel\": \"875888\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"createAgentCodeIn\": \"10000000101\",\n    \"createAgentDialCode\": \"12345\",\n    \"createAgentTel\": \"875888\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10758,7 +10758,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"compNo\": 10,\n    \"sizeType\": \"O\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"compNo\": 10,\n    \"sizeType\": \"O\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10798,7 +10798,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"compNo\": 0,\n    \"location\": \"\",\n    \"language\": \"zh-TW\",\n    \"sizeType\": \"O\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"compNo\": 0,\n    \"location\": \"\",\n    \"language\": \"zh-TW\",\n    \"sizeType\": \"O\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10838,7 +10838,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"imageKey\" : 100000021696\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"imageKey\": 100000021696\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10878,7 +10878,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"includeDown\": \"S\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"includeDown\": \"S\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10918,7 +10918,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"10000000015857\",\n    \"currCode\": \"\",\n    \"includeDown\": \"S\",\n    \"type\": \"A\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"10000000015857\",\n    \"currCode\": \"\",\n    \"includeDown\": \"S\",\n    \"type\": \"A\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10958,7 +10958,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"dnAgentCodeIn\": \"1000010180\",\n    \"yearMth\": \"202008\",\n    \"compNo\": 0,\n    \"selectType\": \"A\",\n    \"currCode\": \"\",\n    \"locationGrp\": \"\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"dnAgentCodeIn\": \"1000010180\",\n    \"yearMth\": \"202008\",\n    \"compNo\": 0,\n    \"selectType\": \"A\",\n    \"currCode\": \"\",\n    \"locationGrp\": \"\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -10998,7 +10998,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"\",\n    \"showType\": \"I\",\n    \"type\": \"All\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"\",\n    \"showType\": \"I\",\n    \"type\": \"All\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11038,7 +11038,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n\t\"agentCodeIn\":\"1000010180\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11078,7 +11078,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11118,7 +11118,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"showMth\": \"10\",\n    \"currCode\": \"\",\n    \"type\": \"All\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"showMth\": \"10\",\n    \"currCode\": \"\",\n    \"type\": \"All\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11158,7 +11158,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11198,7 +11198,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"includeDown\": \"S\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"currCode\": \"HKD\",\n    \"includeDown\": \"S\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11238,7 +11238,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11278,7 +11278,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11318,7 +11318,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"showType\": \"MARKER\",\n    \"currCode\": \"HKD\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"showType\": \"MARKER\",\n    \"currCode\": \"HKD\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11358,7 +11358,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\": \"1000010180\",\n    \"showType\": \"MARKER\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\",\n    \"showType\": \"MARKER\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11398,7 +11398,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"agentCodeIn\" : \"1000010180\"\n}",
+							"raw": "{\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\n    \"bDialCode\": \"852\",\n    \"bTel\": \"12345678\",\n    \"agentCodeIn\": \"1000010180\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -11406,7 +11406,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://{{api_domain}}/api/FinanceV2/getSubAgentInfoByType",
+							"raw": "http://{{api_domain}}/api/FinanceV2/GetSubAgentSummary",
 							"protocol": "http",
 							"host": [
 								"{{api_domain}}"
@@ -11414,7 +11414,7 @@
 							"path": [
 								"api",
 								"FinanceV2",
-								"getSubAgentInfoByType"
+								"GetSubAgentSummary"
 							]
 						}
 					},
@@ -12063,6 +12063,16 @@
 				{
 					"name": "22.1 Get Account Action History With Filter",
 					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJTdW5GaW5hbmNlIiwianRpIjoiZDA0Njc4ODctZDNiYi00Njg5LTk2NjQtYTE2YjE2MmQxZmY2fDE3MDE3NjUzODkiLCJleHAiOiIxNzAxNzY1Mzg5In0.vN8hdFX3ceAsLJIrAZISpplU7nep97ptlgIth2xRmRjlXhM_BTr4EfuV0_GOF7A3oUtpaVDpHrNJlazIkNxRkJ9B33nAyIjs8ElYMQ8Wv7NUFgmrGA8d-_mNssDTBPhRaD8b37zp--XEubFcebllX3nO3OMczH74OPwKONiT1KZ6ouGvdLeH89QgXveavgNYoFDnNuSieuXeOqtQ7VE4S6cPT1-zbkJLB0uNPlzjM5zrjiWgoem5YXSDCWrs5yhBsVwJlOusnJGOkrT1HvD21FwWi0zz7eMI1ZHZSMaNtjlJlK7GqvzmYe_PC5eswaC1qNA0-Ztv0jRGBvQgxQDEFQ",
+									"type": "string"
+								}
+							]
+						},
 						"method": "POST",
 						"header": [
 							{
@@ -12078,7 +12088,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"agentCodeIn\": \"1000010016\",\r\n    \"dialCode\": \"853\",\r\n    \"tel\": \"66663300\",\r\n    \"actionStatus\": \"ALL\",\r\n    \"fromDate\": \"2019-01-01\",\r\n    \"toDate\": \"2022-12-01\",\r\n    \"msgKeywords\": \"[]\",\r\n    \"top\": 50\r\n}",
+							"raw": "{\r\n    \"bAppsId\": \"a2583366cf6782778ece409731fcbc6ba033c19e2e2305997929e907c156076d|ios\",\r\n    \"bDialCode\": \"852\",\r\n    \"bTel\": \"12345678\",\r\n    \"agentCodeIn\": \"1000010016\",\r\n    \"dialCode\": \"853\",\r\n    \"tel\": \"66663300\",\r\n    \"actionStatus\": \"ALL\",\r\n    \"fromDate\": \"2019-01-01\",\r\n    \"toDate\": \"2022-12-01\",\r\n    \"msgKeywords\": \"[]\",\r\n    \"top\": 50\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
