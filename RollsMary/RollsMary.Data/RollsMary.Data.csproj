@@ -899,6 +899,7 @@
     <Compile Include="Infos\Report\SCMV3Report\ExRptTelebetTranTransferFundSCMV3.cs" />
     <Compile Include="Infos\Report\SCMV3Report\ExRTelebWalletTranRemainAmountSCMv3.cs" />
     <Compile Include="Infos\Report\StoreReport\AtRptChipStore1Report_NoLineGrp.cs" />
+    <Compile Include="Infos\Report\StoreReport\ExRptChipTranONReport.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptAccTypeWillUpDn.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptCRMContactTran.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptHighDepositAgent.cs" />
