@@ -8895,6 +8895,99 @@ namespace RollsMary.Base.BaseService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentLabelRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentLabelRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDeptField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDept {
+            get {
+                return this.pDeptField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDeptField, value) != true)) {
+                    this.pDeptField = value;
+                    this.RaisePropertyChanged("pDept");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLang {
+            get {
+                return this.pLangField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLangField, value) != true)) {
+                    this.pLangField = value;
+                    this.RaisePropertyChanged("pLang");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pType {
+            get {
+                return this.pTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTypeField, value) != true)) {
+                    this.pTypeField = value;
+                    this.RaisePropertyChanged("pType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentRemarkHistoryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Base")]
     [System.SerializableAttribute()]
     public partial class GetAgentRemarkHistoryRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -77508,10 +77601,10 @@ namespace RollsMary.Base.BaseService {
         System.Threading.Tasks.Task<RollsMary.Base.BaseService.SetAgentRelationRp> SetAgentRelationAsync(RollsMary.Base.BaseService.SetAgentRelationRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentLabel", ReplyAction="http://tempuri.org/IBaseService/GetAgentLabelResponse")]
-        RollsMary.Base.BaseService.GetAgentLabelRp GetAgentLabel(RollsMary.Base.BaseService.GetByAgentCodeIn_Base pRt);
+        RollsMary.Base.BaseService.GetAgentLabelRp GetAgentLabel(RollsMary.Base.BaseService.GetAgentLabelRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentLabel", ReplyAction="http://tempuri.org/IBaseService/GetAgentLabelResponse")]
-        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentLabelRp> GetAgentLabelAsync(RollsMary.Base.BaseService.GetByAgentCodeIn_Base pRt);
+        System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentLabelRp> GetAgentLabelAsync(RollsMary.Base.BaseService.GetAgentLabelRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IBaseService/GetAgentRemarkHistoryList", ReplyAction="http://tempuri.org/IBaseService/GetAgentRemarkHistoryListResponse")]
         RollsMary.Base.BaseService.GetAgentRemarkHistoryRp GetAgentRemarkHistoryList(RollsMary.Base.BaseService.GetAgentRemarkHistoryRt rt);
@@ -78869,11 +78962,11 @@ namespace RollsMary.Base.BaseService {
             return base.Channel.SetAgentRelationAsync(pRt);
         }
         
-        public RollsMary.Base.BaseService.GetAgentLabelRp GetAgentLabel(RollsMary.Base.BaseService.GetByAgentCodeIn_Base pRt) {
+        public RollsMary.Base.BaseService.GetAgentLabelRp GetAgentLabel(RollsMary.Base.BaseService.GetAgentLabelRt pRt) {
             return base.Channel.GetAgentLabel(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentLabelRp> GetAgentLabelAsync(RollsMary.Base.BaseService.GetByAgentCodeIn_Base pRt) {
+        public System.Threading.Tasks.Task<RollsMary.Base.BaseService.GetAgentLabelRp> GetAgentLabelAsync(RollsMary.Base.BaseService.GetAgentLabelRt pRt) {
             return base.Channel.GetAgentLabelAsync(pRt);
         }
         

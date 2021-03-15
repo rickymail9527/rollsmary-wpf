@@ -337,11 +337,11 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
-        public List<GetAgentLabelResult> GetAgentLabel(GetByAgentCodeIn_Base pRt, ref string pMsg) {
+        public List<GetAgentLabelResult> GetAgentLabel(GetAgentLabelRt pRt, ref string pMsg) {
             List<GetAgentLabelResult> _rtnList = new List<GetAgentLabelResult>();
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentLabel(pRt.pAgentCodeIn, pRt.pType, pRt.pLang).ToList();
+                    _rtnList = _dc.GetAgentLabel(pRt.pAgentCodeIn, pRt.pType, pRt.pLang, pRt.pDept).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

@@ -60,7 +60,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private async void GetAgentLabel() {
             if (!string.IsNullOrEmpty(wAgentCodeIn) && !string.IsNullOrEmpty(wType) && !string.IsNullOrEmpty(wLang)) {
 
-                GetAgentLabelRp _u = await __repository.GetAgentLabelAsync(new GetByAgentCodeIn_Base() { pAgentCodeIn = wAgentCodeIn, pType = wType, pLang = wLang });
+                GetAgentLabelRp _u = await __repository.GetAgentLabelAsync(new GetAgentLabelRt() { pAgentCodeIn = wAgentCodeIn, pType = wType, pLang = wLang, pDept = LoginInfo.wDept });
                 AgentLabelList = null;
 
                 if (_u.wRecordCount > 0) {

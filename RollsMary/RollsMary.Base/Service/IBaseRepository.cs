@@ -87,9 +87,9 @@ namespace RollsMary.Base.Service {
 
         SetAgentRelationRp SetAgentRelation(SetAgentRelationRt pRt);
 
-        Task<GetAgentLabelRp> GetAgentLabelAsync(GetByAgentCodeIn_Base pRt);
+        Task<GetAgentLabelRp> GetAgentLabelAsync(GetAgentLabelRt pRt);
 
-        GetAgentLabelRp GetAgentLabel(GetByAgentCodeIn_Base pRt);
+        GetAgentLabelRp GetAgentLabel(GetAgentLabelRt pRt);
 
         Task<GetAgentRemarkHistoryRp> GetAgentRemarkHistoryListAsync(GetAgentRemarkHistoryRt pRt);
 

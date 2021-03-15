@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -53913,6 +53913,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 合資標籤.
+        /// </summary>
+        public static string txtQualifyLabel {
+            get {
+                return ResourceManager.GetString("txtQualifyLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 可提供數量.
         /// </summary>
         public static string txtQuantityAssigned {
@@ -63967,6 +63976,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 提取類型.
+        /// </summary>
+        public static string txtStoreFromType {
+            get {
+                return ResourceManager.GetString("txtStoreFromType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存回當地.
         /// </summary>
         public static string txtStoreLocal {
@@ -64062,6 +64080,15 @@ namespace RollsMary.Share.Resources {
         public static string txtStoreSettleCard1 {
             get {
                 return ResourceManager.GetString("txtStoreSettleCard1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存款類型.
+        /// </summary>
+        public static string txtStoreToType {
+            get {
+                return ResourceManager.GetString("txtStoreToType", resourceCulture);
             }
         }
         
@@ -69412,6 +69439,15 @@ namespace RollsMary.Share.Resources {
         public static string txtVendorLst {
             get {
                 return ResourceManager.GetString("txtVendorLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 認證時間.
+        /// </summary>
+        public static string txtVerificationDT {
+            get {
+                return ResourceManager.GetString("txtVerificationDT", resourceCulture);
             }
         }
         
